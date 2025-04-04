@@ -1,8 +1,9 @@
-import { Alignment, Color, Dimension, FlexDirection, Percentages, Spacing } from '@constants/common';
+import { Alignment, BorderRadius, Color, Dimension, FlexDirection, FontSizes, Percentages, Spacing } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 const HeightWidth = {
-  profilePic: 216,
+  height: 150,
+  width:235,
   editIcon: 40
 };
 
@@ -35,12 +36,13 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.large3
   },
   imageStyle: {
-    height: HeightWidth.profilePic,
-    width: HeightWidth.profilePic,
-    borderRadius: HeightWidth.profilePic / 2,
-    marginBottom: Dimension.xxxLarge1
+    height: HeightWidth.height,
+    width: HeightWidth.width,
+    borderRadius:BorderRadius.medium4,
+    marginBottom: Spacing.xxxxLarge2
   },
   headingTxt: { 
+    fontSize:FontSizes.fontLarge3, 
     textAlign: Alignment.center 
   }
 });

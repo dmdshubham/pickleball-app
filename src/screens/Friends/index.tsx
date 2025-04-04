@@ -8,7 +8,7 @@ import { goBack, navigate } from '@utils/navUtils';
 import { t } from 'i18next';
 import SearchBar from '@components/NewSearchBar';
 import { useEffect, useState } from 'react';
-import { Color } from '@constants/common';
+import { Color, CountInt } from '@constants/common';
 import { PENDING_INVITE, REQUEST_LIST } from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
 import { useDispatch, useSelector } from 'react-redux';
@@ -17,14 +17,18 @@ import { getFriendList } from './reducers/friendsListSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import ProfileOptionModal from '@screens/UserProfile/component/ProfileOptionModal';
 import { removeFriend } from './reducers/removeFirendSlice';
+import NoDataComponent from '@components/NoDataComponent';
+import { useIsFocused } from '@react-navigation/native';
+import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
+import { getLocationAndTime } from '@utils/commonUtils';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
   const [filteredData, setFilteredData] = useState([]);
   const [sheetVisible, setSheetVisible] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null)
-  const friendsRequests = 12;
-  const pendingInvites = 4;
+  const friendsRequests = 0;
+  const pendingInvites = 0;
 
   const {friendsData, loading} =   useSelector(
     (state: RootState) => state.reducer.friendsListSlice,
@@ -32,13 +36,14 @@ const Friends = () => {
   const {state, loading: removeFriendLoading} =   useSelector(
     (state: RootState) => state.reducer.removeFriendSlice,
   );
-  
+  const isFocused = useIsFocused();
    
 const dispatch = useDispatch()
+const { handleBlockUser, blockUserData } = useBlockUser();
 
  useEffect(() => {
-    dispatch(getFriendList())
- }, [state?.success])
+    if (isFocused) {dispatch(getFriendList())}
+ }, [isFocused])
  useEffect(() => {
     if (friendsData) {
       setFilteredData(friendsData?.data);
@@ -56,10 +61,9 @@ const dispatch = useDispatch()
     }
   }, [currentSearchText]);
 const onPressUnFriend = () => {
-    setSheetVisible(false)
-    dispatch(removeFriend(selectedItem))
+     setSheetVisible(false)
+    dispatch(removeFriend(selectedItem?.uuid))
 }
-
   const renderItem = ({ item }) => (
     <View style={styles.userItem}>
       {item.image ? 
@@ -73,11 +77,11 @@ const onPressUnFriend = () => {
         <Text style={styles.name} content={`${item.first_name} ${item.last_name}`} />
         <Text
           style={styles.details}
-          content={`${item.state} • ${item.time_ago_hours || 0}d`}
+          content={getLocationAndTime(item?.city, item?.state, item?.time_ago_hours)}
         />
       </View>
       <TouchableOpacity onPress={() => {setSheetVisible(true);
-        setSelectedItem(item?.uuid);
+        setSelectedItem(item);
       }} style={styles.moreOptions}>
         <ThreeDots />
       </TouchableOpacity>
@@ -96,13 +100,13 @@ const onPressUnFriend = () => {
         disabledHeaderRight={false}
       />
       <View style={styles.subContainer}>
-        <SearchBar
+       {friendsData?.length > CountInt.count0 ? <SearchBar
           searchText={currentSearchText}
           handleSearch={val => setCurrentSearchText(val)}
           placeHolder={`${t('Labels.myAccount.searchByUser')}`}
           autoFocus={false}
           isNumberAccept={true}
-        />
+        /> : null}
 
         <TouchableOpacity onPress={() => navigate(REQUEST_LIST)} style={styles.notificationItem}>
           <Text
@@ -127,6 +131,9 @@ const onPressUnFriend = () => {
           data={filteredData}
           renderItem={renderItem}
           keyExtractor={item => item.name}
+          ListEmptyComponent={() => (
+            <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />
+          )}
         />
         <ProfileOptionModal
         isSheetVisible={sheetVisible}
@@ -134,7 +141,7 @@ const onPressUnFriend = () => {
         selectedItem={selectedItem}
         onPressShare={() => {}}
         onPressUnFriend={() => onPressUnFriend()}
-        onPressBlock={() => {}}
+        onPressBlock={() => handleBlockUser(selectedItem.uuid) }
         onPressManageNotifications={() => {}}
       />
     </CommonSafeAreaView>

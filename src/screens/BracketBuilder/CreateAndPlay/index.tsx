@@ -145,8 +145,8 @@ const CreateAndPlay = () => {
     const response = await sendNewPickupGameDetails(data);
 
     if (response) {
-      navigate(screens.PICKUP_CREATED_GAMES, {
-        isOrganiser: true,
+      navigate(screens.GAME_DETAILS, {
+        isOrganizer: true,
         gameFormatId: gameFormatId,
         gameId: response?.data?.results?.pickup_game?.uuid,
         gameDayId: response?.data?.results?.pickup_game_days[0]?.uuid,

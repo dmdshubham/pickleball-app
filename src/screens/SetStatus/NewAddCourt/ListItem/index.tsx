@@ -1,4 +1,4 @@
-import { View, TouchableOpacity } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 import {
   FavouriteSelected,
@@ -10,6 +10,7 @@ import Text from '@components/Text';
 import { Color, Fonts, FontSizes, Spacing } from '@constants/common';
 import { ListItemProps } from '../Types/types';
 import Card from '@components/Card';
+import TouchableOpacity from '@components/Touchable';
 
 const ListItem = ({
   item,

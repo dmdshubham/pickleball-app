@@ -591,7 +591,8 @@
       "searchRequest": "Search request",
       "noRequest": "No request found",
       "noFriendsFound": "No friends found",
-      "noInviteFound": "No invite found"
+      "noInviteFound": "No invite found",
+      "DMCA": "DMCA"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -965,7 +966,8 @@
       "maxAndWinDifferenceValidation": "Each game must have at least {{max_score}} points, and the winning team must lead by at least {{win_difference}} points.",
       "pickupGameJoinedStatus": "You have successfully joined pickup game.",
       "poolSettingSaved": "Pool setting saved successfully",
-      "invitationRevoked": "Player invitation successfully removed."
+      "invitationRevoked": "Player invitation successfully removed.",
+      "unableToOpenURL": "Unable to open URL."
     }
   },
 
