@@ -14,6 +14,7 @@ import { getPendingRequestList } from '@screens/Friends/reducers/pendingRequestS
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { handleRequest } from '../reducers/handleRequestSlice';
 import NoDataComponent from '@components/NoDataComponent';
+import { useIsFocused } from '@react-navigation/native';
 
 const RequestList = () => {
   const [searchText, setSearchText] = useState('');
@@ -27,10 +28,12 @@ const RequestList = () => {
   const { state, loading: requestLoading } = useSelector(
     (state: RootState) => state.reducer.handleRequestSlice,
   );
-
+  const isFocused = useIsFocused();
   useEffect(() => {
-    dispatch(getPendingRequestList());
-  }, [state?.success]);
+    if (isFocused) {
+      dispatch(getPendingRequestList());
+    }
+  }, [isFocused, state?.success]);
   const handleSearch = (value: string) => setSearchText(value);
   useEffect(() => {
     if (pendingRequestData) {

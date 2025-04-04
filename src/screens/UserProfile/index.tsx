@@ -29,7 +29,11 @@ import {
 } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
-import { useFocusEffect, useRoute } from '@react-navigation/native';
+import {
+  useFocusEffect,
+  useIsFocused,
+  useRoute,
+} from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
 import {
   ButtonRole,
@@ -180,6 +184,7 @@ const UserProfile = ({}) => {
   useEffect(() => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
+  const isFocused = useIsFocused();
   useEffect(() => {
     if (userRatings) {
       setDuprId(userRatings?.dupr_id ?? data?.ratings?.dupr_id);
@@ -188,6 +193,11 @@ const UserProfile = ({}) => {
       setDuprSkinnySinglesRating(data?.skinny_singles_rating);
     }
   }, [data, userRatings]);
+  useEffect(() => {
+    if (data?.ratings?.dupr_id) {
+      getUserRatings();
+    }
+  }, []);
   useEffect(() => {
     getBlockList();
   }, [blockUserData, unblockUserData]);
@@ -210,8 +220,7 @@ const UserProfile = ({}) => {
         id = userData?.uuid;
       }
       id && getUserProfileDetails(id);
-      getUserRatings();
-    }, []),
+    }, [isFocused]),
   );
 
   useEffect(() => {
@@ -491,9 +500,20 @@ const UserProfile = ({}) => {
               <Text
                 content={userStatus}
                 style={styles.userStatus}
-                color={Color.black}
+                color={
+                  userStatus === 'Labels.setStatus.Resting'
+                    ? Color.white
+                    : Color.black
+                }
               />
-              <RightChevron color={Color.black} size={Height.height14} />
+              <RightChevron
+                color={
+                  userStatus === 'Labels.setStatus.Resting'
+                    ? Color.white
+                    : Color.black
+                }
+                size={Height.height14}
+              />
             </TouchableOpacity>
           </View>
           <View style={styles.addressContainer}>
