@@ -10,6 +10,7 @@ import { Image, View } from 'react-native';
 import { DefaultUserImg } from '@assets/images';
 import Text from '@components/Text';
 import Button from '@components/Button';
+import { getLocationAndTime } from '@utils/commonUtils';
 
 interface ListComponentProps {
   item: { name: string; imageUrl?: string; date: string; address: string };
@@ -49,7 +50,11 @@ const ListComponent = ({
         />
         <Text
           style={styles.locStyle}
-          content={`${item.state} • ${item.time_ago_hours || 0}d`}
+          content={getLocationAndTime(
+            item?.city,
+            item?.state,
+            item?.time_ago_hours,
+          )}
         />
         <View style={[styles.btnContainer, { marginTop: Spacing.small2 }]}>
           <Button
