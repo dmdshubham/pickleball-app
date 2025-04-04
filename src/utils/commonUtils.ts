@@ -938,3 +938,15 @@ export function decodeJWTPayload(
 export const fixUserDuprRating = (rating: number) => {
   return !rating ? 'NR' : String(rating);
 };
+export const getLocationAndTime = (
+  state?: string,
+  timeAgoHours?: string,
+): string => {
+  if (state && timeAgoHours) {
+    return `${state} • ${timeAgoHours}d`;
+  }
+  if (state) {
+    return `${state} • now`;
+  }
+  return timeAgoHours ? `${timeAgoHours}d` : 'now';
+};

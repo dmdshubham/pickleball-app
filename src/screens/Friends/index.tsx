@@ -20,6 +20,7 @@ import { removeFriend } from './reducers/removeFirendSlice';
 import NoDataComponent from '@components/NoDataComponent';
 import { useIsFocused } from '@react-navigation/native';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
+import { getLocationAndTime } from '@utils/commonUtils';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -63,7 +64,6 @@ const onPressUnFriend = () => {
      setSheetVisible(false)
     dispatch(removeFriend(selectedItem?.uuid))
 }
-
   const renderItem = ({ item }) => (
     <View style={styles.userItem}>
       {item.image ? 
@@ -77,7 +77,7 @@ const onPressUnFriend = () => {
         <Text style={styles.name} content={`${item.first_name} ${item.last_name}`} />
         <Text
           style={styles.details}
-          content={`${item.state} • ${item.time_ago_hours || 0}d`}
+          content={getLocationAndTime(item.state, item.time_ago_hours)}
         />
       </View>
       <TouchableOpacity onPress={() => {setSheetVisible(true);
@@ -100,13 +100,13 @@ const onPressUnFriend = () => {
         disabledHeaderRight={false}
       />
       <View style={styles.subContainer}>
-        <SearchBar
+       {friendsData?.length > 0 ? <SearchBar
           searchText={currentSearchText}
           handleSearch={val => setCurrentSearchText(val)}
           placeHolder={`${t('Labels.myAccount.searchByUser')}`}
           autoFocus={false}
           isNumberAccept={true}
-        />
+        /> : null}
 
         <TouchableOpacity onPress={() => navigate(REQUEST_LIST)} style={styles.notificationItem}>
           <Text
