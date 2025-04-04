@@ -418,6 +418,11 @@ const GamesCreated = ({
           loadingButtons[item?.uuid] &&
           requestUpdateType === GameRequestStatus.deleted
         }
+        style={styles.playerContainerStyle}
+        nameTextStyle={styles.playerNameTextStyle}
+        showRating
+        ratingContainerStyle={styles.playerRatingContainer}
+        profileImageStyle={styles.nameRatingContainer}
       />
     );
   };

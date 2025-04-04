@@ -5,6 +5,7 @@ import {
   Fonts,
   FontSizes,
   FontWeight,
+  Height,
   Percentages,
   Position,
   Radius,
@@ -26,6 +27,7 @@ export const styles = StyleSheet.create({
     gap: Spacing.medium4,
     paddingTop: Spacing.medium2,
     paddingBottom: Spacing.medium1,
+    marginTop: Spacing.medium2,
   },
   bottomBtnContainer: {
     position: Position.relative,
@@ -64,5 +66,21 @@ export const styles = StyleSheet.create({
   },
   areYouSureText: {
     textAlign: Alignment.center,
+  },
+  playerNameTextStyle: {
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontMedium1,
+    lineHeight: Spacing.large3,
+  },
+  playerContainerStyle: {
+    marginBottom: Spacing.medium1,
+  },
+  playerRatingContainer: {
+    position: Position.relative,
+    bottom: Height.height5,
+    right: Spacing.xxSmall,
+  },
+  nameRatingContainer: {
+    alignItems: Alignment.center,
   },
 });

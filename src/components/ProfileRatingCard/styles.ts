@@ -3,6 +3,7 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  CountInt,
   Dimension,
   FlexDirection,
   Fonts,
@@ -28,7 +29,7 @@ export const styles = StyleSheet.create({
   circle: {
     width: Dimension.xSmall2,
     height: Dimension.xSmall2,
-    borderRadius: BorderRadius.medium3,
+    borderRadius: Dimension.xSmall2 / CountInt.count2,
     borderWidth: BorderWidth.extraSmall1,
     borderColor: Color.white,
   },

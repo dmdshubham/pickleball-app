@@ -1,4 +1,4 @@
-import { TextStyle, ViewStyle } from 'react-native';
+import { TextStyle, ViewProps, ViewStyle } from 'react-native';
 
 export interface UserDetailsProps {
   userId: string;
@@ -29,4 +29,5 @@ export interface FriendListProps {
   buttonIndicator?: boolean;
   acceptBtnIndicator?: boolean;
   deleteBtnIndicator?: boolean;
+  ratingContainerStyle?:ViewProps['style']
 }
