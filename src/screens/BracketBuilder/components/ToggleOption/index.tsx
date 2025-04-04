@@ -2,11 +2,10 @@ import { View } from 'react-native';
 
 import ToggleSwitch from '@components/ToggleSwitch';
 import { FontSizes } from '@constants/common';
-import { rf } from '@utils/commonUtils';
 import Text from '@components/Text';
+import globalStyles from '@styles/globalStyles';
 import { ToggleOptionsPropsType } from '../../types';
 import { createAndPlayStyles } from '../../styles';
-import globalStyles from '@styles/globalStyles';
 
 const ToggleOptions = ({
   title,

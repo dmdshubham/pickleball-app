@@ -100,7 +100,10 @@ const BracketCourtList = ({}) => {
       <View style={styles.container}>
         <View style={[styles.toggleContainer, styles.marginTopLarge]}>
           <Text style={styles.normalText} content={'Labels.brackets.lockOtp'} />
-          <ToggleSwitch onChangeToggle={onCheckLockSwitch} />
+          <ToggleSwitch
+            isToggled={checkLockSwitch}
+            onChangeToggle={onCheckLockSwitch}
+          />
         </View>
         {!checkLockSwitch ? (
           <View style={styles.lockOptView}>

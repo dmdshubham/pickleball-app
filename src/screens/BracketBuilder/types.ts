@@ -114,7 +114,7 @@ export interface ScoreCardProps {
 export interface ToggleOptionsPropsType {
   title: string;
   onChangeToggle: (val: boolean) => void;
-  isToggled?: boolean;
+  isToggled: boolean;
 }
 export interface EditableRowPropTypes {
   label: string;

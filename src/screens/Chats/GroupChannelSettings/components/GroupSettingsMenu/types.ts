@@ -9,6 +9,7 @@ export type GroupSettingsMenuProps = {
   onPressCourts: () => void;
   channel?:GroupChannel
   isAccessible?:boolean
+  isNotificationToggled: boolean
 };
 
 export type GroupSettingsMenuItem = {
