@@ -68,6 +68,10 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
 
   const blockUser = () => {
     blockUserId ? handleBlockUser(blockUserId) : null;
+    const filteredOthers = others.filter(
+      (item: ItemProps) => item?.uuid !== blockUserId,
+    );
+    setOthers(filteredOthers);
     setAlertModal(false);
   };
 
