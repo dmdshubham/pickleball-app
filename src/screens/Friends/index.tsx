@@ -21,12 +21,17 @@ import NoDataComponent from '@components/NoDataComponent';
 import { useIsFocused } from '@react-navigation/native';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
 import { getLocationAndTime } from '@utils/commonUtils';
+import AlertModal from '@screens/UserProfile/component/AlertModal';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
   const [filteredData, setFilteredData] = useState([]);
   const [sheetVisible, setSheetVisible] = useState(false);
-  const [selectedItem, setSelectedItem] = useState(null)
+  const [selectedItem, setSelectedItem] = useState(null);
+    const [alertFor, setAlertFor] = useState('');
+    const [alertModal, setAlertModal] = useState(false);
+    const [blockUserId, setBlockUserId] = useState<string | null>(null);
+  
   const friendsRequests = 0;
   const pendingInvites = 0;
 
@@ -64,6 +69,23 @@ const onPressUnFriend = () => {
      setSheetVisible(false)
     dispatch(removeFriend(selectedItem?.uuid))
 }
+
+
+  const onPressBlock = () => {
+    setAlertFor(t('Labels.contacts.block'));
+    setAlertModal(true);
+  };
+  const handleBlock = (item: ItemProps) => {
+    if (item?.uuid) {
+      onPressBlock();
+      setBlockUserId(item?.uuid);
+    }
+  };
+
+  const blockUser = () => {
+    blockUserId ? handleBlockUser(blockUserId) : null;
+    setAlertModal(false);
+  };
   const renderItem = ({ item }) => (
     <View style={styles.userItem}>
       {item.image ? 
@@ -82,6 +104,7 @@ const onPressUnFriend = () => {
       </View>
       <TouchableOpacity onPress={() => {setSheetVisible(true);
         setSelectedItem(item);
+        
       }} style={styles.moreOptions}>
         <ThreeDots />
       </TouchableOpacity>
@@ -137,13 +160,20 @@ const onPressUnFriend = () => {
         />
         <ProfileOptionModal
         isSheetVisible={sheetVisible}
+        blockUserId={blockUserId}
         setSheetVisible={setSheetVisible}
         selectedItem={selectedItem}
         onPressShare={() => {}}
         onPressUnFriend={() => onPressUnFriend()}
-        onPressBlock={() => handleBlockUser(selectedItem.uuid) }
+        onPressBlock={() => handleBlock(selectedItem) }
         onPressManageNotifications={() => {}}
       />
+              <AlertModal
+          isSheetVisible={alertModal}
+          setSheetVisible={setAlertModal}
+          alertFor={alertFor}
+          blockUser={blockUser}
+        />
     </CommonSafeAreaView>
   );
 };
