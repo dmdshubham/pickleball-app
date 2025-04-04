@@ -2,10 +2,12 @@ import Text from '@components/Text';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
 import { CardProps } from '@screens/BracketBuilder/types';
 import { styles } from './style';
 import { RightAngleIcon } from '@assets/images';
+
+import TouchableOpacity from '@components/Touchable';
 
 const ScheduleGameCard: React.FC<CardProps> = ({ data, handlePress }) => {
   return (

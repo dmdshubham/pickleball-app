@@ -1,43 +1,41 @@
-import Text from '@components/Text';
-import {
-  Color,
-  Fonts,
-  FontSizes,
-  Length,
-  MapRadius,
-  PointValue,
-  Spacing,
-  Timeout,
-} from '@constants/common';
-import { FlatList, TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
-import { useDispatch, useSelector } from 'react-redux';
-import { useEffect, useState } from 'react';
 import {
   FavouriteSelected,
   LocBlack,
   RadioSelected,
   RadioUnseleted,
 } from '@assets/images';
-import { SetStatusPlayingProps } from './types';
-import { RootState } from '@redux/store';
-import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
-import { isGuestUser } from '@utils/authRoles';
-import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
-import { navigate } from '@utils/navUtils';
-import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
-import { useFetchCourts } from '@redux/hooks/useFetchCourts';
-import { setCourts } from '@redux/reducers/courtsSlice';
-import PaginationFooter from '@components/PaginationFooter';
-import { isiOS } from '@constants/platform';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Card from '@components/Card';
-import SetStatusToggle from '@components/SetStatusToggle';
-import globalStyles from '@styles/globalStyles';
-import SearchBar from '@components/NewSearchBar';
-import { t } from 'i18next';
-import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
+import SearchBar from '@components/NewSearchBar';
+import PaginationFooter from '@components/PaginationFooter';
+import SetStatusToggle from '@components/SetStatusToggle';
+import Text from '@components/Text';
+import TouchableOpacity from '@components/Touchable';
+import {
+  Color,
+  Fonts,
+  FontSizes,
+  Length,
+  PointValue,
+  Spacing,
+  Timeout,
+} from '@constants/common';
+import { isiOS } from '@constants/platform';
+import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
+import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
+import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
+import { RootState } from '@redux/store';
+import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
+import globalStyles from '@styles/globalStyles';
+import { isGuestUser } from '@utils/authRoles';
+import { navigate } from '@utils/navUtils';
+import { t } from 'i18next';
+import { useEffect, useState } from 'react';
+import { FlatList, View } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import { styles } from './styles';
+import { SetStatusPlayingProps } from './types';
 
 const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const [selectedCourt, setSelectedCourt] = useState(null);

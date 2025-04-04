@@ -1,9 +1,10 @@
 import CheckYello from '@assets/images/checkYellow';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
-import { TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 import { Color, Spacing } from '@constants/common';
+import TouchableOpacity from '@components/Touchable';
 
 const ToggleButton = ({ subscriptionToggleBtnData }) => {
   return (

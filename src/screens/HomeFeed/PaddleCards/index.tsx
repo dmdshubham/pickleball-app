@@ -7,19 +7,14 @@ import {
   EVENT_IMAGE,
 } from '@assets/images';
 import React from 'react';
-import {
-  View,
-  ImageBackground,
-  FlatList,
-  TouchableOpacity,
-  Dimensions,
-} from 'react-native';
+import { View, ImageBackground, FlatList, Dimensions } from 'react-native';
 import { styles } from './styles';
 import { PaddleCards } from '@enums/ENUM';
 import { paddlesCountData } from '../../../data/DummyDataList';
 import { CardGridProps, CardItemProps, PaddleItem, StatsData } from './types';
-import { windowWidth } from '@constants/common';
+import { Opacity, windowWidth } from '@constants/common';
 import Text from '@components/Text';
+import TouchableOpacity from '@components/Touchable';
 
 const imageMap: Record<string, any> = {
   [PaddleCards.GAMES]: GAME_IMAGE,
@@ -41,23 +36,26 @@ const getCountForHeading = (
     return '';
   }
   switch (heading) {
-  case PaddleCards.GAMES:
-    return stats.games_count;
-  case PaddleCards.COURTS:
-    return stats.courts_count;
-  case PaddleCards.LOOKING:
-    return stats.looking_to_play_count;
-  case PaddleCards.GAME:
-    return stats.game_invites_count;
-  case PaddleCards.CLUBS:
-    return stats.clubs_count;
-  default:
-    return '';
+    case PaddleCards.GAMES:
+      return stats.games_count;
+    case PaddleCards.COURTS:
+      return stats.courts_count;
+    case PaddleCards.LOOKING:
+      return stats.looking_to_play_count;
+    case PaddleCards.GAME:
+      return stats.game_invites_count;
+    case PaddleCards.CLUBS:
+      return stats.clubs_count;
+    default:
+      return '';
   }
 };
 
 const CardItem: React.FC<CardItemProps> = ({ item, handleOnPress }) => (
-  <TouchableOpacity style={styles.margin} onPress={() => handleOnPress(item)}>
+  <TouchableOpacity
+    style={styles.margin}
+    onPress={() => handleOnPress(item)}
+    activeOpacity={Opacity.opacity7}>
     <ImageBackground
       source={getImageForHeading(item.heading)}
       style={styles.card}

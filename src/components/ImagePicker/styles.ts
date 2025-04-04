@@ -2,6 +2,9 @@ import {
   Alignment,
   Color,
   FlexDirection,
+  Fonts,
+  FontSizes,
+  FontWeight,
   Percentages,
   Spacing,
 } from '@constants/common';
@@ -19,7 +22,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     modalView: {
       width: Percentages.hundred,
-      backgroundColor: theme.colors.background,
+      backgroundColor: Color.chineseBlack,
       borderTopStartRadius: Spacing.large3,
       borderTopEndRadius: Spacing.large3,
       padding: Spacing.large3,
@@ -50,4 +53,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     paddingLeft50: {
       paddingLeft: Spacing.xxxLarge4,
     },
+    heading:{
+      color: theme.colors.text,
+      fontSize: FontSizes.fontMedium5,
+      fontFamily: Fonts.workSansMedium,
+      fontWeight: FontWeight.semiBold,
+      marginBottom:Spacing.large3
+    }
   });
