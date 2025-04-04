@@ -825,6 +825,7 @@ export const TimeInSeconds = {
 };
 
 export const CountInt = {
+  countMinus10: -10,
   countMinus1: -1,
   count0: 0,
   count1: 1,

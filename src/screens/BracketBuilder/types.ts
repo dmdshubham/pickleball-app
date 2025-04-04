@@ -261,12 +261,13 @@ export interface FriendsDataPropType {
   first_name: string;
   last_name: string;
   handle: string | null;
-  profile_picture_url: string;
+  profile_image: string;
   phone: string;
   phone_full: string;
   is_followed: boolean;
   state_abbreviation: string;
   country_abbreviation: string;
+  rating_doubles: string | number;
 }
 
 export interface swapPlayersData {
