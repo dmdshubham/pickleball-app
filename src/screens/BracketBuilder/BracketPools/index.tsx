@@ -647,7 +647,8 @@ const BracketPools = ({
                 </View>
 
                 <NestableScrollContainer showsVerticalScrollIndicator={false}>
-                  {allPoolGameDayData?.data.length > 0 ? (
+                  {allPoolGameDayData?.data &&
+                  allPoolGameDayData?.data?.length > Length.length0 ? (
                     <>
                       <NestableDraggableFlatList
                         data={dataWithHeaders}
