@@ -26,9 +26,11 @@ const RenderUser = ({ item, handleUnblock }: any) => {
             />
             <Text
               content={
-                item?.state
+                item?.state && item?.country_abbreviation
                   ? `${item?.state}, ${item?.country_abbreviation} · ${timeAgoShort(item?.time_ago)}`
-                  : `${timeAgoShort(item?.time_ago)}`
+                  : item?.state
+                    ? `${item?.state} · ${timeAgoShort(item?.time_ago)}`
+                    : `${timeAgoShort(item?.time_ago)}`
               }
               style={styles.headerDesc}
               numberOfLines={1}
