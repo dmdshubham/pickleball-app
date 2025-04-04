@@ -8,7 +8,7 @@ import { goBack, navigate } from '@utils/navUtils';
 import { t } from 'i18next';
 import SearchBar from '@components/NewSearchBar';
 import { useEffect, useState } from 'react';
-import { Color } from '@constants/common';
+import { Color, CountInt } from '@constants/common';
 import { PENDING_INVITE, REQUEST_LIST } from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
 import { useDispatch, useSelector } from 'react-redux';
@@ -100,7 +100,7 @@ const onPressUnFriend = () => {
         disabledHeaderRight={false}
       />
       <View style={styles.subContainer}>
-       {friendsData?.length > 0 ? <SearchBar
+       {friendsData?.length > CountInt.count0 ? <SearchBar
           searchText={currentSearchText}
           handleSearch={val => setCurrentSearchText(val)}
           placeHolder={`${t('Labels.myAccount.searchByUser')}`}
