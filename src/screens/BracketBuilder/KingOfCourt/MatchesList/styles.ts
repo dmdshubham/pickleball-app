@@ -12,6 +12,7 @@ import {
   Position,
   Spacing,
 } from '@constants/common';
+import { rh } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   remainMatch: {
@@ -42,7 +43,7 @@ export const styles = StyleSheet.create({
     marginLeft: Spacing.small4,
   },
   list: {
-    paddingBottom: Spacing.xxLarge3,
+    paddingBottom: rh(Spacing.large2),
   },
   roundsView: {
     marginRight: Spacing.large2,
@@ -93,5 +94,8 @@ export const styles = StyleSheet.create({
   },
   completeAndPlayOffBtn: {
     marginBottom: Spacing.xxSmall,
+  },
+  matchesListContentContainer: {
+    paddingBottom: rh(Spacing.large2),
   },
 });

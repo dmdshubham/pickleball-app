@@ -305,6 +305,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                 onPressTransparentButton={() => setShowWarning(false)}
                 filledButtonTitle="Buttons.CONTINUE_ANYWAY"
                 buttonDirection={FlexDirection.column}
+                blurBackgroundColor={Color.transparentGrey90Per}
               />
             </View>
           </TouchableWithoutFeedback>

@@ -1,5 +1,5 @@
 import { TouchableOpacity, View } from 'react-native';
-import {startCase} from 'lodash'
+import { startCase } from 'lodash';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
 import { ANIMATION_TYPE } from '@constants/enum';
@@ -105,11 +105,12 @@ export const StatusUpdateSheet = ({
               width={Percentages.percent45}
               color={Color.white}
               title="Buttons.SAVE"
-              role={ButtonRole.primary}
+              role={!statusSelected ? ButtonRole.default : ButtonRole.primary}
               loading={isLoading}
               showLoadingIndicator
               onPress={onPressSaveButton}
               activeOpacity={Opacity.opacity8}
+              disabled={!statusSelected}
             />
           </View>
         </View>

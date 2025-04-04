@@ -478,31 +478,6 @@ const GamesCreated = ({
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      {/* will work on this loader later */}
-      {/* {(loading || isInviteListNotPrepared) && (
-        <ActivityIndicatorComponent
-          style={styles.loaderBg}
-          visible={loading || isInviteListNotPrepared}
-          withModal={true}
-        />
-      )} */}
-      <View style={styles.buttonContainer}>
-        <Button
-          width={Percentages.hundred}
-          color={Color.chineseBlack}
-          title={Buttons.INVITE_PLAYERS}
-          disabled={isGameDayStarted || isInvitable()}
-          role={
-            isGameDayStarted || isInvitable()
-              ? ButtonRole.default
-              : ButtonRole.primary
-          }
-          fontSize={FontSizes.fontMedium3}
-          onPress={handleInviteFriend}
-          titleStyle={styles.buttonTitleStyle}
-          rightImageComponent={<PlusBlack />}
-        />
-      </View>
       {isInviteListNotPrepared ? (
         <ActivityIndicatorComponent
           visible={isInviteListNotPrepared}
@@ -510,6 +485,23 @@ const GamesCreated = ({
         />
       ) : (
         <>
+          <View style={styles.buttonContainer}>
+            <Button
+              width={Percentages.hundred}
+              color={Color.chineseBlack}
+              title={Buttons.INVITE_PLAYERS}
+              disabled={isGameDayStarted || isInvitable()}
+              role={
+                isGameDayStarted || isInvitable()
+                  ? ButtonRole.default
+                  : ButtonRole.primary
+              }
+              fontSize={FontSizes.fontMedium3}
+              onPress={handleInviteFriend}
+              titleStyle={styles.buttonTitleStyle}
+              rightImageComponent={<PlusBlack />}
+            />
+          </View>
           {!isShowTabs ? <ListEmptyComponent /> : null}
           <Fragment>
             {isShowTabs && updatedGameInvitations?.response && (
