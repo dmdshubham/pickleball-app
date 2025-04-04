@@ -10,7 +10,13 @@ import {
   RadioSelected,
   RadioUnseleted,
 } from '@assets/images';
-import { ButtonRole, Color, Opacity } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  CountInt,
+  Opacity,
+  Spacing,
+} from '@constants/common';
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
 import Button from '@components/Button';
@@ -37,7 +43,8 @@ const ProfileRatingCard = ({
   onPressDecline,
   buttonIndicator,
   acceptBtnIndicator,
-  deleteBtnIndicator
+  deleteBtnIndicator,
+  ratingContainerStyle,
 }: FriendListProps) => {
   const { ratings, profileImage, userName, userId } = userDetails;
   const getSelectionIcon = () => {
@@ -72,9 +79,9 @@ const ProfileRatingCard = ({
             style={styles.image}
           />
           {showRating ? (
-            <View style={styles.ratingContainer}>
+            <View style={[styles.ratingContainer, ratingContainerStyle]}>
               <Text
-                content={ratings ? ratings : ''}
+                content={ratings ? ratings : CountInt.count0}
                 style={styles.ratingText}
               />
             </View>
@@ -85,6 +92,7 @@ const ProfileRatingCard = ({
             content={userName}
             color={isAlreadySelected ? Color.aquaMarine1 : Color.white}
             style={[styles.userName, nameTextStyle]}
+            lineHeight={Spacing.large3}
             numberOfLines={1}
           />
         ) : null}
