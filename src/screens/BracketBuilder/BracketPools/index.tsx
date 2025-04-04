@@ -614,7 +614,7 @@ const BracketPools = ({
                     <Text
                       style={[
                         styles.courtNumberText,
-                        { marginBottom: 16, marginTop: 8 },
+                        styles.poolSizeTextMargin,
                       ]}
                       content={gameDayData.PoolSize}
                     />
