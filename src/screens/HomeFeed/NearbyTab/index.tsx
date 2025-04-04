@@ -72,12 +72,12 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   useFocusEffect(
     useCallback(() => {
-    if (!isGuestLogin) {
-      getPickupUpcomingGameData(pickupParams);
-      if (location?.latitude && location?.longitude) {
-        fetchHomeFeedStats(location.latitude, location.longitude);
+      if (!isGuestLogin) {
+        getPickupUpcomingGameData(pickupParams);
+        if (location?.latitude && location?.longitude) {
+          fetchHomeFeedStats(location.latitude, location.longitude);
+        }
       }
-    }
     }, [location])
   );
 
@@ -104,6 +104,14 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       checkLocationPermission();
     }, Timeout.timeout4Sec);
   }, [hasPermission]);
+
+  useEffect(() => {
+    if(isRefreshing){
+      if (location?.latitude && location?.longitude) {
+        fetchHomeFeedStats(location.latitude, location.longitude);
+      }
+    }
+  }, [isRefreshing, location]);
 
   const checkLocationPermission = async () => {
     const isLocationPermission = await requestPermission();
