@@ -30,7 +30,7 @@ const RequestList = () => {
   );
   const isFocused = useIsFocused();
   useEffect(() => {
-    if (isFocused) {
+    if (isFocused || state?.success) {
       dispatch(getPendingRequestList());
     }
   }, [isFocused, state?.success]);
