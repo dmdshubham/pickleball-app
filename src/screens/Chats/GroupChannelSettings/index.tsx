@@ -81,6 +81,7 @@ const GroupChannelSettings = () => {
   const [showQrModal, setShowQrModal] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [visible, setVisible] = useState(false);
+  const [notificationOff, setNotificationOff] = useState<boolean>(false);
   const forceUpdate = useForceUpdate();
   const userProps = useUserTrackingProps();
   const { fetchDiscoverGroupList } = useSendbirdChatInfo();
@@ -107,7 +108,9 @@ const GroupChannelSettings = () => {
     }
   };
 
-  const onChangeToggle = () => {};
+  const onChangeToggle = () => {
+    setNotificationOff(!notificationOff);
+  };
   const privateChannelName = getChannelName(channel, currentUser?.userId);
   const privateChannelProfile = getChannelProfileUrl(
     channel,
@@ -144,6 +147,7 @@ const GroupChannelSettings = () => {
     ),
     Menu: () => (
       <GroupSettingsMenu
+        isNotificationToggled={notificationOff}
         onChangeToggle={onChangeToggle}
         onPressMember={() => {
           if (channel?.myMemberState === String(ChatEnum.joined)) {
@@ -164,14 +168,14 @@ const GroupChannelSettings = () => {
   });
 
   const onPressGame = () => {
-    navigate(CHAT_GROUP_GAMES, {parseData: parseData});
+    navigate(CHAT_GROUP_GAMES, { parseData: parseData });
     amplitudeTrackEvent(amplitudeEvents.CHAT_GROUP_GAMES, userProps, {
       screenName: GROUP_CHANNEL_SETTINGS,
     });
   };
 
   const onPressCourts = () => {
-    navigate(CHAT_GROUP_COURTS, {parseData: parseData});
+    navigate(CHAT_GROUP_COURTS, { parseData: parseData });
     amplitudeTrackEvent(amplitudeEvents.CHAT_GROUP_COURTS, userProps, {
       screenName: GROUP_CHANNEL_SETTINGS,
     });

@@ -1,35 +1,23 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { ToggleSwitchProps } from './types';
 import { styles } from './styles';
 import { showLayoutAnimation } from '@utils/commonUtils';
 
 const ToggleSwitch = ({ onChangeToggle, isToggled }: ToggleSwitchProps) => {
-  const [isEnabled, setIsEnabled] = useState(isToggled || false);
-
   const toggleSwitch = () => {
     showLayoutAnimation();
-    setIsEnabled((prev) => {
-      const newState = !prev;
     if (onChangeToggle) {
-      onChangeToggle(newState);
+      onChangeToggle(!isToggled);
     }
-      return newState;
-    });
   };
-
-  useEffect(() => {
-    if (isToggled) {
-      setIsEnabled(isToggled);
-    }
-  }, [isToggled]);
 
   return (
     <TouchableOpacity
       onPress={toggleSwitch}
-      style={[styles.toggleView, isEnabled && styles.toggleEnabledStyle]}>
+      style={[styles.toggleView, isToggled && styles.toggleEnabledStyle]}>
       <View
-        style={[styles.toggleCircle, isEnabled && styles.toggleCircleAlignment]}
+        style={[styles.toggleCircle, isToggled && styles.toggleCircleAlignment]}
       />
     </TouchableOpacity>
   );

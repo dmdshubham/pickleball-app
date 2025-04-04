@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
 import Text from '@components/Text';
 import styles from './styles';
@@ -18,8 +18,10 @@ const GroupSettingsMenu = ({
   onPressGame,
   onPressCourts,
   channel,
+  isNotificationToggled
 }: GroupSettingsMenuProps) => {
   const { t } = useTranslation();
+  const [isToggled, setIsToggled] = useState<boolean>(false)
   const handlePress = (key: string) => {
     switch (key) {
     case ChatEnum.members:
@@ -97,7 +99,7 @@ const GroupSettingsMenu = ({
               style={styles.menuTextStyle}
             />
           </View>
-          <ToggleSwitch onChangeToggle={onChangeToggle} />
+          <ToggleSwitch isToggled={isToggled} onChangeToggle={setIsToggled} />
         </View>
       ) : null}
       <FlatList

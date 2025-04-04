@@ -14,8 +14,6 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import { goBack } from '@utils/navUtils';
 import { CourtAndTimeListType } from '@enums/ENUM';
 import AddCourt from '../NewAddCourt';
-import ToggleButton from '@components/Button/ToggleButton';
-import ToggleSwitch from '@components/ToggleSwitch';
 import SetStatusToggle from '@components/SetStatusToggle';
 import globalStyles from '@styles/globalStyles';
 
