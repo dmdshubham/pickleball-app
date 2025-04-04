@@ -105,6 +105,14 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     }, Timeout.timeout4Sec);
   }, [hasPermission]);
 
+  useEffect(() => {
+    if (isRefreshing) {
+      if (location?.latitude && location?.longitude) {
+        fetchHomeFeedStats(location.latitude, location.longitude);
+      }
+    }
+  }, [isRefreshing, location]);
+
   const checkLocationPermission = async () => {
     const isLocationPermission = await requestPermission();
     if (
