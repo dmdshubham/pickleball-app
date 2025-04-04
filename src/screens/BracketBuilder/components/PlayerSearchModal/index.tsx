@@ -140,7 +140,6 @@ const PlayerSearchModal = ({
         onPress={() => {
           onPressUser && onPressUser(item);
           Keyboard.dismiss();
-          setSearchText('');
         }}
         style={playerSearchModalStyles.userItemContainer}>
         <View>
