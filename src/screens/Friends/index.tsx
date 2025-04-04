@@ -17,14 +17,17 @@ import { getFriendList } from './reducers/friendsListSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import ProfileOptionModal from '@screens/UserProfile/component/ProfileOptionModal';
 import { removeFriend } from './reducers/removeFirendSlice';
+import NoDataComponent from '@components/NoDataComponent';
+import { useIsFocused } from '@react-navigation/native';
+import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
   const [filteredData, setFilteredData] = useState([]);
   const [sheetVisible, setSheetVisible] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null)
-  const friendsRequests = 12;
-  const pendingInvites = 4;
+  const friendsRequests = 0;
+  const pendingInvites = 0;
 
   const {friendsData, loading} =   useSelector(
     (state: RootState) => state.reducer.friendsListSlice,
@@ -32,13 +35,14 @@ const Friends = () => {
   const {state, loading: removeFriendLoading} =   useSelector(
     (state: RootState) => state.reducer.removeFriendSlice,
   );
-  
+  const isFocused = useIsFocused();
    
 const dispatch = useDispatch()
+const { handleBlockUser, blockUserData } = useBlockUser();
 
  useEffect(() => {
-    dispatch(getFriendList())
- }, [state?.success])
+    if (isFocused) {dispatch(getFriendList())}
+ }, [isFocused])
  useEffect(() => {
     if (friendsData) {
       setFilteredData(friendsData?.data);
@@ -56,8 +60,8 @@ const dispatch = useDispatch()
     }
   }, [currentSearchText]);
 const onPressUnFriend = () => {
-    setSheetVisible(false)
-    dispatch(removeFriend(selectedItem))
+     setSheetVisible(false)
+    dispatch(removeFriend(selectedItem?.uuid))
 }
 
   const renderItem = ({ item }) => (
@@ -77,7 +81,7 @@ const onPressUnFriend = () => {
         />
       </View>
       <TouchableOpacity onPress={() => {setSheetVisible(true);
-        setSelectedItem(item?.uuid);
+        setSelectedItem(item);
       }} style={styles.moreOptions}>
         <ThreeDots />
       </TouchableOpacity>
@@ -127,6 +131,9 @@ const onPressUnFriend = () => {
           data={filteredData}
           renderItem={renderItem}
           keyExtractor={item => item.name}
+          ListEmptyComponent={() => (
+            <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />
+          )}
         />
         <ProfileOptionModal
         isSheetVisible={sheetVisible}
@@ -134,7 +141,7 @@ const onPressUnFriend = () => {
         selectedItem={selectedItem}
         onPressShare={() => {}}
         onPressUnFriend={() => onPressUnFriend()}
-        onPressBlock={() => {}}
+        onPressBlock={() => handleBlockUser(selectedItem.uuid) }
         onPressManageNotifications={() => {}}
       />
     </CommonSafeAreaView>
