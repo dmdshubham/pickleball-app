@@ -939,14 +939,12 @@ export const fixUserDuprRating = (rating: number) => {
   return !rating ? 'NR' : String(rating);
 };
 export const getLocationAndTime = (
+  city?: string,
   state?: string,
   timeAgoHours?: string,
 ): string => {
-  if (state && timeAgoHours) {
-    return `${state} • ${timeAgoHours}d`;
-  }
-  if (state) {
-    return `${state} • now`;
-  }
-  return timeAgoHours ? `${timeAgoHours}d` : 'now';
+  const location = city && state ? `${city}, ${state}` : state || city || '';
+  const time = timeAgoHours ? `${timeAgoHours}d` : 'now';
+
+  return location ? `${location} • ${time}` : time;
 };

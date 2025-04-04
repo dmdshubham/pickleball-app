@@ -50,7 +50,11 @@ const ListComponent = ({
         />
         <Text
           style={styles.locStyle}
-          content={getLocationAndTime(item.state, item.time_ago_hours)}
+          content={getLocationAndTime(
+            item?.city,
+            item?.state,
+            item?.time_ago_hours,
+          )}
         />
         <View style={[styles.btnContainer, { marginTop: Spacing.small2 }]}>
           <Button

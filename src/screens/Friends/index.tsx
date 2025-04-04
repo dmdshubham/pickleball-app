@@ -77,7 +77,7 @@ const onPressUnFriend = () => {
         <Text style={styles.name} content={`${item.first_name} ${item.last_name}`} />
         <Text
           style={styles.details}
-          content={getLocationAndTime(item.state, item.time_ago_hours)}
+          content={getLocationAndTime(item?.city, item?.state, item?.time_ago_hours)}
         />
       </View>
       <TouchableOpacity onPress={() => {setSheetVisible(true);
