@@ -5,9 +5,20 @@ import {
   Fonts,
   FontSizes,
   Spacing,
+  windowWidth,
 } from '@constants/common';
 import { Overflow } from '@enums/ENUM';
 import { StyleSheet } from 'react-native';
+
+const cardMargin = 8;
+const outerMargin = 9;
+const cardsPerRow = 3;
+
+const totalSpacing =
+  outerMargin * 2 + cardMargin * 2 * cardsPerRow;
+
+const availableWidth = windowWidth - totalSpacing;
+const cardWidth = availableWidth / cardsPerRow;
 
 export const styles = StyleSheet.create({
   contentContainer: {
@@ -19,12 +30,13 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.space_between,
   },
   card: {
-    width: 104,
+    width: cardWidth,
+    marginHorizontal: cardMargin,
     height: 126,
-    margin: Spacing.small4,
     borderRadius: BorderRadius.medium4,
     overflow: Overflow.HIDDEN,
     justifyContent: Alignment.flex_end,
+    marginVertical: Spacing.small4
   },
   textContainer: {
     padding: Spacing.small4,
