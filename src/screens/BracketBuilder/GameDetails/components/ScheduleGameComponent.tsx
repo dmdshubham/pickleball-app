@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
 import { GameInvitationsTypeProps } from '../../../../types/common';
@@ -43,6 +43,7 @@ interface ScheduleGameDayProps {
   isOrganizer: boolean;
   disabled: boolean;
   isGameComplete: boolean;
+  scrollViewRef: any;
 }
 export const ScheduleGameDayPicker = ({
   gameId,
@@ -50,7 +51,8 @@ export const ScheduleGameDayPicker = ({
   onPressUpdate,
   isOrganizer,
   disabled,
-  isGameComplete
+  isGameComplete,
+  scrollViewRef,
 }: ScheduleGameDayProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const { gameInvitations, setGameInvitationsData } = useGameRequest();
@@ -82,6 +84,14 @@ export const ScheduleGameDayPicker = ({
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             setGameInvitationsData(res.payload as GameInvitationsTypeProps);
+            if (toggleViewRef.current && scrollViewRef.current) {
+              toggleViewRef.current.measureLayout(
+                scrollViewRef.current.getInnerViewNode(),
+                (x, y) => {
+                  scrollViewRef.current?.scrollTo({ y, animated: true });
+                },
+              );
+            }
           }
         })
         .finally(() =>
@@ -106,6 +116,8 @@ export const ScheduleGameDayPicker = ({
       prevId.includes(id) ? prevId.filter(i => i !== id) : [...prevId, id],
     );
   };
+
+  const toggleViewRef = useRef<View>(null);
 
   return (
     <>
@@ -137,7 +149,7 @@ export const ScheduleGameDayPicker = ({
             )}
           </TouchableOpacity>
           {selectedIndexes.includes(gameDayItem.uuid) && (
-            <View style={styles.childrenWrapper}>
+            <View ref={toggleViewRef} style={styles.childrenWrapper}>
               {loadingIndexes[index] ? (
                 <ActivityIndicator
                   size={LoaderSize.Small}
@@ -168,7 +180,7 @@ export const ScheduleGameDayPicker = ({
                           gameDayId: gameDayItem.uuid,
                           isWaiting: gameDayItem.is_waiting,
                           isOrganizer: isOrganizer,
-                          isGameDayComplete: isGameComplete
+                          isGameDayComplete: isGameComplete,
                         });
                       }}
                       style={styles.playerRowContainer}>

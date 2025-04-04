@@ -166,7 +166,7 @@ const PickupCreatedGames = () => {
       _handleSingleGameDayDetails(
         allGameDays[newIndex].uuid,
         pickupGameInfo?.uuid,
-        false,
+        true,
       );
     }
   };
