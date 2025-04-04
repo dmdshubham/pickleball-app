@@ -1293,17 +1293,6 @@ export const poolsCourtList = [
   { label: '2 Court', value: 2, totalRounds: 1 },
 ];
 
-export const poolsDummyCourtList = [
-  { label: 'Any', value: -1 },
-  { label: '1 Court', value: 1 },
-  { label: '2 Court', value: 2 },
-  { label: '3 Court', value: 3 },
-  { label: '4 Court', value: 4 },
-  { label: '5 Court', value: 5 },
-  { label: '6 Court', value: 6 },
-  { label: '7 Court', value: 7 },
-];
-
 // export const gameId = 'd2aad755-39b8-4e99-a0a1-a64079df969b'; // DEV static gameId
 export const gameId = '05f43955-164d-411b-b05b-a7adcf4d0341'; // UAT static gameIDd
 
