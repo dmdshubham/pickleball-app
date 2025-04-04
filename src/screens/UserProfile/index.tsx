@@ -197,7 +197,7 @@ const UserProfile = ({}) => {
     if (data?.ratings?.dupr_id) {
       getUserRatings();
     }
-  }, []);
+  }, [data?.ratings?.dupr_id]);
   useEffect(() => {
     getBlockList();
   }, [blockUserData, unblockUserData]);
