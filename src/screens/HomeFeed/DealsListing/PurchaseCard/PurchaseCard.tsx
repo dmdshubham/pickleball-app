@@ -1,10 +1,11 @@
-import { Image, TouchableOpacity, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
-import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
+import { Color, CountInt, Fonts, FontSizes, Opacity } from '@constants/common';
 import { PurchaseCardPros } from '../Types/types';
 import { getAssetsFullUrl } from '@utils/commonUtils';
 import ImageSlider from '@components/ImageSlider';
+import TouchableOpacity from '@components/Touchable';
 
 const PurchaseCard = ({ item, onCardPress }: PurchaseCardPros) => (
   <TouchableOpacity
@@ -23,7 +24,10 @@ const PurchaseCard = ({ item, onCardPress }: PurchaseCardPros) => (
         />
       </View>
     )}
-    <TouchableOpacity onPress={onCardPress} style={styles.purchaseCardTextView}>
+    <TouchableOpacity
+      activeOpacity={Opacity.opacity7}
+      onPress={onCardPress}
+      style={styles.purchaseCardTextView}>
       <Text
         content={item.title}
         fontFamily={Fonts.sfProMedium}

@@ -2,22 +2,25 @@ import Text from '@components/Text';
 import { Color, Fonts, FontSizes, Height } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './style';
 import { CardProps } from '@screens/BracketBuilder/types';
 import RightChevron from '@assets/images/rightChevron';
+import TouchableOpacity from '@components/Touchable';
 
 const Card: React.FC<CardProps> = ({ data, handlePress, style }) => {
   const { CardIcon } = data;
   return (
-    <TouchableOpacity onPress={handlePress} style={[styles.cardContainer, style]}>
-      {CardIcon ? 
-        <CardIcon 
-          color={Color.arcticLime} 
-          height={Height.height30} 
-          width={Height.height30} 
-        /> : null
-      }
+    <TouchableOpacity
+      onPress={handlePress}
+      style={[styles.cardContainer, style]}>
+      {CardIcon ? (
+        <CardIcon
+          color={Color.arcticLime}
+          height={Height.height30}
+          width={Height.height30}
+        />
+      ) : null}
       <View style={styles.viewContainer}>
         <Text
           content={data.title}

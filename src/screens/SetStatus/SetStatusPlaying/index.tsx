@@ -9,7 +9,7 @@ import {
   Spacing,
   Timeout,
 } from '@constants/common';
-import { FlatList, TouchableOpacity, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import { styles } from './styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
@@ -37,6 +37,7 @@ import globalStyles from '@styles/globalStyles';
 import SearchBar from '@components/NewSearchBar';
 import { t } from 'i18next';
 import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
+import TouchableOpacity from '@components/Touchable';
 
 const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const [selectedCourt, setSelectedCourt] = useState(null);

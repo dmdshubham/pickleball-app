@@ -1,4 +1,4 @@
-import { View, TouchableOpacity } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 import {
   FavouriteSelected,
@@ -9,6 +9,7 @@ import {
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
 import { ListItemProps } from '../Types/types';
+import TouchableOpacity from '@components/Touchable';
 
 const ListItem = ({
   item,
@@ -31,10 +32,10 @@ const ListItem = ({
         {selectedCourts?.some(
           court => court?.location_id === item?.location_id,
         ) ? (
-            <RadioSelected />
-          ) : (
-            <RadioUnseleted />
-          )}
+          <RadioSelected />
+        ) : (
+          <RadioUnseleted />
+        )}
       </View>
     </TouchableOpacity>
   );

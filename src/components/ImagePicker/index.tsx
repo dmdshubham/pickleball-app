@@ -19,6 +19,7 @@ import { isiOS } from '@constants/platform';
 import { ADD_NEW_COURT } from '@constants/screens';
 import { useSelector } from 'react-redux';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import ModalView from '@components/ModalView';
 
 const HeightWidth = {
   profilePic: Spacing.spacing216,
@@ -100,13 +101,17 @@ const ImagePickerModal = ({
   };
 
   return (
-    <Modal transparent={true} animationType="slide" visible={modalVisible}>
+    <ModalView
+      transparent={true}
+      animationType="slide"
+      visible={modalVisible}
+      showBlurBackground>
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
           <View style={styles.uploadImages}>
             <View style={styles.width70}>
               <Text
-                style={globalStyles.primaryText}
+                style={styles.heading}
                 content={renderImagePickerLabels(type)}
                 color={theme.colors.text}
               />
@@ -146,7 +151,7 @@ const ImagePickerModal = ({
           </View>
         </View>
       </View>
-    </Modal>
+    </ModalView>
   );
 };
 
