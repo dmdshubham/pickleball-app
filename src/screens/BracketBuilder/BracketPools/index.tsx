@@ -74,10 +74,6 @@ const BracketPools = ({
   const [selectedScoreFormat, setSelectedScoreFormat] = useState<
     number | string
   >('');
-  // Added new state to track original player numbers
-  const [playerNumbers, setPlayerNumbers] = useState<Record<string, number>>(
-    {},
-  );
 
   // STEP:1 get game status
   const { getGameDayDetails, gameDayData, gameDayLoading } =
@@ -295,20 +291,6 @@ const BracketPools = ({
       );
       setDefaultUserData(apiUserData);
       setUserData(apiUserData);
-
-      // ADDED: Initialize player numbers when data is first loaded
-      const newPlayerNumbers: Record<string, number> = {};
-      let poolNumberCounter: Record<string, number> = {};
-
-      apiUserData.forEach(player => {
-        if (!poolNumberCounter[player.pool]) {
-          poolNumberCounter[player.pool] = 1;
-        }
-        newPlayerNumbers[player.id] = poolNumberCounter[player.pool];
-        poolNumberCounter[player.pool]++;
-      });
-
-      setPlayerNumbers(newPlayerNumbers);
     }
   }, [allPoolGameDayData]);
 
@@ -344,12 +326,13 @@ const BracketPools = ({
       });
       const playersInCourt = userData?.filter(player => player.pool === title);
       if (playersInCourt?.length > 0) {
-        playersInCourt.forEach(player => {
+        playersInCourt.forEach((player, index) => {
           result.push({
             ...player,
             type: BracketBuilderEnum.PLAYER,
-            // Use the stored player number instead of calculating it
-            number: playerNumbers[player.id] || 0,
+            number: playersInCourt[0].number
+              ? player.number
+              : index + CountInt.count1,
           });
         });
       }
@@ -517,28 +500,8 @@ const BracketPools = ({
 
     savePoolSetting(data);
 
-    // ADDED: Update player numbers after saving settings
-    if (userData) {
-      const newPlayerNumbers: Record<string, number> = {};
-      const poolNumberCounter: Record<string, number> = {};
-      // Group players by pool
-      const playersByPool: Record<string, PoolPlayerType[]> = {};
-      userData.forEach(player => {
-        if (!playersByPool[player.pool]) {
-          playersByPool[player.pool] = [];
-        }
-        playersByPool[player.pool].push(player);
-      });
-      // Assign sequential numbers within each pool
-      Object.keys(playersByPool).forEach(poolName => {
-        poolNumberCounter[poolName] = 1;
-        playersByPool[poolName].forEach(player => {
-          newPlayerNumbers[player.id] = poolNumberCounter[poolName];
-          poolNumberCounter[poolName]++;
-        });
-      });
-      setPlayerNumbers(newPlayerNumbers);
-    }
+    const cleanedUserData = userData.map(({ number, ...rest }) => rest);
+    setUserData(cleanedUserData);
   };
 
   return (
