@@ -16,7 +16,7 @@ import { RootState } from '@redux/store';
 import { getFriendList } from './reducers/friendsListSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import ProfileOptionModal from '@screens/UserProfile/component/ProfileOptionModal';
-import { removeFriend } from './reducers/removeFirendSlice';
+import { clearremoveFriendState, removeFriend } from './reducers/removeFirendSlice';
 import NoDataComponent from '@components/NoDataComponent';
 import { useIsFocused } from '@react-navigation/native';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
@@ -47,8 +47,10 @@ const dispatch = useDispatch()
 const { handleBlockUser, blockUserData } = useBlockUser();
 
  useEffect(() => {
-    if (isFocused) {dispatch(getFriendList())}
- }, [isFocused])
+    if (isFocused || state?.success) {dispatch(getFriendList())}
+return () => dispatch(clearremoveFriendState())
+
+ }, [isFocused, state?.success])
  useEffect(() => {
     if (friendsData) {
       setFilteredData(friendsData?.data);
@@ -66,8 +68,12 @@ const { handleBlockUser, blockUserData } = useBlockUser();
     }
   }, [currentSearchText]);
 const onPressUnFriend = () => {
+    
      setSheetVisible(false)
-    dispatch(removeFriend(selectedItem?.uuid))
+     setTimeout(() =>{
+        dispatch(clearremoveFriendState())
+         dispatch(removeFriend(selectedItem?.uuid))
+     },500)
 }
 
 

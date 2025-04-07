@@ -115,7 +115,7 @@ const SetStatusPlaying = ({
                 />
                 <Text
                   content={
-                    item?.count_friends_playing > 0
+                    item?.count_friends_playing > CountInt.count0
                       ? `${item?.count_friends_playing} ${t('Labels.exploreScreen.FriendsPlaying')}`
                       : item?.count_friends_playing +
                         ` ${t('Labels.exploreScreen.friend')} ${t('Labels.exploreScreen.Playing')}`
