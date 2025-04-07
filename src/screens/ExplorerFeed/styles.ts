@@ -51,8 +51,6 @@ export const styles = StyleSheet.create({
     height: 'auto',
     paddingVertical: Spacing.large2,
     paddingHorizontal: Spacing.medium4,
-    borderWidth:BorderWidth.small1,
-    borderColor:Color.raisinCharcoal
   },
   headerStyle:{
     height: 'auto', padding: Spacing.medium4,

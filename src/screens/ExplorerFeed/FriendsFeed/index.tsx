@@ -79,9 +79,10 @@ const FriendsFeed = () => {
       <FlatList
         style={globalStyles.marginTop16}
         data={listData ?? []}
+        extraData={listData ?? []}
         renderItem={({ item }) => (
           <ProfileStatusCard
-            item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
+            item={changeFriendObj(item)}
           />
         )}
         keyExtractor={({ index }) => index + ''}
