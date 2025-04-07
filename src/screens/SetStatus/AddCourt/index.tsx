@@ -162,9 +162,6 @@ const AddCourt = ({
                   selectedCourts={selectedCourts}
                 />
               )}
-              ListEmptyComponent={() => (
-                <EmptyListComponent loading={loading} />
-              )}
               onEndReachedThreshold={PointValue.point5}
               onEndReached={handleLoadMore}
               onMomentumScrollBegin={resetMomentumFlag}
