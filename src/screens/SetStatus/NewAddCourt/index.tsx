@@ -6,6 +6,7 @@ import ListItem from './ListItem';
 import { CourtListingProps } from './Types/types';
 import {
   Color,
+  CountInt,
   Fonts,
   FontSizes,
   LoaderSize,
@@ -152,9 +153,11 @@ const AddCourt = ({
               handleSearch={handleSearch}
               placeHolder={'Placeholders.SEARCH_COURT'}
             />
-            {!loading && filteredData.length === 0 && listData?.length > 0 && (
-              <NoCourtData addCourtPress={addCourtPress} />
-            )}
+            {!loading &&
+              filteredData.length === CountInt.count0 &&
+              listData?.length > CountInt.count0 && (
+                <NoCourtData addCourtPress={addCourtPress} />
+              )}
             <FlatList
               data={filteredData}
               contentContainerStyle={styles.courtListContainerStyle}

@@ -1,6 +1,7 @@
 import Text from '@components/Text';
 import {
   Color,
+  CountInt,
   Fonts,
   FontSizes,
   Length,
@@ -179,7 +180,7 @@ const SetStatusPlaying = ({
         )}
         <View style={styles.locationContainer}>
           <>
-            {listData.length > 0 ? (
+            {listData.length > CountInt.count0 ? (
               <SetStatusToggle
                 setVisibility={setVisibility}
                 visibility={visibility}
@@ -187,7 +188,7 @@ const SetStatusPlaying = ({
             ) : null}
 
             <View style={globalStyles.marginTop24} />
-            {listData.length > 0 ? (
+            {listData.length > CountInt.count0 ? (
               <Text
                 content="Labels.setStatus.Select_Courts"
                 fontFamily={Fonts.workSansSemiBold}
@@ -197,7 +198,7 @@ const SetStatusPlaying = ({
                 style={globalStyles.marginBottom11}
               />
             ) : null}
-            {listData.length > 0 ? (
+            {listData.length > CountInt.count0 ? (
               <SearchBar
                 searchText={searchText}
                 handleSearch={handleSearch}
