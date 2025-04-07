@@ -59,7 +59,7 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   myGameContainer: {
     flex: Spacing.xSmall1,
-    paddingHorizontal: rw(Spacing.medium4),
+    paddingHorizontal: Spacing.medium4,
   },
   flex1: {
     flex: Flex.flex1,

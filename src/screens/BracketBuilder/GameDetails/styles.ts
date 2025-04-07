@@ -3,6 +3,7 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  CountInt,
   Dimension,
   Flex,
   FlexDirection,
@@ -11,6 +12,7 @@ import {
   FontWeight,
   Height,
   Percentages,
+  Position,
   Spacing,
 } from '@constants/common';
 import { Overflow } from '@enums/ENUM';
@@ -208,5 +210,14 @@ export const GameInfoStyles = StyleSheet.create({
   goToGameDayTextStyle: {
     fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large3,
+  },
+  absoluteIndicator: {
+    position: Position.absolute,
+    height: Percentages.hundred,
+    width: Percentages.hundred,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    backgroundColor: Color.transparentLightBlack,
+    zIndex: CountInt.count1,
   },
 });

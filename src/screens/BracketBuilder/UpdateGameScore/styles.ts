@@ -55,7 +55,7 @@ export const updateScoreStyles = StyleSheet.create({
     marginTop: Spacing.medium4,
   },
   alertContentStyle: {
-    fontFamily: Fonts.sfProSemibold,
+    fontFamily: Fonts.workSansSemiBold,
     fontSize: FontSizes.fontMedium3,
     lineHeight: Spacing.large3,
   },

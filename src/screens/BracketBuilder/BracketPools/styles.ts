@@ -121,4 +121,8 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.flex_end,
     marginBottom: Spacing.large2,
   },
+  poolSizeTextMargin: {
+    marginBottom: Spacing.medium4,
+    marginTop: Spacing.small4,
+  },
 });

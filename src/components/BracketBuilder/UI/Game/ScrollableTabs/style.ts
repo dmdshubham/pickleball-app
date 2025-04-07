@@ -5,6 +5,8 @@ export const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: Dimension.xxxxSmall2,
     gap: Spacing.medium4,
+    borderBottomWidth:BorderWidth.small1,
+    borderColor:Color.aquaMarine1,
   },
   tab: {
     flexDirection: FlexDirection.row,

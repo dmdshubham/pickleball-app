@@ -1,6 +1,6 @@
 interface ItemProps {
-  name: string,
-  isChecked: boolean
+  name: string;
+  isChecked: boolean;
 }
 
 export interface ListItemProps {
@@ -10,7 +10,7 @@ export interface ListItemProps {
 
 export interface SelectCourtsTimeProps {
   listData: object;
-  heading: string
+  heading: string;
   plusButtonClick: () => void;
   toggleButtonClick: () => void;
   viewButtonClick: () => void;
@@ -25,6 +25,8 @@ export interface SetStatusCallbackProps {
   onSelectTimes?: () => void;
   onSelectCourts?: () => void;
   onSave?: void;
+  setVisibility?: () => void;
+  visibility?: boolean;
 }
 
 export interface TimeSlot {
@@ -39,4 +41,3 @@ export interface Court {
   court_name: string;
   location_id: number;
 }
-

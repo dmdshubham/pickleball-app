@@ -27,7 +27,7 @@ import AbsoluteOptions from '../AbsoluteOptions';
 import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
 import Players from '@assets/images/players';
-import TouchableOpacity from '@components/Touchable';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 
 const GameCard = ({
   gameTitle,

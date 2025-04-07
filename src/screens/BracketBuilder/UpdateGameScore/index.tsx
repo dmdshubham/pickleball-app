@@ -207,7 +207,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                 <EditableScoreCard
                   scoreListContentContainer={[
                     updateScoreStyles.scoreListContainerStyle,
-                    (isSingleRound || isiOS) && globalStyles.flex1,
+                    isSingleRound && globalStyles.flex1,
                   ]}
                   listStyle={updateScoreStyles.scoreListStyle}
                   matchesScoreCard
@@ -305,6 +305,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                 onPressTransparentButton={() => setShowWarning(false)}
                 filledButtonTitle="Buttons.CONTINUE_ANYWAY"
                 buttonDirection={FlexDirection.column}
+                blurBackgroundColor={Color.transparentGrey90Per}
               />
             </View>
           </TouchableWithoutFeedback>
