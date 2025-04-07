@@ -1,6 +1,6 @@
 import { LocationValidation } from '@types/common';
 
-export const validationDataLocations = (data: LocationValidation): LocationValidation => {
+export const validationDataLocations = (data: LocationValidation): LocationValidation => {  
   data.locations = data.locations
     ? data.locations.map(location => { 
       return ({
@@ -16,6 +16,7 @@ export const validationDataLocations = (data: LocationValidation): LocationValid
         state: location.state ?? '',
         zipcode: location.zipcode ?? '',
         flags: Array.isArray(location.flags) ? location.flags : [],
+        count_friends_playing: location?.count_friends_playing ?? 0
       });})
     : [];
   return data;
