@@ -34,5 +34,8 @@ export const styles = StyleSheet.create({
     flex:Dimension.xxxxSmall2,
     justifyContent: Alignment.flex_end,
     marginBottom: Spacing.xxLarge3,
+  },
+  marginTop24:{
+    marginTop:Spacing.large3
   }
 });

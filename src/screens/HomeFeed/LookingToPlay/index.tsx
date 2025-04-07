@@ -17,6 +17,7 @@ import { push } from '@utils/navUtils';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
+import { USER_PROFILE } from '@constants/screens';
 
 const LookingToPlay = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
@@ -31,10 +32,9 @@ const LookingToPlay = () => {
     const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const openUserDetails = (item) => {
-    setIsComingSoonVisible(true);
-    // push(USER_PROFILE, {  // Commented this as new UI not developed
-    //   userId: item?.uuid,
-    // })
+    push(USER_PROFILE, {
+      userId: item?.uuid,
+    })
   };
 
   useEffect(() => {

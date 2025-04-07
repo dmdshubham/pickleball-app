@@ -68,6 +68,7 @@ export interface Court {
   channel_url: string;
   state_abbreviation: string;
   country_abbreviation: string;
+  is_favorite:boolean
 }
 
 export interface Location {
