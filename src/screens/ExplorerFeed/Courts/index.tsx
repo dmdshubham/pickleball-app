@@ -85,6 +85,7 @@ const Courts = ({
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [favCourtIds, setFavCourtIds] = useState<number[]>([]);
   const [filteredData, setFilteredData] = useState<null | Court[]>(null);
+  const [originalData, setOriginalData] = useState<null | Court[]>(null);
   const [isListView, setIsListView] = useState<boolean>(true);
   const [location, setLocation] = useState<Location | null>(null);
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
@@ -154,12 +155,13 @@ const Courts = ({
 
   useEffect(() => {
     if (courtsData?.Total && courtsData?.Data?.length > Length.length0) {
-      if (isFavoriteChecked) {
-        setFilteredData(
-          courtsData?.Data?.filter(item => item?.is_favorite === true) || [],
+      if (isFavoriteChecked && favCourtIds.length > Length.length0) {
+        const matchedLocations = filteredData?.filter(loc =>
+          favCourtIds.includes(loc.location_id),
         );
+        setFilteredData(matchedLocations || []);
       } else {
-        setFilteredData(courtsData?.Data);
+        setFilteredData(originalData);
       }
       dispatch(setCourts(courtsData?.Data));
       setTotalCourts(courtsData?.Total);
@@ -217,8 +219,10 @@ const Courts = ({
         court?.court_name?.toLowerCase().includes(searchText.toLowerCase()),
       );
       setFilteredData(filteredResults);
+      setOriginalData(filteredResults);
     } else {
       setFilteredData(courtsData?.Data || []);
+      setOriginalData(courtsData?.Data || []);
     }
   }, [searchText, courtsData?.Data]);
 
@@ -260,6 +264,7 @@ const Courts = ({
       };
       const data = await getCourtAPI(params);
       setFilteredData(data?.Data || []);
+      setOriginalData(data?.Data || []);
       setTotalCourts(data?.Total);
     } else {
       refetch(sliderValue);
@@ -283,6 +288,9 @@ const Courts = ({
           .then(res => {
             if (res?.meta?.requestStatus === Status.FULLFILLED) {
               setFilteredData(prevRes =>
+                prevRes?.concat(res?.payload?.Data || []),
+              );
+              setOriginalData(prevRes =>
                 prevRes?.concat(res?.payload?.Data || []),
               );
             }
@@ -372,6 +380,7 @@ const Courts = ({
                       courts={filteredData}
                       showBottomSheet={true}
                       favCourtIds={favCourtIds}
+                      isCurrentLocationMarker={false}
                     />
                   </View>
                 )}
@@ -413,6 +422,7 @@ const Courts = ({
                         showBottomSheet={true}
                         isFullScreenMap
                         favCourtIds={favCourtIds}
+                        isCurrentLocationMarker={false}
                       />
                     </View>
                   </View>

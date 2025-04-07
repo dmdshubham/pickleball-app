@@ -1,9 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import {
-  FlatList,
-  View,
-  Linking,
-} from 'react-native';
+import { FlatList, View, Linking } from 'react-native';
 import { styles } from './styles';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
@@ -34,7 +30,7 @@ import NoDataComponent from '@components/NoDataComponent';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState([]);
-    useState(false);
+  useState(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
@@ -52,7 +48,10 @@ const FriendsFeed = () => {
 
   useEffect(() => {
     if (location?.latitude && location?.longitude) {
-      handleFriendsPlaying({ latitude: location?.latitude, longitude: location?.longitude });
+      handleFriendsPlaying({
+        latitude: location?.latitude,
+        longitude: location?.longitude,
+      });
     }
   }, [location]);
 
@@ -120,6 +119,7 @@ const FriendsFeed = () => {
         showBottomSheet={true}
         favCourtIds={[]}
         isFullScreenMap={true}
+        isCurrentLocationMarker={false}
       />
     ) : (
       <LocationDeniedView
@@ -139,23 +139,25 @@ const FriendsFeed = () => {
         isListView={isListView}
         placeholder={'Labels.exploreScreen.SearchFriends'}
       />
-      {isListView ? listViewContent() : mapViewContent()}
+      <View style={styles.marginTop24}>
+        {isListView ? listViewContent() : mapViewContent()}
 
-      {!location?.latitude && !isLocationFetching && (
-        <>
-          <NoLocationFriends />
-          <View style={styles.accessLocationContainer}>
-            <LocationDeniedView
-              handleGoToSetting={() => handleGoToSetting()}
-              buttonLabel={t('Labels.exploreScreen.AllowAccess')}
-              title={t('Labels.exploreScreen.NoLocationFriendsText')}
-            />
-          </View>
-        </>
-      )}
-      {showGuestModal ? (
-        <SignUpModal handleClose={() => setShowGuestModal(false)} />
-      ) : null}
+        {!location?.latitude && !isLocationFetching && (
+          <>
+            <NoLocationFriends />
+            <View style={styles.accessLocationContainer}>
+              <LocationDeniedView
+                handleGoToSetting={() => handleGoToSetting()}
+                buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+                title={t('Labels.exploreScreen.NoLocationFriendsText')}
+              />
+            </View>
+          </>
+        )}
+        {showGuestModal ? (
+          <SignUpModal handleClose={() => setShowGuestModal(false)} />
+        ) : null}
+      </View>
     </View>
   );
 };
