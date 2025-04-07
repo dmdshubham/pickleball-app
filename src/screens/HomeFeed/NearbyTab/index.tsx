@@ -178,6 +178,10 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const handleOnPress = item => {
     switch (item?.heading) {
       case PaddleCards.GAMES:
+        if(isGuestLogin){
+          setShowGuestModal(true)
+          return;
+        }
         navigate(screens.GAME_FEED);
         setTimeout(() => {
           navigate(screens.EXPLORE_FEED, {
@@ -198,12 +202,20 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
         break;
       }
       case PaddleCards.GAME:
+        if(isGuestLogin){
+          setShowGuestModal(true)
+          return;
+        }
         navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
         break;
       case PaddleCards.EVENTS:
         navigate(EVENTS_TOURNEY);
         break;
       case PaddleCards.LOOKING:
+        if(isGuestLogin){
+          setShowGuestModal(true)
+          return;
+        }
         navigate(screens.GAME_FEED);
         setTimeout(() => {
           navigate(screens.EXPLORE_FEED, {
