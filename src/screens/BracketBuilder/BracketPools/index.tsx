@@ -68,7 +68,7 @@ const BracketPools = ({
   const [poolsCourtList, setPoolsCourtList] = useState([]);
   const [selectedPoolsValue, setSelectedPoolsValue] = useState<string>('');
   const [selectedCourtPoolsValue, setSelectedCourtPoolsValue] =
-    useState<number>(CountInt.countMinus1);
+    useState<number>();
   const [poolConfig, setPoolConfig] = useState<string>('');
   const [allScoreFormat, setAllScoreFormat] = useState<ScoreFormatOption[]>([]);
   const [selectedScoreFormat, setSelectedScoreFormat] = useState<
@@ -249,6 +249,20 @@ const BracketPools = ({
           max_courts: group?.max_courts,
         })),
       );
+      if (pickupOptimalGroupData.optimal_groups.length > CountInt.count0) {
+        setSelectedPoolsValue(
+          pickupOptimalGroupData.optimal_groups[0].display_text,
+        );
+        const selectedPool = poolsSizesList.find(
+          pool =>
+            pool.value ===
+            pickupOptimalGroupData.optimal_groups[0].display_text,
+        );
+        if (selectedPool) {
+          const poolConfig = `${selectedPool.groups_x},${selectedPool.groups_y},${selectedPool.group_size_x},${selectedPool.group_size_y}`;
+          setPoolConfig(poolConfig);
+        }
+      }
     } else {
       const filteredPools = pickupOptimalGroupData.optimal_groups.filter(
         group => String(group.max_courts) === String(val),
@@ -264,6 +278,17 @@ const BracketPools = ({
           max_courts: group?.max_courts,
         })),
       );
+
+      if (filteredPools.length > CountInt.count0) {
+        setSelectedPoolsValue(filteredPools[0].display_text);
+        const selectedPool = poolsSizesList.find(
+          pool => pool.value === filteredPools[0].display_text,
+        );
+        if (selectedPool) {
+          const poolConfig = `${selectedPool.groups_x},${selectedPool.groups_y},${selectedPool.group_size_x},${selectedPool.group_size_y}`;
+          setPoolConfig(poolConfig);
+        }
+      }
     }
   };
 
@@ -297,6 +322,7 @@ const BracketPools = ({
   useEffect(() => {
     if (gameDayData?.PoolSize) {
       setSelectedPoolsValue(gameDayData?.PoolSize);
+      setSelectedCourtPoolsValue(gameDayData?.PoolMaxCourt);
     }
   }, [gameDayData?.PoolSize]);
 

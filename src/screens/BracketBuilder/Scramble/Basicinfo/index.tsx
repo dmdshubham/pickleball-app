@@ -839,6 +839,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                   setSelectedDate={setSelectedEndRepeatDate}
                   setSelectedTime={setSelectedEndRepeatTime}
                   selectedTime={selectedEndRepeatTime}
+                  dateInputStyle={styles.paddingHMedium1}
                 />
               </View>
             </>
