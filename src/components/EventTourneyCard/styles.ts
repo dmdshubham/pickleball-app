@@ -1,5 +1,6 @@
 import {
   Alignment,
+  BorderWidth,
   Color,
   Flex,
   FlexDirection,
@@ -23,6 +24,8 @@ export default StyleSheet.create({
     overflow: Overflow.HIDDEN,
     marginVertical: Spacing.small4,
     alignSelf: Alignment.center,
+    borderWidth: BorderWidth.extraSmall03,
+    borderColor: Color.aquaMarine1,
   },
   containerView: {
     flex: Flex.flex1,
