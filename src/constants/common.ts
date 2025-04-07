@@ -639,6 +639,7 @@ export enum SliceNames {
   removeFriend = 'removeFriend',
   resendInvite = 'resendInvite',
   deletePendingInvite = 'deletePendingInvite',
+  friendsCount = 'friendsCount',
 }
 
 export enum GameType {

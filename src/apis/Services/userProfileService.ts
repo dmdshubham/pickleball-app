@@ -108,3 +108,8 @@ export const deletePendingInviteAPI = async (userId: string) => {
   );
   return response;
 };
+
+export const getFriendsCountApi = async (page = 1, limit = 15) => {
+  const response = await getData(API_ENDPOINTS.FRIENDS_COUNT);
+  return response;
+};

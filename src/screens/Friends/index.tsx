@@ -24,6 +24,7 @@ import { getLocationAndTime } from '@utils/commonUtils';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
+import { getFriendsCount } from './reducers/getFriendsCountSlice';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -35,14 +36,17 @@ const Friends = () => {
     const [blockUserId, setBlockUserId] = useState<string | null>(null);
     const [isBlocked, setIsBlocked] = useState<boolean | null>(null);
     
-  const friendsRequests = 0;
-  const pendingInvites = 0;
 
   const {friendsData, loading} =   useSelector(
     (state: RootState) => state.reducer.friendsListSlice,
   );
   const {state, loading: removeFriendLoading} =   useSelector(
     (state: RootState) => state.reducer.removeFriendSlice,
+  );
+
+
+  const {friendsCountData} =   useSelector(
+    (state: RootState) => state.reducer.getFriendsCountSlice,
   );
   const isFocused = useIsFocused();
   
@@ -52,10 +56,12 @@ const Friends = () => {
  useEffect(() => {
     if (isFocused || state?.success) {
       dispatch(getFriendList())
+      dispatch(getFriendsCount())
     }
 return () => dispatch(clearremoveFriendState())
 
  }, [isFocused, state?.success])
+ 
  useEffect(() => {
     if (friendsData) {
       setFilteredData(friendsData?.data);
@@ -145,22 +151,22 @@ const onPressUnFriend = () => {
           isNumberAccept={true}
         /> : null}
 
-        <TouchableOpacity onPress={() => navigate(REQUEST_LIST)} style={styles.notificationItem}>
+       {friendsCountData?.friend_request_count ? <TouchableOpacity onPress={() => navigate(REQUEST_LIST)} style={styles.notificationItem}>
           <Text
             style={styles.notificationText}
-            content={`${t('Labels.myAccount.youHave')} ${friendsRequests} ${t('Labels.myAccount.friendRequests')}`}
+            content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.friend_request_count} ${t('Labels.myAccount.friendRequests')}`}
           />
           <RightArrow color={Color.white}/>
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => navigate(PENDING_INVITE)} style={styles.notificationItem}>
+        </TouchableOpacity> : null}
+       {friendsCountData?.pending_invites_count ? <TouchableOpacity onPress={() => navigate(PENDING_INVITE)} style={styles.notificationItem}>
           <Text
             style={styles.notificationText}
-            content={`${t('Labels.myAccount.youHave')} ${pendingInvites} ${t('Labels.myAccount.pendingInvites')}`}
+            content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.pending_invites_count} ${t('Labels.myAccount.pendingInvites')}`}
 
           />
         <RightArrow color={Color.white}/>
 
-        </TouchableOpacity>
+        </TouchableOpacity> : null}
       </View>
 
         <FlatList
