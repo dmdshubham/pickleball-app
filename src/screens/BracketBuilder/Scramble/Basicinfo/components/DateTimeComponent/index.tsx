@@ -100,7 +100,7 @@ const DateTimeComponent = ({
                   : 'Labels.gameScreen.Date'
               }
               fontFamily={Fonts.interRegular}
-              fontSize={rf(FontSizes.fontMedium1)}
+              fontSize={FontSizes.fontMedium1}
               color={selectedDate ? Color.white : Color.dimGray}
             />
             <ArrowDown />
@@ -114,7 +114,7 @@ const DateTimeComponent = ({
             <Text
               content={selectedTime ? selectedTime : 'Labels.gameScreen.time'}
               fontFamily={Fonts.interRegular}
-              fontSize={rf(FontSizes.fontMedium1)}
+              fontSize={FontSizes.fontMedium1}
               color={selectedTime ? Color.white : Color.dimGray}
             />
             <ArrowDown />

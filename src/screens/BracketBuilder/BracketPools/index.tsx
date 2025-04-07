@@ -322,6 +322,7 @@ const BracketPools = ({
   useEffect(() => {
     if (gameDayData?.PoolSize) {
       setSelectedPoolsValue(gameDayData?.PoolSize);
+      setSelectedCourtPoolsValue(gameDayData?.PoolMaxCourt);
     }
   }, [gameDayData?.PoolSize]);
 
