@@ -23,8 +23,8 @@ import PaginationFooter from '@components/PaginationFooter';
 import { RootState } from '@redux/store';
 import { Court } from '../SelectCourtsTimeView/Types/types';
 import { FlatList } from 'react-native-gesture-handler';
-import EmptyListComponent from './EmptyListComponent';
 import SearchBar from '@components/NewSearchBar';
+import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 
 const AddCourt = ({
   handleClose,
@@ -152,6 +152,9 @@ const AddCourt = ({
               handleSearch={handleSearch}
               placeHolder={'Placeholders.SEARCH_COURT'}
             />
+            {!loading && filteredData.length === 0 && listData?.length > 0 && (
+              <NoCourtData addCourtPress={addCourtPress} />
+            )}
             <FlatList
               data={filteredData}
               contentContainerStyle={styles.courtListContainerStyle}
@@ -165,9 +168,6 @@ const AddCourt = ({
                   handleSelectCourt={() => handleSelectCourt(item)}
                   selectedCourts={selectedCourts}
                 />
-              )}
-              ListEmptyComponent={() => (
-                <EmptyListComponent loading={loading} />
               )}
               onEndReachedThreshold={PointValue.point5}
               onEndReached={handleLoadMore}
