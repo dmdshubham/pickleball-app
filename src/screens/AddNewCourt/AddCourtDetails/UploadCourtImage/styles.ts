@@ -27,8 +27,8 @@ export const styles = StyleSheet.create({
   },
   profileEdit: {
     position: Position.absolute,
-    bottom: Spacing.xxSmall,
-    right: Spacing.xxSmall,
+    bottom: Spacing.small3,
+    right: Spacing.small3,
   },
   imageStyle: {
     height: HeightWidth.imageHeight,

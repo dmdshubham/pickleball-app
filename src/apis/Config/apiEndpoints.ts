@@ -136,7 +136,7 @@ const API_ENDPOINTS = {
   GAME_INVITE_FRIENDS: 'invite-friends', // v1/games/<GAME_ID>/invite-friends
   GAME_INVITE_PLAYERS: 'invite-players', // v1/games/<GAME_ID>/invite-friends
   GAME_INVITE_GROUPS: `${GAME_ENDPOINT}/invite-groups`,
-  PICKUP_GAME_INVITE_GROUPS: `${PICKUP_GAME_ENDPOINT}/invite-groups`,
+  PICKUP_GAME_INVITE_GROUPS: `${PICKUP_GAME_ENDPOINT}/invitation/invite-groups`,
   GAME_INVITATIONS: 'invitations',
   PICKUP_UPCOMING_GAME: `${PICKUP_GAME_ENDPOINT}/mypickup-games`,
   PICKUP_GAME_INVITES: `${PICKUP_GAME_ENDPOINT}/user/invited`,

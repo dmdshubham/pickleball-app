@@ -1,5 +1,10 @@
 import { ReactNode, useCallback, useEffect, useState } from 'react';
 import { View, TouchableOpacity } from 'react-native';
+import Clipboard from '@react-native-clipboard/clipboard';
+import { useTranslation } from 'react-i18next';
+import moment from 'moment';
+import { useDispatch } from 'react-redux';
+import { startCase } from 'lodash';
 
 import Text from '@components/Text';
 import {
@@ -11,9 +16,9 @@ import {
   IconSize,
   Opacity,
   Spacing,
+  ToastEnumType,
   Width,
 } from '@constants/common';
-import { styles } from './styles';
 import { GameDetailsTabsEnum, Status } from '@enums/ENUM';
 import {
   CalendarImg,
@@ -23,23 +28,20 @@ import {
   UsersIcon,
 } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
+import { GameDayTypeProps } from '@screens/BracketBuilder/types';
+import { getPickupGameFormat } from '@utils/commonUtils';
+import { pickupGameInvitations } from '@redux/reducers/gameRequestSlice';
+import { AppDispatch } from '@redux/store';
+import { navigate } from '@utils/navUtils';
+import * as screen from '@constants/screens';
+import RightChevron from '@assets/images/rightChevron';
+import { ShowGlobalToast } from '@utils/toastProvider';
 import {
   GameInvitationsTypeProps,
   GetPickupGameTypes,
 } from '../../../../types/common';
-import { useTranslation } from 'react-i18next';
-import moment from 'moment';
-import { GameDayTypeProps } from '@screens/BracketBuilder/types';
-import { getPickupGameFormat } from '@utils/commonUtils';
-import { pickupGameInvitations } from '@redux/reducers/gameRequestSlice';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '@redux/store';
+import { styles } from './styles';
 import { ScheduleGameDayPicker } from './ScheduleGameComponent';
-import { navigate } from '@utils/navUtils';
-import * as screen from '@constants/screens';
-import { startCase } from 'lodash';
-import RightChevron from '@assets/images/rightChevron';
-
 interface GameDetailsScheduleInfoProps {
   hideScheduleTab?: boolean;
   gameDetails: GetPickupGameTypes | null;
@@ -61,6 +63,7 @@ interface GameDetailsScheduleInfoProps {
   isOrganizer: boolean;
   disabled: boolean;
   isGameComplete: boolean;
+  scrollViewRef: any
 }
 interface IconWithTextContentProps {
   content: string;
@@ -148,7 +151,8 @@ const GameDetailsScheduleInfo = ({
   onPressUpdate,
   isOrganizer,
   disabled,
-  isGameComplete
+  isGameComplete,
+  scrollViewRef
 }: GameDetailsScheduleInfoProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const [selectedTab, setSelectedTab] = useState<string>(
@@ -199,6 +203,13 @@ const GameDetailsScheduleInfo = ({
         }),
       )
     : [];
+
+  const copyToClipboard = () => {
+    if (gameDetails?.location_description) {
+      Clipboard.setString(gameDetails?.location_description);
+      ShowGlobalToast(`Copied!`, ToastEnumType.success);
+    }
+  };
   return (
     <View style={styles.container}>
       <View
@@ -284,6 +295,7 @@ const GameDetailsScheduleInfo = ({
                 }
                 content={gameDetails?.location_description}
                 rightIconComponent={<CopyIcon />}
+                onPressRightIcon={copyToClipboard}
               />
             )}
             <IconWithTextContent
@@ -341,7 +353,7 @@ const GameDetailsScheduleInfo = ({
                     gameId: gameDetails?.uuid,
                     gameDayId: currentGameDayInfo?.UUID,
                     isOrganizer: isOrganizer,
-                    isGameDayComplete: isGameComplete
+                    isGameDayComplete: isGameComplete,
                   });
                 }}
                 key={idx}
@@ -371,6 +383,7 @@ const GameDetailsScheduleInfo = ({
               onPressUpdate={onPressUpdate}
               isOrganizer={isOrganizer}
               isGameComplete={isGameComplete}
+              scrollViewRef={scrollViewRef}
             />
           </View>
         </>

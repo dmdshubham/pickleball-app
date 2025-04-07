@@ -18,8 +18,6 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
-  IconSize,
-  Length,
   Percentages,
   PointValue,
   Timeout,
@@ -27,11 +25,11 @@ import {
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { rf } from '@utils/commonUtils';
 import Button from '@components/Button';
-import { CalendarImg, RoundRobinIcon, ScrambleIcon } from '@assets/images';
+import { RoundRobinIcon, ScrambleIcon } from '@assets/images';
 import {
   CellRendererProps,
-  MyPickupGamesResponseType,
   PickupGamesDataType,
+  InviteAcceptResponseTypes,
 } from '../types';
 import { bracketBuilderStyles, gameCardStyles } from '../styles';
 import BracketsInviteCard from '../components/InviteCard';
@@ -41,9 +39,7 @@ import PaginationFooter from '@components/PaginationFooter';
 import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import {
-  BRACKET_PICKUP_PICKLEBALL,
   MY_GAMES,
-  PICKUP_CREATED_GAMES,
   SCRAMBLE_BASIC_INFO,
   GAME_DETAILS,
   GAME_DAY_DETAILS,
@@ -68,6 +64,7 @@ import {
 } from '@redux/reducers/bracketsSlice';
 import { GameInfoStyles } from '../GameDetails/styles';
 import { InviteAcceptedSheet } from '../components/InviteAcceptedSheet';
+import { Invite } from '@screens/HomeFeed/NewsList/Types/types';
 
 interface GameDayItemProps {
   uuid: string;
@@ -104,7 +101,8 @@ const MyGames = () => {
   const [showInviteAcceptedSheet, setShowInviteAcceptedSheet] =
     useState<boolean>(false);
   const [updateStatus, setUpdateStatus] = useState<string>('');
-  const [acceptReqInfo, setAcceptReqInfo] = useState<any>();
+  const [acceptReqInfo, setAcceptReqInfo] =
+    useState<InviteAcceptResponseTypes>();
   const [currentGameDay, setCurrentGameDay] = useState<any>();
 
   const [gameDayInfo, setGameDateInfo] = useState<{
@@ -269,7 +267,7 @@ const MyGames = () => {
   };
 
   const _handleUpdateRequestStatus = useCallback(
-    (status: string, gameId: string) => {
+    (status: string, gameId: string, item: Invite) => {
       if (userData?.uuid) {
         setIsLoading(true);
         dispatch(
@@ -282,8 +280,25 @@ const MyGames = () => {
           .then(res => {
             if (res.meta.requestStatus === Status.FULLFILLED) {
               if (status === GameRequestStatus.accepted) {
-                setAcceptReqInfo(res?.payload);
-                setCurrentGameDay({ is_waiting: res?.payload?.is_waiting });
+                let acceptResponse = res.payload as InviteAcceptResponseTypes;
+                if (
+                  acceptResponse?.repeated === BracketBuilderEnum.REPEAT_NEVER
+                ) {
+                  setAcceptReqInfo({
+                    ...acceptResponse,
+                    next_game_day: {
+                      UUID: item?.game_day_id,
+                      PickupGameUUID: item?.uuid,
+                      StartTime: item?.game_day_start_time,
+                      Status: '',
+                      PoolMaxCourt: CountInt.count0,
+                      PoolSize: '',
+                    },
+                  });
+                } else {
+                  setAcceptReqInfo(res?.payload as InviteAcceptResponseTypes);
+                }
+                setCurrentGameDay({ is_waiting: acceptResponse?.is_waiting });
                 setShowInviteAcceptedSheet(true);
               }
             }
@@ -305,8 +320,10 @@ const MyGames = () => {
         }),
       )
         .then(res => {
-          setShowInviteAcceptedSheet(false);
-          fetchPickupInvitations(CountInt.count1, CountInt.count10);
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            fetchPickupInvitations(CountInt.count1, CountInt.count10);
+            setUpdateStatus('');
+          }
         })
         .finally(() => {
           setIsLoading(false);
@@ -392,9 +409,7 @@ const MyGames = () => {
             onPress={() => setSelectedTab(BracketBuilderEnum.INVITES)}
           />
         </View>
-        {myPickupGames &&
-        myPickupGames?.data?.length > Length.length0 &&
-        selectedTab === BracketBuilderEnum.MY_GAMES ? (
+        {selectedTab === BracketBuilderEnum.MY_GAMES ? (
           <View style={bracketBuilderStyles.topButtonRowContainer}>
             <Button
               onPress={() => setSelectedGameTab(BracketBuilderEnum.ACTIVE)}
@@ -544,12 +559,13 @@ const MyGames = () => {
                   DateFormat.MMM_DD_h_MM_A,
                 )}
                 location={item.location_description}
-                acceptInvitedGame={() =>
+                acceptInvitedGame={() => {
                   _handleUpdateRequestStatus(
                     GameRequestStatus.accepted,
                     item?.uuid,
-                  )
-                }
+                    item,
+                  );
+                }}
                 declineInvitedGame={() => {
                   setDeclineInvitedGameId(item?.uuid),
                     setShowDeclineModal(true);

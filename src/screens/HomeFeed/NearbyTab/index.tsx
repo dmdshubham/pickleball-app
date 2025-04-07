@@ -72,13 +72,13 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   useFocusEffect(
     useCallback(() => {
-    if (!isGuestLogin) {
-      getPickupUpcomingGameData(pickupParams);
-      if (location?.latitude && location?.longitude) {
-        fetchHomeFeedStats(location.latitude, location.longitude);
+      if (!isGuestLogin) {
+        getPickupUpcomingGameData(pickupParams);
+        if (location?.latitude && location?.longitude) {
+          fetchHomeFeedStats(location.latitude, location.longitude);
+        }
       }
-    }
-    }, [location])
+    }, [location]),
   );
 
   const hasPermission = useLocationPermission();
@@ -104,6 +104,14 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       checkLocationPermission();
     }, Timeout.timeout4Sec);
   }, [hasPermission]);
+
+  useEffect(() => {
+    if (isRefreshing) {
+      if (location?.latitude && location?.longitude) {
+        fetchHomeFeedStats(location.latitude, location.longitude);
+      }
+    }
+  }, [isRefreshing, location]);
 
   const checkLocationPermission = async () => {
     const isLocationPermission = await requestPermission();
@@ -169,52 +177,52 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   const handleOnPress = item => {
     switch (item?.heading) {
-    case PaddleCards.GAMES:
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.Games,
-        });
-      }, Timeout.timeout0);
+      case PaddleCards.GAMES:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.Games,
+          });
+        }, Timeout.timeout0);
 
-      break;
+        break;
 
-    case PaddleCards.COURTS: {
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.CourtAndClub,
-        });
-      }, Timeout.timeout0);
+      case PaddleCards.COURTS: {
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
 
-      break;
-    }
-    case PaddleCards.GAME:
-      navigate(screens.MY_GAMES, {showTab: BracketBuilderEnum.INVITES});
-      break;
-    case PaddleCards.EVENTS:
-      navigate(EVENTS_TOURNEY);
-      break;
-    case PaddleCards.LOOKING:
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.LookingToPlay,
-        });
-      }, Timeout.timeout0);
-      break;
-    case PaddleCards.CLUBS: {
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.CourtAndClub,
-        });
-      }, Timeout.timeout0);
+        break;
+      }
+      case PaddleCards.GAME:
+        navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+        break;
+      case PaddleCards.EVENTS:
+        navigate(EVENTS_TOURNEY);
+        break;
+      case PaddleCards.LOOKING:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.LookingToPlay,
+          });
+        }, Timeout.timeout0);
+        break;
+      case PaddleCards.CLUBS: {
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
 
-      break;
-    }
-    default:
-      break;
+        break;
+      }
+      default:
+        break;
     }
   };
 
@@ -227,7 +235,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           <GameList />
           <HorizontalRule style={styles.horizontalRule} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
-          
+
           <AdvertiseView />
           <HomeAdBanner />
           <GameCarousel />

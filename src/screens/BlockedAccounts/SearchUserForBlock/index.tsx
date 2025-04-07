@@ -1,5 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { TouchableOpacity, View, FlatList, Modal } from 'react-native';
+import {
+  TouchableOpacity,
+  View,
+  FlatList,
+  Modal,
+  StyleSheet,
+} from 'react-native';
 import globalStyles from '@styles/globalStyles';
 import CloseGray from '@assets/images/closeGray';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
@@ -16,6 +22,7 @@ import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
 import { ItemProps, SearchUserForBlockProps } from '../types';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { Color } from '@constants/common';
 
 const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
   const { t } = useTranslation();
@@ -61,6 +68,10 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
 
   const blockUser = () => {
     blockUserId ? handleBlockUser(blockUserId) : null;
+    const filteredOthers = others.filter(
+      (item: ItemProps) => item?.uuid !== blockUserId,
+    );
+    setOthers(filteredOthers);
     setAlertModal(false);
   };
 
@@ -94,8 +105,6 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
       animationType="fade"
       onRequestClose={() => setSheetVisible(false)}>
       <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
-        <ActivityIndicatorComponent visible={loading} />
-
         <TouchableOpacity
           onPress={() => setSheetVisible(false)}
           style={styles.skipButton}>
@@ -129,6 +138,14 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
           setSheetVisible={setAlertModal}
           alertFor={alertFor}
           blockUser={blockUser}
+        />
+        <ActivityIndicatorComponent
+          style={{
+            ...StyleSheet.absoluteFillObject,
+            backgroundColor: Color.transparentBlack80Percent,
+          }}
+          visible={loading}
+          withModal={false}
         />
       </CommonSafeAreaView>
     </Modal>

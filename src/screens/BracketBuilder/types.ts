@@ -114,7 +114,7 @@ export interface ScoreCardProps {
 export interface ToggleOptionsPropsType {
   title: string;
   onChangeToggle: (val: boolean) => void;
-  isToggled?: boolean;
+  isToggled: boolean;
 }
 export interface EditableRowPropTypes {
   label: string;
@@ -262,12 +262,13 @@ export interface FriendsDataPropType {
   first_name: string;
   last_name: string;
   handle: string | null;
-  profile_picture_url: string;
+  profile_image: string;
   phone: string;
   phone_full: string;
   is_followed: boolean;
   state_abbreviation: string;
   country_abbreviation: string;
+  rating_doubles: string | number;
 }
 
 export interface swapPlayersData {
@@ -549,4 +550,19 @@ export interface GameDayTypeProps {
   player_count: number;
   user_status: string;
   is_waiting: boolean;
+}
+
+export interface InviteAcceptResponseTypes {
+  status: string;
+  repeated: string;
+  next_game_day: {
+    UUID: string;
+    PickupGameUUID: string;
+    StartTime: string;
+    Status: string;
+    PoolMaxCourt: number;
+    PoolSize: string;
+  };
+  is_waiting: boolean;
+  max_player: number;
 }

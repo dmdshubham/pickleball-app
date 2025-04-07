@@ -6,6 +6,7 @@ import { Buttons, Labels } from '../../../../constants/labels';
 import { styles } from './styles';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { SaveCourtImageProps } from './Types/Types';
+import ModalView from '@components/ModalView';
 
 const SaveCourtImageModal = ({
   modalVisibleImgSaved,
@@ -14,7 +15,8 @@ const SaveCourtImageModal = ({
   setIsSaveClicked,
 }: SaveCourtImageProps) => {
   return (
-    <Modal
+    <ModalView
+      showBlurBackground
       transparent={true}
       animationType="slide"
       visible={modalVisibleImgSaved}>
@@ -27,11 +29,7 @@ const SaveCourtImageModal = ({
             />
           </View>
           {courtPic ? (
-            <Image
-              style={styles.imageStyle}
-              resizeMode="center"
-              source={{ uri: courtPic }}
-            />
+            <Image style={styles.imageStyle} source={{ uri: courtPic }} />
           ) : null}
           <OnboardingFooter
             backTitle={'Buttons.CANCEL'}
@@ -47,7 +45,7 @@ const SaveCourtImageModal = ({
           />
         </View>
       </View>
-    </Modal>
+    </ModalView>
   );
 };
 

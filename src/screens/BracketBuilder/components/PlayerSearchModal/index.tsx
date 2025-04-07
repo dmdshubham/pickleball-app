@@ -129,23 +129,31 @@ const PlayerSearchModal = ({
   };
 
   const renderFriends = ({ item }: { item: FriendsDataPropType }) => {
-    let profileUrl = item?.profile_picture_url
+    let profileUrl = item?.profile_image
       ? {
-          uri: item?.profile_picture_url,
+          uri: item?.profile_image,
         }
       : CHAT_USER_DEFAULT_PIC;
+    let formattedRating = item?.rating_doubles?.toFixed(CountInt.count3);
     return (
       <TouchableOpacity
         onPress={() => {
           onPressUser && onPressUser(item);
           Keyboard.dismiss();
-          setSearchText('');
         }}
         style={playerSearchModalStyles.userItemContainer}>
-        <Image
-          source={profileUrl}
-          style={playerSearchModalStyles.searchAvatar}
-        />
+        <View>
+          <Image
+            source={profileUrl}
+            style={playerSearchModalStyles.searchAvatar}
+          />
+          <View style={playerSearchModalStyles.rattingView}>
+            <Text
+              content={formattedRating}
+              style={playerSearchModalStyles.rattingText}
+            />
+          </View>
+        </View>
         <View style={playerSearchModalStyles.userInfoContainer}>
           <Text
             content={item?.first_name + ' ' + item?.last_name}

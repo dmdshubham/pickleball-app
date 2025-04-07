@@ -133,7 +133,9 @@ const InviteFriends = ({
               style={friendListStyles.username}
             />
             <Text
-              content={item?.country_title + ', ' + item?.state_title}
+              content={
+                item?.state_abbreviation + ', ' + item?.country_abbreviation
+              }
               style={friendListStyles.cityDetail}
             />
           </View>

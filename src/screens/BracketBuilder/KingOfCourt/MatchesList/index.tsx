@@ -124,7 +124,19 @@ const MatchesList = ({
     FriendsDataPropType | undefined
   >(undefined);
   const [playerCount, setPlayerCount] = useState<number>(CountInt.count0);
-  const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
+  const { getGameDayDetails, gameDayData, gameDayLoading } =
+    usePickupGameDayDetail();
+
+  useFocusEffect(
+    useCallback(() => {
+      if (gameId && gameDayId) {
+        getGameDayDetails(gameId, gameDayId);
+      }
+      if (activeMatchPoolIndex) {
+        setActiveRound(activeMatchPoolIndex);
+      }
+    }, [gameId, gameDayId, activeMatchPoolIndex]),
+  );
 
   useEffect(() => {
     getScoreFormatsList();
@@ -147,23 +159,9 @@ const MatchesList = ({
   const [cancelMatchLoading, setCancelMatchLoading] = useState<boolean>(false);
   const [showErrorToast, setShowErrorToast] = useState<boolean>(false);
 
-  useFocusEffect(
-    useCallback(() => {
-      if (gameId && gameDayId) {
-        setIsLoading(true);
-        getGameDayDetails(gameId, gameDayId);
-        setTimeout(() => {
-          setIsLoading(false);
-        }, Timeout.timeout1Sec);
-      }
-      if (activeMatchPoolIndex) {
-        setActiveRound(activeMatchPoolIndex);
-      }
-    }, [gameId, gameDayId, activeMatchPoolIndex]),
-  );
-
   useEffect(() => {
     if (
+      gameDayData &&
       (gameDayData?.Status === PickupGameStatusType.PoolsCreated ||
         gameDayData?.Status === PickupGameStatusType.MatchStarted ||
         gameDayData?.Status === PickupGameStatusType.GameComplete) &&
@@ -516,8 +514,11 @@ const MatchesList = ({
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      {loading || isLoading ? (
-        <ActivityIndicatorComponent visible={loading || isLoading} />
+      {loading || isLoading || gameDayLoading ? (
+        <ActivityIndicatorComponent
+          withModal={false}
+          visible={loading || isLoading || gameDayLoading}
+        />
       ) : (
         <>
           <ActivityIndicatorComponent
@@ -622,7 +623,7 @@ const MatchesList = ({
                       renderItem={renderItem}
                       scrollEnabled={false}
                       keyExtractor={(_, index) => index?.toString()}
-                      contentContainerStyle={styles.list}
+                      contentContainerStyle={styles.matchesListContentContainer}
                     />
                   </View>
                 </TouchableWithoutFeedback>
@@ -630,19 +631,21 @@ const MatchesList = ({
             </>
           ) : (
             <>
-              <View style={bracketBuilderStyles.groupCreatedMatchesText}>
-                <Text
-                  fontFamily={Fonts.sfProRegular}
-                  fontSize={FontSizes.fontMedium1}
-                  color={Color.lightWhite}
-                  content={
-                    isOrganizer &&
-                    gameDayData?.Status === PickupGameStatusType.PoolsCreated
-                      ? 'Labels.brackets.groupCreatedClickToStart'
-                      : 'Labels.brackets.matchesNotStarted'
-                  }
-                />
-              </View>
+              {gameDayData && (
+                <View style={bracketBuilderStyles.groupCreatedMatchesText}>
+                  <Text
+                    fontFamily={Fonts.sfProRegular}
+                    fontSize={FontSizes.fontMedium1}
+                    color={Color.lightWhite}
+                    content={
+                      isOrganizer &&
+                      gameDayData?.Status === PickupGameStatusType.PoolsCreated
+                        ? 'Labels.brackets.groupCreatedClickToStart'
+                        : 'Labels.brackets.matchesNotStarted'
+                    }
+                  />
+                </View>
+              )}
               {isOrganizer &&
                 gameDayData?.Status === PickupGameStatusType.PoolsCreated && (
                   <Button
@@ -690,6 +693,8 @@ const MatchesList = ({
           setOpenCancelGameModal(false);
           matchIdRef.current = '';
         }}
+        blurBackgroundColor={Color.transparentGrey90Per}
+        contentStyle={styles.whatWouldYouTextStyle}
       />
       <CommonAlertModal
         showBlurBackground

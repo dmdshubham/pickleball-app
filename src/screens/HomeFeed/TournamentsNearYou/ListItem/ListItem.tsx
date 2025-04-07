@@ -1,19 +1,15 @@
-import { Image, TouchableOpacity, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { styles } from './styles';
 import { Location_marker } from '@assets/images';
 import Text from '@components/Text';
-import {
-  Fonts,
-  FontSizes,
-  ResizeMode,
-} from '@constants/common';
+import { Fonts, FontSizes, ResizeMode } from '@constants/common';
 import { ListItemProps } from '../Types/types';
+import TouchableOpacity from '@components/Touchable';
 
 const ListItem = ({ item, onRegiterPress }: ListItemProps) => (
-  <TouchableOpacity 
+  <TouchableOpacity
     onPress={() => onRegiterPress(item.detailUrl, item.title)}
-    style={styles.listMainView}
-  >
+    style={styles.listMainView}>
     <View style={styles.listImgView}>
       <Image
         source={{ uri: item.logo }}

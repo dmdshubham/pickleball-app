@@ -1,5 +1,5 @@
 import Text from '@components/Text';
-import { Image, TouchableOpacity, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { styles } from './styles';
 import Card from '@components/Card';
 import {
@@ -24,6 +24,7 @@ import { getUserStatusColor } from '@utils/commonUtils';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
 import Resting from '@components/Resting';
+import TouchableOpacity from '@components/Touchable';
 
 const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
   const { t } = useTranslation();
