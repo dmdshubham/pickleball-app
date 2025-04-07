@@ -205,9 +205,11 @@ const SetStatusPlaying = ({
                 placeHolder={'Placeholders.SEARCH_COURT'}
               />
             ) : null}
-            {!loading && filteredData.length === 0 && listData?.length > 0 && (
-              <NoCourtData addCourtPress={addCourtPress} />
-            )}
+            {!loading &&
+              filteredData.length === CountInt.count0 &&
+              listData?.length > CountInt.count0 && (
+                <NoCourtData addCourtPress={addCourtPress} />
+              )}
             <FlatList
               data={searchText ? filteredData : listData}
               keyExtractor={(item, index) => `${item.location_id}_${index}`}
@@ -217,7 +219,7 @@ const SetStatusPlaying = ({
               onEndReachedThreshold={PointValue.point5}
               showsVerticalScrollIndicator={false}
               scrollEnabled
-              scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
+              scrollEventThrottle={isiOS ? Timeout.Timeout700 : CountInt.count0}
               ListFooterComponent={() =>
                 isLoadMore ? <PaginationFooter /> : null
               }
