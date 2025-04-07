@@ -72,6 +72,7 @@ const CourtFilters = ({
     setSelectedSurfaceFeatures([]);
     setSelectedAccess('');
     setCourtFilters(filterCourtNumber);
+    setSelectedNumber('');
     setSelectedCourtOrClub([]);
   };
 
