@@ -18,6 +18,7 @@ import {
 } from '../reducers/handleRequestSlice';
 import NoDataComponent from '@components/NoDataComponent';
 import { useIsFocused } from '@react-navigation/native';
+import { CountInt } from '@constants/common';
 
 const RequestList = () => {
   const [searchText, setSearchText] = useState('');
@@ -81,7 +82,7 @@ const RequestList = () => {
         containerStyle={globalStyles.headerContainer}
       />
       <View style={styles.searchView}>
-        {pendingRequestData?.data.length > 0 ? (
+        {pendingRequestData?.data.length > CountInt.count0 ? (
           <SearchBar
             searchText={searchText}
             handleSearch={handleSearch}

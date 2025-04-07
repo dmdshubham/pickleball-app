@@ -6,10 +6,10 @@ import { useEffect, useState } from 'react';
 
 const SetStatusToggle = ({ setVisibility, visibility }) => {
   const [canAnyoneCanSee, setCanAnyoneCanSee] = useState<boolean>(
-    visibility === 0,
+    visibility === CountInt.count0,
   );
   const [canMyFriendsCanSee, setCanMyFriendsCanSee] = useState<boolean>(
-    visibility === 1,
+    visibility === CountInt.count1,
   );
 
   useEffect(() => {
