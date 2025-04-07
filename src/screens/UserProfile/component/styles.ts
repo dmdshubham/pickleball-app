@@ -220,7 +220,7 @@ export const styles = StyleSheet.create({
   },
   btnStyle: {
     height: Spacing.xLarge2,
-    width: Spacing.spacing100,
+    width: Percentages.percent43,
   },
   textStyle: {
     color: Color.white,
