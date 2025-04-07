@@ -22,6 +22,7 @@ import { useIsFocused } from '@react-navigation/native';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
 import { getLocationAndTime } from '@utils/commonUtils';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
+import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -42,12 +43,13 @@ const Friends = () => {
     (state: RootState) => state.reducer.removeFriendSlice,
   );
   const isFocused = useIsFocused();
-   
-const dispatch = useDispatch()
-const { handleBlockUser, blockUserData } = useBlockUser();
-
+  
+  const dispatch = useDispatch()
+  const { handleBlockUser } = useBlockUser();
  useEffect(() => {
-    if (isFocused || state?.success) {dispatch(getFriendList())}
+    if (isFocused || state?.success) {
+      dispatch(getFriendList())
+    }
 return () => dispatch(clearremoveFriendState())
 
  }, [isFocused, state?.success])
@@ -94,8 +96,8 @@ const onPressUnFriend = () => {
   };
   const renderItem = ({ item }) => (
     <View style={styles.userItem}>
-      {item.image ? 
-      <Image source={item.image} style={styles.avatar} /> : 
+      {item.profile_image ? 
+      <Image source={{uri: item.profile_image}} style={styles.avatar} /> : 
         <View style={[styles.imageWrapper, styles.defaultImage]}>
           <DefaultUserImg  />
         </View> 

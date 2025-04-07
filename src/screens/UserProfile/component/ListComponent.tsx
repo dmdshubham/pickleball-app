@@ -30,12 +30,19 @@ const ListComponent = ({
   return (
     <View style={styles.container}>
       <View style={styles.imageView}>
-        {/* {item?.imageUrl ? ( */}
-        <Image
-          source={item.imageUrl ? item.imageUrl : CHAT_USER_DEFAULT_PIC}
-          resizeMode={ResizeMode.cover}
-          style={styles.userImageUrl}
-        />
+        {item?.profile_image ? (
+          <Image
+            source={{ uri: item.profile_image }}
+            resizeMode={ResizeMode.cover}
+            style={styles.userImageUrl}
+          />
+        ) : (
+          <Image
+            source={CHAT_USER_DEFAULT_PIC}
+            resizeMode={ResizeMode.cover}
+            style={styles.userImageUrl}
+          />
+        )}
       </View>
       <View style={styles.marginLeft16}>
         <Text

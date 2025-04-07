@@ -1,18 +1,15 @@
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { FlatList, View, TouchableOpacity, Image } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
-import {
-  ownProfileMoreOptionData,
-  FriendOption,
-} from '../../../data/DummyDataList';
+import { FriendOption } from '../../../data/DummyDataList';
 import { Alignment, Color, ProfileEnum } from '@constants/common';
 import { ProfileOptionModalProps } from './types';
 import { useTranslation } from 'react-i18next';
-import { Labels } from '@constants/labels';
 import { CrossIcon, DefaultUserImg } from '@assets/images';
 import Palette from '@screens/Chats/theme/Palette';
+import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 
 const ProfileOptionModal = ({
   isSheetVisible,
@@ -24,7 +21,12 @@ const ProfileOptionModal = ({
   selectedItem,
 }: ProfileOptionModalProps) => {
   const { t } = useTranslation();
+  const { getBlockList, blockUserList } = useBlockedAccounts();
+  console.log('blockUserList', blockUserList);
 
+  useEffect(() => {
+    isSheetVisible ? getBlockList() : null;
+  }, [isSheetVisible]);
   const handlePress = (key: string) => {
     setSheetVisible(false);
     switch (key) {
@@ -44,19 +46,28 @@ const ProfileOptionModal = ({
     }
   };
 
-  const renderItem = ({ item }: any) => (
-    <TouchableOpacity
-      style={styles.editPhotoView}
-      onPress={() => handlePress(item.key)}>
-      <Text
-        content={item.label}
-        style={[
-          styles.editSubText,
-          item.id === '4' ? { color: Palette.error300 } : null,
-        ]}
-      />
-    </TouchableOpacity>
-  );
+  const renderItem = ({ item }: any) => {
+    let isBlocked = false;
+    blockUserList?.length > 0
+      ? blockUserList.map(
+          item => (isBlocked = item?.uuid === selectedItem?.uuid),
+        )
+      : null;
+
+    return (
+      <TouchableOpacity
+        style={styles.editPhotoView}
+        onPress={() => handlePress(item.key)}>
+        <Text
+          content={isBlocked ? 'unblock' : item.label}
+          style={[
+            styles.editSubText,
+            item.id === '4' ? { color: Palette.error300 } : null,
+          ]}
+        />
+      </TouchableOpacity>
+    );
+  };
 
   return (
     <CustomBottomSheet

@@ -97,13 +97,13 @@ const MyAccount = () => {
       case 'Labels.myAccount.termAndConditions':
         navigateToWebPage({
           url: Links.Term_Condition_Url,
-          title: 'Labels.myAccount.termAndConditions',
+          title: 'Buttons.BACK',
         });
         break;
       case 'Labels.myAccount.privacyPolicy':
         navigateToWebPage({
           url: Links.Privacy_Policy_Url,
-          title: 'Labels.myAccount.privacyPolicy',
+          title: 'Buttons.BACK',
         });
         break;
       case 'Labels.myAccount.help&Support':
@@ -117,6 +117,12 @@ const MyAccount = () => {
           title: Labels.ratings.Dupr,
           rightText: Labels.ratings.Help,
           from: screens.MY_ACCOUNT,
+        });
+        break;
+      case 'Labels.myAccount.DMCA':
+        navigateToWebPage({
+          url: Links.DMCA_Url,
+          title: 'Buttons.BACK',
         });
         break;
       case 'Labels.myAccount.logout':

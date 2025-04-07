@@ -16,6 +16,7 @@ import NoDataComponent from '@components/NoDataComponent';
 import useFollowUser from '@redux/hooks/useFollowUser';
 import { resendInvite } from '../reducers/handlePendingInviteSlice';
 import { deletePendingInvite } from '../reducers/deletePendingInviteSlice';
+import { Durations } from '@constants/common';
 
 const PendingInvite = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -44,8 +45,10 @@ const PendingInvite = () => {
   };
 
   const handleDeleteInvite = () => {
-    dispatch(deletePendingInvite(userId));
     setIsVisible(false);
+    setTimeout(() => {
+      dispatch(deletePendingInvite(userId));
+    }, Durations.Low);
   };
   return (
     <SafeAreaView style={styles.safeAreaStyle}>
