@@ -58,6 +58,8 @@ export interface FriendItem {
   email?: string;
   handle?: string | null;
   is_followed?: boolean;
+  state_abbreviation: string;
+  country_abbreviation: string;
 }
 export interface RouteParams {
   inviteMemberList?: FriendListTypes[];
