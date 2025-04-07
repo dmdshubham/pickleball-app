@@ -7,6 +7,7 @@ import { Links } from '@constants/links';
 import usePostRatings from '@redux/hooks/usePostRatings';
 import { Labels } from '@constants/labels';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
+import { Durations } from '@constants/common';
 
 interface CommonWebviewProps {
   navigateToDuprSuccess?: () => void;
@@ -31,7 +32,7 @@ const CommonWebView = ({ navigateToDuprSuccess, url }: CommonWebviewProps) => {
       dispatch(setDuprData(parsedData));
       setTimeout(async () => {
         await getUserRatings();
-      }, 500);
+      }, Durations.Low);
     } catch (error) {
       console.error(error);
     }
