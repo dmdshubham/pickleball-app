@@ -23,6 +23,7 @@ import {
   TouchableOpacity,
   TouchableWithoutFeedback,
   View,
+  ViewStyle,
 } from 'react-native';
 import { Calendar, DateData } from 'react-native-calendars';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
@@ -36,6 +37,7 @@ interface DateMonthComponentTypes {
   minimumTime: string;
   minimumDate: DateData | null;
   setSelectedTime: (val: string) => void;
+  dateInputStyle?: ViewStyle;
 }
 
 const DateTimeComponent = ({
@@ -45,6 +47,7 @@ const DateTimeComponent = ({
   selectedTime,
   minimumTime,
   minimumDate,
+  dateInputStyle,
 }: DateMonthComponentTypes) => {
   const [showCalendar, setShowCalendar] = useState<boolean>(false);
 
@@ -89,7 +92,7 @@ const DateTimeComponent = ({
           style={{ width: Percentages.percent48 }}
           activeOpacity={Opacity.opacity7}
           onPress={() => setShowCalendar(true)}>
-          <View style={styles.dateTextContainer}>
+          <View style={[styles.dateTextContainer, dateInputStyle]}>
             <Text
               content={
                 selectedDate
