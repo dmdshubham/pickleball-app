@@ -1,14 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  TouchableOpacity,
+  // TouchableOpacity,
   View,
   FlatList,
   Modal,
   StyleSheet,
 } from 'react-native';
 import globalStyles from '@styles/globalStyles';
-import CloseGray from '@assets/images/closeGray';
-import SearchBar from '@screens/ProfileFavCourts/SearchBar';
+// import CloseGray from '@assets/images/closeGray';
+// import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { push } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import { USER_PROFILE } from '@constants/screens';
@@ -23,6 +23,9 @@ import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
 import { ItemProps, SearchUserForBlockProps } from '../types';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { Color } from '@constants/common';
+import Header from '@components/Header';
+import SearchBar from '@components/NewSearchBar';
+import RenderUser from '../renderUser';
 
 const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
   const { t } = useTranslation();
@@ -76,14 +79,16 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
   };
 
   const renderContactItem = ({ item }: any) => (
-    <UserForBlock
-      contact={item}
-      onBlock={() => handleBlock(item)}
+    <RenderUser
+      item={item}
+      handleUnblock={() => handleBlock(item)}
       onPressUser={() =>
         push(USER_PROFILE, {
           userId: item?.uuid,
         })
       }
+      title={t('Labels.contacts.block')}
+      style={styles.listItemContainer}
     />
   );
 
@@ -105,48 +110,55 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
       animationType="fade"
       onRequestClose={() => setSheetVisible(false)}>
       <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
-        <TouchableOpacity
-          onPress={() => setSheetVisible(false)}
-          style={styles.skipButton}>
-          <CloseGray />
-        </TouchableOpacity>
-        <View style={styles.searchContainer}>
-          <SearchBar
-            searchText={searchText}
-            handleSearch={val => setCurrentSearchText(val)}
-            placeHolder={`${t('Labels.contacts.searchPlayers')}`}
-            autoFocus={false}
-            isNumberAccept={true}
+        <Header
+          goBack={() => setSheetVisible(false)}
+          title={t('Buttons.BACK')}
+          titleStyle={styles.headerTitle}
+          containerStyle={styles.headerContainer}
+        />
+        <View style={styles.subContainer}>
+          <View style={styles.searchContainer}>
+            <SearchBar
+              searchText={searchText}
+              handleSearch={val => setCurrentSearchText(val)}
+              placeHolder={`${t('Labels.contacts.searchUser')}`}
+              autoFocus={false}
+              isNumberAccept={true}
+              style={styles.searchBox}
+              titleStyle={styles.searchTitle}
+            />
+          </View>
+
+          <FlatList
+            data={others}
+            extraData={others}
+            renderItem={renderContactItem}
+            keyExtractor={item => item?.uuid}
+            contentContainerStyle={styles.listContainer}
+            ItemSeparatorComponent={() => <View style={styles.sepreterView} />}
+            onEndReachedThreshold={0.5}
+            onEndReached={handleLoadMore}
+            onMomentumScrollBegin={resetMomentumFlag}
+            style={styles.innerContainer}
+            ListFooterComponent={() =>
+              loadingMore ? <PaginationFooter /> : null
+            }
+          />
+          <AlertModal
+            isSheetVisible={alertModal}
+            setSheetVisible={setAlertModal}
+            alertFor={alertFor}
+            blockUser={blockUser}
+          />
+          <ActivityIndicatorComponent
+            style={{
+              ...StyleSheet.absoluteFillObject,
+              backgroundColor: Color.transparentBlack80Percent,
+            }}
+            visible={loading}
+            withModal={false}
           />
         </View>
-
-        <FlatList
-          data={others}
-          extraData={others}
-          renderItem={renderContactItem}
-          keyExtractor={item => item?.uuid}
-          ItemSeparatorComponent={() => <View style={styles.sepreterView} />}
-          onEndReachedThreshold={0.5}
-          onEndReached={handleLoadMore}
-          onMomentumScrollBegin={resetMomentumFlag}
-          ListFooterComponent={() =>
-            loadingMore ? <PaginationFooter /> : null
-          }
-        />
-        <AlertModal
-          isSheetVisible={alertModal}
-          setSheetVisible={setAlertModal}
-          alertFor={alertFor}
-          blockUser={blockUser}
-        />
-        <ActivityIndicatorComponent
-          style={{
-            ...StyleSheet.absoluteFillObject,
-            backgroundColor: Color.transparentBlack80Percent,
-          }}
-          visible={loading}
-          withModal={false}
-        />
       </CommonSafeAreaView>
     </Modal>
   );
