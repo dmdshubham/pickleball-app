@@ -139,7 +139,7 @@ const AddCourt = ({
         <View style={styles.modalView}>
           <View style={styles.textView}>
             <Text
-              content="Select Courts"
+              content="Labels.setStatus.Select_Courts"
               fontFamily={Fonts.workSansSemiBold}
               fontSize={FontSizes.fontMedium3}
               color={Color.white}

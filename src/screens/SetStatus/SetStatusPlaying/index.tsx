@@ -39,7 +39,11 @@ import { t } from 'i18next';
 import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 
-const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
+const SetStatusPlaying = ({
+  onCourtSelect,
+  setVisibility,
+  visibility,
+}: SetStatusPlayingProps) => {
   const [selectedCourt, setSelectedCourt] = useState(null);
   const { status } = useSelector(
     (state: RootState) => state?.reducer?.userStatus,
@@ -52,6 +56,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const [totalCourts, setTotalCourts] = useState(0);
   const [searchText, setSearchText] = useState('');
   const [filteredData, setfilteredData] = useState([]);
+
   const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
     useFetchCombinedCourts();
   const listData = courtsData?.locations;
@@ -174,7 +179,12 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
         )}
         <View style={styles.locationContainer}>
           <>
-            {listData.length > 0 ? <SetStatusToggle /> : null}
+            {listData.length > 0 ? (
+              <SetStatusToggle
+                setVisibility={setVisibility}
+                visibility={visibility}
+              />
+            ) : null}
 
             <View style={globalStyles.marginTop24} />
             {listData.length > 0 ? (

@@ -23,6 +23,8 @@ const SetStatusAvailable = ({
   onSelectCourts,
   onSelectTimes,
   onSave,
+  setVisibility,
+  visibility,
 }: SetStatusCallbackProps) => {
   const [currentStep, setCurrentStep] = useState(CourtAndTimeListType.COURTS);
   const [selectedCourts, setSelectedCourts] = useState<Court[]>([]);
@@ -61,7 +63,7 @@ const SetStatusAvailable = ({
   return (
     <>
       <View style={globalStyles.marginTop16} />
-      <SetStatusToggle />
+      <SetStatusToggle setVisibility={setVisibility} visibility={visibility} />
       <FlatList
         data={flatListData}
         style={styles.container}

@@ -1,12 +1,21 @@
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes, Spacing } from '@constants/common';
+import { Color, CountInt, Fonts, FontSizes, Spacing } from '@constants/common';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-const SetStatusToggle = () => {
-  const [canAnyoneCanSee, setCanAnyoneCanSee] = useState<boolean>(true);
-  const [canMyFriendsCanSee, setCanMyFriendsCanSee] = useState<boolean>(false);
+const SetStatusToggle = ({ setVisibility, visibility }) => {
+  const [canAnyoneCanSee, setCanAnyoneCanSee] = useState<boolean>(
+    visibility === 0,
+  );
+  const [canMyFriendsCanSee, setCanMyFriendsCanSee] = useState<boolean>(
+    visibility === 1,
+  );
+
+  useEffect(() => {
+    setCanAnyoneCanSee(visibility === CountInt.count0);
+    setCanMyFriendsCanSee(visibility === CountInt.count1);
+  }, [visibility]);
 
   const handleSelection = () => {
     switch (true) {
@@ -28,6 +37,16 @@ const SetStatusToggle = () => {
         break;
     }
   };
+
+  useEffect(() => {
+    let visible = CountInt.count0;
+    if (canMyFriendsCanSee) {
+      visible = CountInt.count1;
+    } else {
+      visible = CountInt.count0;
+    }
+    setVisibility(visible);
+  }, [canAnyoneCanSee, canMyFriendsCanSee]);
 
   const toggleButton = (toggleSwitch: boolean, onSwitch: () => void) => {
     return (

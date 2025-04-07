@@ -12,7 +12,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { getPendingRequestList } from '@screens/Friends/reducers/pendingRequestSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { handleRequest } from '../reducers/handleRequestSlice';
+import {
+  clearhandleRequestState,
+  handleRequest,
+} from '../reducers/handleRequestSlice';
 import NoDataComponent from '@components/NoDataComponent';
 import { useIsFocused } from '@react-navigation/native';
 
@@ -29,12 +32,16 @@ const RequestList = () => {
     (state: RootState) => state.reducer.handleRequestSlice,
   );
   const isFocused = useIsFocused();
+  const handleSearch = (value: string) => setSearchText(value);
+
   useEffect(() => {
     if (isFocused || state?.success) {
       dispatch(getPendingRequestList());
     }
+
+    return () => dispatch(clearhandleRequestState());
   }, [isFocused, state?.success]);
-  const handleSearch = (value: string) => setSearchText(value);
+
   useEffect(() => {
     if (pendingRequestData) {
       setFilteredData(pendingRequestData?.data);
@@ -57,6 +64,7 @@ const RequestList = () => {
       friend_user_id: id ?? declineFriendId,
       approve: id ? true : false,
     };
+    dispatch(clearhandleRequestState());
     dispatch(handleRequest(params));
   };
   const handleDeclineRequest = (id: string) => {
