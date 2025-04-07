@@ -27,10 +27,21 @@ export const eventTourneyDataFactory = (
     id: json?.uuid,
     logo: json?.logo,
     url: json?.url,
-    location: `${json?.location_city}, ${json?.location_state}, ${json?.location_country}`,
+    location:
+      json?.location_city && json?.location_state && json?.location_country
+        ? `${json?.location_city}, ${json?.location_state}, ${json?.location_country}`
+        : json?.location_city && json?.location_state
+          ? `${json?.location_city}, ${json?.location_state}`
+          : json?.location_city
+            ? `${json?.location_city}`
+            : json?.location_state
+              ? `${json?.location_state}`
+              : json?.location_country
+                ? `${json?.location_country}`
+                : '',
     title: json?.title,
-    startDate: moment(json?.start_datetime).format(DateFormat.MMM_DD_YYYY),
-    endDate: moment(json?.end_datetime).format(DateFormat.MMM_DD_YYYY),
+    startDate: moment.utc(json?.start_datetime).format(DateFormat.MMM_DD_YYYY),
+    endDate: moment.utc(json?.end_datetime).format(DateFormat.MMM_DD_YYYY),
   }));
 };
 
@@ -51,10 +62,17 @@ export const eventLeaguesDataFactory = (
     id: json?.uuid,
     logo: json?.logo,
     url: json?.url,
-    address1: `${json?.location_city}, ${json?.location_state}`,
+    address1:
+      json?.location_city && json?.location_state
+        ? `${json?.location_city}, ${json?.location_state}`
+        : json?.location_city
+          ? `${json?.location_city}`
+          : json?.location_state
+            ? `${json?.location_state}`
+            : '',
     address2: `${json?.location_country}`,
     title: json?.title,
-    startDate: moment(json?.start_datetime).format(DateFormat.MMM_DD_YYYY),
-    endDate: moment(json?.end_datetime).format(DateFormat.MMM_DD_YYYY),
+    startDate: moment.utc(json?.start_datetime).format(DateFormat.MMM_DD_YYYY),
+    endDate: moment.utc(json?.end_datetime).format(DateFormat.MMM_DD_YYYY),
   }));
 };
