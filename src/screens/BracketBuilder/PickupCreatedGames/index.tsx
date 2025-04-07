@@ -259,10 +259,10 @@ const PickupCreatedGames = () => {
       );
       // Update stats tab label
       filteredTabs = filteredTabs.map(tab =>
-        tab.id === 'stats' ? { ...tab, label: 'Pool Stats' } : tab,
+        tab.id === 'stats' ? { ...tab, label: 'Leaderboard' } : tab,
       );
       // Add Final tab
-      filteredTabs.push({ id: 'final', label: 'Final', icon: <StatsIcon /> });
+      filteredTabs.push({ id: 'final', label: 'Final Standings', icon: <StatsIcon /> });
     }
 
     return filteredTabs;

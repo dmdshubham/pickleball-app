@@ -154,11 +154,12 @@ export const InviteAcceptedSheet = ({
               width={Percentages.percent45}
               color={Color.white}
               title="Buttons.SAVE"
-              role={ButtonRole.primary}
+              role={updateStatus ? ButtonRole.primary : ButtonRole.default}
               onPress={onPressSaveButton}
               activeOpacity={Opacity.opacity8}
               loading={isLoading}
               showLoadingIndicator
+              disabled={!updateStatus}
             />
           </View>
         </View>

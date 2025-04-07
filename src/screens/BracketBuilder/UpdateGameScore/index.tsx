@@ -207,7 +207,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                 <EditableScoreCard
                   scoreListContentContainer={[
                     updateScoreStyles.scoreListContainerStyle,
-                    (isSingleRound || isiOS) && globalStyles.flex1,
+                    isSingleRound && globalStyles.flex1,
                   ]}
                   listStyle={updateScoreStyles.scoreListStyle}
                   matchesScoreCard
