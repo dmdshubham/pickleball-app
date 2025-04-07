@@ -607,6 +607,7 @@ export const FriendOption = [
     id: '4',
     label: 'Block account',
     key: ProfileEnum.block,
+    labelUnBlock: 'Unblock account',
   },
 ];
 export const ownProfileMoreOptionData = [

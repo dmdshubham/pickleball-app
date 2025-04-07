@@ -22,12 +22,11 @@ const ProfileOptionModal = ({
 }: ProfileOptionModalProps) => {
   const { t } = useTranslation();
   const { getBlockList, blockUserList } = useBlockedAccounts();
-  console.log('blockUserList', blockUserList);
 
   useEffect(() => {
     isSheetVisible ? getBlockList() : null;
   }, [isSheetVisible]);
-  const handlePress = (key: string) => {
+  const handlePress = (key: string, isBlocked?: boolean) => {
     setSheetVisible(false);
     switch (key) {
       case ProfileEnum.share:
@@ -37,7 +36,7 @@ const ProfileOptionModal = ({
         onPressUnFriend();
         break;
       case ProfileEnum.block:
-        onPressBlock();
+        onPressBlock(isBlocked);
         break;
       case ProfileEnum.manageNotifications:
         onPressManageNotifications();
@@ -47,19 +46,19 @@ const ProfileOptionModal = ({
   };
 
   const renderItem = ({ item }: any) => {
-    let isBlocked = false;
-    blockUserList?.length > 0
-      ? blockUserList.map(
-          item => (isBlocked = item?.uuid === selectedItem?.uuid),
-        )
-      : null;
+    let isBlocked =
+      blockUserList?.length > 0
+        ? blockUserList.map(item => item?.uuid === selectedItem?.uuid)
+        : null;
 
     return (
       <TouchableOpacity
         style={styles.editPhotoView}
-        onPress={() => handlePress(item.key)}>
+        onPress={() => handlePress(item.key, isBlocked[0])}>
         <Text
-          content={isBlocked ? 'unblock' : item.label}
+          content={
+            item.id === '4' && isBlocked[0] ? item?.labelUnBlock : item.label
+          }
           style={[
             styles.editSubText,
             item.id === '4' ? { color: Palette.error300 } : null,

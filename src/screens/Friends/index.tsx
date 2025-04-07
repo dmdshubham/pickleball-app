@@ -23,6 +23,7 @@ import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
 import { getLocationAndTime } from '@utils/commonUtils';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
+import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -32,7 +33,8 @@ const Friends = () => {
     const [alertFor, setAlertFor] = useState('');
     const [alertModal, setAlertModal] = useState(false);
     const [blockUserId, setBlockUserId] = useState<string | null>(null);
-  
+    const [isBlocked, setIsBlocked] = useState<boolean | null>(null);
+    
   const friendsRequests = 0;
   const pendingInvites = 0;
 
@@ -46,6 +48,7 @@ const Friends = () => {
   
   const dispatch = useDispatch()
   const { handleBlockUser } = useBlockUser();
+  const {handleUnblockUser} = useUnblockUser()
  useEffect(() => {
     if (isFocused || state?.success) {
       dispatch(getFriendList())
@@ -79,19 +82,22 @@ const onPressUnFriend = () => {
 }
 
 
-  const onPressBlock = () => {
-    setAlertFor(t('Labels.contacts.block'));
+  const onPressBlock = (isBlocked?: boolean) => {
+    setAlertFor(isBlocked ? t('Labels.contacts.unBlock') :  t('Labels.contacts.block'));
     setAlertModal(true);
+
   };
-  const handleBlock = (item: ItemProps) => {
+  const handleBlock = (item: ItemProps, isBlocked?: boolean) => {
     if (item?.uuid) {
-      onPressBlock();
+      onPressBlock(isBlocked);
+      setIsBlocked(isBlocked);
       setBlockUserId(item?.uuid);
-    }
+    } 
   };
 
   const blockUser = () => {
-    blockUserId ? handleBlockUser(blockUserId) : null;
+    
+    blockUserId ? isBlocked ? handleUnblockUser(selectedItem?.uuid) : handleBlockUser(blockUserId) : null;
     setAlertModal(false);
   };
   const renderItem = ({ item }) => (
@@ -173,7 +179,7 @@ const onPressUnFriend = () => {
         selectedItem={selectedItem}
         onPressShare={() => {}}
         onPressUnFriend={() => onPressUnFriend()}
-        onPressBlock={() => handleBlock(selectedItem) }
+        onPressBlock={(isBlocked) => handleBlock(selectedItem, isBlocked) }
         onPressManageNotifications={() => {}}
       />
               <AlertModal
