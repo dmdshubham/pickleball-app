@@ -1,10 +1,6 @@
 import DropdownList from '@components/DropdownList';
 import Text from '@components/Text';
-import {
-  Color,
-  MapRadius,
-  ToastEnumType,
-} from '@constants/common';
+import { Color, MapRadius, ToastEnumType } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import { Pressable, View } from 'react-native';
 import { styles } from '../styles';
@@ -30,7 +26,7 @@ const PlayerProfile = ({
   location,
   onChangeProfileData,
   playerProfileData,
-  preSelectedLocation
+  preSelectedLocation,
 }: PlayerProfileProps) => {
   const googlePlacesRef = useRef(null);
   const { t } = useTranslation();
@@ -49,25 +45,26 @@ const PlayerProfile = ({
 
   useEffect(() => {
     dispatch(fetchGameDictionaryInfo());
-    if(playerProfileData.players_type){
-      const selectedPlayerType = gameDictionary?.players_types.find((playerType)=> playerType.id === playerProfileData.players_type)
+    if (playerProfileData.players_type) {
+      const selectedPlayerType = gameDictionary?.players_types.find(
+        playerType => playerType.id === playerProfileData.players_type,
+      );
       setPlayerType(selectedPlayerType?.player_type ?? '');
-    }
-    else{
+    } else {
       setPlayerType(gameDictionary?.players_types[0]?.player_type);
     }
-    if(playerProfileData.game_format){
-      const selectedGamFormat = gameDictionary?.game_formats.find((gameFormat)=> gameFormat.id === playerProfileData.game_format)
+    if (playerProfileData.game_format) {
+      const selectedGamFormat = gameDictionary?.game_formats.find(
+        gameFormat => gameFormat.id === playerProfileData.game_format,
+      );
       setGameFormat(selectedGamFormat?.game_format ?? '');
-    }
-    else{
+    } else {
       setGameFormat(gameDictionary?.game_formats[0].game_format);
-    
     }
-    if(playerProfileData.willing_to_travel_miles){
+    if (playerProfileData.willing_to_travel_miles) {
       setSliderValue(playerProfileData.willing_to_travel_miles);
     }
-    if(preSelectedLocation?.latitude){
+    if (preSelectedLocation?.latitude) {
       const currentLocation = {
         geometry: {
           location: {
@@ -80,9 +77,9 @@ const PlayerProfile = ({
     }
   }, []);
 
-  useEffect(()=>{
+  useEffect(() => {
     onChangeProfileData(ApiKeys.WILLING_TO_TRAVEL, Math.round(sliderValue));
-  },[sliderValue])
+  }, [sliderValue]);
 
   const changePlayerType = (selectedItem: object) => {
     setPlayerType(selectedItem?.player_type ?? '');
@@ -94,18 +91,25 @@ const PlayerProfile = ({
     onChangeProfileData(ApiKeys.GAME_FORMAT, selectedItem.id);
   };
 
-  const onUpdateLocation = async(LocDetails) => {
-    onChangeProfileData(ApiKeys.LONGITUDE, LocDetails?.geometry?.location?.lng || 0);
-    onChangeProfileData(ApiKeys.LATITUDE, LocDetails?.geometry?.location?.lat || 0);
-    if(LocDetails?.geometry?.location?.lng){
+  const onUpdateLocation = async LocDetails => {
+    onChangeProfileData(
+      ApiKeys.LONGITUDE,
+      LocDetails?.geometry?.location?.lng || 0,
+    );
+    onChangeProfileData(
+      ApiKeys.LATITUDE,
+      LocDetails?.geometry?.location?.lat || 0,
+    );
+    if (LocDetails?.geometry?.location?.lng) {
       const addr = await getGeocodeFromLatLng(
         LocDetails?.geometry?.location?.lat,
         LocDetails?.geometry?.location?.lng,
-    );
-    onChangeProfileData(ApiKeys.CITY,  addr?.state || addr?.city);
-    onChangeProfileData(ApiKeys.STATE, addr?.country);
-  }
-  }
+      );
+      onChangeProfileData(ApiKeys.CITY, addr?.city ?? '');
+      onChangeProfileData(ApiKeys.STATE, addr?.state ?? '');
+      onChangeProfileData(ApiKeys.COUNTRY, addr?.country ?? '');
+    }
+  };
 
   return (
     <View style={styles.paddingBottom150}>
@@ -122,7 +126,7 @@ const PlayerProfile = ({
             onUpdateLocation(details);
           }}
           onFail={error => {
-            ShowGlobalToast(error, ToastEnumType.error)
+            ShowGlobalToast(error, ToastEnumType.error);
           }}
           query={{
             key: `${Config.GOOOGLE_KEY}`,
@@ -136,7 +140,7 @@ const PlayerProfile = ({
             onChangeText: text => {
               setInputText(text);
             },
-          clearButtonMode:ClearButtonMode.never
+            clearButtonMode: ClearButtonMode.never,
           }}
           renderRightButton={() =>
             inputText ? (

@@ -523,12 +523,12 @@ export const Labels = {
     Private: 'Private',
     Update_Court: 'Update court image',
     Add_Court: 'Add court image',
-    Court_Type:'Court Types',
-    Surface:'Surface',
-    Access:'Access',
-    Show:'Show',
-    Court_Number:'Number',
-    AccessReservation: 'This location accepts reservations'
+    Court_Type: 'Court Types',
+    Surface: 'Surface',
+    Access: 'Access',
+    Show: 'Show',
+    Court_Number: 'Number',
+    AccessReservation: 'This location accepts reservations',
   },
   exploreCourtScreen: {
     Filters: 'Filters',
@@ -755,6 +755,7 @@ export const ApiKeys = {
   LONGITUDE: 'longitude',
   CITY: 'city',
   STATE: 'state',
+  COUNTRY: 'country',
 };
 
 export const InputFieldError = {
