@@ -68,6 +68,7 @@ export interface Court {
   channel_url: string;
   state_abbreviation: string;
   country_abbreviation: string;
+  is_favorite:boolean
 }
 
 export interface Location {
@@ -311,6 +312,7 @@ export interface LocationValidation {
     state?: string;
     zipcode?: string;
     flags?: Array<string>;
+    count_friends_playing?: number;
   }>;
 }
 export interface UserDataTypeProps {

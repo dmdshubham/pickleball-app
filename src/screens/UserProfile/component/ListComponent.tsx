@@ -7,7 +7,7 @@ import {
 } from '@constants/common';
 import { styles } from './styles';
 import { Image, View } from 'react-native';
-import { DefaultUserImg } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import Text from '@components/Text';
 import Button from '@components/Button';
 import { getLocationAndTime } from '@utils/commonUtils';
@@ -30,18 +30,12 @@ const ListComponent = ({
   return (
     <View style={styles.container}>
       <View style={styles.imageView}>
-        {item?.imageUrl ? (
-          <Image
-            source={{ uri: item.imageUrl }}
-            resizeMode={ResizeMode.cover}
-            style={styles.userImageUrl}
-          />
-        ) : (
-          <DefaultUserImg
-            height={Dimension.medium4}
-            width={Dimension.medium4}
-          />
-        )}
+        {/* {item?.imageUrl ? ( */}
+        <Image
+          source={item.imageUrl ? item.imageUrl : CHAT_USER_DEFAULT_PIC}
+          resizeMode={ResizeMode.cover}
+          style={styles.userImageUrl}
+        />
       </View>
       <View style={styles.marginLeft16}>
         <Text

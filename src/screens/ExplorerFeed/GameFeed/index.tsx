@@ -130,7 +130,6 @@ const GameFeed = () => {
     }
   }, [location]);
 
-
   useEffect(() => {
     if (searchedLocation) {
       setLocation(searchedLocation);
@@ -385,6 +384,7 @@ const GameFeed = () => {
         showBottomSheet={true}
         favCourtIds={[]}
         isFullScreenMap={true}
+        isCurrentLocationMarker={false}
       />
     );
   };
