@@ -312,6 +312,7 @@ export interface LocationValidation {
     state?: string;
     zipcode?: string;
     flags?: Array<string>;
+    count_friends_playing?: number;
   }>;
 }
 export interface UserDataTypeProps {

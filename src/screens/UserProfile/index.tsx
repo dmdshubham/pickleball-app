@@ -122,6 +122,7 @@ import moment from 'moment';
 import ComingSoonModal from '@components/ComingSoonModal';
 import ShareLinkModal from './component/ShareLinkModal';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -141,13 +142,12 @@ const UserProfile = ({}) => {
   const { handleUnblockUser, unblockUserData } = useUnblockUser();
   const [showIndicator, setShowIndicator] = useState<boolean>(false);
 
-  const {
-    userData,
-    paddleData,
-    loading,
-    getUserProfileDetails,
-    getUserPaddleDetails,
-  } = useGetUserProfile();
+  const { paddleData, loading, getUserProfileDetails, getUserPaddleDetails } =
+    useGetUserProfile();
+
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
   const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
@@ -193,6 +193,13 @@ const UserProfile = ({}) => {
       setDuprSkinnySinglesRating(data?.skinny_singles_rating);
     }
   }, [data, userRatings]);
+  const { getUserDetailAPI } = useGetUserDetails();
+
+  useEffect(() => {
+    if (isFocused) {
+      getUserDetailAPI();
+    }
+  }, [isFocused]);
   useEffect(() => {
     if (data?.ratings?.dupr_id) {
       getUserRatings();
@@ -460,6 +467,12 @@ const UserProfile = ({}) => {
       return <OnTheCourt extraStyle={extraStyle} />;
     }
   };
+  const getAddress = () => {
+    const { city = '', state, country } = data;
+    const stateVar = state ? `, ${state}` : '';
+    const countryVar = country ? `, ${country}` : '';
+    return `${city}${stateVar}${countryVar}`;
+  };
 
   return (
     <CommonSafeAreaView style={styles.container}>
@@ -536,10 +549,7 @@ const UserProfile = ({}) => {
           </View>
           <View style={styles.addressContainer}>
             {data?.city ? (
-              <Text
-                content={`${data?.city}, ${data?.state} | `}
-                style={styles.userLocation}
-              />
+              <Text content={getAddress()} style={styles.userLocation} />
             ) : data?.state ? (
               <Text content={`${data?.state}`} style={styles.userLocation} />
             ) : null}
