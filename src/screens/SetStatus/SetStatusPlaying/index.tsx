@@ -1,43 +1,50 @@
+import Text from '@components/Text';
+import {
+  Color,
+  CountInt,
+  Fonts,
+  FontSizes,
+  Length,
+  MapRadius,
+  PointValue,
+  Spacing,
+  Timeout,
+} from '@constants/common';
+import { FlatList, TouchableOpacity, View } from 'react-native';
+import { styles } from './styles';
+import { useDispatch, useSelector } from 'react-redux';
+import { useEffect, useState } from 'react';
 import {
   FavouriteSelected,
   LocBlack,
   RadioSelected,
   RadioUnseleted,
 } from '@assets/images';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import Card from '@components/Card';
-import KeyboardAvoidView from '@components/KeyboardAvoidingView';
-import SearchBar from '@components/NewSearchBar';
-import PaginationFooter from '@components/PaginationFooter';
-import SetStatusToggle from '@components/SetStatusToggle';
-import Text from '@components/Text';
-import TouchableOpacity from '@components/Touchable';
-import {
-  Color,
-  Fonts,
-  FontSizes,
-  Length,
-  PointValue,
-  Spacing,
-  Timeout,
-} from '@constants/common';
-import { isiOS } from '@constants/platform';
-import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
-import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
-import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
+import { SetStatusPlayingProps } from './types';
 import { RootState } from '@redux/store';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
-import globalStyles from '@styles/globalStyles';
 import { isGuestUser } from '@utils/authRoles';
+import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
 import { navigate } from '@utils/navUtils';
+import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
+import { useFetchCourts } from '@redux/hooks/useFetchCourts';
+import { setCourts } from '@redux/reducers/courtsSlice';
+import PaginationFooter from '@components/PaginationFooter';
+import { isiOS } from '@constants/platform';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import Card from '@components/Card';
+import SetStatusToggle from '@components/SetStatusToggle';
+import globalStyles from '@styles/globalStyles';
+import SearchBar from '@components/NewSearchBar';
 import { t } from 'i18next';
-import { useEffect, useState } from 'react';
-import { FlatList, View } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
-import { styles } from './styles';
-import { SetStatusPlayingProps } from './types';
+import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
+import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 
-const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
+const SetStatusPlaying = ({
+  onCourtSelect,
+  setVisibility,
+  visibility,
+}: SetStatusPlayingProps) => {
   const [selectedCourt, setSelectedCourt] = useState(null);
   const { status } = useSelector(
     (state: RootState) => state?.reducer?.userStatus,
@@ -50,6 +57,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const [totalCourts, setTotalCourts] = useState(0);
   const [searchText, setSearchText] = useState('');
   const [filteredData, setfilteredData] = useState([]);
+
   const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
     useFetchCombinedCourts();
   const listData = courtsData?.locations;
@@ -107,7 +115,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
                 />
                 <Text
                   content={
-                    item?.count_friends_playing > 0
+                    item?.count_friends_playing > CountInt.count0
                       ? `${item?.count_friends_playing} ${t('Labels.exploreScreen.FriendsPlaying')}`
                       : item?.count_friends_playing +
                         ` ${t('Labels.exploreScreen.friend')} ${t('Labels.exploreScreen.Playing')}`
@@ -172,10 +180,15 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
         )}
         <View style={styles.locationContainer}>
           <>
-            {listData.length > 0 ? <SetStatusToggle /> : null}
+            {listData.length > CountInt.count0 ? (
+              <SetStatusToggle
+                setVisibility={setVisibility}
+                visibility={visibility}
+              />
+            ) : null}
 
             <View style={globalStyles.marginTop24} />
-            {listData.length > 0 ? (
+            {listData.length > CountInt.count0 ? (
               <Text
                 content="Labels.setStatus.Select_Courts"
                 fontFamily={Fonts.workSansSemiBold}
@@ -185,13 +198,18 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
                 style={globalStyles.marginBottom11}
               />
             ) : null}
-            {listData.length > 0 ? (
+            {listData.length > CountInt.count0 ? (
               <SearchBar
                 searchText={searchText}
                 handleSearch={handleSearch}
                 placeHolder={'Placeholders.SEARCH_COURT'}
               />
             ) : null}
+            {!loading &&
+              filteredData.length === CountInt.count0 &&
+              listData?.length > CountInt.count0 && (
+                <NoCourtData addCourtPress={addCourtPress} />
+              )}
             <FlatList
               data={searchText ? filteredData : listData}
               keyExtractor={(item, index) => `${item.location_id}_${index}`}
@@ -201,14 +219,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
               onEndReachedThreshold={PointValue.point5}
               showsVerticalScrollIndicator={false}
               scrollEnabled
-              scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
-              ListEmptyComponent={() => {
-                !loading &&
-                  filteredData.length === 0 &&
-                  listData?.length > 0 && (
-                    <NoCourtData addCourtPress={addCourtPress} />
-                  );
-              }}
+              scrollEventThrottle={isiOS ? Timeout.Timeout700 : CountInt.count0}
               ListFooterComponent={() =>
                 isLoadMore ? <PaginationFooter /> : null
               }

@@ -1,11 +1,5 @@
 import { useCallback, useState } from 'react';
-import {
-  FlatList,
-  Linking,
-  SafeAreaView,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import Superwall from '@superwall/react-native-superwall';
 import { CrossIcon, DuprButton, Logout, PassportIcon } from '@assets/images';
 import Text from '@components/Text';
@@ -37,7 +31,6 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import Header from '@components/Header';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import MyAvailability from '@assets/images/myAvailability';
-import { alertBox } from '@utils/commonUtils';
 
 const MyAccount = () => {
   const { t } = useTranslation();
@@ -74,16 +67,11 @@ const MyAccount = () => {
     { image: <Logout />, label: 'Labels.myAccount.logout' },
   ];
 
-  const navigateToWebPage = async (url: string) => {
-    const supported = await Linking.canOpenURL(url);
-    if (supported) {
-      await Linking.openURL(url);
-    } else {
-      alertBox({
-        title: t('Labels.toast.error'),
-        message: t('Labels.toast.unableToOpenURL'),
-      });
-    }
+  const navigateToWebPage = ({ url, title }: WebPageComponentProps) => {
+    navigate(screens.WEBVIEW, {
+      url,
+      title,
+    });
   };
 
   const _handleSuperwall = useCallback(() => {
@@ -91,6 +79,7 @@ const MyAccount = () => {
   }, []);
   const userRatings = useSelector(state => state?.reducer?.getUserRatingsApi);
   const { getUserRatings } = useGetUserRatings();
+
   const handleItemClick = async (label: string) => {
     amplitudeTrackEvent(`${t(label)} clicked`, userProps, {
       screenName: screens.MY_ACCOUNT,
@@ -106,13 +95,16 @@ const MyAccount = () => {
         _handleSuperwall();
         break;
       case 'Labels.myAccount.termAndConditions':
-        navigateToWebPage(Links.Term_Condition_Url);
+        navigateToWebPage({
+          url: Links.Term_Condition_Url,
+          title: 'Labels.myAccount.termAndConditions',
+        });
         break;
       case 'Labels.myAccount.privacyPolicy':
-        navigateToWebPage(Links.Privacy_Policy_Url);
-        break;
-      case 'Labels.myAccount.DMCA':
-        navigateToWebPage(Links.DMCA_Url);
+        navigateToWebPage({
+          url: Links.Privacy_Policy_Url,
+          title: 'Labels.myAccount.privacyPolicy',
+        });
         break;
       case 'Labels.myAccount.help&Support':
         navigate(screens.HELP_SUPPORT);
@@ -121,13 +113,11 @@ const MyAccount = () => {
         navigate(screens.PADDLE_PASSPORT);
         break;
       case 'Labels.myAccount.dupr':
-        userRatings?.userRatings?.uuid
-          ? navigate(screens.FINAL_RATINGS, { from: screens.MY_ACCOUNT })
-          : navigate(screens.DUPR_CONNECTION, {
-              title: Labels.ratings.Dupr,
-              rightText: Labels.ratings.Help,
-              from: screens.MY_ACCOUNT,
-            });
+        navigate(screens.DUPR_CONNECTION, {
+          title: Labels.ratings.Dupr,
+          rightText: Labels.ratings.Help,
+          from: screens.MY_ACCOUNT,
+        });
         break;
       case 'Labels.myAccount.logout':
         setLogoutModalVisible(true);

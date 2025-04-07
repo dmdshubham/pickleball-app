@@ -13,6 +13,7 @@ import {
 import { styles } from './styles';
 import { leaderBoardStyles } from '../styles';
 import FinalStandingTable from '../components/FinalStandingTable';
+import { CountInt } from '@constants/common';
 
 interface FinalStandingsPropTypes {
   gameDayId?: string;
@@ -55,11 +56,11 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
             playerName: player?.player_one_name,
             playerProfile: player?.player_one_pic,
             stat1: player?.pool_name,
-            stat2: player?.w_percent,
+            stat2: player?.w_percent.toFixed(CountInt.count2),
             stat3: `${player.wins} - ${player.losses}` || `0 - 0`,
             stat4:
               `${player.points_earned} - ${player.points_against}` || `0 - 0`,
-            stat5: 0,
+            stat5: CountInt.count0,
           }),
         ),
       };

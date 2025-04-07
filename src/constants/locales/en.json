@@ -520,7 +520,7 @@
       "deleteMyAccount": "Delete my account",
       "deleteAccountMessage": "Are you sure you want to delete your account?",
       "accountDeleted": "Account Deleted",
-      "accountDeletedMsg": "Your account has been deleted successfully. To create a new PickleballGo account visit pickleball.com and go through the sign up process.",
+      "accountDeletedMsg": "Your account access to PickleballGo has been removed successfully. To gain access to PickleballGo again you will need to go through the signup process again.",
       "deleteAccountHeading": "Delete account",
       "logoutMessage": "Are you sure you want to logout ?",
       "personalInfo": "Personal info",

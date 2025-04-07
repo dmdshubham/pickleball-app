@@ -551,3 +551,18 @@ export interface GameDayTypeProps {
   user_status: string;
   is_waiting: boolean;
 }
+
+export interface InviteAcceptResponseTypes {
+  status: string;
+  repeated: string;
+  next_game_day: {
+    UUID: string;
+    PickupGameUUID: string;
+    StartTime: string;
+    Status: string;
+    PoolMaxCourt: number;
+    PoolSize: string;
+  };
+  is_waiting: boolean;
+  max_player: number;
+}
