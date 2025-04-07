@@ -25,6 +25,9 @@ import AlertModal from '@screens/UserProfile/component/AlertModal';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 import { getFriendsCount } from './reducers/getFriendsCountSlice';
+import ShareLinkModal from '@screens/UserProfile/component/ShareLinkModal';
+import { UserProfileLink } from '../../data/DummyDataList';
+import { Labels } from '@constants/labels';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -36,6 +39,7 @@ const Friends = () => {
     const [blockUserId, setBlockUserId] = useState<string | null>(null);
     const [isBlocked, setIsBlocked] = useState<boolean | null>(null);
     
+  const [shareModal, setShareModal] = useState<boolean>(false);
 
   const {friendsData, loading} =   useSelector(
     (state: RootState) => state.reducer.friendsListSlice,
@@ -87,6 +91,9 @@ const onPressUnFriend = () => {
      },500)
 }
 
+const onPressShare = async () => {
+  setShareModal(true);
+};
 
   const onPressBlock = (isBlocked?: boolean) => {
     setAlertFor(isBlocked ? t('Labels.contacts.unBlock') :  t('Labels.contacts.block'));
@@ -183,7 +190,7 @@ const onPressUnFriend = () => {
         blockUserId={blockUserId}
         setSheetVisible={setSheetVisible}
         selectedItem={selectedItem}
-        onPressShare={() => {}}
+        onPressShare={() =>onPressShare() }
         onPressUnFriend={() => onPressUnFriend()}
         onPressBlock={(isBlocked) => handleBlock(selectedItem, isBlocked) }
         onPressManageNotifications={() => {}}
@@ -194,6 +201,15 @@ const onPressUnFriend = () => {
           alertFor={alertFor}
           blockUser={blockUser}
         />
+
+
+      <ShareLinkModal
+        isSheetVisible={shareModal}
+        setSheetVisible={setShareModal}
+        link={`${UserProfileLink}${selectedItem?.uuid}`}
+        title={Labels.contacts.shareYourProfile}
+      />
+
     </CommonSafeAreaView>
   );
 };
