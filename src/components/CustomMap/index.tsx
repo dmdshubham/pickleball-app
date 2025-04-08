@@ -173,7 +173,7 @@ const CustomMap = ({
         region={region}
         onRegionChangeComplete={handleRegionChangeComplete}
         userInterfaceStyle={Themes.DARK}
-        mapType={MapType.HYBRID}
+        mapType={MapType.STANDARD}
         zoomControlEnabled
         onLongPress={handleLongPress}>
         <Marker
