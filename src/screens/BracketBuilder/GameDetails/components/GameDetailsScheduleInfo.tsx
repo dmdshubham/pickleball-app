@@ -64,7 +64,7 @@ interface GameDetailsScheduleInfoProps {
   disabled: boolean;
   isGameComplete: boolean;
   scrollViewRef: any;
-  isFocused?: boolean
+  isFocused?: boolean;
 }
 interface IconWithTextContentProps {
   content: string;
@@ -165,7 +165,11 @@ const GameDetailsScheduleInfo = ({
   const { t } = useTranslation();
 
   useEffect(() => {
-    if (isFocused) {
+    if (
+      isFocused &&
+      currentGameDayInfo?.UUID &&
+      currentGameDayInfo?.PickupGameUUID
+    ) {
       _handleGameInvitations();
     }
   }, [isFocused]);
