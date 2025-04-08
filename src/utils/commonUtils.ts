@@ -1,3 +1,4 @@
+import React from 'react';
 import {
   Alert,
   Linking,
@@ -65,6 +66,7 @@ import { sentryEvents } from '@analytics/sentryEvents';
 import { ShowGlobalToast } from './toastProvider';
 import { DropdownItemProps } from '@components/CustomDropdown/Types';
 import tzLookup from 'tz-lookup';
+import TennisBallIcon from '@assets/images/tennisBallIcon';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -90,16 +92,19 @@ export const eventsDropdownOptions: DropdownItemProps[] = [
     id: CountString.count1,
     label: 'Tournaments near me',
     subtitle: 'Within 200 miles radius',
+    icon: React.createElement(TennisBallIcon),
   },
   {
     id: CountString.count2,
     label: 'Leagues near me',
     subtitle: 'Within 200 miles radius',
+    icon: React.createElement(TennisBallIcon),
   },
   {
     id: CountString.count3,
     label: 'Team Leagues near me',
     subtitle: 'Within 200 miles radius',
+    icon: React.createElement(TennisBallIcon),
   },
 ];
 
