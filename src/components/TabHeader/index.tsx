@@ -1,10 +1,10 @@
 import Text from '../Text';
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { View, FlatList, TouchableOpacity } from 'react-native';
 import globalStyles from '../../styles/globalStyles';
 import { styles } from './style';
 import { ADD_NEW_COURT, SET_STATUS } from '@constants/screens';
-import { Color, Spacing } from '@constants/common';
+import { Color, CountInt, Durations, Spacing } from '@constants/common';
 import { TabHeaderPorps } from './types';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
@@ -22,6 +22,17 @@ const TabHeader = ({
   containerStyle,
 }: TabHeaderPorps) => {
   const flatListRef = useRef<FlatList>(null);
+
+  useEffect(() => {
+    if (selectedTitle === 'Labels.setStatus.OnTheCourts') {
+      setTimeout(() => {
+        flatListRef.current?.scrollToIndex({
+          animated: true,
+          index: CountInt.count2,
+        });
+      }, Durations.Low);
+    }
+  }, [selectedTitle]);
 
   const renderTabItems = (item: string, index: number) => {
     const tabItemPress = (item: string) => {
@@ -64,29 +75,29 @@ const TabHeader = ({
           fromSetStatus ? styles.justifyCenter : null,
           containerStyle,
         ]}>
-          <View style={styles.alignment}>
-            <View style={styles.marginRight5}>{getIcon(item)}</View>
-            <Text
-              style={[
-                selectedTitle === item
-                  ? [globalStyles.topTabText, style]
-                  : [globalStyles.topDisableTabText, style],
-                screenName === SET_STATUS || screenName === ADD_NEW_COURT
-                  ? selectedTitle === item
-                    ? styles.topTabText
-                    : styles.topDisableTabText
-                  : null,
-                isDualButtonLayout ? styles.textStyle : null,
-                screenName === ADD_NEW_COURT ? styles.newCourtButtonText : null,
-                selectedTitle === item &&
-                (selectedTitle === 'Labels.setStatus.LookingToPlay' ||
-                  selectedTitle === 'Labels.setStatus.OnTheCourts')
-                  ? { color: Color.black }
-                  : null,
-              ]}
-              content={item}
-            />
-          </View>
+        <View style={styles.alignment}>
+          <View style={styles.marginRight5}>{getIcon(item)}</View>
+          <Text
+            style={[
+              selectedTitle === item
+                ? [globalStyles.topTabText, style]
+                : [globalStyles.topDisableTabText, style],
+              screenName === SET_STATUS || screenName === ADD_NEW_COURT
+                ? selectedTitle === item
+                  ? styles.topTabText
+                  : styles.topDisableTabText
+                : null,
+              isDualButtonLayout ? styles.textStyle : null,
+              screenName === ADD_NEW_COURT ? styles.newCourtButtonText : null,
+              selectedTitle === item &&
+              (selectedTitle === 'Labels.setStatus.LookingToPlay' ||
+                selectedTitle === 'Labels.setStatus.OnTheCourts')
+                ? { color: Color.black }
+                : null,
+            ]}
+            content={item}
+          />
+        </View>
         {screenName !== SET_STATUS && screenName !== ADD_NEW_COURT ? (
           <View
             style={[
