@@ -4,8 +4,8 @@ import Svg, { Path } from 'react-native-svg';
 const PickleballIcon = props => {
   return (
     <Svg
-      width="56"
-      height="70"
+      width="300"
+      height="200"
       viewBox="0 0 971 971"
       fill="none"
       xmlns="http://www.w3.org/2000/svg">

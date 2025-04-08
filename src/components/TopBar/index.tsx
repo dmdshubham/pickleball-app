@@ -119,7 +119,7 @@ const TopBar = ({
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontSmall4}
             content={`D: ${doubles}  S: ${singles}  SS: ${skinnySingles}`}
-            color={Color.tabUnselected}
+            color={Color.white}
           />
         </TouchableOpacity>
         <TouchableOpacity

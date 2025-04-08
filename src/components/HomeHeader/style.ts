@@ -29,18 +29,14 @@ export const styles = StyleSheet.create({
   },
   topTabText: {
     color: Color.white,
-    fontSize: FontSizes.fontMedium1,
+    fontSize: FontSizes.fontMedium3,
     lineHeight: Height.height24,
     fontFamily: Fonts.workSansSemiBold,
-    justifyContent:Alignment.center,
-    alignItems:Alignment.center
   },
   topDisableTabText: {
     color: Color.aquaMarine1,
     fontSize: FontSizes.fontMedium3,
     lineHeight: Height.height24,
     fontFamily: Fonts.workSansBold,
-    justifyContent:Alignment.center,
-    alignItems:Alignment.center
   },
 });
