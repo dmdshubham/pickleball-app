@@ -269,6 +269,7 @@ export interface FriendsDataPropType {
   state_abbreviation: string;
   country_abbreviation: string;
   rating_doubles: string | number;
+  city: string;
 }
 
 export interface swapPlayersData {
