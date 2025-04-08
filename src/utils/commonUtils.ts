@@ -96,7 +96,7 @@ export const eventsDropdownOptions: DropdownItemProps[] = [
   },
   {
     id: CountString.count2,
-    label: 'Leagues near me',
+    label: 'Ladder Leagues near me',
     subtitle: 'Within 200 miles radius',
     icon: React.createElement(TennisBallIcon),
   },
