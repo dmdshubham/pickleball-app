@@ -401,9 +401,10 @@
       "PlayingPickleball": "playing pickleball",
       "at": "at",
       "UnlockExclusiveFeatures": "Unlock exclusive features",
-      "AddGame": "Add game",
+      "AddGame": "Add new",
       "MySchedule": "My Schedule",
-      "locations": "locations"
+      "locations": "locations",
+      "CreateGameNow": "Create a Game Now"
     },
     "availability": {
       "Availability_Header": "When do you play?",

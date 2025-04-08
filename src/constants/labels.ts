@@ -346,6 +346,7 @@ export const Labels = {
     PlayingPickleball: 'playing pickleball',
     newsError: 'Invalid Url',
     Advertise: 'Advertise',
+    CreateGameNow: "Create a Game Now",
   },
   availability: {
     Availability_Header: 'When do you play?',
