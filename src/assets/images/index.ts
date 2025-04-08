@@ -309,7 +309,6 @@ export {
 
 export const BG_IMAGE = require('./bgimg.png');
 export const BG_LOGIN = require('./bgLogin.png');
-export const PICKLEBALL_LOGO = PickleballLogo;
 export const CHAT_USER_DEFAULT_PIC = require('./chatUserDefaultProfile.png');
 export const SPLASH_IMAGE = require('./splash.png');
 export const WON_GAME = require('./wonGame.png');

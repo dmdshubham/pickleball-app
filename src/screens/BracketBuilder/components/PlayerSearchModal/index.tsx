@@ -161,7 +161,11 @@ const PlayerSearchModal = ({
           />
           <Text
             content={
-              item?.state_abbreviation + ', ' + item?.country_abbreviation
+              item?.city +
+              (item?.city ? ', ' : '') +
+              item?.state_abbreviation +
+              (item?.state_abbreviation ? ', ' : '') +
+              item?.country_abbreviation
             }
             style={playerSearchModalStyles.cityDetail}
           />
