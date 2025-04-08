@@ -28,7 +28,6 @@ export const styles = StyleSheet.create({
     marginLeft: Spacing.small2,
   },
   buttonsView: {
-    marginTop: Spacing.large3,
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
   },

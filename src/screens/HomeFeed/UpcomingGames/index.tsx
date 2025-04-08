@@ -28,7 +28,7 @@ const GameList: React.FC = () => {
     },
   });
 
-  if (!pickupUpcomingGameData?.data?.length) {
+  if (!pickupUpcomingGameData?.data || !pickupUpcomingGameData?.data?.length) {
     return <FreeGameView />;
   }
 
@@ -39,7 +39,7 @@ const GameList: React.FC = () => {
         activeIndex={activeIndex}
       />
       <Animated.FlatList
-        data={pickupUpcomingGameData?.data}
+        data={pickupUpcomingGameData?.data ?? []}
         horizontal
         showsHorizontalScrollIndicator={false}
         pagingEnabled
@@ -50,6 +50,7 @@ const GameList: React.FC = () => {
         contentContainerStyle={{
           paddingRight: windowWidth - CARD_WIDTH, // Aligning last item correctly
         }}
+        ListEmptyComponent={<FreeGameView />}
         onScroll={handleScroll}
         onMomentumScrollEnd={event => {
           const newIndex = Math.round(

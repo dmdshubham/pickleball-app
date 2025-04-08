@@ -114,7 +114,7 @@ const Filters = ({
   };
 
   return (
-    <ModalView onRequestClose={handleClose} showBlurBackground>
+    <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
         <View style={[globalStyles.modalView, globalStyles.fullHeightModal]}>
           <View style={styles.topHeadingView}>
