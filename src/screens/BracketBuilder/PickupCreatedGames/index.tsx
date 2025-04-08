@@ -7,21 +7,15 @@ import TabWithIconAndCalendar from '@components/BracketBuilder/UI/Game/TabWithIc
 import { RouteProp, useRoute } from '@react-navigation/native';
 import {
   BracketBuilderEnum,
+  BracketFormatEnum,
   DirectionEnum,
   PickupGameStatusType,
   Status,
   UserStatus,
 } from '@enums/ENUM';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
-import {
-  CountInt,
-  DateFormat,
-  Fonts,
-  FontSizes,
-  IconSize,
-} from '@constants/common';
-import { CloseYellow } from '@assets/images';
-import Text from '@components/Text';
+import { CountInt, DateFormat, Opacity } from '@constants/common';
+import { PencilCircleIcon } from '@assets/images';
 import { goBack, navigate, pop, push } from '@utils/navUtils';
 import {
   getSingleGameDayDetails,
@@ -49,6 +43,8 @@ import BracketCourtList from '../KingOfCourt/BracketCourtList';
 import MatchesList from '../KingOfCourt/MatchesList';
 import StatsIcon from '@assets/images/statsIcon';
 import FinalStandings from '../FinalStandings';
+import Header from '@components/Header';
+import { styles } from './styles';
 
 const PickupCreatedGames = () => {
   const route =
@@ -224,15 +220,6 @@ const PickupCreatedGames = () => {
         );
       case BracketBuilderEnum.FINAL:
         return <FinalStandings gameDayId={activeGameDayData?.UUID} />;
-      case BracketBuilderEnum.EDIT.toLowerCase():
-        navigate(SCRAMBLE_BASIC_INFO, {
-          gameFormatId: gameFormatId,
-          isEdit: true,
-          gameId: gameId,
-          routeFrom: routeFrom,
-        });
-        setActiveTabId(BracketBuilderEnum.PLAYERS);
-        break;
       default:
         return null;
     }
@@ -262,13 +249,22 @@ const PickupCreatedGames = () => {
         tab.id === 'stats' ? { ...tab, label: 'Leaderboard' } : tab,
       );
       // Add Final tab
-      filteredTabs.push({ id: 'final', label: 'Final Standings', icon: <StatsIcon /> });
+      filteredTabs.push({
+        id: 'final',
+        label: 'Final Standings',
+        icon: <StatsIcon />,
+      });
     }
 
     return filteredTabs;
   };
 
   const filteredRoundRobinTabs = getFilteredTabs(activeGameDayData);
+
+  const isGameDayCompleted =
+    activeGameDayData?.Status === PickupGameStatusType.GameComplete;
+  const isGameDayStarted =
+    activeGameDayData?.Status === PickupGameStatusType.MatchStarted;
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -281,41 +277,33 @@ const PickupCreatedGames = () => {
             activeTabId === BracketBuilderEnum.STATS &&
               bracketBuilderStyles.leaderBoardContainer,
           ]}>
-          <View
-            style={[
-              GameInfoStyles.closeIcon,
-              activeTabId === BracketBuilderEnum.STATS &&
-                bracketBuilderStyles.topHeaderWidth,
-            ]}>
-            {/** Time being disabling this based on Jason's suggestion
-             * Ref ticket: PG-2784
-             */}
-            {/* <TouchableOpacity
-          onPress={() => {
-            if (routeFrom === BracketFormatEnum.BASIC_INFO) {
-              pop(CountInt.count2);
-            } else {
-              goBack();
+          <Header
+            goBack={() => {
+              if (routeFrom === BracketFormatEnum.BASIC_INFO) {
+                pop(CountInt.count2);
+              } else {
+                goBack();
+              }
+            }}
+            containerStyle={styles.topHeaderContainer}
+            titleStyle={GameInfoStyles.backTitleStyle}
+            title="Buttons.BACK"
+            rightElement={
+              isOrganiser && !isGameDayCompleted && !isGameDayStarted ? (
+                <PencilCircleIcon />
+              ) : null
             }
-          }}
-          style={GameInfoStyles.iconWrapper}>
-          <CloseYellow
-            strokeWidth={CountInt.count2}
-            height={IconSize.large5}
-            width={IconSize.large5}
+            disabledHeaderRight={false}
+            activeOpacity={Opacity.opacity8}
+            onPressRightText={() => {
+              navigate(SCRAMBLE_BASIC_INFO, {
+                gameFormatId: pickupGameInfo?.game_format_id,
+                isEdit: true,
+                gameId: gameId,
+                routeFrom: routeFrom,
+              });
+            }}
           />
-        </TouchableOpacity> 
-        <View style={GameInfoStyles.headerTextStyle}>
-          <Text
-            numberOfLines={CountInt.count2}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium3}
-            content={pickupGameData?.pickup_game?.name ?? ''}
-            style={GameInfoStyles.headerTitleText}
-          />
-        </View>*/}
-            <View style={GameInfoStyles.iconWrapper} />
-          </View>
           <TabWithIconAndCalendar
             datetime={moment(activeGameDayData?.StartTime).format(
               DateFormat.ddd_MMM_DD_h_MM_A,

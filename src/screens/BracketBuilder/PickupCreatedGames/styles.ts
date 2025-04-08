@@ -26,4 +26,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.transparent,
     paddingTop: Spacing.xxSmall,
   },
+  topHeaderContainer: {
+    backgroundColor: Color.black,
+    paddingHorizontal: Spacing.xxSmall,
+  },
 });
