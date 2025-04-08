@@ -63,7 +63,8 @@ interface GameDetailsScheduleInfoProps {
   isOrganizer: boolean;
   disabled: boolean;
   isGameComplete: boolean;
-  scrollViewRef: any
+  scrollViewRef: any;
+  isFocused?: boolean;
 }
 interface IconWithTextContentProps {
   content: string;
@@ -152,7 +153,8 @@ const GameDetailsScheduleInfo = ({
   isOrganizer,
   disabled,
   isGameComplete,
-  scrollViewRef
+  scrollViewRef,
+  isFocused,
 }: GameDetailsScheduleInfoProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const [selectedTab, setSelectedTab] = useState<string>(
@@ -161,6 +163,16 @@ const GameDetailsScheduleInfo = ({
   const [gameInvitationsInfo, setGameInvitationsInfo] =
     useState<GameInvitationsTypeProps>();
   const { t } = useTranslation();
+
+  useEffect(() => {
+    if (
+      isFocused &&
+      currentGameDayInfo?.UUID &&
+      currentGameDayInfo?.PickupGameUUID
+    ) {
+      _handleGameInvitations();
+    }
+  }, [isFocused]);
 
   const _handleGameInvitations = useCallback(() => {
     dispatch(

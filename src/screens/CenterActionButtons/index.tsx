@@ -34,7 +34,7 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      navigate(SET_STATUS_NAVIGATOR, { fromActionButton: true });
+      navigate(SET_STATUS_NAVIGATOR);
     }
   };
   const sendMessage = () => {

@@ -22,6 +22,7 @@ export const STORAGE_KEYS = Object.freeze({
 
 export const MapType = Object.freeze({
   HYBRID: 'hybrid',
+  STANDARD: 'standard'
 });
 
 export const SliderValues = {

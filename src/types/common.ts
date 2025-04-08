@@ -1,4 +1,3 @@
-import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { ReactNode, RefObject } from 'react';
@@ -8,7 +7,7 @@ import MapView, { LongPressEvent, MapViewProps } from 'react-native-maps';
 
 export interface TourneyState {
   tourneyList: EventTourneyItemProps[];
-  leaguesList: EventLeagueItemProps[];
+  leaguesList: EventTourneyItemProps[];
   loading: boolean;
   error: object | null;
 }
@@ -68,7 +67,7 @@ export interface Court {
   channel_url: string;
   state_abbreviation: string;
   country_abbreviation: string;
-  is_favorite:boolean
+  is_favorite: boolean;
 }
 
 export interface Location {

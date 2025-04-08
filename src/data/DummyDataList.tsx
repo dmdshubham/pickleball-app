@@ -1120,14 +1120,12 @@ export const tabsWithRoundRobin = [
   { id: 'pools', label: 'Pools', icon: <PoolsIcon /> },
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
   { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
-  { id: 'edit', label: 'Edit', icon: <EditIconPencil /> },
 ];
 export const tabsWithKingOfCourt = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'courts', label: 'Courts', icon: <PoolsIcon /> },
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
   { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
-  { id: 'edit', label: 'Edit', icon: <EditIconPencil /> },
 ];
 
 export const scrollableTabs = [

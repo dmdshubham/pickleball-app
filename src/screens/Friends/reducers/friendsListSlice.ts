@@ -6,9 +6,9 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const getFriendList = createAsyncThunk(
   `${SliceNames.friendList}/getFriendList`,
-  async (_, { rejectWithValue }) => {
+  async (params, { rejectWithValue }) => {
     try {
-      const response = await getFriendsApi();
+      const response = await getFriendsApi(params);
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_GAME_INFO);

@@ -1,17 +1,23 @@
-import React, { useState } from 'react';
-import { FlatList, Linking, View } from 'react-native';
+import React, { ReactNode, useState } from 'react';
+import { FlatList, Linking, ViewStyle } from 'react-native';
 import { styles } from './styles';
 import PurchaseCard from './PurchaseCard/PurchaseCard';
 import { PickleballCentral } from '@assets/images';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
-import { alertBox, getImagesArrayFromStr, isValidUrl } from '@utils/commonUtils';
+import {
+  alertBox,
+  getImagesArrayFromStr,
+  isValidUrl,
+} from '@utils/commonUtils';
 import { Labels } from '@constants/labels';
+import TouchableOpacity from '@components/Touchable';
+import { Links } from '@constants/links';
 
 const DealsListing = ({ deals }) => {
   const [listData, setListData] = useState(deals);
 
-  const openOfferDetails = (item) => {
+  const openOfferDetails = item => {
     const link = item['Product URL'];
     if (!link || !isValidUrl(link)) {
       alertBox({
@@ -20,39 +26,24 @@ const DealsListing = ({ deals }) => {
       });
       return;
     }
-    Linking.openURL(link)
-  }
-
-  const renderListItem = ({ item }) => {
-      const imagesArray = getImagesArrayFromStr(item['Image URLs']);
-      return (
-        <PurchaseCard
-          item={{
-            title: item.Name,
-            offerTag: item.title,
-            description: item['Meta Description'],
-            purchaseAmount: item.originalPrice,
-            image: imagesArray,
-          }}
-          onCardPress={()=>openOfferDetails(item)}
-        />
-      );
+    Linking.openURL(link);
   };
 
-  const dealHeader = () => {
-    if(!listData.length) return null;
+  const renderListItem = ({ item }) => {
+    const imagesArray = getImagesArrayFromStr(item['Image URLs']);
     return (
-    <View style={styles.header}>
-      <Text 
-        content={'Labels.homeFeed.DealsHeader'}
-        fontSize={FontSizes.fontSmall2}
-        fontFamily={Fonts.sfProRegular}
-        style={styles.headerTitle}
+      <PurchaseCard
+        item={{
+          title: item.Name,
+          offerTag: item.title,
+          description: item['Meta Description'],
+          purchaseAmount: item.originalPrice,
+          image: imagesArray,
+        }}
+        onCardPress={() => openOfferDetails(item)}
       />
-      <PickleballCentral />
-    </View>
-  )
-}
+    );
+  };
 
   return (
     <FlatList
@@ -61,9 +52,37 @@ const DealsListing = ({ deals }) => {
       contentContainerStyle={styles.flatlistStyle}
       scrollEnabled={false}
       renderItem={renderListItem}
-      ListHeaderComponent={dealHeader}
+      ListHeaderComponent={() => dealHeader({ listData: listData })}
       keyExtractor={(item, index) => index.toString()}
     />
+  );
+};
+export const dealHeader = ({
+  icon = <PickleballCentral />,
+  title = 'Labels.homeFeed.DealsHeader',
+  listData = [],
+  openCentral = () => Linking.openURL(Links.PICKLEBALL_CENTRAL),
+  style = {},
+}: {
+  icon?: ReactNode;
+  title?: string;
+  listData?: Array<any>;
+  openCentral?: () => void;
+  style?: ViewStyle;
+}) => {
+  if (!listData.length) {
+    return null;
+  }
+  return (
+    <TouchableOpacity onPress={openCentral} style={[styles.header, style]}>
+      <Text
+        content={title}
+        fontSize={FontSizes.fontSmall2}
+        fontFamily={Fonts.sfProRegular}
+        style={styles.headerTitle}
+      />
+      {icon}
+    </TouchableOpacity>
   );
 };
 export default DealsListing;

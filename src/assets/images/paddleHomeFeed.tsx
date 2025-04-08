@@ -4,8 +4,8 @@ import Svg, { Path } from 'react-native-svg';
 function PaddleHomeFeed(props) {
   return (
     <Svg
-      width={35}
-      height={35}
+      width={42}
+      height={42}
       viewBox="0 0 42 42"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

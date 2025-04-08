@@ -131,7 +131,7 @@ export const useDeepLinkHandler = () => {
       const gameIdMatch = url.match(/gameId=([^&]+)/);
       const gameDayIdMatch = url.match(/gameDayId=([^&]+)/);
       const invitedByMatch = url.match(/invited_by=([^&]+)/);
-    
+
       const gameId = gameIdMatch?.[CountInt.count1];
       const gameDayId = gameDayIdMatch?.[CountInt.count1];
       const invitedBy = invitedByMatch?.[CountInt.count1];

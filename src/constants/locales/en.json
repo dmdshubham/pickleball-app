@@ -401,9 +401,10 @@
       "PlayingPickleball": "playing pickleball",
       "at": "at",
       "UnlockExclusiveFeatures": "Unlock exclusive features",
-      "AddGame": "Add game",
+      "AddGame": "Add new",
       "MySchedule": "My Schedule",
-      "locations": "locations"
+      "locations": "locations",
+      "CreateGameNow": "Create a Game Now"
     },
     "availability": {
       "Availability_Header": "When do you play?",
@@ -519,7 +520,7 @@
       "helpSupport": "Help",
       "deleteMyAccount": "Delete my account",
       "deleteAccountMessage": "Are you sure you want to delete your account?",
-      "accountDeleted": "Account Deleted",
+      "accountDeleted": "Account deleted",
       "accountDeletedMsg": "Your account access to PickleballGo has been removed successfully. To gain access to PickleballGo again you will need to go through the signup process again.",
       "deleteAccountHeading": "Delete account",
       "logoutMessage": "Are you sure you want to logout ?",

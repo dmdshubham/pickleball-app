@@ -227,7 +227,7 @@ const UserProfile = ({}) => {
         id = userData?.uuid;
       }
       id && getUserProfileDetails(id);
-    }, [isFocused]),
+    }, [isFocused, userId]),
   );
 
   useEffect(() => {
