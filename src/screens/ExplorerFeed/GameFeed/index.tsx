@@ -7,18 +7,13 @@ import {
   Color,
   CountInt,
   DateFormat,
-  Fonts,
   MapRadius,
-  Percentages,
   SkillLevelRange,
-  Spacing,
 } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
-import { ArrowRight, Location_marker } from '@assets/images';
-import ProfileCircleHeader from '@components/ProfileCircleHeader';
+import { ArrowRight } from '@assets/images';
 import GameListPopup from '../components/GameListPopup';
-import ToggleButton from '@components/Button/ToggleButton';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import Filters from '@components/Filters';
@@ -34,7 +29,6 @@ import { BRACKET_PICKUP_PICKLEBALL, EXPLORE_FEED } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import LocationDeniedView from '@components/LocationDeniedView';
 import DeviceInfo from 'react-native-device-info';
 import { isiOS } from '@constants/platform';
@@ -53,14 +47,9 @@ import LeftArrow from '@assets/images/leftArrow';
 import CircleBackButton from '@components/CircleBackButton';
 import CalendarDateComponent from '@components/CalendarDate';
 import moment from 'moment-timezone';
-import WhiteHeart from '@assets/images/whiteHeart';
-import RatingRange from '@assets/images/ratingRange';
-import AgeRate from '@assets/images/ageRate';
-import Players from '@assets/images/players';
-import ClubIcon from '@assets/images/clubIcon';
-import Card from '@components/Card';
 import { useNearByGame } from '@hooks/useNearByGame';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
+import PublicGameCard from './PublicGameCard';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -201,21 +190,6 @@ const GameFeed = () => {
 
   const { isLoading: isLocationFetching } = useFetchLocation({});
 
-  const toggleView = useCallback(() => {
-    setIsListView(prevState => !prevState);
-  }, []);
-
-  const getNearByContent = () => {
-    switch (nearByGameData?.total_game_count ?? 0) {
-      case 0:
-        return `No ${t('Labels.exploreScreen.Game')}s ${t('Labels.exploreScreen.NearBy')}`;
-      case 1:
-        return `1 ${t('Labels.exploreScreen.Game')} ${t('Labels.exploreScreen.NearBy')}`;
-      default:
-        return `${nearByGameData?.total_game_count} ${t('Labels.exploreScreen.Game')}s ${t('Labels.exploreScreen.NearBy')}`;
-    }
-  };
-
   const handleGoToSetting = async () => {
     try {
       const enabled = await DeviceInfo.isLocationEnabled();
@@ -277,70 +251,9 @@ const GameFeed = () => {
       />
     );
   };
-  const renderGame = item => {
+  const renderGame = ({item}) => {
     return (
-      <Card cardStyle={styles.cardContainer}>
-        <View style={styles.viewContainer}>
-          <Text
-            content={moment(item?.next_game_day)
-              .tz(moment.tz.guess())
-              .format(DateFormat.ddd_MM_D_h_mmA_z)}
-            numberOfLines={Spacing.small1}
-            style={styles.subHeadingText}
-          />
-          <View style={styles.favView}>
-            <WhiteHeart />
-          </View>
-        </View>
-        <View style={styles.textView}>
-          <RatingRange />
-          <Text
-            content={
-              item?.rating_range_from === CountInt.countMinus1 ||
-              item?.rating_range_to === CountInt.countMinus1
-                ? 'Labels.setStatus.any'
-                : item?.rating_range_from + ' - ' + item?.rating_range_to
-            }
-            style={styles.text}
-          />
-        </View>
-        <View style={styles.textView}>
-          <AgeRate />
-          <Text
-            content={
-              item?.age_range_from === CountInt.countMinus1
-                ? 'Labels.setStatus.any'
-                : item?.age_range_from + ' - ' + item?.age_range_to
-            }
-            style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
-          />
-        </View>
-        <View style={styles.lastRow}>
-          <View style={styles.textView}>
-            <Players />
-            <Text
-              content={`${item?.players_count} ${t('Labels.brackets.players')}`}
-              style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
-            />
-          </View>
-          <ClubIcon />
-        </View>
-
-        {item.location_description ? (
-          <View style={styles.cardBottom}>
-            <View style={styles.footerView}>
-              <Location_marker
-                color={Color.aquaMarine1}
-                height={Spacing.large2}
-                width={Spacing.large2}
-              />
-              <Text content={item.location_description} style={styles.text} />
-            </View>
-          </View>
-        ) : (
-          <View style={globalStyles.marginBottom11} />
-        )}
-      </Card>
+      <PublicGameCard item={item} />
     );
   };
 
@@ -366,7 +279,7 @@ const GameFeed = () => {
         contentContainerStyle={globalStyles.marginTop16}
         style={styles.marginBottom200}
         data={data?.data ?? []}
-        renderItem={({ item }) => renderGame(item)}
+        renderItem={renderGame}
         keyExtractor={({ index }) => index + ''}
         showsVerticalScrollIndicator={false}
         ListFooterComponent={listFooterComponent}
