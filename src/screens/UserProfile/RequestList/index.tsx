@@ -18,7 +18,7 @@ import {
 } from '../reducers/handleRequestSlice';
 import NoDataComponent from '@components/NoDataComponent';
 import { useIsFocused } from '@react-navigation/native';
-import { CountInt } from '@constants/common';
+import { CountInt, Durations } from '@constants/common';
 
 const RequestList = () => {
   const [searchText, setSearchText] = useState('');
@@ -65,8 +65,11 @@ const RequestList = () => {
       friend_user_id: id ?? declineFriendId,
       approve: id ? true : false,
     };
-    dispatch(clearhandleRequestState());
-    dispatch(handleRequest(params));
+    setTimeout(() => {
+      dispatch(clearhandleRequestState());
+      dispatch(handleRequest(params));
+    }, Durations.Low);
+    setIsVisible(false);
   };
   const handleDeclineRequest = (id: string) => {
     setIsVisible(true);

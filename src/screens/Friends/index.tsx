@@ -22,6 +22,12 @@ import { useIsFocused } from '@react-navigation/native';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
 import { getLocationAndTime } from '@utils/commonUtils';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
+import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
+import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
+import { getFriendsCount } from './reducers/getFriendsCountSlice';
+import ShareLinkModal from '@screens/UserProfile/component/ShareLinkModal';
+import { UserProfileLink } from '../../data/DummyDataList';
+import { Labels } from '@constants/labels';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -31,9 +37,9 @@ const Friends = () => {
     const [alertFor, setAlertFor] = useState('');
     const [alertModal, setAlertModal] = useState(false);
     const [blockUserId, setBlockUserId] = useState<string | null>(null);
-  
-  const friendsRequests = 0;
-  const pendingInvites = 0;
+    const [isBlocked, setIsBlocked] = useState<boolean | null>(null);
+    
+  const [shareModal, setShareModal] = useState<boolean>(false);
 
   const {friendsData, loading} =   useSelector(
     (state: RootState) => state.reducer.friendsListSlice,
@@ -41,16 +47,25 @@ const Friends = () => {
   const {state, loading: removeFriendLoading} =   useSelector(
     (state: RootState) => state.reducer.removeFriendSlice,
   );
-  const isFocused = useIsFocused();
-   
-const dispatch = useDispatch()
-const { handleBlockUser, blockUserData } = useBlockUser();
 
+
+  const {friendsCountData} =   useSelector(
+    (state: RootState) => state.reducer.getFriendsCountSlice,
+  );
+  const isFocused = useIsFocused();
+  
+  const dispatch = useDispatch()
+  const { handleBlockUser } = useBlockUser();
+  const {handleUnblockUser} = useUnblockUser()
  useEffect(() => {
-    if (isFocused || state?.success) {dispatch(getFriendList())}
+    if (isFocused || state?.success) {
+      dispatch(getFriendList())
+      dispatch(getFriendsCount())
+    }
 return () => dispatch(clearremoveFriendState())
 
  }, [isFocused, state?.success])
+ 
  useEffect(() => {
     if (friendsData) {
       setFilteredData(friendsData?.data);
@@ -76,26 +91,32 @@ const onPressUnFriend = () => {
      },500)
 }
 
+const onPressShare = async () => {
+  setShareModal(true);
+};
 
-  const onPressBlock = () => {
-    setAlertFor(t('Labels.contacts.block'));
+  const onPressBlock = (isBlocked?: boolean) => {
+    setAlertFor(isBlocked ? t('Labels.contacts.unBlock') :  t('Labels.contacts.block'));
     setAlertModal(true);
+
   };
-  const handleBlock = (item: ItemProps) => {
+  const handleBlock = (item: ItemProps, isBlocked?: boolean) => {
     if (item?.uuid) {
-      onPressBlock();
+      onPressBlock(isBlocked);
+      setIsBlocked(isBlocked);
       setBlockUserId(item?.uuid);
-    }
+    } 
   };
 
   const blockUser = () => {
-    blockUserId ? handleBlockUser(blockUserId) : null;
+    
+    blockUserId ? isBlocked ? handleUnblockUser(selectedItem?.uuid) : handleBlockUser(blockUserId) : null;
     setAlertModal(false);
   };
   const renderItem = ({ item }) => (
     <View style={styles.userItem}>
-      {item.image ? 
-      <Image source={item.image} style={styles.avatar} /> : 
+      {item.profile_image ? 
+      <Image source={{uri: item.profile_image}} style={styles.avatar} /> : 
         <View style={[styles.imageWrapper, styles.defaultImage]}>
           <DefaultUserImg  />
         </View> 
@@ -137,22 +158,22 @@ const onPressUnFriend = () => {
           isNumberAccept={true}
         /> : null}
 
-        <TouchableOpacity onPress={() => navigate(REQUEST_LIST)} style={styles.notificationItem}>
+       {friendsCountData?.friend_request_count ? <TouchableOpacity onPress={() => navigate(REQUEST_LIST)} style={styles.notificationItem}>
           <Text
             style={styles.notificationText}
-            content={`${t('Labels.myAccount.youHave')} ${friendsRequests} ${t('Labels.myAccount.friendRequests')}`}
+            content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.friend_request_count} ${t('Labels.myAccount.friendRequests')}`}
           />
           <RightArrow color={Color.white}/>
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => navigate(PENDING_INVITE)} style={styles.notificationItem}>
+        </TouchableOpacity> : null}
+       {friendsCountData?.pending_invites_count ? <TouchableOpacity onPress={() => navigate(PENDING_INVITE)} style={styles.notificationItem}>
           <Text
             style={styles.notificationText}
-            content={`${t('Labels.myAccount.youHave')} ${pendingInvites} ${t('Labels.myAccount.pendingInvites')}`}
+            content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.pending_invites_count} ${t('Labels.myAccount.pendingInvites')}`}
 
           />
         <RightArrow color={Color.white}/>
 
-        </TouchableOpacity>
+        </TouchableOpacity> : null}
       </View>
 
         <FlatList
@@ -169,9 +190,9 @@ const onPressUnFriend = () => {
         blockUserId={blockUserId}
         setSheetVisible={setSheetVisible}
         selectedItem={selectedItem}
-        onPressShare={() => {}}
+        onPressShare={() =>onPressShare() }
         onPressUnFriend={() => onPressUnFriend()}
-        onPressBlock={() => handleBlock(selectedItem) }
+        onPressBlock={(isBlocked) => handleBlock(selectedItem, isBlocked) }
         onPressManageNotifications={() => {}}
       />
               <AlertModal
@@ -180,6 +201,15 @@ const onPressUnFriend = () => {
           alertFor={alertFor}
           blockUser={blockUser}
         />
+
+
+      <ShareLinkModal
+        isSheetVisible={shareModal}
+        setSheetVisible={setShareModal}
+        link={`${UserProfileLink}${selectedItem?.uuid}`}
+        title={Labels.contacts.shareYourProfile}
+      />
+
     </CommonSafeAreaView>
   );
 };
