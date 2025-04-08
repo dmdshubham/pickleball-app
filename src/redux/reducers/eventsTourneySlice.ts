@@ -3,10 +3,7 @@ import { SliceNames } from '@constants/common';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import {
-  eventTourneyDataFactory,
-  eventLeaguesDataFactory,
-} from '../../models/tournamentModel';
+import { eventTourneyDataFactory } from '../../models/tournamentModel';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { TourneyState } from '@types/common';
 
@@ -65,7 +62,7 @@ const eventsTourneySlice = createSlice({
             action?.payload?.results?.module_data ?? [],
           );
         } else {
-          state.leaguesList = eventLeaguesDataFactory(
+          state.leaguesList = eventTourneyDataFactory(
             action?.payload?.results?.module_data ?? [],
           );
         }

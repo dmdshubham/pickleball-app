@@ -10,6 +10,10 @@ import useGetEventsTourney from '@redux/hooks/useGetEventsTourney';
 import { CountString } from '@constants/common';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Links } from '@constants/links';
+import EventTourneyItem from '../EventTourneyItem';
+import { dealHeader } from '@screens/HomeFeed/DealsListing';
+import PickleballLeague from '@assets/images/pickleballLeague';
+import PickleballTeamLeague from '@assets/images/pickleballTeamLeague';
 
 export const EventLeagueList = ({
   selectedItem,
@@ -48,7 +52,23 @@ export const EventLeagueList = ({
     <FlatList
       style={EventTourneyStyles.container}
       data={leaguesList}
-      renderItem={EventLeagueItem}
+      renderItem={EventTourneyItem}
+      ListHeaderComponent={() =>
+        dealHeader({
+          listData: leaguesList,
+          openCentral: () =>
+            selectedItem?.id === CountString.count2
+              ? Linking.openURL(Links.SEARCH_LEAGUE_URL)
+              : Linking.openURL(Links.SEARCH_TEAM_LEAGUE_URL),
+          icon:
+            selectedItem?.id === CountString.count2 ? (
+              <PickleballLeague />
+            ) : (
+              <PickleballTeamLeague />
+            ),
+          style: EventTourneyStyles.bottomSpace,
+        })
+      }
       ListEmptyComponent={
         loading ? (
           <View
