@@ -10,10 +10,9 @@ import ProgressIndicator from '@components/ProgressIndicator';
 import ComingSoonModal from '@components/ComingSoonModal';
 import { schedulePickupGames } from '../../../../data/DummyDataList';
 import { navigate } from '@utils/navUtils';
-import { BracketFormatEnum } from '@enums/ENUM';
 import * as screens from '../../../../constants/screens';
-import { CountInt } from '@constants/common';
 import TouchableOpacity from '@components/Touchable';
+import { Labels } from '@constants/labels';
 
 const { width } = Dimensions.get('window');
 
@@ -34,24 +33,13 @@ const GameCarousel = () => {
   });
 
   const handleGamePress = (title: string) => {
-    if (title === BracketFormatEnum.SCRAMBLE) {
-      navigate(screens.CREATE_AND_PLAY, {
-        titleName: BracketFormatEnum.SCRAMBLE,
-        gameFormatId: CountInt.count1,
-      });
-    } else if (title === BracketFormatEnum.ROUND_ROBIN) {
-      navigate(screens.CREATE_AND_PLAY, {
-        titleName: BracketFormatEnum.ROUND_ROBIN,
-        gameFormatId: CountInt.count2,
-      });
-    } else {
-      setIsComingSoonVisible(true);
-    }
+    // As per Jason feedback, user can select if he want to schedule or create now.
+    navigate(screens.BRACKET_PICKUP_PICKLEBALL);
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Create a Game Now</Text>
+      <Text style={styles.title}>{Labels.homeFeed.CreateGameNow}</Text>
 
       {/* Progress Indicator */}
       <ProgressIndicator
