@@ -64,15 +64,16 @@ const SetStatusPlaying = ({
 
   useEffect(() => {
     if (status?.playing_location_id) {
-      const courtFromStore = courtsData?.Data?.find(
+      const courtFromStore = courtsData?.locations?.find(
         court => status.playing_location_id === court.location_id,
       );
+
       if (courtFromStore) {
         setSelectedCourt(courtFromStore);
         onCourtSelect && onCourtSelect(courtFromStore);
       }
     }
-  }, [status?.playing_location_id, courtsData?.Data]);
+  }, [status?.playing_location_id, courtsData?.locations]);
 
   useEffect(() => {
     if (searchText.trim() === '') {
