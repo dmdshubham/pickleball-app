@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 import {
   Alignment,
   BorderRadius,
+  BorderWidth,
   Color,
   CountInt,
   Dimension,
@@ -259,6 +260,10 @@ const globalStyles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
     marginLeft: Spacing.large2,
+  },
+  cardBorder: {
+    borderWidth: BorderWidth.extraSmall03,
+    borderColor: Color.aquaMarine1,
   },
 });
 
