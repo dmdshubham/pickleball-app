@@ -3,7 +3,7 @@ import Input from '@components/TextInput';
 import { Color, Fonts, Percentages, Spacing } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable } from 'react-native';
+import { Pressable, TextStyle, ViewStyle } from 'react-native';
 import { createStyle } from './styles';
 interface SearchBarProps {
   searchText: string;
@@ -11,6 +11,8 @@ interface SearchBarProps {
   placeHolder: string;
   autoFocus?: boolean;
   isNumberAccept?: boolean;
+  style?: ViewStyle;
+  titleStyle?: TextStyle;
 }
 
 const SearchBar = ({
@@ -19,6 +21,8 @@ const SearchBar = ({
   placeHolder,
   autoFocus = false,
   isNumberAccept,
+  style = {},
+  titleStyle = {},
 }: SearchBarProps) => {
   const searchInputRef = useRef(null);
   const [searchVal, setSearchVal] = useState(searchText);
@@ -58,7 +62,7 @@ const SearchBar = ({
       onChangeText={onChangeText}
       onSubmitEditing={onSearchComplete}
       placeholderTextColor={Color.dimGray}
-      inputStyle={[styles.inputTxt, { color: Color.white }]}
+      inputStyle={[styles.inputTxt, { color: Color.white }, titleStyle]}
       rightImageComponent={
         searchVal ? (
           <Pressable onPress={clearSearch}>
@@ -74,7 +78,7 @@ const SearchBar = ({
         styles.borderWidth0,
         { color: Color.white, width: Percentages.hundred },
       ]}
-      containerStyle={styles.containerStyle}
+      containerStyle={[styles.containerStyle, style]}
       hitSlop={{
         right: Spacing.large2,
         top: Spacing.large2,
