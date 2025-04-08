@@ -6,9 +6,9 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const getPendingInviteList = createAsyncThunk(
   `${SliceNames.pendingInviteList}/getPendingInviteList`,
-  async (_, { rejectWithValue }) => {
+  async (params, { rejectWithValue }) => {
     try {
-      const response = await getPendingInviteApi();
+      const response = await getPendingInviteApi(params);
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_GAME_INFO);
@@ -41,7 +41,17 @@ const pendingInviteSlice = createSlice({
       })
       .addCase(getPendingInviteList.fulfilled, (state, action) => {
         state.loading = false;
-        state.pendingInviteData = action.payload;
+        const newInvites = action.payload?.data ?? [];
+        const existingInvites = state.pendingInviteData?.data ?? [];
+
+        if (state.pendingInviteData) {
+          state.pendingInviteData = {
+            ...state.pendingInviteData,
+            data: [...existingInvites, ...newInvites],
+          };
+        } else {
+          state.pendingInviteData = action.payload;
+        }
       })
       .addCase(getPendingInviteList.rejected, (state, action) => {
         state.loading = false;
