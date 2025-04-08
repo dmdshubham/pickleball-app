@@ -11,7 +11,6 @@ import {
   SkillLevelRange,
 } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
-import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { ArrowRight } from '@assets/images';
 import GameListPopup from '../components/GameListPopup';
 import CustomMap from '@components/CustomMap';
@@ -48,7 +47,7 @@ import CircleBackButton from '@components/CircleBackButton';
 import CalendarDateComponent from '@components/CalendarDate';
 import moment from 'moment-timezone';
 import { useNearByGame } from '@hooks/useNearByGame';
-import { useFocusEffect, useIsFocused } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 import PublicGameCard from './PublicGameCard';
 
 const GameFeed = () => {
@@ -77,7 +76,6 @@ const GameFeed = () => {
   );
 
   const { data, getNearByGame, loading, clearData } = useNearByGame();
-  const isFocus = useIsFocused();
   useEffect(() => {
     const params = {
       page: CountInt.count1,
@@ -105,7 +103,6 @@ const GameFeed = () => {
   useFetchLocation({ setLocation });
   const { searchedLocation, handleLocationSelect } = useHandleLocationSelect();
   const userProps = useUserTrackingProps();
-  const initialPageCount = 1;
 
   const { userData } = useGetUserDetails();
   const { willing_to_travel_miles } = userData ?? {};
@@ -233,24 +230,6 @@ const GameFeed = () => {
     });
   };
 
-  const renderLocationCard = ({ item }: any) => {
-    const locationDetails = {
-      ...item.location,
-      total_game_count: item?.games ? item?.games?.length : 0,
-    };
-    const gameLists = {
-      location: locationDetails,
-      games: item.games,
-    };
-    return (
-      <LocationCard
-        item={changeApiLocationObj(locationDetails)}
-        onCardPress={() => {
-          onSelectLocation(gameLists);
-        }}
-      />
-    );
-  };
   const renderGame = ({item}) => {
     return (
       <PublicGameCard item={item} />
