@@ -201,6 +201,10 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       break;
     }
     case PaddleCards.GAME:
+      if(isGuestLogin){
+        setShowGuestModal(true)
+        return;
+      }
       navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
       break;
     case PaddleCards.EVENTS:
