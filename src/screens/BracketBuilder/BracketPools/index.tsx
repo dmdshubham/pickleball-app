@@ -249,7 +249,7 @@ const BracketPools = ({
           max_courts: group?.max_courts,
         })),
       );
-      if (pickupOptimalGroupData.optimal_groups.length > CountInt.count0) {
+      if (pickupOptimalGroupData.optimal_groups.length === CountInt.count1) {
         setSelectedPoolsValue(
           pickupOptimalGroupData.optimal_groups[0].display_text,
         );
@@ -279,7 +279,7 @@ const BracketPools = ({
         })),
       );
 
-      if (filteredPools.length > CountInt.count0) {
+      if (filteredPools.length === CountInt.count1) {
         setSelectedPoolsValue(filteredPools[0].display_text);
         const selectedPool = poolsSizesList.find(
           pool => pool.value === filteredPools[0].display_text,
