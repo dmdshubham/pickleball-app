@@ -1,14 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  // TouchableOpacity,
-  View,
-  FlatList,
-  Modal,
-  StyleSheet,
-} from 'react-native';
+import { View, FlatList, Modal, StyleSheet } from 'react-native';
 import globalStyles from '@styles/globalStyles';
-// import CloseGray from '@assets/images/closeGray';
-// import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { push } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import { USER_PROFILE } from '@constants/screens';
@@ -16,7 +8,6 @@ import useSuggestedFollow from '@redux/hooks/useSuggestedFollow';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useGlobalSearchUser from '@redux/hooks/useGlobalSearchUser';
 import PaginationFooter from '@components/PaginationFooter';
-import UserForBlock from '@screens/UserProfile/component/UserForBlock';
 import { styles } from './styles';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';

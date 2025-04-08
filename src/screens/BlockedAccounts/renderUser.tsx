@@ -7,11 +7,12 @@ import { timeAgoShort } from '@utils/commonUtils';
 import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import { Labels } from '@constants/labels';
 
 const RenderUser = ({
   item,
   handleUnblock,
-  title = 'Unblock',
+  title = Labels.myAccount.unblock,
   style = {},
 }: any) => {
   const { t } = useTranslation();
@@ -51,7 +52,7 @@ const RenderUser = ({
             />
           </View>
         </View>
-        {title === 'Unblock' ? (
+        {title === Labels.myAccount.unblock ? (
           <TouchableOpacity
             onPress={() => handleUnblock(item)}
             style={styles.followButton}>
