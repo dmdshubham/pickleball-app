@@ -5,7 +5,7 @@ import { styles } from './styles';
 import { FlatList } from 'react-native-gesture-handler';
 import ListComponent from '../component/ListComponent';
 import SearchBar from '@components/NewSearchBar';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import CommonAlertModal from '@components/CommonAlertModal';
 import globalStyles from '@styles/globalStyles';
 import { useDispatch, useSelector } from 'react-redux';
@@ -19,41 +19,49 @@ import {
 import NoDataComponent from '@components/NoDataComponent';
 import { useIsFocused } from '@react-navigation/native';
 import { CountInt, Durations } from '@constants/common';
+import { useGetRequest } from '@screens/Friends/hooks/useGetRequest';
+import PaginationFooter from '@components/PaginationFooter';
 
 const RequestList = () => {
   const [searchText, setSearchText] = useState('');
   const [filteredData, setFilteredData] = useState([]);
   const [isVisible, setIsVisible] = useState(false);
   const [declineFriendId, setDeclineFriendId] = useState(null);
+  const onEndReachedRequestList = useRef(false);
+
   const dispatch = useDispatch();
-  const { pendingRequestData, loading } = useSelector(
-    (state: RootState) => state.reducer.pendingRequestSlice,
-  );
-  const { state, loading: requestLoading } = useSelector(
+  const { state, loading } = useSelector(
     (state: RootState) => state.reducer.handleRequestSlice,
   );
   const isFocused = useIsFocused();
   const handleSearch = (value: string) => setSearchText(value);
-
+  const {
+    requestList,
+    requestLoading,
+    loadMorerequestList,
+    requestLoadMore,
+    requestHasMoreData,
+    fetchrequest,
+  } = useGetRequest();
   useEffect(() => {
     if (isFocused || state?.success) {
-      dispatch(getPendingRequestList());
+      fetchrequest(CountInt.count1, CountInt.count10);
     }
 
     return () => dispatch(clearhandleRequestState());
   }, [isFocused, state?.success]);
 
   useEffect(() => {
-    if (pendingRequestData) {
-      setFilteredData(pendingRequestData?.data);
+    if (requestList) {
+      setFilteredData(requestList?.data);
     }
-  }, [pendingRequestData]);
+  }, [requestList]);
 
   useEffect(() => {
     if (searchText.trim() === '') {
-      setFilteredData(pendingRequestData?.data);
+      setFilteredData(requestList?.data);
     } else {
-      const filtered = pendingRequestData?.data?.filter(item =>
+      const filtered = requestList?.data?.filter(item =>
         item?.first_name.toLowerCase().includes(searchText.toLowerCase()),
       );
       setFilteredData(filtered);
@@ -75,9 +83,21 @@ const RequestList = () => {
     setIsVisible(true);
     setDeclineFriendId(id);
   };
+
+  const resetMomentumInvited = () => {
+    onEndReachedRequestList.current = false;
+  };
+
+  const handleLoadMoreInvited = () => {
+    if (requestHasMoreData && !requestLoadMore) {
+      onEndReachedRequestList.current = true;
+      loadMorerequestList();
+    }
+  };
+
   return (
     <SafeAreaView style={styles.safeAreaStyle}>
-      <ActivityIndicatorComponent visible={loading || requestLoading} />
+      <ActivityIndicatorComponent visible={requestLoading || loading} />
       <Header
         goBack={goBack}
         title="Buttons.BACK"
@@ -85,7 +105,7 @@ const RequestList = () => {
         containerStyle={globalStyles.headerContainer}
       />
       <View style={styles.searchView}>
-        {pendingRequestData?.data.length > CountInt.count0 ? (
+        {requestList?.data.length > CountInt.count0 ? (
           <SearchBar
             searchText={searchText}
             handleSearch={handleSearch}
@@ -108,6 +128,11 @@ const RequestList = () => {
         ListEmptyComponent={() => (
           <NoDataComponent noDataText={'Labels.myAccount.noRequest'} />
         )}
+        onMomentumScrollBegin={resetMomentumInvited}
+        onEndReached={() => handleLoadMoreInvited()}
+        ListFooterComponent={() =>
+          requestLoadMore ? <PaginationFooter /> : null
+        }
       />
       <CommonAlertModal
         showBlurBackground

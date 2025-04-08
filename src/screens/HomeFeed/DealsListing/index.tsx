@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FlatList, Linking, View } from 'react-native';
+import { FlatList, Linking } from 'react-native';
 import { styles } from './styles';
 import PurchaseCard from './PurchaseCard/PurchaseCard';
 import { PickleballCentral } from '@assets/images';
@@ -7,6 +7,8 @@ import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
 import { alertBox, getImagesArrayFromStr, isValidUrl } from '@utils/commonUtils';
 import { Labels } from '@constants/labels';
+import TouchableOpacity from '@components/Touchable';
+import { Links } from '@constants/links';
 
 const DealsListing = ({ deals }) => {
   const [listData, setListData] = useState(deals);
@@ -21,6 +23,10 @@ const DealsListing = ({ deals }) => {
       return;
     }
     Linking.openURL(link)
+  }
+
+  const openCentral = () => {
+    Linking.openURL(Links.PICKLEBALL_CENTRAL)
   }
 
   const renderListItem = ({ item }) => {
@@ -42,7 +48,7 @@ const DealsListing = ({ deals }) => {
   const dealHeader = () => {
     if(!listData.length) return null;
     return (
-    <View style={styles.header}>
+    <TouchableOpacity onPress={openCentral} style={styles.header}>
       <Text 
         content={'Labels.homeFeed.DealsHeader'}
         fontSize={FontSizes.fontSmall2}
@@ -50,7 +56,7 @@ const DealsListing = ({ deals }) => {
         style={styles.headerTitle}
       />
       <PickleballCentral />
-    </View>
+    </TouchableOpacity>
   )
 }
 

@@ -116,16 +116,16 @@ const GameDetails = () => {
     useState<GameDayStatusInfoProps>();
 
   useEffect(() => {
-    if (gameDayId && gameId && isFocused) {
+    if (gameDayId && gameId) {
       _handleSingleGameDayDetails(gameDayId, gameId);
     }
-  }, [gameDayId, gameId, isFocused]);
+  }, [gameDayId, gameId]);
 
   useEffect(() => {
-    if (gameId && isFocused) {
+    if (gameId) {
       _handlePickupGameInfo(gameId, true);
     }
-  }, [gameId, isFocused]);
+  }, [gameId]);
 
   const _handleSingleGameDayDetails = useCallback(
     (gameDayId: string, gameId: string) => {
@@ -605,6 +605,7 @@ const GameDetails = () => {
                   </>
                 ) : null}
                 <GameDetailsScheduleInfo
+                  isFocused={isFocused}
                   scheduleGameDays={pickupGameData?.upcoming_game_days}
                   gameDetails={pickupGameInfo}
                   hideScheduleTab={
@@ -619,7 +620,7 @@ const GameDetails = () => {
                     routeFrom === BracketBuilderEnum.InviteCard &&
                     currentGameDay?.user_status === BracketBuilderEnum.PENDING
                   }
-                  isGameComplete={isGameDayCompleted || isGameDayStarted}
+                  isGameComplete={isGameDayStarted || hidePlayerStatusInfo}
                   scrollViewRef={scrollViewRef}
                 />
               </>
