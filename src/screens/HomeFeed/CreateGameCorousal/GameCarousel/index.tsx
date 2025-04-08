@@ -13,6 +13,7 @@ import { navigate } from '@utils/navUtils';
 import * as screens from '../../../../constants/screens';
 import TouchableOpacity from '@components/Touchable';
 import { Labels } from '@constants/labels';
+import globalStyles from '@styles/globalStyles';
 
 const { width } = Dimensions.get('window');
 
@@ -71,16 +72,15 @@ const GameCarousel = () => {
           setActiveIndex(newIndex);
         }}
         renderItem={({ item }) => (
-          <View
-            style={[styles.cardContainer, { marginHorizontal: CARD_MARGIN }]}>
-            <TouchableOpacity onPress={() => handleGamePress(item.title)}>
+          <TouchableOpacity
+            onPress={() => handleGamePress(item.title)}
+            style={[globalStyles.cardBorder, styles.cardContainer, { marginHorizontal: CARD_MARGIN }]}>
               <GameCard
                 icon={item.CardIcon}
                 name={item.title}
                 description={item.description}
               />
-            </TouchableOpacity>
-          </View>
+          </TouchableOpacity>
         )}
       />
       <ComingSoonModal

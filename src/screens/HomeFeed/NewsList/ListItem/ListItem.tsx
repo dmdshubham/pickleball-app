@@ -5,7 +5,6 @@ import Text from '@components/Text';
 import { CountInt, Fonts, FontSizes, ResizeMode } from '@constants/common';
 import { ListItemProps } from '../Types/types';
 import globalStyles from '@styles/globalStyles';
-import { Labels } from '@constants/labels';
 import { timeAgo, getAssetsFullUrl } from '@utils/commonUtils';
 import { ClockTime } from '@assets/images';
 import TouchableOpacity from '@components/Touchable';
@@ -14,7 +13,9 @@ const ListItem = ({ item, onNewsPress, isLargeView }: ListItemProps) => {
   return (
     <TouchableOpacity
       onPress={onNewsPress}
-      style={isLargeView ? styles.largMainView : styles.listMainView}>
+      style={[
+        globalStyles.cardBorder,
+        isLargeView ? styles.largMainView : styles.listMainView]}>
       <View style={isLargeView ? styles.largeImgView : styles.listImgView}>
         <Image
           style={isLargeView ? styles.largeImgView : styles.listImgView}
