@@ -17,7 +17,7 @@ const CourtFeatures = ({ item }: SurfaceAndFeatureProps) => {
         resizeMode={ResizeMode.contain}
       />
       <Text
-        content={item?.court_type + ' ' + item?.TypeOfSurface}
+        content={item?.TypeOfSurface}
         style={styles.itemText}
         color={theme.colors.text}
       />

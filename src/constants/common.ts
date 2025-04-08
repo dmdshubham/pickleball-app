@@ -84,6 +84,7 @@ export enum Color {
   shadedGray = 'rgba(57, 55, 65, 0.50)',
   raisinCharcoal = ' #24222B',
   transparentGrey90Per = 'rgba(103, 101, 109, 0.9)',
+  lightGray= '#717680'
 }
 
 export enum BorderRadius {

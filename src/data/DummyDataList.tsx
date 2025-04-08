@@ -1647,3 +1647,9 @@ export const filterCourtNumber = [
     isChecked: false,
   },
 ];
+
+export const tabsForCourtInfo = [
+  { id: 'details', label: 'Details', icon: <User /> },
+  { id: 'schedule', label: 'Schedule', icon: <MatchIcon /> },
+  { id: 'chat', label: 'Chat', icon: <StatsIcon /> },
+];

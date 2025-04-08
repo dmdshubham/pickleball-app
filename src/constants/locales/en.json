@@ -627,7 +627,9 @@
       "Access": "Access",
       "Show": "Show",
       "CourtNumber": "Number",
-      "AccessReservation": "This location accepts reservations"
+      "AccessReservation": "This location accepts reservations",
+      "GetDirections": "Get Directions",
+      "CopyAddress": "Copy Address"
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
@@ -638,7 +640,8 @@
       "Contact": "Contact",
       "Getting_There": "Getting there",
       "Netlines": "Netlines",
-      "Surface_Features": "Surface Features"
+      "Surface_Features": "Surface Features",
+      "Surface_And_Features": "Surface & Features"
     },
     "calendarFeed": {
       "Calendar": "Calendar",

@@ -1,13 +1,17 @@
 import {
   Alignment,
+  BorderRadius,
+  BorderWidth,
   Color,
   Dimension,
   FlexDirection,
   Fonts,
   FontSizes,
+  Height,
   Percentages,
   Position,
   Spacing,
+  Width,
   windowHeight,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
@@ -17,19 +21,18 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     mainContainer: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: theme.colors.background,
+      backgroundColor: Color.jetBlack,
     },
     container: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: theme.colors.background,
+      backgroundColor: Color.jetBlack,
     },
     courtContainer: {
       paddingHorizontal: Spacing.medium4,
-      marginTop: Spacing.medium4,
       marginBottom: Spacing.large3,
     },
     image: {
-      height: windowHeight * 0.3,
+      height: windowHeight * 0.25,
       justifyContent: Alignment.flex_start,
     },
     favoriteIcon: {
@@ -43,8 +46,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignItems: Alignment.center,
     },
     title: {
-      fontFamily: Fonts.workSansMedium,
-      fontSize: FontSizes.fontLarge6,
+      fontFamily: Fonts.workSansSemiBold,
+      fontSize: FontSizes.fontLarge2,
     },
     editIcon: {
       marginLeft: Spacing.medium1,
@@ -115,4 +118,52 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       marginVertical: Spacing.medium1,
     },
+    playerCheckedInTitle: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+      color:Color.arcticLime
+    },
+    marginTop12:{
+      marginTop:Spacing.medium2
+    },
+    wheatherContainer:{
+      marginTop:Spacing.large3,
+      flexDirection: FlexDirection.row,
+      backgroundColor: Color.chineseBlack,
+      width: Percentages.hundred,
+      padding: Spacing.medium2,
+      borderRadius: BorderRadius.medium4,
+    },
+    iconDegree:{
+      flexDirection: FlexDirection.row,
+      borderRightWidth: BorderWidth.small1,
+      borderRightColor: Color.white,
+      alignItems: Alignment.center,
+    },
+    degreeTitle:{
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+      paddingHorizontal: Spacing.medium2 
+    },
+    marginTop24: {
+      marginTop: Spacing.large3,
+    },
+    btnContainer:{
+      flexDirection: FlexDirection.row, justifyContent: Alignment.space_between
+    },
+    divider: {
+      width: Percentages.hundred,
+      height: Height.height1,
+      marginVertical: Spacing.medium4,
+      backgroundColor: Color.tabUnselected,
+    },
+    dummyImageStyle:{
+      height: windowHeight * 0.25, overflow: 'hidden' 
+    },
+    padding12:{
+     paddingHorizontal: Spacing.medium2
+    },
+    tabContainer:{
+      marginVertical: Spacing.large3, marginHorizontal: Spacing.medium4 
+    }
   });

@@ -13,6 +13,7 @@ interface TextProps extends RNTextProps {
   fontFamily?: string;
   additionalText?: string;
   lineHeight?: number;
+  fontWeight?: string;
 }
 
 interface LinkText {
@@ -29,6 +30,7 @@ const Text = ({
   links = [],
   style,
   lineHeight,
+  fontWeight,
   ...props
 }: TextProps) => {
   const { t } = useTranslation();
@@ -40,7 +42,10 @@ const Text = ({
       return (
         <RNText
           allowFontScaling={false}
-          style={[{ fontSize, color, fontFamily, lineHeight }, style]}
+          style={[
+            { fontSize, color, fontFamily, lineHeight, fontWeight },
+            style,
+          ]}
           ellipsizeMode="tail"
           {...props}>
           {`${t(content)}${additionalText ? ' ' + additionalText : ''}`}
