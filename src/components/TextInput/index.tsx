@@ -44,7 +44,7 @@ interface InputProps extends TextInputProps {
   belowLink?: boolean;
   rightImageComponent?: ReactNode;
   inputStyle?: TextInputProps['style'];
-  containerStyle?: ViewStyle;
+  containerStyle?: ViewStyle | ViewStyle[];
   parentStyle?: ViewStyle;
 }
 

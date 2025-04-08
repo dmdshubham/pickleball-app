@@ -10,6 +10,7 @@ import {
   Height,
   Percentages,
   Spacing,
+  windowWidth,
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
@@ -94,5 +95,18 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
+  },
+  followButtonText: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.chineseBlack,
+  },
+  followButtonNew: {
+    backgroundColor: Color.arcticLime,
+    paddingVertical: Spacing.small3,
+    borderRadius: BorderRadius.large2,
+    alignItems: Alignment.center,
+    borderWidth: BorderWidth.small1,
+    width: windowWidth * 0.34,
   },
 });

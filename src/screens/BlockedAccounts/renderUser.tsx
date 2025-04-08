@@ -4,11 +4,24 @@ import { default as React } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { timeAgoShort } from '@utils/commonUtils';
+import { RootState } from '@redux/store';
+import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
+import { Labels } from '@constants/labels';
 
-const RenderUser = ({ item, handleUnblock }: any) => {
+const RenderUser = ({
+  item,
+  handleUnblock,
+  title = Labels.myAccount.unblock,
+  style = {},
+}: any) => {
+  const { t } = useTranslation();
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
   return (
     <View>
-      <View style={styles.userprofileView}>
+      <View style={[styles.userprofileView, style]}>
         <View style={styles.contentContainer}>
           <Image
             source={
@@ -30,18 +43,31 @@ const RenderUser = ({ item, handleUnblock }: any) => {
                   ? `${item?.state}, ${item?.country_abbreviation} · ${timeAgoShort(item?.time_ago)}`
                   : item?.state
                     ? `${item?.state} · ${timeAgoShort(item?.time_ago)}`
-                    : `${timeAgoShort(item?.time_ago)}`
+                    : item?.time_ago
+                      ? `${timeAgoShort(item?.time_ago)}`
+                      : ''
               }
               style={styles.headerDesc}
               numberOfLines={1}
             />
           </View>
         </View>
-        <TouchableOpacity
-          onPress={() => handleUnblock(item)}
-          style={styles.followButton}>
-          <Text content={'Unblock'} style={styles.buttonText} />
-        </TouchableOpacity>
+        {title === Labels.myAccount.unblock ? (
+          <TouchableOpacity
+            onPress={() => handleUnblock(item)}
+            style={styles.followButton}>
+            <Text content={title} style={styles.buttonText} />
+          </TouchableOpacity>
+        ) : userData?.uuid != item.uuid ? (
+          <TouchableOpacity
+            style={[styles.followButtonNew]}
+            onPress={() => handleUnblock(item)}>
+            <Text
+              content={t('Labels.contacts.block')}
+              style={styles.followButtonText}
+            />
+          </TouchableOpacity>
+        ) : null}
       </View>
     </View>
   );

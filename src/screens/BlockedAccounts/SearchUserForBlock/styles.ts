@@ -1,9 +1,21 @@
 import { StyleSheet } from 'react-native';
-import { Color, Spacing, FontSizes, Alignment, Fonts } from '@constants/common';
+import {
+  Color,
+  Spacing,
+  FontSizes,
+  Alignment,
+  Fonts,
+  Height,
+  Flex,
+} from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: Color.chineseBlack,
+    flex: Spacing.xSmall1,
+  },
+  subContainer: {
+    backgroundColor: Color.jetBlack,
     flex: Spacing.xSmall1,
   },
   skipButton: {
@@ -16,11 +28,40 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.small3,
   },
   searchContainer: {
-    paddingHorizontal: Spacing.large2,
+    padding: Spacing.large2,
+    paddingBottom: Spacing.xxSmall,
+  },
+  searchBox: {
+    height: Height.height48,
+  },
+  searchTitle: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    marginLeft: Spacing.large2,
   },
   sepreterView: {
     height: Spacing.xSmall1,
     backgroundColor: Color.dimGray,
     marginLeft: Spacing.xxxxLarge2,
+  },
+  headerTitle: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    marginLeft: Spacing.large2,
+  },
+  headerContainer: {
+    backgroundColor: Color.chineseBlack,
+  },
+  innerContainer: {
+    backgroundColor: Color.jetBlack,
+    flex: Flex.flex1,
+  },
+  listContainer: {
+    paddingHorizontal: Spacing.medium4,
+  },
+  listItemContainer: {
+    marginVertical: Spacing.medium1,
   },
 });
