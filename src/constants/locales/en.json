@@ -593,7 +593,11 @@
       "noRequest": "No request found",
       "noFriendsFound": "No friends found",
       "noInviteFound": "No invite found",
-      "DMCA": "DMCA"
+      "DMCA": "DMCA",
+      "accountBlockedMsg": "Account has blocked",
+      "accountUnblockedMsg": "Account has unblocked",
+      "blocked": "Blocked",
+      "unblocked": "Unblocked"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
