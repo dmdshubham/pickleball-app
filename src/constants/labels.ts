@@ -347,7 +347,7 @@ export const Labels = {
     PlayingPickleball: 'playing pickleball',
     newsError: 'Invalid Url',
     Advertise: 'Advertise',
-    CreateGameNow: "Create a Game Now",
+    CreateGameNow: 'Create a Game Now',
   },
   availability: {
     Availability_Header: 'When do you play?',
@@ -650,6 +650,7 @@ export const Labels = {
     shareYourProfile: 'Share your profile',
     unfollow: 'Unfollow',
     block: 'Block',
+    blocked: 'Blocked',
     blockList: 'Blocked account',
     report: 'Report',
     confirmAction: 'Are you sure you want to {action} this user?',
@@ -675,6 +676,7 @@ export const Labels = {
     resultsRecorded: 'Results Recorded',
     resultsPending: 'Results Pending',
     recordResults: 'Record results',
+    noUserFound: 'No user found',
   },
   scramble: {
     scrambleTitle: 'Scramble',

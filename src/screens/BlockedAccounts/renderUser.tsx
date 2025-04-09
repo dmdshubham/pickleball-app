@@ -8,29 +8,74 @@ import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Labels } from '@constants/labels';
+import { Color } from '@constants/common';
 
 const RenderUser = ({
   item,
   handleUnblock,
   title = Labels.myAccount.unblock,
   style = {},
+  onPressUser = () => {},
 }: any) => {
   const { t } = useTranslation();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
+
+  function renderButton() {
+    console.log('item', item);
+    console.log('userData', userData);
+    if (userData?.uuid === item?.uuid) {
+      return null;
+    }
+    if (item?.is_blocked) {
+      return (
+        <View
+          style={[
+            styles.followButton,
+            styles.followButtonNew,
+            { backgroundColor: Color.chineseBlack },
+          ]}>
+          <Text content={Labels.contacts.blocked} style={styles.buttonText} />
+        </View>
+      );
+    }
+    if (title === Labels.myAccount.unblock) {
+      return (
+        <TouchableOpacity
+          onPress={() => handleUnblock(item)}
+          style={styles.followButton}>
+          <Text content={title} style={styles.buttonText} />
+        </TouchableOpacity>
+      );
+    } else {
+      return (
+        <TouchableOpacity
+          style={[styles.followButtonNew]}
+          onPress={() => handleUnblock(item)}>
+          <Text
+            content={t('Labels.contacts.block')}
+            style={styles.followButtonText}
+          />
+        </TouchableOpacity>
+      );
+    }
+  }
+
   return (
     <View>
       <View style={[styles.userprofileView, style]}>
         <View style={styles.contentContainer}>
-          <Image
-            source={
-              item?.profile_image
-                ? { uri: item?.profile_image }
-                : CHAT_USER_DEFAULT_PIC
-            }
-            style={styles.profileImageView}
-          />
+          <TouchableOpacity onPress={() => onPressUser()}>
+            <Image
+              source={
+                item?.profile_image
+                  ? { uri: item?.profile_image }
+                  : CHAT_USER_DEFAULT_PIC
+              }
+              style={styles.profileImageView}
+            />
+          </TouchableOpacity>
           <View style={styles.detailContainer}>
             <Text
               content={item?.first_name + ' ' + item?.last_name}
@@ -40,15 +85,17 @@ const RenderUser = ({
             {item?.state || item?.country_abbreviation || item?.time_ago ? (
               <Text
                 content={
-                  item?.state && item?.country_abbreviation && item?.time_ago
+                  item?.state &&
+                  item?.country_abbreviation &&
+                  typeof item?.time_ago === 'number'
                     ? `${item?.state}, ${item?.country_abbreviation} · ${timeAgoShort(item?.time_ago)}`
                     : item?.state && item?.country_abbreviation
                       ? `${item?.state}, ${item?.country_abbreviation}`
-                      : item?.state && item?.time_ago
+                      : item?.state && typeof item?.time_ago === 'number'
                         ? `${item?.state} · ${timeAgoShort(item?.time_ago)}`
                         : item?.state
                           ? `${item?.state}`
-                          : item?.time_ago
+                          : typeof item?.time_ago === 'number'
                             ? `${timeAgoShort(item?.time_ago)}`
                             : ''
                 }
@@ -58,22 +105,7 @@ const RenderUser = ({
             ) : null}
           </View>
         </View>
-        {title === Labels.myAccount.unblock ? (
-          <TouchableOpacity
-            onPress={() => handleUnblock(item)}
-            style={styles.followButton}>
-            <Text content={title} style={styles.buttonText} />
-          </TouchableOpacity>
-        ) : userData?.uuid != item.uuid ? (
-          <TouchableOpacity
-            style={[styles.followButtonNew]}
-            onPress={() => handleUnblock(item)}>
-            <Text
-              content={t('Labels.contacts.block')}
-              style={styles.followButtonText}
-            />
-          </TouchableOpacity>
-        ) : null}
+        {renderButton()}
       </View>
     </View>
   );
