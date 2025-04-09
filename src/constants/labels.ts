@@ -275,6 +275,7 @@ export const Labels = {
     LookingToPlay: 'Looking to play',
     ShowOnlyFavorites: 'Show only favorites',
     EmptyCourt: 'No Clubs or Courts available right now',
+    nearByGames: 'nearByGames',
   },
   gameScreen: {
     Game: 'Game',
@@ -346,7 +347,7 @@ export const Labels = {
     PlayingPickleball: 'playing pickleball',
     newsError: 'Invalid Url',
     Advertise: 'Advertise',
-    CreateGameNow: "Create a Game Now",
+    CreateGameNow: 'Create a Game Now',
   },
   availability: {
     Availability_Header: 'When do you play?',
