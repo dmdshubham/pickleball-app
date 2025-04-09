@@ -405,6 +405,7 @@ export enum Height {
   height24 = 24,
   height26 = 26,
   height30 = 30,
+  height32 = 32,
   height33 = 33,
   height40 = 40,
   height45 = 45,
@@ -832,6 +833,7 @@ export const CountInt = {
   countMinus1: -1,
   count0: 0,
   count1: 1,
+  count1Point3: 1.3,
   count2: 2,
   count3: 3,
   count4: 4,
@@ -912,6 +914,7 @@ export const Radius = {
   radius5: 5,
   radius10: 10,
   radius20: 20,
+  radius30: 30,
 };
 
 export const zIndex = {
@@ -991,4 +994,14 @@ export const letterCount = {
   three: 'three',
   four: 'four',
   five: 'five',
+};
+
+export const pickupGameTabs = {
+  matches: 'matches',
+  pools: 'pools',
+  invite: 'invite',
+  players: 'players',
+  courts: 'courts',
+  final: 'final',
+  stats: 'stats',
 };

@@ -309,6 +309,7 @@ export enum BracketBuilderEnum {
   ACTIVE = 'Active',
   ANY = 'Any',
   FINAL = 'final',
+  INVITE = 'invite'
 }
 
 export enum BracketFormatEnum {

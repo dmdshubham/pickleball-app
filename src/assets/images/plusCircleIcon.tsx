@@ -1,5 +1,5 @@
 import * as React from 'react';
-import Svg, { Path } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 
 function PluCircleIcon(props) {
   return (
@@ -10,7 +10,7 @@ function PluCircleIcon(props) {
       fill="none"
       {...props}
       xmlns="http://www.w3.org/2000/svg">
-      <circle
+      <Circle
         cx="24"
         cy="24"
         r="22.8"

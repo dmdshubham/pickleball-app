@@ -1,5 +1,6 @@
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { NavigatorScreenParams } from '@react-navigation/native';
+import { GameDayTypeProps } from '@screens/BracketBuilder/types';
 import { ReactNode, RefObject } from 'react';
 import { ModalProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
 import { CalendarProps } from 'react-native-calendars';
@@ -909,4 +910,14 @@ export interface leaderBoardPlayerDataTypeProps {
     stat4: number;
     stat5: number;
   }[];
+}
+
+export interface GetFilteredTabsPropsTypes {
+  activeGameDayData?: GameDayTypeProps;
+  tabsArray: {
+    id: string;
+    label: string;
+    icon?: ReactNode;
+  }[];
+  isOrganizer: boolean;
 }

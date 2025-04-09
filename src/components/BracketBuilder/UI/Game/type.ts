@@ -48,4 +48,5 @@ export interface HeaderProps {
   disabledRightArrow?: boolean;
   disabledLeftArrow?: boolean;
   onPressRightArrow?: () => void;
+  onPressInvite?: () => void
 }

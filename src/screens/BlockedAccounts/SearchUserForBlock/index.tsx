@@ -17,6 +17,8 @@ import { Color } from '@constants/common';
 import Header from '@components/Header';
 import SearchBar from '@components/NewSearchBar';
 import RenderUser from '../renderUser';
+import Text from '@components/Text';
+import { Labels } from '@constants/labels';
 
 const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
   const { t } = useTranslation();
@@ -62,8 +64,8 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
 
   const blockUser = () => {
     blockUserId ? handleBlockUser(blockUserId) : null;
-    const filteredOthers = others.filter(
-      (item: ItemProps) => item?.uuid !== blockUserId,
+    const filteredOthers = others.map((item: ItemProps) =>
+      item?.uuid === blockUserId ? { ...item, is_blocked: true } : item,
     );
     setOthers(filteredOthers);
     setAlertModal(false);
@@ -73,11 +75,6 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
     <RenderUser
       item={item}
       handleUnblock={() => handleBlock(item)}
-      onPressUser={() =>
-        push(USER_PROFILE, {
-          userId: item?.uuid,
-        })
-      }
       title={t('Labels.contacts.block')}
       style={styles.listItemContainer}
     />
@@ -129,6 +126,13 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
             ItemSeparatorComponent={() => <View style={styles.sepreterView} />}
             onEndReachedThreshold={0.5}
             onEndReached={handleLoadMore}
+            ListEmptyComponent={() => (
+              <Text
+                content={Labels.contacts.noUserFound}
+                style={styles.noUserFound}
+                numberOfLines={1}
+              />
+            )}
             onMomentumScrollBegin={resetMomentumFlag}
             style={styles.innerContainer}
             ListFooterComponent={() =>

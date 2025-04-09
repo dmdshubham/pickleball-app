@@ -22,7 +22,7 @@ import {
 import NoDataComponent from '@components/NoDataComponent';
 import { useIsFocused } from '@react-navigation/native';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
-import { getLocationAndTime } from '@utils/commonUtils';
+import { alertBox, getLocationAndTime } from '@utils/commonUtils';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 import { getFriendsCount } from './reducers/getFriendsCountSlice';
@@ -31,6 +31,8 @@ import { UserProfileLink } from '../../data/DummyDataList';
 import { Labels } from '@constants/labels';
 import PaginationFooter from '@components/PaginationFooter';
 import { useGetFriends } from './hooks/useGetFriends';
+import { clearBlockUserState } from '@screens/UserProfile/reducers/blockUserSlice';
+import { clearUnblockUserState } from '@screens/UserProfile/reducers/unblockUserSlice';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -61,8 +63,8 @@ const Friends = () => {
   } = useGetFriends();
   const isFocused = useIsFocused();
   const dispatch = useDispatch();
-  const { handleBlockUser } = useBlockUser();
-  const { handleUnblockUser } = useUnblockUser();
+  const { handleBlockUser, blockUserData } = useBlockUser();
+  const { handleUnblockUser, unblockUserData } = useUnblockUser();
 
   useEffect(() => {
     if (isFocused || state?.success) {
@@ -72,6 +74,24 @@ const Friends = () => {
 
     return () => dispatch(clearremoveFriendState());
   }, [isFocused, state?.success]);
+
+  useEffect(() => {
+    if (blockUserData?.success) {
+      alertBox({
+        title: t('Labels.myAccount.blocked'),
+        message: t('Labels.myAccount.accountBlockedMsg'),
+      });
+    } else if (unblockUserData?.success) {
+      alertBox({
+        title: t('Labels.myAccount.unblocked'),
+        message: t('Labels.myAccount.accountUnblockedMsg'),
+      });
+    }
+    return () => {
+      dispatch(clearBlockUserState());
+      dispatch(clearUnblockUserState());
+    };
+  }, [unblockUserData, blockUserData]);
 
   useEffect(() => {
     if (friendsList) {
@@ -142,7 +162,10 @@ const Friends = () => {
   const renderItem = ({ item }) => (
     <View style={styles.userItem}>
       {item.profile_image ? (
-        <Image source={{ uri: item.profile_image }} style={styles.avatar} />
+        <Image
+          source={{ uri: item.profile_image }}
+          style={[styles.imageWrapper, styles.avatar]}
+        />
       ) : (
         <View style={[styles.imageWrapper, styles.defaultImage]}>
           <DefaultUserImg />

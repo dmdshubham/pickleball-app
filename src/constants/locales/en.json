@@ -148,7 +148,7 @@
       "featureNextUp": "This feature is next up",
       "featureNextDescription": "We’re always hustling to make your experience as awesome as it can be!",
       "deleteAccountHeading": "Delete Your PickleballGo Account",
-      "deleteAccountMessage": "Proceeding with deleting your PickleballGo account will remove your personal Information from PickleballGo. ",
+      "deleteAccountMessage": "PickleballGo is an app provided by Pickleball.com.\n\nNo personal information is stored on PickleballGo. All personal information is stored on Pickleball.com. \n\nProceeding to delete your PickleballGo account will remove all your created pickup games and you will be removed from all participating games. Your  access to the PickleballGo app will also be removed. ",
       "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com",
       "pickleballUrl": "pickleball.com",
       "notInvitedAnyPlayersDes": "You didn’t invite any players. Click “Invite players” above add players.",
@@ -509,7 +509,7 @@
       "emailExample": "e.g. johndoe@university.com",
       "addStudentNote": "Please add your student email address to be added to your University’s Pickleball group.",
       "updateYourProfile": "Update your profile here.",
-      "logout": "Logout",
+      "logout": "Log out",
       "login": "Login",
       "changePassword": "Change Password",
       "subscription": "Subscription",
@@ -523,7 +523,7 @@
       "accountDeleted": "Account deleted",
       "accountDeletedMsg": "Your account access to PickleballGo has been removed successfully. To gain access to PickleballGo again you will need to go through the signup process again.",
       "deleteAccountHeading": "Delete account",
-      "logoutMessage": "Are you sure you want to logout ?",
+      "logoutMessage": "Are you sure you want to log out ?",
       "personalInfo": "Personal info",
       "playerProfile": "Player profile",
       "bio": "Bio",
@@ -593,7 +593,11 @@
       "noRequest": "No request found",
       "noFriendsFound": "No friends found",
       "noInviteFound": "No invite found",
-      "DMCA": "DMCA"
+      "DMCA": "DMCA",
+      "accountBlockedMsg": "Account has blocked",
+      "accountUnblockedMsg": "Account has unblocked",
+      "blocked": "Blocked",
+      "unblocked": "Unblocked"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -935,7 +939,8 @@
       "info": "Info",
       "schedule": "Schedule",
       "ratings": "Ratings: {{ratings}}",
-      "noPlayersMarked": "No player is marked as"
+      "noPlayersMarked": "No player is marked as",
+      "invitePLayers": "Invite players"
     },
     "toast": {
       "success": "Success",
