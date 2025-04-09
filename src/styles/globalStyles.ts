@@ -104,6 +104,9 @@ const globalStyles = StyleSheet.create({
     alignItems: Alignment.center,
     backgroundColor: 'rgba(103, 101, 109, 0.7)',
   },
+  blurBackground: {
+    backgroundColor: 'rgba(28, 19, 51, 0.30)',
+  },
   modalView: {
     width: Percentages.hundred,
     backgroundColor: Color.black,

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { get } from 'lodash';
 import moment from 'moment';
@@ -14,7 +14,13 @@ import {
   UserStatus,
 } from '@enums/ENUM';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
-import { CountInt, DateFormat, Opacity } from '@constants/common';
+import {
+  CountInt,
+  DateFormat,
+  Opacity,
+  pickupGameTabs,
+  Timeout,
+} from '@constants/common';
 import { PencilCircleIcon } from '@assets/images';
 import { goBack, navigate, pop, push } from '@utils/navUtils';
 import {
@@ -25,12 +31,13 @@ import {
   SCRAMBLE_BASIC_INFO,
   GAME_DAY_DETAILS,
   PICKUP_CREATED_GAMES,
+  BRACKET_INVITE_PLAYERS,
+  INVITE_FRIENDS_TAB,
 } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { GameInfoStyles } from '../GameDetails/styles';
 import { GetPickupGameTypes } from '../../../types/common';
 import {
-  tabsForGameAttendee,
   tabsWithRoundRobin,
   tabsWithKingOfCourt,
 } from '../../../data/DummyDataList';
@@ -41,7 +48,6 @@ import LeaderBoard from '../LeaderBoard';
 import GamesCreated from '../GameCreated';
 import BracketCourtList from '../KingOfCourt/BracketCourtList';
 import MatchesList from '../KingOfCourt/MatchesList';
-import StatsIcon from '@assets/images/statsIcon';
 import FinalStandings from '../FinalStandings';
 import Header from '@components/Header';
 import { styles } from './styles';
@@ -72,26 +78,44 @@ const PickupCreatedGames = () => {
     useState<GameDayTypeProps>();
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [filterRoundRobinTabs, setFilteredRoundRobinTabs] = useState<
+    {
+      id: string;
+      label: string;
+      icon: ReactNode;
+    }[]
+  >();
+
   useState<GameDayTypeProps>();
 
+  const prevStatusRef = useRef<string | null>(null);
+
   useEffect(() => {
-    if (activeGameDayData?.Status === PickupGameStatusType.MatchStarted) {
-      _handleSingleGameDayDetails(
-        activeGameDayData?.UUID,
-        activeGameDayData.PickupGameUUID,
-        false,
-      );
-    }
-  }, [activeGameDayData?.Status]);
-  useEffect(() => {
-    if (activeTabId === BracketBuilderEnum.FINAL && activeGameDayData) {
-      _handleSingleGameDayDetails(
-        activeGameDayData?.UUID,
-        activeGameDayData.PickupGameUUID,
-        false,
-      );
-    }
-  }, [activeTabId]);
+    if (!activeGameDayData?.UUID || !activeGameDayData?.PickupGameUUID) return;
+    const interval = setInterval(async () => {
+      try {
+        const res = await dispatch(
+          getSingleGameDayDetails({
+            gameDayId: activeGameDayData?.UUID,
+            gameId: activeGameDayData?.PickupGameUUID,
+          }),
+        );
+        if (res.meta.requestStatus === Status.FULLFILLED) {
+          const response = res.payload as GameDayTypeProps;
+          const newStatus = response.Status;
+
+          if (prevStatusRef.current !== newStatus) {
+            prevStatusRef.current = newStatus;
+            setActiveGameDayData(response); // update state only if status changed
+          }
+        }
+      } catch (error) {
+        console.error('Polling error:', error);
+      }
+    }, Timeout.timeout2Sec);
+
+    return () => clearInterval(interval);
+  }, [activeGameDayData?.UUID, activeGameDayData?.PickupGameUUID]);
 
   useEffect(() => {
     if (gameDayId && gameId) {
@@ -106,7 +130,13 @@ const PickupCreatedGames = () => {
       activeGameDayData?.Status === PickupGameStatusType.MatchStarted
     ) {
       setActiveTabId(BracketBuilderEnum.MATCHES);
-    } else {
+    } else if (
+      (activeGameDayData?.Status === PickupGameStatusType.OptIn ||
+        activeGameDayData?.Status === PickupGameStatusType.PoolsCreated) &&
+      !isOrganiser
+    ) {
+      setActiveTabId(BracketBuilderEnum.PLAYERS);
+    } else if (activeGameDayData?.Status === PickupGameStatusType.GameDefault) {
       setActiveTabId(BracketBuilderEnum.PLAYERS);
     }
   }, [activeGameDayData?.Status]);
@@ -194,6 +224,7 @@ const PickupCreatedGames = () => {
             gameFormatId={gameFormatId}
             gameId={gameId}
             gameDayId={activeGameDayData?.UUID}
+            setGameDayData={setActiveGameDayData}
           />
         );
       case BracketBuilderEnum.COURTS:
@@ -235,31 +266,137 @@ const PickupCreatedGames = () => {
     });
   };
 
+  useEffect(() => {
+    if (activeGameDayData) {
+      getFilteredTabs(activeGameDayData);
+    }
+  }, [activeGameDayData]);
+
   const getFilteredTabs = (activeGameDayData?: GameDayTypeProps) => {
-    let filteredTabs = [...tabsWithRoundRobin];
-    if (activeGameDayData?.Status === PickupGameStatusType.MatchStarted) {
-      filteredTabs = filteredTabs.filter(tab => tab.id !== 'edit');
+    if (!activeGameDayData?.Status) return;
+    if (isOrganiser) {
+      let filteredTabs = [...tabsWithRoundRobin];
+      if (activeGameDayData?.Status === PickupGameStatusType.GameDefault) {
+        filteredTabs = filteredTabs.filter(
+          tab =>
+            ![
+              pickupGameTabs.matches,
+              pickupGameTabs.stats,
+              pickupGameTabs.final,
+            ].includes(tab.id),
+        );
+      }
+      if (
+        activeGameDayData?.Status === PickupGameStatusType.OptIn ||
+        activeGameDayData?.Status === PickupGameStatusType.PoolsCreated
+      ) {
+        filteredTabs = filteredTabs.filter(
+          tab =>
+            ![
+              pickupGameTabs.invite,
+              pickupGameTabs.stats,
+              pickupGameTabs.final,
+            ].includes(tab.id),
+        );
+      }
+      if (activeGameDayData?.Status === PickupGameStatusType.MatchStarted) {
+        filteredTabs = filteredTabs.filter(
+          tab =>
+            ![
+              pickupGameTabs.invite,
+              pickupGameTabs.players,
+              pickupGameTabs.pools,
+              pickupGameTabs.final,
+            ].includes(tab.id),
+        );
+      }
+      if (activeGameDayData?.Status === PickupGameStatusType.GameComplete) {
+        filteredTabs = filteredTabs.filter(
+          tab =>
+            ![
+              pickupGameTabs.invite,
+              pickupGameTabs.pools,
+              pickupGameTabs.players,
+            ].includes(tab.id),
+        );
+      }
+      setFilteredRoundRobinTabs(filteredTabs);
+    } else {
+      let filteredTabs = [...tabsWithRoundRobin];
+      if (
+        pickupGameInfo &&
+        pickupGameInfo?.allow_players_to_invite_others &&
+        activeGameDayData?.Status === PickupGameStatusType.GameDefault
+      ) {
+        filteredTabs = filteredTabs.filter(
+          tab =>
+            ![
+              pickupGameTabs.matches,
+              pickupGameTabs.stats,
+              pickupGameTabs.pools,
+              pickupGameTabs.final,
+            ].includes(tab.id),
+        );
+        setFilteredRoundRobinTabs(filteredTabs);
+      }
+      if (
+        pickupGameInfo &&
+        !pickupGameInfo?.allow_players_to_invite_others &&
+        activeGameDayData?.Status === PickupGameStatusType.GameDefault
+      ) {
+        filteredTabs = filteredTabs.filter(
+          tab =>
+            ![
+              pickupGameTabs.matches,
+              pickupGameTabs.stats,
+              pickupGameTabs.pools,
+              pickupGameTabs.invite,
+              pickupGameTabs.final,
+            ].includes(tab.id),
+        );
+        setFilteredRoundRobinTabs(filteredTabs);
+      }
+      if (
+        activeGameDayData?.Status === PickupGameStatusType.OptIn ||
+        activeGameDayData?.Status === PickupGameStatusType.PoolsCreated
+      ) {
+        filteredTabs = filteredTabs.filter(
+          tab =>
+            ![
+              pickupGameTabs.matches,
+              pickupGameTabs.stats,
+              pickupGameTabs.pools,
+              pickupGameTabs.invite,
+              pickupGameTabs.final,
+            ].includes(tab.id),
+        );
+        setFilteredRoundRobinTabs(filteredTabs);
+      }
+      if (activeGameDayData?.Status === PickupGameStatusType.MatchStarted) {
+        filteredTabs = filteredTabs.filter(
+          tab =>
+            ![
+              pickupGameTabs.players,
+              pickupGameTabs.pools,
+              pickupGameTabs.invite,
+              pickupGameTabs.final,
+            ].includes(tab.id),
+        );
+        setFilteredRoundRobinTabs(filteredTabs);
+      }
+      if (activeGameDayData?.Status === PickupGameStatusType.GameComplete) {
+        filteredTabs = filteredTabs.filter(
+          tab =>
+            ![
+              pickupGameTabs.invite,
+              pickupGameTabs.pools,
+              pickupGameTabs.players,
+            ].includes(tab.id),
+        );
+        setFilteredRoundRobinTabs(filteredTabs);
+      }
     }
-    if (activeGameDayData?.Status === PickupGameStatusType.GameComplete) {
-      filteredTabs = filteredTabs.filter(
-        tab => !['edit', 'pools', 'players'].includes(tab.id),
-      );
-      // Update stats tab label
-      filteredTabs = filteredTabs.map(tab =>
-        tab.id === 'stats' ? { ...tab, label: 'Leaderboard' } : tab,
-      );
-      // Add Final tab
-      filteredTabs.push({
-        id: 'final',
-        label: 'Final Standings',
-        icon: <StatsIcon />,
-      });
-    }
-
-    return filteredTabs;
   };
-
-  const filteredRoundRobinTabs = getFilteredTabs(activeGameDayData);
 
   const isGameDayCompleted =
     activeGameDayData?.Status === PickupGameStatusType.GameComplete;
@@ -268,8 +405,10 @@ const PickupCreatedGames = () => {
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      {isLoading ? (
-        <ActivityIndicatorComponent visible={isLoading} />
+      {isLoading || !filterRoundRobinTabs ? (
+        <ActivityIndicatorComponent
+          visible={isLoading || !filterRoundRobinTabs}
+        />
       ) : (
         <View
           style={[
@@ -305,6 +444,13 @@ const PickupCreatedGames = () => {
             }}
           />
           <TabWithIconAndCalendar
+            onPressInvite={() =>
+              push(BRACKET_INVITE_PLAYERS, {
+                initialTab: INVITE_FRIENDS_TAB,
+                gameId: gameId,
+                gameDayId: gameDayId,
+              })
+            }
             datetime={moment(activeGameDayData?.StartTime).format(
               DateFormat.ddd_MMM_DD_h_MM_A,
             )}
@@ -314,12 +460,9 @@ const PickupCreatedGames = () => {
             }
             onPressDate={onPressDate}
             tabs={
-              isOrganiser
-                ? gameFormatId == CountInt.count2 ||
-                  gameFormatId == CountInt.count1
-                  ? filteredRoundRobinTabs
-                  : tabsWithKingOfCourt
-                : tabsForGameAttendee
+              gameFormatId == CountInt.count2 || gameFormatId == CountInt.count1
+                ? filterRoundRobinTabs
+                : tabsWithKingOfCourt
             }
             onTabPress={handleTabPress}
             activeTabId={activeTabId}

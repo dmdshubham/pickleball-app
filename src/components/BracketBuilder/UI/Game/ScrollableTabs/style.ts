@@ -1,12 +1,22 @@
-import { Alignment, BorderWidth, Color, Dimension, FlexDirection, FontSizes, FontWeight, Height, Position, Spacing } from "@constants/common";
+import {
+  Alignment,
+  BorderWidth,
+  Color,
+  Dimension,
+  FlexDirection,
+  FontSizes,
+  FontWeight,
+  Position,
+  Spacing,
+} from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: Dimension.xxxxSmall2,
     gap: Spacing.medium4,
-    borderBottomWidth:BorderWidth.small1,
-    borderColor:Color.aquaMarine1,
+    borderBottomWidth: BorderWidth.small1,
+    borderColor: Color.aquaMarine1,
   },
   tab: {
     flexDirection: FlexDirection.row,
@@ -20,11 +30,11 @@ export const styles = StyleSheet.create({
   tabText: {
     fontSize: FontSizes.fontMedium1,
     color: Color.aquaMarine1,
-    fontWeight:FontWeight.medium,
+    fontWeight: FontWeight.medium,
   },
   activeTabText: {
-    color:Color.white,
-    fontWeight:FontWeight.semiBold,
+    color: Color.white,
+    fontWeight: FontWeight.semiBold,
   },
   countContainer: {
     backgroundColor: Color.greyDark,
@@ -36,15 +46,18 @@ export const styles = StyleSheet.create({
   countText: {
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
-    fontWeight:FontWeight.medium,
+    fontWeight: FontWeight.medium,
   },
   activeCountText: {
     color: Color.white,
   },
   indicator: {
-    position:Position.absolute,
+    position: Position.absolute,
     bottom: BorderWidth.extraSmall,
     height: BorderWidth.extraSmall3,
     backgroundColor: Color.white,
   },
-})
+  container: {
+    marginTop: Spacing.large1,
+  },
+});

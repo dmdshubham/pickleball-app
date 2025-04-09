@@ -146,8 +146,8 @@ export type TabId =
   | 'courts'
   | 'matches'
   | 'stats'
-  | 'edit'
-  | 'final';
+  | 'final'
+  | 'invite'
 
 export interface EditableScoreCardProp {
   style?: ViewStyle;
@@ -500,6 +500,7 @@ export interface BracketPoolsParams {
     user_status: string;
     status: string;
   };
+  setGameDayData?: (val: GameDayTypeProps) => void;
 }
 export interface BracketLeaderBoardParams {
   gameDayId?: string;
