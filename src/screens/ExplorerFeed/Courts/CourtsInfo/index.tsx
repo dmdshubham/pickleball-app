@@ -12,6 +12,7 @@ import { createStyles } from './styles';
 import CourtSchedule from '../CourtSchedule';
 import { CourtDetailTabsEnum } from '@enums/ENUM';
 import Text from '@components/Text';
+import ComingUp from '@components/ComingUp';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
@@ -26,13 +27,9 @@ const CourtsInfo = () => {
       case CourtDetailTabsEnum.details:
         return <CourtDetail />;
       case CourtDetailTabsEnum.schedule:
-        return <CourtSchedule />;
+        return <ComingUp />;
       case CourtDetailTabsEnum.chat:
-        return (
-          <View>
-            <Text content="Chat will came here" />
-          </View>
-        );
+        return <ComingUp />;
       default:
         return null;
     }

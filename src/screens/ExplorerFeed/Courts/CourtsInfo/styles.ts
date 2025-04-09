@@ -29,7 +29,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     courtContainer: {
       paddingHorizontal: Spacing.medium4,
-      marginBottom: Spacing.large3,
+      marginBottom: Spacing.xxxLarge4
     },
     image: {
       height: windowHeight * 0.25,
