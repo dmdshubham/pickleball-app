@@ -1,4 +1,4 @@
-import { Alignment, Color, Dimension, Fonts, FontSizes, Spacing } from '@constants/common';
+import { Alignment, BorderRadius, Color, Dimension, Fonts, FontSizes, Spacing } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -16,5 +16,6 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     flex:Dimension.xxxxSmall2,
+    borderRadius: BorderRadius.medium2,
   },
 });

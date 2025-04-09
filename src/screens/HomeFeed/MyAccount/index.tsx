@@ -167,6 +167,7 @@ const MyAccount = () => {
 
         <CommonAlertModal
           showBlurBackground
+          filledButtonTitle={'Buttons.YES'}
           isSheetVisible={logoutModalVisible}
           content={'Labels.myAccount.logoutMessage'}
           onPressFilledButton={handleLogOut}

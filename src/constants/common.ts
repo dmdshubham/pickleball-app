@@ -406,6 +406,7 @@ export enum Height {
   height24 = 24,
   height26 = 26,
   height30 = 30,
+  height32 = 32,
   height33 = 33,
   height40 = 40,
   height45 = 45,
@@ -848,6 +849,7 @@ export const CountInt = {
   count60: 60,
   count91: 91,
   count999: 999,
+  count20: 20,
 };
 
 export const CountString = {

@@ -155,7 +155,7 @@ const Courts = ({
 
   useEffect(() => {
     if (courtsData?.Total && courtsData?.Data?.length > Length.length0) {
-      if (isFavoriteChecked && favCourtIds.length > Length.length0) {
+      if (isFavoriteChecked) {
         const matchedLocations = filteredData?.filter(loc =>
           favCourtIds.includes(loc.location_id),
         );
@@ -169,7 +169,13 @@ const Courts = ({
       setFilteredData([]);
       setTotalCourts(0);
     }
-  }, [courtsData?.Total, courtsData?.Data, dispatch, isFavoriteChecked]);
+  }, [
+    courtsData?.Total,
+    courtsData?.Data,
+    dispatch,
+    isFavoriteChecked,
+    originalData,
+  ]);
 
   const handleToggleFavorite = id => {
     if (isGuestLogin) {
