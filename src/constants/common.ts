@@ -912,6 +912,7 @@ export const Radius = {
   radius5: 5,
   radius10: 10,
   radius20: 20,
+  radius30: 30,
 };
 
 export const zIndex = {
