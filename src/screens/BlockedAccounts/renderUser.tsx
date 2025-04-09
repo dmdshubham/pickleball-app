@@ -37,19 +37,25 @@ const RenderUser = ({
               style={styles.userNameFont}
               numberOfLines={1}
             />
-            <Text
-              content={
-                item?.state && item?.country_abbreviation
-                  ? `${item?.state}, ${item?.country_abbreviation} · ${timeAgoShort(item?.time_ago)}`
-                  : item?.state
-                    ? `${item?.state} · ${timeAgoShort(item?.time_ago)}`
-                    : item?.time_ago
-                      ? `${timeAgoShort(item?.time_ago)}`
-                      : ''
-              }
-              style={styles.headerDesc}
-              numberOfLines={1}
-            />
+            {item?.state || item?.country_abbreviation || item?.time_ago ? (
+              <Text
+                content={
+                  item?.state && item?.country_abbreviation && item?.time_ago
+                    ? `${item?.state}, ${item?.country_abbreviation} · ${timeAgoShort(item?.time_ago)}`
+                    : item?.state && item?.country_abbreviation
+                      ? `${item?.state}, ${item?.country_abbreviation}`
+                      : item?.state && item?.time_ago
+                        ? `${item?.state} · ${timeAgoShort(item?.time_ago)}`
+                        : item?.state
+                          ? `${item?.state}`
+                          : item?.time_ago
+                            ? `${timeAgoShort(item?.time_ago)}`
+                            : ''
+                }
+                style={styles.headerDesc}
+                numberOfLines={1}
+              />
+            ) : null}
           </View>
         </View>
         {title === Labels.myAccount.unblock ? (
