@@ -284,6 +284,7 @@ export interface ModalViewProps extends ModalProps {
   showBlurBackground?: boolean;
   style?: ViewProps['style'];
   containerStyle?: ViewProps['style'];
+  blurValue?:number
 }
 
 export interface GameDirectoryTypeProps {

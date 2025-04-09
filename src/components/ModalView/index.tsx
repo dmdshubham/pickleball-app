@@ -4,6 +4,7 @@ import {
   TouchableWithoutFeedback,
   Keyboard,
   View,
+  StyleSheet,
 } from 'react-native';
 import {
   PanGestureHandler,
@@ -27,17 +28,18 @@ const ModalView = ({
   showBlurBackground = false,
   style,
   containerStyle,
+  blurValue = Radius.radius5,
 }: ModalViewProps) => {
   let translationY = 0;
 
   /**
    * Handles swipe down gesture to close the modal.
    */
-  const handleGestureEvent = (event) => {
+  const handleGestureEvent = event => {
     translationY = event.nativeEvent.translationY;
   };
 
-  const handleGestureStateChange = (event) => {
+  const handleGestureStateChange = event => {
     if (
       event.nativeEvent.state === State.END &&
       translationY > 100 // Adjust threshold as needed
@@ -49,9 +51,7 @@ const ModalView = ({
   return (
     <Modal
       animationType={
-        fromSignup
-          ? ANIMATION_TYPE.NONE
-          : animationType || ANIMATION_TYPE.SLIDE
+        fromSignup ? ANIMATION_TYPE.NONE : animationType || ANIMATION_TYPE.SLIDE
       }
       transparent={transparent}
       visible={visible}
@@ -61,16 +61,16 @@ const ModalView = ({
           <PanGestureHandler
             onGestureEvent={handleGestureEvent}
             onHandlerStateChange={handleGestureStateChange}>
-            <View style={[globalStyles.flex1, containerStyle]}>
+            <View style={[globalStyles.flexGrow1, containerStyle]}>
               {showBlurBackground && (
                 <BlurView
                   style={globalStyles.blurViewStyle}
                   blurType={BlurTypeEnum.DARK}
-                  blurAmount={Radius.radius5}
+                  blurAmount={blurValue}
                   reducedTransparencyFallbackColor={Color.white}
                 />
               )}
-              <View style={[globalStyles.flex1, style]}>{children}</View>
+              <View style={[globalStyles.flexGrow1, style]}>{children}</View>
             </View>
           </PanGestureHandler>
         </TouchableWithoutFeedback>
