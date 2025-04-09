@@ -64,4 +64,10 @@ export const styles = StyleSheet.create({
   listItemContainer: {
     marginVertical: Spacing.medium1,
   },
+  noUserFound: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    alignSelf: Alignment.center,
+  },
 });

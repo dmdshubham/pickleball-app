@@ -14,6 +14,7 @@ import globalStyles from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
 import { GAME_DETAILS } from '@constants/screens';
 import { useTranslation } from 'react-i18next';
+import { Labels } from '@constants/labels';
 
 const PublicGameCard = ({ item }) => {
   const { t } = useTranslation();
@@ -26,6 +27,7 @@ const PublicGameCard = ({ item }) => {
       gameId: gameId,
       isOrganizer: isOrganizer,
       gameDayId: gameDayId,
+      routeFrom: Labels.exploreScreen.nearByGames,
     });
   };
 

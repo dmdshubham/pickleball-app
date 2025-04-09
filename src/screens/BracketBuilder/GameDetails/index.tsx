@@ -68,6 +68,7 @@ import { UserStatusComponent } from './components/UserStatusComponent';
 import { StatusUpdateSheet } from '../components/StatusUpdateSheet';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
 import { InviteAcceptedSheet } from '../components/InviteAcceptedSheet';
+import { Labels } from '@constants/labels';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -243,12 +244,18 @@ const GameDetails = () => {
   const switchGameDay = (
     direction: DirectionEnum.PREV | DirectionEnum.NEXT,
   ) => {
-    if (!currentGameDay) return;
-    if (!pickupGameInfo) return;
+    if (!currentGameDay) {
+      return;
+    }
+    if (!pickupGameInfo) {
+      return;
+    }
     const currentIndex = allGameDays.findIndex(
       day => day.uuid === currentGameDay?.UUID,
     );
-    if (currentIndex === -CountInt.count1) return;
+    if (currentIndex === -CountInt.count1) {
+      return;
+    }
     let newIndex =
       direction === DirectionEnum.NEXT
         ? currentIndex + CountInt.count1
@@ -427,6 +434,12 @@ const GameDetails = () => {
         goBack={() => {
           if (routeFrom === BracketFormatEnum.BASIC_INFO) {
             pop(CountInt.count2);
+          } else if (routeFrom === Labels.exploreScreen.nearByGames) {
+            setTimeout(() => {
+              navigate(screens.EXPLORE_FEED, {
+                tabName: Labels.exploreScreen.Games,
+              });
+            }, Timeout.timeout0);
           } else {
             goBack();
           }
