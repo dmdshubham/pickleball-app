@@ -6,11 +6,12 @@ import { PurchaseCardPros } from '../Types/types';
 import { getAssetsFullUrl } from '@utils/commonUtils';
 import ImageSlider from '@components/ImageSlider';
 import TouchableOpacity from '@components/Touchable';
+import globalStyles from '@styles/globalStyles';
 
 const PurchaseCard = ({ item, onCardPress }: PurchaseCardPros) => (
   <TouchableOpacity
     onPress={onCardPress}
-    style={styles.purchaseCardMainView}
+    style={[styles.purchaseCardMainView, globalStyles.cardBorder]}
     disabled={item?.image?.length > 1 ? true : false}>
     {item?.image?.length > CountInt.count1 ? (
       <View style={styles.purchaseCardImgView}>

@@ -848,6 +848,7 @@ export const CountInt = {
   count60: 60,
   count91: 91,
   count999: 999,
+  count20: 20,
 };
 
 export const CountString = {

@@ -7,13 +7,14 @@ import { styles } from './style';
 import { CardProps } from '@screens/BracketBuilder/types';
 import RightChevron from '@assets/images/rightChevron';
 import TouchableOpacity from '@components/Touchable';
+import globalStyles from '@styles/globalStyles';
 
 const Card: React.FC<CardProps> = ({ data, handlePress, style }) => {
   const { CardIcon } = data;
   return (
     <TouchableOpacity
       onPress={handlePress}
-      style={[styles.cardContainer, style]}>
+      style={[globalStyles.cardBorder,  styles.cardContainer, style]}>
       {CardIcon ? (
         <CardIcon
           color={Color.arcticLime}
