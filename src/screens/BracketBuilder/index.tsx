@@ -15,15 +15,16 @@ import {
   // recordGameFormats,
 } from '../../data/DummyDataList';
 import { bracketBuilderStyles } from './styles';
-import { navigate, replace } from '@utils/navUtils';
+import { goBack, navigate, replace } from '@utils/navUtils';
 import { PickupCardItemProps, PickupGameFormatListProps } from './types';
-import { PickupPickleball } from '@assets/images';
+import { ArrowLeft, PickupPickleball } from '@assets/images';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import ComingSoonModal from '@components/ComingSoonModal';
 import SignUpModal from '@components/SignUpModal';
 import { isGuestUser } from '@utils/authRoles';
 import { unAuthUser } from '@redux/reducers/authRoles';
+import TouchableOpacity from '@components/Touchable';
 
 const BracketBuilder = () => {
   const { t } = useTranslation();
@@ -90,6 +91,11 @@ const BracketBuilder = () => {
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <View style={bracketBuilderStyles.wrapper}>
         <View>
+          <TouchableOpacity style={bracketBuilderStyles.backPosition} onPress={goBack}>
+            <ArrowLeft
+              color={Color.white}
+            />
+          </TouchableOpacity>
           <View style={bracketBuilderStyles.greetingContainer}>
             <Text
               content={`${getGreeting()},`}
