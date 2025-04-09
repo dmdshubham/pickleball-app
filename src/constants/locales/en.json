@@ -148,7 +148,7 @@
       "featureNextUp": "This feature is next up",
       "featureNextDescription": "We’re always hustling to make your experience as awesome as it can be!",
       "deleteAccountHeading": "Delete Your PickleballGo Account",
-      "deleteAccountMessage": "Proceeding with deleting your PickleballGo account will remove your personal Information from PickleballGo. ",
+      "deleteAccountMessage": "PickleballGo is an app provided by Pickleball.com.\n\nNo personal information is stored on PickleballGo. All personal information is stored on Pickleball.com. \n\nProceeding to delete your PickleballGo account will remove all your created pickup games and you will be removed from all participating games. Your  access to the PickleballGo app will also be removed. ",
       "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com",
       "pickleballUrl": "pickleball.com",
       "notInvitedAnyPlayersDes": "You didn’t invite any players. Click “Invite players” above add players.",
