@@ -3,10 +3,13 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  CountInt,
   Dimension,
   FlexDirection,
+  Fonts,
   FontSizes,
   FontWeight,
+  Height,
   Percentages,
   Spacing,
 } from '@constants/common';
@@ -55,7 +58,7 @@ export const styles = StyleSheet.create({
   tabLabel: {
     color: Color.white,
     fontSize: FontSizes.fontSmall2,
-    fontWeight: FontWeight.normal,
+    fontFamily: Fonts.workSansMedium,
     paddingTop: Spacing.small3,
   },
   activeTabLabel: {
@@ -70,5 +73,32 @@ export const styles = StyleSheet.create({
   },
   buttonWidth: {
     width: Percentages.hundred,
+  },
+  inviteTabButton: {
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    borderRadius: BorderRadius.medium4,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.arcticLime,
+    flexDirection: FlexDirection.rowReverse,
+    gap: Spacing.medium1,
+    paddingVertical: Spacing.small3,
+    paddingHorizontal: Spacing.large2,
+    minHeight: Height.height64,
+  },
+  inviteTextLabel: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSansSemiBold,
+    lineHeight: Spacing.large3,
+    paddingTop: Spacing.xxSmall,
+  },
+  plusIconBackground: {
+    backgroundColor: Color.arcticLime,
+    height: Dimension.xSmall3,
+    width: Dimension.xSmall3,
+    borderRadius: Dimension.xSmall3 / CountInt.count2,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
   },
 });

@@ -23,6 +23,7 @@ import {
   SingleElimination,
   DoubleElimination,
   UndoYellowIcon,
+  PlusBlack,
 } from '@assets/images';
 import {
   ChatEnum,
@@ -1171,13 +1172,25 @@ export const tabsWithRoundRobin = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'pools', label: 'Pools', icon: <PoolsIcon /> },
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
-  { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
+  { id: 'stats', label: 'LeaderBoard', icon: <StatsIcon /> },
+  { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
+  {
+    id: 'invite',
+    label: 'Invite Players',
+    icon: <PlusBlack />,
+  },
 ];
 export const tabsWithKingOfCourt = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'courts', label: 'Courts', icon: <PoolsIcon /> },
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
-  { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
+  { id: 'stats', label: 'LeaderBoard', icon: <StatsIcon /> },
+  { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
+  {
+    id: 'invite',
+    label: 'Invite Players',
+    icon: <PlusBlack />,
+  },
 ];
 
 export const scrollableTabs = [
