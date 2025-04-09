@@ -52,17 +52,20 @@ export const styles = StyleSheet.create({
   },
   detailContainer: {
     marginLeft: Spacing.medium4,
+    flex: Flex.flex1,
   },
   noUserFound: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
+    alignSelf: Alignment.center,
   },
   headerDesc: {
     fontFamily: Fonts.interRegular,
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
     lineHeight: Height.height20,
+    flex: Flex.flex1,
   },
   marginBottom: {
     marginBottom: Spacing.medium3,

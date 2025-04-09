@@ -12,6 +12,7 @@ import {
   CENTER_FEED,
   BRACKET_PICKUP_PICKLEBALL,
   LOGIN_WELCOME,
+  SCHEDULE,
 } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import CenterActionButtons from '@screens/CenterActionButtons';
@@ -38,6 +39,7 @@ import { isiOS } from '@constants/platform';
 import { KeyboardShowEnum } from '@enums/ENUM';
 import BracketsNavigator from './BracketsNavigator';
 import ComingSoonModal from '@components/ComingSoonModal';
+import MyScheduleScreen from '@screens/MySchedule';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -186,9 +188,12 @@ const TabNavigator = () => {
           })}
         />
         <Tab.Screen
+          // name={SCHEDULE}
+          // component={MyScheduleScreen}
           name={'Hidden'} //TODO: once screen availble need to replace it
           component={() => null}
           options={{
+            // tabBarButton: _handleTabBarButton,
             tabBarButton: props => (
               <TouchableOpacity
                 {...props}
