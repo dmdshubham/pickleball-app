@@ -11,7 +11,6 @@ import Button from '@components/Button';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import {
-  ButtonRole,
   Color,
   CountInt,
   DateFormat,
@@ -23,12 +22,10 @@ import {
   Timeout,
   ToastEnumType,
 } from '@constants/common';
-import { Buttons } from '@constants/labels';
-import { BRACKET_INVITE_PLAYERS, INVITE_FRIENDS_TAB } from '@constants/screens';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
 import { AppDispatch, RootState } from '@redux/store';
 import JoinGameSuccessPopup from '@screens/GameInfo/JoinGameSuccessPopup';
-import { goBack, pop, push } from '@utils/navUtils';
+import { pop } from '@utils/navUtils';
 import { useEffect } from 'react';
 import { scrollableTabs } from '../../../data/DummyDataList';
 import GameListEmptyView from '../components/GameListEmptyView';
@@ -317,13 +314,6 @@ const GamesCreated = ({
     }
   };
 
-  const handleInviteFriend = () => {
-    push(BRACKET_INVITE_PLAYERS, {
-      initialTab: INVITE_FRIENDS_TAB,
-      gameId: gameId,
-      gameDayId: gameDayId,
-    });
-  };
   const handleStatusButton = (player_status: string, user_id: string) => {
     if (player_status === BracketBuilderEnum.PLAYING) {
       _handleUpdateGameDayStatus(updateStatusApiEnum.not_paying, user_id);
@@ -490,23 +480,6 @@ const GamesCreated = ({
         />
       ) : (
         <>
-          <View style={styles.buttonContainer}>
-            <Button
-              width={Percentages.hundred}
-              color={Color.chineseBlack}
-              title={Buttons.INVITE_PLAYERS}
-              disabled={isGameDayStarted || isInvitable()}
-              role={
-                isGameDayStarted || isInvitable()
-                  ? ButtonRole.default
-                  : ButtonRole.primary
-              }
-              fontSize={FontSizes.fontMedium3}
-              onPress={handleInviteFriend}
-              titleStyle={styles.buttonTitleStyle}
-              rightImageComponent={<PlusBlack />}
-            />
-          </View>
           {!isShowTabs ? <ListEmptyComponent /> : null}
           <Fragment>
             {isShowTabs && updatedGameInvitations?.response && (

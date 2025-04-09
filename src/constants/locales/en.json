@@ -935,7 +935,8 @@
       "info": "Info",
       "schedule": "Schedule",
       "ratings": "Ratings: {{ratings}}",
-      "noPlayersMarked": "No player is marked as"
+      "noPlayersMarked": "No player is marked as",
+      "invitePLayers": "Invite players"
     },
     "toast": {
       "success": "Success",

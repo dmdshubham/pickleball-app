@@ -83,7 +83,7 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
   const tabsArray = Object.values(tabs);
 
   return (
-    <View>
+    <View style={styles.container}>
       <ScrollView
         ref={scrollViewRef}
         horizontal

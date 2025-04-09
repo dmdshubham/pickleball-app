@@ -1,14 +1,19 @@
-import {
-  ArrowCircleLeft,
-  ArrowCircleRight,
-  CalendarImg,
-} from '@assets/images';
+import { ArrowCircleLeft, ArrowCircleRight, CalendarImg } from '@assets/images';
 import Text from '@components/Text';
-import { Color, Height, IconSize, Opacity, Width } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  Height,
+  IconSize,
+  Opacity,
+  Width,
+} from '@constants/common';
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { HeaderProps } from '../type';
 import { styles } from './style';
+import { TabId } from '@screens/BracketBuilder/types';
+import { BracketBuilderEnum } from '@enums/ENUM';
 
 const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   datetime,
@@ -22,7 +27,17 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   onPressRightArrow,
   disabledLeftArrow,
   disabledRightArrow,
+  onPressInvite,
 }) => {
+  const isIncludeInvite = tabs.some(
+    val => val.id === BracketBuilderEnum.INVITE,
+  );
+
+  const tabsLength =
+    isIncludeInvite && tabs.length > CountInt.count2
+      ? tabs.length + CountInt.count1Point3
+      : tabs?.length;
+
   return (
     <View style={containerStyle}>
       {datetime && (
@@ -72,15 +87,33 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
       <View style={styles.tabsContainer}>
         {tabs.map(tab => (
           <TouchableOpacity
+            activeOpacity={Opacity.opacity8}
             key={tab.id}
             style={[
               styles.tab,
               activeTabId === tab.id && styles.activeTab,
-              { width: `${Height.height95 / tabs.length}%` },
+              tab.id === BracketBuilderEnum.INVITE && styles.inviteTabButton,
+              {
+                width:
+                  tab.id === BracketBuilderEnum.INVITE
+                    ? null
+                    : `${Height.height95 / tabsLength}%`,
+              },
             ]}
-            onPress={() => onTabPress(tab.id)}>
+            onPress={() => {
+              if (tab.id === BracketBuilderEnum.INVITE) {
+                onPressInvite && onPressInvite();
+              } else {
+                onTabPress(tab?.id as TabId);
+              }
+            }}>
             {tab.icon && (
-              <View>
+              <View
+                style={
+                  tab.id === BracketBuilderEnum.INVITE
+                    ? styles.plusIconBackground
+                    : {}
+                }>
                 {React.cloneElement(tab.icon, {
                   height: Height.height24,
                   width: Width.width26,
@@ -94,6 +127,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
               style={[
                 styles.tabLabel,
                 activeTabId === tab.id && styles.activeTabLabel,
+                tab.id === BracketBuilderEnum.INVITE && styles.inviteTextLabel,
               ]}
             />
           </TouchableOpacity>

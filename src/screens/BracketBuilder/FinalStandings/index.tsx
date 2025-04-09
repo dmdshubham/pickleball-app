@@ -14,6 +14,7 @@ import { styles } from './styles';
 import { leaderBoardStyles } from '../styles';
 import FinalStandingTable from '../components/FinalStandingTable';
 import { CountInt } from '@constants/common';
+import { useIsFocused } from '@react-navigation/native';
 
 interface FinalStandingsPropTypes {
   gameDayId?: string;
@@ -21,6 +22,7 @@ interface FinalStandingsPropTypes {
 
 const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
   const dispatch = useDispatch<AppDispatch>();
+  const isFocused = useIsFocused();
   const [finalStandingsData, setFinalStandingsData] =
     useState<FinalStandingsDataProps>();
   const [loading, setLoading] = useState<boolean>(false);
@@ -28,10 +30,10 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
     useState<leaderBoardPlayerDataTypeProps>();
 
   useEffect(() => {
-    if (gameDayId) {
+    if (gameDayId && isFocused) {
       _handleFinalStandings(gameDayId);
     }
-  }, [gameDayId]);
+  }, [gameDayId && isFocused]);
 
   const _handleFinalStandings = useCallback(
     (game_day_id: string) => {

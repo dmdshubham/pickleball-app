@@ -831,6 +831,7 @@ export const CountInt = {
   countMinus1: -1,
   count0: 0,
   count1: 1,
+  count1Point3: 1.3,
   count2: 2,
   count3: 3,
   count4: 4,
@@ -989,4 +990,14 @@ export const letterCount = {
   three: 'three',
   four: 'four',
   five: 'five',
+};
+
+export const pickupGameTabs = {
+  matches: 'matches',
+  pools: 'pools',
+  invite: 'invite',
+  players: 'players',
+  courts: 'courts',
+  final: 'final',
+  stats: 'stats',
 };
