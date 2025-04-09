@@ -142,7 +142,10 @@ const Friends = () => {
   const renderItem = ({ item }) => (
     <View style={styles.userItem}>
       {item.profile_image ? (
-        <Image source={{ uri: item.profile_image }} style={styles.avatar} />
+        <Image
+          source={{ uri: item.profile_image }}
+          style={[styles.imageWrapper, styles.avatar]}
+        />
       ) : (
         <View style={[styles.imageWrapper, styles.defaultImage]}>
           <DefaultUserImg />

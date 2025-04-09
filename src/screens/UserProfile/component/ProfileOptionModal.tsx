@@ -54,10 +54,16 @@ const ProfileOptionModal = ({
     return (
       <TouchableOpacity
         style={styles.editPhotoView}
-        onPress={() => handlePress(item.key, isBlocked[0])}>
+        onPress={() =>
+          isBlocked
+            ? handlePress(item.key, isBlocked[0])
+            : handlePress(item.key, null)
+        }>
         <Text
           content={
-            item.id === '4' && isBlocked[0] ? item?.labelUnBlock : item.label
+            item.id === '4' && isBlocked && isBlocked[0]
+              ? item?.labelUnBlock
+              : item.label
           }
           style={[
             styles.editSubText,
@@ -76,8 +82,11 @@ const ProfileOptionModal = ({
       <View
         style={[styles.userItem, { justifyContent: Alignment.space_between }]}>
         <View style={styles.userItem}>
-          {selectedItem?.image ? (
-            <Image source={selectedItem.image} style={styles.avatar} />
+          {selectedItem?.profile_image ? (
+            <Image
+              source={{ uri: selectedItem.profile_image }}
+              style={[styles.avatar, styles.imageWrapper]}
+            />
           ) : (
             <View style={[styles.imageWrapper, styles.defaultImage]}>
               <DefaultUserImg />
