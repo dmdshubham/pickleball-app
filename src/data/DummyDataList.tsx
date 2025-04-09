@@ -651,11 +651,6 @@ export const FriendOption = [
     key: ProfileEnum.unfriend,
   },
   {
-    id: '2',
-    label: 'Manage notifications',
-    key: ProfileEnum.manageNotifications,
-  },
-  {
     id: '3',
     label: Labels.contacts.share,
     key: ProfileEnum.share,
