@@ -31,6 +31,8 @@ import { UserProfileLink } from '../../data/DummyDataList';
 import { Labels } from '@constants/labels';
 import PaginationFooter from '@components/PaginationFooter';
 import { useGetFriends } from './hooks/useGetFriends';
+import { clearBlockUserState } from '@screens/UserProfile/reducers/blockUserSlice';
+import { clearUnblockUserState } from '@screens/UserProfile/reducers/unblockUserSlice';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -85,6 +87,10 @@ const Friends = () => {
         message: t('Labels.myAccount.accountUnblockedMsg'),
       });
     }
+    return () => {
+      dispatch(clearBlockUserState());
+      dispatch(clearUnblockUserState());
+    };
   }, [unblockUserData, blockUserData]);
 
   useEffect(() => {
