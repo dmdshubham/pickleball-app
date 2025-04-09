@@ -38,6 +38,10 @@ export const bracketBuilderStyles = StyleSheet.create({
     fontWeight: FontWeight.medium,
     lineHeight: Height.height40,
   },
+  backPosition: {
+    position: Position.absolute,
+    top: Spacing.medium4,
+  },
   greetingContainer: {
     position: Position.absolute,
     bottom: Spacing.medium4,
