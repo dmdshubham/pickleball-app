@@ -467,3 +467,10 @@ export enum GameDetailsTabsEnum {
   Info = 'Info',
   Schedule = 'Schedule',
 }
+
+export enum CourtDetailTabsEnum {
+  details = 'details',
+  schedule = 'schedule',
+  chat = 'chat',
+}
+
