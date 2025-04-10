@@ -60,6 +60,7 @@ import LookingToPlay from '@screens/HomeFeed/LookingToPlay';
 import GameDayDetails from '@screens/BracketBuilder/GameDayDetails';
 import UserProfileNavigator from './UserProfileNavigator';
 import PlayerList from '@screens/BracketBuilder/PlayerList';
+import PendingResults from '@screens/UserProfile/PendingResults';
 import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
 
 const AppStack = createStackNavigator();
@@ -243,6 +244,10 @@ const AppNavigator = () => {
         component={UserProfileNavigator}
       />
       <AppStack.Screen name={screens.PLAYER_LIST} component={PlayerList} />
+      <AppStack.Screen
+        name={screens.PENDING_RESULTS}
+        component={PendingResults}
+      />
     </AppStack.Navigator>
   );
 };

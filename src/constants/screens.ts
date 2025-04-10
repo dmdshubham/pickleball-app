@@ -126,4 +126,5 @@ export const PENDING_INVITE = 'PendingInvite';
 export const REQUEST_LIST = 'RequestList';
 export const USER_PROFILE_NAVIGATOR = 'UserProfileNavigator';
 export const FRIENDS = 'Friends';
+export const PENDING_RESULTS = 'PendingResults';
 export const SCHEDULE = 'Schedule';
