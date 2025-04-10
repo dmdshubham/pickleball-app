@@ -61,6 +61,7 @@ import {
   GAME_FEED,
   MESSAGE_FEED,
   FRIENDS,
+  PENDING_RESULTS,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -580,7 +581,7 @@ const UserProfile = ({}) => {
               <MenuItem
                 count={CountInt.count0}
                 label={Labels.myAccount.pendingResults}
-                onPress={() => setIsComingSoonVisible(true)}
+                onPress={() => navigate(PENDING_RESULTS)}
               />
               <MenuItem
                 count={CountInt.count0}
