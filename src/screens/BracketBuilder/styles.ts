@@ -812,6 +812,11 @@ export const playerSearchModalStyles = StyleSheet.create({
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
+  userMobile: {
+    fontSize: FontSizes.fontSmall4,
+    color: Color.white,
+    fontFamily: Fonts.interRegular,
+  },
   rattingView: {
     backgroundColor: Color.arcticLime,
     position: Position.absolute,
@@ -831,7 +836,7 @@ export const playerSearchModalStyles = StyleSheet.create({
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
     fontFamily: Fonts.interRegular,
-    marginTop: Spacing.small2,
+    marginTop: Spacing.small1,
   },
   userItemContainer: {
     flexDirection: FlexDirection.row,
@@ -900,22 +905,25 @@ export const playerSearchModalStyles = StyleSheet.create({
     marginRight: Spacing.medium4,
     overflow: Overflow.HIDDEN,
   },
-  inviteContainer:{
-    backgroundColor:Color.arcticLime,
-    borderRadius:BorderRadius.extraLarge,
-    alignItems:Alignment.center ,
-    paddingVertical:Spacing.small2,
-    width:Width.width76
+  inviteContainer: {
+    backgroundColor: Color.arcticLime,
+    borderRadius: BorderRadius.extraLarge,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.small2,
+    width: Width.width76,
   },
-  invitedContainer:{
-    borderRadius:BorderRadius.extraLarge,
-    borderWidth:BorderWidth.small1,
-    borderColor:Color.arcticLime,
-    alignItems:Alignment.center ,
-    paddingVertical:Spacing.small2,
-    width:Width.width76,
-  }
-
+  invitedContainer: {
+    borderRadius: BorderRadius.extraLarge,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.arcticLime,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.small2,
+    width: Width.width76,
+  },
+  mobileNomContainer: {
+    flexDirection: FlexDirection.row,
+    marginTop: Spacing.spacing3,
+  },
 });
 
 export const gameDayPopupStyles = StyleSheet.create({
