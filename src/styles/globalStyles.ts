@@ -182,6 +182,9 @@ const globalStyles = StyleSheet.create({
   flex1: {
     flex: 1,
   },
+  flexGrow1: {
+    flexGrow: 1,
+  },
   marginBottom40: {
     marginBottom: Spacing.xxLarge3,
   },
