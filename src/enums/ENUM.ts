@@ -371,10 +371,11 @@ export enum LeaderBoardTableEnums {
   HEAD_TO_HEAD = 'H2H',
   POINT_DIFF_PERCENT = 'PD%',
   HEAD_TO_HEAD_PERCENT = 'H2H%',
-  WIN_LOSE = 'WL',
-  EARNED_AGAINST = 'EA',
+  WIN_LOSE = 'W-L',
+  EARNED_AGAINST = 'E-A',
   POINTS_PERCENT = 'P%',
-  WIN_PERCENT = 'W%'
+  WIN_PERCENT = 'W%',
+  POOL = 'Pool'
 }
 
 export enum TeamsEnum {

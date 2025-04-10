@@ -21,4 +21,10 @@ export const styles = StyleSheet.create({
   completeAndPlayOffBtn: {
     marginBottom: Spacing.xxSmall,
   },
+  columnDesTextInfo: {
+    marginTop: Spacing.medium4,
+  },
+  buttonMargins:{
+    marginTop: Spacing.xxSmall
+  }
 });

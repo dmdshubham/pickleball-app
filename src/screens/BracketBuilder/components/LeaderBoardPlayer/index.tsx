@@ -6,6 +6,7 @@ import {
   Fonts,
   FontSizes,
   ResizeMode,
+  Spacing,
 } from '@constants/common';
 import { leaderBoardStyles } from '@screens/BracketBuilder/styles';
 import { LeaderBoardPlayerTypes } from '@screens/BracketBuilder/types';
@@ -50,8 +51,9 @@ export const LeaderBoardPlayer = ({
             content={formatPlayerName(playerName1, isDoubles)}
             numberOfLines={isDoubles ? CountInt.count1 : CountInt.count2}
             fontSize={FontSizes.fontSmall2}
-            fontFamily={Fonts.sfProRegular}
+            fontFamily={Fonts.workSansMedium}
             color={Color.white}
+            lineHeight={Spacing.medium4}
           />
         </View>
         {isDoubles && playerName2 && (

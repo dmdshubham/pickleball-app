@@ -1034,16 +1034,19 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   headerText: {
     fontSize: FontSizes.fontSmall2,
-    fontFamily: Fonts.sfProRegular,
-    color: Color.aquaMarine1,
+    fontFamily: Fonts.workSansMedium,
+    color: Color.white,
+    lineHeight: Spacing.medium4,
   },
   row: {
     flexDirection: FlexDirection.row,
   },
   cellText: {
-    fontSize: FontSizes.fontSmall4,
+    fontSize: FontSizes.fontSmall2,
     color: Color.arcticLime,
     fontFamily: Fonts.workSansMedium,
+    lineHeight:Spacing.medium4,
+    textAlign:Alignment.center
   },
   borderStyle: {
     borderBottomWidth: BorderWidth.small1,

@@ -940,7 +940,20 @@
       "schedule": "Schedule",
       "ratings": "Ratings: {{ratings}}",
       "noPlayersMarked": "No player is marked as",
-      "invitePLayers": "Invite players"
+      "invitePLayers": "Invite players",
+      "poolDescription": "This is the pool the player participated in",
+      "winPercentInfo": "The percentage of wins based on all games played",
+      "winPercentage": "(Win Percentag)",
+      "winsAndLoses": "(Wins and Losses)",
+      "winLoseInfo": "Total wins and losses based on all games played",
+      "headToHead": "(Head to Head)",
+      "headToHeadInfo": "This is the total tied wins",
+      "pointDiffPercentage": "(Point Differential Percentage)",
+      "pointDiffPercentageInfo": "((Points Earned - Points Against) / Points Possible) × 100",
+      "headToHeadPercentage": "(Head to Head Point Differential Percentage)",
+      "headToHeadPercentageInfo": "The point differential percentage within just the head to head matches. ((H2H Points Earned - H2H Points Against) / H2H Points Possible) × 100",
+      "earnedAndAgainst": "(Earned and Against)",
+      "earnedAndAgainstInfo": "Total points earned and points against based on all games played"
     },
     "toast": {
       "success": "Success",
