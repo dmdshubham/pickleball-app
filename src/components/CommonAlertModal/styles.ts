@@ -53,7 +53,6 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
   },
   buttonColumnContainer: {
-    marginTop: Spacing.medium4,
     flexDirection: FlexDirection.columnReverse,
     justifyContent: Alignment.space_between,
     alignItems: Alignment.center,

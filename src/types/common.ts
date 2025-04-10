@@ -895,6 +895,8 @@ export interface FinalStandingsDataProps {
       player_two_pic: string;
       pool_name: number;
       w_percent: number;
+      ea: number;
+      wl: number;
     }[];
   };
 }

@@ -32,6 +32,7 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
   data,
   poolTitle,
   isDoubleTables,
+  onPressColumnTitle,
 }) => {
   const maxWidthsRef = useRef<{ [key: string]: number }>({});
   const [maxWidths, setMaxWidths] = useState<{ [key: string]: number }>({});
@@ -73,26 +74,30 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
         {leaderBoardTitles?.map((cellItem, idx) => (
           <CellTextComponent
             key={idx}
-            style={
-              cellItem?.id === CountInt.count6 ||
-              cellItem?.id === CountInt.count7
-                ? [
-                    leaderBoardStyles.cellPercentWrapper,
-                    {
-                      minWidth:
-                        cellItem?.id === CountInt.count6
-                          ? maxWidths[LeaderBoardTableEnums.POINT_DIFF_PERCENT]
-                          : cellItem?.id === CountInt.count7
-                            ? maxWidths[
-                                LeaderBoardTableEnums.HEAD_TO_HEAD_PERCENT
-                              ]
+            style={[
+              leaderBoardStyles.cellPercentWrapper,
+              {
+                minWidth:
+                  cellItem?.id === CountInt.count1
+                    ? maxWidths[LeaderBoardTableEnums.WIN_PERCENT]
+                    : cellItem?.id === CountInt.count2
+                      ? maxWidths[LeaderBoardTableEnums.WIN_LOSE]
+                      : cellItem?.id === CountInt.count4
+                        ? maxWidths[LeaderBoardTableEnums.POINT_DIFF_PERCENT]
+                        : cellItem?.id === CountInt.count5
+                          ? maxWidths[
+                              LeaderBoardTableEnums.HEAD_TO_HEAD_PERCENT
+                            ]
+                          : cellItem?.id === CountInt.count6
+                            ? maxWidths[LeaderBoardTableEnums.EARNED_AGAINST]
                             : Dimension.medium3,
-                    },
-                  ]
-                : leaderBoardStyles.cellWrapper
-            }
+              },
+            ]}
             title={cellItem.title}
             titleStyle={leaderBoardStyles.headerText}
+            onPressColumnTitle={() =>
+              onPressColumnTitle && onPressColumnTitle(cellItem.title)
+            }
           />
         ))}
       </View>
@@ -145,44 +150,47 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
         {updatedTableDataArray?.map((statItem, idx) => (
           <CellTextComponent
             onLayout={event => {
-              if (statItem.id === CountInt.count6) {
+              if (statItem.id === CountInt.count1) {
+                handleLayout(LeaderBoardTableEnums.WIN_PERCENT, event);
+              } else if (statItem.id === CountInt.count2) {
+                handleLayout(LeaderBoardTableEnums.WIN_LOSE, event);
+              } else if (statItem.id === CountInt.count4) {
                 handleLayout(LeaderBoardTableEnums.POINT_DIFF_PERCENT, event);
-              } else if (statItem.id === CountInt.count7) {
+              } else if (statItem.id === CountInt.count5) {
                 handleLayout(LeaderBoardTableEnums.HEAD_TO_HEAD_PERCENT, event);
+              } else if (statItem.id === CountInt.count6) {
+                handleLayout(LeaderBoardTableEnums.EARNED_AGAINST, event);
               }
             }}
             key={statItem.value + idx}
             title={statItem.value}
-            style={
-              statItem.id === CountInt.count6 || statItem.id === CountInt.count7
-                ? [
-                    leaderBoardStyles.cellPercentWrapper,
-                    leaderBoardStyles.borderStyle,
-                    statItem.id === CountInt.count7 && {
-                      borderRightWidth: BorderWidth.small1,
-                    },
-                    {
-                      minWidth:
-                        statItem.id === CountInt.count6
-                          ? maxWidths[LeaderBoardTableEnums.POINT_DIFF_PERCENT]
-                          : statItem.id === CountInt.count7
-                            ? maxWidths[
-                                LeaderBoardTableEnums.HEAD_TO_HEAD_PERCENT
-                              ]
+            style={[
+              leaderBoardStyles.cellPercentWrapper,
+              leaderBoardStyles.borderStyle,
+              statItem.id === CountInt.count7 && {
+                borderRightWidth: BorderWidth.small1,
+              },
+              {
+                minWidth:
+                  statItem?.id === CountInt.count1
+                    ? maxWidths[LeaderBoardTableEnums.WIN_PERCENT]
+                    : statItem?.id === CountInt.count2
+                      ? maxWidths[LeaderBoardTableEnums.WIN_LOSE]
+                      : statItem?.id === CountInt.count4
+                        ? maxWidths[LeaderBoardTableEnums.POINT_DIFF_PERCENT]
+                        : statItem?.id === CountInt.count5
+                          ? maxWidths[
+                              LeaderBoardTableEnums.HEAD_TO_HEAD_PERCENT
+                            ]
+                          : statItem?.id === CountInt.count6
+                            ? maxWidths[LeaderBoardTableEnums.EARNED_AGAINST]
                             : Dimension.medium3,
-                    },
-                  ]
-                : [
-                    leaderBoardStyles.cellWrapper,
-                    leaderBoardStyles.borderStyle,
-                    {
-                      height:
-                        isDoubleTables && item.playerName2
-                          ? Spacing.spacing88
-                          : Spacing.xxxxLarge2,
-                    },
-                  ]
-            }
+                height:
+                  isDoubleTables && item?.playerName2
+                    ? Spacing.spacing88
+                    : Spacing.xxxxLarge2,
+              },
+            ]}
             titleStyle={leaderBoardStyles.cellText}
           />
         ))}

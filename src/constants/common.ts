@@ -84,6 +84,7 @@ export enum Color {
   shadedGray = 'rgba(57, 55, 65, 0.50)',
   raisinCharcoal = ' #24222B',
   transparentGrey90Per = 'rgba(103, 101, 109, 0.9)',
+  velvetSmoke60Per = 'rgba(47, 43, 58, 0.5)',
   lightGray= '#717680'
 }
 
@@ -224,6 +225,7 @@ export enum Dimension {
   dimension110 = 110,
   dimension125 = 125,
   dimension129 = 129,
+  dimension140 = 140,
   dimension164 = 164,
   dimension194 = 194,
   dimension200 = 200,

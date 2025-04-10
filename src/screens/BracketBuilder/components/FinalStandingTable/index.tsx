@@ -16,6 +16,8 @@ import {
 } from '../../../../data/DummyDataList';
 import { LeaderBoardPlayer } from '../LeaderBoardPlayer';
 import { CellTextComponent } from '../LeaderBoardCellText';
+import { styles } from './styles';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 interface FinalStandingTableProps {
   data?: {
@@ -30,9 +32,13 @@ interface FinalStandingTableProps {
     stat6?: number;
     stat7?: number;
   }[];
+  onPressColumnTitle: (val: string) => void;
 }
 
-const FinalStandingTable: React.FC<FinalStandingTableProps> = ({ data }) => {
+const FinalStandingTable: React.FC<FinalStandingTableProps> = ({
+  data,
+  onPressColumnTitle,
+}) => {
   const maxWidthsRef = useRef<{ [key: string]: number }>({});
   const [maxWidths, setMaxWidths] = useState<{ [key: string]: number }>({});
   const [hideProfile, setHideProfile] = useState<boolean>(false);
@@ -56,33 +62,40 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({ data }) => {
 
   const pointsListHeaderComponent = () => {
     return (
-      <View style={leaderBoardStyles.headerRow}>
+      <View style={styles.headerRow}>
         {finalStandingsColumnTitles?.map((cellItem, idx) => (
           <CellTextComponent
             key={idx}
             style={
               cellItem?.id !== CountInt.count1
                 ? [
-                    leaderBoardStyles.cellPercentWrapper,
+                    styles.cellPercentWrapper,
                     {
                       minWidth:
                         cellItem?.id === CountInt.count2
                           ? maxWidths[LeaderBoardTableEnums.WIN_PERCENT]
                           : cellItem?.id === CountInt.count3
                             ? maxWidths[LeaderBoardTableEnums.WIN_LOSE]
-                            : cellItem?.id === CountInt.count4
-                              ? maxWidths[LeaderBoardTableEnums.EARNED_AGAINST]
-                              : cellItem?.id === CountInt.count5
+                            : cellItem?.id === CountInt.count5
+                              ? maxWidths[
+                                  LeaderBoardTableEnums.POINT_DIFF_PERCENT
+                                ]
+                              : cellItem?.id === CountInt.count6
                                 ? maxWidths[
-                                    LeaderBoardTableEnums.POINTS_PERCENT
+                                    LeaderBoardTableEnums.HEAD_TO_HEAD_PERCENT
                                   ]
-                                : Dimension.medium3,
+                                : cellItem?.id === CountInt.count7
+                                  ? maxWidths[
+                                      LeaderBoardTableEnums.EARNED_AGAINST
+                                    ]
+                                  : Dimension.medium3,
                     },
                   ]
-                : leaderBoardStyles.cellWrapper
+                : styles.cellWrapper
             }
             title={cellItem.title}
-            titleStyle={leaderBoardStyles.headerText}
+            titleStyle={styles.headerText}
+            onPressColumnTitle={() => onPressColumnTitle(cellItem.title)}
           />
         ))}
       </View>
@@ -97,8 +110,8 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({ data }) => {
       <View style={leaderBoardStyles.row}>
         <LeaderBoardPlayer
           style={[
-            leaderBoardStyles.playerNameWrapper,
-            leaderBoardStyles.borderStyle,
+            styles.playerNameWrapper,
+            styles.borderStyle,
             {
               borderLeftWidth: Spacing.xxSmall,
             },
@@ -127,7 +140,7 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({ data }) => {
     );
 
     return (
-      <View style={leaderBoardStyles.row}>
+      <View style={styles.row}>
         {updatedTableDataArray?.map((statItem, idx) => (
           <CellTextComponent
             onLayout={event => {
@@ -135,10 +148,12 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({ data }) => {
                 handleLayout(LeaderBoardTableEnums.WIN_PERCENT, event);
               } else if (statItem.id === CountInt.count3) {
                 handleLayout(LeaderBoardTableEnums.WIN_LOSE, event);
-              } else if (statItem.id === CountInt.count4) {
-                handleLayout(LeaderBoardTableEnums.EARNED_AGAINST, event);
               } else if (statItem.id === CountInt.count5) {
-                handleLayout(LeaderBoardTableEnums.POINTS_PERCENT, event);
+                handleLayout(LeaderBoardTableEnums.POINT_DIFF_PERCENT, event);
+              } else if (statItem.id === CountInt.count6) {
+                handleLayout(LeaderBoardTableEnums.HEAD_TO_HEAD_PERCENT, event);
+              } else if (statItem.id === CountInt.count7) {
+                handleLayout(LeaderBoardTableEnums.EARNED_AGAINST, event);
               }
             }}
             key={statItem.value + idx}
@@ -146,9 +161,9 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({ data }) => {
             style={
               statItem.id !== CountInt.count1
                 ? [
-                    leaderBoardStyles.cellPercentWrapper,
-                    leaderBoardStyles.borderStyle,
-                    statItem.id === CountInt.count5 && {
+                    styles.cellPercentWrapper,
+                    styles.borderStyle,
+                    statItem.id === CountInt.count7 && {
                       borderRightWidth: BorderWidth.small1,
                     },
                     {
@@ -157,24 +172,30 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({ data }) => {
                           ? maxWidths[LeaderBoardTableEnums.WIN_PERCENT]
                           : statItem?.id === CountInt.count3
                             ? maxWidths[LeaderBoardTableEnums.WIN_LOSE]
-                            : statItem?.id === CountInt.count4
-                              ? maxWidths[LeaderBoardTableEnums.EARNED_AGAINST]
-                              : statItem?.id === CountInt.count5
+                            : statItem?.id === CountInt.count5
+                              ? maxWidths[
+                                  LeaderBoardTableEnums.POINT_DIFF_PERCENT
+                                ]
+                              : statItem?.id === CountInt.count6
                                 ? maxWidths[
-                                    LeaderBoardTableEnums.POINTS_PERCENT
+                                    LeaderBoardTableEnums.HEAD_TO_HEAD_PERCENT
                                   ]
-                                : Dimension.medium3,
+                                : statItem?.id === CountInt.count7
+                                  ? maxWidths[
+                                      LeaderBoardTableEnums.EARNED_AGAINST
+                                    ]
+                                  : Dimension.medium3,
                     },
                   ]
                 : [
-                    leaderBoardStyles.cellWrapper,
-                    leaderBoardStyles.borderStyle,
+                    styles.cellWrapper,
+                    styles.borderStyle,
                     {
                       height: Spacing.xxxxLarge2,
                     },
                   ]
             }
-            titleStyle={leaderBoardStyles.cellText}
+            titleStyle={styles.cellText}
           />
         ))}
       </View>
@@ -182,8 +203,8 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({ data }) => {
   };
 
   return (
-    <View style={leaderBoardStyles.container}>
-      <View style={leaderBoardStyles.tableRowContainer}>
+    <View style={styles.container}>
+      <View style={styles.tableRowContainer}>
         <FlatList
           data={data}
           showsVerticalScrollIndicator={false}
