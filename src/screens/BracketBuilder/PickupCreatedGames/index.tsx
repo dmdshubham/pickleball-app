@@ -4,7 +4,11 @@ import { get } from 'lodash';
 import moment from 'moment';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import TabWithIconAndCalendar from '@components/BracketBuilder/UI/Game/TabWithIconAndCalendar';
-import { RouteProp, useRoute } from '@react-navigation/native';
+import {
+  RouteProp,
+  useNavigationState,
+  useRoute,
+} from '@react-navigation/native';
 import {
   BracketBuilderEnum,
   BracketFormatEnum,
@@ -86,11 +90,14 @@ const PickupCreatedGames = () => {
     }[]
   >();
 
-  useState<GameDayTypeProps>();
-
   const prevStatusRef = useRef<string | null>(null);
-
+  const currentRouteName = useNavigationState(state => {
+    const route = state.routes[state.index];
+    return route.name;
+  });
+  
   useEffect(() => {
+    if (currentRouteName === BRACKET_INVITE_PLAYERS) return;
     if (!activeGameDayData?.UUID || !activeGameDayData?.PickupGameUUID) return;
     const interval = setInterval(async () => {
       try {
@@ -115,7 +122,11 @@ const PickupCreatedGames = () => {
     }, Timeout.timeout2Sec);
 
     return () => clearInterval(interval);
-  }, [activeGameDayData?.UUID, activeGameDayData?.PickupGameUUID]);
+  }, [
+    activeGameDayData?.UUID,
+    activeGameDayData?.PickupGameUUID,
+    currentRouteName,
+  ]);
 
   useEffect(() => {
     if (gameDayId && gameId) {

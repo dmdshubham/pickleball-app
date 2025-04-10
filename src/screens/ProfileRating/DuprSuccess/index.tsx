@@ -5,7 +5,6 @@ import Text from '@components/Text';
 import { ButtonRole, Color } from '@constants/common';
 import ImageBackground from '@components/ImageBackground';
 import Button from '@components/Button';
-import { Buttons, Labels } from '@constants/labels';
 import { DUPR_SUCCESS, FINAL_RATINGS } from '@constants/screens';
 import { styles } from './styles';
 import DuprRatingCard from '../DuprRatingCard';

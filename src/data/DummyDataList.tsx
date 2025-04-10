@@ -1454,31 +1454,27 @@ export const playerData = [
 export const leaderBoardTitles = [
   {
     id: 1,
-    title: 'Labels.scramble.w',
+    title: 'Labels.scramble.W%',
   },
   {
     id: 2,
-    title: 'Labels.scramble.l',
+    title: 'Labels.scramble.WL',
   },
   {
     id: 3,
-    title: 'Labels.scramble.PE',
-  },
-  {
-    id: 4,
-    title: 'Labels.scramble.PA',
-  },
-  {
-    id: 5,
     title: 'Labels.scramble.H2H',
   },
   {
-    id: 6,
+    id: 4,
     title: 'Labels.scramble.PD%',
   },
   {
-    id: 7,
+    id: 5,
     title: 'Labels.scramble.H2H%',
+  },
+  {
+    id: 6,
+    title: 'Labels.scramble.EA',
   },
 ];
 
@@ -1497,11 +1493,19 @@ export const finalStandingsColumnTitles = [
   },
   {
     id: 4,
-    title: 'Labels.scramble.EA',
+    title: 'Labels.scramble.H2H',
   },
   {
     id: 5,
-    title: 'Labels.scramble.P%',
+    title: 'Labels.scramble.PD%',
+  },
+  {
+    id: 6,
+    title: 'Labels.scramble.H2H%',
+  },
+  {
+    id: 7,
+    title: 'Labels.scramble.EA',
   },
 ];
 
@@ -1524,6 +1528,14 @@ export const finalStandingTableDataArray = [
   },
   {
     id: 5,
+    value: '',
+  },
+  {
+    id: 6,
+    value: '',
+  },
+  {
+    id: 7,
     value: '',
   },
 ];
@@ -1551,10 +1563,6 @@ export const tableDataArray = [
   },
   {
     id: 6,
-    value: '',
-  },
-  {
-    id: 7,
     value: '',
   },
 ];

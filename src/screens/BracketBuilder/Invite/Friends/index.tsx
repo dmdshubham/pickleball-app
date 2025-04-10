@@ -3,6 +3,7 @@ import {
   FlatList,
   Image,
   Keyboard,
+  Platform,
   TextInput,
   TouchableOpacity,
   View,
@@ -187,6 +188,19 @@ const InviteFriends = ({ gameId, gameDayId }: FriendsGameInviteProps) => {
             content={item?.first_name + ' ' + item?.last_name}
             style={playerSearchModalStyles.searchUsername}
           />
+          <View style={playerSearchModalStyles.mobileNomContainer}>
+            <Text
+              content={'*** *** '}
+              style={[
+                playerSearchModalStyles.userMobile,
+                playerSearchModalStyles.marginTopS1,
+              ]}
+            />
+            <Text
+              content={item?.phone.slice(-CountInt.count4)}
+              style={[playerSearchModalStyles.userMobile]}
+            />
+          </View>
           <Text
             content={
               item?.city +
