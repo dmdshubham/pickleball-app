@@ -1,31 +1,45 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Header from '@components/Header';
 import CommonWebView from '@components/WebView';
 import { View } from 'react-native';
-import globalStyles from '@styles/globalStyles';
-import { DUPR_SUCCESS, FINAL_RATINGS, MY_ACCOUNT } from '@constants/screens';
-import { goBack, replace } from '@utils/navUtils';
+import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { styles } from '../styles';
+import DuprSuccessPopup from '../DuprSuccessPopup';
 
 const DuprConnection = ({ route }) => {
   const {
     params: { title, rightText, from },
   } = route;
 
+  const [alertModal, setAlertModal] = useState(false);
+
   const navigateToDuprSuccess = () => {
-    from !== MY_ACCOUNT
-      ? replace(DUPR_SUCCESS)
-      : replace(FINAL_RATINGS, { from: MY_ACCOUNT });
+    setAlertModal(true);
+    setTimeout(() => {
+      closePopup();
+    }, 10000);
+  };
+
+  const closePopup = () => {
+    setAlertModal(false);
+    goBack();
   };
 
   return (
-    <View style={globalStyles.flex1}>
-      <CommonSafeAreaView>
-        <Header title={title} goBack={goBack} />
+    <View style={styles.container}>
+      <CommonSafeAreaView style={styles.container}>
+        <Header
+          title={title}
+          goBack={goBack}
+          titleStyle={styles.headerTitle}
+          containerStyle={styles.headerContainer}
+          rightText={rightText}
+        />
         <View style={styles.duprWebviewContainer}>
-          <CommonWebView />
+          <CommonWebView navigateToDuprSuccess={navigateToDuprSuccess} />
         </View>
+        {alertModal ? <DuprSuccessPopup /> : null}
       </CommonSafeAreaView>
     </View>
   );

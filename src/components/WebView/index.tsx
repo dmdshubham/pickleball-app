@@ -77,7 +77,7 @@ const CommonWebView = ({ navigateToDuprSuccess, url }: CommonWebviewProps) => {
       injectedJavaScript={`
         setTimeout(() => {
            window.addEventListener('message', (event) => {
-             if (event.origin === "https://dashboard.dupr.com") {
+             if (event.origin?.includes("https://dashboard.dupr.com")) {
                window.ReactNativeWebView.postMessage(JSON.stringify(event.data));
              }
            });

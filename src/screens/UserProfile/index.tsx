@@ -610,7 +610,7 @@ const UserProfile = ({}) => {
                   style={styles.adViewContainer}
                   onPress={() =>
                     navigate(DUPR_CONNECTION, {
-                      title: Labels.ratings.Dupr,
+                      title: Labels.ratings.DuprLoading,
                       rightText: Labels.ratings.Help,
                       from: MY_ACCOUNT,
                     })
