@@ -3,6 +3,8 @@ import {
   Alignment,
   Color,
   Flex,
+  Fonts,
+  FontSizes,
   ResizeMode,
   Spacing,
   windowHeight,
@@ -34,5 +36,14 @@ export const EventTourneyStyles = StyleSheet.create({
   },
   bottomSpace: {
     marginBottom: Spacing.large3,
+  },
+  headerTitle: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    marginLeft: Spacing.large2,
+  },
+  headerContainer: {
+    backgroundColor: Color.chineseBlack,
   },
 });
