@@ -13,6 +13,7 @@ import Text from '@components/Text';
 import {
   ButtonRole,
   Color,
+  CountInt,
   Fonts,
   FontSizes,
   Height,
@@ -51,6 +52,7 @@ import CourtContact from './CourtContact';
 import CourtFeatures from './CourtFeatures';
 import { createStyles } from './styles';
 import { Labels } from '@constants/labels';
+import { useUserStatus } from '@redux/hooks/useUserStatus';
 
 const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
 const getRandomSVG = () => {
@@ -61,6 +63,7 @@ const getRandomSVG = () => {
 const CourtDetail = () => {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<any>>();
+  const { updateStatus, loading } = useUserStatus();
   const route =
     useRoute<RouteProp<{ params: CourtsInfoRouteParams }, 'params'>>();
   const { courtId, isFavoriteCourt = false } = route.params;
@@ -157,6 +160,21 @@ const CourtDetail = () => {
     Clipboard.setString(courtDetails?.full_address);
     ShowGlobalToast('Address Copied!', ToastEnumType.success);
   };
+  const handleCheckIn = async () => {
+    let statusPayload = {
+      status: CountInt.count3,
+      playing_location_id: courtId,
+    };
+    const updateStatusRes = await updateStatus(statusPayload);
+    const updatedDetail = {
+      ...courtDetails,
+      user_checked_in: true,
+      players_count_checkedin:
+        (courtDetails?.players_count_checkedin || CountInt.count0) +
+        CountInt.count1,
+    };
+    setCourtDetails(updatedDetail);
+  };
 
   const renderFavIcon = () =>
     isFavorite ? (
@@ -245,15 +263,27 @@ const CourtDetail = () => {
               rightImageComponent={renderFavIcon()}
               onPress={() => handleToggleFavourite(courtDetails?.location_id)}
             />
-
-            <Button
-              width={Percentages.percent48}
-              title={'Checked in '}
-              role={ButtonRole.transparentContainerYellow}
-              color={theme.colors.text}
-              rightImageComponent={<CheckIn />}
-              onPress={() => {}}
-            />
+            {courtDetails?.user_checked_in ? (
+              <Button
+                width={Percentages.percent48}
+                title={'Checked in '}
+                role={ButtonRole.transparentContainerYellow}
+                color={theme.colors.text}
+                rightImageComponent={<CheckIn />}
+                onPress={() => {}}
+              />
+            ) : (
+              <Button
+                width={Percentages.percent48}
+                title={'Check in '}
+                role={ButtonRole.transparentContainerYellow}
+                color={theme.colors.text}
+                rightImageComponent={<CheckIn />}
+                onPress={() => handleCheckIn()}
+                loading={loading}
+                showLoadingIndicator={loading}
+              />
+            )}
           </View>
           <View style={styles.distanceTimeRow}>
             {courtDetails?.courts_availabilities?.length > Length.length0 && (
