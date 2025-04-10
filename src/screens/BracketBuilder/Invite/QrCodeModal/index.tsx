@@ -154,7 +154,9 @@ const QrCodeModal = ({
                 fontFamily={Fonts.sfProRegular}
                 fontSize={rf(FontSizes.fontMedium1)}
                 style={friendListStyles.joinedGameNameText}
-                content={gameStartDate + ' ' + pickupGameData?.pickup_game.name}
+                content={
+                  gameStartDate + ' ' + pickupGameData?.pickup_game?.name
+                }
               />
             </CommonAlertModal>
           </View>
