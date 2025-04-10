@@ -568,3 +568,8 @@ export interface InviteAcceptResponseTypes {
   is_waiting: boolean;
   max_player: number;
 }
+
+export type courtTabId =
+  | 'details'
+  | 'schedule'
+  | 'chat';

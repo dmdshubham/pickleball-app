@@ -23,6 +23,7 @@ import {
   SingleElimination,
   DoubleElimination,
   UndoYellowIcon,
+  Chat,
   PlusBlack,
 } from '@assets/images';
 import {
@@ -51,6 +52,9 @@ import StatsIcon from '@assets/images/statsIcon';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
+import CourtDetail from '@assets/images/court/courtDetail';
+import CourtChat from '@assets/images/court/courtChat';
+import CourtSchedule from '@assets/images/court/courtSchedule';
 import { ScheduleSection } from '@screens/MySchedule/Types';
 
 export const DUMMY_EVENT_LOGO =
@@ -1709,4 +1713,10 @@ export const filterCourtNumber = [
     name: '+12',
     isChecked: false,
   },
+];
+
+export const tabsForCourtInfo = [
+  { id: 'details', label: 'Details', icon: <CourtDetail /> },
+  { id: 'schedule', label: 'Schedule', icon: <CourtSchedule /> },
+  { id: 'chat', label: 'Chat', icon: <CourtChat /> },
 ];
