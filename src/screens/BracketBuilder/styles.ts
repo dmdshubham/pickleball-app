@@ -38,6 +38,10 @@ export const bracketBuilderStyles = StyleSheet.create({
     fontWeight: FontWeight.medium,
     lineHeight: Height.height40,
   },
+  backPosition: {
+    position: Position.absolute,
+    top: Spacing.medium4,
+  },
   greetingContainer: {
     position: Position.absolute,
     bottom: Spacing.medium4,
@@ -896,6 +900,22 @@ export const playerSearchModalStyles = StyleSheet.create({
     marginRight: Spacing.medium4,
     overflow: Overflow.HIDDEN,
   },
+  inviteContainer:{
+    backgroundColor:Color.arcticLime,
+    borderRadius:BorderRadius.extraLarge,
+    alignItems:Alignment.center ,
+    paddingVertical:Spacing.small2,
+    width:Width.width76
+  },
+  invitedContainer:{
+    borderRadius:BorderRadius.extraLarge,
+    borderWidth:BorderWidth.small1,
+    borderColor:Color.arcticLime,
+    alignItems:Alignment.center ,
+    paddingVertical:Spacing.small2,
+    width:Width.width76,
+  }
+
 });
 
 export const gameDayPopupStyles = StyleSheet.create({

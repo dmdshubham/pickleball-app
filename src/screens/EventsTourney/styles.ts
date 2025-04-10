@@ -32,4 +32,7 @@ export const EventTourneyStyles = StyleSheet.create({
     backgroundColor: Color.transparentLightBlack,
     height: windowHeight - Spacing.spacing200,
   },
+  bottomSpace: {
+    marginBottom: Spacing.large3,
+  },
 });

@@ -1,7 +1,6 @@
 import Text from '../Text';
 import React from 'react';
 import { View, FlatList, TouchableOpacity } from 'react-native';
-import globalStyles from '../../styles/globalStyles';
 import { styles } from './style';
 import { HomeHeaderPorps } from './types';
 import PaddleHomeFeed from '@assets/images/paddleHomeFeed';
@@ -40,8 +39,8 @@ const HomeHeader = ({
             <Text
               style={[
                 selectedTitle === item
-                  ? [globalStyles.topTabText]
-                  : [globalStyles.topDisableTabText],
+                  ? [styles.topTabText]
+                  : [styles.topDisableTabText],
               ]}
               content={item}
             />

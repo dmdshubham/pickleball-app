@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { View, RefreshControl } from 'react-native';
 import {
   ButtonRole,
@@ -100,7 +100,9 @@ const NewGameCourt = () => {
   };
 
   const nextPress = async () => {
-    if (!selectedItem) return;
+    if (!selectedItem) {
+      return;
+    }
     const updatedGameData = {
       ...gameData,
       location_id: selectedItem,
@@ -118,8 +120,7 @@ const NewGameCourt = () => {
   const _handleLoadMore = () => {
     if (!isLoadMore && currentLat !== null && currentLong !== null) {
       const pageValue =
-        filteredData &&
-        filteredData?.length / Length.length20 + Length.length1;
+        filteredData && filteredData?.length / Length.length20 + Length.length1;
       if (Number.isInteger(pageValue)) {
         const courtParams = {
           lat: currentLat,
@@ -200,7 +201,11 @@ const NewGameCourt = () => {
               favCourtIds={favCourtIds}
               onPressCall={true}
               ListFooterComponent={() =>
-                isLoadMore ? <PaginationFooter /> : null
+                isLoadMore ? (
+                  <Fragment>
+                    <PaginationFooter />
+                  </Fragment>
+                ) : null
               }
               onEndReached={_handleLoadMore}
               onEndReachedThreshold={PointValue.point2}
@@ -225,9 +230,7 @@ const NewGameCourt = () => {
             backTitle={'Buttons.CANCEL'}
             role={checkNextButton()}
             onBackPress={() => {
-              fromForm
-                ? navigate(BRACKET_PICKUP_PICKLEBALL)
-                : goBack();
+              fromForm ? navigate(BRACKET_PICKUP_PICKLEBALL) : goBack();
             }}
             onNextPress={() => nextPress()}
           />

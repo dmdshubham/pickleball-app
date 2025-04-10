@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 import {
   Alignment,
   BorderRadius,
+  BorderWidth,
   Color,
   CountInt,
   Dimension,
@@ -103,6 +104,9 @@ const globalStyles = StyleSheet.create({
     alignItems: Alignment.center,
     backgroundColor: 'rgba(103, 101, 109, 0.7)',
   },
+  blurBackground: {
+    backgroundColor: 'rgba(28, 19, 51, 0.30)',
+  },
   modalView: {
     width: Percentages.hundred,
     backgroundColor: Color.black,
@@ -177,6 +181,9 @@ const globalStyles = StyleSheet.create({
   },
   flex1: {
     flex: 1,
+  },
+  flexGrow1: {
+    flexGrow: 1,
   },
   marginBottom40: {
     marginBottom: Spacing.xxLarge3,
@@ -259,6 +266,10 @@ const globalStyles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
     marginLeft: Spacing.large2,
+  },
+  cardBorder: {
+    borderWidth: BorderWidth.extraSmall03,
+    borderColor: Color.aquaMarine1,
   },
 });
 

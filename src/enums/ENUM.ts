@@ -22,6 +22,7 @@ export const STORAGE_KEYS = Object.freeze({
 
 export const MapType = Object.freeze({
   HYBRID: 'hybrid',
+  STANDARD: 'standard'
 });
 
 export const SliderValues = {
@@ -308,6 +309,7 @@ export enum BracketBuilderEnum {
   ACTIVE = 'Active',
   ANY = 'Any',
   FINAL = 'final',
+  INVITE = 'invite'
 }
 
 export enum BracketFormatEnum {
@@ -464,3 +466,10 @@ export enum GameDetailsTabsEnum {
   Info = 'Info',
   Schedule = 'Schedule',
 }
+
+export enum CourtDetailTabsEnum {
+  details = 'details',
+  schedule = 'schedule',
+  chat = 'chat',
+}
+

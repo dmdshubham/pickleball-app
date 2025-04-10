@@ -15,4 +15,5 @@ export const Links = {
   SEARCH_TOURNAMENT_URL: 'https://pickleballtournaments.com/',
   SEARCH_LEAGUE_URL: 'https://pickleballleagues.com/',
   SEARCH_TEAM_LEAGUE_URL: 'https://pickleballteamleagues.com/',
+  PICKLEBALL_CENTRAL: 'https://pickleballcentral.com/',
 };

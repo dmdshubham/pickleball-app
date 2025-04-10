@@ -54,6 +54,7 @@ const BracketPools = ({
   gameId,
   gameDayId,
   gameFormatId,
+  setGameDayData,
 }: BracketPoolsParams) => {
   const { t } = useTranslation();
 
@@ -131,6 +132,17 @@ const BracketPools = ({
       setCheckLockSwitch(false);
     } else {
       setCheckLockSwitch(true);
+    }
+  }, [gameDayData]);
+
+  useEffect(() => {
+    if (!gameDayData || !gameDayData?.Status) return;
+    if (
+      gameDayData?.Status === PickupGameStatusType.GameDefault ||
+      gameDayData?.Status === PickupGameStatusType.OptIn ||
+      gameDayData?.Status === PickupGameStatusType.PoolsCreated
+    ) {
+      setGameDayData && setGameDayData(gameDayData);
     }
   }, [gameDayData]);
 

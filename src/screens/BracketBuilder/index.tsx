@@ -1,11 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native-gesture-handler';
 import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes, ToastEnumType } from '@constants/common';
+import { Color, Fonts, FontSizes } from '@constants/common';
 import { getGreeting } from '@utils/commonUtils';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import * as screens from '@constants/screens';
@@ -13,48 +13,37 @@ import {
   pickupPickleball,
   schedulePickupGames,
   // recordGameFormats,
-  iconMapForPickupGame,
 } from '../../data/DummyDataList';
 import { bracketBuilderStyles } from './styles';
-import { navigate } from '@utils/navUtils';
+import { goBack, navigate, replace } from '@utils/navUtils';
 import { PickupCardItemProps, PickupGameFormatListProps } from './types';
-import { PickupPickleball } from '@assets/images';
-import useGetGameFormatList from '@redux/hooks/useGetGameFormatList';
-import { useSelector } from 'react-redux';
+import { ArrowLeft, PickupPickleball } from '@assets/images';
+import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
-import { ShowGlobalToast } from '@utils/toastProvider';
 import ComingSoonModal from '@components/ComingSoonModal';
+import SignUpModal from '@components/SignUpModal';
+import { isGuestUser } from '@utils/authRoles';
+import { unAuthUser } from '@redux/reducers/authRoles';
+import TouchableOpacity from '@components/Touchable';
 
 const BracketBuilder = () => {
-  const [pickupGameFormat, setPickupGameFormat] = useState([]);
   const { t } = useTranslation();
   const listformatData = useRef<PickupGameFormatListProps[]>();
   const [showComingSoonModal, setShowComingSoonModal] =
     useState<boolean>(false);
+  const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
+  const isGuestLogin = isGuestUser();
+  const dispatch = useDispatch();
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
-  //TODO : Game format list is now dynamic from this API
-  const { pickupGameFormatList, loading, error, getPickupGameFormatList } =
-    useGetGameFormatList();
-
-  useEffect(() => {
-    getPickupGameFormatList();
-  }, []);
-
-  useEffect(() => {
-    if (pickupGameFormatList) {
-      const pickupGameFormatListWithIcons = pickupGameFormatList.map(game => ({
-        ...game,
-        CardIcon: iconMapForPickupGame[game.title] || null,
-      }));
-      setPickupGameFormat(pickupGameFormatListWithIcons);
-    }
-  }, [pickupGameFormatList]);
-
   const handlePress = (item: PickupCardItemProps) => {
+    if(isGuestLogin){
+      setShowGuestModal(true)
+      return;
+    }
     switch (item?.title) {
       case BracketBuilderEnum.MY_PICKUP_GAMES:
         navigate(screens.MY_GAMES);
@@ -92,10 +81,21 @@ const BracketBuilder = () => {
     }
   };
 
+  const handleNavigateSignup = () => {
+    setShowGuestModal(false);
+    replace(screens.LOGIN_WELCOME);
+    dispatch(unAuthUser());
+  };
+
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <View style={bracketBuilderStyles.wrapper}>
         <View>
+          <TouchableOpacity style={bracketBuilderStyles.backPosition} onPress={goBack}>
+            <ArrowLeft
+              color={Color.white}
+            />
+          </TouchableOpacity>
           <View style={bracketBuilderStyles.greetingContainer}>
             <Text
               content={`${getGreeting()},`}
@@ -103,12 +103,14 @@ const BracketBuilder = () => {
               fontSize={FontSizes.fontLarge2}
               color={Color.white}
             />
-            <Text
-              content={`${userData?.first_name}!`}
-              fontFamily={Fonts.workSansSemiBold}
-              fontSize={FontSizes.fontLarge2}
-              color={Color.white}
-            />
+            {userData?.first_name ? (
+              <Text
+                content={`${userData?.first_name}!`}
+                fontFamily={Fonts.workSansSemiBold}
+                fontSize={FontSizes.fontLarge2}
+                color={Color.white}
+              />
+            ) : null}
           </View>
           <View style={bracketBuilderStyles.imageContainer}>
             <PickupPickleball />
@@ -131,6 +133,12 @@ const BracketBuilder = () => {
         onRequestClose={() => setShowComingSoonModal(false)}
         visible={showComingSoonModal}
       />
+      {showGuestModal ? (
+        <SignUpModal
+          handleClose={() => setShowGuestModal(false)}
+          handleSignUp={() => handleNavigateSignup()}
+        />
+      ) : null}
     </CommonSafeAreaView>
   );
 };

@@ -4,8 +4,6 @@ import {
   CountInt,
   Fonts,
   FontSizes,
-  Length,
-  MapRadius,
   PointValue,
   Spacing,
   Timeout,
@@ -13,7 +11,7 @@ import {
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { useDispatch, useSelector } from 'react-redux';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   FavouriteSelected,
   LocBlack,
@@ -27,8 +25,6 @@ import { isGuestUser } from '@utils/authRoles';
 import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
 import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
-import { useFetchCourts } from '@redux/hooks/useFetchCourts';
-import { setCourts } from '@redux/reducers/courtsSlice';
 import PaginationFooter from '@components/PaginationFooter';
 import { isiOS } from '@constants/platform';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -52,9 +48,6 @@ const SetStatusPlaying = ({
   const dispatch = useDispatch();
   const isGuestLogin = isGuestUser();
   const [isLoadMore, setIsLoadMore] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [courtData, setcourtData] = useState([]);
-  const [totalCourts, setTotalCourts] = useState(0);
   const [searchText, setSearchText] = useState('');
   const [filteredData, setfilteredData] = useState([]);
 
@@ -64,15 +57,17 @@ const SetStatusPlaying = ({
 
   useEffect(() => {
     if (status?.playing_location_id) {
-      const courtFromStore = courtsData?.Data?.find(
+      const courtFromStore = courtsData?.locations?.find(
         court => status.playing_location_id === court.location_id,
       );
+
       if (courtFromStore) {
         setSelectedCourt(courtFromStore);
         onCourtSelect && onCourtSelect(courtFromStore);
       }
     }
-  }, [status?.playing_location_id, courtsData?.Data]);
+  }, [status?.playing_location_id, courtsData?.locations]);
+  const onEndReachedInvitedList = useRef(false);
 
   useEffect(() => {
     if (searchText.trim() === '') {
@@ -88,6 +83,16 @@ const SetStatusPlaying = ({
   }, [searchText, listData]);
   const handleSearch = value => setSearchText(value);
 
+  const resetMomentumInvited = () => {
+    onEndReachedInvitedList.current = false;
+  };
+
+  const handleLoadMoreInvited = () => {
+    if (hasMoreData && !loadingMore) {
+      onEndReachedInvitedList.current = true;
+      loadMoreCourts();
+    }
+  };
   const renderCourtTimeListItem = ({ item, index }) => {
     const isSelected = selectedCourt?.location_id === item?.location_id;
     const isFavorite = item?.flags?.includes('favorite');
@@ -161,17 +166,6 @@ const SetStatusPlaying = ({
     }
   };
 
-  const handleLoadMore = () => {
-    if (
-      totalCourts > listData?.length &&
-      currentPage < totalCourts / Length.length20
-    ) {
-      setIsLoadMore(true);
-      setCurrentPage(currentPage + 1);
-      loadMoreData(currentPage + 1);
-    }
-  };
-
   return (
     <View style={styles.mainContainer}>
       <KeyboardAvoidView>
@@ -215,13 +209,14 @@ const SetStatusPlaying = ({
               keyExtractor={(item, index) => `${item.location_id}_${index}`}
               renderItem={renderCourtTimeListItem}
               contentContainerStyle={styles.flatlistStyle}
-              onEndReached={handleLoadMore}
               onEndReachedThreshold={PointValue.point5}
               showsVerticalScrollIndicator={false}
               scrollEnabled
               scrollEventThrottle={isiOS ? Timeout.Timeout700 : CountInt.count0}
+              onMomentumScrollBegin={resetMomentumInvited}
+              onEndReached={() => handleLoadMoreInvited()}
               ListFooterComponent={() =>
-                isLoadMore ? <PaginationFooter /> : null
+                loadingMore ? <PaginationFooter /> : null
               }
             />
           </>

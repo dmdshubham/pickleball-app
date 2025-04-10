@@ -1,6 +1,6 @@
-import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { NavigatorScreenParams } from '@react-navigation/native';
+import { GameDayTypeProps } from '@screens/BracketBuilder/types';
 import { ReactNode, RefObject } from 'react';
 import { ModalProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
 import { CalendarProps } from 'react-native-calendars';
@@ -8,7 +8,7 @@ import MapView, { LongPressEvent, MapViewProps } from 'react-native-maps';
 
 export interface TourneyState {
   tourneyList: EventTourneyItemProps[];
-  leaguesList: EventLeagueItemProps[];
+  leaguesList: EventTourneyItemProps[];
   loading: boolean;
   error: object | null;
 }
@@ -68,7 +68,7 @@ export interface Court {
   channel_url: string;
   state_abbreviation: string;
   country_abbreviation: string;
-  is_favorite:boolean
+  is_favorite: boolean;
 }
 
 export interface Location {
@@ -285,6 +285,7 @@ export interface ModalViewProps extends ModalProps {
   showBlurBackground?: boolean;
   style?: ViewProps['style'];
   containerStyle?: ViewProps['style'];
+  blurValue?:number
 }
 
 export interface GameDirectoryTypeProps {
@@ -909,4 +910,14 @@ export interface leaderBoardPlayerDataTypeProps {
     stat4: number;
     stat5: number;
   }[];
+}
+
+export interface GetFilteredTabsPropsTypes {
+  activeGameDayData?: GameDayTypeProps;
+  tabsArray: {
+    id: string;
+    label: string;
+    icon?: ReactNode;
+  }[];
+  isOrganizer: boolean;
 }

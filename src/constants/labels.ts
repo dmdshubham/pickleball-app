@@ -275,6 +275,7 @@ export const Labels = {
     LookingToPlay: 'Looking to play',
     ShowOnlyFavorites: 'Show only favorites',
     EmptyCourt: 'No Clubs or Courts available right now',
+    nearByGames: 'nearByGames',
   },
   gameScreen: {
     Game: 'Game',
@@ -317,6 +318,7 @@ export const Labels = {
     tomorrow: 'Tomorrow',
     gameTime: 'at 7:00am',
     numberOfGames: 'Number of Games',
+    mySchedule: 'My Schedule',
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -346,6 +348,7 @@ export const Labels = {
     PlayingPickleball: 'playing pickleball',
     newsError: 'Invalid Url',
     Advertise: 'Advertise',
+    CreateGameNow: 'Create a Game Now',
   },
   availability: {
     Availability_Header: 'When do you play?',
@@ -464,6 +467,7 @@ export const Labels = {
     showQRCode: 'Show QR Code',
     scanQRCode: 'Scan QR Code',
     blockedAccounts: 'Blocked accounts',
+    organizer: 'Organizer',
     unblock: 'Unblock',
     blockedAccountDesc:
       'Anywhere you can search for a player in PBGO blocked accounts will not be able to search for you. In addition their accounts will not show when you search.',
@@ -647,6 +651,7 @@ export const Labels = {
     shareYourProfile: 'Share your profile',
     unfollow: 'Unfollow',
     block: 'Block',
+    blocked: 'Blocked',
     blockList: 'Blocked account',
     report: 'Report',
     confirmAction: 'Are you sure you want to {action} this user?',
@@ -672,6 +677,7 @@ export const Labels = {
     resultsRecorded: 'Results Recorded',
     resultsPending: 'Results Pending',
     recordResults: 'Record results',
+    noUserFound: 'No user found',
   },
   scramble: {
     scrambleTitle: 'Scramble',

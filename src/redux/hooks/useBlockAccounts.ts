@@ -1,6 +1,4 @@
 import { getblockAccountList } from '@redux/reducers/blockUserListSlice';
-import { clearBlockUserState } from '@screens/UserProfile/reducers/blockUserSlice';
-import { clearUnblockUserState } from '@screens/UserProfile/reducers/unblockUserSlice';
 import { useDispatch, useSelector } from 'react-redux';
 
 export const useBlockedAccounts = () => {
@@ -10,8 +8,6 @@ export const useBlockedAccounts = () => {
   );
 
   const getBlockList = () => {
-    dispatch(clearUnblockUserState());
-    dispatch(clearBlockUserState());
     dispatch(getblockAccountList());
   };
 
