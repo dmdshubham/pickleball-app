@@ -18,7 +18,7 @@ const DuprConnection = ({ route }) => {
     setAlertModal(true);
     setTimeout(() => {
       closePopup();
-    }, 10000);
+    }, 2000);
   };
 
   const closePopup = () => {
