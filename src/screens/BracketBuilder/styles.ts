@@ -900,6 +900,22 @@ export const playerSearchModalStyles = StyleSheet.create({
     marginRight: Spacing.medium4,
     overflow: Overflow.HIDDEN,
   },
+  inviteContainer:{
+    backgroundColor:Color.arcticLime,
+    borderRadius:BorderRadius.extraLarge,
+    alignItems:Alignment.center ,
+    paddingVertical:Spacing.small2,
+    width:Width.width76
+  },
+  invitedContainer:{
+    borderRadius:BorderRadius.extraLarge,
+    borderWidth:BorderWidth.small1,
+    borderColor:Color.arcticLime,
+    alignItems:Alignment.center ,
+    paddingVertical:Spacing.small2,
+    width:Width.width76,
+  }
+
 });
 
 export const gameDayPopupStyles = StyleSheet.create({

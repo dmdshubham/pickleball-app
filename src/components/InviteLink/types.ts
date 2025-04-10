@@ -4,4 +4,5 @@ export interface InviteLinkProps {
   link: string;
   title?: string;
   style?: ViewStyle;
+  handleClose?:()=>void
 }

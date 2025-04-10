@@ -4,10 +4,12 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  Dimension,
   FlexDirection,
   Fonts,
   FontSizes,
   FontWeight,
+  Height,
   Percentages,
   Spacing,
   Thickness,
@@ -112,5 +114,17 @@ export const friendListStyles = StyleSheet.create({
   },
   joinedGameNameText: {
     marginVertical: rw(Spacing.medium4),
+  },
+  friendsContainer: {
+    marginHorizontal: Spacing.large2,
+    marginBottom: Spacing.medium3,
+    flex: Dimension.xxxxSmall2,
+    flexDirection: FlexDirection.column,
+    justifyContent: Alignment.space_between,
+  },
+  inputContainer: {
+    width: Percentages.percent80,
+    justifyContent: Alignment.center,
+    height: Height.height30,
   },
 });

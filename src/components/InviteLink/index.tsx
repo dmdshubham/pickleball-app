@@ -3,10 +3,16 @@ import { View, TouchableOpacity, Share } from 'react-native';
 import { InviteLinkProps } from './types';
 import Text from '@components/Text';
 import { styles } from './styles';
-import { Fonts, FontSizes } from '@constants/common';
-import { LinkIcon, ShareIcon } from '@assets/images';
+import {
+  Alignment,
+  Color,
+  Fonts,
+  FontSizes,
+  FontWeight,
+} from '@constants/common';
+import { CrossIcon, LinkIcon, ShareIcon } from '@assets/images';
 
-const InviteLink = ({ link, title, style }: InviteLinkProps) => {
+const InviteLink = ({ link, title, style, handleClose }: InviteLinkProps) => {
   const shareLink = async () => {
     const result = await Share.share({
       message: link,
@@ -15,11 +21,20 @@ const InviteLink = ({ link, title, style }: InviteLinkProps) => {
 
   return (
     <>
-      <Text
-        content={title ? title : 'Labels.gameInvite.InviteLink'}
-        fontSize={FontSizes.fontMedium1}
-        fontFamily={Fonts.workSansMedium}
-      />
+      <View style={styles.titleContainer}>
+        <Text
+          content={title ? title : 'Labels.gameInvite.InviteLink'}
+          fontSize={FontSizes.fontMedium3}
+          fontFamily={Fonts.workSansSemiBold}
+          fontWeight={FontWeight.semiBold}
+        />
+        {handleClose && (
+          <TouchableOpacity onPress={handleClose}>
+            <CrossIcon />
+          </TouchableOpacity>
+        )}
+      </View>
+
       <View style={[styles.linkContainer, style]}>
         <View style={styles.rowCenter}>
           <LinkIcon />
