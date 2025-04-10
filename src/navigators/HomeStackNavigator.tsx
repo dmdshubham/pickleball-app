@@ -10,6 +10,7 @@ import FinalRatings from '@screens/ProfileRating/FinalRatings';
 import GameList from '@screens/HomeFeed/GameList';
 import ChatFeed from '@screens/Chats';
 import EventsTourney from '@screens/EventsTourney';
+import DuprSuccess from '@screens/ProfileRating/DuprSuccess';
 
 const AppStack = createStackNavigator();
 
@@ -34,6 +35,7 @@ const HomeStackNavigator = () => {
         component={DuprConnection}
       />
       <AppStack.Screen name={screens.FINAL_RATINGS} component={FinalRatings} />
+      <AppStack.Screen name={screens.DUPR_SUCCESS} component={DuprSuccess} />
       <AppStack.Screen name={screens.GAME_LIST} component={GameList} />
       <AppStack.Screen name={screens.MESSAGE_FEED} component={ChatFeed} />
       <AppStack.Screen

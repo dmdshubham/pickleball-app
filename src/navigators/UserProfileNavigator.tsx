@@ -23,6 +23,8 @@ import EventsTourney from '@screens/EventsTourney';
 import PendingInvite from '@screens/UserProfile/PendingInvite';
 import RequestList from '@screens/UserProfile/RequestList';
 import Friends from '@screens/Friends';
+import FinalRatings from '@screens/ProfileRating/FinalRatings';
+import DuprSuccess from '@screens/ProfileRating/DuprSuccess';
 
 const AppStack = createStackNavigator();
 
@@ -72,6 +74,8 @@ const UserProfileNavigator = () => {
         name={screens.DUPR_CONNECTION}
         component={DuprConnection}
       />
+      <AppStack.Screen name={screens.FINAL_RATINGS} component={FinalRatings} />
+      <AppStack.Screen name={screens.DUPR_SUCCESS} component={DuprSuccess} />
       <AppStack.Screen
         name={screens.EVENTS_TOURNEY}
         component={EventsTourney}
