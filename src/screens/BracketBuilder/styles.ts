@@ -924,6 +924,9 @@ export const playerSearchModalStyles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     marginTop: Spacing.spacing3,
   },
+  marginTopS1: {
+    marginTop: Spacing.small1,
+  },
 });
 
 export const gameDayPopupStyles = StyleSheet.create({

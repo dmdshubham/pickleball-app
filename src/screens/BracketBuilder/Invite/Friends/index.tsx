@@ -191,7 +191,10 @@ const InviteFriends = ({ gameId, gameDayId }: FriendsGameInviteProps) => {
           <View style={playerSearchModalStyles.mobileNomContainer}>
             <Text
               content={'*** *** '}
-              style={[playerSearchModalStyles.userMobile, { marginTop: 2 }]}
+              style={[
+                playerSearchModalStyles.userMobile,
+                playerSearchModalStyles.marginTopS1,
+              ]}
             />
             <Text
               content={item?.phone.slice(-CountInt.count4)}
