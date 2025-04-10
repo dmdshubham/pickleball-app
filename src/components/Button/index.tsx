@@ -110,7 +110,9 @@ const Button: React.FC<ButtonProps> = ({
           style={[{ color: color }, role && getTextStyle(role), titleStyle]}
         />
       )}
-      {rightImageComponent ? rightImageComponent : null}
+      {rightImageComponent && !showLoadingIndicator && !loading
+        ? rightImageComponent
+        : null}
     </TouchableOpacity>
   );
 };
