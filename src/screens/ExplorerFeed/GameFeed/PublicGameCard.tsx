@@ -15,6 +15,7 @@ import { navigate } from '@utils/navUtils';
 import { GAME_DETAILS } from '@constants/screens';
 import { useTranslation } from 'react-i18next';
 import { Labels } from '@constants/labels';
+import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
 
 const PublicGameCard = ({ item }) => {
   const { t } = useTranslation();
@@ -45,9 +46,7 @@ const PublicGameCard = ({ item }) => {
       <Card cardStyle={styles.cardContainer}>
         <View style={styles.viewContainer}>
           <Text
-            content={moment(item?.next_game_day)
-              .tz(moment.tz.guess())
-              .format(DateFormat.ddd_MM_D_h_mmA_z)}
+            content={getTimeWithCurrentTimeZone(item?.next_game_day)}
             numberOfLines={Spacing.small1}
             style={styles.subHeadingText}
           />

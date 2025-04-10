@@ -23,8 +23,6 @@ const RenderUser = ({
   );
 
   function renderButton() {
-    console.log('item', item);
-    console.log('userData', userData);
     if (userData?.uuid === item?.uuid) {
       return null;
     }

@@ -953,3 +953,9 @@ export const getLocationAndTime = (
 
   return location ? `${location} • ${time}` : time;
 };
+
+export const getTimeWithCurrentTimeZone = (timeUtc: string) => {
+  return moment(timeUtc)
+    .tz(moment.tz.guess())
+    .format(DateFormat.ddd_MM_D_h_mmA_z);
+};
