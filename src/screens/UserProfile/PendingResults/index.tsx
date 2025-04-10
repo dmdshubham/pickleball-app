@@ -20,7 +20,7 @@ const PendingResults = () => {
         containerStyle={globalStyles.headerContainer}
         title="Buttons.BACK"
       />
-      <View style={{ paddingHorizontal: 20, marginTop: 20, flex: 1 }}>
+      <View style={styles.listContainer}>
         <FlatList
           data={dummyPendingResults}
           keyExtractor={item => item.id}

@@ -34,4 +34,9 @@ export const styles = StyleSheet.create({
   marginTopL2: {
     marginTop: Spacing.large2,
   },
+  listContainer: {
+    flex: Spacing.xSmall1,
+    paddingHorizontal: Spacing.large2,
+    marginTop: Spacing.large2,
+  },
 });
