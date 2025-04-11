@@ -1,9 +1,11 @@
+import { sentryCaptureException } from "@analytics/sentryAnalytics";
 import { Offerings } from "../types/paywall";
 import { useEffect, useState } from 'react';
 import Purchases, {
   CustomerInfo,
   PurchasesOffering,
 } from 'react-native-purchases';
+import { sentryEvents } from "@analytics/sentryEvents";
 
 export const useRevenueCatHook = () => {
   const [currentOffering, setCurrentOffering] =
@@ -18,7 +20,7 @@ export const useRevenueCatHook = () => {
       setCustomerInfo(customerInfo);
       setCurrentOffering(offerings);
     } catch (e) {
-      console.log(e);
+      sentryCaptureException(e, sentryEvents.FETCH_REVENUCAT_DATA);
     }
   };
 
@@ -34,7 +36,7 @@ export const useRevenueCatHook = () => {
 
       Purchases.addCustomerInfoUpdateListener(customerInfoUpdated);
     } catch (e) {
-      console.log(e);
+      sentryCaptureException(e, sentryEvents.UPDATE_REVENUCAT_CUSTOMER_INFO);
     }
   }, []);
 

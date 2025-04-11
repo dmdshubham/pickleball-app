@@ -2,14 +2,15 @@ import { isAndroid, isiOS } from "@constants/platform";
 import { Offerings } from "../types/paywall";
 import Purchases from "react-native-purchases";
 import RevenueCatUI, { PAYWALL_RESULT } from "react-native-purchases-ui";
-import { PAYWALL_OFFERINGS } from "@constants/common";
+import { PAYWALL_OFFERINGS, Timeout, ToastEnumType } from "@constants/common";
+import { ShowGlobalToast } from "./toastProvider";
 
 export async function presentPaywall(
     offerings: Offerings | null,
     param?: string
 ): Promise<boolean> {
     if (!offerings) {
-        console.error('No offering found.');
+        ShowGlobalToast('No offering found.', ToastEnumType.info, Timeout.timeout3Sec)
         return false;
     }
 
@@ -22,7 +23,7 @@ export async function presentPaywall(
     }
 
     if (!selectedOffering) {
-        console.error(`No offering found for ${param}`);
+        ShowGlobalToast(`No offering found for ${param}`, ToastEnumType.info, Timeout.timeout3Sec)
         return false;
     }
 
