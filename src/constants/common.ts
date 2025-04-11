@@ -85,7 +85,7 @@ export enum Color {
   raisinCharcoal = ' #24222B',
   transparentGrey90Per = 'rgba(103, 101, 109, 0.9)',
   velvetSmoke60Per = 'rgba(47, 43, 58, 0.5)',
-  lightGray= '#717680'
+  lightGray = '#717680',
 }
 
 export enum BorderRadius {
@@ -106,6 +106,13 @@ export enum BorderRadius {
   large6 = 32,
   large50 = 50,
   extraLarge = 200,
+}
+
+export enum POSITION {
+  top = 'top',
+  bottom = 'bottom',
+  left = 'left',
+  right = 'right',
 }
 
 export enum BorderWidth {
