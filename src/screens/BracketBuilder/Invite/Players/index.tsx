@@ -36,6 +36,8 @@ import { friendListStyles } from './styles';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
 import { useDispatch } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
+import { sanitizeText } from '@screens/AddNewCourt/utils';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const InvitePlayers = ({
   route,
@@ -90,7 +92,9 @@ const InvitePlayers = ({
     loadMoreUser,
     page,
     setPage,
+    loading,
   } = usePickleballSearchPlayer();
+  console.log('🚀 ~ loading:', loading);
 
   useEffect(() => {
     setFilteredList(pickleballPlayerData);
@@ -121,7 +125,7 @@ const InvitePlayers = ({
     loadMoreUser();
   }, []);
   const onChangeText = (text: string) => {
-    const q = text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');
+    const q = sanitizeText(text);
     setSearchText(q);
   };
 
@@ -214,7 +218,7 @@ const InvitePlayers = ({
               style={playerSearchModalStyles.inviteContainer}
               onPress={() => handleInvite(item)}>
               <Text
-                content="Invite"
+                content={'Labels.brackets.invite'}
                 fontSize={FontSizes.fontMedium1}
                 style={{ fontWeight: FontWeight.medium }}
                 color={Color.black}></Text>
@@ -222,7 +226,7 @@ const InvitePlayers = ({
           ) : (
             <View style={playerSearchModalStyles.invitedContainer}>
               <Text
-                content="Invited"
+                content={'Labels.brackets.friendInvited'}
                 fontSize={FontSizes.fontMedium1}
                 style={{ fontWeight: FontWeight.medium }}
                 color={Color.white}></Text>
@@ -234,6 +238,7 @@ const InvitePlayers = ({
   };
   return (
     <CommonSafeAreaView style={friendListStyles.safeAreaContainer}>
+      <ActivityIndicatorComponent visible={loading} />
       <View style={playerSearchModalStyles.safeAreaStyles}>
         <View style={friendListStyles.searchContainer}>
           <View style={playerSearchModalStyles.inputContainer}>

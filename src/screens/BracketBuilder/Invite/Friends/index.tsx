@@ -39,6 +39,7 @@ import { friendListStyles } from '../Players/styles';
 import { useDispatch } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { rf } from '@utils/commonUtils';
+import { checkChar, sanitizeText } from '@screens/AddNewCourt/utils';
 
 const InviteFriends = ({
   route,
@@ -122,7 +123,7 @@ const InviteFriends = ({
     loadMoreUser();
   }, []);
   const onChangeText = (text: string) => {
-    const q = text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');
+    const q = sanitizeText(text);
     setSearchText(q);
   };
 
@@ -231,7 +232,7 @@ const InviteFriends = ({
               style={playerSearchModalStyles.inviteContainer}
               onPress={() => handleInvite(item)}>
               <Text
-                content="Invite"
+                content={'Labels.brackets.invite'}
                 fontSize={FontSizes.fontMedium1}
                 style={{ fontWeight: FontWeight.medium }}
                 color={Color.black}></Text>
@@ -241,7 +242,7 @@ const InviteFriends = ({
               onPress={() => handleInvite(item)}
               style={playerSearchModalStyles.invitedContainer}>
               <Text
-                content="Invited"
+                content={'Labels.brackets.friendInvited'}
                 fontSize={FontSizes.fontMedium1}
                 style={{ fontWeight: FontWeight.medium }}
                 color={Color.white}></Text>

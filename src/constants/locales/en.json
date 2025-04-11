@@ -966,7 +966,9 @@
       "earnedAndAgainst": "(Earned and Against)",
       "earnedAndAgainstInfo": "Total points earned and points against based on all games played",
       "noGroupToShowYet": "No group to show yet",
-      "noFriendsToShowYet": "No friends to show yet"
+      "noFriendsToShowYet": "No friends to show yet",
+      "invite": "Invite",
+      "friendInvited": "Invited"
     },
     "toast": {
       "success": "Success",
