@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { View, Pressable, Linking } from 'react-native';
+import { View, Pressable, Linking, Keyboard } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import CustomMap from '@components/CustomMap';
 import { autosuggestStyle, styles } from './styles';
@@ -146,7 +146,7 @@ const AddCourtAddress = ({
   };
 
   return (
-    <View style={styles.container}>
+    <Pressable style={styles.container} onPress={() => Keyboard.dismiss()}>
       <View style={styles.suggestionsContainer}>
         <GooglePlacesAutocomplete
           ref={googlePlacesRef}
@@ -210,6 +210,8 @@ const AddCourtAddress = ({
             showBottomSheet={true}
             handleLongPress={handleLongPress}
             handlePlusRedirect={handlePlusRedirect}
+            isCurrentLocationMarker={false}
+            isPlusButton={true}
           />
         ) : (
           <LocationDeniedView
@@ -218,7 +220,7 @@ const AddCourtAddress = ({
           />
         )}
       </View>
-    </View>
+    </Pressable>
   );
 };
 

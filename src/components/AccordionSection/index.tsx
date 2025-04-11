@@ -14,13 +14,39 @@ const CheckboxItem: React.FC<CheckboxItemProps> = ({
   item,
   onToggle,
   isChecked,
+  isMultiSelect,
+  activeIconColor = Color.arcticLime,
+  inactiveIconColor = Color.lightGrey,
 }) => {
   return (
     <View style={styles.checkboxContainer}>
       <TouchableOpacity onPress={() => onToggle(item.id)}>
         <Text style={styles.checkboxLabel}>{item?.name}</Text>
       </TouchableOpacity>
-      <RNCheckBox callBack={() => () => onToggle(item.id)} value={isChecked} />
+      {isMultiSelect ? (
+        <RNCheckBox callBack={() => onToggle(item.id)} value={isChecked} />
+      ) : (
+        <TouchableOpacity
+          onPress={() => onToggle(item.id)}
+          style={[
+            styles.radioButton,
+            {
+              borderColor: isChecked ? activeIconColor : inactiveIconColor,
+            },
+          ]}>
+          {isChecked && (
+            <View
+              style={[
+                styles.radioButtonInner,
+                {
+                  backgroundColor: activeIconColor,
+                  borderColor: activeIconColor,
+                },
+              ]}
+            />
+          )}
+        </TouchableOpacity>
+      )}
     </View>
   );
 };
@@ -31,11 +57,56 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
   onToggleItem,
   initialExpanded = true,
   selectedValues,
-  initialCheckedItems = {},
+  initialCheckedItems = [],
+  isMultiSelect = true,
 }) => {
   const [expanded, setExpanded] = useState<boolean>(initialExpanded);
-  const [checkedItems, setCheckedItems] =
-    useState<CheckedItemsState>(initialCheckedItems);
+
+  const [checkedItems, setCheckedItems] = useState<CheckedItemsState>({});
+  const [lastSelectedKeys, setLastSelectedKeys] = useState<(string | number)[]>(
+    [],
+  );
+
+  useEffect(() => {
+    const newCheckedItems = items?.reduce((acc, item) => {
+      acc[item.id] = initialCheckedItems?.includes(item.id);
+      return acc;
+    }, {} as CheckedItemsState);
+
+    let hasChanged = false;
+
+    const currentKeys = Object?.keys(checkedItems);
+    const newKeys = Object?.keys(newCheckedItems);
+
+    if (currentKeys?.length !== newKeys?.length) {
+      hasChanged = true;
+    } else {
+      for (const key of newKeys) {
+        if (checkedItems[key] !== newCheckedItems[key]) {
+          hasChanged = true;
+          break;
+        }
+      }
+    }
+    if (hasChanged) {
+      setCheckedItems(newCheckedItems);
+    }
+  }, [initialCheckedItems, items]);
+
+  useEffect(() => {
+    const selectedKeys = Object.keys(checkedItems)
+      .filter(key => checkedItems[key])
+      .map(key => (isNaN(Number(key)) ? key : Number(key)));
+
+    const keysChanged =
+      lastSelectedKeys.length !== selectedKeys.length ||
+      !lastSelectedKeys.every((key, i) => key === selectedKeys[i]);
+
+    if (selectedValues && keysChanged) {
+      selectedValues(selectedKeys);
+      setLastSelectedKeys(selectedKeys);
+    }
+  }, [checkedItems, selectedValues, lastSelectedKeys]);
 
   const toggleExpand = (): void => {
     setExpanded(!expanded);
@@ -43,27 +114,29 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
   };
 
   const handleToggleItem = (itemId: string): void => {
-    const updatedCheckedItems: CheckedItemsState = {
-      ...checkedItems,
-      [itemId]: !checkedItems[itemId],
-    };
-
-    setCheckedItems(updatedCheckedItems);
-
-    if (onToggleItem) {
-      onToggleItem(itemId, updatedCheckedItems[itemId]);
+    if (isMultiSelect) {
+      const updatedCheckedItems: CheckedItemsState = {
+        ...checkedItems,
+        [itemId]: !checkedItems[itemId],
+      };
+      setCheckedItems(updatedCheckedItems);
+      if (onToggleItem) {
+        onToggleItem(itemId, updatedCheckedItems[itemId]);
+      }
+    } else {
+      const updatedCheckedItems: CheckedItemsState = items.reduce(
+        (acc, item) => {
+          acc[item.id] = item.id === itemId;
+          return acc;
+        },
+        {} as CheckedItemsState,
+      );
+      setCheckedItems(updatedCheckedItems);
+      if (onToggleItem) {
+        onToggleItem(itemId, true);
+      }
     }
   };
-
-  useEffect(() => {
-    const selectedKeys = Object.keys(checkedItems).filter(
-      key => checkedItems[key],
-    );
-
-    if (selectedValues) {
-      selectedValues(selectedKeys);
-    }
-  }, [checkedItems]);
 
   return (
     <View>
@@ -91,12 +164,13 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
 
       {expanded && (
         <View>
-          {items.map(item => (
+          {items?.map(item => (
             <CheckboxItem
               key={item.id}
               item={item}
               isChecked={!!checkedItems[item.id]}
               onToggle={handleToggleItem}
+              isMultiSelect={isMultiSelect}
             />
           ))}
         </View>

@@ -1,4 +1,4 @@
-import { Image, TouchableOpacity, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { t } from 'i18next';
 
 import Text from '@components/Text';
@@ -30,9 +30,9 @@ import {
 import Button from '@components/Button';
 import GrayCalendarIcon from '@assets/images/grayCalendarIcon';
 import RatingRange from '@assets/images/ratingRange';
-import ClubIcon from '@assets/images/clubIcon';
 import Players from '@assets/images/players';
 import AgeRate from '@assets/images/ageRate';
+import TouchableOpacity from '@components/Touchable';
 
 const BracketsInviteCard = ({
   tournamentName,
@@ -58,8 +58,10 @@ const BracketsInviteCard = ({
           <Text
             fontSize={rf(FontSizes.fontMedium1)}
             fontFamily={Fonts.workSansMedium}
+            numberOfLines={CountInt.count1}
             content={tournamentName}
             color={Color.white}
+            style={bracketBuilderStyles.width90Percentage}
           />
           {formatIcon}
         </View>

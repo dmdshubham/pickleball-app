@@ -17,9 +17,9 @@ import { rw } from '@utils/commonUtils';
 export const styles = StyleSheet.create({
   alertText: {
     color: Color.white,
-    fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontLarge6,
-    lineHeight: rw(Spacing.xxLarge3),
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Spacing.large3,
   },
   overlay: {
     flex: Dimension.xxxxSmall2,
@@ -53,12 +53,11 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
   },
   buttonColumnContainer: {
-    marginTop: rw(Spacing.medium4),
     flexDirection: FlexDirection.columnReverse,
     justifyContent: Alignment.space_between,
     alignItems: Alignment.center,
   },
   filledButtonStyle: {
-    marginBottom: rw(Spacing.medium4),
+    marginBottom: Spacing.medium4,
   },
 });

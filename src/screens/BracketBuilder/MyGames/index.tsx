@@ -3,7 +3,12 @@ import { FlatList, View, RefreshControl } from 'react-native';
 import moment from 'moment';
 import Text from '@components/Text';
 import Header from '@components/Header';
-import { BracketBuilderEnum, GameRequestStatus, Status } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  GameRequestStatus,
+  Status,
+  updateStatusApiEnum,
+} from '@enums/ENUM';
 import { goBack, navigate } from '@utils/navUtils';
 import {
   ButtonRole,
@@ -13,8 +18,6 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
-  IconSize,
-  Length,
   Percentages,
   PointValue,
   Timeout,
@@ -22,26 +25,24 @@ import {
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { rf } from '@utils/commonUtils';
 import Button from '@components/Button';
-import { CalendarImg, RoundRobinIcon, ScrambleIcon } from '@assets/images';
+import { RoundRobinIcon, ScrambleIcon } from '@assets/images';
 import {
   CellRendererProps,
-  MyPickupGamesResponseType,
   PickupGamesDataType,
+  InviteAcceptResponseTypes,
 } from '../types';
 import { bracketBuilderStyles, gameCardStyles } from '../styles';
 import BracketsInviteCard from '../components/InviteCard';
 import GameCard from '../components/MyGameCard';
-import GameDayModal from '../components/GameDayModal';
 import { SwitchHeaderButton } from '../components/SwitchHeaderButton';
 import PaginationFooter from '@components/PaginationFooter';
 import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import {
-  BRACKET_PICKUP_PICKLEBALL,
   MY_GAMES,
-  PICKUP_CREATED_GAMES,
   SCRAMBLE_BASIC_INFO,
   GAME_DETAILS,
+  GAME_DAY_DETAILS,
 } from '@constants/screens';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { isGuestUser } from '@utils/authRoles';
@@ -57,8 +58,13 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import { t } from 'i18next';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
-import { postUpdateGameStatus } from '@redux/reducers/bracketsSlice';
+import {
+  postUpdateGameStatus,
+  putUpdateGameDayStatus,
+} from '@redux/reducers/bracketsSlice';
 import { GameInfoStyles } from '../GameDetails/styles';
+import { InviteAcceptedSheet } from '../components/InviteAcceptedSheet';
+import { Invite } from '@screens/HomeFeed/NewsList/Types/types';
 
 interface GameDayItemProps {
   uuid: string;
@@ -73,6 +79,7 @@ interface MyGamesRouteParams {
 }
 
 const MyGames = () => {
+  const flatListRef = useRef<FlatList>(null);
   const dispatch = useDispatch<AppDispatch>();
   const onEndReachedCalledDuringMomentum = useRef(false);
   const onEndReachedInvitedList = useRef(false);
@@ -82,7 +89,6 @@ const MyGames = () => {
   const [selectedGameTab, setSelectedGameTab] = useState<string>(
     BracketBuilderEnum.ACTIVE,
   );
-  const [showGameDayModal, setShowGameDayModal] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [tabSelected, setTabSelected] = useState<string>('');
   const [openDeleteAlert, setOpenDeleteAlert] = useState<boolean>(false);
@@ -92,6 +98,12 @@ const MyGames = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [showDeclineModal, setShowDeclineModal] = useState<boolean>(false);
   const [declineInvitedGameId, setDeclineInvitedGameId] = useState<string>('');
+  const [showInviteAcceptedSheet, setShowInviteAcceptedSheet] =
+    useState<boolean>(false);
+  const [updateStatus, setUpdateStatus] = useState<string>('');
+  const [acceptReqInfo, setAcceptReqInfo] =
+    useState<InviteAcceptResponseTypes>();
+  const [currentGameDay, setCurrentGameDay] = useState<any>();
 
   const [gameDayInfo, setGameDateInfo] = useState<{
     upcomingGameDay: GameDayItemProps[];
@@ -109,6 +121,7 @@ const MyGames = () => {
     loadMoreUser,
     loadingMore,
     hasMoreData,
+    page,
     fetchMyGames,
   } = useGetMyPickupGames();
   const {
@@ -131,11 +144,28 @@ const MyGames = () => {
   const route =
     useRoute<RouteProp<{ MyGames: MyGamesRouteParams }, 'MyGames'>>();
 
+  useEffect(() => {
+    if (flatListRef.current) {
+      flatListRef.current.scrollToOffset({ animated: true, offset: 0 });
+    }
+  }, [selectedGameTab]);
+
+  useEffect(() => {
+    if (page > CountInt.count1) {
+      fetchMyGames(page, selectedGameTab);
+    }
+  }, [page]);
+
   useFocusEffect(
     useCallback(() => {
-      fetchMyGames(CountInt.count1);
+      fetchMyGames(CountInt.count1, selectedGameTab);
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
-    }, [selectedTab, deleteGameResponse, duplicateGameResponse]),
+    }, [
+      selectedTab,
+      deleteGameResponse,
+      duplicateGameResponse,
+      selectedGameTab,
+    ]),
   );
 
   useEffect(() => {
@@ -178,25 +208,12 @@ const MyGames = () => {
   ) => {
     switch (val) {
       case BracketBuilderEnum.GAME_DAY:
-        if (data.end_repeated === BracketBuilderEnum.REPEAT_NEVER) {
-          onPressGameCard(
-            data?.uuid,
-            data?.game_format_id,
-            data?.is_organizer,
-            data?.upcoming_game_days?.[0]?.uuid
-              ? data?.upcoming_game_days?.[0]?.uuid
-              : data?.past_game_days?.[0]?.uuid,
-            data?.name,
-          );
-        } else {
-          setShowGameDayModal(true);
-          setSelectedGameData(data);
-          setGameDateInfo({
-            upcomingGameDay: data?.upcoming_game_days,
-            pastGameDay: data?.past_game_days,
-          });
-        }
-
+        navigate(GAME_DAY_DETAILS, {
+          gameName: data?.name,
+          gameId: data?.uuid,
+          isOrganizer: data?.is_organizer,
+          gameFormatId: data?.game_format_id,
+        });
         break;
       case BracketBuilderEnum.EDIT:
         navigate(SCRAMBLE_BASIC_INFO, {
@@ -250,7 +267,7 @@ const MyGames = () => {
   };
 
   const _handleUpdateRequestStatus = useCallback(
-    (status: string, gameId: string) => {
+    (status: string, gameId: string, item: Invite) => {
       if (userData?.uuid) {
         setIsLoading(true);
         dispatch(
@@ -262,7 +279,28 @@ const MyGames = () => {
         )
           .then(res => {
             if (res.meta.requestStatus === Status.FULLFILLED) {
-              fetchPickupInvitations(CountInt.count1, CountInt.count10);
+              if (status === GameRequestStatus.accepted) {
+                let acceptResponse = res.payload as InviteAcceptResponseTypes;
+                if (
+                  acceptResponse?.repeated === BracketBuilderEnum.REPEAT_NEVER
+                ) {
+                  setAcceptReqInfo({
+                    ...acceptResponse,
+                    next_game_day: {
+                      UUID: item?.game_day_id,
+                      PickupGameUUID: item?.uuid,
+                      StartTime: item?.game_day_start_time,
+                      Status: '',
+                      PoolMaxCourt: CountInt.count0,
+                      PoolSize: '',
+                    },
+                  });
+                } else {
+                  setAcceptReqInfo(res?.payload as InviteAcceptResponseTypes);
+                }
+                setCurrentGameDay({ is_waiting: acceptResponse?.is_waiting });
+                setShowInviteAcceptedSheet(true);
+              }
             }
           })
           .finally(() => setIsLoading(false));
@@ -270,6 +308,29 @@ const MyGames = () => {
     },
     [dispatch, userData?.uuid],
   );
+
+  const _handleUpdateGameDayStatus = useCallback(() => {
+    if (acceptReqInfo?.next_game_day?.UUID && userData) {
+      setIsLoading(true);
+      dispatch(
+        putUpdateGameDayStatus({
+          game_day_id: acceptReqInfo?.next_game_day?.UUID,
+          status: updateStatus,
+          player_id: userData?.uuid,
+        }),
+      )
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            fetchPickupInvitations(CountInt.count1, CountInt.count10);
+            setUpdateStatus('');
+          }
+        })
+        .finally(() => {
+          setIsLoading(false);
+          setShowInviteAcceptedSheet(false);
+        });
+    }
+  }, [dispatch, updateStatus, userData?.uuid, currentGameDay?.UUID]);
 
   const isUserOrganizer = (organizerUuid: string) => {
     return !isGuestLogin && userData?.uuid === organizerUuid;
@@ -291,7 +352,9 @@ const MyGames = () => {
   const onRefresh = () => {
     setRefreshing(true);
     if (selectedTab === BracketBuilderEnum.MY_GAMES) {
-      fetchMyGames(CountInt.count1).finally(() => setRefreshing(false));
+      fetchMyGames(CountInt.count1, selectedGameTab).finally(() =>
+        setRefreshing(false),
+      );
     } else {
       fetchPickupInvitations(CountInt.count1, CountInt.count10).finally(() =>
         setRefreshing(false),
@@ -310,17 +373,6 @@ const MyGames = () => {
     setDuplicateGameId('');
   };
 
-  const onSelectGameDay = (item: GameDayItemProps) => {
-    setShowGameDayModal(false);
-    navigate(PICKUP_CREATED_GAMES, {
-      gameName: selectedGameData?.name,
-      gameId: selectedGameData?.uuid,
-      isOrganiser: selectedGameData?.is_organizer,
-      gameFormatId: selectedGameData?.game_format_id,
-      gameDayId: item.uuid,
-    });
-  };
-
   const checkIcon = formatId => {
     switch (formatId) {
       case CountInt.count1:
@@ -337,7 +389,7 @@ const MyGames = () => {
       <Header
         titleStyle={bracketBuilderStyles.myGamesTitle}
         goBack={goBack}
-        title={BracketBuilderEnum.MY_GAMES}
+        title={'Buttons.BACK'}
       />
       {isFocused && (
         <ActivityIndicatorComponent visible={loading || isLoading} />
@@ -357,9 +409,7 @@ const MyGames = () => {
             onPress={() => setSelectedTab(BracketBuilderEnum.INVITES)}
           />
         </View>
-        {myPickupGames &&
-        myPickupGames?.data?.length > Length.length0 &&
-        selectedTab === BracketBuilderEnum.MY_GAMES ? (
+        {selectedTab === BracketBuilderEnum.MY_GAMES ? (
           <View style={bracketBuilderStyles.topButtonRowContainer}>
             <Button
               onPress={() => setSelectedGameTab(BracketBuilderEnum.ACTIVE)}
@@ -396,6 +446,7 @@ const MyGames = () => {
         ) : null}
         {selectedTab === BracketBuilderEnum.MY_GAMES ? (
           <FlatList
+            ref={flatListRef}
             data={myPickupGames?.data}
             extraData={myPickupGames?.data}
             refreshControl={
@@ -410,8 +461,10 @@ const MyGames = () => {
             onEndReachedThreshold={PointValue.point5}
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}
+            windowSize={1} // This is for not render again
             ListEmptyComponent={gameEmptyList}
             CellRendererComponent={gameCardCellRenderer}
+            contentContainerStyle={bracketBuilderStyles.paddingBottomLarge2}
             renderItem={({ item }) => (
               <GameCard
                 gameTitle={item?.name}
@@ -419,13 +472,13 @@ const MyGames = () => {
                 gameLevel={
                   item?.rating_range_from === CountInt.countMinus1 ||
                   item?.rating_range_to === CountInt.countMinus1
-                    ? t('Labels.brackets.any')
+                    ? t('Labels.scramble.any')
                     : item?.rating_range_from + ' - ' + item?.rating_range_to
                 }
                 players={item?.players_count}
                 age={
                   item?.age_range_from === CountInt.countMinus1
-                    ? t('Labels.brackets.any')
+                    ? t('Labels.scramble.any')
                     : item?.age_range_from + ' - ' + item?.age_range_to
                 }
                 formatIcon={checkIcon(item?.game_format_id)}
@@ -451,6 +504,9 @@ const MyGames = () => {
                       ? item?.upcoming_game_days?.[0]?.uuid
                       : item?.past_game_days?.[0]?.uuid,
                   )
+                }
+                isNeverRepeated={
+                  item.repeated === BracketBuilderEnum.REPEAT_NEVER
                 }
               />
             )}
@@ -485,12 +541,12 @@ const MyGames = () => {
                 ratingRange={
                   item?.rating_range_from === CountInt.countMinus1 ||
                   item?.rating_range_to === CountInt.countMinus1
-                    ? t('Labels.brackets.any')
+                    ? t('Labels.scramble.any')
                     : item?.rating_range_from + ' - ' + item?.rating_range_to
                 }
                 age={
                   item?.age_range_from == CountInt.countMinus1
-                    ? t('Labels.brackets.any')
+                    ? t('Labels.scramble.any')
                     : item?.age_range_from + ' - ' + item?.age_range_to
                 }
                 tournamentName={item?.name}
@@ -503,12 +559,13 @@ const MyGames = () => {
                   DateFormat.MMM_DD_h_MM_A,
                 )}
                 location={item.location_description}
-                acceptInvitedGame={() =>
+                acceptInvitedGame={() => {
                   _handleUpdateRequestStatus(
                     GameRequestStatus.accepted,
                     item?.uuid,
-                  )
-                }
+                    item,
+                  );
+                }}
                 declineInvitedGame={() => {
                   setDeclineInvitedGameId(item?.uuid),
                     setShowDeclineModal(true);
@@ -527,19 +584,6 @@ const MyGames = () => {
             }
           />
         )}
-        <GameDayModal
-          onRequestClose={() => setShowGameDayModal(false)}
-          isVisible={showGameDayModal}
-          data={
-            tabSelected === BracketBuilderEnum.UPCOMING
-              ? gameDayInfo?.upcomingGameDay
-              : gameDayInfo?.pastGameDay
-          }
-          onChangeTab={val => setTabSelected(val)}
-          isShowTopTabs
-          headerTitle="Labels.brackets.gameDay"
-          onSelectGameDay={onSelectGameDay}
-        />
 
         <CommonAlertModal
           isSheetVisible={openDeleteAlert}
@@ -559,6 +603,39 @@ const MyGames = () => {
           onPressTransparentButton={() => setOpenDuplicateAlert(false)}
           filledButtonTitle={'Buttons.YES'}
           showBlurBackground={true}
+        />
+
+        <InviteAcceptedSheet
+          onClose={() => {
+            setShowInviteAcceptedSheet(false);
+            setUpdateStatus('');
+          }}
+          visible={showInviteAcceptedSheet}
+          onPressClose={() => {
+            setShowInviteAcceptedSheet(false);
+            setUpdateStatus('');
+          }}
+          onPressCancelButton={() => {
+            setShowInviteAcceptedSheet(false);
+            setUpdateStatus('');
+          }}
+          onPressSaveButton={() => _handleUpdateGameDayStatus()}
+          isLoading={isLoading}
+          currentGameDay={currentGameDay}
+          nextGameDay={moment(acceptReqInfo?.next_game_day?.StartTime).format(
+            DateFormat.dddd_MMM_DD,
+          )}
+          updateStatus={updateStatus}
+          onPressNotPlaying={() => {
+            setUpdateStatus(updateStatusApiEnum.not_paying);
+          }}
+          onPressPlaying={() => {
+            if (currentGameDay?.is_waiting) {
+              setUpdateStatus(updateStatusApiEnum.waitlisted);
+            } else {
+              setUpdateStatus(updateStatusApiEnum.playing);
+            }
+          }}
         />
 
         <CommonAlertModal

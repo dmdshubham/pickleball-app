@@ -8,7 +8,7 @@ export interface CommonAlertModalProps {
   content: string;
   showBlurBackground?: boolean;
   buttonDirection?: string;
-  onPressFilledButton: () => void;
+  onPressFilledButton?: () => void;
   onPressTransparentButton?: () => void;
   filledButtonTitle?: string;
   transparentButtonTitle?: string;
@@ -21,4 +21,7 @@ export interface CommonAlertModalProps {
   contentStyle?: TextProps['style'];
   modalContainerStyle?: ViewProps['style'];
   buttonContainerStyle?: ViewProps['style'];
+  blurBackgroundColor?: string;
+  filledButtonStyle?: ViewProps['style'];
+  hideFilledButton?: boolean;
 }

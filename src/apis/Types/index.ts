@@ -56,7 +56,16 @@ export interface CourtFiltersProps {
   setSelectedAmenities: React.Dispatch<React.SetStateAction<number[]>>;
   setSelectedNetlines: React.Dispatch<React.SetStateAction<number[]>>;
   setSelectedSurfaceFeatures: React.Dispatch<React.SetStateAction<number[]>>;
+  selectedCourtType: number[];
+  setSelectedCourtType:React.Dispatch<React.SetStateAction<number[]>>;
   handleClose: () => void;
+  selectedNumber: number,
+  setSelectedNumber:React.Dispatch<React.SetStateAction<number>>;
+  selectedCourtOrClub:string[];
+  setSelectedCourtOrClub:React.Dispatch<React.SetStateAction<string>>;
+
+  selectedAccess:string;
+  setSelectedAccess:React.Dispatch<React.SetStateAction<string>>;
 }
 
 export interface GameRequestEndpointParams {
@@ -119,4 +128,11 @@ export interface NearByGameParams {
   page: Number;
   limit: Number;
   date: string;
+}
+
+export interface FriendsApiParam {
+  lat?: number;
+  long?: number;
+  page?: number;
+  limit?: number;
 }

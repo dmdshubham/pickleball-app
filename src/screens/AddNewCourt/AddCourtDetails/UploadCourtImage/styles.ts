@@ -11,7 +11,7 @@ import {
 
 export const HeightWidth = {
   imageHeight: Spacing.spacing156,
-  imageWidth: windowWidth- Width.width35,
+  imageWidth: windowWidth- Spacing.xxxLarge3,
   editIcon: Spacing.xxLarge3,
 };
 
@@ -27,8 +27,8 @@ export const styles = StyleSheet.create({
   },
   profileEdit: {
     position: Position.absolute,
-    bottom: Spacing.xxSmall,
-    right: Spacing.xxSmall,
+    bottom: Spacing.small3,
+    right: Spacing.small3,
   },
   imageStyle: {
     height: HeightWidth.imageHeight,

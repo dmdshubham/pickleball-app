@@ -1,0 +1,80 @@
+import {
+  ButtonRole,
+  Color,
+  Dimension,
+  ResizeMode,
+  Spacing,
+} from '@constants/common';
+import { styles } from './styles';
+import { Image, View } from 'react-native';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
+import Text from '@components/Text';
+import Button from '@components/Button';
+import { getLocationAndTime } from '@utils/commonUtils';
+
+interface ListComponentProps {
+  item: { name: string; imageUrl?: string; date: string; address: string };
+  button1Title: string;
+  button2Title: string;
+  onPressButton1: () => void;
+  onPressButton2: () => void;
+}
+
+const ListComponent = ({
+  item,
+  button1Title,
+  button2Title,
+  onPressButton1,
+  onPressButton2,
+}: ListComponentProps) => {
+  return (
+    <View style={styles.container}>
+      <View style={styles.imageView}>
+        {item?.profile_image ? (
+          <Image
+            source={{ uri: item.profile_image }}
+            resizeMode={ResizeMode.cover}
+            style={styles.userImageUrl}
+          />
+        ) : (
+          <Image
+            source={CHAT_USER_DEFAULT_PIC}
+            resizeMode={ResizeMode.cover}
+            style={styles.userImageUrl}
+          />
+        )}
+      </View>
+      <View style={styles.marginLeft16}>
+        <Text
+          style={styles.textStyle}
+          content={`${item.first_name} ${item.last_name}`}
+        />
+        <Text
+          style={styles.locStyle}
+          content={getLocationAndTime(
+            item?.city,
+            item?.state,
+            item?.time_ago_hours,
+          )}
+        />
+        <View style={[styles.btnContainer, { marginTop: Spacing.small2 }]}>
+          <Button
+            title={button1Title}
+            role={ButtonRole.primary}
+            onPress={onPressButton1}
+            style={styles.btnStyle}
+            titleStyle={[styles.textStyle, { color: Color.black }]}
+          />
+          <Button
+            title={button2Title}
+            role={ButtonRole.transparentContainerYellow}
+            onPress={onPressButton2}
+            titleStyle={styles.textStyle}
+            style={[styles.btnStyle, { marginLeft: Spacing.medium2 }]}
+          />
+        </View>
+      </View>
+    </View>
+  );
+};
+export default ListComponent;

@@ -1,20 +1,21 @@
 import React from 'react';
-import { View, Image, TouchableOpacity } from 'react-native';
+import { View, Image } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { CountInt, Fonts, FontSizes, ResizeMode } from '@constants/common';
 import { ListItemProps } from '../Types/types';
 import globalStyles from '@styles/globalStyles';
-import { Labels } from '@constants/labels';
 import { timeAgo, getAssetsFullUrl } from '@utils/commonUtils';
 import { ClockTime } from '@assets/images';
+import TouchableOpacity from '@components/Touchable';
 
 const ListItem = ({ item, onNewsPress, isLargeView }: ListItemProps) => {
   return (
-    <TouchableOpacity 
-      onPress={onNewsPress} 
-      style={isLargeView ? styles.largMainView : styles.listMainView}
-    >
+    <TouchableOpacity
+      onPress={onNewsPress}
+      style={[
+        globalStyles.cardBorder,
+        isLargeView ? styles.largMainView : styles.listMainView]}>
       <View style={isLargeView ? styles.largeImgView : styles.listImgView}>
         <Image
           style={isLargeView ? styles.largeImgView : styles.listImgView}
@@ -22,12 +23,13 @@ const ListItem = ({ item, onNewsPress, isLargeView }: ListItemProps) => {
           resizeMode={ResizeMode.cover}
         />
       </View>
-      <View style={[
-        styles.listTextView, 
-        isLargeView ? styles.largeTextView : styles.smallTextView
-      ]}>
+      <View
+        style={[
+          styles.listTextView,
+          isLargeView ? styles.largeTextView : styles.smallTextView,
+        ]}>
         <Text
-          content={item.title} 
+          content={item.title}
           numberOfLines={isLargeView ? CountInt.count3 : CountInt.count1}
           style={styles.newsTitle}
         />

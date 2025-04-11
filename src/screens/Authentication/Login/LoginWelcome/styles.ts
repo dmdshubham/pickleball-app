@@ -7,13 +7,14 @@ import {
   Color,
   FlexDirection,
   Percentages,
+  Dimension,
 } from '../../../../constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     container: {
-      flexGrow: Spacing.xSmall1,
+      flex: Dimension.xxxxSmall2,
       padding: Spacing.large3,
       justifyContent: Alignment.flex_end,
       alignItems: Alignment.center,
@@ -28,7 +29,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     btnLogin: {
       flexDirection: FlexDirection.row,
-      justifyContent: 'space-between',
+      justifyContent:Alignment.space_between,
     },
     spacing16: {
       marginRight: Spacing.medium4,

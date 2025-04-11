@@ -86,6 +86,8 @@ const Button: React.FC<ButtonProps> = ({
   const { t } = useTranslation();
 
   const onPressButton = (event: any) => onPress && onPress();
+  const getIndicatorColor =
+    role === ButtonRole.primary ? Color.black : Color.white;
   return (
     <TouchableOpacity
       activeOpacity={activeOpacity}
@@ -100,7 +102,7 @@ const Button: React.FC<ButtonProps> = ({
         <Image source={image} style={globalStyles.marginRight12} />
       ) : null}
       {showLoadingIndicator && loading ? (
-        <ActivityIndicator color={Color.black} />
+        <ActivityIndicator color={getIndicatorColor} />
       ) : (
         <Text
           content={t(title)}
@@ -108,7 +110,9 @@ const Button: React.FC<ButtonProps> = ({
           style={[{ color: color }, role && getTextStyle(role), titleStyle]}
         />
       )}
-      {rightImageComponent ? rightImageComponent : null}
+      {rightImageComponent && !showLoadingIndicator && !loading
+        ? rightImageComponent
+        : null}
     </TouchableOpacity>
   );
 };

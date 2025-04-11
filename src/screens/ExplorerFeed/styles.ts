@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Spacing, Color, Position, Dimension, BorderRadius, Height, FontSizes, FlexDirection, Alignment, Percentages, BorderWidth } from '../../constants/common';
+import { Spacing, Color, Position, Dimension, BorderRadius, Height, FontSizes, FlexDirection, Alignment, Percentages, BorderWidth, Fonts } from '../../constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -64,5 +64,9 @@ export const styles = StyleSheet.create({
     margin: 'auto',
     justifyContent: Alignment.center ,
     alignItems: Alignment.center,
+  },
+  cardItemStyle:{
+    fontSize: FontSizes.fontMedium1,
+
   }
 });

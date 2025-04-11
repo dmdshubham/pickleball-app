@@ -12,6 +12,7 @@ import {
   Position,
   Spacing,
 } from '@constants/common';
+import { rh } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   remainMatch: {
@@ -22,7 +23,7 @@ export const styles = StyleSheet.create({
   container: {
     flex: Spacing.xSmall1,
     marginTop: Spacing.xLarge2,
-    flexGrow:Flex.flex1
+    flexGrow: Flex.flex1,
   },
   startMatchContainer: {
     flexDirection: FlexDirection.row,
@@ -42,7 +43,7 @@ export const styles = StyleSheet.create({
     marginLeft: Spacing.small4,
   },
   list: {
-    paddingBottom: Spacing.medium4,
+    paddingBottom: rh(Spacing.large2),
   },
   roundsView: {
     marginRight: Spacing.large2,
@@ -85,5 +86,16 @@ export const styles = StyleSheet.create({
     position: Position.absolute,
     bottom: Spacing.small2,
     alignSelf: Alignment.center,
+  },
+  whatWouldYouTextStyle: {
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Spacing.large3,
+  },
+  completeAndPlayOffBtn: {
+    marginBottom: Spacing.xxSmall,
+  },
+  matchesListContentContainer: {
+    paddingBottom: rh(Spacing.large2),
   },
 });

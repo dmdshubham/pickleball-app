@@ -48,6 +48,15 @@ const API_ENDPOINTS = {
   HOME_FEED_STATS: 'v1/users/homefeed/stats',
   NEAR_BY_GAME: 'v1/pickup-games/nearby',
   GET_LOOKING_TO_PLAY: `${USER_ENDPOINT}/looking-to-play`,
+  GET_COUNTRY: `${LOCATION_ENDPOINT}/countries`,
+  GET_STATES: `${LOCATION_ENDPOINT}/states`,
+  GET_ALL_COURT_SURFACE: `${LOCATION_ENDPOINT}/all-surface-features`,
+  GET_ALL_COURT_TYPE: `${LOCATION_ENDPOINT}/court-types`,
+  FRIENDS: '/v1/users/friends',
+  PENDING_INVITES: '/v1/users/friends/pending-invites',
+  PENDING_REQUEST: 'v1/users/friends/pending-request',
+  REMOVE_FRIEND: '/v1/users/friends/respond-request',
+  RESEND_INVITE: '/v1/users/friends/resend-invite',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -89,7 +98,8 @@ const API_ENDPOINTS = {
   GET_FOLLOWING_LIST: 'v1/users/following/',
   GET_FOLLOWER_LIST: 'v1/users/followers/',
   GET_SEARCH_LIST: 'v1/users/search',
-  GET_FRIENDS_PLAYING: `${USER_ENDPOINT}/friends-playing`,
+  GET_FRIENDS_PLAYING: `${USER_ENDPOINT}/friends/playing-status`,
+  FRIENDS_COUNT: 'v1/users/friends/count',
 
   //Bracket Endpoints
   CREATE_PICKUP_GAMES: 'v1/pickup-games',
@@ -120,13 +130,14 @@ const API_ENDPOINTS = {
   JOIN_PICKUP_GAMES_QR: 'v1/pickup-games/join-friend',
   UPDATE_GAME_DAY_STATUS: '/v1/pickup-games/invitation/game_day/',
   UPDATE_GAME_REQUEST: '/v1/pickup-games/invitation/game/',
+  GET_FINAL_STANDING: `${PICKUP_GAME_ENDPOINT}/standings/final?game_day_id=`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
   GAME_INVITE_FRIENDS: 'invite-friends', // v1/games/<GAME_ID>/invite-friends
   GAME_INVITE_PLAYERS: 'invite-players', // v1/games/<GAME_ID>/invite-friends
   GAME_INVITE_GROUPS: `${GAME_ENDPOINT}/invite-groups`,
-  PICKUP_GAME_INVITE_GROUPS: `${PICKUP_GAME_ENDPOINT}/invite-groups`,
+  PICKUP_GAME_INVITE_GROUPS: `${PICKUP_GAME_ENDPOINT}/invitation/invite-groups`,
   GAME_INVITATIONS: 'invitations',
   PICKUP_UPCOMING_GAME: `${PICKUP_GAME_ENDPOINT}/mypickup-games`,
   PICKUP_GAME_INVITES: `${PICKUP_GAME_ENDPOINT}/user/invited`,

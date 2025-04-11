@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, Dimensions, TouchableOpacity } from 'react-native';
+import { View, Text, Dimensions } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedScrollHandler,
@@ -7,11 +7,13 @@ import Animated, {
 import { styles } from './styles';
 import GameCard from '../GameCard';
 import ProgressIndicator from '@components/ProgressIndicator';
+import ComingSoonModal from '@components/ComingSoonModal';
 import { schedulePickupGames } from '../../../../data/DummyDataList';
-import {
-  BRACKET_PICKUP_PICKLEBALL,
-} from '@constants/screens';
 import { navigate } from '@utils/navUtils';
+import * as screens from '../../../../constants/screens';
+import TouchableOpacity from '@components/Touchable';
+import { Labels } from '@constants/labels';
+import globalStyles from '@styles/globalStyles';
 
 const { width } = Dimensions.get('window');
 
@@ -23,6 +25,7 @@ const SNAP_INTERVAL = CARD_WIDTH + CARD_MARGIN * 2;
 const GameCarousel = () => {
   const scrollX = useSharedValue(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
 
   const handleScroll = useAnimatedScrollHandler({
     onScroll: event => {
@@ -31,12 +34,13 @@ const GameCarousel = () => {
   });
 
   const handleGamePress = (title: string) => {
-    navigate(BRACKET_PICKUP_PICKLEBALL);  
+    // As per Jason feedback, user can select if he want to schedule or create now.
+    navigate(screens.BRACKET_PICKUP_PICKLEBALL);
   };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Create a Game Now</Text>
+      <Text style={styles.title}>{Labels.homeFeed.CreateGameNow}</Text>
 
       {/* Progress Indicator */}
       <ProgressIndicator
@@ -68,17 +72,20 @@ const GameCarousel = () => {
           setActiveIndex(newIndex);
         }}
         renderItem={({ item }) => (
-          <View
-            style={[styles.cardContainer, { marginHorizontal: CARD_MARGIN }]}>
-            <TouchableOpacity onPress={() => handleGamePress(item.title)}>
+          <TouchableOpacity
+            onPress={() => handleGamePress(item.title)}
+            style={[globalStyles.cardBorder, styles.cardContainer, { marginHorizontal: CARD_MARGIN }]}>
               <GameCard
                 icon={item.CardIcon}
                 name={item.title}
                 description={item.description}
               />
-            </TouchableOpacity>
-          </View>
+          </TouchableOpacity>
         )}
+      />
+      <ComingSoonModal
+        visible={isComingSoonVisible}
+        onRequestClose={() => setIsComingSoonVisible(false)}
       />
     </View>
   );

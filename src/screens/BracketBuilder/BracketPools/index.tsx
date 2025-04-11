@@ -22,7 +22,6 @@ import {
   NestableDraggableFlatList,
   RenderItemParams,
 } from 'react-native-draggable-flatlist';
-import { poolsDummyCourtList } from '../../../data/DummyDataList';
 import Button from '@components/Button';
 import globalStyles from '@styles/globalStyles';
 import { BracketPoolsParams } from '@screens/BracketBuilder/types';
@@ -55,6 +54,7 @@ const BracketPools = ({
   gameId,
   gameDayId,
   gameFormatId,
+  setGameDayData,
 }: BracketPoolsParams) => {
   const { t } = useTranslation();
 
@@ -66,9 +66,10 @@ const BracketPools = ({
   const [poolsSizesList, setPoolsSizesList] = useState<
     optimalModifyGroupsType[]
   >([]);
+  const [poolsCourtList, setPoolsCourtList] = useState([]);
   const [selectedPoolsValue, setSelectedPoolsValue] = useState<string>('');
   const [selectedCourtPoolsValue, setSelectedCourtPoolsValue] =
-    useState<number>(CountInt.countMinus1);
+    useState<number>();
   const [poolConfig, setPoolConfig] = useState<string>('');
   const [allScoreFormat, setAllScoreFormat] = useState<ScoreFormatOption[]>([]);
   const [selectedScoreFormat, setSelectedScoreFormat] = useState<
@@ -131,6 +132,17 @@ const BracketPools = ({
       setCheckLockSwitch(false);
     } else {
       setCheckLockSwitch(true);
+    }
+  }, [gameDayData]);
+
+  useEffect(() => {
+    if (!gameDayData || !gameDayData?.Status) return;
+    if (
+      gameDayData?.Status === PickupGameStatusType.GameDefault ||
+      gameDayData?.Status === PickupGameStatusType.OptIn ||
+      gameDayData?.Status === PickupGameStatusType.PoolsCreated
+    ) {
+      setGameDayData && setGameDayData(gameDayData);
     }
   }, [gameDayData]);
 
@@ -220,8 +232,77 @@ const BracketPools = ({
         }),
       );
       setPoolsSizesList(tempPoolsSizesList);
+
+      const transformedCourts =
+        pickupOptimalGroupData?.courts?.map(court => ({
+          label: court + t('Labels.brackets.court'),
+          value:
+            court == BracketBuilderEnum.ANY
+              ? CountInt.countMinus1
+              : parseInt(court),
+        })) || [];
+
+      setPoolsCourtList(transformedCourts);
     }
   }, [pickupOptimalGroupData]);
+
+  const selectAnyCourt = (val: number) => {
+    setSelectedCourtPoolsValue(val);
+    if (!pickupOptimalGroupData) return;
+    if (val === CountInt.countMinus1) {
+      setPoolsSizesList(
+        pickupOptimalGroupData.optimal_groups.map(group => ({
+          label: group?.display_text,
+          value: group?.display_text,
+          group_size_x: group?.group_size_x,
+          group_size_y: group?.group_size_y,
+          groups_x: group?.groups_x,
+          groups_y: group?.groups_y,
+          max_courts: group?.max_courts,
+        })),
+      );
+      if (pickupOptimalGroupData.optimal_groups.length === CountInt.count1) {
+        setSelectedPoolsValue(
+          pickupOptimalGroupData.optimal_groups[0].display_text,
+        );
+        const selectedPool = poolsSizesList.find(
+          pool =>
+            pool.value ===
+            pickupOptimalGroupData.optimal_groups[0].display_text,
+        );
+        if (selectedPool) {
+          const poolConfig = `${selectedPool.groups_x},${selectedPool.groups_y},${selectedPool.group_size_x},${selectedPool.group_size_y}`;
+          setPoolConfig(poolConfig);
+        }
+      }
+    } else {
+      const filteredPools = pickupOptimalGroupData.optimal_groups.filter(
+        group => String(group.max_courts) === String(val),
+      );
+      setPoolsSizesList(
+        filteredPools.map(group => ({
+          label: group?.display_text,
+          value: group?.display_text,
+          group_size_x: group?.group_size_x,
+          group_size_y: group?.group_size_y,
+          groups_x: group?.groups_x,
+          groups_y: group?.groups_y,
+          max_courts: group?.max_courts,
+        })),
+      );
+
+      if (filteredPools.length === CountInt.count1) {
+        setSelectedPoolsValue(filteredPools[0].display_text);
+        const selectedPool = poolsSizesList.find(
+          pool => pool.value === filteredPools[0].display_text,
+        );
+        if (selectedPool) {
+          const poolConfig = `${selectedPool.groups_x},${selectedPool.groups_y},${selectedPool.group_size_x},${selectedPool.group_size_y}`;
+          setPoolConfig(poolConfig);
+        }
+      }
+    }
+  };
 
   // When Pool Data fetch from API. Then need to modify data for show in UI
   useEffect(() => {
@@ -253,6 +334,7 @@ const BracketPools = ({
   useEffect(() => {
     if (gameDayData?.PoolSize) {
       setSelectedPoolsValue(gameDayData?.PoolSize);
+      setSelectedCourtPoolsValue(gameDayData?.PoolMaxCourt);
     }
   }, [gameDayData?.PoolSize]);
 
@@ -268,6 +350,7 @@ const BracketPools = ({
     }
   };
 
+  // MODIFIED: Use playerNumbers from state rather than calculating numbers on the fly
   const prepareDataWithHeaders = (): ListItem[] => {
     const result: ListItem[] = [];
     poolsListOrder.forEach(poolObj => {
@@ -280,12 +363,14 @@ const BracketPools = ({
         poolId: poolId,
       });
       const playersInCourt = userData?.filter(player => player.pool === title);
-      if (playersInCourt.length > 0) {
+      if (playersInCourt?.length > 0) {
         playersInCourt.forEach((player, index) => {
           result.push({
             ...player,
             type: BracketBuilderEnum.PLAYER,
-            number: index + CountInt.count1,
+            number: playersInCourt[0].number
+              ? player.number
+              : index + CountInt.count1,
           });
         });
       }
@@ -452,129 +537,145 @@ const BracketPools = ({
     };
 
     savePoolSetting(data);
+
+    const cleanedUserData = userData.map(({ number, ...rest }) => rest);
+    setUserData(cleanedUserData);
   };
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      <ActivityIndicatorComponent
-        visible={
-          loading || getDataLoading || gameDayLoading || saveSettingLoading
-        }
-      />
-      <View style={styles.container}>
-        {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
-        gameDayData?.Status == PickupGameStatusType.GameComplete ? null : (
-          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
-            <Text
-              style={styles.normalText}
-              content={'Labels.brackets.lockOtp'}
-            />
-            <ToggleSwitch
-              isToggled={checkLockSwitch}
-              onChangeToggle={onCheckLockSwitch}
-            />
-          </View>
-        )}
-        {!checkLockSwitch ? (
-          <View style={styles.lockOptView}>
-            <Text
-              style={styles.lockOptText}
-              content={'Labels.brackets.lockOptPoolsText'}
-            />
-          </View>
-        ) : (
-          <>
-            <View style={globalStyles.flex1}>
-              <View style={styles.playerSelectionRowView}>
-                {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
-                gameDayData?.Status == PickupGameStatusType.GameComplete ? (
+      {loading || getDataLoading || gameDayLoading || saveSettingLoading ? (
+        <ActivityIndicatorComponent
+          withModal={false}
+          visible={
+            loading || getDataLoading || gameDayLoading || saveSettingLoading
+          }
+        />
+      ) : (
+        <View style={styles.container}>
+          {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
+          gameDayData?.Status == PickupGameStatusType.GameComplete ? null : (
+            <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+              <Text
+                style={styles.normalText}
+                content={'Labels.brackets.lockOtp'}
+              />
+              <ToggleSwitch
+                isToggled={checkLockSwitch}
+                onChangeToggle={onCheckLockSwitch}
+              />
+            </View>
+          )}
+          {!checkLockSwitch ? (
+            <View style={styles.lockOptView}>
+              <Text
+                style={styles.lockOptText}
+                content={'Labels.brackets.lockOptPoolsText'}
+              />
+            </View>
+          ) : (
+            <>
+              <View style={globalStyles.flex1}>
+                <View style={styles.playerSelectionRowView}>
+                  {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
+                  gameDayData?.Status == PickupGameStatusType.GameComplete ? (
+                    <Text
+                      style={styles.courtNumberText}
+                      content={
+                        gameDayData.PoolMaxCourt == CountInt.countMinus1
+                          ? t('Labels.brackets.anyCourt')
+                          : gameDayData.PoolMaxCourt +
+                            t('Labels.brackets.court')
+                      }
+                    />
+                  ) : (
+                    <CustomeDropDown
+                      value={selectedCourtPoolsValue}
+                      setValue={val => selectAnyCourt(val)}
+                      data={poolsCourtList}
+                      dropDownStyle={styles.bestOfPickerButton}
+                      selectedTextStyle={
+                        editableScoreCardStyles.selectedRoundOptionText
+                      }
+                      placeholderStyle={{ fontSize: FontSizes.fontMedium1 }}
+                      containerStyle={
+                        editableScoreCardStyles.pickerListContainer
+                      }
+                      itemContainer={editableScoreCardStyles.listItemContainer}
+                    />
+                  )}
                   <Text
                     style={styles.courtNumberText}
-                    content={
-                      gameDayData.PoolMaxCourt == CountInt.countMinus1
-                        ? t('Labels.brackets.anyCourt')
-                        : gameDayData.PoolMaxCourt + t('Labels.brackets.court')
-                    }
+                    content={`${String(gameDayData?.player_count)} ${t('Labels.scramble.playersLable')}`}
                   />
-                ) : (
-                  <CustomeDropDown
-                    value={selectedCourtPoolsValue}
-                    setValue={val => setSelectedCourtPoolsValue(val)}
-                    data={poolsDummyCourtList}
-                    dropDownStyle={styles.bestOfPickerButton}
-                    selectedTextStyle={
-                      editableScoreCardStyles.selectedRoundOptionText
-                    }
-                    placeholderStyle={{ fontSize: FontSizes.fontMedium1 }}
-                    containerStyle={editableScoreCardStyles.pickerListContainer}
-                    itemContainer={editableScoreCardStyles.listItemContainer}
-                  />
-                )}
-                <Text
-                  style={styles.courtNumberText}
-                  content={`${String(gameDayData?.player_count)} ${t('Labels.scramble.playersLable')}`}
-                />
-              </View>
-              <View style={styles.playerSelectionRowView}>
-                {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
-                gameDayData?.Status == PickupGameStatusType.GameComplete ? (
-                  <Text
-                    style={[
-                      styles.courtNumberText,
-                      { marginBottom: 16, marginTop: 8 },
-                    ]}
-                    content={gameDayData.PoolSize}
-                  />
-                ) : (
-                  <CustomeDropDown
-                    value={selectedPoolsValue}
-                    setValue={val => handleSelectedPoolValueChange(val)}
-                    data={poolsSizesList}
-                    dropDownStyle={styles.bestOfPickerButton}
-                    selectedTextStyle={
-                      editableScoreCardStyles.selectedRoundOptionText
-                    }
-                    placeholder={t('Labels.brackets.selectPoolSize')}
-                    placeholderStyle={{ fontSize: FontSizes.fontMedium1 }}
-                    containerStyle={editableScoreCardStyles.pickerListContainer}
-                    itemContainer={editableScoreCardStyles.listItemContainer}
-                  />
-                )}
-
-                {/* TODO : Commented this temporary because not in use */}
-                {/* <Text
-                  style={styles.courtNumberText}
-                  content={`${CountString.count0} ${t('Labels.contacts.matches')}`}
-                /> */}
-              </View>
-
-              <NestableScrollContainer showsVerticalScrollIndicator={false}>
-                {allPoolGameDayData?.data.length > 0 ? (
-                  <>
-                    <NestableDraggableFlatList
-                      data={dataWithHeaders}
-                      keyExtractor={item => item.id}
-                      renderItem={renderItem}
-                      onDragEnd={handleDragEnd}
+                </View>
+                <View style={styles.playerSelectionRowView}>
+                  {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
+                  gameDayData?.Status == PickupGameStatusType.GameComplete ? (
+                    <Text
+                      style={[
+                        styles.courtNumberText,
+                        styles.poolSizeTextMargin,
+                      ]}
+                      content={gameDayData.PoolSize}
                     />
-                    {gameDayData?.Status === PickupGameStatusType.OptIn ||
-                    gameDayData?.Status ===
-                      PickupGameStatusType.PoolsCreated ? (
-                      <Button
-                        onPress={() => saveSettings()}
-                        color={Color.chineseBlack}
-                        title={'Buttons.SAVE_GROUP_SETTING'}
-                        role={ButtonRole.primary}
-                        style={styles.buttonContainer}
+                  ) : (
+                    <CustomeDropDown
+                      value={selectedPoolsValue}
+                      setValue={val => handleSelectedPoolValueChange(val)}
+                      data={poolsSizesList}
+                      disable={
+                        poolsSizesList.length === CountInt.count0 ? true : false
+                      }
+                      dropDownStyle={styles.bestOfPickerButton}
+                      selectedTextStyle={
+                        editableScoreCardStyles.selectedRoundOptionText
+                      }
+                      placeholder={t('Labels.brackets.selectPoolSize')}
+                      placeholderStyle={{ fontSize: FontSizes.fontMedium1 }}
+                      containerStyle={
+                        editableScoreCardStyles.pickerListContainer
+                      }
+                      itemContainer={editableScoreCardStyles.listItemContainer}
+                    />
+                  )}
+
+                  {/* TODO : Commented this temporary because not in use */}
+                  {/* <Text
+                style={styles.courtNumberText}
+                content={`${CountString.count0} ${t('Labels.contacts.matches')}`}
+              /> */}
+                </View>
+
+                <NestableScrollContainer showsVerticalScrollIndicator={false}>
+                  {allPoolGameDayData?.data &&
+                  allPoolGameDayData?.data?.length > Length.length0 ? (
+                    <>
+                      <NestableDraggableFlatList
+                        data={dataWithHeaders}
+                        keyExtractor={item => item.id}
+                        renderItem={renderItem}
+                        onDragEnd={handleDragEnd}
                       />
-                    ) : null}
-                  </>
-                ) : null}
-              </NestableScrollContainer>
-            </View>
-          </>
-        )}
-      </View>
+                      {gameDayData?.Status === PickupGameStatusType.OptIn ||
+                      gameDayData?.Status ===
+                        PickupGameStatusType.PoolsCreated ? (
+                        <Button
+                          onPress={() => saveSettings()}
+                          color={Color.chineseBlack}
+                          title={'Buttons.SAVE_POOL_SETTING'}
+                          role={ButtonRole.primary}
+                          style={styles.buttonContainer}
+                        />
+                      ) : null}
+                    </>
+                  ) : null}
+                </NestableScrollContainer>
+              </View>
+            </>
+          )}
+        </View>
+      )}
     </CommonSafeAreaView>
   );
 };

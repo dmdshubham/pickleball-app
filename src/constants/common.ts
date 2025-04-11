@@ -54,6 +54,7 @@ export enum Color {
   green = '#28a745',
   red = '#ff4d4d',
   tabUnselected = '#959499',
+  tabBlack = '#1A1726',
   tabBackground = '#2B2934',
   purpleBlue = '#592AD8',
   skyBlue = '#89CFF0',
@@ -79,7 +80,12 @@ export enum Color {
   shadowGray = '#615F66',
   statusRed = '#B42318',
   textLight = '#D5D7DA',
-  textGray = '#E7E7E7'
+  textGray = '#E7E7E7',
+  shadedGray = 'rgba(57, 55, 65, 0.50)',
+  raisinCharcoal = ' #24222B',
+  transparentGrey90Per = 'rgba(103, 101, 109, 0.9)',
+  velvetSmoke60Per = 'rgba(47, 43, 58, 0.5)',
+  lightGray= '#717680'
 }
 
 export enum BorderRadius {
@@ -104,6 +110,7 @@ export enum BorderRadius {
 
 export enum BorderWidth {
   extraSmall = 0,
+  extraSmall03 = 0.3,
   extraSmall1 = 1.5,
   small1 = 1,
   extraSmall2 = 2,
@@ -218,6 +225,7 @@ export enum Dimension {
   dimension110 = 110,
   dimension125 = 125,
   dimension129 = 129,
+  dimension140 = 140,
   dimension164 = 164,
   dimension194 = 194,
   dimension200 = 200,
@@ -400,8 +408,10 @@ export enum Height {
   height24 = 24,
   height26 = 26,
   height30 = 30,
+  height32 = 32,
   height33 = 33,
   height40 = 40,
+  height45 = 45,
   height48 = 48,
   height50 = 50,
   height56 = 56,
@@ -429,14 +439,17 @@ export enum Width {
   width2 = 2,
   width3 = 3,
   width5 = 5,
+  width10 = 10,
   width16 = 16,
   width20 = 20,
+  width24 = 24,
   width26 = 26,
   width30 = 30,
   width35 = 35,
   width40 = 40,
   width50 = 50,
   width60 = 60,
+  width76 = 76,
   width180 = 180,
 }
 
@@ -623,6 +636,15 @@ export enum SliceNames {
   homeFeedStats = 'homeFeedStats',
   eventsTourney = 'eventsTourney',
   nearByGame = 'nearbyGame',
+  stateAndCountry = 'stateAndCountry',
+  friendList = 'friendList',
+  pendingInviteList = 'pendingInviteList',
+  pendingRequestList = 'pendingRequestList',
+  handleRequest = 'handleRequest',
+  removeFriend = 'removeFriend',
+  resendInvite = 'resendInvite',
+  deletePendingInvite = 'deletePendingInvite',
+  friendsCount = 'friendsCount',
 }
 
 export enum GameType {
@@ -788,6 +810,8 @@ export enum ProfileEnum {
   resendOtp = 'resendOtp',
   sendOtp = 'sendOtp',
   blockList = 'Blocked accounts',
+  unfriend = 'Unfriend',
+  manageNotifications = 'Manage notifications',
 }
 
 export const PBGO_TOKEN_VALUE = '1414e10c-b5d2-4395-87c8-176b8132af18';
@@ -808,9 +832,11 @@ export const TimeInSeconds = {
 };
 
 export const CountInt = {
+  countMinus10: -10,
   countMinus1: -1,
   count0: 0,
   count1: 1,
+  count1Point3: 1.3,
   count2: 2,
   count3: 3,
   count4: 4,
@@ -821,11 +847,13 @@ export const CountInt = {
   count10: 10,
   count11: 11,
   count15: 15,
+  count16: 16,
   count25: 25,
   count28: 28,
   count60: 60,
   count91: 91,
   count999: 999,
+  count20: 20,
 };
 
 export const CountString = {
@@ -889,6 +917,7 @@ export const Radius = {
   radius5: 5,
   radius10: 10,
   radius20: 20,
+  radius30: 30,
 };
 
 export const zIndex = {
@@ -959,6 +988,7 @@ export const DAYS_OF_WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 export enum pickupGameViewType {
   upcomingGames = 'upcoming-games',
   myGames = 'my-games',
+  myGamesPast = 'my-games-past',
 }
 
 export const letterCount = {
@@ -983,3 +1013,13 @@ export const PAYWALL_OFFERINGS = {
   SEARCH_DISTANCE: 'Search Distance',
   DEFAULT: 'Default'
 }
+
+export const pickupGameTabs = {
+  matches: 'matches',
+  pools: 'pools',
+  invite: 'invite',
+  players: 'players',
+  courts: 'courts',
+  final: 'final',
+  stats: 'stats',
+};

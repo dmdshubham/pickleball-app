@@ -7,19 +7,14 @@ import {
   EVENT_IMAGE,
 } from '@assets/images';
 import React from 'react';
-import {
-  View,
-  Text,
-  ImageBackground,
-  FlatList,
-  TouchableOpacity,
-  Dimensions,
-} from 'react-native';
+import { View, ImageBackground, FlatList, Dimensions } from 'react-native';
 import { styles } from './styles';
 import { PaddleCards } from '@enums/ENUM';
 import { paddlesCountData } from '../../../data/DummyDataList';
 import { CardGridProps, CardItemProps, PaddleItem, StatsData } from './types';
-import { windowWidth } from '@constants/common';
+import { Opacity, windowWidth } from '@constants/common';
+import Text from '@components/Text';
+import TouchableOpacity from '@components/Touchable';
 
 const imageMap: Record<string, any> = {
   [PaddleCards.GAMES]: GAME_IMAGE,
@@ -57,15 +52,18 @@ const getCountForHeading = (
 };
 
 const CardItem: React.FC<CardItemProps> = ({ item, handleOnPress }) => (
-  <TouchableOpacity style={styles.margin} onPress={() => handleOnPress(item)}>
+  <TouchableOpacity
+    style={styles.margin}
+    onPress={() => handleOnPress(item)}
+    activeOpacity={Opacity.opacity7}>
     <ImageBackground
       source={getImageForHeading(item.heading)}
       style={styles.card}
       imageStyle={styles.bgImage}>
       <View style={styles.textContainer}>
-        <Text style={styles.count}>{item.count}</Text>
-        <Text style={styles.heading}>{item.heading}</Text>
-        <Text style={styles.subheading}>{item.subheading}</Text>
+        <Text content={item?.count} style={styles.count}></Text>
+        <Text content={item?.heading} style={styles.heading}></Text>
+        <Text content={item?.subheading} style={styles.subheading}></Text>
       </View>
     </ImageBackground>
   </TouchableOpacity>

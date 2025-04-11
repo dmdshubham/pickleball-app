@@ -3,9 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { View, FlatList, Linking } from 'react-native';
 import { styles } from './styles';
 import ListItem from './ListItem/ListItem';
-import NewsVideoView from '../NewsVideoView';
 import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
-import { HOMEFEED_NEWS } from '@constants/enum';
 import { isGuestUser } from '@utils/authRoles';
 
 import SignupBox from '../NewsTab/SignupBox/SignupBox';
@@ -18,15 +16,12 @@ import UpcomingGameCard from '@components/UpcomingGameCard';
 import PaddleNewsCard from '@screens/PaddlePassport/components/PaddleNewsCard';
 import AdView from '@components/AdView';
 import { useGetPaddles } from '@redux/hooks/useGetPaddles';
-import { HOME_FEED, WEBVIEW } from '@constants/screens';
-import { navigate } from '@utils/navUtils';
+import { HOME_FEED } from '@constants/screens';
 import { Labels } from '@constants/labels';
 import { alertBox, isValidUrl } from '@utils/commonUtils';
-import NewsTextView from './NewsTextView';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useGetZones } from '@redux/hooks/useGetZones';
-import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { removeadvertiseData } from '@redux/reducers/getAdvertiseSlice';
 import { useDispatch } from 'react-redux';
 import { getToken } from '@utils/storageUtils';
@@ -39,6 +34,8 @@ import { PickupInvitesResponse } from './Types/types';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import Text from '@components/Text';
 import { PickleballCom } from '@assets/images';
+import { Links } from '@constants/links';
+import TouchableOpacity from '@components/Touchable';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
@@ -239,10 +236,14 @@ const NewsList = ({ newsData }) => {
     );
   };
 
+  const openPickleballWeb = () => {
+    Linking.openURL(Links.Pickleball_Url)
+  }
+
   const newsHeader = () => {
     if(!listData.length) return null;
     return (
-    <View style={styles.header}>
+    <TouchableOpacity onPress={openPickleballWeb} style={styles.header}>
        <Text
         content={'Labels.homeFeed.DealsHeader'}
         fontSize={FontSizes.fontSmall2}
@@ -250,7 +251,7 @@ const NewsList = ({ newsData }) => {
         style={styles.headerTitle}
       />
       <PickleballCom />
-    </View>
+    </TouchableOpacity>
   )
 }
   return (

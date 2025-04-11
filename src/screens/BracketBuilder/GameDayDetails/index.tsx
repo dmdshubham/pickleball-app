@@ -23,9 +23,11 @@ import {
   Spacing,
   Timeout,
 } from '@constants/common';
-import { useEffect, useRef } from 'react';
-import { BracketBuilderEnum, CalendarGameType } from '@enums/ENUM';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { BracketBuilderEnum, CalendarGameType, Status } from '@enums/ENUM';
 import * as screens from '@constants/screens';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 type GameDayDetailsRouteProps = RouteProp<RootStackParamList, 'GameDayDetails'>;
 
@@ -38,14 +40,46 @@ type GameDayPropsTypes = {
 
 const GameDayDetails = () => {
   const route = useRoute<GameDayDetailsRouteProps>();
-  const { gameDaysList, gameName, gameFormatId, gameId, isOrganizer } =
+  const {
+    dispatch,
+    pickupGameDetails,
+    pickupGameData,
+    setPickupGameDetailData,
+  } = useGetPickupGameDetails();
+  const { gameName, gameFormatId, gameId, isOrganizer, routeFrom } =
     route.params;
+  const [loading, setLoading] = useState<boolean>();
 
-  const groupByMonth = (data: typeof gameDaysList) => {
+  useEffect(() => {
+    _handlePickupGameInfo(gameId, true);
+  }, [gameId]);
+
+  const _handlePickupGameInfo = useCallback(
+    (game_id: string, isLoading: boolean) => {
+      setLoading(isLoading);
+      dispatch(pickupGameDetails(game_id))
+        .then(gameResp => {
+          if (gameResp.meta.requestStatus === Status.FULLFILLED) {
+            setPickupGameDetailData(gameResp.payload);
+          }
+        })
+        .finally(() => setLoading(false));
+    },
+    [dispatch, pickupGameDetails],
+  );
+
+  const pastGameDays = pickupGameData?.past_game_days
+    ? [...pickupGameData.past_game_days].reverse()
+    : [];
+
+  const gameDaysList = pickupGameData
+    ? [...pastGameDays, ...pickupGameData.upcoming_game_days]
+    : [];
+
+  const groupByMonth = (data?: typeof gameDaysList) => {
     const grouped: { [key: string]: GameDayPropsTypes[] } = {};
-
-    data.forEach(item => {
-      const monthYear = moment(item.start_time).format(DateFormat.MMMM_YYYY);
+    data?.forEach(item => {
+      const monthYear = moment(item?.start_time).format(DateFormat.MMMM_YYYY);
 
       if (!grouped[monthYear]) {
         grouped[monthYear] = [];
@@ -63,9 +97,9 @@ const GameDayDetails = () => {
   const findInitialScrollIndex = () => {
     const today = moment();
     let initialIndex = 0;
-    for (let i = 0; i < sectionData.length; i++) {
-      const sectionDate = moment(sectionData[i].data[0].start_time);
-      if (sectionDate.isSameOrAfter(today, CalendarGameType.MONTH)) {
+    for (let i = 0; i < sectionData?.length; i++) {
+      const sectionDate = moment(sectionData[i]?.data[0]?.start_time);
+      if (sectionDate?.isSameOrAfter(today, CalendarGameType.MONTH)) {
         return i;
       }
     }
@@ -78,7 +112,7 @@ const GameDayDetails = () => {
   useEffect(() => {
     setTimeout(() => {
       if (sectionListRef.current) {
-        sectionListRef.current.scrollToLocation({
+        sectionListRef?.current.scrollToLocation({
           sectionIndex: initialScrollIndex,
           itemIndex: CountInt.count0, // Scroll to the first item in that section
           animated: false,
@@ -93,12 +127,22 @@ const GameDayDetails = () => {
   );
 
   const _HandleGameDayPress = (gameDayId: string) => {
-    navigate(screens.GAME_DETAILS, {
-      gameId: gameId,
-      isOrganizer: isOrganizer,
-      gameFormatId: gameFormatId,
-      gameDayId: gameDayId,
-    });
+    if (routeFrom === screens.PICKUP_CREATED_GAMES) {
+      navigate(screens.PICKUP_CREATED_GAMES, {
+        gameId: gameId,
+        isOrganiser: isOrganizer,
+        gameFormatId: gameFormatId,
+        gameDayId: gameDayId,
+        routeFrom: screens.GAME_DAY_DETAILS
+      });
+    } else {
+      navigate(screens.GAME_DETAILS, {
+        gameId: gameId,
+        isOrganizer: isOrganizer,
+        gameFormatId: gameFormatId,
+        gameDayId: gameDayId,
+      });
+    }
   };
 
   const getStatusIcon = (status: string) => {
@@ -126,57 +170,61 @@ const GameDayDetails = () => {
         titleStyle={gameDayInfoStyles.headerTitleStyle}
       />
       <View style={gameDayInfoStyles.parentContainer}>
-        <SectionList
-          ref={sectionListRef}
-          sections={sectionData}
-          stickySectionHeadersEnabled={false}
-          keyExtractor={item => item?.uuid}
-          ItemSeparatorComponent={itemSeparatorComponent}
-          showsVerticalScrollIndicator={false}
-          renderSectionHeader={({ section: { title } }) => (
-            <View style={gameDayInfoStyles.sectionHeaderStyle}>
-              <Text
-                content={title}
-                lineHeight={Spacing.large3}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontMedium1}
-              />
-            </View>
-          )}
-          renderItem={({ item }: { item: GameDayPropsTypes }) => {
-            const formattedDay = moment(item?.start_time).format(
-              DateFormat.dddd_D,
-            );
-            const formattedTime = moment(item?.start_time).format(
-              DateFormat.HH_MM_A,
-            );
-            return (
-              <TouchableOpacity
-                onPress={() => _HandleGameDayPress(item?.uuid)}
-                activeOpacity={Opacity.opacity8}
-                style={gameDayInfoStyles.gameDayDateContainer}>
-                <View style={gameDayInfoStyles.gameDayDateTextWrapper}>
-                  <Text
-                    content={formattedDay}
-                    lineHeight={Spacing.large3}
-                    fontFamily={Fonts.sfProRegular}
-                    color={Color.white}
-                  />
-                </View>
-                <View style={gameDayInfoStyles.gameDayDateTextIconWrapper}>
-                  <Text
-                    content={formattedTime}
-                    lineHeight={Spacing.large3}
-                    fontFamily={Fonts.sfProRegular}
-                    color={Color.white}
-                    style={gameDayInfoStyles.gameDayTimeTextStyle}
-                  />
-                  {getStatusIcon(item?.user_status)}
-                </View>
-              </TouchableOpacity>
-            );
-          }}
-        />
+        {loading ? (
+          <ActivityIndicatorComponent visible={loading} />
+        ) : (
+          <SectionList
+            ref={sectionListRef}
+            sections={sectionData}
+            stickySectionHeadersEnabled={false}
+            keyExtractor={item => item?.uuid}
+            ItemSeparatorComponent={itemSeparatorComponent}
+            showsVerticalScrollIndicator={false}
+            renderSectionHeader={({ section: { title } }) => (
+              <View style={gameDayInfoStyles.sectionHeaderStyle}>
+                <Text
+                  content={title}
+                  lineHeight={Spacing.large3}
+                  fontFamily={Fonts.workSansMedium}
+                  fontSize={FontSizes.fontMedium1}
+                />
+              </View>
+            )}
+            renderItem={({ item }: { item: GameDayPropsTypes }) => {
+              const formattedDay = moment(item?.start_time).format(
+                DateFormat.dddd_D,
+              );
+              const formattedTime = moment(item?.start_time).format(
+                DateFormat.HH_MM_A,
+              );
+              return (
+                <TouchableOpacity
+                  onPress={() => _HandleGameDayPress(item?.uuid)}
+                  activeOpacity={Opacity.opacity8}
+                  style={gameDayInfoStyles.gameDayDateContainer}>
+                  <View style={gameDayInfoStyles.gameDayDateTextWrapper}>
+                    <Text
+                      content={formattedDay}
+                      lineHeight={Spacing.large3}
+                      fontFamily={Fonts.sfProRegular}
+                      color={Color.white}
+                    />
+                  </View>
+                  <View style={gameDayInfoStyles.gameDayDateTextIconWrapper}>
+                    <Text
+                      content={formattedTime}
+                      lineHeight={Spacing.large3}
+                      fontFamily={Fonts.sfProRegular}
+                      color={Color.white}
+                      style={gameDayInfoStyles.gameDayTimeTextStyle}
+                    />
+                    {getStatusIcon(item?.user_status)}
+                  </View>
+                </TouchableOpacity>
+              );
+            }}
+          />
+        )}
       </View>
     </CommonSafeAreaView>
   );

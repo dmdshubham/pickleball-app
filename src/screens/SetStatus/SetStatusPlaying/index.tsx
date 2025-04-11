@@ -1,10 +1,9 @@
 import Text from '@components/Text';
 import {
   Color,
+  CountInt,
   Fonts,
   FontSizes,
-  Length,
-  MapRadius,
   PointValue,
   Spacing,
   Timeout,
@@ -12,7 +11,7 @@ import {
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { useDispatch, useSelector } from 'react-redux';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   FavouriteSelected,
   LocBlack,
@@ -26,8 +25,6 @@ import { isGuestUser } from '@utils/authRoles';
 import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
 import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
-import { useFetchCourts } from '@redux/hooks/useFetchCourts';
-import { setCourts } from '@redux/reducers/courtsSlice';
 import PaginationFooter from '@components/PaginationFooter';
 import { isiOS } from '@constants/platform';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -37,8 +34,13 @@ import globalStyles from '@styles/globalStyles';
 import SearchBar from '@components/NewSearchBar';
 import { t } from 'i18next';
 import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
+import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 
-const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
+const SetStatusPlaying = ({
+  onCourtSelect,
+  setVisibility,
+  visibility,
+}: SetStatusPlayingProps) => {
   const [selectedCourt, setSelectedCourt] = useState(null);
   const { status } = useSelector(
     (state: RootState) => state?.reducer?.userStatus,
@@ -46,26 +48,26 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const dispatch = useDispatch();
   const isGuestLogin = isGuestUser();
   const [isLoadMore, setIsLoadMore] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [courtData, setcourtData] = useState([]);
-  const [totalCourts, setTotalCourts] = useState(0);
   const [searchText, setSearchText] = useState('');
   const [filteredData, setfilteredData] = useState([]);
+
   const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
     useFetchCombinedCourts();
   const listData = courtsData?.locations;
 
   useEffect(() => {
     if (status?.playing_location_id) {
-      const courtFromStore = courtsData?.Data?.find(
+      const courtFromStore = courtsData?.locations?.find(
         court => status.playing_location_id === court.location_id,
       );
+
       if (courtFromStore) {
         setSelectedCourt(courtFromStore);
         onCourtSelect && onCourtSelect(courtFromStore);
       }
     }
-  }, [status?.playing_location_id, courtsData?.Data]);
+  }, [status?.playing_location_id, courtsData?.locations]);
+  const onEndReachedInvitedList = useRef(false);
 
   useEffect(() => {
     if (searchText.trim() === '') {
@@ -81,6 +83,16 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   }, [searchText, listData]);
   const handleSearch = value => setSearchText(value);
 
+  const resetMomentumInvited = () => {
+    onEndReachedInvitedList.current = false;
+  };
+
+  const handleLoadMoreInvited = () => {
+    if (hasMoreData && !loadingMore) {
+      onEndReachedInvitedList.current = true;
+      loadMoreCourts();
+    }
+  };
   const renderCourtTimeListItem = ({ item, index }) => {
     const isSelected = selectedCourt?.location_id === item?.location_id;
     const isFavorite = item?.flags?.includes('favorite');
@@ -108,7 +120,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
                 />
                 <Text
                   content={
-                    item?.count_friends_playing > 0
+                    item?.count_friends_playing > CountInt.count0
                       ? `${item?.count_friends_playing} ${t('Labels.exploreScreen.FriendsPlaying')}`
                       : item?.count_friends_playing +
                         ` ${t('Labels.exploreScreen.friend')} ${t('Labels.exploreScreen.Playing')}`
@@ -154,53 +166,62 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
     }
   };
 
-  const handleLoadMore = () => {
-    if (
-      totalCourts > listData?.length &&
-      currentPage < totalCourts / Length.length20
-    ) {
-      setIsLoadMore(true);
-      setCurrentPage(currentPage + 1);
-      loadMoreData(currentPage + 1);
-    }
-  };
-
   return (
     <View style={styles.mainContainer}>
-      {loading && !isLoadMore && (
-        <ActivityIndicatorComponent visible={loading} withModal={false} />
-      )}
-      <View style={styles.locationContainer}>
-        {(listData.length == 0 || filteredData.length == 0) && !loading ? (
-          <NoCourtData addCourtPress={addCourtPress} />
-        ) : (
+      <KeyboardAvoidView>
+        {loading && !isLoadMore && (
+          <ActivityIndicatorComponent visible={loading} withModal={false} />
+        )}
+        <View style={styles.locationContainer}>
           <>
-            {filteredData.length > 0 ? <SetStatusToggle /> : null}
+            {listData.length > CountInt.count0 ? (
+              <SetStatusToggle
+                setVisibility={setVisibility}
+                visibility={visibility}
+              />
+            ) : null}
+
             <View style={globalStyles.marginTop24} />
-            {filteredData.length > 0 ? (
+            {listData.length > CountInt.count0 ? (
+              <Text
+                content="Labels.setStatus.Select_Courts"
+                fontFamily={Fonts.workSansSemiBold}
+                fontSize={FontSizes.fontMedium3}
+                color={Color.white}
+                lineHeight={Spacing.large3}
+                style={globalStyles.marginBottom11}
+              />
+            ) : null}
+            {listData.length > CountInt.count0 ? (
               <SearchBar
                 searchText={searchText}
                 handleSearch={handleSearch}
                 placeHolder={'Placeholders.SEARCH_COURT'}
               />
             ) : null}
+            {!loading &&
+              filteredData.length === CountInt.count0 &&
+              listData?.length > CountInt.count0 && (
+                <NoCourtData addCourtPress={addCourtPress} />
+              )}
             <FlatList
               data={searchText ? filteredData : listData}
               keyExtractor={(item, index) => `${item.location_id}_${index}`}
               renderItem={renderCourtTimeListItem}
               contentContainerStyle={styles.flatlistStyle}
-              onEndReached={handleLoadMore}
               onEndReachedThreshold={PointValue.point5}
               showsVerticalScrollIndicator={false}
               scrollEnabled
-              scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
+              scrollEventThrottle={isiOS ? Timeout.Timeout700 : CountInt.count0}
+              onMomentumScrollBegin={resetMomentumInvited}
+              onEndReached={() => handleLoadMoreInvited()}
               ListFooterComponent={() =>
-                isLoadMore ? <PaginationFooter /> : null
+                loadingMore ? <PaginationFooter /> : null
               }
             />
           </>
-        )}
-      </View>
+        </View>
+      </KeyboardAvoidView>
     </View>
   );
 };

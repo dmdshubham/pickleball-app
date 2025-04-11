@@ -36,6 +36,9 @@ const CommonAlertModal = ({
   contentStyle,
   modalContainerStyle,
   buttonContainerStyle,
+  blurBackgroundColor,
+  filledButtonStyle,
+  hideFilledButton,
 }: CommonAlertModalProps) => {
   return (
     <Modal
@@ -52,7 +55,12 @@ const CommonAlertModal = ({
             <View style={styles.blurContainer}>
               {showBlurBackground ? (
                 <BlurView
-                  style={styles.blurViewStyle}
+                  style={[
+                    styles.blurViewStyle,
+                    {
+                      backgroundColor: blurBackgroundColor,
+                    },
+                  ]}
                   blurType={BlurTypeEnum.DARK}
                   blurAmount={Radius.radius5}
                   reducedTransparencyFallbackColor={Color.white}
@@ -97,26 +105,31 @@ const CommonAlertModal = ({
                         color={Color.white}
                       />
                     ) : null}
-                    <Button
-                      activeOpacity={Opacity.opacity7}
-                      onPress={onPressFilledButton}
-                      width={
-                        buttonDirection === FlexDirection.column
-                          ? Percentages.hundred
-                          : Percentages.percent45
-                      }
-                      color={Color.chineseBlack}
-                      title={
-                        filledButtonTitle
-                          ? filledButtonTitle
-                          : 'Buttons.CONTINUE'
-                      }
-                      role={ButtonRole.primary}
-                      style={
-                        buttonDirection === FlexDirection.column &&
-                        styles.filledButtonStyle
-                      }
-                    />
+                    {!hideFilledButton && (
+                      <Button
+                        activeOpacity={Opacity.opacity7}
+                        onPress={() =>
+                          onPressFilledButton && onPressFilledButton()
+                        }
+                        width={
+                          buttonDirection === FlexDirection.column
+                            ? Percentages.hundred
+                            : Percentages.percent45
+                        }
+                        color={Color.chineseBlack}
+                        title={
+                          filledButtonTitle
+                            ? filledButtonTitle
+                            : 'Buttons.CONTINUE'
+                        }
+                        role={ButtonRole.primary}
+                        style={[
+                          buttonDirection === FlexDirection.column &&
+                            styles.filledButtonStyle,
+                          filledButtonStyle,
+                        ]}
+                      />
+                    )}
                   </View>
                 </View>
               </View>

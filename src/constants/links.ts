@@ -10,9 +10,10 @@ export const Links = {
   Pickleball_Go_Url: 'www.pickleballgo.com',
   Privacy_Policy_Url: 'https://pickleball.com/privacy-policy',
   Term_Condition_Url: 'https://pickleball.com/terms-of-use',
+  DMCA_Url: 'https://pickleball.com/dmca-notice',
   Pickleball_Tournament_Url: 'https://pickleballtournaments.com/tournaments/',
   SEARCH_TOURNAMENT_URL: 'https://pickleballtournaments.com/',
-  SEARCH_LEAGUE_URL: 'https://pickleballleague.com/',
+  SEARCH_LEAGUE_URL: 'https://pickleballleagues.com/',
   SEARCH_TEAM_LEAGUE_URL: 'https://pickleballteamleagues.com/',
-
+  PICKLEBALL_CENTRAL: 'https://pickleballcentral.com/',
 };

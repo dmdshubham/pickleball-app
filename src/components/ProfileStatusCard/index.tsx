@@ -1,19 +1,30 @@
 import Text from '@components/Text';
-import { Image, TouchableOpacity, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { styles } from './styles';
 import Card from '@components/Card';
 import {
   ArrowRight,
   CHAT_USER_DEFAULT_PIC,
+  DefaultBoyImg,
+  DefaultGirlImg,
   FavouriteSelected,
 } from '@assets/images';
-import { Color, CountInt, Fonts, FontSizes, Height } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  Dimension,
+  Fonts,
+  FontSizes,
+  GenderPrefix,
+  Height,
+} from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { FriendListProps } from './types';
 import { getUserStatusColor } from '@utils/commonUtils';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
 import Resting from '@components/Resting';
+import TouchableOpacity from '@components/Touchable';
 
 const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
   const { t } = useTranslation();
@@ -42,16 +53,25 @@ const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
               styles.circle,
               { borderColor: getUserStatusColor(item.status) },
             ]}>
-            <Image
-              source={
-                item?.profile_image
-                  ? {
-                      uri: item.profile_image,
-                    }
-                  : CHAT_USER_DEFAULT_PIC
-              }
-              style={styles.image}
-            />
+            {item?.profile_image ? (
+              <Image
+                source={{ uri: item.profile_image }}
+                style={styles.image}
+              />
+            ) : item.gender === GenderPrefix.Male ? (
+              <DefaultBoyImg
+                height={Dimension.medium1}
+                width={Dimension.medium1}
+              />
+            ) : item.gender === GenderPrefix.Female ? (
+              <DefaultGirlImg
+                height={Dimension.medium1}
+                width={Dimension.medium1}
+              />
+            ) : (
+              <Image source={CHAT_USER_DEFAULT_PIC} style={styles.image} />
+            )}
+
             <View style={styles.ratingContainer}>{getUserStatus()}</View>
           </View>
           <View style={styles.rightContainer}>
@@ -71,10 +91,12 @@ const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
                   style={styles.marginTop2}
                 />
               </View>
-              <FavouriteSelected
-                height={Height.height24}
-                width={Height.height24}
-              />
+              {item.is_friend ? (
+                <FavouriteSelected
+                  height={Height.height24}
+                  width={Height.height24}
+                />
+              ) : null}
             </View>
             <View style={styles.bottomContainer}>
               <Text
@@ -84,9 +106,9 @@ const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
                 color={Color.aquaMarine1}
                 style={styles.marginTop4}
               />
-              {item?.locations?.length === CountInt.count1 ? (
+              {item?.location_count === CountInt.count1 ? (
                 <Text
-                  content={`${item?.locations[0]}`}
+                  content={`${item?.locations?.court_name ?? ''}`}
                   fontFamily={Fonts.workSansMedium}
                   fontSize={FontSizes.fontSmall4}
                   color={Color.white}
@@ -96,7 +118,7 @@ const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
               ) : (
                 <View style={styles.locationContainer}>
                   <Text
-                    content={`${item?.locations.length} ${t('Labels.homeFeed.locations')} `}
+                    content={`${item?.location_count} ${t('Labels.homeFeed.locations')} `}
                     fontFamily={Fonts.workSansMedium}
                     fontSize={FontSizes.fontSmall4}
                     color={Color.white}

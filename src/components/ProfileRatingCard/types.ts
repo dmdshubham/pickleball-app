@@ -1,4 +1,4 @@
-import { TextStyle, ViewStyle } from 'react-native';
+import { TextStyle, ViewProps, ViewStyle } from 'react-native';
 
 export interface UserDetailsProps {
   userId: string;
@@ -11,7 +11,7 @@ export interface FriendListProps {
   showSelector?: boolean;
   isSelected?: boolean;
   isAlreadySelected?: boolean;
-  onSelect?: (id: number|string) => void;
+  onSelect?: (id: number | string) => void;
   canRemove?: boolean;
   removePlayer?: (uuid: string) => void;
   showRating?: boolean;
@@ -20,4 +20,14 @@ export interface FriendListProps {
   nameTextStyle?: TextStyle;
   isContacts?: boolean;
   onSelectContact?: (val: UserDetailsProps) => void;
+  buttonTitle: string;
+  allowStatusChangeOption?: boolean;
+  onPressButton?: () => void;
+  showAcceptDeclineOption?: boolean;
+  onPressAccept?: () => void;
+  onPressDecline?: () => void;
+  buttonIndicator?: boolean;
+  acceptBtnIndicator?: boolean;
+  deleteBtnIndicator?: boolean;
+  ratingContainerStyle?:ViewProps['style']
 }

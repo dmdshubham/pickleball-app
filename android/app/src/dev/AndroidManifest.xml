@@ -8,6 +8,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="com.android.vending.BILLING" />
 
     <application
       android:name=".MainApplication"
@@ -16,8 +17,7 @@
       android:roundIcon="@mipmap/ic_launcher_round"
       android:allowBackup="false"
       android:theme="@style/AppTheme"
-      android:usesCleartextTraffic="true"
-      android:launchMode="singleTask">
+      android:usesCleartextTraffic="true">
       
       <activity
         android:name=".MainActivity"
@@ -29,10 +29,14 @@
         <intent-filter>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
-            <data android:scheme="pickleballgo" android:host="auth" />
-            <data android:scheme="http" android:host="pickleball.go.link" />
-            <data android:scheme="https" android:host="pickleball.go.link" />
         </intent-filter>
+          <intent-filter android:autoVerify="true">
+              <action android:name="android.intent.action.VIEW" />
+              <category android:name="android.intent.category.DEFAULT" />
+              <category android:name="android.intent.category.BROWSABLE" />
+              <data android:scheme="http" android:host="pickleball.go.link" />
+              <data android:scheme="https" android:host="pickleball.go.link" />
+          </intent-filter>
       </activity>
     </application>
 </manifest>

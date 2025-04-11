@@ -8,18 +8,20 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  FontWeight,
   Height,
   Percentages,
   Spacing,
   Thickness,
   Width,
+  windowWidth,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
     flexGrow: Spacing.xSmall1,
-    paddingHorizontal: Spacing.medium4,
-    paddingBottom: Spacing.xxxxLarge3
+    paddingHorizontal: Spacing.large3,
+    paddingBottom: Spacing.xxxxLarge3,
   },
   locView: {
     backgroundColor: Color.greyDark,
@@ -86,7 +88,7 @@ export const styles = StyleSheet.create({
   innerInputStyle: {
     borderWidth: BorderWidth.small1,
     borderColor: Color.shadowGray,
-    paddingHorizontal: Spacing.large2,
+    paddingHorizontal: Spacing.medium2,
     borderRadius: BorderRadius.medium2,
     height: Spacing.xxxLarge3,
   },
@@ -110,6 +112,43 @@ export const styles = StyleSheet.create({
     height: Height.height1,
     marginVertical: Spacing.medium4,
     backgroundColor: Color.tabUnselected,
-  }
+  },
+  dropDownStyle: {
+    height: Spacing.xxxLarge4,
+    borderBottomColor: Color.dimGray,
+    borderBottomWidth: BorderWidth.small1,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    paddingHorizontal: Spacing.large2,
+    borderRadius: BorderRadius.medium2,
+  },
+  placeholderStyle: {
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.interRegular,
+  },
+  label: {
+    marginBottom: Spacing.small3,
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSansMedium,
+  },
+  countrySearchStyle:{
+    borderRadius: BorderRadius.medium1,
+    color: Color.white,
+  },
+  toggleContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
+    marginTop: Spacing.medium2,
+  },
+  normalText: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontWeight:FontWeight.medium,
+    lineHeight: Spacing.large3,
+    fontFamily: Fonts.workSansMedium,
+    width: windowWidth * 0.6,
+  },
   
 });

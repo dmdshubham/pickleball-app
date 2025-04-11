@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import API_ENDPOINTS, { LOCATION_ENDPOINT } from '@apis/Config/apiEndpoints';
 import { getData, postData } from '@apis/Config/commonRequests';
 import { SearchLocationParamsProps } from '@apis/Types';
@@ -18,22 +19,28 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
   const radius = params?.radius || MapRadius;
   const amenities = params?.amenities || [];
   const surfaceFeatures = params?.surface_features || [];
+
   const netlines = params?.netlines || [];
   const favs = params?.fav || [];
+
   const limit = Length.length20;
 
-  const queryParams = [
-    `centre_at_lat=${params?.lat}`,
-    `centre_at_long=${params?.long}`,
-    `radius_in_meters=${calculateRadiusInMeter(radius)}`,
-    `page=${params?.page}`,
-    `limit=${limit}`,
-    ...amenities.map(amenity => `amenities=${amenity}`),
-    ...netlines.map(netline => `netlines=${netline}`),
-    ...surfaceFeatures.map(feature => `surface_features=${feature}`),
-    favs.length ? `fav=${favs.join(',')}` : '',
-  ].filter(Boolean).join('&');
+ const queryParams = [
+    params?.lat ? `centre_at_lat=${params.lat}` : '',
+    params?.long ? `centre_at_long=${params.long}` : '',
+    radius ? `radius_in_meters=${calculateRadiusInMeter(radius)}` : '',
+    params?.page ? `page=${params.page}` : '',
+    limit ? `limit=${limit}` : '',
 
+    amenities?.length ? `amenities=${amenities.join(',')}` : '',
+    surfaceFeatures?.length ? `surface_features=${surfaceFeatures.join(',')}` : '',
+    params?.club_or_court?.length ? `club_or_court=${params.club_or_court}` : '',
+    params?.access_types ? `access_types=${params.access_types}` : '',
+    params?.court_count_ranges ? `court_count_ranges=${params.court_count_ranges}` : '',
+    favs?.length ? `fav=${favs.join(',')}` : '',
+]
+  .filter(Boolean)
+  .join('&');
   const response = await getData(
     `${API_ENDPOINTS.COURT_LOCATION_SEARCH}?${queryParams}`
   );
@@ -42,6 +49,14 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
 
 export const getAmenitiesAPI = async () => {
   const response = await getData(`${API_ENDPOINTS.GET_AMENITIES}`);
+  return response;
+};
+export const getSurfaceAPI = async () => {
+  const response = await getData(`${API_ENDPOINTS.GET_ALL_COURT_SURFACE}`);
+  return response;
+};
+export const getCourtTypeAPI = async () => {
+  const response = await getData(`${API_ENDPOINTS.GET_ALL_COURT_TYPE}`);
   return response;
 };
 
@@ -82,5 +97,14 @@ export const getCombinedCourts = async (params, page = 1, limit = 25) => {
 
 export const postJoinCourtById = async (courtId: string) => {
   const response = await postData(`${API_ENDPOINTS.JOIN_COURT}/` + courtId, {});
+  return response;
+};
+
+export const getCountryAPI = async () => {
+  const response = await getData(`${API_ENDPOINTS.GET_COUNTRY}`);
+  return response;
+};
+export const getStateAPI = async (params) => {
+  const response = await getData(`${API_ENDPOINTS.GET_STATES}?country=${params.country}`);
   return response;
 };

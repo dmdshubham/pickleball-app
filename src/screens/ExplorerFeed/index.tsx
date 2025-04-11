@@ -26,25 +26,25 @@ import LookingToPlayIcon from '@assets/images/lookingToPlayIcon';
 export const exploreCourtDropdownOptions: DropdownItemProps[] = [
   {
     id: '1',
-    label: 'Labels.exploreScreen.Games',
+    label: Labels.exploreScreen.Games,
     subtitle: '',
     icon: <Games />,
   },
   {
     id: '2',
-    label: 'Labels.exploreScreen.ClubAndCourts',
+    label: Labels.exploreScreen.CourtAndClub,
     subtitle: '',
     icon: <ClubAndCourts />,
   },
   {
     id: '3',
-    label: 'Labels.setStatus.LookingToPlay',
+    label: Labels.exploreScreen.LookingToPlay,
     subtitle: '',
     icon: <LookingToPlayIcon />,
   },
   {
     id: '4',
-    label: 'Labels.exploreScreen.Friends',
+    label: Labels.exploreScreen.Friends,
     subtitle: '',
     icon: <Friends />,
   },
@@ -85,7 +85,7 @@ const ExploreFeed = ({ route }) => {
       return;
     }
 
-    const tabName = route?.params?.tabName;
+    const tabName = route?.params?.tabName || Labels.exploreScreen.CourtAndClub;
     const tabMapping = {
       [Labels.exploreScreen.Games]: { label: Labels.exploreScreen.Games },
       [Labels.exploreScreen.CourtAndClub]: {
@@ -172,6 +172,7 @@ const ExploreFeed = ({ route }) => {
             onSelectItem={setSelectedOption}
             itemContainer={styles.itemContainer}
             headerStyle={styles.headerStyle}
+            customCardTitleStyle={styles.cardItemStyle}
           />
           {renderTabContent()}
         </View>

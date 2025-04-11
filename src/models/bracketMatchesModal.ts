@@ -10,7 +10,8 @@ export const updatePoolsMatches = (data: SystemMatchesInfoProps[]) => {
           match_completed_type: item.match_completed_type,
           winner: item.winner,
           current_game: item.current_game,
-          scores:{
+          match_number: item?.match_number,
+          scores: {
             team_one_game_1_score: item.team_one_game_one_score,
             team_one_game_2_score: item.team_one_game_two_score,
             team_one_game_3_score: item.team_one_game_three_score,

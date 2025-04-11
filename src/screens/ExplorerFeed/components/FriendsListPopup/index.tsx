@@ -72,7 +72,7 @@ const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
 
   const _handleLoadMore = () => {
     if (!isLoadMore) {
-      if (pageNum < friendsLookingToPlayData.total_pages) {
+      if (pageNum < friendsLookingToPlayData?.total_pages) {
         setIsLoadMore(true);
         dispatch(friendsLookingToPlay(pageNum + 1))
           .then(res => {

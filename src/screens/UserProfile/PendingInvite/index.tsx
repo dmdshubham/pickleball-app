@@ -1,0 +1,129 @@
+import React, { Fragment, useEffect, useRef, useState } from 'react';
+import { SafeAreaView, View } from 'react-native';
+import { FlatList } from 'react-native-gesture-handler';
+import { useDispatch, useSelector } from 'react-redux';
+
+import Header from '@components/Header';
+import ListComponent from '../component/ListComponent';
+import CommonAlertModal from '@components/CommonAlertModal';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import NoDataComponent from '@components/NoDataComponent';
+
+import { goBack } from '@utils/navUtils';
+import { styles } from './styles';
+import globalStyles from '@styles/globalStyles';
+
+import { getPendingInviteList } from '@screens/Friends/reducers/pendingInviteSlice';
+import { resendInvite } from '../reducers/handlePendingInviteSlice';
+import { deletePendingInvite } from '../reducers/deletePendingInviteSlice';
+
+import { CountInt, Durations } from '@constants/common';
+import { RootState } from '@redux/store';
+import PaginationFooter from '@components/PaginationFooter';
+import { usePendingInvite } from '@screens/Friends/hooks/usePendingInvite';
+
+const PendingInvite = () => {
+  const dispatch = useDispatch();
+
+  const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const onEndReachedInvitedList = useRef(false);
+
+  const { state: resendStatus, loading: loadingResend } = useSelector(
+    (state: RootState) => state.reducer.resendInvitesSlice,
+  );
+
+  const { state: deleteStatus, loading: loadingDelete } = useSelector(
+    (state: RootState) => state.reducer.deletePendingInviteSlice,
+  );
+
+  const {
+    invitedList,
+    inviteLoading,
+    loadMoreInvitedList,
+    inviteLoadMore,
+    inviteHasMoreData,
+    fetchPendingInvite,
+  } = usePendingInvite();
+  useEffect(() => {
+    fetchPendingInvite(CountInt.count1, CountInt.count10);
+  }, [resendStatus, deleteStatus]);
+
+  const handleResendInvite = (userId: string) => {
+    dispatch(resendInvite({ friend_user_id: userId }));
+  };
+
+  const resetMomentumInvited = () => {
+    onEndReachedInvitedList.current = false;
+  };
+
+  const confirmDeleteInvite = () => {
+    if (selectedUserId) {
+      setShowDeleteModal(false);
+      setTimeout(() => {
+        dispatch(deletePendingInvite(selectedUserId));
+      }, Durations.Low);
+    }
+  };
+
+  const handleLoadMoreInvited = () => {
+    if (inviteHasMoreData && !inviteLoadMore) {
+      onEndReachedInvitedList.current = true;
+      loadMoreInvitedList();
+    }
+  };
+
+  return (
+    <SafeAreaView style={styles.safeAreaStyle}>
+      <ActivityIndicatorComponent
+        visible={inviteLoading || loadingResend || loadingDelete}
+      />
+
+      <Header
+        goBack={goBack}
+        titleStyle={globalStyles.headerTitle}
+        containerStyle={globalStyles.headerContainer}
+        title="Buttons.BACK"
+      />
+
+      <FlatList
+        data={invitedList?.data || []}
+        keyExtractor={item => item?.uuid}
+        style={styles.marginBottom100}
+        onMomentumScrollBegin={resetMomentumInvited}
+        renderItem={({ item }) => (
+          <ListComponent
+            item={item}
+            button1Title="Buttons.RESEND"
+            button2Title="Buttons.DELETE"
+            onPressButton1={() => handleResendInvite(item.uuid)}
+            onPressButton2={() => {
+              setSelectedUserId(item.uuid);
+              setShowDeleteModal(true);
+            }}
+          />
+        )}
+        ListEmptyComponent={
+          inviteLoading || loadingResend || loadingDelete ? null : (
+            <NoDataComponent noDataText="Labels.myAccount.noInviteFound" />
+          )
+        }
+        onEndReached={() => handleLoadMoreInvited()}
+        ListFooterComponent={() =>
+          inviteLoadMore ? <PaginationFooter /> : null
+        }
+      />
+
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={showDeleteModal}
+        onPressFilledButton={confirmDeleteInvite}
+        onPressTransparentButton={() => setShowDeleteModal(false)}
+        content="Labels.myAccount.deleteRequestMsg"
+        contentStyle={styles.contentStyle}
+      />
+    </SafeAreaView>
+  );
+};
+
+export default PendingInvite;

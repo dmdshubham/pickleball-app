@@ -2,6 +2,7 @@ import { BracketFormatEnum } from '@enums/ENUM';
 import {
   GetPickupGameResponseTypes,
   UpdatedMatchesType,
+  UserDataTypeProps,
 } from '../../types/common';
 import {
   FlatList,
@@ -50,6 +51,7 @@ export interface GameCardItemProps {
   onPressGame: () => void;
   isOrganizer: boolean;
   formatIcon: ReactNode;
+  isNeverRepeated: boolean;
 }
 
 export interface InviteGameCardProps {
@@ -112,7 +114,7 @@ export interface ScoreCardProps {
 export interface ToggleOptionsPropsType {
   title: string;
   onChangeToggle: (val: boolean) => void;
-  isToggled?: boolean;
+  isToggled: boolean;
 }
 export interface EditableRowPropTypes {
   label: string;
@@ -144,7 +146,8 @@ export type TabId =
   | 'courts'
   | 'matches'
   | 'stats'
-  | 'edit';
+  | 'final'
+  | 'invite';
 
 export interface EditableScoreCardProp {
   style?: ViewStyle;
@@ -259,12 +262,14 @@ export interface FriendsDataPropType {
   first_name: string;
   last_name: string;
   handle: string | null;
-  profile_picture_url: string;
+  profile_image: string;
   phone: string;
   phone_full: string;
   is_followed: boolean;
-  country_abbreviation_2_digit: string;
-  state_title: string;
+  state_abbreviation: string;
+  country_abbreviation: string;
+  rating_doubles: string | number;
+  city: string;
 }
 
 export interface swapPlayersData {
@@ -290,15 +295,18 @@ export interface PlayerStatusBadgeProps {
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
   gameId?: string;
-  isOrganiser?: boolean;
-  showPlayerNameWithIcon?: boolean;
+  isOrganizer?: boolean;
   gameDayId?: string;
-  gameDayData: {
+  gameDayData?: {
     UUID: string;
     PickupGameUUID: string;
     StartTime: string;
     Status: string;
     player_count: number;
+    PoolMaxCourt: number;
+    PoolSize: string;
+    is_waiting: boolean;
+    user_status: string;
   };
   isInviteEnable?: boolean;
 }
@@ -351,6 +359,7 @@ export interface UpdatedGameInvitations {
     not_playing: GameInvitationResponse;
     playing: GameInvitationResponse;
     waitlisted: GameInvitationResponse;
+    no_reply: GameInvitationResponse;
   };
 }
 export interface Members {
@@ -389,6 +398,10 @@ export const statKeys = [
 
 export interface PlayerData {
   id: string;
+  playerName1: string;
+  playerName2: string;
+  playerProfile1: string;
+  playerProfile2: string;
   playerName: string;
   playerProfile: string;
   stat1: number;
@@ -403,6 +416,7 @@ export interface LeaderBoardTableProps {
   data: PlayerData[];
   poolTitle?: string;
   isDoubleTables?: boolean;
+  onPressColumnTitle?: (val: string) => void;
 }
 
 export interface CellTextComponentTypes {
@@ -413,6 +427,7 @@ export interface CellTextComponentTypes {
   onLayout?: ViewProps['onLayout'];
   fontFamily?: TextStyle['fontFamily'];
   fontSize?: TextStyle['fontSize'];
+  onPressColumnTitle?: () => void;
 }
 export interface LeaderBoardPlayerTypes {
   style?: ViewProps['style'];
@@ -421,9 +436,9 @@ export interface LeaderBoardPlayerTypes {
   partnerProfile?: string;
   serialNumber: string;
   playerName1: string;
-  playerName2: string;
+  playerName2?: string;
   playerProfile1: string;
-  playerProfile2: string;
+  playerProfile2?: string;
   hideProfile?: boolean;
 }
 export interface PickupGamesDataType {
@@ -491,11 +506,13 @@ export interface BracketPoolsParams {
     user_status: string;
     status: string;
   };
+  setGameDayData?: (val: GameDayTypeProps) => void;
 }
 export interface BracketLeaderBoardParams {
-  gameDayId: string;
+  gameDayId?: string;
   isOrganizer?: boolean;
-  gameId: string;
+  gameId?: string;
+  setActiveTabId: React.Dispatch<React.SetStateAction<TabId>>;
 }
 export interface MatchesListProps {
   gameDayId?: string;
@@ -509,6 +526,7 @@ export interface MatchesListProps {
   };
   gameId?: string;
   setActiveTabId: React.Dispatch<React.SetStateAction<TabId>>;
+  setGameDayData?: (val: GameDayTypeProps) => void;
 }
 export interface SwitchTabPropsTypes {
   tabItem: {
@@ -517,12 +535,6 @@ export interface SwitchTabPropsTypes {
   };
   idx: number;
 }
-
-export interface GameCardItemProps {
-  item: UpdatedMatchesType;
-  index: number;
-}
-
 export interface InvitationComponentTypeProps {
   onPressAccept: () => void;
   onPressDecline: () => void;
@@ -530,6 +542,10 @@ export interface InvitationComponentTypeProps {
 
 export interface UserStatusComponentTypeProps {
   onPressUpdate: () => void;
+  userData: UserDataTypeProps | null;
+  userStatus?: string;
+  style?: ViewProps['style'];
+  isShowUpdateButton?: boolean;
 }
 
 export interface GameDayTypeProps {
@@ -543,3 +559,23 @@ export interface GameDayTypeProps {
   user_status: string;
   is_waiting: boolean;
 }
+
+export interface InviteAcceptResponseTypes {
+  status: string;
+  repeated: string;
+  next_game_day: {
+    UUID: string;
+    PickupGameUUID: string;
+    StartTime: string;
+    Status: string;
+    PoolMaxCourt: number;
+    PoolSize: string;
+  };
+  is_waiting: boolean;
+  max_player: number;
+}
+
+export type courtTabId =
+  | 'details'
+  | 'schedule'
+  | 'chat';

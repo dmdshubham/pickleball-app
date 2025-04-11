@@ -5,7 +5,7 @@ import globalStyles from '@styles/globalStyles';
 import { goBack } from '@utils/navUtils';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 import { styles } from './styles';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 import { useSelector } from 'react-redux';
@@ -15,6 +15,8 @@ import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import SearchUserForBlock from './SearchUserForBlock';
+import { Labels } from '@constants/labels';
+import { Color } from '@constants/common';
 
 const BlockedList = () => {
   const { t } = useTranslation();
@@ -57,11 +59,11 @@ const BlockedList = () => {
 
   return (
     <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
-      <ActivityIndicatorComponent visible={loading} />
       <Header
         goBack={() => goBack()}
-        title={t('Labels.myAccount.blockedAccounts')}
+        title={t('Buttons.BACK')}
         titleStyle={styles.headerTitle}
+        containerStyle={styles.headerContainer}
         rightElement={<PlusYellowHeader />}
         onPressRightText={handlePlusButton}
       />
@@ -77,11 +79,18 @@ const BlockedList = () => {
         ItemSeparatorComponent={renderSeparator}
         ListEmptyComponent={() => (
           <Text
-            content={'No user found'} // once we confirm this string with Nick, then we update it with all local(language) file
+            content={Labels.contacts.noUserFound} // once we confirm this string with Nick, then we update it with all local(language) file
             style={styles.noUserFound}
             numberOfLines={1}
           />
         )}
+        ListHeaderComponent={
+          <Text
+            content={Labels.myAccount.blockedAccountDesc}
+            style={[styles.headerDesc, styles.marginBottom]}
+          />
+        }
+        style={styles.innerContainer}
       />
       <AlertModal
         isSheetVisible={alertModal}
@@ -92,6 +101,14 @@ const BlockedList = () => {
       {sheetVisible ? (
         <SearchUserForBlock setSheetVisible={setSheetVisible} />
       ) : null}
+      <ActivityIndicatorComponent
+        style={{
+          ...StyleSheet.absoluteFillObject,
+          backgroundColor: Color.transparentBlack80Percent,
+        }}
+        visible={loading}
+        withModal={false}
+      />
     </CommonSafeAreaView>
   );
 };

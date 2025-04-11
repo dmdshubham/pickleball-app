@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import Text from '@components/Text';
-import { ButtonRole, Color, Fonts, FontSizes } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  Flex,
+  Fonts,
+  FontSizes,
+  Spacing,
+} from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import { styles } from './styles';
 import SelectTimeView from '../SelectTimeView';
@@ -14,15 +21,16 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import { goBack } from '@utils/navUtils';
 import { CourtAndTimeListType } from '@enums/ENUM';
 import AddCourt from '../NewAddCourt';
-import ToggleButton from '@components/Button/ToggleButton';
-import ToggleSwitch from '@components/ToggleSwitch';
 import SetStatusToggle from '@components/SetStatusToggle';
 import globalStyles from '@styles/globalStyles';
+import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 
 const SetStatusAvailable = ({
   onSelectCourts,
   onSelectTimes,
   onSave,
+  setVisibility,
+  visibility,
 }: SetStatusCallbackProps) => {
   const [currentStep, setCurrentStep] = useState(CourtAndTimeListType.COURTS);
   const [selectedCourts, setSelectedCourts] = useState<Court[]>([]);
@@ -59,52 +67,59 @@ const SetStatusAvailable = ({
   };
 
   return (
-    <>
-      <View style={globalStyles.marginTop16} />
-      <SetStatusToggle />
-      <FlatList
-        data={flatListData}
-        style={styles.container}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.bottom80}
-        keyExtractor={(item, index) => index.toString()}
-        renderItem={() => (
-          <>
-            <Text
-              content={Labels.setStatus.Let_Others_Know}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium1}
-              style={styles.setLoc}
-              color={Color.lightGrey}
-            />
-            {/* {currentStep === CourtAndTimeListType.TIMES && ( */}
-            <SelectTimeView
-              onTimeSelect={handleSaveTimes}
-              selectedTimes={selectedTimes}
-            />
-            <View style={styles.viewContainer} />
-            {/* )} */}
-            {currentStep === CourtAndTimeListType.COURTS && (
-              <AddCourt onSaveCourts={handleSaveCourts} />
-            )}
-          </>
-        )}
-      />
-      <View style={styles.bottomSpace}>
-        <OnboardingFooter
-          isNextDisable={saveDisabled}
-          nextTitle={Buttons.SAVE}
-          backTitle={
-            currentStep === CourtAndTimeListType.COURTS
-              ? Buttons.CANCEL
-              : Buttons.BACK
-          }
-          onBackPress={() => onBackPress()}
-          onNextPress={() => onNextPress()}
-          role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
+    <KeyboardAvoidView
+      styles={globalStyles.flex1}
+      iosSpacing={Spacing.spacing100}>
+      <>
+        <View style={globalStyles.marginTop16} />
+        <SetStatusToggle
+          setVisibility={setVisibility}
+          visibility={visibility}
         />
-      </View>
-    </>
+        <FlatList
+          data={flatListData}
+          style={styles.container}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.bottom80}
+          keyExtractor={(item, index) => index.toString()}
+          renderItem={() => (
+            <>
+              <Text
+                content={Labels.setStatus.Let_Others_Know}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium1}
+                style={styles.setLoc}
+                color={Color.lightGrey}
+              />
+              {/* {currentStep === CourtAndTimeListType.TIMES && ( */}
+              <SelectTimeView
+                onTimeSelect={handleSaveTimes}
+                selectedTimes={selectedTimes}
+              />
+              <View style={styles.viewContainer} />
+              {/* )} */}
+              {currentStep === CourtAndTimeListType.COURTS && (
+                <AddCourt onSaveCourts={handleSaveCourts} />
+              )}
+            </>
+          )}
+        />
+        <View style={styles.bottomSpace}>
+          <OnboardingFooter
+            isNextDisable={saveDisabled}
+            nextTitle={Buttons.SAVE}
+            backTitle={
+              currentStep === CourtAndTimeListType.COURTS
+                ? Buttons.CANCEL
+                : Buttons.BACK
+            }
+            onBackPress={() => onBackPress()}
+            onNextPress={() => onNextPress()}
+            role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
+          />
+        </View>
+      </>
+    </KeyboardAvoidView>
   );
 };
 

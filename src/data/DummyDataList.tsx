@@ -23,6 +23,8 @@ import {
   SingleElimination,
   DoubleElimination,
   UndoYellowIcon,
+  Chat,
+  PlusBlack,
 } from '@assets/images';
 import {
   ChatEnum,
@@ -41,9 +43,7 @@ import ChatCourtsIcon from '@assets/images/chatCourtsIcon';
 import LeaveIcon from '@assets/images/leaveIcon';
 import { PaddleNewsCardProps } from '@screens/PaddlePassport/types';
 import ShareYellowIcon from '@assets/images/ShareYellowIcon';
-import UnfollowIcon from '@assets/images/unfollowIcon';
 import BlockIcon from '@assets/images/blockIcon';
-import ReportIcon from '@assets/images/reportIcon';
 import Config from 'react-native-config';
 import User from '@assets/images/user';
 import PoolsIcon from '@assets/images/poolsIcon';
@@ -52,9 +52,71 @@ import StatsIcon from '@assets/images/statsIcon';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
+import CourtDetail from '@assets/images/court/courtDetail';
+import CourtChat from '@assets/images/court/courtChat';
+import CourtSchedule from '@assets/images/court/courtSchedule';
+import { ScheduleSection } from '@screens/MySchedule/Types';
 
 export const DUMMY_EVENT_LOGO =
   'https://s3-alpha-sig.figma.com/img/ea67/3cac/645a9f48d585221c3285807619575342?Expires=1742774400&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=rL3485b5O8uunjbzOsh3HtdSh0B5O4JSwO0qhmuMWGWKy0oIYzF5gcQy~ZagQlYJPdVe77pKS4ZgqGd8KOhnrFEgx1EGYR~m2dsvjiKjm1g2VRgCimRkOnAF4j6qr4Z-6fN917ZFfrIggnDrhkCBKwmAF9DPgmvF1jl6-JIDVHfP2ipRWWr4AYTopRBtgseA2xOG-fG3wk4H1t1gwWIv3SlYnSYoWAEqiQqFQjvKtiXtDPGr8~Kx5K7OyK1EXlTQshDn0Dwe2wskrb~CNGrxEL9vwR5dangpWyAmuki0Zkmjl0f7NmIiCSL9QqJeBW8pGuze3IAvPVF2MZA6qTpB6A__';
+
+export const scheduleData: ScheduleSection[] = [
+  {
+    month: 'April 2025',
+    data: [
+      {
+        day: 'Mon',
+        date: '1',
+        gameName: 'Name of the game',
+        location: 'Eureka Valley Rec Center',
+        time: '8:00 AM',
+        organizer: 'Jane Kelly',
+        status: 'Playing',
+      },
+      {
+        day: 'Mon',
+        date: '8',
+        gameName: 'Name of the game',
+        location: 'Eureka Valley Rec Center',
+        time: '8:00 AM',
+        organizer: 'Jane Kelly',
+        status: 'Not Playing',
+      },
+      {
+        day: 'Mon',
+        date: '15',
+        gameName: 'Name of the game',
+        location: 'Eureka Valley Rec Center',
+        time: '8:00 AM',
+        organizer: 'Jane Kelly',
+        status: 'Waiting',
+      },
+    ],
+  },
+  {
+    month: 'May 2025',
+    data: [
+      {
+        day: 'Mon',
+        date: '1',
+        gameName: 'Name of the game',
+        location: 'Eureka Valley Rec Center',
+        time: '8:00 AM',
+        organizer: 'Jane Kelly',
+        status: 'Invited',
+      },
+      {
+        day: 'Mon',
+        date: '8',
+        gameName: 'Name of the game',
+        location: 'Eureka Valley Rec Center',
+        time: '8:00 AM',
+        organizer: 'Jane Kelly',
+        status: 'Playing',
+      },
+    ],
+  },
+];
 
 export const DUMMY_EVENT_TOURNEY_DATA: EventTourneyItemProps[] = [
   {
@@ -587,30 +649,22 @@ export const ProfileActivityData = [
   },
 ];
 
-export const profileMoreOptionData = [
+export const FriendOption = [
   {
     id: '1',
-    icon: <ShareYellowIcon />,
+    label: 'Unfriend',
+    key: ProfileEnum.unfriend,
+  },
+  {
+    id: '3',
     label: Labels.contacts.share,
     key: ProfileEnum.share,
   },
   {
-    id: '2',
-    icon: <UnfollowIcon />,
-    label: Labels.contacts.unfollow,
-    key: ProfileEnum.unfollow,
-  },
-  {
-    id: '3',
-    icon: <BlockIcon />,
-    label: Labels.contacts.block,
-    key: ProfileEnum.block,
-  },
-  {
     id: '4',
-    icon: <ReportIcon />,
-    label: Labels.contacts.report,
-    key: ProfileEnum.report,
+    label: 'Block account',
+    key: ProfileEnum.block,
+    labelUnBlock: 'Unblock account',
   },
 ];
 export const ownProfileMoreOptionData = [
@@ -864,7 +918,7 @@ export const schedulePickupGames = [
   },
   {
     id: 2,
-    title: 'Round robin',
+    title: 'Round Robin',
     description:
       'Has players or teams competing against each other, with points scored per win.',
     CardIcon: RoundRobinIcon,
@@ -914,7 +968,7 @@ export const iconMapForPickupGame: Record<string, React.FC> = {
 
 export const GameCardOrganizerOptionsData = [
   {
-    title: 'Labels.brackets.gameDay',
+    title: 'Labels.brackets.allGameDays',
     icon: <UsersIcon />,
     value: 'Game Day',
   },
@@ -935,20 +989,32 @@ export const GameCardOrganizerOptionsData = [
   },
 ];
 
+export const OrganizerOptionsWithoutGameDay = [
+  {
+    title: 'Labels.brackets.edit',
+    icon: <EditIconPencil />,
+    value: 'Edit',
+  },
+  {
+    title: 'Labels.brackets.duplicate',
+    icon: <DuplicateIcon />,
+    value: 'Duplicate',
+  },
+  {
+    title: 'Labels.brackets.delete',
+    icon: <DeleteTrashIcon />,
+    value: 'Delete',
+  },
+];
+
 export const GameCardOptionsData = [
   {
-    title: 'Labels.brackets.gameDay',
+    title: 'Labels.brackets.allGameDays',
     icon: <UsersIcon />,
     value: 'Game Day',
   },
 ];
 
-export const bracketTypeData = [
-  { label: 'Doubles', value: 1 },
-  { label: 'Mixed', value: 2 },
-  { label: 'Singles', value: 3 },
-  { label: 'Skinny', value: 4 },
-];
 export const goingMemberList = [
   {
     first_name: 'Tamil',
@@ -1110,15 +1176,25 @@ export const tabsWithRoundRobin = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'pools', label: 'Pools', icon: <PoolsIcon /> },
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
-  { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
-  { id: 'edit', label: 'Edit', icon: <EditIconPencil /> },
+  { id: 'stats', label: 'LeaderBoard', icon: <StatsIcon /> },
+  { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
+  {
+    id: 'invite',
+    label: 'Invite Players',
+    icon: <PlusBlack />,
+  },
 ];
 export const tabsWithKingOfCourt = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'courts', label: 'Courts', icon: <PoolsIcon /> },
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
-  { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
-  { id: 'edit', label: 'Edit', icon: <EditIconPencil /> },
+  { id: 'stats', label: 'LeaderBoard', icon: <StatsIcon /> },
+  { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
+  {
+    id: 'invite',
+    label: 'Invite Players',
+    icon: <PlusBlack />,
+  },
 ];
 
 export const scrollableTabs = [
@@ -1285,17 +1361,6 @@ export const poolsCourtList = [
   { label: '2 Court', value: 2, totalRounds: 1 },
 ];
 
-export const poolsDummyCourtList = [
-  { label: 'Any', value: -1 },
-  { label: '1 Court', value: 1 },
-  { label: '2 Court', value: 2 },
-  { label: '3 Court', value: 3 },
-  { label: '4 Court', value: 4 },
-  { label: '5 Court', value: 5 },
-  { label: '6 Court', value: 6 },
-  { label: '7 Court', value: 7 },
-];
-
 // export const gameId = 'd2aad755-39b8-4e99-a0a1-a64079df969b'; // DEV static gameId
 export const gameId = '05f43955-164d-411b-b05b-a7adcf4d0341'; // UAT static gameIDd
 
@@ -1389,35 +1454,62 @@ export const playerData = [
 export const leaderBoardTitles = [
   {
     id: 1,
-    title: 'Labels.scramble.w',
+    title: 'Labels.scramble.W%',
   },
   {
     id: 2,
-    title: 'Labels.scramble.l',
+    title: 'Labels.scramble.WL',
   },
   {
     id: 3,
-    title: 'Labels.scramble.PE',
-  },
-  {
-    id: 4,
-    title: 'Labels.scramble.PA',
-  },
-  {
-    id: 5,
     title: 'Labels.scramble.H2H',
   },
   {
-    id: 6,
+    id: 4,
     title: 'Labels.scramble.PD%',
   },
   {
-    id: 7,
+    id: 5,
     title: 'Labels.scramble.H2H%',
+  },
+  {
+    id: 6,
+    title: 'Labels.scramble.EA',
   },
 ];
 
-export const tableDataArray = [
+export const finalStandingsColumnTitles = [
+  {
+    id: 1,
+    title: 'Labels.scramble.Pool',
+  },
+  {
+    id: 2,
+    title: 'Labels.scramble.W%',
+  },
+  {
+    id: 3,
+    title: 'Labels.scramble.WL',
+  },
+  {
+    id: 4,
+    title: 'Labels.scramble.H2H',
+  },
+  {
+    id: 5,
+    title: 'Labels.scramble.PD%',
+  },
+  {
+    id: 6,
+    title: 'Labels.scramble.H2H%',
+  },
+  {
+    id: 7,
+    title: 'Labels.scramble.EA',
+  },
+];
+
+export const finalStandingTableDataArray = [
   {
     id: 1,
     value: '',
@@ -1444,6 +1536,33 @@ export const tableDataArray = [
   },
   {
     id: 7,
+    value: '',
+  },
+];
+
+export const tableDataArray = [
+  {
+    id: 1,
+    value: '',
+  },
+  {
+    id: 2,
+    value: '',
+  },
+  {
+    id: 3,
+    value: '',
+  },
+  {
+    id: 4,
+    value: '',
+  },
+  {
+    id: 5,
+    value: '',
+  },
+  {
+    id: 6,
     value: '',
   },
 ];
@@ -1517,19 +1636,134 @@ export const courtAccessItems = [
   { id: 'court rental only', name: 'Court Rental Only' },
 ];
 export const courtPublicPrivateData = [
-  { id: 1, label: 'Available to the Public ', isSelected: false },
-  { id: 2, label: 'Private Courts', isSelected: false },
+  {
+    id: 'Public',
+    label: 'Available to the Public ',
+    isSelected: true,
+    description: 'Example: a park or club with or without membership fees',
+  },
+  {
+    id: 'Private',
+    label: 'Private Courts',
+    isSelected: false,
+    description: 'Example: a court at someones home',
+  },
 ];
 
 export const clubOrCourtData = [
   {
     id: 1,
     label: 'This is a Club',
-    description: 'If this is a facility select this option',
+    description:
+      'If this is a facility or there is a check-in desk to enter select this option',
+    isClub: true,
+    isSelected: true,
   },
   {
     id: 2,
     label: 'This is a Court',
-    description: 'If this is a park, private facility, etc. select this option',
+    description: 'If this is a park, private court, etc. select this option',
+    isClub: false,
+    isSelected: false,
   },
+];
+
+export const dummyData = [
+  { name: 'Dwaine Wright', address: 'New York, NY US', date: '3d', image: '' },
+  { name: 'John Jones', address: 'New Hampton, NH', date: '4d', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+  { name: 'Dwaine Wright', address: 'New York, NY US', date: '3d', image: '' },
+  { name: 'John Jones', address: 'New Hampton, NH', date: '4d', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+];
+
+export const filterClubOrCourtData = [
+  {
+    id: 'club',
+    name: 'Club',
+  },
+  {
+    id: 'court',
+    name: 'Court',
+  },
+];
+
+export const filterCourtNumber = [
+  {
+    id: 2,
+    name: '+2',
+    isChecked: false,
+  },
+  {
+    id: 4,
+    name: '+4',
+    isChecked: false,
+  },
+  {
+    id: 6,
+    name: '+6',
+    isChecked: false,
+  },
+  {
+    id: 8,
+    name: '+8',
+    isChecked: false,
+  },
+  {
+    id: 10,
+    name: '+10',
+    isChecked: false,
+  },
+  {
+    id: 12,
+    name: '+12',
+    isChecked: false,
+  },
+];
+
+export const dummyPendingResults = [
+  {
+    id: '1',
+    date: 'Sat, 13 April',
+    time: '9:00am',
+    location: 'Santa Barbara Municipal Tennis & Pickleball',
+    myResponse: 'Confirmed',
+    scores: [
+      [11, 9],
+      [4, 11],
+      [11, 8],
+    ],
+    team1: [
+      { name: 'C. Johns', profileUrl: '', confirmed: true },
+      { name: 'A. Waters', profileUrl: '', confirmed: true },
+    ],
+    team2: [
+      { name: 'S. Johns', profileUrl: '', confirmed: true },
+      { name: 'K. West', profileUrl: '', confirmed: false },
+    ],
+  },
+  {
+    id: '2',
+    date: 'Sat, 14 April',
+    time: '9:00am',
+    location: 'Santa Barbara Municipal Tennis & Pickleball',
+    myResponse: '',
+    scores: [[10, 12]],
+    team1: [
+      { name: 'C. Johns', profileUrl: '', confirmed: false },
+      { name: 'A. Waters', profileUrl: '', confirmed: true },
+    ],
+    team2: [
+      { name: 'S. Johns', profileUrl: '', confirmed: true },
+      { name: 'K. West', profileUrl: '', confirmed: true },
+    ],
+  },
+];
+
+export const tabsForCourtInfo = [
+  { id: 'details', label: 'Details', icon: <CourtDetail /> },
+  { id: 'schedule', label: 'Schedule', icon: <CourtSchedule /> },
+  { id: 'chat', label: 'Chat', icon: <CourtChat /> },
 ];

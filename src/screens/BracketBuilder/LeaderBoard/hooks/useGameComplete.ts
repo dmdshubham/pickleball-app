@@ -3,14 +3,15 @@ import {
   cleargameComplete,
   patchGameCompleteCall,
 } from '../reducers/gameCompleteSlice';
+import { AppDispatch, RootState } from '@redux/store';
 
 export const useGameComplete = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const { status, loading, error, gameComplete } = useSelector(
-    state => state?.reducer?.patchGameCompleteSlice,
+    (state: RootState) => state?.reducer?.patchGameCompleteSlice,
   );
 
-  const setGameComplete = (gameDayId: String) => {
+  const setGameComplete = (gameDayId: string) => {
     dispatch(patchGameCompleteCall(gameDayId));
   };
 
@@ -25,5 +26,7 @@ export const useGameComplete = () => {
     setGameComplete,
     gameComplete,
     clearGameComplete,
+    patchGameCompleteCall,
+    dispatch
   };
 };

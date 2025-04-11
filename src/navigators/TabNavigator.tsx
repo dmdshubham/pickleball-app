@@ -12,6 +12,7 @@ import {
   CENTER_FEED,
   BRACKET_PICKUP_PICKLEBALL,
   LOGIN_WELCOME,
+  SCHEDULE,
 } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import CenterActionButtons from '@screens/CenterActionButtons';
@@ -38,6 +39,7 @@ import { isiOS } from '@constants/platform';
 import { KeyboardShowEnum } from '@enums/ENUM';
 import BracketsNavigator from './BracketsNavigator';
 import ComingSoonModal from '@components/ComingSoonModal';
+import MyScheduleScreen from '@screens/MySchedule';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -113,11 +115,17 @@ const TabNavigator = () => {
 
   const CenterFeedIcon = ({ focused, TabIcon }: BottomTabBarIconProps) => (
     <View
-      style={[styles.centerTabStyle, isKeyboardVisible && styles.displayNone]}>
+      style={[
+        focused && styles.centerTabStyle,
+        isKeyboardVisible && styles.displayNone,
+      ]}>
       <View style={styles.dotViewStyle}>
         <TabIcon
-          color={focused ? Color.white : Color.tabUnselected}
-          style={styles.centerTab}
+          color={focused ? Color.tabBlack : Color.white}
+          style={[
+            styles.centerTab,
+            focused ? styles.selectedIconPosition : styles.iconPosition,
+          ]}
         />
       </View>
     </View>
@@ -144,7 +152,7 @@ const TabNavigator = () => {
           component={HomeStackNavigator}
           options={{
             tabBarIcon: ({ focused }) => (
-              <TabBarIcon focused={focused} TabIcon={TabFirstIcon} />
+              <CenterFeedIcon focused={focused} TabIcon={TabFirstIcon} />
             ),
             tabBarLabel: '',
           }}
@@ -154,7 +162,7 @@ const TabNavigator = () => {
           component={ExploreFeedNavigator}
           options={{
             tabBarIcon: ({ focused }) => (
-              <TabBarIcon focused={focused} TabIcon={TabSecondIcon} />
+              <CenterFeedIcon focused={focused} TabIcon={TabSecondIcon} />
             ),
             tabBarLabel: '',
             tabBarLabelStyle: {
@@ -180,9 +188,12 @@ const TabNavigator = () => {
           })}
         />
         <Tab.Screen
+          // name={SCHEDULE}
+          // component={MyScheduleScreen}
           name={'Hidden'} //TODO: once screen availble need to replace it
           component={() => null}
           options={{
+            // tabBarButton: _handleTabBarButton,
             tabBarButton: props => (
               <TouchableOpacity
                 {...props}
@@ -190,7 +201,7 @@ const TabNavigator = () => {
               />
             ),
             tabBarIcon: ({ focused }) => (
-              <TabBarIcon focused={focused} TabIcon={TabFourthIcon} />
+              <CenterFeedIcon focused={focused} TabIcon={TabFourthIcon} />
             ),
             tabBarLabel: '',
           }}
@@ -202,7 +213,7 @@ const TabNavigator = () => {
           options={{
             tabBarButton: _handleTabBarButton,
             tabBarIcon: ({ focused }) => (
-              <TabBarIcon focused={focused} TabIcon={TabFifthIcon} />
+              <CenterFeedIcon focused={focused} TabIcon={TabFifthIcon} />
             ),
             tabBarLabel: '',
             unmountOnBlur: true,

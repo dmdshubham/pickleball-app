@@ -25,6 +25,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   onSelectItem = () => {},
   headerStyle,
   itemContainer,
+  customCardTitleStyle,
 }) => {
   const [expanded, setExpanded] = useState(false);
   const [selectedOption, setSelectedOption] = useState(
@@ -116,7 +117,13 @@ const CustomDropdown: React.FC<DropdownProps> = ({
                       }}>
                       {item?.icon}
                       <View style={styles.contentView}>
-                        <Text content={item.label} style={styles.cardTitle} />
+                        <Text
+                          content={item.label}
+                          style={{
+                            ...styles.cardTitle,
+                            ...customCardTitleStyle,
+                          }}
+                        />
                         {item?.subtitle && (
                           <Text
                             content={item.subtitle}

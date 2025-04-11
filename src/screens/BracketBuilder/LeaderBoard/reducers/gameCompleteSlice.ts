@@ -2,14 +2,10 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { gameCompleteTypeProps } from '../../../types/common';
-import {
-  gameCompleteApi,
-  patchGameComplete,
-} from '@apis/Services/leaderBoardApiService';
+import { gameCompleteApi } from '@apis/Services/leaderBoardApiService';
 
 interface UserGetUserState {
-  gameComplete: gameCompleteTypeProps | null;
+  gameComplete: null;
   loading: boolean;
   error: null;
 }

@@ -18,7 +18,8 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     backgroundColor: Color.chineseBlack,
     alignItems: Alignment.center,
-    paddingHorizontal: Spacing.large3,
+    paddingLeft: Spacing.medium4,
+    paddingRight: Spacing.large3,
     paddingVertical: Spacing.medium1,
     opacity: Opacity.opacity9,
   },
@@ -62,8 +63,8 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
   },
   userImgView: {
-    height: Spacing.xLarge3,
-    width: Spacing.xLarge3,
+    height: Spacing.xLarge4,
+    width: Spacing.xLarge4,
     backgroundColor: Color.lightGrey,
     borderRadius: BorderRadius.large1,
     borderWidth: BorderWidth.borderWidth2,
@@ -85,6 +86,6 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
   },
   extraStyle: {
-    marginRight: Spacing.small4
+    marginRight: Spacing.small4,
   },
 });

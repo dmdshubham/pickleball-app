@@ -11,26 +11,31 @@ import Button from '@components/Button';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import {
-  ButtonRole,
   Color,
   CountInt,
+  DateFormat,
+  FlexDirection,
   Fonts,
   FontSizes,
   Length,
   Percentages,
   Timeout,
+  ToastEnumType,
 } from '@constants/common';
-import { Buttons } from '@constants/labels';
-import { BRACKET_INVITE_PLAYERS, INVITE_FRIENDS_TAB } from '@constants/screens';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
-import { RootState } from '@redux/store';
+import { AppDispatch, RootState } from '@redux/store';
 import JoinGameSuccessPopup from '@screens/GameInfo/JoinGameSuccessPopup';
-import { push } from '@utils/navUtils';
+import { pop } from '@utils/navUtils';
 import { useEffect } from 'react';
 import { scrollableTabs } from '../../../data/DummyDataList';
 import GameListEmptyView from '../components/GameListEmptyView';
 import { bracketBuilderStyles } from '../styles';
-import { GamesCreatedProps, Members, UpdatedGameInvitations } from '../types';
+import {
+  GameDayTypeProps,
+  GamesCreatedProps,
+  Members,
+  UpdatedGameInvitations,
+} from '../types';
 import { styles } from './style';
 import { rf } from '@utils/commonUtils';
 import {
@@ -51,31 +56,53 @@ import {
   setActivePlayerTypeIndex,
 } from '@redux/reducers/inviteToGameSlice';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
+import {
+  BracketBuilderEnum,
+  GameRequestStatus,
+  PickupGameStatusType,
+  Status,
+  updateStatusApiEnum,
+} from '@enums/ENUM';
+import {
+  getSingleGameDayDetails,
+  postUpdateGameStatus,
+  putUpdateGameDayStatus,
+} from '@redux/reducers/bracketsSlice';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import CommonAlertModal from '@components/CommonAlertModal';
+import { InviteAcceptedSheet } from '../components/InviteAcceptedSheet';
+import moment from 'moment';
+
+interface RenderProfileProps {
+  item: {
+    email: string;
+    first_name: string;
+    handle: string | null;
+    last_name: string;
+    profile_image: string;
+    status: string;
+    uuid: string;
+  };
+}
 
 // eslint-disable-next-line complexity
 const GamesCreated = ({
   isGameAccepted,
-  isOrganiser,
-  showPlayerNameWithIcon,
+  isOrganizer,
   gameDayData,
   isInviteEnable,
 }: GamesCreatedProps) => {
   const { t } = useTranslation();
-
-  const gameId = gameDayData?.PickupGameUUID;
-  const gameDayId = gameDayData?.UUID;
-
-  const navigation = useNavigation<NavigationProp<any>>();
-  const dispatch = useDispatch();
-  const [isAcceptPressed, setIsAcceptPressed] = useState<boolean>(false);
-  const [isDeclinePressed, setIsDeclinePressed] = useState<boolean>(false);
+  const dispatch = useDispatch<AppDispatch>();
   const [isInviteListNotPrepared, setIsInviteListNotPrepared] =
     useState<boolean>(true);
   const [isInviteAccepted, setIsInviteAccepted] =
     useState<boolean>(isGameAccepted);
   const [refreshing, setRefreshing] = useState<boolean>(false);
-
   const { getPickupGameData } = useGetPickupGameDetails();
+
+  const gameId = gameDayData?.PickupGameUUID;
+  const gameDayId = gameDayData?.UUID;
 
   const { activePlayerTypeIndex } = useSelector(
     (state: RootState) => state.reducer.inviteToGame,
@@ -87,14 +114,7 @@ const GamesCreated = ({
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
-  const {
-    loading,
-    gameInvitations,
-    getPickupGameInvitations,
-    acceptPickupGameRequest,
-    rejectPickupGameRequest,
-    requestActionSuccess,
-  } = useGameRequest();
+  const { gameInvitations, getPickupGameInvitations } = useGameRequest();
 
   const isFocused = useIsFocused();
   const [updatedGameInvitations, setUpdatedGameInvitations] =
@@ -102,6 +122,28 @@ const GamesCreated = ({
 
   const [activeTab, setActiveTab] = useState<number>(0);
   const [memberList, setMemberList] = useState<Members[] | null>(null);
+  const [showInviteAcceptedSheet, setShowInviteAcceptedSheet] =
+    useState<boolean>(false);
+  const [showDeclineModal, setShowDeclineModal] = useState<boolean>(false);
+  const [showDeleteInviteModal, setShowDeleteInviteModal] =
+    useState<boolean>(false);
+  const [loadingButtons, setLoadingButtons] = useState<{
+    [key: string]: boolean;
+  }>({});
+  const [playerUid, setPlayerUid] = useState<string>('');
+  const [updateStatus, setUpdateStatus] = useState<string>('');
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [currentGameDay, setCurrentGameDay] = useState<GameDayTypeProps>();
+  const [requestUpdateType, setRequestUpdateType] = useState<string>('');
+
+  const isGameDayStarted =
+    currentGameDay?.Status === PickupGameStatusType.MatchStarted;
+
+  useEffect(() => {
+    if (gameDayData) {
+      setCurrentGameDay(gameDayData);
+    }
+  }, [gameDayData]);
 
   useEffect(() => {
     if (isFocused) {
@@ -174,61 +216,211 @@ const GamesCreated = ({
     }, [activeTab, updatedGameInvitations?.response]),
   );
 
-  const handleInviteFriend = () => {
-    push(BRACKET_INVITE_PLAYERS, {
-      initialTab: INVITE_FRIENDS_TAB,
-      gameId: gameId,
-      gameDayId: gameDayId,
-    });
+  const _handleSingleGameDayDetails = (
+    game_day_id: string,
+    game_id: string,
+  ) => {
+    setIsLoading(true);
+    dispatch(
+      getSingleGameDayDetails({
+        gameDayId: game_day_id,
+        gameId: game_id,
+      }),
+    )
+      .then(res => {
+        if (res.meta.requestStatus === Status.FULLFILLED) {
+          let response = res.payload as GameDayTypeProps;
+          setCurrentGameDay(response);
+        }
+      })
+      .finally(() => setIsLoading(false));
   };
-  const removePlayer = () => {};
 
-  const renderProfiles = ({ item }) => {
+  const _handleUpdateGameDayStatus = (
+    updateStatus: string,
+    player_id: string,
+  ) => {
+    if (currentGameDay) {
+      setLoadingButtons(prev => ({ ...prev, [player_id]: true }));
+      setIsLoading(true);
+      dispatch(
+        putUpdateGameDayStatus({
+          game_day_id: currentGameDay.UUID,
+          status: updateStatus,
+          player_id: player_id,
+        }),
+      )
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            getPickupGameInvitations(
+              currentGameDay.PickupGameUUID,
+              currentGameDay.UUID,
+            );
+          }
+        })
+        .finally(() => {
+          setLoadingButtons(prev => {
+            const updatedState = { ...prev };
+            delete updatedState[player_id];
+            return updatedState;
+          });
+          setIsLoading(false);
+          setShowInviteAcceptedSheet(false);
+        });
+    }
+  };
+  const _handleUpdateRequestStatus = (status: string, player_id: string) => {
+    if (currentGameDay && userData?.uuid) {
+      setLoadingButtons(prev => ({ ...prev, [player_id]: true }));
+      dispatch(
+        postUpdateGameStatus({
+          game_id: currentGameDay?.PickupGameUUID,
+          status: status,
+          player_id: player_id,
+        }),
+      )
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            if (status === GameRequestStatus.accepted) {
+              setShowInviteAcceptedSheet(true);
+              _handleSingleGameDayDetails(
+                currentGameDay?.UUID,
+                currentGameDay?.PickupGameUUID,
+              );
+            } else if (status === GameRequestStatus.deleted && !isOrganizer) {
+              pop(2);
+              setPlayerUid('');
+            } else {
+              ShowGlobalToast(
+                'Labels.toast.invitationRevoked',
+                ToastEnumType.success,
+              );
+              setPlayerUid('');
+            }
+            getPickupGameInvitations(
+              currentGameDay.PickupGameUUID,
+              currentGameDay?.UUID,
+            );
+          }
+        })
+        .finally(() => {
+          setLoadingButtons(prev => {
+            const updatedState = { ...prev };
+            delete updatedState[player_id];
+            return updatedState;
+          });
+          setRequestUpdateType('');
+        });
+    }
+  };
+
+  const handleStatusButton = (player_status: string, user_id: string) => {
+    if (player_status === BracketBuilderEnum.PLAYING) {
+      _handleUpdateGameDayStatus(updateStatusApiEnum.not_paying, user_id);
+    } else if (
+      player_status === BracketBuilderEnum.NOT_PLAYING &&
+      !currentGameDay?.is_waiting
+    ) {
+      _handleUpdateGameDayStatus(updateStatusApiEnum.playing, user_id);
+    } else if (
+      player_status === BracketBuilderEnum.NOT_PLAYING &&
+      currentGameDay?.is_waiting
+    ) {
+      _handleUpdateGameDayStatus(updateStatusApiEnum.waitlisted, user_id);
+    } else if (player_status === BracketBuilderEnum.WAITING) {
+      _handleUpdateGameDayStatus(updateStatusApiEnum.not_paying, user_id);
+    }
+  };
+
+  const handleDeletePlayer = (player_id: string) => {
+    setPlayerUid(player_id);
+    setShowDeleteInviteModal(true);
+  };
+
+  const handlePressAccept = (player_id: string) => {
+    _handleUpdateRequestStatus(GameRequestStatus.accepted, player_id);
+  };
+
+  const handlePressDecline = (player_id: string) => {
+    setRequestUpdateType(GameRequestStatus.deleted);
+    setShowDeclineModal(true);
+    setPlayerUid(player_id);
+  };
+
+  const renderProfiles = ({ item }: RenderProfileProps) => {
     const userDetails = {
       userName: item?.first_name + ' ' + item?.last_name,
       userId: item?.uuid,
       profileImage: item?.profile_image,
     };
+
+    const buttonTitle =
+      item?.status === BracketBuilderEnum.PLAYING ||
+      item?.status === BracketBuilderEnum.WAITING
+        ? 'Buttons.OPT_OUT'
+        : item?.status === BracketBuilderEnum.PENDING
+          ? 'Buttons.DELETE'
+          : item?.status === BracketBuilderEnum.NOT_PLAYING &&
+              currentGameDay?.is_waiting
+            ? 'Buttons.WAIT_LIST'
+            : 'Buttons.OPT_IN';
+
     const isLoggedInUser = userDetails.userId === userData?.uuid;
     if (isLoggedInUser) {
       userDetails.userName = t('Labels.setStatus.You');
     }
+    const showStatusButtons = isOrganizer
+      ? true
+      : !isOrganizer &&
+          item?.uuid === userData?.uuid &&
+          item?.status !== BracketBuilderEnum.PENDING
+        ? true
+        : false;
+
     return (
       <ProfileRatingCard
         userDetails={userDetails}
-        removePlayer={removePlayer}
-        canRemove={showPlayerNameWithIcon}
+        allowStatusChangeOption={!isGameDayStarted && showStatusButtons}
+        showAcceptDeclineOption={
+          !isGameDayStarted &&
+          item?.status === BracketBuilderEnum.PENDING &&
+          item?.uuid === userData?.uuid
+        }
+        buttonTitle={buttonTitle}
+        onPressButton={() => {
+          if (
+            item?.status === BracketBuilderEnum.PENDING &&
+            item?.uuid !== userData?.uuid
+          ) {
+            handleDeletePlayer(item?.uuid);
+          } else {
+            handleStatusButton(item.status, item?.uuid);
+          }
+        }}
+        onPressAccept={() => handlePressAccept(item?.uuid)}
+        onPressDecline={() => handlePressDecline(item?.uuid)}
+        buttonIndicator={loadingButtons[item?.uuid]}
+        acceptBtnIndicator={
+          loadingButtons[item?.uuid] &&
+          requestUpdateType !== GameRequestStatus.deleted
+        }
+        deleteBtnIndicator={
+          loadingButtons[item?.uuid] &&
+          requestUpdateType === GameRequestStatus.deleted
+        }
+        style={styles.playerContainerStyle}
+        nameTextStyle={styles.playerNameTextStyle}
+        showRating
+        ratingContainerStyle={styles.playerRatingContainer}
+        profileImageStyle={styles.nameRatingContainer}
       />
     );
   };
-
-  const handlePressAccept = useCallback(() => {
-    setIsAcceptPressed(true);
-    acceptPickupGameRequest(gameId, gameDayId);
-  }, [gameId, gameDayId]);
-
-  const handlePressDecline = useCallback(() => {
-    setIsDeclinePressed(true);
-    rejectPickupGameRequest(gameId, gameDayId);
-  }, [gameId, gameDayId]);
 
   const continueJoinGame = () => {
     setIsInviteAccepted(true);
     setShowJoinSuccess(false);
   };
-
-  useEffect(() => {
-    if (requestActionSuccess && isAcceptPressed) {
-      setShowJoinSuccess(true);
-      getPickupGameData(gameId);
-      getPickupGameInvitations(gameId, gameDayId);
-    } else if (requestActionSuccess && isDeclinePressed) {
-      navigation.goBack();
-    }
-    return () => {
-      dispatch(resetActionStatus());
-    };
-  }, [requestActionSuccess, isDeclinePressed, isAcceptPressed]);
 
   const undoJoinGame = () => {
     setIsInviteAccepted(true);
@@ -251,7 +443,7 @@ const GamesCreated = ({
   };
 
   const isInvitable = () => {
-    if (isOrganiser || isInviteEnable) {
+    if (isOrganizer || isInviteEnable) {
       return false;
     } else {
       return true;
@@ -281,27 +473,6 @@ const GamesCreated = ({
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      {/* will work on this loader later */}
-      {/* {(loading || isInviteListNotPrepared) && (
-        <ActivityIndicatorComponent
-          style={styles.loaderBg}
-          visible={loading || isInviteListNotPrepared}
-          withModal={true}
-        />
-      )} */}
-      <View style={styles.buttonContainer}>
-        <Button
-          width={Percentages.hundred}
-          color={Color.chineseBlack}
-          title={Buttons.INVITE_PLAYERS}
-          disabled={isInvitable()}
-          role={isInvitable() ? ButtonRole.default : ButtonRole.primary}
-          fontSize={FontSizes.fontMedium3}
-          onPress={handleInviteFriend}
-          titleStyle={styles.buttonTitleStyle}
-          rightImageComponent={<PlusBlack />}
-        />
-      </View>
       {isInviteListNotPrepared ? (
         <ActivityIndicatorComponent
           visible={isInviteListNotPrepared}
@@ -341,14 +512,15 @@ const GamesCreated = ({
           </Fragment>
         </>
       )}
-      {!isInviteAccepted && (
+      {/* TODO: AS PER THE NEW UI I HAVE COMMENTED THIS BUTTONS */}
+      {/* {!isInviteAccepted && (
         <GameNotAcceptedButton
           handlePressAccept={handlePressAccept}
           handlePressDecline={handlePressDecline}
           isBackBtn={false}
           customStyle={styles.bottomBtnContainer}
         />
-      )}
+      )} */}
       {showJoinSuccess && (
         <JoinGameSuccessPopup
           onContinue={continueJoinGame}
@@ -356,6 +528,89 @@ const GamesCreated = ({
           undoJoin={undoJoinGame}
         />
       )}
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={showDeclineModal}
+        setSheetVisible={setShowDeclineModal}
+        onPressFilledButton={() => setShowDeclineModal(false)}
+        onPressTransparentButton={() => {
+          setShowDeclineModal(false);
+          setTimeout(() => {
+            _handleUpdateRequestStatus(GameRequestStatus.deleted, playerUid);
+          }, Timeout.timeout200);
+        }}
+        filledButtonTitle={'Buttons.CANCEL'}
+        transparentButtonTitle="Buttons.YES"
+        buttonDirection={FlexDirection.row}
+        content="Alert.decliningTheInvitation"
+        contentStyle={styles.contentTextStyle}
+        modalContainerStyle={styles.alertBoxContainer}
+        buttonContainerStyle={styles.alertModalButtonWrapper}>
+        <Text
+          fontSize={FontSizes.fontSmall4}
+          fontFamily={Fonts.interRegular}
+          content="Alert.areYouSureWantToDeclineInvitation"
+          style={styles.areYouSureText}
+        />
+      </CommonAlertModal>
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={showDeleteInviteModal}
+        setSheetVisible={setShowDeleteInviteModal}
+        onPressFilledButton={() => {
+          setShowDeleteInviteModal(false);
+          setTimeout(() => {
+            _handleUpdateRequestStatus(GameRequestStatus.deleted, playerUid);
+          }, Timeout.timeout200);
+        }}
+        onPressTransparentButton={() => {
+          setShowDeleteInviteModal(false);
+          setPlayerUid('');
+        }}
+        filledButtonTitle={'Buttons.YES'}
+        transparentButtonTitle="Buttons.CANCEL"
+        buttonDirection={FlexDirection.row}
+        content="Alert.areYouSureWantToDeleteInvite"
+        contentStyle={styles.deleteModalTextStyle}
+        modalContainerStyle={styles.alertBoxContainer}
+        buttonContainerStyle={styles.deleteInviteModalButtonWrapper}
+      />
+      <InviteAcceptedSheet
+        onClose={() => {
+          setShowInviteAcceptedSheet(false);
+          setUpdateStatus('');
+        }}
+        visible={showInviteAcceptedSheet}
+        onPressClose={() => {
+          setShowInviteAcceptedSheet(false);
+          setUpdateStatus('');
+        }}
+        onPressCancelButton={() => {
+          setShowInviteAcceptedSheet(false);
+          setUpdateStatus('');
+        }}
+        onPressSaveButton={() => {
+          if (userData) {
+            _handleUpdateGameDayStatus(updateStatus, userData?.uuid);
+          }
+        }}
+        isLoading={isLoading}
+        currentGameDay={currentGameDay}
+        nextGameDay={moment(currentGameDay?.StartTime).format(
+          DateFormat.dddd_MMM_DD,
+        )}
+        updateStatus={updateStatus}
+        onPressNotPlaying={() => {
+          setUpdateStatus(updateStatusApiEnum.not_paying);
+        }}
+        onPressPlaying={() => {
+          if (currentGameDay?.is_waiting) {
+            setUpdateStatus(updateStatusApiEnum.waitlisted);
+          } else {
+            setUpdateStatus(updateStatusApiEnum.playing);
+          }
+        }}
+      />
     </CommonSafeAreaView>
   );
 };

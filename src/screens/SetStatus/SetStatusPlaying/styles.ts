@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
   },
   flatlistStyle: {
     gap: Spacing.small2,
-    paddingBottom: Spacing.spacing150,
+    paddingBottom: Spacing.spacing550,
   },
   courtName: {
     width: Percentages.percent80,

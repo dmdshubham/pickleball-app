@@ -4,7 +4,6 @@ import {
   Color,
   Dimension,
   FlexDirection,
-  Opacity,
   Percentages,
   Position,
   Spacing,
@@ -16,10 +15,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
   },
   headerStyle: {
-    paddingHorizontal: Spacing.medium4,
     alignItems: Alignment.center,
     backgroundColor: Color.chineseBlack,
-    paddingTop: Spacing.large2,
     borderBottomWidth: Spacing.xSmall1,
     borderBottomColor: Color.aquaMarine1,
   },

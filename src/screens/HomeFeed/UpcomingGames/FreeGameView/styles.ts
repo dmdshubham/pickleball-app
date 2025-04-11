@@ -1,4 +1,14 @@
-import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, Height, Spacing } from '@constants/common';
+import {
+  Alignment,
+  Color,
+  Dimension,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  Height,
+  IconSize,
+  Spacing,
+} from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -21,11 +31,11 @@ export const styles = StyleSheet.create({
   textContainer: {
     flex: Dimension.xxxxSmall2,
     alignItems: Alignment.flex_start,
-    flexDirection: FlexDirection.row
+    flexDirection: FlexDirection.row,
   },
   inlineContainer: {
     flexDirection: FlexDirection.row,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
   emoji: {
     fontSize: FontSizes.fontMedium5,
@@ -41,5 +51,9 @@ export const styles = StyleSheet.create({
   button: {
     paddingHorizontal: Spacing.medium2,
     marginLeft: Spacing.medium2,
+  },
+  pingpongimg: {
+    height: IconSize.large4,
+    width: IconSize.large4,
   },
 });

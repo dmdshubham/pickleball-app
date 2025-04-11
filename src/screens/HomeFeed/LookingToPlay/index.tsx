@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 
@@ -13,29 +13,57 @@ import { changeFriendObj } from '../../../models/friendsGameModel';
 import PaginationFooter from '@components/PaginationFooter';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
+import { push } from '@utils/navUtils';
+import { useFetchLocation } from '@hooks/useFetchLocation';
+import useLocationPermission from '@hooks/useLocationPermission';
+import { getCurrentPosition } from '@utils/commonUtils';
+import { USER_PROFILE } from '@constants/screens';
 
 const LookingToPlay = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
   const [isListView, setIsListView] = useState<boolean>(true);
+  const [location, setLocation] = useState(null);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
+  const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
   const { friendsLookingToPlayData, getFriendsLookingToPlay, pageNum } =
     useFriendsPlay();
-  const dispatch = useDispatch<AppDispatch>();
+    const hasPermission = useLocationPermission();
+    const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
-  const openUserDetails = () => {
-    setIsComingSoonVisible(true);
+  const openUserDetails = (item) => {
+    push(USER_PROFILE, {
+      userId: item?.uuid,
+    })
   };
 
   useEffect(() => {
-    getFriendsLookingToPlay(CountInt.count1);
+  }, [location]);
+
+  useEffect(() => {
+    if (location?.latitude && location?.longitude) {
+      getFriendsLookingToPlay({lat: location?.latitude, long: location?.longitude , page: CountInt.count1});
+    }
+  }, [location]);
+
+  const fetchLocation = useCallback(async () => {
+    try {
+      const position = await getCurrentPosition();
+      setLocation(position);
+    } catch (error) {}
   }, []);
+
+  useEffect(() => {
+    if (hasPermission) {
+      fetchLocation();
+    }
+  }, [hasPermission]);
 
   const _handleLoadMore = () => {
     if (!isLoadingMore) {
-      if (pageNum < friendsLookingToPlayData.total_pages) {
+      if (pageNum < friendsLookingToPlayData?.total_pages) {
         setIsLoadingMore(true);
-        getFriendsLookingToPlay(pageNum + 1);
+        getFriendsLookingToPlay({lat: location?.latitude, long: location?.longitude , page: pageNum + 1});
         setTimeout(() => {
           setIsLoadingMore(false);
         }, Timeout.Timeout700);
@@ -65,7 +93,7 @@ const LookingToPlay = () => {
         renderItem={({ item }) => (
           <ProfileStatusCard
             item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
-            onCardPress={openUserDetails}
+            onCardPress={()=>openUserDetails(item)}
           />
         )}
         ListEmptyComponent={noFriends}

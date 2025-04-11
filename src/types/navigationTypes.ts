@@ -33,6 +33,8 @@ export type RootStackParamList = {
     matchInfo: UpdatedMatchesType;
     pickupGameDetails?: GetPickupGameResponseTypes | null;
     currentTabIndex?: number;
+    isSingleRound?: boolean;
+    gameType?: string;
   };
   SelectFormat: {
     pickupGameOption: string;
@@ -49,6 +51,28 @@ export type RootStackParamList = {
     gameId: string;
     isOrganizer: string;
     gameFormatId: string;
+    routeFrom: string;
+  };
+  PlayerList: {
+    statusInfo: {
+      count: number;
+      list: {
+        email: string;
+        first_name: string;
+        handle: string | null;
+        last_name: string;
+        profile_image: string;
+        status: string;
+        uuid: string;
+      }[];
+      status: string;
+    };
+    gameDayDate: string;
+    gameId: string;
+    gameDayId: string;
+    isWaiting: boolean;
+    isOrganizer: boolean;
+    isGameDayComplete?: boolean;
   };
 };
 

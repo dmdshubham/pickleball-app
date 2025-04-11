@@ -22,6 +22,7 @@ export const STORAGE_KEYS = Object.freeze({
 
 export const MapType = Object.freeze({
   HYBRID: 'hybrid',
+  STANDARD: 'standard'
 });
 
 export const SliderValues = {
@@ -31,7 +32,7 @@ export const SliderValues = {
 
 export const CourtFilterSliderValues = {
   MIN: 20,
-  MAX: 120,
+  MAX: 200,
 };
 
 export const LocationDeltas = {
@@ -271,7 +272,7 @@ export enum BracketBuilderEnum {
   MY_GAMES = 'My Games',
   MY_PICKUP_GAMES = 'My Pickup Games',
   CREATE_AND_PLAY = 'Create and Play now',
-  RECORD_A_GAME = 'Record a Game Results',
+  RECORD_A_GAME = 'Record Game Results',
   SCHEDULE_PICKUP_GAME = 'Schedule a Pickup Game',
   SEARCH_PUBLIC_GAME = 'Search for Public Games',
   SCHEDULE_TRAINING_SESSION = 'Schedule a Training Session',
@@ -306,11 +307,14 @@ export enum BracketBuilderEnum {
   WAITING = 'Waitlisted',
   PENDING = 'Pending',
   ACTIVE = 'Active',
+  ANY = 'Any',
+  FINAL = 'final',
+  INVITE = 'invite'
 }
 
 export enum BracketFormatEnum {
   SCRAMBLE = 'Scramble',
-  ROUND_ROBIN = 'Round robin',
+  ROUND_ROBIN = 'Round Robin',
   KING_OF_THE_COURT = 'King of the court',
   DUPR_RATING_SESSION = 'DUPR Rating Session',
   TEAM = 'Team',
@@ -367,6 +371,11 @@ export enum LeaderBoardTableEnums {
   HEAD_TO_HEAD = 'H2H',
   POINT_DIFF_PERCENT = 'PD%',
   HEAD_TO_HEAD_PERCENT = 'H2H%',
+  WIN_LOSE = 'W-L',
+  EARNED_AGAINST = 'E-A',
+  POINTS_PERCENT = 'P%',
+  WIN_PERCENT = 'W%',
+  POOL = 'Pool'
 }
 
 export enum TeamsEnum {
@@ -448,8 +457,20 @@ export enum GameRequestStatus {
   deleted = 'deleted',
 }
 
-export enum UserStatus {
+export enum UserPlayingStatus {
   ON_THE_COURT = 3,
   WANT_TO_PLAY = 2,
   RESTING = 1,
 }
+
+export enum GameDetailsTabsEnum {
+  Info = 'Info',
+  Schedule = 'Schedule',
+}
+
+export enum CourtDetailTabsEnum {
+  details = 'details',
+  schedule = 'schedule',
+  chat = 'chat',
+}
+

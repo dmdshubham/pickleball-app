@@ -6,10 +6,12 @@ import {
   Fonts,
   FontSizes,
   ResizeMode,
+  Spacing,
 } from '@constants/common';
 import { leaderBoardStyles } from '@screens/BracketBuilder/styles';
 import { LeaderBoardPlayerTypes } from '@screens/BracketBuilder/types';
 import { formatPlayerName } from '@utils/commonUtils';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 
 export const LeaderBoardPlayer = ({
   style,
@@ -40,15 +42,18 @@ export const LeaderBoardPlayer = ({
               leaderBoardStyles.profileStyle,
               isDoubles && leaderBoardStyles.playerDoublesProfileImage,
             ]}
-            source={{ uri: playerProfile1 }}
+            source={
+              playerProfile1 ? { uri: playerProfile1 } : CHAT_USER_DEFAULT_PIC
+            }
           />
           <Text
             style={leaderBoardStyles.playerNameTextStyle}
             content={formatPlayerName(playerName1, isDoubles)}
             numberOfLines={isDoubles ? CountInt.count1 : CountInt.count2}
             fontSize={FontSizes.fontSmall2}
-            fontFamily={Fonts.sfProRegular}
+            fontFamily={Fonts.workSansMedium}
             color={Color.white}
+            lineHeight={Spacing.medium4}
           />
         </View>
         {isDoubles && playerName2 && (
@@ -56,7 +61,9 @@ export const LeaderBoardPlayer = ({
             <Image
               resizeMode={ResizeMode.contain}
               style={leaderBoardStyles.partnerProfileImageStyle}
-              source={{ uri: playerProfile2 }}
+              source={
+                playerProfile2 ? { uri: playerProfile2 } : CHAT_USER_DEFAULT_PIC
+              }
             />
             <Text
               style={leaderBoardStyles.playerNameTextStyle}

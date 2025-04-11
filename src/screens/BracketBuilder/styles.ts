@@ -38,6 +38,10 @@ export const bracketBuilderStyles = StyleSheet.create({
     fontWeight: FontWeight.medium,
     lineHeight: Height.height40,
   },
+  backPosition: {
+    position: Position.absolute,
+    top: Spacing.medium4,
+  },
   greetingContainer: {
     position: Position.absolute,
     bottom: Spacing.medium4,
@@ -59,7 +63,7 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   myGameContainer: {
     flex: Spacing.xSmall1,
-    paddingHorizontal: rw(Spacing.medium4),
+    paddingHorizontal: Spacing.medium4,
   },
   flex1: {
     flex: Flex.flex1,
@@ -198,6 +202,9 @@ export const bracketBuilderStyles = StyleSheet.create({
   popupContainerStyle: {
     paddingBottom: rh(Spacing.xxxLarge4),
   },
+  paddingBottomLarge2: {
+    paddingBottom: rh(Spacing.large2),
+  },
   childContainer: {
     paddingHorizontal: rw(Spacing.large2),
   },
@@ -205,7 +212,7 @@ export const bracketBuilderStyles = StyleSheet.create({
     paddingHorizontal: Spacing.xxSmall,
   },
   headerContainerStyle: {
-    paddingHorizontal: rw(Spacing.medium4),
+    paddingHorizontal: Spacing.medium4,
   },
   absoluteIconWrapper: {
     flex: Flex.flexPoint2,
@@ -226,6 +233,9 @@ export const bracketBuilderStyles = StyleSheet.create({
   cardContainerStyle: {
     paddingTop: Spacing.medium1,
     paddingVertical: Spacing.large2,
+  },
+  width90Percentage: {
+    width: Percentages.percent90,
   },
 });
 
@@ -362,6 +372,39 @@ export const createAndPlayStyles = StyleSheet.create({
   toggleWrapper: {
     flex: Flex.flexPoint2,
     alignItems: Alignment.flex_end,
+  },
+  innerInputStyle: {
+    marginTop: Spacing.small3,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    paddingHorizontal: Spacing.large2,
+    borderRadius: BorderRadius.medium2,
+    height: Spacing.xxxLarge3,
+  },
+  inputStyle: {
+    borderBottomWidth: BorderWidth.extraSmall,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.interRegular,
+  },
+  placeholderStyle: {
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.interRegular,
+  },
+  dropDownStyle: {
+    height: Spacing.xxxLarge4,
+    borderBottomColor: Color.dimGray,
+    borderBottomWidth: BorderWidth.small1,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    paddingHorizontal: Spacing.large2,
+    borderRadius: BorderRadius.medium2,
+  },
+  label: {
+    marginBottom: Spacing.medium1,
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSansMedium,
+    marginTop: Spacing.large2,
   },
 });
 
@@ -764,10 +807,36 @@ export const playerSearchModalStyles = StyleSheet.create({
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
+  searchUsername: {
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    fontFamily: Fonts.workSansMedium,
+  },
+  userMobile: {
+    fontSize: FontSizes.fontSmall4,
+    color: Color.white,
+    fontFamily: Fonts.interRegular,
+  },
+  rattingView: {
+    backgroundColor: Color.arcticLime,
+    position: Position.absolute,
+    bottom: CountInt.countMinus10,
+    paddingHorizontal: Spacing.small3,
+    borderRadius: Spacing.spacing90,
+    borderWidth: BorderWidth.extraSmall1,
+    borderColor: Color.greyDark,
+    paddingVertical: Spacing.xSmall1,
+  },
+  rattingText: {
+    fontSize: FontSizes.fontSmall2,
+    color: Color.black,
+    fontFamily: Fonts.workSansMedium,
+  },
   cityDetail: {
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
-    fontFamily: Fonts.workSansMedium,
+    fontFamily: Fonts.interRegular,
+    marginTop: Spacing.small1,
   },
   userItemContainer: {
     flexDirection: FlexDirection.row,
@@ -776,10 +845,14 @@ export const playerSearchModalStyles = StyleSheet.create({
     paddingVertical: Spacing.medium2,
   },
   avatar: {
-    width: Spacing.xxLarge3,
-    height: Spacing.xxLarge3,
-    borderRadius: BorderRadius.large2,
-    marginRight: Spacing.medium4,
+    height: Percentages.hundred,
+    width: Percentages.hundred,
+  },
+  searchAvatar: {
+    width: Spacing.xxxxLarge1,
+    height: Spacing.xxxxLarge1,
+    borderRadius: BorderRadius.large50,
+    marginRight: Spacing.medium1,
     borderWidth: Thickness.small2,
     borderColor: Color.white,
   },
@@ -794,9 +867,9 @@ export const playerSearchModalStyles = StyleSheet.create({
     marginVertical: rw(Spacing.medium2),
   },
   searchInput: {
-    fontSize: FontSizes.fontMedium3,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.interRegular,
     color: Color.white,
-    fontWeight: FontWeight.medium,
     paddingVertical: Spacing.xxSmall,
   },
   emptyListContainer: {
@@ -822,6 +895,37 @@ export const playerSearchModalStyles = StyleSheet.create({
   },
   marginRightMedium1: {
     marginRight: Spacing.small5,
+  },
+  imageStyle: {
+    borderWidth: Thickness.small2,
+    borderColor: Color.white,
+    width: Spacing.xxLarge3,
+    height: Spacing.xxLarge3,
+    borderRadius: BorderRadius.large2,
+    marginRight: Spacing.medium4,
+    overflow: Overflow.HIDDEN,
+  },
+  inviteContainer: {
+    backgroundColor: Color.arcticLime,
+    borderRadius: BorderRadius.extraLarge,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.small2,
+    width: Width.width76,
+  },
+  invitedContainer: {
+    borderRadius: BorderRadius.extraLarge,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.arcticLime,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.small2,
+    width: Width.width76,
+  },
+  mobileNomContainer: {
+    flexDirection: FlexDirection.row,
+    marginTop: Spacing.spacing3,
+  },
+  marginTopS1: {
+    marginTop: Spacing.small1,
   },
 });
 
@@ -957,16 +1061,19 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   headerText: {
     fontSize: FontSizes.fontSmall2,
-    fontFamily: Fonts.sfProRegular,
-    color: Color.aquaMarine1,
+    fontFamily: Fonts.workSansMedium,
+    color: Color.white,
+    lineHeight: Spacing.medium4,
   },
   row: {
     flexDirection: FlexDirection.row,
   },
   cellText: {
-    fontSize: FontSizes.fontSmall4,
+    fontSize: FontSizes.fontSmall2,
     color: Color.arcticLime,
     fontFamily: Fonts.workSansMedium,
+    lineHeight:Spacing.medium4,
+    textAlign:Alignment.center
   },
   borderStyle: {
     borderBottomWidth: BorderWidth.small1,

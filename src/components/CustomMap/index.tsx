@@ -51,6 +51,7 @@ const CustomMap = ({
   isFavoriteCourt = false,
   isCurrentLocationMarker = true,
   handlePlusRedirect,
+  isPlusButton = false,
   ...rest
 }: CustomMapProps) => {
   const { t } = useTranslation();
@@ -172,7 +173,7 @@ const CustomMap = ({
         region={region}
         onRegionChangeComplete={handleRegionChangeComplete}
         userInterfaceStyle={Themes.DARK}
-        mapType={MapType.HYBRID}
+        mapType={MapType.STANDARD}
         zoomControlEnabled
         onLongPress={handleLongPress}>
         <Marker
@@ -239,9 +240,13 @@ const CustomMap = ({
         </TouchableOpacity>
       )}
 
-      <TouchableOpacity style={styles.plusButton} onPress={handlePlusRedirect}>
-        <PlusBottom color={Color.white} />
-      </TouchableOpacity>
+      {isPlusButton && (
+        <TouchableOpacity
+          style={styles.plusButton}
+          onPress={handlePlusRedirect}>
+          <PlusBottom color={Color.white} />
+        </TouchableOpacity>
+      )}
       {isSheetVisible && showBottomSheet ? (
         <CustomBottomSheet
           closeActionSheet

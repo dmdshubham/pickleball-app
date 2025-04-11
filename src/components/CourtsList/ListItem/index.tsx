@@ -22,9 +22,10 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import { isGuestUser } from '@utils/authRoles';
 import { navigate } from '@utils/navUtils';
 import React from 'react';
-import { Image, TouchableOpacity, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { createStyles } from '../../../screens/ProfileFavCourts/styles';
 import { Court } from '../../../types/common';
+import TouchableOpacity from '@components/Touchable';
 
 interface ListItemProps {
   item: Court;
@@ -121,13 +122,15 @@ const ListItem = ({
                   style={styles.playingText}
                 />
               </View>
-              <View style={styles.courtItemContainer}>
-                <CourtIcon />
-                <Text
-                  content={`${item?.total_courts} Courts`}
-                  style={styles.text}
-                />
-              </View>
+              {item?.total_courts > Length.length0 && (
+                <View style={styles.courtItemContainer}>
+                  <CourtIcon />
+                  <Text
+                    content={`${item?.total_courts} Courts`}
+                    style={styles.text}
+                  />
+                </View>
+              )}
               {item?.surface_and_features && (
                 <View style={styles.courtItemContainer}>
                   <Netline />

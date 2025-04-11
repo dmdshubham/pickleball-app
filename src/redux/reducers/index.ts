@@ -69,6 +69,15 @@ import startOverMatchesSlice from '../reducers/startOverMatchesSlice';
 import bracketSlice from './bracketsSlice';
 import homeFeedStats from './homeFeedStats';
 import nearByGameSlice from './nearByGameSlice';
+import stateAndCountrySlice from './stateAndCountrySlice';
+import friendsListSlice from '@screens/Friends/reducers/friendsListSlice';
+import pendingInviteSlice from '@screens/Friends/reducers/pendingInviteSlice';
+import pendingRequestSlice from '@screens/Friends/reducers/pendingRequestSlice';
+import handleRequestSlice from '@screens/UserProfile/reducers/handleRequestSlice';
+import removeFriendSlice from '@screens/Friends/reducers/removeFirendSlice';
+import resendInvitesSlice from '@screens/UserProfile/reducers/handlePendingInviteSlice';
+import deletePendingInviteSlice from '@screens/UserProfile/reducers/deletePendingInviteSlice';
+import getFriendsCountSlice from '@screens/Friends/reducers/getFriendsCountSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -140,6 +149,15 @@ const appReducer = combineReducers({
   bracketGame: bracketSlice,
   statsData: homeFeedStats,
   nearByGameSlice: nearByGameSlice,
+  stateAndCountry: stateAndCountrySlice,
+  friendsListSlice: friendsListSlice,
+  pendingInviteSlice: pendingInviteSlice,
+  pendingRequestSlice: pendingRequestSlice,
+  handleRequestSlice: handleRequestSlice,
+  removeFriendSlice: removeFriendSlice,
+  resendInvitesSlice: resendInvitesSlice,
+  deletePendingInviteSlice: deletePendingInviteSlice,
+  getFriendsCountSlice: getFriendsCountSlice,
 });
 
 const rootReducer = (state, action) => {

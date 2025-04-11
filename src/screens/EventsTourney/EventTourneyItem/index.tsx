@@ -7,6 +7,8 @@ import NoEventsCard from '../EmptyList';
 import useGetEventsTourney from '@redux/hooks/useGetEventsTourney';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Links } from '@constants/links';
+import { dealHeader } from '@screens/HomeFeed/DealsListing';
+import PickleballTourney from '@assets/images/pickleballTourney';
 
 export const EventTourneyList = () => {
   const { tourneyList, loading, getEventsTourneyList, setEventsTourney } =
@@ -27,6 +29,14 @@ export const EventTourneyList = () => {
     <FlatList
       style={EventTourneyStyles.container}
       data={tourneyList}
+      ListHeaderComponent={() =>
+        dealHeader({
+          listData: tourneyList,
+          icon: <PickleballTourney />,
+          openCentral: () => Linking.openURL(Links.SEARCH_TOURNAMENT_URL),
+          style: EventTourneyStyles.bottomSpace,
+        })
+      }
       renderItem={EventTourneyItem}
       ListEmptyComponent={
         loading ? (

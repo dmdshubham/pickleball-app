@@ -1,5 +1,10 @@
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
-import { getData } from '@apis/Config/commonRequests';
+import {
+  deleteData,
+  getData,
+  patchData,
+  postData,
+} from '@apis/Config/commonRequests';
 import { CountInt } from '@constants/common';
 
 export const userProfileService = async (id: string) => {
@@ -50,13 +55,83 @@ export const getSearchUserList = async (
   return response;
 };
 
+interface SearchParams {
+  lat?: number;
+  long?: number;
+  game_id?: number | string;
+  game_day_id?: number | string;
+}
+
 export const getPickleBallSearchUserList = async (
-  search?: string,
-  page = 1,
-  limit = 15,
-) => {
+  search: string = '',
+  page: number = 1,
+  params: SearchParams = {},
+  limit: number = 15
+): Promise<any> => {
+  const { lat, long, game_id, game_day_id } = params;
+
+  const queryParams = new URLSearchParams({
+    query: search,
+    page: page.toString(),
+    limit: limit.toString(),
+  });
+
+  if (lat !== undefined) queryParams.append('lat', lat.toString());
+  if (long !== undefined) queryParams.append('long', long.toString());
+  if (game_id !== undefined) queryParams.append('game_id', game_id.toString());
+  if (game_day_id !== undefined) queryParams.append('game_day_id', game_day_id.toString());
+
   const response = await getData(
-    `${API_ENDPOINTS.PICKUP_SEARCH_USER}?query=${search}&page=${page}&limit=${limit}`,
+    `${API_ENDPOINTS.PICKUP_SEARCH_USER}?${queryParams.toString()}`
   );
+
+  return response;
+};
+
+export const getFriendsApi = async params => {
+  const response = await getData(
+    `${API_ENDPOINTS.FRIENDS}?page=${params?.page}&limit=${params?.limit}`,
+  );
+  return response;
+};
+
+export const getPendingInviteApi = async params => {
+  const response = await getData(
+    `${API_ENDPOINTS.PENDING_INVITES}?page=${params?.page}&limit=${params?.limit}`,
+  );
+  return response;
+};
+
+export const getPendingRequestApi = async params => {
+  const response = await getData(
+    `${API_ENDPOINTS.PENDING_REQUEST}?page=${params?.page}&limit=${params?.limit}`,
+  );
+  return response;
+};
+
+export const patchHandleRequestApi = async params => {
+  const response = await patchData(API_ENDPOINTS.FRIENDS, params);
+  return response;
+};
+
+export const removeFriendApi = async (id: string) => {
+  const response = await deleteData(`${API_ENDPOINTS.FRIENDS}/${id}`);
+  return response;
+};
+
+export const resendInviteAPI = async (params: string) => {
+  const response = await postData(API_ENDPOINTS.RESEND_INVITE, params);
+  return response;
+};
+
+export const deletePendingInviteAPI = async (userId: string) => {
+  const response = await deleteData(
+    `${API_ENDPOINTS.PENDING_INVITES}/${userId}`,
+  );
+  return response;
+};
+
+export const getFriendsCountApi = async (page = 1, limit = 15) => {
+  const response = await getData(API_ENDPOINTS.FRIENDS_COUNT);
   return response;
 };

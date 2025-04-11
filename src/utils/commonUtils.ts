@@ -1,3 +1,4 @@
+import React from 'react';
 import {
   Alert,
   Linking,
@@ -18,6 +19,7 @@ import {
   LocationDeltas,
   SearchLocationFilter,
   SignEnum,
+  UserPlayingStatus,
 } from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, Labels } from '@constants/labels';
@@ -64,6 +66,7 @@ import { sentryEvents } from '@analytics/sentryEvents';
 import { ShowGlobalToast } from './toastProvider';
 import { DropdownItemProps } from '@components/CustomDropdown/Types';
 import tzLookup from 'tz-lookup';
+import TennisBallIcon from '@assets/images/tennisBallIcon';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -89,16 +92,19 @@ export const eventsDropdownOptions: DropdownItemProps[] = [
     id: CountString.count1,
     label: 'Tournaments near me',
     subtitle: 'Within 200 miles radius',
+    icon: React.createElement(TennisBallIcon),
   },
   {
     id: CountString.count2,
-    label: 'Leagues near me',
+    label: 'Ladder Leagues near me',
     subtitle: 'Within 200 miles radius',
+    icon: React.createElement(TennisBallIcon),
   },
   {
     id: CountString.count3,
     label: 'Team Leagues near me',
     subtitle: 'Within 200 miles radius',
+    icon: React.createElement(TennisBallIcon),
   },
 ];
 
@@ -314,6 +320,17 @@ export const getUserStatusColor = (availabilityText: string | undefined) => {
   }
 };
 
+export const getStatusNameById = (playingStatusId: number) => {
+  switch (playingStatusId) {
+    case UserPlayingStatus.ON_THE_COURT:
+      return 'Labels.setStatus.OnTheCourts';
+    case UserPlayingStatus.WANT_TO_PLAY:
+      return 'Labels.setStatus.LookingToPlay';
+    default:
+      return 'Labels.setStatus.Resting';
+  }
+};
+
 // Format the date object to specific format
 export const formatDate = (
   dateObj: string | number,
@@ -341,6 +358,25 @@ export const timeAgo = (dateString: string) => {
     return `${diffHours} hours ago`;
   }
 };
+
+export function timeAgoShort(minutes: number) {
+  if (minutes < 1) {
+    return 'just now';
+  }
+  if (minutes < 60) {
+    return `${minutes}m`;
+  }
+  if (minutes < 1440) {
+    return `${Math.floor(minutes / 60)}h`;
+  }
+  if (minutes < 10080) {
+    return `${Math.floor(minutes / 1440)}d`;
+  }
+  if (minutes < 43800) {
+    return `${Math.floor(minutes / 10080)}w`;
+  }
+  return `${Math.floor(minutes / 43800)}mo`;
+}
 
 // Returns full url of Assets, assetId can be a CMS ID
 export const getAssetsFullUrl = (assetId?: string) => {
@@ -496,6 +532,7 @@ export const regex = {
   skillInput:
     /^(0\.[1-9]|[1-7](\.\d{0,2})?|8(\.0{0,2})?|[1-7](\.[0-9]{1,2})?)$/,
   skillReplace: /[^0-9.]/g,
+  onlyNumber: /[^0-9]/g,
 };
 export const isValidUrl = (url: string) => {
   const urlPattern = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;
@@ -850,7 +887,7 @@ export const formatPlayerName = (
   }
 };
 
-export const getPickupGameFormat = (formatId: number) => {
+export const getPickupGameFormat = (formatId?: number) => {
   switch (formatId) {
     case 1:
       return BracketFormatEnum.SCRAMBLE;
@@ -905,4 +942,20 @@ export function decodeJWTPayload(
 
 export const fixUserDuprRating = (rating: number) => {
   return !rating ? 'NR' : String(rating);
+};
+export const getLocationAndTime = (
+  city?: string,
+  state?: string,
+  timeAgoHours?: string,
+): string => {
+  const location = city && state ? `${city}, ${state}` : state || city || '';
+  const time = timeAgoHours ? `${timeAgoHours}d` : 'now';
+
+  return location ? `${location} • ${time}` : time;
+};
+
+export const getTimeWithCurrentTimeZone = (timeUtc: string) => {
+  return moment(timeUtc)
+    .tz(moment.tz.guess())
+    .format(DateFormat.ddd_MM_D_h_mmA_z);
 };

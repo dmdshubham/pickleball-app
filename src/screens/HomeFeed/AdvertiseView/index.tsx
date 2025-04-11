@@ -10,7 +10,13 @@ import { useEffect, useState } from 'react';
 import { presentPaywall } from '@utils/presentPaywall';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
-const AdvertiseView = () => {
+const AdvertiseView = ({
+  customStyle = {},
+  titleStyle = {},
+}: {
+  customStyle?: ViewStyle;
+  titleStyle?: TextStyle;
+}) => {
   const [fontColor, setFontColor] = useState<string>(Color.white);
   const [backgroundColor, setBackgroundColor] = useState<string>(
     Color.chineseBlack,
@@ -41,14 +47,18 @@ const AdvertiseView = () => {
   return (
     <TouchableOpacity onPress={async () => await presentPaywall(currentOffering, PAYWALL_OFFERINGS.DEFAULT)}>
     <Card
-      cardStyle={[styles.container, { backgroundColor: backgroundColor }]}>
+      cardStyle={[
+        styles.container,
+        { backgroundColor: backgroundColor },
+        customStyle,
+      ]}>
       <PickleballGo width={Percentages.percent35} />
       <View style={styles.plusLogo}>
         <PlusLogo width={Percentages.percent27} />
       </View>
       <Text
         content="Labels.homeFeed.UnlockExclusiveFeatures"
-        style={[styles.text, { color: fontColor }]}
+        style={[styles.text, { color: fontColor }, titleStyle]}
       />
     </Card>
     </TouchableOpacity>

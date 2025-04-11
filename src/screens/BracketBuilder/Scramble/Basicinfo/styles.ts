@@ -177,4 +177,7 @@ export const styles = StyleSheet.create({
   marginLeftLarge2: {
     marginLeft: Spacing.large2,
   },
+  paddingHMedium1: {
+    paddingHorizontal: Spacing.medium1,
+  },
 });

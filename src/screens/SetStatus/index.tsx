@@ -23,11 +23,15 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { CourtAndTimeListType, UserStatus } from '@enums/ENUM';
+import { CourtAndTimeListType, UserPlayingStatus } from '@enums/ENUM';
 import { RootState } from '@redux/store';
 import { SetStatusProps } from './SetStatusPlaying/types';
+import { getStatusNameById } from '@utils/commonUtils';
 
 const SetStatus = ({ route }: SetStatusProps) => {
+  const visible = useSelector(
+    (state: RootState) => state?.reducer?.userStatus?.status?.visibility,
+  );
   const [tabName, setTab] = useState('');
   const { getAd, advertiseData } = useGetAdvertise();
   const adData = advertiseData?.placements?.placement_1;
@@ -36,9 +40,14 @@ const SetStatus = ({ route }: SetStatusProps) => {
   const [selectedTimes, setSelectedTimes] = useState([]);
   const [selectedPlayingCourt, setSelectedPlayingCourt] = useState('');
   const [saveDisabled, setSaveDisabled] = useState(false);
+  const [visibility, setVisibility] = useState<number>(visible);
+
   const status = useSelector(
-    (state: RootState) => state?.reducer?.userStatus?.status?.status ?? '',
+    (state: RootState) => state?.reducer?.userStatus?.status?.status ?? 0,
   );
+  useEffect(() => {
+    setVisibility(visible);
+  }, [visible]);
   const [currentStep, setCurrentStep] = useState(CourtAndTimeListType.COURTS);
   const userProps = useUserTrackingProps();
 
@@ -51,16 +60,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
     if (route?.params?.fromActionButton) {
       setTab(Labels.setStatus.playingAt);
     } else {
-      switch (status) {
-        case UserStatus.WANT_TO_PLAY:
-          setTab('Labels.setStatus.LookingToPlay');
-          break;
-        case UserStatus.ON_THE_COURT:
-          setTab('Labels.setStatus.OnTheCourts');
-          break;
-        default:
-          setTab('Labels.setStatus.Resting');
-      }
+      setTab(getStatusNameById(status));
     }
   }, [status]);
 
@@ -111,23 +111,25 @@ const SetStatus = ({ route }: SetStatusProps) => {
         );
         const preferredTimeId = selectedTimes?.map(time => time?.id);
         const statusPayload = {
-          status: UserStatus.WANT_TO_PLAY,
+          status: UserPlayingStatus.WANT_TO_PLAY,
           preferred_time_id: preferredTimeId,
           preferred_locations_id: preferredLocationsId,
+          visibility: visibility,
         };
         commonActions(statusPayload, AVAILABILITY_SET);
         break;
       case 'Labels.setStatus.OnTheCourts':
         commonActions(
           {
-            status: UserStatus.ON_THE_COURT,
+            status: UserPlayingStatus.ON_THE_COURT,
             playing_location_id: selectedPlayingCourt?.location_id,
+            visibility: visibility,
           },
           HOME_FEED,
         );
         break;
       case 'Labels.setStatus.Resting':
-        commonActions({ status: UserStatus.RESTING }, HOME_FEED);
+        commonActions({ status: UserPlayingStatus.RESTING }, HOME_FEED);
         break;
       default:
         break;
@@ -156,10 +158,18 @@ const SetStatus = ({ route }: SetStatusProps) => {
               setSelectedTimes(times);
               handleSave();
             }}
+            setVisibility={setVisibility}
+            visibility={visibility}
           />
         );
       case 'Labels.setStatus.OnTheCourts':
-        return <SetStatusPlaying onCourtSelect={handleOnCourtSelect} />;
+        return (
+          <SetStatusPlaying
+            onCourtSelect={handleOnCourtSelect}
+            setVisibility={setVisibility}
+            visibility={visibility}
+          />
+        );
       default:
         return null;
     }

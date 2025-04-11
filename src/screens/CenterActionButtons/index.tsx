@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
-import { ActionBottons } from '@constants/labels';
+import { ActionBottons, Labels } from '@constants/labels';
 import ActionButtonCard from './ActionButtonCard';
 import {
   CreateGroup,
@@ -10,7 +10,7 @@ import {
   PickleballYellow,
   Search,
 } from '@assets/images';
-import { Color, Dimension, IconSize } from '@constants/common';
+import { Color, Dimension, IconSize, Timeout } from '@constants/common';
 import { navigate, push, reset } from '@utils/navUtils';
 import * as screens from '../../constants/screens';
 import { ActionButtonSheetProps } from './types';
@@ -34,7 +34,7 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      navigate(SET_STATUS_NAVIGATOR, { fromActionButton: true });
+      navigate(SET_STATUS_NAVIGATOR);
     }
   };
   const sendMessage = () => {
@@ -55,16 +55,21 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      push(screens.SEARCH_FOLLOWERS);
+      navigate(screens.SEARCH_FOLLOWERS);
+      // setTimeout(() => {
+      //   navigate(screens.EXPLORE_FEED, {
+      //     tabName: Labels.exploreScreen.Friends,
+      //   });
+      // }, Timeout.timeout0);
     }
   };
   const findGame = () => {
     hideCenterActionButtons();
-    navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
     setTimeout(() => {
-      // Added for switch to game tab.
-      navigate(screens.EXPLORE_FEED, { isExploreGames: true });
-    }, 0);
+      navigate(screens.EXPLORE_FEED, {
+        tabName: Labels.exploreScreen.Games,
+      });
+    }, Timeout.timeout0);
   };
   const createGroup = () => {
     hideCenterActionButtons();

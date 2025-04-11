@@ -1,5 +1,5 @@
 /* eslint-disable complexity */
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
   ScrollView,
@@ -81,6 +81,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   routeFrom: propRouteFrom,
 }) => {
   const { t } = useTranslation();
+
+  const scrollViewRef = useRef<ScrollView>(null);
+
   const route = useRoute();
   const {
     isEdit: routeIsEdit,
@@ -556,11 +559,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     deletePickupGameCall(pickupGameData?.pickup_game?.uuid);
   };
 
+  const isFavorite = location?.flags?.includes('favorite');
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
         <ScrollView
+          ref={scrollViewRef}
           style={styles.marginBottomMedium3}
           showsVerticalScrollIndicator={false}>
           {isEdit ? (
@@ -737,6 +743,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             dropDownStyle={styles.dropDownStyle}
             placeholderStyle={styles.placeholderStyle}
             selectedTextStyle={styles.placeholderStyle}
+            parentScrollViewRef={scrollViewRef}
           />
 
           <Text
@@ -834,6 +841,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                   setSelectedDate={setSelectedEndRepeatDate}
                   setSelectedTime={setSelectedEndRepeatTime}
                   selectedTime={selectedEndRepeatTime}
+                  dateInputStyle={styles.paddingHMedium1}
                 />
               </View>
             </>
@@ -849,10 +857,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             onPress={() => setShowLocations(true)}
             style={createAndPlayStyles.addLocationWrapper}>
             {location?.court_name ? (
-              <FavouriteSelected
-                height={Spacing.xLarge3}
-                width={Spacing.xLarge3}
-              />
+              <>
+                {isFavorite ? (
+                  <FavouriteSelected
+                    height={Spacing.xLarge3}
+                    width={Spacing.xLarge3}
+                  />
+                ) : (
+                  <LocBlack />
+                )}
+              </>
             ) : (
               <LocBlack
                 fill={Color.lightGrey}

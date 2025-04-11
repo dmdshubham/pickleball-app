@@ -8,6 +8,13 @@ export interface AlertModalProps {
   blockUser: () => void;
 }
 
+export interface ShareModalProps {
+  isSheetVisible: boolean;
+  setSheetVisible: (visible: boolean) => void;
+  title: string;
+  link: string;
+}
+
 export interface ProfileOptionModalProps {
   isSheetVisible: boolean;
   setSheetVisible: (visible: boolean) => void;

@@ -88,6 +88,7 @@ const Courts = ({
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [favCourtIds, setFavCourtIds] = useState<number[]>([]);
   const [filteredData, setFilteredData] = useState<null | Court[]>(null);
+  const [originalData, setOriginalData] = useState<null | Court[]>(null);
   const [isListView, setIsListView] = useState<boolean>(true);
   const [location, setLocation] = useState<Location | null>(null);
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
@@ -106,15 +107,18 @@ const Courts = ({
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
   const [selectedAmenities, setSelectedAmenities] = useState<number[]>([]);
   const [selectedNetlines, setSelectedNetlines] = useState<number[]>([]);
+  const [selectedCourtType, setSelectedCourtType] = useState<number[]>([]);
   const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState<
     number[]
   >([]);
+  const [selectedNumber, setSelectedNumber] = useState<number>();
+  const [selectedCourtOrClub, setSelectedCourtOrClub] = useState<string[]>([]);
+  const [selectedAccess, setSelectedAccess] = useState<string>('');
+
   const [totalCourts, setTotalCourts] = useState<number>(0);
   const [hideDistance, setHideDistance] = useState<boolean>(false);
-
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const [isFavoriteChecked, setIsFavoriteChecked] = useState(false);
-
   const { courtsData, loading, refetch } = useFetchCourts(
     radius,
     selectedLocation?.latitude,
@@ -157,11 +161,12 @@ const Courts = ({
   useEffect(() => {
     if (courtsData?.Total && courtsData?.Data?.length > Length.length0) {
       if (isFavoriteChecked) {
-        setFilteredData(
-          courtsData?.Data?.filter(item => item?.is_favorite === true) || [],
+        const matchedLocations = filteredData?.filter(loc =>
+          favCourtIds.includes(loc.location_id),
         );
+        setFilteredData(matchedLocations || []);
       } else {
-        setFilteredData(courtsData?.Data);
+        setFilteredData(originalData);
       }
       dispatch(setCourts(courtsData?.Data));
       setTotalCourts(courtsData?.Total);
@@ -169,7 +174,13 @@ const Courts = ({
       setFilteredData([]);
       setTotalCourts(0);
     }
-  }, [courtsData?.Total, courtsData?.Data, dispatch, isFavoriteChecked]);
+  }, [
+    courtsData?.Total,
+    courtsData?.Data,
+    dispatch,
+    isFavoriteChecked,
+    originalData,
+  ]);
 
   const handleToggleFavorite = id => {
     if (isGuestLogin) {
@@ -196,11 +207,7 @@ const Courts = ({
     }
   };
 
-  const toggleView = useCallback(() => {
-    setIsListView(prevState => !prevState);
-  }, []);
-
-  const addCourtPress = async () => {
+  const addCourtPress = () => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
@@ -227,8 +234,10 @@ const Courts = ({
         court?.court_name?.toLowerCase().includes(searchText.toLowerCase()),
       );
       setFilteredData(filteredResults);
+      setOriginalData(filteredResults);
     } else {
       setFilteredData(courtsData?.Data || []);
+      setOriginalData(courtsData?.Data || []);
     }
   }, [searchText, courtsData?.Data]);
 
@@ -256,25 +265,21 @@ const Courts = ({
 
   const handleCloseFilter = async () => {
     setIsVisibleGamesNear(false);
-    if (selectedLocation) {
-      const addr = await getGeocodeFromLatLng(
-        selectedLocation?.latitude,
-        selectedLocation?.longitude,
-      );
+    if (selectedLocation || location) {
       const params = {
-        county: addr?.city,
-        lat: selectedLocation?.latitude,
-        long: selectedLocation?.longitude,
-        filter_by: SearchLocationFilter.CITY,
+        lat: selectedLocation?.latitude || location?.latitude,
+        long: selectedLocation?.longitude || location?.longitude,
         amenities: selectedAmenities,
-        surface_features: selectedSurfaceFeatures,
-        netlines: selectedNetlines,
+        access_types: selectedAccess,
+        club_or_court: selectedCourtOrClub,
+        court_count_ranges: selectedNumber,
+        surfaceFeatures: selectedSurfaceFeatures,
         page: CountInt.count1,
         radius: sliderValue,
-        fav: favCourtIds,
       };
       const data = await getCourtAPI(params);
       setFilteredData(data?.Data || []);
+      setOriginalData(data?.Data || []);
       setTotalCourts(data?.Total);
     } else {
       refetch(sliderValue);
@@ -300,6 +305,9 @@ const Courts = ({
               setFilteredData(prevRes =>
                 prevRes?.concat(res?.payload?.Data || []),
               );
+              setOriginalData(prevRes =>
+                prevRes?.concat(res?.payload?.Data || []),
+              );
             }
           })
           .finally(() => setIsLoadMore(false));
@@ -314,9 +322,9 @@ const Courts = ({
 
   const mapLocation = selectedLocation ? selectedLocation : location;
 
-  const handleCheckBox = () => {
-    setIsFavoriteChecked(!isFavoriteChecked);
-  };
+  const handleCheckBox = useCallback(() => {
+    setIsFavoriteChecked(prev => !prev);
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -326,6 +334,7 @@ const Courts = ({
         isFilterOpen={isVisibleGamesNear}
         toggleListOrMapView={setIsListView}
         isListView={isListView}
+        placeholder={'Labels.exploreScreen.SearchCourtOfClub'}
       />
       {loading ? (
         <ActivityIndicatorComponent visible={loading} withModal={false} />
@@ -333,15 +342,18 @@ const Courts = ({
         <View style={styles.contentContainer}>
           {!loading && isListView ? (
             <View style={styles.TextRowWrapper}>
-              <Pressable
-                onPress={handleCheckBox}
-                style={styles.checkItemContainer}>
-                <RNCheckBox callBack={() => { }} value={isFavoriteChecked} />
-                <Text
-                  content={t('Labels.exploreScreen.ShowOnlyFavorites')}
-                  style={[globalStyles.header2, styles.marginLeft8]}
+              <View style={styles.checkItemContainer}>
+                <RNCheckBox
+                  callBack={handleCheckBox}
+                  value={isFavoriteChecked}
                 />
-              </Pressable>
+                <Pressable onPress={handleCheckBox}>
+                  <Text
+                    content={t('Labels.exploreScreen.ShowOnlyFavorites')}
+                    style={[globalStyles.header2, styles.marginLeft8]}
+                  />
+                </Pressable>
+              </View>
               <Text
                 content={t('Labels.exploreScreen.AddCourt')}
                 links={[
@@ -383,6 +395,7 @@ const Courts = ({
                       courts={filteredData}
                       showBottomSheet={true}
                       favCourtIds={favCourtIds}
+                      isCurrentLocationMarker={false}
                     />
                   </View>
                 )}
@@ -424,6 +437,7 @@ const Courts = ({
                         showBottomSheet={true}
                         isFullScreenMap
                         favCourtIds={favCourtIds}
+                        isCurrentLocationMarker={false}
                       />
                     </View>
                   </View>
@@ -451,7 +465,15 @@ const Courts = ({
               selectedNetlines={selectedNetlines}
               setSelectedNetlines={setSelectedNetlines}
               selectedSurfaceFeatures={selectedSurfaceFeatures}
+              selectedCourtType={selectedCourtType}
+              setSelectedCourtType={setSelectedCourtType}
               setSelectedSurfaceFeatures={setSelectedSurfaceFeatures}
+              selectedNumber={selectedNumber}
+              setSelectedNumber={setSelectedNumber}
+              selectedCourtOrClub={selectedCourtOrClub}
+              setSelectedCourtOrClub={setSelectedCourtOrClub}
+              selectedAccess={selectedAccess}
+              setSelectedAccess={setSelectedAccess}
             />
           ) : null}
           {showSignUpModal ? (

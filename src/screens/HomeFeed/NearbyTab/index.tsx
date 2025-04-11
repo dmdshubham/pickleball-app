@@ -1,3 +1,5 @@
+
+
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { styles } from './styles';
@@ -43,6 +45,7 @@ import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
 import { Labels } from '@constants/labels';
 import ComingSoonModal from '@components/ComingSoonModal';
 import HomeAdBanner from '../HomeAdBanner';
+import { isGuestUser } from '@utils/authRoles';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -56,6 +59,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     useState(false);
 
   useFetchLocation({ setLocation });
+  const isGuestLogin = isGuestUser();
 
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
   const { getPickupUpcomingGameData } = useUpcomingGame();
@@ -70,15 +74,15 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   useFocusEffect(
     useCallback(() => {
-      getPickupUpcomingGameData(pickupParams);
-    }, [])
+      if (!isGuestLogin) {
+        getPickupUpcomingGameData(pickupParams);
+      }
+      if (location?.latitude && location?.longitude) {
+        fetchHomeFeedStats(location.latitude, location.longitude);
+      }
+      
+    }, [location]),
   );
-
-  useEffect(() => {
-    if (location?.latitude && location?.longitude) {
-      fetchHomeFeedStats(location.latitude, location.longitude);
-    }
-  }, [location]);
 
   const hasPermission = useLocationPermission();
 
@@ -103,6 +107,14 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       checkLocationPermission();
     }, Timeout.timeout4Sec);
   }, [hasPermission]);
+
+  useEffect(() => {
+    if (isRefreshing) {
+      if (location?.latitude && location?.longitude) {
+        fetchHomeFeedStats(location.latitude, location.longitude);
+      }
+    }
+  }, [isRefreshing, location]);
 
   const checkLocationPermission = async () => {
     const isLocationPermission = await requestPermission();
@@ -189,7 +201,11 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       break;
     }
     case PaddleCards.GAME:
-      navigate(screens.MY_GAMES, {showTab: BracketBuilderEnum.INVITES});
+      if(isGuestLogin){
+        setShowGuestModal(true)
+        return;
+      }
+      navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
       break;
     case PaddleCards.EVENTS:
       navigate(EVENTS_TOURNEY);
@@ -226,7 +242,6 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           <GameList />
           <HorizontalRule style={styles.horizontalRule} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
-          
           <AdvertiseView />
           <HomeAdBanner />
           <GameCarousel />

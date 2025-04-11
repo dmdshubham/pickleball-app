@@ -1,89 +1,111 @@
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import React from 'react';
-import { FlatList, View, TouchableOpacity } from 'react-native';
+import React, { useEffect } from 'react';
+import { FlatList, View, TouchableOpacity, Image } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
-import {
-  ownProfileMoreOptionData,
-  profileMoreOptionData,
-} from '../../../data/DummyDataList';
-import { ProfileEnum } from '@constants/common';
+import { FriendOption } from '../../../data/DummyDataList';
+import { Alignment, Color, ProfileEnum } from '@constants/common';
 import { ProfileOptionModalProps } from './types';
 import { useTranslation } from 'react-i18next';
-import { Labels } from '@constants/labels';
+import { CrossIcon, DefaultUserImg } from '@assets/images';
+import Palette from '@screens/Chats/theme/Palette';
+import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 
 const ProfileOptionModal = ({
   isSheetVisible,
   setSheetVisible,
   onPressShare,
-  onPressUnfollow,
+  onPressUnFriend,
   onPressBlock,
-  onPressReport,
-  is_followed,
-  onPressBlockedAccount,
-  isMyAccount,
-  isBlocked,
+  onPressManageNotifications,
+  selectedItem,
 }: ProfileOptionModalProps) => {
   const { t } = useTranslation();
+  const { getBlockList, blockUserList } = useBlockedAccounts();
 
-  const handlePress = (key: string) => {
+  useEffect(() => {
+    isSheetVisible ? getBlockList() : null;
+  }, [isSheetVisible]);
+  const handlePress = (key: string, isBlocked?: boolean) => {
+    setSheetVisible(false);
     switch (key) {
       case ProfileEnum.share:
         onPressShare();
         break;
-      case ProfileEnum.unfollow:
-        onPressUnfollow();
+      case ProfileEnum.unfriend:
+        onPressUnFriend();
         break;
       case ProfileEnum.block:
-        onPressBlock();
+        onPressBlock(isBlocked);
         break;
-      case ProfileEnum.report:
-        onPressReport();
-        break;
-      case ProfileEnum.blockList:
-        onPressBlockedAccount();
+      case ProfileEnum.manageNotifications:
+        onPressManageNotifications();
         break;
       default:
     }
   };
 
-  const renderItem = ({ item }: any) => (
-    <TouchableOpacity
-      style={styles.editPhotoView}
-      onPress={() => handlePress(item.key)}>
-      {item.icon}
-      {item.label == Labels.contacts.unfollow ? (
+  const renderItem = ({ item }: any) => {
+    let isBlocked =
+      blockUserList?.length > 0
+        ? blockUserList.map(item => item?.uuid === selectedItem?.uuid)
+        : null;
+
+    return (
+      <TouchableOpacity
+        style={styles.editPhotoView}
+        onPress={() =>
+          isBlocked
+            ? handlePress(item.key, isBlocked[0])
+            : handlePress(item.key, null)
+        }>
         <Text
           content={
-            is_followed
-              ? t('Labels.contacts.following')
-              : t('Labels.contacts.follow')
+            item.id === '4' && isBlocked && isBlocked[0]
+              ? item?.labelUnBlock
+              : item.label
           }
-          style={styles.editSubText}
+          style={[
+            styles.editSubText,
+            item.id === '4' ? { color: Palette.error300 } : null,
+          ]}
         />
-      ) : item.label === Labels.contacts.block ? (
-        <Text
-          content={
-            isBlocked
-              ? t('Labels.contacts.unBlock')
-              : t('Labels.contacts.block')
-          }
-          style={styles.editSubText}
-        />
-      ) : (
-        <Text content={item.label} style={styles.editSubText} />
-      )}
-    </TouchableOpacity>
-  );
+      </TouchableOpacity>
+    );
+  };
 
   return (
     <CustomBottomSheet
       visible={isSheetVisible}
-      closeActionSheet={true}
+      containerStyle={styles.sheetStyle}
       onClose={() => setSheetVisible(false)}>
+      <View
+        style={[styles.userItem, { justifyContent: Alignment.space_between }]}>
+        <View style={styles.userItem}>
+          {selectedItem?.profile_image ? (
+            <Image
+              source={{ uri: selectedItem.profile_image }}
+              style={[styles.avatar, styles.imageWrapper]}
+            />
+          ) : (
+            <View style={[styles.imageWrapper, styles.defaultImage]}>
+              <DefaultUserImg />
+            </View>
+          )}
+          <View>
+            <Text
+              style={styles.name}
+              content={`${selectedItem?.first_name} ${selectedItem?.last_name}`}
+            />
+          </View>
+        </View>
+        <TouchableOpacity onPress={() => setSheetVisible(false)}>
+          <CrossIcon />
+        </TouchableOpacity>
+      </View>
       <View style={styles.bottomsheetView}>
         <FlatList
-          data={isMyAccount ? ownProfileMoreOptionData : profileMoreOptionData}
+          data={FriendOption}
           renderItem={renderItem}
           keyExtractor={item => item.id}
         />

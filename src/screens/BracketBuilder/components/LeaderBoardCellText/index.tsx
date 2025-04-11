@@ -1,6 +1,7 @@
-import { View } from "react-native";
-import Text from "@components/Text";
-import { CellTextComponentTypes } from "@screens/BracketBuilder/types";
+import { StyleSheet, TouchableOpacity } from 'react-native';
+import Text from '@components/Text';
+import { CellTextComponentTypes } from '@screens/BracketBuilder/types';
+import { Dimension, Opacity } from '@constants/common';
 
 export const CellTextComponent = ({
   title,
@@ -10,9 +11,14 @@ export const CellTextComponent = ({
   fontFamily,
   fontSize,
   onLayout,
+  onPressColumnTitle,
 }: CellTextComponentTypes) => {
   return (
-    <View onLayout={onLayout} style={style}>
+    <TouchableOpacity
+      activeOpacity={Opacity.opacity8}
+      onPress={onPressColumnTitle}
+      onLayout={onLayout}
+      style={[styles.textWrapper, style]}>
       <Text
         color={color}
         fontSize={fontSize}
@@ -20,6 +26,12 @@ export const CellTextComponent = ({
         content={title}
         style={titleStyle}
       />
-    </View>
+    </TouchableOpacity>
   );
 };
+
+const styles = StyleSheet.create({
+  textWrapper: {
+    minWidth: Dimension.medium3,
+  },
+});

@@ -18,7 +18,9 @@ const CustomeDropDown = ({
   selectedTextStyle,
   onChange,
   placeholderStyle,
+  isSearchEnable = false,
   iconSize = IconSize.medium4,
+  ...rest
 }: CustomDropDownProps) => {
   const renderItem = (item: DropDownDataProps) => {
     return (
@@ -39,11 +41,15 @@ const CustomeDropDown = ({
       maxHeight={300}
       labelField="label"
       valueField="value"
+      searchField="value"
+      search={isSearchEnable}
       placeholder={placeholder}
       value={value}
       onChange={item => {
-        setValue && setValue(item.value);
-        onChange && onChange(item);
+        if (value !== item?.value) {
+          setValue && setValue(item?.value);
+          onChange && onChange(item);
+        }
       }}
       renderRightIcon={visible =>
         visible ? (
@@ -54,6 +60,8 @@ const CustomeDropDown = ({
       }
       renderItem={renderItem}
       showsVerticalScrollIndicator={false}
+      keyboardAvoiding={true}
+      {...rest}
     />
   );
 };

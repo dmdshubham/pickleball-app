@@ -1,6 +1,6 @@
-import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { NavigatorScreenParams } from '@react-navigation/native';
+import { GameDayTypeProps } from '@screens/BracketBuilder/types';
 import { ReactNode, RefObject } from 'react';
 import { ModalProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
 import { CalendarProps } from 'react-native-calendars';
@@ -8,7 +8,7 @@ import MapView, { LongPressEvent, MapViewProps } from 'react-native-maps';
 
 export interface TourneyState {
   tourneyList: EventTourneyItemProps[];
-  leaguesList: EventLeagueItemProps[];
+  leaguesList: EventTourneyItemProps[];
   loading: boolean;
   error: object | null;
 }
@@ -68,6 +68,7 @@ export interface Court {
   channel_url: string;
   state_abbreviation: string;
   country_abbreviation: string;
+  is_favorite: boolean;
 }
 
 export interface Location {
@@ -94,7 +95,8 @@ export interface CustomMapProps extends MapViewProps {
   isCourtIconAsMarker?: boolean;
   isFavoriteCourt?: boolean;
   isCurrentLocationMarker?: boolean;
-  handlePlusRedirect?:()=>void
+  handlePlusRedirect?: () => void;
+  isPlusButton?: boolean;
 }
 
 export interface DropDownListProps {
@@ -283,6 +285,7 @@ export interface ModalViewProps extends ModalProps {
   showBlurBackground?: boolean;
   style?: ViewProps['style'];
   containerStyle?: ViewProps['style'];
+  blurValue?:number
 }
 
 export interface GameDirectoryTypeProps {
@@ -310,6 +313,7 @@ export interface LocationValidation {
     state?: string;
     zipcode?: string;
     flags?: Array<string>;
+    count_friends_playing?: number;
   }>;
 }
 export interface UserDataTypeProps {
@@ -397,6 +401,8 @@ export interface MapLocationEventProps {
     address: string;
     city: string;
     zip: string;
+    country: string;
+    state: string;
   };
   geometry: {
     latitude: number;
@@ -559,12 +565,14 @@ export interface GetPickupGameResponseTypes {
     start_time: string;
     status: string;
     user_status: string;
+    is_waiting: boolean;
   }[];
   past_game_days: {
     uuid: string;
     start_time: string;
     status: string;
     user_status: string;
+    is_waiting: boolean;
   }[];
 }
 
@@ -713,6 +721,7 @@ export interface SystemMatchesInfoProps {
   team_two_player_two_picture: string;
   team_one_uuid: string;
   team_two_uuid: string;
+  match_number: number;
 }
 
 export interface UpdatedMatchesType {
@@ -773,6 +782,7 @@ export interface UpdatedMatchesType {
     country: string;
     uuid: string;
   };
+  match_number: number;
 }
 
 export interface JWTIdTokenPayload {
@@ -807,4 +817,109 @@ export interface JWTAccessTokenPayload {
 export interface JWTPayload {
   idToken: JWTIdTokenPayload;
   accessToken: JWTAccessTokenPayload;
+}
+
+export interface GameInvitationsTypeProps {
+  response: {
+    player_status: {
+      playing: {
+        list: GameInvitationPlayerInfo[];
+        count: number;
+      };
+      not_playing: {
+        list: GameInvitationPlayerInfo[];
+        count: number;
+      };
+      waitlist: {
+        list: GameInvitationPlayerInfo[];
+        count: number;
+      };
+      no_reply: {
+        list: GameInvitationPlayerInfo[];
+        count: number;
+      };
+    };
+    is_waiting: boolean;
+  };
+  params: {
+    gameDayId: string;
+    gameId: string;
+  };
+}
+
+export interface GameInvitationPlayerInfo {
+  uuid: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  handle: string | null;
+  profile_image: string;
+  status: string;
+}
+
+export interface FinalStandingsDataProps {
+  total_records: number;
+  current_page: number;
+  page_size: number;
+  next_page: string;
+  prev_page: string;
+  results: {
+    system_standings_final: {
+      id: number;
+      wins: number;
+      losses: number;
+      match_wins: number;
+      match_losses: number;
+      points_earned: number;
+      points_against: number;
+      points_differential: number;
+      team_uuid: string;
+      standing: number;
+      is_tied: boolean;
+      head_to_head_points_differential: number;
+      head_to_head_wins: number;
+      team_league_season_division_uuid: string | null;
+      pickup_games_game_day_uuid: string;
+      points: number;
+      team_name: string;
+      team_slug: string;
+      team_dupr: number;
+      division_name: string;
+      player_one_name: string;
+      player_two_name: string;
+      player_one_uuid: string;
+      player_two_uuid: string;
+      system_logo: any[];
+      withdrawn_or_forfeited: boolean;
+      player_one_pic: string;
+      player_two_pic: string;
+      pool_name: number;
+      w_percent: number;
+      ea: number;
+      wl: number;
+    }[];
+  };
+}
+
+export interface leaderBoardPlayerDataTypeProps {
+  standing?: {
+    id: number;
+    playerName: string;
+    playerProfile: string;
+    stat1: number;
+    stat2: number;
+    stat3: number | string;
+    stat4: number;
+    stat5: number;
+  }[];
+}
+
+export interface GetFilteredTabsPropsTypes {
+  activeGameDayData?: GameDayTypeProps;
+  tabsArray: {
+    id: string;
+    label: string;
+    icon?: ReactNode;
+  }[];
+  isOrganizer: boolean;
 }

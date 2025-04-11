@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { friendsLookingToPlay } from '@redux/reducers/friendsPlaySlice';
+import { FriendsApiParam } from '@apis/Types';
 
 export const useFriendsPlay = () => {
   const dispatch = useDispatch();
@@ -8,8 +9,8 @@ export const useFriendsPlay = () => {
     state => state.reducer.friendsPlay,
   );
 
-  const getFriendsLookingToPlay = (pageNum: number) => {
-    dispatch(friendsLookingToPlay(pageNum))
+  const getFriendsLookingToPlay = (friendsApiParam: FriendsApiParam) => {
+    dispatch(friendsLookingToPlay(friendsApiParam))
 
   };
 

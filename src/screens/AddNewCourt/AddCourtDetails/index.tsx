@@ -30,20 +30,55 @@ import { styles } from './styles';
 import UploadCourtImage from './UploadCourtImage';
 
 import AccordionSection from '@components/AccordionSection';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import CustomeDropDown from '@components/CustomeDropDown';
 import DynamicRadioButton from '@components/RadioButton';
+import { useStateAndCountry } from '@redux/hooks/useStateAndCountry';
+import { CourtDetails } from './Types';
+import { KeyboardType } from '@enums/ENUM';
+import { findCountryByTitle } from '../utils';
+import ToggleSwitch from '@components/ToggleSwitch';
+import { Labels } from '@constants/labels';
 
-const AddCourtDetails = ({
+interface Item {
+  id?: string;
+  isClub?: boolean;
+  toString?: () => string;
+}
+
+interface AddCourtDetailsProps {
+  onDetailsChange: (details: Partial<CourtDetails>) => void;
+  courtDetails: CourtDetails;
+}
+
+const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   onDetailsChange,
-  changeLocation,
   courtDetails,
-}: object) => {
+}) => {
   const { amenities } = useSelector(
     (state: RootState) => state?.reducer?.amenities,
   );
-  const { netlines } = useSelector(
+  const { courtType, courtSurface } = useSelector(
     (state: RootState) => state?.reducer?.netlines,
   );
+
   const { t } = useTranslation();
+  const { getAllCountries, getAllState } = useStateAndCountry();
+  const scrollViewRef = useRef<ScrollView>(null);
+
+  const { country, state, loading } = useSelector(
+    (state: RootState) => state?.reducer?.stateAndCountry,
+  );
+
+  useEffect(() => {
+    getAllCountries();
+  }, []);
+
+  useEffect(() => {
+    if (courtDetails?.country) {
+      getAllState({ country: courtDetails?.country });
+    }
+  }, [courtDetails?.country]);
 
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
   const [selectedCountry, setSelectedCountry] =
@@ -71,20 +106,64 @@ const AddCourtDetails = ({
     fetchCountryCodeList();
   }, []);
 
-  const handleVisibilityChange = item => {
-    onDetailsChange({ type: t(item?.label) });
+  const handleCourtType = useCallback(
+    (item: Item) => {
+      onDetailsChange({ type: t(item?.id || '') });
+    },
+    [onDetailsChange, t],
+  );
+
+  const handleIsCourtOrClub = useCallback(
+    (item: Item) => {
+      onDetailsChange({ is_club: item?.isClub ?? false });
+    },
+    [onDetailsChange],
+  );
+
+  const selectedAmenity = useCallback(
+    (item: any) => {
+      onDetailsChange({ amenity_ids: item });
+    },
+    [onDetailsChange],
+  );
+
+  const selectedCourtType = useCallback(
+    (item: any) => {
+      onDetailsChange({ court_type_ids: item });
+    },
+    [onDetailsChange],
+  );
+
+  const selectedSurface = useCallback(
+    (item: any) => {
+      onDetailsChange({ surface_feature_ids: item });
+    },
+    [onDetailsChange],
+  );
+
+  const selectedAccess = useCallback(
+    (item: Item) => {
+      onDetailsChange({ badges: item?.toString?.() || '' });
+    },
+    [onDetailsChange],
+  );
+
+  const handleAcceptReservation = (isEnabled: boolean) => {
+    onDetailsChange({ accepts_reservations: isEnabled });
   };
 
-  const selectedAmenity = item => {
-    onDetailsChange({ amenity_ids: item });
-  };
-  const selectedAccess = item => {
-    onDetailsChange({ badges: item });
-  };
+  useEffect(() => {
+    if (CountryCodeList.length > Length.length0 && courtDetails?.country) {
+      const result = findCountryByTitle(CountryCodeList, courtDetails.country);
+      setSelectedCountry(result);
+    }
+  }, [courtDetails?.country]);
 
   return (
     <View style={styles.container}>
+      <ActivityIndicatorComponent visible={loading} />
       <ScrollView
+        ref={scrollViewRef}
         style={styles.scrollStyle}
         showsVerticalScrollIndicator={false}>
         <Input
@@ -119,28 +198,51 @@ const AddCourtDetails = ({
           />
         </View>
         <View style={styles.inputContainerStyle}>
-          <Input
+          <Text
+            content={t('Labels.addCourt.Country')}
+            style={styles.label}></Text>
+          <CustomeDropDown
+            data={country?.map(item => ({
+              label: item,
+              value: item,
+            }))}
             value={courtDetails?.country}
-            onChangeText={value => onDetailsChange({ country: value })}
-            placeholder={'Labels.addCourt.CountryPlaceholder'}
-            label={'Labels.addCourt.Country'}
-            containerStyle={styles.innerInputStyle}
-            inputStyle={styles.inputStyle}
-            parentStyle={styles.parentStyle}
+            setValue={value => onDetailsChange({ country: value })}
+            placeholder={t('Labels.scramble.select')}
+            dropDownStyle={styles.dropDownStyle}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.placeholderStyle}
+            searchPlaceholder={'Search country'}
+            isSearchEnable={true}
+            inputSearchStyle={styles.countrySearchStyle}
+            autoScroll={false}
           />
         </View>
         <View style={styles.inputContainerStyle}>
-          <Input
+          <Text
+            content={t('Labels.addCourt.State')}
+            style={styles.label}></Text>
+          <CustomeDropDown
+            data={
+              state?.states?.length > Length.length0
+                ? state?.states?.map(item => ({
+                    label: item,
+                    value: item,
+                  }))
+                : []
+            }
             value={courtDetails?.state}
-            onChangeText={value => onDetailsChange({ state: value })}
-            placeholder={'Labels.addCourt.StatePlaceholder'}
-            label={'Labels.addCourt.State'}
-            containerStyle={styles.innerInputStyle}
-            inputStyle={styles.inputStyle}
-            parentStyle={styles.parentStyle}
+            setValue={value => onDetailsChange({ state: value })}
+            placeholder={t('Labels.addCourt.StatePlaceholder')}
+            dropDownStyle={styles.dropDownStyle}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.placeholderStyle}
+            searchPlaceholder={'Search country'}
+            isSearchEnable={false}
+            inputSearchStyle={styles.countrySearchStyle}
+            autoScroll={false}
           />
         </View>
-
         <View style={styles.inputContainerStyle}>
           <Input
             value={courtDetails?.zipcode}
@@ -194,6 +296,7 @@ const AddCourtDetails = ({
               containerStyle={styles.innerInputStyle}
               inputStyle={styles.inputStyle}
               parentStyle={styles.parentStyle}
+              maxLength={maxNumberLength}
             />
           </View>
         </View>
@@ -217,7 +320,7 @@ const AddCourtDetails = ({
           <DynamicRadioButton
             isRow={false}
             data={courtPublicPrivateData}
-            onSelectionChange={handleVisibilityChange}
+            onSelectionChange={handleCourtType}
           />
         </View>
         <View style={styles.divider} />
@@ -225,20 +328,32 @@ const AddCourtDetails = ({
         <DynamicRadioButton
           isRow={false}
           data={clubOrCourtData}
-          onSelectionChange={() => {}}
+          onSelectionChange={handleIsCourtOrClub}
         />
         <View style={styles.divider} />
-        <View>
+        <View style={[styles.toggleContainer]}>
+          <Text
+            style={styles.normalText}
+            content={'Labels.addCourt.AccessReservation'}
+          />
+          <ToggleSwitch
+            isToggled={courtDetails?.accepts_reservations}
+            onChangeToggle={handleAcceptReservation}
+          />
+        </View>
+
+        <View style={styles.inputContainerStyle24}>
           <Input
             value={courtDetails.number_of_indoor_courts}
             onChangeText={value =>
-              onDetailsChange({ number_of_indoor_courts: value })
+              onDetailsChange({ number_of_indoor_courts: Number(value) })
             }
             placeholder={'Labels.addCourt.numberPlaceholder'}
             label={'Labels.addCourt.NumberOfIndoreCourt'}
             containerStyle={styles.innerInputStyle}
             inputStyle={styles.inputStyle}
             parentStyle={styles.parentStyle}
+            keyboardType={KeyboardType.NUMBER_PAD}
           />
           <Text
             style={{ marginTop: Spacing.small4 }}
@@ -249,8 +364,9 @@ const AddCourtDetails = ({
           <Input
             value={courtDetails?.number_of_outdoor_courts}
             onChangeText={value =>
-              onDetailsChange({ number_of_outdoor_courts: value })
+              onDetailsChange({ number_of_outdoor_courts: Number(value) })
             }
+            keyboardType={KeyboardType.NUMBER_PAD}
             placeholder={'Labels.addCourt.numberPlaceholder'}
             label={'Labels.addCourt.NumberOfOutdoorCourt'}
             containerStyle={styles.innerInputStyle}
@@ -262,21 +378,36 @@ const AddCourtDetails = ({
             content={'Labels.addCourt.numberSubTitle'}
           />
         </View>
-
-        <View style={styles.inputContainerStyle24}>
-          <AccordionSection
-            title="Access"
-            items={courtAccessItems}
-            selectedValues={selectedAccess}
-          />
-        </View>
+        <View style={styles.divider} />
+        <AccordionSection
+          title={Labels.addCourt.Access}
+          items={courtAccessItems}
+          initialCheckedItems={courtDetails.badges}
+          selectedValues={selectedAccess}
+          isMultiSelect={false}
+        />
+        <View style={styles.divider} />
+        <AccordionSection
+          title={Labels.addCourt.Court_Type}
+          items={courtType?.data}
+          initialCheckedItems={courtDetails.court_type_ids}
+          selectedValues={selectedCourtType}
+        />
+        <View style={styles.divider} />
+        <AccordionSection
+          title={Labels.addCourt.Amenities}
+          items={amenities?.data}
+          initialCheckedItems={courtDetails.amenity_ids}
+          selectedValues={selectedAmenity}
+        />
         <View style={styles.divider} />
 
         <View>
           <AccordionSection
-            title="Amenities"
-            items={amenities?.data}
-            selectedValues={selectedAmenity}
+            title={Labels.addCourt.Surface}
+            items={courtSurface?.data}
+            initialCheckedItems={courtDetails.surface_feature_ids}
+            selectedValues={selectedSurface}
           />
         </View>
       </ScrollView>

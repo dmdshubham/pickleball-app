@@ -146,7 +146,11 @@ import { GameNotPlayingIcon } from './gameNotPlaying';
 import PickleballCom from './pickleballCom';
 import Fire from './fire';
 import PingPongPaddle from './pingPongPaddle';
-
+import { GameCardIcon } from './GameCardIcon';
+import { CopyIcon } from './copyIcon';
+import ThreeDots from './threeDots';
+import DefaultBoyImg from './defaultBoyImg';
+import DefaultGirlImg from './defaultGirlImg';
 export {
   ProfileEdit,
   Camera,
@@ -295,12 +299,16 @@ export {
   GameNotPlayingIcon,
   PickleballCom,
   Fire,
-  PingPongPaddle
+  PingPongPaddle,
+  GameCardIcon,
+  CopyIcon,
+  ThreeDots,
+  DefaultBoyImg,
+  DefaultGirlImg,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
 export const BG_LOGIN = require('./bgLogin.png');
-export const PICKLEBALL_LOGO = PickleballLogo;
 export const CHAT_USER_DEFAULT_PIC = require('./chatUserDefaultProfile.png');
 export const SPLASH_IMAGE = require('./splash.png');
 export const WON_GAME = require('./wonGame.png');
@@ -315,3 +323,6 @@ export const LOOKING_IMAGE = require('./lookingplay.png');
 export const INVITE_IMAGE = require('./invites.png');
 export const EVENT_IMAGE = require('./events.png');
 export const Home_Ad = require('./homeAd.png');
+export const Ping_Pong_Paddle = require('./pingpongpaddle.png');
+export const Fire_Emoji = require('./fire_emoji.png');
+

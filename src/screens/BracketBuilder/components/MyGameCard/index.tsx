@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import { t } from 'i18next';
 import Text from '@components/Text';
 import { rf } from '@utils/commonUtils';
@@ -14,16 +13,21 @@ import {
 } from '@constants/common';
 import { Location_marker, VerticalDotsIcon } from '@assets/images';
 import { GameCardItemProps } from '../../types';
-import { gameCardStyles, inviteCardStyles } from '../../styles';
+import {
+  bracketBuilderStyles,
+  gameCardStyles,
+  inviteCardStyles,
+} from '../../styles';
 import {
   GameCardOptionsData,
   GameCardOrganizerOptionsData,
+  OrganizerOptionsWithoutGameDay,
 } from '../../../../data/DummyDataList';
 import AbsoluteOptions from '../AbsoluteOptions';
 import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
 import Players from '@assets/images/players';
-import ClubIcon from '@assets/images/clubIcon';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 
 const GameCard = ({
   gameTitle,
@@ -36,15 +40,15 @@ const GameCard = ({
   onPressOptions,
   onPressGame,
   isOrganizer,
+  isNeverRepeated,
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
 
   return (
     <TouchableOpacity
-      activeOpacity={Opacity.opacity5}
       onPress={() => onPressGame()}
-      style={[gameCardStyles.gameCardContainer]}>
-      <View style={gameCardStyles.inviteGameCard}>
+      style={gameCardStyles.gameCardContainer}>
+      <View style={[gameCardStyles.inviteGameCard, gameCardStyles.zIndex1]}>
         <View
           style={[
             gameCardStyles.myGamePlayersRowContainer,
@@ -54,14 +58,18 @@ const GameCard = ({
             fontSize={rf(FontSizes.fontMedium1)}
             fontFamily={Fonts.workSansMedium}
             color={Color.white}
+            numberOfLines={CountInt.count1}
             content={date}
+            style={bracketBuilderStyles.width90Percentage}
           />
-          <TouchableOpacity
-            style={gameCardStyles.verticalDotsWrapper}
-            onPress={() => setShowOptions(!showOptions)}
-            activeOpacity={Opacity.opacity7}>
-            <VerticalDotsIcon />
-          </TouchableOpacity>
+          {isNeverRepeated && !isOrganizer ? null : (
+            <TouchableOpacity
+              style={gameCardStyles.verticalDotsWrapper}
+              onPress={() => setShowOptions(!showOptions)}
+              activeOpacity={Opacity.opacity7}>
+              <VerticalDotsIcon />
+            </TouchableOpacity>
+          )}
           {showOptions ? (
             <AbsoluteOptions
               onClickMenuItem={item => {
@@ -69,7 +77,11 @@ const GameCard = ({
                 onPressOptions(item);
               }}
               data={
-                isOrganizer ? GameCardOrganizerOptionsData : GameCardOptionsData
+                isOrganizer
+                  ? isNeverRepeated
+                    ? OrganizerOptionsWithoutGameDay
+                    : GameCardOrganizerOptionsData
+                  : GameCardOptionsData
               }
               isVisible={showOptions}
             />

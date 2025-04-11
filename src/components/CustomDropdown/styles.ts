@@ -1,6 +1,7 @@
 import {
   Alignment,
   BorderRadius,
+  BorderWidth,
   Color,
   Flex,
   FlexDirection,
@@ -50,12 +51,14 @@ export default StyleSheet.create({
     paddingHorizontal: Spacing.medium4,
     marginHorizontal: Spacing.medium4,
     marginTop: Spacing.medium4,
+    borderWidth: BorderWidth.extraSmall03,
+    borderColor: Color.aquaMarine1,
   },
   contentView: { marginLeft: Spacing.medium1 },
   cardTitle: {
     fontFamily: Fonts.workSansMedium,
     color: Color.white,
-    fontSize: FontSizes.fontMedium3,
+    fontSize: FontSizes.fontMedium2,
     lineHeight: Height.height24,
   },
   cardSubtitle: {

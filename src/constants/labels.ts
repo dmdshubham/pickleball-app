@@ -61,7 +61,7 @@ export const Buttons = {
   DECLINE: 'Decline',
   COMPLETE: 'Complete',
   CREATE: 'Create',
-  SAVE_GROUP_SETTING: 'Save group settings',
+  SAVE_POOL_SETTING: 'Save pool settings',
   INVITE_PLAYERS: 'Invite Players',
   SAVE_CHANGES: 'Save changes',
   DUPLICATE: 'Duplicate',
@@ -218,6 +218,7 @@ export const Labels = {
     Rate_Yourself_Sub_Heading:
       'Not an issue! You can still match games in PickleballGo without a DUPR ID, but to help us create the optimal matchups, sign up for DUPR here - completely free.',
     Singles: 'Singles',
+    Doubles: 'Doubles',
     Skinny_Singles: 'Skinny Singles',
     Mixed_Doubles: 'Mixed Doubles',
     What_Rating_Am_I: 'What rating am I?',
@@ -237,6 +238,10 @@ export const Labels = {
     Pro_Note:
       'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
     Dupr: 'Dupr',
+    DuprLoading: 'Loading DUPR...',
+    DuprSync: 'Syncing your data...',
+    DuprSyncDesc:
+      'Your DUPR account details are currently syncing with PickleballGo.',
     Help: 'Help',
     Dupr_Success_Msg: 'Your DUPR account has connected successfully!',
     Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.',
@@ -270,10 +275,11 @@ export const Labels = {
       'Allow access to your location to see all the courts near you.',
     NoLocationFriendsText:
       'Allow access to your location to see all the friends near you.',
-    CourtAndClub:'Clubs & Courts',
-    LookingToPlay:'Looking to play',
-    ShowOnlyFavorites:'Show only favorites',
-    EmptyCourt: 'No Clubs or Courts available right now'
+    CourtAndClub: 'Clubs & Courts',
+    LookingToPlay: 'Looking to play',
+    ShowOnlyFavorites: 'Show only favorites',
+    EmptyCourt: 'No Clubs or Courts available right now',
+    nearByGames: 'nearByGames',
   },
   gameScreen: {
     Game: 'Game',
@@ -316,6 +322,7 @@ export const Labels = {
     tomorrow: 'Tomorrow',
     gameTime: 'at 7:00am',
     numberOfGames: 'Number of Games',
+    mySchedule: 'My Schedule',
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -345,6 +352,7 @@ export const Labels = {
     PlayingPickleball: 'playing pickleball',
     newsError: 'Invalid Url',
     Advertise: 'Advertise',
+    CreateGameNow: 'Create a Game Now',
   },
   availability: {
     Availability_Header: 'When do you play?',
@@ -415,6 +423,8 @@ export const Labels = {
     All_Available_Times: 'All my available times',
     pleaseSelect: 'Please select courts and availability.',
     Loading_More: '"Loading more..."',
+    on: 'On',
+    off: 'Off',
   },
   savedGames: {
     winnerNote: 'Congrats, you won your game!',
@@ -433,6 +443,8 @@ export const Labels = {
     nickname: 'Nickname',
     university: 'University',
     emailExample: 'e.g. johndoe@university.com',
+    notConnected: 'Not Connected',
+    startImportingContacts: 'Start importing contacts',
     addStudentNote:
       'Please add your student email address to be added to your University’s Pickleball group.',
     updateYourProfile: 'Update your profile here.',
@@ -450,6 +462,19 @@ export const Labels = {
     personalInfo: 'Personal info',
     playerProfile: 'Player profile',
     bio: 'Bio',
+    myGroups: 'My Groups',
+    friends: 'Friends',
+    myGames: 'My Games',
+    pendingResults: 'Pending results',
+    clubsNCourts: 'Clubs & Courts',
+    ghostMode: 'Ghost mode',
+    showQRCode: 'Show QR Code',
+    scanQRCode: 'Scan QR Code',
+    blockedAccounts: 'Blocked accounts',
+    organizer: 'Organizer',
+    unblock: 'Unblock',
+    blockedAccountDesc:
+      'Anywhere you can search for a player in PBGO blocked accounts will not be able to search for you. In addition their accounts will not show when you search.',
     tellUsAboutYourSelf: 'Tell us more about yourself...',
     gender: 'Gender',
     distanceWilling: 'Distance willing to travel',
@@ -493,7 +518,7 @@ export const Labels = {
     },
   },
   addCourt: {
-    Add_New_Court: 'Add a new court',
+    Add_New_Court: 'Add a new court or club',
     Fill_Court_Details: 'Fill in the court details.',
     Court_Name: 'Court Name',
     Number: 'Number of courts',
@@ -507,6 +532,12 @@ export const Labels = {
     Private: 'Private',
     Update_Court: 'Update court image',
     Add_Court: 'Add court image',
+    Court_Type: 'Court Types',
+    Surface: 'Surface',
+    Access: 'Access',
+    Show: 'Show',
+    Court_Number: 'Number',
+    AccessReservation: 'This location accepts reservations',
   },
   exploreCourtScreen: {
     Filters: 'Filters',
@@ -621,8 +652,10 @@ export const Labels = {
     following: 'Following',
     profile: 'Profile',
     share: 'Share',
+    shareYourProfile: 'Share your profile',
     unfollow: 'Unfollow',
     block: 'Block',
+    blocked: 'Blocked',
     blockList: 'Blocked account',
     report: 'Report',
     confirmAction: 'Are you sure you want to {action} this user?',
@@ -648,6 +681,7 @@ export const Labels = {
     resultsRecorded: 'Results Recorded',
     resultsPending: 'Results Pending',
     recordResults: 'Record results',
+    noUserFound: 'No user found',
   },
   scramble: {
     scrambleTitle: 'Scramble',
@@ -732,6 +766,7 @@ export const ApiKeys = {
   LONGITUDE: 'longitude',
   CITY: 'city',
   STATE: 'state',
+  COUNTRY: 'country',
 };
 
 export const InputFieldError = {

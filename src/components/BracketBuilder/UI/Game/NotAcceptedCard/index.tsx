@@ -172,7 +172,7 @@ const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
           <Text
             content={`Age: ${
               gameData?.age_range_from === CountInt.countMinus1
-                ? t('Labels.brackets.any')
+                ? t('Labels.scramble.any')
                 : gameData?.age_range_from + ' - ' + gameData?.age_range_to
             }`}
             fontFamily={Fonts.workSansMedium}

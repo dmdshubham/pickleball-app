@@ -1,4 +1,4 @@
-import { Length } from '@constants/common';
+import { Fonts, FontSizes, Length, Spacing } from '@constants/common';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
@@ -83,7 +83,7 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
   const tabsArray = Object.values(tabs);
 
   return (
-    <View>
+    <View style={styles.container}>
       <ScrollView
         ref={scrollViewRef}
         horizontal
@@ -103,6 +103,9 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
               },
             ]}>
             <Text
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              lineHeight={Spacing.large3}
               content={tab.label}
               style={[
                 styles.tabText,
