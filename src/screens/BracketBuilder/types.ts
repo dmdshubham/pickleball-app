@@ -181,6 +181,7 @@ export interface EditableScoreCardProp {
   isOrganizer?: boolean;
   isGameCancelled?: boolean;
   onPressUnCancel?: () => void;
+  showScoreFormat?: boolean;
 }
 
 export interface RoundScoresFormatProps {
