@@ -999,6 +999,21 @@ export const letterCount = {
   five: 'five',
 };
 
+export const PAYWALL_OFFERINGS = {
+  ADD_COURT: 'Add Court',
+  PRIVATE_PICKUP_GAMES: 'Private Pickup Games',
+  CHAT: 'Chat',
+  FRIENDS_PUBLIC_OPTION: 'Friends Public Option',
+  GHOST_MODE: 'Ghost Mode',
+  PLAYOFFS: 'Playoffs',
+  MORE_PRIVATE_GROUPS: 'More Private Groups',
+  BANNER_ADS: 'Banner Ads',
+  PICKUP_GAMES_MIN_PLAYERS: 'Pickup Game Min Players',
+  RECURRING_GAME_DAY: 'Recurring Game Day',
+  SEARCH_DISTANCE: 'Search Distance',
+  DEFAULT: 'Default'
+}
+
 export const pickupGameTabs = {
   matches: 'matches',
   pools: 'pools',
