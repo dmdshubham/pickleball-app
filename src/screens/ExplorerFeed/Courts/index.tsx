@@ -55,6 +55,7 @@ import {
   Fonts,
   Length,
   MapRadius,
+  PAYWALL_OFFERINGS,
   PointValue,
   Spacing,
   Timeout,
@@ -72,6 +73,8 @@ import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import RNCheckBox from '@components/Checkbox';
 import EmptyCourt from '@components/EmptyCourt';
+import { presentPaywall } from '@utils/presentPaywall';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
 const Courts = ({
   refreshController,
@@ -118,6 +121,8 @@ const Courts = ({
     selectedLocation?.longitude,
     favCourtIds,
   );
+  const { currentOffering } = useRevenueCatHook(); 
+
 
   useEffect(() => {
     if (
@@ -195,11 +200,15 @@ const Courts = ({
     setIsListView(prevState => !prevState);
   }, []);
 
-  const addCourtPress = () => {
+  const addCourtPress = async () => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
-      navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+      // TODO: if user not subscribed then paywall triggers
+      // const paywallSuccess = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.ADD_COURT);
+      // if (paywallSuccess) {
+        navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+      //}
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
       screenName: EXPLORE_FEED,
@@ -236,7 +245,7 @@ const Courts = ({
     try {
       const position = await getCurrentPosition();
       setLocation(position);
-    } catch (error) {}
+    } catch (error) { }
   }, []);
 
   useEffect(() => {
@@ -327,7 +336,7 @@ const Courts = ({
               <Pressable
                 onPress={handleCheckBox}
                 style={styles.checkItemContainer}>
-                <RNCheckBox callBack={() => {}} value={isFavoriteChecked} />
+                <RNCheckBox callBack={() => { }} value={isFavoriteChecked} />
                 <Text
                   content={t('Labels.exploreScreen.ShowOnlyFavorites')}
                   style={[globalStyles.header2, styles.marginLeft8]}
@@ -352,7 +361,7 @@ const Courts = ({
           ) : null}
           <View style={styles.subContainer}>
             {(!loading && filteredData?.length === Length.length0) ||
-            filteredData === null ? (
+              filteredData === null ? (
               <ScrollView
                 refreshControl={
                   <RefreshControl

@@ -2,18 +2,20 @@ import { PickleballGo } from '@assets/images';
 import PlusLogo from '@assets/images/plusLogo';
 import Card from '@components/Card';
 import Text from '@components/Text';
-import { Color, CountInt, Percentages } from '@constants/common';
+import { Color, CountInt, PAYWALL_OFFERINGS, Percentages } from '@constants/common';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import ColorPalette from '@styles/theme/Palette';
 import { useEffect, useState } from 'react';
-import RevenueCatUI, { PAYWALL_RESULT } from 'react-native-purchases-ui';
+import { presentPaywall } from '@utils/presentPaywall';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
 const AdvertiseView = () => {
   const [fontColor, setFontColor] = useState<string>(Color.white);
   const [backgroundColor, setBackgroundColor] = useState<string>(
     Color.chineseBlack,
   );
+  const { currentOffering } = useRevenueCatHook(); 
 
   const getBackgroundColor = () => {
     const colors = [
@@ -36,45 +38,8 @@ const AdvertiseView = () => {
     getBackgroundColor();
   }, []);
 
-  async function presentPaywall(): Promise<boolean> {
-    // Present paywall for current offering:
-    const paywallResult: PAYWALL_RESULT = await RevenueCatUI.presentPaywall();
-    // or if you need to present a specific offering:
-    // const paywallResult: PAYWALL_RESULT = await RevenueCatUI.presentPaywall({
-    //   offering: offering, // Optional Offering object obtained through getOfferings
-    // });
-
-    console.log('paywallResult', paywallResult);
-
-    switch (paywallResult) {
-    case PAYWALL_RESULT.NOT_PRESENTED:
-    case PAYWALL_RESULT.ERROR:
-    case PAYWALL_RESULT.CANCELLED:
-      return false;
-    case PAYWALL_RESULT.PURCHASED:
-    case PAYWALL_RESULT.RESTORED:
-      return true;
-    default:
-      return false;
-    }
-  }
-
-  // async function presentPaywallIfNeeded() {
-  //   // Present paywall for current offering:
-  //   const paywallResult: PAYWALL_RESULT =
-  //     await RevenueCatUI.presentPaywallIfNeeded({
-  //       requiredEntitlementIdentifier: 'pro',
-  //     });
-  //   // If you need to present a specific offering:
-  //   const paywallResult: PAYWALL_RESULT =
-  //     await RevenueCatUI.presentPaywallIfNeeded({
-  //       offering: offering, // Optional Offering object obtained through getOfferings
-  //       requiredEntitlementIdentifier: 'pro',
-  //     });
-  // }
-
   return (
-    // <TouchableOpacity onPress={presentPaywall}> TODO: will do it in the upcoming PR
+    <TouchableOpacity onPress={async () => await presentPaywall(currentOffering, PAYWALL_OFFERINGS.DEFAULT)}>
     <Card
       cardStyle={[styles.container, { backgroundColor: backgroundColor }]}>
       <PickleballGo width={Percentages.percent35} />
@@ -86,7 +51,7 @@ const AdvertiseView = () => {
         style={[styles.text, { color: fontColor }]}
       />
     </Card>
-    // </TouchableOpacity>
+    </TouchableOpacity>
   );
 };
 export default AdvertiseView;
