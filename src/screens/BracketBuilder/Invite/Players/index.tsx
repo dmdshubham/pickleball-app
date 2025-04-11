@@ -37,7 +37,6 @@ import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
 import { useDispatch } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
 
-// const InvitePlayers = ({ gameId, gameDayId }: FriendsGameInviteProps) => {
 const InvitePlayers = ({
   route,
 }: {

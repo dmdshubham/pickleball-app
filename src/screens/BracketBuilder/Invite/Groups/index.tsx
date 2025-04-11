@@ -135,7 +135,7 @@ const InviteGroups = ({
         scrollEnabled={true}
         renderItem={renderGroups}
         contentContainerStyle={styles.playerList}
-        ListEmptyComponent={gameEmptyList()}
+        ListEmptyComponent={!loading ? gameEmptyList() : null}
       />
     </View>
   );

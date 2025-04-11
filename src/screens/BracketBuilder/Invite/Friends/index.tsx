@@ -20,6 +20,7 @@ import {
   FontSizes,
   Length,
   PointValue,
+  Spacing,
   Timeout,
 } from '@constants/common';
 
@@ -275,14 +276,14 @@ const InviteFriends = ({
         </View>
         <View style={playerSearchModalStyles.friendsContainer}>
           <FlatList
-            data={[]}
+            data={filteredList}
             extraData={rerenderFlag}
             keyExtractor={item => item?.uuid}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
             scrollEnabled={true}
             renderItem={renderFriends}
-            contentContainerStyle={{ marginBottom: 10 }}
+            contentContainerStyle={{ marginBottom: Spacing.medium1 }}
             ListEmptyComponent={
               <View style={playerSearchModalStyles.emptyListContainer}>
                 {gameEmptyList()}
