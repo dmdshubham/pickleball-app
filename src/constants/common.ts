@@ -85,7 +85,14 @@ export enum Color {
   raisinCharcoal = ' #24222B',
   transparentGrey90Per = 'rgba(103, 101, 109, 0.9)',
   velvetSmoke60Per = 'rgba(47, 43, 58, 0.5)',
-  lightGray= '#717680'
+  lightGray = '#717680',
+}
+
+export enum POSITION {
+  top = 'top',
+  left = 'left',
+  right = 'right',
+  bottom = 'bottom',
 }
 
 export enum BorderRadius {
@@ -1011,8 +1018,8 @@ export const PAYWALL_OFFERINGS = {
   PICKUP_GAMES_MIN_PLAYERS: 'Pickup Game Min Players',
   RECURRING_GAME_DAY: 'Recurring Game Day',
   SEARCH_DISTANCE: 'Search Distance',
-  DEFAULT: 'Default'
-}
+  DEFAULT: 'Default',
+};
 
 export const pickupGameTabs = {
   matches: 'matches',
