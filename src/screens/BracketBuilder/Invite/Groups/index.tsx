@@ -1,19 +1,26 @@
-import Button from '@components/Button';
-import { ButtonRole, Color, CountInt, Length } from '@constants/common';
-import { useGetUserGroups } from '@redux/hooks/useGetUserGroups';
-import GroupGameInvite from '@screens/GameInvite/GroupGameInvite';
-import React, { useEffect, useMemo, useState } from 'react';
-import { View } from 'react-native';
-import { styles } from './style';
-import { useGameInvite } from '@redux/hooks/useGameInvite';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { useIsFocused } from '@react-navigation/native';
-import { GroupsState } from '../types';
+import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
+import Text from '@components/Text';
+import {
+  Color,
+  Fonts,
+  FontSizes,
+  FontWeight,
+  Percentages,
+} from '@constants/common';
 import { Status } from '@enums/ENUM';
-import { INVITE_SUCCESS } from '@constants/screens';
-import { navigate } from '@utils/navUtils';
-import { useDispatch } from 'react-redux';
+import { useIsFocused } from '@react-navigation/native';
+import { useGameInvite } from '@redux/hooks/useGameInvite';
+import { useGetUserGroups } from '@redux/hooks/useGetUserGroups';
 import { resetPickupGameInviteData } from '@redux/reducers/inviteToGameSlice';
+import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
+import { GroupProps } from '@screens/GameInvite/types';
+import React, { useEffect, useState } from 'react';
+import { FlatList, TouchableOpacity, View } from 'react-native';
+import { useDispatch } from 'react-redux';
+import { GroupsState } from '../types';
+import { styles } from './style';
+import { rf } from '@utils/commonUtils';
 
 const InviteGroups = ({
   route,
@@ -23,12 +30,13 @@ const InviteGroups = ({
   const isFocus = useIsFocused();
   const { gameId, gameDayId } = route.params;
 
-  const [selectedGroups, setSelectedGroups] = useState<number[]>([]);
   const dispatch = useDispatch();
   const [groupData, setGroupData] = useState<GroupsState>({ groups: [] });
   const { userGroupData, getUserGroups, loading } = useGetUserGroups();
   const { pickupGameInviteGroups, pickupGameInviteData } = useGameInvite();
+  const [invitedGroupData, setInvitedGroupData] = useState({});
   const isFocused = useIsFocused();
+  const [rerenderFlag, setRerenderFlag] = useState(false);
 
   useEffect(() => {
     getUserGroups();
@@ -38,56 +46,97 @@ const InviteGroups = ({
     setGroupData(userGroupData);
   }, [userGroupData]);
 
-  const onGroupSelect = (groupId: number) => {
-    if (selectedGroups.indexOf(groupId) !== -CountInt.count1) {
-      setSelectedGroups(selectedGroups.filter(id => id !== groupId));
-    } else {
-      setSelectedGroups([...selectedGroups, groupId]);
-    }
-  };
-  const handleSendInvite = () => {
+  const handleSendInvite = item => {
+    setInvitedGroupData(item);
     pickupGameInviteGroups({
       gameId,
-      group_id: selectedGroups,
+      group_id: [item.id],
       gameDayId: gameDayId,
     });
   };
 
-  const isButtonDisabled = useMemo(() => {
-    return selectedGroups.length === Length.length0;
-  }, [selectedGroups.length, Length.length0]);
-
-  const invite = useMemo(() => {
-    return userGroupData.filter(item => selectedGroups.includes(item.id));
-  }, [userGroupData, selectedGroups]);
+  const updateInvitationStatus = newData => {
+    setGroupData(prevList =>
+      prevList.map(item =>
+        item.id === newData?.id ? { ...item, is_invited: true } : item,
+      ),
+    );
+    setRerenderFlag(prev => !prev);
+  };
 
   useEffect(() => {
     if (pickupGameInviteData === Status.SUCCESS && isFocused) {
-      navigate(INVITE_SUCCESS, {
-        inviteMemberList: invite,
-      });
+      invitedGroupData;
+      updateInvitationStatus(invitedGroupData);
     }
     return () => {
       dispatch(resetPickupGameInviteData());
     };
   }, [pickupGameInviteData, isFocused]);
 
+  const renderGroups = ({ item }: { item: GroupProps; index: number }) => {
+    return (
+      <View style={styles.container}>
+        <View style={styles.groupContainer}>
+          <OverlappingProfileCircles images={[item.group_image]} />
+          <Text
+            content={item.group_name}
+            fontSize={FontSizes.fontMedium1}
+            fontFamily={Fonts.workSansMedium}
+            style={styles.groupName}
+            numberOfLines={1}
+          />
+        </View>
+        <View style={{ width: Percentages.percent25 }}>
+          {!item?.is_invited ? (
+            <TouchableOpacity
+              style={playerSearchModalStyles.inviteContainer}
+              onPress={() => handleSendInvite(item)}>
+              <Text
+                content="Invite"
+                fontSize={FontSizes.fontMedium1}
+                style={{ fontWeight: FontWeight.medium }}
+                color={Color.black}></Text>
+            </TouchableOpacity>
+          ) : (
+            <View style={playerSearchModalStyles.invitedContainer}>
+              <Text
+                content="Invited"
+                fontSize={FontSizes.fontMedium1}
+                style={{ fontWeight: FontWeight.medium }}
+                color={Color.white}></Text>
+            </View>
+          )}
+        </View>
+      </View>
+    );
+  };
+
+  const gameEmptyList = () => {
+    return (
+      <View style={styles.listEmptyContainer}>
+        <Text
+          color={Color.lightWhite}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={rf(FontSizes.fontMedium1)}
+          content="Labels.brackets.noGroupToShowYet"
+          fontWeight={FontWeight.medium}
+        />
+      </View>
+    );
+  };
   return (
     <View style={styles.friendsContainer}>
       {loading ? <ActivityIndicatorComponent visible={loading} /> : null}
-      <GroupGameInvite
-        onGroupSelect={onGroupSelect}
-        userGroups={groupData ?? []}
+      <FlatList
+        data={groupData}
+        extraData={rerenderFlag}
+        keyExtractor={(_, index) => index.toString()}
+        scrollEnabled={true}
+        renderItem={renderGroups}
+        contentContainerStyle={styles.playerList}
+        ListEmptyComponent={gameEmptyList()}
       />
-      <View style={styles.buttonContainer}>
-        <Button
-          onPress={handleSendInvite}
-          color={Color.chineseBlack}
-          role={isButtonDisabled ? ButtonRole.default : ButtonRole.primary}
-          disabled={isButtonDisabled}
-          title={'Labels.brackets.sendInvites'}
-        />
-      </View>
     </View>
   );
 };

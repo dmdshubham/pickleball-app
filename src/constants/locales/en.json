@@ -95,7 +95,7 @@
     "OPT_IN": "Opt in",
     "WAIT_LIST": "Waitlist",
     "COMPLETE_AND_START_PLAYOFF": "Complete & start playoffs",
-    "CONFIRMED":"Confirmed"
+    "CONFIRMED": "Confirmed"
   },
 
   "Placeholders": {
@@ -945,12 +945,12 @@
       "ratings": "Ratings: {{ratings}}",
       "noPlayersMarked": "No player is marked as",
       "confirmTheResults": "Confirm the results",
-      "confirmPendingResultDesc":"You are about to confirm the results. Are you sure you want to confirm?",
-      "declineTheResults":"Decline the results",
-      "declineResultDesc":"You are about to decline the results. Are you sure you want to decline?",
-      "pendingResults":"Pending Results",
-      "pendingResultsDesc":"Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” process in PickleballGo",
-      "noPendingResults":"No pending results at the moment.",
+      "confirmPendingResultDesc": "You are about to confirm the results. Are you sure you want to confirm?",
+      "declineTheResults": "Decline the results",
+      "declineResultDesc": "You are about to decline the results. Are you sure you want to decline?",
+      "pendingResults": "Pending Results",
+      "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” process in PickleballGo",
+      "noPendingResults": "No pending results at the moment.",
       "invitePLayers": "Invite players",
       "poolDescription": "This is the pool the player participated in",
       "winPercentInfo": "The percentage of wins based on all games played",
@@ -964,7 +964,9 @@
       "headToHeadPercentage": "(Head to Head Point Differential Percentage)",
       "headToHeadPercentageInfo": "The point differential percentage within just the head to head matches. ((H2H Points Earned - H2H Points Against) / H2H Points Possible) × 100",
       "earnedAndAgainst": "(Earned and Against)",
-      "earnedAndAgainstInfo": "Total points earned and points against based on all games played"
+      "earnedAndAgainstInfo": "Total points earned and points against based on all games played",
+      "noGroupToShowYet": "No group to show yet",
+      "noFriendsToShowYet": "No friends to show yet"
     },
     "toast": {
       "success": "Success",

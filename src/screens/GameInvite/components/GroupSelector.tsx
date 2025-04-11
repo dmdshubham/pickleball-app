@@ -10,23 +10,23 @@ import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 const GroupSelector = ({
   groupName,
   groupProfileImages,
-  onSelect
+  onSelect,
 }: GroupSelectorProps) => {
-  const [isSelected, setIsSelected] = useState(false)
+  const [isSelected, setIsSelected] = useState(false);
   const getSelectionIcon = () => {
     if (isSelected) {
-      return <RadioSelected />
+      return <RadioSelected />;
     }
-    return <RadioUnseleted />
-  }
+    return <RadioUnseleted />;
+  };
 
   const onSelectPress = () => {
-    setIsSelected(prev => !prev)
-    onSelect && onSelect()
-  }
+    setIsSelected(prev => !prev);
+    onSelect && onSelect();
+  };
 
   return (
-    <TouchableOpacity onPress={onSelectPress} style={styles.container} >
+    <TouchableOpacity onPress={onSelectPress} style={styles.container}>
       <View style={styles.groupContainer}>
         <OverlappingProfileCircles images={groupProfileImages} />
         <Text
@@ -36,9 +36,10 @@ const GroupSelector = ({
           style={styles.groupName}
         />
       </View>
-      {getSelectionIcon()}
+
+      {/* {getSelectionIcon()} */}
     </TouchableOpacity>
-  )
+  );
 };
 
 export default GroupSelector;

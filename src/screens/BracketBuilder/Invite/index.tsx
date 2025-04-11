@@ -1,48 +1,41 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   KeyboardAvoidingView,
   SafeAreaView,
   StatusBar,
   View,
 } from 'react-native';
-import { useTranslation } from 'react-i18next';
 
+import ScanQRIcon from '@assets/images/scanQRIcon';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import CommonAlertModal from '@components/CommonAlertModal';
 import Header from '@components/Header';
+import Text from '@components/Text';
 import {
-  Color,
   DateFormat,
   FlexDirection,
   Fonts,
   FontSizes,
   Timeout,
 } from '@constants/common';
-import { useFocusEffect, useRoute } from '@react-navigation/native';
-import globalStyles from '@styles/globalStyles';
-import { goBack, navigate } from '@utils/navUtils';
-import { isiOS } from '@constants/platform';
-import { BehaviourType, Status } from '@enums/ENUM';
-import InviteTopTab from './inviteTopTab';
-import { styles } from './style';
-import PlayerSearchModal from '../components/PlayerSearchModal';
-import { setFriendsToInviteInfo } from '@redux/reducers/inviteToGameSlice';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '@redux/store';
-import { AddFriendsToInviteProps } from '../../../types/common';
-import { UserProfileLink } from '../../../data/DummyDataList';
-import useGetUserProfile from '@redux/hooks/useGetUserProfile';
-import { updateScannedUserData } from '../../../models/playerModel';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { useGameInvite } from '@redux/hooks/useGameInvite';
-import ScanQRIcon from '@assets/images/scanQRIcon';
-import QrCodeModal from './QrCodeModal';
-import CommonAlertModal from '@components/CommonAlertModal';
-import { friendListStyles } from './Friends/styles';
-import Text from '@components/Text';
-import { rf } from '@utils/commonUtils';
-import moment from 'moment';
-import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
-import * as screens from '@constants/screens';
 import { Labels } from '@constants/labels';
+import { isiOS } from '@constants/platform';
+import * as screens from '@constants/screens';
+import { BehaviourType, Status } from '@enums/ENUM';
+import { useFocusEffect, useRoute } from '@react-navigation/native';
+import { useGameInvite } from '@redux/hooks/useGameInvite';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import globalStyles from '@styles/globalStyles';
+import { rf } from '@utils/commonUtils';
+import { goBack, navigate } from '@utils/navUtils';
+import moment from 'moment';
+import { UserProfileLink } from '../../../data/DummyDataList';
+import PlayerSearchModal from '../components/PlayerSearchModal';
+import InviteTopTab from './inviteTopTab';
+import { friendListStyles } from './Players/styles';
+import QrCodeModal from './QrCodeModal';
+import { styles } from './style';
 
 const InviteFriendsGroupContact = () => {
   const { t } = useTranslation();
@@ -125,7 +118,7 @@ const InviteFriendsGroupContact = () => {
       <KeyboardAvoidingView
         style={globalStyles.flex1}
         behavior={isiOS ? BehaviourType.PADDING : BehaviourType.HEIGHT}>
-        <StatusBar backgroundColor={Color.chineseBlack} />
+        <StatusBar />
         <View style={styles.container}>
           <Header
             goBack={() => goBack()}

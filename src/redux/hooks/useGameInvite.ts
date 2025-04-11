@@ -26,11 +26,6 @@ export const useGameInvite = () => {
     joinGameStatus
   } = useSelector((state: RootState) => state.reducer.inviteToGame);
 
-  useEffect(() => {
-    if (gameInviteData) {
-      dispatch(resetGameInviteData());
-    }
-  }, [gameInviteData]);
 
   const inviteFriends = (params: GameInviteEndpointParams) => {
     dispatch(inviteFriendsToGame(params));
