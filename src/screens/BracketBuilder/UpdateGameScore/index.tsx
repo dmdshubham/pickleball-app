@@ -40,7 +40,7 @@ import EditableScoreCard from '../components/EditableScoreCard';
 import { updateScoreStyles } from './styles';
 import Text from '@components/Text';
 import CommonAlertModal from '@components/CommonAlertModal';
-import { isAndroid, isiOS } from '@constants/platform';
+import { t } from 'i18next';
 
 interface UpdateMatchScoreTypeProp {
   poolId: string;
@@ -221,10 +221,14 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                   scoreFormatId={matchInfo?.score_format_uuid}
                   roundScores={matchInfo?.scores}
                   disabledScoreClick
-                  isUpdateScore={true}
+                  isUpdateScore={false}
                   style={updateScoreStyles.scoreCardStyle}
                   onScoreChange={score => setMatchScores(score)}
                   matchResults={result => setResults(result)}
+                  showScoreFormat
+                  topLeftText={t('Labels.brackets.match', {
+                    number: matchInfo?.match_number,
+                  })}
                 />
                 {filterScoreFormat &&
                   filterScoreFormat?.[CountInt.count0]?.max_games >
