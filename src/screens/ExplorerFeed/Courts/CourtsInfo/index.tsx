@@ -27,7 +27,7 @@ const CourtsInfo = () => {
       case CourtDetailTabsEnum.details:
         return <CourtDetail />;
       case CourtDetailTabsEnum.schedule:
-        return <ComingUp />;
+        return <CourtSchedule />;
       case CourtDetailTabsEnum.chat:
         return <ComingUp />;
       default:

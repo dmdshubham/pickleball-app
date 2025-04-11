@@ -320,7 +320,8 @@
       "SearchCourtOfClub": "Search Court or club",
       "SearchGames": "Search Games",
       "SearchFriends": "Search Friends",
-      "SearchLookingToPlay": "Search Looking to play"
+      "SearchLookingToPlay": "Search Looking to play",
+      "editSchedule": "Edit schedule"
     },
     "gameScreen": {
       "Game": "Game",
