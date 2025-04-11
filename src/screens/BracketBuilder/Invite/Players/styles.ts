@@ -127,4 +127,10 @@ export const friendListStyles = StyleSheet.create({
     justifyContent: Alignment.center,
     height: Height.height30,
   },
+  listEmptyContainer: {
+    backgroundColor: Color.greyDark,
+    justifyContent: Alignment.center,
+    padding: rw(Spacing.medium4),
+    borderRadius: BorderRadius.medium4,
+  },
 });

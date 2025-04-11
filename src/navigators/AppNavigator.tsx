@@ -61,7 +61,7 @@ import GameDayDetails from '@screens/BracketBuilder/GameDayDetails';
 import UserProfileNavigator from './UserProfileNavigator';
 import PlayerList from '@screens/BracketBuilder/PlayerList';
 import PendingResults from '@screens/UserProfile/PendingResults';
-import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
+import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/Basicinfo';
 
 const AppStack = createStackNavigator();
 

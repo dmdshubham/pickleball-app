@@ -142,7 +142,8 @@ const API_ENDPOINTS = {
   PICKUP_UPCOMING_GAME: `${PICKUP_GAME_ENDPOINT}/mypickup-games`,
   PICKUP_GAME_INVITES: `${PICKUP_GAME_ENDPOINT}/user/invited`,
   GAME_DAY: 'game-day',
-  PICKUP_SEARCH_USER: `${PICKUP_GAME_ENDPOINT}/search-user`,
+  PICKUP_SEARCH_USER: `/v1/users/friends`,
+  PICKUP_SEARCH_PLAYERS: `${PICKUP_GAME_ENDPOINT}/search-user`,
   GET_LEADER_BOARD_DATA: `${PICKUP_GAME_ENDPOINT}/standings?game_day_id=`,
   GAME_COMPLETE: `${PICKUP_GAME_ENDPOINT}/matches/pickup_game_days/<game_day_id>/complete`,
 };
