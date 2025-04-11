@@ -486,7 +486,10 @@ export const Labels = {
     changePhone: 'Change phone',
     contactUs: 'Contact us',
     support: 'Support',
-    supportHandle: 'We will get back at you as soon as possible.',
+    supportHandle:
+      'Ask us a question or describe your issue.\nFeature requests are very much welcome!',
+    newPassDesc:
+      'Must be at least 8 characters with a mix of letters, numbers & symbols',
     howWeCanHelp: 'How can we help',
     currentEmail: 'Current email',
     egEmail: 'e.g. johndoe@mail.com',
