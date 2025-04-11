@@ -142,8 +142,7 @@ const UserProfile = ({}) => {
   const { handleUnblockUser, unblockUserData } = useUnblockUser();
   const [showIndicator, setShowIndicator] = useState<boolean>(false);
 
-  const { paddleData, loading, getUserProfileDetails, getUserPaddleDetails } =
-    useGetUserProfile();
+  const { loading, getUserProfileDetails } = useGetUserProfile();
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -229,12 +228,6 @@ const UserProfile = ({}) => {
       id && getUserProfileDetails(id);
     }, [isFocused, userId]),
   );
-
-  useEffect(() => {
-    if (userId) {
-      getUserPaddleDetails(userId);
-    }
-  }, [userId]);
 
   useEffect(() => {
     if (reportUserData?.success) {
@@ -508,6 +501,7 @@ const UserProfile = ({}) => {
                 styles.statusViewContainer,
                 { backgroundColor: getUserStatusColor(userStatus) },
               ]}
+              disabled={!isLoggedinUser}
               onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
               {getIcon(userStatus, styles.iconPosition)}
               <Text
@@ -519,14 +513,16 @@ const UserProfile = ({}) => {
                     : Color.black
                 }
               />
-              <RightChevron
-                color={
-                  userStatus === 'Labels.setStatus.Resting'
-                    ? Color.white
-                    : Color.black
-                }
-                size={Height.height14}
-              />
+              {isLoggedinUser ? (
+                <RightChevron
+                  color={
+                    userStatus === 'Labels.setStatus.Resting'
+                      ? Color.white
+                      : Color.black
+                  }
+                  size={Height.height14}
+                />
+              ) : null}
             </TouchableOpacity>
           </View>
           <View style={styles.addressContainer}>
@@ -700,14 +696,7 @@ const UserProfile = ({}) => {
                   ]}
                 />
               </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => onClickMessage()}
-                style={styles.followButton}>
-                <Text
-                  content={t('Labels.contacts.message')}
-                  style={styles.buttonText}
-                />
-              </TouchableOpacity>
+              
               <TouchableOpacity
                 onPress={() => setSheetVisible(true)}
                 style={styles.moreButton}>
@@ -716,66 +705,6 @@ const UserProfile = ({}) => {
             </View>
           )}
         </View>
-
-        {/* Tabs */}
-        {!isLoggedinUser ? (
-          <View style={styles.tabs}>
-            <TouchableOpacity
-              onPress={() => setSelectedTab(UserProfileEnum.ACTIVITIES)}
-              style={
-                selectedTab == UserProfileEnum.ACTIVITIES
-                  ? styles.activeTab
-                  : styles.inActiveTab
-              }>
-              <Text
-                content={t('Labels.contacts.activities')}
-                style={
-                  selectedTab == UserProfileEnum.ACTIVITIES
-                    ? styles.activeTabText
-                    : styles.inActiveTabText
-                }
-              />
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => setSelectedTab(UserProfileEnum.PADDLES)}
-              style={
-                selectedTab == UserProfileEnum.PADDLES
-                  ? styles.activeTab
-                  : styles.inActiveTab
-              }>
-              <Text
-                content={t('Labels.contacts.paddles')}
-                style={
-                  selectedTab == UserProfileEnum.PADDLES
-                    ? styles.activeTabText
-                    : styles.inActiveTabText
-                }
-              />
-            </TouchableOpacity>
-          </View>
-        ) : null}
-        {!isLoggedinUser ? (
-          selectedTab == UserProfileEnum.ACTIVITIES ? (
-            <FlatList
-              key="activities"
-              data={ProfileActivityData}
-              extraData={ProfileActivityData}
-              renderItem={renderLocationCard}
-              scrollEnabled={false}
-              contentContainerStyle={styles.listContainer}
-              ListEmptyComponent={() => (
-                <EmptyStateComponent
-                  text={t('Labels.contacts.emptyActivityText')}
-                />
-              )}
-            />
-          ) : (
-            <UserPaddleList
-              onPressPaddle={(item: UserPaddleDataProps) => onPressPaddle(item)}
-              paddleData={paddleData}
-            />
-          )
-        ) : null}
       </ScrollView>
 
       <AlertModal

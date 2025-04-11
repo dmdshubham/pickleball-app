@@ -66,6 +66,9 @@ export const Buttons = {
   SAVE_CHANGES: 'Save changes',
   DUPLICATE: 'Duplicate',
   YES: 'Yes',
+  FRIEND: "Friend",
+  UNFRIEND: "Unfriend",
+  CHAT: "Chat",
 };
 
 export const Placeholders = {
@@ -562,6 +565,7 @@ export const Labels = {
   },
   chatFeed: {
     Chats: 'Chats',
+    Chat: 'Chat',
     groupInformation: 'Group Information',
     notifications: 'Notifications',
     members: 'Members',
@@ -651,9 +655,11 @@ export const Labels = {
     shareYourProfile: 'Share your profile',
     unfollow: 'Unfollow',
     block: 'Block',
+    blockAccount: 'Block account',
+    unblockAccount: 'unBlock account',
     blocked: 'Blocked',
     blockList: 'Blocked account',
-    report: 'Report',
+    report: 'Report account',
     confirmAction: 'Are you sure you want to {action} this user?',
     inappropriateBehaviour: 'Inappropriate Behaviour',
     harassment: 'Harassment or Bullying',

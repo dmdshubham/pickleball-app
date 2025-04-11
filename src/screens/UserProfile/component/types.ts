@@ -18,13 +18,13 @@ export interface ShareModalProps {
 export interface ProfileOptionModalProps {
   isSheetVisible: boolean;
   setSheetVisible: (visible: boolean) => void;
-  onPressShare: () => void;
-  onPressUnfollow: () => void;
-  onPressBlock: () => void;
-  onPressReport: () => void;
-  onPressBlockedAccount: () => void;
-  is_followed: boolean;
-  isMyAccount: boolean;
+  onPressShare?: () => void;
+  onPressUnfollow?: () => void;
+  onPressBlock?: () => void;
+  onPressReport?: () => void;
+  onPressBlockedAccount?: () => void;
+  is_followed?: boolean;
+  isMyAccount?: boolean;
   isBlocked?: boolean;
 }
 

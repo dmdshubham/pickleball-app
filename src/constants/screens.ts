@@ -88,6 +88,7 @@ export const FIND_CONTACTS = 'FindContacts';
 export const CONTACT_FRIENDS = 'ContactFriends';
 export const SEARCH_FOLLOWERS = 'SearchFollowers';
 export const USER_PROFILE = 'UserProfile';
+export const USER_PROFILE_OTHER = 'UserProfileOther';
 export const COURT_CHAT = 'Courts';
 export const BRACKET_BUILDER = 'BracketBuilder';
 export const BLOCKED_LIST = 'BlockedList';
