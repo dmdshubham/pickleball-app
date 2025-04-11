@@ -771,6 +771,12 @@ export const editableScoreCardStyles = StyleSheet.create({
   gameCancelledStyle: {
     backgroundColor: Color.aquaMarine1,
   },
+  scoreFormatText: {
+    textAlign: Alignment.center,
+  },
+  textMargins: {
+    marginVertical: Spacing.medium2,
+  },
 });
 
 export const playerSearchModalStyles = StyleSheet.create({
@@ -1073,8 +1079,8 @@ export const leaderBoardStyles = StyleSheet.create({
     fontSize: FontSizes.fontSmall2,
     color: Color.arcticLime,
     fontFamily: Fonts.workSansMedium,
-    lineHeight:Spacing.medium4,
-    textAlign:Alignment.center
+    lineHeight: Spacing.medium4,
+    textAlign: Alignment.center,
   },
   borderStyle: {
     borderBottomWidth: BorderWidth.small1,

@@ -141,6 +141,7 @@ const EditableScoreCard = React.forwardRef(
       isOrganizer,
       isGameCancelled,
       onPressUnCancel,
+      showScoreFormat,
     }: EditableScoreCardProp,
     ref,
   ) => {
@@ -407,6 +408,19 @@ const EditableScoreCard = React.forwardRef(
             itemContainer={editableScoreCardStyles.listItemContainer}
           />
         )}
+        {showScoreFormat && (
+          <Text
+            fontFamily={Fonts.interRegular}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={Spacing.large3}
+            content={scoreFormatInfo?.label}
+            style={[
+              editableScoreCardStyles.scoreFormatText,
+              totalRounds > Length.length1 &&
+                editableScoreCardStyles.textMargins,
+            ]}
+          />
+        )}
         <View style={editableScoreCardStyles.rowContainer}>
           <View style={editableScoreCardStyles.firstTeamWrapper}>
             <AddPlayer
@@ -464,7 +478,7 @@ const EditableScoreCard = React.forwardRef(
                       activeOpacity={Opacity.opacity8}
                       disabled={disabledScoreClick}
                       onPress={() => {
-                        isAndroid && onPressScore && onPressScore();
+                        onPressScore && onPressScore();
                       }}>
                       <ScoreInput
                         onPressInput={() => {
