@@ -26,4 +26,7 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
   },
   itemContainer: { padding: Spacing.medium2, gap: Spacing.medium2 },
+  editButtonAlign: {
+    alignItems: Alignment.center,
+  },
 });

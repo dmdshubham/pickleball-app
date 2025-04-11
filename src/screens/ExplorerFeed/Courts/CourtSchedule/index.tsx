@@ -54,13 +54,16 @@ const CourtSchedule = () => {
         renderItem={renderSchedule}
         contentContainerStyle={{ gap: 12 }}
       />
-      <Button
-        width={Percentages.percent95}
-        title={'Labels.exploreScreen.editSchedule'}
-        role={ButtonRole.transparentContainerYellow}
-        color={Color.white}
-        onPress={() => setIsComingSoonVisible(true)}
-      />
+      <View style={styles.editButtonAlign}>
+        <Button
+          width={Percentages.percent95}
+          title={'Labels.exploreScreen.editSchedule'}
+          role={ButtonRole.transparentContainerYellow}
+          color={Color.white}
+          onPress={() => setIsComingSoonVisible(true)}
+        />
+      </View>
+
       <ComingSoonModal
         visible={isComingSoonVisible}
         onRequestClose={() => setIsComingSoonVisible(false)}
