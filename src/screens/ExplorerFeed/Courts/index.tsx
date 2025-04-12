@@ -73,12 +73,9 @@ import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import RNCheckBox from '@components/Checkbox';
 import EmptyCourt from '@components/EmptyCourt';
 
-const Courts = ({
-  refreshController,
-  locationChange,
-  searchText,
-}: CourtsProps) => {
+const Courts = ({ refreshController, locationChange }: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
+  const [searchText, setSearchText] = useState<string>('');
   const isGuestLogin = isGuestUser();
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
@@ -326,6 +323,7 @@ const Courts = ({
         toggleListOrMapView={setIsListView}
         isListView={isListView}
         placeholder={'Labels.exploreScreen.SearchCourtOfClub'}
+        setSearchText={setSearchText}
       />
       {loading ? (
         <ActivityIndicatorComponent visible={loading} withModal={false} />

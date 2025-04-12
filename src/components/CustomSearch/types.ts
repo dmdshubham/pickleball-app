@@ -5,4 +5,5 @@ export interface LocationFilterProps {
   toggleListOrMapView?: () => void;
   isListView?: boolean;
   placeholder?:string
+  setSearchText?:()=>void;
 }
