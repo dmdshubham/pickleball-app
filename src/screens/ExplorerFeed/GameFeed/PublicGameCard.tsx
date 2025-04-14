@@ -101,7 +101,8 @@ const PublicGameCard = ({ item }) => {
               style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
             />
           </View>
-          <Text
+          {/** TODO: this is organiser name and not getting from the API */}
+          {/* <Text
             content={`${item?.name}`}
             style={[
               styles.organiserName,
@@ -109,7 +110,7 @@ const PublicGameCard = ({ item }) => {
             ]}
             numberOfLines={Length.length1}
             ellipsizeMode={EllipsizeMode.TAIL}
-          />
+          /> */}
         </View>
 
         {item.location_description ? (
