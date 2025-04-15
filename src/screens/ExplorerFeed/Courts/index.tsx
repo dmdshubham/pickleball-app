@@ -125,7 +125,6 @@ const Courts = ({
     selectedLocation?.longitude,
     favCourtIds,
   );
-  const { currentOffering } = useRevenueCatHook(); 
 
 
   useEffect(() => {
@@ -207,15 +206,12 @@ const Courts = ({
     }
   };
 
-  const addCourtPress = () => {
+  const addCourtPress = async () => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
-      // TODO: if user not subscribed then paywall triggers
-      // const paywallSuccess = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.ADD_COURT);
-      // if (paywallSuccess) {
         navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
-      //}
+      
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
       screenName: EXPLORE_FEED,

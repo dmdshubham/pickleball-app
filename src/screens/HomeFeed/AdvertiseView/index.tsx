@@ -3,7 +3,7 @@ import PlusLogo from '@assets/images/plusLogo';
 import Card from '@components/Card';
 import Text from '@components/Text';
 import { Color, CountInt, PAYWALL_OFFERINGS, Percentages } from '@constants/common';
-import { TouchableOpacity, View } from 'react-native';
+import { Pressable, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import ColorPalette from '@styles/theme/Palette';
 import { useEffect, useState } from 'react';
@@ -44,8 +44,14 @@ const AdvertiseView = ({
     getBackgroundColor();
   }, []);
 
+  // TODO: just for the testing purpose trigger the paywall
+  // time being commenting out and actual functionality will add lateron
+  const openPaywall = async () => await presentPaywall(currentOffering, PAYWALL_OFFERINGS.DEFAULT)
+
   return (
-    <TouchableOpacity onPress={async () => await presentPaywall(currentOffering, PAYWALL_OFFERINGS.DEFAULT)}>
+    <Pressable 
+      //onPress={openPaywall}
+    >
     <Card
       cardStyle={[
         styles.container,
@@ -61,7 +67,7 @@ const AdvertiseView = ({
         style={[styles.text, { color: fontColor }, titleStyle]}
       />
     </Card>
-    </TouchableOpacity>
+    </Pressable>
   );
 };
 export default AdvertiseView;
