@@ -96,7 +96,7 @@ const PickupCreatedGames = () => {
     const route = state.routes[state.index];
     return route.name;
   });
-  
+
   useEffect(() => {
     if (currentRouteName === BRACKET_INVITE_PLAYERS) return;
     if (!activeGameDayData?.UUID || !activeGameDayData?.PickupGameUUID) return;
@@ -237,6 +237,7 @@ const PickupCreatedGames = () => {
             gameId={gameId}
             gameDayId={activeGameDayData?.UUID}
             setGameDayData={setActiveGameDayData}
+            gameFormatTypeId={pickupGameData?.pickup_game?.format_id}
           />
         );
       case BracketBuilderEnum.COURTS:
