@@ -1,3 +1,4 @@
+import { TextStyle, ViewStyle } from 'react-native';
 import { UserDataProps, UserPaddleDataProps } from '../types';
 
 export interface AlertModalProps {
@@ -7,6 +8,14 @@ export interface AlertModalProps {
   unfollowUser: () => void;
   blockUser: () => void;
   reportUser?: () => void;
+  title: string;
+  subTitle: string;
+  titleStyle?: TextStyle;
+  subTitleStyle?: TextStyle;
+  isCancel?: boolean;
+  btnTitle: string;
+  btnStyle?: ViewStyle;
+  onPressBtn: () => void;
 }
 
 export interface ShareModalProps {
