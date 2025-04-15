@@ -285,7 +285,7 @@ export interface ModalViewProps extends ModalProps {
   showBlurBackground?: boolean;
   style?: ViewProps['style'];
   containerStyle?: ViewProps['style'];
-  blurValue?:number
+  blurValue?: number;
 }
 
 export interface GameDirectoryTypeProps {
@@ -537,6 +537,7 @@ export interface GetPickupGameTypes {
   stop_automation_prior_to_start: string;
   game_format_id: number;
   allow_players_to_enter_score: boolean;
+  category_id: number;
 }
 
 export interface PickupGameDaysTypes {

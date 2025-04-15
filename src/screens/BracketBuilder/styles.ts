@@ -406,6 +406,11 @@ export const createAndPlayStyles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     marginTop: Spacing.large2,
   },
+  notAcceptBtnContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    marginVertical: Spacing.medium4,
+  },
 });
 
 export const gameCardStyles = StyleSheet.create({

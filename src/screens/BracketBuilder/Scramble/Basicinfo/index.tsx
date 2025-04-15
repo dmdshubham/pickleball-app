@@ -163,8 +163,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useEditPickupGameDetails();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
   const { duplicatePickupGameCall } = useDuplicatePickupGame();
-  const { currentOffering } = useRevenueCatHook(); 
-  
+  const { currentOffering } = useRevenueCatHook();
+
   useEffect(() => {
     if (isEdit) {
       getPickupGameData(gameId);
@@ -431,6 +431,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       }
     } else {
       const notChangedDateData = {
+        category_id: CountInt.count1,
         bracket_format_id: CountInt.count4, // TODO : It is static "4" for Scramble and Round robin
         format_id: bracketType,
         name: eventName,
@@ -573,8 +574,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     setRepeatValue(val);
 
     if (val !== 'Never') {
-       // TODO: just for the testing purpose trigger the paywall
-       // time being commenting out and actual functionality will add lateron
+      // TODO: just for the testing purpose trigger the paywall
+      // time being commenting out and actual functionality will add lateron
       // setTimeout(async () => {
       //   const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.RECURRING_GAME_DAY);
       // }, Timeout.timeout200);
