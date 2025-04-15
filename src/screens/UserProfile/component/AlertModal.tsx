@@ -8,6 +8,7 @@ import TextWrapper from '@components/TextWrapper';
 import { useTranslation } from 'react-i18next';
 import { AlertModalProps } from './types';
 import ModalView from '@components/ModalView';
+import { Buttons } from '@constants/labels';
 
 const AlertModal = ({
   isSheetVisible,
@@ -15,6 +16,14 @@ const AlertModal = ({
   alertFor,
   unfollowUser,
   blockUser,
+  title = '',
+  subTitle = '',
+  titleStyle = {},
+  subTitleStyle = {},
+  isCancel = true,
+  btnTitle = Buttons.SUBMIT,
+  btnStyle = {},
+  onPressBtn = () => {},
 }: AlertModalProps) => {
   const { t } = useTranslation();
 
@@ -31,35 +40,59 @@ const AlertModal = ({
             <View style={styles.bottomSheet}>
               <View>
                 <Text
-                  content={t('Labels.contacts.confirmAction').replace(
-                    '{action}',
-                    alertFor.toLowerCase(),
-                  )}
-                  style={styles.alertText}
+                  content={
+                    title
+                      ? title
+                      : t('Labels.contacts.confirmAction').replace(
+                          '{action}',
+                          alertFor.toLowerCase(),
+                        )
+                  }
+                  style={[styles.alertText, titleStyle]}
                 />
 
-                <View style={styles.btnLogin}>
-                  <Button
-                    onPress={() => setSheetVisible(false)}
-                    width={Percentages.percent45}
-                    title={'Buttons.CANCEL'}
-                    role={ButtonRole.transparentContainerYellow}
-                    color={Color.white}
+                {subTitle ? (
+                  <Text
+                    content={subTitle}
+                    style={[styles.alertText, subTitleStyle]}
                   />
-                  <TextWrapper style={styles.spacing16} />
+                ) : (
+                  subTitle
+                )}
+
+                {isCancel ? (
+                  <View style={styles.btnLogin}>
+                    <Button
+                      onPress={() => setSheetVisible(false)}
+                      width={Percentages.percent45}
+                      title={'Buttons.CANCEL'}
+                      role={ButtonRole.transparentContainerYellow}
+                      color={Color.white}
+                    />
+                    <TextWrapper style={styles.spacing16} />
+                    <Button
+                      onPress={() =>
+                        alertFor === t('Labels.contacts.block') ||
+                        alertFor === t('Labels.contacts.unBlock')
+                          ? blockUser()
+                          : unfollowUser()
+                      }
+                      width={Percentages.percent45}
+                      color={Color.chineseBlack}
+                      title={alertFor}
+                      role={ButtonRole.primary}
+                    />
+                  </View>
+                ) : (
                   <Button
-                    onPress={() =>
-                      alertFor === t('Labels.contacts.block') ||
-                      alertFor === t('Labels.contacts.unBlock')
-                        ? blockUser()
-                        : unfollowUser()
-                    }
+                    onPress={onPressBtn}
                     width={Percentages.percent45}
                     color={Color.chineseBlack}
-                    title={alertFor}
+                    title={btnTitle}
                     role={ButtonRole.primary}
+                    style={btnStyle}
                   />
-                </View>
+                )}
               </View>
             </View>
           </TouchableWithoutFeedback>

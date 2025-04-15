@@ -1,12 +1,19 @@
 import {
   Alignment,
+  BorderRadius,
+  BorderWidth,
   Color,
   Dimension,
+  Flex,
   FlexDirection,
+  Fonts,
+  FontSizes,
+  Height,
   Percentages,
-  Position,
+  POSITION,
   Spacing,
 } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -25,15 +32,64 @@ export const styles = StyleSheet.create({
   marginLeft16: { marginLeft: Spacing.medium4 },
   marginBottom24: { marginBottom: Spacing.large3 },
   listView: {
-    borderBottomWidth: 1,
+    borderBottomWidth: BorderWidth.small1,
     borderColor: Color.tabUnselected,
     paddingBottom: Spacing.medium4,
   },
   saveStyle: {
-    position: Position.absolute,
-    bottom: Dimension.xxSmall3,
-    width: Percentages.percent90,
+    width: Percentages.hundred,
     alignSelf: Alignment.center,
     backgroundColor: Color.black,
+    marginTop: Spacing.xxxLarge2,
+  },
+  bottomLabel: {
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontSmall4,
+    color: Color.white,
+    lineHeight: Height.height20,
+  },
+  containerStyle: {
+    borderWidth: Dimension.xxxxSmall2,
+    borderColor: Color.shadowGray,
+    borderRadius: BorderRadius.medium2,
+    overflow: Overflow.HIDDEN,
+    height: Height.height300,
+  },
+  inputConatiner: {
+    flex: Flex.flex1,
+    textAlign: POSITION.left,
+    textAlignVertical: POSITION.top,
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    height: Height.height300,
+    paddingHorizontal: Spacing.medium1,
+    paddingVertical: Spacing.medium2,
+  },
+  inputParentStyle: {
+    marginBottom: Spacing.small4,
+  },
+  normalInput: {
+    height: Height.height48,
+  },
+  normalInputParentStyle: {
+    marginTop: Spacing.medium4,
+  },
+  alertTitle: {
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    color: Color.white,
+    lineHeight: Height.height24,
+    marginBottom: Spacing.large3,
+  },
+  alertDesc: {
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    lineHeight: Height.height24,
+    marginBottom: Spacing.large3,
+  },
+  btnConatiner: {
+    width: Percentages.hundred,
   },
 });

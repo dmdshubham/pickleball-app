@@ -25,6 +25,7 @@ import RequestList from '@screens/UserProfile/RequestList';
 import Friends from '@screens/Friends';
 import FinalRatings from '@screens/ProfileRating/FinalRatings';
 import DuprSuccess from '@screens/ProfileRating/DuprSuccess';
+import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
 
 const AppStack = createStackNavigator();
 
@@ -56,7 +57,7 @@ const UserProfileNavigator = () => {
         component={ChangePassword}
       />
       <AppStack.Screen name={screens.APP_SETTINGS} component={AppSettings} />
-      <AppStack.Screen name={screens.HELP_SUPPORT} component={Help} />
+      <AppStack.Screen name={screens.HELP_SUPPORT} component={HelpAndSupport} />
       <AppStack.Screen name={screens.SUBSCRIPTION} component={Subscription} />
       <AppStack.Screen
         name={screens.SELECT_LANGUAGE}
