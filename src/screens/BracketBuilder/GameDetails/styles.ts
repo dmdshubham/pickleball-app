@@ -220,4 +220,13 @@ export const GameInfoStyles = StyleSheet.create({
     backgroundColor: Color.transparentLightBlack,
     zIndex: CountInt.count1,
   },
+  trashIconBg: {
+    backgroundColor: Color.arcticLime,
+    height: Dimension.xSmall3,
+    width: Dimension.xSmall3,
+    borderRadius: Dimension.xSmall3 / CountInt.count2,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    marginLeft: Spacing.medium4,
+  },
 });

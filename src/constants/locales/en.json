@@ -1088,6 +1088,8 @@
     "joinFriendWithQr": "Your Friend is joined game successfully!",
     "areYouSureWantToDeclineInvitation": "Are you sure you want to decline this invitation?",
     "decliningTheInvitation": "Declining the invitation",
-    "areYouSureWantToDeleteInvite": "Are you sure you want to delete the invite?"
+    "areYouSureWantToDeleteInvite": "Are you sure you want to delete the invite?",
+    "CompletedGameCannotDeleted": "Completed game days cannot be deleted.",
+    "deleteModalDescription": "Would you like to cancel recurring of this pickup game and delete all game days that have not been completed?"
   }
 }
