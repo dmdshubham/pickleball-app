@@ -6,6 +6,7 @@ export interface AlertModalProps {
   alertFor: string;
   unfollowUser: () => void;
   blockUser: () => void;
+  reportUser?: () => void;
 }
 
 export interface ShareModalProps {

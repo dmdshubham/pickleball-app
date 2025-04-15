@@ -313,13 +313,13 @@ const UserProfileOther = ({}) => {
     setAlertModal(false);
   };
 
-  const reportUser = (groupDescription: string) => {
+  const reportUser = (groupDescription?: string) => {
     const params = {
       user_id: userId,
-      reason: groupDescription,
+      reason: groupDescription ?? "",
     };
     handleReportUser(params);
-    setReportModal(false);
+    setAlertModal(false);
   };
 
   const onPressUnfollow = () => {
@@ -342,16 +342,10 @@ const UserProfileOther = ({}) => {
 
   const onPressReport = () => {
     setSheetVisible(false);
-    setReportModal(true);
-  };
-
-  const onPressBlockedAccount = () => {
-    setSheetVisible(false);
-    navigate(BLOCKED_LIST);
-  };
-
-  const openCourtInfo = (location_id: number) => {
-    navigate(COURT_INFO, { courtId: location_id });
+    setAlertFor(
+        t('Labels.contacts.report'),
+    );
+    setAlertModal(true);
   };
 
   const onClickMessage = async () => {
@@ -394,8 +388,6 @@ const UserProfileOther = ({}) => {
   const onPressSetting = () => {
     navigate(MY_ACCOUNT);
   };
-
-  const _handleQrValue = (val?: string) => {};
 
   const getIcon = (item: string, extraStyle?: object) => {
     if (item === 'Labels.setStatus.Resting') {
@@ -557,6 +549,7 @@ const UserProfileOther = ({}) => {
         unfollowUser={unfollowUser}
         isBlocked={isBlocked}
         blockUser={blockUser}
+        reportUser={reportUser}
       />
 
       <ReportUserModal
