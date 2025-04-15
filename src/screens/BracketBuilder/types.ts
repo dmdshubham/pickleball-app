@@ -52,6 +52,7 @@ export interface GameCardItemProps {
   isOrganizer: boolean;
   formatIcon: ReactNode;
   isNeverRepeated: boolean;
+  organizerName: string;
 }
 
 export interface InviteGameCardProps {

@@ -806,12 +806,12 @@ export const playerSearchModalStyles = StyleSheet.create({
     height: Height.height30,
   },
   userInfoContainer: {
-    gap:Flex.flex1,
+    gap: Flex.flex1,
     flex: Spacing.xSmall1,
   },
   username: {
     fontSize: FontSizes.fontMedium1,
-    fontWeight:FontWeight.medium,
+    fontWeight: FontWeight.medium,
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
@@ -829,12 +829,12 @@ export const playerSearchModalStyles = StyleSheet.create({
     backgroundColor: Color.arcticLime,
     position: Position.absolute,
     bottom: CountInt.countMinus10,
-    alignItems:Alignment.center,
+    alignItems: Alignment.center,
     borderRadius: Spacing.spacing90,
     borderWidth: BorderWidth.extraSmall1,
     borderColor: Color.greyDark,
-    height:Height.height16,
-    width:Spacing.xxxxLarge1
+    height: Height.height16,
+    width: Spacing.xxxxLarge1,
   },
   rattingText: {
     fontSize: FontSizes.fontSmall2,

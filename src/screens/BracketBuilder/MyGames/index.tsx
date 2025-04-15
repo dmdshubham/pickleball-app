@@ -469,6 +469,9 @@ const MyGames = () => {
               <GameCard
                 gameTitle={item?.name}
                 isOrganizer={item?.is_organizer}
+                organizerName={
+                  item?.organizer_first_name + ' ' + item.organizer_last_name
+                }
                 gameLevel={
                   item?.rating_range_from === CountInt.countMinus1 ||
                   item?.rating_range_to === CountInt.countMinus1
