@@ -8,6 +8,7 @@ import {
   CHANGE_PASSWORD,
   CHANGE_PHONE_NUMBER,
   LOGIN_WELCOME,
+  SELECT_LANGUAGE,
 } from '@constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useDeleteAccount } from './hooks/useDeleteAccount';
@@ -18,12 +19,11 @@ import { useEffect, useState } from 'react';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import ModalView from '@components/ModalView';
 import { DeleteAccountAlert } from '@components/DeleteAccountAlert';
-
-import Mail from '@assets/images/mail';
-import { DeleteAccount, Phone } from '@assets/images';
+import { DeleteAccount } from '@assets/images';
 import LockYellow from '@assets/images/lockYellow';
-import Settings from '@assets/images/settings';
-import { IconSize } from '@constants/common';
+import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { View } from 'react-native';
+import LanguageIcon from '@assets/images/languageIcon';
 
 const Account = () => {
   const [deleteAccountAlertVisible, setDeleteAccountAlertVisible] =
@@ -55,6 +55,7 @@ const Account = () => {
         navigate(CHANGE_PHONE_NUMBER, { title: itemName }),
       'Labels.myAccount.changePhone': () =>
         navigate(CHANGE_PHONE_NUMBER, { title: itemName }),
+      'Labels.myAccount.language': SELECT_LANGUAGE,
     };
 
     const route = navigationRoutes[itemName];
@@ -83,26 +84,12 @@ const Account = () => {
 
   const AccountSettingList = [
     {
-      icon: <Mail color={theme.colors.primary} />,
-      itemName: 'Labels.myAccount.emailAddress',
-    },
-    {
-      icon: <Phone color={theme.colors.primary} />,
-      itemName: 'Labels.myAccount.changePhone',
-    },
-    {
       icon: <LockYellow color={theme.colors.primary} />,
       itemName: 'Labels.myAccount.changePassword',
     },
     {
-      icon: (
-        <Settings
-          color={theme.colors.primary}
-          width={IconSize.large2}
-          height={IconSize.large2}
-        />
-      ),
-      itemName: 'Labels.myAccount.appSettings',
+      icon: <LanguageIcon />,
+      itemName: 'Labels.myAccount.language',
     },
     {
       icon: <DeleteAccount color={theme.colors.primary} />,
@@ -119,26 +106,48 @@ const Account = () => {
   }));
 
   return (
-    <CommonSafeAreaView>
-      <Header title={'Labels.myAccount.account'} goBack={goBack} />
-      <ActivityIndicatorComponent visible={loading} />
-      <FlatList
-        data={updatedAccountSettingList}
-        renderItem={({ item }) => (
-          <RenderAccountSettings
-            item={item}
-            handleAccountSetting={handleAccountSetting}
-          />
-        )}
-      />
-      <ModalView showBlurBackground={true} visible={deleteAccountAlertVisible}>
-        <DeleteAccountAlert
-          isDeleted={isDeleted}
-          onHandleContinue={buttonName => handleContinue(buttonName)}
-          onHandleCancel={() => setDeleteAccountAlertVisible(false)}
+    <View style={EventTourneyStyles.container}>
+      <CommonSafeAreaView style={EventTourneyStyles.container}>
+        <Header
+          title={'Buttons.BACK'}
+          goBack={goBack}
+          titleStyle={[
+            EventTourneyStyles.headerTitle,
+            EventTourneyStyles.smallMarginLeft,
+          ]}
+          containerStyle={EventTourneyStyles.headerContainer}
         />
-      </ModalView>
-    </CommonSafeAreaView>
+        <FlatList
+          data={updatedAccountSettingList}
+          style={[EventTourneyStyles.container, EventTourneyStyles.innerView]}
+          renderItem={({ item }) => (
+            <RenderAccountSettings
+              item={item}
+              handleAccountSetting={handleAccountSetting}
+            />
+          )}
+        />
+        <ModalView
+          showBlurBackground={true}
+          visible={deleteAccountAlertVisible}>
+          <DeleteAccountAlert
+            isDeleted={isDeleted}
+            onHandleContinue={buttonName => handleContinue(buttonName)}
+            onHandleCancel={() => setDeleteAccountAlertVisible(false)}
+          />
+        </ModalView>
+
+        {loading ? (
+          <View
+            style={[
+              EventTourneyStyles.container,
+              EventTourneyStyles.loaderContainer,
+            ]}>
+            <ActivityIndicatorComponent visible withModal={false} />
+          </View>
+        ) : null}
+      </CommonSafeAreaView>
+    </View>
   );
 };
 

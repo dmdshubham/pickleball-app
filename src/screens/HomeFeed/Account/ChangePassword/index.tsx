@@ -8,7 +8,7 @@ import { ButtonRole, Color } from '@constants/common';
 import { Labels } from '@constants/labels';
 import PasswordStrengthMeter from '@screens/Authentication/Signup/components/PasswordStrengthMeter';
 import { useEffect, useState } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import { createStyles } from '../styles';
 import { goBack } from '@utils/navUtils';
 import { useChangePassword } from '@redux/hooks/useChangePassword';
@@ -20,6 +20,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import { EventTourneyStyles } from '@screens/EventsTourney/styles';
 import { useTranslation } from 'react-i18next';
 import Text from '@components/Text';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ChangePassword = () => {
   const [password, setPassword] = useState('');
@@ -96,7 +97,7 @@ const ChangePassword = () => {
 
   return (
     <View style={EventTourneyStyles.container}>
-      <SafeAreaView style={EventTourneyStyles.container}>
+      <CommonSafeAreaView style={EventTourneyStyles.container}>
         <Header
           goBack={() => goBack()}
           title={t('Buttons.BACK')}
@@ -173,7 +174,7 @@ const ChangePassword = () => {
           />
         </View>
         <ActivityIndicatorComponent visible={false} />
-      </SafeAreaView>
+      </CommonSafeAreaView>
     </View>
   );
 };

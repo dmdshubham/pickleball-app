@@ -19,8 +19,8 @@ interface props {
   title?: string;
   rightText?: string;
   goBack: () => void;
-  titleStyle?: TextStyle;
-  rightTextStyle?: TextStyle;
+  titleStyle?: TextStyle | TextStyle[];
+  rightTextStyle?: TextStyle | TextStyle[];
   activeOpacity?: TouchableOpacityProps['activeOpacity'];
   onPressRightText?: () => void;
   disabledHeaderRight?: boolean;
