@@ -40,8 +40,8 @@ const BracketBuilder = () => {
   );
 
   const handlePress = (item: PickupCardItemProps) => {
-    if(isGuestLogin){
-      setShowGuestModal(true)
+    if (isGuestLogin) {
+      setShowGuestModal(true);
       return;
     }
     switch (item?.title) {
@@ -74,7 +74,7 @@ const BracketBuilder = () => {
         setShowComingSoonModal(true);
         break;
       case BracketBuilderEnum.SEARCH_PUBLIC_GAME:
-        setShowComingSoonModal(true);
+        navigate(screens.GAME_FEED);
         break;
       default:
         break;
@@ -91,10 +91,10 @@ const BracketBuilder = () => {
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <View style={bracketBuilderStyles.wrapper}>
         <View>
-          <TouchableOpacity style={bracketBuilderStyles.backPosition} onPress={goBack}>
-            <ArrowLeft
-              color={Color.white}
-            />
+          <TouchableOpacity
+            style={bracketBuilderStyles.backPosition}
+            onPress={goBack}>
+            <ArrowLeft color={Color.white} />
           </TouchableOpacity>
           <View style={bracketBuilderStyles.greetingContainer}>
             <Text

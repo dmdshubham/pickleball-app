@@ -5,7 +5,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { fetchFinalStandings } from '@redux/reducers/bracketsSlice';
-import { Status } from '@enums/ENUM';
+import { LeaderBoardTableEnums, Status } from '@enums/ENUM';
 import {
   FinalStandingsDataProps,
   leaderBoardPlayerDataTypeProps,
@@ -13,12 +13,52 @@ import {
 import { styles } from './styles';
 import { leaderBoardStyles } from '../styles';
 import FinalStandingTable from '../components/FinalStandingTable';
-import { CountInt } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  Spacing,
+} from '@constants/common';
 import { useIsFocused } from '@react-navigation/native';
+import CommonAlertModal from '@components/CommonAlertModal';
+import { t } from 'i18next';
+import Text from '@components/Text';
 
 interface FinalStandingsPropTypes {
   gameDayId?: string;
 }
+interface TitleInfoComponentProps {
+  titleFullForm?: string;
+  titleDescription: string;
+  isPoolDescription?: boolean;
+}
+const TitleInfoComponent = ({
+  titleFullForm = '',
+  titleDescription,
+  isPoolDescription,
+}: TitleInfoComponentProps) => {
+  return (
+    <View>
+      <Text
+        fontFamily={Fonts.workSansSemiBold}
+        fontSize={FontSizes.fontMedium3}
+        lineHeight={Spacing.large3}
+        content={titleFullForm}
+        color={Color.white}
+      />
+      <Text
+        fontFamily={Fonts.interRegular}
+        fontSize={FontSizes.fontMedium1}
+        lineHeight={Spacing.large3}
+        content={titleDescription}
+        color={Color.white}
+        style={isPoolDescription ? {} : styles.columnDesTextInfo}
+      />
+    </View>
+  );
+};
 
 const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -26,8 +66,11 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
   const [finalStandingsData, setFinalStandingsData] =
     useState<FinalStandingsDataProps>();
   const [loading, setLoading] = useState<boolean>(false);
+  const [showTitleDescription, setShowTitleDescription] =
+    useState<boolean>(false);
   const [playerData, setPlayerData] =
     useState<leaderBoardPlayerDataTypeProps>();
+  const [columnTitle, setColumnTitle] = useState<string>('');
 
   useEffect(() => {
     if (gameDayId && isFocused) {
@@ -59,10 +102,11 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
             playerProfile: player?.player_one_pic,
             stat1: player?.pool_name,
             stat2: player?.w_percent.toFixed(CountInt.count2),
-            stat3: `${player.wins} - ${player.losses}` || `0 - 0`,
-            stat4:
-              `${player.points_earned} - ${player.points_against}` || `0 - 0`,
-            stat5: CountInt.count0,
+            stat3: `${player.wins} - ${player.losses}\n${player.wl}`,
+            stat4: player.head_to_head_wins,
+            stat5: player.points_differential,
+            stat6: player.head_to_head_points_differential,
+            stat7: `${player.points_earned} - ${player.points_against}\n${player.ea}`,
           }),
         ),
       };
@@ -71,6 +115,61 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
     };
     arrangePlayerData();
   }, [finalStandingsData]);
+
+  const renderTitleDescription = () => {
+    let translateTitle = t(columnTitle);
+    if (translateTitle === LeaderBoardTableEnums.POOL) {
+      return (
+        <TitleInfoComponent
+          titleFullForm=""
+          titleDescription="Labels.brackets.poolDescription"
+          isPoolDescription
+        />
+      );
+    } else if (translateTitle === LeaderBoardTableEnums.WIN_PERCENT) {
+      return (
+        <TitleInfoComponent
+          titleFullForm="Labels.brackets.winPercentage"
+          titleDescription="Labels.brackets.winPercentInfo"
+        />
+      );
+    } else if (translateTitle === LeaderBoardTableEnums.WIN_LOSE) {
+      return (
+        <TitleInfoComponent
+          titleFullForm="Labels.brackets.winsAndLoses"
+          titleDescription="Labels.brackets.winLoseInfo"
+        />
+      );
+    } else if (translateTitle === LeaderBoardTableEnums.HEAD_TO_HEAD) {
+      return (
+        <TitleInfoComponent
+          titleFullForm="Labels.brackets.headToHead"
+          titleDescription="Labels.brackets.headToHeadInfo"
+        />
+      );
+    } else if (translateTitle === LeaderBoardTableEnums.POINT_DIFF_PERCENT) {
+      return (
+        <TitleInfoComponent
+          titleFullForm="Labels.brackets.pointDiffPercentage"
+          titleDescription="Labels.brackets.pointDiffPercentageInfo"
+        />
+      );
+    } else if (translateTitle === LeaderBoardTableEnums.HEAD_TO_HEAD_PERCENT) {
+      return (
+        <TitleInfoComponent
+          titleFullForm="Labels.brackets.headToHeadPercentage"
+          titleDescription="Labels.brackets.headToHeadPercentageInfo"
+        />
+      );
+    } else if (translateTitle === LeaderBoardTableEnums.EARNED_AGAINST) {
+      return (
+        <TitleInfoComponent
+          titleFullForm="Labels.brackets.earnedAndAgainst"
+          titleDescription="Labels.brackets.earnedAndAgainstInfo"
+        />
+      );
+    }
+  };
 
   return (
     <View style={leaderBoardStyles.container}>
@@ -85,11 +184,34 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
           keyExtractor={(_, index) => index?.toString()}
           renderItem={({ item, index }) => (
             <View key={index} style={styles.leaderBoardItem}>
-              <FinalStandingTable data={playerData?.standing} />
+              <FinalStandingTable
+                data={playerData?.standing}
+                onPressColumnTitle={val => {
+                  setColumnTitle(val);
+                  setShowTitleDescription(true);
+                }}
+              />
             </View>
           )}
         />
       )}
+      <CommonAlertModal
+        hideFilledButton
+        transparentButtonTitle="Buttons.CLOSE"
+        onPressTransparentButton={() => setShowTitleDescription(false)}
+        isSheetVisible={showTitleDescription}
+        setSheetVisible={setShowTitleDescription}
+        showBlurBackground
+        buttonDirection={FlexDirection.column}
+        buttonContainerStyle={
+          t(columnTitle) === LeaderBoardTableEnums.POOL
+            ? styles.buttonMargins
+            : {}
+        }
+        blurBackgroundColor={Color.velvetSmoke60Per}
+        content={columnTitle}>
+        {renderTitleDescription()}
+      </CommonAlertModal>
     </View>
   );
 };

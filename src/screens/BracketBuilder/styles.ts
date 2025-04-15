@@ -771,6 +771,12 @@ export const editableScoreCardStyles = StyleSheet.create({
   gameCancelledStyle: {
     backgroundColor: Color.aquaMarine1,
   },
+  scoreFormatText: {
+    textAlign: Alignment.center,
+  },
+  textMargins: {
+    marginVertical: Spacing.medium2,
+  },
 });
 
 export const playerSearchModalStyles = StyleSheet.create({
@@ -800,10 +806,12 @@ export const playerSearchModalStyles = StyleSheet.create({
     height: Height.height30,
   },
   userInfoContainer: {
+    gap:Flex.flex1,
     flex: Spacing.xSmall1,
   },
   username: {
-    fontSize: FontSizes.fontMedium4,
+    fontSize: FontSizes.fontMedium1,
+    fontWeight:FontWeight.medium,
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
@@ -812,15 +820,21 @@ export const playerSearchModalStyles = StyleSheet.create({
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
+  userMobile: {
+    fontSize: FontSizes.fontSmall4,
+    color: Color.white,
+    fontFamily: Fonts.interRegular,
+  },
   rattingView: {
     backgroundColor: Color.arcticLime,
     position: Position.absolute,
     bottom: CountInt.countMinus10,
-    paddingHorizontal: Spacing.small3,
+    alignItems:Alignment.center,
     borderRadius: Spacing.spacing90,
     borderWidth: BorderWidth.extraSmall1,
     borderColor: Color.greyDark,
-    paddingVertical: Spacing.xSmall1,
+    height:Height.height16,
+    width:Spacing.xxxxLarge1
   },
   rattingText: {
     fontSize: FontSizes.fontSmall2,
@@ -831,7 +845,6 @@ export const playerSearchModalStyles = StyleSheet.create({
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
     fontFamily: Fonts.interRegular,
-    marginTop: Spacing.small2,
   },
   userItemContainer: {
     flexDirection: FlexDirection.row,
@@ -868,7 +881,6 @@ export const playerSearchModalStyles = StyleSheet.create({
     paddingVertical: Spacing.xxSmall,
   },
   emptyListContainer: {
-    paddingHorizontal: Spacing.large1,
     paddingVertical: Spacing.large3,
   },
   emptyListText: {
@@ -900,22 +912,28 @@ export const playerSearchModalStyles = StyleSheet.create({
     marginRight: Spacing.medium4,
     overflow: Overflow.HIDDEN,
   },
-  inviteContainer:{
-    backgroundColor:Color.arcticLime,
-    borderRadius:BorderRadius.extraLarge,
-    alignItems:Alignment.center ,
-    paddingVertical:Spacing.small2,
-    width:Width.width76
+  inviteContainer: {
+    backgroundColor: Color.arcticLime,
+    borderRadius: BorderRadius.extraLarge,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.small2,
+    width: Width.width76,
   },
-  invitedContainer:{
-    borderRadius:BorderRadius.extraLarge,
-    borderWidth:BorderWidth.small1,
-    borderColor:Color.arcticLime,
-    alignItems:Alignment.center ,
-    paddingVertical:Spacing.small2,
-    width:Width.width76,
-  }
-
+  invitedContainer: {
+    borderRadius: BorderRadius.extraLarge,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.arcticLime,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.small2,
+    width: Width.width76,
+  },
+  mobileNomContainer: {
+    flexDirection: FlexDirection.row,
+    marginTop: Spacing.spacing3,
+  },
+  marginTopS1: {
+    marginTop: Spacing.small1,
+  },
 });
 
 export const gameDayPopupStyles = StyleSheet.create({
@@ -1050,16 +1068,19 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   headerText: {
     fontSize: FontSizes.fontSmall2,
-    fontFamily: Fonts.sfProRegular,
-    color: Color.aquaMarine1,
+    fontFamily: Fonts.workSansMedium,
+    color: Color.white,
+    lineHeight: Spacing.medium4,
   },
   row: {
     flexDirection: FlexDirection.row,
   },
   cellText: {
-    fontSize: FontSizes.fontSmall4,
+    fontSize: FontSizes.fontSmall2,
     color: Color.arcticLime,
     fontFamily: Fonts.workSansMedium,
+    lineHeight: Spacing.medium4,
+    textAlign: Alignment.center,
   },
   borderStyle: {
     borderBottomWidth: BorderWidth.small1,

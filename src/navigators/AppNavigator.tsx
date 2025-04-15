@@ -62,6 +62,7 @@ import UserProfileNavigator from './UserProfileNavigator';
 import PlayerList from '@screens/BracketBuilder/PlayerList';
 import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
 import UserProfileOther from '@screens/UserProfileOther';
+import PendingResults from '@screens/UserProfile/PendingResults';
 
 const AppStack = createStackNavigator();
 
@@ -245,6 +246,10 @@ const AppNavigator = () => {
         component={UserProfileNavigator}
       />
       <AppStack.Screen name={screens.PLAYER_LIST} component={PlayerList} />
+      <AppStack.Screen
+        name={screens.PENDING_RESULTS}
+        component={PendingResults}
+      />
     </AppStack.Navigator>
   );
 };

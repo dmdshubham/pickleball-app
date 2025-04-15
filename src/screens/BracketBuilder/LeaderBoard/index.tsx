@@ -11,6 +11,7 @@ import {
   FontSizes,
   Opacity,
   Percentages,
+  Spacing,
   Timeout,
 } from '@constants/common';
 import CommonAlertModal from '@components/CommonAlertModal';
@@ -25,11 +26,48 @@ import { styles } from './styles';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { BracketLeaderBoardParams } from '../types';
 import { useGameComplete } from './hooks/useGameComplete';
-import { BracketBuilderEnum, PickupGameStatusType, Status } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  LeaderBoardTableEnums,
+  PickupGameStatusType,
+  Status,
+} from '@enums/ENUM';
 import Text from '@components/Text';
 import { rf } from '@utils/commonUtils';
 import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
 import { useFocusEffect } from '@react-navigation/native';
+import { t } from 'i18next';
+
+interface TitleInfoComponentProps {
+  titleFullForm?: string;
+  titleDescription: string;
+  isPoolDescription?: boolean;
+}
+const TitleInfoComponent = ({
+  titleFullForm = '',
+  titleDescription,
+  isPoolDescription,
+}: TitleInfoComponentProps) => {
+  return (
+    <View>
+      <Text
+        fontFamily={Fonts.workSansSemiBold}
+        fontSize={FontSizes.fontMedium3}
+        lineHeight={Spacing.large3}
+        content={titleFullForm}
+        color={Color.white}
+      />
+      <Text
+        fontFamily={Fonts.interRegular}
+        fontSize={FontSizes.fontMedium1}
+        lineHeight={Spacing.large3}
+        content={titleDescription}
+        color={Color.white}
+        style={isPoolDescription ? {} : styles.columnDesTextInfo}
+      />
+    </View>
+  );
+};
 
 const LeaderBoard = ({
   gameDayId,
@@ -43,6 +81,9 @@ const LeaderBoard = ({
     useState<boolean>(false);
   const [playerData, setPlayerData] = useState<Array<Object>>([]);
   const [isLoading, setIsLoading] = useState<boolean>();
+  const [showTitleDescription, setShowTitleDescription] =
+    useState<boolean>(false);
+  const [columnTitle, setColumnTitle] = useState<string>('');
   const { getLeaderBoard, leaderBoardData, loading, clearLeaderBoard } =
     useGetLeaderBoardData();
   const { patchGameCompleteCall, dispatch } = useGameComplete();
@@ -79,13 +120,12 @@ const LeaderBoard = ({
             playerName2: player.player_two,
             playerProfile1: player.player_one_pic,
             playerProfile2: player.player_two_pic,
-            stat1: player.W || 0,
-            stat2: player.L || 0,
-            stat3: player.E || 0,
-            stat4: player.A || 0,
-            stat5: player.H || 0,
-            stat6: player.PctP || 0,
-            stat7: player.PctH || 0,
+            stat1: player?.w_percent.toFixed(CountInt.count2),
+            stat2: `${player.W} - ${player.L}\n${player.wl}`,
+            stat3: player.H,
+            stat4: player.PctP,
+            stat5: player.PctH,
+            stat6: `${player.E} - ${player.A}\n${player.ea}`,
           })),
         })),
       };
@@ -132,6 +172,60 @@ const LeaderBoard = ({
       </View>
     );
   };
+  const renderTitleDescription = () => {
+    let translateTitle = t(columnTitle);
+    if (translateTitle === LeaderBoardTableEnums.POOL) {
+      return (
+        <TitleInfoComponent
+          titleFullForm=""
+          titleDescription="Labels.brackets.poolDescription"
+          isPoolDescription
+        />
+      );
+    } else if (translateTitle === LeaderBoardTableEnums.WIN_PERCENT) {
+      return (
+        <TitleInfoComponent
+          titleFullForm="Labels.brackets.winPercentage"
+          titleDescription="Labels.brackets.winPercentInfo"
+        />
+      );
+    } else if (translateTitle === LeaderBoardTableEnums.WIN_LOSE) {
+      return (
+        <TitleInfoComponent
+          titleFullForm="Labels.brackets.winsAndLoses"
+          titleDescription="Labels.brackets.winLoseInfo"
+        />
+      );
+    } else if (translateTitle === LeaderBoardTableEnums.HEAD_TO_HEAD) {
+      return (
+        <TitleInfoComponent
+          titleFullForm="Labels.brackets.headToHead"
+          titleDescription="Labels.brackets.headToHeadInfo"
+        />
+      );
+    } else if (translateTitle === LeaderBoardTableEnums.POINT_DIFF_PERCENT) {
+      return (
+        <TitleInfoComponent
+          titleFullForm="Labels.brackets.pointDiffPercentage"
+          titleDescription="Labels.brackets.pointDiffPercentageInfo"
+        />
+      );
+    } else if (translateTitle === LeaderBoardTableEnums.HEAD_TO_HEAD_PERCENT) {
+      return (
+        <TitleInfoComponent
+          titleFullForm="Labels.brackets.headToHeadPercentage"
+          titleDescription="Labels.brackets.headToHeadPercentageInfo"
+        />
+      );
+    } else if (translateTitle === LeaderBoardTableEnums.EARNED_AGAINST) {
+      return (
+        <TitleInfoComponent
+          titleFullForm="Labels.brackets.earnedAndAgainst"
+          titleDescription="Labels.brackets.earnedAndAgainstInfo"
+        />
+      );
+    }
+  };
   return (
     <View style={leaderBoardStyles.container}>
       <ActivityIndicatorComponent visible={loading || isLoading} />
@@ -149,6 +243,10 @@ const LeaderBoard = ({
                 isDoubleTables={true}
                 poolTitle={item.title}
                 data={item.standing}
+                onPressColumnTitle={val => {
+                  setColumnTitle(val);
+                  setShowTitleDescription(true);
+                }}
               />
             </View>
           )}
@@ -195,6 +293,23 @@ const LeaderBoard = ({
         blurBackgroundColor={Color.transparentGrey90Per}
         contentStyle={styles.whatWouldYouTextStyle}
       />
+      <CommonAlertModal
+        hideFilledButton
+        transparentButtonTitle="Buttons.CLOSE"
+        onPressTransparentButton={() => setShowTitleDescription(false)}
+        isSheetVisible={showTitleDescription}
+        setSheetVisible={setShowTitleDescription}
+        showBlurBackground
+        buttonDirection={FlexDirection.column}
+        buttonContainerStyle={
+          t(columnTitle) === LeaderBoardTableEnums.POOL
+            ? styles.buttonMargins
+            : {}
+        }
+        blurBackgroundColor={Color.velvetSmoke60Per}
+        content={columnTitle}>
+        {renderTitleDescription()}
+      </CommonAlertModal>
     </View>
   );
 };

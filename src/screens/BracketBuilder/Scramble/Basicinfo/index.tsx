@@ -559,6 +559,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     deletePickupGameCall(pickupGameData?.pickup_game?.uuid);
   };
 
+  const isFavorite = location?.flags?.includes('favorite');
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ActivityIndicatorComponent visible={loading} />
@@ -855,10 +857,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             onPress={() => setShowLocations(true)}
             style={createAndPlayStyles.addLocationWrapper}>
             {location?.court_name ? (
-              <FavouriteSelected
-                height={Spacing.xLarge3}
-                width={Spacing.xLarge3}
-              />
+              <>
+                {isFavorite ? (
+                  <FavouriteSelected
+                    height={Spacing.xLarge3}
+                    width={Spacing.xLarge3}
+                  />
+                ) : (
+                  <LocBlack />
+                )}
+              </>
             ) : (
               <LocBlack
                 fill={Color.lightGrey}

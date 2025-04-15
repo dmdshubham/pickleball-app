@@ -52,3 +52,13 @@ export interface User {
 export interface pickleballUserDataProps {
   users: User[];
 }
+
+export interface pendingResultScoreCardProps {
+  date: string;
+  time: string;
+  location: string;
+  scores: number[][];
+  team1: { name: string }[];
+  team2: { name: string }[];
+  myResponse: string;
+}

@@ -1477,31 +1477,27 @@ export const playerData = [
 export const leaderBoardTitles = [
   {
     id: 1,
-    title: 'Labels.scramble.w',
+    title: 'Labels.scramble.W%',
   },
   {
     id: 2,
-    title: 'Labels.scramble.l',
+    title: 'Labels.scramble.WL',
   },
   {
     id: 3,
-    title: 'Labels.scramble.PE',
-  },
-  {
-    id: 4,
-    title: 'Labels.scramble.PA',
-  },
-  {
-    id: 5,
     title: 'Labels.scramble.H2H',
   },
   {
-    id: 6,
+    id: 4,
     title: 'Labels.scramble.PD%',
   },
   {
-    id: 7,
+    id: 5,
     title: 'Labels.scramble.H2H%',
+  },
+  {
+    id: 6,
+    title: 'Labels.scramble.EA',
   },
 ];
 
@@ -1520,11 +1516,19 @@ export const finalStandingsColumnTitles = [
   },
   {
     id: 4,
-    title: 'Labels.scramble.EA',
+    title: 'Labels.scramble.H2H',
   },
   {
     id: 5,
-    title: 'Labels.scramble.P%',
+    title: 'Labels.scramble.PD%',
+  },
+  {
+    id: 6,
+    title: 'Labels.scramble.H2H%',
+  },
+  {
+    id: 7,
+    title: 'Labels.scramble.EA',
   },
 ];
 
@@ -1547,6 +1551,14 @@ export const finalStandingTableDataArray = [
   },
   {
     id: 5,
+    value: '',
+  },
+  {
+    id: 6,
+    value: '',
+  },
+  {
+    id: 7,
     value: '',
   },
 ];
@@ -1574,10 +1586,6 @@ export const tableDataArray = [
   },
   {
     id: 6,
-    value: '',
-  },
-  {
-    id: 7,
     value: '',
   },
 ];
@@ -1738,8 +1746,128 @@ export const filterCourtNumber = [
   },
 ];
 
+export const dummyPendingResults = [
+  {
+    id: '1',
+    date: 'Sat, 13 April',
+    time: '9:00am',
+    location: 'Santa Barbara Municipal Tennis & Pickleball',
+    myResponse: 'Confirmed',
+    scores: [
+      [11, 9],
+      [4, 11],
+      [11, 8],
+    ],
+    team1: [
+      { name: 'C. Johns', profileUrl: '', confirmed: true },
+      { name: 'A. Waters', profileUrl: '', confirmed: true },
+    ],
+    team2: [
+      { name: 'S. Johns', profileUrl: '', confirmed: true },
+      { name: 'K. West', profileUrl: '', confirmed: false },
+    ],
+  },
+  {
+    id: '2',
+    date: 'Sat, 14 April',
+    time: '9:00am',
+    location: 'Santa Barbara Municipal Tennis & Pickleball',
+    myResponse: '',
+    scores: [[10, 12]],
+    team1: [
+      { name: 'C. Johns', profileUrl: '', confirmed: false },
+      { name: 'A. Waters', profileUrl: '', confirmed: true },
+    ],
+    team2: [
+      { name: 'S. Johns', profileUrl: '', confirmed: true },
+      { name: 'K. West', profileUrl: '', confirmed: true },
+    ],
+  },
+];
+
 export const tabsForCourtInfo = [
   { id: 'details', label: 'Details', icon: <CourtDetail /> },
   { id: 'schedule', label: 'Schedule', icon: <CourtSchedule /> },
   { id: 'chat', label: 'Chat', icon: <CourtChat /> },
+];
+
+export const scheduleCourt = [
+  {
+    ID: 1,
+    location_id: 15373,
+    court_id: 0,
+    day: 'Sunday',
+    start_time: '08:54',
+    end_time: '22:08',
+    description: 'availability description',
+    play_type: 'Public',
+    created_at: '2024-11-04T08:16:28.59Z',
+    updated_at: '2024-11-04T08:16:28.59Z',
+    deleted_at: null,
+  },
+  {
+    ID: 2,
+    location_id: 15373,
+    court_id: 0,
+    day: 'Monday',
+    start_time: '08:54',
+    end_time: '22:08',
+    description: 'availability description',
+    play_type: 'Public',
+    created_at: '2024-11-04T08:16:28.59Z',
+    updated_at: '2024-11-04T08:16:28.59Z',
+    deleted_at: null,
+  },
+  {
+    ID: 3,
+    location_id: 15373,
+    court_id: 0,
+    day: 'Tuesday',
+    start_time: '08:54',
+    end_time: '22:08',
+    description: 'availability description',
+    play_type: 'Public',
+    created_at: '2024-11-04T08:16:28.59Z',
+    updated_at: '2024-11-04T08:16:28.59Z',
+    deleted_at: null,
+  },
+  {
+    ID: 4,
+    location_id: 15373,
+    court_id: 0,
+    day: 'Wednesday',
+    start_time: '08:54',
+    end_time: '22:08',
+    description: 'availability description',
+    play_type: 'Public',
+    created_at: '2024-11-04T08:16:28.59Z',
+    updated_at: '2024-11-04T08:16:28.59Z',
+    deleted_at: null,
+  },
+  {
+    ID: 5,
+    location_id: 15373,
+    court_id: 0,
+    day: 'Thursday',
+    start_time: '08:54',
+    end_time: '22:08',
+    description: 'availability description',
+    play_type: 'Public',
+    created_at: '2024-11-04T08:16:28.59Z',
+    updated_at: '2024-11-04T08:16:28.59Z',
+    deleted_at: null,
+  },
+  {
+    ID: 6,
+    location_id: 15373,
+    court_id: 0,
+    day: 'Friday',
+    start_time: '08:54',
+    end_time: '22:08',
+    description: 'availability description',
+    play_type: 'Public',
+    created_at: '2024-11-04T08:16:28.59Z',
+    updated_at: '2024-11-04T08:16:28.59Z',
+    deleted_at: null,
+  },
 ];
