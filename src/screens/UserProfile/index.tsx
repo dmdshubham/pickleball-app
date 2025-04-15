@@ -42,6 +42,7 @@ import {
   CountInt,
   FlexDirection,
   Height,
+  PAYWALL_OFFERINGS,
   Percentages,
   Thickness,
   Timeout,
@@ -124,6 +125,8 @@ import ComingSoonModal from '@components/ComingSoonModal';
 import ShareLinkModal from './component/ShareLinkModal';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { presentPaywall } from '@utils/presentPaywall';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -195,6 +198,7 @@ const UserProfile = ({}) => {
     }
   }, [data, userRatings]);
   const { getUserDetailAPI } = useGetUserDetails();
+  const { currentOffering } = useRevenueCatHook(); 
 
   useEffect(() => {
     if (isFocused) {
@@ -592,7 +596,12 @@ const UserProfile = ({}) => {
               <SettingItem
                 label={Labels.myAccount.ghostMode}
                 value={false}
-                onPress={() => setIsComingSoonVisible(true)}
+                onPress={ async () => {
+                  setIsComingSoonVisible(true)
+                  // TODO: just for the testing purpose trigger the paywall
+                  // time being commenting out and actual functionality will add lateron
+                  // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.GHOST_MODE)
+                }}
               />
               <View style={styles.duprHeraderRow}>
                 <DuprLogoNew />

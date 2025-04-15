@@ -10,20 +10,38 @@ export async function presentPaywall(
     param?: string
 ): Promise<boolean> {
     if (!offerings) {
-        ShowGlobalToast('No offering found.', ToastEnumType.info, Timeout.timeout3Sec)
+        ShowGlobalToast('No offering found.', ToastEnumType.info, Timeout.timeout3Sec);
         return false;
     }
 
     let selectedOffering;
 
-    if (param === PAYWALL_OFFERINGS.ADD_COURT) {
-        selectedOffering = offerings.all?.add_court;
-    } else {
-        selectedOffering = offerings.current;
+    switch (param) {
+        case PAYWALL_OFFERINGS.ADD_COURT:
+            selectedOffering = offerings.all?.add_court;
+            break;
+        case PAYWALL_OFFERINGS.CHAT:
+            selectedOffering = offerings.all?.chat;
+            break;
+        case PAYWALL_OFFERINGS.BANNER_ADS:
+            selectedOffering = offerings.all?.banner_ads;
+            break;
+        case PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES:
+            selectedOffering = offerings.all?.annual;
+            break;
+        case PAYWALL_OFFERINGS.GHOST_MODE:
+            selectedOffering = offerings.all?.ghost_mode;
+            break;
+        case PAYWALL_OFFERINGS.RECURRING_GAME_DAY:
+            selectedOffering = offerings.all?.recurring_game;
+            break;
+        default:
+            selectedOffering = offerings.current;
+            break;
     }
 
     if (!selectedOffering) {
-        ShowGlobalToast(`No offering found for ${param}`, ToastEnumType.info, Timeout.timeout3Sec)
+        ShowGlobalToast(`No offering found for ${param}`, ToastEnumType.info, Timeout.timeout3Sec);
         return false;
     }
 
