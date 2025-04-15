@@ -91,6 +91,7 @@ export const Placeholders = {
   ENTER_UNIVERSITY_EMAIL: 'Enter university email',
   PLACEHOLDER_ZERO_NUMBER: 0,
   RATTING_FROM_PLACEHOLDER: '2.000',
+  HELP_AND_SUPPORT: 'Type here...',
 };
 
 export const Labels = {
@@ -457,6 +458,10 @@ export const Labels = {
     privacyPolicy: 'Privacy Policy',
     termAndConditions: 'Terms and Conditions',
     helpSupport: 'Help & Support',
+    submissionSuccessful: 'Submission successful!',
+    submissionSuccessfulDesc:
+      'Thank you for reaching out! Your request has been submitted successfully. Our support team will review it and get back to you as soon as possible.',
+    supportError: 'Please enter description',
     deleteMyAccount: 'Delete my account',
     logoutMessage: 'Are you sure you want to logout ?',
     personalInfo: 'Personal info',

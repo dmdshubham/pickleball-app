@@ -1,3 +1,5 @@
+import { ViewStyle } from 'react-native';
+
 export interface YourProfileProps {
   handleBack: () => void;
 }
@@ -34,14 +36,14 @@ export interface PersonalDetailsParams {
   bio: string;
   studentEmailError: string;
   nicknameVal: string;
-  gender:string
-  setGender?:(val:String)=> void
+  gender: string;
+  setGender?: (val: String) => void;
 }
 export interface PlayerProfileProps {
   onChangeProfileData: (val: string) => void;
   location?: string;
   preSelectedLocation: object;
-  playerProfileData: any
+  playerProfileData: any;
 }
 
 export interface InputProps {
@@ -51,4 +53,8 @@ export interface InputProps {
   label: string;
   error: string;
   hasLink?: boolean;
+  multiline?: boolean;
+  style?: ViewStyle;
+  inputStyle?: ViewStyle;
+  placeholderTextColor?: string;
 }

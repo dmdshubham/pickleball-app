@@ -151,6 +151,8 @@ import { CopyIcon } from './copyIcon';
 import ThreeDots from './threeDots';
 import DefaultBoyImg from './defaultBoyImg';
 import DefaultGirlImg from './defaultGirlImg';
+import CalendarWithClock from './calendarWithClock';
+
 export {
   ProfileEdit,
   Camera,
@@ -305,6 +307,7 @@ export {
   ThreeDots,
   DefaultBoyImg,
   DefaultGirlImg,
+  CalendarWithClock
 };
 
 export const BG_IMAGE = require('./bgimg.png');

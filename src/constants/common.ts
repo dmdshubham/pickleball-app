@@ -115,6 +115,13 @@ export enum BorderRadius {
   extraLarge = 200,
 }
 
+export enum POSITION {
+  top = 'top',
+  bottom = 'bottom',
+  left = 'left',
+  right = 'right',
+}
+
 export enum BorderWidth {
   extraSmall = 0,
   extraSmall03 = 0.3,
