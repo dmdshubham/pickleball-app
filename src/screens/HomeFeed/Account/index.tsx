@@ -83,28 +83,10 @@ const Account = () => {
   };
 
   const AccountSettingList = [
-    // {
-    //   icon: <Mail color={theme.colors.primary} />,
-    //   itemName: 'Labels.myAccount.emailAddress',
-    // },
-    // {
-    //   icon: <Phone color={theme.colors.primary} />,
-    //   itemName: 'Labels.myAccount.changePhone',
-    // }, // both options commented as of now due to new figma design, in future we will use those options on another screens.
     {
       icon: <LockYellow color={theme.colors.primary} />,
       itemName: 'Labels.myAccount.changePassword',
     },
-    // {
-    //   icon: (
-    //     <Settings
-    //       color={theme.colors.primary}
-    //       width={IconSize.large2}
-    //       height={IconSize.large2}
-    //     />
-    //   ),
-    //   itemName: 'Labels.myAccount.appSettings',
-    // },
     {
       icon: <LanguageIcon />,
       itemName: 'Labels.myAccount.language',

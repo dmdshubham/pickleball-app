@@ -92,7 +92,6 @@ const MyAccount = () => {
         navigate(screens.ACCOUNT_SETTINGS);
         break;
       case 'Labels.myAccount.subscription':
-        // _handleSuperwall();
         navigate(screens.SUBSCRIPTION);
         break;
       case 'Labels.myAccount.termAndConditions':
