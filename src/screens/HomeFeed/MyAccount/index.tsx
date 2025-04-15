@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
-import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import Superwall from '@superwall/react-native-superwall';
-import { CrossIcon, DuprButton, Logout, PassportIcon } from '@assets/images';
+import { DuprButton, Logout } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
@@ -92,7 +92,8 @@ const MyAccount = () => {
         navigate(screens.ACCOUNT_SETTINGS);
         break;
       case 'Labels.myAccount.subscription':
-        _handleSuperwall();
+        // _handleSuperwall();
+        navigate(screens.SUBSCRIPTION);
         break;
       case 'Labels.myAccount.termAndConditions':
         navigateToWebPage({
