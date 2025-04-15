@@ -22,7 +22,7 @@ import { ScanQRCode } from '@components/ScanQRCode';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { rf } from '@utils/commonUtils';
 import { t } from 'i18next';
-import { friendListStyles } from '../Friends/styles';
+import { friendListStyles } from '../Players/styles';
 import InviteLink from '@components/InviteLink';
 import Button from '@components/Button';
 import { PickupGameLink } from '../../../../data/DummyDataList';

@@ -4,20 +4,23 @@ import Header from '@components/Header';
 import { IconsLibrary } from '@components/Icon/iconsLibrary';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import PasswordInput from '@components/PasswordInput';
-import { ButtonRole } from '@constants/common';
+import { ButtonRole, Color } from '@constants/common';
 import { Labels } from '@constants/labels';
 import PasswordStrengthMeter from '@screens/Authentication/Signup/components/PasswordStrengthMeter';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { createStyles } from '../styles';
 import { goBack } from '@utils/navUtils';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useChangePassword } from '@redux/hooks/useChangePassword';
 import { useDispatch, useSelector } from 'react-redux';
 import { alertBox } from '@utils/commonUtils';
 import { resetData } from '@redux/reducers/changePasswordSlice';
 import { isPasswordValid } from '@utils/authUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { useTranslation } from 'react-i18next';
+import Text from '@components/Text';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ChangePassword = () => {
   const [password, setPassword] = useState('');
@@ -36,6 +39,7 @@ const ChangePassword = () => {
     (state: any) => state.reducer.getUserDetails.userData,
   );
   const dispatch = useDispatch();
+  const { t } = useTranslation();
 
   useEffect(() => {
     if (changePasswordData?.success) {
@@ -92,10 +96,14 @@ const ChangePassword = () => {
   };
 
   return (
-    <CommonSafeAreaView>
-      <View style={styles.viewContainer}>
-        <Header title={'Labels.myAccount.changePassword'} goBack={goBack} />
-        <ActivityIndicatorComponent visible={false} />
+    <View style={EventTourneyStyles.container}>
+      <CommonSafeAreaView style={EventTourneyStyles.container}>
+        <Header
+          goBack={() => goBack()}
+          title={t('Buttons.BACK')}
+          titleStyle={EventTourneyStyles.headerTitle}
+          containerStyle={EventTourneyStyles.headerContainer}
+        />
         <View style={styles.subView}>
           <KeyboardAvoidView>
             <PasswordInput
@@ -106,10 +114,12 @@ const ChangePassword = () => {
               iconName={
                 toggleEyePassword ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
               }
+              placeholderTextColor={Color.dimGray}
               toggleEye={toggleEyePassword}
               label={'Labels.common.currentPassword'}
               inputStyle={styles.passwordInput}
               containerStyle={styles.inputContainer}
+              parentStyle={styles.parentConatiner}
               error={passwordError}
             />
 
@@ -123,11 +133,17 @@ const ChangePassword = () => {
               iconName={
                 toggleEyeConfirmPass ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
               }
+              placeholderTextColor={Color.dimGray}
               toggleEye={toggleEyeConfirmPass}
               label={'Labels.common.newPassword'}
               inputStyle={styles.passwordInput}
               containerStyle={styles.inputContainer}
+              parentStyle={[styles.parentConatiner, styles.newPassStyle]}
               error={newPasswordError}
+            />
+            <Text
+              style={styles.bottomLabel}
+              content={Labels.myAccount.newPassDesc}
             />
             <PasswordStrengthMeter password={newPassword} />
             <PasswordInput
@@ -140,23 +156,26 @@ const ChangePassword = () => {
               iconName={
                 toggleEyeConfirmPass ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
               }
+              placeholderTextColor={Color.dimGray}
               toggleEye={toggleEyeConfirmPass}
-              label={'Labels.common.confirmPassword'}
+              label={'Labels.common.newPassword'}
               inputStyle={styles.passwordInput}
               containerStyle={styles.inputContainer}
+              parentStyle={styles.parentConatiner}
               error={confirmPasswordError}
             />
           </KeyboardAvoidView>
         </View>
         <View style={styles.button}>
           <Button
-            title={'Labels.myAccount.changePassword'}
+            title={'Buttons.SAVE'}
             role={ButtonRole.primary}
             onPress={handleContinue}
           />
         </View>
-      </View>
-    </CommonSafeAreaView>
+        <ActivityIndicatorComponent visible={false} />
+      </CommonSafeAreaView>
+    </View>
   );
 };
 

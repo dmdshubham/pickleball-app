@@ -63,7 +63,7 @@ const getRandomSVG = () => {
 const CourtDetail = () => {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<any>>();
-  const { updateStatus, loading } = useUserStatus();
+  const { updateStatus, getStatus, loading } = useUserStatus();
   const route =
     useRoute<RouteProp<{ params: CourtsInfoRouteParams }, 'params'>>();
   const { courtId, isFavoriteCourt = false } = route.params;
@@ -166,6 +166,7 @@ const CourtDetail = () => {
       playing_location_id: courtId,
     };
     const updateStatusRes = await updateStatus(statusPayload);
+    getStatus();
     const updatedDetail = {
       ...courtDetails,
       user_checked_in: true,

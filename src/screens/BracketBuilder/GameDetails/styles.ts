@@ -117,6 +117,7 @@ export const GameInfoStyles = StyleSheet.create({
   contentTextStyle: {
     fontSize: FontSizes.fontMedium3,
     fontFamily: Fonts.workSansSemiBold,
+    lineHeight: Spacing.large3,
   },
   alertBoxContainer: {
     width: Percentages.percent85,
@@ -219,5 +220,14 @@ export const GameInfoStyles = StyleSheet.create({
     alignItems: Alignment.center,
     backgroundColor: Color.transparentLightBlack,
     zIndex: CountInt.count1,
+  },
+  trashIconBg: {
+    backgroundColor: Color.arcticLime,
+    height: Dimension.xSmall3,
+    width: Dimension.xSmall3,
+    borderRadius: Dimension.xSmall3 / CountInt.count2,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    marginLeft: Spacing.medium4,
   },
 });

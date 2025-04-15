@@ -3,7 +3,7 @@ import {
   FlatList,
   Image,
   Keyboard,
-  Platform,
+  Pressable,
   TextInput,
   TouchableOpacity,
   View,
@@ -16,9 +16,11 @@ import {
   Color,
   CountInt,
   Dimension,
+  Fonts,
   FontSizes,
   Length,
   PointValue,
+  Spacing,
   Timeout,
 } from '@constants/common';
 
@@ -33,15 +35,22 @@ import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { t } from 'i18next';
 import { FontWeight } from '../../../../constants/common';
-import { FriendsGameInviteProps } from '../types';
-import { friendListStyles } from './styles';
+import { friendListStyles } from '../Players/styles';
+import { useDispatch } from 'react-redux';
+import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
+import { rf } from '@utils/commonUtils';
+import { checkChar, sanitizeText } from '@screens/AddNewCourt/utils';
 
-const InviteFriends = ({ gameId, gameDayId }: FriendsGameInviteProps) => {
-  const { getPickupGameData, pickupGameData } = useGetPickupGameDetails();
-
+const InviteFriends = ({
+  route,
+}: {
+  route: { params: { userId: number; gameId: string; gameDayId: string } };
+}) => {
+  const { gameId, gameDayId } = route.params;
+  const { getPickupGameData } = useGetPickupGameDetails();
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
   const [invitedFriendData, setInvitedFriendData] = useState({});
-
+  const dispatch = useDispatch();
   const [rerenderFlag, setRerenderFlag] = useState(false);
 
   useEffect(() => {
@@ -52,7 +61,7 @@ const InviteFriends = ({ gameId, gameDayId }: FriendsGameInviteProps) => {
 
   const { gameInviteData, loading, pickupGameInviteFriends } = useGameInvite();
 
-  const updateInvitationStatus = (newData: FriendsDataPropType) => {
+  const updateInvitationStatus = newData => {
     setFilteredList(prevList =>
       prevList.map(item =>
         item.uuid === newData?.uuid ? { ...item, is_invited: true } : item,
@@ -65,8 +74,9 @@ const InviteFriends = ({ gameId, gameDayId }: FriendsGameInviteProps) => {
     useCallback(() => {
       if (gameInviteData === Status.SUCCESS && invitedFriendData?.uuid) {
         updateInvitationStatus(invitedFriendData as FriendsDataPropType);
+        dispatch(resetGameInviteData());
       }
-    }, [gameInviteData, invitedFriendData]),
+    }, [gameInviteData, invitedFriendData?.uuid]),
   );
 
   const [searchText, setSearchText] = useState<string>('');
@@ -113,7 +123,7 @@ const InviteFriends = ({ gameId, gameDayId }: FriendsGameInviteProps) => {
     loadMoreUser();
   }, []);
   const onChangeText = (text: string) => {
-    const q = text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');
+    const q = sanitizeText(text);
     setSearchText(q);
   };
 
@@ -157,6 +167,20 @@ const InviteFriends = ({ gameId, gameDayId }: FriendsGameInviteProps) => {
     });
   };
 
+  const gameEmptyList = () => {
+    return (
+      <View style={friendListStyles.listEmptyContainer}>
+        <Text
+          color={Color.lightWhite}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={rf(FontSizes.fontMedium1)}
+          content="Labels.brackets.noFriendsToShowYet"
+          fontWeight={FontWeight.medium}
+        />
+      </View>
+    );
+  };
+
   const renderFriends = ({ item }: { item: FriendsDataPropType }) => {
     let profileUrl = item?.profile_image
       ? {
@@ -188,19 +212,9 @@ const InviteFriends = ({ gameId, gameDayId }: FriendsGameInviteProps) => {
             content={item?.first_name + ' ' + item?.last_name}
             style={playerSearchModalStyles.searchUsername}
           />
-          <View style={playerSearchModalStyles.mobileNomContainer}>
-            <Text
-              content={'*** *** '}
-              style={[
-                playerSearchModalStyles.userMobile,
-                playerSearchModalStyles.marginTopS1,
-              ]}
-            />
-            <Text
-              content={item?.phone.slice(-CountInt.count4)}
-              style={[playerSearchModalStyles.userMobile]}
-            />
-          </View>
+          {item?.phone && (
+            <Text content={item?.phone} fontSize={FontSizes.fontSmall4} />
+          )}
           <Text
             content={
               item?.city +
@@ -218,19 +232,21 @@ const InviteFriends = ({ gameId, gameDayId }: FriendsGameInviteProps) => {
               style={playerSearchModalStyles.inviteContainer}
               onPress={() => handleInvite(item)}>
               <Text
-                content="Invite"
+                content={'Labels.brackets.invite'}
                 fontSize={FontSizes.fontMedium1}
                 style={{ fontWeight: FontWeight.medium }}
                 color={Color.black}></Text>
             </TouchableOpacity>
           ) : (
-            <View style={playerSearchModalStyles.invitedContainer}>
+            <Pressable
+              onPress={() => handleInvite(item)}
+              style={playerSearchModalStyles.invitedContainer}>
               <Text
-                content="Invited"
+                content={'Labels.brackets.friendInvited'}
                 fontSize={FontSizes.fontMedium1}
                 style={{ fontWeight: FontWeight.medium }}
                 color={Color.white}></Text>
-            </View>
+            </Pressable>
           )}
         </View>
       </TouchableOpacity>
@@ -268,14 +284,10 @@ const InviteFriends = ({ gameId, gameDayId }: FriendsGameInviteProps) => {
             keyboardShouldPersistTaps="handled"
             scrollEnabled={true}
             renderItem={renderFriends}
-            contentContainerStyle={{ marginBottom: 10 }}
+            contentContainerStyle={{ marginBottom: Spacing.medium1 }}
             ListEmptyComponent={
               <View style={playerSearchModalStyles.emptyListContainer}>
-                {/* TODO we will uncomment later after json comment */}
-                {/* <Text
-                  content={`${t('Labels.brackets.emptyFriendText')}`}
-                  style={playerSearchModalStyles.emptyListText}
-                /> */}
+                {gameEmptyList()}
               </View>
             }
             onEndReachedThreshold={PointValue.point5}

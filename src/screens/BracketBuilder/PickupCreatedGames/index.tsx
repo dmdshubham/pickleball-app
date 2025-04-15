@@ -37,6 +37,7 @@ import {
   PICKUP_CREATED_GAMES,
   BRACKET_INVITE_PLAYERS,
   INVITE_FRIENDS_TAB,
+  INVITE_PLAYERS_TAB,
 } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { GameInfoStyles } from '../GameDetails/styles';
@@ -458,7 +459,7 @@ const PickupCreatedGames = () => {
           <TabWithIconAndCalendar
             onPressInvite={() =>
               push(BRACKET_INVITE_PLAYERS, {
-                initialTab: INVITE_FRIENDS_TAB,
+                initialTab: INVITE_PLAYERS_TAB,
                 gameId: gameId,
                 gameDayId: gameDayId,
               })

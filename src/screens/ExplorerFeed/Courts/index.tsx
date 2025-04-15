@@ -55,6 +55,7 @@ import {
   Fonts,
   Length,
   MapRadius,
+  PAYWALL_OFFERINGS,
   PointValue,
   Spacing,
   Timeout,
@@ -72,6 +73,8 @@ import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import RNCheckBox from '@components/Checkbox';
 import EmptyCourt from '@components/EmptyCourt';
+import { presentPaywall } from '@utils/presentPaywall';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
 const Courts = ({
   refreshController,
@@ -122,6 +125,7 @@ const Courts = ({
     selectedLocation?.longitude,
     favCourtIds,
   );
+
 
   useEffect(() => {
     if (
@@ -202,11 +206,12 @@ const Courts = ({
     }
   };
 
-  const addCourtPress = () => {
+  const addCourtPress = async () => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
-      navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+        navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+      
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
       screenName: EXPLORE_FEED,
@@ -245,7 +250,7 @@ const Courts = ({
     try {
       const position = await getCurrentPosition();
       setLocation(position);
-    } catch (error) {}
+    } catch (error) { }
   }, []);
 
   useEffect(() => {
@@ -364,7 +369,7 @@ const Courts = ({
           ) : null}
           <View style={styles.subContainer}>
             {(!loading && filteredData?.length === Length.length0) ||
-            filteredData === null ? (
+              filteredData === null ? (
               <ScrollView
                 refreshControl={
                   <RefreshControl

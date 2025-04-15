@@ -771,6 +771,12 @@ export const editableScoreCardStyles = StyleSheet.create({
   gameCancelledStyle: {
     backgroundColor: Color.aquaMarine1,
   },
+  scoreFormatText: {
+    textAlign: Alignment.center,
+  },
+  textMargins: {
+    marginVertical: Spacing.medium2,
+  },
 });
 
 export const playerSearchModalStyles = StyleSheet.create({
@@ -800,10 +806,12 @@ export const playerSearchModalStyles = StyleSheet.create({
     height: Height.height30,
   },
   userInfoContainer: {
+    gap:Flex.flex1,
     flex: Spacing.xSmall1,
   },
   username: {
-    fontSize: FontSizes.fontMedium4,
+    fontSize: FontSizes.fontMedium1,
+    fontWeight:FontWeight.medium,
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
@@ -821,11 +829,12 @@ export const playerSearchModalStyles = StyleSheet.create({
     backgroundColor: Color.arcticLime,
     position: Position.absolute,
     bottom: CountInt.countMinus10,
-    paddingHorizontal: Spacing.small3,
+    alignItems:Alignment.center,
     borderRadius: Spacing.spacing90,
     borderWidth: BorderWidth.extraSmall1,
     borderColor: Color.greyDark,
-    paddingVertical: Spacing.xSmall1,
+    height:Height.height16,
+    width:Spacing.xxxxLarge1
   },
   rattingText: {
     fontSize: FontSizes.fontSmall2,
@@ -836,7 +845,6 @@ export const playerSearchModalStyles = StyleSheet.create({
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
     fontFamily: Fonts.interRegular,
-    marginTop: Spacing.small1,
   },
   userItemContainer: {
     flexDirection: FlexDirection.row,
@@ -873,7 +881,6 @@ export const playerSearchModalStyles = StyleSheet.create({
     paddingVertical: Spacing.xxSmall,
   },
   emptyListContainer: {
-    paddingHorizontal: Spacing.large1,
     paddingVertical: Spacing.large3,
   },
   emptyListText: {
@@ -1072,8 +1079,8 @@ export const leaderBoardStyles = StyleSheet.create({
     fontSize: FontSizes.fontSmall2,
     color: Color.arcticLime,
     fontFamily: Fonts.workSansMedium,
-    lineHeight:Spacing.medium4,
-    textAlign:Alignment.center
+    lineHeight: Spacing.medium4,
+    textAlign: Alignment.center,
   },
   borderStyle: {
     borderBottomWidth: BorderWidth.small1,

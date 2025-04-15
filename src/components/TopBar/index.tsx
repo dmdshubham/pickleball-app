@@ -7,6 +7,7 @@ import {
   Color,
   Fonts,
   FontSizes,
+  PAYWALL_OFFERINGS,
   ResizeMode,
   Spacing,
 } from '@constants/common';
@@ -24,6 +25,8 @@ import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
+import { presentPaywall } from '@utils/presentPaywall';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
 interface props {
   title: string | undefined;
@@ -65,6 +68,9 @@ const TopBar = ({
   const skinnySingles = fixUserDuprRating(
     userRatings?.skinnySingles ?? userData?.skinny_singles_rating,
   );
+
+    const { currentOffering } = useRevenueCatHook(); 
+  
 
   return (
     <View>
@@ -123,8 +129,13 @@ const TopBar = ({
           />
         </TouchableOpacity>
         <TouchableOpacity
-          onPress={() => {
-            navigate(MESSAGE_FEED);
+          onPress={async () => {
+            // TODO: just for the testing purpose trigger the paywall
+            // time being commenting out and actual functionality will add lateron
+            // const paywallSuccess = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.CHAT);
+            // if (paywallSuccess) {
+              navigate(MESSAGE_FEED);
+            //}
           }}>
           <MessageIcon color={Color.white} />
         </TouchableOpacity>

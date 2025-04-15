@@ -38,3 +38,8 @@ export const getFormattedDate = () => {
 
   return `${weekday} ${day}, ${month}`;
 };
+
+
+export const sanitizeText = (text: string): string => {
+  return text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');
+};

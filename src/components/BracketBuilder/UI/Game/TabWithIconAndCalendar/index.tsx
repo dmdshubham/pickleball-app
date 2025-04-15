@@ -6,6 +6,7 @@ import {
   Height,
   IconSize,
   Opacity,
+  PointValue,
   Width,
 } from '@constants/common';
 import React from 'react';
@@ -35,8 +36,10 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
 
   const tabsLength =
     isIncludeInvite && tabs.length > CountInt.count2
-      ? tabs.length + CountInt.count1Point3
-      : tabs?.length;
+      ? tabs.length +  CountInt.count1Point3
+      : isIncludeInvite && tabs.length === CountInt.count2
+        ? tabs?.length + PointValue.point1
+        : tabs?.length;
 
   return (
     <View style={containerStyle}>

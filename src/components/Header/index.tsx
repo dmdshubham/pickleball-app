@@ -19,8 +19,8 @@ interface props {
   title?: string;
   rightText?: string;
   goBack: () => void;
-  titleStyle?: TextStyle;
-  rightTextStyle?: TextStyle;
+  titleStyle?: TextStyle | TextStyle[];
+  rightTextStyle?: TextStyle | TextStyle[];
   activeOpacity?: TouchableOpacityProps['activeOpacity'];
   onPressRightText?: () => void;
   disabledHeaderRight?: boolean;
@@ -29,6 +29,9 @@ interface props {
   imgUri?: ImageProps['source'];
   containerStyle?: ViewProps['style'];
   isShowLeftArrow?: boolean;
+  otherElement?: ReactNode;
+  disableOtherElement?: boolean;
+  onPressOtherElement?: () => void;
 }
 
 const Header = ({
@@ -45,6 +48,9 @@ const Header = ({
   imgUri,
   containerStyle,
   isShowLeftArrow = true,
+  otherElement,
+  disableOtherElement,
+  onPressOtherElement,
 }: props) => {
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
@@ -78,6 +84,15 @@ const Header = ({
           />
         )}
       </TouchableOpacity>
+      {otherElement && (
+        <TouchableOpacity
+          disabled={disableOtherElement}
+          onPress={onPressOtherElement}
+          style={disableOtherElement ? styles.disabledRight : {}}
+          activeOpacity={activeOpacity}>
+          {otherElement}
+        </TouchableOpacity>
+      )}
     </View>
   );
 };

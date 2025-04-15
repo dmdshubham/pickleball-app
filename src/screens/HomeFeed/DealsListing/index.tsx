@@ -1,5 +1,5 @@
 import React, { ReactNode, useState } from 'react';
-import { FlatList, Linking, ViewStyle } from 'react-native';
+import { FlatList, Linking, TextStyle, ViewStyle } from 'react-native';
 import { styles } from './styles';
 import PurchaseCard from './PurchaseCard/PurchaseCard';
 import { PickleballCentral } from '@assets/images';
@@ -63,12 +63,14 @@ export const dealHeader = ({
   listData = [],
   openCentral = () => Linking.openURL(Links.PICKLEBALL_CENTRAL),
   style = {},
+  titleStyle = {},
 }: {
   icon?: ReactNode;
   title?: string;
   listData?: Array<any>;
   openCentral?: () => void;
   style?: ViewStyle;
+  titleStyle?: TextStyle;
 }) => {
   if (!listData.length) {
     return null;
@@ -79,7 +81,7 @@ export const dealHeader = ({
         content={title}
         fontSize={FontSizes.fontSmall2}
         fontFamily={Fonts.sfProRegular}
-        style={styles.headerTitle}
+        style={[styles.headerTitle, titleStyle]}
       />
       {icon}
     </TouchableOpacity>

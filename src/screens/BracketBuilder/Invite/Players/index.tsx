@@ -1,0 +1,295 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  FlatList,
+  Image,
+  Keyboard,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+
+import { CHAT_USER_DEFAULT_PIC, CrossIcon, Search } from '@assets/images';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import Text from '@components/Text';
+import {
+  Color,
+  CountInt,
+  Dimension,
+  FontSizes,
+  Length,
+  PointValue,
+  Timeout,
+} from '@constants/common';
+
+import PaginationFooter from '@components/PaginationFooter';
+import { Status } from '@enums/ENUM';
+import { useFetchLocation } from '@hooks/useFetchLocation';
+import { useFocusEffect } from '@react-navigation/native';
+import { useGameInvite } from '@redux/hooks/useGameInvite';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
+import { FriendsDataPropType } from '@screens/BracketBuilder/types';
+import { t } from 'i18next';
+import { FontWeight } from '../../../../constants/common';
+import { FriendsGameInviteProps } from '../types';
+import { friendListStyles } from './styles';
+import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
+import { useDispatch } from 'react-redux';
+import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
+import { sanitizeText } from '@screens/AddNewCourt/utils';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+
+const InvitePlayers = ({
+  route,
+}: {
+  route: { params: { userId: number; gameId: string; gameDayId: string } };
+}) => {
+  const { gameId, gameDayId } = route.params;
+
+  const { getPickupGameData } = useGetPickupGameDetails();
+  const dispatch = useDispatch();
+  const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
+  const [invitedFriendData, setInvitedFriendData] = useState({});
+
+  const [rerenderFlag, setRerenderFlag] = useState(false);
+
+  useEffect(() => {
+    if (gameId) {
+      getPickupGameData(gameId);
+    }
+  }, [gameId]);
+
+  const { gameInviteData, pickupGameInviteFriends } = useGameInvite();
+
+  const updateInvitationStatus = (newData: FriendsDataPropType) => {
+    setFilteredList(prevList =>
+      prevList.map(item =>
+        item.uuid === newData?.uuid ? { ...item, is_invited: true } : item,
+      ),
+    );
+    setRerenderFlag(prev => !prev);
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      if (gameInviteData === Status.SUCCESS && invitedFriendData?.uuid) {
+        updateInvitationStatus(invitedFriendData as FriendsDataPropType);
+        dispatch(resetGameInviteData());
+      }
+    }, [gameInviteData, invitedFriendData]),
+  );
+
+  const [searchText, setSearchText] = useState<string>('');
+  const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
+
+  const onEndReachedCalledDuringMomentum = useRef(false);
+
+  const {
+    pickleballPlayerData,
+    getPickleballPlayerList,
+    hasMoreData,
+    loadingMore,
+    loadMoreUser,
+    page,
+    setPage,
+    loading,
+  } = usePickleballSearchPlayer();
+  console.log('🚀 ~ loading:', loading);
+
+  useEffect(() => {
+    setFilteredList(pickleballPlayerData);
+  }, [pickleballPlayerData]);
+
+  const debounceTimeout = useRef<NodeJS.Timeout | null>(null);
+
+  const updateDebouncedText = useCallback(() => {
+    setDebouncedSearchText(searchText);
+  }, [searchText]);
+
+  useEffect(() => {
+    if (debounceTimeout.current) {
+      clearTimeout(debounceTimeout.current);
+    }
+    debounceTimeout.current = setTimeout(
+      updateDebouncedText,
+      Timeout.timeoutHalfSec,
+    );
+    return () => {
+      if (debounceTimeout.current) {
+        clearTimeout(debounceTimeout.current);
+      }
+    };
+  }, [searchText, updateDebouncedText]);
+
+  useEffect(() => {
+    loadMoreUser();
+  }, []);
+  const onChangeText = (text: string) => {
+    const q = sanitizeText(text);
+    setSearchText(q);
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      getPickleballPlayerList(page, debouncedSearchText, searchParams);
+    }, [page]),
+  );
+
+  const [location, setLocation] = useState(null);
+  useFetchLocation({ setLocation });
+
+  const searchParams = {
+    lat: location?.latitude,
+    long: location?.longitude,
+    game_id: gameId,
+    game_day_id: gameDayId,
+  };
+  useEffect(() => {
+    setPage(CountInt.count1);
+    getPickleballPlayerList(CountInt.count1, debouncedSearchText, searchParams);
+  }, [debouncedSearchText]);
+
+  const resetMomentumFlag = () => {
+    onEndReachedCalledDuringMomentum.current = false;
+  };
+
+  const handleLoadMore = () => {
+    if (hasMoreData && !loadingMore) {
+      onEndReachedCalledDuringMomentum.current = true;
+      loadMoreUser();
+    }
+  };
+
+  const handleInvite = item => {
+    setInvitedFriendData(item);
+    pickupGameInviteFriends({
+      gameId,
+      friends_ids: [item.uuid],
+      game_day_id: gameDayId,
+    });
+  };
+
+  const renderFriends = ({ item }: { item: FriendsDataPropType }) => {
+    let profileUrl = item?.profile_image
+      ? {
+          uri: item?.profile_image,
+        }
+      : CHAT_USER_DEFAULT_PIC;
+    let formattedRating = item?.rating_doubles?.toFixed(CountInt.count3);
+
+    return (
+      <TouchableOpacity
+        onPress={() => {
+          Keyboard.dismiss();
+        }}
+        style={playerSearchModalStyles.userItemContainer}>
+        <View>
+          <Image
+            source={profileUrl}
+            style={playerSearchModalStyles.searchAvatar}
+          />
+          <View style={playerSearchModalStyles.rattingView}>
+            <Text
+              content={formattedRating}
+              style={playerSearchModalStyles.rattingText}
+            />
+          </View>
+        </View>
+        <View style={playerSearchModalStyles.userInfoContainer}>
+          <Text
+            content={item?.first_name + ' ' + item?.last_name}
+            style={playerSearchModalStyles.searchUsername}
+          />
+          <Text content={item?.phone} fontSize={FontSizes.fontSmall4} />
+          <Text
+            content={
+              item?.city +
+              (item?.city ? ', ' : '') +
+              item?.state_abbreviation +
+              (item?.state_abbreviation ? ', ' : '') +
+              item?.country_abbreviation
+            }
+            style={playerSearchModalStyles.cityDetail}
+          />
+        </View>
+        <View>
+          {!item?.is_invited ? (
+            <TouchableOpacity
+              style={playerSearchModalStyles.inviteContainer}
+              onPress={() => handleInvite(item)}>
+              <Text
+                content={'Labels.brackets.invite'}
+                fontSize={FontSizes.fontMedium1}
+                style={{ fontWeight: FontWeight.medium }}
+                color={Color.black}></Text>
+            </TouchableOpacity>
+          ) : (
+            <View style={playerSearchModalStyles.invitedContainer}>
+              <Text
+                content={'Labels.brackets.friendInvited'}
+                fontSize={FontSizes.fontMedium1}
+                style={{ fontWeight: FontWeight.medium }}
+                color={Color.white}></Text>
+            </View>
+          )}
+        </View>
+      </TouchableOpacity>
+    );
+  };
+  return (
+    <CommonSafeAreaView style={friendListStyles.safeAreaContainer}>
+      <ActivityIndicatorComponent visible={loading} />
+      <View style={playerSearchModalStyles.safeAreaStyles}>
+        <View style={friendListStyles.searchContainer}>
+          <View style={playerSearchModalStyles.inputContainer}>
+            <TextInput
+              allowFontScaling={false}
+              onChangeText={onChangeText}
+              value={searchText}
+              placeholder={`${t('Labels.brackets.searchName')}`}
+              placeholderTextColor={Color.aquaMarine1}
+              style={playerSearchModalStyles.searchInput}
+              autoFocus={true}
+            />
+          </View>
+          {searchText?.length > Length.length0 ? (
+            <TouchableOpacity onPress={() => setSearchText('')}>
+              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+            </TouchableOpacity>
+          ) : (
+            <Search />
+          )}
+        </View>
+        <View style={playerSearchModalStyles.friendsContainer}>
+          <FlatList
+            data={filteredList}
+            extraData={rerenderFlag}
+            keyExtractor={item => item?.uuid}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            scrollEnabled={true}
+            renderItem={renderFriends}
+            contentContainerStyle={{ marginBottom: 10 }}
+            ListEmptyComponent={
+              <View style={playerSearchModalStyles.emptyListContainer}>
+                {/* TODO we will uncomment later after json comment */}
+                {/* <Text
+                  content={`${t('Labels.brackets.emptyFriendText')}`}
+                  style={playerSearchModalStyles.emptyListText}
+                /> */}
+              </View>
+            }
+            onEndReachedThreshold={PointValue.point5}
+            onEndReached={handleLoadMore}
+            onMomentumScrollBegin={resetMomentumFlag}
+            ListFooterComponent={() =>
+              loadingMore ? <PaginationFooter /> : null
+            }
+          />
+        </View>
+      </View>
+    </CommonSafeAreaView>
+  );
+};
+
+export default InvitePlayers;

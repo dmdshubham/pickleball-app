@@ -67,6 +67,7 @@ export const EventLeagueList = ({
               <PickleballTeamLeague />
             ),
           style: EventTourneyStyles.bottomSpace,
+          titleStyle: EventTourneyStyles.bannerTitleStyle,
         })
       }
       ListEmptyComponent={

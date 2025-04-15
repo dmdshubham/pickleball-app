@@ -32,7 +32,7 @@ const usePickleballSearchUser = () => {
       const isFirstPage = currentPage === CountInt.count1;
       const response = await getPickleBallSearchUserList(searchQuery,currentPage,params);
       setPickleballUserData(prevData =>
-        isFirstPage ? response?.results.users : [...prevData, ...response?.results.users],
+        isFirstPage ? response?.data : [...prevData, ...response?.data],
       );
       setHasMoreData(currentPage < response?.total_records / response?.page_size);
     } catch (err) {
