@@ -17,8 +17,10 @@ import {
   InputMode,
   Length,
   Opacity,
+  PAYWALL_OFFERINGS,
   Percentages,
   Spacing,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import Text from '@components/Text';
@@ -73,6 +75,8 @@ import { useEditPickupGameDetails } from '@redux/hooks/useEditPickupGameDetails'
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
+import { presentPaywall } from '@utils/presentPaywall';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -159,7 +163,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useEditPickupGameDetails();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
   const { duplicatePickupGameCall } = useDuplicatePickupGame();
-
+  const { currentOffering } = useRevenueCatHook(); 
+  
   useEffect(() => {
     if (isEdit) {
       getPickupGameData(gameId);
@@ -499,8 +504,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const onPlayoffToggle = (isEnabled: boolean) => {
     setIsPlayOff(isEnabled);
   };
-  const onPrivetToggle = (isEnabled: boolean) => {
+  const onPrivetToggle = async (isEnabled: boolean) => {
     setIsPrivet(isEnabled);
+    // TODO: just for the testing purpose trigger the paywall
+    // time being commenting out and actual functionality will add lateron
+    // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES)
   };
   const onCountRatingToggle = (isEnabled: boolean) => {
     setCountRating(isEnabled);
@@ -560,6 +568,18 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   const isFavorite = location?.flags?.includes('favorite');
+
+  const handleRepeatValueChange = async (val: string) => {
+    setRepeatValue(val);
+
+    if (val !== 'Never') {
+       // TODO: just for the testing purpose trigger the paywall
+       // time being commenting out and actual functionality will add lateron
+      // setTimeout(async () => {
+      //   const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.RECURRING_GAME_DAY);
+      // }, Timeout.timeout200);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -794,7 +814,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           <CustomeDropDown
             data={scrambleRepeatDummyData}
             value={repeatValue}
-            setValue={val => setRepeatValue(val)}
+            setValue={handleRepeatValueChange}
             placeholder={t('Labels.scramble.select')}
             dropDownStyle={[styles.dropDownStyle, styles.marginLeftLarge2]}
             placeholderStyle={styles.placeholderStyle}
