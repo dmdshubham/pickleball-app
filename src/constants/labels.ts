@@ -493,6 +493,8 @@ export const Labels = {
     support: 'Support',
     supportHandle:
       'Ask us a question or describe your issue.\nFeature requests are very much welcome!',
+    newPassDesc:
+      'Must be at least 8 characters with a mix of letters, numbers & symbols',
     howWeCanHelp: 'How can we help',
     currentEmail: 'Current email',
     egEmail: 'e.g. johndoe@mail.com',

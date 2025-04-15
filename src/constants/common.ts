@@ -88,6 +88,13 @@ export enum Color {
   lightGray = '#717680',
 }
 
+export enum POSITION {
+  top = 'top',
+  left = 'left',
+  right = 'right',
+  bottom = 'bottom',
+}
+
 export enum BorderRadius {
   extraSmall = 0,
   small1 = 2,
@@ -1018,8 +1025,8 @@ export const PAYWALL_OFFERINGS = {
   PICKUP_GAMES_MIN_PLAYERS: 'Pickup Game Min Players',
   RECURRING_GAME_DAY: 'Recurring Game Day',
   SEARCH_DISTANCE: 'Search Distance',
-  DEFAULT: 'Default'
-}
+  DEFAULT: 'Default',
+};
 
 export const pickupGameTabs = {
   matches: 'matches',
