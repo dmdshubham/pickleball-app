@@ -4,9 +4,9 @@ import {
   ButtonRole,
   Color,
   CountInt,
-  CountString,
   FontSizes,
   Length,
+  ToastEnumType,
 } from '@constants/common';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
@@ -47,6 +47,8 @@ import {
 } from './types';
 import useSavePoolSetting from '@redux/hooks/useSavePoolSetting';
 import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { canRemovePlayer } from '@utils/commonUtils';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
@@ -55,6 +57,7 @@ const BracketPools = ({
   gameDayId,
   gameFormatId,
   setGameDayData,
+  gameFormatTypeId,
 }: BracketPoolsParams) => {
   const { t } = useTranslation();
 
@@ -468,6 +471,19 @@ const BracketPools = ({
   };
 
   const optOutPress = (item: OptOutBodyDataType) => {
+    if (!canRemovePlayer(gameFormatTypeId, item, userData)) {
+      ShowGlobalToast(
+        t('Labels.brackets.minimumPlayers', {
+          players:
+            gameFormatTypeId === CountInt.count2 ||
+            gameFormatTypeId === CountInt.count6
+              ? CountInt.count2
+              : CountInt.count4,
+        }),
+        ToastEnumType.info,
+      );
+      return;
+    }
     const data = {
       user_id: item.id,
       pool_id: item.poolId,
@@ -525,6 +541,43 @@ const BracketPools = ({
   };
 
   const saveSettings = () => {
+    // Logic for : Check how many players in each pools is required.
+    const poolPlayerCounts: Record<string, number> = {};
+    userData.forEach(player => {
+      if (player.poolId) {
+        poolPlayerCounts[player.poolId] =
+          (poolPlayerCounts[player.poolId] || 0) + 1;
+      }
+    });
+
+    if (
+      gameFormatTypeId === CountInt.count2 ||
+      gameFormatTypeId === CountInt.count6
+    ) {
+      const invalidPools = Object.entries(poolPlayerCounts).filter(
+        ([_, count]) => count < CountInt.count2,
+      );
+      if (invalidPools.length > Length.length0) {
+        ShowGlobalToast(
+          t('Labels.brackets.minimumTwoPlayerRequired'),
+          ToastEnumType.info,
+        );
+        return;
+      }
+    } else {
+      const invalidPools = Object.entries(poolPlayerCounts).filter(
+        ([_, count]) => count < CountInt.count4,
+      );
+      if (invalidPools.length > Length.length0) {
+        ShowGlobalToast(
+          t('Labels.brackets.minimumFourPlayerRequired'),
+          ToastEnumType.info,
+        );
+        return;
+      }
+    }
+
+    // If minimum players is there in each pool then call save setting API
     const formattedData = poolsListOrder.map(pool => ({
       uuid: pool.poolId,
       score_format_id: pool.scoreFormatId,
@@ -639,12 +692,6 @@ const BracketPools = ({
                       itemContainer={editableScoreCardStyles.listItemContainer}
                     />
                   )}
-
-                  {/* TODO : Commented this temporary because not in use */}
-                  {/* <Text
-                style={styles.courtNumberText}
-                content={`${CountString.count0} ${t('Labels.contacts.matches')}`}
-              /> */}
                 </View>
 
                 <NestableScrollContainer showsVerticalScrollIndicator={false}>

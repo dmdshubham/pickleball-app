@@ -507,6 +507,7 @@ export interface BracketPoolsParams {
     status: string;
   };
   setGameDayData?: (val: GameDayTypeProps) => void;
+  gameFormatTypeId: number | undefined;
 }
 export interface BracketLeaderBoardParams {
   gameDayId?: string;
@@ -575,7 +576,4 @@ export interface InviteAcceptResponseTypes {
   max_player: number;
 }
 
-export type courtTabId =
-  | 'details'
-  | 'schedule'
-  | 'chat';
+export type courtTabId = 'details' | 'schedule' | 'chat';
