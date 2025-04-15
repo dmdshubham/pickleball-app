@@ -117,6 +117,7 @@ export const GameInfoStyles = StyleSheet.create({
   contentTextStyle: {
     fontSize: FontSizes.fontMedium3,
     fontFamily: Fonts.workSansSemiBold,
+    lineHeight: Spacing.large3,
   },
   alertBoxContainer: {
     width: Percentages.percent85,

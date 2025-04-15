@@ -743,6 +743,7 @@ const GameDetails = () => {
           fontSize={FontSizes.fontSmall4}
           fontFamily={Fonts.interRegular}
           content="Alert.areYouSureWantToDeclineInvitation"
+          lineHeight={Spacing.large2}
         />
       </CommonAlertModal>
       <CommonAlertModal
