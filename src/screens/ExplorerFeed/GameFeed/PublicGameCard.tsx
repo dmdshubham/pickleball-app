@@ -35,13 +35,7 @@ const PublicGameCard = ({ item }) => {
   return (
     <TouchableOpacity
       onPress={() =>
-        onPressGameCard(
-          item?.uuid,
-          item?.is_organizer,
-          item?.upcoming_game_days?.[0]?.uuid
-            ? item?.upcoming_game_days?.[0]?.uuid
-            : item?.past_game_days?.[0]?.uuid,
-        )
+        onPressGameCard(item?.uuid, item?.is_organizer, item?.next_game_day_id)
       }>
       <Card cardStyle={styles.cardContainer}>
         <View style={styles.titleContainer}>
@@ -76,8 +70,7 @@ const PublicGameCard = ({ item }) => {
             style={styles.text}
           />
         </View>
-        <View
-          style={styles.thirdRow}>
+        <View style={styles.thirdRow}>
           <View style={styles.textView}>
             <AgeRate />
             <Text

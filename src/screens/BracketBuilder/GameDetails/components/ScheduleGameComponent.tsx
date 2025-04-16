@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
 import { GameInvitationsTypeProps } from '../../../../types/common';
 import { pickupGameInvitations } from '@redux/reducers/gameRequestSlice';
-import { Status } from '@enums/ENUM';
+import { ScrollableTabsEnum, Status } from '@enums/ENUM';
 import {
   Color,
   CountInt,
@@ -44,6 +44,7 @@ interface ScheduleGameDayProps {
   disabled: boolean;
   isGameComplete: boolean;
   scrollViewRef: any;
+  isPrivateGame?: boolean;
 }
 export const ScheduleGameDayPicker = ({
   gameId,
@@ -53,6 +54,7 @@ export const ScheduleGameDayPicker = ({
   disabled,
   isGameComplete,
   scrollViewRef,
+  isPrivateGame,
 }: ScheduleGameDayProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const { gameInvitations, setGameInvitationsData } = useGameRequest();
@@ -111,6 +113,14 @@ export const ScheduleGameDayPicker = ({
       )
     : [];
 
+  const filterScheduleDayStatusArray = isPrivateGame
+    ? scheduleDayStatusArray
+    : scheduleDayStatusArray.filter(
+        tab =>
+          startCase(tab.status) !== ScrollableTabsEnum.NOT_PLAYING &&
+          startCase(tab.status) !== ScrollableTabsEnum.NO_REPLY,
+      );
+
   const toggleGameId = (id: string) => {
     setSelectedIndexes(prevId =>
       prevId.includes(id) ? prevId.filter(i => i !== id) : [...prevId, id],
@@ -166,7 +176,7 @@ export const ScheduleGameDayPicker = ({
                       isShowUpdateButton={!isGameComplete}
                     />
                   )}
-                  {scheduleDayStatusArray?.map((val, idx) => (
+                  {filterScheduleDayStatusArray?.map((val, idx) => (
                     <TouchableOpacity
                       disabled={disabled}
                       key={idx}

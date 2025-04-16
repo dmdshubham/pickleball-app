@@ -229,6 +229,13 @@ const PickupCreatedGames = () => {
             }
             isOrganizer={isOrganiser}
             gameDayData={activeGameDayData}
+            isPrivateGame={pickupGameData?.pickup_game.set_private}
+            isRepeated={
+              pickupGameData?.pickup_game.repeated ===
+              BracketBuilderEnum.REPEAT_NEVER
+                ? false
+                : true
+            }
           />
         );
       case BracketBuilderEnum.POOLS:

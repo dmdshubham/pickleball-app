@@ -5,4 +5,5 @@ export interface RenderSubscriptionListProps {
   label: string;
   monthly: string;
   totalAmt: string;
+  isSubscribed?: boolean;
 }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, View, RefreshControl } from 'react-native';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import Text from '@components/Text';
 import Header from '@components/Header';
 import {
@@ -64,7 +64,10 @@ import {
   putUpdateGameDayStatus,
 } from '@redux/reducers/bracketsSlice';
 import { GameInfoStyles } from '../GameDetails/styles';
-import { InviteAcceptedSheet } from '../components/InviteAcceptedSheet';
+import {
+  InviteAcceptedSheet,
+  PublicInviteAcceptedSheet,
+} from '../components/InviteAcceptedSheet';
 import { Invite } from '@screens/HomeFeed/NewsList/Types/types';
 
 interface GameDayItemProps {
@@ -144,6 +147,8 @@ const MyGames = () => {
   );
   const route =
     useRoute<RouteProp<{ MyGames: MyGamesRouteParams }, 'MyGames'>>();
+  const [showPublicInviteAcceptedSheet, setShowPublicInviteAcceptedSheet] =
+    useState<boolean>(false);
 
   useEffect(() => {
     if (flatListRef.current) {
@@ -311,7 +316,10 @@ const MyGames = () => {
                   setAcceptReqInfo(res?.payload as InviteAcceptResponseTypes);
                 }
                 setCurrentGameDay({ is_waiting: acceptResponse?.is_waiting });
-                setShowInviteAcceptedSheet(true);
+                item.set_private
+                  ? setShowInviteAcceptedSheet(true)
+                  : setShowPublicInviteAcceptedSheet(true);
+                fetchPickupInvitations(CountInt.count1, CountInt.count10);
               }
             }
           })
@@ -340,6 +348,7 @@ const MyGames = () => {
         .finally(() => {
           setIsLoading(false);
           setShowInviteAcceptedSheet(false);
+          setShowPublicInviteAcceptedSheet(false);
         });
     }
   }, [dispatch, updateStatus, userData?.uuid, currentGameDay?.UUID]);
@@ -395,6 +404,8 @@ const MyGames = () => {
         return <ScrambleIcon />;
     }
   };
+
+  const deviceTimezone = moment.tz.guess();
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -638,9 +649,9 @@ const MyGames = () => {
           onPressSaveButton={() => _handleUpdateGameDayStatus()}
           isLoading={isLoading}
           currentGameDay={currentGameDay}
-          nextGameDay={moment(acceptReqInfo?.next_game_day?.StartTime).format(
-            DateFormat.dddd_MMM_DD,
-          )}
+          nextGameDay={moment(acceptReqInfo?.next_game_day?.StartTime)
+            .tz(deviceTimezone)
+            .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
           updateStatus={updateStatus}
           onPressNotPlaying={() => {
             setUpdateStatus(updateStatusApiEnum.not_paying);
@@ -652,8 +663,46 @@ const MyGames = () => {
               setUpdateStatus(updateStatusApiEnum.playing);
             }
           }}
+          isRepeated={
+            acceptReqInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER
+              ? false
+              : true
+          }
         />
-
+        <PublicInviteAcceptedSheet
+          onClose={() => {
+            setShowPublicInviteAcceptedSheet(false);
+            setUpdateStatus('');
+          }}
+          visible={showPublicInviteAcceptedSheet}
+          onPressClose={() => {
+            setShowPublicInviteAcceptedSheet(false);
+            setUpdateStatus('');
+          }}
+          onPressCancelButton={() => {
+            setShowPublicInviteAcceptedSheet(false);
+            setUpdateStatus('');
+          }}
+          onPressSaveButton={() => _handleUpdateGameDayStatus()}
+          isLoading={isLoading}
+          currentGameDay={currentGameDay}
+          nextGameDay={moment(currentGameDay?.StartTime)
+            .tz(deviceTimezone)
+            .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
+          updateStatus={updateStatus}
+          onPressPlaying={() => {
+            if (currentGameDay?.is_waiting) {
+              setUpdateStatus(updateStatusApiEnum.waitlisted);
+            } else {
+              setUpdateStatus(updateStatusApiEnum.playing);
+            }
+          }}
+          isRepeated={
+            acceptReqInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER
+              ? false
+              : true
+          }
+        />
         <CommonAlertModal
           showBlurBackground
           isSheetVisible={showDeclineModal}
