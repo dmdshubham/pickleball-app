@@ -69,6 +69,7 @@ export const Buttons = {
   FRIEND: "Friend",
   UNFRIEND: "Unfriend",
   CHAT: "Chat",
+  PENDING: "Pending",
 };
 
 export const Placeholders = {

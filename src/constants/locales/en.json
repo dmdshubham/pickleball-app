@@ -98,7 +98,8 @@
     "FRIEND": "Friend",
     "UNFRIEND": "Unfriend",
     "CHAT": "Chat",
-    "CONFIRMED": "Confirmed"
+    "CONFIRMED": "Confirmed",
+    "PENDING": "Pending"
   },
 
   "Placeholders": {

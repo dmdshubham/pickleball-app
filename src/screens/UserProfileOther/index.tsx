@@ -1,57 +1,23 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import {
-  TouchableOpacity,
-  View,
-  FlatList,
-  Image,
-  ScrollView,
-} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { TouchableOpacity, View, Image, ScrollView } from 'react-native';
 import Text from '@components/Text';
 import { styles } from './styles';
 import Header from '@components/Header';
-import { goBack, navigate, push } from '@utils/navUtils';
-import { CHAT_USER_DEFAULT_PIC, QrScanIcon } from '@assets/images';
-import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
+import { goBack, navigate } from '@utils/navUtils';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import AlertModal from '../UserProfile/component/AlertModal';
 import ReportUserModal from '../UserProfile/component/ReportUserModal';
-import {
-  UserProfileLink,
-} from '../../data/DummyDataList';
-
+import { UserProfileLink } from '../../data/DummyDataList';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from '../UserProfile/component/ReportSuccessModal';
-import {
-  useFocusEffect,
-  useIsFocused,
-  useRoute,
-} from '@react-navigation/native';
+import { useRoute } from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
+import { ChatEnum, Color, FlexDirection, Timeout } from '@constants/common';
 import {
-  ButtonRole,
-  ChatEnum,
-  Color,
-  CountInt,
-  FlexDirection,
-  Height,
-  Percentages,
-  Thickness,
-  Timeout,
-  ToastEnumType,
-} from '@constants/common';
-import {
-  COURT_INFO,
   GROUP_CHANNEL,
   MY_ACCOUNT,
   USER_PROFILE,
-  USER_PROFILE_FOLLOWER_LIST,
-  PICKUP_CREATED_GAMES,
   SET_STATUS_NAVIGATOR,
-  BLOCKED_LIST,
-  DUPR_CONNECTION,
-  MY_GAMES,
-  GAME_FEED,
-  MESSAGE_FEED,
-  FRIENDS,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -69,49 +35,24 @@ import {
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useFollowUser from '@redux/hooks/useFollowUser';
-import { UserPaddleDataProps } from '../UserProfile/types';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useBlockUser from '../UserProfile/hooks/useBlockUser';
 import useUnblockUser from '../UserProfile/hooks/useUnblockUser';
-import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import useReportUser from '../UserProfile/hooks/useReportUser';
-import { ShareQRCode } from '@components/ShareQRCode';
-import { ScanQRCode } from '@components/ScanQRCode';
 import CommonAlertModal from '@components/CommonAlertModal';
-import { AppDispatch, RootState } from '@redux/store';
-import { joinGame } from '@redux/reducers/joinGameSlice';
-import { ShowGlobalToast } from '@utils/toastProvider';
-import { joinGroup } from '@redux/reducers/joinGroupSlice';
-import { joinCourtById } from '@redux/reducers/courtsSlice';
-import { joinPickupGame } from '@redux/reducers/bracketsSlice';
+import { AppDispatch } from '@redux/store';
 import { Labels } from '@constants/labels';
-import RightChevron from '@assets/images/rightChevron';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
-import AdvertiseView from '@screens/HomeFeed/AdvertiseView';
-import {
-  DuprMenuItem,
-  MenuItem,
-  MenuOptionItem,
-  SettingItem,
-} from '../UserProfile/MenuItems';
-import Button from '@components/Button';
-import DuprLogoNew from '@assets/images/duprLogoNew';
-import SettingIcon from '@assets/images/settingIcon';
-import ShowQRIcon from '@assets/images/showQRIcon';
-import ScanQRIcon from '@assets/images/scanQRIcon';
-import BlockedAccountIcon from '@assets/images/blockedAccountIcon';
-import ShareIconNew from '@assets/images/shareIconNew';
+import { DuprMenuItem } from '../UserProfile/MenuItems';
 import DuprDoublesIcon from '@assets/images/duprDoublesIcon';
 import DuprSinglesIcon from '@assets/images/duprSinglesIcon';
 import DuprSkinySinglesIcon from '@assets/images/duprSkinySinglesIcon';
 import moment from 'moment';
 import ComingSoonModal from '@components/ComingSoonModal';
 import ShareLinkModal from '../UserProfile/component/ShareLinkModal';
-import { useGetUserRatings } from '@redux/hooks/useGetRatings';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import ProfileOptionOthers from '@screens/UserProfile/component/ProfileOptionOthers';
 import { removeFriend } from '@screens/Friends/reducers/removeFirendSlice';
 
@@ -128,55 +69,55 @@ const UserProfileOther = ({}) => {
   const [reportModal, setReportModal] = useState(false);
   const [reportSuccessModal, setReportSuccessModal] = useState(false);
   const [alertFor, setAlertFor] = useState('');
-  const { handleBlockUser, blockUserData } = useBlockUser();
-  const { handleUnblockUser, unblockUserData } = useUnblockUser();
+  const { handleBlockUser } = useBlockUser();
+  const { handleUnblockUser } = useUnblockUser();
   const [showIndicator, setShowIndicator] = useState<boolean>(false);
 
   const { loading, getUserProfileDetails } = useGetUserProfile();
 
-  const { followUser, unFollowUser } = useFollowUser();
+  const { followUser } = useFollowUser();
   const [data, setData] = useState();
   const [userData, setUserData] = useState();
-  const status = useSelector(
-    (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
-  );
 
   const [isBlocked, setIsBlocked] = useState(false);
-  const {
-    handleReportUser,
-    reportUserData,
-    clearReportUserStateData,
-    reportUserLoading,
-  } = useReportUser();
+  const { handleReportUser, reportUserData, clearReportUserStateData } =
+    useReportUser();
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [shareModal, setShareModal] = useState<boolean>(false);
 
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
+
   useEffect(() => {
-    setUserStatus(getStatusNameById(status));
-  }, [status]);
-
-    useEffect(() => {
-      fetchUserProfileData()
-    }, []);
-
-    const fetchUserProfileData = async() => {
-      const userDataRes =  await getUserProfileDetails(userId);
-      setUserData(userDataRes)
-      setData(userDataRes?.get_user_response);
+    if (userData && userData?.user_status) {
+      setUserStatus(getStatusNameById(userData?.user_status.status));
     }
+  }, [userData]);
 
-    useEffect(() => {
-      if (reportUserData?.success) {
-        setReportSuccessModal(true);
-      }
-      clearReportUserStateData();
-    }, [reportUserData]);
+  useEffect(() => {
+    fetchUserProfileData();
+  }, []);
+
+  const fetchUserProfileData = async () => {
+    const userDataRes = await getUserProfileDetails(userId);
+    setUserData(userDataRes);
+    setData(userDataRes?.get_user_response);
+    // setIsBlocked() // TODO: Missing key
+  };
+
+  useEffect(() => {
+    if (reportUserData?.success) {
+      setReportSuccessModal(true);
+    }
+    clearReportUserStateData();
+  }, [reportUserData]);
 
   const onPressShare = async () => {
-    setShareModal(true);
+    setSheetVisible(false);
+    setTimeout(() => {
+      setShareModal(true);
+    }, Timeout.timeout200);
   };
 
   const unfollowUser = () => {
@@ -195,7 +136,7 @@ const UserProfileOther = ({}) => {
   const reportUser = (groupDescription?: string) => {
     const params = {
       user_id: userId,
-      reason: groupDescription ?? "",
+      reason: groupDescription ?? '',
     };
     handleReportUser(params);
     setAlertModal(false);
@@ -221,9 +162,7 @@ const UserProfileOther = ({}) => {
 
   const onPressReport = () => {
     setSheetVisible(false);
-    setAlertFor(
-        t('Labels.contacts.report'),
-    );
+    setAlertFor(t('Labels.contacts.report'));
     setAlertModal(true);
   };
 
@@ -251,18 +190,22 @@ const UserProfileOther = ({}) => {
   };
 
   const handleFollow = () => {
-
-    const updatedUserData = {
-      ...userData,
-      is_friend: !userData.is_friend,
-    };
-    if (updatedUserData.is_friend) {
-      followUser(userId);
+    
+    if (!userData.is_friend) {
+      followUser(userId); // Send Friend Request
+      const updatedUserData = {
+        ...userData,
+        friend_request_by_me: true,
+      };
+      setUserData(updatedUserData);
     } else {
+      const updatedUserData = {
+        ...userData,
+        is_friend: false,
+      };
+      setUserData(updatedUserData);
       dispatch(removeFriend(userId));
-
     }
-    setUserData(updatedUserData);
     getUserProfileDetails(userId);
   };
 
@@ -282,23 +225,21 @@ const UserProfileOther = ({}) => {
   const getAddress = () => {
     const { city = '', state, country } = data;
     var completeAddress = '';
-    if(city){
-      completeAddress += city
+    if (city) {
+      completeAddress += city;
     }
     const stateVar = state?.abbreviation ?? '';
-    if(stateVar){
-      completeAddress += completeAddress ? `, ${stateVar}` : stateVar
+    if (stateVar) {
+      completeAddress += completeAddress ? `, ${stateVar}` : stateVar;
     }
     const countryVar = country?.abbreviation ?? '';
-    if(countryVar){
-      completeAddress += completeAddress ? `, ${countryVar}` : countryVar
+    if (countryVar) {
+      completeAddress += completeAddress ? `, ${countryVar}` : countryVar;
     }
     return completeAddress;
   };
 
-  const onPressUnFriend = () => {
-
-  }
+  const onPressUnFriend = () => {};
 
   return (
     <CommonSafeAreaView style={styles.container}>
@@ -373,26 +314,31 @@ const UserProfileOther = ({}) => {
           </View>
 
           <View style={styles.actionButtons}>
-            <TouchableOpacity
-              onPress={() => handleFollow()}
-              style={[
-                !userData?.is_friend
-                  ? styles.followButton
-                  : styles.unFollowButton,
-              ]}>
-              <Text
-                content={
-                  !userData?.is_friend
-                    ? t('Buttons.FRIEND')
-                    : t('Buttons.UNFRIEND')
-                }
+            {!userData?.friend_request_by_user ? (
+              <TouchableOpacity
+                onPress={() => handleFollow()}
+                disabled={userData?.friend_request_by_me}
                 style={[
-                  !userData?.is_friend
-                    ? styles.buttonText
-                    : styles.unFollowButtonText,
-                ]}
-              />
-            </TouchableOpacity>
+                  userData?.is_friend
+                    ? styles.followButton
+                    : styles.unFollowButton,
+                ]}>
+                <Text
+                  content={
+                    userData?.is_friend
+                      ? t('Buttons.UNFRIEND')
+                      : userData?.friend_request_by_me
+                        ? t('Buttons.PENDING')
+                        : t('Buttons.FRIEND')
+                  }
+                  style={[
+                    userData?.is_friend
+                      ? styles.buttonText
+                      : styles.unFollowButtonText,
+                  ]}
+                />
+              </TouchableOpacity>
+            ) : null}
             <TouchableOpacity
               onPress={() => onClickMessage()}
               style={styles.followButton}>
