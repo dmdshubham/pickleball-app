@@ -82,13 +82,9 @@ export const useSetTextData = () => {
   const [state, setState] = useState<string>(
     allState?.state ? allState?.state[0] : '',
   );
-  const [doubles, setDoubles] = useState<string>(
-    userData?.doubles_rating ?? '',
-  );
-  const [singles, setSingles] = useState<string>(userData?.single_rating ?? '');
-  const [skinny, setSkinny] = useState<string>(
-    userData?.skinny_singles_rating ?? '',
-  );
+  const [doubles, setDoubles] = useState<string>('');
+  const [singles, setSingles] = useState<string>('');
+  const [skinny, setSkinny] = useState<string>('');
   const [id, setId] = useState<string | null>(null);
   const [doublesId, setDoublesId] = useState<string | null>(null);
   const [singlesId, setSinglesId] = useState<string | null>(null);
@@ -134,6 +130,23 @@ export const useSetTextData = () => {
       getAllState({ country: country });
     }
   }, [country]);
+
+  useEffect(() => {
+    lookUpRatings.map(item => {
+      if (item?.id == userData?.self_skill_doubles_id) {
+        setDoubles(item?.title);
+        setDoublesId(item?.id);
+      }
+      if (item?.id == userData?.self_skill_singles_id) {
+        setSingles(item?.title);
+        setSinglesId(item?.id);
+      }
+      if (item?.id == userData?.self_skill_skinny_singles_id) {
+        setSkinny(item?.title);
+        setSkinnyId(item?.id);
+      }
+    });
+  }, [userData]);
 
   const handleOnChange = (field: string, value: string) => {
     switch (true) {

@@ -1,26 +1,24 @@
-import { ScrollView, View } from 'react-native';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
 import { useEffect } from 'react';
 import {
   ButtonRole,
   Color,
+  Durations,
   GenderList,
   GenderPrefix,
   Spacing,
   Steps,
+  ToastEnumType,
 } from '@constants/common';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
-import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import { checkValidField } from '@utils/commonUtils';
 import Header from '@components/Header';
 import Button from '@components/Button';
-import { useFetchLocation } from '@hooks/useFetchLocation';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { SliderValues } from '@enums/ENUM';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import DropdownList from '@components/DropdownList';
@@ -29,16 +27,11 @@ import CheckBox from './PersonalDetails/checkBox';
 import InputPhone from './PersonalDetails/InputPhone';
 import InputBox from './PersonalDetails/InputBox';
 import CopyYellow from '@assets/images/copyYellow';
-import {
-  RatingRange,
-  SuffixList,
-  TimeZones,
-} from '../../../data/DummyDataList';
+import { SuffixList } from '../../../data/DummyDataList';
 import { useSetTextData } from './hooks/useSetTextData';
 import CountryCodePicker from '@components/CountryCodePicker';
-import { useStateAndCountry } from '@redux/hooks/useStateAndCountry';
-import { useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
+import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const YourProfile = () => {
   const {
@@ -165,26 +158,15 @@ const YourProfile = () => {
       setIsChecked,
       setGender,
       setStates,
+      setDoubles,
+      setSingles,
+      setSkinny,
     });
   }, [userData]);
 
-  const setPlayerProfile = userData => {
-    const userPlayerProfile = {
-      willing_to_travel_miles:
-        userData?.willing_to_travel_miles ?? SliderValues.MIN,
-      players_type: userData.players_type ?? 1,
-      game_format: userData.game_format ?? 1,
-    };
-    if (userData.latitude && userData.longitude) {
-      setSelectedLocation({
-        latitude: userData.latitude,
-        longitude: userData.longitude,
-      });
-    }
-  };
-
   const updateUserDetails = () => {
     const params = {
+      // profile_image: profilePic,
       first_name: nameVal,
       middle_name: middleName,
       last_name: surNameVal,
@@ -192,7 +174,6 @@ const YourProfile = () => {
       name_suffix: nameSuffix,
       nickname: nicknameVal,
       // phone: phoneNumberVal, need verification
-      timezone_id: Number(id),
       address_1: address1,
       address_2: address2,
       dob: dob,
@@ -206,12 +187,29 @@ const YourProfile = () => {
       self_skill_skinny_singles_id: Number(skinnyId),
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
     };
-
+    if (id) {
+      params.timezone_id = Number(id);
+    }
+    if (doublesId) {
+      params.self_skill_doubles_id = Number(doublesId);
+    }
+    if (singlesId) {
+      params.self_skill_singles_id = Number(singlesId);
+    }
+    if (skinnyId) {
+      params.self_skill_skinny_singles_id = Number(skinnyId);
+    }
     updateUserDetailAPI(params);
-    // setTimeout(() => {
-    //   goBack();
-    // }, 1000);
+    setTimeout(() => {
+      goBack();
+    }, Durations.Intermidiate);
   };
+
+  const copyCode = () => {
+    Clipboard.setString(userData?.uuid);
+    ShowGlobalToast('Copied!', ToastEnumType.success);
+  };
+
   const handleOnSave = () => {
     checkValidField({
       nameVal,
@@ -254,11 +252,6 @@ const YourProfile = () => {
       });
     }
   };
-  useEffect(() => {
-    handleDoubles(doubles);
-    handleSingles(singles);
-    handleSkinny(skinny);
-  }, []);
   const handleDoubles = (val: string) => {
     setDoubles && setDoubles(val);
     lookUpRatings.map(item => {
@@ -310,7 +303,9 @@ const YourProfile = () => {
             <View
               style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Text content={userData?.uuid} style={styles.textStyle} />
-              <CopyYellow />
+              <TouchableOpacity onPress={copyCode}>
+                <CopyYellow />
+              </TouchableOpacity>
             </View>
 
             <InputBox
@@ -427,7 +422,7 @@ const YourProfile = () => {
             <DropdownList
               title="Labels.onboarding.timezone"
               dataList={allTimeZones}
-              firstItem={allTimeZones[0]}
+              firstItem={timezone}
               fromEditProfile={true}
               scrollEnabled={false}
               onSelect={val => handleTimeZone(val)}
@@ -486,7 +481,7 @@ const YourProfile = () => {
             <DropdownList
               title="Labels.onboarding.state"
               dataList={allState?.states}
-              firstItem={state}
+              firstItem={states}
               fromEditProfile={true}
               scrollEnabled={false}
               onSelect={val => setState && setState(val)}
@@ -521,7 +516,7 @@ const YourProfile = () => {
               <DropdownList
                 dataList={allRating}
                 title="Labels.ratings.Doubles"
-                firstItem={allRating[0]}
+                firstItem={doubles}
                 fromEditProfile={true}
                 ratingsView={true}
                 scrollEnabled={false}
@@ -529,7 +524,7 @@ const YourProfile = () => {
               />
               <DropdownList
                 dataList={allRating}
-                firstItem={allRating[0]}
+                firstItem={singles}
                 title="Labels.ratings.Singles"
                 fromEditProfile={true}
                 scrollEnabled={false}
@@ -538,7 +533,7 @@ const YourProfile = () => {
               />
               <DropdownList
                 dataList={allRating}
-                firstItem={allRating[0]}
+                firstItem={skinny}
                 title="Labels.ratings.Skinny"
                 fromEditProfile={true}
                 ratingsView={true}
