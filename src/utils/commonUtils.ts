@@ -67,6 +67,10 @@ import { ShowGlobalToast } from './toastProvider';
 import { DropdownItemProps } from '@components/CustomDropdown/Types';
 import tzLookup from 'tz-lookup';
 import TennisBallIcon from '@assets/images/tennisBallIcon';
+import {
+  OptOutBodyDataType,
+  PoolPlayerType,
+} from '@screens/BracketBuilder/BracketPools/types';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -958,4 +962,33 @@ export const getTimeWithCurrentTimeZone = (timeUtc: string) => {
   return moment(timeUtc)
     .tz(moment.tz.guess())
     .format(DateFormat.ddd_MM_D_h_mmA_z);
+};
+
+export const canRemovePlayer = (
+  gameFormatTypeId: number,
+  playerToRemove: OptOutBodyDataType,
+  userData: PoolPlayerType[],
+) => {
+  const minRequired =
+    gameFormatTypeId === CountInt.count2 || gameFormatTypeId === CountInt.count6
+      ? CountInt.count2
+      : CountInt.count4;
+
+  // Clone current userData and simulate removal
+  const newUserData = userData.filter(p => p.id !== playerToRemove.id);
+
+  // Count players per pool after removal
+  const poolPlayerCounts: Record<string, number> = {};
+  newUserData.forEach(player => {
+    if (player.poolId) {
+      poolPlayerCounts[player.poolId] =
+        (poolPlayerCounts[player.poolId] || 0) + 1;
+    }
+  });
+
+  // Check if the player's own pool would go below minimum
+  const newCountInPlayerPool = poolPlayerCounts[playerToRemove.poolId] || 0;
+
+  // If player’s pool would fall below minimum, don't allow removal
+  return newCountInPlayerPool >= minRequired;
 };

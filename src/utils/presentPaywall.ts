@@ -35,6 +35,12 @@ export async function presentPaywall(
         case PAYWALL_OFFERINGS.RECURRING_GAME_DAY:
             selectedOffering = offerings.all?.recurring_game;
             break;
+        case PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS:
+                selectedOffering = offerings.all?.set_max_players;
+                break;
+        case PAYWALL_OFFERINGS.SEARCH_DISTANCE:
+                    selectedOffering = offerings.all?.search_distance;
+                    break;
         default:
             selectedOffering = offerings.current;
             break;

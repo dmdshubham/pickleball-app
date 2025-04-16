@@ -23,13 +23,11 @@ const SelectFormat = () => {
     switch (val) {
       case BracketFormatEnum.SCRAMBLE:
         navigate(screens.CREATE_AND_PLAY, {
-          titleName: BracketFormatEnum.SCRAMBLE,
           gameFormatId: id,
         });
         break;
       case BracketFormatEnum.ROUND_ROBIN:
         navigate(screens.CREATE_AND_PLAY, {
-          titleName: BracketFormatEnum.ROUND_ROBIN,
           gameFormatId: id,
         });
         break;

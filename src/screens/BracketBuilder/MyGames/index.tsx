@@ -43,6 +43,7 @@ import {
   SCRAMBLE_BASIC_INFO,
   GAME_DETAILS,
   GAME_DAY_DETAILS,
+  CREATE_AND_PLAY,
 } from '@constants/screens';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { isGuestUser } from '@utils/authRoles';
@@ -221,12 +222,21 @@ const MyGames = () => {
         });
         break;
       case BracketBuilderEnum.EDIT:
-        navigate(SCRAMBLE_BASIC_INFO, {
-          gameFormatId: gameFormatId,
-          isEdit: true,
-          gameId: gameId,
-          routeFrom: MY_GAMES,
-        });
+        if (data.category_id === CountInt.count1) {
+          navigate(SCRAMBLE_BASIC_INFO, {
+            gameFormatId: gameFormatId,
+            isEdit: true,
+            gameId: gameId,
+            routeFrom: MY_GAMES,
+          });
+        } else {
+          navigate(CREATE_AND_PLAY, {
+            isEdit: true,
+            gameId: gameId,
+            gameFormatId: gameFormatId,
+            routeFrom: MY_GAMES,
+          });
+        }
         break;
       case BracketBuilderEnum.DUPLICATE:
         setOpenDuplicateAlert(true);
@@ -263,11 +273,13 @@ const MyGames = () => {
     gameId: string,
     isOrganizer: boolean,
     gameDayId: string,
+    category_id: number,
   ) => {
     navigate(GAME_DETAILS, {
       gameId: gameId,
       isOrganizer: isOrganizer,
       gameDayId: gameDayId,
+      categoryId: category_id,
     });
   };
 
@@ -480,6 +492,9 @@ const MyGames = () => {
               <GameCard
                 gameTitle={item?.name}
                 isOrganizer={item?.is_organizer}
+                organizerName={
+                  item?.organizer_first_name + ' ' + item.organizer_last_name
+                }
                 gameLevel={
                   item?.rating_range_from === CountInt.countMinus1 ||
                   item?.rating_range_to === CountInt.countMinus1
@@ -514,6 +529,7 @@ const MyGames = () => {
                     item?.upcoming_game_days?.[0]?.uuid
                       ? item?.upcoming_game_days?.[0]?.uuid
                       : item?.past_game_days?.[0]?.uuid,
+                    item.category_id,
                   )
                 }
                 isNeverRepeated={

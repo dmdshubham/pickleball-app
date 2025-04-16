@@ -56,6 +56,7 @@ import CourtDetail from '@assets/images/court/courtDetail';
 import CourtChat from '@assets/images/court/courtChat';
 import CourtSchedule from '@assets/images/court/courtSchedule';
 import { ScheduleSection } from '@screens/MySchedule/Types';
+import { RenderSubscriptionListProps } from '@screens/HomeFeed/Subscription/types';
 
 export const DUMMY_EVENT_LOGO =
   'https://s3-alpha-sig.figma.com/img/ea67/3cac/645a9f48d585221c3285807619575342?Expires=1742774400&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=rL3485b5O8uunjbzOsh3HtdSh0B5O4JSwO0qhmuMWGWKy0oIYzF5gcQy~ZagQlYJPdVe77pKS4ZgqGd8KOhnrFEgx1EGYR~m2dsvjiKjm1g2VRgCimRkOnAF4j6qr4Z-6fN917ZFfrIggnDrhkCBKwmAF9DPgmvF1jl6-JIDVHfP2ipRWWr4AYTopRBtgseA2xOG-fG3wk4H1t1gwWIv3SlYnSYoWAEqiQqFQjvKtiXtDPGr8~Kx5K7OyK1EXlTQshDn0Dwe2wskrb~CNGrxEL9vwR5dangpWyAmuki0Zkmjl0f7NmIiCSL9QqJeBW8pGuze3IAvPVF2MZA6qTpB6A__';
@@ -432,10 +433,10 @@ export const CourtInfo = {
   deleted_at: null,
 };
 
-export const SubscriptionList = [
+export const SubscriptionList: RenderSubscriptionListProps[] = [
   { label: 'Weekly', monthly: '$12/month', totalAmt: '$3.99/week' },
   { label: 'Yearly', monthly: '$5/month', totalAmt: '$69.99/year' },
-  { label: 'Monthly', monthly: '$9.99/mo' },
+  { label: 'Monthly', monthly: '$9.99/mo', totalAmt: '' },
 ];
 
 const { note1, note2, note3, note4, note5, note6, note7, note8 } =
@@ -452,9 +453,9 @@ export const PlanList = [
 ];
 
 export const SubscriptionToggleBtnData = {
-  day: '7-Day',
-  trial: 'Free Trial',
-  amount: 'then $9.99/month',
+  label: '7-Day',
+  monthly: 'Free Trial',
+  totalAmt: 'then $9.99/month',
 };
 
 export const groupSettingsMenu = [

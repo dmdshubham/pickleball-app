@@ -480,12 +480,21 @@ const GameDetails = () => {
         disabledHeaderRight={false}
         activeOpacity={Opacity.opacity8}
         onPressRightText={() => {
-          navigate(screens.SCRAMBLE_BASIC_INFO, {
-            gameFormatId: pickupGameInfo?.game_format_id,
-            isEdit: true,
-            gameId: gameId,
-            routeFrom: routeFrom,
-          });
+          if (pickupGameInfo?.category_id === CountInt.count1) {
+            navigate(screens.SCRAMBLE_BASIC_INFO, {
+              gameFormatId: pickupGameInfo?.game_format_id,
+              isEdit: true,
+              gameId: gameId,
+              routeFrom: routeFrom,
+            });
+          } else {
+            navigate(screens.CREATE_AND_PLAY, {
+              isEdit: true,
+              gameId: gameId,
+              gameFormatId: pickupGameInfo?.game_format_id,
+              routeFrom: routeFrom,
+            });
+          }
         }}
         otherElement={
           isOrganizer ? (

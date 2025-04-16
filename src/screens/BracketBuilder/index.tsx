@@ -25,6 +25,7 @@ import SignUpModal from '@components/SignUpModal';
 import { isGuestUser } from '@utils/authRoles';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import TouchableOpacity from '@components/Touchable';
+import { Labels } from '@constants/labels';
 
 const BracketBuilder = () => {
   const { t } = useTranslation();
@@ -74,7 +75,9 @@ const BracketBuilder = () => {
         setShowComingSoonModal(true);
         break;
       case BracketBuilderEnum.SEARCH_PUBLIC_GAME:
-        navigate(screens.GAME_FEED);
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.Games,
+        });
         break;
       default:
         break;
