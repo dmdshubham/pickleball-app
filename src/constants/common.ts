@@ -163,6 +163,7 @@ export enum Spacing {
   small3 = 6,
   small4 = 8,
   medium1 = 10,
+  spacing11 = 11,
   medium2 = 12,
   medium3 = 14,
   medium4 = 16,
@@ -666,6 +667,8 @@ export enum SliceNames {
   resendInvite = 'resendInvite',
   deletePendingInvite = 'deletePendingInvite',
   friendsCount = 'friendsCount',
+  lookupRatings = 'lookupRatings',
+  lookupTimezones = 'lookupTimezones',
 }
 
 export enum GameType {

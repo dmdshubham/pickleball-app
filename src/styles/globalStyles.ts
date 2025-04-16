@@ -160,6 +160,9 @@ const globalStyles = StyleSheet.create({
   marginTop8: {
     marginTop: Spacing.small4,
   },
+  marginBottom18: {
+    marginBottom: Spacing.large1,
+  },
   marginTop4: {
     marginTop: Spacing.small2,
   },

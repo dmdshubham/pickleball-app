@@ -1,0 +1,296 @@
+import { useFetchLocation } from '@hooks/useFetchLocation';
+import { useAuth } from '@redux/hooks/useAuth';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
+import { CountryCodeListProps } from '@types/common';
+import {
+  defaultCountryObj,
+  SuffixList,
+  TimeZones,
+} from '../../../../data/DummyDataList';
+import { useEffect, useState } from 'react';
+import { useStateAndCountry } from '@redux/hooks/useStateAndCountry';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
+import { useLookupRatings } from './useLookupRatings';
+import { useLookupTimezones } from './useLookupTimezones';
+
+export const useSetTextData = () => {
+  const { CountryCodeList, fetchCountryCodeList } = useAuth();
+  useEffect(() => {
+    fetchCountryCodeList();
+  }, []);
+  const [selectedCountry, setSelectedCountry] =
+    useState<CountryCodeListProps>(defaultCountryObj);
+
+  const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
+  const { loading, updateUserDetailAPI } = useUpdateUserDetails();
+  //   const [selectedLocation, setSelectedLocation] = useState(null);
+  const { lookUpRatings, getRatings } = useLookupRatings();
+  const { lookupTimezone, getTimeZones } = useLookupTimezones();
+
+  const [location, setLocation] = useState(null);
+  useFetchLocation({ setLocation });
+  const { getAllCountries, getAllState } = useStateAndCountry();
+  const { country: countries, state: allState } = useSelector(
+    (state: RootState) => state?.reducer?.stateAndCountry,
+  );
+  useEffect(() => {
+    getAllCountries();
+    getRatings();
+    getTimeZones();
+  }, []);
+
+  const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
+
+  const [modalVisible, setModalVisible] = useState(false);
+  const [profilePic, setProfilePic] = useState('');
+  const [emailVal, setemail] = useState(userData?.email ?? '');
+  const [emailError, setemailError] = useState('');
+  const [nameVal, setName] = useState(userData?.first_name ?? '');
+  const [gender, setGender] = useState<string>(userData?.gender ?? '');
+  const [surNameVal, setSurname] = useState(userData?.last_name ?? '');
+  const [nicknameVal, setNickname] = useState<string>(userData?.nickname ?? '');
+  const [nameError, setNameError] = useState('');
+  const [surNameError, setSurnameError] = useState('');
+  const [nicknameError, setNicknameError] = useState('');
+  const [isChecked, setIsChecked] = useState(true);
+  const [phoneNumberVal, setPhoneNumberVal] = useState<string>('');
+
+  const [address1, setAddress1] = useState<string>(userData?.address_1 ?? '');
+  const [address2, setAddress2] = useState<string>(userData?.address_2 ?? '');
+  const [city, setCity] = useState<string>(userData?.city ?? '');
+  const [states, setStates] = useState<string>(userData?.state ?? '');
+  const [zip, setZip] = useState<string>(userData?.zip ?? '');
+  const [middleNameError, setMiddleNameError] = useState<string>('');
+  const [middleName, setMiddleName] = useState<string>(
+    userData?.middle_name ?? '',
+  );
+  const [address1Error, setAddress1Error] = useState<string>('');
+  const [address2Error, setAddress2Error] = useState<string>('');
+  const [cityError, setCityError] = useState<string>('');
+  const [statesError, setStatesError] = useState<string>('');
+  const [zipError, setZipError] = useState<string>('');
+  const [nameSuffix, setNameSuffix] = useState<string>(
+    userData?.name_suffix ?? SuffixList[0],
+  );
+  const [timezone, setTimezone] = useState<string>(
+    userData?.timezone?.iana_tz_identifier ??
+      lookupTimezone[0]?.iana_tz_identifier,
+  );
+  const [country, setCountry] = useState<string>(countries[0]);
+  const [state, setState] = useState<string>(
+    allState?.state ? allState?.state[0] : '',
+  );
+  const [doubles, setDoubles] = useState<string>('');
+  const [singles, setSingles] = useState<string>('');
+  const [skinny, setSkinny] = useState<string>('');
+  const [id, setId] = useState<string | null>(null);
+  const [doublesId, setDoublesId] = useState<string | null>(null);
+  const [singlesId, setSinglesId] = useState<string | null>(null);
+  const [skinnyId, setSkinnyId] = useState<string | null>(null);
+
+  const [isLastNameShow, setIsLastNameShow] = useState<boolean>(false);
+  const [isCityShow, setIsCityShow] = useState<boolean>(false);
+  const [isStateShow, setIsStateShow] = useState<boolean>(false);
+
+  const [date, setDate] = useState('');
+  const [month, setMonth] = useState('');
+  const [year, setYear] = useState('');
+  const [allRating, setAllRating] = useState([]);
+  const [allTimeZones, setAllTimeZones] = useState([]);
+
+  const [age, setAge] = useState(null);
+  const [dob, setDOB] = useState('');
+
+  useEffect(() => {
+    const setAllTimeZone = () => {
+      const tempTimeZone = lookupTimezone?.flatMap(
+        item => item?.iana_tz_identifier || [],
+      );
+      setAllTimeZones(tempTimeZone);
+    };
+
+    const setAllRatings = () => {
+      const ratings = lookUpRatings?.map(item => item?.title || '') || [];
+
+      setAllRating(ratings);
+    };
+
+    if (lookupTimezone?.length) {
+      setAllTimeZone();
+    }
+    if (lookUpRatings?.length) {
+      setAllRatings();
+    }
+  }, [lookUpRatings, lookupTimezone]);
+
+  useEffect(() => {
+    if (country) {
+      getAllState({ country: country });
+    }
+  }, [country]);
+
+  useEffect(() => {
+    lookUpRatings.map(item => {
+      if (item?.id == userData?.self_skill_doubles_id) {
+        setDoubles(item?.title);
+        setDoublesId(item?.id);
+      }
+      if (item?.id == userData?.self_skill_singles_id) {
+        setSingles(item?.title);
+        setSinglesId(item?.id);
+      }
+      if (item?.id == userData?.self_skill_skinny_singles_id) {
+        setSkinny(item?.title);
+        setSkinnyId(item?.id);
+      }
+    });
+  }, [userData]);
+
+  const handleOnChange = (field: string, value: string) => {
+    switch (true) {
+      case field === 'Labels.onboarding.email':
+        setemailError('');
+        setemail(value);
+        break;
+      case field === 'Labels.onboarding.firstName':
+        setNameError('');
+        setName(value);
+        break;
+      case field === 'Labels.onboarding.middleName':
+        setMiddleNameError('');
+        setMiddleName(value);
+        break;
+      case field === 'Labels.onboarding.lastName':
+        setSurnameError('');
+        setSurname(value);
+        break;
+      case field === 'Labels.onboarding.Nick_Name':
+        setNicknameError('');
+        setNickname(value);
+        break;
+      case field === 'Labels.onboarding.address1':
+        setAddress1Error('');
+        setAddress1(value);
+        break;
+      case field === 'Labels.onboarding.address2':
+        setAddress2Error('');
+        setAddress2(value);
+        break;
+
+      case field === 'Labels.onboarding.city':
+        setCityError('');
+        setCity(value);
+        break;
+
+      case field === 'Labels.onboarding.zip':
+        setZipError('');
+        setZip(value);
+        break;
+    }
+  };
+
+  return {
+    handleOnChange,
+    emailVal,
+    emailError,
+    nameVal,
+    middleName,
+    middleNameError,
+    surNameVal,
+    nicknameVal,
+    address1,
+    address2,
+    city,
+    zip,
+    states,
+    address1Error,
+    address2Error,
+    cityError,
+    statesError,
+    zipError,
+    nameError,
+    surNameError,
+    nicknameError,
+    gender,
+    setGender,
+    isChecked,
+    setIsChecked,
+    phoneNumberVal,
+    setPhoneNumberVal,
+    setStatesError,
+    setStates,
+    profilePic,
+    setProfilePic,
+    modalVisible,
+    setModalVisible,
+    location,
+    userData,
+    getUserDetailAPI,
+    updateDetail,
+    loading,
+    updateUserDetailAPI,
+    isLastNameShow,
+    setIsLastNameShow,
+    isCityShow,
+    setIsCityShow,
+    isStateShow,
+    setIsStateShow,
+    date,
+    setDate,
+    month,
+    setMonth,
+    year,
+    setYear,
+    age,
+    setAge,
+    dob,
+    setDOB,
+    setName,
+    setSurname,
+    setNickname,
+    showCountryModal,
+    setShowCountryModal,
+    CountryCodeList,
+    selectedCountry,
+    setSelectedCountry,
+    setemailError,
+    setNameError,
+    setSurnameError,
+    setNicknameError,
+    setMiddleNameError,
+    setAddress1Error,
+    setAddress2Error,
+    setCityError,
+    setZipError,
+    nameSuffix,
+    setNameSuffix,
+    timezone,
+    setTimezone,
+    country,
+    setCountry,
+    state,
+    setState,
+    doubles,
+    setDoubles,
+    singles,
+    setSingles,
+    skinny,
+    setSkinny,
+    countries,
+    allState,
+    lookupTimezone,
+    lookUpRatings,
+    allRating,
+    allTimeZones,
+    id,
+    setId,
+    doublesId,
+    setDoublesId,
+    singlesId,
+    setSinglesId,
+    skinnyId,
+    setSkinnyId,
+  };
+};

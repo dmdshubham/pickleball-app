@@ -77,10 +77,22 @@ const Input = forwardRef<TextInput, InputProps>(
     return (
       <View
         style={[
-          belowLink ? styles.withLinkContainer : styles.container,
+          belowLink
+            ? styles.withLinkContainer
+            : props?.fromEditProfile
+              ? globalStyles.marginBottom8
+              : styles.container,
           parentStyle,
         ]}>
-        {label && <Text content={t(label)} style={styles.label}></Text>}
+        {label && (
+          <Text
+            content={t(label)}
+            style={[
+              styles.label,
+              props?.fromEditProfile ? globalStyles.marginBottom8 : null,
+            ]}
+          />
+        )}
         {subLabel && (
           <Text
             content={t(subLabel)}

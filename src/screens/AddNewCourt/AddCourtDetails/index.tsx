@@ -213,9 +213,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
           />
         </View>
         <View style={styles.inputContainerStyle}>
-          <Text
-            content={t('Labels.addCourt.Country')}
-            style={styles.label}></Text>
+          <Text content={t('Labels.addCourt.Country')} style={styles.label} />
           <CustomeDropDown
             data={country?.map(item => ({
               label: item,
@@ -234,9 +232,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
           />
         </View>
         <View style={styles.inputContainerStyle}>
-          <Text
-            content={t('Labels.addCourt.State')}
-            style={styles.label}></Text>
+          <Text content={t('Labels.addCourt.State')} style={styles.label} />
           <CustomeDropDown
             data={
               state?.states?.length > Length.length0

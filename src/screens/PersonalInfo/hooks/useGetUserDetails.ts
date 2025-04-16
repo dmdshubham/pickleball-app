@@ -32,16 +32,16 @@ export const useGetUserDetails = () => {
     setIsChecked,
     setGender,
     setAboutYourSelf,
+    setStates,
   }: UpdateDetailProps) => {
     const date = userData?.dob && userData?.dob.split('-');
-
     setName(userData?.first_name);
     setSurname(userData?.last_name);
-    setNickname && setNickname(userData?.handle ?? '');
+    setNickname && setNickname(userData?.nickname ?? '');
     setDOB(userData?.dob);
+    setStates && setStates(userData?.state);
     setProfilePic && setProfilePic(userData?.profile_image);
     setIsChecked(userData?.display_age_consent);
-    //setStudentEmail && setStudentEmail(userData?.student_email); // TODO: COMMENTED BECAUSE DHAVAL SAID THAT THIS STUDENT HAS BEEN REMOVED.
     setGender &&
       setGender(
         GenderFromPrefix[userData?.gender as keyof typeof GenderFromPrefix],
