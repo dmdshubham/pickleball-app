@@ -56,6 +56,7 @@ import CourtDetail from '@assets/images/court/courtDetail';
 import CourtChat from '@assets/images/court/courtChat';
 import CourtSchedule from '@assets/images/court/courtSchedule';
 import { ScheduleSection } from '@screens/MySchedule/Types';
+import ReportIcon from '@assets/images/reportIcon';
 import { RenderSubscriptionListProps } from '@screens/HomeFeed/Subscription/types';
 
 export const DUMMY_EVENT_LOGO =
@@ -668,6 +669,28 @@ export const FriendOption = [
     labelUnBlock: 'Unblock account',
   },
 ];
+
+export const profileMoreOptionData = [
+  {
+    id: '1',
+    icon: <ReportIcon />,
+    label: Labels.contacts.report,
+    key: ProfileEnum.report,
+  },
+  {
+    id: '2',
+    icon: <BlockIcon />,
+    label: Labels.contacts.blockAccount,
+    key: ProfileEnum.block,
+  },
+  {
+    id: '3',
+    icon: <ShareYellowIcon />,
+    label: Labels.contacts.share,
+    key: ProfileEnum.share,
+  },
+];
+
 export const ownProfileMoreOptionData = [
   {
     id: '1',

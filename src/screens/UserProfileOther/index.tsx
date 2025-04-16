@@ -1,0 +1,432 @@
+import React, { useEffect, useState } from 'react';
+import { TouchableOpacity, View, Image, ScrollView } from 'react-native';
+import Text from '@components/Text';
+import { styles } from './styles';
+import Header from '@components/Header';
+import { goBack, navigate } from '@utils/navUtils';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
+import AlertModal from '../UserProfile/component/AlertModal';
+import ReportUserModal from '../UserProfile/component/ReportUserModal';
+import { UserProfileLink } from '../../data/DummyDataList';
+import { useTranslation } from 'react-i18next';
+import ReportSuccessModal from '../UserProfile/component/ReportSuccessModal';
+import { useRoute } from '@react-navigation/native';
+import useGetUserProfile from '@redux/hooks/useGetUserProfile';
+import { ChatEnum, Color, FlexDirection, Timeout } from '@constants/common';
+import {
+  GROUP_CHANNEL,
+  MY_ACCOUNT,
+  USER_PROFILE,
+  SET_STATUS_NAVIGATOR,
+} from '@constants/screens';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import {
+  checkIsLoginUser,
+  fixUserDuprRating,
+  getStatusNameById,
+  getUserStatusColor,
+} from '@utils/commonUtils';
+import {
+  SendbirdGroupChannel,
+  SendbirdGroupChannelCreateParams,
+} from '@sendbird/uikit-utils';
+import { useSendbirdChat } from '@sendbird/uikit-react-native';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useFollowUser from '@redux/hooks/useFollowUser';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import useBlockUser from '../UserProfile/hooks/useBlockUser';
+import useUnblockUser from '../UserProfile/hooks/useUnblockUser';
+import { useDispatch } from 'react-redux';
+import useReportUser from '../UserProfile/hooks/useReportUser';
+import CommonAlertModal from '@components/CommonAlertModal';
+import { AppDispatch } from '@redux/store';
+import { Labels } from '@constants/labels';
+import Resting from '@components/Resting';
+import LookingToPlay from '@components/LookingToPlay';
+import OnTheCourt from '@components/OnTheCourt';
+import { DuprMenuItem } from '../UserProfile/MenuItems';
+import DuprDoublesIcon from '@assets/images/duprDoublesIcon';
+import DuprSinglesIcon from '@assets/images/duprSinglesIcon';
+import DuprSkinySinglesIcon from '@assets/images/duprSkinySinglesIcon';
+import moment from 'moment';
+import ComingSoonModal from '@components/ComingSoonModal';
+import ShareLinkModal from '../UserProfile/component/ShareLinkModal';
+import ProfileOptionOthers from '@screens/UserProfile/component/ProfileOptionOthers';
+import { removeFriend } from '@screens/Friends/reducers/removeFirendSlice';
+
+const UserProfileOther = ({}) => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { t } = useTranslation();
+  const { sdk, currentUser } = useSendbirdChat();
+  const userProps = useUserTrackingProps();
+  const route = useRoute();
+  const { userId } = route?.params;
+  const isLoggedinUser = checkIsLoginUser(userId);
+  const [isSheetVisible, setSheetVisible] = useState(false);
+  const [alertModal, setAlertModal] = useState(false);
+  const [reportModal, setReportModal] = useState(false);
+  const [reportSuccessModal, setReportSuccessModal] = useState(false);
+  const [alertFor, setAlertFor] = useState('');
+  const { handleBlockUser } = useBlockUser();
+  const { handleUnblockUser } = useUnblockUser();
+  const [showIndicator, setShowIndicator] = useState<boolean>(false);
+
+  const { loading, getUserProfileDetails } = useGetUserProfile();
+
+  const { followUser } = useFollowUser();
+  const [data, setData] = useState();
+  const [userData, setUserData] = useState();
+
+  const [isBlocked, setIsBlocked] = useState(false);
+  const { handleReportUser, reportUserData, clearReportUserStateData } =
+    useReportUser();
+  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+  const [shareModal, setShareModal] = useState<boolean>(false);
+
+  const [isComingSoonVisible, setIsComingSoonVisible] =
+    useState<boolean>(false);
+  const [userStatus, setUserStatus] = useState<string>('');
+
+  useEffect(() => {
+    if (userData && userData?.user_status) {
+      setUserStatus(getStatusNameById(userData?.user_status.status));
+    }
+  }, [userData]);
+
+  useEffect(() => {
+    fetchUserProfileData();
+  }, []);
+
+  const fetchUserProfileData = async () => {
+    const userDataRes = await getUserProfileDetails(userId);
+    setUserData(userDataRes);
+    setData(userDataRes?.get_user_response);
+    // setIsBlocked() // TODO: Missing key
+  };
+
+  useEffect(() => {
+    if (reportUserData?.success) {
+      setReportSuccessModal(true);
+    }
+    clearReportUserStateData();
+  }, [reportUserData]);
+
+  const onPressShare = async () => {
+    setSheetVisible(false);
+    setTimeout(() => {
+      setShareModal(true);
+    }, Timeout.timeout200);
+  };
+
+  const unfollowUser = () => {
+    setAlertModal(false);
+    handleFollow();
+  };
+  const blockUser = () => {
+    if (isBlocked) {
+      handleUnblockUser(userId);
+    } else {
+      handleBlockUser(userId);
+    }
+    setAlertModal(false);
+  };
+
+  const reportUser = (groupDescription?: string) => {
+    const params = {
+      user_id: userId,
+      reason: groupDescription ?? '',
+    };
+    handleReportUser(params);
+    setAlertModal(false);
+  };
+
+  // const onPressUnfollow = () => {
+  //   setSheetVisible(false);
+  //   if (data?.is_followed) {
+  //     setAlertFor(t('Labels.contacts.unfollow'));
+  //     setAlertModal(true);
+  //   } else {
+  //     handleFollow();
+  //   }
+  // };
+
+  const onPressBlock = () => {
+    setSheetVisible(false);
+    setAlertFor(
+      isBlocked ? t('Labels.contacts.unBlock') : t('Labels.contacts.block'),
+    );
+    setAlertModal(true);
+  };
+
+  const onPressReport = () => {
+    setSheetVisible(false);
+    setAlertFor(t('Labels.contacts.report'));
+    setAlertModal(true);
+  };
+
+  const onClickMessage = async () => {
+    const params: SendbirdGroupChannelCreateParams = {
+      invitedUserIds: [currentUser?.userId, userId],
+      name: ChatEnum.PrivateChat,
+      isDistinct: true,
+      isDiscoverable: false,
+      isPublic: false,
+      isStrict: true,
+      operatorUserIds: [userId],
+      customType: ChatEnum.PrivateChat,
+    };
+    const channel = await sdk.groupChannel.createChannel(params);
+    replaceToGroupChannelScreen(channel);
+    amplitudeTrackEvent(amplitudeEvents.PRIVATE_GROUP, userProps, {
+      screenName: USER_PROFILE,
+      channel: channel,
+    });
+  };
+
+  const replaceToGroupChannelScreen = (channel: SendbirdGroupChannel) => {
+    navigate(GROUP_CHANNEL, { channelUrl: channel.url });
+  };
+
+  const handleFollow = () => {
+    
+    if (!userData.is_friend) {
+      followUser(userId); // Send Friend Request
+      const updatedUserData = {
+        ...userData,
+        friend_request_by_me: true,
+      };
+      setUserData(updatedUserData);
+    } else {
+      const updatedUserData = {
+        ...userData,
+        is_friend: false,
+      };
+      setUserData(updatedUserData);
+      dispatch(removeFriend(userId));
+    }
+    getUserProfileDetails(userId);
+  };
+
+  const onPressSetting = () => {
+    navigate(MY_ACCOUNT);
+  };
+
+  const getIcon = (item: string, extraStyle?: object) => {
+    if (item === 'Labels.setStatus.Resting') {
+      return <Resting extraStyle={extraStyle} />;
+    } else if (item === 'Labels.setStatus.LookingToPlay') {
+      return <LookingToPlay extraStyle={extraStyle} />;
+    } else if (item === 'Labels.setStatus.OnTheCourts') {
+      return <OnTheCourt extraStyle={extraStyle} />;
+    }
+  };
+  const getAddress = () => {
+    const { city = '', state, country } = data;
+    var completeAddress = '';
+    if (city) {
+      completeAddress += city;
+    }
+    const stateVar = state?.abbreviation ?? '';
+    if (stateVar) {
+      completeAddress += completeAddress ? `, ${stateVar}` : stateVar;
+    }
+    const countryVar = country?.abbreviation ?? '';
+    if (countryVar) {
+      completeAddress += completeAddress ? `, ${countryVar}` : countryVar;
+    }
+    return completeAddress;
+  };
+
+  const onPressUnFriend = () => {};
+
+  return (
+    <CommonSafeAreaView style={styles.container}>
+      {!data ||
+        (showIndicator && (
+          <ActivityIndicatorComponent visible={loading || showIndicator} />
+        ))}
+      <Header
+        goBack={() => goBack()}
+        title={t('Buttons.BACK')}
+        titleStyle={styles.headerTitle}
+        containerStyle={styles.headerContainer}
+        disabledHeaderRight={false}
+        onPressRightText={() => onPressSetting()}
+      />
+      <ScrollView>
+        <View style={styles.semiContainer}>
+          <View style={styles.actionButtons}>
+            <Image
+              source={
+                data?.profile_image
+                  ? { uri: data?.profile_image }
+                  : CHAT_USER_DEFAULT_PIC
+              }
+              style={[
+                styles.profileImageView,
+                { borderColor: getUserStatusColor(userStatus) },
+              ]}
+            />
+
+            <TouchableOpacity
+              style={[
+                styles.statusViewContainer,
+                { backgroundColor: getUserStatusColor(userStatus) },
+              ]}
+              disabled={!isLoggedinUser}
+              onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
+              {getIcon(userStatus, styles.iconPosition)}
+              <Text
+                content={userStatus}
+                style={styles.userStatus}
+                color={
+                  userStatus === 'Labels.setStatus.Resting'
+                    ? Color.white
+                    : Color.black
+                }
+              />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.addressContainer}>
+            <Text
+              content={
+                data?.first_name
+                  ? data?.first_name + ' ' + data?.last_name
+                  : null
+              }
+              style={styles.userNameFont}
+            />
+            <Text
+              content={
+                data?.dob
+                  ? ' ' + `(${moment().diff(moment(data?.dob), 'years')})`
+                  : ''
+              }
+              style={styles.userCountFont}
+            />
+          </View>
+          <View style={styles.addressContainer}>
+            {data?.city || data?.state ? (
+              <Text content={getAddress()} style={styles.userLocation} />
+            ) : null}
+          </View>
+
+          <View style={styles.actionButtons}>
+            {!userData?.friend_request_by_user ? (
+              <TouchableOpacity
+                onPress={() => handleFollow()}
+                disabled={userData?.friend_request_by_me}
+                style={[
+                  userData?.is_friend
+                    ? styles.followButton
+                    : styles.unFollowButton,
+                ]}>
+                <Text
+                  content={
+                    userData?.is_friend
+                      ? t('Buttons.UNFRIEND')
+                      : userData?.friend_request_by_me
+                        ? t('Buttons.PENDING')
+                        : t('Buttons.FRIEND')
+                  }
+                  style={[
+                    userData?.is_friend
+                      ? styles.buttonText
+                      : styles.unFollowButtonText,
+                  ]}
+                />
+              </TouchableOpacity>
+            ) : null}
+            <TouchableOpacity
+              onPress={() => onClickMessage()}
+              style={styles.followButton}>
+              <Text content={t('Buttons.CHAT')} style={styles.buttonText} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => setSheetVisible(true)}
+              style={styles.moreButton}>
+              <Text content="•••" />
+            </TouchableOpacity>
+          </View>
+          <View
+            style={[
+              styles.adViewContainer,
+              { backgroundColor: Color.transparent },
+            ]}>
+            <DuprMenuItem
+              icon={<DuprDoublesIcon />}
+              count={fixUserDuprRating(data?.single_rating ?? 0)}
+              label={Labels.ratings.Doubles}
+            />
+            <DuprMenuItem
+              icon={<DuprSinglesIcon />}
+              count={fixUserDuprRating(data?.doubles_rating ?? 0)}
+              label={Labels.ratings.Singles}
+            />
+            <DuprMenuItem
+              icon={<DuprSkinySinglesIcon />}
+              count={fixUserDuprRating(data?.skinny_singles_rating ?? 0)}
+              label={Labels.ratings.Skinny_Singles}
+            />
+          </View>
+        </View>
+      </ScrollView>
+
+      <AlertModal
+        isSheetVisible={alertModal}
+        setSheetVisible={setAlertModal}
+        alertFor={alertFor}
+        unfollowUser={unfollowUser}
+        isBlocked={isBlocked}
+        blockUser={blockUser}
+        reportUser={reportUser}
+      />
+
+      <ReportUserModal
+        isSheetVisible={reportModal}
+        setSheetVisible={setReportModal}
+        reportUser={reportUser}
+      />
+
+      <ShareLinkModal
+        isSheetVisible={shareModal}
+        setSheetVisible={setShareModal}
+        link={`${UserProfileLink}${userId}`}
+        title={Labels.contacts.shareYourProfile}
+      />
+
+      <ReportSuccessModal
+        isSheetVisible={reportSuccessModal}
+        setSheetVisible={setReportSuccessModal}
+      />
+
+      <CommonAlertModal
+        setSheetVisible={val => setShowSuccessModal(val)}
+        buttonDirection={FlexDirection.column}
+        hideTransparentButton
+        showBlurBackground
+        isSheetVisible={showSuccessModal}
+        onPressFilledButton={() => setShowSuccessModal(false)}
+        content="Labels.brackets.youHaveJoinedTheGame"
+      />
+      <ComingSoonModal
+        visible={isComingSoonVisible}
+        onRequestClose={() => setIsComingSoonVisible(false)}
+      />
+
+      <ProfileOptionOthers
+        isSheetVisible={isSheetVisible}
+        // blockUserId={blockUserId}
+        setSheetVisible={setSheetVisible}
+        onPressReport={onPressReport}
+        // selectedItem={selectedItem}
+        onPressShare={onPressShare}
+        onPressBlock={onPressBlock}
+      />
+    </CommonSafeAreaView>
+  );
+};
+
+export default UserProfileOther;

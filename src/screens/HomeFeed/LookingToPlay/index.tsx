@@ -17,7 +17,7 @@ import { push } from '@utils/navUtils';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
-import { USER_PROFILE } from '@constants/screens';
+import { USER_PROFILE_OTHER } from '@constants/screens';
 
 const LookingToPlay = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
@@ -32,7 +32,7 @@ const LookingToPlay = () => {
     const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const openUserDetails = (item) => {
-    push(USER_PROFILE, {
+    push(USER_PROFILE_OTHER, {
       userId: item?.uuid,
     })
   };

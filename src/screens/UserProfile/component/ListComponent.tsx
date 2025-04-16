@@ -11,6 +11,9 @@ import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import Text from '@components/Text';
 import Button from '@components/Button';
 import { getLocationAndTime } from '@utils/commonUtils';
+import TouchableOpacity from '@components/Touchable';
+import { USER_PROFILE_OTHER } from '@constants/screens';
+import { push } from '@utils/navUtils';
 
 interface ListComponentProps {
   item: { name: string; imageUrl?: string; date: string; address: string };
@@ -27,8 +30,14 @@ const ListComponent = ({
   onPressButton1,
   onPressButton2,
 }: ListComponentProps) => {
+
+  const openUserDetails = () => {
+    push(USER_PROFILE_OTHER, {
+      userId: item.uuid,
+    })
+  };
   return (
-    <View style={styles.container}>
+    <TouchableOpacity onPress={openUserDetails} style={styles.container}>
       <View style={styles.imageView}>
         {item?.profile_image ? (
           <Image
@@ -74,7 +83,7 @@ const ListComponent = ({
           />
         </View>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 export default ListComponent;

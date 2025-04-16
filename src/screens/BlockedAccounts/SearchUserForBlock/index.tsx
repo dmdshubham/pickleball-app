@@ -1,9 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, FlatList, Modal, StyleSheet } from 'react-native';
 import globalStyles from '@styles/globalStyles';
-import { push } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
-import { USER_PROFILE } from '@constants/screens';
 import useSuggestedFollow from '@redux/hooks/useSuggestedFollow';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useGlobalSearchUser from '@redux/hooks/useGlobalSearchUser';
@@ -19,6 +17,8 @@ import SearchBar from '@components/NewSearchBar';
 import RenderUser from '../renderUser';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
+import { USER_PROFILE_OTHER } from '@constants/screens';
+import { push } from '@utils/navUtils';
 
 const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
   const { t } = useTranslation();
@@ -71,12 +71,20 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
     setAlertModal(false);
   };
 
+  const openUserDetails = (item) => {
+    setSheetVisible(false)
+    push(USER_PROFILE_OTHER, {
+      userId: item?.uuid,
+    })
+  };
+
   const renderContactItem = ({ item }: any) => (
     <RenderUser
       item={item}
       handleUnblock={() => handleBlock(item)}
       title={t('Labels.contacts.block')}
       style={styles.listItemContainer}
+      onPressUser={()=>openUserDetails(item)}
     />
   );
 
