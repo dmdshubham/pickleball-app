@@ -159,7 +159,7 @@ const MyGames = () => {
 
   useFocusEffect(
     useCallback(() => {
-      fetchMyGames(CountInt.count1, selectedGameTab);
+      fetchMyGames(CountInt.count1, selectedGameTab, true);
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
     }, [
       selectedTab,
@@ -482,7 +482,11 @@ const MyGames = () => {
                 gameTitle={item?.name}
                 isOrganizer={item?.is_organizer}
                 organizerName={
-                  item?.organizer_first_name + ' ' + item.organizer_last_name
+                  item?.organizer_first_name
+                    ? item?.organizer_first_name +
+                      ' ' +
+                      item.organizer_last_name
+                    : ''
                 }
                 gameLevel={
                   item?.rating_range_from === CountInt.countMinus1 ||
