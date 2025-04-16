@@ -52,6 +52,7 @@ export interface GameCardItemProps {
   isOrganizer: boolean;
   formatIcon: ReactNode;
   isNeverRepeated: boolean;
+  organizerName: string;
 }
 
 export interface InviteGameCardProps {
@@ -484,6 +485,7 @@ export interface PickupGamesDataType {
     start_time: string;
     user_status: string;
   }[];
+  category_id: number;
 }
 
 export interface MyPickupGamesResponseType {

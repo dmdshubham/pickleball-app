@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import moment from 'moment';
@@ -23,11 +23,13 @@ import Input from '@components/TextInput';
 import {
   ClockWithBackgroundIcon,
   CrossIcon,
+  DeleteTrashIcon,
+  DuplicateIcon,
   LocBlack,
   ProfileEdit,
 } from '@assets/images';
 import Button from '@components/Button';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, navigate, pop } from '@utils/navUtils';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
@@ -40,13 +42,19 @@ import {
 } from '@enums/ENUM';
 
 import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
-import { EditableRowPropTypes } from '../types';
+import { BracketCourtTypeProps, EditableRowPropTypes } from '../types';
 import { roundRobinBracketTypeDummyData } from '../../../data/DummyDataList';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import ToggleOptions from '../components/ToggleOption';
 import { t } from 'i18next';
 import CustomeDropDown from '@components/CustomeDropDown';
 import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import { useEditPickupGameDetails } from '@redux/hooks/useEditPickupGameDetails';
+import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
+import { Buttons } from '@constants/labels';
+import CommonAlertModal from '@components/CommonAlertModal';
+import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 
 type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
 
@@ -85,7 +93,7 @@ const EditableRowWithIcon = ({
 
 const CreateAndPlay = () => {
   const route = useRoute<CreateAndPlayRouteProps>();
-  const { gameFormatId } = route?.params;
+  const { gameFormatId, isEdit, gameId, routeFromName } = route?.params;
   const [eventName, setEventName] = useState<string>(
     moment().format(DateFormat.MMM_DD_YYYY),
   );
@@ -93,7 +101,7 @@ const CreateAndPlay = () => {
     gameFormatId == CountInt.count1 ? CountInt.count7 : '',
   );
   const [dateTime, setDateTime] = useState<string>('');
-  const [location, setLocation] = useState<CourtTypeProps>();
+  const [location, setLocation] = useState<BracketCourtTypeProps>();
   const [playOff, setPlayOff] = useState<boolean>(false);
   const [isPrivate, setIsPrivate] = useState<boolean>(false);
   const [countInDupr, setCountInDupr] = useState<boolean>(false);
@@ -104,8 +112,56 @@ const CreateAndPlay = () => {
   const [dateAndTime, setDateAndTime] = useState<string>(
     t('Labels.brackets.now'),
   );
-
+  const [pickupGameFormatId, setPickupGameFormatId] =
+    useState<number>(gameFormatId);
+  const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
+    useGetPickupGameDetails();
   const { sendNewPickupGameDetails, loading } = useCreateNewPickupGame();
+  const { editGameResponse, resetEditGameDetail, editPickupGame } =
+    useEditPickupGameDetails();
+  const { duplicatePickupGameCall } = useDuplicatePickupGame();
+  const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
+  const [openDeleteAlert, setOpenDeleteAlert] = useState<boolean>(false);
+  const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (deleteGameResponse || editGameResponse) {
+      resetEditGameDetail();
+      if (routeFromName === screens.MY_GAMES) {
+        goBack();
+      } else {
+        pop(2);
+      }
+    }
+  }, [deleteGameResponse, editGameResponse]);
+
+  useEffect(() => {
+    if (isEdit) {
+      getPickupGameData(gameId);
+    }
+  }, [isEdit]);
+
+  useEffect(() => {
+    if (pickupGameData?.pickup_game && isEdit) {
+      setEventName(pickupGameData?.pickup_game?.name);
+      setBracketType(pickupGameData?.pickup_game?.format_id);
+      setDateAndTime(pickupGameData?.pickup_game?.date_time_start);
+      setLocation(
+        pickupGameData?.pickup_game?.system_location_id != -1
+          ? {
+              location_id: pickupGameData?.pickup_game?.system_location_id,
+              court_name: pickupGameData?.pickup_game?.location_description,
+            }
+          : {},
+      );
+      setIsPrivate(pickupGameData?.pickup_game?.set_private);
+      setAllowEnterScore(
+        pickupGameData?.pickup_game?.allow_players_to_invite_others,
+      );
+      setCountInDupr(pickupGameData?.pickup_game?.count_in_dupr_ratings);
+      setPickupGameFormatId(pickupGameData?.pickup_game?.game_format_id);
+    }
+  }, [pickupGameData]);
 
   const maxDate = moment()
     .add(CountInt.count1, CalendarGameType.MONTH)
@@ -114,14 +170,15 @@ const CreateAndPlay = () => {
 
   const isDisabled = !eventName || bracketType === '';
 
-  const _handleContinueButton = async () => {
+  const _handleContinueButton = async (apiType: string) => {
     const currentDateTimeWithBuffer = moment()
       .add(CountInt.count10, Times.MINUTES)
       .toISOString();
 
     const data = {
+      category_id: CountInt.count2,
       bracket_format_id: CountInt.count4, // TODO : It is static "4" for Scramble and Round robin
-      game_format_id: gameFormatId,
+      game_format_id: pickupGameFormatId,
       format_id: bracketType,
       name: eventName,
       gender: BracketBuilderEnum.ANY,
@@ -139,36 +196,75 @@ const CreateAndPlay = () => {
         ? location?.location_id
         : CountInt.countMinus1,
       set_private: isPrivate,
+      allow_players_to_invite_others: allowEnterScore,
       count_in_dupr_ratings: countInDupr,
     };
-
-    const response = await sendNewPickupGameDetails(data);
-
-    if (response) {
-      navigate(screens.GAME_DETAILS, {
-        isOrganizer: true,
-        gameFormatId: gameFormatId,
-        gameId: response?.data?.results?.pickup_game?.uuid,
-        gameDayId: response?.data?.results?.pickup_game_days[0]?.uuid,
-        routeFrom: BracketFormatEnum.BASIC_INFO,
-      });
+    if (apiType === BracketBuilderEnum.NEW_GAME) {
+      const response = await sendNewPickupGameDetails(data);
+      if (response) {
+        navigate(screens.GAME_DETAILS, {
+          isOrganizer: true,
+          gameFormatId: pickupGameFormatId,
+          gameId: response?.data?.results?.pickup_game?.uuid,
+          gameDayId: response?.data?.results?.pickup_game_days[0]?.uuid,
+          routeFrom: BracketFormatEnum.BASIC_INFO,
+        });
+      }
+    } else {
+      editPickupGame(data, gameId);
     }
+  };
+
+  const deleteGameCall = () => {
+    setOpenDeleteAlert(false);
+    deletePickupGameCall(pickupGameData?.pickup_game?.uuid);
+  };
+
+  const duplicatePickupGame = () => {
+    duplicatePickupGameCall(gameId);
+    setOpenDuplicateAlert(false);
   };
 
   return (
     <CommonSafeAreaView style={createAndPlayStyles.safeArea}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={createAndPlayStyles.container}>
+          {isEdit ? (
+            <View style={createAndPlayStyles.notAcceptBtnContainer}>
+              {pickupGameData?.is_Delete_enabled ? (
+                <Button
+                  rightImageComponent={<DeleteTrashIcon />}
+                  width={Percentages.percent45}
+                  title={Buttons.DELETE + ' '}
+                  role={ButtonRole.transparentContainerYellow}
+                  color={Color.white}
+                  onPress={() => setOpenDeleteAlert(true)}
+                />
+              ) : null}
+              <Button
+                rightImageComponent={<DuplicateIcon />}
+                iconColor={Color.chineseBlack}
+                width={Percentages.percent48}
+                color={Color.white}
+                title={Buttons.DUPLICATE + ' '}
+                role={ButtonRole.transparentContainerYellow}
+                onPress={() => setOpenDuplicateAlert(true)}
+              />
+            </View>
+          ) : null}
           <Text
             fontSize={FontSizes.fontLarge2}
             fontFamily={Fonts.workSansSemiBold}
             content={'Labels.brackets.playNow'}
-            style={createAndPlayStyles.playNowText}
           />
           <Text
             fontSize={FontSizes.fontLarge2}
             fontFamily={Fonts.workSansSemiBold}
-            content={route?.params?.titleName}
+            content={
+              pickupGameFormatId == CountInt.count1
+                ? 'Labels.scramble.scrambleTitle'
+                : 'Labels.scramble.roundRobin'
+            }
           />
           <Text
             fontSize={FontSizes.fontMedium1}
@@ -187,7 +283,7 @@ const CreateAndPlay = () => {
               parentStyle={{ marginBottom: Spacing.xxSmall }}
             />
           </View>
-          {route?.params?.titleName === BracketFormatEnum.ROUND_ROBIN ? (
+          {pickupGameFormatId == CountInt.count2 ? (
             <>
               <Text
                 content="Labels.scramble.bracketType"
@@ -223,8 +319,8 @@ const CreateAndPlay = () => {
               />
             }
             value={
-              location
-                ? location.court_name?.trim()
+              location?.court_name
+                ? location?.court_name?.trim()
                 : 'Labels.brackets.addLocation'
             }
             label="Labels.brackets.location"
@@ -268,8 +364,12 @@ const CreateAndPlay = () => {
           activeOpacity={Opacity.opacity7}
           role={isDisabled ? ButtonRole.default : ButtonRole.primary}
           width={Percentages.percent45}
-          onPress={_handleContinueButton}
-          title="Buttons.CONTINUE"
+          onPress={() =>
+            _handleContinueButton(
+              isEdit ? BracketBuilderEnum.EDIT : BracketBuilderEnum.NEW_GAME,
+            )
+          }
+          title={isEdit ? 'Buttons.SAVE' : 'Buttons.CONTINUE'}
           disabled={isDisabled}
         />
       </View>
@@ -319,6 +419,26 @@ const CreateAndPlay = () => {
         }}
         isTimeSelect
         selectedTime={val => setDateAndTime(moment(val).toISOString())}
+      />
+
+      <CommonAlertModal
+        isSheetVisible={openDeleteAlert}
+        setSheetVisible={setOpenDeleteAlert}
+        content={'Labels.scramble.deleteGameText'}
+        onPressFilledButton={() => deleteGameCall()}
+        onPressTransparentButton={() => setOpenDeleteAlert(false)}
+        filledButtonTitle={'Buttons.YES'}
+        showBlurBackground={true}
+      />
+
+      <CommonAlertModal
+        isSheetVisible={openDuplicateAlert}
+        setSheetVisible={setOpenDuplicateAlert}
+        content={'Labels.scramble.duplicateGameText'}
+        onPressFilledButton={() => duplicatePickupGame()}
+        onPressTransparentButton={() => setOpenDuplicateAlert(false)}
+        filledButtonTitle={'Buttons.YES'}
+        showBlurBackground={true}
       />
     </CommonSafeAreaView>
   );

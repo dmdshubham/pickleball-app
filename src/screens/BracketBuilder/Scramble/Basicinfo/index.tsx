@@ -431,6 +431,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       }
     } else {
       const notChangedDateData = {
+        category_id: CountInt.count1,
         bracket_format_id: CountInt.count4, // TODO : It is static "4" for Scramble and Round robin
         format_id: bracketType,
         name: eventName,
