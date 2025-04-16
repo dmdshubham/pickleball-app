@@ -310,6 +310,8 @@ export interface GamesCreatedProps {
     user_status: string;
   };
   isInviteEnable?: boolean;
+  isPrivateGame?: boolean
+  isRepeated?: boolean
 }
 
 export interface PickupCreatedGamesParams {

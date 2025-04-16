@@ -230,4 +230,9 @@ export const GameInfoStyles = StyleSheet.create({
     alignItems: Alignment.center,
     marginLeft: Spacing.medium4,
   },
+  isPublicPrivateText: {
+    position: Position.absolute,
+    right: Spacing.xxSmall,
+    top: Spacing.xxSmall,
+  },
 });

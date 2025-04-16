@@ -96,7 +96,7 @@ const PickupCreatedGames = () => {
     const route = state.routes[state.index];
     return route.name;
   });
-  
+
   useEffect(() => {
     if (currentRouteName === BRACKET_INVITE_PLAYERS) return;
     if (!activeGameDayData?.UUID || !activeGameDayData?.PickupGameUUID) return;
@@ -228,6 +228,13 @@ const PickupCreatedGames = () => {
             }
             isOrganizer={isOrganiser}
             gameDayData={activeGameDayData}
+            isPrivateGame={pickupGameData?.pickup_game.set_private}
+            isRepeated={
+              pickupGameData?.pickup_game.repeated ===
+              BracketBuilderEnum.REPEAT_NEVER
+                ? false
+                : true
+            }
           />
         );
       case BracketBuilderEnum.POOLS:

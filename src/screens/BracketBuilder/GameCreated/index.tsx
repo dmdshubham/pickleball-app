@@ -70,8 +70,8 @@ import {
 } from '@redux/reducers/bracketsSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import CommonAlertModal from '@components/CommonAlertModal';
-import { InviteAcceptedSheet } from '../components/InviteAcceptedSheet';
-import moment from 'moment';
+import {InviteAcceptedSheet} from '../components/InviteAcceptedSheet';
+import moment from 'moment-timezone';
 
 interface RenderProfileProps {
   item: {
@@ -91,6 +91,8 @@ const GamesCreated = ({
   isOrganizer,
   gameDayData,
   isInviteEnable,
+  isPrivateGame,
+  isRepeated,
 }: GamesCreatedProps) => {
   const { t } = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
@@ -442,14 +444,6 @@ const GamesCreated = ({
     );
   };
 
-  const isInvitable = () => {
-    if (isOrganizer || isInviteEnable) {
-      return false;
-    } else {
-      return true;
-    }
-  };
-
   useEffect(() => {
     setIsInviteAccepted(isGameAccepted);
   }, [isGameAccepted]);
@@ -471,6 +465,8 @@ const GamesCreated = ({
       updatedGameInvitations?.response?.waitlist?.count > CountInt.count0 ||
       updatedGameInvitations?.response?.no_reply?.count > CountInt.count0);
 
+  const deviceTimezone = moment.tz.guess();
+
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       {isInviteListNotPrepared ? (
@@ -487,6 +483,7 @@ const GamesCreated = ({
                 tabs={updatedGameInvitations?.response}
                 onTabChange={handleScrollableTabPress}
                 activeTab={activeTab}
+                isPrivateGame={isPrivateGame}
               />
             )}
             {isShowTabs ? (
@@ -596,9 +593,9 @@ const GamesCreated = ({
         }}
         isLoading={isLoading}
         currentGameDay={currentGameDay}
-        nextGameDay={moment(currentGameDay?.StartTime).format(
-          DateFormat.dddd_MMM_DD,
-        )}
+        nextGameDay={moment(currentGameDay?.StartTime)
+          .tz(deviceTimezone)
+          .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
         updateStatus={updateStatus}
         onPressNotPlaying={() => {
           setUpdateStatus(updateStatusApiEnum.not_paying);
@@ -610,6 +607,7 @@ const GamesCreated = ({
             setUpdateStatus(updateStatusApiEnum.playing);
           }
         }}
+        isRepeated={isRepeated}
       />
     </CommonSafeAreaView>
   );
