@@ -107,7 +107,13 @@ export const styles = StyleSheet.create({
   statusTextStyle: {
     textTransform: 'capitalize',
   },
-  countTextStyle:{
-    marginRight:Spacing.small4
+  countTextStyle: {
+    marginRight: Spacing.small4,
+  },
+  wantToPlayButton: {
+    marginTop: Spacing.medium2,
+  },
+  gameDayTextStyle:{
+    width:Percentages.percent80
   }
 });

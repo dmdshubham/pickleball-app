@@ -1,10 +1,10 @@
 import { ReactNode, useCallback, useEffect, useState } from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity, TextProps } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { useTranslation } from 'react-i18next';
-import moment from 'moment';
 import { useDispatch } from 'react-redux';
 import { startCase } from 'lodash';
+import moment from 'moment-timezone';
 
 import Text from '@components/Text';
 import {
@@ -19,7 +19,12 @@ import {
   ToastEnumType,
   Width,
 } from '@constants/common';
-import { GameDetailsTabsEnum, Status } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  GameDetailsTabsEnum,
+  ScrollableTabsEnum,
+  Status,
+} from '@enums/ENUM';
 import {
   CalendarImg,
   CopyIcon,
@@ -65,6 +70,13 @@ interface GameDetailsScheduleInfoProps {
   isGameComplete: boolean;
   scrollViewRef: any;
   isFocused?: boolean;
+  nextGameDay?: {
+    uuid: string;
+    start_time: string;
+    status: string;
+    user_status: string;
+    is_waiting: boolean;
+  };
 }
 interface IconWithTextContentProps {
   content: string;
@@ -73,6 +85,7 @@ interface IconWithTextContentProps {
   rightIconComponent?: ReactNode;
   onPressRightIcon?: () => void;
   additionalText?: string;
+  rowTextStyle?: TextProps['style'];
 }
 interface PlayerStatusRowProps {
   title: string;
@@ -87,6 +100,7 @@ const IconWithTextContent = ({
   rightIconComponent,
   onPressRightIcon,
   additionalText,
+  rowTextStyle,
 }: IconWithTextContentProps) => {
   return (
     <View style={styles.iconTextContainer}>
@@ -99,6 +113,7 @@ const IconWithTextContent = ({
           color={Color.white}
           numberOfLines={numberOfLines}
           additionalText={additionalText}
+          style={rowTextStyle}
         />
       </View>
       {rightIconComponent && (
@@ -155,6 +170,7 @@ const GameDetailsScheduleInfo = ({
   isGameComplete,
   scrollViewRef,
   isFocused,
+  nextGameDay,
 }: GameDetailsScheduleInfoProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const [selectedTab, setSelectedTab] = useState<string>(
@@ -216,12 +232,27 @@ const GameDetailsScheduleInfo = ({
       )
     : [];
 
+  const filterPlayerStatusArray = gameDetails?.set_private
+    ? playerStatusArray
+    : playerStatusArray.filter(
+        tab =>
+          startCase(tab.status) !== ScrollableTabsEnum.NOT_PLAYING &&
+          startCase(tab.status) !== ScrollableTabsEnum.NO_REPLY,
+      );
+
   const copyToClipboard = () => {
     if (gameDetails?.location_description) {
       Clipboard.setString(gameDetails?.location_description);
       ShowGlobalToast(`Copied!`, ToastEnumType.success);
     }
   };
+  const deviceTimezone = moment.tz.guess();
+
+  const gameDayText =
+    gameDetails?.repeated === BracketBuilderEnum.REPEAT_NEVER
+      ? 'Labels.brackets.singleGameDay'
+      : 'Labels.brackets.nextGameDay';
+
   return (
     <View style={styles.container}>
       <View
@@ -290,11 +321,12 @@ const GameDetailsScheduleInfo = ({
                   color={Color.arcticLime}
                 />
               }
-              content={t('Labels.brackets.nextGameDay', {
-                date: moment(currentGameDayInfo?.StartTime).format(
-                  DateFormat.ddd_MMM_DD,
-                ),
+              content={t(gameDayText, {
+                date: moment(currentGameDayInfo?.StartTime)
+                  .tz(deviceTimezone)
+                  .format(DateFormat.ddd_MMM_DD_h_MM_A_z),
               })}
+              rowTextStyle={styles.gameDayTextStyle}
             />
             {gameDetails?.location_description && (
               <IconWithTextContent
@@ -355,7 +387,7 @@ const GameDetailsScheduleInfo = ({
               )}
               style={styles.userStatusRowContainerStyle}
             />
-            {playerStatusArray?.map((val, idx) => (
+            {filterPlayerStatusArray?.map((val, idx) => (
               <PlayerStatusRow
                 disabled={disabled}
                 onPressInfoPlayerStatus={() => {
@@ -396,6 +428,7 @@ const GameDetailsScheduleInfo = ({
               isOrganizer={isOrganizer}
               isGameComplete={isGameComplete}
               scrollViewRef={scrollViewRef}
+              isPrivateGame={gameDetails?.set_private}
             />
           </View>
         </>

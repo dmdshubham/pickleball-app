@@ -474,3 +474,8 @@ export enum CourtDetailTabsEnum {
   chat = 'chat',
 }
 
+export enum ScrollableTabsEnum {
+  NO_REPLY = 'No Reply',
+  NOT_PLAYING = 'Not Playing'
+}
+
