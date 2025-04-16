@@ -248,6 +248,11 @@ const GameDetailsScheduleInfo = ({
   };
   const deviceTimezone = moment.tz.guess();
 
+  const gameDayText =
+    gameDetails?.repeated === BracketBuilderEnum.REPEAT_NEVER
+      ? 'Labels.brackets.singleGameDay'
+      : 'Labels.brackets.nextGameDay';
+
   return (
     <View style={styles.container}>
       <View
@@ -316,8 +321,8 @@ const GameDetailsScheduleInfo = ({
                   color={Color.arcticLime}
                 />
               }
-              content={t('Labels.brackets.nextGameDay', {
-                date: moment(nextGameDay?.start_time)
+              content={t(gameDayText, {
+                date: moment(currentGameDayInfo?.StartTime)
                   .tz(deviceTimezone)
                   .format(DateFormat.ddd_MMM_DD_h_MM_A_z),
               })}

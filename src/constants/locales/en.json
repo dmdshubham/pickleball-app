@@ -979,7 +979,7 @@
       "invite": "Invite",
       "friendInvited": "Invited",
       "wantToPlayPublicGame": "This is a public pickup game. Do you want to play?",
-      "singleGameDay": "Game day:",
+      "singleGameDay": "Game day: {{date}}",
       "playingListIsFull": "The playing list if full. You’ve been added to the “Waiting” list",
       "addedToPlayingList": "Congratulations! You’ve been added to the “Playing” list."
     },
@@ -1102,6 +1102,7 @@
     "decliningTheInvitation": "Declining the invitation",
     "areYouSureWantToDeleteInvite": "Are you sure you want to delete the invite?",
     "CompletedGameCannotDeleted": "Completed game days cannot be deleted.",
-    "deleteModalDescription": "Would you like to cancel recurring of this pickup game and delete all game days that have not been completed?"
+    "deleteModalDescription": "Would you like to cancel recurring of this pickup game and delete all game days that have not been completed?",
+    "gameDayPassed": "the game day {{date}} was not played. As a result of this game day being over 24 hours past there is no access."
   }
 }

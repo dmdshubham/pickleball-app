@@ -235,4 +235,7 @@ export const GameInfoStyles = StyleSheet.create({
     right: Spacing.xxSmall,
     top: Spacing.xxSmall,
   },
+  gameDayPassedText:{
+    fontFamily:Fonts.interRegular
+  }
 });

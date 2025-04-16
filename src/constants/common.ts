@@ -864,6 +864,7 @@ export const CountInt = {
   count11: 11,
   count15: 15,
   count16: 16,
+  count24: 24,
   count25: 25,
   count28: 28,
   count60: 60,

@@ -47,6 +47,7 @@ import {
   GameRequestStatus,
   PickupGameStatusType,
   Status,
+  Times,
   updateStatusApiEnum,
 } from '@enums/ENUM';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -76,6 +77,7 @@ import {
   InvitationRequestComponent,
   PublicInviteComponent,
 } from './components/InviteComponent';
+import { t } from 'i18next';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -118,6 +120,8 @@ const GameDetails = () => {
   const [updateStatus, setUpdateStatus] = useState<string>('');
   const [statusSelected, setStatusSelected] = useState<boolean>(false);
   const [showDeleteAlert, setShowDeleteAlert] = useState<boolean>(false);
+  const [showGameDayPassedAlert, setShowGameDayPassedAlert] =
+    useState<boolean>(false);
   const [showInviteAcceptedSheet, setShowInviteAcceptedSheet] =
     useState<boolean>(false);
   const [gameDayStatusInfo, setGameDayStatusInfo] =
@@ -188,19 +192,31 @@ const GameDetails = () => {
 
   const separatorLine = () => <View style={GameInfoStyles.separatorLine} />;
 
+  const is24HoursPassed =
+    moment().diff(moment(currentGameDay?.StartTime), Times.HOURS) >=
+    CountInt.count24;
+
+  const isRepeatedGame =
+    pickupGameInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER ? false : true;
+
   const _handleGoToGameDay = useCallback(() => {
-    push(screens.PICKUP_CREATED_GAMES, {
-      gameId: pickupGameInfo?.uuid,
-      isOrganiser: isOrganizer,
-      gameFormatId: pickupGameInfo?.game_format_id,
-      gameDayId: currentGameDay?.UUID,
-    });
+    if (is24HoursPassed && !isRepeatedGame) {
+      setShowGameDayPassedAlert(true);
+    } else {
+      push(screens.PICKUP_CREATED_GAMES, {
+        gameId: pickupGameInfo?.uuid,
+        isOrganiser: isOrganizer,
+        gameFormatId: pickupGameInfo?.game_format_id,
+        gameDayId: currentGameDay?.UUID,
+      });
+    }
   }, [
     navigate,
     currentGameDay?.UUID,
     pickupGameInfo?.uuid,
     isOrganizer,
     pickupGameInfo?.game_format_id,
+    is24HoursPassed,
   ]);
 
   const isPastGameDay = pickupGameData?.past_game_days.some(
@@ -827,6 +843,20 @@ const GameDetails = () => {
           content="Alert.deleteModalDescription"
         />
       </CommonAlertModal>
+      <CommonAlertModal
+        hideFilledButton
+        transparentButtonTitle="Buttons.CLOSE"
+        onPressTransparentButton={() => setShowGameDayPassedAlert(false)}
+        isSheetVisible={showGameDayPassedAlert}
+        setSheetVisible={setShowGameDayPassedAlert}
+        showBlurBackground
+        buttonDirection={FlexDirection.column}
+        blurBackgroundColor={Color.velvetSmoke60Per}
+        content={t('Alert.gameDayPassed', {
+          date: moment(currentGameDay?.StartTime).format(DateFormat.ddd_MMM_DD),
+        })}
+        contentStyle={GameInfoStyles.gameDayPassedText}
+      />
     </CommonSafeAreaView>
   );
 };
