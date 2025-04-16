@@ -38,6 +38,7 @@ import {
   BRACKET_INVITE_PLAYERS,
   INVITE_FRIENDS_TAB,
   INVITE_PLAYERS_TAB,
+  CREATE_AND_PLAY,
 } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { GameInfoStyles } from '../GameDetails/styles';
@@ -96,7 +97,7 @@ const PickupCreatedGames = () => {
     const route = state.routes[state.index];
     return route.name;
   });
-  
+
   useEffect(() => {
     if (currentRouteName === BRACKET_INVITE_PLAYERS) return;
     if (!activeGameDayData?.UUID || !activeGameDayData?.PickupGameUUID) return;
@@ -237,6 +238,7 @@ const PickupCreatedGames = () => {
             gameId={gameId}
             gameDayId={activeGameDayData?.UUID}
             setGameDayData={setActiveGameDayData}
+            gameFormatTypeId={pickupGameData?.pickup_game?.format_id}
           />
         );
       case BracketBuilderEnum.COURTS:
@@ -447,12 +449,21 @@ const PickupCreatedGames = () => {
             disabledHeaderRight={false}
             activeOpacity={Opacity.opacity8}
             onPressRightText={() => {
-              navigate(SCRAMBLE_BASIC_INFO, {
-                gameFormatId: pickupGameInfo?.game_format_id,
-                isEdit: true,
-                gameId: gameId,
-                routeFrom: routeFrom,
-              });
+              if (pickupGameInfo?.category_id === CountInt.count1) {
+                navigate(SCRAMBLE_BASIC_INFO, {
+                  gameFormatId: pickupGameInfo?.game_format_id,
+                  isEdit: true,
+                  gameId: gameId,
+                  routeFrom: routeFrom,
+                });
+              } else {
+                navigate(CREATE_AND_PLAY, {
+                  isEdit: true,
+                  gameId: gameId,
+                  gameFormatId: pickupGameInfo?.game_format_id,
+                  routeFrom: routeFrom,
+                });
+              }
             }}
           />
           <TabWithIconAndCalendar

@@ -17,6 +17,9 @@ export const EventTourneyStyles = StyleSheet.create({
     flex: Flex.flex1,
     backgroundColor: Color.chineseBlack,
   },
+  innerView: {
+    backgroundColor: Color.jetBlack,
+  },
   footerStyle: {
     marginHorizontal: Spacing.medium4,
   },
@@ -55,5 +58,11 @@ export const EventTourneyStyles = StyleSheet.create({
   },
   headerContainer: {
     backgroundColor: Color.chineseBlack,
+  },
+  noMarginLeft: {
+    marginLeft: Spacing.xxSmall,
+  },
+  smallMarginLeft: {
+    marginLeft: Spacing.small5,
   },
 });

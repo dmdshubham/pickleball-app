@@ -197,7 +197,7 @@ const UserProfile = ({}) => {
     }
   }, [data, userRatings]);
   const { getUserDetailAPI } = useGetUserDetails();
-  const { currentOffering } = useRevenueCatHook(); 
+  const { currentOffering } = useRevenueCatHook();
 
   useEffect(() => {
     if (isFocused) {
@@ -559,14 +559,18 @@ const UserProfile = ({}) => {
             <React.Fragment>
               <View style={styles.topRow}>
                 <MenuItem
-                  count={CountInt.count0}
+                  count={
+                    data?.user_profile_counts?.num_of_groups ?? CountInt.count0
+                  }
                   label={Labels.myAccount.myGroups}
                   onPress={() => navigate(MESSAGE_FEED)}
                   style={styles.topOptionsView}
                   labelStyle={styles.topOptionLabelStyle}
                 />
                 <MenuItem
-                  count={CountInt.count0}
+                  count={
+                    data?.user_profile_counts?.num_of_friends ?? CountInt.count0
+                  }
                   label={Labels.myAccount.friends}
                   onPress={() => navigate(FRIENDS)}
                   style={styles.topOptionsView}
@@ -574,17 +578,25 @@ const UserProfile = ({}) => {
                 />
               </View>
               <MenuItem
-                count={CountInt.count0}
+                count={
+                  data?.user_profile_counts?.num_of_games ?? CountInt.count0
+                }
                 label={Labels.myAccount.myGames}
                 onPress={() => navigate(MY_GAMES)}
               />
               <MenuItem
-                count={CountInt.count0}
+                count={
+                  data?.user_profile_counts?.num_of_pending_results ??
+                  CountInt.count0
+                }
                 label={Labels.myAccount.pendingResults}
                 onPress={() => navigate(PENDING_RESULTS)}
               />
               <MenuItem
-                count={CountInt.count0}
+                count={
+                  data?.user_profile_counts?.num_of_courts_clubs ??
+                  CountInt.count0
+                }
                 label={Labels.myAccount.clubsNCourts}
                 onPress={() => navigate(GAME_FEED)}
                 style={styles.topOptionsView}
@@ -592,8 +604,8 @@ const UserProfile = ({}) => {
               <SettingItem
                 label={Labels.myAccount.ghostMode}
                 value={false}
-                onPress={ async () => {
-                  setIsComingSoonVisible(true)
+                onPress={async () => {
+                  setIsComingSoonVisible(true);
                   // TODO: just for the testing purpose trigger the paywall
                   // time being commenting out and actual functionality will add lateron
                   // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.GHOST_MODE)

@@ -1,10 +1,12 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, PanResponder } from 'react-native';
 import debounce from 'lodash.debounce';
-import { Height, Timeout, Width, windowWidth } from '@constants/common';
+import { Height, PAYWALL_OFFERINGS, Timeout, Width, windowWidth } from '@constants/common';
 import { createStyles } from './styles';
 import { SliderValues } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { presentPaywall } from '@utils/presentPaywall';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
 interface SliderProps {
   min?: number;
@@ -26,9 +28,16 @@ const Slider = ({
   const thumbSize = Height.height30;
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const { currentOffering } = useRevenueCatHook();
+  
   const debouncedUpdate = useCallback(
-    debounce((newValue: number) => {
+    debounce(async (newValue: number) => {
       if (onValueChange) {
+        // TODO: just for the testing purpose trigger the paywall
+        // time being commenting out and actual functionality will add lateron
+        // if(newValue > 80){
+        //   const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.SEARCH_DISTANCE);
+        // }
         onValueChange(newValue);
       }
     }, Timeout.timeout100),

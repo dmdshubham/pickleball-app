@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-  View,
-  SafeAreaView,
-  SectionList,
-  ListRenderItemInfo,
-} from 'react-native';
+import { View, SectionList, ListRenderItemInfo } from 'react-native';
 import { ScheduleItemProps, ScheduleSection } from './Types';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
@@ -13,6 +8,7 @@ import ScheduleCard from '@components/ScheduleCard';
 import styles from './styles';
 import { Labels } from '@constants/labels';
 import { scheduleData } from '../../data/DummyDataList';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const renderItem = ({ item }: ListRenderItemInfo<ScheduleItemProps>) => (
   <ScheduleCard {...item} />
@@ -30,7 +26,7 @@ const renderSectionHeader = ({ section }: { section: ScheduleSection }) => (
 const MyScheduleScreen = () => {
   return (
     <View style={EventTourneyStyles.container}>
-      <SafeAreaView style={EventTourneyStyles.container}>
+      <CommonSafeAreaView style={EventTourneyStyles.container}>
         <Header
           title={Labels.gameScreen.mySchedule}
           goBack={goBack}
@@ -46,7 +42,7 @@ const MyScheduleScreen = () => {
           renderItem={renderItem}
           renderSectionHeader={renderSectionHeader}
         />
-      </SafeAreaView>
+      </CommonSafeAreaView>
     </View>
   );
 };

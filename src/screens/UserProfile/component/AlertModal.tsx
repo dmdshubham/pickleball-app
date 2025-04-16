@@ -57,9 +57,7 @@ const AlertModal = ({
                     content={subTitle}
                     style={[styles.alertText, subTitleStyle]}
                   />
-                ) : (
-                  subTitle
-                )}
+                ) : null}
 
                 {isCancel ? (
                   <View style={styles.btnLogin}>
