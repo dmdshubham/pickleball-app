@@ -86,6 +86,11 @@ export enum Color {
   transparentGrey90Per = 'rgba(103, 101, 109, 0.9)',
   velvetSmoke60Per = 'rgba(47, 43, 58, 0.5)',
   lightGray = '#717680',
+  purpleLogo = '#5925DC',
+  blueLogo = '#2970FF',
+  orangeLogo = '#FF6600',
+  lightOrangeLogo = '#FF692E',
+  redLogo = '#F63D68',
 }
 
 export enum POSITION {

@@ -63,10 +63,10 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
   },
   userImgView: {
-    height: Spacing.xLarge4,
-    width: Spacing.xLarge4,
+    height: Spacing.xxLarge3,
+    width: Spacing.xxLarge3,
     backgroundColor: Color.lightGrey,
-    borderRadius: BorderRadius.large1,
+    borderRadius: BorderRadius.large2,
     borderWidth: BorderWidth.borderWidth2,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,

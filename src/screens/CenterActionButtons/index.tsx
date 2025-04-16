@@ -56,15 +56,11 @@ const CenterActionButtons = ({
       showSignupModal();
     } else {
       navigate(screens.SEARCH_FOLLOWERS);
-      // setTimeout(() => {
-      //   navigate(screens.EXPLORE_FEED, {
-      //     tabName: Labels.exploreScreen.Friends,
-      //   });
-      // }, Timeout.timeout0);
     }
   };
   const findGame = () => {
     hideCenterActionButtons();
+    navigate(screens.GAME_FEED);
     setTimeout(() => {
       navigate(screens.EXPLORE_FEED, {
         tabName: Labels.exploreScreen.Games,

@@ -806,7 +806,7 @@ export const ActionBottons = {
   SEND_MESSAGE: 'Send message',
   CHECK_IN: 'Check in',
   FIND_GAME: 'Explore games',
-  CREATE_GAROUP: 'Create group',
+  CREATE_GAROUP: 'Create Private Group',
   CREATE_GAME: 'Create game',
   EXPLORE_FREINDS: 'Explore Friends',
 };

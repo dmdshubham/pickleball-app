@@ -24,8 +24,8 @@ const useGetUserProfile = () => {
         return loggedInUser;
       }
       const response = await userProfileService(id);
-      setUserData(response);
-      return response;
+      setUserData({ ...response?.get_user_response, ...response });
+      return { ...response?.get_user_response, ...response };
     } catch (err) {
       setError(API_ERROR_RESPONSE.SOMETHING_WENT_WRONG);
       sentryCaptureException(error, sentryEvents.GET_USER_PROFILE);

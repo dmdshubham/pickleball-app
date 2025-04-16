@@ -1,6 +1,7 @@
 import {
   Alignment,
   Color,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -11,6 +12,9 @@ import { Overflow } from '@enums/ENUM';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
+  flexContainer: {
+    flex: Flex.flex1,
+  },
   container: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
@@ -62,6 +66,7 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.flex_start,
     marginBottom: Spacing.small4,
+    flex: Flex.flex1,
   },
   marginLeft8: { marginLeft: Spacing.small4 },
   primaryText: {

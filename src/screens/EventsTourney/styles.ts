@@ -1,16 +1,19 @@
 import { StyleSheet } from 'react-native';
 import {
   Alignment,
+  BorderRadius,
   Color,
   Flex,
   FlexDirection,
   Fonts,
   FontSizes,
+  Height,
   ResizeMode,
   Spacing,
   windowHeight,
   windowWidth,
 } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
 
 export const EventTourneyStyles = StyleSheet.create({
   container: {
@@ -42,13 +45,36 @@ export const EventTourneyStyles = StyleSheet.create({
     marginBottom: Spacing.large3,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    alignSelf: Alignment.flex_end,
+    justifyContent: Alignment.space_between,
+    height: Height.height56,
+    paddingHorizontal: Spacing.medium4,
+    alignSelf: Alignment.stretch,
     marginTop: Spacing.medium1,
+    borderRadius: BorderRadius.medium1,
+    overflow: Overflow.HIDDEN,
+  },
+  redColorLogo: {
+    backgroundColor: Color.redLogo,
+  },
+  orangeColorLogo: {
+    backgroundColor: Color.orangeLogo,
+  },
+  lightOrangeColorLogo: {
+    backgroundColor: Color.lightOrangeLogo,
+  },
+  blueColorLogo: {
+    backgroundColor: Color.blueLogo,
+  },
+  purpleColorLogo: {
+    backgroundColor: Color.purpleLogo,
   },
   bannerTitleStyle: {
     marginTop: Spacing.xxSmall,
     marginBottom: Spacing.xxSmall,
-    marginRight: Spacing.small3,
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontSmall4,
+    lineHeight: Height.height20,
+    color: Color.white,
   },
   headerTitle: {
     fontFamily: Fonts.workSansMedium,

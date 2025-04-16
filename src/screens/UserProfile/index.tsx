@@ -5,6 +5,7 @@ import {
   FlatList,
   Image,
   ScrollView,
+  StyleSheet,
 } from 'react-native';
 import Text from '@components/Text';
 import { styles } from './styles';
@@ -127,6 +128,7 @@ import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { presentPaywall } from '@utils/presentPaywall';
+import { EventTourneyStyles } from '@screens/EventsTourney/styles';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -146,11 +148,13 @@ const UserProfile = ({}) => {
   const { handleUnblockUser, unblockUserData } = useUnblockUser();
   const [showIndicator, setShowIndicator] = useState<boolean>(false);
 
-  const { loading, getUserProfileDetails } = useGetUserProfile();
-
-  const { userData } = useSelector(
-    (state: RootState) => state?.reducer?.getUserDetails,
-  );
+  const {
+    paddleData,
+    loading,
+    userData,
+    getUserProfileDetails,
+    getUserPaddleDetails,
+  } = useGetUserProfile();
 
   const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
@@ -185,8 +189,12 @@ const UserProfile = ({}) => {
   const [userStatus, setUserStatus] = useState<string>('');
   const { userRatings, getUserRatings } = useGetUserRatings();
   useEffect(() => {
-    setUserStatus(getStatusNameById(status));
-  }, [status]);
+    if (isLoggedinUser) {
+      setUserStatus(getStatusNameById(status));
+    } else {
+      setUserStatus(getStatusNameById(data?.user_status?.status));
+    }
+  }, [status, data]);
   const isFocused = useIsFocused();
   useEffect(() => {
     if (userRatings) {
@@ -466,18 +474,38 @@ const UserProfile = ({}) => {
     }
   };
   const getAddress = () => {
-    const { city = '', state, country } = data;
-    const stateVar = state ? `, ${state}` : '';
-    const countryVar = country ? `, ${country}` : '';
-    return `${city}${stateVar}${countryVar}`;
+    if (!isLoggedinUser) {
+      const stateVar =
+        data?.state?.abbreviation && data?.city
+          ? `, ${data?.state?.abbreviation}`
+          : data?.state?.abbreviation
+            ? `${data?.state?.abbreviation}`
+            : '';
+      const countryVar =
+        data?.country?.abbreviation && stateVar
+          ? `, ${data?.country?.abbreviation}`
+          : data?.country?.abbreviation
+            ? `${data?.country?.abbreviation}`
+            : '';
+      return `${data?.city}${stateVar}${countryVar}`;
+    }
+    const stateVar =
+      data?.state_abbreviation && data?.city
+        ? `, ${data?.state_abbreviation}`
+        : data?.state_abbreviation
+          ? `${data?.state_abbreviation}`
+          : '';
+    const countryVar =
+      data?.country_abbreviation && stateVar
+        ? `, ${data?.country_abbreviation}`
+        : data?.country_abbreviation
+          ? `${data?.country_abbreviation}`
+          : '';
+    return `${data?.city}${stateVar}${countryVar}`;
   };
 
   return (
     <CommonSafeAreaView style={styles.container}>
-      {!data ||
-        (showIndicator && (
-          <ActivityIndicatorComponent visible={loading || showIndicator} />
-        ))}
       <Header
         goBack={() => goBack()}
         title={t('Buttons.BACK')}
@@ -549,11 +577,7 @@ const UserProfile = ({}) => {
             />
           </View>
           <View style={styles.addressContainer}>
-            {data?.city ? (
-              <Text content={getAddress()} style={styles.userLocation} />
-            ) : data?.state ? (
-              <Text content={`${data?.state}`} style={styles.userLocation} />
-            ) : null}
+            <Text content={getAddress()} style={styles.userLocation} />
           </View>
           {isLoggedinUser ? (
             <React.Fragment>
@@ -718,7 +742,7 @@ const UserProfile = ({}) => {
                   ]}
                 />
               </TouchableOpacity>
-              
+
               <TouchableOpacity
                 onPress={() => setSheetVisible(true)}
                 style={styles.moreButton}>
@@ -728,6 +752,14 @@ const UserProfile = ({}) => {
           )}
         </View>
       </ScrollView>
+
+      {!data ? (
+        loading || showIndicator ? (
+          <View style={StyleSheet.absoluteFillObject}>
+            <ActivityIndicatorComponent visible withModal={false} />
+          </View>
+        ) : null
+      ) : null}
 
       <AlertModal
         isSheetVisible={alertModal}

@@ -69,8 +69,7 @@ const TopBar = ({
     userRatings?.skinnySingles ?? userData?.skinny_singles_rating,
   );
 
-    const { currentOffering } = useRevenueCatHook(); 
-  
+  const { currentOffering } = useRevenueCatHook();
 
   return (
     <View>
@@ -125,7 +124,7 @@ const TopBar = ({
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontSmall4}
             content={`D: ${doubles}  S: ${singles}  SS: ${skinnySingles}`}
-            color={Color.white}
+            color={Color.tabUnselected}
           />
         </TouchableOpacity>
         <TouchableOpacity
@@ -134,7 +133,7 @@ const TopBar = ({
             // time being commenting out and actual functionality will add lateron
             // const paywallSuccess = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.CHAT);
             // if (paywallSuccess) {
-              navigate(MESSAGE_FEED);
+            navigate(MESSAGE_FEED);
             //}
           }}>
           <MessageIcon color={Color.white} />
