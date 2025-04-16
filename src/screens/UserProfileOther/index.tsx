@@ -113,6 +113,7 @@ import ShareLinkModal from '../UserProfile/component/ShareLinkModal';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import ProfileOptionOthers from '@screens/UserProfile/component/ProfileOptionOthers';
+import { removeFriend } from '@screens/Friends/reducers/removeFirendSlice';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -124,7 +125,7 @@ const UserProfileOther = ({}) => {
   const isLoggedinUser = checkIsLoginUser(userId);
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [alertModal, setAlertModal] = useState(false);
-  const [reportModal, setReportModal] = useState(true);
+  const [reportModal, setReportModal] = useState(false);
   const [reportSuccessModal, setReportSuccessModal] = useState(false);
   const [alertFor, setAlertFor] = useState('');
   const { handleBlockUser, blockUserData } = useBlockUser();
@@ -133,102 +134,13 @@ const UserProfileOther = ({}) => {
 
   const { loading, getUserProfileDetails } = useGetUserProfile();
 
-  //   const { userData } = useSelector(
-  //     (state: RootState) => state?.reducer?.getUserDetails,
-  //   );
-
   const { followUser, unFollowUser } = useFollowUser();
-  const [oldData, setData] = useState(userData);
-  const { getBlockList } = useBlockedAccounts();
-  const { blockUserList } = useSelector(
-    (state: RootState) => state?.reducer?.blockUserList,
-  );
+  const [data, setData] = useState();
+  const [userData, setUserData] = useState();
   const status = useSelector(
     (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
   );
 
-  const userData = {
-    get_user_response: {
-      email: 'l1@test.com',
-      uuid: '8dbb89b9-c117-47e9-a98a-914b3b7cba21',
-      first_name: 'dd',
-      last_name: 'dhanani',
-      token: '',
-      expiration: '',
-      is_completed: false,
-      phone: '9725607674',
-      city: 'Miami',
-      zip: '00000',
-      phone_country_calling_code: '',
-      role_permissions: {
-        system_role_permissions: null,
-        organization_role_permissions: null,
-      },
-      pb_uuid: '',
-      profile_step: 0,
-      dob: '1983-01-02T00:00:00Z',
-      gender: 'M',
-      single_rating: 0,
-      doubles_rating: 0,
-      mixed_rating: 0,
-      country: {
-        id: '101',
-        international_country_calling_code: '+91',
-        title: 'India',
-        display_order: '',
-        abbreviation: 'IND',
-      },
-      state: {
-        id: '12',
-        abbreviation: '',
-        title: 'Gujarat',
-      },
-      timezone: {
-        abbreviation: 'AST',
-        daylight_change: '2023-03-12T08:00:00Z',
-        daylight_saving_abbreviation: 'ADT',
-        daylight_saving_utc_offset: -3,
-        full_name: 'Atlantic Standard Time',
-        has_dst: true,
-        iana_tz_identifier: 'Atlantic/Bermuda',
-        id: '1',
-        name: 'Atlantic',
-        non_daylight_change: '2023-11-05T07:00:00Z',
-        utc_offset: -4,
-      },
-      dupr_id: '',
-      dupr_singles: 0,
-      dupr_doubles: 0,
-      skinny_singles_rating: 2,
-      last_active_date: '2025-04-09T00:00:00Z',
-      middle_name: 'john',
-      name_suffix: '',
-      nickname: 'nick',
-      address_1: 'highway',
-      address_2: 'road',
-      self_skill_doubles_id: '0',
-      self_skill_mixed_id: '0',
-      self_skill_singles_id: '0',
-      self_skill_skinny_singles_id: '0',
-      show_city_to_public: true,
-      show_state_to_public: true,
-      show_only_first_initial_of_last_name_to_public: false,
-    },
-    friends_count: 1,
-    is_friend: true,
-    friends_since: '2025-04-10T07:44:58Z',
-    has_friend_request: false,
-    user_status: {
-      uuid: '8dbb89b9-c117-47e9-a98a-914b3b7cba21',
-      status: 3,
-      playing_location_id: 100,
-      preferred_locations: null,
-      play_anytime: true,
-      visibility: 0,
-    },
-  };
-
-  const data = userData.get_user_response;
   const [isBlocked, setIsBlocked] = useState(false);
   const {
     handleReportUser,
@@ -236,65 +148,32 @@ const UserProfileOther = ({}) => {
     clearReportUserStateData,
     reportUserLoading,
   } = useReportUser();
-  const [showMyQRCode, setShowMyQRCode] = useState<boolean>(false);
-  const [showScanQRCode, setShowScanQRCode] = useState<boolean>(false);
-  const [QrScannedValue, setQrScannedValue] = useState<string>('');
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [shareModal, setShareModal] = useState<boolean>(false);
-  const [duprId, setDuprId] = useState<string | null>(null);
-  const [duprSingles, setDuprSingles] = useState<number | null>(null);
-  const [duprDoubles, setDuprDoubles] = useState<number | null>(null);
-  const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
-    number | null
-  >(null);
 
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
-  const { userRatings, getUserRatings } = useGetUserRatings();
   useEffect(() => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
-  const isFocused = useIsFocused();
-  useEffect(() => {
-    if (userRatings) {
-      //   setDuprId(userRatings?.dupr_id ?? data?.ratings?.dupr_id);
-      //   setDuprSingles(userRatings?.singles ?? data?.ratings?.singles);
-      //   setDuprDoubles(userRatings?.doubles ?? data?.ratings?.doubles);
-      //   setDuprSkinnySinglesRating(data?.skinny_singles_rating);
+
+    useEffect(() => {
+      fetchUserProfileData()
+    }, []);
+
+    const fetchUserProfileData = async() => {
+      const userDataRes =  await getUserProfileDetails(userId);
+      setUserData(userDataRes)
+      setData(userDataRes?.get_user_response);
     }
-  }, [data, userRatings]);
-  const { getUserDetailAPI } = useGetUserDetails();
 
-  //   useEffect(() => {
-  //     if (isFocused) {
-  //       getUserDetailAPI();
-  //     }
-  //   }, [isFocused]);
-
-  //   useEffect(() => {
-  //     if (userData) {
-  //     //   setData(userData);
-  //     }
-  //   }, [userData]);
-  //   useFocusEffect(
-  //     useCallback(() => {
-  //       let id = '';
-  //       if (userId) {
-  //         id = userId;
-  //       } else {
-  //         id = userData?.uuid;
-  //       }
-  //       id && getUserProfileDetails(id);
-  //     }, [isFocused, userId]),
-  //   );
-
-  //   useEffect(() => {
-  //     if (reportUserData?.success) {
-  //       setReportSuccessModal(true);
-  //     }
-  //     clearReportUserStateData();
-  //   }, [reportUserData]);
+    useEffect(() => {
+      if (reportUserData?.success) {
+        setReportSuccessModal(true);
+      }
+      clearReportUserStateData();
+    }, [reportUserData]);
 
   const onPressShare = async () => {
     setShareModal(true);
@@ -322,15 +201,15 @@ const UserProfileOther = ({}) => {
     setAlertModal(false);
   };
 
-  const onPressUnfollow = () => {
-    setSheetVisible(false);
-    if (data?.is_followed) {
-      setAlertFor(t('Labels.contacts.unfollow'));
-      setAlertModal(true);
-    } else {
-      handleFollow();
-    }
-  };
+  // const onPressUnfollow = () => {
+  //   setSheetVisible(false);
+  //   if (data?.is_followed) {
+  //     setAlertFor(t('Labels.contacts.unfollow'));
+  //     setAlertModal(true);
+  //   } else {
+  //     handleFollow();
+  //   }
+  // };
 
   const onPressBlock = () => {
     setSheetVisible(false);
@@ -372,16 +251,18 @@ const UserProfileOther = ({}) => {
   };
 
   const handleFollow = () => {
+
     const updatedUserData = {
-      ...data,
-      is_followed: !data.is_followed,
+      ...userData,
+      is_friend: !userData.is_friend,
     };
-    if (updatedUserData.is_followed) {
+    if (updatedUserData.is_friend) {
       followUser(userId);
     } else {
-      unFollowUser(userId);
+      dispatch(removeFriend(userId));
+
     }
-    setData(updatedUserData);
+    setUserData(updatedUserData);
     getUserProfileDetails(userId);
   };
 
@@ -400,9 +281,19 @@ const UserProfileOther = ({}) => {
   };
   const getAddress = () => {
     const { city = '', state, country } = data;
-    const stateVar = state ? `, ${state.abbreviation}` : '';
-    const countryVar = country ? `, ${country.abbreviation}` : '';
-    return `${city}${stateVar}${countryVar}`;
+    var completeAddress = '';
+    if(city){
+      completeAddress += city
+    }
+    const stateVar = state?.abbreviation ?? '';
+    if(stateVar){
+      completeAddress += completeAddress ? `, ${stateVar}` : stateVar
+    }
+    const countryVar = country?.abbreviation ?? '';
+    if(countryVar){
+      completeAddress += completeAddress ? `, ${countryVar}` : countryVar
+    }
+    return completeAddress;
   };
 
   const onPressUnFriend = () => {
@@ -476,13 +367,8 @@ const UserProfileOther = ({}) => {
             />
           </View>
           <View style={styles.addressContainer}>
-            {data?.city ? (
+            {data?.city || data?.state ? (
               <Text content={getAddress()} style={styles.userLocation} />
-            ) : data?.state ? (
-              <Text
-                content={`${data?.state.title}`}
-                style={styles.userLocation}
-              />
             ) : null}
           </View>
 
@@ -525,17 +411,17 @@ const UserProfileOther = ({}) => {
             ]}>
             <DuprMenuItem
               icon={<DuprDoublesIcon />}
-              count={fixUserDuprRating(data.single_rating)}
+              count={fixUserDuprRating(data?.single_rating ?? 0)}
               label={Labels.ratings.Doubles}
             />
             <DuprMenuItem
               icon={<DuprSinglesIcon />}
-              count={fixUserDuprRating(data.doubles_rating)}
+              count={fixUserDuprRating(data?.doubles_rating ?? 0)}
               label={Labels.ratings.Singles}
             />
             <DuprMenuItem
               icon={<DuprSkinySinglesIcon />}
-              count={fixUserDuprRating(data.skinny_singles_rating)}
+              count={fixUserDuprRating(data?.skinny_singles_rating ?? 0)}
               label={Labels.ratings.Skinny_Singles}
             />
           </View>
@@ -591,7 +477,6 @@ const UserProfileOther = ({}) => {
         onPressReport={onPressReport}
         // selectedItem={selectedItem}
         onPressShare={onPressShare}
-        // onPressUnFriend={onPressUnFriend}
         onPressBlock={onPressBlock}
       />
     </CommonSafeAreaView>

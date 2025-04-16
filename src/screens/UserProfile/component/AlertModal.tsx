@@ -76,6 +76,8 @@ const AlertModal = ({
                         alertFor === t('Labels.contacts.block') ||
                         alertFor === t('Labels.contacts.unBlock')
                           ? blockUser()
+                          :  alertFor === t('Labels.contacts.report') ?
+                          reportUser && reportUser()
                           : unfollowUser()
                       }
                       width={Percentages.percent45}

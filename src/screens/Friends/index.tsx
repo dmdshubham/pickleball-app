@@ -4,12 +4,12 @@ import Text from '@components/Text';
 import { DefaultUserImg, RightArrow, ThreeDots } from '@assets/images';
 import Header from '@components/Header';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, navigate, push } from '@utils/navUtils';
 import { t } from 'i18next';
 import SearchBar from '@components/NewSearchBar';
 import { useEffect, useRef, useState } from 'react';
 import { Color, CountInt, Durations } from '@constants/common';
-import { PENDING_INVITE, REQUEST_LIST } from '@constants/screens';
+import { PENDING_INVITE, REQUEST_LIST, USER_PROFILE_OTHER } from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
@@ -159,8 +159,14 @@ const Friends = () => {
     setAlertModal(false);
   };
 
+  const openUserDetails = (item) => {
+    push(USER_PROFILE_OTHER, {
+      userId: item?.uuid,
+    })
+  };
+
   const renderItem = ({ item }) => (
-    <View style={styles.userItem}>
+    <TouchableOpacity onPress={()=>openUserDetails(item)} style={styles.userItem}>
       {item.profile_image ? (
         <Image
           source={{ uri: item.profile_image }}
@@ -195,7 +201,7 @@ const Friends = () => {
           <ThreeDots />
         </TouchableOpacity>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 
   return (

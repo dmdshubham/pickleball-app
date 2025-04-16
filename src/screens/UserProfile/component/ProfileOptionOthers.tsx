@@ -29,19 +29,19 @@ const ProfileOptionOthers = ({
   const handlePress = (key: string) => {
     switch (key) {
       case ProfileEnum.share:
-        onPressShare();
+        onPressShare && onPressShare();
         break;
       case ProfileEnum.unfollow:
-        onPressUnfollow();
+        onPressUnfollow && onPressUnfollow();
         break;
       case ProfileEnum.block:
-        onPressBlock();
+        onPressBlock && onPressBlock();
         break;
       case ProfileEnum.report:
-        onPressReport();
+        onPressReport && onPressReport();
         break;
       case ProfileEnum.blockList:
-        onPressBlockedAccount();
+        onPressBlockedAccount && onPressBlockedAccount();
         break;
       default:
     }
