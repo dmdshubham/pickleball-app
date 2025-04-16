@@ -52,6 +52,7 @@ export interface GameCardItemProps {
   isOrganizer: boolean;
   formatIcon: ReactNode;
   isNeverRepeated: boolean;
+  organizerName: string;
 }
 
 export interface InviteGameCardProps {
@@ -147,7 +148,7 @@ export type TabId =
   | 'matches'
   | 'stats'
   | 'final'
-  | 'invite'
+  | 'invite';
 
 export interface EditableScoreCardProp {
   style?: ViewStyle;
@@ -181,6 +182,7 @@ export interface EditableScoreCardProp {
   isOrganizer?: boolean;
   isGameCancelled?: boolean;
   onPressUnCancel?: () => void;
+  showScoreFormat?: boolean;
 }
 
 export interface RoundScoresFormatProps {
@@ -398,6 +400,10 @@ export const statKeys = [
 
 export interface PlayerData {
   id: string;
+  playerName1: string;
+  playerName2: string;
+  playerProfile1: string;
+  playerProfile2: string;
   playerName: string;
   playerProfile: string;
   stat1: number;
@@ -412,6 +418,7 @@ export interface LeaderBoardTableProps {
   data: PlayerData[];
   poolTitle?: string;
   isDoubleTables?: boolean;
+  onPressColumnTitle?: (val: string) => void;
 }
 
 export interface CellTextComponentTypes {
@@ -422,6 +429,7 @@ export interface CellTextComponentTypes {
   onLayout?: ViewProps['onLayout'];
   fontFamily?: TextStyle['fontFamily'];
   fontSize?: TextStyle['fontSize'];
+  onPressColumnTitle?: () => void;
 }
 export interface LeaderBoardPlayerTypes {
   style?: ViewProps['style'];
@@ -477,6 +485,7 @@ export interface PickupGamesDataType {
     start_time: string;
     user_status: string;
   }[];
+  category_id: number;
 }
 
 export interface MyPickupGamesResponseType {
@@ -501,6 +510,7 @@ export interface BracketPoolsParams {
     status: string;
   };
   setGameDayData?: (val: GameDayTypeProps) => void;
+  gameFormatTypeId: number | undefined;
 }
 export interface BracketLeaderBoardParams {
   gameDayId?: string;
@@ -568,3 +578,5 @@ export interface InviteAcceptResponseTypes {
   is_waiting: boolean;
   max_player: number;
 }
+
+export type courtTabId = 'details' | 'schedule' | 'chat';

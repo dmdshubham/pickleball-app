@@ -19,6 +19,7 @@ import {
   CalendarYellow,
   CHAT_USER_DEFAULT_PIC,
   CrossIcon,
+  DeleteTrashIcon,
   PencilCircleIcon,
 } from '@assets/images';
 import {
@@ -62,6 +63,7 @@ import {
   putUpdateGameDayStatus,
   getSingleGameDayDetails,
   postUpdateGameStatus,
+  removePickupGame,
 } from '@redux/reducers/bracketsSlice';
 import GameDetailsScheduleInfo from './components/GameDetailsScheduleInfo';
 import { UserStatusComponent } from './components/UserStatusComponent';
@@ -111,6 +113,7 @@ const GameDetails = () => {
   const [currentGameDay, setCurrentGameDay] = useState<GameDayTypeProps>();
   const [updateStatus, setUpdateStatus] = useState<string>('');
   const [statusSelected, setStatusSelected] = useState<boolean>(false);
+  const [showDeleteAlert, setShowDeleteAlert] = useState<boolean>(false);
   const [showInviteAcceptedSheet, setShowInviteAcceptedSheet] =
     useState<boolean>(false);
   const [gameDayStatusInfo, setGameDayStatusInfo] =
@@ -424,9 +427,18 @@ const GameDetails = () => {
 
   const hidePlayerStatusInfo = isGameDayCompleted || isPastGameDay;
 
-  // const handleScrollToBottom = () => {
-  //   scrollViewRef.current?.scrollToEnd({ animated: true });
-  // };
+  const _handleDeleteGame = () => {
+    if (currentGameDay?.PickupGameUUID) {
+      setIsLoading(true);
+      dispatch(removePickupGame(currentGameDay?.PickupGameUUID))
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            goBack();
+          }
+        })
+        .finally(() => setIsLoading(false));
+    }
+  };
 
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
@@ -455,13 +467,31 @@ const GameDetails = () => {
         disabledHeaderRight={false}
         activeOpacity={Opacity.opacity8}
         onPressRightText={() => {
-          navigate(screens.SCRAMBLE_BASIC_INFO, {
-            gameFormatId: pickupGameInfo?.game_format_id,
-            isEdit: true,
-            gameId: gameId,
-            routeFrom: routeFrom,
-          });
+          if (pickupGameInfo?.category_id === CountInt.count1) {
+            navigate(screens.SCRAMBLE_BASIC_INFO, {
+              gameFormatId: pickupGameInfo?.game_format_id,
+              isEdit: true,
+              gameId: gameId,
+              routeFrom: routeFrom,
+            });
+          } else {
+            navigate(screens.CREATE_AND_PLAY, {
+              isEdit: true,
+              gameId: gameId,
+              gameFormatId: pickupGameInfo?.game_format_id,
+              routeFrom: routeFrom,
+            });
+          }
         }}
+        otherElement={
+          isOrganizer ? (
+            <View style={GameInfoStyles.trashIconBg}>
+              <DeleteTrashIcon pathFill={Color.black} />
+            </View>
+          ) : null
+        }
+        onPressOtherElement={() => setShowDeleteAlert(true)}
+        disableOtherElement={false}
       />
       <View style={GameInfoStyles.parentContainer}>
         {gameInfoLoading ? (
@@ -722,6 +752,31 @@ const GameDetails = () => {
           fontSize={FontSizes.fontSmall4}
           fontFamily={Fonts.interRegular}
           content="Alert.areYouSureWantToDeclineInvitation"
+          lineHeight={Spacing.large2}
+        />
+      </CommonAlertModal>
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={showDeleteAlert}
+        setSheetVisible={setShowDeleteAlert}
+        onPressFilledButton={() => setShowDeleteAlert(false)}
+        onPressTransparentButton={() => {
+          setShowDeleteAlert(false);
+          setTimeout(() => {
+            _handleDeleteGame();
+          }, Timeout.timeout200);
+        }}
+        filledButtonTitle={'Buttons.NO'}
+        transparentButtonTitle="Buttons.DELETE"
+        buttonDirection={FlexDirection.row}
+        content="Alert.CompletedGameCannotDeleted"
+        contentStyle={GameInfoStyles.contentTextStyle}
+        modalContainerStyle={GameInfoStyles.alertBoxContainer}
+        buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
+        <Text
+          fontSize={FontSizes.fontSmall4}
+          fontFamily={Fonts.interRegular}
+          content="Alert.deleteModalDescription"
         />
       </CommonAlertModal>
     </CommonSafeAreaView>

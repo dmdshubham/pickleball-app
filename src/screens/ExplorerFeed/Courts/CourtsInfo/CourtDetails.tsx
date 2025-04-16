@@ -1,0 +1,397 @@
+/* eslint-disable complexity */
+import { getLocationByID } from '@apis/Services/courtsApiService';
+import { Pink_heart } from '@assets/images';
+import CheckIn from '@assets/images/court/checkIn';
+import SunIcon from '@assets/images/court/sun';
+import DefaultCourt1 from '@assets/images/defaultCourt1';
+import DefaultCourt2 from '@assets/images/defaultCourt2';
+import DefaultCourt3 from '@assets/images/defaultCourt3';
+import EmptyHeart from '@assets/images/emptyHeart';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import Button from '@components/Button';
+import Text from '@components/Text';
+import {
+  ButtonRole,
+  Color,
+  CountInt,
+  Fonts,
+  FontSizes,
+  Height,
+  Length,
+  Percentages,
+  Spacing,
+  ToastEnumType,
+  Width,
+} from '@constants/common';
+import { LocationDeltas } from '@enums/ENUM';
+import { useFetchLocation } from '@hooks/useFetchLocation';
+import Clipboard from '@react-native-clipboard/clipboard';
+import {
+  NavigationProp,
+  RouteProp,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
+import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
+import { getFormattedDate } from '@screens/AddNewCourt/utils';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import {
+  calculateDistance,
+  getConvertedKmToMiles,
+  getCourtAvailabilityMessage,
+  openMap,
+} from '@utils/commonUtils';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ImageBackground, SafeAreaView, ScrollView, View } from 'react-native';
+import { FontWeight } from '../../../../constants/common';
+import { CourtDetails, CourtLocation, CourtsInfoRouteParams } from '../types';
+import CourtAmenities from './CourtAmenities';
+import CourtContact from './CourtContact';
+import CourtFeatures from './CourtFeatures';
+import { createStyles } from './styles';
+import { Labels } from '@constants/labels';
+import { useUserStatus } from '@redux/hooks/useUserStatus';
+
+const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
+const getRandomSVG = () => {
+  const randomIndex = Math.floor(Math.random() * randomSVG.length);
+  return randomSVG[randomIndex];
+};
+
+const CourtDetail = () => {
+  const { t } = useTranslation();
+  const navigation = useNavigation<NavigationProp<any>>();
+  const { updateStatus, getStatus, loading } = useUserStatus();
+  const route =
+    useRoute<RouteProp<{ params: CourtsInfoRouteParams }, 'params'>>();
+  const { courtId, isFavoriteCourt = false } = route.params;
+  const [isLoading, setIsLoading] = useState(true);
+  const [courtDetails, setCourtDetails] = useState<CourtDetails>();
+  const [courtLocation, setCourtLocation] = useState<CourtLocation>();
+  const [currentLocation, setLocation] = useState<{
+    latitude: number;
+    longitude: number;
+  }>({
+    latitude: 0,
+    longitude: 0,
+  });
+  const [distance, setDistance] = useState<number | null>(0);
+
+  const { favCourtData, toggleFavourite } = useFavCourtLocation();
+  const [favCourtIds, setFavCourtIds] = useState([]);
+  const [isFavorite, setIsFavorite] = useState(isFavoriteCourt);
+
+  const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  useEffect(() => {
+    if (favCourtData?.data?.locations) {
+      const locationIds = favCourtData.data.locations.map(
+        location => location?.location_id,
+      );
+      setFavCourtIds(locationIds);
+    }
+  }, [favCourtData]);
+
+  useEffect(() => {
+    const fetchLocationDetails = async () => {
+      try {
+        const data = await getLocationByID(courtId);
+        const locationData = data?.location?.[0];
+        setCourtDetails(locationData);
+        setCourtLocation({
+          latitude: locationData?.latitude,
+          longitude: locationData?.longitude,
+          latitudeDelta: LocationDeltas.LATITUDE_DELTA,
+          longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
+        });
+      } catch {
+        // Handle error
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchLocationDetails();
+  }, [courtId]);
+
+  useEffect(() => {
+    setDistance(
+      calculateDistance(
+        courtDetails?.latitude,
+        courtDetails?.longitude,
+        currentLocation?.latitude,
+        currentLocation?.longitude,
+      ),
+    );
+  }, [courtDetails, currentLocation, isLocationFetching]);
+
+  const RandomSVG = useMemo(() => getRandomSVG(), [courtId]);
+
+  const handleToggleFavourite = (id: any) => {
+    setFavCourtIds(prevFavCourtIds => {
+      const isFavourite = prevFavCourtIds.includes(id);
+      const updatedFavCourtIds = isFavourite
+        ? prevFavCourtIds.filter(item => item !== id)
+        : [...prevFavCourtIds, id];
+
+      setIsFavorite(!isFavourite);
+      toggleFavourite(updatedFavCourtIds);
+
+      return updatedFavCourtIds;
+    });
+  };
+
+  const courtAvailabilityMessage = useMemo(
+    () => courtDetails && getCourtAvailabilityMessage(courtDetails),
+    [courtDetails],
+  );
+
+  if (isLoading) {
+    return (
+      <SafeAreaView style={styles.mainContainer}>
+        <ActivityIndicatorComponent visible={isLoading} />
+      </SafeAreaView>
+    );
+  }
+
+  const handleCopyAddress = () => {
+    Clipboard.setString(courtDetails?.full_address);
+    ShowGlobalToast('Address Copied!', ToastEnumType.success);
+  };
+  const handleCheckIn = async () => {
+    let statusPayload = {
+      status: CountInt.count3,
+      playing_location_id: courtId,
+    };
+    const updateStatusRes = await updateStatus(statusPayload);
+    getStatus();
+    const updatedDetail = {
+      ...courtDetails,
+      user_checked_in: true,
+      players_count_checkedin:
+        (courtDetails?.players_count_checkedin || CountInt.count0) +
+        CountInt.count1,
+    };
+    setCourtDetails(updatedDetail);
+  };
+
+  const renderFavIcon = () =>
+    isFavorite ? (
+      <Pink_heart height={Height.height30} width={Width.width30} />
+    ) : (
+      <EmptyHeart />
+    );
+
+  const renderCourtType = () => (
+    <>
+      {courtDetails?.court_type?.length > Length.length0 && (
+        <>
+          <Text
+            content={'Labels.addCourt.CourtType'}
+            style={[styles.courtItemContainer]}
+            fontSize={FontSizes.fontMedium3}
+            fontWeight={FontWeight.semiBold}
+          />
+          {courtDetails?.court_type?.map((item, index) => (
+            <CourtAmenities key={index} item={item} />
+          ))}
+        </>
+      )}
+    </>
+  );
+
+  const renderCourtFeatures = () => (
+    <>
+      {courtDetails?.surface_features?.length > Length.length0 && (
+        <View>
+          <View style={styles.divider} />
+          <Text
+            content={'Labels.exploreCourtScreen.Surface_And_Features'}
+            style={[styles.courtItemContainer]}
+            fontSize={FontSizes.fontMedium3}
+            fontWeight={FontWeight.semiBold}
+          />
+          {courtDetails?.surface_features?.map((item, index) => (
+            <CourtFeatures key={index} item={item} />
+          ))}
+        </View>
+      )}
+    </>
+  );
+
+  const renderAmenitiesSection = () => (
+    <>
+      {courtDetails?.amenities?.length > Length.length0 && (
+        <>
+          <View style={styles.divider} />
+          <Text
+            content={'Labels.exploreCourtScreen.Amenities'}
+            style={[styles.courtItemContainer]}
+            fontSize={FontSizes.fontMedium3}
+            fontWeight={FontWeight.semiBold}
+          />
+
+          {courtDetails?.amenities?.map((item, index) => (
+            <CourtAmenities key={index} item={item} />
+          ))}
+        </>
+      )}
+    </>
+  );
+
+  return (
+    <SafeAreaView style={styles.mainContainer}>
+      <ScrollView style={styles.container}>
+        {courtDetails?.photos_videos?.[0]?.photo_link ? (
+          <ImageBackground
+            source={{ uri: courtDetails.photos_videos[0].photo_link }}
+            style={styles.image}></ImageBackground>
+        ) : (
+          <View style={styles.dummyImageStyle}>
+            <RandomSVG />
+          </View>
+        )}
+
+        <View style={styles.courtContainer}>
+          <View style={[styles.btnContainer, styles.marginTop24]}>
+            <Button
+              width={Percentages.percent48}
+              title={'Favourite '}
+              role={ButtonRole.transparentContainerYellow}
+              color={theme.colors.text}
+              rightImageComponent={renderFavIcon()}
+              onPress={() => handleToggleFavourite(courtDetails?.location_id)}
+            />
+            {courtDetails?.user_checked_in ? (
+              <Button
+                width={Percentages.percent48}
+                title={'Checked in '}
+                role={ButtonRole.transparentContainerYellow}
+                color={theme.colors.text}
+                rightImageComponent={<CheckIn />}
+                onPress={() => {}}
+              />
+            ) : (
+              <Button
+                width={Percentages.percent48}
+                title={'Check in '}
+                role={ButtonRole.transparentContainerYellow}
+                color={theme.colors.text}
+                rightImageComponent={<CheckIn />}
+                onPress={() => handleCheckIn()}
+                loading={loading}
+                showLoadingIndicator={loading}
+              />
+            )}
+          </View>
+          <View style={styles.distanceTimeRow}>
+            {courtDetails?.courts_availabilities?.length > Length.length0 && (
+              <Text
+                content={`${courtAvailabilityMessage}`}
+                links={[
+                  {
+                    text: t('Labels.common.Open'),
+                    onPress: () => {},
+                    style: {
+                      color: courtAvailabilityMessage
+                        ? theme.colors.linkColor
+                        : theme.colors.text,
+                    },
+                  },
+                ]}
+                color={theme.colors.text}
+                fontSize={FontSizes.fontMedium3}
+                fontFamily={Fonts.workSansMedium}
+                style={styles.openTimeContainer}
+              />
+            )}
+            {distance ? (
+              <View style={styles.distanceContainer}>
+                <Text
+                  content={`• ${getConvertedKmToMiles(distance)}`}
+                  color={theme.colors.text}
+                  fontSize={FontSizes.fontMedium3}
+                  fontFamily={Fonts.workSansMedium}
+                />
+              </View>
+            ) : null}
+          </View>
+
+          <View style={styles.titleContainer}>
+            <Text
+              style={styles.title}
+              content={courtDetails?.court_name}
+              color={theme.colors.text}
+            />
+          </View>
+
+          {courtDetails?.players_count_checkedin > Length.length0 && (
+            <View style={styles.marginTop12}>
+              <Text
+                style={styles.playerCheckedInTitle}
+                content={`${courtDetails?.players_count_checkedin} players checked in`}
+                color={theme.colors.text}
+              />
+            </View>
+          )}
+          <View style={styles.wheatherContainer}>
+            <View style={styles.iconDegree}>
+              <SunIcon />
+              <Text style={styles.degreeTitle} content={'12'} />
+            </View>
+            <View style={styles.padding12}>
+              <Text
+                content={'Patchy rain nearby'}
+                fontSize={FontSizes.fontMedium1}
+                fontWeight={FontWeight.medium}
+                color={theme.colors.text}
+                lineHeight={Spacing.large3}
+              />
+              <Text
+                content={getFormattedDate()}
+                fontSize={FontSizes.fontSmall4}
+                fontWeight={FontWeight.normal}
+                lineHeight={Spacing.large2}
+                color={Color.lightGray}
+              />
+            </View>
+          </View>
+          <View style={styles.marginTop24}>
+            <CourtContact courtInfo={courtDetails} />
+          </View>
+
+          <View style={[styles.btnContainer, styles.marginTop24]}>
+            <Button
+              width={Percentages.percent48}
+              title={'Labels.addCourt.GetDirections'}
+              role={ButtonRole.transparentContainerYellow}
+              color={theme.colors.text}
+              onPress={() =>
+                openMap(
+                  courtDetails?.latitude,
+                  courtDetails?.longitude,
+                  courtDetails?.full_address,
+                )
+              }
+            />
+
+            <Button
+              width={Percentages.percent48}
+              title={'Labels.addCourt.CopyAddress'}
+              role={ButtonRole.transparentContainerYellow}
+              color={theme.colors.text}
+              onPress={() => handleCopyAddress()}
+            />
+          </View>
+          {renderCourtType()}
+          {renderCourtFeatures()}
+          {renderAmenitiesSection()}
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
+export default CourtDetail;

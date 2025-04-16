@@ -91,6 +91,7 @@ export const Placeholders = {
   ENTER_UNIVERSITY_EMAIL: 'Enter university email',
   PLACEHOLDER_ZERO_NUMBER: 0,
   RATTING_FROM_PLACEHOLDER: '2.000',
+  HELP_AND_SUPPORT: 'Type here...',
 };
 
 export const Labels = {
@@ -244,6 +245,10 @@ export const Labels = {
     Pro_Note:
       'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
     Dupr: 'Dupr',
+    DuprLoading: 'Loading DUPR...',
+    DuprSync: 'Syncing your data...',
+    DuprSyncDesc:
+      'Your DUPR account details are currently syncing with PickleballGo.',
     Help: 'Help',
     Dupr_Success_Msg: 'Your DUPR account has connected successfully!',
     Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.',
@@ -452,13 +457,17 @@ export const Labels = {
     updateYourProfile: 'Update your profile here.',
     logout: 'Logout',
     login: 'Login',
-    changePassword: 'Change Password',
+    changePassword: 'Change password',
     subscription: 'Subscription',
     paddlePassport: 'Paddle Passport',
     passport: 'Passport',
     privacyPolicy: 'Privacy Policy',
     termAndConditions: 'Terms and Conditions',
     helpSupport: 'Help & Support',
+    submissionSuccessful: 'Submission successful!',
+    submissionSuccessfulDesc:
+      'Thank you for reaching out! Your request has been submitted successfully. Our support team will review it and get back to you as soon as possible.',
+    supportError: 'Please enter description',
     deleteMyAccount: 'Delete my account',
     logoutMessage: 'Are you sure you want to logout ?',
     personalInfo: 'Personal info',
@@ -488,12 +497,16 @@ export const Labels = {
     changePhone: 'Change phone',
     contactUs: 'Contact us',
     support: 'Support',
-    supportHandle: 'We will get back at you as soon as possible.',
+    supportHandle:
+      'Ask us a question or describe your issue.\nFeature requests are very much welcome!',
+    newPassDesc:
+      'Must be at least 8 characters with a mix of letters, numbers & symbols',
     howWeCanHelp: 'How can we help',
     currentEmail: 'Current email',
     egEmail: 'e.g. johndoe@mail.com',
     changeMyEmail: 'Change my email',
     selectLanguage: 'Select language',
+    language: 'Language',
     connectDupr: 'Connect my DUPR',
     passwordChanged: 'Password Changed',
     passwordChangedMessage: 'Your password has been successfully changed',

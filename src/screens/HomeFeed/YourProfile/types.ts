@@ -1,3 +1,5 @@
+import { ViewStyle } from 'react-native';
+
 export interface YourProfileProps {
   handleBack: () => void;
 }
@@ -66,4 +68,8 @@ export interface InputProps {
   error: string;
   hasLink?: boolean;
   subLabel?: string;
+  multiline?: boolean;
+  style?: ViewStyle;
+  inputStyle?: ViewStyle;
+  placeholderTextColor?: string;
 }

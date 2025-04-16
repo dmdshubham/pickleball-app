@@ -13,6 +13,8 @@ interface PasswordInputProps {
   error?: string;
   inputStyle?: TextInputProps['style'];
   containerStyle?: ViewStyle;
+  placeholderTextColor?: string;
+  parentStyle?: ViewStyle | ViewStyle[];
 }
 
 // Ensure the ref is forwarded and typed properly
@@ -28,6 +30,8 @@ const PasswordInput = forwardRef<TextInput, PasswordInputProps>(
       error,
       inputStyle,
       containerStyle,
+      placeholderTextColor,
+      parentStyle,
     },
     ref,
   ) => {
@@ -43,7 +47,9 @@ const PasswordInput = forwardRef<TextInput, PasswordInputProps>(
         label={label}
         error={error}
         inputStyle={inputStyle}
+        parentStyle={parentStyle}
         containerStyle={containerStyle}
+        placeholderTextColor={placeholderTextColor}
       />
     );
   },

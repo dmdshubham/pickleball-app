@@ -51,7 +51,12 @@ export const styles = StyleSheet.create({
   },
   padding24: {
     padding: Spacing.large3,
-    marginBottom: Spacing.spacing120,
+    marginBottom: Spacing.spacing88,
+  },
+  subView: {
+    flexGrow: Spacing.xSmall1,
+    padding: Spacing.large3,
+    backgroundColor: Color.jetBlack,
   },
   saveStyle: {
     position: Position.absolute,

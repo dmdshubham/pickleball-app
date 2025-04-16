@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 import {
   Alignment,
+  BorderRadius,
   Color,
   Dimension,
   FlexDirection,
@@ -9,11 +10,12 @@ import {
   Percentages,
   Spacing,
 } from '../../constants/common';
+import { Overflow } from '@enums/ENUM';
 
 export const styles = StyleSheet.create({
   container: {
     flexGrow: Spacing.xSmall1,
-    backgroundColor: Color.black,
+    backgroundColor: Color.jetBlack,
   },
   rateYourSelfHeader: {
     fontFamily: Fonts.workSansMedium,
@@ -44,7 +46,7 @@ export const styles = StyleSheet.create({
   },
   marginTop6: {
     marginTop: Spacing.small3,
-    width:Percentages.percent95
+    width: Percentages.percent95,
   },
   flexStyle: {
     flexDirection: FlexDirection.row,
@@ -55,7 +57,7 @@ export const styles = StyleSheet.create({
   },
   scrollViewInnerContent: {
     bottom: Spacing.xxLarge3,
-    marginTop: Spacing.large3
+    marginTop: Spacing.large3,
   },
   bottomSpace: {
     bottom: Spacing.xxSmall,
@@ -68,7 +70,7 @@ export const styles = StyleSheet.create({
     borderRadius: Spacing.medium4,
     flexDirection: FlexDirection.row,
     marginBottom: Spacing.xLarge3,
-    marginTop: Spacing.large3
+    marginTop: Spacing.large3,
   },
   duprSubView: {
     marginLeft: Spacing.large4,
@@ -83,6 +85,16 @@ export const styles = StyleSheet.create({
   },
   duprWebviewContainer: {
     flex: Dimension.xxxxSmall2,
-    padding: Spacing.large1
-  }
+    margin: Spacing.large1,
+    borderRadius: BorderRadius.medium4,
+    overflow: Overflow.HIDDEN,
+  },
+  headerTitle: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+  },
+  headerContainer: {
+    backgroundColor: Color.chineseBlack,
+  },
 });

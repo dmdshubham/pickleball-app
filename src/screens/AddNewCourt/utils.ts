@@ -28,3 +28,18 @@ export const getCountryStateZip = (addressComponents?: AddressComponent[]): Coun
 export function findCountryByTitle(countries, title) {
   return countries.find(country => country?.title === title) || null;
 }
+
+export const getFormattedDate = () => {
+  const today = new Date();
+
+  const weekday = today.toLocaleDateString('en-US', { weekday: 'long' }); 
+  const day = today.toLocaleDateString('en-US', { day: '2-digit' }); 
+  const month = today.toLocaleDateString('en-US', { month: 'long' });
+
+  return `${weekday} ${day}, ${month}`;
+};
+
+
+export const sanitizeText = (text: string): string => {
+  return text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');
+};

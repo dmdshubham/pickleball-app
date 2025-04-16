@@ -35,6 +35,7 @@ export const EventTourneyList = () => {
           icon: <PickleballTourney />,
           openCentral: () => Linking.openURL(Links.SEARCH_TOURNAMENT_URL),
           style: EventTourneyStyles.bottomSpace,
+          titleStyle: EventTourneyStyles.bannerTitleStyle,
         })
       }
       renderItem={EventTourneyItem}

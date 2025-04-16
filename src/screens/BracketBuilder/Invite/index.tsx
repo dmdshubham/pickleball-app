@@ -1,43 +1,50 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   KeyboardAvoidingView,
   SafeAreaView,
   StatusBar,
   View,
 } from 'react-native';
-import { useTranslation } from 'react-i18next';
 
-import Header from '@components/Header';
-import { Color } from '@constants/common';
-import { useFocusEffect, useRoute } from '@react-navigation/native';
-import globalStyles from '@styles/globalStyles';
-import { goBack, navigate } from '@utils/navUtils';
-import { isiOS } from '@constants/platform';
-import { BehaviourType, Status } from '@enums/ENUM';
-import InviteTopTab from './inviteTopTab';
-import { styles } from './style';
-import PlayerSearchModal from '../components/PlayerSearchModal';
-import { setFriendsToInviteInfo } from '@redux/reducers/inviteToGameSlice';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '@redux/store';
-import { AddFriendsToInviteProps } from '../../../types/common';
-import { UserProfileLink } from '../../../data/DummyDataList';
-import useGetUserProfile from '@redux/hooks/useGetUserProfile';
-import { updateScannedUserData } from '../../../models/playerModel';
+import ScanQRIcon from '@assets/images/scanQRIcon';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import CommonAlertModal from '@components/CommonAlertModal';
+import Header from '@components/Header';
+import Text from '@components/Text';
+import {
+  DateFormat,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  Timeout,
+} from '@constants/common';
+import { Labels } from '@constants/labels';
+import { isiOS } from '@constants/platform';
+import * as screens from '@constants/screens';
+import { BehaviourType, Status } from '@enums/ENUM';
+import { useFocusEffect, useRoute } from '@react-navigation/native';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import globalStyles from '@styles/globalStyles';
+import { rf } from '@utils/commonUtils';
+import { goBack, navigate } from '@utils/navUtils';
+import moment from 'moment';
+import { UserProfileLink } from '../../../data/DummyDataList';
+import PlayerSearchModal from '../components/PlayerSearchModal';
+import InviteTopTab from './inviteTopTab';
+import { friendListStyles } from './Players/styles';
+import QrCodeModal from './QrCodeModal';
+import { styles } from './style';
 
 const InviteFriendsGroupContact = () => {
   const { t } = useTranslation();
   const route = useRoute();
-  const dispatch = useDispatch<AppDispatch>();
-  const { friendsToInviteInfo } = useSelector(
-    (state: RootState) => state.reducer.inviteToGame,
-  );
-
-  const { getUserProfileDetails } = useGetUserProfile();
 
   const { initialTab, gameId, gameDayId } = route.params;
+
+  const [isQrModalOpen, setIsQrModalOpen] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
 
   const [isSearchEnable, setIsSearchEnable] = useState(false);
   const [searchSelectedFriends, setSearchSelectedFriends] = useState([]);
@@ -47,12 +54,6 @@ const InviteFriendsGroupContact = () => {
     loading: inviteLoading,
     pickupGameInviteFriendWithQRScan,
   } = useGameInvite();
-
-  const selectedPlayerToInvite =
-    friendsToInviteInfo &&
-    friendsToInviteInfo?.filter(friendEntry => friendEntry.game_uid === gameId);
-
-  let friendsInvitedList = selectedPlayerToInvite || [];
 
   const handleSelectItem = item => {
     setSearchSelectedFriends(prevSelected => {
@@ -70,7 +71,8 @@ const InviteFriendsGroupContact = () => {
   useFocusEffect(
     useCallback(() => {
       if (joinGameStatus === Status.SUCCESS) {
-        goBack();
+        setIsQrModalOpen(false);
+        setShowSuccessModal(true);
       }
     }, [joinGameStatus]),
   );
@@ -89,19 +91,42 @@ const InviteFriendsGroupContact = () => {
     setSelectedFriends(searchSelectedFriends);
   };
 
+  const { getPickupGameData, pickupGameData } = useGetPickupGameDetails();
+
+  useEffect(() => {
+    if (gameId) {
+      getPickupGameData(gameId);
+    }
+  }, [gameId]);
+
+  const gameStartDate = moment(
+    pickupGameData?.pickup_game.date_time_start,
+  ).format(DateFormat.MMM_DD_YYYY);
+
+  const handleJoinFriendSuccess = () => {
+    setShowSuccessModal(false);
+    navigate(screens.GAME_FEED);
+    setTimeout(() => {
+      navigate(screens.EXPLORE_FEED, {
+        tabName: Labels.exploreScreen.Games,
+      });
+    }, Timeout.timeout0);
+  };
   return (
     <SafeAreaView style={styles.safeAreaContianer}>
       {inviteLoading && <ActivityIndicatorComponent visible={inviteLoading} />}
       <KeyboardAvoidingView
         style={globalStyles.flex1}
         behavior={isiOS ? BehaviourType.PADDING : BehaviourType.HEIGHT}>
-        <StatusBar backgroundColor={Color.chineseBlack} />
+        <StatusBar />
         <View style={styles.container}>
           <Header
             goBack={() => goBack()}
             title={t('Labels.gameInvite.Invite')}
             titleStyle={styles.headerTitle}
             disabledHeaderRight={false}
+            rightElement={<ScanQRIcon />}
+            onPressRightText={() => setIsQrModalOpen(true)}
           />
           <InviteTopTab
             friendListInfo={selectedFriends}
@@ -123,6 +148,30 @@ const InviteFriendsGroupContact = () => {
           setSearchSelectedFriends={setSearchSelectedFriends}
           selectedFriends={selectedFriends}
         />
+        <QrCodeModal
+          modalVisible={isQrModalOpen}
+          handleClose={() => setIsQrModalOpen(false)}
+          gameId={gameId}
+          gameDayId={gameDayId}
+          onScanQRCode={_handleQRCodeScan}
+        />
+        <CommonAlertModal
+          setSheetVisible={val => setShowSuccessModal(val)}
+          buttonDirection={FlexDirection.column}
+          hideTransparentButton
+          showBlurBackground
+          isSheetVisible={showSuccessModal}
+          onPressFilledButton={handleJoinFriendSuccess}
+          content={t('Labels.brackets.addedUserToGame', {
+            userName: 'John Doe',
+          })}>
+          <Text
+            fontFamily={Fonts.sfProRegular}
+            fontSize={rf(FontSizes.fontMedium1)}
+            style={friendListStyles.joinedGameNameText}
+            content={gameStartDate + ' ' + pickupGameData?.pickup_game.name}
+          />
+        </CommonAlertModal>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

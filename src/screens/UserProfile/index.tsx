@@ -42,6 +42,7 @@ import {
   CountInt,
   FlexDirection,
   Height,
+  PAYWALL_OFFERINGS,
   Percentages,
   Thickness,
   Timeout,
@@ -61,6 +62,7 @@ import {
   GAME_FEED,
   MESSAGE_FEED,
   FRIENDS,
+  PENDING_RESULTS,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -123,6 +125,8 @@ import ComingSoonModal from '@components/ComingSoonModal';
 import ShareLinkModal from './component/ShareLinkModal';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { presentPaywall } from '@utils/presentPaywall';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -194,6 +198,7 @@ const UserProfile = ({}) => {
     }
   }, [data, userRatings]);
   const { getUserDetailAPI } = useGetUserDetails();
+  const { currentOffering } = useRevenueCatHook();
 
   useEffect(() => {
     if (isFocused) {
@@ -558,14 +563,18 @@ const UserProfile = ({}) => {
             <React.Fragment>
               <View style={styles.topRow}>
                 <MenuItem
-                  count={CountInt.count0}
+                  count={
+                    data?.user_profile_counts?.num_of_groups ?? CountInt.count0
+                  }
                   label={Labels.myAccount.myGroups}
                   onPress={() => navigate(MESSAGE_FEED)}
                   style={styles.topOptionsView}
                   labelStyle={styles.topOptionLabelStyle}
                 />
                 <MenuItem
-                  count={CountInt.count0}
+                  count={
+                    data?.user_profile_counts?.num_of_friends ?? CountInt.count0
+                  }
                   label={Labels.myAccount.friends}
                   onPress={() => navigate(FRIENDS)}
                   style={styles.topOptionsView}
@@ -573,17 +582,25 @@ const UserProfile = ({}) => {
                 />
               </View>
               <MenuItem
-                count={CountInt.count0}
+                count={
+                  data?.user_profile_counts?.num_of_games ?? CountInt.count0
+                }
                 label={Labels.myAccount.myGames}
                 onPress={() => navigate(MY_GAMES)}
               />
               <MenuItem
-                count={CountInt.count0}
+                count={
+                  data?.user_profile_counts?.num_of_pending_results ??
+                  CountInt.count0
+                }
                 label={Labels.myAccount.pendingResults}
-                onPress={() => setIsComingSoonVisible(true)}
+                onPress={() => navigate(PENDING_RESULTS)}
               />
               <MenuItem
-                count={CountInt.count0}
+                count={
+                  data?.user_profile_counts?.num_of_courts_clubs ??
+                  CountInt.count0
+                }
                 label={Labels.myAccount.clubsNCourts}
                 onPress={() => navigate(GAME_FEED)}
                 style={styles.topOptionsView}
@@ -591,7 +608,12 @@ const UserProfile = ({}) => {
               <SettingItem
                 label={Labels.myAccount.ghostMode}
                 value={false}
-                onPress={() => setIsComingSoonVisible(true)}
+                onPress={async () => {
+                  setIsComingSoonVisible(true);
+                  // TODO: just for the testing purpose trigger the paywall
+                  // time being commenting out and actual functionality will add lateron
+                  // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.GHOST_MODE)
+                }}
               />
               <View style={styles.duprHeraderRow}>
                 <DuprLogoNew />
@@ -610,7 +632,7 @@ const UserProfile = ({}) => {
                   style={styles.adViewContainer}
                   onPress={() =>
                     navigate(DUPR_CONNECTION, {
-                      title: Labels.ratings.Dupr,
+                      title: Labels.ratings.DuprLoading,
                       rightText: Labels.ratings.Help,
                       from: MY_ACCOUNT,
                     })

@@ -7,8 +7,13 @@ import { eventsDropdownOptions } from '@utils/commonUtils';
 import { EventLeagueList } from './EventLeagueItem';
 import { CountString } from '@constants/common';
 import { DropdownItemProps } from '@components/CustomDropdown/Types';
+import Header from '@components/Header';
+import { goBack } from '@utils/navUtils';
+import { useTranslation } from 'react-i18next';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const EventsTourney = () => {
+  const { t } = useTranslation();
   const [selectedOption, setSelectedOption] = useState<DropdownItemProps>(
     eventsDropdownOptions[0],
   );
@@ -23,7 +28,13 @@ const EventsTourney = () => {
 
   return (
     <View style={EventTourneyStyles.container}>
-      <SafeAreaView style={EventTourneyStyles.container}>
+      <CommonSafeAreaView style={EventTourneyStyles.container}>
+        <Header
+          goBack={() => goBack()}
+          title={t('Buttons.BACK')}
+          titleStyle={EventTourneyStyles.headerTitle}
+          containerStyle={EventTourneyStyles.headerContainer}
+        />
         <FlatList
           style={EventTourneyStyles.container}
           data={[selectedOption]}
@@ -37,7 +48,7 @@ const EventsTourney = () => {
             />
           }
         />
-      </SafeAreaView>
+      </CommonSafeAreaView>
     </View>
   );
 };

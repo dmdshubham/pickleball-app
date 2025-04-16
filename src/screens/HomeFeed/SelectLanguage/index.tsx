@@ -12,6 +12,7 @@ import i18n from './hooks/useChangeLanguage';
 import Button from '@components/Button';
 import { ButtonRole, Color, Keys } from '@constants/common';
 import { retrieveData } from '@utils/authUtils';
+import { EventTourneyStyles } from '@screens/EventsTourney/styles';
 
 const SelectLanguage = () => {
   const [languageList, setLanguageList] = useState(languageListData);
@@ -40,26 +41,36 @@ const SelectLanguage = () => {
   };
 
   return (
-    <CommonSafeAreaView>
-      <Header title={'Labels.myAccount.selectLanguage'} goBack={goBack} />
-      <View style={styles.padding24}>
-        <ActivityIndicatorComponent visible={false} />
-        <FlatList
-          data={languageList}
-          renderItem={({ item }) => RenderLanguageList({ item, selectItem })}
-          showsVerticalScrollIndicator={false}
-          keyExtractor={({ item }) => item?.id + ''}
+    <View style={EventTourneyStyles.container}>
+      <CommonSafeAreaView style={EventTourneyStyles.container}>
+        <Header
+          title={'Buttons.BACK'}
+          goBack={goBack}
+          titleStyle={[
+            EventTourneyStyles.headerTitle,
+            EventTourneyStyles.smallMarginLeft,
+          ]}
+          containerStyle={EventTourneyStyles.headerContainer}
         />
-      </View>
-      <View style={styles.saveStyle}>
-        <Button
-          title={'Buttons.SAVE'}
-          role={selectedCode ? ButtonRole.primary : ButtonRole.default}
-          color={Color.black}
-          onPress={handleOnSave}
-        />
-      </View>
-    </CommonSafeAreaView>
+        <View style={[styles.padding24, EventTourneyStyles.innerView]}>
+          <ActivityIndicatorComponent visible={false} />
+          <FlatList
+            data={languageList}
+            renderItem={({ item }) => RenderLanguageList({ item, selectItem })}
+            showsVerticalScrollIndicator={false}
+            keyExtractor={({ item }) => item?.id + ''}
+          />
+        </View>
+        <View style={styles.saveStyle}>
+          <Button
+            title={'Buttons.SAVE'}
+            role={selectedCode ? ButtonRole.primary : ButtonRole.default}
+            color={Color.black}
+            onPress={handleOnSave}
+          />
+        </View>
+      </CommonSafeAreaView>
+    </View>
   );
 };
 

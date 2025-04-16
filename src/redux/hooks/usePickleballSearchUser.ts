@@ -20,12 +20,19 @@ const usePickleballSearchUser = () => {
   const getPickleballUserList = async (
     currentPage: number,
     searchQuery?: string,
+    params?:{
+      lat?: number;
+      long?: number;
+      game_id?: number | string;
+      game_day_id?: number | string;
+    },
+
   ) => {
     try {
       const isFirstPage = currentPage === CountInt.count1;
-      const response = await getPickleBallSearchUserList(searchQuery,currentPage);
+      const response = await getPickleBallSearchUserList(searchQuery,currentPage,params);
       setPickleballUserData(prevData =>
-        isFirstPage ? response?.results.users : [...prevData, ...response?.results.users],
+        isFirstPage ? response?.data : [...prevData, ...response?.data],
       );
       setHasMoreData(currentPage < response?.total_records / response?.page_size);
     } catch (err) {

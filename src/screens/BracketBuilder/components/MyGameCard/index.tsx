@@ -11,7 +11,11 @@ import {
   Opacity,
   Spacing,
 } from '@constants/common';
-import { Location_marker, VerticalDotsIcon } from '@assets/images';
+import {
+  CalendarWithClock,
+  Location_marker,
+  VerticalDotsIcon,
+} from '@assets/images';
 import { GameCardItemProps } from '../../types';
 import {
   bracketBuilderStyles,
@@ -41,6 +45,7 @@ const GameCard = ({
   onPressGame,
   isOrganizer,
   isNeverRepeated,
+  organizerName,
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
 
@@ -55,11 +60,11 @@ const GameCard = ({
             gameCardStyles.zIndex1,
           ]}>
           <Text
-            fontSize={rf(FontSizes.fontMedium1)}
-            fontFamily={Fonts.workSansMedium}
+            fontSize={rf(FontSizes.fontMedium3)}
+            fontFamily={Fonts.workSansSemiBold}
             color={Color.white}
             numberOfLines={CountInt.count1}
-            content={date}
+            content={gameTitle}
             style={bracketBuilderStyles.width90Percentage}
           />
           {isNeverRepeated && !isOrganizer ? null : (
@@ -87,12 +92,26 @@ const GameCard = ({
             />
           ) : null}
         </View>
-        {gameLevel && (
-          <View
+        <View
+          style={[
+            gameCardStyles.ageAndLevelTextWrapper,
+            gameCardStyles.marginTopMedium1,
+          ]}>
+          <CalendarWithClock />
+          <Text
+            fontSize={rf(FontSizes.fontSmall4)}
+            fontFamily={Fonts.interRegular}
+            color={Color.white}
+            numberOfLines={CountInt.count1}
+            content={date}
             style={[
-              gameCardStyles.ageAndLevelTextWrapper,
-              gameCardStyles.marginTopMedium1,
-            ]}>
+              bracketBuilderStyles.width90Percentage,
+              { marginLeft: Spacing.medium1 },
+            ]}
+          />
+        </View>
+        {gameLevel && (
+          <View style={gameCardStyles.ageAndLevelTextWrapper}>
             <RatingRange />
             <Text
               fontSize={rf(FontSizes.fontSmall4)}
@@ -103,15 +122,18 @@ const GameCard = ({
             />
           </View>
         )}
-        <View style={gameCardStyles.ageAndLevelTextWrapper}>
-          <AgeRate />
-          <Text
-            fontSize={rf(FontSizes.fontSmall4)}
-            fontFamily={Fonts.interRegular}
-            content={age}
-            color={Color.aquaMarine1}
-            style={{ marginLeft: Spacing.medium1 }}
-          />
+        <View style={gameCardStyles.myGamePlayersRowContainer}>
+          <View style={gameCardStyles.ageAndLevelTextWrapper}>
+            <AgeRate />
+            <Text
+              fontSize={rf(FontSizes.fontSmall4)}
+              fontFamily={Fonts.interRegular}
+              content={age}
+              color={Color.aquaMarine1}
+              style={{ marginLeft: Spacing.medium1 }}
+            />
+          </View>
+          {formatIcon}
         </View>
         <View style={gameCardStyles.myGamePlayersRowContainer}>
           <View style={gameCardStyles.rowFlexContainer}>
@@ -125,7 +147,13 @@ const GameCard = ({
               style={{ marginLeft: Spacing.medium1 }}
             />
           </View>
-          {formatIcon}
+          <Text
+            fontSize={rf(FontSizes.fontSize10)}
+            fontFamily={Fonts.interRegular}
+            content={organizerName}
+            color={Color.arcticLime}
+            style={{ marginLeft: Spacing.medium1 }}
+          />
         </View>
       </View>
       {location && (

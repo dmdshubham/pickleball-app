@@ -73,7 +73,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xxSmall,
     paddingBottom: Spacing.xxSmall,
   },
-  viewContainer: {
+  titleContainer: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     alignItems: Alignment.center,
@@ -81,31 +81,41 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.small4,
     paddingHorizontal: Spacing.medium4,
   },
+  dateTimeContainer: {
+    paddingHorizontal: Spacing.medium4,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    gap: Spacing.small5,
+    marginBottom: Spacing.small4,
+  },
   text: {
-    fontFamily: Fonts.sfProRegular,
+    fontFamily: Fonts.interRegular,
     color: Color.aquaMarine1,
     fontSize: FontSizes.fontSmall4,
     marginLeft: Spacing.small5,
   },
   textView: {
     flexDirection: FlexDirection.row,
-    width: Percentages.hundred,
-    marginBottom: 7,
+    width: Percentages.percent50,
     paddingHorizontal: Spacing.medium4,
+    marginTop: 7
   },
   cardBottom: {
     backgroundColor: Color.greyDark,
     width: Percentages.hundred,
     paddingHorizontal: Spacing.medium4,
     flexDirection: FlexDirection.row,
-    paddingVertical: Spacing.small4,
+    paddingVertical: Spacing.medium2,
     borderBottomLeftRadius: Spacing.medium4,
     borderBottomRightRadius: Spacing.medium4,
     justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
+    marginTop: Spacing.small4
   },
   footerView: {
     flexDirection: FlexDirection.row,
-    alignContent: Alignment.center,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
   },
   favView: {
     height: Spacing.large3,
@@ -119,7 +129,28 @@ export const styles = StyleSheet.create({
   lastRow: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
-    width: Percentages.percent90,
+    width: Percentages.hundred,
+    alignItems:Alignment.center,
   },
   marginBottom200: { marginBottom: Spacing.spacing200 },
+  organiserName: {
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontSmall4,
+    lineHeight: Spacing.large3,
+    color: Color.arcticLime,
+    textAlign:Alignment.right,
+    paddingRight: Spacing.medium4,
+    marginTop: Spacing.small4
+  },
+  clubIcon: { marginTop: Spacing.small4 },
+  thirdRow: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    paddingRight: Spacing.medium4,
+  },
+  organiserMore: {
+    textAlign: Alignment.right,
+    flexShrink: Dimension.xxxxSmall2,
+    maxWidth: Percentages.percent60,
+  },
 });

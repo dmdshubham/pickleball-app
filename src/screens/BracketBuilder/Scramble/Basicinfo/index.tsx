@@ -17,8 +17,10 @@ import {
   InputMode,
   Length,
   Opacity,
+  PAYWALL_OFFERINGS,
   Percentages,
   Spacing,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import Text from '@components/Text';
@@ -73,6 +75,8 @@ import { useEditPickupGameDetails } from '@redux/hooks/useEditPickupGameDetails'
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
+import { presentPaywall } from '@utils/presentPaywall';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -159,6 +163,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useEditPickupGameDetails();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
   const { duplicatePickupGameCall } = useDuplicatePickupGame();
+  const { currentOffering } = useRevenueCatHook();
 
   useEffect(() => {
     if (isEdit) {
@@ -268,9 +273,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       setLocation(
         pickupGameData?.pickup_game?.system_location_id != -1
           ? {
-              location_id: pickupGameData?.pickup_game?.system_location_id,
-              court_name: pickupGameData?.pickup_game?.location_description,
-            }
+            location_id: pickupGameData?.pickup_game?.system_location_id,
+            court_name: pickupGameData?.pickup_game?.location_description,
+          }
           : {},
       );
       setIsWaitingList(pickupGameData?.pickup_game?.use_waiting_list);
@@ -426,6 +431,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       }
     } else {
       const notChangedDateData = {
+        category_id: CountInt.count1,
         bracket_format_id: CountInt.count4, // TODO : It is static "4" for Scramble and Round robin
         format_id: bracketType,
         name: eventName,
@@ -499,14 +505,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const onPlayoffToggle = (isEnabled: boolean) => {
     setIsPlayOff(isEnabled);
   };
-  const onPrivetToggle = (isEnabled: boolean) => {
+  const onPrivetToggle = async (isEnabled: boolean) => {
     setIsPrivet(isEnabled);
+    // TODO: just for the testing purpose trigger the paywall
+    // time being commenting out and actual functionality will add lateron
+    // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES)
   };
   const onCountRatingToggle = (isEnabled: boolean) => {
     setCountRating(isEnabled);
   };
-  const allowPlayerInviteToggle = (isEnabled: boolean) => {
+  const allowPlayerInviteToggle = async (isEnabled: boolean) => {
     setAllowInvite(isEnabled);
+    // TODO: just for the testing purpose trigger the paywall
+    // time being commenting out and actual functionality will add lateron
+    //await presentPaywall(currentOffering, PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES)
   };
 
   const allowPlayerToScoreToggle = (isEnabled: boolean) => {
@@ -557,6 +569,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const deleteGameCall = () => {
     setOpenDeleteAlert(false);
     deletePickupGameCall(pickupGameData?.pickup_game?.uuid);
+  };
+
+  const isFavorite = location?.flags?.includes('favorite');
+
+  const handleRepeatValueChange = async (val: string) => {
+    setRepeatValue(val);
+
+    if (val !== 'Never') {
+      // TODO: just for the testing purpose trigger the paywall
+      // time being commenting out and actual functionality will add lateron
+      // setTimeout(async () => {
+      //   const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.RECURRING_GAME_DAY);
+      // }, Timeout.timeout200);
+    }
   };
 
   return (
@@ -756,8 +782,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           <CustomeDropDown
             data={maxPlayerData}
             value={maxPlayer}
-            setValue={val => setMaxPlayer(val)}
             placeholder={t('Labels.scramble.unlimited')}
+            setValue={async val => {
+               // TODO: just for the testing purpose trigger the paywall
+              // time being commenting out and actual functionality will add lateron
+              // if (val > 18) {
+              //const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES);
+              // } else {
+                setMaxPlayer(val);
+              //}
+            }}
             dropDownStyle={styles.dropDownStyle}
             placeholderStyle={styles.placeholderStyle}
             selectedTextStyle={styles.placeholderStyle}
@@ -792,7 +826,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           <CustomeDropDown
             data={scrambleRepeatDummyData}
             value={repeatValue}
-            setValue={val => setRepeatValue(val)}
+            setValue={handleRepeatValueChange}
             placeholder={t('Labels.scramble.select')}
             dropDownStyle={[styles.dropDownStyle, styles.marginLeftLarge2]}
             placeholderStyle={styles.placeholderStyle}
@@ -800,7 +834,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           />
 
           {repeatValue === BracketBuilderEnum.REPEAT_NEVER ||
-          repeatValue === '' ? null : (
+            repeatValue === '' ? null : (
             <>
               <Text
                 content={'Labels.scramble.endRepeat'}
@@ -855,10 +889,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             onPress={() => setShowLocations(true)}
             style={createAndPlayStyles.addLocationWrapper}>
             {location?.court_name ? (
-              <FavouriteSelected
-                height={Spacing.xLarge3}
-                width={Spacing.xLarge3}
-              />
+              <>
+                {isFavorite ? (
+                  <FavouriteSelected
+                    height={Spacing.xLarge3}
+                    width={Spacing.xLarge3}
+                  />
+                ) : (
+                  <LocBlack />
+                )}
+              </>
             ) : (
               <LocBlack
                 fill={Color.lightGrey}
@@ -1054,7 +1094,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         <View style={createAndPlayStyles.locationListContainer}>
           <AddCourt
             handleClose={() => setShowLocations(false)}
-            onSaveCourts={() => {}}
+            onSaveCourts={() => { }}
             singleSelectCourt={val => {
               setLocation(val);
               setShowLocations(false);
