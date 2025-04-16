@@ -660,6 +660,8 @@ export enum SliceNames {
   resendInvite = 'resendInvite',
   deletePendingInvite = 'deletePendingInvite',
   friendsCount = 'friendsCount',
+  lookupRatings = 'lookupRatings',
+  lookupTimezones = 'lookupTimezones',
 }
 
 export enum GameType {

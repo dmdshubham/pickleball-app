@@ -58,6 +58,5 @@ export const styles = StyleSheet.create({
     borderWidth: BorderWidth.small1,
     borderTopWidth: BorderWidth.extraSmall,
     borderBottomWidth: isiOS ? BorderWidth.small1 : BorderWidth.extraSmall,
-    borderRadius: BorderRadius.medium2,
   },
 });

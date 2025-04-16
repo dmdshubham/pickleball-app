@@ -130,7 +130,20 @@ const YourProfile = () => {
     setSkinny,
     countries,
     allState,
+    lookupTimezone,
+    lookUpRatings,
+    allRating,
+    allTimeZones,
+    id,
+    setId,
+    doublesId,
+    setDoublesId,
+    singlesId,
+    setSinglesId,
+    skinnyId,
+    setSkinnyId,
   } = useSetTextData();
+
   const handleEdit = () => {
     setModalVisible(true);
   };
@@ -151,7 +164,7 @@ const YourProfile = () => {
       userData,
       setIsChecked,
       setGender,
-      setNickname,
+      setStates,
     });
   }, [userData]);
 
@@ -179,7 +192,7 @@ const YourProfile = () => {
       name_suffix: nameSuffix,
       nickname: nicknameVal,
       // phone: phoneNumberVal, need verification
-      // timezone: timezone,
+      timezone_id: Number(id),
       address_1: address1,
       address_2: address2,
       dob: dob,
@@ -188,15 +201,17 @@ const YourProfile = () => {
       zip: zip,
       country: country,
       display_age_consent: isChecked,
+      self_skill_doubles_id: Number(doublesId),
+      self_skill_singles_id: Number(singlesId),
+      self_skill_skinny_singles_id: Number(skinnyId),
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
     };
 
     updateUserDetailAPI(params);
-    setTimeout(() => {
-      goBack();
-    }, 1000);
+    // setTimeout(() => {
+    //   goBack();
+    // }, 1000);
   };
-
   const handleOnSave = () => {
     checkValidField({
       nameVal,
@@ -219,8 +234,8 @@ const YourProfile = () => {
       emailVal,
       updateUserDetails,
     });
-    // updatePlayerProfile();
   };
+  useEffect(() => {});
 
   const handleSetProfilePic = (image: string) => {
     setProfilePic(image);
@@ -228,6 +243,48 @@ const YourProfile = () => {
 
   const _handleToggleModal = () => {
     setShowCountryModal(false);
+  };
+  const handleTimeZone = val => {
+    setTimezone && setTimezone(val);
+    if (val) {
+      lookupTimezone.map(item => {
+        if (item.iana_tz_identifier === val) {
+          setId(item.id);
+        }
+      });
+    }
+  };
+  useEffect(() => {
+    handleDoubles(doubles);
+    handleSingles(singles);
+    handleSkinny(skinny);
+  }, []);
+  const handleDoubles = (val: string) => {
+    setDoubles && setDoubles(val);
+    lookUpRatings.map(item => {
+      if (item.title === val) {
+        setDoublesId(item?.id);
+      }
+    });
+  };
+  const handleSingles = (val: string) => {
+    setSingles && setSingles(val);
+    lookUpRatings.map(item => {
+      if (item.title === val) {
+        setSinglesId(item?.id);
+      }
+    });
+  };
+
+  const handleSkinny = (val: string) => {
+    setSkinny && setSkinny(val);
+    if (val) {
+      lookUpRatings.map(item => {
+        if (item.title === val) {
+          setSkinnyId(item?.id);
+        }
+      });
+    }
   };
   return (
     <CommonSafeAreaView style={{ backgroundColor: Color.jetBlack }}>
@@ -308,7 +365,7 @@ const YourProfile = () => {
             <DropdownList
               title="Labels.onboarding.suffix"
               dataList={SuffixList}
-              firstItem={SuffixList[0]}
+              firstItem={nameSuffix}
               fromEditProfile={true}
               scrollEnabled={false}
               onSelect={val => setNameSuffix && setNameSuffix(val)}
@@ -322,7 +379,6 @@ const YourProfile = () => {
               }
               placeholder={'Placeholders.ENTER_HANDLE'}
               label={'Labels.onboarding.Nick_Name'}
-              hasLink={true}
               error={nicknameError}
             />
             <View style={globalStyles.marginBottom18} />
@@ -370,11 +426,11 @@ const YourProfile = () => {
 
             <DropdownList
               title="Labels.onboarding.timezone"
-              dataList={TimeZones}
-              firstItem={TimeZones[0]}
+              dataList={allTimeZones}
+              firstItem={allTimeZones[0]}
               fromEditProfile={true}
               scrollEnabled={false}
-              onSelect={val => setTimezone && setTimezone(val)}
+              onSelect={val => handleTimeZone(val)}
             />
             <View style={globalStyles.marginBottom18} />
 
@@ -430,7 +486,7 @@ const YourProfile = () => {
             <DropdownList
               title="Labels.onboarding.state"
               dataList={allState?.states}
-              firstItem={allState[0]}
+              firstItem={state}
               fromEditProfile={true}
               scrollEnabled={false}
               onSelect={val => setState && setState(val)}
@@ -463,31 +519,31 @@ const YourProfile = () => {
             <View
               style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <DropdownList
-                dataList={RatingRange}
+                dataList={allRating}
                 title="Labels.ratings.Doubles"
-                firstItem={RatingRange[0]}
+                firstItem={allRating[0]}
                 fromEditProfile={true}
                 ratingsView={true}
                 scrollEnabled={false}
-                onSelect={val => setDoubles && setDoubles(val)}
+                onSelect={val => handleDoubles(val)}
               />
               <DropdownList
-                dataList={RatingRange}
-                firstItem={RatingRange[0]}
+                dataList={allRating}
+                firstItem={allRating[0]}
                 title="Labels.ratings.Singles"
                 fromEditProfile={true}
                 scrollEnabled={false}
                 ratingsView={true}
-                onSelect={val => setSingles && setSingles(val)}
+                onSelect={val => handleSingles(val)}
               />
               <DropdownList
-                dataList={RatingRange}
-                firstItem={RatingRange[0]}
+                dataList={allRating}
+                firstItem={allRating[0]}
                 title="Labels.ratings.Skinny"
                 fromEditProfile={true}
                 ratingsView={true}
                 scrollEnabled={false}
-                onSelect={val => setSkinny && setSkinny(val)}
+                onSelect={val => handleSkinny(val)}
               />
             </View>
             <View style={styles.marginTop24} />
