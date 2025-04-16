@@ -95,6 +95,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.small3,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
+    paddingVertical: Spacing.small5,
   },
   unFollowButton: {
     flex: Spacing.xSmall1,
@@ -105,6 +106,7 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
     backgroundColor: Color.arcticLime,
+    paddingVertical: Spacing.small5,
   },
   unFollowButtonText: {
     fontFamily: Fonts.workSansMedium,

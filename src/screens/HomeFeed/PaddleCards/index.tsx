@@ -53,7 +53,7 @@ const getCountForHeading = (
 
 const CardItem: React.FC<CardItemProps> = ({ item, handleOnPress }) => (
   <TouchableOpacity
-    style={styles.margin}
+    // style={styles.margin}
     onPress={() => handleOnPress(item)}
     activeOpacity={Opacity.opacity7}>
     <ImageBackground

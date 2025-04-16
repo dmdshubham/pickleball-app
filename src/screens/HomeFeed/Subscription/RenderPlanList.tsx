@@ -8,7 +8,10 @@ const RenderPlanList = ({ item }: RenderPlanListProps) => {
   return (
     <View style={styles.planList}>
       <CheckYello />
-      <Text content={item} style={[styles.secondaryText, styles.marginLeft8]} />
+      <Text
+        content={item}
+        style={[styles.secondaryText, styles.marginLeft8, styles.flexContainer]}
+      />
     </View>
   );
 };

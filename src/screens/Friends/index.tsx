@@ -9,7 +9,11 @@ import { t } from 'i18next';
 import SearchBar from '@components/NewSearchBar';
 import { useEffect, useRef, useState } from 'react';
 import { Color, CountInt, Durations } from '@constants/common';
-import { PENDING_INVITE, REQUEST_LIST, USER_PROFILE_OTHER } from '@constants/screens';
+import {
+  PENDING_INVITE,
+  REQUEST_LIST,
+  USER_PROFILE_OTHER,
+} from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
@@ -159,26 +163,32 @@ const Friends = () => {
     setAlertModal(false);
   };
 
-  const openUserDetails = (item) => {
+  const openUserDetails = item => {
     push(USER_PROFILE_OTHER, {
       userId: item?.uuid,
-    })
+    });
   };
 
   const renderItem = ({ item }) => (
-    <TouchableOpacity onPress={()=>openUserDetails(item)} style={styles.userItem}>
+    <TouchableOpacity
+      onPress={() => openUserDetails(item)}
+      style={styles.userItem}>
       {item.profile_image ? (
-        <Image
-          source={{ uri: item.profile_image }}
-          style={[styles.imageWrapper, styles.avatar]}
-        />
+        <TouchableOpacity onPress={() => openUserDetails(item)}>
+          <Image
+            source={{ uri: item.profile_image }}
+            style={[styles.imageWrapper, styles.avatar]}
+          />
+        </TouchableOpacity>
       ) : (
-        <View style={[styles.imageWrapper, styles.defaultImage]}>
+        <TouchableOpacity
+          onPress={() => openUserDetails(item)}
+          style={[styles.imageWrapper, styles.defaultImage]}>
           <DefaultUserImg />
-        </View>
+        </TouchableOpacity>
       )}
       <View style={styles.borderLine}>
-        <View>
+        <TouchableOpacity onPress={() => openUserDetails(item)}>
           <Text
             style={styles.name}
             content={`${item.first_name} ${item.last_name}`}
@@ -191,7 +201,7 @@ const Friends = () => {
               item?.time_ago_hours,
             )}
           />
-        </View>
+        </TouchableOpacity>
         <TouchableOpacity
           onPress={() => {
             setSheetVisible(true);

@@ -66,7 +66,16 @@ export const EventLeagueList = ({
             ) : (
               <PickleballTeamLeague />
             ),
-          style: EventTourneyStyles.bottomSpace,
+          style:
+            selectedItem?.id === CountString.count2
+              ? {
+                  ...EventTourneyStyles.bottomSpace,
+                  ...EventTourneyStyles.redColorLogo,
+                }
+              : {
+                  ...EventTourneyStyles.bottomSpace,
+                  ...EventTourneyStyles.lightOrangeColorLogo,
+                },
           titleStyle: EventTourneyStyles.bannerTitleStyle,
         })
       }

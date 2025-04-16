@@ -19,6 +19,7 @@ import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { push } from '@utils/navUtils';
+import NoDataComponent from '@components/NoDataComponent';
 
 const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
   const { t } = useTranslation();
@@ -71,20 +72,13 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
     setAlertModal(false);
   };
 
-  const openUserDetails = (item) => {
-    setSheetVisible(false)
-    push(USER_PROFILE_OTHER, {
-      userId: item?.uuid,
-    })
-  };
-
   const renderContactItem = ({ item }: any) => (
     <RenderUser
       item={item}
       handleUnblock={() => handleBlock(item)}
       title={t('Labels.contacts.block')}
       style={styles.listItemContainer}
-      onPressUser={()=>openUserDetails(item)}
+      onPressUser={() => setSheetVisible(false)}
     />
   );
 
@@ -118,7 +112,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
               searchText={searchText}
               handleSearch={val => setCurrentSearchText(val)}
               placeHolder={`${t('Labels.contacts.searchUser')}`}
-              autoFocus={false}
+              autoFocus={true}
               isNumberAccept={true}
               style={styles.searchBox}
               titleStyle={styles.searchTitle}
@@ -135,11 +129,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
             onEndReachedThreshold={0.5}
             onEndReached={handleLoadMore}
             ListEmptyComponent={() => (
-              <Text
-                content={Labels.contacts.noUserFound}
-                style={styles.noUserFound}
-                numberOfLines={1}
-              />
+              <NoDataComponent noDataText={'Labels.homeFeed.NoUserForBlock'} />
             )}
             onMomentumScrollBegin={resetMomentumFlag}
             style={styles.innerContainer}
