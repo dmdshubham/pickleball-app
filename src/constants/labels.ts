@@ -154,6 +154,7 @@ export const Labels = {
     Name: 'Name',
     Surname: 'Surname',
     Nick_Name: 'Nickname',
+    Middle_Name: 'Middle Name',
     This_Will_Be_Your_PickleballGo_Handle:
       'This will be your PickleballGo handle.',
     Cancel: 'Cancel',
@@ -205,6 +206,11 @@ export const Labels = {
     Location_Grated: 'Location Access granted!',
     Location_Grated_Desc: 'You can now find games, courts and groups near you.',
     Location_Denied: 'Please enable your location permission',
+    ADDRESS_1: 'Address 1',
+    ADDRESS_2: 'Address 2',
+    CITY: 'City',
+    STATE: 'State',
+    ZIP: 'Zip',
   },
   ratings: {
     Rating_Header: 'Connect \nPickleballGo to \nDUPR',

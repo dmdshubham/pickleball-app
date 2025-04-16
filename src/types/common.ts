@@ -100,6 +100,7 @@ export interface CustomMapProps extends MapViewProps {
 }
 
 export interface DropDownListProps {
+  title?: string;
   dataList: Array<object> | Array<string>;
   firstItem: string;
   fromEditProfile?: boolean;

@@ -101,8 +101,9 @@
     "ENTER_EMAIL": "enter email",
     "ENTER_PASSWORD": "enter password",
     "CONFIRM_PASS": "confirm password",
-    "ENTER_FIRST_NAME": "enter name",
+    "ENTER_FIRST_NAME": "enter first name",
     "ENTER_LAST_NAME": "enter surname",
+    "ENTER_MIDDLE_NAME": "enter middle name",
     "ENTER_HANDLE": "enter handle",
     "MM": "Month",
     "YYYY": "0000",
@@ -124,7 +125,12 @@
     "RATTING_FROM_PLACEHOLDER": "2.000",
     "SELECT_SCORE_FORMAT": "Select score format",
     "SELECT_TYPE": "Select type",
-    "SEARCH_LOOKING_TO_PLAY": "Search looking to play"
+    "SEARCH_LOOKING_TO_PLAY": "Search looking to play",
+    "ENTER_ADDRESS1": "enter address 1",
+    "ENTER_ADDRESS2": "enter address 2",
+    "ENTER_STATE": "enter state",
+    "ENTER_CITY": "enter city",
+    "ENTER_ZIP": "enter zip"
   },
 
   "Labels": {
@@ -246,7 +252,24 @@
       "Enable_Location_Button": "Enable Location",
       "BasedOnYourLocation": "Based on your location",
       "SearchCountry": "Search Country",
-      "SelectYourCountry": "Select your country"
+      "SelectYourCountry": "Select your country",
+      "email": "Email",
+      "firstName": "First Name",
+      "middleName": "Middle Name",
+      "lastName": "Last Name",
+      "suffix": "Suffix",
+      "nickname": "Nickname",
+      "phone": "Phone",
+      "gender": "Gender",
+      "timezone": "Timezone",
+      "address1": "Address 1",
+      "address2": "Address 2",
+      "city": "City",
+      "showCityToPublic": "Show city to public",
+      "country": "Country",
+      "state": "State",
+      "zip": "Zip",
+      "selfRating": "Self Rating"
     },
     "ratings": {
       "Rating_Header": "Connect \nPickleballGo to \nDUPR",
@@ -261,6 +284,8 @@
       "Singles": "Singles",
       "Skinny_Singles": "Skinny Singles",
       "Mixed_Doubles": "Mixed Doubles",
+      "Doubles": "Doubles",
+      "Skinny": "Skinny",
       "What_Rating_Am_I": "What rating am I?",
       "Novice": "Novice",
       "Intermediate": "Intermediate",
@@ -597,7 +622,8 @@
       "accountBlockedMsg": "Account has blocked",
       "accountUnblockedMsg": "Account has unblocked",
       "blocked": "Blocked",
-      "unblocked": "Unblocked"
+      "unblocked": "Unblocked",
+      "showAgeToPublic": "Show age to public"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -995,7 +1021,14 @@
     "VALID_PASSWORD": "Password must be at least 8 characters long, contain at least one lowercase, one uppercase letter and one special character, contain at least one digit.",
     "EMPTY_PHONE_NUMBER": "Please enter phone number",
     "VALID_FIRST_NAME": "Name must be greater than 2 characters and should not contain any numbers",
-    "VALID_LAST_NAME": "Surname must be greater than 2 characters and should not contain any numbers"
+    "VALID_LAST_NAME": "Surname must be greater than 2 characters and should not contain any numbers",
+    "EMPTY_MIDDLE_NAME_ERROR": "Please enter middle name ",
+    "EMPTY_EMAIL_ERROR": "Please enter email ",
+    "EMPTY_NICK_NAME_ERROR": "Please enter nick name ",
+    "EMPTY_ADDRESS1_ERROR": "Please enter address1 ",
+    "EMPTY_ADDRESS2_ERROR": "Please enter address2 ",
+    "EMPTY_CITY_ERROR": "Please enter city ",
+    "EMPTY_ZIP_ERROR": "Please enter zip "
   },
 
   "ActionBottons": {

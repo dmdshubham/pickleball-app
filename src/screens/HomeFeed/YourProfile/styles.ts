@@ -1,13 +1,17 @@
 import {
   Alignment,
   BorderRadius,
+  BorderWidth,
   Color,
   Dimension,
   FlexDirection,
+  Fonts,
+  FontSizes,
   Height,
   Percentages,
   Position,
   Spacing,
+  Thickness,
   windowHeight,
 } from '@constants/common';
 import { autosuggestStyle } from '@screens/AddNewCourt/AddCourtAddress/styles';
@@ -86,5 +90,58 @@ export const styles = StyleSheet.create({
     description: autosuggestStyle.description,
     row: autosuggestStyle.row,
     poweredContainer: autosuggestStyle.poweredContainer,
+  },
+  check: {
+    marginRight: Spacing.small4,
+    height: Spacing.large3,
+    width: Spacing.large3,
+    borderColor: Color.arcticLime,
+    borderWidth: BorderWidth.small1,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    borderRadius: BorderRadius.small3,
+  },
+  checkBoxView: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  countryCodeWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    borderWidth: Thickness.small1,
+    borderColor: Color.dimGray,
+    paddingVertical: Spacing.small3,
+    borderRadius: BorderRadius.medium2,
+  },
+  countryCodeText: {
+    marginRight: Spacing.small2,
+  },
+  phoneInputParent: {
+    marginBottom: Spacing.xxSmall,
+  },
+  phoneInputWrapper: {
+    flex: Spacing.xSmall1,
+    marginLeft: Spacing.small4,
+    borderColor: Color.dimGray,
+    height: Percentages.hundred,
+    paddingVertical: Spacing.small2,
+  },
+  rowInputWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginVertical: Spacing.small3,
+  },
+  phoneNumber: {
+    paddingBottom: Spacing.xxSmall,
+    borderBottomWidth: Spacing.xxSmall,
+  },
+  bottom11: { bottom: Spacing.small1 },
+
+  textStyle: {
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontSmall4,
+    lineHeight: Height.height24,
+    color: Color.white,
+    marginBottom: Spacing.large1,
   },
 });

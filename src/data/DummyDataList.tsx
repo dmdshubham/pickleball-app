@@ -1710,3 +1710,151 @@ export const filterCourtNumber = [
     isChecked: false,
   },
 ];
+
+export const TimeZones = [
+  'UTC',
+  'Europe/London',
+  'Europe/Paris',
+  'Europe/Berlin',
+  'Europe/Moscow',
+  'Asia/Kolkata',
+  'Asia/Tokyo',
+  'Asia/Shanghai',
+  'Asia/Singapore',
+  'Asia/Dubai',
+  'Asia/Bangkok',
+  'Asia/Seoul',
+  'Australia/Sydney',
+  'Australia/Perth',
+  'America/New_York',
+  'America/Chicago',
+  'America/Denver',
+  'America/Los_Angeles',
+  'America/Toronto',
+  'America/Vancouver',
+  'America/Sao_Paulo',
+  'America/Mexico_City',
+  'America/Anchorage',
+  'America/Phoenix',
+  'Pacific/Honolulu',
+  'Pacific/Auckland',
+  'Pacific/Fiji',
+  'Africa/Johannesburg',
+  'Africa/Cairo',
+  'Africa/Nairobi',
+];
+export const TimeZoneList = [
+  {
+    abbreviation: 'UTC',
+    name: 'Coordinated Universal Time',
+    utcOffset: '+00:00',
+  },
+  {
+    abbreviation: 'GMT',
+    name: 'Greenwich Mean Time',
+    utcOffset: '+00:00',
+  },
+  {
+    abbreviation: 'EST',
+    name: 'Eastern Standard Time',
+    utcOffset: '-05:00',
+  },
+  {
+    abbreviation: 'EDT',
+    name: 'Eastern Daylight Time',
+    utcOffset: '-04:00',
+  },
+  {
+    abbreviation: 'CST',
+    name: 'Central Standard Time',
+    utcOffset: '-06:00',
+  },
+  {
+    abbreviation: 'CDT',
+    name: 'Central Daylight Time',
+    utcOffset: '-05:00',
+  },
+  {
+    abbreviation: 'MST',
+    name: 'Mountain Standard Time',
+    utcOffset: '-07:00',
+  },
+  {
+    abbreviation: 'MDT',
+    name: 'Mountain Daylight Time',
+    utcOffset: '-06:00',
+  },
+  {
+    abbreviation: 'PST',
+    name: 'Pacific Standard Time',
+    utcOffset: '-08:00',
+  },
+  {
+    abbreviation: 'PDT',
+    name: 'Pacific Daylight Time',
+    utcOffset: '-07:00',
+  },
+  {
+    abbreviation: 'AKST',
+    name: 'Alaska Standard Time',
+    utcOffset: '-09:00',
+  },
+  {
+    abbreviation: 'HST',
+    name: 'Hawaii Standard Time',
+    utcOffset: '-10:00',
+  },
+  {
+    abbreviation: 'IST',
+    name: 'Indian Standard Time',
+    utcOffset: '+05:30',
+  },
+  {
+    abbreviation: 'JST',
+    name: 'Japan Standard Time',
+    utcOffset: '+09:00',
+  },
+  {
+    abbreviation: 'KST',
+    name: 'Korea Standard Time',
+    utcOffset: '+09:00',
+  },
+  {
+    abbreviation: 'CST',
+    name: 'China Standard Time',
+    utcOffset: '+08:00',
+  },
+  {
+    abbreviation: 'AWST',
+    name: 'Australian Western Standard Time',
+    utcOffset: '+08:00',
+  },
+  {
+    abbreviation: 'AEST',
+    name: 'Australian Eastern Standard Time',
+    utcOffset: '+10:00',
+  },
+  {
+    abbreviation: 'CET',
+    name: 'Central European Time',
+    utcOffset: '+01:00',
+  },
+  {
+    abbreviation: 'CEST',
+    name: 'Central European Summer Time',
+    utcOffset: '+02:00',
+  },
+  {
+    abbreviation: 'EET',
+    name: 'Eastern European Time',
+    utcOffset: '+02:00',
+  },
+  {
+    abbreviation: 'BST',
+    name: 'British Summer Time',
+    utcOffset: '+01:00',
+  },
+];
+
+export const SuffixList = ['Jr', 'Sr', 'II', 'III', 'IV', 'V'];
+export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];

@@ -1,5 +1,5 @@
-import Input from '@components/TextInput';
 import { InputProps } from '../types';
+import InputBox from './InputBox';
 
 const AboutYourSelfInput = ({
   value,
@@ -9,7 +9,7 @@ const AboutYourSelfInput = ({
   error,
 }: InputProps) => {
   return (
-    <Input
+    <InputBox
       value={value}
       onChangeText={onChangeText}
       placeholder={placeholder}
