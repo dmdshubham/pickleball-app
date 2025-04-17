@@ -178,7 +178,7 @@ const YourProfile = () => {
       address_2: address2,
       dob: dob,
       city: city,
-      state: state,
+      state: states,
       zip: zip,
       country: country,
       display_age_consent: isChecked,
@@ -245,7 +245,7 @@ const YourProfile = () => {
   const handleTimeZone = val => {
     setTimezone && setTimezone(val);
     if (val) {
-      lookupTimezone.map(item => {
+      lookupTimezone?.map(item => {
         if (item.iana_tz_identifier === val) {
           setId(item.id);
         }
@@ -254,7 +254,7 @@ const YourProfile = () => {
   };
   const handleDoubles = (val: string) => {
     setDoubles && setDoubles(val);
-    lookUpRatings.map(item => {
+    lookUpRatings?.map(item => {
       if (item.title === val) {
         setDoublesId(item?.id);
       }
@@ -262,7 +262,7 @@ const YourProfile = () => {
   };
   const handleSingles = (val: string) => {
     setSingles && setSingles(val);
-    lookUpRatings.map(item => {
+    lookUpRatings?.map(item => {
       if (item.title === val) {
         setSinglesId(item?.id);
       }
@@ -272,7 +272,7 @@ const YourProfile = () => {
   const handleSkinny = (val: string) => {
     setSkinny && setSkinny(val);
     if (val) {
-      lookUpRatings.map(item => {
+      lookUpRatings?.map(item => {
         if (item.title === val) {
           setSkinnyId(item?.id);
         }
