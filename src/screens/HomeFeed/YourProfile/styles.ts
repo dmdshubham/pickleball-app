@@ -115,6 +115,7 @@ export const styles = StyleSheet.create({
   },
   countryCodeText: {
     marginRight: Spacing.small2,
+    paddingLeft: Spacing.small2,
   },
   phoneInputParent: {
     marginBottom: Spacing.xxSmall,
