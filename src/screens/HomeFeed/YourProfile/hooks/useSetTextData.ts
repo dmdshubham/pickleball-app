@@ -132,7 +132,7 @@ export const useSetTextData = () => {
   }, [country]);
 
   useEffect(() => {
-    lookUpRatings.map(item => {
+    lookUpRatings?.map(item => {
       if (item?.id == userData?.self_skill_doubles_id) {
         setDoubles(item?.title);
         setDoublesId(item?.id);
