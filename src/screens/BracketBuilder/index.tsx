@@ -75,9 +75,13 @@ const BracketBuilder = () => {
         setShowComingSoonModal(true);
         break;
       case BracketBuilderEnum.SEARCH_PUBLIC_GAME:
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.Games,
+        navigate(screens.GAME_FEED, {
+          screen: screens.EXPLORE_FEED,
+          params: {
+            tabName: Labels.exploreScreen.Games,
+          },
         });
+
         break;
       default:
         break;
