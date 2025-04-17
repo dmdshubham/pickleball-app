@@ -989,7 +989,7 @@ export const getLocationAndTime = (
   timeAgoHours?: string,
 ): string => {
   const location = city && state ? `${city}, ${state}` : state || city || '';
-  const time = timeAgoHours ? `${timeAgoHours}d` : 'now';
+  const time = timeAgoHours ? timeAgoShort(timeAgoHours) : 'now';
 
   return location ? `${location} • ${time}` : time;
 };
