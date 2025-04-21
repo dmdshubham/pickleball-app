@@ -78,9 +78,11 @@ export const InviteAcceptedSheet = ({
   const gameDayText = isRepeated
     ? 'Labels.brackets.nextGameDay'
     : 'Labels.brackets.singleGameDay';
-  const notRepeatedContent = !gameDayInfo?.isWaiting
-    ? 'Labels.brackets.addedToPlayingList'
-    : 'Labels.brackets.playingListIsFull';
+  const notRepeatedContent =
+    !gameDayInfo?.isWaiting &&
+    gameDayInfo?.userStatus === BracketBuilderEnum.PLAYING
+      ? 'Labels.brackets.addedToPlayingList'
+      : 'Labels.brackets.playingListIsFull';
   return (
     <CustomBottomSheet
       animationType={ANIMATION_TYPE.SLIDE}

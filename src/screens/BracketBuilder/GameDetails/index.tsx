@@ -365,11 +365,9 @@ const GameDetails = () => {
                   userStatus: resData?.next_game_day?.user_status,
                   isWaiting: resData?.next_game_day.is_waiting,
                 });
-                setTimeout(() => {
-                  pickupGameInfo.set_private
-                    ? setShowInviteAcceptedSheet(true)
-                    : setShowPublicInviteAcceptedSheet(true);
-                }, Timeout.timeout1Sec);
+                pickupGameInfo.set_private
+                  ? setShowInviteAcceptedSheet(true)
+                  : setShowPublicInviteAcceptedSheet(true);
               } else {
                 goBack();
               }
