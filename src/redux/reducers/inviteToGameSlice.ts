@@ -8,10 +8,18 @@ import {
   invitePickupFriendWithQRApi,
 } from '@apis/Services/gameInviteApiService';
 import { GameInviteEndpointParams } from '@apis/Types';
-import { CountInt, SliceNames, Timeout, ToastEnumType } from '@constants/common';
+import {
+  CountInt,
+  SliceNames,
+  Timeout,
+  ToastEnumType,
+} from '@constants/common';
 import { Status } from '@enums/ENUM';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { AddFriendsToInviteProps } from '../../types/common';
+import {
+  AddFriendsToInviteProps,
+  ScanQrResponseTypes,
+} from '../../types/common';
 import { ShowGlobalToast } from '@utils/toastProvider';
 
 interface InitialStatePropTypes {
@@ -20,8 +28,9 @@ interface InitialStatePropTypes {
   loading: boolean;
   error: null;
   friendsToInviteInfo: AddFriendsToInviteProps[] | null;
-  joinGameStatus:null;
-  activePlayerTypeIndex:number
+  joinGameStatus: null;
+  activePlayerTypeIndex: number;
+  scanQrResponse: ScanQrResponseTypes | null;
 }
 
 const inviteFriendsInitialState: InitialStatePropTypes = {
@@ -30,8 +39,9 @@ const inviteFriendsInitialState: InitialStatePropTypes = {
   loading: false,
   error: null,
   friendsToInviteInfo: null,
-  joinGameStatus:null,
-  activePlayerTypeIndex:CountInt.count0
+  joinGameStatus: null,
+  activePlayerTypeIndex: CountInt.count0,
+  scanQrResponse: null,
 };
 
 export const inviteFriendsToGame = createAsyncThunk(
@@ -184,12 +194,13 @@ const inviteToGameSlice = createSlice({
         state.loading = true;
         state.error = null;
         state.joinGameStatus = null;
+        state.scanQrResponse = null;
       })
       .addCase(invitePickupFriendWithQR.fulfilled, (state, action) => {
+        let scanData = action.payload as ScanQrResponseTypes;
         state.loading = false;
         state.joinGameStatus = Status.SUCCESS;
-        ShowGlobalToast('Alert.joinFriendWithQr', ToastEnumType.success,Timeout.timeout2Sec,
-        );
+        state.scanQrResponse = scanData;
       })
       .addCase(invitePickupFriendWithQR.rejected, (state, action) => {
         state.loading = false;
@@ -200,6 +211,7 @@ const inviteToGameSlice = createSlice({
           ToastEnumType.error,
           Timeout.timeout2Sec,
         );
+        state.scanQrResponse = null;
       });
   },
 });
@@ -209,6 +221,6 @@ export const {
   resetPickupGameInviteData,
   setFriendsToInviteInfo,
   resetJoinGameStatus,
-  setActivePlayerTypeIndex
+  setActivePlayerTypeIndex,
 } = inviteToGameSlice.actions;
 export default inviteToGameSlice.reducer;

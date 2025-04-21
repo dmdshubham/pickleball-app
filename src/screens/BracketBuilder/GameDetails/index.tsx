@@ -54,7 +54,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Button from '@components/Button';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { RootState } from '@redux/store';
-import { GetPickupGameTypes } from '../../../types/common';
+import { GetPickupGameTypes, ScanQrResponseTypes } from '../../../types/common';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { GameDayTypeProps } from '../types';
 import { GameInfoStyles } from './styles';
@@ -353,20 +353,23 @@ const GameDetails = () => {
           .then(res => {
             if (res.meta.requestStatus === Status.FULLFILLED) {
               if (status === GameRequestStatus.accepted) {
+                const resData = res.payload as ScanQrResponseTypes;
                 _handleSingleGameDayDetails(
                   currentGameDay?.UUID,
                   pickupGameInfo?.uuid,
                 );
                 setGameDayStatusInfo({
                   gameDayId: currentGameDay?.UUID,
-                  gameDayStartDate: currentGameDay?.StartTime,
+                  gameDayStartDate: resData?.next_game_day?.StartTime,
                   gameId: pickupGameInfo?.uuid,
-                  userStatus: currentGameDay?.user_status,
-                  isWaiting: currentGameDay?.is_waiting,
+                  userStatus: resData?.next_game_day?.user_status,
+                  isWaiting: resData?.next_game_day.is_waiting,
                 });
-                pickupGameInfo.set_private
-                  ? setShowInviteAcceptedSheet(true)
-                  : setShowPublicInviteAcceptedSheet(true);
+                setTimeout(() => {
+                  pickupGameInfo.set_private
+                    ? setShowInviteAcceptedSheet(true)
+                    : setShowPublicInviteAcceptedSheet(true);
+                }, Timeout.timeout1Sec);
               } else {
                 goBack();
               }

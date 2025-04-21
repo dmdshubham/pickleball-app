@@ -41,10 +41,13 @@ import {
   ChatEnum,
   Color,
   CountInt,
+  DateFormat,
   FlexDirection,
+  Fonts,
   Height,
   PAYWALL_OFFERINGS,
   Percentages,
+  Spacing,
   Thickness,
   Timeout,
   ToastEnumType,
@@ -129,6 +132,7 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { presentPaywall } from '@utils/presentPaywall';
 import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { ScanQrResponseTypes } from '../../types/common';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -187,6 +191,8 @@ const UserProfile = ({}) => {
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
+  const [successJoinGameContent, setSuccessJoinGameContent] =
+    useState<string>('');
   const { userRatings, getUserRatings } = useGetUserRatings();
   useEffect(() => {
     if (isLoggedinUser) {
@@ -439,26 +445,30 @@ const UserProfile = ({}) => {
         const gameDayId = gameDayIdMatch?.[CountInt.count1];
         const invitedBy = invitedByMatch?.[CountInt.count1];
         if (gameId && gameDayId && invitedBy) {
+          setShowIndicator(true);
           dispatch(
             joinPickupGame({
               gameId: gameId,
               gameDayId: gameDayId,
               invitedBy: invitedBy,
             }),
-          ).then(res => {
-            if (res.meta.requestStatus === Status.FULLFILLED) {
-              ShowGlobalToast(
-                'Labels.toast.pickupGameJoinedStatus',
-                ToastEnumType.success,
-                Timeout.timeout2Sec,
-              );
-              navigate(PICKUP_CREATED_GAMES, {
-                gameId: gameId,
-                isOrganiser: false,
-                gameDayId: gameDayId,
-              });
-            }
-          });
+          )
+            .then(res => {
+              if (res.meta.requestStatus === Status.FULLFILLED) {
+                let ScanQRRes = res.payload as ScanQrResponseTypes;
+                ScanQRRes.next_game_day.is_waiting
+                  ? setSuccessJoinGameContent(
+                      'Labels.brackets.playingListIsFull',
+                    )
+                  : setSuccessJoinGameContent(
+                      'Labels.brackets.addedToPlayingList',
+                    );
+                setTimeout(() => {
+                  setShowSuccessModal(true);
+                }, Timeout.timeout1Sec);
+              }
+            })
+            .finally(() => setShowIndicator(false));
         }
       }
     }
@@ -760,7 +770,14 @@ const UserProfile = ({}) => {
           </View>
         ) : null
       ) : null}
-
+      {showIndicator ? (
+        <View style={StyleSheet.absoluteFillObject}>
+          <ActivityIndicatorComponent
+            visible={showIndicator}
+            withModal={false}
+          />
+        </View>
+      ) : null}
       <AlertModal
         isSheetVisible={alertModal}
         setSheetVisible={setAlertModal}
@@ -819,11 +836,11 @@ const UserProfile = ({}) => {
         setSheetVisible={val => setShowSuccessModal(val)}
         buttonDirection={FlexDirection.column}
         hideTransparentButton
+        filledButtonTitle="Buttons.CLOSE"
         showBlurBackground
         isSheetVisible={showSuccessModal}
         onPressFilledButton={() => setShowSuccessModal(false)}
-        content="Labels.brackets.youHaveJoinedTheGame"
-      />
+        content={successJoinGameContent}></CommonAlertModal>
       <ComingSoonModal
         visible={isComingSoonVisible}
         onRequestClose={() => setIsComingSoonVisible(false)}
