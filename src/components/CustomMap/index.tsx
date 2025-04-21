@@ -30,6 +30,7 @@ import { styles } from './styles';
 const milesToMeters = (miles: number) => miles * 1609.34;
 const milesToLatitudeDelta = (miles: number): number => miles / 69;
 
+// eslint-disable-next-line complexity
 const CustomMap = ({
   location,
   marker,
@@ -48,6 +49,8 @@ const CustomMap = ({
   isCurrentLocationMarker = true,
   handlePlusRedirect,
   isPlusButton = false,
+  setLocation,
+  handleLocationSelect,
   ...rest
 }: CustomMapProps) => {
   const { t } = useTranslation();
@@ -80,7 +83,7 @@ const CustomMap = ({
     const { latitudeDelta, longitudeDelta } = calculateDeltas(
       radius,
       location?.latitude,
-      2.5
+      2.5,
     );
     setRegion(prevRegion => ({
       ...prevRegion,
@@ -115,8 +118,8 @@ const CustomMap = ({
         location?.latitude,
         location?.longitude,
         court?.latitude,
-        court?.longitude
-      )
+        court?.longitude,
+      ),
     );
     setSheetVisible(true);
   };
@@ -146,9 +149,11 @@ const CustomMap = ({
       Math.abs(region?.longitude - newRegion.longitude) > 0.001 ||
       Math.abs(region?.latitudeDelta - newRegion.latitudeDelta) > 0.001 ||
       Math.abs(region?.longitudeDelta - newRegion.longitudeDelta) > 0.001;
-      if (isRegionChanged) {
-        setRegion(newRegion);
-      }
+    if (isRegionChanged) {
+      setRegion(newRegion);
+      setLocation && setLocation(newRegion);
+      handleLocationSelect && handleLocationSelect(newRegion);
+    }
   };
 
   return (
@@ -158,70 +163,77 @@ const CustomMap = ({
         isFullScreenMap && styles.fullScreenMapStyle,
         style,
       ]}>
-        {region && (
-      <MapView
-        {...rest}
-        ref={mapRef}
-        style={styles.mapView}
-        region={region}
-        onRegionChangeComplete={handleRegionChangeComplete}
-        userInterfaceStyle={Themes.DARK}
-        mapType={MapType.STANDARD}
-        zoomControlEnabled
-        onLongPress={handleLongPress}
-        clusterColor={Color.green}
-        animationEnabled>
-        {/* Current Location */}
-        <Marker
-          coordinate={{
-            latitude: userCurrentLocation?.latitude ?? 0,
-            longitude: userCurrentLocation?.longitude ?? 0,
-          }}>
-          {isCourtIconAsMarker ? (
-            isFavoriteCourt ? <FavouriteCourtMarker /> : <PickleballCourt />
-          ) : (
-            <UserCurrectLocation
-              userProfilePicUri={userData?.profile_image}
-              coordinate={userCurrentLocation}
+      {region && (
+        <MapView
+          {...rest}
+          ref={mapRef}
+          style={styles.mapView}
+          region={region}
+          onRegionChangeComplete={handleRegionChangeComplete}
+          userInterfaceStyle={Themes.DARK}
+          mapType={MapType.STANDARD}
+          zoomControlEnabled
+          onLongPress={handleLongPress}
+          clusterColor={Color.green}
+          animationEnabled>
+          <Marker
+            coordinate={{
+              latitude: userCurrentLocation?.latitude ?? 0,
+              longitude: userCurrentLocation?.longitude ?? 0,
+            }}>
+            {isCourtIconAsMarker ? (
+              isFavoriteCourt ? (
+                <FavouriteCourtMarker />
+              ) : (
+                <PickleballCourt />
+              )
+            ) : (
+              <UserCurrectLocation
+                userProfilePicUri={userData?.profile_image}
+                coordinate={userCurrentLocation}
+              />
+            )}
+          </Marker>
+
+          {marker && (
+            <Marker
+              coordinate={{
+                latitude: marker?.latitude || marker?.lat,
+                longitude: marker?.longitude || marker?.lng,
+              }}>
+              <PlaceMarker />
+            </Marker>
+          )}
+
+          {!showBottomSheet && (
+            <Circle
+              center={{
+                latitude: location?.latitude,
+                longitude: location?.longitude,
+              }}
+              radius={radiusInMeters}
+              fillColor={Color.rgbaBlack}
+              strokeColor={Color.transparent}
+              strokeWidth={BorderWidth.extraSmall}
             />
           )}
-        </Marker>
 
-        {marker && (
-          <Marker
-            coordinate={{
-              latitude: marker?.latitude || marker?.lat,
-              longitude: marker?.longitude || marker?.lng,
-            }}>
-            <PlaceMarker />
-          </Marker>
-        )}
-
-        {!showBottomSheet && (
-          <Circle
-            center={{
-              latitude: location?.latitude,
-              longitude: location?.longitude,
-            }}
-            radius={radiusInMeters}
-            fillColor={Color.rgbaBlack}
-            strokeColor={Color.transparent}
-            strokeWidth={BorderWidth.extraSmall}
-          />
-        )}
-
-        {courts?.map((court, index) => (
-          <Marker
-            key={court?.latitude + index}
-            coordinate={{
-              latitude: court?.latitude,
-              longitude: court?.longitude,
-            }}
-            onPress={() => handleMarkerPress(court)}>
-            {checkIfFav(court) ? <FavouriteCourtMarker /> : <PickleballCourt />}
-          </Marker>
-        ))}
-      </MapView>
+          {courts?.map((court, index) => (
+            <Marker
+              key={court?.latitude + index}
+              coordinate={{
+                latitude: court?.latitude,
+                longitude: court?.longitude,
+              }}
+              onPress={() => handleMarkerPress(court)}>
+              {checkIfFav(court) ? (
+                <FavouriteCourtMarker />
+              ) : (
+                <PickleballCourt />
+              )}
+            </Marker>
+          ))}
+        </MapView>
       )}
 
       {isCurrentLocationMarker && (

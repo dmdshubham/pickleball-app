@@ -126,7 +126,6 @@ const Courts = ({
     favCourtIds,
   );
 
-
   useEffect(() => {
     if (
       selectedLocation?.latitude === location?.latitude &&
@@ -210,8 +209,7 @@ const Courts = ({
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
-        navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
-      
+      navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
       screenName: EXPLORE_FEED,
@@ -250,7 +248,7 @@ const Courts = ({
     try {
       const position = await getCurrentPosition();
       setLocation(position);
-    } catch (error) { }
+    } catch (error) {}
   }, []);
 
   useEffect(() => {
@@ -369,7 +367,7 @@ const Courts = ({
           ) : null}
           <View style={styles.subContainer}>
             {(!loading && filteredData?.length === Length.length0) ||
-              filteredData === null ? (
+            filteredData === null ? (
               <ScrollView
                 refreshControl={
                   <RefreshControl
@@ -384,15 +382,20 @@ const Courts = ({
                     <EmptyCourt title={t('Labels.exploreScreen.EmptyCourt')} />
                   </View>
                 ) : (
-                  <View style={styles.mapView}>
-                    <CustomMap
-                      location={mapLocation}
-                      radius={radius}
-                      courts={filteredData}
-                      showBottomSheet={true}
-                      favCourtIds={favCourtIds}
-                      isCurrentLocationMarker={false}
-                    />
+                  <View style={styles.fullFlex} onLayout={handleLayout}>
+                    <View style={{ ...styles.mapView, height: viewHeight }}>
+                      <CustomMap
+                        location={mapLocation}
+                        radius={radius}
+                        courts={filteredData}
+                        showBottomSheet={true}
+                        isFullScreenMap
+                        favCourtIds={favCourtIds}
+                        isCurrentLocationMarker={false}
+                        setLocation={setLocation}
+                        handleLocationSelect={handleLocationSelect}
+                      />
+                    </View>
                   </View>
                 )}
               </ScrollView>
@@ -434,6 +437,8 @@ const Courts = ({
                         isFullScreenMap
                         favCourtIds={favCourtIds}
                         isCurrentLocationMarker={false}
+                        setLocation={setLocation}
+                        handleLocationSelect={handleLocationSelect}
                       />
                     </View>
                   </View>
