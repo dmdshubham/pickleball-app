@@ -70,7 +70,7 @@ import {
 } from '@redux/reducers/bracketsSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import CommonAlertModal from '@components/CommonAlertModal';
-import {InviteAcceptedSheet} from '../components/InviteAcceptedSheet';
+import { InviteAcceptedSheet } from '../components/InviteAcceptedSheet';
 import moment from 'moment-timezone';
 
 interface RenderProfileProps {
@@ -483,7 +483,6 @@ const GamesCreated = ({
                 tabs={updatedGameInvitations?.response}
                 onTabChange={handleScrollableTabPress}
                 activeTab={activeTab}
-                isPrivateGame={isPrivateGame}
               />
             )}
             {isShowTabs ? (

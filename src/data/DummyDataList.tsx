@@ -1200,7 +1200,7 @@ export const tabsWithRoundRobin = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'pools', label: 'Pools', icon: <PoolsIcon /> },
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
-  { id: 'stats', label: 'LeaderBoard', icon: <StatsIcon /> },
+  { id: 'stats', label: 'Leaderboard', icon: <StatsIcon /> },
   { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
   {
     id: 'invite',
@@ -1212,7 +1212,7 @@ export const tabsWithKingOfCourt = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'courts', label: 'Courts', icon: <PoolsIcon /> },
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
-  { id: 'stats', label: 'LeaderBoard', icon: <StatsIcon /> },
+  { id: 'stats', label: 'Leaderboard', icon: <StatsIcon /> },
   { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
   {
     id: 'invite',

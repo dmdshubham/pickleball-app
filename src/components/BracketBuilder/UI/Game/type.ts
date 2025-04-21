@@ -29,7 +29,6 @@ export interface ScrollableTabsProps {
   tabTextStyle?: TextStyle;
   activeTabTextStyle?: TextStyle;
   indicatorStyle?: ViewStyle;
-  isPrivateGame?:boolean
 }
 export interface Tab {
   id: string;

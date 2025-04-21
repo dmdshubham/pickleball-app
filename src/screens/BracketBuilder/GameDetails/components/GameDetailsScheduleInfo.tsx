@@ -170,7 +170,6 @@ const GameDetailsScheduleInfo = ({
   isGameComplete,
   scrollViewRef,
   isFocused,
-  nextGameDay,
 }: GameDetailsScheduleInfoProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const [selectedTab, setSelectedTab] = useState<string>(
@@ -231,14 +230,6 @@ const GameDetailsScheduleInfo = ({
         }),
       )
     : [];
-
-  const filterPlayerStatusArray = gameDetails?.set_private
-    ? playerStatusArray
-    : playerStatusArray.filter(
-        tab =>
-          startCase(tab.status) !== ScrollableTabsEnum.NOT_PLAYING &&
-          startCase(tab.status) !== ScrollableTabsEnum.NO_REPLY,
-      );
 
   const copyToClipboard = () => {
     if (gameDetails?.location_description) {
@@ -324,9 +315,12 @@ const GameDetailsScheduleInfo = ({
               content={t(gameDayText, {
                 date: moment(currentGameDayInfo?.StartTime)
                   .tz(deviceTimezone)
-                  .format(DateFormat.ddd_MMM_DD_h_MM_A_z),
+                  .format(DateFormat.dddd),
               })}
               rowTextStyle={styles.gameDayTextStyle}
+              additionalText={`\n${moment(currentGameDayInfo?.StartTime)
+                .tz(deviceTimezone)
+                .format(DateFormat.MMM_DD_h_mm_A_z)}`}
             />
             {gameDetails?.location_description && (
               <IconWithTextContent
@@ -387,7 +381,7 @@ const GameDetailsScheduleInfo = ({
               )}
               style={styles.userStatusRowContainerStyle}
             />
-            {filterPlayerStatusArray?.map((val, idx) => (
+            {playerStatusArray?.map((val, idx) => (
               <PlayerStatusRow
                 disabled={disabled}
                 onPressInfoPlayerStatus={() => {
