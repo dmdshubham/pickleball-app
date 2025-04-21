@@ -841,6 +841,8 @@ const GameDetails = () => {
           fontSize={FontSizes.fontSmall4}
           fontFamily={Fonts.interRegular}
           content="Alert.deleteModalDescription"
+          lineHeight={Spacing.large2}
+          color={Color.white}
         />
       </CommonAlertModal>
       <CommonAlertModal
