@@ -595,6 +595,8 @@
       "automatic": "Automatic",
       "darkMode": "Dark Mode",
       "appearance": "Appearance",
+      "sentRequestOn": "You sent a friend request on",
+      "receivedRequest": "You’ve received a friend request",
       "subscriptionScreen": {
         "YourSubscription": "Your subscription",
         "subscriptions": "Subscriptions",

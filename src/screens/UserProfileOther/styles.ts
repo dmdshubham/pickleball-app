@@ -210,4 +210,27 @@ export const styles = StyleSheet.create({
   marginBottom: {
     marginBottom: Spacing.xLarge4,
   },
+  requestText: {
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontSmall4,
+    color: Color.lightGrey,
+    marginTop: Spacing.medium4,
+    marginBottom: Spacing.small4,
+  },
+  btnStyle: {
+      height: Spacing.xxLarge1,
+      width: Percentages.percent48,
+  },
+  textStyle: {
+    color: Color.white,
+    fontSize: Spacing.medium4,
+    fontFamily: Fonts.workSansMedium,
+    lineHeight: Spacing.large3,
+  },
+  contentStyle: {
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Height.height24,
+    color: Color.white,
+  },
 });
