@@ -10,6 +10,7 @@ import {
   FontSizes,
   Length,
   Opacity,
+  Spacing,
   Thickness,
 } from '@constants/common';
 import { ChevronDown, ChevronUp } from '@assets/images';
@@ -62,9 +63,9 @@ const InputPhone = ({
         }}
         activeOpacity={Opacity.opacity8}
         style={styles.bottom11}>
-        <View style={[styles.countryCodeWrapper, { padding: 4 }]}>
+        <View style={[styles.countryCodeWrapper, { padding: Spacing.small2 }]}>
           <Text
-            content={selectedCountry?.international_country_calling_code}
+            content={`${selectedCountry?.abbreviation_2_digit} ${selectedCountry?.international_country_calling_code}`}
             fontFamily={Fonts.interRegular}
             fontSize={FontSizes.fontMedium1}
             style={styles.countryCodeText}

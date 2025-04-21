@@ -166,14 +166,13 @@ const YourProfile = () => {
 
   const updateUserDetails = () => {
     const params = {
-      // profile_image: profilePic,
       first_name: nameVal,
       middle_name: middleName,
       last_name: surNameVal,
       email: emailVal,
       name_suffix: nameSuffix,
       nickname: nicknameVal,
-      // phone: phoneNumberVal, need verification
+      // phone: phoneNumberVal, todo : uncomment once done from BE side
       address_1: address1,
       address_2: address2,
       dob: dob,
