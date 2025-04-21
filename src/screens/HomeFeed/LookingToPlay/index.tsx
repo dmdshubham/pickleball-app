@@ -18,6 +18,7 @@ import { useFetchLocation } from '@hooks/useFetchLocation';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { USER_PROFILE_OTHER } from '@constants/screens';
+import { Labels } from '@constants/labels';
 
 const LookingToPlay = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
@@ -28,21 +29,25 @@ const LookingToPlay = () => {
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
   const { friendsLookingToPlayData, getFriendsLookingToPlay, pageNum } =
     useFriendsPlay();
-    const hasPermission = useLocationPermission();
-    const dispatch = useDispatch<AppDispatch>();
+  const hasPermission = useLocationPermission();
+  const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
-  const openUserDetails = (item) => {
+  const openUserDetails = item => {
     push(USER_PROFILE_OTHER, {
       userId: item?.uuid,
-    })
+      routeFrom: Labels.exploreScreen.LookingToPlay,
+    });
   };
 
-  useEffect(() => {
-  }, [location]);
+  useEffect(() => {}, [location]);
 
   useEffect(() => {
     if (location?.latitude && location?.longitude) {
-      getFriendsLookingToPlay({lat: location?.latitude, long: location?.longitude , page: CountInt.count1});
+      getFriendsLookingToPlay({
+        lat: location?.latitude,
+        long: location?.longitude,
+        page: CountInt.count1,
+      });
     }
   }, [location]);
 
@@ -63,7 +68,11 @@ const LookingToPlay = () => {
     if (!isLoadingMore) {
       if (pageNum < friendsLookingToPlayData?.total_pages) {
         setIsLoadingMore(true);
-        getFriendsLookingToPlay({lat: location?.latitude, long: location?.longitude , page: pageNum + 1});
+        getFriendsLookingToPlay({
+          lat: location?.latitude,
+          long: location?.longitude,
+          page: pageNum + 1,
+        });
         setTimeout(() => {
           setIsLoadingMore(false);
         }, Timeout.Timeout700);
@@ -93,7 +102,7 @@ const LookingToPlay = () => {
         renderItem={({ item }) => (
           <ProfileStatusCard
             item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
-            onCardPress={()=>openUserDetails(item)}
+            onCardPress={() => openUserDetails(item)}
           />
         )}
         ListEmptyComponent={noFriends}
