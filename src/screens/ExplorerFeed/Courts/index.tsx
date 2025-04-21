@@ -330,161 +330,157 @@ const Courts = ({
         isListView={isListView}
         placeholder={'Labels.exploreScreen.SearchCourtOfClub'}
       />
-      {loading ? (
-        <ActivityIndicatorComponent visible={loading} withModal={false} />
-      ) : (
-        <View style={styles.contentContainer}>
-          {!loading && isListView ? (
-            <View style={styles.TextRowWrapper}>
-              <View style={styles.checkItemContainer}>
-                <RNCheckBox
-                  callBack={handleCheckBox}
-                  value={isFavoriteChecked}
+
+      <View style={styles.contentContainer}>
+        <ActivityIndicatorComponent visible={loading} withModal={true} />
+
+        {!loading && isListView ? (
+          <View style={styles.TextRowWrapper}>
+            <View style={styles.checkItemContainer}>
+              <RNCheckBox callBack={handleCheckBox} value={isFavoriteChecked} />
+              <Pressable onPress={handleCheckBox}>
+                <Text
+                  content={t('Labels.exploreScreen.ShowOnlyFavorites')}
+                  style={[globalStyles.header2, styles.marginLeft8]}
                 />
-                <Pressable onPress={handleCheckBox}>
-                  <Text
-                    content={t('Labels.exploreScreen.ShowOnlyFavorites')}
-                    style={[globalStyles.header2, styles.marginLeft8]}
-                  />
-                </Pressable>
-              </View>
-              <Text
-                content={t('Labels.exploreScreen.AddCourt')}
-                links={[
-                  {
-                    text: t('Labels.exploreScreen.AddCourt'),
-                    onPress: addCourtPress,
-                    style: {
-                      color: Color.arcticLime,
-                    },
-                  },
-                ]}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontMedium1}
-                style={globalStyles.header3}
-              />
+              </Pressable>
             </View>
-          ) : null}
-          <View style={styles.subContainer}>
-            {(!loading && filteredData?.length === Length.length0) ||
-            filteredData === null ? (
-              <ScrollView
-                refreshControl={
-                  <RefreshControl
-                    refreshing={isRefreshing}
-                    onRefresh={onRefresh}
-                    tintColor={Color.white}
-                    colors={[Color.white]}
-                  />
-                }>
-                {isListView ? (
-                  <View style={styles.noCourtsView}>
-                    <EmptyCourt title={t('Labels.exploreScreen.EmptyCourt')} />
-                  </View>
-                ) : (
-                  <View style={styles.fullFlex} onLayout={handleLayout}>
-                    <View style={{ ...styles.mapView, height: viewHeight }}>
-                      <CustomMap
-                        location={mapLocation}
-                        radius={radius}
-                        courts={filteredData}
-                        showBottomSheet={true}
-                        isFullScreenMap
-                        favCourtIds={favCourtIds}
-                        isCurrentLocationMarker={false}
-                        setLocation={setLocation}
-                        handleLocationSelect={handleLocationSelect}
-                      />
-                    </View>
-                  </View>
-                )}
-              </ScrollView>
-            ) : (
-              <View style={styles.fullFlex}>
-                {isListView ? (
-                  <View style={styles.listView}>
-                    <CourtsList
-                      filteredData={filteredData}
-                      handleToggleFavourite={handleToggleFavorite}
+            <Text
+              content={t('Labels.exploreScreen.AddCourt')}
+              links={[
+                {
+                  text: t('Labels.exploreScreen.AddCourt'),
+                  onPress: addCourtPress,
+                  style: {
+                    color: Color.arcticLime,
+                  },
+                },
+              ]}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              style={globalStyles.header3}
+            />
+          </View>
+        ) : null}
+        <View style={styles.subContainer}>
+          {(!loading && filteredData?.length === Length.length0) ||
+          filteredData === null ? (
+            <ScrollView
+              refreshControl={
+                <RefreshControl
+                  refreshing={isRefreshing}
+                  onRefresh={onRefresh}
+                  tintColor={Color.white}
+                  colors={[Color.white]}
+                />
+              }>
+              {isListView ? (
+                <View style={styles.noCourtsView}>
+                  <EmptyCourt title={t('Labels.exploreScreen.EmptyCourt')} />
+                </View>
+              ) : (
+                <View style={styles.fullFlex} onLayout={handleLayout}>
+                  <View style={{ ...styles.mapView, height: viewHeight }}>
+                    <CustomMap
+                      location={mapLocation}
+                      radius={radius}
+                      courts={filteredData}
+                      showBottomSheet={true}
+                      isFullScreenMap
                       favCourtIds={favCourtIds}
-                      onPressCall={true}
-                      ListFooterComponent={() => {
-                        return <>{isLoadMore ? <PaginationFooter /> : null}</>;
-                      }}
-                      onEndReached={_handleLoadMore}
-                      onEndReachedThreshold={PointValue.point2}
-                      scrollEnabled
-                      scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
-                      refreshControl={
-                        <RefreshControl
-                          refreshing={isRefreshing}
-                          onRefresh={onRefresh}
-                          tintColor={Color.white}
-                          colors={[Color.white]}
-                        />
-                      }
-                      hideDistance={hideDistance}
+                      isCurrentLocationMarker={false}
+                      setLocation={setLocation}
+                      handleLocationSelect={handleLocationSelect}
                     />
                   </View>
-                ) : (
-                  <View style={styles.fullFlex} onLayout={handleLayout}>
-                    <View style={{ ...styles.mapView, height: viewHeight }}>
-                      <CustomMap
-                        location={mapLocation}
-                        radius={radius}
-                        courts={filteredData}
-                        showBottomSheet={true}
-                        isFullScreenMap
-                        favCourtIds={favCourtIds}
-                        isCurrentLocationMarker={false}
-                        setLocation={setLocation}
-                        handleLocationSelect={handleLocationSelect}
+                </View>
+              )}
+            </ScrollView>
+          ) : (
+            <View style={styles.fullFlex}>
+              {isListView ? (
+                <View style={styles.listView}>
+                  <CourtsList
+                    filteredData={filteredData}
+                    handleToggleFavourite={handleToggleFavorite}
+                    favCourtIds={favCourtIds}
+                    onPressCall={true}
+                    ListFooterComponent={() => {
+                      return <>{isLoadMore ? <PaginationFooter /> : null}</>;
+                    }}
+                    onEndReached={_handleLoadMore}
+                    onEndReachedThreshold={PointValue.point2}
+                    scrollEnabled
+                    scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
+                    refreshControl={
+                      <RefreshControl
+                        refreshing={isRefreshing}
+                        onRefresh={onRefresh}
+                        tintColor={Color.white}
+                        colors={[Color.white]}
                       />
-                    </View>
+                    }
+                    hideDistance={hideDistance}
+                  />
+                </View>
+              ) : (
+                <View style={styles.fullFlex} onLayout={handleLayout}>
+                  <View style={{ ...styles.mapView, height: viewHeight }}>
+                    <CustomMap
+                      location={mapLocation}
+                      radius={radius}
+                      courts={filteredData}
+                      showBottomSheet={true}
+                      isFullScreenMap
+                      favCourtIds={favCourtIds}
+                      isCurrentLocationMarker={false}
+                      setLocation={setLocation}
+                      handleLocationSelect={handleLocationSelect}
+                    />
                   </View>
-                )}
-              </View>
-            )}
-          </View>
-          {!location?.latitude && !isLocationFetching && (
-            <View style={styles.noLocationContainer}>
-              <NoLocationCourt />
-              <LocationDeniedView
-                handleGoToSetting={() => handleGoToSetting()}
-                buttonLabel={t('Labels.exploreScreen.AllowAccess')}
-                title={t('Labels.exploreScreen.NoLocationCourtText')}
-              />
+                </View>
+              )}
             </View>
           )}
-          {isVisibleGamesNear ? (
-            <CourtFilters
-              handleClose={handleCloseFilter}
-              sliderValue={sliderValue}
-              setSliderValue={setSliderValue}
-              selectedAmenities={selectedAmenities}
-              setSelectedAmenities={setSelectedAmenities}
-              selectedNetlines={selectedNetlines}
-              setSelectedNetlines={setSelectedNetlines}
-              selectedSurfaceFeatures={selectedSurfaceFeatures}
-              selectedCourtType={selectedCourtType}
-              setSelectedCourtType={setSelectedCourtType}
-              setSelectedSurfaceFeatures={setSelectedSurfaceFeatures}
-              selectedNumber={selectedNumber}
-              setSelectedNumber={setSelectedNumber}
-              selectedCourtOrClub={selectedCourtOrClub}
-              setSelectedCourtOrClub={setSelectedCourtOrClub}
-              selectedAccess={selectedAccess}
-              setSelectedAccess={setSelectedAccess}
-            />
-          ) : null}
-          {showSignUpModal ? (
-            <SignUpModal
-              handleClose={() => setShowSignUpModal(false)}
-              handleSignUp={_handleSignUp}
-            />
-          ) : null}
         </View>
-      )}
+        {!location?.latitude && !isLocationFetching && (
+          <View style={styles.noLocationContainer}>
+            <NoLocationCourt />
+            <LocationDeniedView
+              handleGoToSetting={() => handleGoToSetting()}
+              buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+              title={t('Labels.exploreScreen.NoLocationCourtText')}
+            />
+          </View>
+        )}
+        {isVisibleGamesNear ? (
+          <CourtFilters
+            handleClose={handleCloseFilter}
+            sliderValue={sliderValue}
+            setSliderValue={setSliderValue}
+            selectedAmenities={selectedAmenities}
+            setSelectedAmenities={setSelectedAmenities}
+            selectedNetlines={selectedNetlines}
+            setSelectedNetlines={setSelectedNetlines}
+            selectedSurfaceFeatures={selectedSurfaceFeatures}
+            selectedCourtType={selectedCourtType}
+            setSelectedCourtType={setSelectedCourtType}
+            setSelectedSurfaceFeatures={setSelectedSurfaceFeatures}
+            selectedNumber={selectedNumber}
+            setSelectedNumber={setSelectedNumber}
+            selectedCourtOrClub={selectedCourtOrClub}
+            setSelectedCourtOrClub={setSelectedCourtOrClub}
+            selectedAccess={selectedAccess}
+            setSelectedAccess={setSelectedAccess}
+          />
+        ) : null}
+        {showSignUpModal ? (
+          <SignUpModal
+            handleClose={() => setShowSignUpModal(false)}
+            handleSignUp={_handleSignUp}
+          />
+        ) : null}
+      </View>
     </View>
   );
 };
