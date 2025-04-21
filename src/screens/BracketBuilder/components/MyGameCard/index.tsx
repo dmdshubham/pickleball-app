@@ -116,7 +116,7 @@ const GameCard = ({
             <Text
               fontSize={rf(FontSizes.fontSmall4)}
               fontFamily={Fonts.workSansRegular}
-              color={Color.aquaMarine1}
+              color={Color.white}
               content={gameLevel}
               style={{ marginLeft: Spacing.medium1 }}
             />
@@ -129,7 +129,7 @@ const GameCard = ({
               fontSize={rf(FontSizes.fontSmall4)}
               fontFamily={Fonts.interRegular}
               content={age}
-              color={Color.aquaMarine1}
+              color={Color.white}
               style={{ marginLeft: Spacing.medium1 }}
             />
           </View>
@@ -143,7 +143,7 @@ const GameCard = ({
               fontFamily={Fonts.interRegular}
               content={String(players)}
               additionalText={t('Labels.brackets.players')}
-              color={Color.aquaMarine1}
+              color={Color.white}
               style={{ marginLeft: Spacing.medium1 }}
             />
           </View>
