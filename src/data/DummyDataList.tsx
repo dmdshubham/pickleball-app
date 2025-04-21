@@ -837,7 +837,7 @@ export const roundRobinBracketTypeDummyData = [
   // { label: 'Doubles', value: 1 }, //TODO : Remove for now as per discussion with json
   // { label: 'Mixed', value: 999 }, //TODO : Remove for now as per discussion with json
   { label: 'Singles', value: 2 },
-  { label: 'Skinny', value: 6 },
+  { label: 'Skinny Singles', value: 6 },
 ];
 
 export const scrambleGenderDummyData = [
@@ -1200,7 +1200,7 @@ export const tabsWithRoundRobin = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'pools', label: 'Pools', icon: <PoolsIcon /> },
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
-  { id: 'stats', label: 'LeaderBoard', icon: <StatsIcon /> },
+  { id: 'stats', label: 'Leaderboard', icon: <StatsIcon /> },
   { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
   {
     id: 'invite',
@@ -1212,7 +1212,7 @@ export const tabsWithKingOfCourt = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'courts', label: 'Courts', icon: <PoolsIcon /> },
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
-  { id: 'stats', label: 'LeaderBoard', icon: <StatsIcon /> },
+  { id: 'stats', label: 'Leaderboard', icon: <StatsIcon /> },
   { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
   {
     id: 'invite',

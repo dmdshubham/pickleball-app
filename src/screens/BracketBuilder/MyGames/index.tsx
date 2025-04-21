@@ -485,7 +485,9 @@ const MyGames = () => {
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}
             windowSize={1} // This is for not render again
-            ListEmptyComponent={gameEmptyList}
+            ListEmptyComponent={() => {
+              return loading || isLoading ? null : gameEmptyList();
+            }}
             CellRendererComponent={gameCardCellRenderer}
             contentContainerStyle={bracketBuilderStyles.paddingBottomLarge2}
             renderItem={({ item }) => (
@@ -552,7 +554,9 @@ const MyGames = () => {
             showsVerticalScrollIndicator={false}
             onEndReached={handleLoadMoreInvited}
             onMomentumScrollBegin={resetMomentumInvited}
-            ListEmptyComponent={gameEmptyList}
+            ListEmptyComponent={() => {
+              return loading || isLoading ? null : gameEmptyList();
+            }}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}

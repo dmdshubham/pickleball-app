@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
 import { GameInvitationsTypeProps } from '../../../../types/common';
 import { pickupGameInvitations } from '@redux/reducers/gameRequestSlice';
-import { ScrollableTabsEnum, Status } from '@enums/ENUM';
+import { Status } from '@enums/ENUM';
 import {
   Color,
   CountInt,
@@ -113,14 +113,6 @@ export const ScheduleGameDayPicker = ({
       )
     : [];
 
-  const filterScheduleDayStatusArray = isPrivateGame
-    ? scheduleDayStatusArray
-    : scheduleDayStatusArray.filter(
-        tab =>
-          startCase(tab.status) !== ScrollableTabsEnum.NOT_PLAYING &&
-          startCase(tab.status) !== ScrollableTabsEnum.NO_REPLY,
-      );
-
   const toggleGameId = (id: string) => {
     setSelectedIndexes(prevId =>
       prevId.includes(id) ? prevId.filter(i => i !== id) : [...prevId, id],
@@ -176,7 +168,7 @@ export const ScheduleGameDayPicker = ({
                       isShowUpdateButton={!isGameComplete}
                     />
                   )}
-                  {filterScheduleDayStatusArray?.map((val, idx) => (
+                  {scheduleDayStatusArray?.map((val, idx) => (
                     <TouchableOpacity
                       disabled={disabled}
                       key={idx}

@@ -84,6 +84,8 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     BracketBuilderEnum.YES,
   );
   const [showWarning, setShowWarning] = useState<boolean>(false);
+  const [showMultiGameWarning, setShowMultiGameWarning] =
+    useState<boolean>(false);
 
   const winnerTeamId =
     results.teamAWins === results.teamBWins
@@ -162,13 +164,15 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
       return;
     }
     const scoreConfig = filterScoreFormat?.[CountInt.count0];
-    const { max_score, win_difference, game_best } = scoreConfig;
+    const { max_score, win_difference, game_best, max_games } = scoreConfig;
 
     const isScoreExceeded = matchScores.some(
       ({ teamA, teamB }) => teamA > max_score || teamB > max_score,
     );
     if (isScoreExceeded) {
-      setShowWarning(true);
+      max_games > CountInt.count1
+        ? setShowMultiGameWarning(true)
+        : setShowWarning(true);
       return;
     }
     const hasInvalidWinDiff = matchScores.some(({ teamA, teamB }) => {
@@ -177,7 +181,9 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
       return bothTeamsScored && Math.abs(teamA - teamB) < win_difference;
     });
     if (hasInvalidWinDiff) {
-      setShowWarning(true);
+      max_games > CountInt.count1
+        ? setShowMultiGameWarning(true)
+        : setShowWarning(true);
       return;
     }
 
@@ -188,10 +194,11 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
       const hasValidGameWins =
         results.teamAWins === game_best || results.teamBWins === game_best;
       if (!hasValidGameWins && isScoreExceeded) {
-        setShowWarning(true);
+        max_games > CountInt.count1
+          ? setShowMultiGameWarning(true)
+          : setShowWarning(true);
       }
     }
-    setSelectedOption(BracketBuilderEnum.YES);
     _handleUpdateScore(selectedOption);
   };
   return (
@@ -207,7 +214,10 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                 <EditableScoreCard
                   scoreListContentContainer={[
                     updateScoreStyles.scoreListContainerStyle,
-                    isSingleRound && globalStyles.flex1,
+                    (isSingleRound ||
+                      filterScoreFormat?.[CountInt.count0]?.max_games ===
+                        CountInt.count2) &&
+                      globalStyles.flex1,
                   ]}
                   listStyle={updateScoreStyles.scoreListStyle}
                   matchesScoreCard
@@ -230,7 +240,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                     number: matchInfo?.match_number,
                   })}
                 />
-                {filterScoreFormat &&
+                {/* {filterScoreFormat &&
                   filterScoreFormat?.[CountInt.count0]?.max_games >
                     CountInt.count1 && (
                     <View style={updateScoreStyles.completeEntireMatchWrapper}>
@@ -274,7 +284,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                         />
                       </View>
                     </View>
-                  )}
+                  )} */}
               </View>
               <View style={updateScoreStyles.buttonRowWrapper}>
                 <Button
@@ -310,6 +320,37 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                 filledButtonTitle="Buttons.CONTINUE_ANYWAY"
                 buttonDirection={FlexDirection.column}
                 blurBackgroundColor={Color.transparentGrey90Per}
+              />
+              <CommonAlertModal
+                showBlurBackground
+                isSheetVisible={showMultiGameWarning}
+                setSheetVisible={setShowMultiGameWarning}
+                content={'Labels.brackets.scoreConfirmation'}
+                contentStyle={updateScoreStyles.scoreConfirmationTextStyle}
+                onPressFilledButton={() => {
+                  setShowMultiGameWarning(false);
+                  setSelectedOption(BracketBuilderEnum.YES);
+                  setTimeout(() => {
+                    _handleUpdateScore(BracketBuilderEnum.YES);
+                  }, Timeout.timeout1Sec);
+                }}
+                onPressTransparentButton={() => {
+                  setShowMultiGameWarning(false);
+                  setSelectedOption(BracketBuilderEnum.NO);
+                  setTimeout(() => {
+                    _handleUpdateScore(BracketBuilderEnum.NO);
+                  }, Timeout.timeout1Sec);
+                }}
+                filledButtonTitle="Buttons.SAVE_AND_COMPLETE"
+                transparentButtonTitle="Buttons.SAVE_AND_NOT_COMPLETE"
+                buttonDirection={FlexDirection.column}
+                blurBackgroundColor={Color.transparentGrey90Per}
+                transparentButtonStyle={
+                  updateScoreStyles.transparentButtonStyle
+                }
+                transparentButtonTitleStyle={
+                  updateScoreStyles.transparentButtonTitleStyle
+                }
               />
             </View>
           </TouchableWithoutFeedback>

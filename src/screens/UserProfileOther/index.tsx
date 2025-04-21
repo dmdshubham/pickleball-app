@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View, Image, ScrollView } from 'react-native';
 import Text from '@components/Text';
@@ -70,6 +71,7 @@ import {
 } from '@screens/UserProfile/reducers/handleRequestSlice';
 import { resendInvite } from '@screens/UserProfile/reducers/handlePendingInviteSlice';
 import { deletePendingInvite } from '@screens/UserProfile/reducers/deletePendingInviteSlice';
+import * as screens from '@constants/screens';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -77,7 +79,7 @@ const UserProfileOther = ({}) => {
   const { sdk, currentUser } = useSendbirdChat();
   const userProps = useUserTrackingProps();
   const route = useRoute();
-  const { userId } = route?.params;
+  const { userId, routeFrom } = route?.params;
   const isLoggedinUser = checkIsLoginUser(userId);
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [alertModal, setAlertModal] = useState(false);
@@ -295,6 +297,17 @@ const UserProfileOther = ({}) => {
     }, Durations.Low);
   };
 
+  const handleBack = () => {
+    if (routeFrom === Labels.exploreScreen.LookingToPlay) {
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.LookingToPlay,
+        });
+      }, Timeout.timeout0);
+    } else {
+      goBack();
+    }
+  };
   return (
     <CommonSafeAreaView style={styles.container}>
       {!data ||
@@ -302,7 +315,7 @@ const UserProfileOther = ({}) => {
           <ActivityIndicatorComponent visible={loading || showIndicator} />
         ))}
       <Header
-        goBack={() => goBack()}
+        goBack={() => handleBack()}
         title={t('Buttons.BACK')}
         titleStyle={styles.headerTitle}
         containerStyle={styles.headerContainer}

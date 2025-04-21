@@ -118,6 +118,7 @@ export const GameInfoStyles = StyleSheet.create({
     fontSize: FontSizes.fontMedium3,
     fontFamily: Fonts.workSansSemiBold,
     lineHeight: Spacing.large3,
+    marginBottom: Spacing.small2
   },
   alertBoxContainer: {
     width: Percentages.percent85,
@@ -235,7 +236,7 @@ export const GameInfoStyles = StyleSheet.create({
     right: Spacing.xxSmall,
     top: Spacing.xxSmall,
   },
-  gameDayPassedText:{
-    fontFamily:Fonts.interRegular
-  }
+  gameDayPassedText: {
+    fontFamily: Fonts.interRegular,
+  },
 });
