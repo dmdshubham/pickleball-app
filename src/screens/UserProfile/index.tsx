@@ -474,34 +474,37 @@ const UserProfile = ({}) => {
     }
   };
   const getAddress = () => {
+    const getFormattedAddress = (
+      city?: string,
+      state?: string,
+      country?: string,
+    ) => {
+      const parts = [];
+      if (city) {
+        parts.push(city);
+      }
+      if (state) {
+        parts.push(state);
+      }
+      if (country) {
+        parts.push(country);
+      }
+      return parts.join(', ');
+    };
+
     if (!isLoggedinUser) {
-      const stateVar =
-        data?.state?.abbreviation && data?.city
-          ? `, ${data?.state?.abbreviation}`
-          : data?.state?.abbreviation
-            ? `${data?.state?.abbreviation}`
-            : '';
-      const countryVar =
-        data?.country?.abbreviation && stateVar
-          ? `, ${data?.country?.abbreviation}`
-          : data?.country?.abbreviation
-            ? `${data?.country?.abbreviation}`
-            : '';
-      return `${data?.city}${stateVar}${countryVar}`;
+      return getFormattedAddress(
+        data?.show_city_to_public ? data?.city : '',
+        data?.show_state_to_public ? data?.state_abbreviation : '',
+        data?.country ? data?.country_abbreviation : '',
+      );
     }
-    const stateVar =
-      data?.state_abbreviation && data?.city
-        ? `, ${data?.state_abbreviation}`
-        : data?.state_abbreviation
-          ? `${data?.state_abbreviation}`
-          : '';
-    const countryVar =
-      data?.country_abbreviation && stateVar
-        ? `, ${data?.country_abbreviation}`
-        : data?.country_abbreviation
-          ? `${data?.country_abbreviation}`
-          : '';
-    return `${data?.city}${stateVar}${countryVar}`;
+
+    return getFormattedAddress(
+      data?.city ? data?.city : '',
+      data?.state ? data?.state_abbreviation : '',
+      data?.country ? data?.country_abbreviation : '',
+    );
   };
 
   return (
@@ -562,19 +565,25 @@ const UserProfile = ({}) => {
             <Text
               content={
                 data?.first_name
-                  ? data?.first_name + ' ' + data?.last_name
+                  ? data?.first_name +
+                    ' ' +
+                    data?.last_name +
+                    ' ' +
+                    data?.name_suffix
                   : null
               }
               style={styles.userNameFont}
             />
-            <Text
-              content={
-                data?.dob
-                  ? ' ' + `(${moment().diff(moment(data?.dob), 'years')})`
-                  : ''
-              }
-              style={styles.userCountFont}
-            />
+            {isLoggedinUser || data?.display_age_consent ? (
+              <Text
+                content={
+                  data?.dob
+                    ? ' ' + `(${moment().diff(moment(data?.dob), 'years')})`
+                    : ''
+                }
+                style={styles.userCountFont}
+              />
+            ) : null}
           </View>
           <View style={styles.addressContainer}>
             <Text content={getAddress()} style={styles.userLocation} />

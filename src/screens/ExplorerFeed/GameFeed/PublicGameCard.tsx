@@ -45,9 +45,11 @@ const PublicGameCard = ({ item }) => {
             numberOfLines={Length.length1}
             ellipsizeMode={EllipsizeMode.TAIL}
           />
-          <View style={styles.favView}>
-            <WhiteHeart />
-          </View>
+          {item?.is_organizer ? (
+            <View style={styles.favView}>
+              <WhiteHeart />
+            </View>
+          ) : null}
         </View>
 
         <View style={styles.dateTimeContainer}>
