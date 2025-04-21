@@ -53,6 +53,7 @@ const InviteFriendsGroupContact = () => {
     joinGameStatus,
     loading: inviteLoading,
     pickupGameInviteFriendWithQRScan,
+    scanQrResponse,
   } = useGameInvite();
 
   const handleSelectItem = item => {
@@ -163,7 +164,7 @@ const InviteFriendsGroupContact = () => {
           isSheetVisible={showSuccessModal}
           onPressFilledButton={handleJoinFriendSuccess}
           content={t('Labels.brackets.addedUserToGame', {
-            userName: 'John Doe',
+            userName: `${scanQrResponse?.first_name} ${scanQrResponse?.last_name}`,
           })}>
           <Text
             fontFamily={Fonts.sfProRegular}
