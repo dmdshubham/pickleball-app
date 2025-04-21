@@ -33,6 +33,12 @@ export const useGetUserDetails = () => {
     setGender,
     setAboutYourSelf,
     setStates,
+    setIsLastNameShow,
+    setIsCityShow,
+    setIsStateShow,
+    setId,
+    setTimezone,
+    setNameSuffix,
   }: UpdateDetailProps) => {
     const date = userData?.dob && userData?.dob.split('-');
     setName(userData?.first_name);
@@ -52,6 +58,15 @@ export const useGetUserDetails = () => {
       setMonth(date[1]);
       setYear(date[0]);
     }
+    setIsLastNameShow &&
+      setIsLastNameShow(
+        userData?.show_only_first_initial_of_last_name_to_public,
+      );
+    setIsCityShow && setIsCityShow(userData?.show_city_to_public);
+    setIsStateShow && setIsStateShow(userData?.show_state_to_public);
+    setId && setId(userData?.timezone?.id);
+    setTimezone && setTimezone(userData.timezone?.iana_tz_identifier);
+    setNameSuffix && setNameSuffix(userData?.name_suffix);
   };
 
   return { userData, loading, error, getUserDetailAPI, updateDetail };

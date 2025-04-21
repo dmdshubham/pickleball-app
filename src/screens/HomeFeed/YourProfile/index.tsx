@@ -161,6 +161,12 @@ const YourProfile = () => {
       setDoubles,
       setSingles,
       setSkinny,
+      setIsLastNameShow,
+      setIsCityShow,
+      setIsStateShow,
+      setId,
+      setTimezone,
+      setNameSuffix,
     });
   }, [userData]);
 
@@ -184,6 +190,9 @@ const YourProfile = () => {
       self_skill_doubles_id: Number(doublesId),
       self_skill_singles_id: Number(singlesId),
       self_skill_skinny_singles_id: Number(skinnyId),
+      show_city_to_public: isCityShow,
+      show_state_to_public: isStateShow,
+      show_only_first_initial_of_last_name_to_public: isLastNameShow,
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
     };
     if (id) {
@@ -232,7 +241,6 @@ const YourProfile = () => {
       updateUserDetails,
     });
   };
-  useEffect(() => {});
 
   const handleSetProfilePic = (image: string) => {
     setProfilePic(image);
@@ -298,7 +306,7 @@ const YourProfile = () => {
               imageStyle={styles.imageStyle}
               isFromYourProfile={true}
             />
-            <Text content={'UUID'} style={globalStyles.header2} />
+            <Text content={'ID'} style={globalStyles.header2} />
             <View
               style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Text content={userData?.uuid} style={styles.textStyle} />

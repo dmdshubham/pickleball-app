@@ -75,8 +75,9 @@ export const useSetTextData = () => {
     userData?.name_suffix ?? SuffixList[0],
   );
   const [timezone, setTimezone] = useState<string>(
-    userData?.timezone?.iana_tz_identifier ??
-      lookupTimezone[0]?.iana_tz_identifier,
+    (userData?.timezone?.iana_tz_identifier ?? lookupTimezone)
+      ? lookupTimezone[0]?.iana_tz_identifier
+      : null,
   );
   const [country, setCountry] = useState<string>(countries[0]);
   const [state, setState] = useState<string>(
@@ -89,10 +90,15 @@ export const useSetTextData = () => {
   const [doublesId, setDoublesId] = useState<string | null>(null);
   const [singlesId, setSinglesId] = useState<string | null>(null);
   const [skinnyId, setSkinnyId] = useState<string | null>(null);
-
-  const [isLastNameShow, setIsLastNameShow] = useState<boolean>(false);
-  const [isCityShow, setIsCityShow] = useState<boolean>(false);
-  const [isStateShow, setIsStateShow] = useState<boolean>(false);
+  const [isLastNameShow, setIsLastNameShow] = useState<boolean>(
+    userData?.show_only_first_initial_of_last_name_to_public ?? false,
+  );
+  const [isCityShow, setIsCityShow] = useState<boolean>(
+    userData?.show_city_to_public ?? false,
+  );
+  const [isStateShow, setIsStateShow] = useState<boolean>(
+    userData?.show_state_to_public ?? false,
+  );
 
   const [date, setDate] = useState('');
   const [month, setMonth] = useState('');
