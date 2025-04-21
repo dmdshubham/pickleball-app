@@ -8,9 +8,9 @@ export const Links = {
   Dupr_Web_Login:
     'https://mydupr.com/login-external-app/Y2stMjQ0N2RkODQtZjg1MS00Y2NiLWZhMmEtNWZkOTg4ZjJkMmFi',
   Pickleball_Go_Url: 'www.pickleballgo.com',
-  Privacy_Policy_Url: 'https://pickleball.com/privacy-policy',
-  Term_Condition_Url: 'https://pickleball.com/terms-of-use',
-  DMCA_Url: 'https://pickleball.com/dmca-notice',
+  Privacy_Policy_Url: 'https://pickleball.com/privacy-policy?iframe=true',
+  Term_Condition_Url: 'https://pickleball.com/terms-of-use?iframe=true',
+  DMCA_Url: 'https://pickleball.com/dmca-notice?iframe=true',
   Pickleball_Tournament_Url: 'https://pickleballtournaments.com/tournaments/',
   SEARCH_TOURNAMENT_URL: 'https://pickleballtournaments.com/',
   SEARCH_LEAGUE_URL: 'https://pickleballleagues.com/',
