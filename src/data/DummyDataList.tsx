@@ -837,7 +837,7 @@ export const roundRobinBracketTypeDummyData = [
   // { label: 'Doubles', value: 1 }, //TODO : Remove for now as per discussion with json
   // { label: 'Mixed', value: 999 }, //TODO : Remove for now as per discussion with json
   { label: 'Singles', value: 2 },
-  { label: 'Skinny', value: 6 },
+  { label: 'Skinny Singles', value: 6 },
 ];
 
 export const scrambleGenderDummyData = [

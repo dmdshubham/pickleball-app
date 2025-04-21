@@ -59,7 +59,7 @@ const PublicGameCard = ({ item }) => {
           />
         </View>
         <View style={styles.textView}>
-          <RatingRange />
+          <RatingRange color={Color.white} />
           <Text
             content={
               item?.rating_range_from === CountInt.countMinus1 ||
@@ -72,7 +72,7 @@ const PublicGameCard = ({ item }) => {
         </View>
         <View style={styles.thirdRow}>
           <View style={styles.textView}>
-            <AgeRate />
+            <AgeRate color={Color.white} />
             <Text
               content={
                 item?.age_range_from === CountInt.countMinus1
@@ -88,7 +88,7 @@ const PublicGameCard = ({ item }) => {
         </View>
         <View style={styles.lastRow}>
           <View style={styles.textView}>
-            <Players />
+            <Players color={Color.white} />
             <Text
               content={`${item?.players_count} ${t('Labels.brackets.players')}`}
               style={[styles.text, { fontFamily: Fonts.workSansMedium }]}

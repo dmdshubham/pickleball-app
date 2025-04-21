@@ -97,6 +97,8 @@ export interface CustomMapProps extends MapViewProps {
   isCurrentLocationMarker?: boolean;
   handlePlusRedirect?: () => void;
   isPlusButton?: boolean;
+  setLocation?: () => void;
+  handleLocationSelect?: () => void;
 }
 
 export interface DropDownListProps {
