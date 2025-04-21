@@ -12,7 +12,8 @@ import {
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
-import MapView, { Circle, Marker } from 'react-native-maps';
+import MapView from 'react-native-map-clustering';
+import { Circle, Marker } from 'react-native-maps';
 import {
   FavouriteCourtMarker,
   FavouriteSelected,
@@ -27,13 +28,8 @@ import { Court, CustomMapProps, Location } from '../../types/common';
 import { styles } from './styles';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
+const milesToLatitudeDelta = (miles: number): number => miles / 69;
 
-const milesToLatitudeDelta = (miles: number): number => {
-  const MILES_PER_DEGREE_LATITUDE = 69;
-  return miles / MILES_PER_DEGREE_LATITUDE;
-};
-
-// eslint-disable-next-line complexity
 const CustomMap = ({
   location,
   marker,
@@ -56,14 +52,11 @@ const CustomMap = ({
 }: CustomMapProps) => {
   const { t } = useTranslation();
   const [region, setRegion] = useState();
-
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [selectedCourt, setSelectedCourt] = useState<Court | null>(null);
   const [distance, setDistance] = useState<string | null>(null);
   const [userCurrentLocation, setUserCurrentLocation] = useState<Location>();
-
   const radiusInMeters = milesToMeters(radius);
-
   const { userData, getUserDetailAPI } = useGetUserDetails();
 
   useEffect(() => {
@@ -76,9 +69,7 @@ const CustomMap = ({
   }, []);
 
   useEffect(() => {
-    if (location) {
-      setRegion(location);
-    }
+    if (location) setRegion(location);
   }, [location]);
 
   useEffect(() => {
@@ -89,7 +80,7 @@ const CustomMap = ({
     const { latitudeDelta, longitudeDelta } = calculateDeltas(
       radius,
       location?.latitude,
-      2.5,
+      2.5
     );
     setRegion(prevRegion => ({
       ...prevRegion,
@@ -124,8 +115,8 @@ const CustomMap = ({
         location?.latitude,
         location?.longitude,
         court?.latitude,
-        court?.longitude,
-      ),
+        court?.longitude
+      )
     );
     setSheetVisible(true);
   };
@@ -148,15 +139,16 @@ const CustomMap = ({
         )
       : favCourtIds?.includes(court?.location_id);
   };
+
   const handleRegionChangeComplete = newRegion => {
     const isRegionChanged =
       Math.abs(region?.latitude - newRegion.latitude) > 0.001 ||
       Math.abs(region?.longitude - newRegion.longitude) > 0.001 ||
       Math.abs(region?.latitudeDelta - newRegion.latitudeDelta) > 0.001 ||
       Math.abs(region?.longitudeDelta - newRegion.longitudeDelta) > 0.001;
-    if (isRegionChanged) {
-      setRegion(newRegion);
-    }
+      if (isRegionChanged) {
+        setRegion(newRegion);
+      }
   };
 
   return (
@@ -166,6 +158,7 @@ const CustomMap = ({
         isFullScreenMap && styles.fullScreenMapStyle,
         style,
       ]}>
+        {region && (
       <MapView
         {...rest}
         ref={mapRef}
@@ -175,18 +168,17 @@ const CustomMap = ({
         userInterfaceStyle={Themes.DARK}
         mapType={MapType.STANDARD}
         zoomControlEnabled
-        onLongPress={handleLongPress}>
+        onLongPress={handleLongPress}
+        clusterColor={Color.green}
+        animationEnabled>
+        {/* Current Location */}
         <Marker
           coordinate={{
             latitude: userCurrentLocation?.latitude ?? 0,
             longitude: userCurrentLocation?.longitude ?? 0,
           }}>
           {isCourtIconAsMarker ? (
-            isFavoriteCourt ? (
-              <FavouriteCourtMarker />
-            ) : (
-              <PickleballCourt />
-            )
+            isFavoriteCourt ? <FavouriteCourtMarker /> : <PickleballCourt />
           ) : (
             <UserCurrectLocation
               userProfilePicUri={userData?.profile_image}
@@ -194,6 +186,7 @@ const CustomMap = ({
             />
           )}
         </Marker>
+
         {marker && (
           <Marker
             coordinate={{
@@ -203,6 +196,7 @@ const CustomMap = ({
             <PlaceMarker />
           </Marker>
         )}
+
         {!showBottomSheet && (
           <Circle
             center={{
@@ -215,23 +209,21 @@ const CustomMap = ({
             strokeWidth={BorderWidth.extraSmall}
           />
         )}
-        {courts &&
-          courts?.map((court, index) => (
-            <Marker
-              key={court?.latitude + index}
-              coordinate={{
-                latitude: court?.latitude,
-                longitude: court?.longitude,
-              }}
-              onPress={() => handleMarkerPress(court)}>
-              {checkIfFav(court) ? (
-                <FavouriteCourtMarker />
-              ) : (
-                <PickleballCourt />
-              )}
-            </Marker>
-          ))}
+
+        {courts?.map((court, index) => (
+          <Marker
+            key={court?.latitude + index}
+            coordinate={{
+              latitude: court?.latitude,
+              longitude: court?.longitude,
+            }}
+            onPress={() => handleMarkerPress(court)}>
+            {checkIfFav(court) ? <FavouriteCourtMarker /> : <PickleballCourt />}
+          </Marker>
+        ))}
       </MapView>
+      )}
+
       {isCurrentLocationMarker && (
         <TouchableOpacity
           style={styles.locationButton}
@@ -247,6 +239,7 @@ const CustomMap = ({
           <PlusBottom color={Color.white} />
         </TouchableOpacity>
       )}
+
       {isSheetVisible && showBottomSheet ? (
         <CustomBottomSheet
           closeActionSheet
