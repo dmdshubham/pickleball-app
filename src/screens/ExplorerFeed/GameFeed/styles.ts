@@ -90,7 +90,7 @@ export const styles = StyleSheet.create({
   },
   text: {
     fontFamily: Fonts.interRegular,
-    color: Color.aquaMarine1,
+    color: Color.white,
     fontSize: FontSizes.fontSmall4,
     marginLeft: Spacing.small5,
   },
@@ -98,7 +98,7 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     width: Percentages.percent50,
     paddingHorizontal: Spacing.medium4,
-    marginTop: 7
+    marginTop: 7,
   },
   cardBottom: {
     backgroundColor: Color.greyDark,
@@ -110,7 +110,7 @@ export const styles = StyleSheet.create({
     borderBottomRightRadius: Spacing.medium4,
     justifyContent: Alignment.space_between,
     alignItems: Alignment.center,
-    marginTop: Spacing.small4
+    marginTop: Spacing.small4,
   },
   footerView: {
     flexDirection: FlexDirection.row,
@@ -130,7 +130,7 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     width: Percentages.hundred,
-    alignItems:Alignment.center,
+    alignItems: Alignment.center,
   },
   marginBottom200: { marginBottom: Spacing.spacing200 },
   organiserName: {
@@ -138,9 +138,9 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontSmall4,
     lineHeight: Spacing.large3,
     color: Color.arcticLime,
-    textAlign:Alignment.right,
+    textAlign: Alignment.right,
     paddingRight: Spacing.medium4,
-    marginTop: Spacing.small4
+    marginTop: Spacing.small4,
   },
   clubIcon: { marginTop: Spacing.small4 },
   thirdRow: {
