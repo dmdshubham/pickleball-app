@@ -52,11 +52,9 @@ const MyAccount = () => {
     : `PickleballGo V${appVersion} (${buildNumber})`;
 
   const menuList = [
-    { image: <MyAvailability />, label: 'Labels.myAccount.myAvailability' },
     { image: <User />, label: 'Labels.myAccount.yourProfile' },
     { image: <Settings />, label: 'Labels.myAccount.account' },
     { image: <Frame />, label: 'Labels.myAccount.subscription' },
-    { image: <DuprButton />, label: 'Labels.myAccount.dupr' },
     { image: <PrivacyPolicy />, label: 'Labels.myAccount.privacyPolicy' },
     {
       image: <TermAndCondition />,
