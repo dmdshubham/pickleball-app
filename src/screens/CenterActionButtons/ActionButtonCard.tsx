@@ -14,8 +14,8 @@ const ActionButtonCard = ({buttonText, buttonIcon, onButtonPress} : ActionButton
       <Text
         content={buttonText}
         color={Color.chineseBlack}
-        fontFamily={Fonts.workSansMedium}
-        fontSize={FontSizes.fontLarge2}
+        fontFamily={Fonts.workSansSemiBold}
+        fontSize={FontSizes.fontMedium3}
         style={styles.buttonText}
       />
     </TouchableOpacity>

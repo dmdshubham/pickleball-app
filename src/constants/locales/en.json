@@ -1056,7 +1056,12 @@
       "pickupGameJoinedStatus": "You have successfully joined pickup game.",
       "poolSettingSaved": "Pool setting saved successfully",
       "invitationRevoked": "Player invitation successfully removed.",
-      "unableToOpenURL": "Unable to open URL."
+      "unableToOpenURL": "Unable to open URL.",
+      "resendRequest": "Friend request resent successfully.",
+      "sendRequest": "Friend request sent successfully.",
+      "deleteRequest": "Friend request deleted successfully.",
+      "unfriendUser": "User unfriend successfully."
+
     }
   },
 
@@ -1090,10 +1095,10 @@
   "ActionBottons": {
     "SEND_MESSAGE": "Send message",
     "CHECK_IN": "Check in",
-    "FIND_GAME": "Explore games",
-    "CREATE_GAROUP": "Create Private Group",
-    "CREATE_GAME": "Create game",
-    "EXPLORE_FREINDS": "Explore Friends"
+    "FIND_GAME": "Find games",
+    "CREATE_GAROUP": "Create a Private Group",
+    "CREATE_GAME": "Create a pickup game",
+    "EXPLORE_FREINDS": "Find new friends"
   },
   "Affirmatives": {
     "YES": "yes",

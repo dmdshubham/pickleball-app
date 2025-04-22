@@ -813,8 +813,8 @@ export const InputFieldError = {
 export const ActionBottons = {
   SEND_MESSAGE: 'Send message',
   CHECK_IN: 'Check in',
-  FIND_GAME: 'Explore games',
-  CREATE_GAROUP: 'Create Private Group',
-  CREATE_GAME: 'Create game',
-  EXPLORE_FREINDS: 'Explore Friends',
+  FIND_GAME: 'Find games',
+  CREATE_GAROUP: 'Create a Private Group',
+  CREATE_GAME: 'Create a pickup game',
+  EXPLORE_FREINDS: 'Find new friends',
 };
