@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -80,6 +79,7 @@ const Courts = ({
   refreshController,
   locationChange,
   searchText,
+  isUser,
 }: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const isGuestLogin = isGuestUser();
@@ -124,6 +124,7 @@ const Courts = ({
     selectedLocation?.latitude,
     selectedLocation?.longitude,
     favCourtIds,
+    isUser,
   );
 
   useEffect(() => {
@@ -292,6 +293,9 @@ const Courts = ({
           radius: sliderValue,
           fav: favCourtIds,
         };
+        if (isUser) {
+          courtParams.is_user_flag = true;
+        }
         setIsLoadMore(true);
         dispatch(getCourts(courtParams))
           .then(res => {

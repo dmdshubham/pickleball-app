@@ -74,9 +74,15 @@ const TopBar = ({
 
   useEffect(() => {
     if (userRatings) {
-      setDuprSingles(userRatings?.singles ?? userData?.ratings?.singles);
-      setDuprDoubles(userRatings?.doubles ?? userData?.ratings?.doubles);
-      setDuprSkinnySinglesRating(userData?.skinny_singles_rating);
+      setDuprSingles(
+        fixUserDuprRating(userRatings?.singles ?? userData?.ratings?.singles),
+      );
+      setDuprDoubles(
+        fixUserDuprRating(userRatings?.doubles ?? userData?.ratings?.doubles),
+      );
+      setDuprSkinnySinglesRating(
+        fixUserDuprRating(userData?.skinny_singles_rating),
+      );
     }
   }, [userData, userRatings]);
   const { currentOffering } = useRevenueCatHook();
