@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -80,6 +79,7 @@ const Courts = ({
   refreshController,
   locationChange,
   searchText,
+  isUser,
 }: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const isGuestLogin = isGuestUser();
@@ -124,8 +124,8 @@ const Courts = ({
     selectedLocation?.latitude,
     selectedLocation?.longitude,
     favCourtIds,
+    isUser,
   );
-
 
   useEffect(() => {
     if (
@@ -210,8 +210,7 @@ const Courts = ({
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
-        navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
-      
+      navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
       screenName: EXPLORE_FEED,
@@ -250,7 +249,7 @@ const Courts = ({
     try {
       const position = await getCurrentPosition();
       setLocation(position);
-    } catch (error) { }
+    } catch (error) {}
   }, []);
 
   useEffect(() => {
@@ -294,6 +293,9 @@ const Courts = ({
           radius: sliderValue,
           fav: favCourtIds,
         };
+        if (isUser) {
+          courtParams.is_user_flag = true;
+        }
         setIsLoadMore(true);
         dispatch(getCourts(courtParams))
           .then(res => {
@@ -369,7 +371,7 @@ const Courts = ({
           ) : null}
           <View style={styles.subContainer}>
             {(!loading && filteredData?.length === Length.length0) ||
-              filteredData === null ? (
+            filteredData === null ? (
               <ScrollView
                 refreshControl={
                   <RefreshControl

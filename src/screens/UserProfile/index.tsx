@@ -64,6 +64,7 @@ import {
   MESSAGE_FEED,
   FRIENDS,
   PENDING_RESULTS,
+  EXPLORE_FEED,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -631,7 +632,15 @@ const UserProfile = ({}) => {
                   CountInt.count0
                 }
                 label={Labels.myAccount.clubsNCourts}
-                onPress={() => navigate(GAME_FEED)}
+                onPress={() => {
+                  navigate(GAME_FEED);
+
+                  setTimeout(() => {
+                    navigate(EXPLORE_FEED, {
+                      isUser: true,
+                    });
+                  }, Timeout.timeout0);
+                }}
                 style={styles.topOptionsView}
               />
               <SettingItem

@@ -65,7 +65,7 @@ export const useGetUserDetails = () => {
     setIsCityShow && setIsCityShow(userData?.show_city_to_public);
     setIsStateShow && setIsStateShow(userData?.show_state_to_public);
     setId && setId(userData?.timezone?.id);
-    setTimezone && setTimezone(userData.timezone?.iana_tz_identifier);
+    setTimezone && setTimezone(userData?.timezone?.iana_tz_identifier);
     setNameSuffix && setNameSuffix(userData?.name_suffix);
   };
 
