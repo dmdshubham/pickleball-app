@@ -5,6 +5,7 @@ import { Labels } from '@constants/labels';
 import ActionButtonCard from './ActionButtonCard';
 import {
   CreateGroup,
+  FindFriendIcon,
   Location_marker,
   MessageImg,
   PickleballYellow,
@@ -125,11 +126,7 @@ const CenterActionButtons = ({
       <ActionButtonCard
         buttonText={'ActionBottons.EXPLORE_FREINDS'}
         buttonIcon={
-          <Search
-            color={Color.chineseBlack}
-            height={IconSize.xlarge1}
-            width={IconSize.xlarge1}
-          />
+          <FindFriendIcon />
         }
         onButtonPress={() => {
           setShowComingSoonModal(true)

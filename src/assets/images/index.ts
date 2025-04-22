@@ -153,7 +153,7 @@ import DefaultBoyImg from './defaultBoyImg';
 import DefaultGirlImg from './defaultGirlImg';
 import CalendarWithClock from './calendarWithClock';
 import { DetailsIcon } from './detailsIcon';
-
+import FindFriendIcon from './findFriendIcon';
 export {
   ProfileEdit,
   Camera,
@@ -309,7 +309,8 @@ export {
   DefaultBoyImg,
   DefaultGirlImg,
   CalendarWithClock,
-  DetailsIcon
+  DetailsIcon,
+  FindFriendIcon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
