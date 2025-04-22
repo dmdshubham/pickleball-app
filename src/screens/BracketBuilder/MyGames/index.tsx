@@ -23,7 +23,7 @@ import {
   Timeout,
 } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { rf } from '@utils/commonUtils';
+import { getTimeWithCurrentTimeZone, rf } from '@utils/commonUtils';
 import Button from '@components/Button';
 import { RoundRobinIcon, ScrambleIcon } from '@assets/images';
 import {
@@ -512,11 +512,11 @@ const MyGames = () => {
                     : item?.age_range_from + ' - ' + item?.age_range_to
                 }
                 formatIcon={checkIcon(item?.game_format_id)}
-                date={moment(
+                date={getTimeWithCurrentTimeZone(
                   item?.upcoming_game_days?.[0]?.start_time
                     ? item?.upcoming_game_days?.[0]?.start_time
                     : item?.past_game_days?.[0]?.start_time,
-                ).format(DateFormat.mmA_z_ddd_MM_D_h)}
+                )}
                 location={item.location_description}
                 onPressOptions={val =>
                   _handleOptionSelect(
@@ -617,14 +617,29 @@ const MyGames = () => {
         )}
 
         <CommonAlertModal
+          showBlurBackground
           isSheetVisible={openDeleteAlert}
           setSheetVisible={setOpenDeleteAlert}
-          content={'Labels.scramble.deleteGameText'}
-          onPressFilledButton={() => deleteGameCall()}
-          onPressTransparentButton={() => setOpenDeleteAlert(false)}
-          filledButtonTitle={'Buttons.YES'}
-          showBlurBackground={true}
-        />
+          onPressFilledButton={() => setOpenDeleteAlert(false)}
+          onPressTransparentButton={() => {
+            setOpenDeleteAlert(false);
+            setTimeout(() => {
+              deleteGameCall();
+            }, Timeout.timeout200);
+          }}
+          filledButtonTitle={'Buttons.NO'}
+          transparentButtonTitle="Buttons.DELETE"
+          buttonDirection={FlexDirection.row}
+          content="Alert.CompletedGameCannotDeleted"
+          contentStyle={GameInfoStyles.contentTextStyle}
+          modalContainerStyle={GameInfoStyles.alertBoxContainer}
+          buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
+          <Text
+            fontSize={FontSizes.fontSmall4}
+            fontFamily={Fonts.interRegular}
+            content="Alert.deleteModalDescription"
+          />
+        </CommonAlertModal>
 
         <CommonAlertModal
           isSheetVisible={openDuplicateAlert}

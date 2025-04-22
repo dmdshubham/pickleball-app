@@ -950,6 +950,7 @@
       "allGameDays": "All game days",
       "noGamesDayToShowYet": "No game days to show yet",
       "selectPoolSize": "Select pool size",
+      "selectCourt": "Select court",
       "anyCourtCount": "Any Court Count",
       "matchesRemaining": "{{totalMatches}} matches remaining",
       "pool": "Pool {{number}}",
