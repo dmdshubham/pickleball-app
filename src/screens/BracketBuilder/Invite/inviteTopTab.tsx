@@ -117,7 +117,7 @@ const InviteTopTab = ({
       <Tab.Navigator
         backBehavior="none"
         initialRouteName={initialTab}
-        screenOptions={{ tabBarScrollEnabled: true }}
+        screenOptions={{ tabBarScrollEnabled: true, animationEnabled: false }}
         tabBar={props => <MyTabBar {...props} />}>
         <Tab.Screen
           name={INVITE_FRIENDS_TAB}
