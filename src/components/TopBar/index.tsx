@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import { DefaultUserImg, MessageIcon, BlackBatIcon } from '@assets/images';
@@ -27,6 +27,8 @@ import OnTheCourt from '@components/OnTheCourt';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
 import { presentPaywall } from '@utils/presentPaywall';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { useGetUserRatings } from '@redux/hooks/useGetRatings';
+import { useFocusEffect } from '@react-navigation/native';
 
 interface props {
   title: string | undefined;
@@ -48,27 +50,35 @@ const TopBar = ({
   disabled,
 }: props) => {
   const isGuestLogin = isGuestUser();
+  const [duprSingles, setDuprSingles] = useState<number | null>(null);
+  const [duprDoubles, setDuprDoubles] = useState<number | null>(null);
+  const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
+    number | null
+  >(null);
 
   const _handleSuperwall = useCallback(() => {
     Superwall.shared.register(SuperwallTypes.CAMPAIGN_TRIGGER);
   }, []);
-  const { userData } = useGetUserProfile();
+  const { userData, loading, error } = useSelector(
+    (state: RootState) => state.reducer.getUserDetails,
+  );
 
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false); // State to manage modal visibility
+  const { userRatings, getUserRatings } = useGetUserRatings();
 
-  const { userRatings } = useSelector(
-    state => state?.reducer?.getUserRatingsApi,
-  );
-  const doubles = fixUserDuprRating(
-    userRatings?.doubles ?? userData?.ratings?.singles,
-  );
-  const singles = fixUserDuprRating(
-    userRatings?.singles ?? userData?.ratings?.doubles,
-  );
-  const skinnySingles = fixUserDuprRating(
-    userRatings?.skinnySingles ?? userData?.skinny_singles_rating,
-  );
+  useEffect(() => {
+    if (userData?.ratings?.dupr_id) {
+      getUserRatings();
+    }
+  }, [userData?.ratings?.dupr_id]);
 
+  useEffect(() => {
+    if (userRatings) {
+      setDuprSingles(userRatings?.singles ?? userData?.ratings?.singles);
+      setDuprDoubles(userRatings?.doubles ?? userData?.ratings?.doubles);
+      setDuprSkinnySinglesRating(userData?.skinny_singles_rating);
+    }
+  }, [userData, userRatings]);
   const { currentOffering } = useRevenueCatHook();
 
   return (
@@ -123,7 +133,7 @@ const TopBar = ({
           <Text
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontSmall4}
-            content={`D: ${doubles}  S: ${singles}  SS: ${skinnySingles}`}
+            content={`D: ${duprDoubles}  S: ${duprSingles}  SS: ${duprSkinnySinglesRating}`}
             color={Color.tabUnselected}
           />
         </TouchableOpacity>

@@ -97,15 +97,12 @@ const PublicGameCard = ({ item }) => {
             />
           </View>
           {/** TODO: this is organiser name and not getting from the API */}
-          {/* <Text
-            content={`${item?.name}`}
-            style={[
-              styles.organiserName,
-              styles.organiserMore
-            ]}
+          <Text
+            content={`${item?.organizer_first_name} ${item?.organizer_last_name}`}
+            style={[styles.organiserName, styles.organiserMore]}
             numberOfLines={Length.length1}
             ellipsizeMode={EllipsizeMode.TAIL}
-          /> */}
+          />
         </View>
 
         {item.location_description ? (
