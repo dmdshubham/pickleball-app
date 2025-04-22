@@ -227,6 +227,9 @@ const GameDetails = () => {
     currentGameDay?.Status === PickupGameStatusType.GameComplete;
   const isGameDayStarted =
     currentGameDay?.Status === PickupGameStatusType.MatchStarted;
+  const isGameOptInOrCreated =
+    currentGameDay?.Status === PickupGameStatusType.OptIn ||
+    currentGameDay?.Status === PickupGameStatusType.PoolsCreated;
 
   const switchGameDay = (
     direction: DirectionEnum.PREV | DirectionEnum.NEXT,
@@ -470,6 +473,12 @@ const GameDetails = () => {
 
   const deviceTimezone = moment.tz.guess();
 
+  const isEditEnabled =
+    isOrganizer &&
+    !isGameDayCompleted &&
+    !isGameDayStarted &&
+    !isGameOptInOrCreated;
+
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
       <Header
@@ -489,11 +498,7 @@ const GameDetails = () => {
         containerStyle={GameInfoStyles.headerContainerStyle}
         titleStyle={GameInfoStyles.backTitleStyle}
         title="Buttons.BACK"
-        rightElement={
-          isOrganizer && !isGameDayCompleted && !isGameDayStarted ? (
-            <PencilCircleIcon />
-          ) : null
-        }
+        rightElement={isEditEnabled ? <PencilCircleIcon /> : null}
         disabledHeaderRight={false}
         activeOpacity={Opacity.opacity8}
         onPressRightText={() => {
@@ -514,7 +519,7 @@ const GameDetails = () => {
           }
         }}
         otherElement={
-          isOrganizer ? (
+          isOrganizer && pickupGameData?.is_Delete_enabled ? (
             <View style={GameInfoStyles.trashIconBg}>
               <DeleteTrashIcon pathFill={Color.black} />
             </View>
