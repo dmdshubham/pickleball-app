@@ -838,7 +838,6 @@ export const playerSearchModalStyles = StyleSheet.create({
     borderRadius: Spacing.spacing90,
     borderWidth: BorderWidth.extraSmall1,
     borderColor: Color.greyDark,
-    height: Height.height16,
     width: Spacing.xxxxLarge1,
   },
   rattingText: {
