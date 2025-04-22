@@ -32,6 +32,7 @@ import { useSetTextData } from './hooks/useSetTextData';
 import CountryCodePicker from '@components/CountryCodePicker';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { t } from 'i18next';
 
 const YourProfile = () => {
   const {
@@ -173,25 +174,43 @@ const YourProfile = () => {
   const updateUserDetails = () => {
     const params = {
       first_name: nameVal,
-      middle_name: middleName,
       last_name: surNameVal,
-      email: emailVal,
-      name_suffix: nameSuffix,
-      nickname: nicknameVal,
       // phone: phoneNumberVal, todo : uncomment once done from BE side
-      address_1: address1,
-      address_2: address2,
-      dob: dob,
       city: city,
-      state: states,
       zip: zip,
-      country: country,
       display_age_consent: isChecked,
       show_city_to_public: isCityShow,
       show_state_to_public: isStateShow,
       show_only_first_initial_of_last_name_to_public: isLastNameShow,
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
     };
+    if (emailVal) {
+      params.email = emailVal;
+    }
+    if (nameSuffix) {
+      params.name_suffix = nameSuffix;
+    }
+    if (nicknameVal) {
+      params.nickname = nicknameVal;
+    }
+    if (address1) {
+      params.address_1 = address1;
+    }
+    if (address2) {
+      params.address_2 = address2;
+    }
+    if (dob) {
+      params.dob = dob;
+    }
+    if (states) {
+      params.state = states;
+    }
+    if (country) {
+      params.country = country;
+    }
+    if (middleName) {
+      params.middle_name = middleName;
+    }
     if (id) {
       params.timezone_id = Number(id);
     }
@@ -221,20 +240,10 @@ const YourProfile = () => {
       surNameVal,
       setNameError,
       setSurnameError,
-      middleName,
-      setMiddleNameError,
-      nicknameVal,
-      address1,
-      address2,
       city,
       zip,
-      setemailError,
-      setNicknameError,
-      setAddress1Error,
-      setAddress2Error,
       setCityError,
       setZipError,
-      emailVal,
       updateUserDetails,
     });
   };
@@ -320,6 +329,7 @@ const YourProfile = () => {
               placeholder={'Placeholders.ENTER_EMAIL'}
               label={'Labels.onboarding.email'}
               error={emailError}
+              editable={false}
             />
             <View style={globalStyles.marginBottom18} />
             <InputBox
@@ -328,7 +338,7 @@ const YourProfile = () => {
                 handleOnChange('Labels.onboarding.firstName', value)
               }
               placeholder={'Placeholders.ENTER_FIRST_NAME'}
-              label={'Labels.onboarding.firstName'}
+              label={t('Labels.onboarding.firstName') + '*'}
               error={nameError}
             />
             <View style={globalStyles.marginBottom18} />
@@ -350,7 +360,7 @@ const YourProfile = () => {
                 handleOnChange('Labels.onboarding.lastName', value)
               }
               placeholder={'Placeholders.ENTER_LAST_NAME'}
-              label={'Labels.onboarding.lastName'}
+              label={t('Labels.onboarding.lastName') + '*'}
               error={surNameError}
             />
             <CheckBox
@@ -396,7 +406,7 @@ const YourProfile = () => {
             <View style={globalStyles.marginBottom18} />
 
             <DropdownList
-              title="Labels.myAccount.gender"
+              title={t('Labels.myAccount.gender') + '*'}
               dataList={GenderList}
               firstItem={gender}
               fromEditProfile={true}
@@ -461,7 +471,7 @@ const YourProfile = () => {
                 handleOnChange('Labels.onboarding.city', value)
               }
               placeholder={'Placeholders.ENTER_CITY'}
-              label={'Labels.onboarding.city'}
+              label={t('Labels.onboarding.city') + '*'}
               error={cityError}
             />
 
@@ -505,7 +515,7 @@ const YourProfile = () => {
                 handleOnChange('Labels.onboarding.zip', value)
               }
               placeholder={'Placeholders.ENTER_ZIP'}
-              label={'Labels.onboarding.zip'}
+              label={t('Labels.onboarding.zip') + '*'}
               hasLink={true}
               error={zipError}
             />

@@ -7,7 +7,7 @@ import {
   RadioUnseleted,
 } from '@assets/images';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes, Spacing } from '@constants/common';
+import { Color, CountInt, Fonts, FontSizes, Spacing } from '@constants/common';
 import { ListItemProps } from '../Types/types';
 import Card from '@components/Card';
 import TouchableOpacity from '@components/Touchable';
@@ -41,7 +41,7 @@ const ListItem = ({
                 color={Color.aquaMarine1}
               />
               <Text
-                content={'5 friends playing'}
+                content={`${item?.count_friends_playing || CountInt.count0} Friends playing`}
                 fontFamily={Fonts.sfProRegular}
                 fontSize={FontSizes.fontSmall4}
                 style={styles.textStyle}

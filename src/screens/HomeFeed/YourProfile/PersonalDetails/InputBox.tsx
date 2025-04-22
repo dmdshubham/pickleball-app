@@ -19,6 +19,7 @@ const InputBox = ({
   hasLink,
   subLabel,
   parentStyle,
+  editable = true,
 }: InputProps) => {
   return (
     <Input
@@ -38,6 +39,7 @@ const InputBox = ({
       error={error}
       hasLink={hasLink}
       subLabel={subLabel}
+      editable={editable}
       style={[
         {
           borderWidth: BorderWidth.extraSmall,
