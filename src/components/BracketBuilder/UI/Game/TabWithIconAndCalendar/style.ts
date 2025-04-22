@@ -101,4 +101,7 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
+  singleTabContainer: {
+    justifyContent: Alignment.center,
+  },
 });
