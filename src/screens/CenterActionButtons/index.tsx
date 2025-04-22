@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
-import { ActionBottons, Labels } from '@constants/labels';
+import { Labels } from '@constants/labels';
 import ActionButtonCard from './ActionButtonCard';
 import {
   CreateGroup,
@@ -10,8 +10,8 @@ import {
   PickleballYellow,
   Search,
 } from '@assets/images';
-import { Color, Dimension, IconSize, Timeout } from '@constants/common';
-import { navigate, push, reset } from '@utils/navUtils';
+import { Color, IconSize, Timeout } from '@constants/common';
+import { navigate, push } from '@utils/navUtils';
 import * as screens from '../../constants/screens';
 import { ActionButtonSheetProps } from './types';
 import { isGuestUser } from '@utils/authRoles';
@@ -21,6 +21,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { SET_STATUS_NAVIGATOR } from '../../constants/screens';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { ChatType } from '@enums/ENUM';
+import ComingSoonModal from '@components/ComingSoonModal';
 
 const CenterActionButtons = ({
   hideCenterActionButtons,
@@ -28,7 +29,7 @@ const CenterActionButtons = ({
 }: ActionButtonSheetProps) => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
-
+  const [showComingSoonModal, setShowComingSoonModal] = useState<boolean>(false);
   const checkIn = () => {
     hideCenterActionButtons();
     if (isGuestLogin) {
@@ -88,17 +89,6 @@ const CenterActionButtons = ({
   return (
     <View style={styles.container}>
       <ActionButtonCard
-        buttonText={'ActionBottons.SEND_MESSAGE'}
-        buttonIcon={<MessageImg style={styles.messageIcon} />}
-        onButtonPress={() => {
-          sendMessage();
-          amplitudeTrackEvent(
-            `${t('ActionBottons.SEND_MESSAGE')} clicked`,
-            userProps,
-          );
-        }}
-      />
-      <ActionButtonCard
         buttonText={'ActionBottons.CHECK_IN'}
         buttonIcon={
           <Location_marker
@@ -111,23 +101,6 @@ const CenterActionButtons = ({
           checkIn();
           amplitudeTrackEvent(
             `${t('ActionBottons.CHECK_IN')} clicked`,
-            userProps,
-          );
-        }}
-      />
-      <ActionButtonCard
-        buttonText={'ActionBottons.EXPLORE_FREINDS'}
-        buttonIcon={
-          <Search
-            color={Color.chineseBlack}
-            height={IconSize.xlarge1}
-            width={IconSize.xlarge1}
-          />
-        }
-        onButtonPress={() => {
-          exploreFreinds();
-          amplitudeTrackEvent(
-            `${t('ActionBottons.EXPLORE_FREINDS')} clicked`,
             userProps,
           );
         }}
@@ -150,10 +123,41 @@ const CenterActionButtons = ({
         }}
       />
       <ActionButtonCard
+        buttonText={'ActionBottons.EXPLORE_FREINDS'}
+        buttonIcon={
+          <Search
+            color={Color.chineseBlack}
+            height={IconSize.xlarge1}
+            width={IconSize.xlarge1}
+          />
+        }
+        onButtonPress={() => {
+          setShowComingSoonModal(true)
+          // exploreFreinds();
+          amplitudeTrackEvent(
+            `${t('ActionBottons.EXPLORE_FREINDS')} clicked`,
+            userProps,
+          );
+        }}
+      />
+      <ActionButtonCard
+        buttonText={'ActionBottons.SEND_MESSAGE'}
+        buttonIcon={<MessageImg style={styles.messageIcon} />}
+        onButtonPress={() => {
+          setShowComingSoonModal(true)
+          // sendMessage();
+          amplitudeTrackEvent(
+            `${t('ActionBottons.SEND_MESSAGE')} clicked`,
+            userProps,
+          );
+        }}
+      />
+      <ActionButtonCard
         buttonText={'ActionBottons.CREATE_GAROUP'}
         buttonIcon={<CreateGroup style={{ color: Color.chineseBlack }} />}
         onButtonPress={() => {
-          createGroup();
+          setShowComingSoonModal(true)
+          // createGroup();
           amplitudeTrackEvent(
             `${t('ActionBottons.CREATE_GAROUP')} clicked`,
             userProps,
@@ -170,6 +174,10 @@ const CenterActionButtons = ({
             userProps,
           );
         }}
+      />
+       <ComingSoonModal
+        visible={showComingSoonModal}
+        onRequestClose={() => setShowComingSoonModal(false)}
       />
     </View>
   );

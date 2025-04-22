@@ -22,6 +22,7 @@ import {
   Fonts,
   FontSizes,
   Timeout,
+  ToastEnumType,
 } from '@constants/common';
 import {
   GROUP_CHANNEL,
@@ -74,6 +75,7 @@ import {
 import { resendInvite } from '@screens/UserProfile/reducers/handlePendingInviteSlice';
 import { deletePendingInvite } from '@screens/UserProfile/reducers/deletePendingInviteSlice';
 import * as screens from '@constants/screens';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -222,6 +224,7 @@ const UserProfileOther = ({}) => {
         friend_request_by_me: true,
       };
       setUserData(updatedUserData);
+      ShowGlobalToast('Labels.toast.sendRequest',ToastEnumType.success);
     } else {
       const updatedUserData = {
         ...userData,
@@ -229,6 +232,7 @@ const UserProfileOther = ({}) => {
       };
       setUserData(updatedUserData);
       dispatch(removeFriend(userId));
+      ShowGlobalToast('Labels.toast.unfriendUser',ToastEnumType.success);
     }
     getUserProfileDetails(userId);
   };
@@ -289,6 +293,7 @@ const UserProfileOther = ({}) => {
 
   const handleResendInvite = () => {
     dispatch(resendInvite({ friend_user_id: userId }));
+    ShowGlobalToast('Labels.toast.resendRequest',ToastEnumType.success);
   };
 
   const confirmDeleteInvite = () => {
@@ -301,6 +306,7 @@ const UserProfileOther = ({}) => {
         friend_request_by_me: false,
       };
       setUserData(updatedUserData);
+      ShowGlobalToast('Labels.toast.deleteRequest',ToastEnumType.success);
     }, Durations.Low);
   };
 
@@ -329,6 +335,7 @@ const UserProfileOther = ({}) => {
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
+      {!showIndicator ?
       <ScrollView>
         <View style={styles.semiContainer}>
           <View style={styles.actionButtons}>
@@ -511,8 +518,8 @@ const UserProfileOther = ({}) => {
             />
           </View>
         </View>
-      </ScrollView>
-
+      </ScrollView> : null 
+      }
       <AlertModal
         isSheetVisible={alertModal}
         setSheetVisible={setAlertModal}
