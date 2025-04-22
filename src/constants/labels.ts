@@ -514,7 +514,8 @@ export const Labels = {
     connectDupr: 'Connect my DUPR',
     passwordChanged: 'Password Changed',
     passwordChangedMessage: 'Your password has been successfully changed',
-
+    sentRequestOn: 'You sent a friend request on',
+    receivedRequest: 'You’ve received a friend request',
     subscriptionScreen: {
       YourSubscription: 'Your subscription',
       subscriptions: 'Subscriptions',

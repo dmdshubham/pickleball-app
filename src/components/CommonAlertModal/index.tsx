@@ -39,6 +39,8 @@ const CommonAlertModal = ({
   blurBackgroundColor,
   filledButtonStyle,
   hideFilledButton,
+  transparentButtonStyle,
+  transparentButtonTitleStyle
 }: CommonAlertModalProps) => {
   return (
     <Modal
@@ -103,6 +105,8 @@ const CommonAlertModal = ({
                         }
                         role={ButtonRole.transparentContainerYellow}
                         color={Color.white}
+                        style={transparentButtonStyle}
+                        titleStyle={transparentButtonTitleStyle}
                       />
                     ) : null}
                     {!hideFilledButton && (

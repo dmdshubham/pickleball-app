@@ -33,6 +33,7 @@ import { bracketBuilderStyles } from '../styles';
 import {
   GameDayTypeProps,
   GamesCreatedProps,
+  InviteAcceptResponseTypes,
   Members,
   UpdatedGameInvitations,
 } from '../types';
@@ -70,7 +71,10 @@ import {
 } from '@redux/reducers/bracketsSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import CommonAlertModal from '@components/CommonAlertModal';
-import {InviteAcceptedSheet} from '../components/InviteAcceptedSheet';
+import {
+  InviteAcceptedSheet,
+  PublicInviteAcceptedSheet,
+} from '../components/InviteAcceptedSheet';
 import moment from 'moment-timezone';
 
 interface RenderProfileProps {
@@ -137,6 +141,10 @@ const GamesCreated = ({
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [currentGameDay, setCurrentGameDay] = useState<GameDayTypeProps>();
   const [requestUpdateType, setRequestUpdateType] = useState<string>('');
+  const [showPublicInviteAcceptedSheet, setShowPublicInviteAcceptedSheet] =
+    useState<boolean>(false);
+  const [acceptReqInfo, setAcceptReqInfo] =
+    useState<InviteAcceptResponseTypes>();
 
   const isGameDayStarted =
     currentGameDay?.Status === PickupGameStatusType.MatchStarted;
@@ -284,11 +292,16 @@ const GamesCreated = ({
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             if (status === GameRequestStatus.accepted) {
-              setShowInviteAcceptedSheet(true);
+              setAcceptReqInfo(res?.payload as InviteAcceptResponseTypes);
               _handleSingleGameDayDetails(
                 currentGameDay?.UUID,
                 currentGameDay?.PickupGameUUID,
               );
+              setTimeout(() => {
+                isPrivateGame
+                  ? setShowInviteAcceptedSheet(true)
+                  : setShowPublicInviteAcceptedSheet(true);
+              });
             } else if (status === GameRequestStatus.deleted && !isOrganizer) {
               pop(2);
               setPlayerUid('');
@@ -483,7 +496,6 @@ const GamesCreated = ({
                 tabs={updatedGameInvitations?.response}
                 onTabChange={handleScrollableTabPress}
                 activeTab={activeTab}
-                isPrivateGame={isPrivateGame}
               />
             )}
             {isShowTabs ? (
@@ -608,6 +620,58 @@ const GamesCreated = ({
           }
         }}
         isRepeated={isRepeated}
+        gameDayInfo={{
+          gameDayStartDate: acceptReqInfo?.next_game_day.StartTime,
+          gameId: acceptReqInfo?.next_game_day.PickupGameUUID,
+          gameDayId: acceptReqInfo?.next_game_day.UUID,
+          userStatus: acceptReqInfo?.next_game_day.user_status,
+          isWaiting: acceptReqInfo?.next_game_day.is_waiting,
+        }}
+      />
+      <PublicInviteAcceptedSheet
+        onClose={() => {
+          setShowPublicInviteAcceptedSheet(false);
+          setUpdateStatus('');
+        }}
+        visible={showPublicInviteAcceptedSheet}
+        onPressClose={() => {
+          setShowPublicInviteAcceptedSheet(false);
+          setUpdateStatus('');
+        }}
+        onPressCancelButton={() => {
+          setShowPublicInviteAcceptedSheet(false);
+          setUpdateStatus('');
+        }}
+        onPressSaveButton={() => {
+          if (userData) {
+            _handleUpdateGameDayStatus(updateStatus, userData?.uuid);
+          }
+        }}
+        isLoading={isLoading}
+        currentGameDay={currentGameDay}
+        nextGameDay={moment(currentGameDay?.StartTime)
+          .tz(deviceTimezone)
+          .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
+        updateStatus={updateStatus}
+        onPressPlaying={() => {
+          if (currentGameDay?.is_waiting) {
+            setUpdateStatus(updateStatusApiEnum.waitlisted);
+          } else {
+            setUpdateStatus(updateStatusApiEnum.playing);
+          }
+        }}
+        isRepeated={
+          acceptReqInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER
+            ? false
+            : true
+        }
+        gameDayInfo={{
+          gameDayStartDate: acceptReqInfo?.next_game_day.StartTime,
+          gameId: acceptReqInfo?.next_game_day.PickupGameUUID,
+          gameDayId: acceptReqInfo?.next_game_day.UUID,
+          userStatus: acceptReqInfo?.next_game_day.user_status,
+          isWaiting: acceptReqInfo?.next_game_day.is_waiting,
+        }}
       />
     </CommonSafeAreaView>
   );

@@ -186,15 +186,16 @@ const CourtDetail = () => {
 
   const renderCourtType = () => (
     <>
-      {courtDetails?.court_type?.length > Length.length0 && (
+      {courtDetails?.court_types?.length > Length.length0 && (
         <>
+          <View style={styles.divider} />
           <Text
             content={'Labels.addCourt.CourtType'}
             style={[styles.courtItemContainer]}
             fontSize={FontSizes.fontMedium3}
             fontWeight={FontWeight.semiBold}
           />
-          {courtDetails?.court_type?.map((item, index) => (
+          {courtDetails?.court_types?.map((item, index) => (
             <CourtAmenities key={index} item={item} />
           ))}
         </>

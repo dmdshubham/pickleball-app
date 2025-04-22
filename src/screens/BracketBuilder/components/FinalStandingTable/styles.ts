@@ -73,7 +73,7 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     minWidth: rw(Dimension.xSmall3),
-    paddingHorizontal: Spacing.small3,
+    paddingHorizontal: Spacing.medium2,
   },
   playerDoublesProfileImage: {
     height: Dimension.xSmall1,

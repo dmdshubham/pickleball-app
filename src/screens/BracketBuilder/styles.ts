@@ -1120,7 +1120,7 @@ export const leaderBoardStyles = StyleSheet.create({
   cellPercentWrapper: {
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    paddingHorizontal: Spacing.small3,
+    paddingHorizontal: Spacing.medium2,
   },
   playerDoublesProfileImage: {
     height: Dimension.xSmall1,

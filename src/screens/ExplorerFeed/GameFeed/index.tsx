@@ -230,10 +230,8 @@ const GameFeed = () => {
     });
   };
 
-  const renderGame = ({item}) => {
-    return (
-      <PublicGameCard item={item} />
-    );
+  const renderGame = ({ item }) => {
+    return <PublicGameCard item={item} />;
   };
 
   const listViewContent = () => (
@@ -335,15 +333,17 @@ const GameFeed = () => {
       {showGuestModal ? (
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
       ) : null}
-      <View style={styles.footerContainer}>
-        <TouchableOpacity onPress={() => changeDate(count - 1)}>
-          <CircleBackButton icon={<LeftArrow />} />
-        </TouchableOpacity>
-        <CalendarDateComponent date={date} />
-        <TouchableOpacity onPress={() => changeDate(count + 1)}>
-          <CircleBackButton icon={<ArrowRight />} />
-        </TouchableOpacity>
-      </View>
+      {isListView ? (
+        <View style={styles.footerContainer}>
+          <TouchableOpacity onPress={() => changeDate(count - 1)}>
+            <CircleBackButton icon={<LeftArrow />} />
+          </TouchableOpacity>
+          <CalendarDateComponent date={date} />
+          <TouchableOpacity onPress={() => changeDate(count + 1)}>
+            <CircleBackButton icon={<ArrowRight />} />
+          </TouchableOpacity>
+        </View>
+      ) : null}
     </View>
   );
 };

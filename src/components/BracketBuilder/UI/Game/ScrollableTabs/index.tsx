@@ -11,7 +11,6 @@ import {
 import { ScrollableTabsProps, TabMeasurement } from '../type';
 import { styles } from './style';
 import Text from '@components/Text';
-import { ScrollableTabsEnum } from '@enums/ENUM';
 
 const { width } = Dimensions.get('window');
 
@@ -24,7 +23,6 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
   tabTextStyle,
   activeTabTextStyle,
   indicatorStyle,
-  isPrivateGame,
 }) => {
   const [measurementsArray, setMeasurementsArray] = useState<TabMeasurement[]>(
     [],
@@ -84,14 +82,6 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
   };
   const tabsArray = Object.values(tabs);
 
-  const filterTabs = isPrivateGame
-    ? tabsArray
-    : tabsArray.filter(
-        tab =>
-          tab.label !== ScrollableTabsEnum.NOT_PLAYING &&
-          tab.label !== ScrollableTabsEnum.NO_REPLY,
-      );
-
   return (
     <View style={styles.container}>
       <ScrollView
@@ -99,7 +89,7 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}>
-        {filterTabs.map((tab, index) => (
+        {tabsArray.map((tab, index) => (
           <TouchableOpacity
             key={index}
             onLayout={event => measureTab(event, index)}

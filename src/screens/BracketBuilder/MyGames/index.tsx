@@ -81,6 +81,13 @@ interface MyGamesRouteParams {
     showTab?: BracketBuilderEnum;
   };
 }
+interface GameDayStatusInfoProps {
+  gameDayStartDate?: string;
+  gameId?: string;
+  gameDayId?: string;
+  userStatus?: string;
+  isWaiting?: boolean;
+}
 
 const MyGames = () => {
   const flatListRef = useRef<FlatList>(null);
@@ -149,6 +156,8 @@ const MyGames = () => {
     useRoute<RouteProp<{ MyGames: MyGamesRouteParams }, 'MyGames'>>();
   const [showPublicInviteAcceptedSheet, setShowPublicInviteAcceptedSheet] =
     useState<boolean>(false);
+  const [gameDayStatusInfo, setGameDayStatusInfo] =
+    useState<GameDayStatusInfoProps>();
 
   useEffect(() => {
     if (flatListRef.current) {
@@ -303,19 +312,20 @@ const MyGames = () => {
                 ) {
                   setAcceptReqInfo({
                     ...acceptResponse,
-                    next_game_day: {
-                      UUID: item?.game_day_id,
-                      PickupGameUUID: item?.uuid,
-                      StartTime: item?.game_day_start_time,
-                      Status: '',
-                      PoolMaxCourt: CountInt.count0,
-                      PoolSize: '',
-                    },
+                  });
+                  setGameDayStatusInfo({
+                    gameDayId: acceptResponse?.next_game_day.UUID,
+                    gameDayStartDate: acceptResponse?.next_game_day?.StartTime,
+                    gameId: acceptResponse?.next_game_day.PickupGameUUID,
+                    userStatus: acceptResponse?.next_game_day?.user_status,
+                    isWaiting: acceptResponse?.next_game_day.is_waiting,
                   });
                 } else {
                   setAcceptReqInfo(res?.payload as InviteAcceptResponseTypes);
                 }
-                setCurrentGameDay({ is_waiting: acceptResponse?.is_waiting });
+                setCurrentGameDay({
+                  is_waiting: acceptResponse?.next_game_day?.is_waiting,
+                });
                 item.set_private
                   ? setShowInviteAcceptedSheet(true)
                   : setShowPublicInviteAcceptedSheet(true);
@@ -485,7 +495,9 @@ const MyGames = () => {
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}
             windowSize={1} // This is for not render again
-            ListEmptyComponent={gameEmptyList}
+            ListEmptyComponent={() => {
+              return loading || isLoading ? null : gameEmptyList();
+            }}
             CellRendererComponent={gameCardCellRenderer}
             contentContainerStyle={bracketBuilderStyles.paddingBottomLarge2}
             renderItem={({ item }) => (
@@ -552,7 +564,9 @@ const MyGames = () => {
             showsVerticalScrollIndicator={false}
             onEndReached={handleLoadMoreInvited}
             onMomentumScrollBegin={resetMomentumInvited}
-            ListEmptyComponent={gameEmptyList}
+            ListEmptyComponent={() => {
+              return loading || isLoading ? null : gameEmptyList();
+            }}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}
@@ -687,6 +701,7 @@ const MyGames = () => {
               ? false
               : true
           }
+          gameDayInfo={gameDayStatusInfo}
         />
         <PublicInviteAcceptedSheet
           onClose={() => {
@@ -721,6 +736,7 @@ const MyGames = () => {
               ? false
               : true
           }
+          gameDayInfo={gameDayStatusInfo}
         />
         <CommonAlertModal
           showBlurBackground

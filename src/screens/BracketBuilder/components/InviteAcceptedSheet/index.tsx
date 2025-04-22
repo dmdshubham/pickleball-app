@@ -16,7 +16,7 @@ import { CrossIcon } from '@assets/images';
 import Button from '@components/Button';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
-import { updateStatusApiEnum } from '@enums/ENUM';
+import { BracketBuilderEnum, updateStatusApiEnum } from '@enums/ENUM';
 
 interface InviteAcceptedSheetProps {
   onClose: () => void;
@@ -78,9 +78,11 @@ export const InviteAcceptedSheet = ({
   const gameDayText = isRepeated
     ? 'Labels.brackets.nextGameDay'
     : 'Labels.brackets.singleGameDay';
-  const notRepeatedContent = !currentGameDay?.is_waiting
-    ? 'Labels.brackets.addedToPlayingList'
-    : 'Labels.brackets.playingListIsFull';
+  const notRepeatedContent =
+    !gameDayInfo?.isWaiting &&
+    gameDayInfo?.userStatus === BracketBuilderEnum.PLAYING
+      ? 'Labels.brackets.addedToPlayingList'
+      : 'Labels.brackets.playingListIsFull';
   return (
     <CustomBottomSheet
       animationType={ANIMATION_TYPE.SLIDE}
@@ -232,14 +234,17 @@ export const PublicInviteAcceptedSheet = ({
   updateStatus,
   onPressPlaying,
   isRepeated,
+  gameDayInfo,
 }: PublicInviteAcceptedSheetProps) => {
   const { t } = useTranslation();
   const gameDayText = isRepeated
     ? 'Labels.brackets.nextGameDay'
     : 'Labels.brackets.singleGameDay';
-  const notRepeatedContent = !currentGameDay?.is_waiting
-    ? 'Labels.brackets.addedToPlayingList'
-    : 'Labels.brackets.playingListIsFull';
+  const notRepeatedContent =
+    !gameDayInfo?.isWaiting &&
+    gameDayInfo?.userStatus === BracketBuilderEnum.PLAYING
+      ? 'Labels.brackets.addedToPlayingList'
+      : 'Labels.brackets.playingListIsFull';
   return (
     <CustomBottomSheet
       animationType={ANIMATION_TYPE.SLIDE}
