@@ -76,7 +76,9 @@ export const useSetTextData = () => {
   );
   const [timezone, setTimezone] = useState<string>(
     (userData?.timezone?.iana_tz_identifier ?? lookupTimezone)
-      ? lookupTimezone[0]?.iana_tz_identifier
+      ? lookupTimezone?.length
+        ? lookupTimezone[0]?.iana_tz_identifier
+        : null
       : null,
   );
   const [country, setCountry] = useState<string>(countries[0]);
