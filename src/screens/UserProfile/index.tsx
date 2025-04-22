@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
   View,
-  FlatList,
   Image,
   ScrollView,
   StyleSheet,
@@ -10,7 +9,7 @@ import {
 import Text from '@components/Text';
 import { styles } from './styles';
 import Header from '@components/Header';
-import { goBack, navigate, push } from '@utils/navUtils';
+import { goBack, navigate, push, replace } from '@utils/navUtils';
 import { CHAT_USER_DEFAULT_PIC, QrScanIcon } from '@assets/images';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import AlertModal from './component/AlertModal';
@@ -18,16 +17,10 @@ import ReportUserModal from './component/ReportUserModal';
 import {
   GameInviteLink,
   GroupInviteLink,
-  ProfileActivityData,
   UserProfileLink,
   CourtInviteLink,
 } from '../../data/DummyDataList';
-import {
-  DeepLinkType,
-  Status,
-  UserProfileEnum,
-  UserPlayingStatus,
-} from '@enums/ENUM';
+import { DeepLinkType, Status, UserProfileEnum } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
 import {
@@ -55,16 +48,15 @@ import {
   MY_ACCOUNT,
   USER_PROFILE,
   USER_PROFILE_FOLLOWER_LIST,
-  PICKUP_CREATED_GAMES,
   SET_STATUS_NAVIGATOR,
   BLOCKED_LIST,
   DUPR_CONNECTION,
   MY_GAMES,
   GAME_FEED,
-  MESSAGE_FEED,
   FRIENDS,
   PENDING_RESULTS,
   EXPLORE_FEED,
+  USER_PROFILE_OTHER,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -81,9 +73,7 @@ import {
 } from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import EmptyStateComponent from './component/EmptyStateComponent';
 import useFollowUser from '@redux/hooks/useFollowUser';
-import UserPaddleList from './component/UserPaddleList';
 import { UserPaddleDataProps } from './types';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useBlockUser from './hooks/useBlockUser';
@@ -129,7 +119,7 @@ import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { presentPaywall } from '@utils/presentPaywall';
-import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { ScanQrResponseTypes } from '../../types/common';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -139,7 +129,6 @@ const UserProfile = ({}) => {
   const route = useRoute();
   const { userId } = route?.params;
   const isLoggedinUser = checkIsLoginUser(userId);
-  const [selectedTab, setSelectedTab] = useState(UserProfileEnum.ACTIVITIES);
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [alertModal, setAlertModal] = useState(false);
   const [reportModal, setReportModal] = useState(false);
@@ -188,7 +177,18 @@ const UserProfile = ({}) => {
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
+  const [successJoinGameContent, setSuccessJoinGameContent] =
+    useState<string>('');
   const { userRatings, getUserRatings } = useGetUserRatings();
+
+  useEffect(() => {
+    if (userId && !isLoggedinUser) {
+      replace(USER_PROFILE_OTHER, {
+        userId: userId,
+      });
+    }
+  }, []);
+
   useEffect(() => {
     if (isLoggedinUser) {
       setUserStatus(getStatusNameById(status));
@@ -440,26 +440,30 @@ const UserProfile = ({}) => {
         const gameDayId = gameDayIdMatch?.[CountInt.count1];
         const invitedBy = invitedByMatch?.[CountInt.count1];
         if (gameId && gameDayId && invitedBy) {
+          setShowIndicator(true);
           dispatch(
             joinPickupGame({
               gameId: gameId,
               gameDayId: gameDayId,
               invitedBy: invitedBy,
             }),
-          ).then(res => {
-            if (res.meta.requestStatus === Status.FULLFILLED) {
-              ShowGlobalToast(
-                'Labels.toast.pickupGameJoinedStatus',
-                ToastEnumType.success,
-                Timeout.timeout2Sec,
-              );
-              navigate(PICKUP_CREATED_GAMES, {
-                gameId: gameId,
-                isOrganiser: false,
-                gameDayId: gameDayId,
-              });
-            }
-          });
+          )
+            .then(res => {
+              if (res.meta.requestStatus === Status.FULLFILLED) {
+                let ScanQRRes = res.payload as ScanQrResponseTypes;
+                ScanQRRes.next_game_day.is_waiting
+                  ? setSuccessJoinGameContent(
+                      'Labels.brackets.playingListIsFull',
+                    )
+                  : setSuccessJoinGameContent(
+                      'Labels.brackets.addedToPlayingList',
+                    );
+                setTimeout(() => {
+                  setShowSuccessModal(true);
+                }, Timeout.timeout1Sec);
+              }
+            })
+            .finally(() => setShowIndicator(false));
         }
       }
     }
@@ -518,258 +522,262 @@ const UserProfile = ({}) => {
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
-      <ScrollView>
-        <View style={styles.semiContainer}>
-          <View style={styles.actionButtons}>
-            <Image
-              source={
-                data?.profile_image
-                  ? { uri: data?.profile_image }
-                  : CHAT_USER_DEFAULT_PIC
-              }
-              style={[
-                styles.profileImageView,
-                { borderColor: getUserStatusColor(userStatus) },
-              ]}
-            />
-
-            <TouchableOpacity
-              style={[
-                styles.statusViewContainer,
-                { backgroundColor: getUserStatusColor(userStatus) },
-              ]}
-              disabled={!isLoggedinUser}
-              onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
-              {getIcon(userStatus, styles.iconPosition)}
-              <Text
-                content={userStatus}
-                style={styles.userStatus}
-                color={
-                  userStatus === 'Labels.setStatus.Resting'
-                    ? Color.white
-                    : Color.black
+      {isLoggedinUser ? (
+        <ScrollView>
+          <View style={styles.semiContainer}>
+            <View style={styles.actionButtons}>
+              <Image
+                source={
+                  data?.profile_image
+                    ? { uri: data?.profile_image }
+                    : CHAT_USER_DEFAULT_PIC
                 }
+                style={[
+                  styles.profileImageView,
+                  { borderColor: getUserStatusColor(userStatus) },
+                ]}
               />
-              {isLoggedinUser ? (
-                <RightChevron
+
+              <TouchableOpacity
+                style={[
+                  styles.statusViewContainer,
+                  { backgroundColor: getUserStatusColor(userStatus) },
+                ]}
+                disabled={!isLoggedinUser}
+                onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
+                {getIcon(userStatus, styles.iconPosition)}
+                <Text
+                  content={userStatus}
+                  style={styles.userStatus}
                   color={
                     userStatus === 'Labels.setStatus.Resting'
                       ? Color.white
                       : Color.black
                   }
-                  size={Height.height14}
                 />
-              ) : null}
-            </TouchableOpacity>
-          </View>
-          <View style={styles.addressContainer}>
-            <Text
-              content={
-                data?.first_name
-                  ? data?.first_name +
-                    ' ' +
-                    data?.last_name +
-                    ' ' +
-                    data?.name_suffix
-                  : null
-              }
-              style={styles.userNameFont}
-            />
-            {isLoggedinUser || data?.display_age_consent ? (
+                {isLoggedinUser ? (
+                  <RightChevron
+                    color={
+                      userStatus === 'Labels.setStatus.Resting'
+                        ? Color.white
+                        : Color.black
+                    }
+                    size={Height.height14}
+                  />
+                ) : null}
+              </TouchableOpacity>
+            </View>
+            <View style={styles.addressContainer}>
               <Text
                 content={
-                  data?.dob
-                    ? ' ' + `(${moment().diff(moment(data?.dob), 'years')})`
-                    : ''
+                  data?.first_name
+                    ? data?.first_name +
+                      ' ' +
+                      data?.last_name +
+                      ' ' +
+                      data?.name_suffix
+                    : null
                 }
-                style={styles.userCountFont}
+                style={styles.userNameFont}
               />
-            ) : null}
-          </View>
-          <View style={styles.addressContainer}>
-            <Text content={getAddress()} style={styles.userLocation} />
-          </View>
-          {isLoggedinUser ? (
-            <React.Fragment>
-              <View style={styles.topRow}>
-                <MenuItem
-                  count={
-                    data?.user_profile_counts?.num_of_groups ?? CountInt.count0
-                  }
-                  label={Labels.myAccount.myGroups}
-                  onPress={() => navigate(MESSAGE_FEED)}
-                  style={styles.topOptionsView}
-                  labelStyle={styles.topOptionLabelStyle}
-                />
-                <MenuItem
-                  count={
-                    data?.user_profile_counts?.num_of_friends ?? CountInt.count0
-                  }
-                  label={Labels.myAccount.friends}
-                  onPress={() => navigate(FRIENDS)}
-                  style={styles.topOptionsView}
-                  labelStyle={styles.topOptionLabelStyle}
-                />
-              </View>
-              <MenuItem
-                count={
-                  data?.user_profile_counts?.num_of_games ?? CountInt.count0
-                }
-                label={Labels.myAccount.myGames}
-                onPress={() => navigate(MY_GAMES)}
-              />
-              <MenuItem
-                count={
-                  data?.user_profile_counts?.num_of_pending_results ??
-                  CountInt.count0
-                }
-                label={Labels.myAccount.pendingResults}
-                onPress={() => navigate(PENDING_RESULTS)}
-              />
-              <MenuItem
-                count={
-                  data?.user_profile_counts?.num_of_courts_clubs ??
-                  CountInt.count0
-                }
-                label={Labels.myAccount.clubsNCourts}
-                onPress={() => {
-                  navigate(GAME_FEED);
-
-                  setTimeout(() => {
-                    navigate(EXPLORE_FEED, {
-                      isUser: true,
-                    });
-                  }, Timeout.timeout0);
-                }}
-                style={styles.topOptionsView}
-              />
-              <SettingItem
-                label={Labels.myAccount.ghostMode}
-                value={false}
-                onPress={async () => {
-                  setIsComingSoonVisible(true);
-                  // TODO: just for the testing purpose trigger the paywall
-                  // time being commenting out and actual functionality will add lateron
-                  // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.GHOST_MODE)
-                }}
-              />
-              <View style={styles.duprHeraderRow}>
-                <DuprLogoNew />
+              {isLoggedinUser || data?.display_age_consent ? (
                 <Text
-                  content={duprId ? duprId : Labels.myAccount.notConnected}
-                  style={[styles.connectDuprText, styles.marginLeft]}
+                  content={
+                    data?.dob
+                      ? ' ' + `(${moment().diff(moment(data?.dob), 'years')})`
+                      : ''
+                  }
+                  style={styles.userCountFont}
                 />
-              </View>
-              {!duprId ? (
+              ) : null}
+            </View>
+            <View style={styles.addressContainer}>
+              <Text content={getAddress()} style={styles.userLocation} />
+            </View>
+            {isLoggedinUser ? (
+              <React.Fragment>
+                <View style={styles.topRow}>
+                  <MenuItem
+                    count={
+                      data?.user_profile_counts?.num_of_groups ??
+                      CountInt.count0
+                    }
+                    label={Labels.myAccount.myGroups}
+                    onPress={() => setIsComingSoonVisible(true)}
+                    style={styles.topOptionsView}
+                    labelStyle={styles.topOptionLabelStyle}
+                  />
+                  <MenuItem
+                    count={
+                      data?.user_profile_counts?.num_of_friends ??
+                      CountInt.count0
+                    }
+                    label={Labels.myAccount.friends}
+                    onPress={() => navigate(FRIENDS)}
+                    style={styles.topOptionsView}
+                    labelStyle={styles.topOptionLabelStyle}
+                  />
+                </View>
+                <MenuItem
+                  count={
+                    data?.user_profile_counts?.num_of_games ?? CountInt.count0
+                  }
+                  label={Labels.myAccount.myGames}
+                  onPress={() => navigate(MY_GAMES)}
+                />
+                <MenuItem
+                  count={
+                    data?.user_profile_counts?.num_of_pending_results ??
+                    CountInt.count0
+                  }
+                  label={Labels.myAccount.pendingResults}
+                  onPress={() => navigate(PENDING_RESULTS)}
+                />
+                <MenuItem
+                  count={
+                    data?.user_profile_counts?.num_of_courts_clubs ??
+                    CountInt.count0
+                  }
+                  label={Labels.myAccount.clubsNCourts}
+                  onPress={() => {
+                    navigate(GAME_FEED);
+
+                    setTimeout(() => {
+                      navigate(EXPLORE_FEED, {
+                        isUser: true,
+                      });
+                    }, Timeout.timeout0);
+                  }}
+                  style={styles.topOptionsView}
+                />
+                <SettingItem
+                  label={Labels.myAccount.ghostMode}
+                  value={false}
+                  onPress={async () => {
+                    setIsComingSoonVisible(true);
+                    // TODO: just for the testing purpose trigger the paywall
+                    // time being commenting out and actual functionality will add lateron
+                    // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.GHOST_MODE)
+                  }}
+                />
+                <View style={styles.duprHeraderRow}>
+                  <DuprLogoNew />
+                  <Text
+                    content={duprId ? duprId : Labels.myAccount.notConnected}
+                    style={[styles.connectDuprText, styles.marginLeft]}
+                  />
+                </View>
+                {!duprId ? (
+                  <Button
+                    width={Percentages.hundred}
+                    color={Color.chineseBlack}
+                    title={Labels.myAccount.connectDupr}
+                    role={ButtonRole.duprConnectButton}
+                    titleStyle={styles.connectDuprText}
+                    style={styles.adViewContainer}
+                    onPress={() =>
+                      navigate(DUPR_CONNECTION, {
+                        title: Labels.ratings.DuprLoading,
+                        rightText: Labels.ratings.Help,
+                        from: MY_ACCOUNT,
+                      })
+                    }
+                  />
+                ) : (
+                  <View
+                    style={[
+                      styles.adViewContainer,
+                      { backgroundColor: Color.transparent },
+                    ]}>
+                    <DuprMenuItem
+                      icon={<DuprDoublesIcon />}
+                      count={fixUserDuprRating(duprSingles)}
+                      label={Labels.ratings.Doubles}
+                    />
+                    <DuprMenuItem
+                      icon={<DuprSinglesIcon />}
+                      count={fixUserDuprRating(duprDoubles)}
+                      label={Labels.ratings.Singles}
+                    />
+                    <DuprMenuItem
+                      icon={<DuprSkinySinglesIcon />}
+                      count={fixUserDuprRating(duprSkinnySinglesRating)}
+                      label={Labels.ratings.Skinny_Singles}
+                    />
+                  </View>
+                )}
+                <AdvertiseView
+                  customStyle={styles.adViewContainer}
+                  titleStyle={styles.adTitle}
+                />
+                <MenuOptionItem
+                  label={Labels.myAccount.yourProfile}
+                  icon={<SettingIcon />}
+                  onPress={handleEditPofile}
+                />
+                <MenuOptionItem
+                  label={Labels.myAccount.showQRCode}
+                  icon={<ShowQRIcon />}
+                  onPress={handleQRCode}
+                />
+                <MenuOptionItem
+                  label={Labels.myAccount.scanQRCode}
+                  icon={<ScanQRIcon />}
+                  onPress={handleScanQRCode}
+                />
+                <MenuOptionItem
+                  label={Labels.myAccount.blockedAccounts}
+                  icon={<BlockedAccountIcon />}
+                  onPress={onPressBlockedAccount}
+                />
+                <MenuOptionItem
+                  label={Labels.contacts.share}
+                  icon={<ShareIconNew />}
+                  onPress={onPressShare}
+                />
                 <Button
                   width={Percentages.hundred}
                   color={Color.chineseBlack}
-                  title={Labels.myAccount.connectDupr}
+                  title={Labels.myAccount.startImportingContacts}
                   role={ButtonRole.duprConnectButton}
                   titleStyle={styles.connectDuprText}
-                  style={styles.adViewContainer}
-                  onPress={() =>
-                    navigate(DUPR_CONNECTION, {
-                      title: Labels.ratings.DuprLoading,
-                      rightText: Labels.ratings.Help,
-                      from: MY_ACCOUNT,
-                    })
-                  }
+                  style={[styles.adViewContainer, styles.marginBottom]}
+                  onPress={() => setIsComingSoonVisible(true)}
                 />
-              ) : (
-                <View
+              </React.Fragment>
+            ) : (
+              <View style={styles.actionButtons}>
+                <TouchableOpacity
+                  onPress={() => handleFollow()}
                   style={[
-                    styles.adViewContainer,
-                    { backgroundColor: Color.transparent },
+                    data?.is_followed
+                      ? styles.followButton
+                      : styles.unFollowButton,
                   ]}>
-                  <DuprMenuItem
-                    icon={<DuprDoublesIcon />}
-                    count={fixUserDuprRating(duprSingles)}
-                    label={Labels.ratings.Doubles}
+                  <Text
+                    content={
+                      data?.is_followed
+                        ? t('Labels.contacts.following')
+                        : t('Labels.contacts.follow')
+                    }
+                    style={[
+                      data?.is_followed
+                        ? styles.buttonText
+                        : styles.unFollowButtonText,
+                    ]}
                   />
-                  <DuprMenuItem
-                    icon={<DuprSinglesIcon />}
-                    count={fixUserDuprRating(duprDoubles)}
-                    label={Labels.ratings.Singles}
-                  />
-                  <DuprMenuItem
-                    icon={<DuprSkinySinglesIcon />}
-                    count={fixUserDuprRating(duprSkinnySinglesRating)}
-                    label={Labels.ratings.Skinny_Singles}
-                  />
-                </View>
-              )}
-              <AdvertiseView
-                customStyle={styles.adViewContainer}
-                titleStyle={styles.adTitle}
-              />
-              <MenuOptionItem
-                label={Labels.myAccount.yourProfile}
-                icon={<SettingIcon />}
-                onPress={handleEditPofile}
-              />
-              <MenuOptionItem
-                label={Labels.myAccount.showQRCode}
-                icon={<ShowQRIcon />}
-                onPress={handleQRCode}
-              />
-              <MenuOptionItem
-                label={Labels.myAccount.scanQRCode}
-                icon={<ScanQRIcon />}
-                onPress={handleScanQRCode}
-              />
-              <MenuOptionItem
-                label={Labels.myAccount.blockedAccounts}
-                icon={<BlockedAccountIcon />}
-                onPress={onPressBlockedAccount}
-              />
-              <MenuOptionItem
-                label={Labels.contacts.share}
-                icon={<ShareIconNew />}
-                onPress={onPressShare}
-              />
-              <Button
-                width={Percentages.hundred}
-                color={Color.chineseBlack}
-                title={Labels.myAccount.startImportingContacts}
-                role={ButtonRole.duprConnectButton}
-                titleStyle={styles.connectDuprText}
-                style={[styles.adViewContainer, styles.marginBottom]}
-                onPress={() => setIsComingSoonVisible(true)}
-              />
-            </React.Fragment>
-          ) : (
-            <View style={styles.actionButtons}>
-              <TouchableOpacity
-                onPress={() => handleFollow()}
-                style={[
-                  data?.is_followed
-                    ? styles.followButton
-                    : styles.unFollowButton,
-                ]}>
-                <Text
-                  content={
-                    data?.is_followed
-                      ? t('Labels.contacts.following')
-                      : t('Labels.contacts.follow')
-                  }
-                  style={[
-                    data?.is_followed
-                      ? styles.buttonText
-                      : styles.unFollowButtonText,
-                  ]}
-                />
-              </TouchableOpacity>
+                </TouchableOpacity>
 
-              <TouchableOpacity
-                onPress={() => setSheetVisible(true)}
-                style={styles.moreButton}>
-                <Text content="•••" />
-              </TouchableOpacity>
-            </View>
-          )}
-        </View>
-      </ScrollView>
+                <TouchableOpacity
+                  onPress={() => setSheetVisible(true)}
+                  style={styles.moreButton}>
+                  <Text content="•••" />
+                </TouchableOpacity>
+              </View>
+            )}
+          </View>
+        </ScrollView>
+      ) : null}
 
       {!data ? (
         loading || showIndicator ? (
@@ -778,7 +786,14 @@ const UserProfile = ({}) => {
           </View>
         ) : null
       ) : null}
-
+      {showIndicator ? (
+        <View style={StyleSheet.absoluteFillObject}>
+          <ActivityIndicatorComponent
+            visible={showIndicator}
+            withModal={false}
+          />
+        </View>
+      ) : null}
       <AlertModal
         isSheetVisible={alertModal}
         setSheetVisible={setAlertModal}
@@ -837,10 +852,11 @@ const UserProfile = ({}) => {
         setSheetVisible={val => setShowSuccessModal(val)}
         buttonDirection={FlexDirection.column}
         hideTransparentButton
+        filledButtonTitle="Buttons.CLOSE"
         showBlurBackground
         isSheetVisible={showSuccessModal}
         onPressFilledButton={() => setShowSuccessModal(false)}
-        content="Labels.brackets.youHaveJoinedTheGame"
+        content={successJoinGameContent}
       />
       <ComingSoonModal
         visible={isComingSoonVisible}

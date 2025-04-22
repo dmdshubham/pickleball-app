@@ -112,11 +112,11 @@ const GameCard = ({
         </View>
         {gameLevel && (
           <View style={gameCardStyles.ageAndLevelTextWrapper}>
-            <RatingRange />
+            <RatingRange color={Color.white} />
             <Text
               fontSize={rf(FontSizes.fontSmall4)}
               fontFamily={Fonts.workSansRegular}
-              color={Color.aquaMarine1}
+              color={Color.white}
               content={gameLevel}
               style={{ marginLeft: Spacing.medium1 }}
             />
@@ -124,12 +124,12 @@ const GameCard = ({
         )}
         <View style={gameCardStyles.myGamePlayersRowContainer}>
           <View style={gameCardStyles.ageAndLevelTextWrapper}>
-            <AgeRate />
+            <AgeRate color={Color.white} />
             <Text
               fontSize={rf(FontSizes.fontSmall4)}
               fontFamily={Fonts.interRegular}
               content={age}
-              color={Color.aquaMarine1}
+              color={Color.white}
               style={{ marginLeft: Spacing.medium1 }}
             />
           </View>
@@ -137,13 +137,13 @@ const GameCard = ({
         </View>
         <View style={gameCardStyles.myGamePlayersRowContainer}>
           <View style={gameCardStyles.rowFlexContainer}>
-            <Players />
+            <Players color={Color.white} />
             <Text
               fontSize={rf(FontSizes.fontSmall4)}
               fontFamily={Fonts.interRegular}
               content={String(players)}
               additionalText={t('Labels.brackets.players')}
-              color={Color.aquaMarine1}
+              color={Color.white}
               style={{ marginLeft: Spacing.medium1 }}
             />
           </View>

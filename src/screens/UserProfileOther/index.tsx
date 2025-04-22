@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View, Image, ScrollView } from 'react-native';
 import Text from '@components/Text';
@@ -12,7 +13,17 @@ import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from '../UserProfile/component/ReportSuccessModal';
 import { useRoute } from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
-import { ChatEnum, Color, FlexDirection, Timeout } from '@constants/common';
+import {
+  ButtonRole,
+  ChatEnum,
+  Color,
+  Durations,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  Timeout,
+  ToastEnumType,
+} from '@constants/common';
 import {
   GROUP_CHANNEL,
   MY_ACCOUNT,
@@ -25,6 +36,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import {
   checkIsLoginUser,
   fixUserDuprRating,
+  formatDate,
   getStatusNameById,
   getUserStatusColor,
 } from '@utils/commonUtils';
@@ -55,6 +67,15 @@ import ComingSoonModal from '@components/ComingSoonModal';
 import ShareLinkModal from '../UserProfile/component/ShareLinkModal';
 import ProfileOptionOthers from '@screens/UserProfile/component/ProfileOptionOthers';
 import { removeFriend } from '@screens/Friends/reducers/removeFirendSlice';
+import Button from '@components/Button';
+import {
+  clearhandleRequestState,
+  handleRequest,
+} from '@screens/UserProfile/reducers/handleRequestSlice';
+import { resendInvite } from '@screens/UserProfile/reducers/handlePendingInviteSlice';
+import { deletePendingInvite } from '@screens/UserProfile/reducers/deletePendingInviteSlice';
+import * as screens from '@constants/screens';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -62,7 +83,7 @@ const UserProfileOther = ({}) => {
   const { sdk, currentUser } = useSendbirdChat();
   const userProps = useUserTrackingProps();
   const route = useRoute();
-  const { userId } = route?.params;
+  const { userId, routeFrom } = route?.params;
   const isLoggedinUser = checkIsLoginUser(userId);
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [alertModal, setAlertModal] = useState(false);
@@ -83,6 +104,9 @@ const UserProfileOther = ({}) => {
   const { handleReportUser, reportUserData, clearReportUserStateData } =
     useReportUser();
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+  const [showConfirmRequest, setShowConfirmRequest] = useState<boolean>(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [declineFriendId, setDeclineFriendId] = useState<string | null>(null);
   const [shareModal, setShareModal] = useState<boolean>(false);
 
   const [isComingSoonVisible, setIsComingSoonVisible] =
@@ -100,10 +124,12 @@ const UserProfileOther = ({}) => {
   }, []);
 
   const fetchUserProfileData = async () => {
+    setShowIndicator(true)
     const userDataRes = await getUserProfileDetails(userId);
     setUserData(userDataRes);
     setData(userDataRes?.get_user_response);
-    // setIsBlocked() // TODO: Missing key
+    setIsBlocked(userDataRes?.is_blocked)
+    setShowIndicator(false)
   };
 
   useEffect(() => {
@@ -130,6 +156,7 @@ const UserProfileOther = ({}) => {
     } else {
       handleBlockUser(userId);
     }
+    setIsBlocked((prevBlockState)=> !prevBlockState)
     setAlertModal(false);
   };
 
@@ -190,7 +217,6 @@ const UserProfileOther = ({}) => {
   };
 
   const handleFollow = () => {
-    
     if (!userData.is_friend) {
       followUser(userId); // Send Friend Request
       const updatedUserData = {
@@ -198,6 +224,7 @@ const UserProfileOther = ({}) => {
         friend_request_by_me: true,
       };
       setUserData(updatedUserData);
+      ShowGlobalToast('Labels.toast.sendRequest',ToastEnumType.success);
     } else {
       const updatedUserData = {
         ...userData,
@@ -205,6 +232,7 @@ const UserProfileOther = ({}) => {
       };
       setUserData(updatedUserData);
       dispatch(removeFriend(userId));
+      ShowGlobalToast('Labels.toast.unfriendUser',ToastEnumType.success);
     }
     getUserProfileDetails(userId);
   };
@@ -223,24 +251,76 @@ const UserProfileOther = ({}) => {
     }
   };
   const getAddress = () => {
-    const { city = '', state, country } = data;
     var completeAddress = '';
-    if (city) {
-      completeAddress += city;
-    }
-    const stateVar = state?.abbreviation ?? '';
-    if (stateVar) {
-      completeAddress += completeAddress ? `, ${stateVar}` : stateVar;
-    }
-    const countryVar = country?.abbreviation ?? '';
-    if (countryVar) {
-      completeAddress += completeAddress ? `, ${countryVar}` : countryVar;
+    if (data) {
+      const { city = '', state, country } = data;
+      if (city) {
+        completeAddress += city;
+      }
+      const stateVar = state?.abbreviation ?? '';
+      if (stateVar) {
+        completeAddress += completeAddress ? `, ${stateVar}` : stateVar;
+      }
+      const countryVar = country?.abbreviation ?? '';
+      if (countryVar) {
+        completeAddress += completeAddress ? `, ${countryVar}` : countryVar;
+      }
     }
     return completeAddress;
   };
 
-  const onPressUnFriend = () => {};
+  const confirmFriendRequest = (id?: string) => {
+    const params = {
+      friend_user_id: id ?? declineFriendId,
+      approve: id ? true : false,
+    };
+    setTimeout(() => {
+      dispatch(clearhandleRequestState());
+      dispatch(handleRequest(params));
+      const updatedUserData = {
+        ...userData,
+        is_friend: id ? true : false,
+        friend_request_by_user: false,
+      };
+      setUserData(updatedUserData);
+    }, Durations.Low);
+    setShowConfirmRequest(false);
+  };
+  const handleDeclineRequest = (id: string) => {
+    setShowConfirmRequest(true);
+    setDeclineFriendId(id);
+  };
 
+  const handleResendInvite = () => {
+    dispatch(resendInvite({ friend_user_id: userId }));
+    ShowGlobalToast('Labels.toast.resendRequest',ToastEnumType.success);
+  };
+
+  const confirmDeleteInvite = () => {
+    setShowDeleteModal(false);
+    setTimeout(() => {
+      dispatch(deletePendingInvite(userId));
+      const updatedUserData = {
+        ...userData,
+        is_friend: false,
+        friend_request_by_me: false,
+      };
+      setUserData(updatedUserData);
+      ShowGlobalToast('Labels.toast.deleteRequest',ToastEnumType.success);
+    }, Durations.Low);
+  };
+
+  const handleBack = () => {
+    if (routeFrom === Labels.exploreScreen.LookingToPlay) {
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.LookingToPlay,
+        });
+      }, Timeout.timeout0);
+    } else {
+      goBack();
+    }
+  };
   return (
     <CommonSafeAreaView style={styles.container}>
       {!data ||
@@ -248,13 +328,14 @@ const UserProfileOther = ({}) => {
           <ActivityIndicatorComponent visible={loading || showIndicator} />
         ))}
       <Header
-        goBack={() => goBack()}
+        goBack={() => handleBack()}
         title={t('Buttons.BACK')}
         titleStyle={styles.headerTitle}
         containerStyle={styles.headerContainer}
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
+      {!showIndicator ?
       <ScrollView>
         <View style={styles.semiContainer}>
           <View style={styles.actionButtons}>
@@ -291,11 +372,7 @@ const UserProfileOther = ({}) => {
           </View>
           <View style={styles.addressContainer}>
             <Text
-              content={
-                data?.first_name
-                  ? data?.first_name + ' ' + data?.last_name
-                  : null
-              }
+              content={`${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''}`}
               style={styles.userNameFont}
             />
             <Text
@@ -307,14 +384,37 @@ const UserProfileOther = ({}) => {
               style={styles.userCountFont}
             />
           </View>
-          <View style={styles.addressContainer}>
-            {data?.city || data?.state ? (
+          {getAddress() ? (
+            <View style={styles.addressContainer}>
               <Text content={getAddress()} style={styles.userLocation} />
-            ) : null}
-          </View>
-
+            </View>
+          ) : null}
+          {userData?.is_friend && userData?.friends_count ? (
+            <View style={styles.friendsCount}>
+              <Text
+                content={userData?.friends_count ?? 0}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium1}
+              />
+              <Text
+                content={` ${t('Labels.exploreScreen.Friends')}`}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontSmall4}
+                color={Color.lightGrey}
+              />
+            </View>
+          ) : null}
+          {userData?.is_friend && userData?.friends_since ? (
+            <Text
+              content={`${t('Labels.myAccount.friendSince')} ${ formatDate(userData?.friends_since)}`}
+              fontFamily={Fonts.interRegular}
+              fontSize={FontSizes.fontSmall4}
+              color={Color.lightGrey}
+            />
+          ) : null}
           <View style={styles.actionButtons}>
-            {!userData?.friend_request_by_user ? (
+            {!userData?.friend_request_by_user &&
+            !userData?.friend_request_by_me ? (
               <TouchableOpacity
                 onPress={() => handleFollow()}
                 disabled={userData?.friend_request_by_me}
@@ -327,9 +427,7 @@ const UserProfileOther = ({}) => {
                   content={
                     userData?.is_friend
                       ? t('Buttons.UNFRIEND')
-                      : userData?.friend_request_by_me
-                        ? t('Buttons.PENDING')
-                        : t('Buttons.FRIEND')
+                      : t('Buttons.FRIEND')
                   }
                   style={[
                     userData?.is_friend
@@ -350,6 +448,54 @@ const UserProfileOther = ({}) => {
               <Text content="•••" />
             </TouchableOpacity>
           </View>
+          {userData?.friend_request_by_user ? (
+            <>
+              <Text
+                content={'Labels.myAccount.receivedRequest'}
+                style={styles.requestText}
+              />
+              <View style={styles.actionButtons}>
+                <Button
+                  title={'Buttons.CONFIRM'}
+                  role={ButtonRole.primary}
+                  onPress={() => confirmFriendRequest(userId)}
+                  titleStyle={[styles.textStyle, { color: Color.black }]}
+                  style={styles.btnStyle}
+                />
+                <Button
+                  title={'Buttons.DECLINE'}
+                  role={ButtonRole.transparentContainerYellow}
+                  onPress={() => handleDeclineRequest(userId)}
+                  titleStyle={styles.textStyle}
+                  style={styles.btnStyle}
+                />
+              </View>
+            </>
+          ) : null}
+          {userData?.friend_request_by_me ? (
+            <>
+              <Text
+                content={`${t('Labels.myAccount.sentRequestOn')} ${formatDate(userData?.friend_request_date)} `}
+                style={styles.requestText}
+              />
+              <View style={styles.actionButtons}>
+                <Button
+                  title={'Buttons.RESEND'}
+                  role={ButtonRole.primary}
+                  onPress={handleResendInvite}
+                  titleStyle={[styles.textStyle, { color: Color.black }]}
+                  style={styles.btnStyle}
+                />
+                <Button
+                  title={'Buttons.DELETE'}
+                  role={ButtonRole.transparentContainerYellow}
+                  onPress={() => setShowDeleteModal(true)}
+                  titleStyle={styles.textStyle}
+                  style={styles.btnStyle}
+                />
+              </View>
+            </>
+          ) : null}
           <View
             style={[
               styles.adViewContainer,
@@ -372,8 +518,8 @@ const UserProfileOther = ({}) => {
             />
           </View>
         </View>
-      </ScrollView>
-
+      </ScrollView> : null 
+      }
       <AlertModal
         isSheetVisible={alertModal}
         setSheetVisible={setAlertModal}
@@ -411,6 +557,27 @@ const UserProfileOther = ({}) => {
         onPressFilledButton={() => setShowSuccessModal(false)}
         content="Labels.brackets.youHaveJoinedTheGame"
       />
+
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={showConfirmRequest}
+        setSheetVisible={val => setShowConfirmRequest(val)}
+        onPressFilledButton={() => confirmFriendRequest()} // call start over api here with pool ids
+        onPressTransparentButton={() => setShowConfirmRequest(false)}
+        content={'Labels.myAccount.declineRequestMsg'}
+        contentStyle={styles.contentStyle}
+      />
+
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={showDeleteModal}
+        setSheetVisible={val => setShowDeleteModal(val)}
+        onPressFilledButton={confirmDeleteInvite}
+        onPressTransparentButton={() => setShowDeleteModal(false)}
+        content="Labels.myAccount.deleteRequestMsg"
+        contentStyle={styles.contentStyle}
+      />
+
       <ComingSoonModal
         visible={isComingSoonVisible}
         onRequestClose={() => setIsComingSoonVisible(false)}
@@ -418,12 +585,11 @@ const UserProfileOther = ({}) => {
 
       <ProfileOptionOthers
         isSheetVisible={isSheetVisible}
-        // blockUserId={blockUserId}
         setSheetVisible={setSheetVisible}
         onPressReport={onPressReport}
-        // selectedItem={selectedItem}
         onPressShare={onPressShare}
         onPressBlock={onPressBlock}
+        isBlocked={isBlocked}
       />
     </CommonSafeAreaView>
   );

@@ -10,15 +10,21 @@ export interface CourtLocation  {
 
 export const useHandleLocationSelect = () => {
   const [selectedLocation, setSelectedLocation] = useState<CourtLocation>(null);
-
   const handleLocationSelect = (details) => {
-    if (details) {
+    if (details?.geometry?.location) {
       const { lat, lng } = details?.geometry?.location;
       setSelectedLocation({
         latitude: lat,
         longitude: lng,
         latitudeDelta: LocationDeltas.LATITUDE_DELTA,
         longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
+      });
+    }else if(details?.latitude) {
+      setSelectedLocation({
+        latitude: details?.latitude,
+        longitude: details?.longitude,
+        latitudeDelta:details?.latitudeDelta ,
+        longitudeDelta: details?.longitudeDelta,
       });
     }
   };

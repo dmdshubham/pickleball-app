@@ -23,7 +23,7 @@ import {
   Timeout,
 } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { rf } from '@utils/commonUtils';
+import { getTimeWithCurrentTimeZone, rf } from '@utils/commonUtils';
 import Button from '@components/Button';
 import { RoundRobinIcon, ScrambleIcon } from '@assets/images';
 import {
@@ -80,6 +80,13 @@ interface MyGamesRouteParams {
   params?: {
     showTab?: BracketBuilderEnum;
   };
+}
+interface GameDayStatusInfoProps {
+  gameDayStartDate?: string;
+  gameId?: string;
+  gameDayId?: string;
+  userStatus?: string;
+  isWaiting?: boolean;
 }
 
 const MyGames = () => {
@@ -149,6 +156,8 @@ const MyGames = () => {
     useRoute<RouteProp<{ MyGames: MyGamesRouteParams }, 'MyGames'>>();
   const [showPublicInviteAcceptedSheet, setShowPublicInviteAcceptedSheet] =
     useState<boolean>(false);
+  const [gameDayStatusInfo, setGameDayStatusInfo] =
+    useState<GameDayStatusInfoProps>();
 
   useEffect(() => {
     if (flatListRef.current) {
@@ -298,24 +307,17 @@ const MyGames = () => {
             if (res.meta.requestStatus === Status.FULLFILLED) {
               if (status === GameRequestStatus.accepted) {
                 let acceptResponse = res.payload as InviteAcceptResponseTypes;
-                if (
-                  acceptResponse?.repeated === BracketBuilderEnum.REPEAT_NEVER
-                ) {
-                  setAcceptReqInfo({
-                    ...acceptResponse,
-                    next_game_day: {
-                      UUID: item?.game_day_id,
-                      PickupGameUUID: item?.uuid,
-                      StartTime: item?.game_day_start_time,
-                      Status: '',
-                      PoolMaxCourt: CountInt.count0,
-                      PoolSize: '',
-                    },
-                  });
-                } else {
-                  setAcceptReqInfo(res?.payload as InviteAcceptResponseTypes);
-                }
-                setCurrentGameDay({ is_waiting: acceptResponse?.is_waiting });
+                setAcceptReqInfo(res?.payload as InviteAcceptResponseTypes);
+                setGameDayStatusInfo({
+                  gameDayId: acceptResponse?.next_game_day.UUID,
+                  gameDayStartDate: acceptResponse?.next_game_day?.StartTime,
+                  gameId: acceptResponse?.next_game_day.PickupGameUUID,
+                  userStatus: acceptResponse?.next_game_day?.user_status,
+                  isWaiting: acceptResponse?.next_game_day.is_waiting,
+                });
+                setCurrentGameDay({
+                  is_waiting: acceptResponse?.next_game_day?.is_waiting,
+                });
                 item.set_private
                   ? setShowInviteAcceptedSheet(true)
                   : setShowPublicInviteAcceptedSheet(true);
@@ -485,7 +487,9 @@ const MyGames = () => {
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}
             windowSize={1} // This is for not render again
-            ListEmptyComponent={gameEmptyList}
+            ListEmptyComponent={() => {
+              return loading || isLoading ? null : gameEmptyList();
+            }}
             CellRendererComponent={gameCardCellRenderer}
             contentContainerStyle={bracketBuilderStyles.paddingBottomLarge2}
             renderItem={({ item }) => (
@@ -512,11 +516,11 @@ const MyGames = () => {
                     : item?.age_range_from + ' - ' + item?.age_range_to
                 }
                 formatIcon={checkIcon(item?.game_format_id)}
-                date={moment(
+                date={getTimeWithCurrentTimeZone(
                   item?.upcoming_game_days?.[0]?.start_time
                     ? item?.upcoming_game_days?.[0]?.start_time
                     : item?.past_game_days?.[0]?.start_time,
-                ).format(DateFormat.mmA_z_ddd_MM_D_h)}
+                )}
                 location={item.location_description}
                 onPressOptions={val =>
                   _handleOptionSelect(
@@ -552,7 +556,9 @@ const MyGames = () => {
             showsVerticalScrollIndicator={false}
             onEndReached={handleLoadMoreInvited}
             onMomentumScrollBegin={resetMomentumInvited}
-            ListEmptyComponent={gameEmptyList}
+            ListEmptyComponent={() => {
+              return loading || isLoading ? null : gameEmptyList();
+            }}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}
@@ -617,14 +623,29 @@ const MyGames = () => {
         )}
 
         <CommonAlertModal
+          showBlurBackground
           isSheetVisible={openDeleteAlert}
           setSheetVisible={setOpenDeleteAlert}
-          content={'Labels.scramble.deleteGameText'}
-          onPressFilledButton={() => deleteGameCall()}
-          onPressTransparentButton={() => setOpenDeleteAlert(false)}
-          filledButtonTitle={'Buttons.YES'}
-          showBlurBackground={true}
-        />
+          onPressFilledButton={() => setOpenDeleteAlert(false)}
+          onPressTransparentButton={() => {
+            setOpenDeleteAlert(false);
+            setTimeout(() => {
+              deleteGameCall();
+            }, Timeout.timeout200);
+          }}
+          filledButtonTitle={'Buttons.NO'}
+          transparentButtonTitle="Buttons.DELETE"
+          buttonDirection={FlexDirection.row}
+          content="Alert.CompletedGameCannotDeleted"
+          contentStyle={GameInfoStyles.contentTextStyle}
+          modalContainerStyle={GameInfoStyles.alertBoxContainer}
+          buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
+          <Text
+            fontSize={FontSizes.fontSmall4}
+            fontFamily={Fonts.interRegular}
+            content="Alert.deleteModalDescription"
+          />
+        </CommonAlertModal>
 
         <CommonAlertModal
           isSheetVisible={openDuplicateAlert}
@@ -672,6 +693,7 @@ const MyGames = () => {
               ? false
               : true
           }
+          gameDayInfo={gameDayStatusInfo}
         />
         <PublicInviteAcceptedSheet
           onClose={() => {
@@ -706,6 +728,7 @@ const MyGames = () => {
               ? false
               : true
           }
+          gameDayInfo={gameDayStatusInfo}
         />
         <CommonAlertModal
           showBlurBackground

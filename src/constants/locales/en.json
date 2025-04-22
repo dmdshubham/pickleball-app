@@ -94,15 +94,17 @@
     "OPT_OUT": "Opt out",
     "OPT_IN": "Opt in",
     "WAIT_LIST": "Waitlist",
-    "COMPLETE_AND_START_PLAYOFF": "Complete & start playoffs",
+    "COMPLETE_AND_START_PLAYOFF": "Complete",
     "FRIEND": "Friend",
     "UNFRIEND": "Unfriend",
     "CHAT": "Chat",
     "CONFIRMED": "Confirmed",
     "PENDING": "Pending",
     "I_WANT_TO_PLAY": "I want to Play",
-    "GO_TO_WAITING_LIST" :"Go on Waiting List",
-    "I_WANT_TO_PLAYING" :"I want to Playing"
+    "GO_TO_WAITING_LIST": "Go on Waiting List",
+    "I_WANT_TO_PLAYING": "I want to Playing",
+    "SAVE_AND_COMPLETE": "Save and complete the match",
+    "SAVE_AND_NOT_COMPLETE": "Save the score but do not complete the match"
   },
 
   "Placeholders": {
@@ -593,6 +595,9 @@
       "automatic": "Automatic",
       "darkMode": "Dark Mode",
       "appearance": "Appearance",
+      "sentRequestOn": "You sent a friend request on",
+      "receivedRequest": "You’ve received a friend request",
+      "friendSince": "Friends since",
       "subscriptionScreen": {
         "YourSubscription": "Your subscription",
         "subscriptions": "Subscriptions",
@@ -797,6 +802,8 @@
       "unfollow": "Unfollow",
       "block": "Block",
       "unBlock": "Unblock",
+      "blockAccount": "Block account",
+      "unblockAccount": "Unblock account",
       "report": "Report",
       "confirmAction": "Are you sure you want to {action} this user?",
       "inappropriateBehaviour": "Inappropriate Behaviour",
@@ -946,10 +953,11 @@
       "waitlistedText": "No players currently marked as Waitlisted.",
       "invitedText": "No players currently marked as Invited.",
       "at": "at",
-      "allMatchedMarkedAsCompleted": "All unplayed matches will be marked as completed. This will complete the game day.",
+      "allMatchedMarkedAsCompleted": "All unplayed matches will be marked as canceled. This will complete the game day.",
       "allGameDays": "All game days",
       "noGamesDayToShowYet": "No game days to show yet",
       "selectPoolSize": "Select pool size",
+      "selectCourt": "Select court",
       "anyCourtCount": "Any Court Count",
       "matchesRemaining": "{{totalMatches}} matches remaining",
       "pool": "Pool {{number}}",
@@ -965,6 +973,7 @@
       "any": "any",
       "completeEntireMatch": "Complete entire match",
       "scoreFormatDoNotMatch": "Scores entered do not match the scoring format.",
+      "scoreConfirmation": "Scores confirmation",
       "anyCourt": "Any Court",
       "court": " Court",
       "comingSoon": "Coming Soon...!",
@@ -975,8 +984,8 @@
       "publicPickupGame": "Public pickup game",
       "thankyouForAccepting": "Thank you for accepting the invite.",
       "nextGameDay": "Next game day: {{date}}",
-      "pleaseSetYourStatus": "Please set you status.",
-      "currentGameDayIsFull": "Looks like the current game day is full.",
+      "pleaseSetYourStatus": "Select your status below and click save.",
+      "currentGameDayIsFull": "The current game day is full. Select your status below and click save.",
       "info": "Info",
       "schedule": "Schedule",
       "ratings": "Ratings: {{ratings}}",
@@ -1012,7 +1021,8 @@
       "wantToPlayPublicGame": "This is a public pickup game. Do you want to play?",
       "singleGameDay": "Game day: {{date}}",
       "playingListIsFull": "The playing list if full. You’ve been added to the “Waiting” list",
-      "addedToPlayingList": "Congratulations! You’ve been added to the “Playing” list."
+      "addedToPlayingList": "Congratulations! You’ve been added to the “Playing” list.",
+      "selectStatusBelowAndClickSave": "Select {{status}} below and click save to change."
     },
     "toast": {
       "success": "Success",
@@ -1046,7 +1056,12 @@
       "pickupGameJoinedStatus": "You have successfully joined pickup game.",
       "poolSettingSaved": "Pool setting saved successfully",
       "invitationRevoked": "Player invitation successfully removed.",
-      "unableToOpenURL": "Unable to open URL."
+      "unableToOpenURL": "Unable to open URL.",
+      "resendRequest": "Friend request resent successfully.",
+      "sendRequest": "Friend request sent successfully.",
+      "deleteRequest": "Friend request deleted successfully.",
+      "unfriendUser": "User unfriend successfully."
+
     }
   },
 
@@ -1080,10 +1095,10 @@
   "ActionBottons": {
     "SEND_MESSAGE": "Send message",
     "CHECK_IN": "Check in",
-    "FIND_GAME": "Explore games",
-    "CREATE_GAROUP": "Create Private Group",
-    "CREATE_GAME": "Create game",
-    "EXPLORE_FREINDS": "Explore Friends"
+    "FIND_GAME": "Find games",
+    "CREATE_GAROUP": "Create a Private Group",
+    "CREATE_GAME": "Create a pickup game",
+    "EXPLORE_FREINDS": "Find new friends"
   },
   "Affirmatives": {
     "YES": "yes",

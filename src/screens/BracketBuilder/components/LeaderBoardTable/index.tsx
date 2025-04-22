@@ -165,7 +165,7 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
             key={statItem.value + idx}
             title={statItem.value}
             style={[
-              leaderBoardStyles.cellPercentWrapper,
+              leaderBoardStyles.cellPercentPointsWrapper,
               leaderBoardStyles.borderStyle,
               statItem.id === CountInt.count7 && {
                 borderRightWidth: BorderWidth.small1,

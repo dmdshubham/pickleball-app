@@ -52,7 +52,7 @@ const ProfileOptionOthers = ({
       style={styles.editPhotoView}
       onPress={() => handlePress(item.key)}>
       {item.icon}
-      {item.label === Labels.contacts.block ? (
+      {item.label === Labels.contacts.blockAccount ? (
         <Text
           content={
             isBlocked

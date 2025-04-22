@@ -97,6 +97,8 @@ export interface CustomMapProps extends MapViewProps {
   isCurrentLocationMarker?: boolean;
   handlePlusRedirect?: () => void;
   isPlusButton?: boolean;
+  setLocation?: () => void;
+  handleLocationSelect?: () => void;
 }
 
 export interface DropDownListProps {
@@ -924,4 +926,23 @@ export interface GetFilteredTabsPropsTypes {
     icon?: ReactNode;
   }[];
   isOrganizer: boolean;
+}
+
+export interface ScanQrResponseTypes {
+  status: string;
+  repeated: string;
+  next_game_day: {
+    UUID: string;
+    PickupGameUUID: string;
+    StartTime: string;
+    Status: string;
+    PoolMaxCourt: number;
+    PoolSize: string;
+    player_count: number;
+    user_status: string;
+    is_waiting: boolean;
+  };
+  max_player: number;
+  first_name: string;
+  last_name: string;
 }

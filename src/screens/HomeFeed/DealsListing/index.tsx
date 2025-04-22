@@ -89,7 +89,7 @@ export const dealHeader = ({
     <TouchableOpacity onPress={openCentral} style={[styles.header, style]}>
       <Text
         content={title}
-        fontSize={FontSizes.fontSmall2}
+        fontSize={FontSizes.fontSmall4}
         fontFamily={Fonts.sfProRegular}
         style={[styles.headerTitle, titleStyle]}
       />

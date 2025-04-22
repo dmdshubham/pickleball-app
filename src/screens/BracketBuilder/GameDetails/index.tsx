@@ -54,7 +54,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Button from '@components/Button';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { RootState } from '@redux/store';
-import { GetPickupGameTypes } from '../../../types/common';
+import { GetPickupGameTypes, ScanQrResponseTypes } from '../../../types/common';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { GameDayTypeProps } from '../types';
 import { GameInfoStyles } from './styles';
@@ -227,6 +227,9 @@ const GameDetails = () => {
     currentGameDay?.Status === PickupGameStatusType.GameComplete;
   const isGameDayStarted =
     currentGameDay?.Status === PickupGameStatusType.MatchStarted;
+  const isGameOptInOrCreated =
+    currentGameDay?.Status === PickupGameStatusType.OptIn ||
+    currentGameDay?.Status === PickupGameStatusType.PoolsCreated;
 
   const switchGameDay = (
     direction: DirectionEnum.PREV | DirectionEnum.NEXT,
@@ -353,16 +356,17 @@ const GameDetails = () => {
           .then(res => {
             if (res.meta.requestStatus === Status.FULLFILLED) {
               if (status === GameRequestStatus.accepted) {
+                const resData = res.payload as ScanQrResponseTypes;
                 _handleSingleGameDayDetails(
                   currentGameDay?.UUID,
                   pickupGameInfo?.uuid,
                 );
                 setGameDayStatusInfo({
                   gameDayId: currentGameDay?.UUID,
-                  gameDayStartDate: currentGameDay?.StartTime,
+                  gameDayStartDate: resData?.next_game_day?.StartTime,
                   gameId: pickupGameInfo?.uuid,
-                  userStatus: currentGameDay?.user_status,
-                  isWaiting: currentGameDay?.is_waiting,
+                  userStatus: resData?.next_game_day?.user_status,
+                  isWaiting: resData?.next_game_day.is_waiting,
                 });
                 pickupGameInfo.set_private
                   ? setShowInviteAcceptedSheet(true)
@@ -469,6 +473,12 @@ const GameDetails = () => {
 
   const deviceTimezone = moment.tz.guess();
 
+  const isEditEnabled =
+    isOrganizer &&
+    !isGameDayCompleted &&
+    !isGameDayStarted &&
+    !isGameOptInOrCreated;
+
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
       <Header
@@ -488,11 +498,7 @@ const GameDetails = () => {
         containerStyle={GameInfoStyles.headerContainerStyle}
         titleStyle={GameInfoStyles.backTitleStyle}
         title="Buttons.BACK"
-        rightElement={
-          isOrganizer && !isGameDayCompleted && !isGameDayStarted ? (
-            <PencilCircleIcon />
-          ) : null
-        }
+        rightElement={isEditEnabled ? <PencilCircleIcon /> : null}
         disabledHeaderRight={false}
         activeOpacity={Opacity.opacity8}
         onPressRightText={() => {
@@ -513,7 +519,7 @@ const GameDetails = () => {
           }
         }}
         otherElement={
-          isOrganizer ? (
+          isOrganizer && pickupGameData?.is_Delete_enabled ? (
             <View style={GameInfoStyles.trashIconBg}>
               <DeleteTrashIcon pathFill={Color.black} />
             </View>
@@ -841,6 +847,8 @@ const GameDetails = () => {
           fontSize={FontSizes.fontSmall4}
           fontFamily={Fonts.interRegular}
           content="Alert.deleteModalDescription"
+          lineHeight={Spacing.large2}
+          color={Color.white}
         />
       </CommonAlertModal>
       <CommonAlertModal

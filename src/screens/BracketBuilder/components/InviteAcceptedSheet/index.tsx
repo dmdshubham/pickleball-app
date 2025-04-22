@@ -16,7 +16,7 @@ import { CrossIcon } from '@assets/images';
 import Button from '@components/Button';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
-import { updateStatusApiEnum } from '@enums/ENUM';
+import { BracketBuilderEnum, updateStatusApiEnum } from '@enums/ENUM';
 
 interface InviteAcceptedSheetProps {
   onClose: () => void;
@@ -78,9 +78,11 @@ export const InviteAcceptedSheet = ({
   const gameDayText = isRepeated
     ? 'Labels.brackets.nextGameDay'
     : 'Labels.brackets.singleGameDay';
-  const notRepeatedContent = !currentGameDay?.is_waiting
-    ? 'Labels.brackets.addedToPlayingList'
-    : 'Labels.brackets.playingListIsFull';
+  const notRepeatedContent =
+    !gameDayInfo?.isWaiting &&
+    gameDayInfo?.userStatus === BracketBuilderEnum.PLAYING
+      ? 'Labels.brackets.addedToPlayingList'
+      : 'Labels.brackets.playingListIsFull';
   return (
     <CustomBottomSheet
       animationType={ANIMATION_TYPE.SLIDE}
@@ -111,7 +113,7 @@ export const InviteAcceptedSheet = ({
             content="Labels.brackets.thankyouForAccepting"
             color={Color.textLight}
           />
-          <View style={styles.rowContainer}>
+          <View style={styles.nextGameTextContainer}>
             <Text
               fontFamily={Fonts.sfProMedium}
               fontSize={FontSizes.fontMedium1}
@@ -119,7 +121,6 @@ export const InviteAcceptedSheet = ({
               content={t(gameDayText, {
                 date: '',
               })}
-              style={styles.nextGameDayText}
               additionalText=" "
             />
             <Text
@@ -128,19 +129,19 @@ export const InviteAcceptedSheet = ({
               lineHeight={Spacing.large3}
               content={nextGameDay}
               color={Color.textLight}
-              style={styles.nextGameDayText}
             />
           </View>
-          {isRepeated && (
+          {isRepeated && !gameDayInfo?.isWaiting && (
             <Text
               fontFamily={Fonts.sfProRegular}
               fontSize={FontSizes.fontMedium1}
               lineHeight={Spacing.large3}
               content="Labels.brackets.pleaseSetYourStatus"
               color={Color.textLight}
+              style={styles.selectYourStatusText}
             />
           )}
-          {isRepeated && currentGameDay?.is_waiting && (
+          {isRepeated && gameDayInfo?.isWaiting && (
             <Text
               fontFamily={Fonts.sfProRegular}
               fontSize={FontSizes.fontMedium1}
@@ -184,7 +185,7 @@ export const InviteAcceptedSheet = ({
                     : ButtonRole.transparentContainerYellow
                 }
                 title={
-                  currentGameDay?.is_waiting
+                  gameDayInfo?.isWaiting
                     ? 'Buttons.WAITING_LIST'
                     : 'Buttons.PLAYING'
                 }
@@ -232,14 +233,17 @@ export const PublicInviteAcceptedSheet = ({
   updateStatus,
   onPressPlaying,
   isRepeated,
+  gameDayInfo,
 }: PublicInviteAcceptedSheetProps) => {
   const { t } = useTranslation();
   const gameDayText = isRepeated
     ? 'Labels.brackets.nextGameDay'
     : 'Labels.brackets.singleGameDay';
-  const notRepeatedContent = !currentGameDay?.is_waiting
-    ? 'Labels.brackets.addedToPlayingList'
-    : 'Labels.brackets.playingListIsFull';
+  const notRepeatedContent =
+    !gameDayInfo?.isWaiting &&
+    gameDayInfo?.userStatus === BracketBuilderEnum.PLAYING
+      ? 'Labels.brackets.addedToPlayingList'
+      : 'Labels.brackets.playingListIsFull';
   return (
     <CustomBottomSheet
       animationType={ANIMATION_TYPE.SLIDE}
@@ -281,7 +285,7 @@ export const PublicInviteAcceptedSheet = ({
               color={Color.textLight}
             />
           </View>
-          {isRepeated && (
+          {isRepeated && !gameDayInfo?.isWaiting && (
             <Text
               fontFamily={Fonts.sfProRegular}
               fontSize={FontSizes.fontMedium1}
@@ -291,7 +295,7 @@ export const PublicInviteAcceptedSheet = ({
               style={styles.currentGameDayFullText}
             />
           )}
-          {isRepeated && currentGameDay?.is_waiting && (
+          {isRepeated && gameDayInfo?.isWaiting && (
             <Text
               fontFamily={Fonts.sfProRegular}
               fontSize={FontSizes.fontMedium1}
@@ -324,7 +328,7 @@ export const PublicInviteAcceptedSheet = ({
                     : ButtonRole.transparentContainerYellow
                 }
                 title={
-                  currentGameDay?.is_waiting
+                  gameDayInfo?.isWaiting
                     ? 'Buttons.GO_TO_WAITING_LIST'
                     : 'Buttons.I_WANT_TO_PLAYING'
                 }

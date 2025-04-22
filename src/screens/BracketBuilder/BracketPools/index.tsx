@@ -246,6 +246,9 @@ const BracketPools = ({
         })) || [];
 
       setPoolsCourtList(transformedCourts);
+      if (pickupOptimalGroupData?.courts.length === 1) {
+        selectAnyCourt(parseInt(pickupOptimalGroupData?.courts[0]));
+      }
     }
   }, [pickupOptimalGroupData]);
 
@@ -647,6 +650,7 @@ const BracketPools = ({
                       setValue={val => selectAnyCourt(val)}
                       data={poolsCourtList}
                       dropDownStyle={styles.bestOfPickerButton}
+                      placeholder={t('Labels.brackets.selectCourt')}
                       selectedTextStyle={
                         editableScoreCardStyles.selectedRoundOptionText
                       }
@@ -677,9 +681,7 @@ const BracketPools = ({
                       value={selectedPoolsValue}
                       setValue={val => handleSelectedPoolValueChange(val)}
                       data={poolsSizesList}
-                      disable={
-                        poolsSizesList.length === CountInt.count0 ? true : false
-                      }
+                      disable={!selectedCourtPoolsValue}
                       dropDownStyle={styles.bestOfPickerButton}
                       selectedTextStyle={
                         editableScoreCardStyles.selectedRoundOptionText

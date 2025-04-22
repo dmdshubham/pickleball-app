@@ -33,7 +33,7 @@ export const scanQRStyles = StyleSheet.create({
   },
   titleTextStyle: {
     width: Percentages.percent80,
-    fontWeight: FontWeight.medium,
+    fontWeight: FontWeight.semiBold
   },
   closeButtonStyle: {
     padding: rw(Spacing.small1),

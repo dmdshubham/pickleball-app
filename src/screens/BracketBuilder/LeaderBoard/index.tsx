@@ -120,7 +120,7 @@ const LeaderBoard = ({
             playerName2: player.player_two,
             playerProfile1: player.player_one_pic,
             playerProfile2: player.player_two_pic,
-            stat1: player?.w_percent.toFixed(CountInt.count2),
+            stat1: player?.w_percent,
             stat2: `${player.W} - ${player.L}\n${player.wl}`,
             stat3: player.H,
             stat4: player.PctP,
@@ -240,7 +240,7 @@ const LeaderBoard = ({
           renderItem={({ item, index }) => (
             <View key={index} style={styles.leaderBoardItem}>
               <LeaderBoardTable
-                isDoubleTables={true}
+                isDoubleTables={false}
                 poolTitle={item.title}
                 data={item.standing}
                 onPressColumnTitle={val => {

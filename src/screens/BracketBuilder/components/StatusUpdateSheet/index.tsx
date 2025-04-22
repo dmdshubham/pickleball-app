@@ -16,6 +16,7 @@ import { CrossIcon } from '@assets/images';
 import Button from '@components/Button';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
+import { t } from 'i18next';
 
 interface StatusUpdateSheetProps {
   onClose: () => void;
@@ -79,6 +80,15 @@ export const StatusUpdateSheet = ({
             lineHeight={Spacing.large3}
             content="Labels.brackets.currentStatus"
             additionalText={startCase(currentStatus)}
+          />
+          <Text
+            fontFamily={Fonts.workSansRegular}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={Spacing.large3}
+            content={t('Labels.brackets.selectStatusBelowAndClickSave', {
+              status: t(statusButtonTitle),
+            })}
+            style={styles.selectYourStatusText}
           />
           <Button
             onPress={onPressStatusButton}

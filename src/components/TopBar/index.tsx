@@ -149,7 +149,8 @@ const TopBar = ({
             // time being commenting out and actual functionality will add lateron
             // const paywallSuccess = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.CHAT);
             // if (paywallSuccess) {
-            navigate(MESSAGE_FEED);
+            // navigate(MESSAGE_FEED);
+            setIsComingSoonVisible(true);
             //}
           }}>
           <MessageIcon color={Color.white} />
