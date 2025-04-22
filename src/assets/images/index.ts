@@ -152,7 +152,8 @@ import ThreeDots from './threeDots';
 import DefaultBoyImg from './defaultBoyImg';
 import DefaultGirlImg from './defaultGirlImg';
 import CalendarWithClock from './calendarWithClock';
-
+import { DetailsIcon } from './detailsIcon';
+import FindFriendIcon from './findFriendIcon';
 export {
   ProfileEdit,
   Camera,
@@ -307,7 +308,9 @@ export {
   ThreeDots,
   DefaultBoyImg,
   DefaultGirlImg,
-  CalendarWithClock
+  CalendarWithClock,
+  DetailsIcon,
+  FindFriendIcon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

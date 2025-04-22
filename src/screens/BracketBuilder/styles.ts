@@ -1119,6 +1119,10 @@ export const leaderBoardStyles = StyleSheet.create({
   cellPercentWrapper: {
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
+  },
+  cellPercentPointsWrapper: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
     paddingHorizontal: Spacing.medium2,
   },
   playerDoublesProfileImage: {
@@ -1148,7 +1152,7 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   completeButtonStyle: {
     position: Position.absolute,
-    bottom: rh(Spacing.spacing70),
+    bottom: rh(Spacing.spacing88),
     alignSelf: Alignment.center,
   },
   pointsListStyle: {

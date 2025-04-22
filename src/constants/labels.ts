@@ -516,6 +516,7 @@ export const Labels = {
     passwordChangedMessage: 'Your password has been successfully changed',
     sentRequestOn: 'You sent a friend request on',
     receivedRequest: 'You’ve received a friend request',
+    friendSince: "Friends since",
     subscriptionScreen: {
       YourSubscription: 'Your subscription',
       subscriptions: 'Subscriptions',
@@ -677,7 +678,7 @@ export const Labels = {
     unfollow: 'Unfollow',
     block: 'Block',
     blockAccount: 'Block account',
-    unblockAccount: 'unBlock account',
+    unblockAccount: 'Unblock account',
     blocked: 'Blocked',
     blockList: 'Blocked account',
     report: 'Report account',
@@ -812,8 +813,8 @@ export const InputFieldError = {
 export const ActionBottons = {
   SEND_MESSAGE: 'Send message',
   CHECK_IN: 'Check in',
-  FIND_GAME: 'Explore games',
-  CREATE_GAROUP: 'Create Private Group',
-  CREATE_GAME: 'Create game',
-  EXPLORE_FREINDS: 'Explore Friends',
+  FIND_GAME: 'Find games',
+  CREATE_GAROUP: 'Create a Private Group',
+  CREATE_GAME: 'Create a pickup game',
+  EXPLORE_FREINDS: 'Find new friends',
 };

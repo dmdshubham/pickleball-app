@@ -606,7 +606,7 @@ const UserProfile = ({}) => {
                     data?.user_profile_counts?.num_of_groups ?? CountInt.count0
                   }
                   label={Labels.myAccount.myGroups}
-                  onPress={() => navigate(MESSAGE_FEED)}
+                  onPress={() => setIsComingSoonVisible(true)}
                   style={styles.topOptionsView}
                   labelStyle={styles.topOptionLabelStyle}
                 />

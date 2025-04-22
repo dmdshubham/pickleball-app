@@ -19,9 +19,10 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.arcticLime,
     borderRadius: BorderRadius.large6,
     paddingHorizontal: Spacing.medium2,
-    marginBottom: Spacing.medium4,
+    marginBottom: Spacing.xLarge1,
     alignItems: Alignment.center,
-    height: Height.height50,
+    height: Height.height56,
+    marginHorizontal: Spacing.medium4,
   },
   buttonText: {
     marginLeft: Spacing.medium4,

@@ -19,7 +19,10 @@ import {
   Color,
   Durations,
   FlexDirection,
+  Fonts,
+  FontSizes,
   Timeout,
+  ToastEnumType,
 } from '@constants/common';
 import {
   GROUP_CHANNEL,
@@ -72,6 +75,7 @@ import {
 import { resendInvite } from '@screens/UserProfile/reducers/handlePendingInviteSlice';
 import { deletePendingInvite } from '@screens/UserProfile/reducers/deletePendingInviteSlice';
 import * as screens from '@constants/screens';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -120,10 +124,12 @@ const UserProfileOther = ({}) => {
   }, []);
 
   const fetchUserProfileData = async () => {
+    setShowIndicator(true)
     const userDataRes = await getUserProfileDetails(userId);
     setUserData(userDataRes);
     setData(userDataRes?.get_user_response);
-    // setIsBlocked() // TODO: Missing key
+    setIsBlocked(userDataRes?.is_blocked)
+    setShowIndicator(false)
   };
 
   useEffect(() => {
@@ -150,6 +156,7 @@ const UserProfileOther = ({}) => {
     } else {
       handleBlockUser(userId);
     }
+    setIsBlocked((prevBlockState)=> !prevBlockState)
     setAlertModal(false);
   };
 
@@ -217,6 +224,7 @@ const UserProfileOther = ({}) => {
         friend_request_by_me: true,
       };
       setUserData(updatedUserData);
+      ShowGlobalToast('Labels.toast.sendRequest',ToastEnumType.success);
     } else {
       const updatedUserData = {
         ...userData,
@@ -224,6 +232,7 @@ const UserProfileOther = ({}) => {
       };
       setUserData(updatedUserData);
       dispatch(removeFriend(userId));
+      ShowGlobalToast('Labels.toast.unfriendUser',ToastEnumType.success);
     }
     getUserProfileDetails(userId);
   };
@@ -242,18 +251,20 @@ const UserProfileOther = ({}) => {
     }
   };
   const getAddress = () => {
-    const { city = '', state, country } = data;
     var completeAddress = '';
-    if (city) {
-      completeAddress += city;
-    }
-    const stateVar = state?.abbreviation ?? '';
-    if (stateVar) {
-      completeAddress += completeAddress ? `, ${stateVar}` : stateVar;
-    }
-    const countryVar = country?.abbreviation ?? '';
-    if (countryVar) {
-      completeAddress += completeAddress ? `, ${countryVar}` : countryVar;
+    if (data) {
+      const { city = '', state, country } = data;
+      if (city) {
+        completeAddress += city;
+      }
+      const stateVar = state?.abbreviation ?? '';
+      if (stateVar) {
+        completeAddress += completeAddress ? `, ${stateVar}` : stateVar;
+      }
+      const countryVar = country?.abbreviation ?? '';
+      if (countryVar) {
+        completeAddress += completeAddress ? `, ${countryVar}` : countryVar;
+      }
     }
     return completeAddress;
   };
@@ -282,6 +293,7 @@ const UserProfileOther = ({}) => {
 
   const handleResendInvite = () => {
     dispatch(resendInvite({ friend_user_id: userId }));
+    ShowGlobalToast('Labels.toast.resendRequest',ToastEnumType.success);
   };
 
   const confirmDeleteInvite = () => {
@@ -294,6 +306,7 @@ const UserProfileOther = ({}) => {
         friend_request_by_me: false,
       };
       setUserData(updatedUserData);
+      ShowGlobalToast('Labels.toast.deleteRequest',ToastEnumType.success);
     }, Durations.Low);
   };
 
@@ -322,6 +335,7 @@ const UserProfileOther = ({}) => {
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
+      {!showIndicator ?
       <ScrollView>
         <View style={styles.semiContainer}>
           <View style={styles.actionButtons}>
@@ -358,11 +372,7 @@ const UserProfileOther = ({}) => {
           </View>
           <View style={styles.addressContainer}>
             <Text
-              content={
-                data?.first_name
-                  ? data?.first_name + ' ' + data?.last_name
-                  : null
-              }
+              content={`${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''}`}
               style={styles.userNameFont}
             />
             <Text
@@ -374,12 +384,34 @@ const UserProfileOther = ({}) => {
               style={styles.userCountFont}
             />
           </View>
-          <View style={styles.addressContainer}>
-            {data?.city || data?.state ? (
+          {getAddress() ? (
+            <View style={styles.addressContainer}>
               <Text content={getAddress()} style={styles.userLocation} />
-            ) : null}
-          </View>
-
+            </View>
+          ) : null}
+          {userData?.is_friend && userData?.friends_count ? (
+            <View style={styles.friendsCount}>
+              <Text
+                content={userData?.friends_count ?? 0}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium1}
+              />
+              <Text
+                content={` ${t('Labels.exploreScreen.Friends')}`}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontSmall4}
+                color={Color.lightGrey}
+              />
+            </View>
+          ) : null}
+          {userData?.is_friend && userData?.friends_since ? (
+            <Text
+              content={`${t('Labels.myAccount.friendSince')} ${ formatDate(userData?.friends_since)}`}
+              fontFamily={Fonts.interRegular}
+              fontSize={FontSizes.fontSmall4}
+              color={Color.lightGrey}
+            />
+          ) : null}
           <View style={styles.actionButtons}>
             {!userData?.friend_request_by_user &&
             !userData?.friend_request_by_me ? (
@@ -486,8 +518,8 @@ const UserProfileOther = ({}) => {
             />
           </View>
         </View>
-      </ScrollView>
-
+      </ScrollView> : null 
+      }
       <AlertModal
         isSheetVisible={alertModal}
         setSheetVisible={setAlertModal}
@@ -553,12 +585,11 @@ const UserProfileOther = ({}) => {
 
       <ProfileOptionOthers
         isSheetVisible={isSheetVisible}
-        // blockUserId={blockUserId}
         setSheetVisible={setSheetVisible}
         onPressReport={onPressReport}
-        // selectedItem={selectedItem}
         onPressShare={onPressShare}
         onPressBlock={onPressBlock}
+        isBlocked={isBlocked}
       />
     </CommonSafeAreaView>
   );
