@@ -332,7 +332,10 @@ const Courts = ({
       />
 
       <View style={styles.contentContainer}>
-        <ActivityIndicatorComponent visible={loading} withModal={true} />
+        <ActivityIndicatorComponent
+          visible={loading}
+          withModal={isListView ? false : true}
+        />
 
         {!loading && isListView ? (
           <View style={styles.TextRowWrapper}>
