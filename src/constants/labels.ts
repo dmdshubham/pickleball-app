@@ -516,6 +516,7 @@ export const Labels = {
     passwordChangedMessage: 'Your password has been successfully changed',
     sentRequestOn: 'You sent a friend request on',
     receivedRequest: 'You’ve received a friend request',
+    friendSince: "Friends since",
     subscriptionScreen: {
       YourSubscription: 'Your subscription',
       subscriptions: 'Subscriptions',
@@ -677,7 +678,7 @@ export const Labels = {
     unfollow: 'Unfollow',
     block: 'Block',
     blockAccount: 'Block account',
-    unblockAccount: 'unBlock account',
+    unblockAccount: 'Unblock account',
     blocked: 'Blocked',
     blockList: 'Blocked account',
     report: 'Report account',
