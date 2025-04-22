@@ -28,6 +28,6 @@ export const styles = StyleSheet.create({
   },
   topHeaderContainer: {
     backgroundColor: Color.black,
-    paddingHorizontal: Spacing.xxSmall,
+    paddingHorizontal: Spacing.small1,
   },
 });
