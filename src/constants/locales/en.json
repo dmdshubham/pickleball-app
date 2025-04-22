@@ -984,8 +984,8 @@
       "publicPickupGame": "Public pickup game",
       "thankyouForAccepting": "Thank you for accepting the invite.",
       "nextGameDay": "Next game day: {{date}}",
-      "pleaseSetYourStatus": "Please set you status.",
-      "currentGameDayIsFull": "Looks like the current game day is full.",
+      "pleaseSetYourStatus": "Select your status below and click save.",
+      "currentGameDayIsFull": "The current game day is full. Select your status below and click save.",
       "info": "Info",
       "schedule": "Schedule",
       "ratings": "Ratings: {{ratings}}",
@@ -1021,7 +1021,8 @@
       "wantToPlayPublicGame": "This is a public pickup game. Do you want to play?",
       "singleGameDay": "Game day: {{date}}",
       "playingListIsFull": "The playing list if full. You’ve been added to the “Waiting” list",
-      "addedToPlayingList": "Congratulations! You’ve been added to the “Playing” list."
+      "addedToPlayingList": "Congratulations! You’ve been added to the “Playing” list.",
+      "selectStatusBelowAndClickSave": "Select {{status}} below and click save to change."
     },
     "toast": {
       "success": "Success",

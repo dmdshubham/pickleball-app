@@ -27,4 +27,7 @@ export const styles = StyleSheet.create({
   statusUpdateOption: {
     marginTop: Spacing.large3,
   },
+  selectYourStatusText: {
+    marginTop: Spacing.large3,
+  },
 });
