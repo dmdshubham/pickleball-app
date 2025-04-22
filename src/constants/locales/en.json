@@ -597,6 +597,7 @@
       "appearance": "Appearance",
       "sentRequestOn": "You sent a friend request on",
       "receivedRequest": "You’ve received a friend request",
+      "friendSince": "Friends since",
       "subscriptionScreen": {
         "YourSubscription": "Your subscription",
         "subscriptions": "Subscriptions",
@@ -801,6 +802,8 @@
       "unfollow": "Unfollow",
       "block": "Block",
       "unBlock": "Unblock",
+      "blockAccount": "Block account",
+      "unblockAccount": "Unblock account",
       "report": "Report",
       "confirmAction": "Are you sure you want to {action} this user?",
       "inappropriateBehaviour": "Inappropriate Behaviour",

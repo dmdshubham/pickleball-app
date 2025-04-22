@@ -233,4 +233,9 @@ export const styles = StyleSheet.create({
     lineHeight: Height.height24,
     color: Color.white,
   },
+  friendsCount: {
+    flexDirection: FlexDirection.row,
+    marginVertical: Spacing.small3,
+    alignItems: Alignment.center
+  },
 });
