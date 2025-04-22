@@ -19,6 +19,8 @@ import {
   Color,
   Durations,
   FlexDirection,
+  Fonts,
+  FontSizes,
   Timeout,
 } from '@constants/common';
 import {
@@ -120,10 +122,12 @@ const UserProfileOther = ({}) => {
   }, []);
 
   const fetchUserProfileData = async () => {
+    setShowIndicator(true)
     const userDataRes = await getUserProfileDetails(userId);
     setUserData(userDataRes);
     setData(userDataRes?.get_user_response);
-    // setIsBlocked() // TODO: Missing key
+    setIsBlocked(userDataRes?.is_blocked)
+    setShowIndicator(false)
   };
 
   useEffect(() => {
@@ -150,6 +154,7 @@ const UserProfileOther = ({}) => {
     } else {
       handleBlockUser(userId);
     }
+    setIsBlocked((prevBlockState)=> !prevBlockState)
     setAlertModal(false);
   };
 
@@ -242,18 +247,20 @@ const UserProfileOther = ({}) => {
     }
   };
   const getAddress = () => {
-    const { city = '', state, country } = data;
     var completeAddress = '';
-    if (city) {
-      completeAddress += city;
-    }
-    const stateVar = state?.abbreviation ?? '';
-    if (stateVar) {
-      completeAddress += completeAddress ? `, ${stateVar}` : stateVar;
-    }
-    const countryVar = country?.abbreviation ?? '';
-    if (countryVar) {
-      completeAddress += completeAddress ? `, ${countryVar}` : countryVar;
+    if (data) {
+      const { city = '', state, country } = data;
+      if (city) {
+        completeAddress += city;
+      }
+      const stateVar = state?.abbreviation ?? '';
+      if (stateVar) {
+        completeAddress += completeAddress ? `, ${stateVar}` : stateVar;
+      }
+      const countryVar = country?.abbreviation ?? '';
+      if (countryVar) {
+        completeAddress += completeAddress ? `, ${countryVar}` : countryVar;
+      }
     }
     return completeAddress;
   };
@@ -358,11 +365,7 @@ const UserProfileOther = ({}) => {
           </View>
           <View style={styles.addressContainer}>
             <Text
-              content={
-                data?.first_name
-                  ? data?.first_name + ' ' + data?.last_name
-                  : null
-              }
+              content={`${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''}`}
               style={styles.userNameFont}
             />
             <Text
@@ -374,12 +377,34 @@ const UserProfileOther = ({}) => {
               style={styles.userCountFont}
             />
           </View>
-          <View style={styles.addressContainer}>
-            {data?.city || data?.state ? (
+          {getAddress() ? (
+            <View style={styles.addressContainer}>
               <Text content={getAddress()} style={styles.userLocation} />
-            ) : null}
-          </View>
-
+            </View>
+          ) : null}
+          {userData?.is_friend && userData?.friends_count ? (
+            <View style={styles.friendsCount}>
+              <Text
+                content={userData?.friends_count ?? 0}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium1}
+              />
+              <Text
+                content={` ${t('Labels.exploreScreen.Friends')}`}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontSmall4}
+                color={Color.lightGrey}
+              />
+            </View>
+          ) : null}
+          {userData?.is_friend && userData?.friends_since ? (
+            <Text
+              content={`${t('Labels.myAccount.friendSince')} ${ formatDate(userData?.friends_since)}`}
+              fontFamily={Fonts.interRegular}
+              fontSize={FontSizes.fontSmall4}
+              color={Color.lightGrey}
+            />
+          ) : null}
           <View style={styles.actionButtons}>
             {!userData?.friend_request_by_user &&
             !userData?.friend_request_by_me ? (
@@ -553,12 +578,11 @@ const UserProfileOther = ({}) => {
 
       <ProfileOptionOthers
         isSheetVisible={isSheetVisible}
-        // blockUserId={blockUserId}
         setSheetVisible={setSheetVisible}
         onPressReport={onPressReport}
-        // selectedItem={selectedItem}
         onPressShare={onPressShare}
         onPressBlock={onPressBlock}
+        isBlocked={isBlocked}
       />
     </CommonSafeAreaView>
   );

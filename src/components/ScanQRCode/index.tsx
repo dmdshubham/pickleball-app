@@ -83,7 +83,7 @@ const ScanQRCodeComponent = ({
         <View style={scanQRStyles.headerContainer}>
           <Text
             style={scanQRStyles.titleTextStyle}
-            fontSize={rf(FontSizes.fontLarge2)}
+            fontSize={rf(FontSizes.fontMedium3)}
             content={
               fromUserProfile
                 ? 'Labels.myAccount.scanPlayerProfileQR'
