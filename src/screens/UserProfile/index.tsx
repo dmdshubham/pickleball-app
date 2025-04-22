@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
   View,
-  FlatList,
   Image,
   ScrollView,
   StyleSheet,
@@ -10,7 +9,7 @@ import {
 import Text from '@components/Text';
 import { styles } from './styles';
 import Header from '@components/Header';
-import { goBack, navigate, push } from '@utils/navUtils';
+import { goBack, navigate, push, replace } from '@utils/navUtils';
 import { CHAT_USER_DEFAULT_PIC, QrScanIcon } from '@assets/images';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import AlertModal from './component/AlertModal';
@@ -18,7 +17,6 @@ import ReportUserModal from './component/ReportUserModal';
 import {
   GameInviteLink,
   GroupInviteLink,
-  ProfileActivityData,
   UserProfileLink,
   CourtInviteLink,
 } from '../../data/DummyDataList';
@@ -26,7 +24,6 @@ import {
   DeepLinkType,
   Status,
   UserProfileEnum,
-  UserPlayingStatus,
 } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
@@ -41,13 +38,10 @@ import {
   ChatEnum,
   Color,
   CountInt,
-  DateFormat,
   FlexDirection,
-  Fonts,
   Height,
   PAYWALL_OFFERINGS,
   Percentages,
-  Spacing,
   Thickness,
   Timeout,
   ToastEnumType,
@@ -58,15 +52,14 @@ import {
   MY_ACCOUNT,
   USER_PROFILE,
   USER_PROFILE_FOLLOWER_LIST,
-  PICKUP_CREATED_GAMES,
   SET_STATUS_NAVIGATOR,
   BLOCKED_LIST,
   DUPR_CONNECTION,
   MY_GAMES,
   GAME_FEED,
-  MESSAGE_FEED,
   FRIENDS,
   PENDING_RESULTS,
+  USER_PROFILE_OTHER,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -83,9 +76,7 @@ import {
 } from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import EmptyStateComponent from './component/EmptyStateComponent';
 import useFollowUser from '@redux/hooks/useFollowUser';
-import UserPaddleList from './component/UserPaddleList';
 import { UserPaddleDataProps } from './types';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useBlockUser from './hooks/useBlockUser';
@@ -131,7 +122,6 @@ import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { presentPaywall } from '@utils/presentPaywall';
-import { EventTourneyStyles } from '@screens/EventsTourney/styles';
 import { ScanQrResponseTypes } from '../../types/common';
 
 const UserProfile = ({}) => {
@@ -142,7 +132,6 @@ const UserProfile = ({}) => {
   const route = useRoute();
   const { userId } = route?.params;
   const isLoggedinUser = checkIsLoginUser(userId);
-  const [selectedTab, setSelectedTab] = useState(UserProfileEnum.ACTIVITIES);
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [alertModal, setAlertModal] = useState(false);
   const [reportModal, setReportModal] = useState(false);
@@ -194,6 +183,16 @@ const UserProfile = ({}) => {
   const [successJoinGameContent, setSuccessJoinGameContent] =
     useState<string>('');
   const { userRatings, getUserRatings } = useGetUserRatings();
+
+  useEffect(()=>{
+    if(userId && !isLoggedinUser){
+      replace(USER_PROFILE_OTHER, {
+        userId: userId,
+      });
+    }
+  },[])
+
+
   useEffect(() => {
     if (isLoggedinUser) {
       setUserStatus(getStatusNameById(status));
@@ -527,6 +526,7 @@ const UserProfile = ({}) => {
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
+      {isLoggedinUser ?
       <ScrollView>
         <View style={styles.semiContainer}>
           <View style={styles.actionButtons}>
@@ -770,7 +770,8 @@ const UserProfile = ({}) => {
             </View>
           )}
         </View>
-      </ScrollView>
+      </ScrollView> : null
+    }
 
       {!data ? (
         loading || showIndicator ? (
