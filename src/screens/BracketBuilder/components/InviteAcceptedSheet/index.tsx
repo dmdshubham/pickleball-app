@@ -131,7 +131,7 @@ export const InviteAcceptedSheet = ({
               color={Color.textLight}
             />
           </View>
-          {isRepeated && gameDayInfo?.isWaiting && (
+          {isRepeated && !gameDayInfo?.isWaiting && (
             <Text
               fontFamily={Fonts.sfProRegular}
               fontSize={FontSizes.fontMedium1}
@@ -141,7 +141,7 @@ export const InviteAcceptedSheet = ({
               style={styles.selectYourStatusText}
             />
           )}
-          {isRepeated && !gameDayInfo?.isWaiting && (
+          {isRepeated && gameDayInfo?.isWaiting && (
             <Text
               fontFamily={Fonts.sfProRegular}
               fontSize={FontSizes.fontMedium1}
@@ -185,7 +185,7 @@ export const InviteAcceptedSheet = ({
                     : ButtonRole.transparentContainerYellow
                 }
                 title={
-                  currentGameDay?.is_waiting
+                  gameDayInfo?.isWaiting
                     ? 'Buttons.WAITING_LIST'
                     : 'Buttons.PLAYING'
                 }
@@ -285,7 +285,7 @@ export const PublicInviteAcceptedSheet = ({
               color={Color.textLight}
             />
           </View>
-          {isRepeated && (
+          {isRepeated && !gameDayInfo?.isWaiting && (
             <Text
               fontFamily={Fonts.sfProRegular}
               fontSize={FontSizes.fontMedium1}
@@ -295,7 +295,7 @@ export const PublicInviteAcceptedSheet = ({
               style={styles.currentGameDayFullText}
             />
           )}
-          {isRepeated && currentGameDay?.is_waiting && (
+          {isRepeated && gameDayInfo?.isWaiting && (
             <Text
               fontFamily={Fonts.sfProRegular}
               fontSize={FontSizes.fontMedium1}
@@ -328,7 +328,7 @@ export const PublicInviteAcceptedSheet = ({
                     : ButtonRole.transparentContainerYellow
                 }
                 title={
-                  currentGameDay?.is_waiting
+                  gameDayInfo?.isWaiting
                     ? 'Buttons.GO_TO_WAITING_LIST'
                     : 'Buttons.I_WANT_TO_PLAYING'
                 }
