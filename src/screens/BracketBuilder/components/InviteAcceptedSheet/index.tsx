@@ -113,7 +113,7 @@ export const InviteAcceptedSheet = ({
             content="Labels.brackets.thankyouForAccepting"
             color={Color.textLight}
           />
-          <View style={styles.rowContainer}>
+          <View style={styles.nextGameTextContainer}>
             <Text
               fontFamily={Fonts.sfProMedium}
               fontSize={FontSizes.fontMedium1}
@@ -121,7 +121,6 @@ export const InviteAcceptedSheet = ({
               content={t(gameDayText, {
                 date: '',
               })}
-              style={styles.nextGameDayText}
               additionalText=" "
             />
             <Text
@@ -130,19 +129,19 @@ export const InviteAcceptedSheet = ({
               lineHeight={Spacing.large3}
               content={nextGameDay}
               color={Color.textLight}
-              style={styles.nextGameDayText}
             />
           </View>
-          {isRepeated && (
+          {isRepeated && gameDayInfo?.isWaiting && (
             <Text
               fontFamily={Fonts.sfProRegular}
               fontSize={FontSizes.fontMedium1}
               lineHeight={Spacing.large3}
               content="Labels.brackets.pleaseSetYourStatus"
               color={Color.textLight}
+              style={styles.selectYourStatusText}
             />
           )}
-          {isRepeated && currentGameDay?.is_waiting && (
+          {isRepeated && !gameDayInfo?.isWaiting && (
             <Text
               fontFamily={Fonts.sfProRegular}
               fontSize={FontSizes.fontMedium1}
