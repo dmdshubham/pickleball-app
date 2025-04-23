@@ -1003,6 +1003,14 @@ export const canRemovePlayer = (
   return newCountInPlayerPool >= minRequired;
 };
 
+export const openInExternalBrowser = async (url:string) => {
+  const supported = await Linking.canOpenURL(url);
+  if (supported) {
+    Linking.openURL(url);
+  } else {
+    console.warn("Invalid URI: " + url);
+  }
+};
 export const getTimezoneString = (time: {
   utc_offset: string;
   name: string;

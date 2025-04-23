@@ -351,11 +351,14 @@
       "Website": "Website",
       "VenueName": "Venue Name *",
       "VanuePlaceholder": "E.g. Camilla’s Home Court",
-      "SearchCourtOfClub": "Search Court or club",
+      "SearchCourtOfClub": "Search Court or Club",
       "SearchGames": "Search Games",
       "SearchFriends": "Search Friends",
       "SearchLookingToPlay": "Search Looking to play",
-      "editSchedule": "Edit schedule"
+      "editSchedule": "Edit schedule",
+      "favorite": "Favorite",
+      "checkIn": "Check in",
+      "checkedIn": "Checked in"
     },
     "gameScreen": {
       "Game": "Game",
@@ -1065,7 +1068,6 @@
       "sendRequest": "Friend request sent successfully.",
       "deleteRequest": "Friend request deleted successfully.",
       "unfriendUser": "User unfriend successfully."
-
     }
   },
 

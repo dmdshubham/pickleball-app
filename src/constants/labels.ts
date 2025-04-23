@@ -66,10 +66,10 @@ export const Buttons = {
   SAVE_CHANGES: 'Save changes',
   DUPLICATE: 'Duplicate',
   YES: 'Yes',
-  FRIEND: "Friend",
-  UNFRIEND: "Unfriend",
-  CHAT: "Chat",
-  PENDING: "Pending",
+  FRIEND: 'Friend',
+  UNFRIEND: 'Unfriend',
+  CHAT: 'Chat',
+  PENDING: 'Pending',
 };
 
 export const Placeholders = {
@@ -148,7 +148,7 @@ export const Labels = {
     Welcome_to: 'Welcome to',
     Welcome_Note:
       'Login with an existing Pickleball.com account or sign up for a new account.',
-    Error_Message: "Your passwords don't match.",
+    Error_Message: 'Your passwords don\'t match.',
     Password_Length_Error: 'Your password must be at least 8 characters long',
     Welcome_Footer: 'PickleballGo is powered by Pickleball.com',
     Go_To_Login_Message:
@@ -205,7 +205,7 @@ export const Labels = {
     Step_Seven_Subeading: 'Select the courts you play at the most.',
     Cant_Find_Court: 'Can’t find your court? Add it now!',
     Add_Court: 'Add it now!',
-    No_Court_Note: "We don't have any courts listed in your area",
+    No_Court_Note: 'We don\'t have any courts listed in your area',
     TOP: 'top',
     Open_Email_Error: 'An error occurred',
     Location_Grated: 'Location Access granted!',
@@ -291,6 +291,9 @@ export const Labels = {
     ShowOnlyFavorites: 'Show only favorites',
     EmptyCourt: 'No Clubs or Courts available right now',
     nearByGames: 'nearByGames',
+    favorite: 'Favorite',
+    checkIn: 'Check in',
+    checkedIn: 'Checked in'
   },
   gameScreen: {
     Game: 'Game',
@@ -519,7 +522,7 @@ export const Labels = {
     passwordChangedMessage: 'Your password has been successfully changed',
     sentRequestOn: 'You sent a friend request on',
     receivedRequest: 'You’ve received a friend request',
-    friendSince: "Friends since",
+    friendSince: 'Friends since',
     subscriptionScreen: {
       YourSubscription: 'Your subscription',
       subscriptions: 'Subscriptions',
@@ -636,7 +639,7 @@ export const Labels = {
     Passport: 'passport',
     ShareWithFriends: 'Share this with your friends!',
     YourPassport: 'Your passport',
-    AddedPaddle: "You've added a paddle\nto your passport.",
+    AddedPaddle: 'You\'ve added a paddle\nto your passport.',
     Open: 'Open',
     FriendAddedPaddle: 'added a paddle to passport.',
   },
@@ -806,7 +809,7 @@ export const InputFieldError = {
   EMPTY_SURNAME: 'Please enter surname',
   EMPTY_HANDLE: 'Please enter handle nick name',
   VALID_EMAIL: 'Please enter valid email',
-  EMAIL_NOT_EXIST: "We don't have an account with that email",
+  EMAIL_NOT_EXIST: 'We don\'t have an account with that email',
   EMPTY_STUDENT_EMAIL: 'Please enter student email',
   VALID_STUDENT_EMAIL: 'Please enter valid student email',
   PASSWORD_NOT_MATCH: 'New password and confirm password do not match',

@@ -319,14 +319,10 @@ const Courts = ({
         isListView={isListView}
         placeholder={'Labels.exploreScreen.SearchCourtOfClub'}
       />
-
       <View style={styles.contentContainer}>
-        <ActivityIndicatorComponent
-          visible={loading}
-          withModal={isListView ? false : true}
-        />
+        <ActivityIndicatorComponent visible={loading} withModal={true} />
 
-        {!loading && isListView ? (
+        {isListView && (
           <View style={styles.TextRowWrapper}>
             <View style={styles.checkItemContainer}>
               <RNCheckBox callBack={handleCheckBox} value={isFavoriteChecked} />
@@ -353,7 +349,7 @@ const Courts = ({
               style={globalStyles.header3}
             />
           </View>
-        ) : null}
+        )}
         <View style={styles.subContainer}>
           {(!loading && filteredData?.length === Length.length0) ||
           filteredData === null ? (

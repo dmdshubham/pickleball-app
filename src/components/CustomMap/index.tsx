@@ -26,6 +26,7 @@ import {
 } from '../../assets/images';
 import { Court, CustomMapProps, Location } from '../../types/common';
 import { styles } from './styles';
+import ListItem from '@components/CourtsList/ListItem';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
 const milesToLatitudeDelta = (miles: number): number => miles / 69;
@@ -256,48 +257,13 @@ const CustomMap = ({
         <CustomBottomSheet
           closeActionSheet
           visible={isSheetVisible}
+          containerStyle={styles.modalColor}
           onClose={() => setSheetVisible(false)}>
           <View style={styles.bottomsheetView}>
-            <View style={styles.bottomsheetHeading}>
-              <Text
-                content={selectedCourt?.court_name}
-                color={Color.white}
-                fontSize={FontSizes.fontMedium5}
-                fontFamily={Fonts.workSansMedium}
-                style={styles.courtNameText}
-              />
-              {favCourtIds?.includes(selectedCourt?.location_id) ? (
-                <FavouriteSelected />
-              ) : (
-                <FavouriteUnselected />
-              )}
-            </View>
-            {selectedCourt?.courts_availabilities?.length > 0 ? (
-              <Text
-                content={`${getCourtAvailabilityMessage(selectedCourt)} • ${distance} km`}
-                links={[
-                  {
-                    text: t('Labels.common.Open'),
-                    onPress: () => {},
-                    style: {
-                      color: getCourtAvailabilityMessage(selectedCourt)
-                        ? Color.arcticLime
-                        : Color.white,
-                    },
-                  },
-                ]}
-                color={Color.white}
-                fontSize={FontSizes.fontMedium3}
-                fontFamily={Fonts.workSansMedium}
-                style={styles.opensText}
-              />
-            ) : null}
-            <Text
-              content={selectedCourt?.badges}
-              color={Color.white}
-              fontSize={FontSizes.fontSmall2}
-              fontFamily={Fonts.sfProRegular}
-              style={styles.payText}
+            <ListItem
+              item={selectedCourt}
+              handleToggleFavourite={() => {}}
+              favCourtIds={[]}
             />
           </View>
         </CustomBottomSheet>
