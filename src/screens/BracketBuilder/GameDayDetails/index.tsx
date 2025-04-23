@@ -133,7 +133,7 @@ const GameDayDetails = () => {
         isOrganiser: isOrganizer,
         gameFormatId: gameFormatId,
         gameDayId: gameDayId,
-        routeFrom: screens.GAME_DAY_DETAILS
+        routeFrom: screens.GAME_DAY_DETAILS,
       });
     } else {
       navigate(screens.GAME_DETAILS, {
@@ -165,7 +165,11 @@ const GameDayDetails = () => {
         containerStyle={gameDayInfoStyles.headerContainer}
         goBack={goBack}
         onPressRightText={goBack}
-        rightElement={<CrossIcon />}
+        rightElement={
+          <View style={gameDayInfoStyles.closeIconBG}>
+            <CrossIcon color={Color.black} />
+          </View>
+        }
         title={gameName}
         titleStyle={gameDayInfoStyles.headerTitleStyle}
       />

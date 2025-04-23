@@ -79,8 +79,14 @@ const PlayerList = () => {
   const route = useRoute<PlayerListRouteProp>();
   const { gameInvitations, setGameInvitationsData } = useGameRequest();
   const { dispatch } = useGetPickupGameDetails();
-  const { statusInfo, gameDayDate, gameDayId, gameId, isOrganizer, isGameDayComplete } =
-    route.params;
+  const {
+    statusInfo,
+    gameDayDate,
+    gameDayId,
+    gameId,
+    isOrganizer,
+    isGameDayComplete,
+  } = route.params;
   const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
   );
@@ -225,7 +231,8 @@ const PlayerList = () => {
             lineHeight={Spacing.large3}
             style={playerListStyles.playerNameTextStyle}
           />
-          {item.status !== BracketBuilderEnum.PENDING && !isGameDayComplete &&
+          {item.status !== BracketBuilderEnum.PENDING &&
+            !isGameDayComplete &&
             (userData?.uuid === item?.uuid || isOrganizer) && (
               <Button
                 role={ButtonRole.transparentContainerActiveGreen}
@@ -294,7 +301,9 @@ const PlayerList = () => {
           onPress={goBack}
           activeOpacity={Opacity.opacity9}
           style={playerListStyles.crossIconStyles}>
-          <CrossIcon />
+          <View style={playerListStyles.closeIconBG}>
+            <CrossIcon color={Color.black} />
+          </View>
         </TouchableOpacity>
       </View>
       <View style={playerListStyles.container}>
