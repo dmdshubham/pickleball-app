@@ -4,6 +4,7 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Percentages,
   Position,
   Spacing,
 } from '@constants/common';
@@ -70,4 +71,17 @@ export const styles = StyleSheet.create({
     lineHeight: FontSizes.fontLarge6,
     fontFamily: Fonts.workSansSemiBold,
   },
+  introPriceText: {
+   color: Color.aquaMarine1,
+   textDecorationLine: 'line-through'
+  },
+  priceContainer: {
+    width: Percentages.percent60,
+    marginVertical: Spacing.small4,
+  },
+  loader: { 
+    flex: 1, 
+    justifyContent: Alignment.center, 
+    alignItems: Alignment.center
+  }
 });

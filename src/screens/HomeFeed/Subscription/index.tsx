@@ -1,4 +1,4 @@
-import { ScrollView } from 'react-native';
+import { ActivityIndicator, AppState, ScrollView, View } from 'react-native';
 import Header from '@components/Header';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
@@ -6,39 +6,168 @@ import RenderSubscriptionList from './RenderSubscriptionList';
 import { FlatList } from 'react-native-gesture-handler';
 import RenderPlanList from './RenderPlanList';
 import { styles } from './styles';
-import {
-  PlanList,
-  SubscriptionList,
-  SubscriptionToggleBtnData,
-} from '../../../data/DummyDataList';
+import { PlanList } from '../../../data/DummyDataList';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { useEffect, useState } from 'react';
+import {
+  getActiveEntitlements,
+  getAvailablePackages,
+} from '@utils/presentPaywall';
+import Purchases from 'react-native-purchases';
+import { SubscriptionItem } from './types';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { SubscriptionType } from '@constants/common';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 const Subscription = () => {
+  const [subscriptionList, setSubscriptionList] = useState<SubscriptionItem[]>([]);
+  const [activeSubscriptionData, setActiveSubscriptionData] = useState<SubscriptionItem | null>(null);
+  const [activeProductId, setActiveProductId] = useState<string | null>(null);
+  const [activePackageType, setActivePackageType] = useState<string | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [purchaseInProgress, setPurchaseInProgress] = useState<boolean>(false);
+
+  const fetchSubscriptions = async () => {
+    try {
+      setLoading(true);
+      const active = await getActiveEntitlements();
+      const packages = await getAvailablePackages();
+
+      const activeProductIds = active?.map((ent) => ent.productIdentifier) ?? [];
+      const activePkg = packages.find((pkg) =>
+        activeProductIds.includes(pkg.product.identifier)
+      );
+
+      let currentActive: SubscriptionItem | null = null;
+
+      if (activePkg) {
+        const label = activePkg.packageType === SubscriptionType.ANNUAL ? SubscriptionType.YEARLY : SubscriptionType.MONTHLY_SMALL;
+        setActiveProductId(activePkg.product.identifier);
+        setActivePackageType(activePkg.packageType);
+
+        currentActive = {
+          label: label,
+          monthly: activePkg.packageType === SubscriptionType.ANNUAL
+            ? `${activePkg.product.pricePerMonthString} per month`
+            : '',
+          totalAmt: activePkg?.product?.priceString,
+          isSubscribed: true,
+          introPrice: activePkg.packageType === SubscriptionType.ANNUAL && activePkg.product.introPrice?.priceString,
+        };
+
+        setActiveSubscriptionData(currentActive);
+      } else {
+        setActiveProductId(null);
+        setActivePackageType(null);
+        setActiveSubscriptionData(null);
+      }
+
+      const mapped = packages
+        .filter(pkg => pkg.product.identifier !== activePkg?.product.identifier)
+        .map((pkg) => {
+          const label = pkg.packageType === SubscriptionType.ANNUAL ? SubscriptionType.YEARLY : SubscriptionType.MONTHLY_SMALL;
+          const { priceString, introPrice } = pkg.product;
+
+          return {
+            label,
+            monthly: pkg.packageType === SubscriptionType.ANNUAL
+              ? `₹ ${((pkg.product.pricePerYear || 0) / 12).toFixed(2)}/month`
+              : '',
+            totalAmt: pkg.packageType === SubscriptionType.ANNUAL
+              ? `${priceString}/year`
+              : `${priceString}/mo`,
+            isSubscribed: false,
+            isUpgrade: activePkg?.packageType === SubscriptionType.MONTHLY && pkg.packageType === SubscriptionType.ANNUAL,
+            introPrice: pkg.packageType === SubscriptionType.ANNUAL && introPrice?.priceString,
+          };
+        });
+
+      setSubscriptionList(mapped);
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.PURCHASE_FAILED);
+    } finally {
+      setLoading(false);
+      setPurchaseInProgress(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchSubscriptions();
+
+    const listener = async (customerInfo: any) => {
+      await fetchSubscriptions();
+    };
+
+    Purchases.addCustomerInfoUpdateListener(listener);
+
+    return () => {
+      Purchases.removeCustomerInfoUpdateListener(listener);
+    };
+  }, []);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        fetchSubscriptions(); // this willrefetch after user comes back
+      }
+    });
+
+    return () => {
+      subscription.remove();
+    };
+  }, []);
+
+  const handleSubscribeSuccess = async () => {
+    setPurchaseInProgress(true);
+  };
+
+  if (loading || purchaseInProgress) {
+    return (
+      <CommonSafeAreaView>
+        <Header title={'Buttons.BACK'} goBack={goBack} />
+        <View style={styles.loader}>
+          <ActivityIndicatorComponent visible={true} />
+        </View>
+      </CommonSafeAreaView>
+    );
+  }
+
   return (
     <CommonSafeAreaView>
       <Header title={'Buttons.BACK'} goBack={goBack} />
       <ScrollView nestedScrollEnabled={true} style={styles.subContainer}>
-        <Text
-          content={'Labels.myAccount.subscriptionScreen.YourSubscription'}
-          style={[styles.primaryText, globalStyles.marginBottom24]}
-        />
+        {activeSubscriptionData && (
+          <>
+            <Text
+              content={'Labels.myAccount.subscriptionScreen.YourSubscription'}
+              style={[styles.primaryText, globalStyles.marginBottom24]}
+            />
+            <RenderSubscriptionList {...activeSubscriptionData} isSubscribed />
+          </>
+        )}
 
-        <RenderSubscriptionList
-          {...SubscriptionToggleBtnData}
-          isSubscribed={true}
-        />
+        {subscriptionList.length > 0 && (
+          <>
+            <Text
+              content={'Labels.myAccount.subscriptionScreen.subscriptions'}
+              style={[styles.primaryText, globalStyles.marginBottom24]}
+            />
+            <FlatList
+              data={subscriptionList}
+              renderItem={({ item }) => (
+                <RenderSubscriptionList
+                  {...item}
+                  onSubscribeSuccess={handleSubscribeSuccess}
+                />
+              )}
+              keyExtractor={(item, index) => `${item.label}-${index}`}
+              scrollEnabled={false}
+            />
+          </>
+        )}
 
-        <Text
-          content={'Labels.myAccount.subscriptionScreen.subscriptions'}
-          style={[styles.primaryText, globalStyles.marginBottom24]}
-        />
-        <FlatList
-          data={SubscriptionList}
-          renderItem={({ item }) => <RenderSubscriptionList {...item} />}
-          keyExtractor={({ item, index }) => index + item}
-          scrollEnabled={false}
-        />
         <Text
           content={'Labels.myAccount.subscriptionScreen.allPlansInclude'}
           style={[styles.header2, globalStyles.marginBottom8]}
@@ -46,7 +175,7 @@ const Subscription = () => {
         <FlatList
           data={PlanList}
           renderItem={({ item }) => RenderPlanList({ item })}
-          keyExtractor={({ item, index }) => index + item}
+          keyExtractor={(item, index) => index.toString()}
           scrollEnabled={false}
         />
       </ScrollView>

@@ -575,7 +575,10 @@
         "note6": "Join unlimited groups. (Current limit is 5)",
         "note7": "Add private courts.",
         "note8": "Unique premium member discounts.",
-        "subscribe": "Subscribe"
+        "subscribe": "Subscribe",
+        "upgrade": "Upgrade",
+        "forFirstYear": "for the first year",
+        "subscriptionSuccess": "Subscribed successfully"
       },
       "qrCode": "QR Code",
       "blockedAccounts": "Blocked Accounts",

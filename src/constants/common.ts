@@ -464,6 +464,7 @@ export enum Width {
   width50 = 50,
   width60 = 60,
   width76 = 76,
+  width120 = 120,
   width180 = 180,
 }
 
@@ -1037,3 +1038,10 @@ export const pickupGameTabs = {
   final: 'final',
   stats: 'stats',
 };
+
+export const SubscriptionType = {
+  MONTHLY:'MONTHLY',
+  ANNUAL: 'ANNUAL',
+  YEARLY: 'Yearly',
+  MONTHLY_SMALL: 'Monthly',
+}

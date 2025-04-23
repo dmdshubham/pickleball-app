@@ -92,3 +92,35 @@ export const manageSubscriptions = async () => {
 //       requiredEntitlementIdentifier: 'pro',
 //     });
 // }
+
+export const getActiveEntitlements = async () => {
+    try {
+      const purchaserInfo = await Purchases.getCustomerInfo();
+      const entitlements = purchaserInfo.entitlements.active;
+  
+      const active = Object.values(entitlements);
+      return active.length > 0 ? active : null;
+    } catch (e) {
+      console.error('Error fetching purchaser info:', e);
+      return null;
+    }
+  };
+
+  export const getAvailablePackages = async () => {
+    try {
+      const offerings = await Purchases.getOfferings();
+      const currentOffering = offerings.current;
+  
+      if (currentOffering) {
+        const packages = currentOffering.availablePackages;
+        return packages;
+      }
+  
+      return [];
+    } catch (e) {
+      console.error('Error fetching offerings:', e);
+      return [];
+    }
+  };
+
+  

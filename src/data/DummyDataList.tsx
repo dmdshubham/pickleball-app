@@ -434,7 +434,6 @@ export const CourtInfo = {
 };
 
 export const SubscriptionList: RenderSubscriptionListProps[] = [
-  { label: 'Weekly', monthly: '$12/month', totalAmt: '$3.99/week' },
   { label: 'Yearly', monthly: '$5/month', totalAmt: '$69.99/year' },
   { label: 'Monthly', monthly: '$9.99/mo', totalAmt: '' },
 ];
