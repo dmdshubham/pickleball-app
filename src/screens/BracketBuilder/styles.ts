@@ -831,18 +831,11 @@ export const playerSearchModalStyles = StyleSheet.create({
     fontFamily: Fonts.interRegular,
   },
   rattingView: {
-    backgroundColor: Color.arcticLime,
-    position: Position.absolute,
-    bottom: CountInt.countMinus10,
-    alignItems: Alignment.center,
-    borderRadius: Spacing.spacing90,
-    borderWidth: BorderWidth.extraSmall1,
-    borderColor: Color.greyDark,
-    width: Spacing.xxxxLarge1,
+    paddingTop:Spacing.small2
   },
   rattingText: {
-    fontSize: FontSizes.fontSmall2,
-    color: Color.black,
+    fontSize: FontSizes.fontSmall4,
+    color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
   cityDetail: {
@@ -852,7 +845,6 @@ export const playerSearchModalStyles = StyleSheet.create({
   },
   userItemContainer: {
     flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
     paddingVertical: Spacing.medium2,
   },

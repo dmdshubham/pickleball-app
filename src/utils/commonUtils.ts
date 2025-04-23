@@ -1028,3 +1028,12 @@ export const canRemovePlayer = (
   // If player’s pool would fall below minimum, don't allow removal
   return newCountInPlayerPool >= minRequired;
 };
+
+export const openInExternalBrowser = async (url:string) => {
+  const supported = await Linking.canOpenURL(url);
+  if (supported) {
+    Linking.openURL(url);
+  } else {
+    console.warn("Invalid URI: " + url);
+  }
+};
