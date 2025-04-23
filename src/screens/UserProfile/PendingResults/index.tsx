@@ -35,7 +35,7 @@ const PendingResults = () => {
                 style={styles.descText}
               />
               <Text
-                content={'Labels.brackets.noPendingResults'}
+                content={'Labels.brackets.confirmScoreText'}
                 style={[styles.descText, styles.marginTopL2]}
               />
             </View>

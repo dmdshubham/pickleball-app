@@ -1000,6 +1000,7 @@
       "pendingResults": "Pending Results",
       "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” process in PickleballGo",
       "noPendingResults": "No pending results at the moment.",
+      "confirmScoreText": "The following games are not completed until ALL players in the match confirm the score.",
       "invitePLayers": "Invite players",
       "poolDescription": "This is the pool the player participated in",
       "winPercentInfo": "The percentage of wins based on all games played",
