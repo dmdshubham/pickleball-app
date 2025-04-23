@@ -35,13 +35,7 @@ const PublicGameCard = ({ item }) => {
   return (
     <TouchableOpacity
       onPress={() =>
-        onPressGameCard(
-          item?.uuid,
-          item?.is_organizer,
-          item?.upcoming_game_days?.[0]?.uuid
-            ? item?.upcoming_game_days?.[0]?.uuid
-            : item?.past_game_days?.[0]?.uuid,
-        )
+        onPressGameCard(item?.uuid, item?.is_organizer, item?.next_game_day_id)
       }>
       <Card cardStyle={styles.cardContainer}>
         <View style={styles.titleContainer}>
@@ -51,9 +45,11 @@ const PublicGameCard = ({ item }) => {
             numberOfLines={Length.length1}
             ellipsizeMode={EllipsizeMode.TAIL}
           />
-          <View style={styles.favView}>
-            <WhiteHeart />
-          </View>
+          {item?.is_organizer ? (
+            <View style={styles.favView}>
+              <WhiteHeart />
+            </View>
+          ) : null}
         </View>
 
         <View style={styles.dateTimeContainer}>
@@ -65,7 +61,7 @@ const PublicGameCard = ({ item }) => {
           />
         </View>
         <View style={styles.textView}>
-          <RatingRange />
+          <RatingRange color={Color.white} />
           <Text
             content={
               item?.rating_range_from === CountInt.countMinus1 ||
@@ -76,10 +72,9 @@ const PublicGameCard = ({ item }) => {
             style={styles.text}
           />
         </View>
-        <View
-          style={styles.thirdRow}>
+        <View style={styles.thirdRow}>
           <View style={styles.textView}>
-            <AgeRate />
+            <AgeRate color={Color.white} />
             <Text
               content={
                 item?.age_range_from === CountInt.countMinus1
@@ -95,22 +90,19 @@ const PublicGameCard = ({ item }) => {
         </View>
         <View style={styles.lastRow}>
           <View style={styles.textView}>
-            <Players />
+            <Players color={Color.white} />
             <Text
               content={`${item?.players_count} ${t('Labels.brackets.players')}`}
               style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
             />
           </View>
           {/** TODO: this is organiser name and not getting from the API */}
-          {/* <Text
-            content={`${item?.name}`}
-            style={[
-              styles.organiserName,
-              styles.organiserMore
-            ]}
+          <Text
+            content={`${item?.organizer_first_name} ${item?.organizer_last_name}`}
+            style={[styles.organiserName, styles.organiserMore]}
             numberOfLines={Length.length1}
             ellipsizeMode={EllipsizeMode.TAIL}
-          /> */}
+          />
         </View>
 
         {item.location_description ? (

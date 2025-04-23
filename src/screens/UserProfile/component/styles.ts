@@ -21,7 +21,7 @@ import { Overflow } from '@enums/ENUM';
 
 export const styles = StyleSheet.create({
   bottomsheetView: {
-    height: windowHeight / 4,
+    height: windowHeight / 5,
     marginTop: Spacing.large3,
     marginBottom: Spacing.xxxLarge4,
   },
@@ -29,6 +29,9 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
+  },
+  option: {
+    marginHorizontal: Spacing.large3,
   },
   editPhotoView: {
     paddingVertical: Spacing.medium1,

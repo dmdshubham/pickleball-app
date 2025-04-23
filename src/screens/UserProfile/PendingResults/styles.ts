@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   },
   descText: {
     fontFamily: Fonts.interRegular,
-    fontSize: FontSizes.fontSmall4,
+    fontSize: FontSizes.fontMedium1,
     color: Color.white,
     lineHeight: Height.height24,
     marginTop: Spacing.medium1,

@@ -76,6 +76,7 @@ const ExploreFeed = ({ route }) => {
         setSelectedOption(null);
         setIsSelectedOptionSet(true);
         navigation.setParams({ tabName: undefined });
+        navigation.setParams({ isUser: undefined });
       };
     }, []),
   );
@@ -84,7 +85,6 @@ const ExploreFeed = ({ route }) => {
     if (!isFocused) {
       return;
     }
-
     const tabName = route?.params?.tabName || Labels.exploreScreen.CourtAndClub;
     const tabMapping = {
       [Labels.exploreScreen.Games]: { label: Labels.exploreScreen.Games },
@@ -147,6 +147,7 @@ const ExploreFeed = ({ route }) => {
             refreshController={refreshController}
             locationChange={newLocation => locationChange(newLocation)}
             searchText={searchText}
+            isUser={route?.params?.isUser}
           />
         );
       case Labels.exploreScreen.Friends:

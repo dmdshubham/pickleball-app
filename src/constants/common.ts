@@ -86,6 +86,11 @@ export enum Color {
   transparentGrey90Per = 'rgba(103, 101, 109, 0.9)',
   velvetSmoke60Per = 'rgba(47, 43, 58, 0.5)',
   lightGray = '#717680',
+  purpleLogo = '#5925DC',
+  blueLogo = '#2970FF',
+  orangeLogo = '#FF6600',
+  lightOrangeLogo = '#FF692E',
+  redLogo = '#F63D68',
 }
 
 export enum POSITION {
@@ -158,6 +163,7 @@ export enum Spacing {
   small3 = 6,
   small4 = 8,
   medium1 = 10,
+  spacing11 = 11,
   medium2 = 12,
   medium3 = 14,
   medium4 = 16,
@@ -338,9 +344,14 @@ export enum DateFormat {
   dddd_MMM_DD = 'dddd MMM DD',
   D_MMMMM = 'D MMMM',
   H_MM_A_Z = 'h:mm A z',
-  ddd_MM_D_h_mmA_z = 'ddd, MMM D | h:mmA z',
+  ddd_MM_D_h_mmA_z = 'ddd, MMM D | h:mm A z',
   dddd_D = 'dddd D',
-  mmA_z_ddd_MM_D_h = 'h:mmA z | ddd, MMM D',
+  mmA_z_ddd_MM_D_h = 'h:mm A z | ddd, MMM D',
+  MMM_DD_h_MM_A_z = 'MMM DD, h:mm A z',
+  ddd_MMM_DD_h_MM_A_z = 'dddd MMM DD h:mm A z',
+  dddd = 'dddd',
+  MMM_DD_h_mm_A_z = 'MMM DD h:mm A z',
+  dddd_MMMM_DD = 'dddd MMMM DD'
 }
 
 export enum Alignment {
@@ -660,6 +671,8 @@ export enum SliceNames {
   resendInvite = 'resendInvite',
   deletePendingInvite = 'deletePendingInvite',
   friendsCount = 'friendsCount',
+  lookupRatings = 'lookupRatings',
+  lookupTimezones = 'lookupTimezones',
 }
 
 export enum GameType {
@@ -863,6 +876,7 @@ export const CountInt = {
   count11: 11,
   count15: 15,
   count16: 16,
+  count24: 24,
   count25: 25,
   count28: 28,
   count60: 60,

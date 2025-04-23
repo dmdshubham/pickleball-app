@@ -13,7 +13,12 @@ const useGetMyPickupGames = () => {
   const [page, setPage] = useState<number>(CountInt.count1);
   const [hasMoreData, setHasMoreData] = useState<boolean>(false);
 
-  const fetchMyGames = async (currentPage: number, gameListType: string) => {
+  const fetchMyGames = async (
+    currentPage: number,
+    gameListType: string,
+    isMainLoading = false,
+  ) => {
+    setLoading(isMainLoading);
     setPage(currentPage);
     try {
       const response = await getMyPickupGameCall(currentPage, gameListType);

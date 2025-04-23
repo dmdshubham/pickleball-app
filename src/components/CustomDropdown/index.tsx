@@ -13,11 +13,11 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 import styles from './styles';
-import TennisBallIcon from '@assets/images/tennisBallIcon';
 import Text from '@components/Text';
 import { ANIMATION_TYPE } from '@constants/enum';
 import ModalView from '@components/ModalView';
 import { DropdownItemProps, DropdownProps } from './Types';
+import globalStyles from '@styles/globalStyles';
 
 const CustomDropdown: React.FC<DropdownProps> = ({
   items,
@@ -112,6 +112,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
                     <TouchableOpacity
                       onPress={() => selectItem(item)}
                       style={{
+                        ...globalStyles.cardBorder,
                         ...styles.card,
                         ...itemContainer,
                       }}>

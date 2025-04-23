@@ -53,6 +53,7 @@ const InviteFriendsGroupContact = () => {
     joinGameStatus,
     loading: inviteLoading,
     pickupGameInviteFriendWithQRScan,
+    scanQrResponse,
   } = useGameInvite();
 
   const handleSelectItem = item => {
@@ -105,12 +106,7 @@ const InviteFriendsGroupContact = () => {
 
   const handleJoinFriendSuccess = () => {
     setShowSuccessModal(false);
-    navigate(screens.GAME_FEED);
-    setTimeout(() => {
-      navigate(screens.EXPLORE_FEED, {
-        tabName: Labels.exploreScreen.Games,
-      });
-    }, Timeout.timeout0);
+    goBack();
   };
   return (
     <SafeAreaView style={styles.safeAreaContianer}>
@@ -163,7 +159,7 @@ const InviteFriendsGroupContact = () => {
           isSheetVisible={showSuccessModal}
           onPressFilledButton={handleJoinFriendSuccess}
           content={t('Labels.brackets.addedUserToGame', {
-            userName: 'John Doe',
+            userName: `${scanQrResponse?.first_name} ${scanQrResponse?.last_name}`,
           })}>
           <Text
             fontFamily={Fonts.sfProRegular}

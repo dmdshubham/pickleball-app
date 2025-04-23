@@ -21,13 +21,6 @@ export const styles = StyleSheet.create({
   currentGameDayFullText: {
     marginTop: Spacing.medium4,
   },
-  nextGameDayText: {
-    marginTop: Spacing.large3,
-  },
-  rowContainer: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-  },
   updateSheetHeader: {
     paddingHorizontal: Spacing.medium4,
     paddingVertical: Spacing.medium2,
@@ -39,5 +32,11 @@ export const styles = StyleSheet.create({
   sheetContentWrapper: {
     paddingHorizontal: Spacing.large3,
     paddingBottom: Spacing.large3,
+  },
+  nextGameTextContainer: {
+    marginTop: Spacing.large3,
+  },
+  selectYourStatusText: {
+    marginTop: Spacing.large3,
   },
 });

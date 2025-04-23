@@ -311,6 +311,8 @@ export interface GamesCreatedProps {
     user_status: string;
   };
   isInviteEnable?: boolean;
+  isPrivateGame?: boolean
+  isRepeated?: boolean
 }
 
 export interface PickupCreatedGamesParams {
@@ -574,9 +576,13 @@ export interface InviteAcceptResponseTypes {
     Status: string;
     PoolMaxCourt: number;
     PoolSize: string;
+    player_count: number;
+    user_status: string;
+    is_waiting: boolean;
   };
-  is_waiting: boolean;
   max_player: number;
+  first_name: string;
+  last_name: string;
 }
 
 export type courtTabId = 'details' | 'schedule' | 'chat';

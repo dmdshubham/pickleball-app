@@ -266,6 +266,10 @@ export const checkValidField = ({
   surNameVal,
   setNameError,
   setSurnameError,
+  city,
+  zip,
+  setCityError,
+  setZipError,
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
@@ -274,6 +278,12 @@ export const checkValidField = ({
       break;
     case surNameVal === '':
       setSurnameError('InputFieldError.EMPTY_SURNAME');
+      break;
+    case city === '':
+      setCityError('InputFieldError.EMPTY_CITY_ERROR');
+      break;
+    case zip === '':
+      setZipError('InputFieldError.EMPTY_ZIP_ERROR');
       break;
     default:
       updateUserDetails();
@@ -953,7 +963,7 @@ export const getLocationAndTime = (
   timeAgoHours?: string,
 ): string => {
   const location = city && state ? `${city}, ${state}` : state || city || '';
-  const time = timeAgoHours ? `${timeAgoHours}d` : 'now';
+  const time = timeAgoHours ? timeAgoShort(timeAgoHours) : 'now';
 
   return location ? `${location} • ${time}` : time;
 };

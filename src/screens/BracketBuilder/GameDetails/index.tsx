@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import { useSelector } from 'react-redux';
 import { get } from 'lodash';
 import { RouteProp, useIsFocused, useRoute } from '@react-navigation/native';
@@ -18,7 +18,6 @@ import {
   ArrowCircleRight,
   CalendarYellow,
   CHAT_USER_DEFAULT_PIC,
-  CrossIcon,
   DeleteTrashIcon,
   PencilCircleIcon,
 } from '@assets/images';
@@ -48,16 +47,16 @@ import {
   GameRequestStatus,
   PickupGameStatusType,
   Status,
+  Times,
   updateStatusApiEnum,
 } from '@enums/ENUM';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Button from '@components/Button';
-import CheckYellow from '@assets/images/checkYellow';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { RootState } from '@redux/store';
-import { GetPickupGameTypes } from '../../../types/common';
+import { GetPickupGameTypes, ScanQrResponseTypes } from '../../../types/common';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { GameDayTypeProps, InvitationComponentTypeProps } from '../types';
+import { GameDayTypeProps } from '../types';
 import { GameInfoStyles } from './styles';
 import {
   putUpdateGameDayStatus,
@@ -69,8 +68,16 @@ import GameDetailsScheduleInfo from './components/GameDetailsScheduleInfo';
 import { UserStatusComponent } from './components/UserStatusComponent';
 import { StatusUpdateSheet } from '../components/StatusUpdateSheet';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
-import { InviteAcceptedSheet } from '../components/InviteAcceptedSheet';
+import {
+  InviteAcceptedSheet,
+  PublicInviteAcceptedSheet,
+} from '../components/InviteAcceptedSheet';
 import { Labels } from '@constants/labels';
+import {
+  InvitationRequestComponent,
+  PublicInviteComponent,
+} from './components/InviteComponent';
+import { t } from 'i18next';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -92,7 +99,6 @@ interface ScheduleGameDayInfoProps {
 const GameDetails = () => {
   const route = useRoute<GameDetailsRouteProps>();
   const scrollViewRef = useRef<ScrollView>(null);
-
   const isFocused = useIsFocused();
   const {
     dispatch,
@@ -114,10 +120,14 @@ const GameDetails = () => {
   const [updateStatus, setUpdateStatus] = useState<string>('');
   const [statusSelected, setStatusSelected] = useState<boolean>(false);
   const [showDeleteAlert, setShowDeleteAlert] = useState<boolean>(false);
+  const [showGameDayPassedAlert, setShowGameDayPassedAlert] =
+    useState<boolean>(false);
   const [showInviteAcceptedSheet, setShowInviteAcceptedSheet] =
     useState<boolean>(false);
   const [gameDayStatusInfo, setGameDayStatusInfo] =
     useState<GameDayStatusInfoProps>();
+  const [showPublicInviteAcceptedSheet, setShowPublicInviteAcceptedSheet] =
+    useState<boolean>(false);
 
   useEffect(() => {
     if (gameDayId && gameId) {
@@ -182,57 +192,31 @@ const GameDetails = () => {
 
   const separatorLine = () => <View style={GameInfoStyles.separatorLine} />;
 
-  const InvitationComponent = ({
-    onPressAccept,
-    onPressDecline,
-  }: InvitationComponentTypeProps) => {
-    return (
-      <View style={GameInfoStyles.inviteContainer}>
-        <Text
-          lineHeight={Spacing.large3}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontMedium1}
-          content="Labels.brackets.youHaveBeenInvited"
-        />
-        <View style={GameInfoStyles.buttonRowWrapper}>
-          <Button
-            sideImageComponent={<CrossIcon />}
-            titleStyle={GameInfoStyles.inviteButtonTextStyle}
-            width={Percentages.percent48}
-            color={Color.white}
-            title="Buttons.DECLINE"
-            role={ButtonRole.transparentContainerYellow}
-            onPress={onPressDecline}
-            activeOpacity={Opacity.opacity8}
-          />
-          <Button
-            sideImageComponent={<CheckYellow color={Color.black} />}
-            width={Percentages.percent48}
-            titleStyle={GameInfoStyles.inviteButtonTextStyle}
-            color={Color.white}
-            title="Buttons.ACCEPT"
-            role={ButtonRole.primary}
-            onPress={onPressAccept}
-            activeOpacity={Opacity.opacity8}
-          />
-        </View>
-      </View>
-    );
-  };
+  const is24HoursPassed =
+    moment().diff(moment(currentGameDay?.StartTime), Times.HOURS) >=
+    CountInt.count24;
+
+  const isRepeatedGame =
+    pickupGameInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER ? false : true;
 
   const _handleGoToGameDay = useCallback(() => {
-    push(screens.PICKUP_CREATED_GAMES, {
-      gameId: pickupGameInfo?.uuid,
-      isOrganiser: isOrganizer,
-      gameFormatId: pickupGameInfo?.game_format_id,
-      gameDayId: currentGameDay?.UUID,
-    });
+    if (is24HoursPassed && !isRepeatedGame) {
+      setShowGameDayPassedAlert(true);
+    } else {
+      push(screens.PICKUP_CREATED_GAMES, {
+        gameId: pickupGameInfo?.uuid,
+        isOrganiser: isOrganizer,
+        gameFormatId: pickupGameInfo?.game_format_id,
+        gameDayId: currentGameDay?.UUID,
+      });
+    }
   }, [
     navigate,
     currentGameDay?.UUID,
     pickupGameInfo?.uuid,
     isOrganizer,
     pickupGameInfo?.game_format_id,
+    is24HoursPassed,
   ]);
 
   const isPastGameDay = pickupGameData?.past_game_days.some(
@@ -243,6 +227,9 @@ const GameDetails = () => {
     currentGameDay?.Status === PickupGameStatusType.GameComplete;
   const isGameDayStarted =
     currentGameDay?.Status === PickupGameStatusType.MatchStarted;
+  const isGameOptInOrCreated =
+    currentGameDay?.Status === PickupGameStatusType.OptIn ||
+    currentGameDay?.Status === PickupGameStatusType.PoolsCreated;
 
   const switchGameDay = (
     direction: DirectionEnum.PREV | DirectionEnum.NEXT,
@@ -342,6 +329,8 @@ const GameDetails = () => {
           setStatusSelected(false);
           setShowUpdateStatusSheet(false);
           setShowInviteAcceptedSheet(false);
+          setShowPublicInviteAcceptedSheet(false);
+          setUpdateStatus('');
         });
     }
   }, [
@@ -367,18 +356,21 @@ const GameDetails = () => {
           .then(res => {
             if (res.meta.requestStatus === Status.FULLFILLED) {
               if (status === GameRequestStatus.accepted) {
+                const resData = res.payload as ScanQrResponseTypes;
                 _handleSingleGameDayDetails(
                   currentGameDay?.UUID,
                   pickupGameInfo?.uuid,
                 );
                 setGameDayStatusInfo({
                   gameDayId: currentGameDay?.UUID,
-                  gameDayStartDate: currentGameDay?.StartTime,
+                  gameDayStartDate: resData?.next_game_day?.StartTime,
                   gameId: pickupGameInfo?.uuid,
-                  userStatus: currentGameDay?.user_status,
-                  isWaiting: currentGameDay?.is_waiting,
+                  userStatus: resData?.next_game_day?.user_status,
+                  isWaiting: resData?.next_game_day.is_waiting,
                 });
-                setShowInviteAcceptedSheet(true);
+                pickupGameInfo.set_private
+                  ? setShowInviteAcceptedSheet(true)
+                  : setShowPublicInviteAcceptedSheet(true);
               } else {
                 goBack();
               }
@@ -440,6 +432,53 @@ const GameDetails = () => {
     }
   };
 
+  const isPublicOrPrivate = pickupGameInfo?.set_private
+    ? 'Labels.addCourt.Private'
+    : 'Labels.addCourt.Public';
+
+  const renderStatusComponent = () => {
+    if (
+      routeFrom === BracketBuilderEnum.InviteCard &&
+      currentGameDay?.user_status === BracketBuilderEnum.PENDING
+    ) {
+      return (
+        <InvitationRequestComponent
+          onPressDecline={() => setShowDeclineModal(true)}
+          onPressAccept={() =>
+            _handleUpdateRequestStatus(GameRequestStatus.accepted)
+          }
+        />
+      );
+    } else if (!pickupGameInfo?.set_private && !currentGameDay?.user_status) {
+      return (
+        <PublicInviteComponent
+          onPressAccept={() => {
+            _handleUpdateRequestStatus(GameRequestStatus.accepted);
+          }}
+        />
+      );
+    } else {
+      return (
+        <UserStatusComponent
+          userStatus={currentGameDay?.user_status}
+          userData={userData}
+          onPressUpdate={() => {
+            _handleOnPressUpdate(false);
+          }}
+          isShowUpdateButton={!isGameDayStarted}
+        />
+      );
+    }
+  };
+
+  const deviceTimezone = moment.tz.guess();
+
+  const isEditEnabled =
+    isOrganizer &&
+    !isGameDayCompleted &&
+    !isGameDayStarted &&
+    !isGameOptInOrCreated;
+
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
       <Header
@@ -459,11 +498,7 @@ const GameDetails = () => {
         containerStyle={GameInfoStyles.headerContainerStyle}
         titleStyle={GameInfoStyles.backTitleStyle}
         title="Buttons.BACK"
-        rightElement={
-          isOrganizer && !isGameDayCompleted && !isGameDayStarted ? (
-            <PencilCircleIcon />
-          ) : null
-        }
+        rightElement={isEditEnabled ? <PencilCircleIcon /> : null}
         disabledHeaderRight={false}
         activeOpacity={Opacity.opacity8}
         onPressRightText={() => {
@@ -484,7 +519,7 @@ const GameDetails = () => {
           }
         }}
         otherElement={
-          isOrganizer ? (
+          isOrganizer && pickupGameData?.is_Delete_enabled ? (
             <View style={GameInfoStyles.trashIconBg}>
               <DeleteTrashIcon pathFill={Color.black} />
             </View>
@@ -539,6 +574,14 @@ const GameDetails = () => {
                         lineHeight={Spacing.large2}
                       />
                     </View>
+                    <Text
+                      content={isPublicOrPrivate}
+                      fontSize={FontSizes.fontSmall4}
+                      fontFamily={Fonts.workSansMedium}
+                      color={Color.arcticLime}
+                      lineHeight={Spacing.large2}
+                      style={GameInfoStyles.isPublicPrivateText}
+                    />
                   </View>
                   <Text
                     fontSize={FontSizes.fontMedium1}
@@ -625,25 +668,7 @@ const GameDetails = () => {
                 {!hidePlayerStatusInfo ? (
                   <>
                     {separatorLine()}
-                    {routeFrom === BracketBuilderEnum.InviteCard &&
-                    currentGameDay?.user_status ===
-                      BracketBuilderEnum.PENDING ? (
-                      <InvitationComponent
-                        onPressDecline={() => setShowDeclineModal(true)}
-                        onPressAccept={() =>
-                          _handleUpdateRequestStatus(GameRequestStatus.accepted)
-                        }
-                      />
-                    ) : (
-                      <UserStatusComponent
-                        userStatus={currentGameDay?.user_status}
-                        userData={userData}
-                        onPressUpdate={() => {
-                          _handleOnPressUpdate(false);
-                        }}
-                        isShowUpdateButton={!isGameDayStarted}
-                      />
-                    )}
+                    {renderStatusComponent()}
                     {separatorLine()}
                   </>
                 ) : null}
@@ -660,11 +685,15 @@ const GameDetails = () => {
                   }}
                   isOrganizer={isOrganizer}
                   disabled={
-                    routeFrom === BracketBuilderEnum.InviteCard &&
-                    currentGameDay?.user_status === BracketBuilderEnum.PENDING
+                    (routeFrom === BracketBuilderEnum.InviteCard &&
+                      currentGameDay?.user_status ===
+                        BracketBuilderEnum.PENDING) ||
+                    (!pickupGameInfo?.set_private &&
+                      !currentGameDay?.user_status)
                   }
-                  isGameComplete={isGameDayStarted || hidePlayerStatusInfo}
+                  isPastGameDay={isPastGameDay}
                   scrollViewRef={scrollViewRef}
+                  nextGameDay={pickupGameData?.upcoming_game_days[0]}
                 />
               </>
             </ScrollView>
@@ -715,9 +744,9 @@ const GameDetails = () => {
         onPressSaveButton={() => _handleUpdateGameDayStatus()}
         isLoading={isLoading}
         currentGameDay={currentGameDay}
-        nextGameDay={moment(currentGameDay?.StartTime).format(
-          DateFormat.dddd_MMM_DD,
-        )}
+        nextGameDay={moment(currentGameDay?.StartTime)
+          .tz(deviceTimezone)
+          .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
         updateStatus={updateStatus}
         onPressNotPlaying={() => {
           setUpdateStatus(updateStatusApiEnum.not_paying);
@@ -729,6 +758,47 @@ const GameDetails = () => {
             setUpdateStatus(updateStatusApiEnum.playing);
           }
         }}
+        isRepeated={
+          pickupGameInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER
+            ? false
+            : true
+        }
+        gameDayInfo={gameDayStatusInfo}
+      />
+      <PublicInviteAcceptedSheet
+        onClose={() => {
+          setShowPublicInviteAcceptedSheet(false);
+          setUpdateStatus('');
+        }}
+        visible={showPublicInviteAcceptedSheet}
+        onPressClose={() => {
+          setShowPublicInviteAcceptedSheet(false);
+          setUpdateStatus('');
+        }}
+        onPressCancelButton={() => {
+          setShowPublicInviteAcceptedSheet(false);
+          setUpdateStatus('');
+        }}
+        onPressSaveButton={() => _handleUpdateGameDayStatus()}
+        isLoading={isLoading}
+        currentGameDay={currentGameDay}
+        nextGameDay={moment(currentGameDay?.StartTime)
+          .tz(deviceTimezone)
+          .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
+        updateStatus={updateStatus}
+        onPressPlaying={() => {
+          if (currentGameDay?.is_waiting) {
+            setUpdateStatus(updateStatusApiEnum.waitlisted);
+          } else {
+            setUpdateStatus(updateStatusApiEnum.playing);
+          }
+        }}
+        gameDayInfo={gameDayStatusInfo}
+        isRepeated={
+          pickupGameInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER
+            ? false
+            : true
+        }
       />
       <CommonAlertModal
         showBlurBackground
@@ -777,8 +847,24 @@ const GameDetails = () => {
           fontSize={FontSizes.fontSmall4}
           fontFamily={Fonts.interRegular}
           content="Alert.deleteModalDescription"
+          lineHeight={Spacing.large2}
+          color={Color.white}
         />
       </CommonAlertModal>
+      <CommonAlertModal
+        hideFilledButton
+        transparentButtonTitle="Buttons.CLOSE"
+        onPressTransparentButton={() => setShowGameDayPassedAlert(false)}
+        isSheetVisible={showGameDayPassedAlert}
+        setSheetVisible={setShowGameDayPassedAlert}
+        showBlurBackground
+        buttonDirection={FlexDirection.column}
+        blurBackgroundColor={Color.velvetSmoke60Per}
+        content={t('Alert.gameDayPassed', {
+          date: moment(currentGameDay?.StartTime).format(DateFormat.ddd_MMM_DD),
+        })}
+        contentStyle={GameInfoStyles.gameDayPassedText}
+      />
     </CommonSafeAreaView>
   );
 };

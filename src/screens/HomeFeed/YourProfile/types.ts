@@ -12,6 +12,20 @@ export interface ValidationProps {
   setSurnameError: (val: string) => void;
   setStudentEmailError: (val: string) => void;
   updateUserDetails: () => void;
+  middleName: string;
+  setMiddleNameError: (val: string) => void;
+  nicknameVal: string;
+  address1: string;
+  address2: string;
+  city: string;
+  zip: string;
+  emailVal: string;
+  setemailError: (val: string) => void;
+  setNicknameError: (val: string) => void;
+  setAddress1Error: (val: string) => void;
+  setAddress2Error: (val: string) => void;
+  setCityError: (val: string) => void;
+  setZipError: (val: string) => void;
 }
 export interface PersonalDetailsProps {
   personalDetailsParams: PersonalDetailsParams;
@@ -53,6 +67,7 @@ export interface InputProps {
   label: string;
   error: string;
   hasLink?: boolean;
+  subLabel?: string;
   multiline?: boolean;
   style?: ViewStyle;
   inputStyle?: ViewStyle;

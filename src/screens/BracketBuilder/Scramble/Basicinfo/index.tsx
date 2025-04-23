@@ -56,7 +56,11 @@ import {
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { BracketCourtTypeProps } from '@screens/BracketBuilder/types';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
-import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  BracketFormatEnum,
+  CalendarGameType,
+} from '@enums/ENUM';
 import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import moment from 'moment';
@@ -273,9 +277,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       setLocation(
         pickupGameData?.pickup_game?.system_location_id != -1
           ? {
-            location_id: pickupGameData?.pickup_game?.system_location_id,
-            court_name: pickupGameData?.pickup_game?.location_description,
-          }
+              location_id: pickupGameData?.pickup_game?.system_location_id,
+              court_name: pickupGameData?.pickup_game?.location_description,
+            }
           : {},
       );
       setIsWaitingList(pickupGameData?.pickup_game?.use_waiting_list);
@@ -316,6 +320,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       if (defaultFormat) {
         setSelectedScoreFormat(defaultFormat.score_format_id);
         setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
+        setGender(scrambleGenderDummyData[0].value);
       }
     }
   }, [scoreFormat]);
@@ -326,7 +331,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     } else if (isEdit) {
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
     } else {
-      setRepeatEndValue('');
+      // Remove blank option for now as JSON suggest.
+      // setRepeatEndValue('');
     }
   }, [repeatValue]);
 
@@ -605,7 +611,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                   onPress={() => setOpenDeleteAlert(true)}
                 />
               ) : null}
-              <Button
+              {/* Remove duplicate button option */}
+              {/* <Button
                 rightImageComponent={<DuplicateIcon />}
                 iconColor={Color.chineseBlack}
                 width={Percentages.percent48}
@@ -613,7 +620,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 title={Buttons.DUPLICATE + ' '}
                 role={ButtonRole.transparentContainerYellow}
                 onPress={() => setOpenDuplicateAlert(true)}
-              />
+              /> */}
             </View>
           ) : null}
           <Text
@@ -784,12 +791,12 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             value={maxPlayer}
             placeholder={t('Labels.scramble.unlimited')}
             setValue={async val => {
-               // TODO: just for the testing purpose trigger the paywall
+              // TODO: just for the testing purpose trigger the paywall
               // time being commenting out and actual functionality will add lateron
               // if (val > 18) {
               //const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES);
               // } else {
-                setMaxPlayer(val);
+              setMaxPlayer(val);
               //}
             }}
             dropDownStyle={styles.dropDownStyle}
@@ -807,6 +814,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             setSelectedDate={setSelectedStartDate}
             setSelectedTime={setSelectedStartTime}
             selectedTime={selectedStartTime}
+            maxDate={moment()
+              .add(CountInt.count1, CalendarGameType.MONTH)
+              .valueOf()}
           />
 
           <Text
@@ -834,7 +844,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           />
 
           {repeatValue === BracketBuilderEnum.REPEAT_NEVER ||
-            repeatValue === '' ? null : (
+          repeatValue === '' ? null : (
             <>
               <Text
                 content={'Labels.scramble.endRepeat'}
@@ -1094,7 +1104,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         <View style={createAndPlayStyles.locationListContainer}>
           <AddCourt
             handleClose={() => setShowLocations(false)}
-            onSaveCourts={() => { }}
+            onSaveCourts={() => {}}
             singleSelectCourt={val => {
               setLocation(val);
               setShowLocations(false);

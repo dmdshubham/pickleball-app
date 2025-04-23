@@ -50,6 +50,7 @@ export interface UpdateDetailProps {
   setGender?: (val: string) => void;
   setAboutYourSelf?: (val: string) => void;
   setProfilePic?: (val: string) => void;
+  setStates?: (val: string) => void;
 }
 
 export interface UserDataProps {

@@ -3,7 +3,7 @@ import { View, FlatList } from 'react-native';
 import Header from '@components/Header';
 import { Labels } from '@constants/labels';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { goBack, navigate, replace } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import styles from './styles';
 import PlusYellowHeader from '@assets/images/plusYellowHeader';
 import CourtsList from '@components/CourtsList';
@@ -12,7 +12,6 @@ import {
   ADD_COURT_NAVIGATOR,
   ADD_NEW_COURT,
   CHAT_GROUP_COURTS,
-  LOGIN_WELCOME,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -25,9 +24,6 @@ import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import SignUpModal from '@components/SignUpModal';
-import { unAuthUser } from '@redux/reducers/authRoles';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '@redux/store';
 import { isGuestUser } from '@utils/authRoles';
 
 const ChatGroupCourts = () => {
@@ -41,7 +37,6 @@ const ChatGroupCourts = () => {
   const grpId = parseData?.group_id;
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
-  const dispatch = useDispatch<AppDispatch>();
   const isGuestLogin = isGuestUser();
 
   useEffect(() => {
@@ -103,12 +98,6 @@ const ChatGroupCourts = () => {
     });
   };
 
-  const _handleSignUp = () => {
-    setShowSignUpModal(false);
-    replace(LOGIN_WELCOME);
-    dispatch(unAuthUser());
-  };
-
   return (
     <CommonSafeAreaView>
       <Header
@@ -144,7 +133,6 @@ const ChatGroupCourts = () => {
       {showSignUpModal && (
         <SignUpModal
           handleClose={() => setShowSignUpModal(false)}
-          handleSignUp={_handleSignUp}
         />
       )}
     </CommonSafeAreaView>

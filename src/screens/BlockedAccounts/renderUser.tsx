@@ -9,13 +9,15 @@ import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Labels } from '@constants/labels';
 import { Color } from '@constants/common';
+import { push } from '@utils/navUtils';
+import { USER_PROFILE_OTHER } from '@constants/screens';
 
 const RenderUser = ({
   item,
   handleUnblock,
   title = Labels.myAccount.unblock,
   style = {},
-  onPressUser = () => {},
+  onPressUser = null,
 }: any) => {
   const { t } = useTranslation();
   const { userData } = useSelector(
@@ -63,17 +65,31 @@ const RenderUser = ({
   return (
     <View>
       <View style={[styles.userprofileView, style]}>
-        <View style={styles.contentContainer}>
-          <TouchableOpacity onPress={() => onPressUser()}>
-            <Image
-              source={
-                item?.profile_image
-                  ? { uri: item?.profile_image }
-                  : CHAT_USER_DEFAULT_PIC
-              }
-              style={styles.profileImageView}
-            />
-          </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.contentContainer}
+          onPress={() => {
+            if (onPressUser) {
+              onPressUser();
+              setTimeout(() => {
+                push(USER_PROFILE_OTHER, {
+                  userId: item?.uuid,
+                });
+              }, 200);
+            } else {
+              push(USER_PROFILE_OTHER, {
+                userId: item?.uuid,
+              });
+            }
+          }}>
+          <Image
+            source={
+              item?.profile_image
+                ? { uri: item?.profile_image }
+                : CHAT_USER_DEFAULT_PIC
+            }
+            style={styles.profileImageView}
+          />
+
           <View style={styles.detailContainer}>
             <Text
               content={item?.first_name + ' ' + item?.last_name}
@@ -102,7 +118,7 @@ const RenderUser = ({
               />
             ) : null}
           </View>
-        </View>
+        </TouchableOpacity>
         {renderButton()}
       </View>
     </View>

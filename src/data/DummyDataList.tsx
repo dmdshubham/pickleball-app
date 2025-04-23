@@ -1,8 +1,4 @@
 import {
-  Community,
-  CalendarYellow,
-  UserYellow,
-  Tournaments_near,
   DuplicateIcon,
   EditIconPencil,
   DeleteTrashIcon,
@@ -56,6 +52,7 @@ import CourtDetail from '@assets/images/court/courtDetail';
 import CourtChat from '@assets/images/court/courtChat';
 import CourtSchedule from '@assets/images/court/courtSchedule';
 import { ScheduleSection } from '@screens/MySchedule/Types';
+import ReportIcon from '@assets/images/reportIcon';
 import { RenderSubscriptionListProps } from '@screens/HomeFeed/Subscription/types';
 
 export const DUMMY_EVENT_LOGO =
@@ -279,29 +276,6 @@ export const SinglesNewsDummyList = [
     time: '9:00am - 10:00am',
     address: 'Loews Hotels Coronado Bay Resort',
     players: '3/4 players',
-  },
-];
-
-export const SignUpModalList = [
-  {
-    title: 'Join the community!',
-    desc: 'Join groups, chats and games or create your own.',
-    icon: <Community />,
-  },
-  {
-    title: 'Game requests',
-    desc: 'Get invited to games through your friends, groups and chats.',
-    icon: <Tournaments_near />,
-  },
-  {
-    title: 'Invite Friends',
-    desc: 'View their availability and organise games that suit their schedules.',
-    icon: <UserYellow />,
-  },
-  {
-    title: 'Personal Calendar',
-    desc: 'View your upcoming/past games.',
-    icon: <CalendarYellow />,
   },
 ];
 
@@ -667,6 +641,28 @@ export const FriendOption = [
     labelUnBlock: 'Unblock account',
   },
 ];
+
+export const profileMoreOptionData = [
+  {
+    id: '1',
+    icon: <ReportIcon />,
+    label: Labels.contacts.report,
+    key: ProfileEnum.report,
+  },
+  {
+    id: '2',
+    icon: <BlockIcon />,
+    label: Labels.contacts.blockAccount,
+    key: ProfileEnum.block,
+  },
+  {
+    id: '3',
+    icon: <ShareYellowIcon />,
+    label: Labels.contacts.share,
+    key: ProfileEnum.share,
+  },
+];
+
 export const ownProfileMoreOptionData = [
   {
     id: '1',
@@ -813,7 +809,7 @@ export const roundRobinBracketTypeDummyData = [
   // { label: 'Doubles', value: 1 }, //TODO : Remove for now as per discussion with json
   // { label: 'Mixed', value: 999 }, //TODO : Remove for now as per discussion with json
   { label: 'Singles', value: 2 },
-  { label: 'Skinny', value: 6 },
+  { label: 'Skinny Singles', value: 6 },
 ];
 
 export const scrambleGenderDummyData = [
@@ -835,9 +831,28 @@ export const maxPlayerData = Array.from({ length: Length.length31 }, (_, i) => {
 });
 export const scrambleStopAutomationPriorData = [
   { label: '30 minutes', value: '30 minutes' },
-  { label: '60 minutes', value: '60 minutes' },
-  { label: '90 minutes', value: '90 minutes' },
-  { label: '120 minutes', value: '120 minutes' },
+  { label: '1 Hour', value: '1 Hour' },
+  { label: '1.5 Hour', value: '1.5 Hour' },
+  { label: '2 Hours', value: '2 Hours' },
+  { label: '2.5 Hours', value: '2.5 Hours' },
+  { label: '3 Hours', value: '3 Hours' },
+  { label: '3.5 Hours', value: '3.5 Hours' },
+  { label: '4 Hours', value: '4 Hours' },
+  { label: '4.5 Hours', value: '4.5 Hours' },
+  { label: '5 Hours', value: '5 Hours' },
+  { label: '5.5 Hours', value: '5.5 Hours' },
+  { label: '6 Hours', value: '6 Hours' },
+  { label: '6.5 Hours', value: '6.5 Hours' },
+  { label: '7 Hours', value: '7 Hours' },
+  { label: '7.5 Hours', value: '7.5 Hours' },
+  { label: '8 Hours', value: '8 Hours' },
+  { label: '8.5 Hours', value: '8.5 Hours' },
+  { label: '9 Hours', value: '9 Hours' },
+  { label: '9.5 Hours', value: '9.5 Hours' },
+  { label: '10 Hours', value: '10 Hours' },
+  { label: '10.5 Hours', value: '10.5 Hours' },
+  { label: '11 Hours', value: '11 Hours' },
+  { label: '11.5 Hours', value: '11.5 Hours' },
 ];
 
 export const friendsDummyData = [
@@ -1176,7 +1191,7 @@ export const tabsWithRoundRobin = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'pools', label: 'Pools', icon: <PoolsIcon /> },
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
-  { id: 'stats', label: 'LeaderBoard', icon: <StatsIcon /> },
+  { id: 'stats', label: 'Leaderboard', icon: <StatsIcon /> },
   { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
   {
     id: 'invite',
@@ -1188,7 +1203,7 @@ export const tabsWithKingOfCourt = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'courts', label: 'Courts', icon: <PoolsIcon /> },
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
-  { id: 'stats', label: 'LeaderBoard', icon: <StatsIcon /> },
+  { id: 'stats', label: 'Leaderboard', icon: <StatsIcon /> },
   { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
   {
     id: 'invite',
@@ -1723,6 +1738,153 @@ export const filterCourtNumber = [
   },
 ];
 
+export const TimeZones = [
+  'UTC',
+  'Europe/London',
+  'Europe/Paris',
+  'Europe/Berlin',
+  'Europe/Moscow',
+  'Asia/Kolkata',
+  'Asia/Tokyo',
+  'Asia/Shanghai',
+  'Asia/Singapore',
+  'Asia/Dubai',
+  'Asia/Bangkok',
+  'Asia/Seoul',
+  'Australia/Sydney',
+  'Australia/Perth',
+  'America/New_York',
+  'America/Chicago',
+  'America/Denver',
+  'America/Los_Angeles',
+  'America/Toronto',
+  'America/Vancouver',
+  'America/Sao_Paulo',
+  'America/Mexico_City',
+  'America/Anchorage',
+  'America/Phoenix',
+  'Pacific/Honolulu',
+  'Pacific/Auckland',
+  'Pacific/Fiji',
+  'Africa/Johannesburg',
+  'Africa/Cairo',
+  'Africa/Nairobi',
+];
+export const TimeZoneList = [
+  {
+    abbreviation: 'UTC',
+    name: 'Coordinated Universal Time',
+    utcOffset: '+00:00',
+  },
+  {
+    abbreviation: 'GMT',
+    name: 'Greenwich Mean Time',
+    utcOffset: '+00:00',
+  },
+  {
+    abbreviation: 'EST',
+    name: 'Eastern Standard Time',
+    utcOffset: '-05:00',
+  },
+  {
+    abbreviation: 'EDT',
+    name: 'Eastern Daylight Time',
+    utcOffset: '-04:00',
+  },
+  {
+    abbreviation: 'CST',
+    name: 'Central Standard Time',
+    utcOffset: '-06:00',
+  },
+  {
+    abbreviation: 'CDT',
+    name: 'Central Daylight Time',
+    utcOffset: '-05:00',
+  },
+  {
+    abbreviation: 'MST',
+    name: 'Mountain Standard Time',
+    utcOffset: '-07:00',
+  },
+  {
+    abbreviation: 'MDT',
+    name: 'Mountain Daylight Time',
+    utcOffset: '-06:00',
+  },
+  {
+    abbreviation: 'PST',
+    name: 'Pacific Standard Time',
+    utcOffset: '-08:00',
+  },
+  {
+    abbreviation: 'PDT',
+    name: 'Pacific Daylight Time',
+    utcOffset: '-07:00',
+  },
+  {
+    abbreviation: 'AKST',
+    name: 'Alaska Standard Time',
+    utcOffset: '-09:00',
+  },
+  {
+    abbreviation: 'HST',
+    name: 'Hawaii Standard Time',
+    utcOffset: '-10:00',
+  },
+  {
+    abbreviation: 'IST',
+    name: 'Indian Standard Time',
+    utcOffset: '+05:30',
+  },
+  {
+    abbreviation: 'JST',
+    name: 'Japan Standard Time',
+    utcOffset: '+09:00',
+  },
+  {
+    abbreviation: 'KST',
+    name: 'Korea Standard Time',
+    utcOffset: '+09:00',
+  },
+  {
+    abbreviation: 'CST',
+    name: 'China Standard Time',
+    utcOffset: '+08:00',
+  },
+  {
+    abbreviation: 'AWST',
+    name: 'Australian Western Standard Time',
+    utcOffset: '+08:00',
+  },
+  {
+    abbreviation: 'AEST',
+    name: 'Australian Eastern Standard Time',
+    utcOffset: '+10:00',
+  },
+  {
+    abbreviation: 'CET',
+    name: 'Central European Time',
+    utcOffset: '+01:00',
+  },
+  {
+    abbreviation: 'CEST',
+    name: 'Central European Summer Time',
+    utcOffset: '+02:00',
+  },
+  {
+    abbreviation: 'EET',
+    name: 'Eastern European Time',
+    utcOffset: '+02:00',
+  },
+  {
+    abbreviation: 'BST',
+    name: 'British Summer Time',
+    utcOffset: '+01:00',
+  },
+];
+
+export const SuffixList = ['Jr', 'Sr', 'II', 'III', 'IV', 'V'];
+export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
 export const dummyPendingResults = [
   {
     id: '1',

@@ -115,7 +115,8 @@ const BracketPools = ({
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
 
   // STEP:5 Remove player API
-  const { optOutResponse, optOutPlayer } = useOptOutPlayerPool();
+  const { optOutResponse, setOptOutResponse, optOutPlayer } =
+    useOptOutPlayerPool();
 
   // STEP:6 Save group pool setting API
   const { savePoolSetting, saveSettingLoading } = useSavePoolSetting();
@@ -204,13 +205,27 @@ const BracketPools = ({
   }, [poolGameDayData]);
 
   useEffect(() => {
-    if (
-      optOutResponse ||
-      gameDayData?.Status !== PickupGameStatusType.MatchStarted
-    ) {
+    if (gameDayData?.Status !== PickupGameStatusType.MatchStarted) {
       GetPoolGameDay(gameDayId);
     }
-  }, [optOutResponse, gameDayData]);
+  }, [gameDayData]);
+
+  useEffect(() => {
+    if (optOutResponse) {
+      GetPoolGameDay(gameDayId);
+      setPoolsSizesList([]);
+      setPoolsCourtList([]);
+      setSelectedCourtPoolsValue();
+      setSelectedPoolsValue('');
+      GetOptimalGroupData(
+        gameDayId,
+        selectedCourtPoolsValue,
+        gameFormatId == CountInt.count1 ? true : false,
+      );
+      getGameDayDetails(gameId, gameDayId);
+      setOptOutResponse(false);
+    }
+  }, [optOutResponse]);
 
   useFocusEffect(
     useCallback(() => {
@@ -246,6 +261,9 @@ const BracketPools = ({
         })) || [];
 
       setPoolsCourtList(transformedCourts);
+      if (pickupOptimalGroupData?.courts.length === 1) {
+        selectAnyCourt(parseInt(pickupOptimalGroupData?.courts[0]));
+      }
     }
   }, [pickupOptimalGroupData]);
 
@@ -253,8 +271,8 @@ const BracketPools = ({
     setSelectedCourtPoolsValue(val);
     if (!pickupOptimalGroupData) return;
     if (val === CountInt.countMinus1) {
-      setPoolsSizesList(
-        pickupOptimalGroupData.optimal_groups.map(group => ({
+      const tempFilteredPools = pickupOptimalGroupData.optimal_groups.map(
+        group => ({
           label: group?.display_text,
           value: group?.display_text,
           group_size_x: group?.group_size_x,
@@ -262,13 +280,14 @@ const BracketPools = ({
           groups_x: group?.groups_x,
           groups_y: group?.groups_y,
           max_courts: group?.max_courts,
-        })),
+        }),
       );
+      setPoolsSizesList(tempFilteredPools);
       if (pickupOptimalGroupData.optimal_groups.length === CountInt.count1) {
         setSelectedPoolsValue(
           pickupOptimalGroupData.optimal_groups[0].display_text,
         );
-        const selectedPool = poolsSizesList.find(
+        const selectedPool = tempFilteredPools.find(
           pool =>
             pool.value ===
             pickupOptimalGroupData.optimal_groups[0].display_text,
@@ -282,21 +301,20 @@ const BracketPools = ({
       const filteredPools = pickupOptimalGroupData.optimal_groups.filter(
         group => String(group.max_courts) === String(val),
       );
-      setPoolsSizesList(
-        filteredPools.map(group => ({
-          label: group?.display_text,
-          value: group?.display_text,
-          group_size_x: group?.group_size_x,
-          group_size_y: group?.group_size_y,
-          groups_x: group?.groups_x,
-          groups_y: group?.groups_y,
-          max_courts: group?.max_courts,
-        })),
-      );
+      const tempFilteredPools = filteredPools.map(group => ({
+        label: group?.display_text,
+        value: group?.display_text,
+        group_size_x: group?.group_size_x,
+        group_size_y: group?.group_size_y,
+        groups_x: group?.groups_x,
+        groups_y: group?.groups_y,
+        max_courts: group?.max_courts,
+      }));
+      setPoolsSizesList(tempFilteredPools);
 
       if (filteredPools.length === CountInt.count1) {
         setSelectedPoolsValue(filteredPools[0].display_text);
-        const selectedPool = poolsSizesList.find(
+        const selectedPool = tempFilteredPools.find(
           pool => pool.value === filteredPools[0].display_text,
         );
         if (selectedPool) {
@@ -647,6 +665,7 @@ const BracketPools = ({
                       setValue={val => selectAnyCourt(val)}
                       data={poolsCourtList}
                       dropDownStyle={styles.bestOfPickerButton}
+                      placeholder={t('Labels.brackets.selectCourt')}
                       selectedTextStyle={
                         editableScoreCardStyles.selectedRoundOptionText
                       }
@@ -677,9 +696,7 @@ const BracketPools = ({
                       value={selectedPoolsValue}
                       setValue={val => handleSelectedPoolValueChange(val)}
                       data={poolsSizesList}
-                      disable={
-                        poolsSizesList.length === CountInt.count0 ? true : false
-                      }
+                      disable={!selectedCourtPoolsValue}
                       dropDownStyle={styles.bestOfPickerButton}
                       selectedTextStyle={
                         editableScoreCardStyles.selectedRoundOptionText

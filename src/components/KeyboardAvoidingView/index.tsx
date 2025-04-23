@@ -19,7 +19,7 @@ const KeyboardAvoidView = ({
   return (
     <KeyboardAvoidingView
       style={styles}
-      behavior={isiOS ? 'padding' : 'padding'}
+      behavior={isiOS ? 'padding' : null}
       keyboardVerticalOffset={
         isiOS
           ? (iosSpacing ?? CountInt.count0)

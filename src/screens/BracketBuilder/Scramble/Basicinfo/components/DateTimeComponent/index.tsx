@@ -4,7 +4,6 @@ import ModalView from '@components/ModalView';
 import Text from '@components/Text';
 import {
   Color,
-  CountInt,
   DateFormat,
   Dimension,
   Fonts,
@@ -13,8 +12,7 @@ import {
   Percentages,
 } from '@constants/common';
 import { ANIMATION_TYPE } from '@constants/enum';
-import { CalendarGameType, CalenderMode } from '@enums/ENUM';
-import { rf } from '@utils/commonUtils';
+import { CalenderMode } from '@enums/ENUM';
 import { t } from 'i18next';
 import moment from 'moment';
 import { default as React, useState } from 'react';
@@ -38,6 +36,7 @@ interface DateMonthComponentTypes {
   minimumDate: DateData | null;
   setSelectedTime: (val: string) => void;
   dateInputStyle?: ViewStyle;
+  maxDate: number | null;
 }
 
 const DateTimeComponent = ({
@@ -48,12 +47,10 @@ const DateTimeComponent = ({
   minimumTime,
   minimumDate,
   dateInputStyle,
+  maxDate,
 }: DateMonthComponentTypes) => {
   const [showCalendar, setShowCalendar] = useState<boolean>(false);
 
-  const maxDate = moment()
-    .add(CountInt.count1, CalendarGameType.MONTH)
-    .valueOf();
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isSelectedTime, setIsSelectedTime] = useState<Date>();
 

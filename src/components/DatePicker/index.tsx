@@ -83,12 +83,6 @@ const DatePicker = ({
     <View>
       <View style={styles.container}>
         <View style={styles.subContainer}>
-          <Text
-            content={'Labels.onboarding.Month'}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-            style={styles.textStyle}
-          />
           <RNPickerSelect
             onValueChange={value => setSelectedMonth(value)}
             items={months}
@@ -99,12 +93,6 @@ const DatePicker = ({
           />
         </View>
         <View style={styles.subContainer}>
-          <Text
-            content={'Labels.onboarding.Day'}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-            style={styles.textStyle}
-          />
           <RNPickerSelect
             onValueChange={value => setSelectedDay(value)}
             items={days}
@@ -115,12 +103,6 @@ const DatePicker = ({
           />
         </View>
         <View style={styles.subContainer}>
-          <Text
-            content={'Labels.onboarding.Year'}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-            style={styles.textStyle}
-          />
           <RNPickerSelect
             onValueChange={value => setSelectedYear(value)}
             items={years}

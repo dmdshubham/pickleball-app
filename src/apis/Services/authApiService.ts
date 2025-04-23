@@ -100,3 +100,13 @@ export const ssoForgotPasswordAPI = async (params: SsoForgotPasswordProps) => {
   const response = await postData(API_ENDPOINTS.SSO_FORGOT_PASSWORD, params);
   return response;
 };
+
+export const lookupRatingsAPI = async () => {
+  const response = await getData(API_ENDPOINTS.LOOKUP_RATINGS);
+  return response;
+};
+
+export const lookupTimezonesAPI = async () => {
+  const response = await getData(API_ENDPOINTS.LOOKUP_TIMEZONES);
+  return response;
+};

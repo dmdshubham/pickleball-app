@@ -63,10 +63,10 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
   },
   userImgView: {
-    height: Spacing.xLarge4,
-    width: Spacing.xLarge4,
+    height: Spacing.xxLarge3,
+    width: Spacing.xxLarge3,
     backgroundColor: Color.lightGrey,
-    borderRadius: BorderRadius.large1,
+    borderRadius: BorderRadius.large2,
     borderWidth: BorderWidth.borderWidth2,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
@@ -76,9 +76,9 @@ export const styles = StyleSheet.create({
     height: Dimension.xxxxSmall2,
   },
   userImageUrl: {
-    height: Spacing.xLarge1,
-    width: Spacing.xLarge1,
-    borderRadius: Spacing.large3 / 2,
+    height: Spacing.xxLarge1,
+    width: Spacing.xxLarge1,
+    borderRadius: Spacing.xxLarge1 / 2,
   },
   marginLeft16: { marginLeft: Spacing.medium4 },
   directionRow: {

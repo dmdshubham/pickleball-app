@@ -25,7 +25,7 @@ import {
   pickupGameTabs,
   Timeout,
 } from '@constants/common';
-import { PencilCircleIcon } from '@assets/images';
+import { DetailsIcon, PencilCircleIcon } from '@assets/images';
 import { goBack, navigate, pop, push } from '@utils/navUtils';
 import {
   getSingleGameDayDetails,
@@ -39,6 +39,7 @@ import {
   INVITE_FRIENDS_TAB,
   INVITE_PLAYERS_TAB,
   CREATE_AND_PLAY,
+  GAME_DETAILS,
 } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { GameInfoStyles } from '../GameDetails/styles';
@@ -229,6 +230,13 @@ const PickupCreatedGames = () => {
             }
             isOrganizer={isOrganiser}
             gameDayData={activeGameDayData}
+            isPrivateGame={pickupGameData?.pickup_game.set_private}
+            isRepeated={
+              pickupGameData?.pickup_game.repeated ===
+              BracketBuilderEnum.REPEAT_NEVER
+                ? false
+                : true
+            }
           />
         );
       case BracketBuilderEnum.POOLS:
@@ -416,6 +424,65 @@ const PickupCreatedGames = () => {
     activeGameDayData?.Status === PickupGameStatusType.GameComplete;
   const isGameDayStarted =
     activeGameDayData?.Status === PickupGameStatusType.MatchStarted;
+  const isGameOptInOrCreated =
+    activeGameDayData?.Status === PickupGameStatusType.OptIn ||
+    activeGameDayData?.Status === PickupGameStatusType.PoolsCreated;
+  const isShowEditIcon =
+    pickupGameInfo?.category_id === CountInt.count2 ||
+    pickupGameInfo?.category_id === CountInt.count3;
+
+  const renderHeaderIcon = () => {
+    if (
+      isOrganiser &&
+      isShowEditIcon &&
+      !isGameDayCompleted &&
+      !isGameDayStarted &&
+      !isGameOptInOrCreated
+    ) {
+      return <PencilCircleIcon />;
+    } else return <DetailsIcon />;
+  };
+
+  const _handleHeaderRightIcon = useCallback(() => {
+    if (pickupGameInfo?.category_id === CountInt.count1) {
+      navigate(GAME_DETAILS, {
+        gameDayId: activeGameDayData?.UUID,
+        gameId: activeGameDayData?.PickupGameUUID,
+        isOrganizer: isOrganiser,
+        routeFrom: PICKUP_CREATED_GAMES,
+      });
+    } else {
+      if (
+        isOrganiser &&
+        isShowEditIcon &&
+        !isGameDayCompleted &&
+        !isGameDayStarted &&
+        !isGameOptInOrCreated
+      ) {
+        navigate(CREATE_AND_PLAY, {
+          isEdit: true,
+          gameId: gameId,
+          gameFormatId: pickupGameInfo?.game_format_id,
+          routeFrom: routeFrom,
+        });
+      } else {
+        navigate(GAME_DETAILS, {
+          gameDayId: activeGameDayData?.UUID,
+          gameId: activeGameDayData?.PickupGameUUID,
+          isOrganizer: isOrganiser,
+          routeFrom: PICKUP_CREATED_GAMES,
+        });
+      }
+    }
+  }, [
+    pickupGameInfo?.category_id,
+    navigate,
+    isOrganiser,
+    gameId,
+    routeFrom,
+    activeGameDayData?.UUID,
+    activeGameDayData?.PickupGameUUID,
+  ]);
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -441,30 +508,10 @@ const PickupCreatedGames = () => {
             containerStyle={styles.topHeaderContainer}
             titleStyle={GameInfoStyles.backTitleStyle}
             title="Buttons.BACK"
-            rightElement={
-              isOrganiser && !isGameDayCompleted && !isGameDayStarted ? (
-                <PencilCircleIcon />
-              ) : null
-            }
+            rightElement={renderHeaderIcon()}
             disabledHeaderRight={false}
             activeOpacity={Opacity.opacity8}
-            onPressRightText={() => {
-              if (pickupGameInfo?.category_id === CountInt.count1) {
-                navigate(SCRAMBLE_BASIC_INFO, {
-                  gameFormatId: pickupGameInfo?.game_format_id,
-                  isEdit: true,
-                  gameId: gameId,
-                  routeFrom: routeFrom,
-                });
-              } else {
-                navigate(CREATE_AND_PLAY, {
-                  isEdit: true,
-                  gameId: gameId,
-                  gameFormatId: pickupGameInfo?.game_format_id,
-                  routeFrom: routeFrom,
-                });
-              }
-            }}
+            onPressRightText={_handleHeaderRightIcon}
           />
           <TabWithIconAndCalendar
             onPressInvite={() =>

@@ -838,7 +838,6 @@ export const playerSearchModalStyles = StyleSheet.create({
     borderRadius: Spacing.spacing90,
     borderWidth: BorderWidth.extraSmall1,
     borderColor: Color.greyDark,
-    height: Height.height16,
     width: Spacing.xxxxLarge1,
   },
   rattingText: {
@@ -1120,7 +1119,11 @@ export const leaderBoardStyles = StyleSheet.create({
   cellPercentWrapper: {
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    paddingHorizontal: Spacing.small3,
+  },
+  cellPercentPointsWrapper: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    paddingHorizontal: Spacing.medium2,
   },
   playerDoublesProfileImage: {
     height: Dimension.xSmall1,
@@ -1149,7 +1152,7 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   completeButtonStyle: {
     position: Position.absolute,
-    bottom: rh(Spacing.spacing70),
+    bottom: rh(Spacing.spacing88),
     alignSelf: Alignment.center,
   },
   pointsListStyle: {

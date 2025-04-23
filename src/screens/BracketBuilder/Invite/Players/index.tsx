@@ -94,7 +94,6 @@ const InvitePlayers = ({
     setPage,
     loading,
   } = usePickleballSearchPlayer();
-  console.log('🚀 ~ loading:', loading);
 
   useEffect(() => {
     setFilteredList(pickleballPlayerData);
