@@ -1,8 +1,4 @@
 import {
-  Community,
-  CalendarYellow,
-  UserYellow,
-  Tournaments_near,
   DuplicateIcon,
   EditIconPencil,
   DeleteTrashIcon,
@@ -280,29 +276,6 @@ export const SinglesNewsDummyList = [
     time: '9:00am - 10:00am',
     address: 'Loews Hotels Coronado Bay Resort',
     players: '3/4 players',
-  },
-];
-
-export const SignUpModalList = [
-  {
-    title: 'Join the community!',
-    desc: 'Join groups, chats and games or create your own.',
-    icon: <Community />,
-  },
-  {
-    title: 'Game requests',
-    desc: 'Get invited to games through your friends, groups and chats.',
-    icon: <Tournaments_near />,
-  },
-  {
-    title: 'Invite Friends',
-    desc: 'View their availability and organise games that suit their schedules.',
-    icon: <UserYellow />,
-  },
-  {
-    title: 'Personal Calendar',
-    desc: 'View your upcoming/past games.',
-    icon: <CalendarYellow />,
   },
 ];
 

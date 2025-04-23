@@ -103,12 +103,6 @@ const ChatGroupCourts = () => {
     });
   };
 
-  const _handleSignUp = () => {
-    setShowSignUpModal(false);
-    replace(LOGIN_WELCOME);
-    dispatch(unAuthUser());
-  };
-
   return (
     <CommonSafeAreaView>
       <Header
@@ -144,7 +138,6 @@ const ChatGroupCourts = () => {
       {showSignUpModal && (
         <SignUpModal
           handleClose={() => setShowSignUpModal(false)}
-          handleSignUp={_handleSignUp}
         />
       )}
     </CommonSafeAreaView>

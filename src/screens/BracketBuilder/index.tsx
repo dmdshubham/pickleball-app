@@ -88,12 +88,6 @@ const BracketBuilder = () => {
     }
   };
 
-  const handleNavigateSignup = () => {
-    setShowGuestModal(false);
-    replace(screens.LOGIN_WELCOME);
-    dispatch(unAuthUser());
-  };
-
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <View style={bracketBuilderStyles.wrapper}>
@@ -143,7 +137,6 @@ const BracketBuilder = () => {
       {showGuestModal ? (
         <SignUpModal
           handleClose={() => setShowGuestModal(false)}
-          handleSignUp={() => handleNavigateSignup()}
         />
       ) : null}
     </CommonSafeAreaView>

@@ -217,12 +217,6 @@ const Courts = ({
     });
   };
 
-  const _handleSignUp = useCallback(() => {
-    setShowSignUpModal(false);
-    replace(LOGIN_WELCOME);
-    dispatch(unAuthUser());
-  }, [dispatch]);
-
   useEffect(() => {
     if (searchText && courtsData?.Data) {
       const filteredResults = courtsData.Data.filter(court =>
@@ -484,7 +478,6 @@ const Courts = ({
         {showSignUpModal ? (
           <SignUpModal
             handleClose={() => setShowSignUpModal(false)}
-            handleSignUp={_handleSignUp}
           />
         ) : null}
       </View>
