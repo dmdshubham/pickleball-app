@@ -1002,3 +1002,10 @@ export const canRemovePlayer = (
   // If player’s pool would fall below minimum, don't allow removal
   return newCountInPlayerPool >= minRequired;
 };
+
+export const getTimezoneString = (time: {
+  utc_offset: string;
+  name: string;
+}) => {
+  return `(GMT${Number(time.utc_offset) > 0 ? '+' + time.utc_offset : time.utc_offset}) ${time.name} Standard Time`;
+};

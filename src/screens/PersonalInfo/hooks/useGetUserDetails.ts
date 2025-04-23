@@ -4,6 +4,7 @@ import { UpdateDetailProps } from '../types';
 import { getToken } from '@utils/storageUtils';
 import { AppDispatch, RootState } from '@redux/store';
 import { GenderFromPrefix } from '@constants/common';
+import { getTimezoneString } from '@utils/commonUtils';
 
 export const useGetUserDetails = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -65,8 +66,7 @@ export const useGetUserDetails = () => {
     setIsCityShow && setIsCityShow(userData?.show_city_to_public);
     setIsStateShow && setIsStateShow(userData?.show_state_to_public);
     setId && setId(userData?.timezone?.id);
-    setTimezone &&
-      setTimezone(userData?.timezone?.daylight_saving_abbreviation);
+    setTimezone && setTimezone(getTimezoneString(userData?.timezone));
     setNameSuffix && setNameSuffix(userData?.name_suffix);
   };
 
