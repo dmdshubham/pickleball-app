@@ -1,4 +1,4 @@
-import React, { Fragment, useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -11,18 +11,14 @@ import {
   GAME_FEED,
   CENTER_FEED,
   BRACKET_PICKUP_PICKLEBALL,
-  LOGIN_WELCOME,
   SCHEDULE,
 } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import CenterActionButtons from '@screens/CenterActionButtons';
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import ChatFeed from '@screens/Chats';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import SignUpModal from '@components/SignUpModal';
-import { unAuthUser } from '@redux/reducers/authRoles';
-import { replace } from '@utils/navUtils';
 import { BottomTabBarIconProps } from './../types/common';
 import { Color, Height } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
