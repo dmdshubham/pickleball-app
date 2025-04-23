@@ -832,9 +832,28 @@ export const maxPlayerData = Array.from({ length: Length.length31 }, (_, i) => {
 });
 export const scrambleStopAutomationPriorData = [
   { label: '30 minutes', value: '30 minutes' },
-  { label: '60 minutes', value: '60 minutes' },
-  { label: '90 minutes', value: '90 minutes' },
-  { label: '120 minutes', value: '120 minutes' },
+  { label: '1 Hour', value: '1 Hour' },
+  { label: '1.5 Hour', value: '1.5 Hour' },
+  { label: '2 Hours', value: '2 Hours' },
+  { label: '2.5 Hours', value: '2.5 Hours' },
+  { label: '3 Hours', value: '3 Hours' },
+  { label: '3.5 Hours', value: '3.5 Hours' },
+  { label: '4 Hours', value: '4 Hours' },
+  { label: '4.5 Hours', value: '4.5 Hours' },
+  { label: '5 Hours', value: '5 Hours' },
+  { label: '5.5 Hours', value: '5.5 Hours' },
+  { label: '6 Hours', value: '6 Hours' },
+  { label: '6.5 Hours', value: '6.5 Hours' },
+  { label: '7 Hours', value: '7 Hours' },
+  { label: '7.5 Hours', value: '7.5 Hours' },
+  { label: '8 Hours', value: '8 Hours' },
+  { label: '8.5 Hours', value: '8.5 Hours' },
+  { label: '9 Hours', value: '9 Hours' },
+  { label: '9.5 Hours', value: '9.5 Hours' },
+  { label: '10 Hours', value: '10 Hours' },
+  { label: '10.5 Hours', value: '10.5 Hours' },
+  { label: '11 Hours', value: '11 Hours' },
+  { label: '11.5 Hours', value: '11.5 Hours' },
 ];
 
 export const friendsDummyData = [
