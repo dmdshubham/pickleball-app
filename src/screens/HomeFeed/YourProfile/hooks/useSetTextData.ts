@@ -74,10 +74,11 @@ export const useSetTextData = () => {
   const [nameSuffix, setNameSuffix] = useState<string>(
     userData?.name_suffix ?? SuffixList[0],
   );
+
   const [timezone, setTimezone] = useState<string>(
-    (userData?.timezone?.iana_tz_identifier ?? lookupTimezone)
+    (userData?.timezone?.daylight_saving_abbreviation ?? lookupTimezone)
       ? lookupTimezone?.length
-        ? lookupTimezone[0]?.iana_tz_identifier
+        ? lookupTimezone[0]?.daylight_saving_abbreviation
         : null
       : null,
   );
@@ -114,7 +115,7 @@ export const useSetTextData = () => {
   useEffect(() => {
     const setAllTimeZone = () => {
       const tempTimeZone = lookupTimezone?.flatMap(
-        item => item?.iana_tz_identifier || [],
+        item => item?.daylight_saving_abbreviation || [],
       );
       setAllTimeZones(tempTimeZone);
     };

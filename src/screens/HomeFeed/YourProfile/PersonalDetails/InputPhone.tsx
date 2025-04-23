@@ -96,6 +96,7 @@ const InputPhone = ({
           keyboardType={KeyboardType.PHONE_PAD}
           inputStyle={styles.phoneNumber}
           maxLength={maxNumberLength}
+          keyboardType={'numeric'}
         />
       </View>
     </View>

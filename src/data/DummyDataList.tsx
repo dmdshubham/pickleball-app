@@ -1892,7 +1892,7 @@ export const TimeZoneList = [
   },
 ];
 
-export const SuffixList = ['Jr', 'Sr', 'II', 'III', 'IV', 'V'];
+export const SuffixList = ['', 'Jr', 'Sr', 'II', 'III', 'IV', 'V'];
 export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
 export const dummyPendingResults = [
   {
