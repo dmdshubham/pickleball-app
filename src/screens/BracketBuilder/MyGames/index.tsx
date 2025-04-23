@@ -307,22 +307,14 @@ const MyGames = () => {
             if (res.meta.requestStatus === Status.FULLFILLED) {
               if (status === GameRequestStatus.accepted) {
                 let acceptResponse = res.payload as InviteAcceptResponseTypes;
-                if (
-                  acceptResponse?.repeated === BracketBuilderEnum.REPEAT_NEVER
-                ) {
-                  setAcceptReqInfo({
-                    ...acceptResponse,
-                  });
-                  setGameDayStatusInfo({
-                    gameDayId: acceptResponse?.next_game_day.UUID,
-                    gameDayStartDate: acceptResponse?.next_game_day?.StartTime,
-                    gameId: acceptResponse?.next_game_day.PickupGameUUID,
-                    userStatus: acceptResponse?.next_game_day?.user_status,
-                    isWaiting: acceptResponse?.next_game_day.is_waiting,
-                  });
-                } else {
-                  setAcceptReqInfo(res?.payload as InviteAcceptResponseTypes);
-                }
+                setAcceptReqInfo(res?.payload as InviteAcceptResponseTypes);
+                setGameDayStatusInfo({
+                  gameDayId: acceptResponse?.next_game_day.UUID,
+                  gameDayStartDate: acceptResponse?.next_game_day?.StartTime,
+                  gameId: acceptResponse?.next_game_day.PickupGameUUID,
+                  userStatus: acceptResponse?.next_game_day?.user_status,
+                  isWaiting: acceptResponse?.next_game_day.is_waiting,
+                });
                 setCurrentGameDay({
                   is_waiting: acceptResponse?.next_game_day?.is_waiting,
                 });

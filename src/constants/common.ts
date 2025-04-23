@@ -352,6 +352,7 @@ export enum DateFormat {
   ddd_MMM_DD_h_MM_A_z = 'dddd MMM DD h:mm A z',
   dddd = 'dddd',
   MMM_DD_h_mm_A_z = 'MMM DD h:mm A z',
+  dddd_MMMM_DD = 'dddd MMMM DD'
 }
 
 export enum Alignment {

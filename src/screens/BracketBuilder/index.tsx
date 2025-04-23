@@ -15,7 +15,7 @@ import {
   // recordGameFormats,
 } from '../../data/DummyDataList';
 import { bracketBuilderStyles } from './styles';
-import { goBack, navigate, replace } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import { PickupCardItemProps, PickupGameFormatListProps } from './types';
 import { ArrowLeft, PickupPickleball } from '@assets/images';
 import { useDispatch, useSelector } from 'react-redux';
@@ -23,7 +23,6 @@ import { RootState } from '@redux/store';
 import ComingSoonModal from '@components/ComingSoonModal';
 import SignUpModal from '@components/SignUpModal';
 import { isGuestUser } from '@utils/authRoles';
-import { unAuthUser } from '@redux/reducers/authRoles';
 import TouchableOpacity from '@components/Touchable';
 import { Labels } from '@constants/labels';
 
@@ -88,12 +87,6 @@ const BracketBuilder = () => {
     }
   };
 
-  const handleNavigateSignup = () => {
-    setShowGuestModal(false);
-    replace(screens.LOGIN_WELCOME);
-    dispatch(unAuthUser());
-  };
-
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <View style={bracketBuilderStyles.wrapper}>
@@ -143,7 +136,6 @@ const BracketBuilder = () => {
       {showGuestModal ? (
         <SignUpModal
           handleClose={() => setShowGuestModal(false)}
-          handleSignUp={() => handleNavigateSignup()}
         />
       ) : null}
     </CommonSafeAreaView>

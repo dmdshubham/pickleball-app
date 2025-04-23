@@ -266,20 +266,10 @@ export const checkValidField = ({
   surNameVal,
   setNameError,
   setSurnameError,
-  middleName,
-  setMiddleNameError,
-  nicknameVal,
-  address1,
-  address2,
   city,
   zip,
-  setemailError,
-  setNicknameError,
-  setAddress1Error,
-  setAddress2Error,
   setCityError,
   setZipError,
-  emailVal,
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
@@ -289,28 +279,12 @@ export const checkValidField = ({
     case surNameVal === '':
       setSurnameError('InputFieldError.EMPTY_SURNAME');
       break;
-    case middleName === '':
-      setMiddleNameError('InputFieldError.EMPTY_MIDDLE_NAME_ERROR');
-      break;
-    case nicknameVal === '':
-      setNicknameError('InputFieldError.EMPTY_NICK_NAME_ERROR');
-      break;
-    case address1 === '':
-      setAddress1Error('InputFieldError.EMPTY_ADDRESS1_ERROR');
-      break;
-    case address2 === '':
-      setAddress2Error('InputFieldError.EMPTY_ADDRESS2_ERROR');
-      break;
     case city === '':
       setCityError('InputFieldError.EMPTY_CITY_ERROR');
       break;
     case zip === '':
       setZipError('InputFieldError.EMPTY_ZIP_ERROR');
       break;
-    case emailVal === '':
-      setemailError('InputFieldError.EMPTY_EMAIL_ERROR');
-      break;
-
     default:
       updateUserDetails();
   }
@@ -1036,4 +1010,10 @@ export const openInExternalBrowser = async (url:string) => {
   } else {
     console.warn("Invalid URI: " + url);
   }
+};
+export const getTimezoneString = (time: {
+  utc_offset: string;
+  name: string;
+}) => {
+  return `(GMT${Number(time.utc_offset) > 0 ? '+' + time.utc_offset : time.utc_offset}) ${time.name} Standard Time`;
 };

@@ -49,6 +49,8 @@ import moment from 'moment-timezone';
 import { useNearByGame } from '@hooks/useNearByGame';
 import { useFocusEffect } from '@react-navigation/native';
 import PublicGameCard from './PublicGameCard';
+import CalendarDateSelectModal from '@components/CalendarModal';
+import { DateData } from 'react-native-calendars';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -59,6 +61,10 @@ const GameFeed = () => {
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
   const [courtsData, setCourtData] = useState([]);
   const [showGuestModal, setShowGuestModal] = useState(false);
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<DateData>();
+  const [dateAndTime, setDateAndTime] = useState<string>('Labels.brackets.now');
+
   const { getGameCourtList, nearByGameData } = useExploreGame();
   const isGuestLogin = isGuestUser();
   const [ratingRangeData, setRatingRangeData] = useState(
@@ -77,6 +83,11 @@ const GameFeed = () => {
 
   const { data, getNearByGame, loading, clearData } = useNearByGame();
   useEffect(() => {
+    console.log(
+      'dateForm',
+      moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+    );
+
     const params = {
       page: CountInt.count1,
       limit: CountInt.count10,
@@ -92,6 +103,21 @@ const GameFeed = () => {
       };
     }, []),
   );
+
+  useEffect(() => {
+    if (selectedDate) {
+      console.log('selectedDate', selectedDate);
+
+      const selectedDateString = moment(selectedDate?.dateString); // pass string in format "YYYY-MM-DD"
+
+      const daysDiff = selectedDateString.diff(moment().startOf('day'), 'days');
+
+      setCount(daysDiff);
+      setDateForm(selectedDateString);
+      setDate(selectedDateString.format(DateFormat.ddd_MMM_DD));
+    }
+  }, [selectedDate]);
+
   useEffect(() => {
     setDateForm(moment().add(count, 'days'));
     setDate(moment().add(count, 'days').format(DateFormat.ddd_MMM_DD));
@@ -338,12 +364,33 @@ const GameFeed = () => {
           <TouchableOpacity onPress={() => changeDate(count - 1)}>
             <CircleBackButton icon={<LeftArrow />} />
           </TouchableOpacity>
-          <CalendarDateComponent date={date} />
+          <CalendarDateComponent
+            date={date}
+            onPress={() => setShowDatePicker(true)}
+          />
           <TouchableOpacity onPress={() => changeDate(count + 1)}>
             <CircleBackButton icon={<ArrowRight />} />
           </TouchableOpacity>
         </View>
       ) : null}
+      <CalendarDateSelectModal
+        onPressClose={() => setShowDatePicker(false)}
+        isVisible={showDatePicker}
+        initialDate={moment().toString()}
+        onDayPress={(day: DateData) => {
+          setSelectedDate(day);
+          setShowDatePicker(false);
+        }}
+        markedDates={{
+          [selectedDate?.dateString]: {
+            selected: true,
+            disableTouchEvent: true,
+          },
+        }}
+        selectedTime={val =>
+          setDateAndTime(moment(val).format(DateFormat.MMM_DD_YYY_h_MM_A))
+        }
+      />
     </View>
   );
 };

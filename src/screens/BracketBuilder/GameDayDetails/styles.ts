@@ -1,11 +1,13 @@
 import { StyleSheet } from 'react-native';
 import {
   Alignment,
+  BorderRadius,
   Color,
   Dimension,
   Flex,
   FlexDirection,
   FontSizes,
+  Height,
   Percentages,
   Spacing,
 } from '@constants/common';
@@ -50,5 +52,13 @@ export const gameDayInfoStyles = StyleSheet.create({
   },
   gameDayTimeTextStyle: {
     marginRight: Spacing.medium1,
+  },
+  closeIconBG: {
+    height: Height.height32,
+    width: Height.height32,
+    backgroundColor: Color.arcticLime,
+    borderRadius: Height.height32 / BorderRadius.small1,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
   },
 });

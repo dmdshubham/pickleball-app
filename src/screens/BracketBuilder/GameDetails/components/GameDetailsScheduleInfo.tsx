@@ -22,6 +22,7 @@ import {
 import {
   BracketBuilderEnum,
   GameDetailsTabsEnum,
+  PickupGameStatusType,
   ScrollableTabsEnum,
   Status,
 } from '@enums/ENUM';
@@ -67,7 +68,6 @@ interface GameDetailsScheduleInfoProps {
   }) => void;
   isOrganizer: boolean;
   disabled: boolean;
-  isGameComplete: boolean;
   scrollViewRef: any;
   isFocused?: boolean;
   nextGameDay?: {
@@ -77,6 +77,7 @@ interface GameDetailsScheduleInfoProps {
     user_status: string;
     is_waiting: boolean;
   };
+  isPastGameDay?: boolean;
 }
 interface IconWithTextContentProps {
   content: string;
@@ -167,9 +168,9 @@ const GameDetailsScheduleInfo = ({
   onPressUpdate,
   isOrganizer,
   disabled,
-  isGameComplete,
   scrollViewRef,
   isFocused,
+  isPastGameDay,
 }: GameDetailsScheduleInfoProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const [selectedTab, setSelectedTab] = useState<string>(
@@ -230,6 +231,12 @@ const GameDetailsScheduleInfo = ({
         }),
       )
     : [];
+
+  const hideStatusButton =
+    currentGameDayInfo?.Status === PickupGameStatusType.GameComplete ||
+    currentGameDayInfo?.Status === PickupGameStatusType.MatchStarted ||
+    currentGameDayInfo?.Status === PickupGameStatusType.OptIn ||
+    currentGameDayInfo?.Status === PickupGameStatusType.PoolsCreated;
 
   const copyToClipboard = () => {
     if (gameDetails?.location_description) {
@@ -391,7 +398,7 @@ const GameDetailsScheduleInfo = ({
                     gameId: gameDetails?.uuid,
                     gameDayId: currentGameDayInfo?.UUID,
                     isOrganizer: isOrganizer,
-                    isGameDayComplete: isGameComplete,
+                    hideStatusButton: hideStatusButton || isPastGameDay,
                   });
                 }}
                 key={idx}
@@ -420,7 +427,6 @@ const GameDetailsScheduleInfo = ({
               upcomingDaysData={scheduleGameDays}
               onPressUpdate={onPressUpdate}
               isOrganizer={isOrganizer}
-              isGameComplete={isGameComplete}
               scrollViewRef={scrollViewRef}
               isPrivateGame={gameDetails?.set_private}
             />

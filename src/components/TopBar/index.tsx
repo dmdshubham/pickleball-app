@@ -1,12 +1,13 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
-import { DefaultUserImg, MessageIcon, BlackBatIcon } from '@assets/images';
+import { DefaultBoyImg, DefaultGirlImg, MessageIcon } from '@assets/images';
 import { styles } from './styles';
 import {
   Color,
   Fonts,
   FontSizes,
+  GenderPrefix,
   PAYWALL_OFFERINGS,
   ResizeMode,
   Spacing,
@@ -14,7 +15,6 @@ import {
 import { isGuestUser } from '@utils/authRoles';
 import Superwall from '@superwall/react-native-superwall';
 import { SuperwallTypes } from '@enums/ENUM';
-import globalStyles from '@styles/globalStyles';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
 import { navigate } from '@utils/navUtils';
 import { MESSAGE_FEED } from '@constants/screens';
@@ -24,9 +24,9 @@ import { useSelector } from 'react-redux';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
-import useGetUserProfile from '@redux/hooks/useGetUserProfile';
 import { presentPaywall } from '@utils/presentPaywall';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 
 interface props {
   title: string | undefined;
@@ -36,6 +36,7 @@ interface props {
   navigateToMyAccount: () => void;
   imageUrl?: string;
   disabled?: boolean;
+  gender?: string;
 }
 
 const TopBar = ({
@@ -46,29 +47,44 @@ const TopBar = ({
   navigateToMyAccount,
   imageUrl,
   disabled,
+  gender
 }: props) => {
   const isGuestLogin = isGuestUser();
+  const [duprSingles, setDuprSingles] = useState<number | null>(null);
+  const [duprDoubles, setDuprDoubles] = useState<number | null>(null);
+  const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
+    number | null
+  >(null);
 
   const _handleSuperwall = useCallback(() => {
     Superwall.shared.register(SuperwallTypes.CAMPAIGN_TRIGGER);
   }, []);
-  const { userData } = useGetUserProfile();
+  const { userData, loading, error } = useSelector(
+    (state: RootState) => state.reducer.getUserDetails,
+  );
 
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false); // State to manage modal visibility
+  const { userRatings, getUserRatings } = useGetUserRatings();
 
-  const { userRatings } = useSelector(
-    state => state?.reducer?.getUserRatingsApi,
-  );
-  const doubles = fixUserDuprRating(
-    userRatings?.doubles ?? userData?.ratings?.singles,
-  );
-  const singles = fixUserDuprRating(
-    userRatings?.singles ?? userData?.ratings?.doubles,
-  );
-  const skinnySingles = fixUserDuprRating(
-    userRatings?.skinnySingles ?? userData?.skinny_singles_rating,
-  );
+  useEffect(() => {
+    if (userData?.ratings?.dupr_id) {
+      getUserRatings();
+    }
+  }, [userData?.ratings?.dupr_id]);
 
+  useEffect(() => {
+    if (userRatings) {
+      setDuprSingles(
+        fixUserDuprRating(userRatings?.singles ?? userData?.ratings?.singles),
+      );
+      setDuprDoubles(
+        fixUserDuprRating(userRatings?.doubles ?? userData?.ratings?.doubles),
+      );
+      setDuprSkinnySinglesRating(
+        fixUserDuprRating(userData?.skinny_singles_rating),
+      );
+    }
+  }, [userData, userRatings]);
   const { currentOffering } = useRevenueCatHook();
 
   return (
@@ -78,7 +94,7 @@ const TopBar = ({
           onPress={navigateToMyAccount}
           style={[
             styles.userImgView,
-            { borderColor: getUserStatusColor(availabilityText) },
+            !isGuestLogin ? { borderColor: getUserStatusColor(availabilityText) } : null,
           ]}>
           {imageUrl ? (
             <Image
@@ -86,14 +102,18 @@ const TopBar = ({
               resizeMode={ResizeMode.cover}
               style={styles.userImageUrl}
             />
+          ) :
+          gender === GenderPrefix.Female ? (
+            <DefaultGirlImg height={Spacing.xLarge1} width={Spacing.xLarge1}/>
           ) : (
-            <DefaultUserImg height={Spacing.large3} width={Spacing.large3} />
+            <DefaultBoyImg height={Spacing.xLarge1} width={Spacing.xLarge1}/>
           )}
         </TouchableOpacity>
         <TouchableOpacity
           onPress={navigateToMyAccount}
           style={styles.centerView}>
           <View style={styles.directionRow}>
+            {!isGuestLogin ? 
             <View
               style={[
                 styles.extraStyle,
@@ -111,7 +131,7 @@ const TopBar = ({
               ) : (
                 <Resting />
               )}
-            </View>
+            </View> : null}
             <Text
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontSmall4}
@@ -123,7 +143,10 @@ const TopBar = ({
           <Text
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontSmall4}
-            content={`D: ${doubles}  S: ${singles}  SS: ${skinnySingles}`}
+            content={!isGuestLogin ? 
+              `D: ${duprDoubles}  S: ${duprSingles}  SS: ${duprSkinnySinglesRating}` :
+              'Labels.homeFeed.Login_Discover'
+            }
             color={Color.tabUnselected}
           />
         </TouchableOpacity>

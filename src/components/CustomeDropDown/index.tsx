@@ -44,6 +44,7 @@ const CustomeDropDown = ({
       searchField="value"
       search={isSearchEnable}
       placeholder={placeholder}
+      autoScroll={false}
       value={value}
       onChange={item => {
         if (value !== item?.value) {

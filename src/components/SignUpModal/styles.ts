@@ -6,7 +6,8 @@ import {
   BorderRadius,
   Dimension,
   Thickness,
-  Alignment
+  Alignment,
+  FlexDirection
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -14,11 +15,11 @@ export const styles = StyleSheet.create({
     flex: Spacing.xSmall1,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    backgroundColor: Color.transparentGrey,
+    backgroundColor: Color.jetBlack,
   },
   modalView: {
-    width: Percentages.percent95,
-    backgroundColor: Color.black,
+    width: Percentages.percent90,
+    backgroundColor: Color.chineseBlack,
     borderRadius: BorderRadius.medium4,
     shadowColor: Color.black,
     shadowOffset: {
@@ -29,17 +30,31 @@ export const styles = StyleSheet.create({
     shadowRadius: BorderRadius.small2,
     elevation: Thickness.large1,
   },
-  flatlistStyle: {
-    gap: Spacing.medium4,
-  },
-  listMainStyle: {
-    marginTop: Spacing.medium2,
-    marginBottom: Percentages.percent20
+  topImg: {
+    alignItems: Alignment.center,
   },
   textView: {
-    padding: Spacing.large3
+    padding: Spacing.medium4
+  },
+  crossIcon: {
+    alignItems: Alignment.flex_end
+  },
+  title: {
+    textAlign: Alignment.center,
   },
   subHead: {
-    marginTop: Spacing.medium4
-  }
+    marginVertical: Spacing.medium4,
+    textAlign: Alignment.center,
+  },
+  btnLogin: {
+    flexDirection: FlexDirection.row,
+    justifyContent:Alignment.space_between,
+  },
+  spacing16: {
+    marginRight: Spacing.medium4,
+  },
+  LoginButtonIconStyle: { 
+    marginLeft: Spacing.medium1 
+  },
+
 });

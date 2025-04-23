@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import API_ENDPOINTS, { LOCATION_ENDPOINT } from '@apis/Config/apiEndpoints';
 import { getData, postData } from '@apis/Config/commonRequests';
 import { SearchLocationParamsProps } from '@apis/Types';
@@ -25,24 +24,31 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
 
   const limit = Length.length20;
 
- const queryParams = [
+  const queryParams = [
     params?.lat ? `centre_at_lat=${params.lat}` : '',
     params?.long ? `centre_at_long=${params.long}` : '',
     radius ? `radius_in_meters=${calculateRadiusInMeter(radius)}` : '',
     params?.page ? `page=${params.page}` : '',
     limit ? `limit=${limit}` : '',
+    params?.is_user_flag ? `is_user_flag=${params?.is_user_flag}` : '',
 
     amenities?.length ? `amenities=${amenities.join(',')}` : '',
-    surfaceFeatures?.length ? `surface_features=${surfaceFeatures.join(',')}` : '',
-    params?.club_or_court?.length ? `club_or_court=${params.club_or_court}` : '',
+    surfaceFeatures?.length
+      ? `surface_features=${surfaceFeatures.join(',')}`
+      : '',
+    params?.club_or_court?.length
+      ? `club_or_court=${params.club_or_court}`
+      : '',
     params?.access_types ? `access_types=${params.access_types}` : '',
-    params?.court_count_ranges ? `court_count_ranges=${params.court_count_ranges}` : '',
+    params?.court_count_ranges
+      ? `court_count_ranges=${params.court_count_ranges}`
+      : '',
     favs?.length ? `fav=${favs.join(',')}` : '',
-]
-  .filter(Boolean)
-  .join('&');
+  ]
+    .filter(Boolean)
+    .join('&');
   const response = await getData(
-    `${API_ENDPOINTS.COURT_LOCATION_SEARCH}?${queryParams}`
+    `${API_ENDPOINTS.COURT_LOCATION_SEARCH}?${queryParams}`,
   );
   return response;
 };
@@ -104,7 +110,9 @@ export const getCountryAPI = async () => {
   const response = await getData(`${API_ENDPOINTS.GET_COUNTRY}`);
   return response;
 };
-export const getStateAPI = async (params) => {
-  const response = await getData(`${API_ENDPOINTS.GET_STATES}?country=${params.country}`);
+export const getStateAPI = async params => {
+  const response = await getData(
+    `${API_ENDPOINTS.GET_STATES}?country=${params.country}`,
+  );
   return response;
 };

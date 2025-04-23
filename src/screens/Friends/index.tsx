@@ -8,7 +8,13 @@ import { goBack, navigate, push } from '@utils/navUtils';
 import { t } from 'i18next';
 import SearchBar from '@components/NewSearchBar';
 import { useEffect, useRef, useState } from 'react';
-import { Color, CountInt, Durations } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  Durations,
+  Timeout,
+  ToastEnumType,
+} from '@constants/common';
 import {
   PENDING_INVITE,
   REQUEST_LIST,
@@ -26,7 +32,7 @@ import {
 import NoDataComponent from '@components/NoDataComponent';
 import { useIsFocused } from '@react-navigation/native';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
-import { alertBox, getLocationAndTime } from '@utils/commonUtils';
+import { getLocationAndTime } from '@utils/commonUtils';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 import { getFriendsCount } from './reducers/getFriendsCountSlice';
@@ -37,6 +43,7 @@ import PaginationFooter from '@components/PaginationFooter';
 import { useGetFriends } from './hooks/useGetFriends';
 import { clearBlockUserState } from '@screens/UserProfile/reducers/blockUserSlice';
 import { clearUnblockUserState } from '@screens/UserProfile/reducers/unblockUserSlice';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -81,15 +88,17 @@ const Friends = () => {
 
   useEffect(() => {
     if (blockUserData?.success) {
-      alertBox({
-        title: t('Labels.myAccount.blocked'),
-        message: t('Labels.myAccount.accountBlockedMsg'),
-      });
+      ShowGlobalToast(
+        'Labels.myAccount.accountBlockedMsg',
+        ToastEnumType.success,
+        Timeout.timeout3Sec,
+      );
     } else if (unblockUserData?.success) {
-      alertBox({
-        title: t('Labels.myAccount.unblocked'),
-        message: t('Labels.myAccount.accountUnblockedMsg'),
-      });
+      ShowGlobalToast(
+        'Labels.myAccount.accountUnblockedMsg',
+        ToastEnumType.success,
+        Timeout.timeout3Sec,
+      );
     }
     return () => {
       dispatch(clearBlockUserState());
