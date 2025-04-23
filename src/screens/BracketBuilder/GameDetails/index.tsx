@@ -691,7 +691,7 @@ const GameDetails = () => {
                     (!pickupGameInfo?.set_private &&
                       !currentGameDay?.user_status)
                   }
-                  isGameComplete={isGameDayStarted || hidePlayerStatusInfo}
+                  isPastGameDay={isPastGameDay}
                   scrollViewRef={scrollViewRef}
                   nextGameDay={pickupGameData?.upcoming_game_days[0]}
                 />
