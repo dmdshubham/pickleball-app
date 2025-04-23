@@ -4,6 +4,7 @@ import styles from './styles';
 import { EventTourneyCardProps } from './Types';
 import Text from '@components/Text';
 import { Length, ResizeMode } from '@constants/common';
+import globalStyles from '@styles/globalStyles';
 
 const EventTourneyCard: React.FC<EventTourneyCardProps> = ({
   logo,
@@ -17,7 +18,7 @@ const EventTourneyCard: React.FC<EventTourneyCardProps> = ({
   customStyle = {},
 }) => {
   return (
-    <TouchableOpacity style={[styles.card, customStyle]} onPress={onPress}>
+    <TouchableOpacity style={[globalStyles.cardBorder, styles.card, customStyle]} onPress={onPress}>
       <View style={[styles.imageView, imageViewStyle]}>
         <Image
           source={{ uri: logo }}
