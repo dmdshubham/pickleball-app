@@ -306,7 +306,9 @@ const PlayerList = () => {
           onPress={goBack}
           activeOpacity={Opacity.opacity9}
           style={playerListStyles.crossIconStyles}>
-          <CrossIcon />
+          <View style={playerListStyles.closeIconBG}>
+            <CrossIcon color={Color.black} />
+          </View>
         </TouchableOpacity>
       </View>
       <View style={playerListStyles.container}>

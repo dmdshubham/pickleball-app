@@ -1,5 +1,6 @@
 import {
   Alignment,
+  BorderRadius,
   BorderWidth,
   Color,
   CountInt,
@@ -77,6 +78,14 @@ export const playerListStyles = StyleSheet.create({
   },
   indicatorContainer: {
     flex: Flex.flex1,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+  },
+  closeIconBG: {
+    height: Height.height32,
+    width: Height.height32,
+    backgroundColor: Color.arcticLime,
+    borderRadius: Height.height32 / BorderRadius.small1,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },

@@ -167,7 +167,11 @@ const GameDayDetails = () => {
         containerStyle={gameDayInfoStyles.headerContainer}
         goBack={goBack}
         onPressRightText={goBack}
-        rightElement={<CrossIcon />}
+        rightElement={
+          <View style={gameDayInfoStyles.closeIconBG}>
+            <CrossIcon color={Color.black} />
+          </View>
+        }
         title={gameName}
         titleStyle={gameDayInfoStyles.headerTitleStyle}
       />
