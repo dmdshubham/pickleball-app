@@ -14,6 +14,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { useLookupRatings } from './useLookupRatings';
 import { useLookupTimezones } from './useLookupTimezones';
+import { getTimezoneString } from '@utils/commonUtils';
 
 export const useSetTextData = () => {
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
@@ -75,16 +76,20 @@ export const useSetTextData = () => {
     userData?.name_suffix ?? SuffixList[0],
   );
 
-  const [timezone, setTimezone] = useState<string>(
-    (userData?.timezone?.daylight_saving_abbreviation ?? lookupTimezone)
+  const [timezone, setTimezone] = useState<string | null>(
+    (
+      userData?.timezone?.daylight_saving_abbreviation
+        ? getTimezoneString(userData?.timezone)
+        : lookupTimezone
+    )
       ? lookupTimezone?.length
-        ? lookupTimezone[0]?.daylight_saving_abbreviation
+        ? getTimezoneString(lookupTimezone[0])
         : null
       : null,
   );
   const [country, setCountry] = useState<string>(countries[0]);
   const [state, setState] = useState<string>(
-    allState?.state ? allState?.state[0] : '',
+    allState?.states ? allState?.states[0] : '',
   );
   const [doubles, setDoubles] = useState<string>('');
   const [singles, setSingles] = useState<string>('');
@@ -115,7 +120,7 @@ export const useSetTextData = () => {
   useEffect(() => {
     const setAllTimeZone = () => {
       const tempTimeZone = lookupTimezone?.flatMap(
-        item => item?.daylight_saving_abbreviation || [],
+        item => getTimezoneString(item) || [],
       );
       setAllTimeZones(tempTimeZone);
     };
@@ -139,6 +144,10 @@ export const useSetTextData = () => {
       getAllState({ country: country });
     }
   }, [country]);
+
+  useEffect(() => {
+    setStates(allState?.states ? allState?.states[0] : '');
+  }, [allState]);
 
   useEffect(() => {
     lookUpRatings?.map(item => {
