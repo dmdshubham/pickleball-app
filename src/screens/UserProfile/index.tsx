@@ -227,21 +227,19 @@ const UserProfile = ({}) => {
   }, [blockUserList]);
 
   useEffect(() => {
-    if (userData) {
+    if (JSON.stringify(userData) !== JSON.stringify(data)) {
       setData(userData);
     }
   }, [userData]);
-  useFocusEffect(
-    useCallback(() => {
-      let id = '';
-      if (userId) {
-        id = userId;
-      } else {
-        id = userData?.uuid;
-      }
-      id && getUserProfileDetails(id);
-    }, [isFocused, userId]),
-  );
+  useEffect(() => {
+    let id = '';
+    if (userId) {
+      id = userId;
+    } else {
+      id = userData?.uuid;
+    }
+    id && getUserProfileDetails(id);
+  }, [isFocused, userId]);
 
   useEffect(() => {
     if (reportUserData?.success) {

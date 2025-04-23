@@ -1,12 +1,12 @@
 import { DropDownListProps } from '@types/common';
 import React, { useState, useRef, useEffect } from 'react';
-import { View, Animated, TouchableOpacity } from 'react-native';
+import { View, Animated, TouchableOpacity, FlatList } from 'react-native';
 import { styles } from './styles';
-import { FlatList } from 'react-native-gesture-handler';
 import Text from '@components/Text';
 import { ArrowDown, ArrowUp } from '@assets/images';
 import RenderItemList from './RenderItemList';
 import globalStyles from '@styles/globalStyles';
+import { Spacing } from '@constants/common';
 
 const DropdownList = ({
   dataList,
@@ -72,15 +72,17 @@ const DropdownList = ({
         {isOpen ? <ArrowUp /> : <ArrowDown />}
       </TouchableOpacity>
       {fromEditProfile && isOpen ? (
-        <FlatList
-          data={dataList}
-          style={[fromEditProfile ? styles.editView : null]}
-          keyExtractor={(_, index) => index?.toString()}
-          renderItem={({ item }) =>
-            RenderItemList({ item, handleSelect, objectKey })
-          }
-          scrollEnabled={scrollEnabled}
-        />
+        <View style={{ maxHeight: Spacing.spacing235 }}>
+          <FlatList
+            data={dataList}
+            style={[fromEditProfile ? styles.editView : null]}
+            keyExtractor={(_, index) => index?.toString()}
+            renderItem={({ item }) =>
+              RenderItemList({ item, handleSelect, objectKey })
+            }
+            scrollEnabled={scrollEnabled}
+          />
+        </View>
       ) : null}
     </View>
   );

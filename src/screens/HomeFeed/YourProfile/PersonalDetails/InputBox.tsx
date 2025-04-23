@@ -4,6 +4,7 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  CountInt,
   Fonts,
   FontSizes,
   Percentages,
@@ -20,6 +21,8 @@ const InputBox = ({
   subLabel,
   parentStyle,
   editable = true,
+  keyboardType = 'default',
+  maxLength = CountInt.count60,
 }: InputProps) => {
   return (
     <Input
@@ -28,6 +31,7 @@ const InputBox = ({
       placeholder={placeholder}
       placeholderTextColor={Color.dimGray}
       fromEditProfile={true}
+      keyboardType={keyboardType}
       inputStyle={[
         {
           color: Color.white,
@@ -62,6 +66,7 @@ const InputBox = ({
         left: Spacing.large2,
         bottom: Spacing.large2,
       }}
+      maxLength={maxLength}
     />
   );
 };

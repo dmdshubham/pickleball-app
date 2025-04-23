@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import {
   ButtonRole,
   Color,
+  CountInt,
   Durations,
   GenderList,
   GenderPrefix,
@@ -183,13 +184,12 @@ const YourProfile = () => {
       show_state_to_public: isStateShow,
       show_only_first_initial_of_last_name_to_public: isLastNameShow,
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
+      name_suffix: nameSuffix,
     };
     if (emailVal) {
       params.email = emailVal;
     }
-    if (nameSuffix) {
-      params.name_suffix = nameSuffix;
-    }
+
     if (nicknameVal) {
       params.nickname = nicknameVal;
     }
@@ -259,7 +259,7 @@ const YourProfile = () => {
     setTimezone && setTimezone(val);
     if (val) {
       lookupTimezone?.map(item => {
-        if (item.iana_tz_identifier === val) {
+        if (item.daylight_saving_abbreviation === val) {
           setId(item.id);
         }
       });
@@ -298,6 +298,7 @@ const YourProfile = () => {
       <KeyboardAvoidView keyboardVerticalOffset100={Spacing.spacing100}>
         <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
         <ScrollView
+          nestedScrollEnabled
           showsHorizontalScrollIndicator={false}
           keyboardShouldPersistTaps="handled">
           <View style={styles.container}>
@@ -438,7 +439,7 @@ const YourProfile = () => {
               dataList={allTimeZones}
               firstItem={timezone}
               fromEditProfile={true}
-              scrollEnabled={false}
+              scrollEnabled={true}
               onSelect={val => handleTimeZone(val)}
             />
             <View style={globalStyles.marginBottom18} />
@@ -487,7 +488,7 @@ const YourProfile = () => {
               dataList={countries}
               firstItem={countries[0]}
               fromEditProfile={true}
-              scrollEnabled={false}
+              scrollEnabled={true}
               onSelect={val => setCountry && setCountry(val)}
             />
             <View style={globalStyles.marginBottom18} />
@@ -497,7 +498,7 @@ const YourProfile = () => {
               dataList={allState?.states}
               firstItem={states}
               fromEditProfile={true}
-              scrollEnabled={false}
+              scrollEnabled={true}
               onSelect={val => setState && setState(val)}
             />
             <View style={globalStyles.marginBottom8} />
@@ -518,6 +519,7 @@ const YourProfile = () => {
               label={t('Labels.onboarding.zip') + '*'}
               hasLink={true}
               error={zipError}
+              maxLength={CountInt.count20}
             />
             <View style={globalStyles.marginBottom18} />
 
