@@ -131,12 +131,6 @@ const TabNavigator = () => {
     </View>
   );
 
-  const _handleSignUp = useCallback(() => {
-    setShowSignUpModal(false);
-    replace(LOGIN_WELCOME);
-    dispatch(unAuthUser());
-  }, []);
-
   return (
     <>
       <Tab.Navigator
@@ -243,7 +237,6 @@ const TabNavigator = () => {
       {showSignUpModal ? (
         <SignUpModal
           handleClose={() => setShowSignUpModal(false)}
-          handleSignUp={_handleSignUp}
         />
       ) : null}
       <ComingSoonModal

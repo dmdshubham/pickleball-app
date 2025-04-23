@@ -95,12 +95,6 @@ const HomeFeed = () => {
     });
   };
 
-  const handleNavigateSignup = () => {
-    setShowGuestModal(false);
-    replace(LOGIN_WELCOME);
-    dispatch(unAuthUser());
-  };
-
   const checkSetStatus = () => {
     return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
   };
@@ -162,7 +156,6 @@ const HomeFeed = () => {
         return (
           <SignUpModal
             handleClose={() => setShowGuestModal(false)}
-            handleSignUp={() => handleNavigateSignup()}
           />
         );
       default:
