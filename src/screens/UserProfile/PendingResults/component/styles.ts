@@ -110,7 +110,7 @@ export const styles = StyleSheet.create({
   },
   userStatusIcon: {
     position: Position.absolute,
-    right: Spacing.xxSmall,
+    right: Spacing.small5,
     top: Spacing.large2,
   },
   statusButtonText: {
