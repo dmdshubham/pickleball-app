@@ -146,9 +146,10 @@ const GamesCreated = ({
   const [acceptReqInfo, setAcceptReqInfo] =
     useState<InviteAcceptResponseTypes>();
 
-  const isGameDayStarted =
-    currentGameDay?.Status === PickupGameStatusType.MatchStarted;
-
+  const hideStatusChangeOption =
+    currentGameDay?.Status === PickupGameStatusType.MatchStarted ||
+    currentGameDay?.Status === PickupGameStatusType.PoolsCreated ||
+    currentGameDay?.Status === PickupGameStatusType.OptIn;
   useEffect(() => {
     if (gameDayData) {
       setCurrentGameDay(gameDayData);
@@ -395,9 +396,9 @@ const GamesCreated = ({
     return (
       <ProfileRatingCard
         userDetails={userDetails}
-        allowStatusChangeOption={!isGameDayStarted && showStatusButtons}
+        allowStatusChangeOption={!hideStatusChangeOption && showStatusButtons}
         showAcceptDeclineOption={
-          !isGameDayStarted &&
+          !hideStatusChangeOption &&
           item?.status === BracketBuilderEnum.PENDING &&
           item?.uuid === userData?.uuid
         }

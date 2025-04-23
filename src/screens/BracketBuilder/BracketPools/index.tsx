@@ -222,6 +222,7 @@ const BracketPools = ({
         selectedCourtPoolsValue,
         gameFormatId == CountInt.count1 ? true : false,
       );
+      getGameDayDetails(gameId, gameDayId);
       setOptOutResponse(false);
     }
   }, [optOutResponse]);

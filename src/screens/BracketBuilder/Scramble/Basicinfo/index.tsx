@@ -56,7 +56,11 @@ import {
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { BracketCourtTypeProps } from '@screens/BracketBuilder/types';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
-import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  BracketFormatEnum,
+  CalendarGameType,
+} from '@enums/ENUM';
 import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import moment from 'moment';
@@ -808,6 +812,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             setSelectedDate={setSelectedStartDate}
             setSelectedTime={setSelectedStartTime}
             selectedTime={selectedStartTime}
+            maxDate={moment()
+              .add(CountInt.count1, CalendarGameType.MONTH)
+              .valueOf()}
           />
 
           <Text

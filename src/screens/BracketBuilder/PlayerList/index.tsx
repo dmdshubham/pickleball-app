@@ -31,7 +31,12 @@ import { RootState } from '@redux/store';
 import { startCase } from 'lodash';
 import { StatusUpdateSheet } from '../components/StatusUpdateSheet';
 import { useCallback, useEffect, useState } from 'react';
-import { BracketBuilderEnum, Status, updateStatusApiEnum } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  PickupGameStatusType,
+  Status,
+  updateStatusApiEnum,
+} from '@enums/ENUM';
 import { putUpdateGameDayStatus } from '@redux/reducers/bracketsSlice';
 import { pickupGameInvitations } from '@redux/reducers/gameRequestSlice';
 import { GameInvitationsTypeProps } from '../../../types/common';
@@ -79,8 +84,14 @@ const PlayerList = () => {
   const route = useRoute<PlayerListRouteProp>();
   const { gameInvitations, setGameInvitationsData } = useGameRequest();
   const { dispatch } = useGetPickupGameDetails();
-  const { statusInfo, gameDayDate, gameDayId, gameId, isOrganizer, isGameDayComplete } =
-    route.params;
+  const {
+    statusInfo,
+    gameDayDate,
+    gameDayId,
+    gameId,
+    isOrganizer,
+    hideStatusButton,
+  } = route.params;
   const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
   );
@@ -225,7 +236,8 @@ const PlayerList = () => {
             lineHeight={Spacing.large3}
             style={playerListStyles.playerNameTextStyle}
           />
-          {item.status !== BracketBuilderEnum.PENDING && !isGameDayComplete &&
+          {item.status !== BracketBuilderEnum.PENDING &&
+            !hideStatusButton &&
             (userData?.uuid === item?.uuid || isOrganizer) && (
               <Button
                 role={ButtonRole.transparentContainerActiveGreen}

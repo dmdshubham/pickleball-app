@@ -73,6 +73,7 @@ export type RootStackParamList = {
     isWaiting: boolean;
     isOrganizer: boolean;
     isGameDayComplete?: boolean;
+    hideStatusButton?: boolean
   };
 };
 
