@@ -316,6 +316,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       if (defaultFormat) {
         setSelectedScoreFormat(defaultFormat.score_format_id);
         setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
+        setGender(scrambleGenderDummyData[0].value);
       }
     }
   }, [scoreFormat]);
@@ -326,7 +327,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     } else if (isEdit) {
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
     } else {
-      setRepeatEndValue('');
+      // Remove blank option for now as JSON suggest.
+      // setRepeatEndValue('');
     }
   }, [repeatValue]);
 
