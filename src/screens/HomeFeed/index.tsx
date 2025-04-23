@@ -7,14 +7,12 @@ import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
 import {
   HOME_FEED,
-  LOGIN_WELCOME,
   SET_STATUS_NAVIGATOR,
 } from '@constants/screens';
-import { navigate, replace } from '@utils/navUtils';
+import { navigate } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
-import { unAuthUser } from '@redux/reducers/authRoles';
 import { Color } from '@constants/common';
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
@@ -162,12 +160,13 @@ const HomeFeed = () => {
         return (
           <View>
             <TopBar
-              title={userStatus}
+              title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
               statusPress={onPressStatus}
               bellIconPress={_handleCalendarPress}
               availabilityText={userStatus}
               navigateToMyAccount={navigateMyAccount}
               imageUrl={userData?.profile_image}
+              gender={userData?.gender ?? ""}
             />
             <ScrollView
               style={globalStyles.flexGrow}

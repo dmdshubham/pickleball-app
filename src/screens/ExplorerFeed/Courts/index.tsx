@@ -3,10 +3,8 @@ import { useDispatch } from 'react-redux';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
-import { FilterImg } from '@assets/images';
 import NoLocationCourt from '@assets/images/noLocationCourt';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import ToggleButton from '@components/Button/ToggleButton';
 import CourtsList from '@components/CourtsList';
 import CustomMap from '@components/CustomMap';
 import LocationDeniedView from '@components/LocationDeniedView';
@@ -17,32 +15,27 @@ import {
   ADD_COURT_NAVIGATOR,
   ADD_NEW_COURT,
   EXPLORE_FEED,
-  LOGIN_WELCOME,
 } from '@constants/screens';
-import { SearchLocationFilter, Status } from '@enums/ENUM';
+import { Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import useLocationPermission from '@hooks/useLocationPermission';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
-import { unAuthUser } from '@redux/reducers/authRoles';
 import { getCourts, setCourts } from '@redux/reducers/courtsSlice';
 import { AppDispatch } from '@redux/store';
-import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import globalStyles from '@styles/globalStyles';
 import { isGuestUser } from '@utils/authRoles';
 import {
   getCurrentPosition,
-  getGeocodeFromLatLng,
   handleGoToSetting,
 } from '@utils/commonUtils';
-import { navigate, replace } from '@utils/navUtils';
+import { navigate } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import {
   Pressable,
   RefreshControl,
   ScrollView,
-  TouchableOpacity,
   View,
 } from 'react-native';
 import Text from '../../../components/Text';
@@ -50,13 +43,11 @@ import {
   Color,
   CountInt,
   FontSizes,
-  FontWeight,
   Fonts,
   Length,
   MapRadius,
   PAYWALL_OFFERINGS,
   PointValue,
-  Spacing,
   Timeout,
   ToastEnumType,
   windowHeight,
