@@ -11,6 +11,8 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { ShowGlobalToast, Toast } from '@utils/toastProvider';
+import { useTranslation } from 'react-i18next';
+import { Labels } from '@constants/labels';
 
 const RenderSubscriptionList = ({
   label,
@@ -22,6 +24,7 @@ const RenderSubscriptionList = ({
   onSubscribeSuccess,
 }: RenderSubscriptionListProps & { onSubscribeSuccess?: () => void }) => {
   const [purchasing, setPurchasing] = useState(false);
+  const { t } = useTranslation();
 
   const handleSubscribe = async (selectedPackage: string) => {
     try {
@@ -77,7 +80,7 @@ const RenderSubscriptionList = ({
     <View style={[styles.container, globalStyles.marginBottom24]}>
       <View style={styles.priceContainer}>
         <Text content={label} style={styles.weeklyText} />
-        {introPrice && <Text content={`${introPrice} Labels.myAccount.subscriptionScreen.forFirstYear`} style={globalStyles.topTabText} />}
+        {introPrice && <Text content={`${introPrice} ${t('Labels.myAccount.subscriptionScreen.forFirstYear')}`} style={globalStyles.topTabText} />}
         <Text content={totalAmt} style={[styles.secondaryText, introPrice && styles.introPriceText]} />
       </View>
 
