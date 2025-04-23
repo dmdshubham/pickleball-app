@@ -1,4 +1,5 @@
 import { BorderRadius, BorderWidth, Color, Spacing } from '@constants/common';
+import globalStyles from '@styles/globalStyles';
 import { StyleSheet, View, ViewStyle } from 'react-native';
 
 interface CardProps {
@@ -8,7 +9,7 @@ interface CardProps {
 
 const Card = ({ children, cardStyle }: CardProps) => {
   return (
-    <View style={[styles.card, cardStyle]}>
+    <View style={[globalStyles.cardBorder, styles.card, cardStyle]}>
       {children}
     </View>
   );
@@ -20,8 +21,6 @@ const styles = StyleSheet.create({
     padding: Spacing.medium4,
     borderRadius: BorderRadius.medium4,
     marginBottom: Spacing.medium4,
-    borderWidth: BorderWidth.extraSmall03,
-    borderColor: Color.aquaMarine1,
   },
 });
   
