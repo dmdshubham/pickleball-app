@@ -115,8 +115,6 @@ const YourProfile = () => {
     setTimezone,
     country,
     setCountry,
-    state,
-    setState,
     doubles,
     setDoubles,
     singles,
@@ -169,6 +167,7 @@ const YourProfile = () => {
       setId,
       setTimezone,
       setNameSuffix,
+      setCountry,
     });
   }, [userData]);
 
@@ -486,7 +485,7 @@ const YourProfile = () => {
             <DropdownList
               title="Labels.onboarding.country"
               dataList={countries}
-              firstItem={countries[0]}
+              firstItem={country}
               fromEditProfile={true}
               scrollEnabled={true}
               onSelect={val => setCountry && setCountry(val)}
@@ -499,7 +498,7 @@ const YourProfile = () => {
               firstItem={states}
               fromEditProfile={true}
               scrollEnabled={true}
-              onSelect={val => setState && setState(val)}
+              onSelect={val => setStates && setStates(val)}
             />
             <View style={globalStyles.marginBottom8} />
             <CheckBox

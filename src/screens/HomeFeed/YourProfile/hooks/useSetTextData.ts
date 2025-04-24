@@ -61,12 +61,15 @@ export const useSetTextData = () => {
   const [address1, setAddress1] = useState<string>(userData?.address_1 ?? '');
   const [address2, setAddress2] = useState<string>(userData?.address_2 ?? '');
   const [city, setCity] = useState<string>(userData?.city ?? '');
-  const [states, setStates] = useState<string>(userData?.state ?? '');
+  const [states, setStates] = useState<string>(
+    (userData?.state ?? allState?.states) ? allState?.states[0] : '',
+  );
   const [zip, setZip] = useState<string>(userData?.zip ?? '');
   const [middleNameError, setMiddleNameError] = useState<string>('');
   const [middleName, setMiddleName] = useState<string>(
     userData?.middle_name ?? '',
   );
+
   const [address1Error, setAddress1Error] = useState<string>('');
   const [address2Error, setAddress2Error] = useState<string>('');
   const [cityError, setCityError] = useState<string>('');
@@ -87,9 +90,8 @@ export const useSetTextData = () => {
         : null
       : null,
   );
-  const [country, setCountry] = useState<string>(countries[0]);
-  const [state, setState] = useState<string>(
-    allState?.states ? allState?.states[0] : '',
+  const [country, setCountry] = useState<string>(
+    userData?.country ?? countries[0],
   );
   const [doubles, setDoubles] = useState<string>('');
   const [singles, setSingles] = useState<string>('');
@@ -140,7 +142,7 @@ export const useSetTextData = () => {
   }, [lookUpRatings, lookupTimezone]);
 
   useEffect(() => {
-    if (country) {
+    if (userData?.country !== country) {
       getAllState({ country: country });
     }
   }, [country]);
@@ -288,8 +290,8 @@ export const useSetTextData = () => {
     setTimezone,
     country,
     setCountry,
-    state,
-    setState,
+    // state,
+    // setState,
     doubles,
     setDoubles,
     singles,

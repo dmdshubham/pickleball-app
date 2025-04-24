@@ -100,6 +100,7 @@ const Friends = () => {
         Timeout.timeout3Sec,
       );
     }
+    fetchFriends(CountInt.count1, CountInt.count10);
     return () => {
       dispatch(clearBlockUserState());
       dispatch(clearUnblockUserState());
