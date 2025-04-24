@@ -58,7 +58,6 @@ import friendsPlayingListSlice from '@screens/HomeFeed/NearbyTab/reducers/friend
 import upcomingGameSlice from '@screens/HomeFeed/NewsTab/reducers/upcomingGameSlice';
 import removeFromGameSlice from './removeFromGameSlice';
 import editPickupGameDetailsSlice from './editPickupGameDetailsSlice';
-import getPickupOptimalGroupSlice from './getPickupOptimalGroupSlice';
 import createPoolGameDaySlice from './createPoolGameDaySlice';
 import locationsByGroupIdSlice from './getLocationByGroupIdSlice';
 import getPoolGameDaySlice from './getPoolGameDaySlice';
@@ -140,7 +139,6 @@ const appReducer = combineReducers({
   upcomingGameSlice: upcomingGameSlice,
   removePlayerFromGame: removeFromGameSlice,
   editPickupGameDetails: editPickupGameDetailsSlice,
-  pickupOptimalGroup: getPickupOptimalGroupSlice,
   createPoolGameDay: createPoolGameDaySlice,
   locationsByGroupId: locationsByGroupIdSlice,
   getPoolGameDay: getPoolGameDaySlice,

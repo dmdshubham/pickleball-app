@@ -28,7 +28,7 @@ import { BracketPoolsParams } from '@screens/BracketBuilder/types';
 import CourtPlayerListView from '@screens/BracketBuilder/components/CourtPlayerListView';
 import { BracketBuilderEnum, PickupGameStatusType } from '@enums/ENUM';
 import CustomeDropDown from '@components/CustomeDropDown';
-import { useGetOptimalGroup } from '@redux/hooks/useGetOptimalGroup';
+import useGetOptimalGroup from '@redux/hooks/useGetOptimalGroup';
 import { optimalModifyGroupsType } from '../../../types/common';
 import { useCreatePoolGameDay } from '@redux/hooks/useCreatePoolGameDay';
 import { useGetPoolGameDay } from '@redux/hooks/useGetPoolGameDay';
@@ -84,8 +84,7 @@ const BracketPools = ({
     usePickupGameDayDetail();
 
   // STEP:2 for store value in dropdown
-  const { error, pickupOptimalGroupData, GetOptimalGroupData } =
-    useGetOptimalGroup();
+  const { pickupOptimalGroupData, GetOptimalGroupData } = useGetOptimalGroup();
 
   // STEP:2 Lock Opt in/Out API
   const {
@@ -625,7 +624,11 @@ const BracketPools = ({
       ) : (
         <View style={styles.container}>
           {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
-          gameDayData?.Status == PickupGameStatusType.GameComplete ? null : (
+          gameDayData?.Status == PickupGameStatusType.GameComplete ||
+          (gameFormatTypeId === CountInt.count2 ||
+          gameFormatTypeId === CountInt.count6
+            ? gameDayData?.player_count !== CountInt.count2
+            : gameDayData?.player_count !== CountInt.count4) ? null : (
             <View style={[styles.toggleContainer, styles.marginTopLarge]}>
               <Text
                 style={styles.normalText}
@@ -639,10 +642,29 @@ const BracketPools = ({
           )}
           {!checkLockSwitch ? (
             <View style={styles.lockOptView}>
-              <Text
-                style={styles.lockOptText}
-                content={'Labels.brackets.lockOptPoolsText'}
-              />
+              {(
+                gameFormatTypeId === CountInt.count2 ||
+                gameFormatTypeId === CountInt.count6
+                  ? gameDayData?.player_count !== CountInt.count2
+                  : gameDayData?.player_count !== CountInt.count4
+              ) ? (
+                <Text
+                  style={styles.lockOptText}
+                  content={t('Labels.brackets.minimumPlayersAdd', {
+                    minimumPlayers:
+                      gameFormatTypeId === CountInt.count2 ||
+                      gameFormatTypeId === CountInt.count6
+                        ? CountInt.count2
+                        : CountInt.count4,
+                    currentPlayerCount: gameDayData?.player_count,
+                  })}
+                />
+              ) : (
+                <Text
+                  style={styles.lockOptText}
+                  content={'Labels.brackets.lockOptPoolsText'}
+                />
+              )}
             </View>
           ) : (
             <>

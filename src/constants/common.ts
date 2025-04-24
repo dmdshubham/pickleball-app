@@ -91,7 +91,7 @@ export enum Color {
   orangeLogo = '#FF6600',
   lightOrangeLogo = '#FF692E',
   redLogo = '#F63D68',
-  transparent="transparent"
+  transparent = 'transparent',
 }
 
 export enum POSITION {
@@ -352,7 +352,7 @@ export enum DateFormat {
   ddd_MMM_DD_h_MM_A_z = 'dddd MMM DD h:mm A z',
   dddd = 'dddd',
   MMM_DD_h_mm_A_z = 'MMM DD h:mm A z',
-  dddd_MMMM_DD = 'dddd MMMM DD'
+  dddd_MMMM_DD = 'dddd MMMM DD',
 }
 
 export enum Alignment {
@@ -649,7 +649,6 @@ export enum SliceNames {
   upcomingGame = 'upcomingGame',
   removePlayer = 'removePlayer',
   editPickupGameDetails = 'editPickupGameDetails',
-  pickupOptimalGroup = 'pickupOptimalGroup',
   createPoolGameDay = 'createPoolGameDay',
   getLocationsByGroupId = 'getLocationsByGroupId',
   getPoolGameDay = 'getPoolGameDay',
