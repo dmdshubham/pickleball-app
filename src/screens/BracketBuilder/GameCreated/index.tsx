@@ -287,6 +287,7 @@ const GamesCreated = ({
           });
           setIsLoading(false);
           setShowInviteAcceptedSheet(false);
+          setShowPublicInviteAcceptedSheet(false);
         });
     }
   };
