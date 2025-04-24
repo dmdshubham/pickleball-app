@@ -16,8 +16,6 @@ import { isGuestUser } from '@utils/authRoles';
 import Superwall from '@superwall/react-native-superwall';
 import { SuperwallTypes } from '@enums/ENUM';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
-import { navigate } from '@utils/navUtils';
-import { MESSAGE_FEED } from '@constants/screens';
 import ComingSoonModal from '@components/ComingSoonModal';
 import { fixUserDuprRating, getUserStatusColor } from '@utils/commonUtils';
 import { useSelector } from 'react-redux';
@@ -82,10 +80,6 @@ const TopBar = ({
   }, [userData?.ratings?.dupr_id]);
   useEffect(() =>{
     lookUpRatings?.map(item => {
-      // console.log('111111111',item?.id,userData?.self_skill_doubles_id );
-      // console.log('222222222',item?.id,userData?.self_skill_singles_id );
-      // console.log('33333333333',item?.id,userData?.self_skill_skinny_singles_id );
-      // console.log('itemmmmmmmm',lookUpRatings );
       switch(true) {
         
         case item?.id == userData?.self_skill_doubles_id :
