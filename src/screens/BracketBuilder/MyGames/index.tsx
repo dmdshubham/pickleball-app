@@ -712,12 +712,12 @@ const MyGames = () => {
           onPressSaveButton={() => _handleUpdateGameDayStatus()}
           isLoading={isLoading}
           currentGameDay={currentGameDay}
-          nextGameDay={moment(currentGameDay?.StartTime)
+          nextGameDay={moment(gameDayStatusInfo?.gameDayStartDate)
             .tz(deviceTimezone)
             .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
           updateStatus={updateStatus}
           onPressPlaying={() => {
-            if (currentGameDay?.is_waiting) {
+            if (gameDayStatusInfo?.isWaiting) {
               setUpdateStatus(updateStatusApiEnum.waitlisted);
             } else {
               setUpdateStatus(updateStatusApiEnum.playing);
