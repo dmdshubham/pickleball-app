@@ -1,10 +1,9 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 import { FlatList, View } from 'react-native';
 import Superwall from '@superwall/react-native-superwall';
-import { DuprButton, Logout } from '@assets/images';
+import { Logout } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
-import globalStyles from '@styles/globalStyles';
 import User from '@assets/images/user';
 import Settings from '@assets/images/settings';
 import Frame from '@assets/images/frame';
@@ -19,7 +18,6 @@ import * as screens from '../../../constants/screens';
 import { WebPageComponentProps } from '../../../types/common';
 import { SuperwallTypes } from '@enums/ENUM';
 import { useSelector } from 'react-redux';
-import { useEffect } from 'react';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useTranslation } from 'react-i18next';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -30,12 +28,11 @@ import { isiOS } from '@constants/platform';
 import CommonAlertModal from '@components/CommonAlertModal';
 import Header from '@components/Header';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import MyAvailability from '@assets/images/myAvailability';
 
 const MyAccount = () => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
-
+  
   /**
    * this is just for dev and stage build
    */
@@ -46,7 +43,6 @@ const MyAccount = () => {
   const capitalizedEnvLabel =
     envLabel.charAt(0).toUpperCase() + envLabel.slice(1);
 
-  // Need to disbale this for prod versions
   const finalVersion = isiOS
     ? `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`
     : `PickleballGo V${appVersion} (${buildNumber})`;
@@ -75,6 +71,7 @@ const MyAccount = () => {
   const _handleSuperwall = useCallback(() => {
     Superwall.shared.register(SuperwallTypes.CAMPAIGN_TRIGGER);
   }, []);
+
   const userRatings = useSelector(state => state?.reducer?.getUserRatingsApi);
   const { getUserRatings } = useGetUserRatings();
 
@@ -93,16 +90,10 @@ const MyAccount = () => {
         navigate(screens.SUBSCRIPTION);
         break;
       case 'Labels.myAccount.termAndConditions':
-        navigateToWebPage({
-          url: Links.Term_Condition_Url,
-          title: 'Buttons.BACK',
-        });
+        navigateToWebPage({ url: Links.Term_Condition_Url, title: 'Buttons.BACK' });
         break;
       case 'Labels.myAccount.privacyPolicy':
-        navigateToWebPage({
-          url: Links.Privacy_Policy_Url,
-          title: 'Buttons.BACK',
-        });
+        navigateToWebPage({ url: Links.Privacy_Policy_Url, title: 'Buttons.BACK' });
         break;
       case 'Labels.myAccount.help&Support':
         navigate(screens.HELP_SUPPORT);
@@ -118,10 +109,7 @@ const MyAccount = () => {
         });
         break;
       case 'Labels.myAccount.DMCA':
-        navigateToWebPage({
-          url: Links.DMCA_Url,
-          title: 'Buttons.BACK',
-        });
+        navigateToWebPage({ url: Links.DMCA_Url, title: 'Buttons.BACK' });
         break;
       case 'Labels.myAccount.logout':
         setLogoutModalVisible(true);
@@ -149,19 +137,18 @@ const MyAccount = () => {
         containerStyle={styles.headerContainer}
         disabledHeaderRight={false}
       />
-      <View style={styles.container}>
+      <View style={styles.pageContainer}>
         <FlatList
-          style={globalStyles.marginBottom16}
+          contentContainerStyle={styles.listContent}
           data={menuList}
           renderItem={({ item }) => MenuList(item, handleItemClick)}
           keyExtractor={item => item.label}
           showsVerticalScrollIndicator={false}
-          ListFooterComponent={
-            <View style={styles.versioncontainer}>
-              <Text content={finalVersion} style={styles.versionText} />
-            </View>
-          }
         />
+
+        <View style={styles.versionContainer}>
+          <Text content={finalVersion} style={styles.versionText} />
+        </View>
 
         <CommonAlertModal
           showBlurBackground
