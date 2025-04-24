@@ -59,6 +59,7 @@ const DealsListing = ({ deals }) => {
           style: {
             ...EventTourneyStyles.bottomSpace,
             ...EventTourneyStyles.orangeColorLogo,
+            ...EventTourneyStyles.noSpaceDeals,
           },
           titleStyle: EventTourneyStyles.bannerTitleStyle,
         })

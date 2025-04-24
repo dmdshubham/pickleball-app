@@ -53,6 +53,21 @@ export const EventTourneyStyles = StyleSheet.create({
     borderRadius: BorderRadius.medium1,
     overflow: Overflow.HIDDEN,
   },
+  noSpace: {
+    marginTop: Spacing.xxSmall,
+    marginBottom: Spacing.medium1,
+    marginHorizontal: Spacing.medium4,
+  },
+  noSpaceDeals: {
+    marginTop: Spacing.medium4,
+    marginBottom: Spacing.xxSmall,
+    marginHorizontal: Spacing.medium4,
+  },
+  noSpaceNews: {
+    marginTop: Spacing.medium1,
+    marginBottom: Spacing.small3,
+    marginHorizontal: Spacing.medium4,
+  },
   redColorLogo: {
     backgroundColor: Color.redLogo,
   },

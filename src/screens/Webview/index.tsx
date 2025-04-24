@@ -7,15 +7,35 @@ import { goBack } from '@utils/navUtils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Color, Timeout } from '@constants/common';
 
+const injectedDarkModeCSS = `
+  const style = document.createElement('style');
+  style.innerHTML = \`
+    body {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+    * {
+      background-color: transparent !important;
+      color: #ffffff !important;
+    }
+    a {
+      color: #87cefa !important; /* optional: distinguish links */
+    }
+  \`;
+  document.head.appendChild(style);
+`;
+
 const WebViewScreen = ({ route }) => {
   const [loading, setLoading] = useState(true);
-  useEffect(()=>{
-    if(loading){
+
+  useEffect(() => {
+    if (loading) {
       setTimeout(() => {
-        setLoading(false)
+        setLoading(false);
       }, Timeout.timeout2Sec);
     }
-  },[])
+  }, []);
+
   return (
     <SafeAreaView style={styles.container}>
       <Header title={route?.params?.title} goBack={() => goBack()} />
@@ -23,6 +43,7 @@ const WebViewScreen = ({ route }) => {
         source={{ uri: route?.params?.url }}
         style={styles.webview}
         startInLoadingState
+        injectedJavaScript={injectedDarkModeCSS}
         onLoadEnd={() => setLoading(false)}
         onError={() => setLoading(false)}
         renderLoading={() => (

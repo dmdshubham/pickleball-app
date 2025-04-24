@@ -4,7 +4,7 @@ import Text from '@components/Text';
 import { ButtonRole, Color, CountInt } from '@constants/common';
 import { Labels, Placeholders } from '@constants/labels';
 import { styles } from './styles';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Button from '@components/Button';
@@ -13,12 +13,15 @@ import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import { useTranslation } from 'react-i18next';
+import { useContactSupport } from '@redux/hooks/useContactSupport';
 
 const HelpAndSupport = () => {
   const [supportVal, setSupportVal] = useState('');
   const [supportError, setSupportError] = useState('');
   const [alertModal, setAlertModal] = useState(false);
   const { t } = useTranslation();
+  const { callContactSupport, loading, contactSupportData } =
+    useContactSupport();
 
   const state = useSelector((state: RootState) => state);
   const { userData } = state?.reducer?.getUserDetails;
@@ -27,6 +30,12 @@ const HelpAndSupport = () => {
     setSupportError('');
     setSupportVal(val);
   };
+
+  useEffect(() => {
+    if (contactSupportData?.status) {
+      goBack();
+    }
+  }, [contactSupportData]);
 
   return (
     <CommonSafeAreaView>
@@ -81,7 +90,10 @@ const HelpAndSupport = () => {
             btnStyle={styles.btnConatiner}
             onPressBtn={() => {
               setAlertModal(false);
-              goBack();
+              callContactSupport({
+                email: userData?.email ?? '',
+                description: supportVal ?? '',
+              });
             }}
             isCancel={false}
           />
