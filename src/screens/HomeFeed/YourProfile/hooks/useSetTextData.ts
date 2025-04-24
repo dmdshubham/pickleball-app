@@ -62,7 +62,10 @@ export const useSetTextData = () => {
   const [address2, setAddress2] = useState<string>(userData?.address_2 ?? '');
   const [city, setCity] = useState<string>(userData?.city ?? '');
   const [states, setStates] = useState<string>(
-    (userData?.state ?? allState?.states) ? allState?.states[0] : '',
+    userData?.state ??
+      (Array.isArray(allState?.states) && allState.states.length > 0
+        ? allState.states[0]
+        : ''),
   );
   const [zip, setZip] = useState<string>(userData?.zip ?? '');
   const [middleNameError, setMiddleNameError] = useState<string>('');
