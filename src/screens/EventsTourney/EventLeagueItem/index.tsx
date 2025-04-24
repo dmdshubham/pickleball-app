@@ -71,10 +71,12 @@ export const EventLeagueList = ({
               ? {
                   ...EventTourneyStyles.bottomSpace,
                   ...EventTourneyStyles.redColorLogo,
+                  ...EventTourneyStyles.noSpace,
                 }
               : {
                   ...EventTourneyStyles.bottomSpace,
                   ...EventTourneyStyles.lightOrangeColorLogo,
+                  ...EventTourneyStyles.noSpace,
                 },
           titleStyle: EventTourneyStyles.bannerTitleStyle,
         })

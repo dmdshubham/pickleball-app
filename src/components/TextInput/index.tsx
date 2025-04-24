@@ -6,6 +6,8 @@ import {
   TextInputProps,
   TouchableOpacity,
   ViewStyle,
+  InputAccessoryView,
+  Keyboard,
 } from 'react-native';
 import {
   Alignment,
@@ -28,6 +30,7 @@ import { truncateText } from '@utils/commonUtils';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import Text from '@components/Text';
+import { isiOS } from '@constants/platform';
 
 interface InputProps extends TextInputProps {
   value: string;
@@ -47,6 +50,8 @@ interface InputProps extends TextInputProps {
   containerStyle?: ViewStyle | ViewStyle[];
   parentStyle?: ViewStyle;
 }
+
+const inputAccessoryViewID = 'doneAccessoryViewID';
 
 const Input = forwardRef<TextInput, InputProps>(
   (
@@ -115,8 +120,28 @@ const Input = forwardRef<TextInput, InputProps>(
             secureTextEntry={secureTextEntry}
             keyboardType={keyboardType}
             maxLength={Length.length200}
+            multiline={props.multiline}
+            inputAccessoryViewID={
+              Platform.OS === 'ios' && props.multiline
+                ? inputAccessoryViewID
+                : undefined
+            }
             {...props}
           />
+          {isiOS && props.multiline && (
+            <InputAccessoryView nativeID={inputAccessoryViewID}>
+              <View style={styles.keyboardHeader}>
+                <TouchableOpacity
+                  onPress={() => Keyboard.dismiss()}
+                  style={styles.keyboardDoneButton}>
+                  <Text
+                    content={'Buttons.DONE'}
+                    style={styles.keyboardDoneText}
+                  />
+                </TouchableOpacity>
+              </View>
+            </InputAccessoryView>
+          )}
           <TouchableOpacity
             onPress={handleOnPress}
             style={styles.iconContainer}>
@@ -188,6 +213,20 @@ const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     errorViewStyle: {
       flexDirection: FlexDirection.row,
       marginTop: Spacing.medium4,
+    },
+    keyboardHeader: {
+      backgroundColor: Color.white,
+      padding: Spacing.small4,
+      alignItems: Alignment.flex_end,
+    },
+    keyboardDoneButton: {
+      paddingHorizontal: Spacing.medium2,
+      paddingVertical: Spacing.small3,
+    },
+    keyboardDoneText: {
+      color: Color.darkBlue,
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.interSemiBold,
     },
   });
 

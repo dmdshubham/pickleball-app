@@ -1,10 +1,15 @@
 import Header from '@components/Header';
-import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
+import {
+  Keyboard,
+  StyleSheet,
+  TouchableWithoutFeedback,
+  View,
+} from 'react-native';
 import Text from '@components/Text';
 import { ButtonRole, Color, CountInt } from '@constants/common';
 import { Labels, Placeholders } from '@constants/labels';
 import { styles } from './styles';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Button from '@components/Button';
@@ -13,12 +18,16 @@ import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import { useTranslation } from 'react-i18next';
+import { useContactSupport } from '@redux/hooks/useContactSupport';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const HelpAndSupport = () => {
   const [supportVal, setSupportVal] = useState('');
   const [supportError, setSupportError] = useState('');
   const [alertModal, setAlertModal] = useState(false);
   const { t } = useTranslation();
+  const { callContactSupport, loading, contactSupportData, error } =
+    useContactSupport();
 
   const state = useSelector((state: RootState) => state);
   const { userData } = state?.reducer?.getUserDetails;
@@ -27,6 +36,12 @@ const HelpAndSupport = () => {
     setSupportError('');
     setSupportVal(val);
   };
+
+  useEffect(() => {
+    if (contactSupportData?.success) {
+      setAlertModal(true);
+    }
+  }, [contactSupportData]);
 
   return (
     <CommonSafeAreaView>
@@ -65,7 +80,10 @@ const HelpAndSupport = () => {
               color={Color.white}
               onPress={() =>
                 supportVal?.trim()?.length > CountInt.count1
-                  ? setAlertModal(true)
+                  ? callContactSupport({
+                      email: userData?.email ?? '',
+                      description: supportVal ?? '',
+                    })
                   : setSupportError(Labels.myAccount.supportError)
               }
             />
@@ -87,6 +105,14 @@ const HelpAndSupport = () => {
           />
         </View>
       </TouchableWithoutFeedback>
+      <ActivityIndicatorComponent
+        style={{
+          ...StyleSheet.absoluteFillObject,
+          backgroundColor: Color.transparentBlack80Percent,
+        }}
+        visible={loading}
+        withModal={false}
+      />
     </CommonSafeAreaView>
   );
 };
