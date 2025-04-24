@@ -22,28 +22,15 @@ import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useTranslation } from 'react-i18next';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import DeviceInfo from 'react-native-device-info';
-import Config from 'react-native-config';
-import { isiOS } from '@constants/platform';
 import CommonAlertModal from '@components/CommonAlertModal';
 import Header from '@components/Header';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-/**
- * this is just for dev and stage build
- */
-const appVersion = DeviceInfo.getVersion();
-const buildNumber = DeviceInfo.getBuildNumber();
-const [logoutModalVisible, setLogoutModalVisible] = useState<boolean>(false);
-const envLabel = Config.ENV ?? '';
-const capitalizedEnvLabel =
-  envLabel.charAt(0).toUpperCase() + envLabel.slice(1);
+import { finalVersion } from '@utils/commonUtils';
 
-export const finalVersion = isiOS
-  ? `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`
-  : `PickleballGo V${appVersion} (${buildNumber})`;
 const MyAccount = () => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
+  const [logoutModalVisible, setLogoutModalVisible] = useState<boolean>(false);
 
   const menuList = [
     { image: <User />, label: 'Labels.myAccount.yourProfile' },

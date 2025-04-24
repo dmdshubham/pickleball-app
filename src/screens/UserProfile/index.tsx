@@ -63,6 +63,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import {
   checkIsLoginUser,
+  finalVersion,
   fixUserDuprRating,
   getStatusNameById,
   getUserStatusColor,
@@ -120,7 +121,6 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { presentPaywall } from '@utils/presentPaywall';
 import { ScanQrResponseTypes } from '../../types/common';
-import { finalVersion } from '@screens/HomeFeed/MyAccount';
 import DeviceInfo from 'react-native-device-info';
 import Config from 'react-native-config';
 import { isiOS } from '@constants/platform';
@@ -141,19 +141,6 @@ const UserProfile = ({}) => {
   const { handleBlockUser, blockUserData } = useBlockUser();
   const { handleUnblockUser, unblockUserData } = useUnblockUser();
   const [showIndicator, setShowIndicator] = useState<boolean>(false);
-  /**
-   * this is just for dev and stage build
-   */
-  const appVersion = DeviceInfo.getVersion();
-  const buildNumber = DeviceInfo.getBuildNumber();
-  const [logoutModalVisible, setLogoutModalVisible] = useState<boolean>(false);
-  const envLabel = Config.ENV ?? '';
-  const capitalizedEnvLabel =
-    envLabel.charAt(0).toUpperCase() + envLabel.slice(1);
-
-  const finalVersion = isiOS
-    ? `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`
-    : `PickleballGo V${appVersion} (${buildNumber})`;
 
   const {
     paddleData,
