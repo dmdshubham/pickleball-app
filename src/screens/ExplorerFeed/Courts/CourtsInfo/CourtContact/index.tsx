@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 import Text from '@components/Text';
 import { styles } from './styles';
 import { Location_marker, Phone, WebSite } from '@assets/images';
-import { openDialer } from '@utils/commonUtils';
+import { openDialer, openInExternalBrowser } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { WEBVIEW } from '@constants/screens';
 import { Color, Dimension } from '@constants/common';
@@ -26,7 +26,7 @@ const CourtContact = ({ courtInfo }) => {
         </View>
       )}
       {courtInfo?.website && (
-        <Pressable onPress={() => openWebView(courtInfo?.website)}>
+        <Pressable onPress={() => openInExternalBrowser(courtInfo?.website)}>
           <View style={styles.contactRow}>
             <WebSite />
             <Text content={courtInfo.website} style={styles.contactContent} />

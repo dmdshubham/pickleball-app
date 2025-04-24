@@ -52,13 +52,13 @@ import gameRequestSlice from './gameRequestSlice';
 import inviteToGameSlice from './inviteToGameSlice';
 import forgotPasswordSlice from '@screens/ResetPassword/reducers/forgotPasswordSlice';
 import ssoForgotPasswordSlice from './ssoForgotPasswordSlice';
+import contactSupportSlice from './contactSupportSlice';
 import userGroupSlice from './getUserGroupsSlice';
 import getPickupGameDetailsSlice from './getPickupGameDetailsSlice';
 import friendsPlayingListSlice from '@screens/HomeFeed/NearbyTab/reducers/friendsPlayingSlice';
 import upcomingGameSlice from '@screens/HomeFeed/NewsTab/reducers/upcomingGameSlice';
 import removeFromGameSlice from './removeFromGameSlice';
 import editPickupGameDetailsSlice from './editPickupGameDetailsSlice';
-import getPickupOptimalGroupSlice from './getPickupOptimalGroupSlice';
 import createPoolGameDaySlice from './createPoolGameDaySlice';
 import locationsByGroupIdSlice from './getLocationByGroupIdSlice';
 import getPoolGameDaySlice from './getPoolGameDaySlice';
@@ -134,13 +134,13 @@ const appReducer = combineReducers({
   inviteToGame: inviteToGameSlice,
   forgotPasswordSlice: forgotPasswordSlice,
   ssoForgotPasswordSlice: ssoForgotPasswordSlice,
+  contactSupportSlice: contactSupportSlice,
   userGroup: userGroupSlice,
   pickupGameDetails: getPickupGameDetailsSlice,
   friendsPlayingListSlice: friendsPlayingListSlice,
   upcomingGameSlice: upcomingGameSlice,
   removePlayerFromGame: removeFromGameSlice,
   editPickupGameDetails: editPickupGameDetailsSlice,
-  pickupOptimalGroup: getPickupOptimalGroupSlice,
   createPoolGameDay: createPoolGameDaySlice,
   locationsByGroupId: locationsByGroupIdSlice,
   getPoolGameDay: getPoolGameDaySlice,

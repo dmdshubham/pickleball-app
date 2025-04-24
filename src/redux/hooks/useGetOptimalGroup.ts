@@ -1,32 +1,35 @@
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '@redux/store';
-import { pickupOptimalGroup } from '@redux/reducers/getPickupOptimalGroupSlice';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
+import { getPickupOptimalGroup } from '@apis/Services/bracketApiService';
+import { useState } from 'react';
+import { GetPickupOptimalGroupResponseTypes } from '@types/common';
 
-export const useGetOptimalGroup = () => {
-  const dispatch = useDispatch<AppDispatch>();
+const useGetOptimalGroup = () => {
+  const [pickupOptimalGroupData, setData] =
+    useState<GetPickupOptimalGroupResponseTypes>();
+  const [gameDayLoading, setLoading] = useState<boolean>(false);
 
-  const { loading, error, pickupOptimalGroupData } = useSelector(
-    (state: RootState) => state.reducer.pickupOptimalGroup,
-  );
-
-  const GetOptimalGroupData = (
+  const GetOptimalGroupData = async (
     gameId: string,
     maxCourts: number,
     isScramble: boolean,
   ) => {
-    dispatch(
-      pickupOptimalGroup({
-        gameId: gameId,
-        maxCourts: maxCourts,
-        isScramble: isScramble,
-      }),
-    );
+    setLoading(true);
+    try {
+      const response = await getPickupOptimalGroup(
+        gameId,
+        maxCourts,
+        isScramble,
+      );
+      setData(response);
+    } catch (err) {
+      sentryCaptureException(err, sentryEvents.GET_PICKUP_OPTIMAL_GROUP_LIST);
+    } finally {
+      setLoading(false);
+    }
+    return null;
   };
-
-  return {
-    loading,
-    error,
-    pickupOptimalGroupData,
-    GetOptimalGroupData,
-  };
+  return { pickupOptimalGroupData, gameDayLoading, GetOptimalGroupData };
 };
+
+export default useGetOptimalGroup;

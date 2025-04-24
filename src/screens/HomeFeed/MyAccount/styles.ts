@@ -1,39 +1,29 @@
 import {
   Alignment,
   Color,
-  Dimension,
   Fonts,
   FontSizes,
-  Height,
-  Percentages,
   Spacing,
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  safeArea: { flex: Dimension.xxxxSmall2, backgroundColor: Color.black },
-  container: { flex: 1, marginHorizontal: Spacing.large3 },
-  crossIconStyle: { alignSelf: Alignment.flex_end, marginTop: Spacing.medium4 },
-  marginBottom56: {
-    marginBottom: Height.height56,
-    width: Percentages.percent80,
+  safeArea: {
+    flex: 1,
+    backgroundColor: Color.black,
   },
-  deleteAccountView: {
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
+  pageContainer: {
+    flex: 1,
+    justifyContent: Alignment.space_between,
+    marginHorizontal: Spacing.large3,
   },
-  deleteAccountTxt: {
-    fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontMedium3,
-    lineHeight: Spacing.large3,
-    color: Color.arcticLime,
+  listContent: {
+    paddingBottom: Spacing.large2,
   },
-  versioncontainer: {
-    flex: Dimension.xxxxSmall2,
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
-    paddingTop: Spacing.xxxLarge4,
-    paddingBottom: Spacing.large1,
+  versionContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: Spacing.medium1,
   },
   versionText: {
     color: Color.white,

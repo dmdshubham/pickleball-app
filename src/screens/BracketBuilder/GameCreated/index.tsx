@@ -173,10 +173,20 @@ const GamesCreated = ({
         setIsInviteListNotPrepared(true);
         getPickupGameInvitations(gameId, gameDayId);
       }
+      // REDIRECTING TO THE TAB ON THE BASIS OF PLAYER STATUS
+      if (gameDayData?.user_status === BracketBuilderEnum.WAITING) {
+        dispatch(setActivePlayerTypeIndex(CountInt.count2));
+      } else if (gameDayData?.user_status === BracketBuilderEnum.PENDING) {
+        dispatch(setActivePlayerTypeIndex(CountInt.count3));
+      } else if (gameDayData?.user_status === BracketBuilderEnum.NOT_PLAYING) {
+        dispatch(setActivePlayerTypeIndex(CountInt.count1));
+      } else {
+        dispatch(setActivePlayerTypeIndex(CountInt.count0));
+      }
       return () => {
         dispatch(setActivePlayerTypeIndex(CountInt.count0));
       };
-    }, [gameId, gameDayId]),
+    }, [gameId, gameDayId, gameDayData?.user_status, dispatch]),
   );
 
   useEffect(() => {
@@ -277,6 +287,7 @@ const GamesCreated = ({
           });
           setIsLoading(false);
           setShowInviteAcceptedSheet(false);
+          setShowPublicInviteAcceptedSheet(false);
         });
     }
   };

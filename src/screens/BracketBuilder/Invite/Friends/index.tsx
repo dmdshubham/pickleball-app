@@ -200,12 +200,6 @@ const InviteFriends = ({
             source={profileUrl}
             style={playerSearchModalStyles.searchAvatar}
           />
-          <View style={playerSearchModalStyles.rattingView}>
-            <Text
-              content={formattedRating}
-              style={playerSearchModalStyles.rattingText}
-            />
-          </View>
         </View>
         <View style={playerSearchModalStyles.userInfoContainer}>
           <Text
@@ -224,6 +218,13 @@ const InviteFriends = ({
               item?.country_abbreviation
             }
             style={playerSearchModalStyles.cityDetail}
+          />
+          <Text
+            content={`D: ${item?.rating_doubles}  S: ${item?.rating_singles}  SS: ${item?.rating_skinny_singles}`}
+            fontFamily={Fonts.workSansRegular}
+            fontSize={FontSizes.fontSmall4}
+            color={Color.aquaMarine1}
+            style={playerSearchModalStyles.rattingText}
           />
         </View>
         <View>

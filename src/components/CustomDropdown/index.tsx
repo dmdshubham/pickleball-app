@@ -39,6 +39,12 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   const height = useSharedValue(0);
   const buttonRef = useRef<TouchableOpacity | null>(null);
 
+  const handleCloseModal = () => {
+    setTimeout(() => {
+      setExpanded(false);
+    }, 0);
+  };
+
   useEffect(() => {
     selectedItem
       ? setSelectedOption(selectedItem)
@@ -63,7 +69,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
       onSelectItem(item);
     }
     setSelectedOption(item);
-    setExpanded(false);
+    handleCloseModal();
   };
 
   useEffect(() => {
@@ -94,7 +100,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
           transparent
           animationType={ANIMATION_TYPE.FADE}
           visible={expanded}>
-          <TouchableWithoutFeedback onPress={() => setExpanded(false)}>
+          <TouchableWithoutFeedback onPress={() => handleCloseModal()}>
             <View style={styles.overlay}>
               <Animated.View
                 style={[

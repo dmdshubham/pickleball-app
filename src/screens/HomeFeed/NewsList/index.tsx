@@ -257,6 +257,7 @@ const NewsList = ({ newsData }) => {
       style: {
         ...EventTourneyStyles.bottomSpace,
         ...EventTourneyStyles.purpleColorLogo,
+        ...EventTourneyStyles.noSpaceNews,
       },
       titleStyle: EventTourneyStyles.bannerTitleStyle,
     });

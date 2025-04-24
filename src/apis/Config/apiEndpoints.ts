@@ -59,6 +59,7 @@ const API_ENDPOINTS = {
   RESEND_INVITE: '/v1/users/friends/resend-invite',
   LOOKUP_RATINGS: '/v1/data/lookup/ratings',
   LOOKUP_TIMEZONES: '/v1/data/lookup/timezones',
+  CONTACT_SUPPORT: '/v1/users/support',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,

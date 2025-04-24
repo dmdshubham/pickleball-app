@@ -37,6 +37,7 @@ export const EventTourneyList = () => {
           style: {
             ...EventTourneyStyles.bottomSpace,
             ...EventTourneyStyles.blueColorLogo,
+            ...EventTourneyStyles.noSpace,
           },
           titleStyle: EventTourneyStyles.bannerTitleStyle,
         })
