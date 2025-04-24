@@ -36,11 +36,11 @@ export async function presentPaywall(
             selectedOffering = offerings.all?.recurring_game;
             break;
         case PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS:
-                selectedOffering = offerings.all?.set_max_players;
-                break;
+            selectedOffering = offerings.all?.set_max_players;
+            break;
         case PAYWALL_OFFERINGS.SEARCH_DISTANCE:
-                    selectedOffering = offerings.all?.search_distance;
-                    break;
+            selectedOffering = offerings.all?.search_distance;
+            break;
         default:
             selectedOffering = offerings.current;
             break;
@@ -79,48 +79,44 @@ export const manageSubscriptions = async () => {
 };
 
 // TODO: just for refence, will remove it if not required
-// async function presentPaywallIfNeeded() {
-//   // Present paywall for current offering:
-//   const paywallResult: PAYWALL_RESULT =
-//     await RevenueCatUI.presentPaywallIfNeeded({
-//       requiredEntitlementIdentifier: 'pro',
-//     });
-//   // If you need to present a specific offering:
-//   const paywallResult: PAYWALL_RESULT =
-//     await RevenueCatUI.presentPaywallIfNeeded({
-//       offering: offering, // Optional Offering object obtained through getOfferings
-//       requiredEntitlementIdentifier: 'pro',
-//     });
-// }
+// export const getActiveEntitlements = async () => {
+//     try {
+//       const purchaserInfo = await Purchases.getCustomerInfo();
+//       const entitlements = purchaserInfo.entitlements.active;
 
-export const getActiveEntitlements = async () => {
-    try {
-      const purchaserInfo = await Purchases.getCustomerInfo();
-      const entitlements = purchaserInfo.entitlements.active;
-  
-      const active = Object.values(entitlements);
-      return active.length > 0 ? active : null;
-    } catch (e) {
-      console.error('Error fetching purchaser info:', e);
-      return null;
-    }
-  };
+//       const active = Object.values(entitlements);
+//       return active.length > 0 ? active : null;
+//     } catch (e) {
+//       console.error('Error fetching purchaser info:', e);
+//       return null;
+//     }
+//   };
 
-  export const getAvailablePackages = async () => {
-    try {
-      const offerings = await Purchases.getOfferings();
-      const currentOffering = offerings.current;
-  
-      if (currentOffering) {
-        const packages = currentOffering.availablePackages;
-        return packages;
-      }
-  
-      return [];
-    } catch (e) {
-      console.error('Error fetching offerings:', e);
-      return [];
-    }
-  };
+//   export const getAvailablePackages = async () => {
+//     try {
+//       const offerings = await Purchases.getOfferings();
+//       const currentOffering = offerings.current;
 
-  
+//       if (currentOffering) {
+//         const packages = currentOffering.availablePackages;
+//         return packages;
+//       }
+
+//       return [];
+//     } catch (e) {
+//       console.error('Error fetching offerings:', e);
+//       return [];
+//     }
+//   };
+
+
+export const getActiveEntitlements = async (): Promise<string[]> => {
+    const customerInfo = await Purchases.getCustomerInfo();
+    return customerInfo.activeSubscriptions ?? [];
+};
+
+export const getAvailablePackages = async () => {
+    const offerings = await Purchases.getOfferings();
+    return offerings?.current?.availablePackages ?? [];
+};
+

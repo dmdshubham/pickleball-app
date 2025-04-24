@@ -9,7 +9,7 @@ import { styles } from './styles';
 import { PlanList } from '../../../data/DummyDataList';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import {
   getActiveEntitlements,
   getAvailablePackages,
@@ -17,7 +17,7 @@ import {
 import Purchases from 'react-native-purchases';
 import { SubscriptionItem } from './types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { SubscriptionType } from '@constants/common';
+import { SubscriptionType, Timeout } from '@constants/common';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 
@@ -29,13 +29,12 @@ const Subscription = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [purchaseInProgress, setPurchaseInProgress] = useState<boolean>(false);
 
-  const fetchSubscriptions = async () => {
+  const fetchSubscriptions = useCallback(async () => {
     try {
       setLoading(true);
-      const active = await getActiveEntitlements();
+      const activeProductIds = await getActiveEntitlements();
       const packages = await getAvailablePackages();
 
-      const activeProductIds = active?.map((ent) => ent.productIdentifier) ?? [];
       const activePkg = packages.find((pkg) =>
         activeProductIds.includes(pkg.product.identifier)
       );
@@ -43,7 +42,9 @@ const Subscription = () => {
       let currentActive: SubscriptionItem | null = null;
 
       if (activePkg) {
+        console.log("activePkg", activePkg)
         const label = activePkg.packageType === SubscriptionType.ANNUAL ? SubscriptionType.YEARLY : SubscriptionType.MONTHLY_SMALL;
+
         setActiveProductId(activePkg.product.identifier);
         setActivePackageType(activePkg.packageType);
 
@@ -81,6 +82,7 @@ const Subscription = () => {
             isSubscribed: false,
             isUpgrade: activePkg?.packageType === SubscriptionType.MONTHLY && pkg.packageType === SubscriptionType.ANNUAL,
             introPrice: pkg.packageType === SubscriptionType.ANNUAL && introPrice?.priceString,
+            packageData: pkg,
           };
         });
 
@@ -91,36 +93,44 @@ const Subscription = () => {
       setLoading(false);
       setPurchaseInProgress(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchSubscriptions();
 
-    const listener = async (customerInfo: any) => {
+    const listener = async () => {
       await fetchSubscriptions();
     };
 
     Purchases.addCustomerInfoUpdateListener(listener);
-
     return () => {
       Purchases.removeCustomerInfoUpdateListener(listener);
     };
-  }, []);
+  }, [fetchSubscriptions]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') {
-        fetchSubscriptions(); // this willrefetch after user comes back
+        fetchSubscriptions();
       }
     });
 
     return () => {
       subscription.remove();
     };
-  }, []);
+  }, [fetchSubscriptions]);
 
   const handleSubscribeSuccess = async () => {
     setPurchaseInProgress(true);
+
+    try {
+      await new Promise(res => setTimeout(res, Timeout.timeout2Sec));
+      await Purchases.getCustomerInfo(); // Force sync
+    } catch (e) {
+      sentryCaptureException(e, sentryEvents.GET_CUSTOMER_INFO_FAILED);
+    }
+
+    await fetchSubscriptions();
   };
 
   if (loading || purchaseInProgress) {
@@ -137,14 +147,20 @@ const Subscription = () => {
   return (
     <CommonSafeAreaView>
       <Header title={'Buttons.BACK'} goBack={goBack} />
-      <ScrollView nestedScrollEnabled={true} style={styles.subContainer}>
+      <ScrollView nestedScrollEnabled style={styles.subContainer}>
         {activeSubscriptionData && (
           <>
             <Text
               content={'Labels.myAccount.subscriptionScreen.YourSubscription'}
               style={[styles.primaryText, globalStyles.marginBottom24]}
             />
-            <RenderSubscriptionList {...activeSubscriptionData} isSubscribed />
+            <RenderSubscriptionList
+              key={`active-${activeSubscriptionData.label}`}
+              {...activeSubscriptionData}
+              isSubscribed
+              activeProductId={activeProductId}
+              onSubscribeSuccess={handleSubscribeSuccess}
+            />
           </>
         )}
 
@@ -158,7 +174,9 @@ const Subscription = () => {
               data={subscriptionList}
               renderItem={({ item }) => (
                 <RenderSubscriptionList
+                  key={`sub-${item.label}`}
                   {...item}
+                  activeProductId={activeProductId}
                   onSubscribeSuccess={handleSubscribeSuccess}
                 />
               )}
