@@ -27,6 +27,7 @@ import OnTheCourt from '@components/OnTheCourt';
 import { presentPaywall } from '@utils/presentPaywall';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
+import { useLookupRatings } from '@screens/HomeFeed/YourProfile/hooks/useLookupRatings';
 
 interface props {
   title: string | undefined;
@@ -55,6 +56,12 @@ const TopBar = ({
   const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
     number | null
   >(null);
+  const [selfSingles, setSelfSingles] = useState<number | null>(null);
+  const [selfDoubles, setSelfDoubles] = useState<number | null>(null);
+  const [selfSkinnySinglesRating, setSelfSkinnySinglesRating] = useState<
+    number | null
+  >(null);
+  const { lookUpRatings, getRatings } = useLookupRatings();
 
   const _handleSuperwall = useCallback(() => {
     Superwall.shared.register(SuperwallTypes.CAMPAIGN_TRIGGER);
@@ -69,24 +76,45 @@ const TopBar = ({
   useEffect(() => {
     if (userData?.ratings?.dupr_id) {
       getUserRatings();
+    } else {
+      getRatings()
     }
   }, [userData?.ratings?.dupr_id]);
+  useEffect(() =>{
+    lookUpRatings?.map(item => {
+      // console.log('111111111',item?.id,userData?.self_skill_doubles_id );
+      // console.log('222222222',item?.id,userData?.self_skill_singles_id );
+      // console.log('33333333333',item?.id,userData?.self_skill_skinny_singles_id );
+      // console.log('itemmmmmmmm',lookUpRatings );
+      switch(true) {
+        
+        case item?.id == userData?.self_skill_doubles_id :
+          setSelfDoubles(item?.title);
+          
+          case item?.id == userData?.self_skill_singles_id:
+            setSelfSingles(item?.title);
+            case item?.id == userData?.self_skill_skinny_singles_id:
 
+            setSelfSkinnySinglesRating(item?.title)
+        }
+      
+    });
+  },[lookUpRatings])
+  
   useEffect(() => {
-    if (userRatings) {
+    if (userRatings ||lookUpRatings) {
       setDuprSingles(
-        fixUserDuprRating(userRatings?.singles ?? userData?.ratings?.singles),
+        fixUserDuprRating(userRatings?.singles ?? selfSingles),
       );
       setDuprDoubles(
-        fixUserDuprRating(userRatings?.doubles ?? userData?.ratings?.doubles),
+        fixUserDuprRating(userRatings?.doubles ?? selfDoubles),
       );
       setDuprSkinnySinglesRating(
-        fixUserDuprRating(userData?.skinny_singles_rating),
+        fixUserDuprRating(userData?.skinny_singles_rating ?? selfSkinnySinglesRating ),
       );
     }
-  }, [userData, userRatings]);
+  }, [userData, userRatings,lookUpRatings, selfSingles]);
   const { currentOffering } = useRevenueCatHook();
-
   return (
     <View>
       <View style={styles.container}>
