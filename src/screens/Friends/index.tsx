@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Color,
   CountInt,
+  Dimension,
   Durations,
   Timeout,
   ToastEnumType,
@@ -37,13 +38,14 @@ import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 import { getFriendsCount } from './reducers/getFriendsCountSlice';
 import ShareLinkModal from '@screens/UserProfile/component/ShareLinkModal';
-import { UserProfileLink } from '../../data/DummyDataList';
+import { ProfileImages, UserProfileLink } from '../../data/DummyDataList';
 import { Labels } from '@constants/labels';
 import PaginationFooter from '@components/PaginationFooter';
 import { useGetFriends } from './hooks/useGetFriends';
 import { clearBlockUserState } from '@screens/UserProfile/reducers/blockUserSlice';
 import { clearUnblockUserState } from '@screens/UserProfile/reducers/unblockUserSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -55,6 +57,7 @@ const Friends = () => {
   const [blockUserId, setBlockUserId] = useState<string | null>(null);
   const [isBlocked, setIsBlocked] = useState<boolean | null>(null);
   const [shareModal, setShareModal] = useState<boolean>(false);
+  const [profileImages, setProfileImages] = useState(ProfileImages);
   const onEndReachedFriendsList = useRef(false);
 
   const { state, loading: removeFriendLoading } = useSelector(
@@ -109,7 +112,10 @@ const Friends = () => {
 
   useEffect(() => {
     if (friendsList) {
+      let images = profileImages;
       setFilteredData(friendsList.data);
+      images[0] = friendsList?.data[0]?.profile_image;
+      setProfileImages(images);
     }
   }, [friendsList?.data]);
 
@@ -250,20 +256,32 @@ const Friends = () => {
         <TouchableOpacity
           onPress={() => navigate(REQUEST_LIST)}
           style={styles.notificationItem}>
-          <Text
-            style={styles.notificationText}
-            content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.friend_request_count ?? CountInt.count0} ${t('Labels.myAccount.friendRequests')}`}
-          />
+          <View style={styles.flexDirectionRow}>
+            <OverlappingProfileCircles
+              images={profileImages}
+              imageDimension={Dimension.xSmall3}
+            />
+            <Text
+              style={[styles.notificationText, styles.marginLeft16]}
+              content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.friend_request_count ?? CountInt.count0} ${t('Labels.myAccount.friendRequests')}`}
+            />
+          </View>
           <RightArrow color={Color.white} />
         </TouchableOpacity>
 
         <TouchableOpacity
           onPress={() => navigate(PENDING_INVITE)}
           style={styles.notificationItem}>
-          <Text
-            style={styles.notificationText}
-            content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.pending_invites_count ?? CountInt.count0} ${t('Labels.myAccount.pendingInvites')}`}
-          />
+          <View style={styles.flexDirectionRow}>
+            <OverlappingProfileCircles
+              images={profileImages}
+              imageDimension={Dimension.xSmall3}
+            />
+            <Text
+              style={[styles.notificationText, { marginLeft: 16 }]}
+              content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.pending_invites_count ?? CountInt.count0} ${t('Labels.myAccount.pendingInvites')}`}
+            />
+          </View>
           <RightArrow color={Color.white} />
         </TouchableOpacity>
       </View>
