@@ -40,13 +40,13 @@ export const useGetUserDetails = () => {
     setId,
     setTimezone,
     setNameSuffix,
+    setCountry,
   }: UpdateDetailProps) => {
     const date = userData?.dob && userData?.dob.split('-');
     setName(userData?.first_name);
     setSurname(userData?.last_name);
     setNickname && setNickname(userData?.nickname ?? '');
     setDOB(userData?.dob);
-    setStates && setStates(userData?.state);
     setProfilePic && setProfilePic(userData?.profile_image);
     setIsChecked(userData?.display_age_consent);
     setGender &&
@@ -68,6 +68,8 @@ export const useGetUserDetails = () => {
     setId && setId(userData?.timezone?.id);
     setTimezone && setTimezone(getTimezoneString(userData?.timezone));
     setNameSuffix && setNameSuffix(userData?.name_suffix);
+    setCountry && setCountry(userData?.country);
+    setStates && setStates(userData?.state);
   };
 
   return { userData, loading, error, getUserDetailAPI, updateDetail };
