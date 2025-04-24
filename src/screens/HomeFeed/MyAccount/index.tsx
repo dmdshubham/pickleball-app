@@ -28,24 +28,22 @@ import { isiOS } from '@constants/platform';
 import CommonAlertModal from '@components/CommonAlertModal';
 import Header from '@components/Header';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+/**
+ * this is just for dev and stage build
+ */
+const appVersion = DeviceInfo.getVersion();
+const buildNumber = DeviceInfo.getBuildNumber();
+const [logoutModalVisible, setLogoutModalVisible] = useState<boolean>(false);
+const envLabel = Config.ENV ?? '';
+const capitalizedEnvLabel =
+  envLabel.charAt(0).toUpperCase() + envLabel.slice(1);
 
+export const finalVersion = isiOS
+  ? `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`
+  : `PickleballGo V${appVersion} (${buildNumber})`;
 const MyAccount = () => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
-  
-  /**
-   * this is just for dev and stage build
-   */
-  const appVersion = DeviceInfo.getVersion();
-  const buildNumber = DeviceInfo.getBuildNumber();
-  const [logoutModalVisible, setLogoutModalVisible] = useState<boolean>(false);
-  const envLabel = Config.ENV ?? '';
-  const capitalizedEnvLabel =
-    envLabel.charAt(0).toUpperCase() + envLabel.slice(1);
-
-  const finalVersion = isiOS
-    ? `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`
-    : `PickleballGo V${appVersion} (${buildNumber})`;
 
   const menuList = [
     { image: <User />, label: 'Labels.myAccount.yourProfile' },
@@ -90,10 +88,16 @@ const MyAccount = () => {
         navigate(screens.SUBSCRIPTION);
         break;
       case 'Labels.myAccount.termAndConditions':
-        navigateToWebPage({ url: Links.Term_Condition_Url, title: 'Buttons.BACK' });
+        navigateToWebPage({
+          url: Links.Term_Condition_Url,
+          title: 'Buttons.BACK',
+        });
         break;
       case 'Labels.myAccount.privacyPolicy':
-        navigateToWebPage({ url: Links.Privacy_Policy_Url, title: 'Buttons.BACK' });
+        navigateToWebPage({
+          url: Links.Privacy_Policy_Url,
+          title: 'Buttons.BACK',
+        });
         break;
       case 'Labels.myAccount.help&Support':
         navigate(screens.HELP_SUPPORT);
