@@ -103,4 +103,6 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.medium4,
     marginBottom: Spacing.xxxLarge4,
   },
+  flexDirectionRow: { flexDirection: FlexDirection.row },
+  marginLeft16: { marginLeft: Spacing.medium4 },
 });

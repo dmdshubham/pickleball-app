@@ -57,6 +57,7 @@ const Friends = () => {
   const [blockUserId, setBlockUserId] = useState<string | null>(null);
   const [isBlocked, setIsBlocked] = useState<boolean | null>(null);
   const [shareModal, setShareModal] = useState<boolean>(false);
+  const [profileImages, setProfileImages] = useState(ProfileImages);
   const onEndReachedFriendsList = useRef(false);
 
   const { state, loading: removeFriendLoading } = useSelector(
@@ -111,7 +112,10 @@ const Friends = () => {
 
   useEffect(() => {
     if (friendsList) {
+      let images = profileImages;
       setFilteredData(friendsList.data);
+      images[0] = friendsList?.data[0]?.profile_image;
+      setProfileImages(images);
     }
   }, [friendsList?.data]);
 
@@ -252,13 +256,13 @@ const Friends = () => {
         <TouchableOpacity
           onPress={() => navigate(REQUEST_LIST)}
           style={styles.notificationItem}>
-          <View style={{ flexDirection: 'row' }}>
+          <View style={styles.flexDirectionRow}>
             <OverlappingProfileCircles
-              images={ProfileImages}
+              images={profileImages}
               imageDimension={Dimension.xSmall3}
             />
             <Text
-              style={[styles.notificationText, { marginLeft: 16 }]}
+              style={[styles.notificationText, styles.marginLeft16]}
               content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.friend_request_count ?? CountInt.count0} ${t('Labels.myAccount.friendRequests')}`}
             />
           </View>
@@ -268,9 +272,9 @@ const Friends = () => {
         <TouchableOpacity
           onPress={() => navigate(PENDING_INVITE)}
           style={styles.notificationItem}>
-          <View style={{ flexDirection: 'row' }}>
+          <View style={styles.flexDirectionRow}>
             <OverlappingProfileCircles
-              images={ProfileImages}
+              images={profileImages}
               imageDimension={Dimension.xSmall3}
             />
             <Text

@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { styles } from './styles';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import RenderUser from './renderUser';
 import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
@@ -17,6 +17,8 @@ import AlertModal from '@screens/UserProfile/component/AlertModal';
 import SearchUserForBlock from './SearchUserForBlock';
 import { Labels } from '@constants/labels';
 import { Color } from '@constants/common';
+import { clearBlockUserState } from '@screens/UserProfile/reducers/blockUserSlice';
+import { clearUnblockUserState } from '@screens/UserProfile/reducers/unblockUserSlice';
 
 const BlockedList = () => {
   const { t } = useTranslation();
@@ -28,9 +30,13 @@ const BlockedList = () => {
   const [alertModal, setAlertModal] = useState(false);
   const [unblockUserId, setUnblockUserId] = useState(null);
   const [sheetVisible, setSheetVisible] = useState(false);
-
+  const dispatch = useDispatch();
   useEffect(() => {
     getBlockList();
+    return () => {
+      dispatch(clearBlockUserState());
+      dispatch(clearUnblockUserState());
+    };
   }, [unblockUserData]);
 
   const renderSeparator = () => {
