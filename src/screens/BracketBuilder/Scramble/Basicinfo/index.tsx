@@ -260,19 +260,25 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
       setRepeatPreviousEndValue(pickupGameData?.pickup_game?.end_repeated);
       setSelectedEndRepeatDate(
-        moment(pickupGameData?.pickup_game?.end_repeated_time)
-          .local()
-          .format(DATE_FORMATS.YYYYMMDD),
+        pickupGameData?.pickup_game?.end_repeated_time
+          ? moment(pickupGameData?.pickup_game?.end_repeated_time)
+              .local()
+              .format(DATE_FORMATS.YYYYMMDD)
+          : '',
       );
       setSelectedPreviousEndRepeatDate(
-        moment(pickupGameData?.pickup_game?.end_repeated_time)
-          .local()
-          .format(DATE_FORMATS.YYYYMMDD),
+        pickupGameData?.pickup_game?.end_repeated_time
+          ? moment(pickupGameData?.pickup_game?.end_repeated_time)
+              .local()
+              .format(DATE_FORMATS.YYYYMMDD)
+          : '',
       );
       setSelectedEndRepeatTime(
-        moment(pickupGameData?.pickup_game?.end_repeated_time)
-          .local()
-          .format(DATE_FORMATS.hmma),
+        pickupGameData?.pickup_game?.end_repeated_time
+          ? moment(pickupGameData?.pickup_game?.end_repeated_time)
+              .local()
+              .format(DATE_FORMATS.hmma)
+          : '',
       );
       setLocation(
         pickupGameData?.pickup_game?.system_location_id != -1
@@ -317,7 +323,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         item => item.shorthand === BracketBuilderEnum.DEFAULT_SCORE,
       );
 
-      if (defaultFormat) {
+      if (defaultFormat && !isEdit) {
         setSelectedScoreFormat(defaultFormat.score_format_id);
         setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
         setGender(scrambleGenderDummyData[0].value);
