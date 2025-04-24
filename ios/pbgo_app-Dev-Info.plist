@@ -36,7 +36,7 @@
 				<string>pickleballgo</string>
 				<key>CFBundleURLSchemes</key>
 				<array>
-					<string>pickleballgo://</string>
+					<string>pickleballgo</string>
 				</array>
 			</dict>
 		</array>
