@@ -1029,7 +1029,8 @@
       "singleGameDay": "Game day: {{date}}",
       "playingListIsFull": "The playing list if full. You’ve been added to the “Waiting” list",
       "addedToPlayingList": "Congratulations! You’ve been added to the “Playing” list.",
-      "selectStatusBelowAndClickSave": "Select {{status}} below and click save to change."
+      "selectStatusBelowAndClickSave": "Select {{status}} below and click save to change.",
+      "minimumPlayersAdd": "A minimum number of {{minimumPlayers}} players is required to create pools. There is currently {{currentPlayerCount}} player in the Playing list"
     },
     "toast": {
       "success": "Success",
