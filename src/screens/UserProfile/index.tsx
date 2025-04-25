@@ -63,6 +63,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import {
   checkIsLoginUser,
+  finalVersion,
   fixUserDuprRating,
   getStatusNameById,
   getUserStatusColor,
@@ -120,6 +121,9 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { presentPaywall } from '@utils/presentPaywall';
 import { ScanQrResponseTypes } from '../../types/common';
+import DeviceInfo from 'react-native-device-info';
+import Config from 'react-native-config';
+import { isiOS } from '@constants/platform';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -773,6 +777,9 @@ const UserProfile = ({}) => {
                 </TouchableOpacity>
               </View>
             )}
+            <View style={styles.versionContainer}>
+              <Text content={finalVersion} style={styles.versionText} />
+            </View>
           </View>
         </ScrollView>
       ) : null}
@@ -846,6 +853,7 @@ const UserProfile = ({}) => {
         fromUserProfile={true}
         onRequestClose={() => setShowScanQRCode(false)}
       />
+
       <CommonAlertModal
         setSheetVisible={val => setShowSuccessModal(val)}
         buttonDirection={FlexDirection.column}
