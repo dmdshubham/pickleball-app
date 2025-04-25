@@ -16,9 +16,10 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import SearchUserForBlock from './SearchUserForBlock';
 import { Labels } from '@constants/labels';
-import { Color } from '@constants/common';
+import { Color, CountInt } from '@constants/common';
 import { clearBlockUserState } from '@screens/UserProfile/reducers/blockUserSlice';
 import { clearUnblockUserState } from '@screens/UserProfile/reducers/unblockUserSlice';
+import PlusBlackHeader from '@assets/images/plusBlackHeader';
 
 const BlockedList = () => {
   const { t } = useTranslation();
@@ -70,7 +71,11 @@ const BlockedList = () => {
         title={t('Buttons.BACK')}
         titleStyle={styles.headerTitle}
         containerStyle={styles.headerContainer}
-        rightElement={<PlusYellowHeader />}
+        rightElement={
+          <View style={styles.headerRightView}>
+            <PlusBlackHeader />
+          </View>
+        }
         onPressRightText={handlePlusButton}
       />
       <FlatList
@@ -83,18 +88,25 @@ const BlockedList = () => {
         keyExtractor={(item, index) => index?.toString()}
         contentContainerStyle={styles.listContainer}
         ItemSeparatorComponent={renderSeparator}
-        ListEmptyComponent={() => (
-          <Text
-            content={Labels.contacts.noUserFound} // once we confirm this string with Nick, then we update it with all local(language) file
-            style={styles.noUserFound}
-            numberOfLines={1}
-          />
-        )}
         ListHeaderComponent={
-          <Text
-            content={Labels.myAccount.blockedAccountDesc}
-            style={[styles.headerDesc, styles.marginBottom]}
-          />
+          <>
+            <Text
+              content={'Labels.contacts.blockedAccounts'}
+              style={styles.noUserFound}
+              numberOfLines={1}
+            />
+            {blockUserList?.length === CountInt.count0 ? (
+              <Text
+                content={'Labels.contacts.noBlockedListFound'}
+                style={[styles.noUserFound, styles.noTopSpace]}
+                numberOfLines={1}
+              />
+            ) : null}
+            <Text
+              content={Labels.myAccount.blockedAccountDesc}
+              style={[styles.headerDesc, styles.marginBottom]}
+            />
+          </>
         }
         style={styles.innerContainer}
       />
