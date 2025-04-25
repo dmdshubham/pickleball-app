@@ -42,7 +42,11 @@ export const ShareQRCode = ({
         containerStyle={scanQRStyles.bottomSheetContainer}
         showBlurBackground>
         <View style={scanQRStyles.headerContainer}>
-          <View />
+          <Text
+            style={scanQRStyles.titleTextStyle}
+            fontSize={rf(FontSizes.fontMedium3)}
+            content={qrTitle}
+          />
           <TouchableOpacity
             onPress={onRequestClose}
             style={scanQRStyles.closeButtonStyle}>
@@ -53,12 +57,6 @@ export const ShareQRCode = ({
           </TouchableOpacity>
         </View>
         <View style={shareQRStyles.qrCodeContainer}>
-          <Text
-            style={[shareQRStyles.shareTitleStyle, titleStyle]}
-            fontSize={rf(FontSizes.fontLarge2)}
-            content={qrTitle}
-            fontFamily={Fonts.workSansSemiBold}
-          />
           {joinToDescription ? (
             <Text
               fontSize={rf(FontSizes.fontMedium1)}
