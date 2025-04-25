@@ -17,6 +17,7 @@ import {
   Opacity,
   Percentages,
   Spacing,
+  ToastEnumType,
 } from '@constants/common';
 import * as screens from '@constants/screens';
 import Input from '@components/TextInput';
@@ -55,6 +56,7 @@ import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import { Buttons } from '@constants/labels';
 import CommonAlertModal from '@components/CommonAlertModal';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
 
@@ -171,6 +173,13 @@ const CreateAndPlay = () => {
   const isDisabled = !eventName || bracketType === '';
 
   const _handleContinueButton = async (apiType: string) => {
+    if (!isPrivate && !location?.court_name) {
+      ShowGlobalToast(
+        'Labels.toast.createPlayNowLocationRequire',
+        ToastEnumType.error,
+      );
+      return;
+    }
     const currentDateTimeWithBuffer = moment()
       .add(CountInt.count10, Times.MINUTES)
       .toISOString();

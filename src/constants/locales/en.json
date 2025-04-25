@@ -1068,7 +1068,9 @@
       "resendRequest": "Friend request resent successfully.",
       "sendRequest": "Friend request sent successfully.",
       "deleteRequest": "Friend request deleted successfully.",
-      "unfriendUser": "User unfriend successfully."
+      "unfriendUser": "User unfriend successfully.",
+      "createPlayNowLocationRequire": "Public Create & Play Now game require a location",
+      "scheduledPickupGamesLocationRequire": "Public Scheduled Pickup Games require a location"
     }
   },
 
