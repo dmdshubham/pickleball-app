@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
@@ -57,6 +58,8 @@ import {
   PENDING_RESULTS,
   EXPLORE_FEED,
   USER_PROFILE_OTHER,
+  GAME_DAY_DETAILS,
+  GAME_DETAILS,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -180,6 +183,7 @@ const UserProfile = ({}) => {
   const [successJoinGameContent, setSuccessJoinGameContent] =
     useState<string>('');
   const { userRatings, getUserRatings } = useGetUserRatings();
+  const [joinedGameResponse, setJoinedGameResponse] = useState();
 
   useEffect(() => {
     if (userId && !isLoggedinUser) {
@@ -449,6 +453,7 @@ const UserProfile = ({}) => {
             .then(res => {
               if (res.meta.requestStatus === Status.FULLFILLED) {
                 let ScanQRRes = res.payload as ScanQrResponseTypes;
+                setJoinedGameResponse(res.payload);
                 ScanQRRes.next_game_day.is_waiting
                   ? setSuccessJoinGameContent(
                       'Labels.brackets.playingListIsFull',
@@ -510,6 +515,14 @@ const UserProfile = ({}) => {
     );
   };
 
+  const handleClose = () => {
+    navigate(GAME_DETAILS, {
+      gameId: joinedGameResponse?.next_game_day?.PickupGameUUID,
+      isOrganizer: false,
+      gameDayId: joinedGameResponse?.next_game_day?.UUID,
+    });
+    setShowSuccessModal(false);
+  };
   return (
     <CommonSafeAreaView style={styles.container}>
       <Header
@@ -853,7 +866,7 @@ const UserProfile = ({}) => {
         filledButtonTitle="Buttons.CLOSE"
         showBlurBackground
         isSheetVisible={showSuccessModal}
-        onPressFilledButton={() => setShowSuccessModal(false)}
+        onPressFilledButton={() => handleClose()}
         content={successJoinGameContent}
       />
       <ComingSoonModal
