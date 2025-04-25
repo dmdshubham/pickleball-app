@@ -5,6 +5,8 @@ export interface CourtsProps {
   locationChange?: () => void;
   refreshController?: () => void;
   searchText?: string;
+  isUser?:boolean;
+  setSliderValueToDropdown?: () => void ;
 }
 
 export interface CourtAvailabilitiesProps {
