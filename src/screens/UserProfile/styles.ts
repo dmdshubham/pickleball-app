@@ -210,4 +210,15 @@ export const styles = StyleSheet.create({
   marginBottom: {
     marginBottom: Spacing.xLarge4,
   },
+  versionContainer: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.medium1,
+  },
+  versionText: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Spacing.large3,
+    fontFamily: Fonts.workSansMedium,
+  },
 });

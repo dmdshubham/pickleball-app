@@ -1003,12 +1003,12 @@ export const canRemovePlayer = (
   return newCountInPlayerPool >= minRequired;
 };
 
-export const openInExternalBrowser = async (url:string) => {
+export const openInExternalBrowser = async (url: string) => {
   const supported = await Linking.canOpenURL(url);
   if (supported) {
     Linking.openURL(url);
   } else {
-    console.warn("Invalid URI: " + url);
+    console.warn('Invalid URI: ' + url);
   }
 };
 export const getTimezoneString = (time: {
@@ -1017,3 +1017,16 @@ export const getTimezoneString = (time: {
 }) => {
   return `(GMT${Number(time?.utc_offset) > 0 ? '+' + time?.utc_offset : time?.utc_offset}) ${time?.name} Standard Time`;
 };
+
+/**
+ * this is just for dev and stage build
+ */
+const appVersion = DeviceInfo.getVersion();
+const buildNumber = DeviceInfo.getBuildNumber();
+const envLabel = Config.ENV ?? '';
+const capitalizedEnvLabel =
+  envLabel.charAt(0).toUpperCase() + envLabel.slice(1);
+
+export const finalVersion = isiOS
+  ? `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`
+  : `PickleballGo V${appVersion} (${buildNumber})`;

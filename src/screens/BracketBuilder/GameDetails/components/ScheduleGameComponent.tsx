@@ -148,7 +148,7 @@ export const ScheduleGameDayPicker = ({
                   fontSize={FontSizes.fontMedium1}
                   fontFamily={Fonts.workSansMedium}
                   content={moment(gameDayItem?.start_time).format(
-                    DateFormat.dddd_DD_MMM,
+                    DateFormat.dddd_MMMM_DD,
                   )}
                 />
               </View>

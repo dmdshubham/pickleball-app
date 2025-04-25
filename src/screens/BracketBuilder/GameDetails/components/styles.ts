@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.space_between,
     borderBottomWidth: BorderWidth.small1,
     borderColor: Color.tabUnselected,
-    marginBottom: Spacing.xLarge3,
+    marginBottom: Spacing.medium4,
   },
   titleButtonStyle: {
     width: Percentages.percent45,

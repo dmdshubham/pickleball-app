@@ -412,15 +412,6 @@ const GameDetailsScheduleInfo = ({
       {selectedTab === GameDetailsTabsEnum.Schedule && (
         <>
           <View>
-            <Text
-              fontSize={FontSizes.fontMedium1}
-              fontFamily={Fonts.interRegular}
-              lineHeight={Spacing.large3}
-              content={moment(currentGameDayInfo?.StartTime).format(
-                DateFormat.MMMM_YYYY,
-              )}
-              style={styles.scheduleDateTextStyle}
-            />
             <ScheduleGameDayPicker
               disabled={disabled}
               gameId={gameDetails?.uuid}
