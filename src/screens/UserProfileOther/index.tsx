@@ -124,12 +124,12 @@ const UserProfileOther = ({}) => {
   }, []);
 
   const fetchUserProfileData = async () => {
-    setShowIndicator(true)
+    setShowIndicator(true);
     const userDataRes = await getUserProfileDetails(userId);
     setUserData(userDataRes);
     setData(userDataRes?.get_user_response);
-    setIsBlocked(userDataRes?.is_blocked)
-    setShowIndicator(false)
+    setIsBlocked(userDataRes?.is_blocked);
+    setShowIndicator(false);
   };
 
   useEffect(() => {
@@ -156,7 +156,7 @@ const UserProfileOther = ({}) => {
     } else {
       handleBlockUser(userId);
     }
-    setIsBlocked((prevBlockState)=> !prevBlockState)
+    setIsBlocked(prevBlockState => !prevBlockState);
     setAlertModal(false);
   };
 
@@ -189,8 +189,14 @@ const UserProfileOther = ({}) => {
 
   const onPressReport = () => {
     setSheetVisible(false);
-    setAlertFor(t('Labels.contacts.report'));
-    setAlertModal(true);
+      navigate(screens.HELP_SUPPORT, {
+        isForReportUser: true,
+        userDetail: {
+          name: getUserFullName(),
+          email: data?.email ?? '',
+          uuid: data?.uuid ?? '',
+        },
+      });
   };
 
   const onClickMessage = async () => {
@@ -224,7 +230,7 @@ const UserProfileOther = ({}) => {
         friend_request_by_me: true,
       };
       setUserData(updatedUserData);
-      ShowGlobalToast('Labels.toast.sendRequest',ToastEnumType.success);
+      ShowGlobalToast('Labels.toast.sendRequest', ToastEnumType.success);
     } else {
       const updatedUserData = {
         ...userData,
@@ -232,7 +238,7 @@ const UserProfileOther = ({}) => {
       };
       setUserData(updatedUserData);
       dispatch(removeFriend(userId));
-      ShowGlobalToast('Labels.toast.unfriendUser',ToastEnumType.success);
+      ShowGlobalToast('Labels.toast.unfriendUser', ToastEnumType.success);
     }
     getUserProfileDetails(userId);
   };
@@ -293,7 +299,7 @@ const UserProfileOther = ({}) => {
 
   const handleResendInvite = () => {
     dispatch(resendInvite({ friend_user_id: userId }));
-    ShowGlobalToast('Labels.toast.resendRequest',ToastEnumType.success);
+    ShowGlobalToast('Labels.toast.resendRequest', ToastEnumType.success);
   };
 
   const confirmDeleteInvite = () => {
@@ -306,7 +312,7 @@ const UserProfileOther = ({}) => {
         friend_request_by_me: false,
       };
       setUserData(updatedUserData);
-      ShowGlobalToast('Labels.toast.deleteRequest',ToastEnumType.success);
+      ShowGlobalToast('Labels.toast.deleteRequest', ToastEnumType.success);
     }, Durations.Low);
   };
 
@@ -321,6 +327,10 @@ const UserProfileOther = ({}) => {
       goBack();
     }
   };
+
+  const getUserFullName = () => {
+    return `${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''}`
+  }
   return (
     <CommonSafeAreaView style={styles.container}>
       {!data ||
@@ -335,7 +345,7 @@ const UserProfileOther = ({}) => {
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
-      {!showIndicator ?
+      {!showIndicator ? (
       <ScrollView>
         <View style={styles.semiContainer}>
           <View style={styles.actionButtons}>
@@ -372,7 +382,7 @@ const UserProfileOther = ({}) => {
           </View>
           <View style={styles.addressContainer}>
             <Text
-              content={`${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''}`}
+              content={getUserFullName()}
               style={styles.userNameFont}
             />
             <Text
@@ -406,7 +416,7 @@ const UserProfileOther = ({}) => {
           ) : null}
           {userData?.is_friend && userData?.friends_since ? (
             <Text
-              content={`${t('Labels.myAccount.friendSince')} ${ formatDate(userData?.friends_since)}`}
+              content={`${t('Labels.myAccount.friendSince')} ${formatDate(userData?.friends_since)}`}
               fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontSmall4}
               color={Color.lightGrey}
@@ -518,8 +528,8 @@ const UserProfileOther = ({}) => {
             />
           </View>
         </View>
-      </ScrollView> : null 
-      }
+      </ScrollView>
+      ) : null}
       <AlertModal
         isSheetVisible={alertModal}
         setSheetVisible={setAlertModal}

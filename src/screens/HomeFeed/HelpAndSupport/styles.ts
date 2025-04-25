@@ -48,6 +48,12 @@ export const styles = StyleSheet.create({
     color: Color.white,
     lineHeight: Height.height20,
   },
+  abuseTitle: {
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    color: Color.white,
+    lineHeight: Height.height24,
+  },
   containerStyle: {
     borderWidth: Dimension.xxxxSmall2,
     borderColor: Color.shadowGray,

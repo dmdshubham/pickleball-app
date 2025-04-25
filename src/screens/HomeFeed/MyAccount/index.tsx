@@ -87,7 +87,7 @@ const MyAccount = () => {
         });
         break;
       case 'Labels.myAccount.help&Support':
-        navigate(screens.HELP_SUPPORT);
+        navigate(screens.HELP_SUPPORT, {isForReportUser: false});
         break;
       case 'Labels.myAccount.paddlePassport':
         navigate(screens.PADDLE_PASSPORT);

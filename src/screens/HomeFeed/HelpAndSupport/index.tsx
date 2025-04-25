@@ -20,15 +20,23 @@ import AlertModal from '@screens/UserProfile/component/AlertModal';
 import { useTranslation } from 'react-i18next';
 import { useContactSupport } from '@redux/hooks/useContactSupport';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useRoute } from '@react-navigation/native';
+import useReportUser from '@screens/UserProfile/hooks/useReportUser';
 
 const HelpAndSupport = () => {
   const [supportVal, setSupportVal] = useState('');
   const [supportError, setSupportError] = useState('');
   const [alertModal, setAlertModal] = useState(false);
   const { t } = useTranslation();
+  const route = useRoute();
+  const { isForReportUser = false, userDetail } = route?.params;
   const { callContactSupport, loading, contactSupportData, error } =
     useContactSupport();
-
+    const {
+      handleReportUser,
+      reportUserData,
+      clearReportUserStateData,
+    } = useReportUser();
   const state = useSelector((state: RootState) => state);
   const { userData } = state?.reducer?.getUserDetails;
 
@@ -43,13 +51,42 @@ const HelpAndSupport = () => {
     }
   }, [contactSupportData]);
 
+  useEffect(() => {
+    if (reportUserData?.success) {
+      setAlertModal(true);
+    }
+    clearReportUserStateData();
+  }, [reportUserData]);
+
+  const handleSubmit = () => {
+    if (isForReportUser) {
+      const params = {
+        email: userDetail.email,
+        description: supportVal ?? "",
+        abuser_id: userDetail.uuid
+      }
+      handleReportUser(params);
+    } else {
+      callContactSupport({
+        email: userData?.email ?? '',
+        description: supportVal ?? '',
+      });
+    }
+  };
+
   return (
     <CommonSafeAreaView>
       <Header title={'Buttons.BACK'} goBack={goBack} />
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <View style={styles.mainContainer}>
+          {isForReportUser ? (
+            <Text
+              content={`${t('Labels.myAccount.report')} ${userDetail?.name} ${t('Labels.myAccount.forAbuse')} `}
+              style={styles.abuseTitle}
+            />
+          ) : null}
           <Input
-            value={userData?.email ?? ''}
+            value={isForReportUser ? userDetail?.email : userData?.email}
             onChangeText={() => {}}
             editable={false}
             label={'Labels.common.Email'}
@@ -71,7 +108,11 @@ const HelpAndSupport = () => {
           />
           <Text
             style={styles.bottomLabel}
-            content={Labels.myAccount.supportHandle}
+            content={
+              isForReportUser
+                ? Labels.myAccount.reportAbuse
+                : Labels.myAccount.supportHandle
+            }
           />
           <View style={styles.saveStyle}>
             <Button
@@ -80,10 +121,7 @@ const HelpAndSupport = () => {
               color={Color.white}
               onPress={() =>
                 supportVal?.trim()?.length > CountInt.count1
-                  ? callContactSupport({
-                      email: userData?.email ?? '',
-                      description: supportVal ?? '',
-                    })
+                  ? handleSubmit()
                   : setSupportError(Labels.myAccount.supportError)
               }
             />
