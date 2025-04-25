@@ -191,10 +191,6 @@ export const AppStateEnum = Object.freeze({
   INACTIVE: 'inactive',
 });
 
-export enum GleapInitializationEnum {
-  REGISTER_PUSH_MESSAGE_GROUP = 'registerPushMessageGroup',
-  UNREGISTER_PUSH_MESSAGE_GROUP = 'unregisterPushMessageGroup',
-}
 export const Environments = Object.freeze({
   DEV: 'dev',
   STAGE: 'stage',
