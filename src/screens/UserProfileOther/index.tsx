@@ -132,13 +132,6 @@ const UserProfileOther = ({}) => {
     setShowIndicator(false);
   };
 
-  useEffect(() => {
-    if (reportUserData?.success) {
-      setReportSuccessModal(true);
-    }
-    clearReportUserStateData();
-  }, [reportUserData]);
-
   const onPressShare = async () => {
     setSheetVisible(false);
     setTimeout(() => {
