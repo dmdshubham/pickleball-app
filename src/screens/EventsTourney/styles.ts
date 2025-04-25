@@ -47,10 +47,10 @@ export const EventTourneyStyles = StyleSheet.create({
     alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
     height: Height.height56,
-    paddingHorizontal: Spacing.large3,
+    paddingHorizontal: Spacing.medium4,
     alignSelf: Alignment.stretch,
     marginTop: Spacing.medium4,
-    borderRadius: BorderRadius.medium1,
+    borderRadius: BorderRadius.medium4,
     overflow: Overflow.HIDDEN,
   },
   noSpace: {
@@ -59,14 +59,14 @@ export const EventTourneyStyles = StyleSheet.create({
     marginHorizontal: Spacing.medium4,
   },
   noSpaceDeals: {
-    marginTop: Spacing.medium4,
+    marginTop: Spacing.large2,
     marginBottom: Spacing.xxSmall,
-    marginHorizontal: Spacing.medium4,
+    marginHorizontal: Spacing.large3,
   },
   noSpaceNews: {
     marginTop: Spacing.medium1,
     marginBottom: Spacing.small3,
-    marginHorizontal: Spacing.medium4,
+    marginHorizontal: Spacing.large3,
   },
   redColorLogo: {
     backgroundColor: Color.redLogo,
