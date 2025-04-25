@@ -51,6 +51,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import PublicGameCard from './PublicGameCard';
 import CalendarDateSelectModal from '@components/CalendarModal';
 import { DateData } from 'react-native-calendars';
+import PaginationFooter from '@components/PaginationFooter';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -64,6 +65,8 @@ const GameFeed = () => {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [selectedDate, setSelectedDate] = useState<DateData>();
   const [dateAndTime, setDateAndTime] = useState<string>('Labels.brackets.now');
+  const [pageCount, setPageCount] = useState<Number>(CountInt.count1);
+  const [requestLoadMore, setRequestLoadMore] = useState<boolean>(false);
 
   const { getGameCourtList, nearByGameData } = useExploreGame();
   const isGuestLogin = isGuestUser();
@@ -81,13 +84,16 @@ const GameFeed = () => {
     moment().utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
   );
 
-  const { data, getNearByGame, loading, clearData } = useNearByGame();
+  const {
+    data,
+    getNearByGame,
+    loading,
+    clearData,
+    isLoadingMore,
+    page,
+    hasMore,
+  } = useNearByGame();
   useEffect(() => {
-    console.log(
-      'dateForm',
-      moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
-    );
-
     const params = {
       page: CountInt.count1,
       limit: CountInt.count10,
@@ -106,12 +112,8 @@ const GameFeed = () => {
 
   useEffect(() => {
     if (selectedDate) {
-      console.log('selectedDate', selectedDate);
-
-      const selectedDateString = moment(selectedDate?.dateString); // pass string in format "YYYY-MM-DD"
-
+      const selectedDateString = moment(selectedDate?.dateString);
       const daysDiff = selectedDateString.diff(moment().startOf('day'), 'days');
-
       setCount(daysDiff);
       setDateForm(selectedDateString);
       setDate(selectedDateString.format(DateFormat.ddd_MMM_DD));
@@ -141,7 +143,9 @@ const GameFeed = () => {
       getFilteredCourtList(location);
     }
   }, [location]);
-
+  useEffect(() => {
+    setRequestLoadMore(false);
+  }, [data]);
   useEffect(() => {
     if (searchedLocation) {
       setLocation(searchedLocation);
@@ -238,6 +242,17 @@ const GameFeed = () => {
     return <View style={globalStyles.listBottomView} />;
   };
 
+  const handleLoadMore = () => {
+    if (!isLoadingMore && hasMore) {
+      const params = {
+        page: page + CountInt.count1,
+        limit: CountInt.count10,
+        date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      };
+      getNearByGame(params);
+    }
+  };
+
   const noGameNearby = () =>
     location?.latitude ? (
       <TextButtonRow
@@ -281,12 +296,17 @@ const GameFeed = () => {
       <FlatList
         contentContainerStyle={globalStyles.marginTop16}
         style={styles.marginBottom200}
-        data={data?.data ?? []}
+        data={data ?? []}
         renderItem={renderGame}
         keyExtractor={({ index }) => index + ''}
         showsVerticalScrollIndicator={false}
-        ListFooterComponent={listFooterComponent}
+        // ListFooterComponent={listFooterComponent}
         ListEmptyComponent={noGameNearby}
+        onEndReachedThreshold={0.5}
+        onEndReached={() => handleLoadMore()}
+        ListFooterComponent={() =>
+          isLoadingMore ? <PaginationFooter /> : null
+        }
       />
     </View>
   );
@@ -316,7 +336,10 @@ const GameFeed = () => {
         placeholder={'Labels.exploreScreen.SearchGames'}
       />
       {loading ? (
-        <ActivityIndicatorComponent visible={loading} withModal={false} />
+        <ActivityIndicatorComponent
+          visible={requestLoadMore ? false : loading}
+          withModal={false}
+        />
       ) : (
         <>
           <View style={globalStyles.marginTop24} />

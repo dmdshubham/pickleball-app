@@ -534,7 +534,7 @@ const YourProfile = () => {
                 firstItem={doubles}
                 fromEditProfile={true}
                 ratingsView={true}
-                scrollEnabled={false}
+                scrollEnabled={true}
                 onSelect={val => handleDoubles(val)}
               />
               <DropdownList
@@ -542,7 +542,7 @@ const YourProfile = () => {
                 firstItem={singles}
                 title="Labels.ratings.Singles"
                 fromEditProfile={true}
-                scrollEnabled={false}
+                scrollEnabled={true}
                 ratingsView={true}
                 onSelect={val => handleSingles(val)}
               />
@@ -552,7 +552,7 @@ const YourProfile = () => {
                 title="Labels.ratings.Skinny"
                 fromEditProfile={true}
                 ratingsView={true}
-                scrollEnabled={false}
+                scrollEnabled={true}
                 onSelect={val => handleSkinny(val)}
               />
             </View>
