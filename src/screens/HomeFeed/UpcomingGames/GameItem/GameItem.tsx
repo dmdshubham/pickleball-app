@@ -13,8 +13,8 @@ import { styles } from './styles';
 import { BracketFormatEnum, EllipsizeMode } from '@enums/ENUM';
 import { CountInt, windowWidth } from '@constants/common';
 import {
-  formatDateTimeWithPipe,
   getPickupGameFormat,
+  getTimeWithCurrentTimeZone,
 } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { MY_GAMES } from '@constants/screens';
@@ -89,7 +89,7 @@ const GameItem: React.FC<GameItemProps> = ({
             {name}
           </Text>
           <Text style={styles.info}>
-            {formatDateTimeWithPipe(date_time_start)}
+            {getTimeWithCurrentTimeZone(date_time_start)}
           </Text>
           {location_description && (
             <Text
