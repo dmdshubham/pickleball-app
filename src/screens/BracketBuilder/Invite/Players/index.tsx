@@ -191,7 +191,9 @@ const InvitePlayers = ({
         </View>
         <View style={playerSearchModalStyles.userInfoContainer}>
           <Text
-            content={item?.first_name + ' ' + item?.last_name}
+            content={
+              item?.first_name + ' ' + item?.last_name + ' ' + item?.name_suffix
+            }
             style={playerSearchModalStyles.searchUsername}
           />
           <Text content={item?.phone} fontSize={FontSizes.fontSmall4} />

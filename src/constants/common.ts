@@ -255,6 +255,7 @@ export enum Dimension {
   dimension295 = 295,
   dimension350 = 350,
   dimension680 = 350,
+  dimension34 = 34,
 }
 
 export enum IconSize {

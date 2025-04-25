@@ -365,9 +365,11 @@ const GamesCreated = ({
 
   const renderProfiles = ({ item }: RenderProfileProps) => {
     const userDetails = {
-      userName: item?.first_name + ' ' + item?.last_name,
+      userName:
+        item?.first_name + ' ' + item?.last_name + ' ' + item?.name_suffix,
       userId: item?.uuid,
       profileImage: item?.profile_image,
+      ratings: `D: ${item?.rating_doubles}  S: ${item?.rating_singles}  SS: ${item?.rating_skinny_singles}`,
     };
 
     const buttonTitle =
