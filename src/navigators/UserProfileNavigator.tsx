@@ -15,7 +15,6 @@ import SelectLanguage from '@screens/HomeFeed/SelectLanguage';
 import PaddleUnlocked from '@screens/PaddlePassport/components/PaddleUnlocked';
 import PaddlePassport from '@screens/PaddlePassport';
 import DuprConnection from '@screens/ProfileRating/DuprConnection/DuprConnection';
-import Help from '@screens/HomeFeed/Help';
 import UserProfile from '@screens/UserProfile';
 import ChangePhoneNumber from '@screens/HomeFeed/Account/ChangePhoneNumber';
 import AppSettings from '@screens/HomeFeed/Account/AppSettings';

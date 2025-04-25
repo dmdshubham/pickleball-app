@@ -474,6 +474,9 @@ export const Labels = {
     privacyPolicy: 'Privacy Policy',
     termAndConditions: 'Terms and Conditions',
     helpSupport: 'Help & Support',
+    report: "Report",
+    forAbuse: "for abuse",
+    reportAbuse: "Explain why you want to report this person for abuse.",
     submissionSuccessful: 'Submission successful!',
     submissionSuccessfulDesc:
       'Thank you for reaching out! Your request has been submitted successfully. Our support team will review it and get back to you as soon as possible.',

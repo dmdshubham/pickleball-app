@@ -109,7 +109,7 @@ const API_ENDPOINTS = {
   GET_SCORE_FORMATS_GAMES: 'v1/pickup-games/score-format-list',
   GET_PICKUP_GAME_FORMAT_LIST: 'v1/pickup-games/formats',
   GET_PICKUP_GAME_DETAILS: 'v1/pickup-games/getgamedetails/',
-  REPORT_USER: '/v1/users/report',
+  REPORT_USER: '/v1/users/report-account',
   EDIT_PICKUP_GAME: 'v1/pickup-games/pickup_games/',
   GET_MY_PICKUP_GAMES: 'v1/pickup-games/mypickup-games?',
   DELETE_PICKUP_GAMES: 'v1/pickup-games/',
