@@ -802,6 +802,7 @@
       "alreadyMemberPickleball": " of your friends are already on PickleballGo.",
       "searchPlayers": "Search by players",
       "searchUser": "Search by user",
+      "searchByName": "Search by name",
       "suggested": "Suggested",
       "othersToFollow": "Others people to follow",
       "contactAddressBook": "Contact from your address book",
@@ -835,7 +836,10 @@
       "myProfile": "My Profile",
       "resultsRecorded": "Results Recorded",
       "resultsPending": "Results Pending",
-      "recordResults": "Record results"
+      "recordResults": "Record results",
+      "noUserFound": "No user found",
+      "noBlockedListFound": "Nobody is being blocked at this time",
+      "blockedAccounts": "Blocked Accounts"
     },
     "scramble": {
       "scrambleTitle": "Scramble",
