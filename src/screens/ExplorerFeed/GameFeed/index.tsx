@@ -300,7 +300,6 @@ const GameFeed = () => {
         renderItem={renderGame}
         keyExtractor={({ index }) => index + ''}
         showsVerticalScrollIndicator={false}
-        // ListFooterComponent={listFooterComponent}
         ListEmptyComponent={noGameNearby}
         onEndReachedThreshold={0.5}
         onEndReached={() => handleLoadMore()}
