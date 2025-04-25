@@ -64,6 +64,7 @@ const Courts = ({
   locationChange,
   searchText,
   isUser,
+  setSliderValueToDropdown,
 }: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const isGuestLogin = isGuestUser();
@@ -308,6 +309,11 @@ const Courts = ({
     setIsFavoriteChecked(prev => !prev);
   }, []);
 
+  const handleSliderValue = (value: number): void => {
+    setSliderValue(value);
+    setSliderValueToDropdown(value);
+  };
+
   return (
     <View style={styles.container}>
       <CustomSearch
@@ -444,7 +450,7 @@ const Courts = ({
           <CourtFilters
             handleClose={handleCloseFilter}
             sliderValue={sliderValue}
-            setSliderValue={setSliderValue}
+            setSliderValue={handleSliderValue}
             selectedAmenities={selectedAmenities}
             setSelectedAmenities={setSelectedAmenities}
             selectedNetlines={selectedNetlines}

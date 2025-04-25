@@ -384,6 +384,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       parseFloat(ratingFrom) == parseFloat(ratingTo)
     ) {
       return ShowGlobalToast('Alert.ratingRangeError', ToastEnumType.error);
+    } else if (!isPrivet && !location?.court_name) {
+      return ShowGlobalToast(
+        'Labels.toast.scheduledPickupGamesLocationRequire',
+        ToastEnumType.error,
+      );
     }
 
     let isChangeDateTime = false;
