@@ -221,6 +221,7 @@ const UserProfileOther = ({}) => {
       const updatedUserData = {
         ...userData,
         friend_request_by_me: true,
+        friend_request_date: new Date()
       };
       setUserData(updatedUserData);
       ShowGlobalToast('Labels.toast.sendRequest', ToastEnumType.success);
@@ -322,7 +323,7 @@ const UserProfileOther = ({}) => {
   };
 
   const getUserFullName = () => {
-    return `${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''}`
+    return `${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''} ${data?.name_suffix ?? ''}`
   }
   return (
     <CommonSafeAreaView style={styles.container}>
