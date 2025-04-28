@@ -34,6 +34,7 @@ interface GameItemProps {
     state_abbreviation?: string;
     country_abbreviation?: string;
   };
+  upcoming_game_days?: []
 }
 
 const itemWidth = windowWidth * 0.7;
@@ -61,10 +62,10 @@ export const getGameIcon = (gameType: string) => {
 
 const GameItem: React.FC<GameItemProps> = ({
   name,
-  date_time_start,
   format_id,
   location_description,
   location_details,
+  upcoming_game_days,
 }) => {
   const city = location_details?.city || '';
   const state_abbreviation = location_details?.state_abbreviation || '';
@@ -89,7 +90,9 @@ const GameItem: React.FC<GameItemProps> = ({
             {name}
           </Text>
           <Text style={styles.info}>
-            {getTimeWithCurrentTimeZone(date_time_start)}
+            {upcoming_game_days?.[0]?.start_time 
+              ? getTimeWithCurrentTimeZone(upcoming_game_days[0].start_time) 
+              : null}
           </Text>
           {location_description && (
             <Text
