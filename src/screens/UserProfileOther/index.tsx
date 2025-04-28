@@ -253,17 +253,15 @@ const UserProfileOther = ({}) => {
   const getAddress = () => {
     var completeAddress = '';
     if (data) {
-      const { city = '', state, country } = data;
+      const { city = '', state_abbreviation = '', country_abbreviation = '' } = data;
       if (city) {
         completeAddress += city;
       }
-      const stateVar = state?.abbreviation ?? '';
-      if (stateVar) {
-        completeAddress += completeAddress ? `, ${stateVar}` : stateVar;
+      if (state_abbreviation) {
+        completeAddress += completeAddress ? `, ${state_abbreviation}` : state_abbreviation;
       }
-      const countryVar = country?.abbreviation ?? '';
-      if (countryVar) {
-        completeAddress += completeAddress ? `, ${countryVar}` : countryVar;
+      if (country_abbreviation) {
+        completeAddress += completeAddress ? `, ${country_abbreviation}` : country_abbreviation;
       }
     }
     return completeAddress;
