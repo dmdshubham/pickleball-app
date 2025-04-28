@@ -221,6 +221,7 @@ const UserProfileOther = ({}) => {
       const updatedUserData = {
         ...userData,
         friend_request_by_me: true,
+        friend_request_date: new Date()
       };
       setUserData(updatedUserData);
       ShowGlobalToast('Labels.toast.sendRequest', ToastEnumType.success);
@@ -252,17 +253,15 @@ const UserProfileOther = ({}) => {
   const getAddress = () => {
     var completeAddress = '';
     if (data) {
-      const { city = '', state, country } = data;
+      const { city = '', state_abbreviation = '', country_abbreviation = '' } = data;
       if (city) {
         completeAddress += city;
       }
-      const stateVar = state?.abbreviation ?? '';
-      if (stateVar) {
-        completeAddress += completeAddress ? `, ${stateVar}` : stateVar;
+      if (state_abbreviation) {
+        completeAddress += completeAddress ? `, ${state_abbreviation}` : state_abbreviation;
       }
-      const countryVar = country?.abbreviation ?? '';
-      if (countryVar) {
-        completeAddress += completeAddress ? `, ${countryVar}` : countryVar;
+      if (country_abbreviation) {
+        completeAddress += completeAddress ? `, ${country_abbreviation}` : country_abbreviation;
       }
     }
     return completeAddress;
@@ -322,7 +321,7 @@ const UserProfileOther = ({}) => {
   };
 
   const getUserFullName = () => {
-    return `${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''}`
+    return `${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''} ${data?.name_suffix ?? ''}`
   }
   return (
     <CommonSafeAreaView style={styles.container}>
