@@ -151,10 +151,7 @@ export const useSetTextData = () => {
     };
 
     const setAllRatings = () => {
-      const ratings =
-        lookUpRatings?.map(
-          item => ({ label: item?.title, value: item?.title }) || '',
-        ) || [];
+      const ratings = lookUpRatings?.map(item => item?.title || '') || [];
 
       setAllRating(ratings);
     };
