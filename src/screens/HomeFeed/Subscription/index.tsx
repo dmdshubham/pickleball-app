@@ -28,6 +28,8 @@ const Subscription = () => {
   const [activePackageType, setActivePackageType] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [purchaseInProgress, setPurchaseInProgress] = useState<boolean>(false);
+  const [toastVisible, setToastVisible] = useState<boolean>(false);
+  const [subscriptionActive, setSubscriptionActive] = useState(false);
 
   const fetchSubscriptions = useCallback(async () => {
     try {
@@ -40,14 +42,12 @@ const Subscription = () => {
       );
 
       let currentActive: SubscriptionItem | null = null;
-
+     
       if (activePkg) {
-        console.log("activePkg", activePkg)
         const label = activePkg.packageType === SubscriptionType.ANNUAL ? SubscriptionType.YEARLY : SubscriptionType.MONTHLY_SMALL;
 
         setActiveProductId(activePkg.product.identifier);
         setActivePackageType(activePkg.packageType);
-
         currentActive = {
           label: label,
           monthly: activePkg.packageType === SubscriptionType.ANNUAL
@@ -119,20 +119,18 @@ const Subscription = () => {
       subscription.remove();
     };
   }, [fetchSubscriptions]);
-
   const handleSubscribeSuccess = async () => {
     setPurchaseInProgress(true);
 
     try {
       await new Promise(res => setTimeout(res, Timeout.timeout2Sec));
-      await Purchases.getCustomerInfo(); // Force sync
+      await fetchSubscriptions();
+      setToastVisible(true);
     } catch (e) {
       sentryCaptureException(e, sentryEvents.GET_CUSTOMER_INFO_FAILED);
     }
 
-    await fetchSubscriptions();
   };
-
   if (loading || purchaseInProgress) {
     return (
       <CommonSafeAreaView>

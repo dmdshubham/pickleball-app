@@ -120,3 +120,16 @@ export const getAvailablePackages = async () => {
     return offerings?.current?.availablePackages ?? [];
 };
 
+// cancel subscription status
+export const checkSubscriptionStatus = async () => {
+    const customerInfo = await Purchases.getCustomerInfo();
+    const entitlement = customerInfo.entitlements.active["entitlement_identifier"];
+    if (entitlement) {
+      const isCancelled = !!entitlement.unsubscribeDetectedAt;
+      return isCancelled
+     
+    } else {
+      return false
+    }
+  };
+

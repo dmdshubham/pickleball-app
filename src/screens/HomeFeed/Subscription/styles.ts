@@ -88,5 +88,9 @@ export const styles = StyleSheet.create({
     flex: 1, 
     justifyContent: Alignment.center, 
     alignItems: Alignment.center
+  },
+  cancelSub:{ 
+    color: Color.red, 
+    fontSize: FontSizes.fontSmall2 
   }
 });

@@ -44,14 +44,8 @@ const AdvertiseView = ({
     getBackgroundColor();
   }, []);
 
-  // TODO: just for the testing purpose trigger the paywall
-  // time being commenting out and actual functionality will add lateron
-  const openPaywall = async () => await presentPaywall(currentOffering, PAYWALL_OFFERINGS.DEFAULT)
-
   return (
-    <Pressable 
-      //onPress={openPaywall}
-    >
+    
     <Card
       cardStyle={[
         styles.container,
@@ -67,7 +61,6 @@ const AdvertiseView = ({
         style={[styles.text, { color: fontColor }, titleStyle]}
       />
     </Card>
-    </Pressable>
   );
 };
 export default AdvertiseView;

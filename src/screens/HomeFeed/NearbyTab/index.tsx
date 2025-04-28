@@ -1,7 +1,7 @@
 
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Linking, View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 import { styles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useExploreGame } from '@redux/hooks/useExploreGame';
@@ -17,6 +17,7 @@ import { requestPermission, storeData } from '@utils/authUtils';
 import {
   CountInt,
   Keys,
+  PAYWALL_OFFERINGS,
   pickupGameViewType,
   Timeout,
 } from '@constants/common';
@@ -43,6 +44,8 @@ import { Labels } from '@constants/labels';
 import ComingSoonModal from '@components/ComingSoonModal';
 import HomeAdBanner from '../HomeAdBanner';
 import { isGuestUser } from '@utils/authRoles';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { presentPaywall } from '@utils/presentPaywall';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -68,6 +71,9 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     limit: CountInt.count10,
     view: pickupGameViewType.upcomingGames,
   };
+  const { customerInfo, currentOffering } = useRevenueCatHook();
+  const activeSubscriptions = customerInfo?.activeSubscriptions || [];
+  const isSubscribed = activeSubscriptions.length > 0;
 
   useFocusEffect(
     useCallback(() => {
@@ -77,7 +83,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       if (location?.latitude && location?.longitude) {
         fetchHomeFeedStats(location.latitude, location.longitude);
       }
-      
+
     }, [location]),
   );
 
@@ -87,7 +93,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     try {
       const position = await getCurrentPosition();
       setLocation(position);
-    } catch (error) {}
+    } catch (error) { }
   }, []);
 
   const isHasPermissionCanBeCheck = useMemo(
@@ -165,7 +171,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
         if (enabled) {
           openSettings();
         } else {
-          Linking.openSettings().catch(() => {});
+          Linking.openSettings().catch(() => { });
         }
       }
     } catch (error) {
@@ -177,58 +183,62 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   const handleOnPress = item => {
     switch (item?.heading) {
-    case PaddleCards.GAMES:
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.Games,
-        });
-      }, Timeout.timeout0);
+      case PaddleCards.GAMES:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.Games,
+          });
+        }, Timeout.timeout0);
 
-      break;
+        break;
 
-    case PaddleCards.COURTS: {
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.CourtAndClub,
-        });
-      }, Timeout.timeout0);
+      case PaddleCards.COURTS: {
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
 
-      break;
-    }
-    case PaddleCards.GAME:
-      if(isGuestLogin){
-        setShowGuestModal(true)
-        return;
+        break;
       }
-      navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
-      break;
-    case PaddleCards.EVENTS:
-      navigate(EVENTS_TOURNEY);
-      break;
-    case PaddleCards.LOOKING:
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.LookingToPlay,
-        });
-      }, Timeout.timeout0);
-      break;
-    case PaddleCards.CLUBS: {
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.CourtAndClub,
-        });
-      }, Timeout.timeout0);
+      case PaddleCards.GAME:
+        if (isGuestLogin) {
+          setShowGuestModal(true)
+          return;
+        }
+        navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+        break;
+      case PaddleCards.EVENTS:
+        navigate(EVENTS_TOURNEY);
+        break;
+      case PaddleCards.LOOKING:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.LookingToPlay,
+          });
+        }, Timeout.timeout0);
+        break;
+      case PaddleCards.CLUBS: {
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
 
-      break;
-    }
-    default:
-      break;
+        break;
+      }
+      default:
+        break;
     }
   };
+
+  // TODO: just for the testing purpose trigger the paywall
+  // time being commenting out and actual functionality will add lateron
+  const openPaywall = async () => await presentPaywall(currentOffering, PAYWALL_OFFERINGS.BANNER_ADS)
 
   return (
     <View style={styles.container}>
@@ -239,7 +249,12 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           <GameList />
           <HorizontalRule style={styles.horizontalRule} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
-          <AdvertiseView />
+          {!isSubscribed && <Pressable
+            onPress={openPaywall}
+          >
+            <AdvertiseView />
+          </Pressable>}
+
           <HomeAdBanner />
           <GameCarousel />
           {showGuestModal ? (

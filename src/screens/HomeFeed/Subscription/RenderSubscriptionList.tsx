@@ -2,17 +2,19 @@ import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { Alert, Linking, View } from 'react-native';
 import { styles } from './styles';
-import { ButtonRole, SubscriptionType, ToastEnumType, Width } from '@constants/common';
+import { ButtonRole, Color, SubscriptionType, TimeInSeconds, Timeout, ToastEnumType, Width } from '@constants/common';
 import Button from '@components/Button';
 import { RenderSubscriptionListProps } from './types';
 import Purchases from 'react-native-purchases';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { ShowGlobalToast, Toast } from '@utils/toastProvider';
+import { ShowGlobalToast } from '@utils/toastProvider';
 import { useTranslation } from 'react-i18next';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { useSubscriptionInfo } from '@hooks/useSubscriptionInfo';
+import { useFocusEffect } from '@react-navigation/native';
 
 const RenderSubscriptionList = ({
   label,
@@ -30,33 +32,32 @@ const RenderSubscriptionList = ({
   const [hasExpired, setHasExpired] = useState(false);
   const listenerRef = useRef(null);
   const { customerInfo } = useRevenueCatHook();
-  console.log("customerInfo ",customerInfo )
 
-  console.log("customerInfo?.managementURL ",customerInfo?.managementURL )
-
-
-  useEffect(() => {
-    // Adding the listener
-    listenerRef.current = Purchases.addCustomerInfoUpdateListener((customerInfo) => {
-      const entitlement = Object.values(customerInfo.entitlements.active)[0];
+  const fetchCustomerInfo = async () => {
+    try {
+      await Purchases.syncPurchases();
+      const customerInfo = await Purchases.getCustomerInfo();
+      const activeEntitlements = Object.values(customerInfo?.entitlements?.active || {});
+     
+      const entitlement = activeEntitlements?.[0];
       const expirationDate = entitlement?.expirationDate;
-      console.log("customerInfo", customerInfo)
-      console.log("expirationDate", expirationDate)
+      const willRenew = entitlement?.willRenew;  
 
-      if (expirationDate && new Date(expirationDate) < new Date()) {
+      if (willRenew === false) {
         setHasExpired(true);
       } else {
         setHasExpired(false);
       }
-    });
+    } catch (e) {
+      sentryCaptureException(e, sentryEvents.PURCHASE_FAILED);
+    }
+  };
 
-    // Cleanup listener when the component unmounts
-    return () => {
-      if (listenerRef.current) {
-        listenerRef.current(); // This removes the listener
-      }
-    };
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      fetchCustomerInfo();
+    }, []),
+  );
 
   const getCurrentProductId = async (): Promise<string | undefined> => {
     try {
@@ -69,39 +70,40 @@ const RenderSubscriptionList = ({
       return undefined;
     }
   };
-
   const handleSubscribe = async (
     selectedPackage: Purchases.Package | undefined,
     propProductId?: string
   ) => {
-    console.log("handleSubscribe called with:", propProductId, selectedPackage?.product.identifier);
     if (!selectedPackage) return;
 
     try {
       setPurchasing(true);
 
-      // Get productId from props or fallback to dynamic fetch
-      let currentProductId = propProductId;
-      if (!currentProductId) {
-        currentProductId = await getCurrentProductId();
-      }
+      // Give UI time to show loader
+      await new Promise(resolve => setTimeout(resolve, Timeout.timeout100));
 
+      let currentProductId = propProductId || await getCurrentProductId();
       let upgradeInfo;
+
       if (currentProductId && currentProductId !== selectedPackage.product.identifier) {
         upgradeInfo = {
           oldSku: currentProductId,
         };
       }
 
-      await Purchases.purchasePackage(selectedPackage, upgradeInfo);
 
-      ShowGlobalToast('Labels.myAccount.subscriptionScreen.subscriptionSuccess', ToastEnumType.success);
+      const purchaseResult = await Purchases.purchasePackage(selectedPackage, upgradeInfo);
+      const { customerInfo, productIdentifier } = purchaseResult;
+
+      ShowGlobalToast(
+        'Labels.myAccount.subscriptionScreen.subscriptionSuccess',
+        ToastEnumType.success
+      );
+
       if (onSubscribeSuccess) onSubscribeSuccess();
 
     } catch (e: any) {
-      if (!e.userCancelled) {
-        sentryCaptureException(e, sentryEvents.PURCHASE_FAILED);
-      }
+      ShowGlobalToast(`Something went wrong. Please check ${e}`, ToastEnumType.error);
     } finally {
       setPurchasing(false);
     }
@@ -109,26 +111,13 @@ const RenderSubscriptionList = ({
 
   const handleCancelSubscription = async () => {
     try {
-      // await Purchases.showManageSubscriptions();
-  
-      // // Small delay to let the user finish the cancellation process
-      // setTimeout(async () => {
-      //   const customerInfo = await Purchases.getCustomerInfo();
-      //   const activeEntitlements = Object.values(customerInfo.entitlements.active);
-  
-      //   if (activeEntitlements.length === 0) {
-      //     ShowGlobalToast('Subscription has been cancelled.', ToastEnumType.info);
-      //     if (onSubscribeSuccess) onSubscribeSuccess(); // to refresh UI
-      //   } else {
-      //     ShowGlobalToast('Subscription is still active.', ToastEnumType.info);
-      //   }
-      // }, 3000);
-      Linking.openURL(customerInfo?.managementURL ?? '');
+
+      const result = await Purchases.showManageSubscriptions();
+
     } catch (error: any) {
       sentryCaptureException(error?.message, sentryEvents.CANCEL_SUBSCRIPTION);
     }
   };
-  
 
   return (
     <View style={[styles.container, globalStyles.marginBottom24]}>
@@ -141,16 +130,16 @@ const RenderSubscriptionList = ({
           />
         )}
         <Text content={totalAmt} style={[styles.secondaryText, introPrice && styles.introPriceText]} />
-        {hasExpired && (
-  <View style={styles.labelContainer}>
-    <Text content={'Subscription Cancelled'} style={{color:'#FFF', fontSize:12}} />
-  </View>
-)}
+        {hasExpired && isSubscribed && (
+          <View>
+            <Text content={'Labels.myAccount.subscriptionScreen.subscriptionCancelled'} style={styles.cancelSub} />
+          </View>
+        )}
       </View>
 
       <Button
         title={
-          isSubscribed
+          isSubscribed && !hasExpired
             ? 'Buttons.CANCEL'
             : isUpgrade
               ? 'Labels.myAccount.subscriptionScreen.upgrade'
@@ -159,7 +148,7 @@ const RenderSubscriptionList = ({
         width={Width.width120}
         role={ButtonRole.primarySmallHeight}
         onPress={() =>
-          isSubscribed
+          isSubscribed && !hasExpired
             ? handleCancelSubscription()
             : handleSubscribe(packageData, activeProductId)
         }
