@@ -36,14 +36,20 @@ export const useSetTextData = () => {
   const { country: countries, state: allState } = useSelector(
     (state: RootState) => state?.reducer?.stateAndCountry,
   );
+  const [currentTimeZone, setCurrentTimeZone] = useState<null | string>(null);
+
   useEffect(() => {
     getAllCountries();
     getRatings();
     getTimeZones();
+    const getCurrentTimeZone = async () => {
+      const timeZone = await Intl.DateTimeFormat().resolvedOptions().timeZone;
+      setCurrentTimeZone(timeZone);
+    };
+    getCurrentTimeZone();
   }, []);
 
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
-
   const [modalVisible, setModalVisible] = useState(false);
   const [profilePic, setProfilePic] = useState('');
   const [emailVal, setemail] = useState(userData?.email ?? '');
@@ -113,6 +119,16 @@ export const useSetTextData = () => {
     userData?.show_state_to_public ?? false,
   );
 
+  useEffect(() => {
+    if (lookupTimezone) {
+      lookupTimezone.map(timeZone => {
+        if (timeZone?.iana_tz_identifier == currentTimeZone) {
+          setTimezone(getTimezoneString(timeZone));
+        }
+      });
+    }
+  }, [currentTimeZone]);
+
   const [date, setDate] = useState('');
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
@@ -125,13 +141,20 @@ export const useSetTextData = () => {
   useEffect(() => {
     const setAllTimeZone = () => {
       const tempTimeZone = lookupTimezone?.flatMap(
-        item => getTimezoneString(item) || [],
+        item =>
+          ({
+            label: getTimezoneString(item),
+            value: getTimezoneString(item),
+          }) || [],
       );
       setAllTimeZones(tempTimeZone);
     };
 
     const setAllRatings = () => {
-      const ratings = lookUpRatings?.map(item => item?.title || '') || [];
+      const ratings =
+        lookUpRatings?.map(
+          item => ({ label: item?.title, value: item?.title }) || '',
+        ) || [];
 
       setAllRating(ratings);
     };

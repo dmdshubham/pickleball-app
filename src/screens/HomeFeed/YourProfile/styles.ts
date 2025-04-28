@@ -145,4 +145,27 @@ export const styles = StyleSheet.create({
     color: Color.white,
     marginBottom: Spacing.large1,
   },
+  alignRowWise: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+  },
+  dropDownStyle: {
+    height: Spacing.xxxLarge4,
+    borderBottomColor: Color.dimGray,
+    borderBottomWidth: BorderWidth.small1,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    paddingHorizontal: Spacing.large2,
+    borderRadius: BorderRadius.medium2,
+  },
+  placeholderStyle: {
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.interRegular,
+  },
+  label: {
+    marginBottom: Spacing.medium1,
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSansMedium,
+  },
 });

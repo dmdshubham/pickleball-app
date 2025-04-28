@@ -81,15 +81,13 @@ const TopBar = ({
   useEffect(() =>{
     lookUpRatings?.map(item => {
       switch(true) {
-        
+        case item?.id == userData?.self_skill_skinny_singles_id:
+        setSelfSkinnySinglesRating(item?.title)
         case item?.id == userData?.self_skill_doubles_id :
           setSelfDoubles(item?.title);
-          
           case item?.id == userData?.self_skill_singles_id:
             setSelfSingles(item?.title);
-            case item?.id == userData?.self_skill_skinny_singles_id:
-
-            setSelfSkinnySinglesRating(item?.title)
+           
         }
       
     });
@@ -104,7 +102,7 @@ const TopBar = ({
         fixUserDuprRating(userRatings?.doubles ?? selfDoubles),
       );
       setDuprSkinnySinglesRating(
-        fixUserDuprRating(userData?.skinny_singles_rating ?? selfSkinnySinglesRating ),
+        fixUserDuprRating(selfSkinnySinglesRating),
       );
     }
   }, [userData, userRatings,lookUpRatings, selfSingles]);
