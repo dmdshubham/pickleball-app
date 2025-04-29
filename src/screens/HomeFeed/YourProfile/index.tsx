@@ -579,7 +579,7 @@ const YourProfile = () => {
                 <CustomeDropDown
                   data={allRating}
                   value={skinny}
-                  setValue={handleSingles}
+                  setValue={handleSkinny}
                   placeholder={t('Labels.scramble.select')}
                   dropDownStyle={styles.dropDownStyle}
                   placeholderStyle={styles.placeholderStyle}
