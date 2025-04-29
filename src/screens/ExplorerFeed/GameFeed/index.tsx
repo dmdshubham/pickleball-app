@@ -98,6 +98,8 @@ const GameFeed = () => {
       page: CountInt.count1,
       limit: CountInt.count10,
       date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      lat: location?.latitude,
+      long: location?.longitude,
     };
     getNearByGame(params);
   }, [date]);
@@ -248,6 +250,8 @@ const GameFeed = () => {
         page: page + CountInt.count1,
         limit: CountInt.count10,
         date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+        lat: location?.latitude,
+        long: location?.longitude,
       };
       getNearByGame(params);
     }
