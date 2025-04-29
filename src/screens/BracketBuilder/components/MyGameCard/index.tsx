@@ -32,6 +32,7 @@ import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
 import Players from '@assets/images/players';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import { BracketFormatEnum } from '@enums/ENUM';
 
 const GameCard = ({
   gameTitle,
@@ -52,7 +53,7 @@ const GameCard = ({
 
   const filterOptionsByDelete = (options: any[]) => {
     return options.filter(option => {
-      return option.value !== 'Delete' || is_Delete_enabled;
+      return option.value !== BracketFormatEnum.DELETE || is_Delete_enabled;
     });
   };
 
