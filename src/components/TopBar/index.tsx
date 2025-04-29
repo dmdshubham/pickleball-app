@@ -24,8 +24,6 @@ import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
 import { presentPaywall } from '@utils/presentPaywall';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
-import { useGetUserRatings } from '@redux/hooks/useGetRatings';
-import { useLookupRatings } from '@screens/HomeFeed/YourProfile/hooks/useLookupRatings';
 
 interface props {
   title: string | undefined;
@@ -54,60 +52,24 @@ const TopBar = ({
   const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
     number | null
   >(null);
-  const [selfSingles, setSelfSingles] = useState<number | null>(null);
-  const [selfDoubles, setSelfDoubles] = useState<number | null>(null);
-  const [selfSkinnySinglesRating, setSelfSkinnySinglesRating] = useState<
-    number | null
-  >(null);
-  const { lookUpRatings, getRatings } = useLookupRatings();
 
-  const _handleSuperwall = useCallback(() => {
-    Superwall.shared.register(SuperwallTypes.CAMPAIGN_TRIGGER);
-  }, []);
-  const { userData, loading, error } = useSelector(
+  const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
   );
 
-  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false); // State to manage modal visibility
-  const { userRatings, getUserRatings } = useGetUserRatings();
-
-  useEffect(() => {
-    if (userData?.ratings?.dupr_id) {
-      getUserRatings();
-    } else {
-      getRatings()
-    }
-  }, [userData?.ratings?.dupr_id]);
-  useEffect(() =>{
-    lookUpRatings?.map(item => {
-      switch(true) {
-        
-        case item?.id == userData?.self_skill_doubles_id :
-          setSelfDoubles(item?.title);
-          
-          case item?.id == userData?.self_skill_singles_id:
-            setSelfSingles(item?.title);
-            case item?.id == userData?.self_skill_skinny_singles_id:
-
-            setSelfSkinnySinglesRating(item?.title)
-        }
-      
-    });
-  },[lookUpRatings])
+  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false); 
   
   useEffect(() => {
-    if (userRatings ||lookUpRatings) {
       setDuprSingles(
-        fixUserDuprRating(userRatings?.singles ?? selfSingles),
+        fixUserDuprRating(userData?.dupr_id  ? userData?.dupr_singles : userData?.self_skill_singles?.title),
       );
       setDuprDoubles(
-        fixUserDuprRating(userRatings?.doubles ?? selfDoubles),
+        fixUserDuprRating(userData?.dupr_id? userData?.dupr_doubles : userData?.self_skill_doubles?.title),
       );
       setDuprSkinnySinglesRating(
-        fixUserDuprRating(userData?.skinny_singles_rating ?? selfSkinnySinglesRating ),
+        fixUserDuprRating(userData?.self_skill_skinny_singles?.title),
       );
-    }
-  }, [userData, userRatings,lookUpRatings, selfSingles]);
+  }, [userData]);
   const { currentOffering } = useRevenueCatHook();
   return (
     <View>
