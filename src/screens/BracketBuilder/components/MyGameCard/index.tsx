@@ -46,8 +46,15 @@ const GameCard = ({
   isOrganizer,
   isNeverRepeated,
   organizerName,
+  is_Delete_enabled,
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
+
+  const filterOptionsByDelete = (options: any[]) => {
+    return options.filter(option => {
+      return option.value !== 'Delete' || is_Delete_enabled;
+    });
+  };
 
   return (
     <TouchableOpacity
@@ -81,13 +88,13 @@ const GameCard = ({
                 setShowOptions(false);
                 onPressOptions(item);
               }}
-              data={
+              data={filterOptionsByDelete(
                 isOrganizer
                   ? isNeverRepeated
                     ? OrganizerOptionsWithoutGameDay
                     : GameCardOrganizerOptionsData
-                  : GameCardOptionsData
-              }
+                  : GameCardOptionsData,
+              )}
               isVisible={showOptions}
             />
           ) : null}
