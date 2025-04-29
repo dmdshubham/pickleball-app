@@ -34,7 +34,9 @@ import CountryCodePicker from '@components/CountryCodePicker';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
-
+import { includes } from 'lodash';
+import CustomDropdown from '@components/CustomDropdown';
+import CustomeDropDown from '@components/CustomeDropDown';
 const YourProfile = () => {
   const {
     handleOnChange,
@@ -121,8 +123,8 @@ const YourProfile = () => {
     setSingles,
     skinny,
     setSkinny,
-    countries,
-    allState,
+    allCountries,
+    allStatesData,
     lookupTimezone,
     lookUpRatings,
     allRating,
@@ -258,7 +260,7 @@ const YourProfile = () => {
     setTimezone && setTimezone(val);
     if (val) {
       lookupTimezone?.map(item => {
-        if (item.daylight_saving_abbreviation === val) {
+        if (includes(val, item.name)) {
           setId(item.id);
         }
       });
@@ -340,6 +342,7 @@ const YourProfile = () => {
               placeholder={'Placeholders.ENTER_FIRST_NAME'}
               label={t('Labels.onboarding.firstName') + '*'}
               error={nameError}
+              maxLength={CountInt.count20}
             />
             <View style={globalStyles.marginBottom18} />
 
@@ -351,6 +354,7 @@ const YourProfile = () => {
               placeholder={'Placeholders.ENTER_MIDDLE_NAME'}
               label={'Labels.onboarding.middleName'}
               error={middleNameError}
+              maxLength={CountInt.count20}
             />
             <View style={globalStyles.marginBottom18} />
 
@@ -362,6 +366,7 @@ const YourProfile = () => {
               placeholder={'Placeholders.ENTER_LAST_NAME'}
               label={t('Labels.onboarding.lastName') + '*'}
               error={surNameError}
+              maxLength={CountInt.count20}
             />
             <CheckBox
               content={'Show full last name to public'}
@@ -370,15 +375,17 @@ const YourProfile = () => {
               setIsChecked={setIsLastNameShow}
             />
             <View style={globalStyles.marginBottom18} />
-
-            <DropdownList
-              title="Labels.onboarding.suffix"
-              dataList={SuffixList}
-              firstItem={nameSuffix}
-              fromEditProfile={true}
-              scrollEnabled={false}
-              onSelect={val => setNameSuffix && setNameSuffix(val)}
+            <Text content={'Labels.onboarding.suffix'} style={styles.label} />
+            <CustomeDropDown
+              data={SuffixList}
+              value={nameSuffix}
+              setValue={setNameSuffix}
+              placeholder={t('Labels.scramble.select')}
+              dropDownStyle={styles.dropDownStyle}
+              placeholderStyle={styles.placeholderStyle}
+              selectedTextStyle={styles.placeholderStyle}
             />
+
             <View style={globalStyles.marginBottom18} />
 
             <InputBox
@@ -389,6 +396,7 @@ const YourProfile = () => {
               placeholder={'Placeholders.ENTER_HANDLE'}
               label={'Labels.onboarding.Nick_Name'}
               error={nicknameError}
+              maxLength={CountInt.count20}
             />
             <View style={globalStyles.marginBottom18} />
 
@@ -404,14 +412,18 @@ const YourProfile = () => {
             />
 
             <View style={globalStyles.marginBottom18} />
-
-            <DropdownList
-              title={t('Labels.myAccount.gender') + '*'}
-              dataList={GenderList}
-              firstItem={gender}
-              fromEditProfile={true}
-              scrollEnabled={false}
-              onSelect={val => setGender && setGender(val)}
+            <Text
+              content={t('Labels.myAccount.gender') + '*'}
+              style={styles.label}
+            />
+            <CustomeDropDown
+              data={GenderList}
+              value={gender}
+              setValue={setGender}
+              placeholder={t('Labels.scramble.select')}
+              dropDownStyle={styles.dropDownStyle}
+              placeholderStyle={styles.placeholderStyle}
+              selectedTextStyle={styles.placeholderStyle}
             />
             <View style={globalStyles.marginBottom18} />
 
@@ -432,14 +444,15 @@ const YourProfile = () => {
               editProfile={true}
             />
             <View style={globalStyles.marginBottom18} />
-
-            <DropdownList
-              title="Labels.onboarding.timezone"
-              dataList={allTimeZones}
-              firstItem={timezone}
-              fromEditProfile={true}
-              scrollEnabled={true}
-              onSelect={val => handleTimeZone(val)}
+            <Text content={'Labels.onboarding.timezone'} style={styles.label} />
+            <CustomeDropDown
+              data={allTimeZones}
+              value={timezone}
+              setValue={handleTimeZone}
+              placeholder={t('Labels.scramble.select')}
+              dropDownStyle={styles.dropDownStyle}
+              placeholderStyle={styles.placeholderStyle}
+              selectedTextStyle={styles.placeholderStyle}
             />
             <View style={globalStyles.marginBottom18} />
 
@@ -451,6 +464,7 @@ const YourProfile = () => {
               placeholder={'Placeholders.ENTER_ADDRESS1'}
               label={'Labels.onboarding.address1'}
               error={address1Error}
+              maxLength={CountInt.count20}
             />
             <View style={globalStyles.marginBottom18} />
 
@@ -462,6 +476,7 @@ const YourProfile = () => {
               placeholder={'Placeholders.ENTER_ADDRESS2'}
               label={'Labels.onboarding.address2'}
               error={address2Error}
+              maxLength={CountInt.count20}
             />
             <View style={globalStyles.marginBottom18} />
 
@@ -482,24 +497,30 @@ const YourProfile = () => {
             />
             <View style={globalStyles.marginBottom18} />
 
-            <DropdownList
-              title="Labels.onboarding.country"
-              dataList={countries}
-              firstItem={country}
-              fromEditProfile={true}
-              scrollEnabled={true}
-              onSelect={val => setCountry && setCountry(val)}
+            <Text content={'Labels.onboarding.country'} style={styles.label} />
+            <CustomeDropDown
+              data={allCountries}
+              value={country}
+              setValue={setCountry}
+              placeholder={t('Labels.scramble.select')}
+              dropDownStyle={styles.dropDownStyle}
+              placeholderStyle={styles.placeholderStyle}
+              selectedTextStyle={styles.placeholderStyle}
             />
+
             <View style={globalStyles.marginBottom18} />
 
-            <DropdownList
-              title="Labels.onboarding.state"
-              dataList={allState?.states}
-              firstItem={states}
-              fromEditProfile={true}
-              scrollEnabled={true}
-              onSelect={val => setStates && setStates(val)}
+            <Text content={'Labels.onboarding.state'} style={styles.label} />
+            <CustomeDropDown
+              data={allStatesData}
+              value={states}
+              setValue={setStates}
+              placeholder={t('Labels.scramble.select')}
+              dropDownStyle={styles.dropDownStyle}
+              placeholderStyle={styles.placeholderStyle}
+              selectedTextStyle={styles.placeholderStyle}
             />
+
             <View style={globalStyles.marginBottom8} />
             <CheckBox
               content={'Show state to public'}
@@ -524,37 +545,47 @@ const YourProfile = () => {
 
             <Text
               content={'Labels.onboarding.selfRating'}
-              style={globalStyles.header2}
+              style={[globalStyles.header2, globalStyles.marginBottom16]}
             />
-            <View
-              style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <DropdownList
-                dataList={allRating}
-                title="Labels.ratings.Doubles"
-                firstItem={doubles}
-                fromEditProfile={true}
-                ratingsView={true}
-                scrollEnabled={true}
-                onSelect={val => handleDoubles(val)}
-              />
-              <DropdownList
-                dataList={allRating}
-                firstItem={singles}
-                title="Labels.ratings.Singles"
-                fromEditProfile={true}
-                scrollEnabled={true}
-                ratingsView={true}
-                onSelect={val => handleSingles(val)}
-              />
-              <DropdownList
-                dataList={allRating}
-                firstItem={skinny}
-                title="Labels.ratings.Skinny"
-                fromEditProfile={true}
-                ratingsView={true}
-                scrollEnabled={true}
-                onSelect={val => handleSkinny(val)}
-              />
+            <View style={styles.alignRowWise}>
+              <View style={styles.width30}>
+                <Text content={'Labels.ratings.Doubles'} style={styles.label} />
+                <CustomeDropDown
+                  data={allRating}
+                  value={doubles}
+                  setValue={handleDoubles}
+                  placeholder={t('Labels.scramble.select')}
+                  dropDownStyle={styles.dropDownStyle}
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.placeholderStyle}
+                />
+              </View>
+
+              <View style={styles.width30}>
+                <Text content={'Labels.ratings.Singles'} style={styles.label} />
+                <CustomeDropDown
+                  data={allRating}
+                  value={singles}
+                  setValue={handleSingles}
+                  placeholder={t('Labels.scramble.select')}
+                  dropDownStyle={styles.dropDownStyle}
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.placeholderStyle}
+                />
+              </View>
+
+              <View style={styles.width30}>
+                <Text content={'Labels.ratings.Skinny'} style={styles.label} />
+                <CustomeDropDown
+                  data={allRating}
+                  value={skinny}
+                  setValue={handleSkinny}
+                  placeholder={t('Labels.scramble.select')}
+                  dropDownStyle={styles.dropDownStyle}
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.placeholderStyle}
+                />
+              </View>
             </View>
             <View style={styles.marginTop24} />
           </View>
