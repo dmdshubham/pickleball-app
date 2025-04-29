@@ -37,6 +37,7 @@ export const useSetTextData = () => {
     (state: RootState) => state?.reducer?.stateAndCountry,
   );
   const [currentTimeZone, setCurrentTimeZone] = useState<null | string>(null);
+  const [allCountries, setAllcountries] = useState([]);
 
   useEffect(() => {
     getAllCountries();
@@ -46,8 +47,22 @@ export const useSetTextData = () => {
       const timeZone = await Intl.DateTimeFormat().resolvedOptions().timeZone;
       setCurrentTimeZone(timeZone);
     };
-    getCurrentTimeZone();
+    getAllCountries();
   }, []);
+
+  useEffect(() => {
+    const setAllcountry = () => {
+      const AllCountry = countries?.flatMap(
+        item =>
+          ({
+            label: item,
+            value: item,
+          }) || [],
+      );
+      setAllcountries(AllCountry);
+    };
+    setAllcountry();
+  }, [countries]);
 
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
   const [modalVisible, setModalVisible] = useState(false);
@@ -70,9 +85,10 @@ export const useSetTextData = () => {
   const [states, setStates] = useState<string>(
     userData?.state ??
       (Array.isArray(allState?.states) && allState.states.length > 0
-        ? allState.states[0]
+        ? { label: allState.states[0], value: allState.states[0] }
         : ''),
   );
+  const [allStatesData, setAllStatesData] = useState<string>([]);
   const [zip, setZip] = useState<string>(userData?.zip ?? '');
   const [middleNameError, setMiddleNameError] = useState<string>('');
   const [middleName, setMiddleName] = useState<string>(
@@ -151,7 +167,10 @@ export const useSetTextData = () => {
     };
 
     const setAllRatings = () => {
-      const ratings = lookUpRatings?.map(item => item?.title || '') || [];
+      const ratings =
+        lookUpRatings?.map(
+          item => ({ label: item?.title, value: item?.title }) || '',
+        ) || [];
 
       setAllRating(ratings);
     };
@@ -171,7 +190,22 @@ export const useSetTextData = () => {
   }, [country]);
 
   useEffect(() => {
-    setStates(allState?.states ? allState?.states[0] : '');
+    setStates(
+      allState?.states
+        ? { label: allState.states[0], value: allState.states[0] }
+        : '',
+    );
+    const setAllState = () => {
+      const AllState = allState.states?.flatMap(
+        item =>
+          ({
+            label: item,
+            value: item,
+          }) || [],
+      );
+      setAllStatesData(AllState);
+    };
+    setAllState();
   }, [allState]);
 
   useEffect(() => {
@@ -313,16 +347,14 @@ export const useSetTextData = () => {
     setTimezone,
     country,
     setCountry,
-    // state,
-    // setState,
     doubles,
     setDoubles,
     singles,
     setSingles,
     skinny,
     setSkinny,
-    countries,
-    allState,
+    allCountries,
+    allStatesData,
     lookupTimezone,
     lookUpRatings,
     allRating,

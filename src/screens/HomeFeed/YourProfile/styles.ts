@@ -168,4 +168,5 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.workSansMedium,
   },
+  width30: { width: Percentages.percent30 },
 });

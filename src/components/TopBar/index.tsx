@@ -72,12 +72,9 @@ const TopBar = ({
   const { userRatings, getUserRatings } = useGetUserRatings();
 
   useEffect(() => {
-    if (userData?.ratings?.dupr_id) {
       getUserRatings();
-    } else {
       getRatings()
-    }
-  }, [userData?.ratings?.dupr_id]);
+  }, []);
   useEffect(() =>{
     lookUpRatings?.map(item => {
       switch(true) {
@@ -94,12 +91,14 @@ const TopBar = ({
   },[lookUpRatings])
   
   useEffect(() => {
+    console.log('userRatings?.dupr_id',userRatings?.dupr_id);
+    
     if (userRatings ||lookUpRatings) {
       setDuprSingles(
-        fixUserDuprRating(userRatings?.singles ?? selfSingles),
+        fixUserDuprRating(userRatings?.dupr_id  ? userRatings?.singles : selfSingles),
       );
       setDuprDoubles(
-        fixUserDuprRating(userRatings?.doubles ?? selfDoubles),
+        fixUserDuprRating(userRatings?.dupr_id? userRatings?.doubles : selfDoubles),
       );
       setDuprSkinnySinglesRating(
         fixUserDuprRating(selfSkinnySinglesRating),
