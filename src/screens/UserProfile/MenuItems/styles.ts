@@ -68,5 +68,12 @@ export default StyleSheet.create({
     color: Color.white,
     fontFamily: Fonts.workSansRegular,
     fontSize: FontSizes.fontMedium1,
+    width: Spacing.xxxxLarge2,
+    textAlign: Alignment.right
+  },
+  selfRating: {
+    color: Color.arcticLime,
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontSmall4,
   },
 });

@@ -12,8 +12,9 @@ export interface MenuItemProps {
 export interface SettingItemProps {
   label: string;
   value?: boolean;
-  count?: number;
+  count?: number | string;
   onPress?: () => void;
   style?: ViewStyle;
   icon?: ReactNode;
+  isSelfRating: boolean;
 }
