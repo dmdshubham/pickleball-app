@@ -130,7 +130,7 @@ export enum POSITION {
 
 export enum BorderWidth {
   extraSmall = 0,
-  extraSmall03 = 0.3,
+  extraSmall03 = 0.5,
   extraSmall1 = 1.5,
   small1 = 1,
   extraSmall2 = 2,

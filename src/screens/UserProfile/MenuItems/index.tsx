@@ -61,11 +61,15 @@ export const DuprMenuItem: React.FC<SettingItemProps> = ({
   onPress,
   icon,
   style,
+  isSelfRating = false,
 }) => {
   return (
     <Pressable style={[styles.duprMenuOptionItem, style]} onPress={onPress}>
       <View style={styles.ghostIconContainer}>{icon}</View>
       <Text style={styles.label} content={label} />
+      {isSelfRating && count != Labels.myAccount.noRatingInShort ? (
+        <Text style={styles.selfRating} content={`(${Labels.myAccount.self})`} />
+      ) : null}
       <Text style={styles.duprCount} content={`${count}`} />
     </Pressable>
   );

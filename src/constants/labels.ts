@@ -546,6 +546,8 @@ export const Labels = {
       note8: 'Unique premium member discounts.',
       subscribe: 'Subscribe',
     },
+    self: "Self",
+    noRatingInShort: 'NR'
   },
   addCourt: {
     Add_New_Court: 'Add a new court or club',
