@@ -29,8 +29,9 @@ export interface UserPaddleDataProps {
 }
 
 export interface ReportUserProps {
-  userId: string;
-  reason: string;
+  abuser_id: string;
+  description: string;
+  email: string;
 }
 
 export interface User {

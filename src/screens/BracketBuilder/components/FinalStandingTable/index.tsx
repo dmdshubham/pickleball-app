@@ -161,7 +161,7 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({
             style={
               statItem.id !== CountInt.count1
                 ? [
-                    styles.cellPercentWrapper,
+                    styles.cellPercentPointsWrapper,
                     styles.borderStyle,
                     statItem.id === CountInt.count7 && {
                       borderRightWidth: BorderWidth.small1,

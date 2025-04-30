@@ -6,6 +6,7 @@ import {
   Height,
   IconSize,
   Opacity,
+  PointValue,
   Width,
 } from '@constants/common';
 import React from 'react';
@@ -36,7 +37,9 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   const tabsLength =
     isIncludeInvite && tabs.length > CountInt.count2
       ? tabs.length + CountInt.count1Point3
-      : tabs?.length;
+      : isIncludeInvite && tabs.length === CountInt.count2
+        ? tabs?.length + PointValue.point1
+        : tabs?.length;
 
   return (
     <View style={containerStyle}>
@@ -84,7 +87,11 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
           )}
         </View>
       )}
-      <View style={styles.tabsContainer}>
+      <View
+        style={[
+          styles.tabsContainer,
+          tabs?.length === CountInt.count1 && styles.singleTabContainer,
+        ]}>
         {tabs.map(tab => (
           <TouchableOpacity
             activeOpacity={Opacity.opacity8}

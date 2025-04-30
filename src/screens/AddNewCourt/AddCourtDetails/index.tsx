@@ -8,6 +8,7 @@ import {
   FontSizes,
   Length,
   Opacity,
+  PAYWALL_OFFERINGS,
   Spacing,
   Thickness,
 } from '@constants/common';
@@ -39,6 +40,8 @@ import { KeyboardType } from '@enums/ENUM';
 import { findCountryByTitle } from '../utils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import { Labels } from '@constants/labels';
+import { presentPaywall } from '@utils/presentPaywall';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
 interface Item {
   id?: string;
@@ -69,6 +72,8 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const { country, state, loading } = useSelector(
     (state: RootState) => state?.reducer?.stateAndCountry,
   );
+  const { currentOffering } = useRevenueCatHook(); 
+
 
   useEffect(() => {
     getAllCountries();
@@ -107,10 +112,20 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   }, []);
 
   const handleCourtType = useCallback(
-    (item: Item) => {
-      onDetailsChange({ type: t(item?.id || '') });
+    async (item: Item) => {
+      onDetailsChange({ type: t(item?.id || '') }); // this will trigger on paywall success or if user subscribed
+      if (item.id === Labels.addCourt.Private) {
+        // TODO: just for the testing purpose trigger the paywall
+        // time being commenting out and actual functionality will add lateron
+  
+        try {
+          const paywallSuccess = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.ADD_COURT);
+        } catch (error) {
+          console.error('Error presenting paywall:', error);
+        }
+      }
     },
-    [onDetailsChange, t],
+    [onDetailsChange, t, presentPaywall, currentOffering],
   );
 
   const handleIsCourtOrClub = useCallback(
@@ -198,9 +213,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
           />
         </View>
         <View style={styles.inputContainerStyle}>
-          <Text
-            content={t('Labels.addCourt.Country')}
-            style={styles.label}></Text>
+          <Text content={t('Labels.addCourt.Country')} style={styles.label} />
           <CustomeDropDown
             data={country?.map(item => ({
               label: item,
@@ -219,9 +232,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
           />
         </View>
         <View style={styles.inputContainerStyle}>
-          <Text
-            content={t('Labels.addCourt.State')}
-            style={styles.label}></Text>
+          <Text content={t('Labels.addCourt.State')} style={styles.label} />
           <CustomeDropDown
             data={
               state?.states?.length > Length.length0

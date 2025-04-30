@@ -7,7 +7,7 @@ import NoEventsCard from '../EmptyList';
 import { Labels } from '@constants/labels';
 import { DropdownItemProps } from '@components/CustomDropdown/Types';
 import useGetEventsTourney from '@redux/hooks/useGetEventsTourney';
-import { CountString } from '@constants/common';
+import { CountInt, CountString } from '@constants/common';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Links } from '@constants/links';
 import EventTourneyItem from '../EventTourneyItem';
@@ -55,7 +55,7 @@ export const EventLeagueList = ({
       renderItem={EventTourneyItem}
       ListHeaderComponent={() =>
         dealHeader({
-          listData: leaguesList,
+          listData: [CountInt.count1],
           openCentral: () =>
             selectedItem?.id === CountString.count2
               ? Linking.openURL(Links.SEARCH_LEAGUE_URL)
@@ -66,7 +66,19 @@ export const EventLeagueList = ({
             ) : (
               <PickleballTeamLeague />
             ),
-          style: EventTourneyStyles.bottomSpace,
+          style:
+            selectedItem?.id === CountString.count2
+              ? {
+                  ...EventTourneyStyles.bottomSpace,
+                  ...EventTourneyStyles.redColorLogo,
+                  ...EventTourneyStyles.noSpace,
+                }
+              : {
+                  ...EventTourneyStyles.bottomSpace,
+                  ...EventTourneyStyles.lightOrangeColorLogo,
+                  ...EventTourneyStyles.noSpace,
+                },
+          titleStyle: EventTourneyStyles.bannerTitleStyle,
         })
       }
       ListEmptyComponent={

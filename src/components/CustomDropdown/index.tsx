@@ -13,11 +13,11 @@ import Animated, {
   Easing,
 } from 'react-native-reanimated';
 import styles from './styles';
-import TennisBallIcon from '@assets/images/tennisBallIcon';
 import Text from '@components/Text';
 import { ANIMATION_TYPE } from '@constants/enum';
 import ModalView from '@components/ModalView';
 import { DropdownItemProps, DropdownProps } from './Types';
+import globalStyles from '@styles/globalStyles';
 
 const CustomDropdown: React.FC<DropdownProps> = ({
   items,
@@ -38,6 +38,12 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   });
   const height = useSharedValue(0);
   const buttonRef = useRef<TouchableOpacity | null>(null);
+
+  const handleCloseModal = () => {
+    setTimeout(() => {
+      setExpanded(false);
+    }, 0);
+  };
 
   useEffect(() => {
     selectedItem
@@ -63,7 +69,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
       onSelectItem(item);
     }
     setSelectedOption(item);
-    setExpanded(false);
+    handleCloseModal();
   };
 
   useEffect(() => {
@@ -94,7 +100,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
           transparent
           animationType={ANIMATION_TYPE.FADE}
           visible={expanded}>
-          <TouchableWithoutFeedback onPress={() => setExpanded(false)}>
+          <TouchableWithoutFeedback onPress={() => handleCloseModal()}>
             <View style={styles.overlay}>
               <Animated.View
                 style={[
@@ -112,6 +118,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
                     <TouchableOpacity
                       onPress={() => selectItem(item)}
                       style={{
+                        ...globalStyles.cardBorder,
                         ...styles.card,
                         ...itemContainer,
                       }}>

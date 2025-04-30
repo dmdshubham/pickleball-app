@@ -52,6 +52,8 @@ export interface GameCardItemProps {
   isOrganizer: boolean;
   formatIcon: ReactNode;
   isNeverRepeated: boolean;
+  organizerName: string;
+  is_Delete_enabled: boolean;
 }
 
 export interface InviteGameCardProps {
@@ -181,6 +183,7 @@ export interface EditableScoreCardProp {
   isOrganizer?: boolean;
   isGameCancelled?: boolean;
   onPressUnCancel?: () => void;
+  showScoreFormat?: boolean;
 }
 
 export interface RoundScoresFormatProps {
@@ -270,6 +273,7 @@ export interface FriendsDataPropType {
   country_abbreviation: string;
   rating_doubles: string | number;
   city: string;
+  name_suffix: string;
 }
 
 export interface swapPlayersData {
@@ -309,6 +313,8 @@ export interface GamesCreatedProps {
     user_status: string;
   };
   isInviteEnable?: boolean;
+  isPrivateGame?: boolean;
+  isRepeated?: boolean;
 }
 
 export interface PickupCreatedGamesParams {
@@ -483,6 +489,7 @@ export interface PickupGamesDataType {
     start_time: string;
     user_status: string;
   }[];
+  category_id: number;
 }
 
 export interface MyPickupGamesResponseType {
@@ -507,6 +514,7 @@ export interface BracketPoolsParams {
     status: string;
   };
   setGameDayData?: (val: GameDayTypeProps) => void;
+  gameFormatTypeId: number | undefined;
 }
 export interface BracketLeaderBoardParams {
   gameDayId?: string;
@@ -570,12 +578,13 @@ export interface InviteAcceptResponseTypes {
     Status: string;
     PoolMaxCourt: number;
     PoolSize: string;
+    player_count: number;
+    user_status: string;
+    is_waiting: boolean;
   };
-  is_waiting: boolean;
   max_player: number;
+  first_name: string;
+  last_name: string;
 }
 
-export type courtTabId =
-  | 'details'
-  | 'schedule'
-  | 'chat';
+export type courtTabId = 'details' | 'schedule' | 'chat';

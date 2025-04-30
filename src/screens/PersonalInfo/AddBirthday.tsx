@@ -18,6 +18,7 @@ const AddBirthday = ({
   month,
   year,
   isChecked,
+  editProfile,
   setIsChecked,
 }: AddBirthdayProps) => {
   const handleAgeChange = (calculatedAge: React.SetStateAction<null>) => {
@@ -43,37 +44,21 @@ const AddBirthday = ({
           onPress={() => setIsChecked(!isChecked)}
           style={[
             styles.check,
+            editProfile ? { height: 16, width: 16, borderRadius: 5 } : null,
+
             {
               borderColor: isChecked ? theme.colors.linkColor : Color.lightGrey,
             },
           ]}>
-          {isChecked ? <CheckYello color={theme.colors.linkColor} /> : null}
+          {isChecked ? (
+            <CheckYello editProfile color={theme.colors.linkColor} />
+          ) : null}
         </TouchableOpacity>
         <Text
-          content={'Labels.onboarding.Step_Three_Check'}
+          content={'Labels.myAccount.showAgeToPublic'}
           style={globalStyles.secondaryText}
         />
       </View>
-      <Text
-        content={`${t('Labels.onboarding.Step_Three_Note')}`}
-        color={theme.colors.text}
-        fontSize={FontSizes.fontMedium1}
-        fontFamily={Fonts.workSansMedium}
-        style={styles.howItLooksText}
-      />
-
-      {age !== null ? (
-        <View style={[styles.ageContainer]}>
-          <Text
-            style={styles.ageNote}
-            content={
-              isChecked
-                ? `${t('Labels.onboarding.Age')} ${age}`
-                : `${t('Labels.onboarding.Age')} ${Number(age) >= 5 ? `${age - 5}-${age + 5}` : `0-${age + 5}`}`
-            }
-          />
-        </View>
-      ) : null}
     </View>
   );
 };

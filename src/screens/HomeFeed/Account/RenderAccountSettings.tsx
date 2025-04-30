@@ -34,9 +34,9 @@ const RenderAccountSettings = ({
           style={[globalStyles.header2, styles.marginLeft16]}
         />
       </View>
-      {item.itemName !== 'Labels.myAccount.deleteMyAccount' ? (
-        <RightArrow size={Spacing.large3} color={Color.white} />
-      ) : null}
+      {/* {item.itemName !== 'Labels.myAccount.deleteMyAccount' ? ( */}
+      <RightArrow size={Spacing.large3} color={Color.white} />
+      {/* ) : null} */}
     </TouchableOpacity>
   );
 };

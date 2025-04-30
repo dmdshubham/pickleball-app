@@ -1,5 +1,5 @@
 import React, { ReactNode, useState } from 'react';
-import { FlatList, Linking, ViewStyle } from 'react-native';
+import { FlatList, Linking, TextStyle, ViewStyle } from 'react-native';
 import { styles } from './styles';
 import PurchaseCard from './PurchaseCard/PurchaseCard';
 import { PickleballCentral } from '@assets/images';
@@ -13,6 +13,7 @@ import {
 import { Labels } from '@constants/labels';
 import TouchableOpacity from '@components/Touchable';
 import { Links } from '@constants/links';
+import { EventTourneyStyles } from '@screens/EventsTourney/styles';
 
 const DealsListing = ({ deals }) => {
   const [listData, setListData] = useState(deals);
@@ -52,7 +53,17 @@ const DealsListing = ({ deals }) => {
       contentContainerStyle={styles.flatlistStyle}
       scrollEnabled={false}
       renderItem={renderListItem}
-      ListHeaderComponent={() => dealHeader({ listData: listData })}
+      ListHeaderComponent={() =>
+        dealHeader({
+          listData: listData,
+          style: {
+            ...EventTourneyStyles.bottomSpace,
+            ...EventTourneyStyles.orangeColorLogo,
+            ...EventTourneyStyles.noSpaceDeals,
+          },
+          titleStyle: EventTourneyStyles.bannerTitleStyle,
+        })
+      }
       keyExtractor={(item, index) => index.toString()}
     />
   );
@@ -63,12 +74,14 @@ export const dealHeader = ({
   listData = [],
   openCentral = () => Linking.openURL(Links.PICKLEBALL_CENTRAL),
   style = {},
+  titleStyle = {},
 }: {
   icon?: ReactNode;
   title?: string;
   listData?: Array<any>;
   openCentral?: () => void;
   style?: ViewStyle;
+  titleStyle?: TextStyle;
 }) => {
   if (!listData.length) {
     return null;
@@ -77,9 +90,9 @@ export const dealHeader = ({
     <TouchableOpacity onPress={openCentral} style={[styles.header, style]}>
       <Text
         content={title}
-        fontSize={FontSizes.fontSmall2}
+        fontSize={FontSizes.fontSmall4}
         fontFamily={Fonts.sfProRegular}
-        style={styles.headerTitle}
+        style={[styles.headerTitle, titleStyle]}
       />
       {icon}
     </TouchableOpacity>

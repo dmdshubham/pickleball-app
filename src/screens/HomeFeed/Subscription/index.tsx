@@ -1,9 +1,7 @@
-import { SafeAreaView, ScrollView, View } from 'react-native';
-import { Labels } from '@constants/labels';
+import { ScrollView } from 'react-native';
 import Header from '@components/Header';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
-import ToggleButton from './ToggleButton';
 import RenderSubscriptionList from './RenderSubscriptionList';
 import { FlatList } from 'react-native-gesture-handler';
 import RenderPlanList from './RenderPlanList';
@@ -19,27 +17,31 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 const Subscription = () => {
   return (
     <CommonSafeAreaView>
-      <Header title={'Labels.myAccount.subscription'} goBack={goBack} />
+      <Header title={'Buttons.BACK'} goBack={goBack} />
       <ScrollView nestedScrollEnabled={true} style={styles.subContainer}>
         <Text
           content={'Labels.myAccount.subscriptionScreen.YourSubscription'}
-          style={globalStyles.primaryText}
+          style={[styles.primaryText, globalStyles.marginBottom24]}
         />
 
-        <ToggleButton subscriptionToggleBtnData={SubscriptionToggleBtnData} />
+        <RenderSubscriptionList
+          {...SubscriptionToggleBtnData}
+          isSubscribed={true}
+        />
+
         <Text
           content={'Labels.myAccount.subscriptionScreen.subscriptions'}
-          style={[globalStyles.primaryText, globalStyles.marginBottom24]}
+          style={[styles.primaryText, globalStyles.marginBottom24]}
         />
         <FlatList
           data={SubscriptionList}
-          renderItem={({ item }) => RenderSubscriptionList({ item })}
+          renderItem={({ item }) => <RenderSubscriptionList {...item} />}
           keyExtractor={({ item, index }) => index + item}
           scrollEnabled={false}
         />
         <Text
           content={'Labels.myAccount.subscriptionScreen.allPlansInclude'}
-          style={[globalStyles.header2, globalStyles.marginBottom8]}
+          style={[styles.header2, globalStyles.marginBottom8]}
         />
         <FlatList
           data={PlanList}

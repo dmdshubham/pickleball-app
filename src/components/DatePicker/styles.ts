@@ -7,6 +7,7 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Percentages,
   Spacing,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
@@ -18,8 +19,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.space_between,
       alignItems: Alignment.center,
       padding: Spacing.medium1,
-      marginTop: Spacing.large3,
-      marginBottom: Spacing.large3,
     },
     subContainer: {
       flexDirection: FlexDirection.column,
@@ -32,20 +31,22 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     iconContainer: {
       paddingTop: isAndroid ? Spacing.medium4 : Spacing.small4,
+      paddingRight: Spacing.medium2,
     },
   });
 
 const baseViewStyle: ViewStyle = {
-  paddingVertical: Spacing.small4,
-  borderBottomWidth: BorderWidth.small1,
-  borderBottomColor: Color.gray,
-  paddingRight: Spacing.xxxLarge3,
+  padding: Spacing.small4,
+  borderWidth: BorderWidth.small1,
+  borderColor: Color.gray,
+  paddingRight: Percentages.percent20,
+  borderRadius: Spacing.medium2,
 };
 
 const baseTextStyle: TextStyle = {
-  fontSize: FontSizes.fontLarge2,
+  fontSize: FontSizes.fontMedium1,
   color: Color.white,
-  fontFamily: Fonts.workSansMedium,
+  fontFamily: Fonts.interRegular,
 };
 
 export const pickerStyle = (theme: typeof LightTheme | typeof DarkTheme) =>

@@ -8,6 +8,7 @@ import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { UserDataProps, UserPaddleDataProps } from '@screens/UserProfile/types';
 import { useState } from 'react';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { getUserDetailsAPI } from '@apis/Services/authApiService';
 
 const useGetUserProfile = () => {
   const [userData, setUserData] = useState<UserDataProps>();
@@ -20,12 +21,13 @@ const useGetUserProfile = () => {
     setLoading(true);
     try {
       if (id === loggedInUser?.uuid) {
-        setUserData(loggedInUser);
+        const response = await getUserDetailsAPI();
+        setUserData({ ...response });
         return loggedInUser;
       }
       const response = await userProfileService(id);
-      setUserData(response);
-      return response;
+      setUserData({ ...response?.get_user_response, ...response });
+      return { ...response?.get_user_response, ...response };
     } catch (err) {
       setError(API_ERROR_RESPONSE.SOMETHING_WENT_WRONG);
       sentryCaptureException(error, sentryEvents.GET_USER_PROFILE);

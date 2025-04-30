@@ -52,13 +52,13 @@ import gameRequestSlice from './gameRequestSlice';
 import inviteToGameSlice from './inviteToGameSlice';
 import forgotPasswordSlice from '@screens/ResetPassword/reducers/forgotPasswordSlice';
 import ssoForgotPasswordSlice from './ssoForgotPasswordSlice';
+import contactSupportSlice from './contactSupportSlice';
 import userGroupSlice from './getUserGroupsSlice';
 import getPickupGameDetailsSlice from './getPickupGameDetailsSlice';
 import friendsPlayingListSlice from '@screens/HomeFeed/NearbyTab/reducers/friendsPlayingSlice';
 import upcomingGameSlice from '@screens/HomeFeed/NewsTab/reducers/upcomingGameSlice';
 import removeFromGameSlice from './removeFromGameSlice';
 import editPickupGameDetailsSlice from './editPickupGameDetailsSlice';
-import getPickupOptimalGroupSlice from './getPickupOptimalGroupSlice';
 import createPoolGameDaySlice from './createPoolGameDaySlice';
 import locationsByGroupIdSlice from './getLocationByGroupIdSlice';
 import getPoolGameDaySlice from './getPoolGameDaySlice';
@@ -78,6 +78,8 @@ import removeFriendSlice from '@screens/Friends/reducers/removeFirendSlice';
 import resendInvitesSlice from '@screens/UserProfile/reducers/handlePendingInviteSlice';
 import deletePendingInviteSlice from '@screens/UserProfile/reducers/deletePendingInviteSlice';
 import getFriendsCountSlice from '@screens/Friends/reducers/getFriendsCountSlice';
+import lookupTimezonesSlice from '@screens/HomeFeed/YourProfile/reducers/lookupTimezonesSlice';
+import lookupRatingsSlice from '@screens/HomeFeed/YourProfile/reducers/lookupRatingsSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -132,13 +134,13 @@ const appReducer = combineReducers({
   inviteToGame: inviteToGameSlice,
   forgotPasswordSlice: forgotPasswordSlice,
   ssoForgotPasswordSlice: ssoForgotPasswordSlice,
+  contactSupportSlice: contactSupportSlice,
   userGroup: userGroupSlice,
   pickupGameDetails: getPickupGameDetailsSlice,
   friendsPlayingListSlice: friendsPlayingListSlice,
   upcomingGameSlice: upcomingGameSlice,
   removePlayerFromGame: removeFromGameSlice,
   editPickupGameDetails: editPickupGameDetailsSlice,
-  pickupOptimalGroup: getPickupOptimalGroupSlice,
   createPoolGameDay: createPoolGameDaySlice,
   locationsByGroupId: locationsByGroupIdSlice,
   getPoolGameDay: getPoolGameDaySlice,
@@ -158,6 +160,8 @@ const appReducer = combineReducers({
   resendInvitesSlice: resendInvitesSlice,
   deletePendingInviteSlice: deletePendingInviteSlice,
   getFriendsCountSlice: getFriendsCountSlice,
+  lookupTimezonesSlice: lookupTimezonesSlice,
+  lookupRatingsSlice: lookupRatingsSlice,
 });
 
 const rootReducer = (state, action) => {

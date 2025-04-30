@@ -10,12 +10,11 @@ import {
 import { Overflow } from '@enums/ENUM';
 import { StyleSheet } from 'react-native';
 
-const cardMargin = 8;
+const cardMargin = 4;
 const outerMargin = 9;
 const cardsPerRow = 3;
 
-const totalSpacing =
-  outerMargin * 2 + cardMargin * 2 * cardsPerRow;
+const totalSpacing = outerMargin * 2 + cardMargin * 2 * cardsPerRow;
 
 const availableWidth = windowWidth - totalSpacing;
 const cardWidth = availableWidth / cardsPerRow;
@@ -32,11 +31,11 @@ export const styles = StyleSheet.create({
   card: {
     width: cardWidth,
     marginHorizontal: cardMargin,
-    height: 126,
+    height: cardWidth * 1.22,
     borderRadius: BorderRadius.medium4,
     overflow: Overflow.HIDDEN,
     justifyContent: Alignment.flex_end,
-    marginVertical: Spacing.small4
+    marginVertical: Spacing.small2,
   },
   textContainer: {
     padding: Spacing.small4,

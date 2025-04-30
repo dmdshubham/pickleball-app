@@ -186,15 +186,16 @@ const CourtDetail = () => {
 
   const renderCourtType = () => (
     <>
-      {courtDetails?.court_type?.length > Length.length0 && (
+      {courtDetails?.court_types?.length > Length.length0 && (
         <>
+          <View style={styles.divider} />
           <Text
             content={'Labels.addCourt.CourtType'}
             style={[styles.courtItemContainer]}
             fontSize={FontSizes.fontMedium3}
             fontWeight={FontWeight.semiBold}
           />
-          {courtDetails?.court_type?.map((item, index) => (
+          {courtDetails?.court_types?.map((item, index) => (
             <CourtAmenities key={index} item={item} />
           ))}
         </>
@@ -258,7 +259,7 @@ const CourtDetail = () => {
           <View style={[styles.btnContainer, styles.marginTop24]}>
             <Button
               width={Percentages.percent48}
-              title={'Favourite '}
+              title={Labels.exploreScreen.favorite}
               role={ButtonRole.transparentContainerYellow}
               color={theme.colors.text}
               rightImageComponent={renderFavIcon()}
@@ -267,7 +268,7 @@ const CourtDetail = () => {
             {courtDetails?.user_checked_in ? (
               <Button
                 width={Percentages.percent48}
-                title={'Checked in '}
+                title={Labels.exploreScreen.checkedIn}
                 role={ButtonRole.transparentContainerYellow}
                 color={theme.colors.text}
                 rightImageComponent={<CheckIn />}
@@ -276,7 +277,7 @@ const CourtDetail = () => {
             ) : (
               <Button
                 width={Percentages.percent48}
-                title={'Check in '}
+                title={Labels.exploreScreen.checkIn}
                 role={ButtonRole.transparentContainerYellow}
                 color={theme.colors.text}
                 rightImageComponent={<CheckIn />}

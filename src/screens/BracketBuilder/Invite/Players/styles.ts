@@ -8,7 +8,6 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
-  FontWeight,
   Height,
   Percentages,
   Spacing,
@@ -19,6 +18,7 @@ import { rh, rw } from '@utils/commonUtils';
 export const friendListStyles = StyleSheet.create({
   safeAreaContainer: {
     backgroundColor: Color.chineseBlack,
+    paddingTop:Spacing.xxSmall
   },
   headerTitle: {
     fontFamily: Fonts.workSansMedium,
@@ -126,5 +126,11 @@ export const friendListStyles = StyleSheet.create({
     width: Percentages.percent80,
     justifyContent: Alignment.center,
     height: Height.height30,
+  },
+  listEmptyContainer: {
+    backgroundColor: Color.greyDark,
+    justifyContent: Alignment.center,
+    padding: rw(Spacing.medium4),
+    borderRadius: BorderRadius.medium4,
   },
 });

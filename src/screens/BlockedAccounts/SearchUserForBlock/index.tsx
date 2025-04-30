@@ -1,9 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, FlatList, Modal, StyleSheet } from 'react-native';
 import globalStyles from '@styles/globalStyles';
-import { push } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
-import { USER_PROFILE } from '@constants/screens';
 import useSuggestedFollow from '@redux/hooks/useSuggestedFollow';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useGlobalSearchUser from '@redux/hooks/useGlobalSearchUser';
@@ -17,8 +15,7 @@ import { Color } from '@constants/common';
 import Header from '@components/Header';
 import SearchBar from '@components/NewSearchBar';
 import RenderUser from '../renderUser';
-import Text from '@components/Text';
-import { Labels } from '@constants/labels';
+import NoDataComponent from '@components/NoDataComponent';
 
 const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
   const { t } = useTranslation();
@@ -77,6 +74,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
       handleUnblock={() => handleBlock(item)}
       title={t('Labels.contacts.block')}
       style={styles.listItemContainer}
+      onPressUser={() => setSheetVisible(false)}
     />
   );
 
@@ -109,8 +107,8 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
             <SearchBar
               searchText={searchText}
               handleSearch={val => setCurrentSearchText(val)}
-              placeHolder={`${t('Labels.contacts.searchUser')}`}
-              autoFocus={false}
+              placeHolder={`${t('Labels.contacts.searchByName')}`}
+              autoFocus={true}
               isNumberAccept={true}
               style={styles.searchBox}
               titleStyle={styles.searchTitle}
@@ -127,11 +125,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
             onEndReachedThreshold={0.5}
             onEndReached={handleLoadMore}
             ListEmptyComponent={() => (
-              <Text
-                content={Labels.contacts.noUserFound}
-                style={styles.noUserFound}
-                numberOfLines={1}
-              />
+              <NoDataComponent noDataText={'Labels.homeFeed.NoUserForBlock'} />
             )}
             onMomentumScrollBegin={resetMomentumFlag}
             style={styles.innerContainer}

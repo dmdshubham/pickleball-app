@@ -22,7 +22,6 @@ import ArrowLeft from './arrowLeft';
 import Games_nearby from './games_near';
 import Friends_looking from './friends_looking';
 import Game_requests from './game_requests';
-import Tournaments_near from './tournaments_near';
 import Location_marker from './location-marker';
 import PlayButton from './play-button';
 import Pink_heart from './pink_heart';
@@ -54,9 +53,7 @@ import LimeGreenCrossIcon from './crossLimeGreen';
 import DuprLogo from './duprLogo';
 import TableList from './tableList';
 import Logout from './logout';
-import Community from './community';
 import CalendarYellow from './calendarYellow';
-import UserYellow from './userYellow';
 import DoublesBat from './doublesBat';
 import PracticeNet from './practiceNet';
 import FilterImg from './filter';
@@ -151,6 +148,10 @@ import { CopyIcon } from './copyIcon';
 import ThreeDots from './threeDots';
 import DefaultBoyImg from './defaultBoyImg';
 import DefaultGirlImg from './defaultGirlImg';
+import CalendarWithClock from './calendarWithClock';
+import { DetailsIcon } from './detailsIcon';
+import FindFriendIcon from './findFriendIcon';
+import LoginRequireImg from './loginRequireImg';
 export {
   ProfileEdit,
   Camera,
@@ -176,7 +177,6 @@ export {
   Games_nearby,
   Friends_looking,
   Game_requests,
-  Tournaments_near,
   Location_marker,
   PlayButton,
   Pink_heart,
@@ -208,9 +208,7 @@ export {
   DuprLogo,
   TableList,
   Logout,
-  Community,
   CalendarYellow,
-  UserYellow,
   DoublesBat,
   PracticeNet,
   FilterImg,
@@ -305,6 +303,10 @@ export {
   ThreeDots,
   DefaultBoyImg,
   DefaultGirlImg,
+  CalendarWithClock,
+  DetailsIcon,
+  FindFriendIcon,
+  LoginRequireImg
 };
 
 export const BG_IMAGE = require('./bgimg.png');

@@ -1,14 +1,20 @@
 import {
   Alignment,
   Color,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
+  Position,
   Spacing,
 } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
+  flexContainer: {
+    flex: Flex.flex1,
+  },
   container: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
@@ -16,6 +22,22 @@ export const styles = StyleSheet.create({
     borderRadius: Spacing.large3,
     padding: Spacing.medium4,
     alignItems: Alignment.flex_end,
+    overflow: Overflow.HIDDEN,
+  },
+  labelContainer: {
+    backgroundColor: Color.iris,
+    paddingHorizontal: Spacing.medium4,
+    paddingVertical: Spacing.small5,
+    position: Position.absolute,
+    top: Spacing.xxSmall,
+    right: Spacing.xxSmall,
+    borderBottomLeftRadius: Spacing.large3,
+  },
+  header2: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Spacing.large3,
+    fontFamily: Fonts.workSansSemiBold,
   },
   subContainer: {
     marginHorizontal: Spacing.large3,
@@ -24,14 +46,33 @@ export const styles = StyleSheet.create({
   },
   weeklyText: {
     fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontMedium3,
-    lineHeight: Spacing.large3,
+    fontSize: FontSizes.fontMedium1,
+    lineHeight: Spacing.large2,
+    color: Color.white,
+  },
+  secondaryText: {
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontSmall4,
+    color: Color.white,
+    lineHeight: Spacing.large2,
+  },
+  activeText: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontSmall4,
+    lineHeight: Spacing.large2,
     color: Color.white,
   },
   planList: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.flex_start,
     marginBottom: Spacing.small4,
+    flex: Flex.flex1,
   },
   marginLeft8: { marginLeft: Spacing.small4 },
+  primaryText: {
+    color: Color.white,
+    fontSize: FontSizes.fontLarge2,
+    lineHeight: FontSizes.fontLarge6,
+    fontFamily: Fonts.workSansSemiBold,
+  },
 });

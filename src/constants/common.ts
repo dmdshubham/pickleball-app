@@ -85,7 +85,20 @@ export enum Color {
   raisinCharcoal = ' #24222B',
   transparentGrey90Per = 'rgba(103, 101, 109, 0.9)',
   velvetSmoke60Per = 'rgba(47, 43, 58, 0.5)',
-  lightGray= '#717680'
+  lightGray = '#717680',
+  purpleLogo = '#5925DC',
+  blueLogo = '#2970FF',
+  orangeLogo = '#FF6600',
+  lightOrangeLogo = '#FF692E',
+  redLogo = '#F63D68',
+  transparent = 'transparent',
+}
+
+export enum POSITION {
+  top = 'top',
+  left = 'left',
+  right = 'right',
+  bottom = 'bottom',
 }
 
 export enum BorderRadius {
@@ -108,9 +121,16 @@ export enum BorderRadius {
   extraLarge = 200,
 }
 
+export enum POSITION {
+  top = 'top',
+  bottom = 'bottom',
+  left = 'left',
+  right = 'right',
+}
+
 export enum BorderWidth {
   extraSmall = 0,
-  extraSmall03 = 0.3,
+  extraSmall03 = 0.5,
   extraSmall1 = 1.5,
   small1 = 1,
   extraSmall2 = 2,
@@ -144,6 +164,7 @@ export enum Spacing {
   small3 = 6,
   small4 = 8,
   medium1 = 10,
+  spacing11 = 11,
   medium2 = 12,
   medium3 = 14,
   medium4 = 16,
@@ -234,6 +255,7 @@ export enum Dimension {
   dimension295 = 295,
   dimension350 = 350,
   dimension680 = 350,
+  dimension34 = 34,
 }
 
 export enum IconSize {
@@ -324,9 +346,14 @@ export enum DateFormat {
   dddd_MMM_DD = 'dddd MMM DD',
   D_MMMMM = 'D MMMM',
   H_MM_A_Z = 'h:mm A z',
-  ddd_MM_D_h_mmA_z = 'ddd, MMM D | h:mmA z',
+  ddd_MM_D_h_mmA_z = 'ddd, MMM D | h:mm A z',
   dddd_D = 'dddd D',
-  mmA_z_ddd_MM_D_h = 'h:mmA z | ddd, MMM D',
+  mmA_z_ddd_MM_D_h = 'h:mm A z | ddd, MMM D',
+  MMM_DD_h_MM_A_z = 'MMM DD, h:mm A z',
+  ddd_MMM_DD_h_MM_A_z = 'dddd MMM DD h:mm A z',
+  dddd = 'dddd',
+  MMM_DD_h_mm_A_z = 'MMM DD h:mm A z',
+  dddd_MMMM_DD = 'dddd MMMM DD',
 }
 
 export enum Alignment {
@@ -400,6 +427,7 @@ export enum Fonts {
 export enum Height {
   height1 = 1,
   height2 = 2,
+  height3 = 3,
   height5 = 5,
   height10 = 10,
   height14 = 14,
@@ -617,13 +645,13 @@ export enum SliceNames {
   gameInvite = 'gameInvite',
   forgotPassword = 'forgotPassword',
   ssoForgotPassword = 'ssoForgotPassword',
+  contactSupport = 'contactSupport',
   userGroup = 'userGroup',
   pickupGameDetails = 'pickupGameDetails',
   friendsPlayingList = 'friendsPlayingList',
   upcomingGame = 'upcomingGame',
   removePlayer = 'removePlayer',
   editPickupGameDetails = 'editPickupGameDetails',
-  pickupOptimalGroup = 'pickupOptimalGroup',
   createPoolGameDay = 'createPoolGameDay',
   getLocationsByGroupId = 'getLocationsByGroupId',
   getPoolGameDay = 'getPoolGameDay',
@@ -645,6 +673,8 @@ export enum SliceNames {
   resendInvite = 'resendInvite',
   deletePendingInvite = 'deletePendingInvite',
   friendsCount = 'friendsCount',
+  lookupRatings = 'lookupRatings',
+  lookupTimezones = 'lookupTimezones',
 }
 
 export enum GameType {
@@ -716,7 +746,10 @@ export const METERS_TO_KILOMETERS = 0.001; // 1 km = 1000 m
 export const METERS_TO_MILES = 0.000621371; // 1 mile = 1609.34 m
 export const KM_TO_MILES = 0.621371;
 
-export const GenderList = ['Male', 'Female'];
+export const GenderList = [
+  { label: 'Male', value: 'Male' },
+  { label: 'Female', value: 'Female' },
+];
 export const distanse = [
   'Within 10 miles',
   'Within 20 miles',
@@ -848,6 +881,7 @@ export const CountInt = {
   count11: 11,
   count15: 15,
   count16: 16,
+  count24: 24,
   count25: 25,
   count28: 28,
   count60: 60,
@@ -997,6 +1031,21 @@ export const letterCount = {
   three: 'three',
   four: 'four',
   five: 'five',
+};
+
+export const PAYWALL_OFFERINGS = {
+  ADD_COURT: 'Add Court',
+  PRIVATE_PICKUP_GAMES: 'Private Pickup Games',
+  CHAT: 'Chat',
+  FRIENDS_PUBLIC_OPTION: 'Friends Public Option',
+  GHOST_MODE: 'Ghost Mode',
+  PLAYOFFS: 'Playoffs',
+  MORE_PRIVATE_GROUPS: 'More Private Groups',
+  BANNER_ADS: 'Banner Ads',
+  PICKUP_GAMES_MIN_PLAYERS: 'Pickup Game Min Players',
+  RECURRING_GAME_DAY: 'Recurring Game Day',
+  SEARCH_DISTANCE: 'Search Distance',
+  DEFAULT: 'Default',
 };
 
 export const pickupGameTabs = {

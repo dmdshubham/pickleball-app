@@ -17,8 +17,10 @@ import {
   InputMode,
   Length,
   Opacity,
+  PAYWALL_OFFERINGS,
   Percentages,
   Spacing,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import Text from '@components/Text';
@@ -54,7 +56,11 @@ import {
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { BracketCourtTypeProps } from '@screens/BracketBuilder/types';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
-import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  BracketFormatEnum,
+  CalendarGameType,
+} from '@enums/ENUM';
 import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import moment from 'moment';
@@ -73,6 +79,8 @@ import { useEditPickupGameDetails } from '@redux/hooks/useEditPickupGameDetails'
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
+import { presentPaywall } from '@utils/presentPaywall';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -159,6 +167,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useEditPickupGameDetails();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
   const { duplicatePickupGameCall } = useDuplicatePickupGame();
+  const { currentOffering } = useRevenueCatHook();
 
   useEffect(() => {
     if (isEdit) {
@@ -251,19 +260,25 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
       setRepeatPreviousEndValue(pickupGameData?.pickup_game?.end_repeated);
       setSelectedEndRepeatDate(
-        moment(pickupGameData?.pickup_game?.end_repeated_time)
-          .local()
-          .format(DATE_FORMATS.YYYYMMDD),
+        pickupGameData?.pickup_game?.end_repeated_time
+          ? moment(pickupGameData?.pickup_game?.end_repeated_time)
+              .local()
+              .format(DATE_FORMATS.YYYYMMDD)
+          : '',
       );
       setSelectedPreviousEndRepeatDate(
-        moment(pickupGameData?.pickup_game?.end_repeated_time)
-          .local()
-          .format(DATE_FORMATS.YYYYMMDD),
+        pickupGameData?.pickup_game?.end_repeated_time
+          ? moment(pickupGameData?.pickup_game?.end_repeated_time)
+              .local()
+              .format(DATE_FORMATS.YYYYMMDD)
+          : '',
       );
       setSelectedEndRepeatTime(
-        moment(pickupGameData?.pickup_game?.end_repeated_time)
-          .local()
-          .format(DATE_FORMATS.hmma),
+        pickupGameData?.pickup_game?.end_repeated_time
+          ? moment(pickupGameData?.pickup_game?.end_repeated_time)
+              .local()
+              .format(DATE_FORMATS.hmma)
+          : '',
       );
       setLocation(
         pickupGameData?.pickup_game?.system_location_id != -1
@@ -308,9 +323,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         item => item.shorthand === BracketBuilderEnum.DEFAULT_SCORE,
       );
 
-      if (defaultFormat) {
+      if (defaultFormat && !isEdit) {
         setSelectedScoreFormat(defaultFormat.score_format_id);
         setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
+        setGender(scrambleGenderDummyData[0].value);
       }
     }
   }, [scoreFormat]);
@@ -321,7 +337,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     } else if (isEdit) {
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
     } else {
-      setRepeatEndValue('');
+      // Remove blank option for now as JSON suggest.
+      // setRepeatEndValue('');
     }
   }, [repeatValue]);
 
@@ -367,6 +384,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       parseFloat(ratingFrom) == parseFloat(ratingTo)
     ) {
       return ShowGlobalToast('Alert.ratingRangeError', ToastEnumType.error);
+    } else if (!isPrivet && !location?.court_name) {
+      return ShowGlobalToast(
+        'Labels.toast.scheduledPickupGamesLocationRequire',
+        ToastEnumType.error,
+      );
     }
 
     let isChangeDateTime = false;
@@ -426,6 +448,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       }
     } else {
       const notChangedDateData = {
+        category_id: CountInt.count1,
         bracket_format_id: CountInt.count4, // TODO : It is static "4" for Scramble and Round robin
         format_id: bracketType,
         name: eventName,
@@ -499,14 +522,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const onPlayoffToggle = (isEnabled: boolean) => {
     setIsPlayOff(isEnabled);
   };
-  const onPrivetToggle = (isEnabled: boolean) => {
+  const onPrivetToggle = async (isEnabled: boolean) => {
     setIsPrivet(isEnabled);
+    // TODO: just for the testing purpose trigger the paywall
+    // time being commenting out and actual functionality will add lateron
+    // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES)
   };
   const onCountRatingToggle = (isEnabled: boolean) => {
     setCountRating(isEnabled);
   };
-  const allowPlayerInviteToggle = (isEnabled: boolean) => {
+  const allowPlayerInviteToggle = async (isEnabled: boolean) => {
     setAllowInvite(isEnabled);
+    // TODO: just for the testing purpose trigger the paywall
+    // time being commenting out and actual functionality will add lateron
+    //await presentPaywall(currentOffering, PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES)
   };
 
   const allowPlayerToScoreToggle = (isEnabled: boolean) => {
@@ -561,6 +590,18 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
   const isFavorite = location?.flags?.includes('favorite');
 
+  const handleRepeatValueChange = async (val: string) => {
+    setRepeatValue(val);
+
+    if (val !== 'Never') {
+      // TODO: just for the testing purpose trigger the paywall
+      // time being commenting out and actual functionality will add lateron
+      // setTimeout(async () => {
+      //   const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.RECURRING_GAME_DAY);
+      // }, Timeout.timeout200);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ActivityIndicatorComponent visible={loading} />
@@ -581,7 +622,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                   onPress={() => setOpenDeleteAlert(true)}
                 />
               ) : null}
-              <Button
+              {/* Remove duplicate button option */}
+              {/* <Button
                 rightImageComponent={<DuplicateIcon />}
                 iconColor={Color.chineseBlack}
                 width={Percentages.percent48}
@@ -589,7 +631,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 title={Buttons.DUPLICATE + ' '}
                 role={ButtonRole.transparentContainerYellow}
                 onPress={() => setOpenDuplicateAlert(true)}
-              />
+              /> */}
             </View>
           ) : null}
           <Text
@@ -758,8 +800,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           <CustomeDropDown
             data={maxPlayerData}
             value={maxPlayer}
-            setValue={val => setMaxPlayer(val)}
             placeholder={t('Labels.scramble.unlimited')}
+            setValue={async val => {
+              // TODO: just for the testing purpose trigger the paywall
+              // time being commenting out and actual functionality will add lateron
+              // if (val > 18) {
+              //const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES);
+              // } else {
+              setMaxPlayer(val);
+              //}
+            }}
             dropDownStyle={styles.dropDownStyle}
             placeholderStyle={styles.placeholderStyle}
             selectedTextStyle={styles.placeholderStyle}
@@ -775,6 +825,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             setSelectedDate={setSelectedStartDate}
             setSelectedTime={setSelectedStartTime}
             selectedTime={selectedStartTime}
+            maxDate={moment()
+              .add(CountInt.count1, CalendarGameType.MONTH)
+              .valueOf()}
           />
 
           <Text
@@ -794,7 +847,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           <CustomeDropDown
             data={scrambleRepeatDummyData}
             value={repeatValue}
-            setValue={val => setRepeatValue(val)}
+            setValue={handleRepeatValueChange}
             placeholder={t('Labels.scramble.select')}
             dropDownStyle={[styles.dropDownStyle, styles.marginLeftLarge2]}
             placeholderStyle={styles.placeholderStyle}

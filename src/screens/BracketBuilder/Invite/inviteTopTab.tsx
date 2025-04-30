@@ -1,27 +1,27 @@
-import { View, TouchableOpacity } from 'react-native';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import Text from '@components/Text';
+import { Color, Fonts, FontSizes } from '@constants/common';
+import {
+  INVITE_FRIENDS_TAB,
+  INVITE_GROUP_TAB,
+  INVITE_PLAYERS_TAB,
+  USER_PROFILE_FOLLOWER_LIST,
+} from '@constants/screens';
+import { ChatType } from '@enums/ENUM';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import {
   createMaterialTopTabNavigator,
   MaterialTopTabBarProps,
 } from '@react-navigation/material-top-tabs';
-import Text from '@components/Text';
-import { Color, Fonts, FontSizes } from '@constants/common';
-import { ChatType } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
-import {
-  INVITE_CONTACTS_TAB,
-  INVITE_FRIENDS_TAB,
-  INVITE_GROUP_TAB,
-  USER_PROFILE_FOLLOWER_LIST,
-} from '@constants/screens';
-import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { TouchableOpacity, View } from 'react-native';
 
-import { TabBarProps, UserTopTabProps } from './types';
 import InviteFriends from './Friends';
 import InviteGroups from './Groups';
-import InviteContacts from './Contacts';
+import InvitePlayers from './Players';
 import { styles } from './style';
+import { TabBarProps, UserTopTabProps } from './types';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -117,11 +117,11 @@ const InviteTopTab = ({
       <Tab.Navigator
         backBehavior="none"
         initialRouteName={initialTab}
-        screenOptions={{ tabBarScrollEnabled: true }}
+        screenOptions={{ tabBarScrollEnabled: true, animationEnabled: false }}
         tabBar={props => <MyTabBar {...props} />}>
         <Tab.Screen
-          name={INVITE_CONTACTS_TAB}
-          component={InviteContacts}
+          name={INVITE_FRIENDS_TAB}
+          component={InviteFriends}
           initialParams={{ userId, gameId, gameDayId }}
         />
         <Tab.Screen
@@ -130,20 +130,12 @@ const InviteTopTab = ({
           initialParams={{ userId, gameId, gameDayId }}
         />
         <Tab.Screen
-          name={INVITE_FRIENDS_TAB}
-          children={() => (
-            <InviteFriends
-              friendListInfo={friendListInfo}
-              setIsSearchEnable={setIsSearchEnable}
-              tabName={INVITE_FRIENDS_TAB}
-              gameId={gameId}
-              gameDayId={gameDayId}
-              setSelectedFriends={setSelectedFriends}
-              onScanQRCode={onScanQRCode}
-              setSearchSelectedFriends={setSearchSelectedFriends}
-            />
-          )}
-          initialParams={{ userId }}
+          name={INVITE_PLAYERS_TAB}
+          initialParams={{ userId, gameId, gameDayId }}
+          component={InvitePlayers}
+          // children={() => (
+          //   <InvitePlayers gameId={gameId} gameDayId={gameDayId} />
+          // )}
         />
       </Tab.Navigator>
     </View>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, View, RefreshControl } from 'react-native';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import Text from '@components/Text';
 import Header from '@components/Header';
 import {
@@ -23,7 +23,7 @@ import {
   Timeout,
 } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { rf } from '@utils/commonUtils';
+import { getTimeWithCurrentTimeZone, rf } from '@utils/commonUtils';
 import Button from '@components/Button';
 import { RoundRobinIcon, ScrambleIcon } from '@assets/images';
 import {
@@ -43,6 +43,7 @@ import {
   SCRAMBLE_BASIC_INFO,
   GAME_DETAILS,
   GAME_DAY_DETAILS,
+  CREATE_AND_PLAY,
 } from '@constants/screens';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { isGuestUser } from '@utils/authRoles';
@@ -63,7 +64,10 @@ import {
   putUpdateGameDayStatus,
 } from '@redux/reducers/bracketsSlice';
 import { GameInfoStyles } from '../GameDetails/styles';
-import { InviteAcceptedSheet } from '../components/InviteAcceptedSheet';
+import {
+  InviteAcceptedSheet,
+  PublicInviteAcceptedSheet,
+} from '../components/InviteAcceptedSheet';
 import { Invite } from '@screens/HomeFeed/NewsList/Types/types';
 
 interface GameDayItemProps {
@@ -76,6 +80,13 @@ interface MyGamesRouteParams {
   params?: {
     showTab?: BracketBuilderEnum;
   };
+}
+interface GameDayStatusInfoProps {
+  gameDayStartDate?: string;
+  gameId?: string;
+  gameDayId?: string;
+  userStatus?: string;
+  isWaiting?: boolean;
 }
 
 const MyGames = () => {
@@ -143,6 +154,10 @@ const MyGames = () => {
   );
   const route =
     useRoute<RouteProp<{ MyGames: MyGamesRouteParams }, 'MyGames'>>();
+  const [showPublicInviteAcceptedSheet, setShowPublicInviteAcceptedSheet] =
+    useState<boolean>(false);
+  const [gameDayStatusInfo, setGameDayStatusInfo] =
+    useState<GameDayStatusInfoProps>();
 
   useEffect(() => {
     if (flatListRef.current) {
@@ -158,7 +173,7 @@ const MyGames = () => {
 
   useFocusEffect(
     useCallback(() => {
-      fetchMyGames(CountInt.count1, selectedGameTab);
+      fetchMyGames(CountInt.count1, selectedGameTab, true);
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
     }, [
       selectedTab,
@@ -216,12 +231,21 @@ const MyGames = () => {
         });
         break;
       case BracketBuilderEnum.EDIT:
-        navigate(SCRAMBLE_BASIC_INFO, {
-          gameFormatId: gameFormatId,
-          isEdit: true,
-          gameId: gameId,
-          routeFrom: MY_GAMES,
-        });
+        if (data.category_id === CountInt.count1) {
+          navigate(SCRAMBLE_BASIC_INFO, {
+            gameFormatId: gameFormatId,
+            isEdit: true,
+            gameId: gameId,
+            routeFrom: MY_GAMES,
+          });
+        } else {
+          navigate(CREATE_AND_PLAY, {
+            isEdit: true,
+            gameId: gameId,
+            gameFormatId: gameFormatId,
+            routeFrom: MY_GAMES,
+          });
+        }
         break;
       case BracketBuilderEnum.DUPLICATE:
         setOpenDuplicateAlert(true);
@@ -258,11 +282,13 @@ const MyGames = () => {
     gameId: string,
     isOrganizer: boolean,
     gameDayId: string,
+    category_id: number,
   ) => {
     navigate(GAME_DETAILS, {
       gameId: gameId,
       isOrganizer: isOrganizer,
       gameDayId: gameDayId,
+      categoryId: category_id,
     });
   };
 
@@ -281,25 +307,21 @@ const MyGames = () => {
             if (res.meta.requestStatus === Status.FULLFILLED) {
               if (status === GameRequestStatus.accepted) {
                 let acceptResponse = res.payload as InviteAcceptResponseTypes;
-                if (
-                  acceptResponse?.repeated === BracketBuilderEnum.REPEAT_NEVER
-                ) {
-                  setAcceptReqInfo({
-                    ...acceptResponse,
-                    next_game_day: {
-                      UUID: item?.game_day_id,
-                      PickupGameUUID: item?.uuid,
-                      StartTime: item?.game_day_start_time,
-                      Status: '',
-                      PoolMaxCourt: CountInt.count0,
-                      PoolSize: '',
-                    },
-                  });
-                } else {
-                  setAcceptReqInfo(res?.payload as InviteAcceptResponseTypes);
-                }
-                setCurrentGameDay({ is_waiting: acceptResponse?.is_waiting });
-                setShowInviteAcceptedSheet(true);
+                setAcceptReqInfo(res?.payload as InviteAcceptResponseTypes);
+                setGameDayStatusInfo({
+                  gameDayId: acceptResponse?.next_game_day.UUID,
+                  gameDayStartDate: acceptResponse?.next_game_day?.StartTime,
+                  gameId: acceptResponse?.next_game_day.PickupGameUUID,
+                  userStatus: acceptResponse?.next_game_day?.user_status,
+                  isWaiting: acceptResponse?.next_game_day.is_waiting,
+                });
+                setCurrentGameDay({
+                  is_waiting: acceptResponse?.next_game_day?.is_waiting,
+                });
+                item.set_private
+                  ? setShowInviteAcceptedSheet(true)
+                  : setShowPublicInviteAcceptedSheet(true);
+                fetchPickupInvitations(CountInt.count1, CountInt.count10);
               }
             }
           })
@@ -328,6 +350,7 @@ const MyGames = () => {
         .finally(() => {
           setIsLoading(false);
           setShowInviteAcceptedSheet(false);
+          setShowPublicInviteAcceptedSheet(false);
         });
     }
   }, [dispatch, updateStatus, userData?.uuid, currentGameDay?.UUID]);
@@ -383,6 +406,8 @@ const MyGames = () => {
         return <ScrambleIcon />;
     }
   };
+
+  const deviceTimezone = moment.tz.guess();
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -462,13 +487,22 @@ const MyGames = () => {
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}
             windowSize={1} // This is for not render again
-            ListEmptyComponent={gameEmptyList}
+            ListEmptyComponent={() => {
+              return loading || isLoading ? null : gameEmptyList();
+            }}
             CellRendererComponent={gameCardCellRenderer}
             contentContainerStyle={bracketBuilderStyles.paddingBottomLarge2}
             renderItem={({ item }) => (
               <GameCard
                 gameTitle={item?.name}
                 isOrganizer={item?.is_organizer}
+                organizerName={
+                  item?.organizer_first_name
+                    ? item?.organizer_first_name +
+                      ' ' +
+                      item.organizer_last_name
+                    : ''
+                }
                 gameLevel={
                   item?.rating_range_from === CountInt.countMinus1 ||
                   item?.rating_range_to === CountInt.countMinus1
@@ -482,11 +516,11 @@ const MyGames = () => {
                     : item?.age_range_from + ' - ' + item?.age_range_to
                 }
                 formatIcon={checkIcon(item?.game_format_id)}
-                date={moment(
+                date={getTimeWithCurrentTimeZone(
                   item?.upcoming_game_days?.[0]?.start_time
                     ? item?.upcoming_game_days?.[0]?.start_time
                     : item?.past_game_days?.[0]?.start_time,
-                ).format(DateFormat.mmA_z_ddd_MM_D_h)}
+                )}
                 location={item.location_description}
                 onPressOptions={val =>
                   _handleOptionSelect(
@@ -503,11 +537,13 @@ const MyGames = () => {
                     item?.upcoming_game_days?.[0]?.uuid
                       ? item?.upcoming_game_days?.[0]?.uuid
                       : item?.past_game_days?.[0]?.uuid,
+                    item.category_id,
                   )
                 }
                 isNeverRepeated={
                   item.repeated === BracketBuilderEnum.REPEAT_NEVER
                 }
+                is_Delete_enabled={item?.is_Delete_enabled}
               />
             )}
             ListFooterComponent={() =>
@@ -521,7 +557,9 @@ const MyGames = () => {
             showsVerticalScrollIndicator={false}
             onEndReached={handleLoadMoreInvited}
             onMomentumScrollBegin={resetMomentumInvited}
-            ListEmptyComponent={gameEmptyList}
+            ListEmptyComponent={() => {
+              return loading || isLoading ? null : gameEmptyList();
+            }}
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}
@@ -586,14 +624,29 @@ const MyGames = () => {
         )}
 
         <CommonAlertModal
+          showBlurBackground
           isSheetVisible={openDeleteAlert}
           setSheetVisible={setOpenDeleteAlert}
-          content={'Labels.scramble.deleteGameText'}
-          onPressFilledButton={() => deleteGameCall()}
-          onPressTransparentButton={() => setOpenDeleteAlert(false)}
-          filledButtonTitle={'Buttons.YES'}
-          showBlurBackground={true}
-        />
+          onPressFilledButton={() => setOpenDeleteAlert(false)}
+          onPressTransparentButton={() => {
+            setOpenDeleteAlert(false);
+            setTimeout(() => {
+              deleteGameCall();
+            }, Timeout.timeout200);
+          }}
+          filledButtonTitle={'Buttons.NO'}
+          transparentButtonTitle="Buttons.DELETE"
+          buttonDirection={FlexDirection.row}
+          content="Alert.CompletedGameCannotDeleted"
+          contentStyle={GameInfoStyles.contentTextStyle}
+          modalContainerStyle={GameInfoStyles.alertBoxContainer}
+          buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
+          <Text
+            fontSize={FontSizes.fontSmall4}
+            fontFamily={Fonts.interRegular}
+            content="Alert.deleteModalDescription"
+          />
+        </CommonAlertModal>
 
         <CommonAlertModal
           isSheetVisible={openDuplicateAlert}
@@ -622,9 +675,9 @@ const MyGames = () => {
           onPressSaveButton={() => _handleUpdateGameDayStatus()}
           isLoading={isLoading}
           currentGameDay={currentGameDay}
-          nextGameDay={moment(acceptReqInfo?.next_game_day?.StartTime).format(
-            DateFormat.dddd_MMM_DD,
-          )}
+          nextGameDay={moment(acceptReqInfo?.next_game_day?.StartTime)
+            .tz(deviceTimezone)
+            .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
           updateStatus={updateStatus}
           onPressNotPlaying={() => {
             setUpdateStatus(updateStatusApiEnum.not_paying);
@@ -636,8 +689,48 @@ const MyGames = () => {
               setUpdateStatus(updateStatusApiEnum.playing);
             }
           }}
+          isRepeated={
+            acceptReqInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER
+              ? false
+              : true
+          }
+          gameDayInfo={gameDayStatusInfo}
         />
-
+        <PublicInviteAcceptedSheet
+          onClose={() => {
+            setShowPublicInviteAcceptedSheet(false);
+            setUpdateStatus('');
+          }}
+          visible={showPublicInviteAcceptedSheet}
+          onPressClose={() => {
+            setShowPublicInviteAcceptedSheet(false);
+            setUpdateStatus('');
+          }}
+          onPressCancelButton={() => {
+            setShowPublicInviteAcceptedSheet(false);
+            setUpdateStatus('');
+          }}
+          onPressSaveButton={() => _handleUpdateGameDayStatus()}
+          isLoading={isLoading}
+          currentGameDay={currentGameDay}
+          nextGameDay={moment(gameDayStatusInfo?.gameDayStartDate)
+            .tz(deviceTimezone)
+            .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
+          updateStatus={updateStatus}
+          onPressPlaying={() => {
+            if (gameDayStatusInfo?.isWaiting) {
+              setUpdateStatus(updateStatusApiEnum.waitlisted);
+            } else {
+              setUpdateStatus(updateStatusApiEnum.playing);
+            }
+          }}
+          isRepeated={
+            acceptReqInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER
+              ? false
+              : true
+          }
+          gameDayInfo={gameDayStatusInfo}
+        />
         <CommonAlertModal
           showBlurBackground
           isSheetVisible={showDeclineModal}

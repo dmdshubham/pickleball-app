@@ -4,9 +4,9 @@ import {
   ButtonRole,
   Color,
   CountInt,
-  CountString,
   FontSizes,
   Length,
+  ToastEnumType,
 } from '@constants/common';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
@@ -28,7 +28,7 @@ import { BracketPoolsParams } from '@screens/BracketBuilder/types';
 import CourtPlayerListView from '@screens/BracketBuilder/components/CourtPlayerListView';
 import { BracketBuilderEnum, PickupGameStatusType } from '@enums/ENUM';
 import CustomeDropDown from '@components/CustomeDropDown';
-import { useGetOptimalGroup } from '@redux/hooks/useGetOptimalGroup';
+import useGetOptimalGroup from '@redux/hooks/useGetOptimalGroup';
 import { optimalModifyGroupsType } from '../../../types/common';
 import { useCreatePoolGameDay } from '@redux/hooks/useCreatePoolGameDay';
 import { useGetPoolGameDay } from '@redux/hooks/useGetPoolGameDay';
@@ -47,6 +47,8 @@ import {
 } from './types';
 import useSavePoolSetting from '@redux/hooks/useSavePoolSetting';
 import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { canRemovePlayer } from '@utils/commonUtils';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
@@ -55,6 +57,7 @@ const BracketPools = ({
   gameDayId,
   gameFormatId,
   setGameDayData,
+  gameFormatTypeId,
 }: BracketPoolsParams) => {
   const { t } = useTranslation();
 
@@ -81,8 +84,7 @@ const BracketPools = ({
     usePickupGameDayDetail();
 
   // STEP:2 for store value in dropdown
-  const { error, pickupOptimalGroupData, GetOptimalGroupData } =
-    useGetOptimalGroup();
+  const { pickupOptimalGroupData, GetOptimalGroupData } = useGetOptimalGroup();
 
   // STEP:2 Lock Opt in/Out API
   const {
@@ -112,7 +114,8 @@ const BracketPools = ({
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
 
   // STEP:5 Remove player API
-  const { optOutResponse, optOutPlayer } = useOptOutPlayerPool();
+  const { optOutResponse, setOptOutResponse, optOutPlayer } =
+    useOptOutPlayerPool();
 
   // STEP:6 Save group pool setting API
   const { savePoolSetting, saveSettingLoading } = useSavePoolSetting();
@@ -201,13 +204,27 @@ const BracketPools = ({
   }, [poolGameDayData]);
 
   useEffect(() => {
-    if (
-      optOutResponse ||
-      gameDayData?.Status !== PickupGameStatusType.MatchStarted
-    ) {
+    if (gameDayData?.Status !== PickupGameStatusType.MatchStarted) {
       GetPoolGameDay(gameDayId);
     }
-  }, [optOutResponse, gameDayData]);
+  }, [gameDayData]);
+
+  useEffect(() => {
+    if (optOutResponse) {
+      GetPoolGameDay(gameDayId);
+      setPoolsSizesList([]);
+      setPoolsCourtList([]);
+      setSelectedCourtPoolsValue();
+      setSelectedPoolsValue('');
+      GetOptimalGroupData(
+        gameDayId,
+        selectedCourtPoolsValue,
+        gameFormatId == CountInt.count1 ? true : false,
+      );
+      getGameDayDetails(gameId, gameDayId);
+      setOptOutResponse(false);
+    }
+  }, [optOutResponse]);
 
   useFocusEffect(
     useCallback(() => {
@@ -243,6 +260,9 @@ const BracketPools = ({
         })) || [];
 
       setPoolsCourtList(transformedCourts);
+      if (pickupOptimalGroupData?.courts.length === 1) {
+        selectAnyCourt(parseInt(pickupOptimalGroupData?.courts[0]));
+      }
     }
   }, [pickupOptimalGroupData]);
 
@@ -250,8 +270,8 @@ const BracketPools = ({
     setSelectedCourtPoolsValue(val);
     if (!pickupOptimalGroupData) return;
     if (val === CountInt.countMinus1) {
-      setPoolsSizesList(
-        pickupOptimalGroupData.optimal_groups.map(group => ({
+      const tempFilteredPools = pickupOptimalGroupData.optimal_groups.map(
+        group => ({
           label: group?.display_text,
           value: group?.display_text,
           group_size_x: group?.group_size_x,
@@ -259,13 +279,14 @@ const BracketPools = ({
           groups_x: group?.groups_x,
           groups_y: group?.groups_y,
           max_courts: group?.max_courts,
-        })),
+        }),
       );
+      setPoolsSizesList(tempFilteredPools);
       if (pickupOptimalGroupData.optimal_groups.length === CountInt.count1) {
         setSelectedPoolsValue(
           pickupOptimalGroupData.optimal_groups[0].display_text,
         );
-        const selectedPool = poolsSizesList.find(
+        const selectedPool = tempFilteredPools.find(
           pool =>
             pool.value ===
             pickupOptimalGroupData.optimal_groups[0].display_text,
@@ -279,21 +300,20 @@ const BracketPools = ({
       const filteredPools = pickupOptimalGroupData.optimal_groups.filter(
         group => String(group.max_courts) === String(val),
       );
-      setPoolsSizesList(
-        filteredPools.map(group => ({
-          label: group?.display_text,
-          value: group?.display_text,
-          group_size_x: group?.group_size_x,
-          group_size_y: group?.group_size_y,
-          groups_x: group?.groups_x,
-          groups_y: group?.groups_y,
-          max_courts: group?.max_courts,
-        })),
-      );
+      const tempFilteredPools = filteredPools.map(group => ({
+        label: group?.display_text,
+        value: group?.display_text,
+        group_size_x: group?.group_size_x,
+        group_size_y: group?.group_size_y,
+        groups_x: group?.groups_x,
+        groups_y: group?.groups_y,
+        max_courts: group?.max_courts,
+      }));
+      setPoolsSizesList(tempFilteredPools);
 
       if (filteredPools.length === CountInt.count1) {
         setSelectedPoolsValue(filteredPools[0].display_text);
-        const selectedPool = poolsSizesList.find(
+        const selectedPool = tempFilteredPools.find(
           pool => pool.value === filteredPools[0].display_text,
         );
         if (selectedPool) {
@@ -468,6 +488,19 @@ const BracketPools = ({
   };
 
   const optOutPress = (item: OptOutBodyDataType) => {
+    if (!canRemovePlayer(gameFormatTypeId, item, userData)) {
+      ShowGlobalToast(
+        t('Labels.brackets.minimumPlayers', {
+          players:
+            gameFormatTypeId === CountInt.count2 ||
+            gameFormatTypeId === CountInt.count6
+              ? CountInt.count2
+              : CountInt.count4,
+        }),
+        ToastEnumType.info,
+      );
+      return;
+    }
     const data = {
       user_id: item.id,
       pool_id: item.poolId,
@@ -525,6 +558,43 @@ const BracketPools = ({
   };
 
   const saveSettings = () => {
+    // Logic for : Check how many players in each pools is required.
+    const poolPlayerCounts: Record<string, number> = {};
+    userData.forEach(player => {
+      if (player.poolId) {
+        poolPlayerCounts[player.poolId] =
+          (poolPlayerCounts[player.poolId] || 0) + 1;
+      }
+    });
+
+    if (
+      gameFormatTypeId === CountInt.count2 ||
+      gameFormatTypeId === CountInt.count6
+    ) {
+      const invalidPools = Object.entries(poolPlayerCounts).filter(
+        ([_, count]) => count < CountInt.count2,
+      );
+      if (invalidPools.length > Length.length0) {
+        ShowGlobalToast(
+          t('Labels.brackets.minimumTwoPlayerRequired'),
+          ToastEnumType.info,
+        );
+        return;
+      }
+    } else {
+      const invalidPools = Object.entries(poolPlayerCounts).filter(
+        ([_, count]) => count < CountInt.count4,
+      );
+      if (invalidPools.length > Length.length0) {
+        ShowGlobalToast(
+          t('Labels.brackets.minimumFourPlayerRequired'),
+          ToastEnumType.info,
+        );
+        return;
+      }
+    }
+
+    // If minimum players is there in each pool then call save setting API
     const formattedData = poolsListOrder.map(pool => ({
       uuid: pool.poolId,
       score_format_id: pool.scoreFormatId,
@@ -554,7 +624,11 @@ const BracketPools = ({
       ) : (
         <View style={styles.container}>
           {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
-          gameDayData?.Status == PickupGameStatusType.GameComplete ? null : (
+          gameDayData?.Status == PickupGameStatusType.GameComplete ||
+          (gameFormatTypeId === CountInt.count2 ||
+          gameFormatTypeId === CountInt.count6
+            ? gameDayData?.player_count < CountInt.count2
+            : gameDayData?.player_count < CountInt.count4) ? null : (
             <View style={[styles.toggleContainer, styles.marginTopLarge]}>
               <Text
                 style={styles.normalText}
@@ -568,10 +642,29 @@ const BracketPools = ({
           )}
           {!checkLockSwitch ? (
             <View style={styles.lockOptView}>
-              <Text
-                style={styles.lockOptText}
-                content={'Labels.brackets.lockOptPoolsText'}
-              />
+              {(
+                gameFormatTypeId === CountInt.count2 ||
+                gameFormatTypeId === CountInt.count6
+                  ? gameDayData?.player_count < CountInt.count2
+                  : gameDayData?.player_count < CountInt.count4
+              ) ? (
+                <Text
+                  style={styles.lockOptText}
+                  content={t('Labels.brackets.minimumPlayersAdd', {
+                    minimumPlayers:
+                      gameFormatTypeId === CountInt.count2 ||
+                      gameFormatTypeId === CountInt.count6
+                        ? CountInt.count2
+                        : CountInt.count4,
+                    currentPlayerCount: gameDayData?.player_count,
+                  })}
+                />
+              ) : (
+                <Text
+                  style={styles.lockOptText}
+                  content={'Labels.brackets.lockOptPoolsText'}
+                />
+              )}
             </View>
           ) : (
             <>
@@ -594,6 +687,7 @@ const BracketPools = ({
                       setValue={val => selectAnyCourt(val)}
                       data={poolsCourtList}
                       dropDownStyle={styles.bestOfPickerButton}
+                      placeholder={t('Labels.brackets.selectCourt')}
                       selectedTextStyle={
                         editableScoreCardStyles.selectedRoundOptionText
                       }
@@ -624,9 +718,7 @@ const BracketPools = ({
                       value={selectedPoolsValue}
                       setValue={val => handleSelectedPoolValueChange(val)}
                       data={poolsSizesList}
-                      disable={
-                        poolsSizesList.length === CountInt.count0 ? true : false
-                      }
+                      disable={!selectedCourtPoolsValue}
                       dropDownStyle={styles.bestOfPickerButton}
                       selectedTextStyle={
                         editableScoreCardStyles.selectedRoundOptionText
@@ -639,12 +731,6 @@ const BracketPools = ({
                       itemContainer={editableScoreCardStyles.listItemContainer}
                     />
                   )}
-
-                  {/* TODO : Commented this temporary because not in use */}
-                  {/* <Text
-                style={styles.courtNumberText}
-                content={`${CountString.count0} ${t('Labels.contacts.matches')}`}
-              /> */}
                 </View>
 
                 <NestableScrollContainer showsVerticalScrollIndicator={false}>

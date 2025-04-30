@@ -2,20 +2,20 @@ import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import Card from '@components/Card';
 import Text from '../../../components/Text';
-import moment from 'moment-timezone';
-import { Color, CountInt, DateFormat, Fonts, Spacing } from '@constants/common';
+import { Color, CountInt, Fonts, Length, Spacing } from '@constants/common';
 import WhiteHeart from '@assets/images/whiteHeart';
 import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
 import Players from '@assets/images/players';
 import ClubIcon from '@assets/images/clubIcon';
-import { Location_marker } from '@assets/images';
+import { CalendarWithClock, Location_marker } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
 import { GAME_DETAILS } from '@constants/screens';
 import { useTranslation } from 'react-i18next';
 import { Labels } from '@constants/labels';
 import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
+import { EllipsizeMode } from '@enums/ENUM';
 
 const PublicGameCard = ({ item }) => {
   const { t } = useTranslation();
@@ -35,27 +35,33 @@ const PublicGameCard = ({ item }) => {
   return (
     <TouchableOpacity
       onPress={() =>
-        onPressGameCard(
-          item?.uuid,
-          item?.is_organizer,
-          item?.upcoming_game_days?.[0]?.uuid
-            ? item?.upcoming_game_days?.[0]?.uuid
-            : item?.past_game_days?.[0]?.uuid,
-        )
+        onPressGameCard(item?.uuid, item?.is_organizer, item?.next_game_day_id)
       }>
       <Card cardStyle={styles.cardContainer}>
-        <View style={styles.viewContainer}>
+        <View style={styles.titleContainer}>
+          <Text
+            content={item?.name}
+            style={styles.subHeadingText}
+            numberOfLines={Length.length1}
+            ellipsizeMode={EllipsizeMode.TAIL}
+          />
+          {item?.is_organizer ? (
+            <View style={styles.favView}>
+              <WhiteHeart />
+            </View>
+          ) : null}
+        </View>
+
+        <View style={styles.dateTimeContainer}>
+          <CalendarWithClock />
           <Text
             content={getTimeWithCurrentTimeZone(item?.next_game_day)}
             numberOfLines={Spacing.small1}
-            style={styles.subHeadingText}
+            color={Color.white}
           />
-          <View style={styles.favView}>
-            <WhiteHeart />
-          </View>
         </View>
         <View style={styles.textView}>
-          <RatingRange />
+          <RatingRange color={Color.white} />
           <Text
             content={
               item?.rating_range_from === CountInt.countMinus1 ||
@@ -66,37 +72,51 @@ const PublicGameCard = ({ item }) => {
             style={styles.text}
           />
         </View>
-        <View style={styles.textView}>
-          <AgeRate />
-          <Text
-            content={
-              item?.age_range_from === CountInt.countMinus1
-                ? 'Labels.setStatus.any'
-                : item?.age_range_from + ' - ' + item?.age_range_to
-            }
-            style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
-          />
+        <View style={styles.thirdRow}>
+          <View style={styles.textView}>
+            <AgeRate color={Color.white} />
+            <Text
+              content={
+                item?.age_range_from === CountInt.countMinus1
+                  ? 'Labels.setStatus.any'
+                  : item?.age_range_from + ' - ' + item?.age_range_to
+              }
+              style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
+            />
+          </View>
+          <View style={styles.clubIcon}>
+            <ClubIcon />
+          </View>
         </View>
         <View style={styles.lastRow}>
           <View style={styles.textView}>
-            <Players />
+            <Players color={Color.white} />
             <Text
               content={`${item?.players_count} ${t('Labels.brackets.players')}`}
               style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
             />
           </View>
-          <ClubIcon />
+          {/** TODO: this is organiser name and not getting from the API */}
+          <Text
+            content={`${item?.organizer_first_name} ${item?.organizer_last_name}`}
+            style={[styles.organiserName, styles.organiserMore]}
+            numberOfLines={Length.length1}
+            ellipsizeMode={EllipsizeMode.TAIL}
+          />
         </View>
 
         {item.location_description ? (
           <View style={styles.cardBottom}>
             <View style={styles.footerView}>
               <Location_marker
-                color={Color.aquaMarine1}
+                color={Color.textLight}
                 height={Spacing.large2}
                 width={Spacing.large2}
               />
-              <Text content={item.location_description} style={styles.text} />
+              <Text
+                content={item.location_description}
+                style={[styles.text, { color: Color.white }]}
+              />
             </View>
           </View>
         ) : (

@@ -1,0 +1,85 @@
+import Button from '@components/Button';
+import Text from '@components/Text';
+import { View } from 'react-native';
+import {
+  ButtonRole,
+  Color,
+  Fonts,
+  FontSizes,
+  Opacity,
+  Percentages,
+  Spacing,
+} from '@constants/common';
+import { CrossIcon } from '@assets/images';
+import CheckYellow from '@assets/images/checkYellow';
+import { GameInfoStyles } from '../styles';
+import { InvitationComponentTypeProps } from '@screens/BracketBuilder/types';
+import { styles } from './styles';
+
+interface PublicInviteComponentProps {
+  onPressAccept: () => void;
+}
+
+const InvitationRequestComponent = ({
+  onPressAccept,
+  onPressDecline,
+}: InvitationComponentTypeProps) => {
+  return (
+    <View style={GameInfoStyles.inviteContainer}>
+      <Text
+        lineHeight={Spacing.large3}
+        fontFamily={Fonts.workSansMedium}
+        fontSize={FontSizes.fontMedium1}
+        content="Labels.brackets.youHaveBeenInvited"
+      />
+      <View style={GameInfoStyles.buttonRowWrapper}>
+        <Button
+          sideImageComponent={<CrossIcon />}
+          titleStyle={GameInfoStyles.inviteButtonTextStyle}
+          width={Percentages.percent48}
+          color={Color.white}
+          title="Buttons.DECLINE"
+          role={ButtonRole.transparentContainerYellow}
+          onPress={onPressDecline}
+          activeOpacity={Opacity.opacity8}
+        />
+        <Button
+          sideImageComponent={<CheckYellow color={Color.black} />}
+          width={Percentages.percent48}
+          titleStyle={GameInfoStyles.inviteButtonTextStyle}
+          color={Color.white}
+          title="Buttons.ACCEPT"
+          role={ButtonRole.primary}
+          onPress={onPressAccept}
+          activeOpacity={Opacity.opacity8}
+        />
+      </View>
+    </View>
+  );
+};
+const PublicInviteComponent = ({
+  onPressAccept,
+}: PublicInviteComponentProps) => {
+  return (
+    <View style={GameInfoStyles.inviteContainer}>
+      <Text
+        lineHeight={Spacing.large3}
+        fontFamily={Fonts.workSansMedium}
+        fontSize={FontSizes.fontMedium1}
+        content="Labels.brackets.wantToPlayPublicGame"
+      />
+      <Button
+        sideImageComponent={<CheckYellow color={Color.black} />}
+        titleStyle={GameInfoStyles.inviteButtonTextStyle}
+        color={Color.white}
+        title="Buttons.I_WANT_TO_PLAY"
+        role={ButtonRole.primary}
+        onPress={onPressAccept}
+        activeOpacity={Opacity.opacity8}
+        style={styles.wantToPlayButton}
+      />
+    </View>
+  );
+};
+
+export { InvitationRequestComponent, PublicInviteComponent };

@@ -27,15 +27,19 @@ import { useDispatch } from 'react-redux';
 import { getToken } from '@utils/storageUtils';
 import AlreadyAcceptedCard from '@components/BracketBuilder/UI/Game/AlreadyAcceptedCard';
 import GameNotAcceptedCard from '@components/BracketBuilder/UI/Game/NotAcceptedCard';
-import { CountInt, Fonts, FontSizes, Length, pickupGameViewType } from '@constants/common';
+import {
+  CountInt,
+  Length,
+  pickupGameViewType,
+} from '@constants/common';
 import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { PickupInvitesResponse } from './Types/types';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
-import Text from '@components/Text';
 import { PickleballCom } from '@assets/images';
 import { Links } from '@constants/links';
-import TouchableOpacity from '@components/Touchable';
+import { dealHeader } from '../DealsListing';
+import { EventTourneyStyles } from '@screens/EventsTourney/styles';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
@@ -61,7 +65,7 @@ const NewsList = ({ newsData }) => {
 
   useFocusEffect(
     useCallback(() => {
-      if(!isGuestLogin){
+      if (!isGuestLogin) {
         const pickupParams = {
           page: CountInt.count1,
           limit: CountInt.count1,
@@ -130,7 +134,7 @@ const NewsList = ({ newsData }) => {
       });
       return;
     }
-    Linking.openURL(link)
+    Linking.openURL(link);
     amplitudeTrackEvent(`${item} clicked`, userProps, {
       screenName: HOME_FEED,
     });
@@ -155,21 +159,21 @@ const NewsList = ({ newsData }) => {
     );
   };
 
-  const isLargeView = (index) => {
+  const isLargeView = index => {
     // Logic need to be discussed;
-    return index % 2 === 0
-  }
+    return index % 2 === 0;
+  };
 
-  const renderNewsCardUi = ({item, index}) => {
-      return (
-        <>
-         <ListItem
+  const renderNewsCardUi = ({ item, index }) => {
+    return (
+      <>
+        <ListItem
           item={{
             title: item.title,
             desc: item.description,
             image: item.imageUrl,
             date: item.publishDateDisplayed,
-            author: item.authorFullName
+            author: item.authorFullName,
           }}
           isLargeView={isLargeView(index)}
           onNewsPress={() => openNewsDetails(item)}
@@ -181,8 +185,8 @@ const NewsList = ({ newsData }) => {
             videoUrl: item.inAppVideo,
           }}
         /> */}
-        </>
-      );
+      </>
+    );
   };
 
   const showPaddleCard = (index: number) => {
@@ -237,23 +241,23 @@ const NewsList = ({ newsData }) => {
   };
 
   const openPickleballWeb = () => {
-    Linking.openURL(Links.Pickleball_Url)
-  }
+    Linking.openURL(Links.Pickleball_Url);
+  };
 
   const newsHeader = () => {
-    if(!listData.length) return null;
-    return (
-    <TouchableOpacity onPress={openPickleballWeb} style={styles.header}>
-       <Text
-        content={'Labels.homeFeed.DealsHeader'}
-        fontSize={FontSizes.fontSmall2}
-        fontFamily={Fonts.sfProRegular}
-        style={styles.headerTitle}
-      />
-      <PickleballCom />
-    </TouchableOpacity>
-  )
-}
+    return dealHeader({
+      listData: listData,
+      openCentral: openPickleballWeb,
+      icon: <PickleballCom />,
+      title: 'Labels.homeFeed.DealsHeader',
+      style: {
+        ...EventTourneyStyles.bottomSpace,
+        ...EventTourneyStyles.purpleColorLogo,
+        ...EventTourneyStyles.noSpaceNews,
+      },
+      titleStyle: EventTourneyStyles.bannerTitleStyle,
+    });
+  };
   return (
     <FlatList
       data={listData}

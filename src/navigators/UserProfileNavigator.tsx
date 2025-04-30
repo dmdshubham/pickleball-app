@@ -15,7 +15,6 @@ import SelectLanguage from '@screens/HomeFeed/SelectLanguage';
 import PaddleUnlocked from '@screens/PaddlePassport/components/PaddleUnlocked';
 import PaddlePassport from '@screens/PaddlePassport';
 import DuprConnection from '@screens/ProfileRating/DuprConnection/DuprConnection';
-import Help from '@screens/HomeFeed/Help';
 import UserProfile from '@screens/UserProfile';
 import ChangePhoneNumber from '@screens/HomeFeed/Account/ChangePhoneNumber';
 import AppSettings from '@screens/HomeFeed/Account/AppSettings';
@@ -25,6 +24,8 @@ import RequestList from '@screens/UserProfile/RequestList';
 import Friends from '@screens/Friends';
 import FinalRatings from '@screens/ProfileRating/FinalRatings';
 import DuprSuccess from '@screens/ProfileRating/DuprSuccess';
+import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
+import ChatFeed from '@screens/Chats';
 
 const AppStack = createStackNavigator();
 
@@ -56,7 +57,7 @@ const UserProfileNavigator = () => {
         component={ChangePassword}
       />
       <AppStack.Screen name={screens.APP_SETTINGS} component={AppSettings} />
-      <AppStack.Screen name={screens.HELP_SUPPORT} component={Help} />
+      <AppStack.Screen name={screens.HELP_SUPPORT} component={HelpAndSupport} />
       <AppStack.Screen name={screens.SUBSCRIPTION} component={Subscription} />
       <AppStack.Screen
         name={screens.SELECT_LANGUAGE}
@@ -86,6 +87,7 @@ const UserProfileNavigator = () => {
       />
       <AppStack.Screen name={screens.REQUEST_LIST} component={RequestList} />
       <AppStack.Screen name={screens.FRIENDS} component={Friends} />
+      <AppStack.Screen name={screens.MESSAGE_FEED} component={ChatFeed} />
     </AppStack.Navigator>
   );
 };

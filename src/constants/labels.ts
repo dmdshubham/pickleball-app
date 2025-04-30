@@ -66,6 +66,10 @@ export const Buttons = {
   SAVE_CHANGES: 'Save changes',
   DUPLICATE: 'Duplicate',
   YES: 'Yes',
+  FRIEND: 'Friend',
+  UNFRIEND: 'Unfriend',
+  CHAT: 'Chat',
+  PENDING: 'Pending',
 };
 
 export const Placeholders = {
@@ -91,6 +95,7 @@ export const Placeholders = {
   ENTER_UNIVERSITY_EMAIL: 'Enter university email',
   PLACEHOLDER_ZERO_NUMBER: 0,
   RATTING_FROM_PLACEHOLDER: '2.000',
+  HELP_AND_SUPPORT: 'Type here...',
 };
 
 export const Labels = {
@@ -154,6 +159,7 @@ export const Labels = {
     Name: 'Name',
     Surname: 'Surname',
     Nick_Name: 'Nickname',
+    Middle_Name: 'Middle Name',
     This_Will_Be_Your_PickleballGo_Handle:
       'This will be your PickleballGo handle.',
     Cancel: 'Cancel',
@@ -205,6 +211,11 @@ export const Labels = {
     Location_Grated: 'Location Access granted!',
     Location_Grated_Desc: 'You can now find games, courts and groups near you.',
     Location_Denied: 'Please enable your location permission',
+    ADDRESS_1: 'Address 1',
+    ADDRESS_2: 'Address 2',
+    CITY: 'City',
+    STATE: 'State',
+    ZIP: 'Zip',
   },
   ratings: {
     Rating_Header: 'Connect \nPickleballGo to \nDUPR',
@@ -280,6 +291,9 @@ export const Labels = {
     ShowOnlyFavorites: 'Show only favorites',
     EmptyCourt: 'No Clubs or Courts available right now',
     nearByGames: 'nearByGames',
+    favorite: 'Favorite',
+    checkIn: 'Check in',
+    checkedIn: 'Checked in',
   },
   gameScreen: {
     Game: 'Game',
@@ -344,8 +358,11 @@ export const Labels = {
     Open_play: 'Open play',
     Sign_Up_To_Access: 'Sign up to access all features',
     Sign_Up_To_Get_Access_To: 'Sign up to get access to:',
+    Login_To_Continue: 'Please log in or register to\ncontinue.',
+    Login_To_Access: 'Log in and access more features',
     Complete_Your_Profile: 'Complete your profile',
-    Guest_User: 'Guest User',
+    Guest_User: 'Guest',
+    Login_Discover: 'Login and discover the app!',
     MinutesRead: 'min read',
     Friends: 'friends',
     Playing: 'playing',
@@ -450,13 +467,20 @@ export const Labels = {
     updateYourProfile: 'Update your profile here.',
     logout: 'Logout',
     login: 'Login',
-    changePassword: 'Change Password',
+    changePassword: 'Change password',
     subscription: 'Subscription',
     paddlePassport: 'Paddle Passport',
     passport: 'Passport',
     privacyPolicy: 'Privacy Policy',
     termAndConditions: 'Terms and Conditions',
     helpSupport: 'Help & Support',
+    report: "Report",
+    forAbuse: "for abuse",
+    reportAbuse: "Explain why you want to report this person for abuse.",
+    submissionSuccessful: 'Submission successful!',
+    submissionSuccessfulDesc:
+      'Thank you for reaching out! Your request has been submitted successfully. Our support team will review it and get back to you as soon as possible.',
+    supportError: 'Please enter description',
     deleteMyAccount: 'Delete my account',
     logoutMessage: 'Are you sure you want to logout ?',
     personalInfo: 'Personal info',
@@ -486,16 +510,22 @@ export const Labels = {
     changePhone: 'Change phone',
     contactUs: 'Contact us',
     support: 'Support',
-    supportHandle: 'We will get back at you as soon as possible.',
+    supportHandle:
+      'Ask us a question or describe your issue.\nFeature requests are very much welcome!',
+    newPassDesc:
+      'Must be at least 8 characters with a mix of letters, numbers & symbols',
     howWeCanHelp: 'How can we help',
     currentEmail: 'Current email',
     egEmail: 'e.g. johndoe@mail.com',
     changeMyEmail: 'Change my email',
     selectLanguage: 'Select language',
+    language: 'Language',
     connectDupr: 'Connect my DUPR',
     passwordChanged: 'Password Changed',
     passwordChangedMessage: 'Your password has been successfully changed',
-
+    sentRequestOn: 'You sent a friend request on',
+    receivedRequest: 'You’ve received a friend request',
+    friendSince: 'Friends since',
     subscriptionScreen: {
       YourSubscription: 'Your subscription',
       subscriptions: 'Subscriptions',
@@ -516,6 +546,8 @@ export const Labels = {
       note8: 'Unique premium member discounts.',
       subscribe: 'Subscribe',
     },
+    self: "Self",
+    noRatingInShort: 'NR'
   },
   addCourt: {
     Add_New_Court: 'Add a new court or club',
@@ -566,6 +598,7 @@ export const Labels = {
   },
   chatFeed: {
     Chats: 'Chats',
+    Chat: 'Chat',
     groupInformation: 'Group Information',
     notifications: 'Notifications',
     members: 'Members',
@@ -655,9 +688,11 @@ export const Labels = {
     shareYourProfile: 'Share your profile',
     unfollow: 'Unfollow',
     block: 'Block',
+    blockAccount: 'Block account',
+    unblockAccount: 'Unblock account',
     blocked: 'Blocked',
     blockList: 'Blocked account',
-    report: 'Report',
+    report: 'Report account',
     confirmAction: 'Are you sure you want to {action} this user?',
     inappropriateBehaviour: 'Inappropriate Behaviour',
     harassment: 'Harassment or Bullying',
@@ -682,6 +717,8 @@ export const Labels = {
     resultsPending: 'Results Pending',
     recordResults: 'Record results',
     noUserFound: 'No user found',
+    noBlockedListFound: 'Nobody is being blocked at this time',
+    blockedAccounts: 'Blocked Accounts',
   },
   scramble: {
     scrambleTitle: 'Scramble',
@@ -789,8 +826,8 @@ export const InputFieldError = {
 export const ActionBottons = {
   SEND_MESSAGE: 'Send message',
   CHECK_IN: 'Check in',
-  FIND_GAME: 'Explore games',
-  CREATE_GAROUP: 'Create group',
-  CREATE_GAME: 'Create game',
-  EXPLORE_FREINDS: 'Explore Friends',
+  FIND_GAME: 'Find games',
+  CREATE_GAROUP: 'Create a Private Group',
+  CREATE_GAME: 'Create a pickup game',
+  EXPLORE_FREINDS: 'Find new friends',
 };

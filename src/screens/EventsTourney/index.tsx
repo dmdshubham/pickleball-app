@@ -10,6 +10,7 @@ import { DropdownItemProps } from '@components/CustomDropdown/Types';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const EventsTourney = () => {
   const { t } = useTranslation();
@@ -27,7 +28,7 @@ const EventsTourney = () => {
 
   return (
     <View style={EventTourneyStyles.container}>
-      <SafeAreaView style={EventTourneyStyles.container}>
+      <CommonSafeAreaView style={EventTourneyStyles.container}>
         <Header
           goBack={() => goBack()}
           title={t('Buttons.BACK')}
@@ -47,7 +48,7 @@ const EventsTourney = () => {
             />
           }
         />
-      </SafeAreaView>
+      </CommonSafeAreaView>
     </View>
   );
 };

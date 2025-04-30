@@ -23,14 +23,10 @@ export const useGameInvite = () => {
     gameInviteData,
     pickupGameInviteData,
     friendsToInviteInfo,
-    joinGameStatus
+    joinGameStatus,
+    scanQrResponse
   } = useSelector((state: RootState) => state.reducer.inviteToGame);
 
-  useEffect(() => {
-    if (gameInviteData) {
-      dispatch(resetGameInviteData());
-    }
-  }, [gameInviteData]);
 
   const inviteFriends = (params: GameInviteEndpointParams) => {
     dispatch(inviteFriendsToGame(params));
@@ -73,6 +69,7 @@ export const useGameInvite = () => {
     pickupGameInviteFriends,
     pickupGameInviteData,
     pickupGameInviteFriendWithQRScan,
-    joinGameStatus
+    joinGameStatus,
+    scanQrResponse
   };
 };

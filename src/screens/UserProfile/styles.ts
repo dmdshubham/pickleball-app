@@ -95,6 +95,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.small3,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
+    paddingVertical: Spacing.small5,
   },
   unFollowButton: {
     flex: Spacing.xSmall1,
@@ -105,6 +106,7 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
     backgroundColor: Color.arcticLime,
+    paddingVertical: Spacing.small5,
   },
   unFollowButtonText: {
     fontFamily: Fonts.workSansMedium,
@@ -207,5 +209,16 @@ export const styles = StyleSheet.create({
   },
   marginBottom: {
     marginBottom: Spacing.xLarge4,
+  },
+  versionContainer: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.medium1,
+  },
+  versionText: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Spacing.large3,
+    fontFamily: Fonts.workSansMedium,
   },
 });

@@ -191,10 +191,6 @@ export const AppStateEnum = Object.freeze({
   INACTIVE: 'inactive',
 });
 
-export enum GleapInitializationEnum {
-  REGISTER_PUSH_MESSAGE_GROUP = 'registerPushMessageGroup',
-  UNREGISTER_PUSH_MESSAGE_GROUP = 'unregisterPushMessageGroup',
-}
 export const Environments = Object.freeze({
   DEV: 'dev',
   STAGE: 'stage',
@@ -472,5 +468,10 @@ export enum CourtDetailTabsEnum {
   details = 'details',
   schedule = 'schedule',
   chat = 'chat',
+}
+
+export enum ScrollableTabsEnum {
+  NO_REPLY = 'No Reply',
+  NOT_PLAYING = 'Not Playing'
 }
 

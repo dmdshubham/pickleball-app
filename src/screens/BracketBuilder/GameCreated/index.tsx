@@ -33,6 +33,7 @@ import { bracketBuilderStyles } from '../styles';
 import {
   GameDayTypeProps,
   GamesCreatedProps,
+  InviteAcceptResponseTypes,
   Members,
   UpdatedGameInvitations,
 } from '../types';
@@ -70,8 +71,11 @@ import {
 } from '@redux/reducers/bracketsSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import CommonAlertModal from '@components/CommonAlertModal';
-import { InviteAcceptedSheet } from '../components/InviteAcceptedSheet';
-import moment from 'moment';
+import {
+  InviteAcceptedSheet,
+  PublicInviteAcceptedSheet,
+} from '../components/InviteAcceptedSheet';
+import moment from 'moment-timezone';
 
 interface RenderProfileProps {
   item: {
@@ -91,6 +95,8 @@ const GamesCreated = ({
   isOrganizer,
   gameDayData,
   isInviteEnable,
+  isPrivateGame,
+  isRepeated,
 }: GamesCreatedProps) => {
   const { t } = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
@@ -135,10 +141,15 @@ const GamesCreated = ({
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [currentGameDay, setCurrentGameDay] = useState<GameDayTypeProps>();
   const [requestUpdateType, setRequestUpdateType] = useState<string>('');
+  const [showPublicInviteAcceptedSheet, setShowPublicInviteAcceptedSheet] =
+    useState<boolean>(false);
+  const [acceptReqInfo, setAcceptReqInfo] =
+    useState<InviteAcceptResponseTypes>();
 
-  const isGameDayStarted =
-    currentGameDay?.Status === PickupGameStatusType.MatchStarted;
-
+  const hideStatusChangeOption =
+    currentGameDay?.Status === PickupGameStatusType.MatchStarted ||
+    currentGameDay?.Status === PickupGameStatusType.PoolsCreated ||
+    currentGameDay?.Status === PickupGameStatusType.OptIn;
   useEffect(() => {
     if (gameDayData) {
       setCurrentGameDay(gameDayData);
@@ -162,10 +173,20 @@ const GamesCreated = ({
         setIsInviteListNotPrepared(true);
         getPickupGameInvitations(gameId, gameDayId);
       }
+      // REDIRECTING TO THE TAB ON THE BASIS OF PLAYER STATUS
+      if (gameDayData?.user_status === BracketBuilderEnum.WAITING) {
+        dispatch(setActivePlayerTypeIndex(CountInt.count2));
+      } else if (gameDayData?.user_status === BracketBuilderEnum.PENDING) {
+        dispatch(setActivePlayerTypeIndex(CountInt.count3));
+      } else if (gameDayData?.user_status === BracketBuilderEnum.NOT_PLAYING) {
+        dispatch(setActivePlayerTypeIndex(CountInt.count1));
+      } else {
+        dispatch(setActivePlayerTypeIndex(CountInt.count0));
+      }
       return () => {
         dispatch(setActivePlayerTypeIndex(CountInt.count0));
       };
-    }, [gameId, gameDayId]),
+    }, [gameId, gameDayId, gameDayData?.user_status, dispatch]),
   );
 
   useEffect(() => {
@@ -266,6 +287,7 @@ const GamesCreated = ({
           });
           setIsLoading(false);
           setShowInviteAcceptedSheet(false);
+          setShowPublicInviteAcceptedSheet(false);
         });
     }
   };
@@ -282,11 +304,16 @@ const GamesCreated = ({
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             if (status === GameRequestStatus.accepted) {
-              setShowInviteAcceptedSheet(true);
+              setAcceptReqInfo(res?.payload as InviteAcceptResponseTypes);
               _handleSingleGameDayDetails(
                 currentGameDay?.UUID,
                 currentGameDay?.PickupGameUUID,
               );
+              setTimeout(() => {
+                isPrivateGame
+                  ? setShowInviteAcceptedSheet(true)
+                  : setShowPublicInviteAcceptedSheet(true);
+              });
             } else if (status === GameRequestStatus.deleted && !isOrganizer) {
               pop(2);
               setPlayerUid('');
@@ -349,9 +376,11 @@ const GamesCreated = ({
 
   const renderProfiles = ({ item }: RenderProfileProps) => {
     const userDetails = {
-      userName: item?.first_name + ' ' + item?.last_name,
+      userName:
+        item?.first_name + ' ' + item?.last_name + ' ' + item?.name_suffix,
       userId: item?.uuid,
       profileImage: item?.profile_image,
+      ratings: `D: ${item?.rating_doubles}  S: ${item?.rating_singles}  SS: ${item?.rating_skinny_singles}`,
     };
 
     const buttonTitle =
@@ -380,9 +409,9 @@ const GamesCreated = ({
     return (
       <ProfileRatingCard
         userDetails={userDetails}
-        allowStatusChangeOption={!isGameDayStarted && showStatusButtons}
+        allowStatusChangeOption={!hideStatusChangeOption && showStatusButtons}
         showAcceptDeclineOption={
-          !isGameDayStarted &&
+          !hideStatusChangeOption &&
           item?.status === BracketBuilderEnum.PENDING &&
           item?.uuid === userData?.uuid
         }
@@ -442,14 +471,6 @@ const GamesCreated = ({
     );
   };
 
-  const isInvitable = () => {
-    if (isOrganizer || isInviteEnable) {
-      return false;
-    } else {
-      return true;
-    }
-  };
-
   useEffect(() => {
     setIsInviteAccepted(isGameAccepted);
   }, [isGameAccepted]);
@@ -470,6 +491,8 @@ const GamesCreated = ({
       updatedGameInvitations?.response?.not_playing?.count > CountInt.count0 ||
       updatedGameInvitations?.response?.waitlist?.count > CountInt.count0 ||
       updatedGameInvitations?.response?.no_reply?.count > CountInt.count0);
+
+  const deviceTimezone = moment.tz.guess();
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -596,9 +619,9 @@ const GamesCreated = ({
         }}
         isLoading={isLoading}
         currentGameDay={currentGameDay}
-        nextGameDay={moment(currentGameDay?.StartTime).format(
-          DateFormat.dddd_MMM_DD,
-        )}
+        nextGameDay={moment(currentGameDay?.StartTime)
+          .tz(deviceTimezone)
+          .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
         updateStatus={updateStatus}
         onPressNotPlaying={() => {
           setUpdateStatus(updateStatusApiEnum.not_paying);
@@ -609,6 +632,59 @@ const GamesCreated = ({
           } else {
             setUpdateStatus(updateStatusApiEnum.playing);
           }
+        }}
+        isRepeated={isRepeated}
+        gameDayInfo={{
+          gameDayStartDate: acceptReqInfo?.next_game_day.StartTime,
+          gameId: acceptReqInfo?.next_game_day.PickupGameUUID,
+          gameDayId: acceptReqInfo?.next_game_day.UUID,
+          userStatus: acceptReqInfo?.next_game_day.user_status,
+          isWaiting: acceptReqInfo?.next_game_day.is_waiting,
+        }}
+      />
+      <PublicInviteAcceptedSheet
+        onClose={() => {
+          setShowPublicInviteAcceptedSheet(false);
+          setUpdateStatus('');
+        }}
+        visible={showPublicInviteAcceptedSheet}
+        onPressClose={() => {
+          setShowPublicInviteAcceptedSheet(false);
+          setUpdateStatus('');
+        }}
+        onPressCancelButton={() => {
+          setShowPublicInviteAcceptedSheet(false);
+          setUpdateStatus('');
+        }}
+        onPressSaveButton={() => {
+          if (userData) {
+            _handleUpdateGameDayStatus(updateStatus, userData?.uuid);
+          }
+        }}
+        isLoading={isLoading}
+        currentGameDay={currentGameDay}
+        nextGameDay={moment(currentGameDay?.StartTime)
+          .tz(deviceTimezone)
+          .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
+        updateStatus={updateStatus}
+        onPressPlaying={() => {
+          if (currentGameDay?.is_waiting) {
+            setUpdateStatus(updateStatusApiEnum.waitlisted);
+          } else {
+            setUpdateStatus(updateStatusApiEnum.playing);
+          }
+        }}
+        isRepeated={
+          acceptReqInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER
+            ? false
+            : true
+        }
+        gameDayInfo={{
+          gameDayStartDate: acceptReqInfo?.next_game_day.StartTime,
+          gameId: acceptReqInfo?.next_game_day.PickupGameUUID,
+          gameDayId: acceptReqInfo?.next_game_day.UUID,
+          userStatus: acceptReqInfo?.next_game_day.user_status,
+          isWaiting: acceptReqInfo?.next_game_day.is_waiting,
         }}
       />
     </CommonSafeAreaView>

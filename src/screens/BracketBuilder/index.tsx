@@ -15,7 +15,7 @@ import {
   // recordGameFormats,
 } from '../../data/DummyDataList';
 import { bracketBuilderStyles } from './styles';
-import { goBack, navigate, replace } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import { PickupCardItemProps, PickupGameFormatListProps } from './types';
 import { ArrowLeft, PickupPickleball } from '@assets/images';
 import { useDispatch, useSelector } from 'react-redux';
@@ -23,8 +23,8 @@ import { RootState } from '@redux/store';
 import ComingSoonModal from '@components/ComingSoonModal';
 import SignUpModal from '@components/SignUpModal';
 import { isGuestUser } from '@utils/authRoles';
-import { unAuthUser } from '@redux/reducers/authRoles';
 import TouchableOpacity from '@components/Touchable';
+import { Labels } from '@constants/labels';
 
 const BracketBuilder = () => {
   const { t } = useTranslation();
@@ -74,17 +74,17 @@ const BracketBuilder = () => {
         setShowComingSoonModal(true);
         break;
       case BracketBuilderEnum.SEARCH_PUBLIC_GAME:
-        navigate(screens.GAME_FEED);
+        navigate(screens.GAME_FEED, {
+          screen: screens.EXPLORE_FEED,
+          params: {
+            tabName: Labels.exploreScreen.Games,
+          },
+        });
+
         break;
       default:
         break;
     }
-  };
-
-  const handleNavigateSignup = () => {
-    setShowGuestModal(false);
-    replace(screens.LOGIN_WELCOME);
-    dispatch(unAuthUser());
   };
 
   return (
@@ -136,7 +136,6 @@ const BracketBuilder = () => {
       {showGuestModal ? (
         <SignUpModal
           handleClose={() => setShowGuestModal(false)}
-          handleSignUp={() => handleNavigateSignup()}
         />
       ) : null}
     </CommonSafeAreaView>

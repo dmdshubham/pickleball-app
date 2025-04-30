@@ -1,11 +1,12 @@
-import { BorderRadius, Color, Elevation, Fonts, FontSizes, Opacity, Spacing } from '@constants/common';
+import { BorderRadius, Color, Elevation, Fonts, FontSizes, Height, Opacity, Spacing } from '@constants/common';
 import { StyleSheet } from 'react-native';
 import { CARD_HEIGHT, CARD_WIDTH } from '../GameCarousel';
 
 export const styles = StyleSheet.create({
   card: {
     width: CARD_WIDTH,
-    height: CARD_HEIGHT,
+    minHeight: CARD_HEIGHT,
+    maxHeight: Height.height250,
     backgroundColor: Color.chineseBlack,
     borderRadius: BorderRadius.medium2,
     padding: Spacing.medium4,
@@ -23,6 +24,7 @@ export const styles = StyleSheet.create({
   description: {
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
-    fontFamily: Fonts.workSansRegular,
+    fontFamily: Fonts.workSansMedium,
+    lineHeight: 20,
   },
 });

@@ -7,7 +7,7 @@ import { NearByGameParams } from '@apis/Types';
 
 export const useNearByGame = () => {
   const dispatch = useDispatch();
-  const { data, loading, error } = useSelector(
+  const { data, loading, error, isLoadingMore, page, hasMore } = useSelector(
     state => state?.reducer?.nearByGameSlice,
   );
 
@@ -18,5 +18,14 @@ export const useNearByGame = () => {
     dispatch(clearNearByGameState());
   };
 
-  return { getNearByGame, data, loading, error, clearData };
+  return {
+    getNearByGame,
+    data,
+    loading,
+    error,
+    clearData,
+    isLoadingMore,
+    page,
+    hasMore,
+  };
 };

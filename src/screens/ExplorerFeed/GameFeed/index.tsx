@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Linking, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
@@ -9,6 +9,7 @@ import {
   DateFormat,
   MapRadius,
   SkillLevelRange,
+  Timeout,
 } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import { ArrowRight } from '@assets/images';
@@ -39,7 +40,7 @@ import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
-import { SliderValues } from '@enums/ENUM';
+import { Affirmatives, SliderValues } from '@enums/ENUM';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import LeftArrow from '@assets/images/leftArrow';
@@ -49,6 +50,12 @@ import moment from 'moment-timezone';
 import { useNearByGame } from '@hooks/useNearByGame';
 import { useFocusEffect } from '@react-navigation/native';
 import PublicGameCard from './PublicGameCard';
+import CalendarDateSelectModal from '@components/CalendarModal';
+import { DateData } from 'react-native-calendars';
+import PaginationFooter from '@components/PaginationFooter';
+import useLocationPermission from '@hooks/useLocationPermission';
+import { getCurrentPosition } from '@utils/commonUtils';
+import { requestPermission } from '@utils/authUtils';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -59,6 +66,16 @@ const GameFeed = () => {
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
   const [courtsData, setCourtData] = useState([]);
   const [showGuestModal, setShowGuestModal] = useState(false);
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<DateData>();
+  const [dateAndTime, setDateAndTime] = useState<string>('Labels.brackets.now');
+  const [pageCount, setPageCount] = useState<Number>(CountInt.count1);
+  const [requestLoadMore, setRequestLoadMore] = useState<boolean>(false);
+  const [askLocationPermission, setAskLocationPermission] = useState(false);
+  const [showPermissionGranted, setShowPermissionGranted] = useState(false);
+  const [isLocationAccessPopupOpened, setIsLocationAccessPopupOpened] =
+    useState(false);
+
   const { getGameCourtList, nearByGameData } = useExploreGame();
   const isGuestLogin = isGuestUser();
   const [ratingRangeData, setRatingRangeData] = useState(
@@ -75,15 +92,80 @@ const GameFeed = () => {
     moment().utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
   );
 
-  const { data, getNearByGame, loading, clearData } = useNearByGame();
+  const {
+    data,
+    getNearByGame,
+    loading,
+    clearData,
+    isLoadingMore,
+    page,
+    hasMore,
+  } = useNearByGame();
+
+  const hasPermission = useLocationPermission();
+
+  const fetchLocation = useCallback(async () => {
+    try {
+      const position = await getCurrentPosition();
+      setLocation(position);
+    } catch (error) {}
+  }, []);
+
+  const isHasPermissionCanBeCheck = useMemo(
+    () => Boolean(hasPermission) === hasPermission,
+    [hasPermission],
+  );
+
+  const checkGrantLocationPermission = async () => {
+    const isLocationPermission = await requestPermission();
+    if (
+      hasPermission &&
+      isLocationPermission !== Affirmatives.YES &&
+      isLocationAccessPopupOpened
+    ) {
+      setTimeout(() => {
+        setShowPermissionGranted(true);
+      }, Timeout.timeout1Sec);
+    }
+  };
+
+  const checkLocationPermission = async () => {
+    const isLocationPermission = await requestPermission();
+    if (
+      isHasPermissionCanBeCheck &&
+      !hasPermission &&
+      isLocationPermission !== Affirmatives.YES
+    ) {
+      setIsLocationAccessPopupOpened(true);
+      setAskLocationPermission(true);
+    }
+  };
+
   useEffect(() => {
-    const params = {
-      page: CountInt.count1,
-      limit: CountInt.count10,
-      date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
-    };
-    getNearByGame(params);
-  }, [date]);
+    if (hasPermission) {
+      fetchLocation();
+      checkGrantLocationPermission();
+    }
+    setTimeout(() => {
+      checkLocationPermission();
+    }, Timeout.timeout4Sec);
+  }, [hasPermission]);
+
+  useEffect(() => {
+    if (location) {
+      const params = {
+        page: CountInt.count1,
+        limit: CountInt.count10,
+        date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      };
+
+      if (location?.latitude) {
+        (params.lat = location?.latitude), (params.long = location?.longitude);
+      }
+
+      getNearByGame(params);
+    }
+  }, [date, location]);
 
   useFocusEffect(
     useCallback(() => {
@@ -92,6 +174,17 @@ const GameFeed = () => {
       };
     }, []),
   );
+
+  useEffect(() => {
+    if (selectedDate) {
+      const selectedDateString = moment(selectedDate?.dateString);
+      const daysDiff = selectedDateString.diff(moment().startOf('day'), 'days');
+      setCount(daysDiff);
+      setDateForm(selectedDateString);
+      setDate(selectedDateString.format(DateFormat.ddd_MMM_DD));
+    }
+  }, [selectedDate]);
+
   useEffect(() => {
     setDateForm(moment().add(count, 'days'));
     setDate(moment().add(count, 'days').format(DateFormat.ddd_MMM_DD));
@@ -115,7 +208,9 @@ const GameFeed = () => {
       getFilteredCourtList(location);
     }
   }, [location]);
-
+  useEffect(() => {
+    setRequestLoadMore(false);
+  }, [data]);
   useEffect(() => {
     if (searchedLocation) {
       setLocation(searchedLocation);
@@ -212,6 +307,20 @@ const GameFeed = () => {
     return <View style={globalStyles.listBottomView} />;
   };
 
+  const handleLoadMore = () => {
+    if (!isLoadingMore && hasMore) {
+      const params = {
+        page: page + CountInt.count1,
+        limit: CountInt.count10,
+        date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      };
+      if (location?.latitude) {
+        (params.lat = location?.latitude), (params.long = location?.longitude);
+      }
+      getNearByGame(params);
+    }
+  };
+
   const noGameNearby = () =>
     location?.latitude ? (
       <TextButtonRow
@@ -230,10 +339,8 @@ const GameFeed = () => {
     });
   };
 
-  const renderGame = ({item}) => {
-    return (
-      <PublicGameCard item={item} />
-    );
+  const renderGame = ({ item }) => {
+    return <PublicGameCard item={item} />;
   };
 
   const listViewContent = () => (
@@ -257,12 +364,16 @@ const GameFeed = () => {
       <FlatList
         contentContainerStyle={globalStyles.marginTop16}
         style={styles.marginBottom200}
-        data={data?.data ?? []}
+        data={data ?? []}
         renderItem={renderGame}
         keyExtractor={({ index }) => index + ''}
         showsVerticalScrollIndicator={false}
-        ListFooterComponent={listFooterComponent}
         ListEmptyComponent={noGameNearby}
+        onEndReachedThreshold={0.5}
+        onEndReached={() => handleLoadMore()}
+        ListFooterComponent={() =>
+          isLoadingMore ? <PaginationFooter /> : null
+        }
       />
     </View>
   );
@@ -292,7 +403,10 @@ const GameFeed = () => {
         placeholder={'Labels.exploreScreen.SearchGames'}
       />
       {loading ? (
-        <ActivityIndicatorComponent visible={loading} withModal={false} />
+        <ActivityIndicatorComponent
+          visible={requestLoadMore ? false : loading}
+          withModal={false}
+        />
       ) : (
         <>
           <View style={globalStyles.marginTop24} />
@@ -335,15 +449,38 @@ const GameFeed = () => {
       {showGuestModal ? (
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
       ) : null}
-      <View style={styles.footerContainer}>
-        <TouchableOpacity onPress={() => changeDate(count - 1)}>
-          <CircleBackButton icon={<LeftArrow />} />
-        </TouchableOpacity>
-        <CalendarDateComponent date={date} />
-        <TouchableOpacity onPress={() => changeDate(count + 1)}>
-          <CircleBackButton icon={<ArrowRight />} />
-        </TouchableOpacity>
-      </View>
+      {isListView ? (
+        <View style={styles.footerContainer}>
+          <TouchableOpacity onPress={() => changeDate(count - 1)}>
+            <CircleBackButton icon={<LeftArrow />} />
+          </TouchableOpacity>
+          <CalendarDateComponent
+            date={date}
+            onPress={() => setShowDatePicker(true)}
+          />
+          <TouchableOpacity onPress={() => changeDate(count + 1)}>
+            <CircleBackButton icon={<ArrowRight />} />
+          </TouchableOpacity>
+        </View>
+      ) : null}
+      <CalendarDateSelectModal
+        onPressClose={() => setShowDatePicker(false)}
+        isVisible={showDatePicker}
+        initialDate={moment().toString()}
+        onDayPress={(day: DateData) => {
+          setSelectedDate(day);
+          setShowDatePicker(false);
+        }}
+        markedDates={{
+          [selectedDate?.dateString]: {
+            selected: true,
+            disableTouchEvent: true,
+          },
+        }}
+        selectedTime={val =>
+          setDateAndTime(moment(val).format(DateFormat.MMM_DD_YYY_h_MM_A))
+        }
+      />
     </View>
   );
 };

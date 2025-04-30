@@ -32,8 +32,8 @@ const DealsTab = ({isRefreshing}: {isRefreshing: boolean}) => {
           {/* <FilterTags /> */}
           {/* TODO: Filter will be implemented later on.  */}
           {
-            dealsData?.length ? 
-            <DealsListing deals={dealsData ?? []} />:
+            dealsData && dealsData?.results?.length ? 
+            <DealsListing deals={dealsData.results ?? []} />:
             <NoDataComponent noDataIcon={<NoDealsIcon />} noDataText={'Labels.homeFeed.NoDeals'} />
           }
         </>

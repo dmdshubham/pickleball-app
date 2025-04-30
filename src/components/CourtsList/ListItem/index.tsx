@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 /* eslint-disable indent */
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { FavouriteSelected, Location_marker } from '@assets/images';
@@ -95,7 +96,7 @@ const ListItem = ({
                 numberOfLines={Length.length1}
               />
             </View>
-            {checkIfFav(item) && (
+            {(checkIfFav(item) || item?.is_favorite) && (
               <View style={styles.iconContainer}>
                 <FavouriteSelected
                   width={Height.height24}

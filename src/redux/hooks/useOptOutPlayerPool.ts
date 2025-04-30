@@ -5,7 +5,7 @@ import { OptOutBodyTypes } from '@screens/BracketBuilder/BracketPools/types';
 import { useState } from 'react';
 
 const useOptOutPlayerPool = () => {
-  const [optOutResponse, setOptOutResponse] = useState<boolean>();
+  const [optOutResponse, setOptOutResponse] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
 
   const optOutPlayer = async (params: OptOutBodyTypes) => {
@@ -22,7 +22,7 @@ const useOptOutPlayerPool = () => {
     return null;
   };
 
-  return { optOutResponse, loading, optOutPlayer };
+  return { optOutResponse, setOptOutResponse, loading, optOutPlayer };
 };
 
 export default useOptOutPlayerPool;

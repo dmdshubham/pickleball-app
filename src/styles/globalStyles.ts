@@ -24,6 +24,7 @@ import {
 } from '../constants/common';
 import { isAndroid } from '../constants/platform';
 import { DarkTheme, LightTheme } from './theme/theme';
+import { Overflow } from '@enums/ENUM';
 
 const globalStyles = StyleSheet.create({
   primaryText: {
@@ -160,6 +161,9 @@ const globalStyles = StyleSheet.create({
   marginTop8: {
     marginTop: Spacing.small4,
   },
+  marginBottom18: {
+    marginBottom: Spacing.large1,
+  },
   marginTop4: {
     marginTop: Spacing.small2,
   },
@@ -270,6 +274,8 @@ const globalStyles = StyleSheet.create({
   cardBorder: {
     borderWidth: BorderWidth.extraSmall03,
     borderColor: Color.aquaMarine1,
+    overflow: Overflow.HIDDEN,
+    padding: BorderWidth.extraSmall03,
   },
 });
 

@@ -24,4 +24,6 @@ export interface CommonAlertModalProps {
   blurBackgroundColor?: string;
   filledButtonStyle?: ViewProps['style'];
   hideFilledButton?: boolean;
+  transparentButtonStyle?: ViewProps['style']
+  transparentButtonTitleStyle?: TextProps['style'];
 }

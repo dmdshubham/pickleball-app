@@ -57,6 +57,9 @@ const API_ENDPOINTS = {
   PENDING_REQUEST: 'v1/users/friends/pending-request',
   REMOVE_FRIEND: '/v1/users/friends/respond-request',
   RESEND_INVITE: '/v1/users/friends/resend-invite',
+  LOOKUP_RATINGS: '/v1/data/lookup/ratings',
+  LOOKUP_TIMEZONES: '/v1/data/lookup/timezones',
+  CONTACT_SUPPORT: '/v1/users/support',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -106,7 +109,7 @@ const API_ENDPOINTS = {
   GET_SCORE_FORMATS_GAMES: 'v1/pickup-games/score-format-list',
   GET_PICKUP_GAME_FORMAT_LIST: 'v1/pickup-games/formats',
   GET_PICKUP_GAME_DETAILS: 'v1/pickup-games/getgamedetails/',
-  REPORT_USER: '/v1/users/report',
+  REPORT_USER: '/v1/users/report-account',
   EDIT_PICKUP_GAME: 'v1/pickup-games/pickup_games/',
   GET_MY_PICKUP_GAMES: 'v1/pickup-games/mypickup-games?',
   DELETE_PICKUP_GAMES: 'v1/pickup-games/',
@@ -142,7 +145,8 @@ const API_ENDPOINTS = {
   PICKUP_UPCOMING_GAME: `${PICKUP_GAME_ENDPOINT}/mypickup-games`,
   PICKUP_GAME_INVITES: `${PICKUP_GAME_ENDPOINT}/user/invited`,
   GAME_DAY: 'game-day',
-  PICKUP_SEARCH_USER: `${PICKUP_GAME_ENDPOINT}/search-user`,
+  PICKUP_SEARCH_USER: '/v1/users/friends',
+  PICKUP_SEARCH_PLAYERS: `${PICKUP_GAME_ENDPOINT}/search-user`,
   GET_LEADER_BOARD_DATA: `${PICKUP_GAME_ENDPOINT}/standings?game_day_id=`,
   GAME_COMPLETE: `${PICKUP_GAME_ENDPOINT}/matches/pickup_game_days/<game_day_id>/complete`,
 };

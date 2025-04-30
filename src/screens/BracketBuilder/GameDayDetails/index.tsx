@@ -11,7 +11,7 @@ import { goBack, navigate } from '@utils/navUtils';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { gameDayInfoStyles } from './styles';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import Text from '@components/Text';
 import {
   Color,
@@ -133,7 +133,7 @@ const GameDayDetails = () => {
         isOrganiser: isOrganizer,
         gameFormatId: gameFormatId,
         gameDayId: gameDayId,
-        routeFrom: screens.GAME_DAY_DETAILS
+        routeFrom: screens.GAME_DAY_DETAILS,
       });
     } else {
       navigate(screens.GAME_DETAILS, {
@@ -158,6 +158,8 @@ const GameDayDetails = () => {
     }
   };
 
+  const deviceTimezone = moment.tz.guess();
+
   return (
     <CommonSafeAreaView style={gameDayInfoStyles.safeAreaContainer}>
       <Header
@@ -165,7 +167,11 @@ const GameDayDetails = () => {
         containerStyle={gameDayInfoStyles.headerContainer}
         goBack={goBack}
         onPressRightText={goBack}
-        rightElement={<CrossIcon />}
+        rightElement={
+          <View style={gameDayInfoStyles.closeIconBG}>
+            <CrossIcon color={Color.black} />
+          </View>
+        }
         title={gameName}
         titleStyle={gameDayInfoStyles.headerTitleStyle}
       />
@@ -194,8 +200,8 @@ const GameDayDetails = () => {
               const formattedDay = moment(item?.start_time).format(
                 DateFormat.dddd_D,
               );
-              const formattedTime = moment(item?.start_time).format(
-                DateFormat.HH_MM_A,
+              const formattedTime = moment(item?.start_time).tz(deviceTimezone).format(
+                DateFormat.H_MM_A_Z,
               );
               return (
                 <TouchableOpacity

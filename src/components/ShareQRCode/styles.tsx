@@ -19,6 +19,7 @@ export const shareQRStyles = StyleSheet.create({
     backgroundColor: Color.black,
     padding: rw(Spacing.large3),
     width: Percentages.percent95,
+    marginTop: Spacing.xxLarge4,
   },
   shareTitleStyle: {
     marginBottom: rw(Spacing.small4),

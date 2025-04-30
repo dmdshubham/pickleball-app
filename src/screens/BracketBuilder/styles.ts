@@ -406,6 +406,11 @@ export const createAndPlayStyles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     marginTop: Spacing.large2,
   },
+  notAcceptBtnContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    marginVertical: Spacing.medium4,
+  },
 });
 
 export const gameCardStyles = StyleSheet.create({
@@ -771,6 +776,12 @@ export const editableScoreCardStyles = StyleSheet.create({
   gameCancelledStyle: {
     backgroundColor: Color.aquaMarine1,
   },
+  scoreFormatText: {
+    textAlign: Alignment.center,
+  },
+  textMargins: {
+    marginVertical: Spacing.medium2,
+  },
 });
 
 export const playerSearchModalStyles = StyleSheet.create({
@@ -800,10 +811,12 @@ export const playerSearchModalStyles = StyleSheet.create({
     height: Height.height30,
   },
   userInfoContainer: {
+    gap: Flex.flex1,
     flex: Spacing.xSmall1,
   },
   username: {
-    fontSize: FontSizes.fontMedium4,
+    fontSize: FontSizes.fontMedium1,
+    fontWeight: FontWeight.medium,
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
@@ -818,29 +831,20 @@ export const playerSearchModalStyles = StyleSheet.create({
     fontFamily: Fonts.interRegular,
   },
   rattingView: {
-    backgroundColor: Color.arcticLime,
-    position: Position.absolute,
-    bottom: CountInt.countMinus10,
-    paddingHorizontal: Spacing.small3,
-    borderRadius: Spacing.spacing90,
-    borderWidth: BorderWidth.extraSmall1,
-    borderColor: Color.greyDark,
-    paddingVertical: Spacing.xSmall1,
+    paddingTop:Spacing.small2
   },
   rattingText: {
-    fontSize: FontSizes.fontSmall2,
-    color: Color.black,
+    fontSize: FontSizes.fontSmall4,
+    color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
   cityDetail: {
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
     fontFamily: Fonts.interRegular,
-    marginTop: Spacing.small1,
   },
   userItemContainer: {
     flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
     paddingVertical: Spacing.medium2,
   },
@@ -873,7 +877,6 @@ export const playerSearchModalStyles = StyleSheet.create({
     paddingVertical: Spacing.xxSmall,
   },
   emptyListContainer: {
-    paddingHorizontal: Spacing.large1,
     paddingVertical: Spacing.large3,
   },
   emptyListText: {
@@ -1072,8 +1075,8 @@ export const leaderBoardStyles = StyleSheet.create({
     fontSize: FontSizes.fontSmall2,
     color: Color.arcticLime,
     fontFamily: Fonts.workSansMedium,
-    lineHeight:Spacing.medium4,
-    textAlign:Alignment.center
+    lineHeight: Spacing.medium4,
+    textAlign: Alignment.center,
   },
   borderStyle: {
     borderBottomWidth: BorderWidth.small1,
@@ -1108,7 +1111,11 @@ export const leaderBoardStyles = StyleSheet.create({
   cellPercentWrapper: {
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    paddingHorizontal: Spacing.small3,
+  },
+  cellPercentPointsWrapper: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    paddingHorizontal: Spacing.medium2,
   },
   playerDoublesProfileImage: {
     height: Dimension.xSmall1,
@@ -1137,7 +1144,7 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   completeButtonStyle: {
     position: Position.absolute,
-    bottom: rh(Spacing.spacing70),
+    bottom: rh(Spacing.spacing88),
     alignSelf: Alignment.center,
   },
   pointsListStyle: {

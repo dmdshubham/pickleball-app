@@ -21,8 +21,7 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.small1,
   },
   bottomsheetView: {
-    height: windowHeight / 5, 
-    padding: Spacing.large1 
+    height: windowHeight / 3.5, 
   },
   bottomsheetHeading: {
     flexDirection: FlexDirection.row, 
@@ -54,4 +53,7 @@ export const styles = StyleSheet.create({
     borderWidth:2.4,
     borderColor:Color.arcticLime 
   },
+  modalColor:{
+    backgroundColor:Color.transparent
+  }
 });

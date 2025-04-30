@@ -8,15 +8,23 @@ const SupportInput = ({
   label,
   error,
   hasLink,
+  multiline = false,
+  style = {},
+  inputStyle = {},
+  placeholderTextColor,
 }: InputProps) => {
   return (
     <Input
       value={value}
+      style={[style]}
+      inputStyle={[inputStyle]}
       onChangeText={onChangeText}
+      placeholderTextColor={placeholderTextColor}
       placeholder={placeholder}
       label={label}
       error={error}
       hasLink={hasLink}
+      multiline={multiline}
     />
   );
 };

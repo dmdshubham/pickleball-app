@@ -14,13 +14,14 @@ import { createStyles } from './styles';
 import { Opacity } from '@constants/common';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { Buttons } from '@constants/labels';
 
 interface props {
   title?: string;
   rightText?: string;
   goBack: () => void;
-  titleStyle?: TextStyle;
-  rightTextStyle?: TextStyle;
+  titleStyle?: TextStyle | TextStyle[];
+  rightTextStyle?: TextStyle | TextStyle[];
   activeOpacity?: TouchableOpacityProps['activeOpacity'];
   onPressRightText?: () => void;
   disabledHeaderRight?: boolean;
@@ -29,6 +30,9 @@ interface props {
   imgUri?: ImageProps['source'];
   containerStyle?: ViewProps['style'];
   isShowLeftArrow?: boolean;
+  otherElement?: ReactNode;
+  disableOtherElement?: boolean;
+  onPressOtherElement?: () => void;
 }
 
 const Header = ({
@@ -45,6 +49,9 @@ const Header = ({
   imgUri,
   containerStyle,
   isShowLeftArrow = true,
+  otherElement,
+  disableOtherElement,
+  onPressOtherElement,
 }: props) => {
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
@@ -60,10 +67,16 @@ const Header = ({
         </TouchableOpacity>
       )}
       {isLeftImage ? <Image style={styles.leftImage} source={imgUri} /> : null}
+      <TouchableOpacity
+        disabled={title !== Buttons.BACK && title !=='Buttons.BACK'}
+        style={ styles.flex1}
+        onPress={goBack}
+      >
       <Text
         content={title ?? ''}
-        style={[globalStyles.header2, styles.flex1, titleStyle]}
+        style={[globalStyles.header2, titleStyle]}
       />
+      </TouchableOpacity>
       <TouchableOpacity
         disabled={disabledHeaderRight}
         onPress={onPressRightText}
@@ -78,6 +91,15 @@ const Header = ({
           />
         )}
       </TouchableOpacity>
+      {otherElement && (
+        <TouchableOpacity
+          disabled={disableOtherElement}
+          onPress={onPressOtherElement}
+          style={disableOtherElement ? styles.disabledRight : {}}
+          activeOpacity={activeOpacity}>
+          {otherElement}
+        </TouchableOpacity>
+      )}
     </View>
   );
 };

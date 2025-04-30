@@ -16,6 +16,7 @@ import {
   pickupGameGameDayDetail,
   updateGameRequest,
   getFinalStandings,
+  deletePickupGame,
 } from '@apis/Services/bracketApiService';
 import {
   UpdateScoreForMatesApiParams,
@@ -243,6 +244,19 @@ export const fetchFinalStandings = createAsyncThunk(
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_FINAL_STANDINGS);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const removePickupGame = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/removePickupGame`,
+  async (game_id: string, { rejectWithValue }) => {
+    try {
+      const response = await deletePickupGame(game_id);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.DELETE_PICKUP_GAME);
       return rejectWithValue(error);
     }
   },

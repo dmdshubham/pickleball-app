@@ -67,6 +67,10 @@ import { ShowGlobalToast } from './toastProvider';
 import { DropdownItemProps } from '@components/CustomDropdown/Types';
 import tzLookup from 'tz-lookup';
 import TennisBallIcon from '@assets/images/tennisBallIcon';
+import {
+  OptOutBodyDataType,
+  PoolPlayerType,
+} from '@screens/BracketBuilder/BracketPools/types';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -262,6 +266,10 @@ export const checkValidField = ({
   surNameVal,
   setNameError,
   setSurnameError,
+  city,
+  zip,
+  setCityError,
+  setZipError,
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
@@ -270,6 +278,12 @@ export const checkValidField = ({
       break;
     case surNameVal === '':
       setSurnameError('InputFieldError.EMPTY_SURNAME');
+      break;
+    case city === '':
+      setCityError('InputFieldError.EMPTY_CITY_ERROR');
+      break;
+    case zip === '':
+      setZipError('InputFieldError.EMPTY_ZIP_ERROR');
       break;
     default:
       updateUserDetails();
@@ -941,7 +955,7 @@ export function decodeJWTPayload(
 }
 
 export const fixUserDuprRating = (rating: number) => {
-  return !rating ? 'NR' : String(rating);
+  return !rating ? Labels.myAccount.noRatingInShort : String(rating);
 };
 export const getLocationAndTime = (
   city?: string,
@@ -949,7 +963,7 @@ export const getLocationAndTime = (
   timeAgoHours?: string,
 ): string => {
   const location = city && state ? `${city}, ${state}` : state || city || '';
-  const time = timeAgoHours ? `${timeAgoHours}d` : 'now';
+  const time = timeAgoHours ? timeAgoShort(timeAgoHours) : 'now';
 
   return location ? `${location} • ${time}` : time;
 };
@@ -959,3 +973,60 @@ export const getTimeWithCurrentTimeZone = (timeUtc: string) => {
     .tz(moment.tz.guess())
     .format(DateFormat.ddd_MM_D_h_mmA_z);
 };
+
+export const canRemovePlayer = (
+  gameFormatTypeId: number,
+  playerToRemove: OptOutBodyDataType,
+  userData: PoolPlayerType[],
+) => {
+  const minRequired =
+    gameFormatTypeId === CountInt.count2 || gameFormatTypeId === CountInt.count6
+      ? CountInt.count2
+      : CountInt.count4;
+
+  // Clone current userData and simulate removal
+  const newUserData = userData.filter(p => p.id !== playerToRemove.id);
+
+  // Count players per pool after removal
+  const poolPlayerCounts: Record<string, number> = {};
+  newUserData.forEach(player => {
+    if (player.poolId) {
+      poolPlayerCounts[player.poolId] =
+        (poolPlayerCounts[player.poolId] || 0) + 1;
+    }
+  });
+
+  // Check if the player's own pool would go below minimum
+  const newCountInPlayerPool = poolPlayerCounts[playerToRemove.poolId] || 0;
+
+  // If player’s pool would fall below minimum, don't allow removal
+  return newCountInPlayerPool >= minRequired;
+};
+
+export const openInExternalBrowser = async (url: string) => {
+  const supported = await Linking.canOpenURL(url);
+  if (supported) {
+    Linking.openURL(url);
+  } else {
+    console.warn('Invalid URI: ' + url);
+  }
+};
+export const getTimezoneString = (time: {
+  utc_offset: string;
+  name: string;
+}) => {
+  return `(GMT${Number(time?.utc_offset) > 0 ? '+' + time?.utc_offset : time?.utc_offset}) ${time?.name} Standard Time`;
+};
+
+/**
+ * this is just for dev and stage build
+ */
+const appVersion = DeviceInfo.getVersion();
+const buildNumber = DeviceInfo.getBuildNumber();
+const envLabel = Config.ENV ?? '';
+const capitalizedEnvLabel =
+  envLabel.charAt(0).toUpperCase() + envLabel.slice(1);
+
+export const finalVersion = isiOS
+  ? `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`
+  : `PickleballGo V${appVersion} (${buildNumber})`;

@@ -20,6 +20,7 @@ import {
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
 import Button from '@components/Button';
+import globalStyles from '@styles/globalStyles';
 
 const ProfileRatingCard = ({
   userDetails,
@@ -78,24 +79,22 @@ const ProfileRatingCard = ({
             }
             style={styles.image}
           />
-          {showRating ? (
-            <View style={[styles.ratingContainer, ratingContainerStyle]}>
-              <Text
-                content={ratings ? ratings : CountInt.count0}
-                style={styles.ratingText}
-              />
-            </View>
-          ) : null}
         </View>
-        {userName ? (
+        <View style={globalStyles.flex1}>
+          {userName && (
+            <Text
+              content={userName}
+              color={isAlreadySelected ? Color.aquaMarine1 : Color.white}
+              style={[styles.userName, nameTextStyle]}
+              lineHeight={Spacing.large3}
+              numberOfLines={1}
+            />
+          )}
           <Text
-            content={userName}
-            color={isAlreadySelected ? Color.aquaMarine1 : Color.white}
-            style={[styles.userName, nameTextStyle]}
-            lineHeight={Spacing.large3}
-            numberOfLines={1}
+            content={ratings ? ratings : CountInt.count0}
+            style={[styles.ratingText]}
           />
-        ) : null}
+        </View>
       </View>
       {allowStatusChangeOption && (
         <Button

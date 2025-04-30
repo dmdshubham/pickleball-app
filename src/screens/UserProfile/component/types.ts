@@ -1,3 +1,4 @@
+import { TextStyle, ViewStyle } from 'react-native';
 import { UserDataProps, UserPaddleDataProps } from '../types';
 
 export interface AlertModalProps {
@@ -6,6 +7,15 @@ export interface AlertModalProps {
   alertFor: string;
   unfollowUser: () => void;
   blockUser: () => void;
+  reportUser?: () => void;
+  title: string;
+  subTitle: string;
+  titleStyle?: TextStyle;
+  subTitleStyle?: TextStyle;
+  isCancel?: boolean;
+  btnTitle: string;
+  btnStyle?: ViewStyle;
+  onPressBtn: () => void;
 }
 
 export interface ShareModalProps {
@@ -18,13 +28,13 @@ export interface ShareModalProps {
 export interface ProfileOptionModalProps {
   isSheetVisible: boolean;
   setSheetVisible: (visible: boolean) => void;
-  onPressShare: () => void;
-  onPressUnfollow: () => void;
-  onPressBlock: () => void;
-  onPressReport: () => void;
-  onPressBlockedAccount: () => void;
-  is_followed: boolean;
-  isMyAccount: boolean;
+  onPressShare?: () => void;
+  onPressUnfollow?: () => void;
+  onPressBlock?: () => void;
+  onPressReport?: () => void;
+  onPressBlockedAccount?: () => void;
+  is_followed?: boolean;
+  isMyAccount?: boolean;
   isBlocked?: boolean;
 }
 

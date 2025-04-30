@@ -3,6 +3,7 @@ import {
   BorderWidth,
   Color,
   Dimension,
+  Flex,
   FlexDirection,
   FontSizes,
   FontWeight,
@@ -23,6 +24,8 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     paddingVertical: Spacing.medium2,
     marginRight: Spacing.small4,
+    flex:Flex.flex1,
+    justifyContent:Alignment.center
   },
   activeTab: {
     backgroundColor: Color.transparent,

@@ -1,61 +1,144 @@
-import { ScrollView, View } from 'react-native';
-import { Buttons, Labels } from '@constants/labels';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import {
   ButtonRole,
   Color,
-  FontSizes,
+  CountInt,
+  Durations,
+  GenderList,
   GenderPrefix,
   Spacing,
   Steps,
+  ToastEnumType,
 } from '@constants/common';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
-import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
-import { checkValidField, normalizeSize } from '@utils/commonUtils';
+import { checkValidField } from '@utils/commonUtils';
 import Header from '@components/Header';
 import Button from '@components/Button';
-import TabHeader from '@components/TabHeader';
-import PersonalDetails from './PersonalDetails';
-import PlayerProfile from './PlayerProfile';
-import { useFetchLocation } from '@hooks/useFetchLocation';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { SliderValues } from '@enums/ENUM';
-
+import Text from '@components/Text';
+import globalStyles from '@styles/globalStyles';
+import DropdownList from '@components/DropdownList';
+import AddBirthday from '@screens/PersonalInfo/AddBirthday';
+import CheckBox from './PersonalDetails/checkBox';
+import InputPhone from './PersonalDetails/InputPhone';
+import InputBox from './PersonalDetails/InputBox';
+import CopyYellow from '@assets/images/copyYellow';
+import { SuffixList } from '../../../data/DummyDataList';
+import { useSetTextData } from './hooks/useSetTextData';
+import CountryCodePicker from '@components/CountryCodePicker';
+import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { t } from 'i18next';
+import { includes } from 'lodash';
+import CustomDropdown from '@components/CustomDropdown';
+import CustomeDropDown from '@components/CustomeDropDown';
 const YourProfile = () => {
-  const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
-  const { loading, updateUserDetailAPI } = useUpdateUserDetails();
-  const [selectedLocation, setSelectedLocation] = useState(null);
+  const {
+    handleOnChange,
+    emailVal,
+    emailError,
+    nameVal,
+    middleName,
+    middleNameError,
+    surNameVal,
+    nicknameVal,
+    address1,
+    address2,
+    city,
+    zip,
+    states,
+    address1Error,
+    address2Error,
+    cityError,
+    statesError,
+    zipError,
+    nameError,
+    surNameError,
+    nicknameError,
+    gender,
+    setGender,
+    isChecked,
+    setIsChecked,
+    phoneNumberVal,
+    setPhoneNumberVal,
+    setStatesError,
+    setStates,
+    profilePic,
+    setProfilePic,
+    modalVisible,
+    setModalVisible,
+    location,
+    userData,
+    getUserDetailAPI,
+    updateDetail,
+    loading,
+    updateUserDetailAPI,
+    isLastNameShow,
+    setIsLastNameShow,
+    isCityShow,
+    setIsCityShow,
+    isStateShow,
+    setIsStateShow,
+    date,
+    setDate,
+    month,
+    setMonth,
+    year,
+    setYear,
+    age,
+    setAge,
+    dob,
+    setDOB,
+    setName,
+    setSurname,
+    setNickname,
+    showCountryModal,
+    setShowCountryModal,
+    CountryCodeList,
+    selectedCountry,
+    setSelectedCountry,
+    setemailError,
+    setNameError,
+    setSurnameError,
+    setNicknameError,
+    setMiddleNameError,
+    setAddress1Error,
+    setAddress2Error,
+    setCityError,
+    setZipError,
+    nameSuffix,
+    setNameSuffix,
+    timezone,
+    setTimezone,
+    country,
+    setCountry,
+    doubles,
+    setDoubles,
+    singles,
+    setSingles,
+    skinny,
+    setSkinny,
+    allCountries,
+    allStatesData,
+    lookupTimezone,
+    lookUpRatings,
+    allRating,
+    allTimeZones,
+    id,
+    setId,
+    doublesId,
+    setDoublesId,
+    singlesId,
+    setSinglesId,
+    skinnyId,
+    setSkinnyId,
+  } = useSetTextData();
 
-  const [location, setLocation] = useState(null);
-  useFetchLocation({ setLocation });
-
-  const [modalVisible, setModalVisible] = useState(false);
-  const [profilePic, setProfilePic] = useState('');
-  const [nameVal, setName] = useState('');
-  const [gender, setGender] = useState<string>('');
-  const [surNameVal, setSurname] = useState('');
-  const [nicknameVal, setNickname] = useState('');
-  const [studentEmailVal, setStudentEmail] = useState('');
-  const [aboutYourSelf, setAboutYourSelf] = useState('');
-  const [nameError, setNameError] = useState('');
-  const [surNameError, setSurnameError] = useState('');
-  const [nicknameError, setNicknameError] = useState('');
-  const [studentEmailError, setStudentEmailError] = useState('');
-  const [isChecked, setIsChecked] = useState(true);
-  const [tabName, setTab] = useState('Labels.myAccount.personalInfo');
-  const [playerProfileData, setPlayerProfileData] = useState({});
-
-  const [date, setDate] = useState('');
-  const [month, setMonth] = useState('');
-  const [year, setYear] = useState('');
-
-  const [age, setAge] = useState(null);
-  const [dob, setDOB] = useState('');
   const handleEdit = () => {
     setModalVisible(true);
   };
@@ -73,102 +156,96 @@ const YourProfile = () => {
       setMonth,
       setYear,
       setProfilePic,
-      setStudentEmail,
       userData,
       setIsChecked,
       setGender,
-      setAboutYourSelf,
-      setNickname,
+      setStates,
+      setDoubles,
+      setSingles,
+      setSkinny,
+      setIsLastNameShow,
+      setIsCityShow,
+      setIsStateShow,
+      setId,
+      setTimezone,
+      setNameSuffix,
+      setCountry,
     });
-
-    setPlayerProfile(userData);
   }, [userData]);
-
-  const setPlayerProfile = userData => {
-    const userPlayerProfile = {
-      willing_to_travel_miles:
-        userData?.willing_to_travel_miles ?? SliderValues.MIN,
-      players_type: userData.players_type ?? 1,
-      game_format: userData.game_format ?? 1,
-    };
-    if (userData.latitude && userData.longitude) {
-      setSelectedLocation({
-        latitude: userData.latitude,
-        longitude: userData.longitude,
-      });
-    }
-    setPlayerProfileData(userPlayerProfile);
-  };
 
   const updateUserDetails = () => {
     const params = {
       first_name: nameVal,
       last_name: surNameVal,
-      dob: dob,
-      profile_step: Steps.Step3,
+      // phone: phoneNumberVal, todo : uncomment once done from BE side
+      city: city,
+      zip: zip,
       display_age_consent: isChecked,
+      show_city_to_public: isCityShow,
+      show_state_to_public: isStateShow,
+      show_only_first_initial_of_last_name_to_public: isLastNameShow,
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
-      bio: aboutYourSelf ?? '',
+      name_suffix: nameSuffix,
     };
+    if (emailVal) {
+      params.email = emailVal;
+    }
+
     if (nicknameVal) {
-      params.handle = nicknameVal;
+      params.nickname = nicknameVal;
+    }
+    if (address1) {
+      params.address_1 = address1;
+    }
+    if (address2) {
+      params.address_2 = address2;
+    }
+    if (dob) {
+      params.dob = dob;
+    }
+    if (states) {
+      params.state = states;
+    }
+    if (country) {
+      params.country = country;
+    }
+    if (middleName) {
+      params.middle_name = middleName;
+    }
+    if (id) {
+      params.timezone_id = Number(id);
+    }
+    if (doublesId) {
+      params.self_skill_doubles_id = Number(doublesId);
+    }
+    if (singlesId) {
+      params.self_skill_singles_id = Number(singlesId);
+    }
+    if (skinnyId) {
+      params.self_skill_skinny_singles_id = Number(skinnyId);
     }
     updateUserDetailAPI(params);
     setTimeout(() => {
       goBack();
-    }, 1000);
+    }, Durations.Intermidiate);
   };
 
-  const updatePlayerProfile = () => {
-    const params = playerProfileData;
-    updateUserDetailAPI(params);
-    setTimeout(() => {
-      goBack();
-    }, 1000);
+  const copyCode = () => {
+    Clipboard.setString(userData?.uuid);
+    ShowGlobalToast('Copied!', ToastEnumType.success);
   };
 
   const handleOnSave = () => {
-    if (tabName === 'Labels.myAccount.personalInfo') {
-      checkValidField({
-        nameVal,
-        surNameVal,
-        studentEmailVal,
-        setNameError,
-        setSurnameError,
-        setStudentEmailError,
-        updateUserDetails,
-      });
-    } else {
-      updatePlayerProfile();
-    }
-  };
-
-  const tabItemPress = (itemName: any) => {
-    setTab(itemName);
-  };
-  const handleOnChange = (field: string, value: string) => {
-    switch (true) {
-      case field === Labels.onboarding.Name:
-        setNameError('');
-        setName(value);
-        break;
-      case field === Labels.onboarding.Surname:
-        setSurnameError('');
-        setSurname(value);
-        break;
-      case field === Labels.onboarding.Nick_Name:
-        setNicknameError('');
-        setNickname(value);
-        break;
-      case field === aboutYourSelf:
-        setAboutYourSelf(value);
-        break;
-    }
-  };
-  const onChangeProfileData = (key: string, value: string) => {
-    setPlayerProfileData(prevData => {
-      prevData[key] = value;
-      return prevData;
+    checkValidField({
+      nameVal,
+      surNameVal,
+      setNameError,
+      setSurnameError,
+      city,
+      zip,
+      setCityError,
+      setZipError,
+      updateUserDetails,
     });
   };
 
@@ -176,35 +253,53 @@ const YourProfile = () => {
     setProfilePic(image);
   };
 
-  const personalDetailsParams = {
-    nameVal,
-    nameError,
-    handleOnChange,
-    surNameVal,
-    surNameError,
-    age,
-    setAge,
-    setDOB,
-    date,
-    month,
-    year,
-    isChecked,
-    setIsChecked,
-    nicknameError,
-    aboutYourSelf,
-    tellUsAboutYourSelf: 'Labels.myAccount.tellUsAboutYourSelf',
-    bio: 'Labels.myAccount.bio',
-    studentEmailError,
-    nicknameVal,
-    gender,
-    setGender,
+  const _handleToggleModal = () => {
+    setShowCountryModal(false);
+  };
+  const handleTimeZone = val => {
+    setTimezone && setTimezone(val);
+    if (val) {
+      lookupTimezone?.map(item => {
+        if (includes(val, item.name)) {
+          setId(item.id);
+        }
+      });
+    }
+  };
+  const handleDoubles = (val: string) => {
+    setDoubles && setDoubles(val);
+    lookUpRatings?.map(item => {
+      if (item.title === val) {
+        setDoublesId(item?.id);
+      }
+    });
+  };
+  const handleSingles = (val: string) => {
+    setSingles && setSingles(val);
+    lookUpRatings?.map(item => {
+      if (item.title === val) {
+        setSinglesId(item?.id);
+      }
+    });
+  };
+
+  const handleSkinny = (val: string) => {
+    setSkinny && setSkinny(val);
+    if (val) {
+      lookUpRatings?.map(item => {
+        if (item.title === val) {
+          setSkinnyId(item?.id);
+        }
+      });
+    }
   };
   return (
-    <CommonSafeAreaView>
+    <CommonSafeAreaView style={{ backgroundColor: Color.jetBlack }}>
       <ActivityIndicatorComponent visible={loading} />
       <KeyboardAvoidView keyboardVerticalOffset100={Spacing.spacing100}>
         <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
         <ScrollView
+          nestedScrollEnabled
           showsHorizontalScrollIndicator={false}
           keyboardShouldPersistTaps="handled">
           <View style={styles.container}>
@@ -219,27 +314,280 @@ const YourProfile = () => {
               imageStyle={styles.imageStyle}
               isFromYourProfile={true}
             />
-            <TabHeader
-              selectedTitle={tabName}
-              tabSelectedItem={tabItemPress} // it will be changes in next PR of Player Profile section
-              tabHeaders={[
-                'Labels.myAccount.personalInfo',
-                'Labels.myAccount.playerProfile',
-              ]}
-              style={{ fontSize: normalizeSize(FontSizes.fontLarge2) }}
-            />
-            <View style={styles.marginTop24} />
+            <Text content={'ID'} style={globalStyles.header2} />
+            <View
+              style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <Text content={userData?.uuid} style={styles.textStyle} />
+              <TouchableOpacity onPress={copyCode}>
+                <CopyYellow />
+              </TouchableOpacity>
+            </View>
 
-            {tabName === 'Labels.myAccount.personalInfo' ? (
-              <PersonalDetails personalDetailsParams={personalDetailsParams} />
-            ) : (
-              <PlayerProfile
-                onChangeProfileData={onChangeProfileData}
-                location={location}
-                preSelectedLocation={selectedLocation}
-                playerProfileData={playerProfileData}
-              />
-            )}
+            <InputBox
+              value={emailVal === '' ? userData?.email : emailVal}
+              onChangeText={value =>
+                handleOnChange('Labels.onboarding.email', value)
+              }
+              placeholder={'Placeholders.ENTER_EMAIL'}
+              label={'Labels.onboarding.email'}
+              error={emailError}
+              editable={false}
+            />
+            <View style={globalStyles.marginBottom18} />
+            <InputBox
+              value={nameVal}
+              onChangeText={value =>
+                handleOnChange('Labels.onboarding.firstName', value)
+              }
+              placeholder={'Placeholders.ENTER_FIRST_NAME'}
+              label={t('Labels.onboarding.firstName') + '*'}
+              error={nameError}
+              maxLength={CountInt.count20}
+            />
+            <View style={globalStyles.marginBottom18} />
+
+            <InputBox
+              value={middleName}
+              onChangeText={value =>
+                handleOnChange('Labels.onboarding.middleName', value)
+              }
+              placeholder={'Placeholders.ENTER_MIDDLE_NAME'}
+              label={'Labels.onboarding.middleName'}
+              error={middleNameError}
+              maxLength={CountInt.count20}
+            />
+            <View style={globalStyles.marginBottom18} />
+
+            <InputBox
+              value={surNameVal}
+              onChangeText={value =>
+                handleOnChange('Labels.onboarding.lastName', value)
+              }
+              placeholder={'Placeholders.ENTER_LAST_NAME'}
+              label={t('Labels.onboarding.lastName') + '*'}
+              error={surNameError}
+              maxLength={CountInt.count20}
+            />
+            <CheckBox
+              content={'Show full last name to public'}
+              editProfile={true}
+              isChecked={isLastNameShow}
+              setIsChecked={setIsLastNameShow}
+            />
+            <View style={globalStyles.marginBottom18} />
+            <Text content={'Labels.onboarding.suffix'} style={styles.label} />
+            <CustomeDropDown
+              data={SuffixList}
+              value={nameSuffix}
+              setValue={setNameSuffix}
+              placeholder={t('Labels.scramble.select')}
+              dropDownStyle={styles.dropDownStyle}
+              placeholderStyle={styles.placeholderStyle}
+              selectedTextStyle={styles.placeholderStyle}
+            />
+
+            <View style={globalStyles.marginBottom18} />
+
+            <InputBox
+              value={nicknameVal}
+              onChangeText={value =>
+                handleOnChange('Labels.onboarding.Nick_Name', value)
+              }
+              placeholder={'Placeholders.ENTER_HANDLE'}
+              label={'Labels.onboarding.Nick_Name'}
+              error={nicknameError}
+              maxLength={CountInt.count20}
+            />
+            <View style={globalStyles.marginBottom18} />
+
+            <Text
+              content={'Labels.onboarding.phone'}
+              style={globalStyles.header2}
+            />
+            <InputPhone
+              selected={selectedCountry}
+              setShowModal={() => setShowCountryModal(true)}
+              phoneNumberVal={phoneNumberVal}
+              setPhoneNumberVal={setPhoneNumberVal}
+            />
+
+            <View style={globalStyles.marginBottom18} />
+            <Text
+              content={t('Labels.myAccount.gender') + '*'}
+              style={styles.label}
+            />
+            <CustomeDropDown
+              data={GenderList}
+              value={gender}
+              setValue={setGender}
+              placeholder={t('Labels.scramble.select')}
+              dropDownStyle={styles.dropDownStyle}
+              placeholderStyle={styles.placeholderStyle}
+              selectedTextStyle={styles.placeholderStyle}
+            />
+            <View style={globalStyles.marginBottom18} />
+
+            <Text
+              content={'Labels.myAccount.birthdate'}
+              style={[globalStyles.header2, globalStyles.marginTop16]}
+            />
+            <AddBirthday
+              fromYourProfile={true}
+              age={age}
+              setAge={setAge}
+              setDOB={setDOB}
+              date={date}
+              month={month}
+              year={year}
+              isChecked={isChecked}
+              setIsChecked={setIsChecked}
+              editProfile={true}
+            />
+            <View style={globalStyles.marginBottom18} />
+            <Text content={'Labels.onboarding.timezone'} style={styles.label} />
+            <CustomeDropDown
+              data={allTimeZones}
+              value={timezone}
+              setValue={handleTimeZone}
+              placeholder={t('Labels.scramble.select')}
+              dropDownStyle={styles.dropDownStyle}
+              placeholderStyle={styles.placeholderStyle}
+              selectedTextStyle={styles.placeholderStyle}
+            />
+            <View style={globalStyles.marginBottom18} />
+
+            <InputBox
+              value={address1}
+              onChangeText={value =>
+                handleOnChange('Labels.onboarding.address1', value)
+              }
+              placeholder={'Placeholders.ENTER_ADDRESS1'}
+              label={'Labels.onboarding.address1'}
+              error={address1Error}
+              maxLength={CountInt.count20}
+            />
+            <View style={globalStyles.marginBottom18} />
+
+            <InputBox
+              value={address2}
+              onChangeText={value =>
+                handleOnChange('Labels.onboarding.address2', value)
+              }
+              placeholder={'Placeholders.ENTER_ADDRESS2'}
+              label={'Labels.onboarding.address2'}
+              error={address2Error}
+              maxLength={CountInt.count20}
+            />
+            <View style={globalStyles.marginBottom18} />
+
+            <InputBox
+              value={city}
+              onChangeText={value =>
+                handleOnChange('Labels.onboarding.city', value)
+              }
+              placeholder={'Placeholders.ENTER_CITY'}
+              label={t('Labels.onboarding.city') + '*'}
+              error={cityError}
+            />
+
+            <CheckBox
+              editProfile={true}
+              isChecked={isCityShow}
+              setIsChecked={setIsCityShow}
+            />
+            <View style={globalStyles.marginBottom18} />
+
+            <Text content={'Labels.onboarding.country'} style={styles.label} />
+            <CustomeDropDown
+              data={allCountries}
+              value={country}
+              setValue={setCountry}
+              placeholder={t('Labels.scramble.select')}
+              dropDownStyle={styles.dropDownStyle}
+              placeholderStyle={styles.placeholderStyle}
+              selectedTextStyle={styles.placeholderStyle}
+            />
+
+            <View style={globalStyles.marginBottom18} />
+
+            <Text content={'Labels.onboarding.state'} style={styles.label} />
+            <CustomeDropDown
+              data={allStatesData}
+              value={states}
+              setValue={setStates}
+              placeholder={t('Labels.scramble.select')}
+              dropDownStyle={styles.dropDownStyle}
+              placeholderStyle={styles.placeholderStyle}
+              selectedTextStyle={styles.placeholderStyle}
+            />
+
+            <View style={globalStyles.marginBottom8} />
+            <CheckBox
+              content={'Show state to public'}
+              editProfile={true}
+              isChecked={isStateShow}
+              setIsChecked={setIsStateShow}
+            />
+            <View style={globalStyles.marginBottom18} />
+
+            <InputBox
+              value={zip}
+              onChangeText={value =>
+                handleOnChange('Labels.onboarding.zip', value)
+              }
+              placeholder={'Placeholders.ENTER_ZIP'}
+              label={t('Labels.onboarding.zip') + '*'}
+              hasLink={true}
+              error={zipError}
+              maxLength={CountInt.count20}
+            />
+            <View style={globalStyles.marginBottom18} />
+
+            <Text
+              content={'Labels.onboarding.selfRating'}
+              style={[globalStyles.header2, globalStyles.marginBottom16]}
+            />
+            <View style={styles.alignRowWise}>
+              <View style={styles.width30}>
+                <Text content={'Labels.ratings.Doubles'} style={styles.label} />
+                <CustomeDropDown
+                  data={allRating}
+                  value={doubles}
+                  setValue={handleDoubles}
+                  placeholder={t('Labels.scramble.select')}
+                  dropDownStyle={styles.dropDownStyle}
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.placeholderStyle}
+                />
+              </View>
+
+              <View style={styles.width30}>
+                <Text content={'Labels.ratings.Singles'} style={styles.label} />
+                <CustomeDropDown
+                  data={allRating}
+                  value={singles}
+                  setValue={handleSingles}
+                  placeholder={t('Labels.scramble.select')}
+                  dropDownStyle={styles.dropDownStyle}
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.placeholderStyle}
+                />
+              </View>
+
+              <View style={styles.width30}>
+                <Text content={'Labels.ratings.Skinny'} style={styles.label} />
+                <CustomeDropDown
+                  data={allRating}
+                  value={skinny}
+                  setValue={handleSkinny}
+                  placeholder={t('Labels.scramble.select')}
+                  dropDownStyle={styles.dropDownStyle}
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.placeholderStyle}
+                />
+              </View>
+            </View>
+            <View style={styles.marginTop24} />
           </View>
           <View style={styles.marginBottom90} />
         </ScrollView>
@@ -252,6 +600,15 @@ const YourProfile = () => {
           onPress={handleOnSave}
         />
       </View>
+      {showCountryModal ? (
+        <CountryCodePicker
+          countryData={CountryCodeList}
+          selectedCountryCode={val => setSelectedCountry(val)}
+          onDismiss={_handleToggleModal}
+          onRequestClose={_handleToggleModal}
+          isVisible={showCountryModal}
+        />
+      ) : null}
     </CommonSafeAreaView>
   );
 };
