@@ -1884,7 +1884,15 @@ export const TimeZoneList = [
   },
 ];
 
-export const SuffixList = ['', 'Jr', 'Sr', 'II', 'III', 'IV', 'V'];
+export const SuffixList = [
+  { label: '--', value: '' },
+  { label: 'Jr', value: 'Jr' },
+  { label: 'Sr', value: 'Sr' },
+  { label: 'II', value: 'II' },
+  { label: 'III', value: 'III' },
+  { label: 'IV', value: 'IV' },
+  { label: 'V', value: 'V' },
+];
 export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
 export const dummyPendingResults = [
   {

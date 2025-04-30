@@ -648,7 +648,10 @@
       "accountUnblockedMsg": "Account has unblocked",
       "blocked": "Blocked",
       "unblocked": "Unblocked",
-      "showAgeToPublic": "Show age to public"
+      "showAgeToPublic": "Show age to public",
+      "self": "Self",
+      "noRatingInShort": "NR"
+
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -685,7 +688,8 @@
       "CourtNumber": "Number",
       "AccessReservation": "This location accepts reservations",
       "GetDirections": "Get Directions",
-      "CopyAddress": "Copy Address"
+      "CopyAddress": "Copy Address",
+      "UpdateCourt": "Edit court or club"
     },
     "exploreCourtScreen": {
       "Filters": "Filters",

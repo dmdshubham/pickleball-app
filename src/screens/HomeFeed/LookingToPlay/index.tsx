@@ -19,6 +19,8 @@ import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { Labels } from '@constants/labels';
+import { isGuestUser } from '@utils/authRoles';
+import SignUpModal from '@components/SignUpModal';
 
 const LookingToPlay = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
@@ -29,14 +31,23 @@ const LookingToPlay = () => {
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
   const { friendsLookingToPlayData, getFriendsLookingToPlay, pageNum } =
     useFriendsPlay();
+  const [showGuestModal, setShowGuestModal] = useState(false);
+
   const hasPermission = useLocationPermission();
   const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
+  const isGuestLogin = isGuestUser();
+
   const openUserDetails = item => {
-    push(USER_PROFILE_OTHER, {
-      userId: item?.uuid,
-      routeFrom: Labels.exploreScreen.LookingToPlay,
-    });
+    if(isGuestLogin){
+      setShowGuestModal(true)
+    }
+    else{
+      push(USER_PROFILE_OTHER, {
+        userId: item?.uuid,
+        routeFrom: Labels.exploreScreen.LookingToPlay,
+      });
+    }
   };
 
   useEffect(() => {}, [location]);
@@ -121,6 +132,9 @@ const LookingToPlay = () => {
         visible={isComingSoonVisible}
         onRequestClose={() => setIsComingSoonVisible(false)}
       />
+       {showGuestModal ? (
+        <SignUpModal handleClose={() => setShowGuestModal(false)} />
+      ) : null}
     </>
   );
 };

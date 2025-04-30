@@ -29,8 +29,6 @@ import AlreadyAcceptedCard from '@components/BracketBuilder/UI/Game/AlreadyAccep
 import GameNotAcceptedCard from '@components/BracketBuilder/UI/Game/NotAcceptedCard';
 import {
   CountInt,
-  Fonts,
-  FontSizes,
   Length,
   pickupGameViewType,
 } from '@constants/common';
@@ -38,10 +36,8 @@ import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { PickupInvitesResponse } from './Types/types';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
-import Text from '@components/Text';
 import { PickleballCom } from '@assets/images';
 import { Links } from '@constants/links';
-import TouchableOpacity from '@components/Touchable';
 import { dealHeader } from '../DealsListing';
 import { EventTourneyStyles } from '@screens/EventsTourney/styles';
 

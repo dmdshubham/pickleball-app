@@ -955,7 +955,7 @@ export function decodeJWTPayload(
 }
 
 export const fixUserDuprRating = (rating: number) => {
-  return !rating ? 'NR' : String(rating);
+  return !rating ? Labels.myAccount.noRatingInShort : String(rating);
 };
 export const getLocationAndTime = (
   city?: string,

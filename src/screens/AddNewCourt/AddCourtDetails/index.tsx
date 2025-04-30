@@ -328,13 +328,14 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
           />
         </View>
         <View style={styles.inputContainerStyle}>
-          <UploadCourtImage />
+          <UploadCourtImage selected={courtDetails?.photos_videos?.[0]} />
         </View>
         <View style={styles.divider} />
         <View>
           <DynamicRadioButton
             isRow={false}
             data={courtPublicPrivateData}
+            selected={{ type: courtDetails?.type }}
             onSelectionChange={handleCourtType}
           />
         </View>
@@ -343,6 +344,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         <DynamicRadioButton
           isRow={false}
           data={clubOrCourtData}
+          selected={{ isClub: courtDetails?.is_club }}
           onSelectionChange={handleIsCourtOrClub}
         />
         <View style={styles.divider} />
@@ -359,7 +361,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
 
         <View style={styles.inputContainerStyle24}>
           <Input
-            value={courtDetails.number_of_indoor_courts}
+            value={courtDetails?.number_of_indoor_courts?.toString() || ''}
             onChangeText={value =>
               onDetailsChange({ number_of_indoor_courts: Number(value) })
             }
@@ -377,7 +379,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         </View>
         <View style={styles.inputContainerStyle24}>
           <Input
-            value={courtDetails?.number_of_outdoor_courts}
+            value={courtDetails?.number_of_outdoor_courts?.toString() || ''}
             onChangeText={value =>
               onDetailsChange({ number_of_outdoor_courts: Number(value) })
             }

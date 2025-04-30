@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Linking, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
@@ -9,6 +9,7 @@ import {
   DateFormat,
   MapRadius,
   SkillLevelRange,
+  Timeout,
 } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import { ArrowRight } from '@assets/images';
@@ -24,7 +25,7 @@ import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
-import { BRACKET_PICKUP_PICKLEBALL, EXPLORE_FEED } from '@constants/screens';
+import { BRACKET_PICKUP_PICKLEBALL, EXPLORE_FEED, GAME_DETAILS } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -39,7 +40,7 @@ import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
-import { SliderValues } from '@enums/ENUM';
+import { Affirmatives, SliderValues } from '@enums/ENUM';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import LeftArrow from '@assets/images/leftArrow';
@@ -52,6 +53,10 @@ import PublicGameCard from './PublicGameCard';
 import CalendarDateSelectModal from '@components/CalendarModal';
 import { DateData } from 'react-native-calendars';
 import PaginationFooter from '@components/PaginationFooter';
+import { Labels } from '@constants/labels';
+import useLocationPermission from '@hooks/useLocationPermission';
+import { getCurrentPosition } from '@utils/commonUtils';
+import { requestPermission } from '@utils/authUtils';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -67,6 +72,10 @@ const GameFeed = () => {
   const [dateAndTime, setDateAndTime] = useState<string>('Labels.brackets.now');
   const [pageCount, setPageCount] = useState<Number>(CountInt.count1);
   const [requestLoadMore, setRequestLoadMore] = useState<boolean>(false);
+  const [askLocationPermission, setAskLocationPermission] = useState(false);
+  const [showPermissionGranted, setShowPermissionGranted] = useState(false);
+  const [isLocationAccessPopupOpened, setIsLocationAccessPopupOpened] =
+    useState(false);
 
   const { getGameCourtList, nearByGameData } = useExploreGame();
   const isGuestLogin = isGuestUser();
@@ -93,14 +102,71 @@ const GameFeed = () => {
     page,
     hasMore,
   } = useNearByGame();
+
+  const hasPermission = useLocationPermission();
+
+  const fetchLocation = useCallback(async () => {
+    try {
+      const position = await getCurrentPosition();
+      setLocation(position);
+    } catch (error) {}
+  }, []);
+
+  const isHasPermissionCanBeCheck = useMemo(
+    () => Boolean(hasPermission) === hasPermission,
+    [hasPermission],
+  );
+
+  const checkGrantLocationPermission = async () => {
+    const isLocationPermission = await requestPermission();
+    if (
+      hasPermission &&
+      isLocationPermission !== Affirmatives.YES &&
+      isLocationAccessPopupOpened
+    ) {
+      setTimeout(() => {
+        setShowPermissionGranted(true);
+      }, Timeout.timeout1Sec);
+    }
+  };
+
+  const checkLocationPermission = async () => {
+    const isLocationPermission = await requestPermission();
+    if (
+      isHasPermissionCanBeCheck &&
+      !hasPermission &&
+      isLocationPermission !== Affirmatives.YES
+    ) {
+      setIsLocationAccessPopupOpened(true);
+      setAskLocationPermission(true);
+    }
+  };
+
   useEffect(() => {
-    const params = {
-      page: CountInt.count1,
-      limit: CountInt.count10,
-      date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
-    };
-    getNearByGame(params);
-  }, [date]);
+    if (hasPermission) {
+      fetchLocation();
+      checkGrantLocationPermission();
+    }
+    setTimeout(() => {
+      checkLocationPermission();
+    }, Timeout.timeout4Sec);
+  }, [hasPermission]);
+
+  useEffect(() => {
+    if (location) {
+      const params = {
+        page: CountInt.count1,
+        limit: CountInt.count10,
+        date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      };
+
+      if (location?.latitude) {
+        (params.lat = location?.latitude), (params.long = location?.longitude);
+      }
+
+      getNearByGame(params);
+    }
+  }, [date, location]);
 
   useFocusEffect(
     useCallback(() => {
@@ -189,6 +255,13 @@ const GameFeed = () => {
     });
   };
 
+  const openMySchedule = () => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+    }
+  };
+
   const handleClose = () => {
     getFilteredCourtList(location);
     setIsVisibleGamesFilter(false);
@@ -249,6 +322,9 @@ const GameFeed = () => {
         limit: CountInt.count10,
         date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
       };
+      if (location?.latitude) {
+        (params.lat = location?.latitude), (params.long = location?.longitude);
+      }
       getNearByGame(params);
     }
   };
@@ -271,21 +347,44 @@ const GameFeed = () => {
     });
   };
 
+  const onPressGameCard = (
+    gameId: string,
+    isOrganizer: boolean,
+    gameDayId: string,
+  ) => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    }
+    else{
+      navigate(GAME_DETAILS, {
+        gameId: gameId,
+        isOrganizer: isOrganizer,
+        gameDayId: gameDayId,
+        routeFrom: Labels.exploreScreen.nearByGames,
+      });
+    }
+  };
+
   const renderGame = ({ item }) => {
-    return <PublicGameCard item={item} />;
+    return <PublicGameCard 
+      item={item} 
+      onPressGameCard={()=>onPressGameCard(item?.uuid, item?.is_organizer, item?.next_game_day_id)} 
+    />;
   };
 
   const listViewContent = () => (
     <View style={styles.listView}>
       <View style={styles.header}>
-        <View style={styles.headerView}>
+        <TouchableOpacity
+        onPress={openMySchedule}
+         style={styles.headerView}>
           <Text
             content="Labels.homeFeed.MySchedule"
             style={styles.headingText}
           />
           <ArrowRight />
-        </View>
-        <TouchableOpacity onPress={() => navigate(BRACKET_PICKUP_PICKLEBALL)}>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={createGame}>
           <Text
             content={'Labels.homeFeed.AddGame'}
             style={[styles.headingText, { color: Color.arcticLime }]}

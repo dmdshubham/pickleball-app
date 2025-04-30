@@ -6,7 +6,7 @@ import { NearByGameParams } from '@apis/Types';
 
 export const getNearByGameApi = async (params: NearByGameParams) => {
   const response = await getData(
-    `${API_ENDPOINTS.NEAR_BY_GAME}?page=${params?.page}&limit=${params?.limit}&date=${params.date}`,
+    `${API_ENDPOINTS.NEAR_BY_GAME}?page=${params?.page}&limit=${params?.limit}&date=${params?.date}&lat=${params?.lat}&long=${params?.long}`,
   );
   return response;
 };
