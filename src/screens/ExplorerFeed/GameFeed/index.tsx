@@ -20,7 +20,6 @@ import Filters from '@components/Filters';
 import { GameFilterData } from './filterGameData';
 import SignUpModal from '@components/SignUpModal';
 import { useTranslation } from 'react-i18next';
-import { useExploreGame } from '@redux/hooks/useExploreGame';
 import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { navigate } from '@utils/navUtils';
@@ -65,7 +64,6 @@ const GameFeed = () => {
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
-  const [courtsData, setCourtData] = useState([]);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [selectedDate, setSelectedDate] = useState<DateData>();
@@ -77,7 +75,6 @@ const GameFeed = () => {
   const [isLocationAccessPopupOpened, setIsLocationAccessPopupOpened] =
     useState(false);
 
-  const { getGameCourtList, nearByGameData } = useExploreGame();
   const isGuestLogin = isGuestUser();
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
@@ -205,11 +202,6 @@ const GameFeed = () => {
     willing_to_travel_miles ?? SliderValues.MIN,
   );
   useEffect(() => {
-    if (location?.latitude && location?.longitude) {
-      getFilteredCourtList(location);
-    }
-  }, [location]);
-  useEffect(() => {
     setRequestLoadMore(false);
   }, [data]);
   useEffect(() => {
@@ -217,21 +209,6 @@ const GameFeed = () => {
       setLocation(searchedLocation);
     }
   }, [searchedLocation]);
-
-  useEffect(() => {
-    if (
-      nearByGameData &&
-      nearByGameData.locations &&
-      nearByGameData.locations.length
-    ) {
-      const courtsForMap = nearByGameData.locations.map(
-        gameLocation => gameLocation.location,
-      );
-      setCourtData(courtsForMap);
-    } else {
-      setCourtData([]);
-    }
-  }, [nearByGameData]);
 
   const clearFilter = () => {
     GameFilterData.map(filters => {
@@ -282,7 +259,6 @@ const GameFeed = () => {
     }
     if (location?.latitude && location?.longitude) {
       const extraParam = `radius=${sliderValue}${filterParam}`;
-      getGameCourtList(location.latitude, location.longitude, extraParam);
     }
   };
 
@@ -414,7 +390,7 @@ const GameFeed = () => {
       <CustomMap
         location={location}
         radius={MapRadius}
-        courts={courtsData ?? []}
+        courts={[]}
         showBottomSheet={true}
         favCourtIds={[]}
         isFullScreenMap={true}
