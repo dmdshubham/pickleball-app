@@ -1,5 +1,12 @@
 import Text from '@components/Text';
-import { Color, CountInt, Fonts, FontSizes, PAYWALL_OFFERINGS, Spacing } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  Fonts,
+  FontSizes,
+  PAYWALL_OFFERINGS,
+  Spacing,
+} from '@constants/common';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { useEffect, useState } from 'react';
@@ -14,52 +21,38 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
     visibility === CountInt.count1,
   );
 
-  const { currentOffering } = useRevenueCatHook(); 
   const { triggerPaywall } = usePaywall();
 
-  const openPaywall = () => {
-      triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
-        onAlreadySubscribed: () => {
-          setCanAnyoneCanSee(false);
-          setCanMyFriendsCanSee(true);
-        },
-      });
-    };
-  
   useEffect(() => {
     setCanAnyoneCanSee(visibility === CountInt.count0);
     setCanMyFriendsCanSee(visibility === CountInt.count1);
   }, [visibility]);
 
-  const handleSelection = async () => {
-    switch (true) {
-      case canAnyoneCanSee === true:
-        openPaywall()
+  const handleAnyoneCanSeeToggle = () => {
+    const newState = !canAnyoneCanSee;
+    setCanAnyoneCanSee(newState);
+    if (newState) {
+      setCanMyFriendsCanSee(false);
+    }
+  };
 
-        break;
-      case canAnyoneCanSee === false:
-        setCanAnyoneCanSee(true);
-        setCanMyFriendsCanSee(false);
-        break;
-      case canMyFriendsCanSee === true:
-        setCanMyFriendsCanSee(false);
-        setCanAnyoneCanSee(true);
-        break;
-      case canMyFriendsCanSee === false:
-        setCanMyFriendsCanSee(true);
-        setCanAnyoneCanSee(false);
-        break;
+  const handleMyFriendsCanSeeToggle = () => {
+    if (!canMyFriendsCanSee) {
+      triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
+        onAlreadySubscribed: () => {
+          setCanMyFriendsCanSee(true);
+          setCanAnyoneCanSee(false);
+        },
+      });
+    } else {
+      setCanMyFriendsCanSee(false);
+      setCanAnyoneCanSee(true);
     }
   };
 
   useEffect(() => {
-    let visible = CountInt.count0;
-    if (canMyFriendsCanSee) {
-      visible = CountInt.count1;
-    } else {
-      visible = CountInt.count0;
-    }
+    const visible = canMyFriendsCanSee ? CountInt.count1 : CountInt.count0;
     setVisibility(visible);
   }, [canAnyoneCanSee, canMyFriendsCanSee]);
 
@@ -89,7 +82,7 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
             color: Color.white,
           }}
         />
-        {toggleButton(canAnyoneCanSee, handleSelection)}
+        {toggleButton(canAnyoneCanSee, handleAnyoneCanSeeToggle)}
       </View>
       <View style={[styles.container, { marginTop: Spacing.medium2 }]}>
         <Text
@@ -100,9 +93,10 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
             color: Color.white,
           }}
         />
-        {toggleButton(canMyFriendsCanSee, handleSelection)}
+        {toggleButton(canMyFriendsCanSee, handleMyFriendsCanSeeToggle)}
       </View>
     </>
   );
 };
+
 export default SetStatusToggle;
