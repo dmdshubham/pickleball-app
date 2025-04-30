@@ -63,7 +63,7 @@ import PlayerList from '@screens/BracketBuilder/PlayerList';
 import UserProfileOther from '@screens/UserProfileOther';
 import PendingResults from '@screens/UserProfile/PendingResults';
 import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
-import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/Basicinfo';
+import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
 
 const AppStack = createStackNavigator();
 
