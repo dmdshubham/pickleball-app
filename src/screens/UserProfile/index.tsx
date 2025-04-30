@@ -122,11 +122,11 @@ import ShareLinkModal from './component/ShareLinkModal';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
-import { presentPaywall } from '@utils/presentPaywall';
 import { ScanQrResponseTypes } from '../../types/common';
 import DeviceInfo from 'react-native-device-info';
 import Config from 'react-native-config';
 import { isiOS } from '@constants/platform';
+import { usePaywall } from '@hooks/usePaywall';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -188,6 +188,7 @@ const UserProfile = ({}) => {
     useState<string>('');
   const { userRatings, getUserRatings } = useGetUserRatings();
   const [joinedGameResponse, setJoinedGameResponse] = useState();
+  const { triggerPaywall } = usePaywall();
 
   useEffect(() => {
     if (userId && !isLoggedinUser) {
@@ -669,10 +670,12 @@ const UserProfile = ({}) => {
                   label={Labels.myAccount.ghostMode}
                   value={false}
                   onPress={async () => {
-                    setIsComingSoonVisible(true);
-                    // TODO: just for the testing purpose trigger the paywall
-                    // time being commenting out and actual functionality will add lateron
-                    // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.GHOST_MODE)
+                    triggerPaywall({
+                      offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
+                      onAlreadySubscribed: () => {
+                        setIsComingSoonVisible(true); //TODO: need to do valid action here once ghost mode is available
+                      },
+                    });
                   }}
                 />
                 <View style={styles.duprHeraderRow}>

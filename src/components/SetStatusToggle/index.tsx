@@ -3,8 +3,8 @@ import { Color, CountInt, Fonts, FontSizes, PAYWALL_OFFERINGS, Spacing } from '@
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { useEffect, useState } from 'react';
-import { presentPaywall } from '@utils/presentPaywall';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { usePaywall } from '@hooks/usePaywall';
 
 const SetStatusToggle = ({ setVisibility, visibility }) => {
   const [canAnyoneCanSee, setCanAnyoneCanSee] = useState<boolean>(
@@ -15,6 +15,17 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
   );
 
   const { currentOffering } = useRevenueCatHook(); 
+  const { triggerPaywall } = usePaywall();
+
+  const openPaywall = () => {
+      triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
+        onAlreadySubscribed: () => {
+          setCanAnyoneCanSee(false);
+          setCanMyFriendsCanSee(true);
+        },
+      });
+    };
   
   useEffect(() => {
     setCanAnyoneCanSee(visibility === CountInt.count0);
@@ -24,11 +35,8 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
   const handleSelection = async () => {
     switch (true) {
       case canAnyoneCanSee === true:
-         // TODO: just for the testing purpose trigger the paywall
-         // time being commenting out and actual functionality will add lateron
-        // const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.DEFAULT);
-        setCanAnyoneCanSee(false);
-        setCanMyFriendsCanSee(true);
+        openPaywall()
+
         break;
       case canAnyoneCanSee === false:
         setCanAnyoneCanSee(true);
