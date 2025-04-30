@@ -63,7 +63,6 @@ const API_ENDPOINTS = {
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
-  EXPLORE_GAME: `${GAME_ENDPOINT}/find-games`,
   JOIN_GAME: `${GAME_ENDPOINT}/join`,
   CREATE_NEW_GAME: GAME_ENDPOINT,
   GAME_SETTING: `${GAME_ENDPOINT}/settings`,

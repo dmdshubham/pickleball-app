@@ -117,7 +117,6 @@ export const INVITE_FRIENDS_TAB = 'Friends';
 export const INVITE_SUCCESS = 'InviteSuccess';
 export const GAME_DETAILS = 'GameDetails';
 export const UPDATE_GAME_SCORE = 'UpdateGameScore';
-export const GAME_LIST = 'GameList';
 export const EVENTS_TOURNEY = 'EventsTourney';
 export const SELECT_FORMAT = 'SelectFormat';
 export const LOOKING_TO_PLAY = 'LookingToPlay';
