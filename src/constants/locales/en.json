@@ -685,7 +685,8 @@
       "CourtNumber": "Number",
       "AccessReservation": "This location accepts reservations",
       "GetDirections": "Get Directions",
-      "CopyAddress": "Copy Address"
+      "CopyAddress": "Copy Address",
+      "UpdateCourt": "Edit court or club"
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
