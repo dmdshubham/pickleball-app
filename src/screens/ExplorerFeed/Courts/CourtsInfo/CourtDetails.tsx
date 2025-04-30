@@ -84,7 +84,6 @@ const CourtDetail = ({ setIsEditEnable }) => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
-  console.log('🚀 ~ CourtDetail ~ userData:', userData);
 
   const { favCourtData, toggleFavourite } = useFavCourtLocation();
   const [favCourtIds, setFavCourtIds] = useState([]);
