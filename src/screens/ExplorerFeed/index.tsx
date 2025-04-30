@@ -23,6 +23,7 @@ import ClubAndCourts from '@assets/images/clubAndCourts';
 import Friends from '@assets/images/friends';
 import LookingToPlayIcon from '@assets/images/lookingToPlayIcon';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { isGuestUser } from '@utils/authRoles';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -41,58 +42,51 @@ const ExploreFeed = ({ route }) => {
   const { willing_to_travel_miles } = userData || {};
   const radius = willing_to_travel_miles || MapRadius;
   const [sliderValue, setSliderValue] = useState<number>(radius);
-  const exploreCourtDropdown: DropdownItemProps[] = [
-    {
-      id: '1',
-      label: Labels.exploreScreen.Games,
-      icon: <Games />,
-    },
-    {
-      id: '2',
-      label: Labels.exploreScreen.CourtAndClub,
-      subtitle: `Within ${Math.round(sliderValue)} miles radius`,
-      icon: <ClubAndCourts />,
-    },
-    {
-      id: '3',
-      label: Labels.exploreScreen.LookingToPlay,
-      icon: <LookingToPlayIcon />,
-    },
-    {
-      id: '4',
-      label: Labels.exploreScreen.Friends,
-      icon: <Friends />,
-    },
+  const isGuestLogin = isGuestUser();
+
+  const gameTab =  {
+    id: '1',
+    label: Labels.exploreScreen.Games,
+    icon: <Games />,
+  }
+  const clubAndCourtsTab = (sliderValue: number) =>  ({
+    id: '2',
+    label: Labels.exploreScreen.CourtAndClub,
+    subtitle: `Within ${Math.round(sliderValue)} miles radius`,
+    icon: <ClubAndCourts />,
+  })
+
+  const lookingToPlayTab =  {
+    id: '3',
+    label: Labels.exploreScreen.LookingToPlay,
+    icon: <LookingToPlayIcon />,
+  }
+  const friendsTab =  {
+    id: '4',
+    label: Labels.exploreScreen.Friends,
+    icon: <Friends />,
+  }
+  const DefaultExploreCourtDropdown: DropdownItemProps[] = [
+    gameTab,
+    clubAndCourtsTab(sliderValue ?? MapRadius),
+    lookingToPlayTab,
+    friendsTab
   ];
 
   const [exploreCourtDropdownOptions, setExploreCourtDropdownOptions] =
-    useState<DropdownItemProps>(exploreCourtDropdown);
+    useState<DropdownItemProps[]>(DefaultExploreCourtDropdown);
 
   useEffect(() => {
-    const exploreCourtDropdown = [
-      {
-        id: '1',
-        label: Labels.exploreScreen.Games,
-        icon: <Games />,
-      },
-      {
-        id: '2',
-        label: Labels.exploreScreen.CourtAndClub,
-        subtitle: `Within ${Math.round(sliderValue || MapRadius)} miles radius`,
-        icon: <ClubAndCourts />,
-      },
-      {
-        id: '3',
-        label: Labels.exploreScreen.LookingToPlay,
-        icon: <LookingToPlayIcon />,
-      },
-      {
-        id: '4',
-        label: Labels.exploreScreen.Friends,
-        icon: <Friends />,
-      },
+    var exploreCourtDropdown = [
+      gameTab,
+      clubAndCourtsTab(sliderValue ?? MapRadius),
+      lookingToPlayTab,
     ];
+    if(!isGuestLogin){
+      exploreCourtDropdown.push(friendsTab)
+    }
     setExploreCourtDropdownOptions(exploreCourtDropdown);
+
   }, [sliderValue, MapRadius]);
 
   const navigation = useNavigation();

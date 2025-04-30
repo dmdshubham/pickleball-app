@@ -25,7 +25,7 @@ import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
-import { BRACKET_PICKUP_PICKLEBALL, EXPLORE_FEED } from '@constants/screens';
+import { BRACKET_PICKUP_PICKLEBALL, EXPLORE_FEED, GAME_DETAILS } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -53,6 +53,7 @@ import PublicGameCard from './PublicGameCard';
 import CalendarDateSelectModal from '@components/CalendarModal';
 import { DateData } from 'react-native-calendars';
 import PaginationFooter from '@components/PaginationFooter';
+import { Labels } from '@constants/labels';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { requestPermission } from '@utils/authUtils';
@@ -254,6 +255,13 @@ const GameFeed = () => {
     });
   };
 
+  const openMySchedule = () => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+    }
+  };
+
   const handleClose = () => {
     getFilteredCourtList(location);
     setIsVisibleGamesFilter(false);
@@ -339,21 +347,44 @@ const GameFeed = () => {
     });
   };
 
+  const onPressGameCard = (
+    gameId: string,
+    isOrganizer: boolean,
+    gameDayId: string,
+  ) => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    }
+    else{
+      navigate(GAME_DETAILS, {
+        gameId: gameId,
+        isOrganizer: isOrganizer,
+        gameDayId: gameDayId,
+        routeFrom: Labels.exploreScreen.nearByGames,
+      });
+    }
+  };
+
   const renderGame = ({ item }) => {
-    return <PublicGameCard item={item} />;
+    return <PublicGameCard 
+      item={item} 
+      onPressGameCard={()=>onPressGameCard(item?.uuid, item?.is_organizer, item?.next_game_day_id)} 
+    />;
   };
 
   const listViewContent = () => (
     <View style={styles.listView}>
       <View style={styles.header}>
-        <View style={styles.headerView}>
+        <TouchableOpacity
+        onPress={openMySchedule}
+         style={styles.headerView}>
           <Text
             content="Labels.homeFeed.MySchedule"
             style={styles.headingText}
           />
           <ArrowRight />
-        </View>
-        <TouchableOpacity onPress={() => navigate(BRACKET_PICKUP_PICKLEBALL)}>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={createGame}>
           <Text
             content={'Labels.homeFeed.AddGame'}
             style={[styles.headingText, { color: Color.arcticLime }]}
