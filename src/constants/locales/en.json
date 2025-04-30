@@ -417,6 +417,7 @@
       "NoPlayer": "No players available for a game right now",
       "NoFriends": "No friends available right now",
       "NoUserForBlock": "There are no users to block right now.",
+      "NoGroups": "There are no groups right now.",
       "LessThanHour": "Less than an hour ago",
       "Games_near_you": "Games nearby",
       "Tournaments_near_you": "Tournaments nearby",
@@ -651,7 +652,6 @@
       "showAgeToPublic": "Show age to public",
       "self": "Self",
       "noRatingInShort": "NR"
-
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -807,6 +807,7 @@
       "searchPlayers": "Search by players",
       "searchUser": "Search by user",
       "searchByName": "Search by name",
+      "SearchByGroup": "Search by group",
       "suggested": "Suggested",
       "othersToFollow": "Others people to follow",
       "contactAddressBook": "Contact from your address book",

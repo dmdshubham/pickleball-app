@@ -24,6 +24,7 @@ export const PROFILE_RATING = 'ProfileRating';
 export const PROFILE_AVAILABILITY = 'ProfileAvailability';
 export const DUPR_CONNECTION = 'DuprConnection';
 export const DUPR_SUCCESS = 'DuprSuccess';
+export const MY_GROUPS = 'MyGroups';
 export const FINAL_RATINGS = 'FinalRatings';
 export const PROFILE_RATING_NAVIGATION = 'ProfileRatingNavigation';
 export const SET_STATUS = 'SetStatus';

@@ -60,6 +60,7 @@ import {
   USER_PROFILE_OTHER,
   GAME_DAY_DETAILS,
   GAME_DETAILS,
+  MY_GROUPS,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -618,7 +619,7 @@ const UserProfile = ({}) => {
                       CountInt.count0
                     }
                     label={Labels.myAccount.myGroups}
-                    onPress={() => setIsComingSoonVisible(true)}
+                    onPress={() => navigate(MY_GROUPS)}
                     style={styles.topOptionsView}
                     labelStyle={styles.topOptionLabelStyle}
                   />
