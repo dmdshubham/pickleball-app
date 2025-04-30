@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Linking, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
@@ -9,6 +9,7 @@ import {
   DateFormat,
   MapRadius,
   SkillLevelRange,
+  Timeout,
 } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import { ArrowRight } from '@assets/images';
@@ -39,7 +40,7 @@ import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
-import { SliderValues } from '@enums/ENUM';
+import { Affirmatives, SliderValues } from '@enums/ENUM';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import LeftArrow from '@assets/images/leftArrow';
@@ -53,6 +54,9 @@ import CalendarDateSelectModal from '@components/CalendarModal';
 import { DateData } from 'react-native-calendars';
 import PaginationFooter from '@components/PaginationFooter';
 import { Labels } from '@constants/labels';
+import useLocationPermission from '@hooks/useLocationPermission';
+import { getCurrentPosition } from '@utils/commonUtils';
+import { requestPermission } from '@utils/authUtils';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -68,6 +72,10 @@ const GameFeed = () => {
   const [dateAndTime, setDateAndTime] = useState<string>('Labels.brackets.now');
   const [pageCount, setPageCount] = useState<Number>(CountInt.count1);
   const [requestLoadMore, setRequestLoadMore] = useState<boolean>(false);
+  const [askLocationPermission, setAskLocationPermission] = useState(false);
+  const [showPermissionGranted, setShowPermissionGranted] = useState(false);
+  const [isLocationAccessPopupOpened, setIsLocationAccessPopupOpened] =
+    useState(false);
 
   const { getGameCourtList, nearByGameData } = useExploreGame();
   const isGuestLogin = isGuestUser();
@@ -94,16 +102,71 @@ const GameFeed = () => {
     page,
     hasMore,
   } = useNearByGame();
+
+  const hasPermission = useLocationPermission();
+
+  const fetchLocation = useCallback(async () => {
+    try {
+      const position = await getCurrentPosition();
+      setLocation(position);
+    } catch (error) {}
+  }, []);
+
+  const isHasPermissionCanBeCheck = useMemo(
+    () => Boolean(hasPermission) === hasPermission,
+    [hasPermission],
+  );
+
+  const checkGrantLocationPermission = async () => {
+    const isLocationPermission = await requestPermission();
+    if (
+      hasPermission &&
+      isLocationPermission !== Affirmatives.YES &&
+      isLocationAccessPopupOpened
+    ) {
+      setTimeout(() => {
+        setShowPermissionGranted(true);
+      }, Timeout.timeout1Sec);
+    }
+  };
+
+  const checkLocationPermission = async () => {
+    const isLocationPermission = await requestPermission();
+    if (
+      isHasPermissionCanBeCheck &&
+      !hasPermission &&
+      isLocationPermission !== Affirmatives.YES
+    ) {
+      setIsLocationAccessPopupOpened(true);
+      setAskLocationPermission(true);
+    }
+  };
+
   useEffect(() => {
-    const params = {
-      page: CountInt.count1,
-      limit: CountInt.count10,
-      date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
-      lat: location?.latitude,
-      long: location?.longitude,
-    };
-    getNearByGame(params);
-  }, [date]);
+    if (hasPermission) {
+      fetchLocation();
+      checkGrantLocationPermission();
+    }
+    setTimeout(() => {
+      checkLocationPermission();
+    }, Timeout.timeout4Sec);
+  }, [hasPermission]);
+
+  useEffect(() => {
+    if (location) {
+      const params = {
+        page: CountInt.count1,
+        limit: CountInt.count10,
+        date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      };
+
+      if (location?.latitude) {
+        (params.lat = location?.latitude), (params.long = location?.longitude);
+      }
+
+      getNearByGame(params);
+    }
+  }, [date, location]);
 
   useFocusEffect(
     useCallback(() => {
@@ -258,9 +321,10 @@ const GameFeed = () => {
         page: page + CountInt.count1,
         limit: CountInt.count10,
         date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
-        lat: location?.latitude,
-        long: location?.longitude,
       };
+      if (location?.latitude) {
+        (params.lat = location?.latitude), (params.long = location?.longitude);
+      }
       getNearByGame(params);
     }
   };
