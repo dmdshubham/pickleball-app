@@ -655,13 +655,10 @@ const UserProfile = ({}) => {
                   }
                   label={Labels.myAccount.clubsNCourts}
                   onPress={() => {
-                    navigate(GAME_FEED);
-
-                    setTimeout(() => {
-                      navigate(EXPLORE_FEED, {
-                        isUser: true,
-                      });
-                    }, Timeout.timeout0);
+                    navigate(GAME_FEED, {
+                      screen: EXPLORE_FEED,
+                      params: { isUser: true },
+                    });
                   }}
                   style={styles.topOptionsView}
                 />
