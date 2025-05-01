@@ -4,6 +4,7 @@
 #import <Firebase.h>
 #import <RNBranch/RNBranch.h>
 #import <React/RCTLinkingManager.h>
+#import <RNPusherPushNotifications.h>
 
 @implementation AppDelegate
 
@@ -51,6 +52,19 @@
                   continueUserActivity:userActivity
                     restorationHandler:restorationHandler];
 }
+
+- (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
+     NSLog(@"Registered for remote with token: %@", deviceToken);
+     [[RNPusherPushNotifications alloc] setDeviceToken:deviceToken];
+   }
+
+   - (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler {
+     [[RNPusherPushNotifications alloc] handleNotification:userInfo];
+   }
+
+   -(void)application:(UIApplication *)application didFailToRegisterForRemoteNotificationsWithError:(NSError *)error {
+     NSLog(@"Remote notification support is unavailable due to error: %@", error.localizedDescription);
+   }
 
 - (NSURL *)bundleURL
 {
