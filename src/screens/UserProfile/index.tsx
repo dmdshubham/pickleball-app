@@ -665,8 +665,10 @@ const UserProfile = ({}) => {
                 />
                 <SettingItem
                   label={Labels.myAccount.ghostMode}
-                  value={false}
-                  onPress={() => navigate(GHOST_MODE)}
+                  value={userData?.ghost_mode}
+                  onPress={() =>
+                    navigate(GHOST_MODE, { ghostMode: userData?.ghost_mode })
+                  }
                 />
                 <View style={styles.duprHeraderRow}>
                   <DuprLogoNew />

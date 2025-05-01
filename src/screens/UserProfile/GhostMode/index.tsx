@@ -13,16 +13,27 @@ import { goBack } from '@utils/navUtils';
 import { t } from 'i18next';
 import { StatusBar, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
+import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
-const GhostMode = () => {
-  const [isGhostMode, setIsGhostMode] = useState<boolean>(false);
+const GhostMode = ({route}) => {
+  const [isGhostMode, setIsGhostMode] = useState<boolean>(route?.params?.ghostMode);
+    const { updateUserDetailAPI, loading } = useUpdateUserDetails();
+  
   const copyLink = () => {
     Clipboard.setString('link');
     ShowGlobalToast('Copied!', ToastEnumType.success);
   };
+  useEffect(() => {
+    const params = {
+        ghost_mode: isGhostMode
+    }
+    updateUserDetailAPI(params);
+  },[isGhostMode]);
+
   return (
     <CommonSafeAreaView style={{ flex: 1, backgroundColor: 'black' }}>
       <StatusBar backgroundColor={Color.chineseBlack} />
@@ -32,6 +43,7 @@ const GhostMode = () => {
         title={t('Buttons.BACK')}
         containerStyle={{ backgroundColor: Color.chineseBlack }}
       />
+      <ActivityIndicatorComponent visible={loading} />
       <View style={{ marginHorizontal: Spacing.medium4 }}>
         <View style={styles.container}>
           <Text
