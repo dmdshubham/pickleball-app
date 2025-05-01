@@ -1,0 +1,70 @@
+import { StyleSheet } from 'react-native';
+import {
+  Alignment,
+  BorderRadius,
+  Color,
+  Flex,
+  Fonts,
+  FontSizes,
+  Height,
+  ResizeMode,
+  Spacing,
+  windowHeight,
+  windowWidth,
+} from '@constants/common';
+
+export const MyGroupsStyles = StyleSheet.create({
+  container: {
+    flex: Flex.flex1,
+    backgroundColor: Color.chineseBlack,
+  },
+  innerView: {
+    backgroundColor: Color.jetBlack,
+  },
+  listItemStyle: {
+    width: windowWidth - Spacing.xLarge3,
+  },
+  imageViewStyle: {
+    paddingVertical: Spacing.xxSmall,
+  },
+  itemBannerStyle: {
+    resizeMode: ResizeMode.cover,
+  },
+  loaderContainer: {
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    backgroundColor: Color.transparentLightBlack,
+    height: windowHeight - Spacing.spacing200,
+  },
+  headerTitle: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    marginLeft: Spacing.large2,
+  },
+  headerContainer: {
+    backgroundColor: Color.chineseBlack,
+  },
+  headerRightView: {
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    height: Height.height32,
+    width: Height.height32,
+    borderRadius: BorderRadius.medium4,
+    backgroundColor: Color.arcticLime,
+  },
+  searchContainer: {
+    padding: Spacing.large2,
+    paddingBottom: Spacing.xxSmall,
+    backgroundColor: Color.jetBlack,
+  },
+  searchBox: {
+    height: Height.height48,
+  },
+  searchTitle: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    marginLeft: Spacing.large2,
+  },
+});
