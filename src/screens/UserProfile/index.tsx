@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
@@ -60,6 +59,7 @@ import {
   USER_PROFILE_OTHER,
   GAME_DAY_DETAILS,
   GAME_DETAILS,
+  GHOST_MODE,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -665,12 +665,7 @@ const UserProfile = ({}) => {
                 <SettingItem
                   label={Labels.myAccount.ghostMode}
                   value={false}
-                  onPress={async () => {
-                    setIsComingSoonVisible(true);
-                    // TODO: just for the testing purpose trigger the paywall
-                    // time being commenting out and actual functionality will add lateron
-                    // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.GHOST_MODE)
-                  }}
+                  onPress={() => navigate(GHOST_MODE)}
                 />
                 <View style={styles.duprHeraderRow}>
                   <DuprLogoNew />
