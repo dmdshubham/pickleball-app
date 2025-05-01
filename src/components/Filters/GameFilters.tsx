@@ -1,56 +1,46 @@
 import React, { useEffect, useState, useMemo, useCallback, memo } from 'react';
 import { View, TouchableOpacity } from 'react-native';
-import { useSelector } from 'react-redux';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import Text from '../../components/Text';
 import { CloseYellow } from '@assets/images';
 import { Labels } from '@constants/labels';
 import { CourtFilterSliderValues } from '@enums/ENUM';
-import { RootState } from '@redux/store';
 import { GameFiltersProps } from '@apis/Types';
 import globalStyles from '@styles/globalStyles';
 import {
   FontSizes,
   Fonts,
   HitSlop,
-  Length,
   TimeInSeconds,
 } from '../../constants/common';
 import { styles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
-import RNCheckBox from '@components/Checkbox';
-import {
-  courtAccessItems,
-  filterClubOrCourtData,
-  filterCourtNumber,
-  filterGameTypeOptions,
-} from '../../data/DummyDataList';
+import { filterGameTypeOptions } from '../../data/DummyDataList';
 import { useAmenities } from '@redux/hooks/useAmenities';
 import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
 import MultiSliderComponent from '@components/MultiSlider';
+import ToggleOptions from '@screens/BracketBuilder/components/ToggleOption';
 const GameFilters = ({
   handleClose,
   sliderValue,
   setSliderValue,
-  setSelectedAmenities,
-  setSelectedSurfaceFeatures,
-  selectedNumber,
-  setSelectedNumber,
   selectedGameTypes,
   setSelectedGameTypes,
   setAgeRange,
   setRatingRange,
-  setSelectedAccess,
-  setSelectedCourtType,
 }: GameFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
-  const [courtFilters, setGameFilters] = useState(filterCourtNumber);
+  const [isDuprCountMatches, setIsDuprCountMatches] = useState(false);
 
   const { getAmenitiesData } = useAmenities();
   const { getCourtType, getCourtSurface } = useNetlinesAndSurfaces();
-
+  const minimumRating = 1;
+  const maximumRating = 8;
+  const minimumAge = 10;
+  const maximumAge = 80;
+  const rangeStep = 0.5;
   useEffect(() => {
     getAmenitiesData();
     getCourtType(), getCourtSurface();
@@ -65,47 +55,12 @@ const GameFilters = ({
   }, [resetRating]);
 
   const clearSelections = () => {
-    // setSliderValue(CourtFilterSliderValues.MIN);
-    // setSelectedAmenities([]);
-    // setSelectedCourtType([]);
-    // setSelectedSurfaceFeatures([]);
-    // setSelectedAccess('');
-    // setGameFilters(filterCourtNumber);
     setSelectedGameTypes([]);
   };
 
-  const { amenities } = useSelector(
-    (state: RootState) => state?.reducer?.amenities,
-  );
-  const { courtType, courtSurface } = useSelector(
-    (state: RootState) => state?.reducer?.netlines,
-  );
-
-  const handleSelectedGameTypes = useCallback((item: Item) => {
-    console.log('>>>item', item);
+  const handleSelectedGameTypes = useCallback(item => {
     setSelectedGameTypes(item);
   }, []);
-
-  const handleToggleItem = (id: number) => {
-    setSelectedNumber(id);
-    setGameFilters(prevFilters =>
-      prevFilters.map(item => ({
-        ...item,
-        isChecked: item.id === id,
-      })),
-    );
-  };
-
-  useEffect(() => {
-    if (selectedNumber) {
-      setGameFilters(prevFilters =>
-        prevFilters.map(item => ({
-          ...item,
-          isChecked: item.id === selectedNumber,
-        })),
-      );
-    }
-  }, [selectedNumber]);
 
   return (
     <ModalView onRequestClose={handleClose}>
@@ -161,19 +116,19 @@ const GameFilters = ({
                 initialValue={CourtFilterSliderValues.MIN}
               />
             </View>
-
             <MultiSliderComponent
-              multisliderTitle={'Age'}
-              min={10}
-              max={80}
+              multisliderTitle={'Labels.onboarding.Age'}
+              min={minimumAge}
+              max={maximumAge}
               onValueChange={setAgeRange}
             />
             <MultiSliderComponent
-              multisliderTitle={'Rating level'}
-              min={1}
-              max={8}
-              stepValue={0.5}
+              multisliderTitle={'Labels.setStatus.RatingLevel'}
+              min={minimumRating}
+              max={maximumRating}
+              stepValue={rangeStep}
               onValueChange={setRatingRange}
+              showDecimal={true}
             />
             <View style={styles.inputContainerStyle}>
               <AccordionSection
@@ -184,6 +139,11 @@ const GameFilters = ({
                 isAlwaysExpanded={true}
               />
             </View>
+            <ToggleOptions
+              title="Labels.scramble.duprCountMatch"
+              isToggled={isDuprCountMatches}
+              onChangeToggle={setIsDuprCountMatches}
+            />
           </ScrollView>
         </View>
       </View>
