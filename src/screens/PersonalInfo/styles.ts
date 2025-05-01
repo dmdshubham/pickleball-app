@@ -150,6 +150,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     checkBoxView: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
+      marginLeft: Spacing.small2,
     },
     width120: { width: 120 },
     rowInputWrapper: {

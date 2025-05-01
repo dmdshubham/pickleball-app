@@ -5,6 +5,7 @@ import { DefaultBoyImg, DefaultGirlImg, MessageIcon } from '@assets/images';
 import { styles } from './styles';
 import {
   Color,
+  FlexDirection,
   Fonts,
   FontSizes,
   GenderPrefix,
@@ -44,7 +45,7 @@ const TopBar = ({
   navigateToMyAccount,
   imageUrl,
   disabled,
-  gender
+  gender,
 }: props) => {
   const isGuestLogin = isGuestUser();
   const [duprSingles, setDuprSingles] = useState<number | null>(null);
@@ -57,18 +58,26 @@ const TopBar = ({
     (state: RootState) => state.reducer.getUserDetails,
   );
 
-  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false); 
-  
+  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
+
   useEffect(() => {
-      setDuprSingles(
-        fixUserDuprRating(userData?.dupr_id  ? userData?.dupr_singles : userData?.self_skill_singles?.title),
-      );
-      setDuprDoubles(
-        fixUserDuprRating(userData?.dupr_id? userData?.dupr_doubles : userData?.self_skill_doubles?.title),
-      );
-      setDuprSkinnySinglesRating(
-        fixUserDuprRating(userData?.self_skill_skinny_singles?.title),
-      );
+    setDuprSingles(
+      fixUserDuprRating(
+        userData?.dupr_id
+          ? userData?.dupr_singles
+          : userData?.self_skill_singles?.title,
+      ),
+    );
+    setDuprDoubles(
+      fixUserDuprRating(
+        userData?.dupr_id
+          ? userData?.dupr_doubles
+          : userData?.self_skill_doubles?.title,
+      ),
+    );
+    setDuprSkinnySinglesRating(
+      fixUserDuprRating(userData?.self_skill_skinny_singles?.title),
+    );
   }, [userData]);
   const { currentOffering } = useRevenueCatHook();
   return (
@@ -76,63 +85,70 @@ const TopBar = ({
       <View style={styles.container}>
         <TouchableOpacity
           onPress={navigateToMyAccount}
-          style={[
-            styles.userImgView,
-            !isGuestLogin ? { borderColor: getUserStatusColor(availabilityText) } : null,
-          ]}>
-          {imageUrl ? (
-            <Image
-              source={{ uri: imageUrl }}
-              resizeMode={ResizeMode.cover}
-              style={styles.userImageUrl}
-            />
-          ) :
-          gender === GenderPrefix.Female ? (
-            <DefaultGirlImg height={Spacing.xLarge1} width={Spacing.xLarge1}/>
-          ) : (
-            <DefaultBoyImg height={Spacing.xLarge1} width={Spacing.xLarge1}/>
-          )}
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={navigateToMyAccount}
-          style={styles.centerView}>
-          <View style={styles.directionRow}>
-            {!isGuestLogin ? 
-            <View
-              style={[
-                styles.extraStyle,
-                {
-                  bottom:
-                    availabilityText === 'Labels.setStatus.Resting'
-                      ? Spacing.xxSmall
-                      : Spacing.small3,
-                },
-              ]}>
-              {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
-                <LookingToPlay />
-              ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
-                <OnTheCourt />
-              ) : (
-                <Resting />
-              )}
-            </View> : null}
+          style={styles.subContainer}>
+          <View
+            style={[
+              styles.userImgView,
+              !isGuestLogin
+                ? { borderColor: getUserStatusColor(availabilityText) }
+                : null,
+            ]}>
+            {imageUrl ? (
+              <Image
+                source={{ uri: imageUrl }}
+                resizeMode={ResizeMode.cover}
+                style={styles.userImageUrl}
+              />
+            ) : gender === GenderPrefix.Female ? (
+              <DefaultGirlImg
+                height={Spacing.xLarge1}
+                width={Spacing.xLarge1}
+              />
+            ) : (
+              <DefaultBoyImg height={Spacing.xLarge1} width={Spacing.xLarge1} />
+            )}
+          </View>
+          <View style={styles.centerView}>
+            <View style={styles.directionRow}>
+              {!isGuestLogin ? (
+                <View
+                  style={[
+                    styles.extraStyle,
+                    {
+                      bottom:
+                        availabilityText === 'Labels.setStatus.Resting'
+                          ? Spacing.xxSmall
+                          : Spacing.small3,
+                    },
+                  ]}>
+                  {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
+                    <LookingToPlay />
+                  ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
+                    <OnTheCourt />
+                  ) : (
+                    <Resting />
+                  )}
+                </View>
+              ) : null}
+              <Text
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontSmall4}
+                content={title ?? ''}
+                color={Color.white}
+                lineHeight={Spacing.medium4}
+              />
+            </View>
             <Text
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontSmall4}
-              content={title ?? ''}
-              color={Color.white}
-              lineHeight={Spacing.medium4}
+              content={
+                !isGuestLogin
+                  ? `D: ${duprDoubles}  S: ${duprSingles}  SS: ${duprSkinnySinglesRating}`
+                  : 'Labels.homeFeed.Login_Discover'
+              }
+              color={Color.tabUnselected}
             />
           </View>
-          <Text
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontSmall4}
-            content={!isGuestLogin ? 
-              `D: ${duprDoubles}  S: ${duprSingles}  SS: ${duprSkinnySinglesRating}` :
-              'Labels.homeFeed.Login_Discover'
-            }
-            color={Color.tabUnselected}
-          />
         </TouchableOpacity>
         <TouchableOpacity
           onPress={async () => {

@@ -38,32 +38,6 @@ export const useSetTextData = () => {
   );
   const [currentTimeZone, setCurrentTimeZone] = useState<null | string>(null);
   const [allCountries, setAllcountries] = useState([]);
-
-  useEffect(() => {
-    getAllCountries();
-    getRatings();
-    getTimeZones();
-    const getCurrentTimeZone = async () => {
-      const timeZone = await Intl.DateTimeFormat().resolvedOptions().timeZone;
-      setCurrentTimeZone(timeZone);
-    };
-    getAllCountries();
-  }, []);
-
-  useEffect(() => {
-    const setAllcountry = () => {
-      const AllCountry = countries?.flatMap(
-        item =>
-          ({
-            label: item,
-            value: item,
-          }) || [],
-      );
-      setAllcountries(AllCountry);
-    };
-    setAllcountry();
-  }, [countries]);
-
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
   const [modalVisible, setModalVisible] = useState(false);
   const [profilePic, setProfilePic] = useState('');
@@ -78,28 +52,42 @@ export const useSetTextData = () => {
   const [nicknameError, setNicknameError] = useState('');
   const [isChecked, setIsChecked] = useState(true);
   const [phoneNumberVal, setPhoneNumberVal] = useState<string>('');
-
+  const [date, setDate] = useState('');
+  const [month, setMonth] = useState('');
+  const [year, setYear] = useState('');
+  const [allRating, setAllRating] = useState([]);
+  const [allTimeZones, setAllTimeZones] = useState([]);
+  const [age, setAge] = useState(null);
+  const [dob, setDOB] = useState('');
   const [address1, setAddress1] = useState<string>(userData?.address_1 ?? '');
   const [address2, setAddress2] = useState<string>(userData?.address_2 ?? '');
   const [city, setCity] = useState<string>(userData?.city ?? '');
+  const [allStatesData, setAllStatesData] = useState<Array<object> | null>([]);
+  const [zip, setZip] = useState<string>(userData?.zip ?? '');
+  const [middleNameError, setMiddleNameError] = useState<string>('');
+  const [address1Error, setAddress1Error] = useState<string>('');
+  const [address2Error, setAddress2Error] = useState<string>('');
+  const [cityError, setCityError] = useState<string>('');
+  const [statesError, setStatesError] = useState<string>('');
+  const [zipError, setZipError] = useState<string>('');
+  const [doubles, setDoubles] = useState<string>('');
+  const [singles, setSingles] = useState<string>('');
+  const [skinny, setSkinny] = useState<string>('');
+  const [id, setId] = useState<string | null>(null);
+  const [doublesId, setDoublesId] = useState<string | null>(null);
+  const [singlesId, setSinglesId] = useState<string | null>(null);
+  const [skinnyId, setSkinnyId] = useState<string | null>(null);
+
   const [states, setStates] = useState<string>(
     userData?.state ??
       (Array.isArray(allState?.states) && allState.states.length > 0
         ? { label: allState.states[0], value: allState.states[0] }
         : ''),
   );
-  const [allStatesData, setAllStatesData] = useState<string>([]);
-  const [zip, setZip] = useState<string>(userData?.zip ?? '');
-  const [middleNameError, setMiddleNameError] = useState<string>('');
   const [middleName, setMiddleName] = useState<string>(
     userData?.middle_name ?? '',
   );
 
-  const [address1Error, setAddress1Error] = useState<string>('');
-  const [address2Error, setAddress2Error] = useState<string>('');
-  const [cityError, setCityError] = useState<string>('');
-  const [statesError, setStatesError] = useState<string>('');
-  const [zipError, setZipError] = useState<string>('');
   const [nameSuffix, setNameSuffix] = useState<string>(
     userData?.name_suffix ?? SuffixList[0],
   );
@@ -118,13 +106,6 @@ export const useSetTextData = () => {
   const [country, setCountry] = useState<string>(
     userData?.country ?? countries[0],
   );
-  const [doubles, setDoubles] = useState<string>('');
-  const [singles, setSingles] = useState<string>('');
-  const [skinny, setSkinny] = useState<string>('');
-  const [id, setId] = useState<string | null>(null);
-  const [doublesId, setDoublesId] = useState<string | null>(null);
-  const [singlesId, setSinglesId] = useState<string | null>(null);
-  const [skinnyId, setSkinnyId] = useState<string | null>(null);
   const [isLastNameShow, setIsLastNameShow] = useState<boolean>(
     userData?.show_only_first_initial_of_last_name_to_public ?? false,
   );
@@ -136,6 +117,34 @@ export const useSetTextData = () => {
   );
 
   useEffect(() => {
+    getAllCountries();
+    getRatings();
+    getTimeZones();
+    const getCurrentTimeZone = async () => {
+      const timeZone = await Intl.DateTimeFormat().resolvedOptions().timeZone;
+      setCurrentTimeZone(timeZone);
+    };
+    getCurrentTimeZone();
+  }, []);
+
+  useEffect(() => {
+    lookUpRatings?.map(item => {
+      if (item?.id == userData?.self_skill_doubles_id) {
+        setDoubles(item?.title);
+        setDoublesId(item?.id);
+      }
+      if (item?.id == userData?.self_skill_singles_id) {
+        setSingles(item?.title);
+        setSinglesId(item?.id);
+      }
+      if (item?.id == userData?.self_skill_skinny_singles_id) {
+        setSkinny(item?.title);
+        setSkinnyId(item?.id);
+      }
+    });
+  }, [userData]);
+
+  useEffect(() => {
     if (lookupTimezone) {
       lookupTimezone.map(timeZone => {
         if (timeZone?.iana_tz_identifier == currentTimeZone) {
@@ -145,14 +154,19 @@ export const useSetTextData = () => {
     }
   }, [currentTimeZone]);
 
-  const [date, setDate] = useState('');
-  const [month, setMonth] = useState('');
-  const [year, setYear] = useState('');
-  const [allRating, setAllRating] = useState([]);
-  const [allTimeZones, setAllTimeZones] = useState([]);
-
-  const [age, setAge] = useState(null);
-  const [dob, setDOB] = useState('');
+  useEffect(() => {
+    const setAllcountry = () => {
+      const AllCountry = countries?.flatMap(
+        item =>
+          ({
+            label: item,
+            value: item,
+          }) || [],
+      );
+      setAllcountries(AllCountry);
+    };
+    setAllcountry();
+  }, [countries]);
 
   useEffect(() => {
     const setAllTimeZone = () => {
@@ -184,9 +198,7 @@ export const useSetTextData = () => {
   }, [lookUpRatings, lookupTimezone]);
 
   useEffect(() => {
-    if (userData?.country !== country) {
-      getAllState({ country: country });
-    }
+    getAllState({ country: country });
   }, [country]);
 
   useEffect(() => {
@@ -203,27 +215,12 @@ export const useSetTextData = () => {
             value: item,
           }) || [],
       );
+
       setAllStatesData(AllState);
     };
     setAllState();
   }, [allState]);
-
-  useEffect(() => {
-    lookUpRatings?.map(item => {
-      if (item?.id == userData?.self_skill_doubles_id) {
-        setDoubles(item?.title);
-        setDoublesId(item?.id);
-      }
-      if (item?.id == userData?.self_skill_singles_id) {
-        setSingles(item?.title);
-        setSinglesId(item?.id);
-      }
-      if (item?.id == userData?.self_skill_skinny_singles_id) {
-        setSkinny(item?.title);
-        setSkinnyId(item?.id);
-      }
-    });
-  }, [userData]);
+  console.log('AllState---', allState, country);
 
   const handleOnChange = (field: string, value: string) => {
     switch (true) {
