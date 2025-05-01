@@ -1,4 +1,5 @@
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
+import { MyGroupItemProps } from '@components/MyGroupCard/Types';
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { GameDayTypeProps } from '@screens/BracketBuilder/types';
 import { ReactNode, RefObject } from 'react';
@@ -9,6 +10,12 @@ import MapView, { LongPressEvent, MapViewProps } from 'react-native-maps';
 export interface TourneyState {
   tourneyList: EventTourneyItemProps[];
   leaguesList: EventTourneyItemProps[];
+  loading: boolean;
+  error: object | null;
+}
+
+export interface MyGroupsState {
+  myGroupsList: MyGroupItemProps[];
   loading: boolean;
   error: object | null;
 }

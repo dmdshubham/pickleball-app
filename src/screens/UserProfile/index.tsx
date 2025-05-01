@@ -60,6 +60,7 @@ import {
   GAME_DAY_DETAILS,
   GAME_DETAILS,
   GHOST_MODE,
+  MY_GROUPS,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -618,7 +619,7 @@ const UserProfile = ({}) => {
                       CountInt.count0
                     }
                     label={Labels.myAccount.myGroups}
-                    onPress={() => setIsComingSoonVisible(true)}
+                    onPress={() => navigate(MY_GROUPS)}
                     style={styles.topOptionsView}
                     labelStyle={styles.topOptionLabelStyle}
                   />
@@ -713,10 +714,8 @@ const UserProfile = ({}) => {
                     />
                   </View>
                 )}
-                <AdvertiseView
-                  customStyle={styles.adViewContainer}
-                  titleStyle={styles.adTitle}
-                />
+
+                <AdvertiseView customStyle={styles.adViewContainer} />
                 <MenuOptionItem
                   label={Labels.myAccount.yourProfile}
                   icon={<SettingIcon />}

@@ -174,12 +174,10 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.chineseBlack,
   },
   adViewContainer: {
-    backgroundColor: Color.chineseBlack,
     marginHorizontal: Spacing.xxSmall,
     marginTop: Spacing.small4,
   },
   adTitle: {
-    color: Color.white,
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontSmall2,
     lineHeight: Height.height16,

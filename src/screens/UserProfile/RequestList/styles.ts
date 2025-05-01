@@ -14,8 +14,8 @@ export const styles = StyleSheet.create({
     flexGrow: Flex.flex1,
   },
   searchView: {
-    marginHorizontal: Spacing.large3,
-    marginTop: Spacing.large3,
+    marginHorizontal: Spacing.medium4,
+    marginTop: Spacing.medium4,
   },
   marginBottom200: { marginBottom: Spacing.spacing198 },
   contentStyle: {
@@ -23,5 +23,13 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium3,
     lineHeight: Height.height24,
     color: Color.white,
+  },
+  headerStyle: {
+    fontSize: FontSizes.fontMedium3,
+    fontFamily: Fonts.workSansSemiBold,
+    color: Color.white,
+    lineHeight: Spacing.large3,
+    marginTop: Spacing.medium4,
+    marginLeft: Spacing.medium4,
   },
 });

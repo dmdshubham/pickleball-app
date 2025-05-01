@@ -1,25 +1,17 @@
-
-
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { styles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import { useExploreGame } from '@redux/hooks/useExploreGame';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
-import { EVENTS_TOURNEY, GAME_LIST } from '@constants/screens';
+import { EVENTS_TOURNEY } from '@constants/screens';
 import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, BracketBuilderEnum, PaddleCards } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import {
-  CountInt,
-  Keys,
-  pickupGameViewType,
-  Timeout,
-} from '@constants/common';
+import { CountInt, Keys, pickupGameViewType, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -46,7 +38,6 @@ import { isGuestUser } from '@utils/authRoles';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
-  const { loading } = useExploreGame(); // For near by Games
   const [location, setLocation] = useState();
   const isFocused = useIsFocused();
 
@@ -59,7 +50,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const isGuestLogin = isGuestUser();
 
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
-  const { getPickupUpcomingGameData } = useUpcomingGame();
+  const { getPickupUpcomingGameData, loading } = useUpcomingGame();
 
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
 
@@ -77,7 +68,6 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       if (location?.latitude && location?.longitude) {
         fetchHomeFeedStats(location.latitude, location.longitude);
       }
-      
     }, [location]),
   );
 
@@ -177,56 +167,56 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   const handleOnPress = item => {
     switch (item?.heading) {
-    case PaddleCards.GAMES:
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.Games,
-        });
-      }, Timeout.timeout0);
+      case PaddleCards.GAMES:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.Games,
+          });
+        }, Timeout.timeout0);
 
-      break;
+        break;
 
-    case PaddleCards.COURTS: {
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.CourtAndClub,
-        });
-      }, Timeout.timeout0);
+      case PaddleCards.COURTS: {
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
 
-      break;
-    }
-    case PaddleCards.GAME:
-      if(isGuestLogin){
-        setShowGuestModal(true)
-        return;
+        break;
       }
-      navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
-      break;
-    case PaddleCards.EVENTS:
-      navigate(EVENTS_TOURNEY);
-      break;
-    case PaddleCards.LOOKING:
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.LookingToPlay,
-        });
-      }, Timeout.timeout0);
-      break;
-    case PaddleCards.CLUBS: {
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.CourtAndClub,
-        });
-      }, Timeout.timeout0);
+      case PaddleCards.GAME:
+        if (isGuestLogin) {
+          setShowGuestModal(true);
+          return;
+        }
+        navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+        break;
+      case PaddleCards.EVENTS:
+        navigate(EVENTS_TOURNEY);
+        break;
+      case PaddleCards.LOOKING:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.LookingToPlay,
+          });
+        }, Timeout.timeout0);
+        break;
+      case PaddleCards.CLUBS: {
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
 
-      break;
-    }
-    default:
-      break;
+        break;
+      }
+      default:
+        break;
     }
   };
 

@@ -195,7 +195,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
             <Text
               content={Labels.setStatus.Set_Your_Status}
               fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontLarge4}
+              fontSize={FontSizes.fontLarge2}
             />
           </View>
 
