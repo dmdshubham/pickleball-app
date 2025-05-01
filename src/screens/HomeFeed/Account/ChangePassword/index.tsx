@@ -157,7 +157,7 @@ const ChangePassword = () => {
               }
               placeholderTextColor={Color.dimGray}
               toggleEye={toggleEyeConfirmPass}
-              label={'Labels.common.newPassword'}
+              label={'Labels.common.confirmPassword'}
               inputStyle={styles.passwordInput}
               containerStyle={styles.inputContainer}
               parentStyle={styles.parentConatiner}

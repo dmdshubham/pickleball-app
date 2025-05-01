@@ -32,11 +32,8 @@ const HelpAndSupport = () => {
   const { isForReportUser = false, userDetail } = route?.params;
   const { callContactSupport, loading, contactSupportData, error } =
     useContactSupport();
-    const {
-      handleReportUser,
-      reportUserData,
-      clearReportUserStateData,
-    } = useReportUser();
+  const { handleReportUser, reportUserData, clearReportUserStateData } =
+    useReportUser();
   const state = useSelector((state: RootState) => state);
   const { userData } = state?.reducer?.getUserDetails;
 
@@ -62,9 +59,9 @@ const HelpAndSupport = () => {
     if (isForReportUser) {
       const params = {
         email: userDetail.email,
-        description: supportVal ?? "",
-        abuser_id: userDetail.uuid
-      }
+        description: supportVal ?? '',
+        abuser_id: userDetail.uuid,
+      };
       handleReportUser(params);
     } else {
       callContactSupport({
@@ -88,7 +85,6 @@ const HelpAndSupport = () => {
           <Input
             value={isForReportUser ? userDetail?.email : userData?.email}
             onChangeText={() => {}}
-            editable={false}
             label={'Labels.common.Email'}
             containerStyle={[styles.containerStyle, styles.normalInput]}
             style={[styles.inputConatiner, styles.normalInput]}
