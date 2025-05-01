@@ -12,12 +12,13 @@ const CheckBox = ({
   setIsChecked,
   editProfile,
   content,
+  style,
 }: {
   isChecked: boolean;
   setIsChecked: (isChecked: boolean) => void;
 }) => {
   return (
-    <View style={styles.checkBoxView}>
+    <View style={[styles.checkBoxView, style]}>
       <TouchableOpacity
         activeOpacity={1}
         onPress={() => setIsChecked(!isChecked)}

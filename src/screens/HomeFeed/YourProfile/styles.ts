@@ -112,6 +112,7 @@ export const styles = StyleSheet.create({
     borderColor: Color.dimGray,
     paddingVertical: Spacing.small3,
     borderRadius: BorderRadius.medium2,
+    height: Spacing.xxxLarge3,
   },
   countryCodeText: {
     marginRight: Spacing.small2,

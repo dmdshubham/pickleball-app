@@ -211,7 +211,7 @@ export const styles = StyleSheet.create({
     color: Color.white,
   },
   container: {
-    marginHorizontal: Spacing.large3,
+    marginHorizontal: Spacing.medium4,
     marginTop: Spacing.large3,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,

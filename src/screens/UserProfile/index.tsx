@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
@@ -719,10 +718,8 @@ const UserProfile = ({}) => {
                     />
                   </View>
                 )}
-                <AdvertiseView
-                  customStyle={styles.adViewContainer}
-                  titleStyle={styles.adTitle}
-                />
+
+                <AdvertiseView customStyle={styles.adViewContainer} />
                 <MenuOptionItem
                   label={Labels.myAccount.yourProfile}
                   icon={<SettingIcon />}
