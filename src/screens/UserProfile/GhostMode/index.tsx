@@ -13,7 +13,7 @@ import { goBack } from '@utils/navUtils';
 import { t } from 'i18next';
 import { StatusBar, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
@@ -22,17 +22,25 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 const GhostMode = ({route}) => {
   const [isGhostMode, setIsGhostMode] = useState<boolean>(route?.params?.ghostMode);
     const { updateUserDetailAPI, loading } = useUpdateUserDetails();
-  
+    const isFirstRun = useRef(true);
+
   const copyLink = () => {
     Clipboard.setString('link');
     ShowGlobalToast('Copied!', ToastEnumType.success);
   };
   useEffect(() => {
+    if (isFirstRun.current) {
+        isFirstRun.current = false;
+        return;
+   
+} else {
     const params = {
         ghost_mode: isGhostMode
     }
     updateUserDetailAPI(params);
-  },[isGhostMode]);
+}
+
+  },[isFirstRun, isGhostMode]);
 
   return (
     <CommonSafeAreaView style={{ flex: 1, backgroundColor: 'black' }}>
