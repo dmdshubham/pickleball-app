@@ -814,6 +814,12 @@ export const scrambleGenderDummyData = [
   { label: 'Mens', value: 'Mens' },
 ];
 
+export const GenderOptions = [
+  { name: 'Any', id: 'Any' },
+  { name: 'Mens', id: 'M' },
+  { name: 'Womens', id: 'W' },
+];
+
 export const scrambleRepeatDummyData = [
   { label: 'Everyday', value: 'Everyday' },
   { label: 'Every Week', value: 'Every week' },

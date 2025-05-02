@@ -47,3 +47,20 @@ export interface SkillRatingProps {
   skillLevel?: skillLevelProp;
   selectionMode?: SkillSelectionMode.single | SkillSelectionMode.multiple;
 }
+
+export interface FriendsFiltersProps {
+  sliderValue?: number;
+  setSliderValue?: React.Dispatch<React.SetStateAction<number>>;
+  handleClose?: () => void;
+  selectedAgeRange?: number[];
+  setAgeRange?: React.Dispatch<React.SetStateAction<number[]>>;
+  selectedRatingRange?: number[];
+  setRatingRange?: React.Dispatch<React.SetStateAction<number[]>>;
+  selectedGender?: string[];
+  setSelectedGender?: React.Dispatch<React.SetStateAction<string[]>>;
+}
+
+export interface FilterHeaderProps {
+  handleClose: () => void;
+  clearSelections: () => void;
+}
