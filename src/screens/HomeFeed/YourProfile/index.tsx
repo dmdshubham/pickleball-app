@@ -453,6 +453,9 @@ const YourProfile = () => {
               date={date}
               month={month}
               year={year}
+              setDate={setDate}
+              setMonth={setMonth}
+              setYear={setYear}
               isChecked={isChecked}
               setIsChecked={(val) => openPaywall(val, setIsChecked)}
               editProfile={true}

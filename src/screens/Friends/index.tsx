@@ -79,7 +79,6 @@ const Friends = () => {
     invitedList,
     fetchPendingInvite,
   } = usePendingInvite();
-console.log('requestList',requestList);
 
   const {
     friendsList,

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { createStyles } from './styles';
 import DatePicker from '@components/DatePicker';
@@ -6,9 +6,12 @@ import Text from '@components/Text';
 import { AddBirthdayProps } from './types';
 import CheckYello from '@assets/images/checkYellow';
 import { commonStyles } from '@styles/globalStyles';
-import { Color, Fonts, FontSizes } from '@constants/common';
+import { Color, DateFormat, Fonts, FontSizes } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CustomeDropDown from '@components/CustomeDropDown';
+import { days, months, years } from '../../data/DummyDataList';
+import moment from 'moment';
 
 const AddBirthday = ({
   age,
@@ -17,6 +20,9 @@ const AddBirthday = ({
   date,
   month,
   year,
+  setDate,
+  setMonth,
+  setYear,
   isChecked,
   editProfile,
   setIsChecked,
@@ -24,20 +30,59 @@ const AddBirthday = ({
   const handleAgeChange = (calculatedAge: React.SetStateAction<null>) => {
     setAge(calculatedAge);
   };
+
   const { t } = useTranslation();
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
 
+  useEffect(() => {
+    if (year && month && date) {
+      const birthDate = moment(
+        `${year}-${month}-${date}`,
+        DateFormat.YYYY_MM_DD,
+      );
+      const currentAge = moment().diff(birthDate, 'years');
+      setAge(currentAge);
+      handleAgeChange(currentAge);
+      setDOB(moment(birthDate).format('YYYY-MM-DD'));
+    }
+  }, [date, month, year]);
   return (
     <View>
-      <DatePicker
-        onAgeChange={handleAgeChange}
-        setDOB={setDOB}
-        date={date}
-        month={month}
-        year={year}
-      />
+      <View style={styles.datePicker}>
+        <View style={styles.width30}>
+          <CustomeDropDown
+            data={months}
+            value={month}
+            setValue={setMonth}
+            dropDownStyle={styles.dropDownStyle}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.placeholderStyle}
+          />
+        </View>
+        <View style={styles.width30}>
+          <CustomeDropDown
+            data={days}
+            value={date}
+            setValue={setDate}
+            dropDownStyle={styles.dropDownStyle}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.placeholderStyle}
+          />
+        </View>
+        <View style={styles.width30}>
+          <CustomeDropDown
+            data={years}
+            value={year}
+            setValue={setYear}
+            dropDownStyle={styles.dropDownStyle}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.placeholderStyle}
+          />
+        </View>
+      </View>
+
       <View style={styles.checkBoxView}>
         <TouchableOpacity
           activeOpacity={1}
