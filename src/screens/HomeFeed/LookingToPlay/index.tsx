@@ -21,6 +21,8 @@ import { USER_PROFILE_OTHER } from '@constants/screens';
 import { Labels } from '@constants/labels';
 import { isGuestUser } from '@utils/authRoles';
 import SignUpModal from '@components/SignUpModal';
+import FriendsFilter from '@components/Filters/FriendsFilter';
+import { SliderValues } from '@enums/ENUM';
 
 const LookingToPlay = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
@@ -29,10 +31,15 @@ const LookingToPlay = () => {
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
+  const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
   const { friendsLookingToPlayData, getFriendsLookingToPlay, pageNum } =
     useFriendsPlay();
-  const [showGuestModal, setShowGuestModal] = useState(false);
+  const [selectedGender, setSelectedGender] = useState<number[]>([]);
 
+  const [showGuestModal, setShowGuestModal] = useState(false);
+  const [sliderValue, setSliderValue] = useState(
+    SliderValues.MIN,
+  );
   const hasPermission = useLocationPermission();
   const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
@@ -91,6 +98,11 @@ const LookingToPlay = () => {
     }
   };
 
+  const handleClose = () => {
+    setIsVisiblePlayerFilter(false);
+  };
+
+
   const noFriends = () => {
     return <NoDataComponent noDataText={'Labels.homeFeed.NoPlayer'} />;
   };
@@ -99,7 +111,7 @@ const LookingToPlay = () => {
       <CustomSearch
         handleLocationSelect={handleLocationSelect}
         toggleFilter={() => {
-          setIsComingSoonVisible(true);
+          setIsVisiblePlayerFilter(true)
         }}
         isFilterOpen={isVisibleGamesNear}
         toggleListOrMapView={() => {
@@ -134,6 +146,15 @@ const LookingToPlay = () => {
       />
        {showGuestModal ? (
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
+      ) : null}
+       {isVisiblePlayerFilter ? (
+        <FriendsFilter 
+           sliderValue={sliderValue}
+          setSliderValue={setSliderValue}
+          handleClose={handleClose}
+          selectedGender={selectedGender}
+          setSelectedGender={setSelectedGender}
+        />
       ) : null}
     </>
   );
