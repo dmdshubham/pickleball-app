@@ -1886,44 +1886,6 @@ export const TimeZoneList = [
 
 export const SuffixList = ['', 'Jr', 'Sr', 'II', 'III', 'IV', 'V'];
 export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
-export const dummyPendingResults = [
-  {
-    id: '1',
-    date: 'Sat, 13 April',
-    time: '9:00am',
-    location: 'Santa Barbara Municipal Tennis & Pickleball',
-    myResponse: 'Confirmed',
-    scores: [
-      [11, 9],
-      [4, 11],
-      [11, 8],
-    ],
-    team1: [
-      { name: 'C. Johns', profileUrl: '', confirmed: true },
-      { name: 'A. Waters', profileUrl: '', confirmed: true },
-    ],
-    team2: [
-      { name: 'S. Johns', profileUrl: '', confirmed: true },
-      { name: 'K. West', profileUrl: '', confirmed: false },
-    ],
-  },
-  {
-    id: '2',
-    date: 'Sat, 14 April',
-    time: '9:00am',
-    location: 'Santa Barbara Municipal Tennis & Pickleball',
-    myResponse: '',
-    scores: [[10, 12]],
-    team1: [
-      { name: 'C. Johns', profileUrl: '', confirmed: false },
-      { name: 'A. Waters', profileUrl: '', confirmed: true },
-    ],
-    team2: [
-      { name: 'S. Johns', profileUrl: '', confirmed: true },
-      { name: 'K. West', profileUrl: '', confirmed: true },
-    ],
-  },
-];
 
 export const tabsForCourtInfo = [
   { id: 'details', label: 'Details', icon: <CourtDetail /> },

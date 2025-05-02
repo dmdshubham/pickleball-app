@@ -246,3 +246,15 @@ export const getFinalStandings = async (game_day_id: string) => {
   );
   return response;
 };
+
+export const getPendingResultApi = async () => {
+  const url = `${API_ENDPOINTS.GET_PENDING_RESULTS}`;
+  const response = await getData(url);
+  return response;
+};
+
+export const pendingResultStatusApi = async (resultId, data) => {
+  const url = `${API_ENDPOINTS.PENDING_RESULTS_CONFIRM_STATUS}/${resultId}/confirmation-status`;
+  const response = await patchData(url, data);
+  return response;
+};

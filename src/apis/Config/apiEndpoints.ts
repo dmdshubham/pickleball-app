@@ -134,6 +134,8 @@ const API_ENDPOINTS = {
   UPDATE_GAME_DAY_STATUS: '/v1/pickup-games/invitation/game_day/',
   UPDATE_GAME_REQUEST: '/v1/pickup-games/invitation/game/',
   GET_FINAL_STANDING: `${PICKUP_GAME_ENDPOINT}/standings/final?game_day_id=`,
+  GET_PENDING_RESULTS: `${PICKUP_GAME_ENDPOINT}/recording-games/pending-results`,
+  PENDING_RESULTS_CONFIRM_STATUS: `${PICKUP_GAME_ENDPOINT}/recording-games/pending-results`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

@@ -1008,7 +1008,7 @@
       "declineTheResults": "Decline the results",
       "declineResultDesc": "You are about to decline the results. Are you sure you want to decline?",
       "pendingResults": "Pending Results",
-      "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” process in PickleballGo",
+      "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” and “Create and Play Now”  process in PickleballGo.",
       "noPendingResults": "No pending results at the moment.",
       "confirmScoreText": "The following games are not completed until ALL players in the match confirm the score.",
       "invitePLayers": "Invite players",
@@ -1037,7 +1037,9 @@
       "playingListIsFull": "The playing list if full. You’ve been added to the “Waiting” list",
       "addedToPlayingList": "Congratulations! You’ve been added to the “Playing” list.",
       "selectStatusBelowAndClickSave": "Select {{status}} below and click save to change.",
-      "minimumPlayersAdd": "A minimum number of {{minimumPlayers}} players is required to create pools. There is currently {{currentPlayerCount}} player in the Playing list"
+      "minimumPlayersAdd": "A minimum number of {{minimumPlayers}} players is required to create pools. There is currently {{currentPlayerCount}} player in the Playing list",
+      "changeYourResponse": "Change your response",
+      "waitingOthers": "Waiting for others to confirm..."
     },
     "toast": {
       "success": "Success",
