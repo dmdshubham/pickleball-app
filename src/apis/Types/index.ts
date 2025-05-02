@@ -154,4 +154,5 @@ export interface FriendsApiParam {
   long?: number;
   page?: number;
   limit?: number;
+  filterParam?: string;
 }
