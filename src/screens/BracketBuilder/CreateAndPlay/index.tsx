@@ -15,6 +15,7 @@ import {
   FontSizes,
   IconSize,
   Opacity,
+  PAYWALL_OFFERINGS,
   Percentages,
   Spacing,
   ToastEnumType,
@@ -57,6 +58,7 @@ import { Buttons } from '@constants/labels';
 import CommonAlertModal from '@components/CommonAlertModal';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { usePaywall } from '@hooks/usePaywall';
 
 type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
 
@@ -125,6 +127,7 @@ const CreateAndPlay = () => {
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
   const [openDeleteAlert, setOpenDeleteAlert] = useState<boolean>(false);
   const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
+  const { triggerPaywall } = usePaywall();
 
   useEffect(() => {
     if (deleteGameResponse || editGameResponse) {
@@ -233,6 +236,23 @@ const CreateAndPlay = () => {
     duplicatePickupGameCall(gameId);
     setOpenDuplicateAlert(false);
   };
+
+
+  const handlePaywall = (
+    offeringKey: string,
+    onAlreadySubscribed: () => void
+  ) => {
+    triggerPaywall({
+      offeringKey,
+      onAlreadySubscribed,
+    });
+  };
+
+   const onPrivetToggle = async (isEnabled: boolean) => {
+      handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES, () => {
+        setIsPrivate(isEnabled);
+      });
+    };
 
   return (
     <CommonSafeAreaView style={createAndPlayStyles.safeArea}>
@@ -345,7 +365,7 @@ const CreateAndPlay = () => {
             <ToggleOptions
               title="Labels.scramble.setPrivate"
               isToggled={isPrivate}
-              onChangeToggle={setIsPrivate}
+              onChangeToggle={onPrivetToggle}
             />
             <ToggleOptions
               title="Labels.scramble.allowPlayersToEnterScore"

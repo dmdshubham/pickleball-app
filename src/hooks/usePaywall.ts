@@ -4,6 +4,7 @@ import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 type TriggerPaywallOptions = {
   offeringKey?: string;
   onAlreadySubscribed?: () => void;
+  onClose?: () => void;
 };
 
 export const usePaywall = () => {
@@ -14,13 +15,20 @@ export const usePaywall = () => {
   const triggerPaywall = async ({
     offeringKey,
     onAlreadySubscribed,
+    onClose,
   }: TriggerPaywallOptions): Promise<boolean> => {
     if (isSubscribed) {
       onAlreadySubscribed?.();
       return false;
     }
 
-    return await presentPaywall(currentOffering, offeringKey);
+    const didSubscribe = await presentPaywall(currentOffering, offeringKey);
+
+    if (!didSubscribe) {
+      onClose?.();
+    }
+
+    return didSubscribe;
   };
 
   return { isSubscribed, triggerPaywall };
