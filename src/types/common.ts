@@ -946,3 +946,145 @@ export interface ScanQrResponseTypes {
   first_name: string;
   last_name: string;
 }
+
+export interface RecordResultMatchListPropsTypes {
+  total_records: number;
+  current_page: number;
+  page_size: number;
+  next_page: number | string;
+  prev_page: number | string;
+  results: {
+    uuid: string;
+    title: string;
+    date_time: string;
+    system_location_id: number;
+    location_description: string;
+    status: string;
+    recording_game_matches: {
+      uuid: string;
+      match_status: number;
+      match_completed_type: number;
+      date_started: string;
+      date_completed: null | number;
+      team_one_game_one_score: null | number;
+      team_one_game_two_score: null | number;
+      team_one_game_three_score: null | number;
+      team_one_game_four_score: null | number;
+      team_one_game_five_score: null | number;
+      team_two_game_one_score: null | number;
+      team_two_game_two_score: null | number;
+      team_two_game_three_score: null | number;
+      team_two_game_four_score: null | number;
+      team_two_game_five_score: null | number;
+      format_id: number;
+      score_format_id: number;
+      player_group_id: number;
+      module_for: number;
+      team_one_player_one_uuid: string | null;
+      team_one_player_two_uuid: string | null;
+      team_two_player_one_uuid: null | string;
+      team_two_player_two_uuid: null | string;
+      game_one_status: number;
+      game_two_status: null | number;
+      game_three_status: null | number;
+      game_four_status: null | number;
+      game_five_status: null | number;
+      game_one_end_date: null | number;
+      game_two_end_date: null | number;
+      game_three_end_date: null | number;
+      game_four_end_date: null | number;
+      game_five_end_date: null | number;
+      score_format_max_games: number;
+      score_format_game_best: number;
+      score_format_game_best_out_of: number;
+      score_format_game1_max: number;
+      score_format_game1_win_by: number;
+      score_format_game2_max: number;
+      score_format_game2_win_by: number;
+      score_format_game3_max: number;
+      score_format_game3_win_by: number;
+      score_format_game4_max: number;
+      score_format_game4_win_by: number;
+      score_format_game5_max: number;
+      score_format_game5_win_by: number;
+      team_one_player_one_first_name: string;
+      team_one_player_two_first_name: null | string;
+      team_two_player_one_first_name: null | string;
+      team_two_player_two_first_name: null | string;
+      team_one_player_one_last_name: string;
+      team_one_player_two_last_name: null | string;
+      team_two_player_one_last_name: null | string;
+      team_two_player_two_last_name: null | string;
+      team_one_player_one_picture: string;
+      team_one_player_two_picture: null | string;
+      team_two_player_one_picture: null | string;
+      team_two_player_two_picture: null | string;
+      skip_send_to_dupr: boolean;
+      recording_game_uuid: string;
+      team_one_player_one_confirmed_status: string;
+      team_one_player_two_confirmed_status: string;
+      team_two_player_one_confirmed_status: string;
+      team_two_player_two_confirmed_status: string;
+      team_one_player_one_confirmation_date: null | string;
+      team_one_player_two_confirmation_date: null | string;
+      team_two_player_one_confirmation_date: null | string;
+      team_two_player_two_confirmation_date: null | string;
+    }[];
+  };
+}
+
+export interface RecordMatchUpdateProps {
+  match_uuid: string;
+  record_game_uuid: string;
+  match_status: number;
+  match_completed_type: number;
+  scores: {
+    team_one_game_1_score: number;
+    team_one_game_2_score: number;
+    team_one_game_3_score: number;
+    team_one_game_4_score: number;
+    team_one_game_5_score: number;
+    team_two_game_1_score: number;
+    team_two_game_2_score: number;
+    team_two_game_3_score: number;
+    team_two_game_4_score: number;
+    team_two_game_5_score: number;
+  };
+  format_id: number;
+  score_format_id: number;
+  game_one_status: string;
+  game_two_status: string;
+  game_three_status: string;
+  game_four_status: string;
+  game_five_status: string;
+  game_one_end_date: string;
+  game_two_end_date: string;
+  game_three_end_date: string;
+  game_four_end_date: string;
+  game_five_end_date: string;
+  player_one_info: {
+    name: string;
+    profile: string;
+    uuid: string;
+    fixed: boolean;
+  };
+  player_two_info: {
+    name: string;
+    profile: string;
+    uuid: string;
+    fixed: boolean;
+  };
+  player_three_info: {
+    name: string;
+    profile: string;
+    uuid: string;
+    fixed: boolean;
+  };
+  player_four_info: {
+    name: string;
+    profile: string;
+    uuid: string;
+    fixed: boolean;
+  };
+  match_players_uuid: string[];
+}

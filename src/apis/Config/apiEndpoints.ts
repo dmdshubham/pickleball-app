@@ -134,6 +134,17 @@ const API_ENDPOINTS = {
   UPDATE_GAME_DAY_STATUS: '/v1/pickup-games/invitation/game_day/',
   UPDATE_GAME_REQUEST: '/v1/pickup-games/invitation/game/',
   GET_FINAL_STANDING: `${PICKUP_GAME_ENDPOINT}/standings/final?game_day_id=`,
+  CREATE_RECORD_GAMES: `/${PICKUP_GAME_ENDPOINT}/recording-games`,
+  CREATE_RECORD_GAME_MATCH: `/${PICKUP_GAME_ENDPOINT}/recording-games`,
+  DELETE_RECORD_MATCH: `/${PICKUP_GAME_ENDPOINT}/recording-games/recording-match`,
+  RECORD_GAME_MATCH_LIST: `/${PICKUP_GAME_ENDPOINT}/recording-games/recording-match`,
+  RECORD_GAME_ADD_PLAYERS: `/${PICKUP_GAME_ENDPOINT}/recording-games/recording-match/players`,
+  RECORD_GAMES_CHANGE_PLAYER:`/${PICKUP_GAME_ENDPOINT}/recording-games/recording-match/players/change`,
+  RECORD_GAME_SWAP_PLAYER:`/${PICKUP_GAME_ENDPOINT}/recording-games/recording-match/players/swap`,
+  CLONE_RECORD_GAME_MATCH:`/${PICKUP_GAME_ENDPOINT}/recording-games/matches`,
+  RECORD_GAME_UPDATE_SCORE_FORMAT:`/${PICKUP_GAME_ENDPOINT}/recording-games/recording-match/score-format/update`,
+  COMPLETE_RECORD_GAME_DAY: `/${PICKUP_GAME_ENDPOINT}/recording-games/recording-match/completeGameDay`,
+  UPDATE_RECORD_GAME_MATCH_SCORE: `/${PICKUP_GAME_ENDPOINT}/recording-games/recording-match/score/update`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

@@ -22,7 +22,7 @@ export const STORAGE_KEYS = Object.freeze({
 
 export const MapType = Object.freeze({
   HYBRID: 'hybrid',
-  STANDARD: 'standard'
+  STANDARD: 'standard',
 });
 
 export const SliderValues = {
@@ -234,6 +234,7 @@ export enum RequestMethodsEnum {
   POST = 'POST',
   PATCH = 'PATCH',
   DELETE = 'DELETE',
+  HEAD = 'HEAD'
 }
 
 export const SearchLocationFilter = Object.freeze({
@@ -305,7 +306,7 @@ export enum BracketBuilderEnum {
   ACTIVE = 'Active',
   ANY = 'Any',
   FINAL = 'final',
-  INVITE = 'invite'
+  INVITE = 'invite',
 }
 
 export enum BracketFormatEnum {
@@ -324,7 +325,7 @@ export enum BracketFormatEnum {
   DONE = 'Done',
   CONTINUE = 'Continue',
   DRAG_PLAYER_COMPONENT = 'drag player component',
-  SUBSTITUTE_PLAYER_COMPONENT = 'Substitue player component',
+  SUBSTITUTE_PLAYER_COMPONENT = 'Substitute player component',
   BASIC_INFO = 'BasicInfo',
 }
 
@@ -371,7 +372,7 @@ export enum LeaderBoardTableEnums {
   EARNED_AGAINST = 'E-A',
   POINTS_PERCENT = 'P%',
   WIN_PERCENT = 'W%',
-  POOL = 'Pool'
+  POOL = 'Pool',
 }
 
 export enum TeamsEnum {
@@ -472,6 +473,15 @@ export enum CourtDetailTabsEnum {
 
 export enum ScrollableTabsEnum {
   NO_REPLY = 'No Reply',
-  NOT_PLAYING = 'Not Playing'
+  NOT_PLAYING = 'Not Playing',
 }
 
+export enum RecordGameStatusEnum {
+  RecordGameComplete = 'COMPLETE_RECORD_GAME_STATUS',
+}
+
+export enum TypeOfKeyEnum {
+  number= 'number',
+  string = 'string',
+  null = 'null'
+}

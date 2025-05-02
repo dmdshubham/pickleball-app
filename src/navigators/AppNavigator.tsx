@@ -64,6 +64,7 @@ import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
 import UserProfileOther from '@screens/UserProfileOther';
 import PendingResults from '@screens/UserProfile/PendingResults';
 import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
+import UpdateRecordGameScore from '@screens/BracketBuilder/updateRecordGameScore';
 
 const AppStack = createStackNavigator();
 
@@ -251,6 +252,10 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.PENDING_RESULTS}
         component={PendingResults}
+      />
+      <AppStack.Screen
+        name={screens.UPDATE_RECORD_GAME_SCORE}
+        component={UpdateRecordGameScore}
       />
     </AppStack.Navigator>
   );

@@ -44,6 +44,7 @@ import {
   GAME_DETAILS,
   GAME_DAY_DETAILS,
   CREATE_AND_PLAY,
+  RECORD_YOUR_GAMES,
 } from '@constants/screens';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { isGuestUser } from '@utils/authRoles';
@@ -283,13 +284,22 @@ const MyGames = () => {
     isOrganizer: boolean,
     gameDayId: string,
     category_id: number,
+    format_id: number,
   ) => {
-    navigate(GAME_DETAILS, {
-      gameId: gameId,
-      isOrganizer: isOrganizer,
-      gameDayId: gameDayId,
-      categoryId: category_id,
-    });
+    if (category_id === CountInt.count3) {
+      navigate(RECORD_YOUR_GAMES, {
+        routeFrom: MY_GAMES,
+        recordGameId: gameId,
+        recordGameType: format_id === CountInt.count1 ? 'Doubles' : 'Singles',
+      });
+    } else {
+      navigate(GAME_DETAILS, {
+        gameId: gameId,
+        isOrganizer: isOrganizer,
+        gameDayId: gameDayId,
+        categoryId: category_id,
+      });
+    }
   };
 
   const _handleUpdateRequestStatus = useCallback(
@@ -537,7 +547,8 @@ const MyGames = () => {
                     item?.upcoming_game_days?.[0]?.uuid
                       ? item?.upcoming_game_days?.[0]?.uuid
                       : item?.past_game_days?.[0]?.uuid,
-                    item.category_id,
+                    item?.category_id,
+                    item?.format_id,
                   )
                 }
                 isNeverRepeated={

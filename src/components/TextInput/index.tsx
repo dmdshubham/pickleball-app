@@ -8,6 +8,7 @@ import {
   ViewStyle,
   InputAccessoryView,
   Keyboard,
+  Platform
 } from 'react-native';
 import {
   Alignment,

@@ -28,6 +28,7 @@ import {
   Length,
   Opacity,
   PointValue,
+  Spacing,
   Timeout,
 } from '@constants/common';
 import { ANIMATION_TYPE } from '@constants/enum';
@@ -44,6 +45,7 @@ import { t } from 'i18next';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList } from 'react-native-gesture-handler';
 import PlayerStatusBadge from '../PlayerStatusBadge';
+import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
 
 const PlayerSearchModal = ({
   onPressNext,
@@ -56,6 +58,11 @@ const PlayerSearchModal = ({
   onPressBlankSubstitution,
   setSearchSelectedFriends,
   selectedFriends,
+  isShowAddButton,
+  onPressAdd,
+  addedPlayers,
+  isShowUnnamedSub = true,
+  isPickleBallPlayerSearch = false,
 }: PlayerSearchModalProps) => {
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
@@ -73,9 +80,24 @@ const PlayerSearchModal = ({
     setPage,
   } = usePickleballSearchUser();
 
+  const {
+    pickleballPlayerData,
+    getPickleballPlayerList,
+    hasMoreData: hasMorePlayerData,
+    loadingMore: isLoadingMore,
+    loadMoreUser: isLoadMoreUser,
+    page: isPage,
+    setPage: isSetPage,
+    loading: isLoading,
+  } = usePickleballSearchPlayer();
+
   useEffect(() => {
-    setFilteredList(pickleballUserData);
-  }, [pickleballUserData, loading]);
+    if (isPickleBallPlayerSearch) {
+      setFilteredList(pickleballPlayerData);
+    } else {
+      setFilteredList(pickleballUserData);
+    }
+  }, [pickleballUserData, loading, isLoading, pickleballPlayerData, isPickleBallPlayerSearch]);
 
   const debounceTimeout = useRef<NodeJS.Timeout | null>(null);
 
@@ -99,8 +121,13 @@ const PlayerSearchModal = ({
   }, [searchText, updateDebouncedText]);
 
   useEffect(() => {
-    loadMoreUser();
-  }, []);
+    if (isPickleBallPlayerSearch) {
+      isLoadMoreUser();
+    } else {
+      loadMoreUser();
+    }
+  }, [isPickleBallPlayerSearch]);
+
   const onChangeText = (text: string) => {
     const q = text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');
     setSearchText(q);
@@ -108,23 +135,39 @@ const PlayerSearchModal = ({
 
   useFocusEffect(
     useCallback(() => {
-      getPickleballUserList(page, debouncedSearchText);
-    }, [page]),
+      if (isPickleBallPlayerSearch) {
+        getPickleballPlayerList(isPage, debouncedSearchText);
+      } else {
+        getPickleballUserList(page, debouncedSearchText);
+      }
+    }, [page, isPage, isPickleBallPlayerSearch]),
   );
 
   useEffect(() => {
-    setPage(CountInt.count1);
-    getPickleballUserList(CountInt.count1, debouncedSearchText);
-  }, [debouncedSearchText]);
+    if (isPickleBallPlayerSearch) {
+      isSetPage(CountInt.count1);
+      getPickleballPlayerList(CountInt.count1, debouncedSearchText);
+    } else {
+      setPage(CountInt.count1);
+      getPickleballUserList(CountInt.count1, debouncedSearchText);
+    }
+  }, [debouncedSearchText, isPickleBallPlayerSearch]);
 
   const resetMomentumFlag = () => {
     onEndReachedCalledDuringMomentum.current = false;
   };
 
   const handleLoadMore = () => {
-    if (hasMoreData && !loadingMore) {
-      onEndReachedCalledDuringMomentum.current = true;
-      loadMoreUser();
+    if (isPickleBallPlayerSearch) {
+      if (hasMorePlayerData && !isLoadingMore) {
+        onEndReachedCalledDuringMomentum.current = true;
+        isLoadMoreUser();
+      }
+    } else {
+      if (hasMoreData && !loadingMore) {
+        onEndReachedCalledDuringMomentum.current = true;
+        loadMoreUser();
+      }
     }
   };
 
@@ -134,12 +177,18 @@ const PlayerSearchModal = ({
           uri: item?.profile_image,
         }
       : CHAT_USER_DEFAULT_PIC;
-    let formattedRating = item?.rating_doubles?.toFixed(CountInt.count3);
+    const playersAdded = addedPlayers.includes(item.uuid);
+
     return (
       <TouchableOpacity
+        activeOpacity={Opacity.opacity8}
+        disabled={!subPlayerDetails || playersAdded}
         onPress={() => {
-          onPressUser && onPressUser(item);
-          Keyboard.dismiss();
+          if (subPlayerDetails) {
+            setSearchText('')
+            onPressUser && onPressUser(item);
+            Keyboard.dismiss();
+          }
         }}
         style={playerSearchModalStyles.userItemContainer}>
         <View>
@@ -147,18 +196,20 @@ const PlayerSearchModal = ({
             source={profileUrl}
             style={playerSearchModalStyles.searchAvatar}
           />
-          <View style={playerSearchModalStyles.rattingView}>
-            <Text
-              content={formattedRating}
-              style={playerSearchModalStyles.rattingText}
-            />
-          </View>
         </View>
         <View style={playerSearchModalStyles.userInfoContainer}>
           <Text
             content={item?.first_name + ' ' + item?.last_name}
             style={playerSearchModalStyles.searchUsername}
           />
+          {item?.phone && (
+            <Text
+              content={item?.phone}
+              lineHeight={Spacing.large2}
+              fontFamily={Fonts.interRegular}
+              fontSize={FontSizes.fontSmall4}
+            />
+          )}
           <Text
             content={
               item?.city +
@@ -169,6 +220,20 @@ const PlayerSearchModal = ({
             }
             style={playerSearchModalStyles.cityDetail}
           />
+          <View style={playerSearchModalStyles.rattingView}>
+            <Text
+              content={`D: ${item?.rating_doubles?.toFixed(CountInt.count3)}`}
+              style={playerSearchModalStyles.rattingText}
+            />
+            <Text
+              content={`S: ${item?.rating_singles?.toFixed(CountInt.count3)}`}
+              style={playerSearchModalStyles.rattingText}
+            />
+            <Text
+              content={`SS: ${item?.rating_skinny_singles?.toFixed(CountInt.count3)}`}
+              style={playerSearchModalStyles.rattingText}
+            />
+          </View>
         </View>
         {isMultiSelect && (
           <View style={playerSearchModalStyles.marginRightMedium1}>
@@ -178,6 +243,31 @@ const PlayerSearchModal = ({
               <RadioUnseleted />
             )}
           </View>
+        )}
+        {isShowAddButton && (
+          <Button
+            activeOpacity={Opacity.opacity7}
+            disabled={playersAdded}
+            onPress={() => onPressAdd && onPressAdd(item)}
+            title={playersAdded ? 'Buttons.ADDED' : 'Buttons.ADD'}
+            role={
+              playersAdded
+                ? ButtonRole.transparentContainerActiveGreen
+                : ButtonRole.primary
+            }
+            style={playerSearchModalStyles.addButtonStyle}
+            titleStyle={playerSearchModalStyles.addButtonText}
+            color={Color.white}
+          />
+        )}
+        {!isShowAddButton && playersAdded && (
+          <Text
+            content="Playing"
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            color={Color.gray}
+            lineHeight={Spacing.large3}
+          />
         )}
       </TouchableOpacity>
     );
@@ -235,7 +325,7 @@ const PlayerSearchModal = ({
           )}
         </View>
         <View style={playerSearchModalStyles.friendsContainer}>
-          {subPlayerDetails ? (
+          {isShowUnnamedSub && subPlayerDetails ? (
             <TouchableOpacity
               activeOpacity={Opacity.opacity7}
               onPress={() => {
@@ -277,7 +367,7 @@ const PlayerSearchModal = ({
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}
             ListFooterComponent={() =>
-              loadingMore ? <PaginationFooter /> : null
+              loadingMore || isLoadingMore ? <PaginationFooter /> : null
             }
           />
           {isMultiSelect && (

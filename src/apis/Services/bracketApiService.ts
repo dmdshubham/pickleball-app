@@ -18,6 +18,12 @@ import {
   PoolSettingsData,
   UpdateScoreForMatesApiParams,
   UpdateScoreFormatParams,
+  CreateRecordGameApiParams,
+  RecordGameSwapPlayerApiParams,
+  RecordGameUpdateScoreFormatParams,
+  RecordGameChangePlayerParams,
+  RecordGameAddPlayerParams,
+  RecordGameUpdateMatchScoreParams,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
 
@@ -243,6 +249,109 @@ export const updateGameRequest = async (
 export const getFinalStandings = async (game_day_id: string) => {
   const response = await getData(
     API_ENDPOINTS.GET_FINAL_STANDING + game_day_id,
+  );
+  return response;
+};
+export const createRecordGame = async (
+  recordGameParams: CreateRecordGameApiParams,
+) => {
+  const response = await postData(
+    API_ENDPOINTS.CREATE_RECORD_GAMES,
+    recordGameParams,
+  );
+  return response;
+};
+export const createRecordGameMatch = async (gameId: string) => {
+  const response = await postData(
+    `${API_ENDPOINTS.CREATE_RECORD_GAME_MATCH}/${gameId}/create-match`,
+    {},
+  );
+  return response;
+};
+export const deleteRecordGameMatch = async (matchId: string) => {
+  const response = await deleteData(
+    `${API_ENDPOINTS.DELETE_RECORD_MATCH}/${matchId}`,
+    {},
+  );
+  return response;
+};
+export const getRecordGameMatchList = async (gameId: string) => {
+  const response = await getData(
+    `${API_ENDPOINTS.RECORD_GAME_MATCH_LIST}/${gameId}/matches`,
+    {},
+  );
+  return response;
+};
+export const postCloneRecordGameMatch = async (
+  lastMatchId: string,
+  recordGameUuid: string,
+  apiParams?: {
+    recording_game_uuid: string;
+    team_one_player_one_uuid: string;
+    team_one_player_two_uuid: string;
+    team_two_player_one_uuid: string;
+    team_two_player_two_uuid: string;
+  } | null,
+) => {
+  const response = await postData(
+    `${API_ENDPOINTS.CLONE_RECORD_GAME_MATCH}/${lastMatchId}/clone`,
+    apiParams
+      ? apiParams
+      : {
+          recording_game_uuid: recordGameUuid,
+        },
+  );
+  return response;
+};
+export const postRecordGameSwapPlayers = async (
+  apiParams: RecordGameSwapPlayerApiParams,
+) => {
+  const response = await postData(
+    API_ENDPOINTS.RECORD_GAME_SWAP_PLAYER,
+    apiParams,
+  );
+  return response;
+};
+export const patchUpdateRecordGameScoreFormat = async (
+  apiParams: RecordGameUpdateScoreFormatParams,
+) => {
+  const response = await patchData(
+    API_ENDPOINTS.RECORD_GAME_UPDATE_SCORE_FORMAT,
+    apiParams,
+  );
+  return response;
+};
+export const postChangeRecordGamePlayer = async (
+  apiParams: RecordGameChangePlayerParams,
+) => {
+  const response = await postData(
+    API_ENDPOINTS.RECORD_GAMES_CHANGE_PLAYER,
+    apiParams,
+  );
+  return response;
+};
+export const postAddRecordGamePlayer = async (
+  apiParams: RecordGameAddPlayerParams,
+) => {
+  const response = await postData(
+    API_ENDPOINTS.RECORD_GAME_ADD_PLAYERS,
+    apiParams,
+  );
+  return response;
+};
+export const postCompleteRecordGameDay = async (game_id: string) => {
+  const response = await postData(
+    `${API_ENDPOINTS.COMPLETE_RECORD_GAME_DAY}/${game_id}`,
+    {},
+  );
+  return response;
+};
+export const postUpdateRecordGameMatchScore = async (
+  apiParams: RecordGameUpdateMatchScoreParams,
+) => {
+  const response = await postData(
+    API_ENDPOINTS.UPDATE_RECORD_GAME_MATCH_SCORE,
+    apiParams,
   );
   return response;
 };
