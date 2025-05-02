@@ -41,6 +41,9 @@ export async function presentPaywall(
         case PAYWALL_OFFERINGS.SEARCH_DISTANCE:
             selectedOffering = offerings.all?.search_distance;
             break;
+        case PAYWALL_OFFERINGS.SHOW_PUBLIC:
+            selectedOffering = offerings.all?.show_public;
+            break;
         default:
             selectedOffering = offerings.current;
             break;
