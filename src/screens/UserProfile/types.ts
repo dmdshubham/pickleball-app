@@ -62,4 +62,7 @@ export interface pendingResultScoreCardProps {
   team1: { name: string }[];
   team2: { name: string }[];
   myResponse: string;
+  onConfirmResult: any;
+  myResponseStatus: string;
+  gameType: string;
 }

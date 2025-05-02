@@ -953,3 +953,68 @@ export interface ScanQrResponseTypes {
   first_name: string;
   last_name: string;
 }
+
+export interface PendingResultDataProps {
+  date_time: string;
+  score_format_uuid: string;
+  recording_game_system_location_Desc: string;
+  recording_game_matches: RecordingGameMatch[];
+}
+
+export interface RecordingGameMatch {
+  uuid: string;
+  format_id: string;
+  team_one_player_one_uuid: string;
+  team_one_player_two_uuid: string;
+  team_two_player_one_uuid: string;
+  team_two_player_two_uuid: string;
+  team_one_player_one_first_name: string;
+  team_one_player_two_first_name: string;
+  team_two_player_one_first_name: string;
+  team_two_player_two_first_name: string;
+  team_one_player_one_last_name: string;
+  team_one_player_two_last_name: string;
+  team_two_player_one_last_name: string;
+  team_two_player_two_last_name: string;
+  team_one_player_one_picture: string;
+  team_one_player_two_picture: string;
+  team_two_player_one_picture: string;
+  team_two_player_two_picture: string;
+  team_one_game_one_score: number;
+  team_one_game_two_score: number;
+  team_one_game_three_score: number;
+  team_one_game_four_score: number;
+  team_one_game_five_score: number;
+  team_two_game_one_score: number;
+  team_two_game_two_score: number;
+  team_two_game_three_score: number;
+  team_two_game_four_score: number;
+  team_two_game_five_score: number;
+  team_one_player_one_confirmed_status: number;
+  team_one_player_two_confirmed_status: number;
+  team_two_player_one_confirmed_status: number;
+  team_two_player_two_confirmed_status: number;
+}
+
+export interface PlayerStatus {
+  userId: string;
+  status: number;
+}
+
+export interface TeamPlayer {
+  name: string;
+  profileUrl: string;
+  confirmed: number;
+}
+
+export interface PendingResultMatchModalItem {
+  date_time: string;
+  format_id: string | number;
+  matchUUID: string;
+  locationName: string;
+  score_format_uuid: string;
+  allPlayerStatus: PlayerStatus[];
+  scores: number[][];
+  team1: TeamPlayer[];
+  team2: TeamPlayer[];
+}
