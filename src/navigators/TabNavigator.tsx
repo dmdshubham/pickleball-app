@@ -12,6 +12,7 @@ import {
   CENTER_FEED,
   BRACKET_PICKUP_PICKLEBALL,
   SCHEDULE,
+  MY_GROUPS,
 } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import CenterActionButtons from '@screens/CenterActionButtons';
@@ -36,6 +37,7 @@ import { KeyboardShowEnum } from '@enums/ENUM';
 import BracketsNavigator from './BracketsNavigator';
 import ComingSoonModal from '@components/ComingSoonModal';
 import MyScheduleScreen from '@screens/MySchedule';
+import MyGroupNavigator from './MyGroupNavigator';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -196,26 +198,18 @@ const TabNavigator = () => {
             tabBarLabel: '',
           }}
         />
-
         <Tab.Screen
-          name={BRACKET_PICKUP_PICKLEBALL}
-          component={BracketsNavigator}
+          name={MY_GROUPS}
+          component={MyGroupNavigator}
           options={{
-            tabBarButton: _handleTabBarButton,
             tabBarIcon: ({ focused }) => (
               <CenterFeedIcon focused={focused} TabIcon={TabFifthIcon} />
             ),
             tabBarLabel: '',
-            unmountOnBlur: true,
-          }}
-          listeners={({ navigation }) => ({
-            tabPress: e => {
-              e.preventDefault();
-              navigation.navigate(BRACKET_PICKUP_PICKLEBALL, {
-                screen: BRACKET_PICKUP_PICKLEBALL,
-              });
+            tabBarLabelStyle: {
+              backgroundColor: Color.transparent,
             },
-          })}
+          }}
         />
       </Tab.Navigator>
       <CustomBottomSheet
@@ -231,9 +225,7 @@ const TabNavigator = () => {
         </View>
       </CustomBottomSheet>
       {showSignUpModal ? (
-        <SignUpModal
-          handleClose={() => setShowSignUpModal(false)}
-        />
+        <SignUpModal handleClose={() => setShowSignUpModal(false)} />
       ) : null}
       <ComingSoonModal
         visible={showComingSoonModal}

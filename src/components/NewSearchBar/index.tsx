@@ -13,6 +13,7 @@ interface SearchBarProps {
   isNumberAccept?: boolean;
   style?: ViewStyle;
   titleStyle?: TextStyle;
+  isLeftIcon?: boolean;
 }
 
 const SearchBar = ({
@@ -23,6 +24,7 @@ const SearchBar = ({
   isNumberAccept,
   style = {},
   titleStyle = {},
+  isLeftIcon = false,
 }: SearchBarProps) => {
   const searchInputRef = useRef(null);
   const [searchVal, setSearchVal] = useState(searchText);
@@ -68,11 +70,18 @@ const SearchBar = ({
           <Pressable onPress={clearSearch}>
             <LimeGreenCrossIcon color={theme.colors.linkColor} />
           </Pressable>
-        ) : (
+        ) : !isLeftIcon ? (
           <Pressable onPress={() => searchInputRef?.current?.focus()}>
             <Search color={theme.colors.linkColor} />
           </Pressable>
-        )
+        ) : null
+      }
+      leftImageComponent={
+        isLeftIcon ? (
+          <Pressable onPress={() => searchInputRef?.current?.focus()}>
+            <Search color={theme.colors.linkColor} />
+          </Pressable>
+        ) : null
       }
       style={[
         styles.borderWidth0,

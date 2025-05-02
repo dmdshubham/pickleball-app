@@ -3,10 +3,11 @@ import { View, Image, TouchableOpacity } from 'react-native';
 import styles from './styles';
 import Text from '@components/Text';
 import { MyGroupCardProps } from './Types';
-import { DefaultUserImg, ThreeDots } from '@assets/images';
+import { DefaultUserImg } from '@assets/images';
 import { useTranslation } from 'react-i18next';
-import { CountInt } from '@constants/common';
+import { Color, CountInt, Dimension, Height } from '@constants/common';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
+import RightChevron from '@assets/images/rightChevron';
 
 const MyGroupCard: React.FC<MyGroupCardProps> = ({
   id,
@@ -40,14 +41,28 @@ const MyGroupCard: React.FC<MyGroupCardProps> = ({
         </TouchableOpacity>
       )}
       <View style={styles.borderLine}>
-        <TouchableOpacity onPress={onPress}>
-          <Text style={styles.name} content={group_name ?? ''} />
+        <TouchableOpacity onPress={onPress} style={styles.innnerView}>
+          <Text
+            style={styles.name}
+            content={group_name ?? ''}
+            numberOfLines={1}
+            ellipsizeMode="tail"
+          />
           <Text
             style={styles.details}
             content={`${member_images?.length ?? CountInt.count0} ${t('Labels.homeFeed.Friends')}`}
           />
         </TouchableOpacity>
-        <OverlappingProfileCircles images={['', '', '']} />
+        <OverlappingProfileCircles
+          images={member_images ?? []}
+          imageDimension={Dimension.xSmall1}
+        />
+        <RightChevron
+          color={Color.white}
+          height={Height.height14}
+          width={Height.height14}
+          style={styles.arrowIcon}
+        />
       </View>
     </TouchableOpacity>
   );

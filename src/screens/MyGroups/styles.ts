@@ -43,7 +43,7 @@ export const MyGroupsStyles = StyleSheet.create({
     marginLeft: Spacing.large2,
   },
   headerContainer: {
-    backgroundColor: Color.chineseBlack,
+    backgroundColor: Color.greyDark,
   },
   headerRightView: {
     alignItems: Alignment.center,
@@ -54,9 +54,10 @@ export const MyGroupsStyles = StyleSheet.create({
     backgroundColor: Color.arcticLime,
   },
   searchContainer: {
-    padding: Spacing.large2,
+    padding: Spacing.medium4,
     paddingBottom: Spacing.xxSmall,
     backgroundColor: Color.jetBlack,
+    paddingTop: Spacing.large4,
   },
   searchBox: {
     height: Height.height48,

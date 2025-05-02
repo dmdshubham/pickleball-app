@@ -38,6 +38,8 @@ export default StyleSheet.create({
     fontSize: Spacing.medium4,
     fontFamily: Fonts.workSansMedium,
     lineHeight: Spacing.large3,
+    flex: Flex.flex1,
+    marginRight: Spacing.medium2,
   },
   details: {
     color: Color.aquaMarine1,
@@ -64,6 +66,12 @@ export default StyleSheet.create({
   },
   imageWrapper: {
     overflow: Overflow.HIDDEN,
-    marginRight: Spacing.medium4,
+    marginRight: Spacing.small4,
+  },
+  innnerView: {
+    flex: Flex.flex1,
+  },
+  arrowIcon: {
+    marginLeft: Spacing.small4,
   },
 });
