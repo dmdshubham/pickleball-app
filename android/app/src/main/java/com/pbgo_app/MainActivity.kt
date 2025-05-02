@@ -1,10 +1,10 @@
 package com.pickleballgo
 
+import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-
-import android.content.Intent
+import com.b8ne.RNPusherPushNotifications.NotificationsMessagingService
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
@@ -39,11 +39,15 @@ class MainActivity : ReactActivity() {
   override fun onStart() {
     super.onStart()
     RNBranchModule.initSession(getIntent().getData(), this)
+      val reactInstanceManager = reactNativeHost.reactInstanceManager
+      NotificationsMessagingService.read(reactInstanceManager, this)
   }
 
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     setIntent(intent)
+      val reactInstanceManager = reactNativeHost.reactInstanceManager
+      NotificationsMessagingService.read(reactInstanceManager, this)
   }
 
 }
