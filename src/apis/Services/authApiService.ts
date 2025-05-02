@@ -3,6 +3,7 @@
 import { getData, patchData, postData } from '@apis/Config/commonRequests';
 import {
   ChangePasswordParams,
+  ContactSupportProps,
   LoginEndpointParams,
   SsoForgotPasswordProps,
 } from '../Types';
@@ -98,6 +99,11 @@ export const confirmVerificationCode = async (params: {
 
 export const ssoForgotPasswordAPI = async (params: SsoForgotPasswordProps) => {
   const response = await postData(API_ENDPOINTS.SSO_FORGOT_PASSWORD, params);
+  return response;
+};
+
+export const ContactSupportAPI = async (params: ContactSupportProps) => {
+  const response = await postData(API_ENDPOINTS.CONTACT_SUPPORT, params);
   return response;
 };
 

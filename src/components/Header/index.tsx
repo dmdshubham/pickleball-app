@@ -14,6 +14,7 @@ import { createStyles } from './styles';
 import { Opacity } from '@constants/common';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { Buttons } from '@constants/labels';
 
 interface props {
   title?: string;
@@ -66,10 +67,16 @@ const Header = ({
         </TouchableOpacity>
       )}
       {isLeftImage ? <Image style={styles.leftImage} source={imgUri} /> : null}
+      <TouchableOpacity
+        disabled={title !== Buttons.BACK && title !=='Buttons.BACK'}
+        style={ styles.flex1}
+        onPress={goBack}
+      >
       <Text
         content={title ?? ''}
-        style={[globalStyles.header2, styles.flex1, titleStyle]}
+        style={[globalStyles.header2, titleStyle]}
       />
+      </TouchableOpacity>
       <TouchableOpacity
         disabled={disabledHeaderRight}
         onPress={onPressRightText}

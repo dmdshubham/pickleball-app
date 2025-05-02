@@ -60,9 +60,10 @@ import LookingToPlay from '@screens/HomeFeed/LookingToPlay';
 import GameDayDetails from '@screens/BracketBuilder/GameDayDetails';
 import UserProfileNavigator from './UserProfileNavigator';
 import PlayerList from '@screens/BracketBuilder/PlayerList';
-import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
 import UserProfileOther from '@screens/UserProfileOther';
 import PendingResults from '@screens/UserProfile/PendingResults';
+import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
+import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
 
 const AppStack = createStackNavigator();
 
@@ -177,7 +178,11 @@ const AppNavigator = () => {
         component={SearchFollowers}
       />
       <AppStack.Screen name={screens.USER_PROFILE} component={UserProfile} />
-      <AppStack.Screen name={screens.USER_PROFILE_OTHER} component={UserProfileOther} />
+      <AppStack.Screen
+        name={screens.USER_PROFILE_OTHER}
+        component={UserProfileOther}
+      />
+      <AppStack.Screen name={screens.HELP_SUPPORT} component={HelpAndSupport} />
       <AppStack.Screen name={screens.BLOCKED_LIST} component={BlockedList} />
       <AppStack.Screen
         name={screens.USER_PROFILE_FOLLOWER_LIST}

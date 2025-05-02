@@ -1,15 +1,12 @@
-
-
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Linking, Pressable, View } from 'react-native';
 import { styles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import { useExploreGame } from '@redux/hooks/useExploreGame';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
-import { EVENTS_TOURNEY, GAME_LIST } from '@constants/screens';
+import { EVENTS_TOURNEY } from '@constants/screens';
 import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, BracketBuilderEnum, PaddleCards } from '@enums/ENUM';
@@ -49,7 +46,6 @@ import { presentPaywall } from '@utils/presentPaywall';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
-  const { loading } = useExploreGame(); // For near by Games
   const [location, setLocation] = useState();
   const isFocused = useIsFocused();
 
@@ -62,7 +58,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const isGuestLogin = isGuestUser();
 
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
-  const { getPickupUpcomingGameData } = useUpcomingGame();
+  const { getPickupUpcomingGameData, loading } = useUpcomingGame();
 
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
 
@@ -83,7 +79,6 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       if (location?.latitude && location?.longitude) {
         fetchHomeFeedStats(location.latitude, location.longitude);
       }
-
     }, [location]),
   );
 
@@ -205,7 +200,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       }
       case PaddleCards.GAME:
         if (isGuestLogin) {
-          setShowGuestModal(true)
+          setShowGuestModal(true);
           return;
         }
         navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });

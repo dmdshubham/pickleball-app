@@ -61,8 +61,7 @@ const InputPhone = ({
           setShowCountryModal(true);
           setShowModal(true);
         }}
-        activeOpacity={Opacity.opacity8}
-        style={styles.bottom11}>
+        activeOpacity={Opacity.opacity8}>
         <View style={[styles.countryCodeWrapper, { padding: Spacing.small2 }]}>
           <Text
             content={`${selectedCountry?.abbreviation_2_digit} ${selectedCountry?.international_country_calling_code}`}
@@ -96,6 +95,7 @@ const InputPhone = ({
           keyboardType={KeyboardType.PHONE_PAD}
           inputStyle={styles.phoneNumber}
           maxLength={maxNumberLength}
+          keyboardType={'numeric'}
         />
       </View>
     </View>

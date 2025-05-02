@@ -57,12 +57,17 @@ import {
   PENDING_RESULTS,
   EXPLORE_FEED,
   USER_PROFILE_OTHER,
+  GAME_DAY_DETAILS,
+  GAME_DETAILS,
+  GHOST_MODE,
+  MY_GROUPS,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import {
   checkIsLoginUser,
+  finalVersion,
   fixUserDuprRating,
   getStatusNameById,
   getUserStatusColor,
@@ -120,6 +125,9 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { presentPaywall } from '@utils/presentPaywall';
 import { ScanQrResponseTypes } from '../../types/common';
+import DeviceInfo from 'react-native-device-info';
+import Config from 'react-native-config';
+import { isiOS } from '@constants/platform';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -180,6 +188,7 @@ const UserProfile = ({}) => {
   const [successJoinGameContent, setSuccessJoinGameContent] =
     useState<string>('');
   const { userRatings, getUserRatings } = useGetUserRatings();
+  const [joinedGameResponse, setJoinedGameResponse] = useState();
 
   useEffect(() => {
     if (userId && !isLoggedinUser) {
@@ -227,21 +236,19 @@ const UserProfile = ({}) => {
   }, [blockUserList]);
 
   useEffect(() => {
-    if (userData) {
+    if (JSON.stringify(userData) !== JSON.stringify(data)) {
       setData(userData);
     }
   }, [userData]);
-  useFocusEffect(
-    useCallback(() => {
-      let id = '';
-      if (userId) {
-        id = userId;
-      } else {
-        id = userData?.uuid;
-      }
-      id && getUserProfileDetails(id);
-    }, [isFocused, userId]),
-  );
+  useEffect(() => {
+    let id = '';
+    if (userId) {
+      id = userId;
+    } else {
+      id = userData?.uuid;
+    }
+    id && getUserProfileDetails(id);
+  }, [isFocused, userId]);
 
   useEffect(() => {
     if (reportUserData?.success) {
@@ -451,6 +458,7 @@ const UserProfile = ({}) => {
             .then(res => {
               if (res.meta.requestStatus === Status.FULLFILLED) {
                 let ScanQRRes = res.payload as ScanQrResponseTypes;
+                setJoinedGameResponse(res.payload);
                 ScanQRRes.next_game_day.is_waiting
                   ? setSuccessJoinGameContent(
                       'Labels.brackets.playingListIsFull',
@@ -512,6 +520,14 @@ const UserProfile = ({}) => {
     );
   };
 
+  const handleClose = () => {
+    navigate(GAME_DETAILS, {
+      gameId: joinedGameResponse?.next_game_day?.PickupGameUUID,
+      isOrganizer: false,
+      gameDayId: joinedGameResponse?.next_game_day?.UUID,
+    });
+    setShowSuccessModal(false);
+  };
   return (
     <CommonSafeAreaView style={styles.container}>
       <Header
@@ -603,7 +619,7 @@ const UserProfile = ({}) => {
                       CountInt.count0
                     }
                     label={Labels.myAccount.myGroups}
-                    onPress={() => setIsComingSoonVisible(true)}
+                    onPress={() => navigate(MY_GROUPS)}
                     style={styles.topOptionsView}
                     labelStyle={styles.topOptionLabelStyle}
                   />
@@ -640,25 +656,19 @@ const UserProfile = ({}) => {
                   }
                   label={Labels.myAccount.clubsNCourts}
                   onPress={() => {
-                    navigate(GAME_FEED);
-
-                    setTimeout(() => {
-                      navigate(EXPLORE_FEED, {
-                        isUser: true,
-                      });
-                    }, Timeout.timeout0);
+                    navigate(GAME_FEED, {
+                      screen: EXPLORE_FEED,
+                      params: { isUser: true },
+                    });
                   }}
                   style={styles.topOptionsView}
                 />
                 <SettingItem
                   label={Labels.myAccount.ghostMode}
-                  value={false}
-                  onPress={async () => {
-                    setIsComingSoonVisible(true);
-                    // TODO: just for the testing purpose trigger the paywall
-                    // time being commenting out and actual functionality will add lateron
-                    // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.GHOST_MODE)
-                  }}
+                  value={userData?.ghost_mode}
+                  onPress={() =>
+                    navigate(GHOST_MODE, { ghostMode: userData?.ghost_mode })
+                  }
                 />
                 <View style={styles.duprHeraderRow}>
                   <DuprLogoNew />
@@ -706,10 +716,8 @@ const UserProfile = ({}) => {
                     />
                   </View>
                 )}
-                <AdvertiseView
-                  customStyle={styles.adViewContainer}
-                  titleStyle={styles.adTitle}
-                />
+
+                <AdvertiseView customStyle={styles.adViewContainer} />
                 <MenuOptionItem
                   label={Labels.myAccount.yourProfile}
                   icon={<SettingIcon />}
@@ -775,6 +783,9 @@ const UserProfile = ({}) => {
                 </TouchableOpacity>
               </View>
             )}
+            <View style={styles.versionContainer}>
+              <Text content={finalVersion} style={styles.versionText} />
+            </View>
           </View>
         </ScrollView>
       ) : null}
@@ -848,6 +859,7 @@ const UserProfile = ({}) => {
         fromUserProfile={true}
         onRequestClose={() => setShowScanQRCode(false)}
       />
+
       <CommonAlertModal
         setSheetVisible={val => setShowSuccessModal(val)}
         buttonDirection={FlexDirection.column}
@@ -855,7 +867,7 @@ const UserProfile = ({}) => {
         filledButtonTitle="Buttons.CLOSE"
         showBlurBackground
         isSheetVisible={showSuccessModal}
-        onPressFilledButton={() => setShowSuccessModal(false)}
+        onPressFilledButton={() => handleClose()}
         content={successJoinGameContent}
       />
       <ComingSoonModal

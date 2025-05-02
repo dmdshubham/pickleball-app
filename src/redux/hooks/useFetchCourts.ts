@@ -71,11 +71,9 @@ export const useFetchCourts = (
             radius: radiusToUse,
             page: currentPage,
             fav: favCourtIds,
+            is_user_flag: isUser,
           };
 
-          if (isUser) {
-            params.is_user_flag = true;
-          }
           const courtsData = await getCourtAPI(params);
           setCourtsData(courtsData);
         } catch (err) {

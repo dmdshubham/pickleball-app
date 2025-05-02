@@ -4,6 +4,7 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  CountInt,
   Fonts,
   FontSizes,
   Percentages,
@@ -20,6 +21,8 @@ const InputBox = ({
   subLabel,
   parentStyle,
   editable = true,
+  keyboardType = 'default',
+  maxLength = CountInt.count60,
 }: InputProps) => {
   return (
     <Input
@@ -28,13 +31,7 @@ const InputBox = ({
       placeholder={placeholder}
       placeholderTextColor={Color.dimGray}
       fromEditProfile={true}
-      inputStyle={[
-        {
-          color: Color.white,
-          fontFamily: Fonts.interRegular,
-          fontSize: FontSizes.fontMedium1,
-        },
-      ]}
+      keyboardType={keyboardType}
       label={label}
       error={error}
       hasLink={hasLink}
@@ -50,11 +47,17 @@ const InputBox = ({
         },
       ]}
       containerStyle={{
+        marginTop: Spacing.small3,
         borderWidth: BorderWidth.small1,
         borderColor: Color.shadowGray,
+        paddingHorizontal: Spacing.large2,
         borderRadius: BorderRadius.medium2,
-        paddingHorizontal: Spacing.medium2,
-        height: Spacing.xxLarge3,
+        height: Spacing.xxxLarge3,
+      }}
+      inputStyle={{
+        borderBottomWidth: BorderWidth.extraSmall,
+        fontSize: FontSizes.fontMedium1,
+        fontFamily: Fonts.interRegular,
       }}
       hitSlop={{
         right: Spacing.large2,
@@ -62,6 +65,7 @@ const InputBox = ({
         left: Spacing.large2,
         bottom: Spacing.large2,
       }}
+      maxLength={maxLength}
     />
   );
 };

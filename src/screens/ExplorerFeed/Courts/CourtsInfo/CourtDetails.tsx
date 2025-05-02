@@ -53,6 +53,8 @@ import CourtFeatures from './CourtFeatures';
 import { createStyles } from './styles';
 import { Labels } from '@constants/labels';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
 const getRandomSVG = () => {
@@ -60,7 +62,7 @@ const getRandomSVG = () => {
   return randomSVG[randomIndex];
 };
 
-const CourtDetail = () => {
+const CourtDetail = ({ setIsEditEnable }) => {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<any>>();
   const { updateStatus, getStatus, loading } = useUserStatus();
@@ -78,6 +80,10 @@ const CourtDetail = () => {
     longitude: 0,
   });
   const [distance, setDistance] = useState<number | null>(0);
+
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
   const { favCourtData, toggleFavourite } = useFavCourtLocation();
   const [favCourtIds, setFavCourtIds] = useState([]);
@@ -107,6 +113,10 @@ const CourtDetail = () => {
           latitudeDelta: LocationDeltas.LATITUDE_DELTA,
           longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
         });
+
+        if (userData.uuid === locationData?.owner_uuid) {
+          setIsEditEnable(true);
+        }
       } catch {
         // Handle error
       } finally {
@@ -259,7 +269,7 @@ const CourtDetail = () => {
           <View style={[styles.btnContainer, styles.marginTop24]}>
             <Button
               width={Percentages.percent48}
-              title={'Favourite '}
+              title={Labels.exploreScreen.favorite}
               role={ButtonRole.transparentContainerYellow}
               color={theme.colors.text}
               rightImageComponent={renderFavIcon()}
@@ -268,7 +278,7 @@ const CourtDetail = () => {
             {courtDetails?.user_checked_in ? (
               <Button
                 width={Percentages.percent48}
-                title={'Checked in '}
+                title={Labels.exploreScreen.checkedIn}
                 role={ButtonRole.transparentContainerYellow}
                 color={theme.colors.text}
                 rightImageComponent={<CheckIn />}
@@ -277,7 +287,7 @@ const CourtDetail = () => {
             ) : (
               <Button
                 width={Percentages.percent48}
-                title={'Check in '}
+                title={Labels.exploreScreen.checkIn}
                 role={ButtonRole.transparentContainerYellow}
                 color={theme.colors.text}
                 rightImageComponent={<CheckIn />}

@@ -5,6 +5,7 @@ import { DefaultBoyImg, DefaultGirlImg, MessageIcon } from '@assets/images';
 import { styles } from './styles';
 import {
   Color,
+  FlexDirection,
   Fonts,
   FontSizes,
   GenderPrefix,
@@ -16,8 +17,6 @@ import { isGuestUser } from '@utils/authRoles';
 import Superwall from '@superwall/react-native-superwall';
 import { SuperwallTypes } from '@enums/ENUM';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
-import { navigate } from '@utils/navUtils';
-import { MESSAGE_FEED } from '@constants/screens';
 import ComingSoonModal from '@components/ComingSoonModal';
 import { fixUserDuprRating, getUserStatusColor } from '@utils/commonUtils';
 import { useSelector } from 'react-redux';
@@ -26,7 +25,6 @@ import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
 import { presentPaywall } from '@utils/presentPaywall';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
-import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 
 interface props {
   title: string | undefined;
@@ -47,7 +45,7 @@ const TopBar = ({
   navigateToMyAccount,
   imageUrl,
   disabled,
-  gender
+  gender,
 }: props) => {
   const isGuestLogin = isGuestUser();
   const [duprSingles, setDuprSingles] = useState<number | null>(null);
@@ -56,99 +54,101 @@ const TopBar = ({
     number | null
   >(null);
 
-  const _handleSuperwall = useCallback(() => {
-    Superwall.shared.register(SuperwallTypes.CAMPAIGN_TRIGGER);
-  }, []);
-  const { userData, loading, error } = useSelector(
+  const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
   );
 
-  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false); // State to manage modal visibility
-  const { userRatings, getUserRatings } = useGetUserRatings();
+  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
 
   useEffect(() => {
-    if (userData?.ratings?.dupr_id) {
-      getUserRatings();
-    }
-  }, [userData?.ratings?.dupr_id]);
-
-  useEffect(() => {
-    if (userRatings) {
-      setDuprSingles(
-        fixUserDuprRating(userRatings?.singles ?? userData?.ratings?.singles),
-      );
-      setDuprDoubles(
-        fixUserDuprRating(userRatings?.doubles ?? userData?.ratings?.doubles),
-      );
-      setDuprSkinnySinglesRating(
-        fixUserDuprRating(userData?.skinny_singles_rating),
-      );
-    }
-  }, [userData, userRatings]);
+    setDuprSingles(
+      fixUserDuprRating(
+        userData?.dupr_id
+          ? userData?.dupr_singles
+          : userData?.self_skill_singles?.title,
+      ),
+    );
+    setDuprDoubles(
+      fixUserDuprRating(
+        userData?.dupr_id
+          ? userData?.dupr_doubles
+          : userData?.self_skill_doubles?.title,
+      ),
+    );
+    setDuprSkinnySinglesRating(
+      fixUserDuprRating(userData?.self_skill_skinny_singles?.title),
+    );
+  }, [userData]);
   const { currentOffering } = useRevenueCatHook();
-
   return (
     <View>
       <View style={styles.container}>
         <TouchableOpacity
           onPress={navigateToMyAccount}
-          style={[
-            styles.userImgView,
-            !isGuestLogin ? { borderColor: getUserStatusColor(availabilityText) } : null,
-          ]}>
-          {imageUrl ? (
-            <Image
-              source={{ uri: imageUrl }}
-              resizeMode={ResizeMode.cover}
-              style={styles.userImageUrl}
-            />
-          ) :
-          gender === GenderPrefix.Female ? (
-            <DefaultGirlImg height={Spacing.xLarge1} width={Spacing.xLarge1}/>
-          ) : (
-            <DefaultBoyImg height={Spacing.xLarge1} width={Spacing.xLarge1}/>
-          )}
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={navigateToMyAccount}
-          style={styles.centerView}>
-          <View style={styles.directionRow}>
-            {!isGuestLogin ? 
-            <View
-              style={[
-                styles.extraStyle,
-                {
-                  bottom:
-                    availabilityText === 'Labels.setStatus.Resting'
-                      ? Spacing.xxSmall
-                      : Spacing.small3,
-                },
-              ]}>
-              {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
-                <LookingToPlay />
-              ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
-                <OnTheCourt />
-              ) : (
-                <Resting />
-              )}
-            </View> : null}
+          style={styles.subContainer}>
+          <View
+            style={[
+              styles.userImgView,
+              !isGuestLogin
+                ? { borderColor: getUserStatusColor(availabilityText) }
+                : null,
+            ]}>
+            {imageUrl ? (
+              <Image
+                source={{ uri: imageUrl }}
+                resizeMode={ResizeMode.cover}
+                style={styles.userImageUrl}
+              />
+            ) : gender === GenderPrefix.Female ? (
+              <DefaultGirlImg
+                height={Spacing.xLarge1}
+                width={Spacing.xLarge1}
+              />
+            ) : (
+              <DefaultBoyImg height={Spacing.xLarge1} width={Spacing.xLarge1} />
+            )}
+          </View>
+          <View style={styles.centerView}>
+            <View style={styles.directionRow}>
+              {!isGuestLogin ? (
+                <View
+                  style={[
+                    styles.extraStyle,
+                    {
+                      bottom:
+                        availabilityText === 'Labels.setStatus.Resting'
+                          ? Spacing.xxSmall
+                          : Spacing.small3,
+                    },
+                  ]}>
+                  {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
+                    <LookingToPlay />
+                  ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
+                    <OnTheCourt />
+                  ) : (
+                    <Resting />
+                  )}
+                </View>
+              ) : null}
+              <Text
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontSmall4}
+                content={title ?? ''}
+                color={Color.white}
+                lineHeight={Spacing.medium4}
+              />
+            </View>
             <Text
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontSmall4}
-              content={title ?? ''}
-              color={Color.white}
-              lineHeight={Spacing.medium4}
+              content={
+                !isGuestLogin
+                  ? `D: ${duprDoubles}  S: ${duprSingles}  SS: ${duprSkinnySinglesRating}`
+                  : 'Labels.homeFeed.Login_Discover'
+              }
+              color={Color.tabUnselected}
             />
           </View>
-          <Text
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontSmall4}
-            content={!isGuestLogin ? 
-              `D: ${duprDoubles}  S: ${duprSingles}  SS: ${duprSkinnySinglesRating}` :
-              'Labels.homeFeed.Login_Discover'
-            }
-            color={Color.tabUnselected}
-          />
         </TouchableOpacity>
         <TouchableOpacity
           onPress={async () => {

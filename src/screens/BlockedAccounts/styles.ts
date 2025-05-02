@@ -32,6 +32,14 @@ export const styles = StyleSheet.create({
   headerContainer: {
     backgroundColor: Color.chineseBlack,
   },
+  headerRightView: {
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    height: Height.height32,
+    width: Height.height32,
+    borderRadius: BorderRadius.medium4,
+    backgroundColor: Color.arcticLime,
+  },
   userprofileView: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
@@ -59,6 +67,11 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
     alignSelf: Alignment.center,
+    marginBottom: Spacing.medium3,
+    marginTop: Spacing.medium1,
+  },
+  noTopSpace: {
+    marginTop: Spacing.xxSmall,
   },
   headerDesc: {
     fontFamily: Fonts.interRegular,

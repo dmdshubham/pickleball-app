@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
 import { HeightWidth, styles } from './styles';
 import { ProfileEdit, ProfilePic } from '@assets/images';
@@ -10,7 +10,7 @@ import { profilePicUtil } from '@utils/commonUtils';
 import { useCourtPic } from '@redux/hooks/useCourtImage';
 import { Alignment, Color } from '@constants/common';
 
-const UploadCourtImage = () => {
+const UploadCourtImage = ({ selected }) => {
   const handleClose = () => setModalVisible(false);
   const [courtPic, setCourtPic] = useState('');
   const [modalVisible, setModalVisible] = useState(false);
@@ -24,11 +24,18 @@ const UploadCourtImage = () => {
     await updateCourtPic(params);
   };
 
+  useEffect(() => {
+    if (selected?.photo_link) {
+      setCourtPic(selected?.photo_link);
+      setIsSaveClicked(true);
+    }
+  }, [selected]);
+
   return (
     <View style={styles.container}>
       <View style={styles.profileImageContainer}>
         <View style={styles.profileView}>
-          {courtPic.length > 0 && isSaveClicked ? (
+          {courtPic?.length > 0 && isSaveClicked ? (
             <Image
               style={styles.imageStyle}
               resizeMode={Alignment.stretch}

@@ -18,18 +18,16 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   container: {
     flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
   },
   subContainer: {
     flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
     flex: Dimension.xxxxSmall2,
   },
   circle: {
-    width: Dimension.xSmall2,
-    height: Dimension.xSmall2,
-    borderRadius: Dimension.xSmall2 / CountInt.count2,
+    width: Dimension.dimension34,
+    height: Dimension.dimension34,
+    borderRadius: Dimension.dimension34 / CountInt.count2,
     borderWidth: BorderWidth.extraSmall1,
     borderColor: Color.white,
   },
@@ -46,9 +44,10 @@ export const styles = StyleSheet.create({
     paddingVertical: Spacing.xSmall1,
   },
   ratingText: {
-    fontSize: FontSizes.fontSmall2,
+    marginTop:Spacing.small2,
+    marginLeft: Spacing.medium2,
+    fontSize: FontSizes.fontSmall4,
     fontFamily: Fonts.workSansMedium,
-    color: Color.chineseBlack,
   },
   image: {
     width: Percentages.hundred,
@@ -57,7 +56,7 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.medium3,
   },
   userName: {
-    marginLeft: Spacing.medium4,
+    marginLeft: Spacing.medium2,
     fontSize: FontSizes.fontMedium5,
     fontFamily: Fonts.workSansMedium,
     width: Percentages.percent75,

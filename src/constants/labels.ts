@@ -66,10 +66,10 @@ export const Buttons = {
   SAVE_CHANGES: 'Save changes',
   DUPLICATE: 'Duplicate',
   YES: 'Yes',
-  FRIEND: "Friend",
-  UNFRIEND: "Unfriend",
-  CHAT: "Chat",
-  PENDING: "Pending",
+  FRIEND: 'Friend',
+  UNFRIEND: 'Unfriend',
+  CHAT: 'Chat',
+  PENDING: 'Pending',
 };
 
 export const Placeholders = {
@@ -291,6 +291,9 @@ export const Labels = {
     ShowOnlyFavorites: 'Show only favorites',
     EmptyCourt: 'No Clubs or Courts available right now',
     nearByGames: 'nearByGames',
+    favorite: 'Favorite',
+    checkIn: 'Check in',
+    checkedIn: 'Checked in',
   },
   gameScreen: {
     Game: 'Game',
@@ -412,6 +415,7 @@ export const Labels = {
     Opponent: 'Opponent',
     Your_Name: 'Your name',
     Rating: 'Rating',
+    RatingLevel: 'Rating level',
     Opponents_Name: 'Opponents name',
     Game_Time: 'Game Time',
     Team_One: 'Team 1 (Your team)',
@@ -471,6 +475,9 @@ export const Labels = {
     privacyPolicy: 'Privacy Policy',
     termAndConditions: 'Terms and Conditions',
     helpSupport: 'Help & Support',
+    report: "Report",
+    forAbuse: "for abuse",
+    reportAbuse: "Explain why you want to report this person for abuse.",
     submissionSuccessful: 'Submission successful!',
     submissionSuccessfulDesc:
       'Thank you for reaching out! Your request has been submitted successfully. Our support team will review it and get back to you as soon as possible.',
@@ -519,7 +526,7 @@ export const Labels = {
     passwordChangedMessage: 'Your password has been successfully changed',
     sentRequestOn: 'You sent a friend request on',
     receivedRequest: 'You’ve received a friend request',
-    friendSince: "Friends since",
+    friendSince: 'Friends since',
     subscriptionScreen: {
       YourSubscription: 'Your subscription',
       subscriptions: 'Subscriptions',
@@ -540,6 +547,8 @@ export const Labels = {
       note8: 'Unique premium member discounts.',
       subscribe: 'Subscribe',
     },
+    self: "Self",
+    noRatingInShort: 'NR'
   },
   addCourt: {
     Add_New_Court: 'Add a new court or club',
@@ -709,6 +718,8 @@ export const Labels = {
     resultsPending: 'Results Pending',
     recordResults: 'Record results',
     noUserFound: 'No user found',
+    noBlockedListFound: 'Nobody is being blocked at this time',
+    blockedAccounts: 'Blocked Accounts',
   },
   scramble: {
     scrambleTitle: 'Scramble',
@@ -721,6 +732,7 @@ export const Labels = {
     playoff: 'Playoff',
     setPrivate: 'Set private',
     countDuprRating: 'Count in DUPR Ratings',
+    duprCountMatch: 'DUPR counting matches',
     gender: 'Gender',
     from: 'From',
     to: 'To',

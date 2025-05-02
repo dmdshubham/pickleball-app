@@ -5,7 +5,6 @@ import Superwall from '@superwall/react-native-superwall';
 import { Adjust, AdjustConfig } from 'react-native-adjust';
 import { AdjustOaid } from 'react-native-adjust-oaid';
 import Config from 'react-native-config';
-import Gleap from 'react-native-gleapsdk';
 import * as amplitude from '@amplitude/analytics-react-native';
 import Purchases from 'react-native-purchases';
 
@@ -44,10 +43,6 @@ export const initializeSDKs = (userData: { uuid: string; }) => {
 
   // sentry
   sentryCaptureEvent();
-  
-  // Gleap initialization
-  Gleap.initialize(Config.GLEAP_TOKEN + '');
-  Gleap.showFeedbackButton(false);
 
   // Amplitude SDK
   amplitude.init(`${Config.AMLITUDE_API_KEY}`);

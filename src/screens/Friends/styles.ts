@@ -23,7 +23,6 @@ export const styles = StyleSheet.create({
   notificationItem: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
-    padding: Spacing.medium2,
     borderRadius: Spacing.small4,
     marginBottom: Spacing.medium2,
   },
@@ -104,4 +103,6 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.medium4,
     marginBottom: Spacing.xxxLarge4,
   },
+  flexDirectionRow: { flexDirection: FlexDirection.row },
+  marginLeft16: { marginLeft: Spacing.medium4 },
 });

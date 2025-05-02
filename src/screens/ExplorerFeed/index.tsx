@@ -16,39 +16,14 @@ import { SafeAreaView, View } from 'react-native';
 import Courts from './Courts';
 import FriendsFeed from './FriendsFeed';
 import { styles } from './styles';
-import { Timeout } from '@constants/common';
+import { MapRadius, Timeout } from '@constants/common';
 import GameFeed from './GameFeed';
 import Games from '@assets/images/games';
 import ClubAndCourts from '@assets/images/clubAndCourts';
 import Friends from '@assets/images/friends';
 import LookingToPlayIcon from '@assets/images/lookingToPlayIcon';
-
-export const exploreCourtDropdownOptions: DropdownItemProps[] = [
-  {
-    id: '1',
-    label: Labels.exploreScreen.Games,
-    subtitle: '',
-    icon: <Games />,
-  },
-  {
-    id: '2',
-    label: Labels.exploreScreen.CourtAndClub,
-    subtitle: '',
-    icon: <ClubAndCourts />,
-  },
-  {
-    id: '3',
-    label: Labels.exploreScreen.LookingToPlay,
-    subtitle: '',
-    icon: <LookingToPlayIcon />,
-  },
-  {
-    id: '4',
-    label: Labels.exploreScreen.Friends,
-    subtitle: '',
-    icon: <Friends />,
-  },
-];
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { isGuestUser } from '@utils/authRoles';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -63,6 +38,57 @@ const ExploreFeed = ({ route }) => {
   const isFocused = useIsFocused();
   useFetchLocation({ setLocation });
 
+  const { userData } = useGetUserDetails();
+  const { willing_to_travel_miles } = userData || {};
+  const radius = willing_to_travel_miles || MapRadius;
+  const [sliderValue, setSliderValue] = useState<number>(radius);
+  const isGuestLogin = isGuestUser();
+
+  const gameTab =  {
+    id: '1',
+    label: Labels.exploreScreen.Games,
+    icon: <Games />,
+  }
+  const clubAndCourtsTab = (sliderValue: number) =>  ({
+    id: '2',
+    label: Labels.exploreScreen.CourtAndClub,
+    subtitle: `Within ${Math.round(sliderValue)} miles radius`,
+    icon: <ClubAndCourts />,
+  })
+
+  const lookingToPlayTab =  {
+    id: '3',
+    label: Labels.exploreScreen.LookingToPlay,
+    icon: <LookingToPlayIcon />,
+  }
+  const friendsTab =  {
+    id: '4',
+    label: Labels.exploreScreen.Friends,
+    icon: <Friends />,
+  }
+  const DefaultExploreCourtDropdown: DropdownItemProps[] = [
+    gameTab,
+    clubAndCourtsTab(sliderValue ?? MapRadius),
+    lookingToPlayTab,
+    friendsTab
+  ];
+
+  const [exploreCourtDropdownOptions, setExploreCourtDropdownOptions] =
+    useState<DropdownItemProps[]>(DefaultExploreCourtDropdown);
+
+  useEffect(() => {
+    var exploreCourtDropdown = [
+      gameTab,
+      clubAndCourtsTab(sliderValue ?? MapRadius),
+      lookingToPlayTab,
+    ];
+    if(!isGuestLogin){
+      exploreCourtDropdown.push(friendsTab)
+    }
+    setExploreCourtDropdownOptions(exploreCourtDropdown);
+
+  }, [sliderValue, MapRadius]);
+
   const navigation = useNavigation();
 
   useFocusEffect(
@@ -74,6 +100,7 @@ const ExploreFeed = ({ route }) => {
       fetchLocation();
       return () => {
         setSelectedOption(null);
+        setSliderValue(null);
         setIsSelectedOptionSet(true);
         navigation.setParams({ tabName: undefined });
         navigation.setParams({ isUser: undefined });
@@ -98,9 +125,13 @@ const ExploreFeed = ({ route }) => {
     };
 
     setTimeout(() => {
-      setSelectedOption(tabMapping[tabName] || exploreCourtDropdownOptions[1]);
+      setSelectedOption(
+        tabName === Labels.exploreScreen.CourtAndClub
+          ? exploreCourtDropdownOptions[1]
+          : tabMapping[tabName],
+      );
     }, Timeout.timeout50);
-  }, [route?.params?.tabName, isFocused]);
+  }, [route?.params?.tabName, isFocused, exploreCourtDropdownOptions]);
 
   const refreshController = newLocation => {
     if (inputText !== '') {
@@ -148,6 +179,7 @@ const ExploreFeed = ({ route }) => {
             locationChange={newLocation => locationChange(newLocation)}
             searchText={searchText}
             isUser={route?.params?.isUser}
+            setSliderValueToDropdown={setSliderValue}
           />
         );
       case Labels.exploreScreen.Friends:

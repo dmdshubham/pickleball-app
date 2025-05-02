@@ -53,6 +53,7 @@ export interface GameCardItemProps {
   formatIcon: ReactNode;
   isNeverRepeated: boolean;
   organizerName: string;
+  is_Delete_enabled: boolean;
 }
 
 export interface InviteGameCardProps {
@@ -272,6 +273,7 @@ export interface FriendsDataPropType {
   country_abbreviation: string;
   rating_doubles: string | number;
   city: string;
+  name_suffix: string;
 }
 
 export interface swapPlayersData {
@@ -311,8 +313,8 @@ export interface GamesCreatedProps {
     user_status: string;
   };
   isInviteEnable?: boolean;
-  isPrivateGame?: boolean
-  isRepeated?: boolean
+  isPrivateGame?: boolean;
+  isRepeated?: boolean;
 }
 
 export interface PickupCreatedGamesParams {

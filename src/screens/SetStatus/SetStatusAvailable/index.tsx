@@ -35,7 +35,7 @@ const SetStatusAvailable = ({
   const [currentStep, setCurrentStep] = useState(CourtAndTimeListType.COURTS);
   const [selectedCourts, setSelectedCourts] = useState<Court[]>([]);
   const [selectedTimes, setSelectedTimes] = useState<TimeSlot[]>([]);
-  const [saveDisabled, setSaveDisabled] = useState<boolean>(true);
+  const [saveDisabled, setSaveDisabled] = useState<boolean>(false);
   const [flatListData, setFlatListData] = useState<number[]>([1]);
 
   useEffect(() => {
@@ -69,7 +69,7 @@ const SetStatusAvailable = ({
   return (
     <KeyboardAvoidView
       styles={globalStyles.flex1}
-      iosSpacing={Spacing.spacing100}>
+      iosSpacing={Spacing.spacing70}>
       <>
         <View style={globalStyles.marginTop16} />
         <SetStatusToggle

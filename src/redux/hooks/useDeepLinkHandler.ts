@@ -149,9 +149,8 @@ export const useDeepLinkHandler = () => {
               ToastEnumType.success,
               Timeout.timeout2Sec,
             );
-            navigate(screens.PICKUP_CREATED_GAMES, {
+            navigate(screens.GAME_DETAILS, {
               gameId: gameId,
-              isGameAccepted: true,
               isOrganiser: false,
               gameDayId: gameDayId,
             });

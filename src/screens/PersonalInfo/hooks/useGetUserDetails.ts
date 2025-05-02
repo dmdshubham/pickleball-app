@@ -4,6 +4,7 @@ import { UpdateDetailProps } from '../types';
 import { getToken } from '@utils/storageUtils';
 import { AppDispatch, RootState } from '@redux/store';
 import { GenderFromPrefix } from '@constants/common';
+import { getTimezoneString } from '@utils/commonUtils';
 
 export const useGetUserDetails = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -39,13 +40,13 @@ export const useGetUserDetails = () => {
     setId,
     setTimezone,
     setNameSuffix,
+    setCountry,
   }: UpdateDetailProps) => {
     const date = userData?.dob && userData?.dob.split('-');
     setName(userData?.first_name);
     setSurname(userData?.last_name);
     setNickname && setNickname(userData?.nickname ?? '');
     setDOB(userData?.dob);
-    setStates && setStates(userData?.state);
     setProfilePic && setProfilePic(userData?.profile_image);
     setIsChecked(userData?.display_age_consent);
     setGender &&
@@ -65,8 +66,12 @@ export const useGetUserDetails = () => {
     setIsCityShow && setIsCityShow(userData?.show_city_to_public);
     setIsStateShow && setIsStateShow(userData?.show_state_to_public);
     setId && setId(userData?.timezone?.id);
-    setTimezone && setTimezone(userData?.timezone?.iana_tz_identifier);
+    setTimezone &&
+      userData?.timezone &&
+      setTimezone(getTimezoneString(userData?.timezone));
     setNameSuffix && setNameSuffix(userData?.name_suffix);
+    setCountry && setCountry(userData?.country);
+    setStates && setStates(userData?.state);
   };
 
   return { userData, loading, error, getUserDetailAPI, updateDetail };

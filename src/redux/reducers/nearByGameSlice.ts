@@ -21,27 +21,55 @@ export const nearByGame = createAsyncThunk(
 const nearByGameSlice = createSlice({
   name: SliceNames.nearByGame,
   initialState: {
-    data: null,
+    data: [],
     loading: false,
+    isLoadingMore: false,
     error: null,
+    page: 1,
+    hasMore: true,
   },
   reducers: {
     clearNearByGameState: state => {
-      state.data = null;
+      state.data = [];
+      state.page = 1;
+      state.hasMore = true;
+      state.error = null;
     },
   },
   extraReducers: builder => {
     builder
-      .addCase(nearByGame.pending, state => {
-        state.loading = true;
-        state.error = null;
+      .addCase(nearByGame.pending, (state, action) => {
+        const { page = 1 } = action.meta.arg || {};
+        if (page === 1) {
+          state.loading = true;
+          state.error = null;
+        } else {
+          state.isLoadingMore = true;
+        }
       })
       .addCase(nearByGame.fulfilled, (state, action) => {
+        const { page = 1 } = action.meta.arg || {};
+        const payload = action.payload || {};
+        const newData = payload.data || [];
+        const totalPages = payload.total_pages || 1;
+
         state.loading = false;
-        state.data = action.payload;
+        state.isLoadingMore = false;
+
+        if (page === 1) {
+          state.data = newData;
+        } else {
+          state.data = [...state.data, ...newData];
+        }
+
+        state.page = page;
+        state.hasMore = totalPages > page;
+        state.error = null;
       })
+
       .addCase(nearByGame.rejected, (state, action) => {
         state.loading = false;
+        state.isLoadingMore = false;
         state.error = action.payload || 'nearByGame failed';
       });
   },

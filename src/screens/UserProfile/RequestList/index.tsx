@@ -21,6 +21,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { CountInt, Durations } from '@constants/common';
 import { useGetRequest } from '@screens/Friends/hooks/useGetRequest';
 import PaginationFooter from '@components/PaginationFooter';
+import Text from '@components/Text';
 
 const RequestList = () => {
   const [searchText, setSearchText] = useState('');
@@ -103,6 +104,10 @@ const RequestList = () => {
         title="Buttons.BACK"
         titleStyle={globalStyles.headerTitle}
         containerStyle={globalStyles.headerContainer}
+      />
+      <Text
+        content="Labels.myAccount.friendRequestsHeading"
+        style={styles.headerStyle}
       />
       <View style={styles.searchView}>
         {requestList?.data.length > CountInt.count0 ? (

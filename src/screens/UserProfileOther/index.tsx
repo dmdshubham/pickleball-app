@@ -101,13 +101,13 @@ const UserProfileOther = ({}) => {
   const [userData, setUserData] = useState();
 
   const [isBlocked, setIsBlocked] = useState(false);
-  const { handleReportUser, reportUserData, clearReportUserStateData } =
-    useReportUser();
+  const { handleReportUser } = useReportUser();
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [showConfirmRequest, setShowConfirmRequest] = useState<boolean>(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [declineFriendId, setDeclineFriendId] = useState<string | null>(null);
   const [shareModal, setShareModal] = useState<boolean>(false);
+  const [isDuprConnected, setIsDuprConnected] = useState<boolean>(true);
 
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
@@ -124,20 +124,16 @@ const UserProfileOther = ({}) => {
   }, []);
 
   const fetchUserProfileData = async () => {
-    setShowIndicator(true)
+    setShowIndicator(true);
     const userDataRes = await getUserProfileDetails(userId);
     setUserData(userDataRes);
-    setData(userDataRes?.get_user_response);
-    setIsBlocked(userDataRes?.is_blocked)
-    setShowIndicator(false)
-  };
-
-  useEffect(() => {
-    if (reportUserData?.success) {
-      setReportSuccessModal(true);
+    if(userDataRes?.get_user_response){
+      setData(userDataRes?.get_user_response);
+      setIsDuprConnected(userDataRes?.get_user_response.dupr_id !== "" ? true : false )
     }
-    clearReportUserStateData();
-  }, [reportUserData]);
+    setIsBlocked(userDataRes?.is_blocked);
+    setShowIndicator(false);
+  };
 
   const onPressShare = async () => {
     setSheetVisible(false);
@@ -156,7 +152,7 @@ const UserProfileOther = ({}) => {
     } else {
       handleBlockUser(userId);
     }
-    setIsBlocked((prevBlockState)=> !prevBlockState)
+    setIsBlocked(prevBlockState => !prevBlockState);
     setAlertModal(false);
   };
 
@@ -189,8 +185,14 @@ const UserProfileOther = ({}) => {
 
   const onPressReport = () => {
     setSheetVisible(false);
-    setAlertFor(t('Labels.contacts.report'));
-    setAlertModal(true);
+      navigate(screens.HELP_SUPPORT, {
+        isForReportUser: true,
+        userDetail: {
+          name: getUserFullName(),
+          email: data?.email ?? '',
+          uuid: data?.uuid ?? '',
+        },
+      });
   };
 
   const onClickMessage = async () => {
@@ -222,9 +224,10 @@ const UserProfileOther = ({}) => {
       const updatedUserData = {
         ...userData,
         friend_request_by_me: true,
+        friend_request_date: new Date()
       };
       setUserData(updatedUserData);
-      ShowGlobalToast('Labels.toast.sendRequest',ToastEnumType.success);
+      ShowGlobalToast('Labels.toast.sendRequest', ToastEnumType.success);
     } else {
       const updatedUserData = {
         ...userData,
@@ -232,7 +235,7 @@ const UserProfileOther = ({}) => {
       };
       setUserData(updatedUserData);
       dispatch(removeFriend(userId));
-      ShowGlobalToast('Labels.toast.unfriendUser',ToastEnumType.success);
+      ShowGlobalToast('Labels.toast.unfriendUser', ToastEnumType.success);
     }
     getUserProfileDetails(userId);
   };
@@ -253,17 +256,15 @@ const UserProfileOther = ({}) => {
   const getAddress = () => {
     var completeAddress = '';
     if (data) {
-      const { city = '', state, country } = data;
+      const { city = '', state_abbreviation = '', country_abbreviation = '' } = data;
       if (city) {
         completeAddress += city;
       }
-      const stateVar = state?.abbreviation ?? '';
-      if (stateVar) {
-        completeAddress += completeAddress ? `, ${stateVar}` : stateVar;
+      if (state_abbreviation) {
+        completeAddress += completeAddress ? `, ${state_abbreviation}` : state_abbreviation;
       }
-      const countryVar = country?.abbreviation ?? '';
-      if (countryVar) {
-        completeAddress += completeAddress ? `, ${countryVar}` : countryVar;
+      if (country_abbreviation) {
+        completeAddress += completeAddress ? `, ${country_abbreviation}` : country_abbreviation;
       }
     }
     return completeAddress;
@@ -293,7 +294,7 @@ const UserProfileOther = ({}) => {
 
   const handleResendInvite = () => {
     dispatch(resendInvite({ friend_user_id: userId }));
-    ShowGlobalToast('Labels.toast.resendRequest',ToastEnumType.success);
+    ShowGlobalToast('Labels.toast.resendRequest', ToastEnumType.success);
   };
 
   const confirmDeleteInvite = () => {
@@ -306,7 +307,7 @@ const UserProfileOther = ({}) => {
         friend_request_by_me: false,
       };
       setUserData(updatedUserData);
-      ShowGlobalToast('Labels.toast.deleteRequest',ToastEnumType.success);
+      ShowGlobalToast('Labels.toast.deleteRequest', ToastEnumType.success);
     }, Durations.Low);
   };
 
@@ -321,6 +322,10 @@ const UserProfileOther = ({}) => {
       goBack();
     }
   };
+
+  const getUserFullName = () => {
+    return `${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''} ${data?.name_suffix ?? ''}`
+  }
   return (
     <CommonSafeAreaView style={styles.container}>
       {!data ||
@@ -335,7 +340,7 @@ const UserProfileOther = ({}) => {
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
-      {!showIndicator ?
+      {!showIndicator ? (
       <ScrollView>
         <View style={styles.semiContainer}>
           <View style={styles.actionButtons}>
@@ -372,7 +377,7 @@ const UserProfileOther = ({}) => {
           </View>
           <View style={styles.addressContainer}>
             <Text
-              content={`${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''}`}
+              content={getUserFullName()}
               style={styles.userNameFont}
             />
             <Text
@@ -406,7 +411,7 @@ const UserProfileOther = ({}) => {
           ) : null}
           {userData?.is_friend && userData?.friends_since ? (
             <Text
-              content={`${t('Labels.myAccount.friendSince')} ${ formatDate(userData?.friends_since)}`}
+              content={`${t('Labels.myAccount.friendSince')} ${formatDate(userData?.friends_since)}`}
               fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontSmall4}
               color={Color.lightGrey}
@@ -503,23 +508,26 @@ const UserProfileOther = ({}) => {
             ]}>
             <DuprMenuItem
               icon={<DuprDoublesIcon />}
-              count={fixUserDuprRating(data?.single_rating ?? 0)}
+              count={fixUserDuprRating(isDuprConnected ? data?.dupr_doubles : data?.self_skill_doubles ? data?.self_skill_doubles?.title : 0)}
               label={Labels.ratings.Doubles}
+              isSelfRating={!isDuprConnected}
             />
             <DuprMenuItem
               icon={<DuprSinglesIcon />}
-              count={fixUserDuprRating(data?.doubles_rating ?? 0)}
+              count={fixUserDuprRating(isDuprConnected ? data?.dupr_singles : data?.self_skill_singles ? data?.self_skill_singles?.title : 0)}
               label={Labels.ratings.Singles}
+              isSelfRating={!isDuprConnected}
             />
             <DuprMenuItem
               icon={<DuprSkinySinglesIcon />}
-              count={fixUserDuprRating(data?.skinny_singles_rating ?? 0)}
+              count={fixUserDuprRating(data?.self_skill_skinny_singles ? data?.self_skill_skinny_singles?.title : 0)}
               label={Labels.ratings.Skinny_Singles}
+              isSelfRating={true}
             />
           </View>
         </View>
-      </ScrollView> : null 
-      }
+      </ScrollView>
+      ) : null}
       <AlertModal
         isSheetVisible={alertModal}
         setSheetVisible={setAlertModal}

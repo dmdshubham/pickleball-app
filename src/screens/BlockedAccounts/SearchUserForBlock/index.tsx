@@ -15,10 +15,6 @@ import { Color } from '@constants/common';
 import Header from '@components/Header';
 import SearchBar from '@components/NewSearchBar';
 import RenderUser from '../renderUser';
-import Text from '@components/Text';
-import { Labels } from '@constants/labels';
-import { USER_PROFILE_OTHER } from '@constants/screens';
-import { push } from '@utils/navUtils';
 import NoDataComponent from '@components/NoDataComponent';
 
 const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
@@ -111,7 +107,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
             <SearchBar
               searchText={searchText}
               handleSearch={val => setCurrentSearchText(val)}
-              placeHolder={`${t('Labels.contacts.searchUser')}`}
+              placeHolder={`${t('Labels.contacts.searchByName')}`}
               autoFocus={true}
               isNumberAccept={true}
               style={styles.searchBox}

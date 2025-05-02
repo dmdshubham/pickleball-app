@@ -31,6 +31,7 @@ const ChangePassword = () => {
   const [confirmPasswordError, setConfirmPasswordError] = useState('');
   const [toggleEyePassword, setToggleEyePassword] = useState(true);
   const [toggleEyeConfirmPass, setToggleEyeConfirmPass] = useState(true);
+  const [toggleEyeNewPass, setToggleEyeNewPass] = useState(true);
   const { changePasswordData } = useChangePassword();
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -127,14 +128,12 @@ const ChangePassword = () => {
               value={newPassword}
               onChangeText={handleSetNewPassword}
               placeholder={'Placeholders.ENTER_NEW_PASSWORD'}
-              handleOnPress={() =>
-                setToggleEyeConfirmPass(!toggleEyeConfirmPass)
-              }
+              handleOnPress={() => setToggleEyeNewPass(!toggleEyeNewPass)}
               iconName={
-                toggleEyeConfirmPass ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
+                toggleEyeNewPass ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
               }
               placeholderTextColor={Color.dimGray}
-              toggleEye={toggleEyeConfirmPass}
+              toggleEye={toggleEyeNewPass}
               label={'Labels.common.newPassword'}
               inputStyle={styles.passwordInput}
               containerStyle={styles.inputContainer}
@@ -158,7 +157,7 @@ const ChangePassword = () => {
               }
               placeholderTextColor={Color.dimGray}
               toggleEye={toggleEyeConfirmPass}
-              label={'Labels.common.newPassword'}
+              label={'Labels.common.confirmPassword'}
               inputStyle={styles.passwordInput}
               containerStyle={styles.inputContainer}
               parentStyle={styles.parentConatiner}

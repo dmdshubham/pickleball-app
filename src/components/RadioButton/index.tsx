@@ -10,7 +10,7 @@ import {
   Spacing,
   Width,
 } from '@constants/common';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -43,11 +43,32 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
   isRow = true,
   activeIconColor = Color.arcticLime,
   inactiveIconColor = Color.lightGrey,
+  selected = {},
   textColor = Color.white,
 }) => {
   const [radioData, setRadioData] = useState<RadioButtonData[]>(
     data.map(item => ({ ...item, isSelected: item.isSelected || false })),
   );
+
+  useEffect(() => {
+    if (selected?.type) {
+      const updatedData = radioData?.map(item => ({
+        ...item,
+        isSelected: item.id === selected.type ? true : false,
+      }));
+      setRadioData(updatedData);
+    }
+  }, [selected]);
+
+  useEffect(() => {
+    if (selected.isClub !== undefined) {
+      const updatedData = radioData?.map(item => ({
+        ...item,
+        isSelected: item?.isClub === selected?.isClub,
+      }));
+      setRadioData(updatedData);
+    }
+  }, [selected?.isClub]);
 
   const handleSelection = (selectedItem: RadioButtonData) => {
     const updatedData = radioData.map(item => ({
@@ -63,7 +84,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
 
   return (
     <View style={[containerStyle, style]}>
-      {radioData.map(item => (
+      {radioData?.map(item => (
         <View key={item.id}>
           <View style={styles.rowRadioButtonContainer}>
             <View style={styles.rowLabelContainer}>

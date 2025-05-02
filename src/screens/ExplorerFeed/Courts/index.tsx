@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -26,18 +27,10 @@ import { getCourts, setCourts } from '@redux/reducers/courtsSlice';
 import { AppDispatch } from '@redux/store';
 import globalStyles from '@styles/globalStyles';
 import { isGuestUser } from '@utils/authRoles';
-import {
-  getCurrentPosition,
-  handleGoToSetting,
-} from '@utils/commonUtils';
+import { getCurrentPosition, handleGoToSetting } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
-import {
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  View,
-} from 'react-native';
+import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import Text from '../../../components/Text';
 import {
   Color,
@@ -71,6 +64,7 @@ const Courts = ({
   locationChange,
   searchText,
   isUser,
+  setSliderValueToDropdown,
 }: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const isGuestLogin = isGuestUser();
@@ -117,6 +111,12 @@ const Courts = ({
     favCourtIds,
     isUser,
   );
+
+  useEffect(() => {
+    if (isUser) {
+      setIsFavoriteChecked(true);
+    }
+  }, [isUser]);
 
   useEffect(() => {
     if (
@@ -309,6 +309,11 @@ const Courts = ({
     setIsFavoriteChecked(prev => !prev);
   }, []);
 
+  const handleSliderValue = (value: number): void => {
+    setSliderValue(value);
+    setSliderValueToDropdown(value);
+  };
+
   return (
     <View style={styles.container}>
       <CustomSearch
@@ -319,14 +324,10 @@ const Courts = ({
         isListView={isListView}
         placeholder={'Labels.exploreScreen.SearchCourtOfClub'}
       />
-
       <View style={styles.contentContainer}>
-        <ActivityIndicatorComponent
-          visible={loading}
-          withModal={isListView ? false : true}
-        />
+        <ActivityIndicatorComponent visible={loading} withModal={true} />
 
-        {!loading && isListView ? (
+        {isListView && (
           <View style={styles.TextRowWrapper}>
             <View style={styles.checkItemContainer}>
               <RNCheckBox callBack={handleCheckBox} value={isFavoriteChecked} />
@@ -353,7 +354,7 @@ const Courts = ({
               style={globalStyles.header3}
             />
           </View>
-        ) : null}
+        )}
         <View style={styles.subContainer}>
           {(!loading && filteredData?.length === Length.length0) ||
           filteredData === null ? (
@@ -449,7 +450,7 @@ const Courts = ({
           <CourtFilters
             handleClose={handleCloseFilter}
             sliderValue={sliderValue}
-            setSliderValue={setSliderValue}
+            setSliderValue={handleSliderValue}
             selectedAmenities={selectedAmenities}
             setSelectedAmenities={setSelectedAmenities}
             selectedNetlines={selectedNetlines}
@@ -467,9 +468,7 @@ const Courts = ({
           />
         ) : null}
         {showSignUpModal ? (
-          <SignUpModal
-            handleClose={() => setShowSignUpModal(false)}
-          />
+          <SignUpModal handleClose={() => setShowSignUpModal(false)} />
         ) : null}
       </View>
     </View>

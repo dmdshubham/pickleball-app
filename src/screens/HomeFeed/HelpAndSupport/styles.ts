@@ -47,6 +47,13 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
     lineHeight: Height.height20,
+    alignSelf: Alignment.center,
+  },
+  abuseTitle: {
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    color: Color.white,
+    lineHeight: Height.height24,
   },
   containerStyle: {
     borderWidth: Dimension.xxxxSmall2,

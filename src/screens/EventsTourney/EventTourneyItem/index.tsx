@@ -9,6 +9,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Links } from '@constants/links';
 import { dealHeader } from '@screens/HomeFeed/DealsListing';
 import PickleballTourney from '@assets/images/pickleballTourney';
+import { CountInt } from '@constants/common';
 
 export const EventTourneyList = () => {
   const { tourneyList, loading, getEventsTourneyList, setEventsTourney } =
@@ -31,12 +32,13 @@ export const EventTourneyList = () => {
       data={tourneyList}
       ListHeaderComponent={() =>
         dealHeader({
-          listData: tourneyList,
+          listData: [CountInt.count1],
           icon: <PickleballTourney />,
           openCentral: () => Linking.openURL(Links.SEARCH_TOURNAMENT_URL),
           style: {
             ...EventTourneyStyles.bottomSpace,
             ...EventTourneyStyles.blueColorLogo,
+            ...EventTourneyStyles.noSpace,
           },
           titleStyle: EventTourneyStyles.bannerTitleStyle,
         })
