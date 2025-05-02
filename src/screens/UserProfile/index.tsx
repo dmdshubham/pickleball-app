@@ -59,6 +59,7 @@ import {
   USER_PROFILE_OTHER,
   GAME_DAY_DETAILS,
   GAME_DETAILS,
+  GHOST_MODE,
   MY_GROUPS,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -664,13 +665,10 @@ const UserProfile = ({}) => {
                 />
                 <SettingItem
                   label={Labels.myAccount.ghostMode}
-                  value={false}
-                  onPress={async () => {
-                    setIsComingSoonVisible(true);
-                    // TODO: just for the testing purpose trigger the paywall
-                    // time being commenting out and actual functionality will add lateron
-                    // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.GHOST_MODE)
-                  }}
+                  value={userData?.ghost_mode}
+                  onPress={() =>
+                    navigate(GHOST_MODE, { ghostMode: userData?.ghost_mode })
+                  }
                 />
                 <View style={styles.duprHeraderRow}>
                   <DuprLogoNew />
