@@ -53,6 +53,7 @@ export interface GameCardItemProps {
   formatIcon: ReactNode;
   isNeverRepeated: boolean;
   organizerName: string;
+  is_Delete_enabled: boolean;
 }
 
 export interface InviteGameCardProps {
@@ -212,6 +213,7 @@ export interface AddPlayerProps {
   playerProfileUrl?: string;
   addPlayerStyle?: ViewProps['style'];
   disabled?: boolean;
+  confirmed?: string;
 }
 
 export interface ScoreInputTypeProps {

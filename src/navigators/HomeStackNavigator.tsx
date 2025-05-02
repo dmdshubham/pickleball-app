@@ -7,7 +7,6 @@ import PaddleUnlocked from '@screens/PaddlePassport/components/PaddleUnlocked';
 import PaddlePassport from '@screens/PaddlePassport';
 import DuprConnection from '@screens/ProfileRating/DuprConnection/DuprConnection';
 import FinalRatings from '@screens/ProfileRating/FinalRatings';
-import GameList from '@screens/HomeFeed/GameList';
 import ChatFeed from '@screens/Chats';
 import EventsTourney from '@screens/EventsTourney';
 import DuprSuccess from '@screens/ProfileRating/DuprSuccess';
@@ -36,7 +35,6 @@ const HomeStackNavigator = () => {
       />
       <AppStack.Screen name={screens.FINAL_RATINGS} component={FinalRatings} />
       <AppStack.Screen name={screens.DUPR_SUCCESS} component={DuprSuccess} />
-      <AppStack.Screen name={screens.GAME_LIST} component={GameList} />
       <AppStack.Screen name={screens.MESSAGE_FEED} component={ChatFeed} />
       <AppStack.Screen
         name={screens.EVENTS_TOURNEY}

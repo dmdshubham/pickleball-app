@@ -4,7 +4,11 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import StepHeader from '@components/StepHeader';
 import { ButtonRole, FontWeight, Spacing } from '@constants/common';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
+import {
+  NavigationProp,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
 import useAddCourtDetails from '@redux/hooks/useAddCourtDetails';
 import { useAmenities } from '@redux/hooks/useAmenities';
 import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
@@ -21,6 +25,7 @@ import { styles } from './styles';
 import { getCountryAndState, getCountryStateZip } from './utils';
 import * as screens from '@constants/screens';
 import { navigate } from '@utils/navUtils';
+import { getLocationByID } from '@apis/Services/courtsApiService';
 
 const initialCourtDetails: CourtDetails = {
   location_availabilities: [
@@ -29,8 +34,8 @@ const initialCourtDetails: CourtDetails = {
   amenity_ids: [],
   netline_ids: [],
   surface_feature_ids: [],
-  number_of_outdoor_courts: 0,
-  number_of_indoor_courts: 0,
+  number_of_outdoor_courts: null,
+  number_of_indoor_courts: null,
   total_courts: 0,
   longitude: 0,
   latitude: 0,
@@ -63,7 +68,9 @@ const initialCourtDetails: CourtDetails = {
 // eslint-disable-next-line complexity
 const AddNewCourt: React.FC = () => {
   const navigation = useNavigation<NavigationProp<any>>();
-  const [showMap, setShowMap] = useState(true);
+  const route = useRoute();
+  const { isEdit = false, courtId = null } = route.params || {};
+  const [showMap, setShowMap] = useState(isEdit ? false : true);
   const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(
     null,
   );
@@ -71,7 +78,8 @@ const AddNewCourt: React.FC = () => {
   const { getAmenitiesData } = useAmenities();
   const { getNetlinesAndSurfaceData, getCourtType, getCourtSurface } =
     useNetlinesAndSurfaces();
-  const { loading, sendCourtDetails, data } = useAddCourtDetails();
+  const { loading, sendCourtDetails, data, updateCourtDetails } =
+    useAddCourtDetails();
   const userData = useSelector(
     (state: any) => state.reducer.getUserDetails.userData,
   );
@@ -80,10 +88,37 @@ const AddNewCourt: React.FC = () => {
   const [isLocationValid, setIsLocationValid] = useState<boolean>(false);
   const userProps = useUserTrackingProps();
   const [mapLocation, setMapLocation] = useState<any | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const [courtDetails, setCourtDetails] =
     useState<CourtDetails>(initialCourtDetails);
   const [locationId, setLocationId] = useState(0);
+
+  useEffect(() => {
+    const fetchLocationDetails = async () => {
+      try {
+        const data = await getLocationByID(courtId);
+        const locationData = data?.location?.[0];
+
+        setCourtDetails({
+          ...locationData,
+          surface_feature_ids:
+            locationData?.surface_features?.map(surface => surface.ID) || [],
+          amenity_ids:
+            locationData?.amenities?.map(amenity => amenity.ID) || [],
+          court_type_ids:
+            locationData?.court_types?.map(courtType => courtType.id) || [],
+        });
+      } catch {
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    if (courtId && isEdit) {
+      setIsLoading(true);
+      fetchLocationDetails();
+    }
+  }, [courtId, isEdit]);
 
   useEffect(() => {
     if (courtPicData?.url) {
@@ -112,14 +147,23 @@ const AddNewCourt: React.FC = () => {
   );
 
   const handleNext = useCallback(async () => {
-    if (showMap) {
-      setShowMap(false);
-    } else {
-      const resp = await sendCourtDetails(courtDetails);
+    if (isEdit) {
+      const resp = await updateCourtDetails(courtDetails);
       if (resp) {
-        const newLocationId = resp?.data?.location_id;
+        const newLocationId = resp?.location_id;
         setLocationId(newLocationId);
         navigate(screens.COURT_INFO, { courtId: newLocationId });
+      }
+    } else {
+      if (showMap) {
+        setShowMap(false);
+      } else {
+        const resp = await sendCourtDetails(courtDetails);
+        if (resp) {
+          const newLocationId = resp?.data?.location_id;
+          setLocationId(newLocationId);
+          navigate(screens.COURT_INFO, { courtId: newLocationId });
+        }
       }
     }
   }, [courtDetails, navigation, sendCourtDetails, showMap]);
@@ -210,19 +254,32 @@ const AddNewCourt: React.FC = () => {
       setShowMap(false);
     }
   };
+
+  useEffect(() => {
+    if (isEdit) {
+      setShowMap(false);
+    }
+  }, [isEdit]);
+
   return (
     <CommonSafeAreaView>
-      {loading ? (
-        <ActivityIndicatorComponent visible={loading} />
+      {loading || isLoading ? (
+        <ActivityIndicatorComponent visible={loading || isLoading} />
       ) : (
         <View style={styles.container}>
           <View style={styles.subContainer}>
             <StepHeader
-              heading={'Labels.addCourt.Add_New_Court'}
+              heading={
+                isEdit
+                  ? 'Labels.addCourt.UpdateCourt'
+                  : 'Labels.addCourt.Add_New_Court'
+              }
               subHeading={
-                showMap
-                  ? 'Labels.addCourt.Default_View_Subheading'
-                  : 'Labels.addCourt.Fill_Court_Details'
+                isEdit
+                  ? ''
+                  : showMap
+                    ? 'Labels.addCourt.Default_View_Subheading'
+                    : 'Labels.addCourt.Fill_Court_Details'
               }
               styles={{
                 ...globalStyles.width80,
@@ -248,7 +305,13 @@ const AddNewCourt: React.FC = () => {
           )}
           <OnboardingFooter
             backTitle={'Buttons.CANCEL'}
-            nextTitle={showMap ? 'Buttons.NEXT' : 'Buttons.SAVE'}
+            nextTitle={
+              isEdit
+                ? 'Buttons.UPDATE'
+                : showMap
+                  ? 'Buttons.NEXT'
+                  : 'Buttons.SAVE'
+            }
             role={showMap && isLocationValid ? ButtonRole.primary : buttonRole}
             onBackPress={handleBackPress}
             onNextPress={handleNext}

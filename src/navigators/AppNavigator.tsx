@@ -60,11 +60,12 @@ import LookingToPlay from '@screens/HomeFeed/LookingToPlay';
 import GameDayDetails from '@screens/BracketBuilder/GameDayDetails';
 import UserProfileNavigator from './UserProfileNavigator';
 import PlayerList from '@screens/BracketBuilder/PlayerList';
-import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
 import UserProfileOther from '@screens/UserProfileOther';
 import PendingResults from '@screens/UserProfile/PendingResults';
 import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
 import UpdateRecordGameScore from '@screens/BracketBuilder/updateRecordGameScore';
+import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
+import BracketsNavigator from './BracketsNavigator';
 
 const AppStack = createStackNavigator();
 
@@ -179,7 +180,10 @@ const AppNavigator = () => {
         component={SearchFollowers}
       />
       <AppStack.Screen name={screens.USER_PROFILE} component={UserProfile} />
-      <AppStack.Screen name={screens.USER_PROFILE_OTHER} component={UserProfileOther} />
+      <AppStack.Screen
+        name={screens.USER_PROFILE_OTHER}
+        component={UserProfileOther}
+      />
       <AppStack.Screen name={screens.HELP_SUPPORT} component={HelpAndSupport} />
       <AppStack.Screen name={screens.BLOCKED_LIST} component={BlockedList} />
       <AppStack.Screen
@@ -256,6 +260,10 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.UPDATE_RECORD_GAME_SCORE}
         component={UpdateRecordGameScore}
+      />
+      <AppStack.Screen
+        name={screens.BRACKET_PICKUP_PICKLEBALL}
+        component={BracketsNavigator}
       />
     </AppStack.Navigator>
   );

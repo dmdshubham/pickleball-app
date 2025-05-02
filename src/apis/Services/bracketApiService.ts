@@ -353,5 +353,16 @@ export const postUpdateRecordGameMatchScore = async (
     API_ENDPOINTS.UPDATE_RECORD_GAME_MATCH_SCORE,
     apiParams,
   );
+}
+
+export const getPendingResultApi = async () => {
+  const url = `${API_ENDPOINTS.GET_PENDING_RESULTS}`;
+  const response = await getData(url);
+  return response;
+};
+
+export const pendingResultStatusApi = async (resultId, data) => {
+  const url = `${API_ENDPOINTS.PENDING_RESULTS_CONFIRM_STATUS}/${resultId}/confirmation-status`;
+  const response = await patchData(url, data);
   return response;
 };

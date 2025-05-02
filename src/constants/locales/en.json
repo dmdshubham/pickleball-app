@@ -116,7 +116,7 @@
     "ENTER_FIRST_NAME": "enter first name",
     "ENTER_LAST_NAME": "enter surname",
     "ENTER_MIDDLE_NAME": "enter middle name",
-    "ENTER_HANDLE": "enter handle",
+    "ENTER_NICK_NAME": "enter nick name",
     "MM": "Month",
     "YYYY": "0000",
     "DD": "00",
@@ -357,6 +357,8 @@
       "SearchGames": "Search Games",
       "SearchFriends": "Search Friends",
       "SearchLookingToPlay": "Search Looking to play",
+      "FriendsLookingToPlay": "Friends Looking to play",
+      "FindNewFriends": "Find new friends",
       "editSchedule": "Edit schedule",
       "favorite": "Favorite",
       "checkIn": "Check in",
@@ -419,6 +421,7 @@
       "NoPlayer": "No players available for a game right now",
       "NoFriends": "No friends available right now",
       "NoUserForBlock": "There are no users to block right now.",
+      "NoGroups": "There are no groups right now.",
       "LessThanHour": "Less than an hour ago",
       "Games_near_you": "Games nearby",
       "Tournaments_near_you": "Tournaments nearby",
@@ -490,6 +493,7 @@
       "Opponent": "Opponent",
       "Your_Name": "Your name",
       "Rating": "Rating",
+      "RatingLevel": "Rating level",
       "Opponents_Name": "Opponents name",
       "Game_Time": "Game Time",
       "Team_One": "Team 1 (Your team)",
@@ -558,6 +562,7 @@
       "login": "Login",
       "changePassword": "Change password",
       "subscription": "Subscription",
+      "groups": "Groups",
       "paddlePassport": "Paddle Passport",
       "passport": "Passport",
       "privacyPolicy": "Privacy Policy",
@@ -624,7 +629,11 @@
         "note6": "Join unlimited groups. (Current limit is 5)",
         "note7": "Add private courts.",
         "note8": "Unique premium member discounts.",
-        "subscribe": "Subscribe"
+        "subscribe": "Subscribe",
+        "upgrade": "Upgrade",
+        "forFirstYear": "for the first year",
+        "subscriptionSuccess": "Subscribed successfully",
+        "subscriptionCancelled": "Subscription Cancelled"
       },
       "qrCode": "QR Code",
       "blockedAccounts": "Blocked Accounts",
@@ -639,7 +648,9 @@
       "myAvailability": "My Availability",
       "searchByUser": "Search by user",
       "friendRequests": "friend requests",
+      "friendRequestsHeading": "Friend Requests",
       "pendingInvites": "pending invites",
+      "pendingInvitesHeading": "Pending Invites",
       "youHave": "You have",
       "searchRequest": "Search request",
       "noRequest": "No request found",
@@ -650,7 +661,9 @@
       "accountUnblockedMsg": "Account has unblocked",
       "blocked": "Blocked",
       "unblocked": "Unblocked",
-      "showAgeToPublic": "Show age to public"
+      "showAgeToPublic": "Show age to public",
+      "self": "Self",
+      "noRatingInShort": "NR"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -687,7 +700,8 @@
       "CourtNumber": "Number",
       "AccessReservation": "This location accepts reservations",
       "GetDirections": "Get Directions",
-      "CopyAddress": "Copy Address"
+      "CopyAddress": "Copy Address",
+      "UpdateCourt": "Edit court or club"
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
@@ -805,6 +819,7 @@
       "searchPlayers": "Search by players",
       "searchUser": "Search by user",
       "searchByName": "Search by name",
+      "SearchByGroup": "Search by group",
       "suggested": "Suggested",
       "othersToFollow": "Others people to follow",
       "contactAddressBook": "Contact from your address book",
@@ -853,6 +868,7 @@
       "playoff": "Playoff",
       "setPrivate": "Set private",
       "countDuprRating": "Count in DUPR Ratings",
+      "duprCountMatch": "DUPR counting matches",
       "gender": "Gender",
       "from": "From",
       "to": "To",
@@ -1010,7 +1026,7 @@
       "declineTheResults": "Decline the results",
       "declineResultDesc": "You are about to decline the results. Are you sure you want to decline?",
       "pendingResults": "Pending Results",
-      "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” process in PickleballGo",
+      "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” and “Create and Play Now”  process in PickleballGo.",
       "noPendingResults": "No pending results at the moment.",
       "confirmScoreText": "The following games are not completed until ALL players in the match confirm the score.",
       "invitePLayers": "Invite players",
@@ -1044,7 +1060,9 @@
       "recordSingles": "Two players compete against each using the full court.",
       "recordSkinnySingles": "Two players compete against each other although they only use half of the court rather than the full court.",
       "recordDoubles": "Compete with 4 players in a match making up 2 teams.",
-      "recordGameEmptyMessage": "No record results matche available. Unplayed matches are automatically deleted once the game is completed."
+      "recordGameEmptyMessage": "No record results matche available. Unplayed matches are automatically deleted once the game is completed.",
+      "changeYourResponse": "Change your response",
+      "waitingOthers": "Waiting for others to confirm..."
     },
     "toast": {
       "success": "Success",
@@ -1096,11 +1114,8 @@
     "EMPTY_NEW_PASSWORD": "Please enter new password",
     "EMPTY_NAME": "Please enter name",
     "EMPTY_SURNAME": "Please enter surname",
-    "EMPTY_HANDLE": "Please enter handle nick name",
     "VALID_EMAIL": "Please enter valid email",
     "EMAIL_NOT_EXIST": "We don't have an account with that email",
-    "EMPTY_STUDENT_EMAIL": "Please enter student email",
-    "VALID_STUDENT_EMAIL": "Please enter valid student email",
     "PASSWORD_NOT_MATCH": "New password and confirm password do not match",
     "VALID_PASSWORD": "Password must be at least 8 characters long, contain at least one lowercase, one uppercase letter and one special character, contain at least one digit.",
     "EMPTY_PHONE_NUMBER": "Please enter phone number",
@@ -1112,7 +1127,12 @@
     "EMPTY_ADDRESS1_ERROR": "Please enter address1 ",
     "EMPTY_ADDRESS2_ERROR": "Please enter address2 ",
     "EMPTY_CITY_ERROR": "Please enter city ",
-    "EMPTY_ZIP_ERROR": "Please enter zip "
+    "EMPTY_ZIP_ERROR": "Please enter zip ",
+    "VALID_NICK_NAME": "Nick name must be greater than 2 characters and should not contain any numbers",
+    "VALID_MIDDLE_NAME": "Middle name must be greater than 2 characters and should not contain any numbers",
+    "VALID_ADDRESS1": "Address 1 must be greater than 2 characters",
+    "VALID_ADDRESS2": "Address 2 must be greater than 2 characters",
+    "VALID_CITY": "City must be greater than 2 characters"
   },
 
   "ActionBottons": {

@@ -63,7 +63,6 @@ const API_ENDPOINTS = {
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
-  EXPLORE_GAME: `${GAME_ENDPOINT}/find-games`,
   JOIN_GAME: `${GAME_ENDPOINT}/join`,
   CREATE_NEW_GAME: GAME_ENDPOINT,
   GAME_SETTING: `${GAME_ENDPOINT}/settings`,
@@ -145,6 +144,8 @@ const API_ENDPOINTS = {
   RECORD_GAME_UPDATE_SCORE_FORMAT:`/${PICKUP_GAME_ENDPOINT}/recording-games/recording-match/score-format/update`,
   COMPLETE_RECORD_GAME_DAY: `/${PICKUP_GAME_ENDPOINT}/recording-games/recording-match/completeGameDay`,
   UPDATE_RECORD_GAME_MATCH_SCORE: `/${PICKUP_GAME_ENDPOINT}/recording-games/recording-match/score/update`,
+  GET_PENDING_RESULTS: `${PICKUP_GAME_ENDPOINT}/recording-games/pending-results`,
+  PENDING_RESULTS_CONFIRM_STATUS: `${PICKUP_GAME_ENDPOINT}/recording-games/pending-results`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
@@ -160,6 +161,7 @@ const API_ENDPOINTS = {
   PICKUP_SEARCH_PLAYERS: `${PICKUP_GAME_ENDPOINT}/search-user`,
   GET_LEADER_BOARD_DATA: `${PICKUP_GAME_ENDPOINT}/standings?game_day_id=`,
   GAME_COMPLETE: `${PICKUP_GAME_ENDPOINT}/matches/pickup_game_days/<game_day_id>/complete`,
+  MY_GROUPS: '/v1/groups/user',
 };
 
 export const getEventsTourneyEndpoint = ({

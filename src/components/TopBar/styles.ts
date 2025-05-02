@@ -10,6 +10,7 @@ import {
   Position,
   FontWeight,
   Opacity,
+  Flex,
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
@@ -19,7 +20,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.chineseBlack,
     alignItems: Alignment.center,
     paddingLeft: Spacing.medium4,
-    paddingRight: Spacing.large3,
+    paddingRight: Spacing.medium4,
     paddingVertical: Spacing.medium1,
     opacity: Opacity.opacity9,
   },
@@ -71,6 +72,10 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
+  topBarIcons: {
+    paddingHorizontal: Spacing.small4,
+    paddingVertical: Spacing.small2,
+  },
   horizontalLine: {
     backgroundColor: Color.greyDark,
     height: Dimension.xxxxSmall2,
@@ -88,4 +93,5 @@ export const styles = StyleSheet.create({
   extraStyle: {
     marginRight: Spacing.small4,
   },
+  subContainer: { flexDirection: FlexDirection.row, flex: Flex.flex1 },
 });

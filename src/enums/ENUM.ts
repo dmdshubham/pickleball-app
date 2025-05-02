@@ -485,3 +485,19 @@ export enum TypeOfKeyEnum {
   string = 'string',
   null = 'null'
 }
+
+export enum PlayerConfirmationStatus {
+  UNDEFINED_CONFIRMATION_STATUS = 'UNDEFINED_CONFIRMATION_STATUS',
+  CONFIRMED_CONFIRMATION_STATUS = 'CONFIRMED_CONFIRMATION_STATUS',
+  DISPUTED_CONFIRMATION_STATUS = 'DISPUDED_CONFIRMATION_STATUS',
+}
+export enum PlayerConfirmation {
+  CONFIRMED = 'Confirmed',
+  NOT_CONFIRMED = 'Not Confirmed',
+}
+export enum PlayerConfirmationPosition {
+  TEAM_ONE_PLAYER_ONE = 'team_one_player_one_confirmed_status',
+  TEAM_ONE_PLAYER_TWO = 'team_one_player_two_confirmed_status',
+  TEAM_TWO_PLAYER_ONE = 'team_two_player_one_confirmed_status',
+  TEAM_TWO_PLAYER_TWO = 'team_two_player_two_confirmed_status',
+}

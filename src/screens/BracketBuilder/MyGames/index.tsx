@@ -554,6 +554,7 @@ const MyGames = () => {
                 isNeverRepeated={
                   item.repeated === BracketBuilderEnum.REPEAT_NEVER
                 }
+                is_Delete_enabled={item?.is_Delete_enabled}
               />
             )}
             ListFooterComponent={() =>

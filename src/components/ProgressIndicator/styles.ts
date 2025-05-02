@@ -1,4 +1,4 @@
-import { BorderRadius, Dimension, FlexDirection, Spacing } from '@constants/common';
+import { BorderRadius, Dimension, FlexDirection, Height, Spacing, Width } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -8,8 +8,8 @@ export const styles = StyleSheet.create({
     marginLeft: Spacing.medium4,
   },
   line: {
-    width: Dimension.xxSmall3,
-    height: Dimension.xxxSmall1,
+    width: Width.width20,
+    height: Height.height2,
     borderRadius: BorderRadius.small1,
     marginHorizontal: Spacing.small2,
   },

@@ -130,7 +130,7 @@ export enum POSITION {
 
 export enum BorderWidth {
   extraSmall = 0,
-  extraSmall03 = 0.3,
+  extraSmall03 = 0.5,
   extraSmall1 = 1.5,
   small1 = 1,
   extraSmall2 = 2,
@@ -207,6 +207,7 @@ export enum Spacing {
   spacing7 = 7,
   spacing3 = 3,
   spacing22 = 22,
+  spacing77 = 77,
 }
 
 // Width, Height, Length
@@ -428,6 +429,7 @@ export enum Fonts {
 export enum Height {
   height1 = 1,
   height2 = 2,
+  height3 = 3,
   height5 = 5,
   height10 = 10,
   height14 = 14,
@@ -478,6 +480,7 @@ export enum Width {
   width50 = 50,
   width60 = 60,
   width76 = 76,
+  width120 = 120,
   width180 = 180,
 }
 
@@ -663,6 +666,7 @@ export enum SliceNames {
   startOverMatches = 'startOverMatches',
   homeFeedStats = 'homeFeedStats',
   eventsTourney = 'eventsTourney',
+  myGroups = 'myGroups',
   nearByGame = 'nearbyGame',
   stateAndCountry = 'stateAndCountry',
   friendList = 'friendList',
@@ -741,12 +745,15 @@ export const SkillLevelRange = [
 
 export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone API.
 
-export const MapRadius = 20;
+export const MapRadius = 80;
 export const METERS_TO_KILOMETERS = 0.001; // 1 km = 1000 m
 export const METERS_TO_MILES = 0.000621371; // 1 mile = 1609.34 m
 export const KM_TO_MILES = 0.621371;
 
-export const GenderList = ['Male', 'Female'];
+export const GenderList = [
+  { label: 'Male', value: 'Male' },
+  { label: 'Female', value: 'Female' },
+];
 export const distanse = [
   'Within 10 miles',
   'Within 20 miles',
@@ -1043,6 +1050,7 @@ export const PAYWALL_OFFERINGS = {
   RECURRING_GAME_DAY: 'Recurring Game Day',
   SEARCH_DISTANCE: 'Search Distance',
   DEFAULT: 'Default',
+  SHOW_PUBLIC: 'Show Public'
 };
 
 export const pickupGameTabs = {
@@ -1054,3 +1062,10 @@ export const pickupGameTabs = {
   final: 'final',
   stats: 'stats',
 };
+
+export const SubscriptionType = {
+  MONTHLY:'MONTHLY',
+  ANNUAL: 'ANNUAL',
+  YEARLY: 'Yearly',
+  MONTHLY_SMALL: 'Monthly',
+}

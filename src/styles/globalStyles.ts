@@ -276,6 +276,7 @@ const globalStyles = StyleSheet.create({
     borderWidth: BorderWidth.extraSmall03,
     borderColor: Color.aquaMarine1,
     overflow: Overflow.HIDDEN,
+    padding: BorderWidth.extraSmall03,
   },
 });
 
