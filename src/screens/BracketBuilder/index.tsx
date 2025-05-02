@@ -132,9 +132,7 @@ const BracketBuilder = () => {
         visible={showComingSoonModal}
       />
       {showGuestModal ? (
-        <SignUpModal
-          handleClose={() => setShowGuestModal(false)}
-        />
+        <SignUpModal handleClose={() => setShowGuestModal(false)} />
       ) : null}
     </CommonSafeAreaView>
   );

@@ -1,6 +1,7 @@
 import {
   Alignment,
   BorderRadius,
+  BorderWidth,
   Color,
   Flex,
   FlexDirection,
@@ -8,9 +9,16 @@ import {
   Percentages,
   Spacing,
 } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
+  cardBorder: {
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.raisinCharcoal,
+    overflow: Overflow.HIDDEN,
+    padding: BorderWidth.extraSmall03,
+  },
   cardContainer: {
     backgroundColor: Color.chineseBlack,
     borderRadius: BorderRadius.medium4,
@@ -22,7 +30,8 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.small4,
   },
   description: {
-    width: Percentages.percent80,
+    lineHeight: Spacing.large2,
+    width: Percentages.percent90,
   },
   iconContainer: {
     alignSelf: Alignment.center,
