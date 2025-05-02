@@ -34,9 +34,9 @@ import userStatus from './statusSlice';
 import getPaddles from './paddleSlice';
 import tournamentSlice from './tournamentSlice';
 import eventsTourneySlice from './eventsTourneySlice';
+import myGroupsSlice from './myGroupsSlice';
 import recentCourts from './recentCourtsSlice';
 import createNewGroupSlice from './createGroupSlice';
-import exploreGameSlice from './exploreGameSlice';
 import joinGameSlice from './joinGameSlice';
 import gameSettingSlice from '@screens/GameInfo/reducers/gameSettingSlice';
 import sendbirdChatSlice from './sendbirdChatSlice';
@@ -116,9 +116,9 @@ const appReducer = combineReducers({
   getPaddles: getPaddles,
   tournaments: tournamentSlice,
   eventsTourney: eventsTourneySlice,
+  myGroups: myGroupsSlice,
   recentCourts: recentCourts,
   createNewGroup: createNewGroupSlice,
-  nearByGame: exploreGameSlice,
   joinGame: joinGameSlice,
   gameSettingSlice: gameSettingSlice,
   sendBirdChat: sendbirdChatSlice,

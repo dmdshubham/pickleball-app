@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
@@ -60,6 +59,8 @@ import {
   USER_PROFILE_OTHER,
   GAME_DAY_DETAILS,
   GAME_DETAILS,
+  GHOST_MODE,
+  MY_GROUPS,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -619,7 +620,7 @@ const UserProfile = ({}) => {
                       CountInt.count0
                     }
                     label={Labels.myAccount.myGroups}
-                    onPress={() => setIsComingSoonVisible(true)}
+                    onPress={() => navigate(MY_GROUPS)}
                     style={styles.topOptionsView}
                     labelStyle={styles.topOptionLabelStyle}
                   />
@@ -665,12 +666,12 @@ const UserProfile = ({}) => {
                 />
                 <SettingItem
                   label={Labels.myAccount.ghostMode}
-                  value={false}
+                  value={userData?.ghost_mode}
                   onPress={async () => {
                     triggerPaywall({
                       offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
                       onAlreadySubscribed: () => {
-                        setIsComingSoonVisible(true); //TODO: need to do valid action here once ghost mode is available
+                        navigate(GHOST_MODE, { ghostMode: userData?.ghost_mode })
                       },
                     });
                   }}
@@ -721,10 +722,8 @@ const UserProfile = ({}) => {
                     />
                   </View>
                 )}
-                <AdvertiseView
-                  customStyle={styles.adViewContainer}
-                  titleStyle={styles.adTitle}
-                />
+
+                <AdvertiseView customStyle={styles.adViewContainer} />
                 <MenuOptionItem
                   label={Labels.myAccount.yourProfile}
                   icon={<SettingIcon />}

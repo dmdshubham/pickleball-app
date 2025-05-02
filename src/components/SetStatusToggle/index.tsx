@@ -10,8 +10,8 @@ import {
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { useEffect, useState } from 'react';
-import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { usePaywall } from '@hooks/usePaywall';
+import ToggleSwitch from '@components/ToggleSwitch';
 
 const SetStatusToggle = ({ setVisibility, visibility }) => {
   const [canAnyoneCanSee, setCanAnyoneCanSee] = useState<boolean>(
@@ -56,21 +56,6 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
     setVisibility(visible);
   }, [canAnyoneCanSee, canMyFriendsCanSee]);
 
-  const toggleButton = (toggleSwitch: boolean, onSwitch: () => void) => {
-    return (
-      <TouchableOpacity
-        onPress={onSwitch}
-        style={[styles.toggleView, toggleSwitch && styles.toggleEnabledStyle]}>
-        <View
-          style={[
-            styles.toggleCircle,
-            toggleSwitch && styles.toggleCircleAlignment,
-          ]}
-        />
-      </TouchableOpacity>
-    );
-  };
-
   return (
     <>
       <View style={styles.container}>
@@ -82,7 +67,10 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
             color: Color.white,
           }}
         />
-        {toggleButton(canAnyoneCanSee, handleAnyoneCanSeeToggle)}
+        <ToggleSwitch
+          isToggled={canAnyoneCanSee}
+          onChangeToggle={handleAnyoneCanSeeToggle}
+        />
       </View>
       <View style={[styles.container, { marginTop: Spacing.medium2 }]}>
         <Text
@@ -93,7 +81,10 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
             color: Color.white,
           }}
         />
-        {toggleButton(canMyFriendsCanSee, handleMyFriendsCanSeeToggle)}
+        <ToggleSwitch
+          isToggled={canMyFriendsCanSee}
+          onChangeToggle={handleMyFriendsCanSeeToggle}
+        />
       </View>
     </>
   );

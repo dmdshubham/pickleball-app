@@ -150,33 +150,6 @@ const SelectCourtsTimeView = ({
     }
   };
 
-  const handleSelectAll = () => {
-    if (type === CourtAndTimeListType.COURTS) {
-      const allSelected = selectedCourts?.length === listData?.length;
-      const updatedCourts = allSelected
-        ? []
-        : listData?.map(court => ({
-            court_id: court.court_id,
-            court_name: court.court_name,
-            location_id: court?.location_id,
-          }));
-      setSelectedCourts(updatedCourts);
-      onSelectCourts(updatedCourts);
-    } else {
-      const allSelected = selectedTimes?.length === listData?.length;
-      const updatedTimes = allSelected
-        ? []
-        : listData?.map(time => ({
-            id: time?.id,
-            dow: time?.dow,
-            time_from: time?.time_from,
-            time_to: time?.time_to,
-          }));
-      setSelectedTimes(updatedTimes);
-      onTimeSelect(updatedTimes);
-    }
-  };
-
   const selectCourtsView = () => {
     return (
       <View>
@@ -197,24 +170,6 @@ const SelectCourtsTimeView = ({
           </TouchableOpacity>
         </View>
       </View>
-    );
-  };
-
-  const toggleButtonView = () => {
-    return (
-      <TouchableOpacity
-        onPress={toggleButtonClick}
-        style={[
-          styles.toggleView,
-          { backgroundColor: isToggle ? Color.arcticLime : Color.lightGrey },
-        ]}>
-        <View
-          style={{
-            alignItems: isToggle ? Alignment.flex_end : Alignment.flex_start,
-          }}>
-          <BlackToggle />
-        </View>
-      </TouchableOpacity>
     );
   };
 

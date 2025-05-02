@@ -207,6 +207,7 @@ export enum Spacing {
   spacing7 = 7,
   spacing3 = 3,
   spacing22 = 22,
+  spacing77 = 77,
 }
 
 // Width, Height, Length
@@ -663,6 +664,7 @@ export enum SliceNames {
   startOverMatches = 'startOverMatches',
   homeFeedStats = 'homeFeedStats',
   eventsTourney = 'eventsTourney',
+  myGroups = 'myGroups',
   nearByGame = 'nearbyGame',
   stateAndCountry = 'stateAndCountry',
   friendList = 'friendList',

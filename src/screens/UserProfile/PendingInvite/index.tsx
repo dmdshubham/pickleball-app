@@ -21,6 +21,7 @@ import { CountInt, Durations } from '@constants/common';
 import { RootState } from '@redux/store';
 import PaginationFooter from '@components/PaginationFooter';
 import { usePendingInvite } from '@screens/Friends/hooks/usePendingInvite';
+import Text from '@components/Text';
 
 const PendingInvite = () => {
   const dispatch = useDispatch();
@@ -85,7 +86,10 @@ const PendingInvite = () => {
         containerStyle={globalStyles.headerContainer}
         title="Buttons.BACK"
       />
-
+      <Text
+        content="Labels.myAccount.pendingInvitesHeading"
+        style={styles.headerStyle}
+      />
       <FlatList
         data={invitedList?.data || []}
         keyExtractor={item => item?.uuid}

@@ -631,11 +631,6 @@ export const FriendOption = [
     key: ProfileEnum.unfriend,
   },
   {
-    id: '3',
-    label: Labels.contacts.share,
-    key: ProfileEnum.share,
-  },
-  {
     id: '4',
     label: 'Block account',
     key: ProfileEnum.block,
