@@ -14,7 +14,7 @@ const Card: React.FC<CardProps> = ({ data, handlePress, style }) => {
   return (
     <TouchableOpacity
       onPress={handlePress}
-      style={[globalStyles.cardBorder,  styles.cardContainer, style]}>
+      style={[styles.cardBorder, styles.cardContainer, style]}>
       {CardIcon ? (
         <CardIcon
           color={Color.arcticLime}
@@ -26,14 +26,14 @@ const Card: React.FC<CardProps> = ({ data, handlePress, style }) => {
         <Text
           content={data.title}
           style={styles.title}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={rf(FontSizes.fontMedium3)}
+          fontFamily={Fonts.workSansSemiBold}
+          fontSize={FontSizes.fontMedium3}
           color={Color.white}
         />
         <Text
           content={data.description}
-          fontFamily={Fonts.sfProLight}
-          fontSize={rf(FontSizes.fontSmall4)}
+          fontFamily={Fonts.interRegular}
+          fontSize={FontSizes.fontSmall4}
           color={Color.white}
           style={styles.description}
         />
