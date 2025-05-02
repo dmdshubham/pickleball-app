@@ -1,17 +1,18 @@
 import {
   Alignment,
-  BorderRadius,
   Color,
-  Dimension,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
+  Percentages,
   Spacing,
   Width,
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
+  mainContainer: { flex: Flex.flex1, backgroundColor: Color.black },
   container: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
@@ -54,7 +55,7 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large2,
     color: Color.white,
-    width: '70%',
+    width: Percentages.percent70,
   },
   copyTxt: {
     fontFamily: Fonts.workSansMedium,
@@ -70,4 +71,5 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
+  subView: { marginHorizontal: Spacing.medium4 },
 });

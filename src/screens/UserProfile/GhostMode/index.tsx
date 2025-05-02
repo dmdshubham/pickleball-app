@@ -2,13 +2,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
 import Text from '@components/Text';
 import ToggleSwitch from '@components/ToggleSwitch';
-import {
-  Color,
-  Fonts,
-  FontSizes,
-  Spacing,
-  ToastEnumType,
-} from '@constants/common';
+import { Color, Spacing, ToastEnumType } from '@constants/common';
 import { goBack } from '@utils/navUtils';
 import { t } from 'i18next';
 import { StatusBar, TouchableOpacity, View } from 'react-native';
@@ -19,10 +13,15 @@ import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
-const GhostMode = ({route}) => {
-  const [isGhostMode, setIsGhostMode] = useState<boolean>(route?.params?.ghostMode);
-    const { updateUserDetailAPI, loading } = useUpdateUserDetails();
-    const isFirstRun = useRef(true);
+interface GhostModeProps {
+  route: { params: { ghostMode: boolean } };
+}
+const GhostMode = ({ route }: GhostModeProps) => {
+  const [isGhostMode, setIsGhostMode] = useState<boolean>(
+    route?.params?.ghostMode,
+  );
+  const { updateUserDetailAPI, loading } = useUpdateUserDetails();
+  const isFirstRun = useRef(true);
 
   const copyLink = () => {
     Clipboard.setString('link');
@@ -30,20 +29,18 @@ const GhostMode = ({route}) => {
   };
   useEffect(() => {
     if (isFirstRun.current) {
-        isFirstRun.current = false;
-        return;
-   
-} else {
-    const params = {
-        ghost_mode: isGhostMode
+      isFirstRun.current = false;
+      return;
+    } else {
+      const params = {
+        ghost_mode: isGhostMode,
+      };
+      updateUserDetailAPI(params);
     }
-    updateUserDetailAPI(params);
-}
-
-  },[isFirstRun, isGhostMode]);
+  }, [isFirstRun, isGhostMode]);
 
   return (
-    <CommonSafeAreaView style={{ flex: 1, backgroundColor: 'black' }}>
+    <CommonSafeAreaView style={styles.mainContainer}>
       <StatusBar backgroundColor={Color.chineseBlack} />
 
       <Header
@@ -52,7 +49,7 @@ const GhostMode = ({route}) => {
         containerStyle={{ backgroundColor: Color.chineseBlack }}
       />
       <ActivityIndicatorComponent visible={loading} />
-      <View style={{ marginHorizontal: Spacing.medium4 }}>
+      <View style={styles.subView}>
         <View style={styles.container}>
           <Text
             content={'Labels.myAccount.ghostMode'}
@@ -63,22 +60,23 @@ const GhostMode = ({route}) => {
             onChangeToggle={setIsGhostMode}
           />
         </View>
-    
+
         <Text content="Labels.myAccount.ghostModeMsg" style={styles.msg} />
-        {isGhostMode ? 
-        <>
-        <Text
-          content="Labels.myAccount.ghostModeOnMsg"
-          style={styles.ghostModeOnmsg}
-        />
-        <View style={styles.linkView}>
-          <Text content="Labels.myAccount.maskLink" style={styles.link} />
-          <TouchableOpacity onPress={copyLink} style={styles.copyTxtView}>
-            <Text content="Copy" style={styles.copyTxt} />
-          </TouchableOpacity>
-        </View>
-        <Text content="Labels.myAccount.expireLink" style={styles.msg} /></>
-:null}
+        {isGhostMode ? (
+          <View>
+            <Text
+              content="Labels.myAccount.ghostModeOnMsg"
+              style={styles.ghostModeOnmsg}
+            />
+            <View style={styles.linkView}>
+              <Text content="Labels.myAccount.maskLink" style={styles.link} />
+              <TouchableOpacity onPress={copyLink} style={styles.copyTxtView}>
+                <Text content="Labels.myAccount.copy" style={styles.copyTxt} />
+              </TouchableOpacity>
+            </View>
+            <Text content="Labels.myAccount.expireLink" style={styles.msg} />
+          </View>
+        ) : null}
       </View>
     </CommonSafeAreaView>
   );
