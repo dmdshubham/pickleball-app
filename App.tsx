@@ -21,6 +21,8 @@ import * as screens from './src/constants/screens';
 import { initializeSentry } from './src/analytics/sentryAnalytics';
 import { ToastProvider } from './src/utils/toastProvider';
 import { ThemeProvider } from './src/styles/theme/ThemeProvider';
+import RNPusherPushNotifications from 'react-native-pusher-push-notifications';
+import { isiOS } from './src/constants/platform';
 
 initializeSentry();
 
@@ -32,11 +34,38 @@ const App = () => {
     // const cleanupBackgroundGeolocation = configureBackgroundGeolocation();
     // Cleanup on unmount
     // return cleanupBackgroundGeolocation;
+    RNPusherPushNotifications.setInstanceId('PUSHER_BEAMS_INSTANCE_ID');//TODO: need to get this from client
+
+    RNPusherPushNotifications.on('notification', handleNotification);
     initializeSDKs();
     return () => {
       unregisterAdjust();
     };
   }, []);
+
+  // Handle notifications received
+const handleNotification = notification => {
+  console.log(notification);
+
+  // iOS app specific handling
+  if (isiOS) {
+    switch (notification.appState) {
+      case 'inactive':
+      // inactive: App came in foreground by clicking on notification.
+      //           Use notification.userInfo for redirecting to specific view controller
+      case 'background':
+      // background: App is in background and notification is received.
+      //             You can fetch required data here don't do anything with UI
+      case 'active':
+      // App is foreground and notification is received. Show a alert or something.
+      default:
+        break;
+    } }else {
+        // console.log("android handled notification...");
+    }
+  }
+};
+
   const mmkv = new MMKV();
 
   const handleCreateChannel = async (channel: SendbirdGroupChannel) => {

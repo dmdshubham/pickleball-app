@@ -12,6 +12,7 @@ import com.facebook.react.defaults.DefaultReactNativeHost
 import com.facebook.soloader.SoLoader
 import io.branch.referral.Branch
 import io.branch.rnbranch.RNBranchModule
+import com.b8ne.RNPusherPushNotifications.RNPusherPushNotificationsPackage;
 
 class MainApplication : Application(), ReactApplication {
 
@@ -21,6 +22,8 @@ class MainApplication : Application(), ReactApplication {
             PackageList(this).packages.apply {
               // Packages that cannot be autolinked yet can be added manually here, for example:
               // add(MyReactNativePackage())
+              add(RNPusherPushNotificationsPackage());
+              return packages;
             }
 
         override fun getJSMainModuleName(): String = "index"
