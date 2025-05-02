@@ -288,6 +288,8 @@ export const Labels = {
       'Allow access to your location to see all the friends near you.',
     CourtAndClub: 'Clubs & Courts',
     LookingToPlay: 'Looking to play',
+    FriendsLookingToPlay: 'Friends Looking to play',
+    FindNewFriends: 'Find new friends',
     ShowOnlyFavorites: 'Show only favorites',
     EmptyCourt: 'No Clubs or Courts available right now',
     nearByGames: 'nearByGames',

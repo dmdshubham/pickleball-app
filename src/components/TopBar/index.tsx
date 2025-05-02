@@ -154,6 +154,7 @@ const TopBar = ({
           </View>
         </TouchableOpacity>
         <TouchableOpacity
+          style={styles.topBarIcons}
           onPress={async () => { 
             triggerPaywall({
               offeringKey: PAYWALL_OFFERINGS.CHAT,
@@ -164,8 +165,8 @@ const TopBar = ({
           }}>
           <MessageIcon color={Color.white} />
         </TouchableOpacity>
-        <View style={styles.marginLeft16} />
         <TouchableOpacity
+          style={styles.topBarIcons}
           onPress={() => {
             setIsComingSoonVisible(true);
           }}>
@@ -173,7 +174,6 @@ const TopBar = ({
         </TouchableOpacity>
       </View>
       <View style={styles.horizontalLine} />
-      {/* Coming Soon Modal */}
       <ComingSoonModal
         visible={isComingSoonVisible}
         onRequestClose={() => setIsComingSoonVisible(false)}
