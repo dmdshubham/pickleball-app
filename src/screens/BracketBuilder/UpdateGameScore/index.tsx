@@ -10,8 +10,6 @@ import {
   Color,
   CountInt,
   FlexDirection,
-  Fonts,
-  FontSizes,
   letterCount,
   Opacity,
   Percentages,
@@ -38,7 +36,6 @@ import { UpdateScoreForMatesApiParams } from '../BracketPools/types';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import EditableScoreCard from '../components/EditableScoreCard';
 import { updateScoreStyles } from './styles';
-import Text from '@components/Text';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { t } from 'i18next';
 
@@ -240,51 +237,6 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                     number: matchInfo?.match_number,
                   })}
                 />
-                {/* {filterScoreFormat &&
-                  filterScoreFormat?.[CountInt.count0]?.max_games >
-                    CountInt.count1 && (
-                    <View style={updateScoreStyles.completeEntireMatchWrapper}>
-                      <Text
-                        content="Labels.brackets.completeEntireMatch"
-                        fontFamily={Fonts.workSansMedium}
-                        fontSize={FontSizes.fontMedium1}
-                        color={Color.white}
-                      />
-                      <View
-                        style={
-                          updateScoreStyles.completeEntireMatchButtonWrapper
-                        }>
-                        <Button
-                          onPress={() => {
-                            setSelectedOption(BracketBuilderEnum.YES);
-                          }}
-                          activeOpacity={Opacity.opacity7}
-                          width={Percentages.percent48}
-                          role={
-                            selectedOption === BracketBuilderEnum.YES
-                              ? ButtonRole.primarySelected
-                              : ButtonRole.transparentContainerActiveGreen
-                          }
-                          color={Color.white}
-                          title="Buttons.YES"
-                        />
-                        <Button
-                          onPress={() => {
-                            setSelectedOption(BracketBuilderEnum.NO);
-                          }}
-                          activeOpacity={Opacity.opacity7}
-                          role={
-                            selectedOption === BracketBuilderEnum.NO
-                              ? ButtonRole.primarySelected
-                              : ButtonRole.transparentContainerActiveGreen
-                          }
-                          width={Percentages.percent48}
-                          color={Color.white}
-                          title="Buttons.NO"
-                        />
-                      </View>
-                    </View>
-                  )} */}
               </View>
               <View style={updateScoreStyles.buttonRowWrapper}>
                 <Button

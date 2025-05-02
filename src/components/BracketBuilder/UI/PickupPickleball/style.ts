@@ -5,7 +5,8 @@ import {
   Flex,
   FlexDirection,
   FontWeight,
-  Spacing
+  Percentages,
+  Spacing,
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
@@ -15,21 +16,18 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.medium4,
     paddingHorizontal: Spacing.large2,
     paddingVertical: Spacing.medium4,
-    flexDirection:FlexDirection.row,
+    flexDirection: FlexDirection.row,
   },
-  title:{
-    fontWeight:FontWeight.medium,
-    marginBottom:Spacing.small4,
-    letterSpacing:Spacing.xSmall1
+  title: {
+    marginBottom: Spacing.small4,
   },
-  description:{
-    lineHeight:Spacing.medium4,
-    fontWeight:FontWeight.normal,
+  description: {
+    width: Percentages.percent80,
   },
-  iconContainer:{
+  iconContainer: {
     alignSelf: Alignment.center,
   },
-  viewContainer:{
+  viewContainer: {
     flex: Flex.flex1,
     paddingHorizontal: Spacing.small4,
   },

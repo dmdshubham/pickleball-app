@@ -588,9 +588,9 @@ export const editableScoreCardStyles = StyleSheet.create({
     borderWidth: BorderWidth.small1,
     borderColor: Color.arcticLime,
     height: null,
-    paddingHorizontal: rw(Spacing.large2),
+    paddingHorizontal: Spacing.large2,
     paddingVertical: rw(Spacing.small2),
-    marginVertical: rw(Spacing.medium2),
+    marginBottom: Spacing.medium4,
     width: Percentages.percent70,
     alignSelf: Alignment.center,
     borderRadius: BorderRadius.medium4,
@@ -693,16 +693,18 @@ export const editableScoreCardStyles = StyleSheet.create({
     backgroundColor: Color.greyDark,
     borderRadius: BorderRadius.medium2,
     borderColor: Color.arcticLime,
+    maxHeight: Height.height250,
   },
   listItemContainer: {
     backgroundColor: Color.greyDark,
-    paddingHorizontal: rw(Spacing.medium2),
+    paddingHorizontal: Spacing.large2,
   },
   selectedRoundOptionText: {
     fontSize: FontSizes.fontMedium1,
     fontWeight: FontWeight.medium,
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
+    lineHeight: Spacing.large3,
   },
   dottedLines: {
     height: rw(Dimension.xxxSmall1),
@@ -782,6 +784,12 @@ export const editableScoreCardStyles = StyleSheet.create({
   textMargins: {
     marginVertical: Spacing.medium2,
   },
+  placeHolderTextStyle: {
+    fontSize: FontSizes.fontMedium1,
+    color: Color.dimGray,
+    fontFamily: Fonts.workSansMedium,
+    lineHeight: Spacing.large3,
+  },
 });
 
 export const playerSearchModalStyles = StyleSheet.create({
@@ -815,10 +823,7 @@ export const playerSearchModalStyles = StyleSheet.create({
     flex: Spacing.xSmall1,
   },
   username: {
-    fontSize: FontSizes.fontMedium1,
-    fontWeight: FontWeight.medium,
     color: Color.white,
-    fontFamily: Fonts.workSansMedium,
   },
   searchUsername: {
     fontSize: FontSizes.fontMedium1,
@@ -831,17 +836,21 @@ export const playerSearchModalStyles = StyleSheet.create({
     fontFamily: Fonts.interRegular,
   },
   rattingView: {
-    paddingTop:Spacing.small2
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
   },
   rattingText: {
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
-    fontFamily: Fonts.workSansMedium,
+    fontFamily: Fonts.interRegular,
+    marginRight: Spacing.medium2,
+    lineHeight: Spacing.large2,
   },
   cityDetail: {
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
     fontFamily: Fonts.interRegular,
+    lineHeight: Spacing.large2,
   },
   userItemContainer: {
     flexDirection: FlexDirection.row,
@@ -929,6 +938,15 @@ export const playerSearchModalStyles = StyleSheet.create({
   },
   marginTopS1: {
     marginTop: Spacing.small1,
+  },
+  addButtonText: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    lineHeight: Spacing.large3,
+  },
+  addButtonStyle: {
+    height: Dimension.xSmall2,
+    width: Dimension.xxLarge3,
   },
 });
 
