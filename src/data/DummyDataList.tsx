@@ -21,6 +21,7 @@ import {
   UndoYellowIcon,
   Chat,
   PlusBlack,
+  SkinnySinglesBat,
 } from '@assets/images';
 import {
   ChatEnum,
@@ -907,20 +908,23 @@ export const recordGameFormats = [
   {
     id: 1,
     title: 'Doubles',
-    description:
-      "Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.",
+    description: 'Labels.brackets.recordDoubles',
+    format_id: 1,
+    CardIcon: DoublesBat,
   },
   {
     id: 2,
     title: 'Singles',
-    description:
-      "Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.",
+    description: 'Labels.brackets.recordSingles',
+    format_id: 2,
+    CardIcon: SinglesBat,
   },
   {
     id: 3,
     title: 'Skinny singles',
-    description:
-      "Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.",
+    description: 'Labels.brackets.recordSkinnySingles',
+    format_id: 6,
+    CardIcon: SkinnySinglesBat,
   },
 ];
 

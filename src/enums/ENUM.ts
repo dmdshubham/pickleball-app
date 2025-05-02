@@ -234,6 +234,7 @@ export enum RequestMethodsEnum {
   POST = 'POST',
   PATCH = 'PATCH',
   DELETE = 'DELETE',
+  HEAD = 'HEAD'
 }
 
 export const SearchLocationFilter = Object.freeze({
@@ -324,7 +325,7 @@ export enum BracketFormatEnum {
   DONE = 'Done',
   CONTINUE = 'Continue',
   DRAG_PLAYER_COMPONENT = 'drag player component',
-  SUBSTITUTE_PLAYER_COMPONENT = 'Substitue player component',
+  SUBSTITUTE_PLAYER_COMPONENT = 'Substitute player component',
   BASIC_INFO = 'BasicInfo',
 }
 
@@ -473,6 +474,16 @@ export enum CourtDetailTabsEnum {
 export enum ScrollableTabsEnum {
   NO_REPLY = 'No Reply',
   NOT_PLAYING = 'Not Playing',
+}
+
+export enum RecordGameStatusEnum {
+  RecordGameComplete = 'COMPLETE_RECORD_GAME_STATUS',
+}
+
+export enum TypeOfKeyEnum {
+  number= 'number',
+  string = 'string',
+  null = 'null'
 }
 
 export enum PlayerConfirmationStatus {

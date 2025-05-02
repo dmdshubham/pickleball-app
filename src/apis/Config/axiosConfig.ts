@@ -25,6 +25,14 @@ const client: AxiosInstance = axios.create({
 
 client.interceptors.request.use(
   async config => {
+    const netState = await NetInfo.fetch();
+    if (!netState.isConnected) {
+      // You can throw an error or reject with custom info
+      return Promise.reject({
+        message: 'No internet connection',
+        isOffline: true,
+      });
+    }
     // Added condition for pbgo_deals as we got the new API for Deals, once we got all APIs, will remove feed URL
     if (
       config.url &&
@@ -42,26 +50,6 @@ client.interceptors.request.use(
       // In UAT, for feed & location API, URL is https://uat.pbgo.io/
       config.baseURL = Config.LOCATION_BASE_URL;
     }
-
-    const state = await NetInfo.fetch();
-    if (!state.isConnected && !alertVisibleRef.current) {
-      alertVisibleRef.current = true; // Set the flag to true
-      Alert.alert(
-        API_ERROR_RESPONSE.NO_INTERNET_TITLE,
-        API_ERROR_RESPONSE.NO_INTERNET,
-        [
-          {
-            text: Buttons.OK,
-            onPress: () => {
-              alertVisibleRef.current = false; // Reset the flag when dismissed
-            },
-          },
-        ],
-        { cancelable: false },
-      );
-      return Promise.reject(API_ERROR_RESPONSE.NO_INTERNET);
-    }
-
     if (!config.headers['PB-API-TOKEN']) {
       const token = await getToken();
       if (token) {
