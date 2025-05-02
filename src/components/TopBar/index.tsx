@@ -23,8 +23,10 @@ import { useSelector } from 'react-redux';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
-import { presentPaywall } from '@utils/presentPaywall';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { useGetUserRatings } from '@redux/hooks/useGetRatings';
+import { useLookupRatings } from '@screens/HomeFeed/YourProfile/hooks/useLookupRatings';
+import { usePaywall } from '@hooks/usePaywall';
 
 interface props {
   title: string | undefined;
@@ -58,7 +60,8 @@ const TopBar = ({
     (state: RootState) => state.reducer.getUserDetails,
   );
 
-  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
+  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false); 
+  const { triggerPaywall } = usePaywall();
 
   useEffect(() => {
     setDuprSingles(
@@ -151,14 +154,13 @@ const TopBar = ({
           </View>
         </TouchableOpacity>
         <TouchableOpacity
-          onPress={async () => {
-            // TODO: just for the testing purpose trigger the paywall
-            // time being commenting out and actual functionality will add lateron
-            // const paywallSuccess = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.CHAT);
-            // if (paywallSuccess) {
-            // navigate(MESSAGE_FEED);
-            setIsComingSoonVisible(true);
-            //}
+          onPress={async () => { 
+            triggerPaywall({
+              offeringKey: PAYWALL_OFFERINGS.CHAT,
+              onAlreadySubscribed: () => {
+                setIsComingSoonVisible(true);
+              },
+            });
           }}>
           <MessageIcon color={Color.white} />
         </TouchableOpacity>

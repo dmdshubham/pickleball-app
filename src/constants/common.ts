@@ -1048,6 +1048,7 @@ export const PAYWALL_OFFERINGS = {
   RECURRING_GAME_DAY: 'Recurring Game Day',
   SEARCH_DISTANCE: 'Search Distance',
   DEFAULT: 'Default',
+  SHOW_PUBLIC: 'Show Public'
 };
 
 export const pickupGameTabs = {

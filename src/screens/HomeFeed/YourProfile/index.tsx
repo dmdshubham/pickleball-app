@@ -9,6 +9,7 @@ import {
   Durations,
   GenderList,
   GenderPrefix,
+  PAYWALL_OFFERINGS,
   Spacing,
   Steps,
   ToastEnumType,
@@ -34,8 +35,9 @@ import CountryCodePicker from '@components/CountryCodePicker';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
+import { usePaywall } from '@hooks/usePaywall';
+
 import { includes } from 'lodash';
-import CustomDropdown from '@components/CustomDropdown';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useIsFocused } from '@react-navigation/native';
 
@@ -141,6 +143,22 @@ const YourProfile = () => {
     skinnyId,
     setSkinnyId,
   } = useSetTextData();
+
+  const { triggerPaywall } = usePaywall();
+
+  const openPaywall = async (
+    val: boolean,
+    setValue: React.Dispatch<React.SetStateAction<boolean>>
+  ) => {
+    const unlocked = await triggerPaywall({
+      offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
+      onAlreadySubscribed: () => setValue(val),
+    });
+  
+    if (unlocked) {
+      setValue(val);
+    }
+  };
 
   const handleEdit = () => {
     setModalVisible(true);
@@ -367,7 +385,7 @@ const YourProfile = () => {
               content={'Show full last name to public'}
               editProfile={true}
               isChecked={isLastNameShow}
-              setIsChecked={setIsLastNameShow}
+              setIsChecked={(val) => openPaywall(val, setIsLastNameShow)}
               style={{ marginLeft: Spacing.small2 }}
             />
             <View style={globalStyles.marginBottom18} />
@@ -436,7 +454,7 @@ const YourProfile = () => {
               month={month}
               year={year}
               isChecked={isChecked}
-              setIsChecked={setIsChecked}
+              setIsChecked={(val) => openPaywall(val, setIsChecked)}
               editProfile={true}
             />
             <View style={globalStyles.marginBottom18} />
@@ -489,7 +507,7 @@ const YourProfile = () => {
             <CheckBox
               editProfile={true}
               isChecked={isCityShow}
-              setIsChecked={setIsCityShow}
+              setIsChecked={(val) => openPaywall(val, setIsCityShow)}
             />
             <View style={globalStyles.marginBottom18} />
 
@@ -527,7 +545,7 @@ const YourProfile = () => {
               content={'Show state to public'}
               editProfile={true}
               isChecked={isStateShow}
-              setIsChecked={setIsStateShow}
+              setIsChecked={(val) => openPaywall(val, setIsStateShow)}
             />
             <View style={globalStyles.marginBottom18} />
 
