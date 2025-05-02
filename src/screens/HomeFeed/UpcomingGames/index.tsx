@@ -8,12 +8,15 @@ import ProgressIndicator from '@components/ProgressIndicator';
 import FreeGameView from './FreeGameView';
 import GameItem from './GameItem/GameItem';
 import globalStyles from '@styles/globalStyles';
-import { Alignment, CountInt, windowWidth } from '@constants/common';
+import { Alignment, CountInt, Spacing, windowWidth, Width, Color, Percentages, FlexDirection } from '@constants/common';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
-import { CARD_WIDTH } from '../CreateGameCorousal/GameCarousel';
+import { styles } from './styles'
 
-const SNAP_INTERVAL = CARD_WIDTH; // Ensuring exact snap without gaps
+// 70% of window width for the GameItem, remaining is for padding and vertical line
+export const ITEM_WIDTH = windowWidth * 0.7;
+export const SEPARATOR_WIDTH = 8;
+export const CARD_WIDTH = ITEM_WIDTH + SEPARATOR_WIDTH;
 
 const GameList: React.FC = () => {
   const { pickupUpcomingGameData = [] } = useSelector(
@@ -21,7 +24,7 @@ const GameList: React.FC = () => {
   );
   const scrollX = useSharedValue(0);
   const [activeIndex, setActiveIndex] = useState(0);
-  
+
   const handleScroll = useAnimatedScrollHandler({
     onScroll: event => {
       scrollX.value = event.contentOffset.x;
@@ -44,28 +47,32 @@ const GameList: React.FC = () => {
         showsHorizontalScrollIndicator={false}
         pagingEnabled
         bounces={false}
-        snapToInterval={SNAP_INTERVAL}
+        snapToInterval={CARD_WIDTH}
         snapToAlignment="start"
         decelerationRate="fast"
         contentContainerStyle={{
+          paddingLeft: Spacing.medium4,
           paddingRight: windowWidth - CARD_WIDTH, // Aligning last item correctly
         }}
         ListEmptyComponent={<FreeGameView />}
         onScroll={handleScroll}
         onMomentumScrollEnd={event => {
           const newIndex = Math.round(
-            event.nativeEvent.contentOffset.x / SNAP_INTERVAL,
+            event.nativeEvent.contentOffset.x / CARD_WIDTH,
           );
           setActiveIndex(newIndex);
         }}
         renderItem={({ item, index }) => (
-          <View style={styles.cardContainer}>
+          <View style={styles.cardWrapper}>
             <GameItem
               {...item}
               isLastItem={
                 index === pickupUpcomingGameData?.data?.length - CountInt.count1
               }
             />
+            {index !== pickupUpcomingGameData?.data?.length - 1 && (
+              <View style={styles.verticalLine} />
+            )}
           </View>
         )}
         keyExtractor={(item, index) => index.toString()}
@@ -76,10 +83,3 @@ const GameList: React.FC = () => {
 
 export default GameList;
 
-const styles = StyleSheet.create({
-  cardContainer: {
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
-    width: CARD_WIDTH, // Ensuring proper width for snapping
-  },
-});

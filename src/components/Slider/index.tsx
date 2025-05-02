@@ -33,15 +33,16 @@ const Slider = ({
   const debouncedUpdate = useCallback(
     debounce(async (newValue: number) => {
       if (onValueChange) {
-        if(newValue > 80){
+        if (newValue > 80) {
           triggerPaywall({
             offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
             onAlreadySubscribed: () => {
               onValueChange(newValue);
             },
           });
+        } else {
+          onValueChange(newValue); 
         }
-        onValueChange(newValue);
       }
     }, Timeout.timeout100),
     [onValueChange],

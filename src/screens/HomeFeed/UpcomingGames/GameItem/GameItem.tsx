@@ -18,6 +18,7 @@ import {
 } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { MY_GAMES } from '@constants/screens';
+import { ITEM_WIDTH } from '../../UpcomingGames';
 
 interface GameItemProps {
   name: string;
@@ -77,7 +78,7 @@ const GameItem: React.FC<GameItemProps> = ({
 
   return (
     <Pressable onPress={() => navigate(MY_GAMES)}>
-      <View style={[styles.container, { width: itemWidth }]}>
+      <View style={[styles.container, { width: ITEM_WIDTH }]}>
         <View style={styles.iconContainer}>
           {getGameIcon(getPickupGameFormat(format_id))}
         </View>
@@ -88,7 +89,7 @@ const GameItem: React.FC<GameItemProps> = ({
             numberOfLines={CountInt.count1}
             ellipsizeMode={EllipsizeMode.TAIL}>
             {name}
-          </Text>
+            </Text>
           <Text style={styles.info}>
             {upcoming_game_days?.[0]?.start_time 
               ? getTimeWithCurrentTimeZone(upcoming_game_days[0].start_time) 
@@ -104,7 +105,6 @@ const GameItem: React.FC<GameItemProps> = ({
           )}
           {locationString && <Text style={styles.info}>{locationString}</Text>}
         </View>
-        <View style={styles.verticalLine} />
       </View>
     </Pressable>
   );
