@@ -64,6 +64,7 @@ import UserProfileOther from '@screens/UserProfileOther';
 import PendingResults from '@screens/UserProfile/PendingResults';
 import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
 import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
+import BracketsNavigator from './BracketsNavigator';
 
 const AppStack = createStackNavigator();
 
@@ -254,6 +255,10 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.PENDING_RESULTS}
         component={PendingResults}
+      />
+      <AppStack.Screen
+        name={screens.BRACKET_PICKUP_PICKLEBALL}
+        component={BracketsNavigator}
       />
     </AppStack.Navigator>
   );
