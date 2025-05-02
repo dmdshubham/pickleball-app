@@ -1,10 +1,18 @@
 import Text from '@components/Text';
-import { Color, CountInt, Fonts, FontSizes, PAYWALL_OFFERINGS, Spacing } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  Fonts,
+  FontSizes,
+  PAYWALL_OFFERINGS,
+  Spacing,
+} from '@constants/common';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { useEffect, useState } from 'react';
 import { presentPaywall } from '@utils/presentPaywall';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import ToggleSwitch from '@components/ToggleSwitch';
 
 const SetStatusToggle = ({ setVisibility, visibility }) => {
   const [canAnyoneCanSee, setCanAnyoneCanSee] = useState<boolean>(
@@ -14,8 +22,8 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
     visibility === CountInt.count1,
   );
 
-  const { currentOffering } = useRevenueCatHook(); 
-  
+  const { currentOffering } = useRevenueCatHook();
+
   useEffect(() => {
     setCanAnyoneCanSee(visibility === CountInt.count0);
     setCanMyFriendsCanSee(visibility === CountInt.count1);
@@ -24,8 +32,8 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
   const handleSelection = async () => {
     switch (true) {
       case canAnyoneCanSee === true:
-         // TODO: just for the testing purpose trigger the paywall
-         // time being commenting out and actual functionality will add lateron
+        // TODO: just for the testing purpose trigger the paywall
+        // time being commenting out and actual functionality will add lateron
         // const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.DEFAULT);
         setCanAnyoneCanSee(false);
         setCanMyFriendsCanSee(true);
@@ -55,21 +63,6 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
     setVisibility(visible);
   }, [canAnyoneCanSee, canMyFriendsCanSee]);
 
-  const toggleButton = (toggleSwitch: boolean, onSwitch: () => void) => {
-    return (
-      <TouchableOpacity
-        onPress={onSwitch}
-        style={[styles.toggleView, toggleSwitch && styles.toggleEnabledStyle]}>
-        <View
-          style={[
-            styles.toggleCircle,
-            toggleSwitch && styles.toggleCircleAlignment,
-          ]}
-        />
-      </TouchableOpacity>
-    );
-  };
-
   return (
     <>
       <View style={styles.container}>
@@ -81,7 +74,10 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
             color: Color.white,
           }}
         />
-        {toggleButton(canAnyoneCanSee, handleSelection)}
+        <ToggleSwitch
+          isToggled={canAnyoneCanSee}
+          onChangeToggle={handleSelection}
+        />
       </View>
       <View style={[styles.container, { marginTop: Spacing.medium2 }]}>
         <Text
@@ -92,7 +88,10 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
             color: Color.white,
           }}
         />
-        {toggleButton(canMyFriendsCanSee, handleSelection)}
+        <ToggleSwitch
+          isToggled={canMyFriendsCanSee}
+          onChangeToggle={handleSelection}
+        />
       </View>
     </>
   );
