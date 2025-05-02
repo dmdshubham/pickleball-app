@@ -40,8 +40,7 @@ import { KeyboardType } from '@enums/ENUM';
 import { findCountryByTitle } from '../utils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import { Labels } from '@constants/labels';
-import { presentPaywall } from '@utils/presentPaywall';
-import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { usePaywall } from '@hooks/usePaywall';
 
 interface Item {
   id?: string;
@@ -72,7 +71,8 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const { country, state, loading } = useSelector(
     (state: RootState) => state?.reducer?.stateAndCountry,
   );
-  const { currentOffering } = useRevenueCatHook();
+  const { triggerPaywall } = usePaywall();
+
 
   useEffect(() => {
     getAllCountries();
@@ -110,24 +110,26 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
     fetchCountryCodeList();
   }, []);
 
+  const openPaywall = (item: Item) => {
+    triggerPaywall({
+      offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
+      onAlreadySubscribed: () => {
+        onDetailsChange({ type: t(item?.id || '') });
+      },
+    });
+  };
+
   const handleCourtType = useCallback(
     async (item: Item) => {
-      onDetailsChange({ type: t(item?.id || '') }); // this will trigger on paywall success or if user subscribed
       if (item.id === Labels.addCourt.Private) {
-        // TODO: just for the testing purpose trigger the paywall
-        // time being commenting out and actual functionality will add lateron
-
         try {
-          const paywallSuccess = await presentPaywall(
-            currentOffering,
-            PAYWALL_OFFERINGS.ADD_COURT,
-          );
+          openPaywall(item);
         } catch (error) {
           console.error('Error presenting paywall:', error);
         }
       }
     },
-    [onDetailsChange, t, presentPaywall, currentOffering],
+    [onDetailsChange, t, openPaywall],
   );
 
   const handleIsCourtOrClub = useCallback(

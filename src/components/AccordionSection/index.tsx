@@ -59,6 +59,7 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
   selectedValues,
   initialCheckedItems = [],
   isMultiSelect = true,
+  isAlwaysExpanded = false,
 }) => {
   const [expanded, setExpanded] = useState<boolean>(initialExpanded);
 
@@ -140,9 +141,13 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
 
   return (
     <View>
-      <TouchableOpacity style={styles.header} onPress={toggleExpand}>
+      <TouchableOpacity 
+        style={styles.header} 
+        onPress={toggleExpand}
+        disabled={isAlwaysExpanded}
+      >
         <Text style={styles.headerText}>{title}</Text>
-
+        {!isAlwaysExpanded ? (
         <Text style={styles.headerText}>
           {expanded ? (
             <ChevronUp
@@ -160,6 +165,7 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
             />
           )}
         </Text>
+        ) : null}
       </TouchableOpacity>
 
       {expanded && (

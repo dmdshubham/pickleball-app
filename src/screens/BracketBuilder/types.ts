@@ -213,6 +213,7 @@ export interface AddPlayerProps {
   playerProfileUrl?: string;
   addPlayerStyle?: ViewProps['style'];
   disabled?: boolean;
+  confirmed?: string;
 }
 
 export interface ScoreInputTypeProps {

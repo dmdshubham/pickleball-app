@@ -123,11 +123,11 @@ import ShareLinkModal from './component/ShareLinkModal';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
-import { presentPaywall } from '@utils/presentPaywall';
 import { ScanQrResponseTypes } from '../../types/common';
 import DeviceInfo from 'react-native-device-info';
 import Config from 'react-native-config';
 import { isiOS } from '@constants/platform';
+import { usePaywall } from '@hooks/usePaywall';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -189,6 +189,7 @@ const UserProfile = ({}) => {
     useState<string>('');
   const { userRatings, getUserRatings } = useGetUserRatings();
   const [joinedGameResponse, setJoinedGameResponse] = useState();
+  const { triggerPaywall } = usePaywall();
 
   useEffect(() => {
     if (userId && !isLoggedinUser) {
@@ -666,9 +667,14 @@ const UserProfile = ({}) => {
                 <SettingItem
                   label={Labels.myAccount.ghostMode}
                   value={userData?.ghost_mode}
-                  onPress={() =>
-                    navigate(GHOST_MODE, { ghostMode: userData?.ghost_mode })
-                  }
+                  onPress={async () => {
+                    triggerPaywall({
+                      offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
+                      onAlreadySubscribed: () => {
+                        navigate(GHOST_MODE, { ghostMode: userData?.ghost_mode })
+                      },
+                    });
+                  }}
                 />
                 <View style={styles.duprHeraderRow}>
                   <DuprLogoNew />

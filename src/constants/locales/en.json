@@ -355,6 +355,8 @@
       "SearchGames": "Search Games",
       "SearchFriends": "Search Friends",
       "SearchLookingToPlay": "Search Looking to play",
+      "FriendsLookingToPlay": "Friends Looking to play",
+      "FindNewFriends": "Find new friends",
       "editSchedule": "Edit schedule",
       "favorite": "Favorite",
       "checkIn": "Check in",
@@ -489,6 +491,7 @@
       "Opponent": "Opponent",
       "Your_Name": "Your name",
       "Rating": "Rating",
+      "RatingLevel": "Rating level",
       "Opponents_Name": "Opponents name",
       "Game_Time": "Game Time",
       "Team_One": "Team 1 (Your team)",
@@ -557,6 +560,7 @@
       "login": "Login",
       "changePassword": "Change password",
       "subscription": "Subscription",
+      "groups": "Groups",
       "paddlePassport": "Paddle Passport",
       "passport": "Passport",
       "privacyPolicy": "Privacy Policy",
@@ -623,7 +627,11 @@
         "note6": "Join unlimited groups. (Current limit is 5)",
         "note7": "Add private courts.",
         "note8": "Unique premium member discounts.",
-        "subscribe": "Subscribe"
+        "subscribe": "Subscribe",
+        "upgrade": "Upgrade",
+        "forFirstYear": "for the first year",
+        "subscriptionSuccess": "Subscribed successfully",
+        "subscriptionCancelled": "Subscription Cancelled"
       },
       "qrCode": "QR Code",
       "blockedAccounts": "Blocked Accounts",
@@ -653,13 +661,7 @@
       "unblocked": "Unblocked",
       "showAgeToPublic": "Show age to public",
       "self": "Self",
-      "noRatingInShort": "NR",
-      "ghostMode": "Ghost Mode",
-      "ghostModeMsg": "Stay hidden from searches. Connect via invite link. Visible only to friends and on game days.",
-      "ghostModeOnMsg": "Copy the link below and paste it in a text or email to send as a friend request. This is the only way to invite friends while in ghost mode. ",
-      "expireLink": "This link expired after 48 hours.",
-      "maskLink": "http://pkl.fun/********",
-      "copy": "Copy"
+      "noRatingInShort": "NR"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -864,6 +866,7 @@
       "playoff": "Playoff",
       "setPrivate": "Set private",
       "countDuprRating": "Count in DUPR Ratings",
+      "duprCountMatch": "DUPR counting matches",
       "gender": "Gender",
       "from": "From",
       "to": "To",
@@ -1021,7 +1024,7 @@
       "declineTheResults": "Decline the results",
       "declineResultDesc": "You are about to decline the results. Are you sure you want to decline?",
       "pendingResults": "Pending Results",
-      "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” process in PickleballGo",
+      "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” and “Create and Play Now”  process in PickleballGo.",
       "noPendingResults": "No pending results at the moment.",
       "confirmScoreText": "The following games are not completed until ALL players in the match confirm the score.",
       "invitePLayers": "Invite players",
@@ -1050,7 +1053,9 @@
       "playingListIsFull": "The playing list if full. You’ve been added to the “Waiting” list",
       "addedToPlayingList": "Congratulations! You’ve been added to the “Playing” list.",
       "selectStatusBelowAndClickSave": "Select {{status}} below and click save to change.",
-      "minimumPlayersAdd": "A minimum number of {{minimumPlayers}} players is required to create pools. There is currently {{currentPlayerCount}} player in the Playing list"
+      "minimumPlayersAdd": "A minimum number of {{minimumPlayers}} players is required to create pools. There is currently {{currentPlayerCount}} player in the Playing list",
+      "changeYourResponse": "Change your response",
+      "waitingOthers": "Waiting for others to confirm..."
     },
     "toast": {
       "success": "Success",

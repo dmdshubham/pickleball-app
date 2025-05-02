@@ -54,6 +54,7 @@ import { Labels } from '@constants/labels';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { requestPermission } from '@utils/authUtils';
+import GameFilters from '@components/Filters/GameFilters';
 
 const GameFeed = () => {
   const [isListView, setIsListView] = useState(true);
@@ -69,6 +70,7 @@ const GameFeed = () => {
   const [showPermissionGranted, setShowPermissionGranted] = useState(false);
   const [isLocationAccessPopupOpened, setIsLocationAccessPopupOpened] =
     useState(false);
+  const [selectedGameTypes, setSelectedGameTypes] = useState<number[]>([]);
 
   const isGuestLogin = isGuestUser();
   const [ratingRangeData, setRatingRangeData] = useState(
@@ -235,7 +237,7 @@ const GameFeed = () => {
   };
 
   const handleClose = () => {
-    getFilteredCourtList(location);
+    // getFilteredCourtList(location);
     setIsVisibleGamesFilter(false);
   };
 
@@ -417,18 +419,24 @@ const GameFeed = () => {
           </View>
         </>
       )}
-    
       {isVisibleGamesFilter ? (
-        <Filters
-          filterData={GameFilterData}
-          handleClose={handleClose}
-          SkillLevelRangeData={ratingRangeData}
-          setRatingRangeData={setRatingRangeData}
-          isMultiSelection={true}
-          sliderValue={sliderValue}
+        // <Filters
+        //   filterData={GameFilterData}
+        //   handleClose={handleClose}
+        //   SkillLevelRangeData={ratingRangeData}
+        //   setRatingRangeData={setRatingRangeData}
+        //   isMultiSelection={true}
+        //   sliderValue={sliderValue}
+        //   setSliderValue={setSliderValue}
+        //   setSkillLevel={setSkillLevel}
+        //   clearFilter={clearFilter}
+        // />
+        <GameFilters 
+           sliderValue={sliderValue}
           setSliderValue={setSliderValue}
-          setSkillLevel={setSkillLevel}
-          clearFilter={clearFilter}
+          handleClose={handleClose}
+          selectedGameTypes={selectedGameTypes}
+          setSelectedGameTypes={setSelectedGameTypes}
         />
       ) : null}
       {showGuestModal ? (

@@ -28,6 +28,7 @@ import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
 import ChatFeed from '@screens/Chats';
 import GhostMode from '@screens/UserProfile/GhostMode';
 import MyGroups from '@screens/MyGroups';
+import MyGroupNavigator from './MyGroupNavigator';
 
 const AppStack = createStackNavigator();
 
@@ -91,7 +92,6 @@ const UserProfileNavigator = () => {
       <AppStack.Screen name={screens.FRIENDS} component={Friends} />
       <AppStack.Screen name={screens.MESSAGE_FEED} component={ChatFeed} />
       <AppStack.Screen name={screens.GHOST_MODE} component={GhostMode} />
-      <AppStack.Screen name={screens.MY_GROUPS} component={MyGroups} />
     </AppStack.Navigator>
   );
 };

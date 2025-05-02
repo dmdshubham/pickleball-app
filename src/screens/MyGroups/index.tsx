@@ -11,12 +11,15 @@ import NoDataComponent from '@components/NoDataComponent';
 import useGetMyGroups from '@redux/hooks/useGetMyGroups';
 import PlusBlackHeader from '@assets/images/plusBlackHeader';
 import SearchBar from '@components/NewSearchBar';
+import { PAYWALL_OFFERINGS } from '@constants/common';
+import { usePaywall } from '@hooks/usePaywall';
 
 const MyGroups = () => {
   const { t } = useTranslation();
-  const { myGroupsList, loading, setMyGroups, getMyGroupsList } =
-    useGetMyGroups();
+  const { myGroupsList, loading, setMyGroups, getMyGroupsList } = useGetMyGroups();
   const [searchText, setSearchText] = useState('');
+  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
+  const { triggerPaywall } = usePaywall();
 
   useEffect(() => {
     getMyGroupsList();
@@ -25,7 +28,18 @@ const MyGroups = () => {
     };
   }, []);
 
-  const handlePlusButton = () => {};
+  const handlePlusButton = () => {
+    if (myGroupsList?.length > 1) {
+      triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.MORE_PRIVATE_GROUPS,
+        onAlreadySubscribed: () => {
+          setIsComingSoonVisible(true);
+        },
+      });
+    } else {
+      // TODO: navigate to create group screen    
+    }
+  };
 
   return (
     <View style={MyGroupsStyles.container}>
@@ -51,6 +65,7 @@ const MyGroups = () => {
             isNumberAccept={true}
             style={MyGroupsStyles.searchBox}
             titleStyle={MyGroupsStyles.searchTitle}
+            isLeftIcon
           />
         </View>
         <FlatList
@@ -59,11 +74,7 @@ const MyGroups = () => {
           renderItem={GroupListItem}
           ListEmptyComponent={
             loading ? (
-              <View
-                style={[
-                  MyGroupsStyles.container,
-                  MyGroupsStyles.loaderContainer,
-                ]}>
+              <View style={[MyGroupsStyles.container, MyGroupsStyles.loaderContainer]}>
                 <ActivityIndicatorComponent visible withModal={false} />
               </View>
             ) : (

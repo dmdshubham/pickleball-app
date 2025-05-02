@@ -1,20 +1,22 @@
 import { Home_Ad } from '@assets/images';
-import { PAYWALL_OFFERINGS, ResizeMode } from '@constants/common';
+import { PAYWALL_OFFERINGS, ResizeMode, ToastEnumType } from '@constants/common';
 import { Image, Pressable } from 'react-native';
 import { styles } from './styles';
-import { presentPaywall } from '@utils/presentPaywall';
-import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { usePaywall } from '@hooks/usePaywall';
 
 const HomeAdBanner = () => {
-  const { currentOffering } = useRevenueCatHook(); 
-
-  // TODO: just for the testing purpose trigger the paywall
-  // time being commenting out and actual functionality will add lateron
-  const openPaywall = async () => await presentPaywall(currentOffering, PAYWALL_OFFERINGS.BANNER_ADS)
-  
+  const { triggerPaywall } = usePaywall();
+  const openPaywall = () => {
+    triggerPaywall({
+      offeringKey: PAYWALL_OFFERINGS.BANNER_ADS,
+      onAlreadySubscribed: () => {
+        //TODOITEM
+      },
+    });
+  };
   return (
     <Pressable 
-      //onPress={openPaywall}
+      onPress={openPaywall}
     >
     <Image
       style={styles.adImg}
@@ -24,4 +26,5 @@ const HomeAdBanner = () => {
     </Pressable >
   );
 };
+
 export default HomeAdBanner;

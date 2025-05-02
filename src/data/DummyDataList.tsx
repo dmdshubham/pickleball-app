@@ -45,7 +45,7 @@ import User from '@assets/images/user';
 import PoolsIcon from '@assets/images/poolsIcon';
 import MatchIcon from '@assets/images/matcheIcon';
 import StatsIcon from '@assets/images/statsIcon';
-import { BracketBuilderEnum } from '@enums/ENUM';
+import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import CourtDetail from '@assets/images/court/courtDetail';
@@ -408,7 +408,6 @@ export const CourtInfo = {
 };
 
 export const SubscriptionList: RenderSubscriptionListProps[] = [
-  { label: 'Weekly', monthly: '$12/month', totalAmt: '$3.99/week' },
   { label: 'Yearly', monthly: '$5/month', totalAmt: '$69.99/year' },
   { label: 'Monthly', monthly: '$9.99/mo', totalAmt: '' },
 ];
@@ -814,6 +813,12 @@ export const scrambleGenderDummyData = [
   { label: 'Mens', value: 'Mens' },
 ];
 
+export const GenderOptions = [
+  { name: 'Any', id: 'Any' },
+  { name: 'Mens', id: 'M' },
+  { name: 'Womens', id: 'W' },
+];
+
 export const scrambleRepeatDummyData = [
   { label: 'Everyday', value: 'Everyday' },
   { label: 'Every Week', value: 'Every week' },
@@ -968,6 +973,13 @@ export const schedulePickupGames = [
       'Participants must lose twice to be eliminated, progressing through a winners bracket and a losers bracket.',
     CardIcon: DoubleElimination,
   },
+];
+
+export const filterGameTypeOptions = [
+  { id: '1', name: BracketFormatEnum.SCRAMBLE },
+  { id: '2', name: BracketFormatEnum.ROUND_ROBIN },
+  { id: '3', name: BracketFormatEnum.KING_OF_THE_COURT },
+  { id: '4', name: BracketFormatEnum.DUPR_RATING_SESSION },
 ];
 
 export const iconMapForPickupGame: Record<string, React.FC> = {
@@ -1889,44 +1901,6 @@ export const SuffixList = [
   { label: 'V', value: 'V' },
 ];
 export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
-export const dummyPendingResults = [
-  {
-    id: '1',
-    date: 'Sat, 13 April',
-    time: '9:00am',
-    location: 'Santa Barbara Municipal Tennis & Pickleball',
-    myResponse: 'Confirmed',
-    scores: [
-      [11, 9],
-      [4, 11],
-      [11, 8],
-    ],
-    team1: [
-      { name: 'C. Johns', profileUrl: '', confirmed: true },
-      { name: 'A. Waters', profileUrl: '', confirmed: true },
-    ],
-    team2: [
-      { name: 'S. Johns', profileUrl: '', confirmed: true },
-      { name: 'K. West', profileUrl: '', confirmed: false },
-    ],
-  },
-  {
-    id: '2',
-    date: 'Sat, 14 April',
-    time: '9:00am',
-    location: 'Santa Barbara Municipal Tennis & Pickleball',
-    myResponse: '',
-    scores: [[10, 12]],
-    team1: [
-      { name: 'C. Johns', profileUrl: '', confirmed: false },
-      { name: 'A. Waters', profileUrl: '', confirmed: true },
-    ],
-    team2: [
-      { name: 'S. Johns', profileUrl: '', confirmed: true },
-      { name: 'K. West', profileUrl: '', confirmed: true },
-    ],
-  },
-];
 
 export const tabsForCourtInfo = [
   { id: 'details', label: 'Details', icon: <CourtDetail /> },

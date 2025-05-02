@@ -7,13 +7,19 @@ import {
   CountInt,
   PAYWALL_OFFERINGS,
   Percentages,
+  ToastEnumType,
 } from '@constants/common';
-import { Pressable, TouchableOpacity, View } from 'react-native';
+import {
+  Pressable,
+  TextStyle,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from 'react-native';
 import { styles } from './styles';
 import ColorPalette from '@styles/theme/Palette';
 import { useEffect, useState } from 'react';
-import { presentPaywall } from '@utils/presentPaywall';
-import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { usePaywall } from '@hooks/usePaywall';
 
 const AdvertiseView = ({
   customStyle = {},
@@ -26,7 +32,7 @@ const AdvertiseView = ({
   const [backgroundColor, setBackgroundColor] = useState<string>(
     Color.chineseBlack,
   );
-  const { currentOffering } = useRevenueCatHook();
+  const { triggerPaywall } = usePaywall();
 
   const getBackgroundColor = () => {
     const colors = [
@@ -49,15 +55,17 @@ const AdvertiseView = ({
     getBackgroundColor();
   }, []);
 
-  // TODO: just for the testing purpose trigger the paywall
-  // time being commenting out and actual functionality will add lateron
-  const openPaywall = async () =>
-    await presentPaywall(currentOffering, PAYWALL_OFFERINGS.DEFAULT);
+  const openPaywall = () => {
+    triggerPaywall({
+      offeringKey: PAYWALL_OFFERINGS.BANNER_ADS,
+      onAlreadySubscribed: () => {
+        //TODOITEM
+      },
+    });
+  };
 
   return (
-    <Pressable
-    //onPress={openPaywall}
-    >
+    <Pressable onPress={openPaywall}>
       <Card
         cardStyle={[
           styles.container,
@@ -76,4 +84,5 @@ const AdvertiseView = ({
     </Pressable>
   );
 };
+
 export default AdvertiseView;
