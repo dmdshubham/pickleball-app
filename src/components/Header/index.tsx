@@ -59,7 +59,7 @@ const Header = ({
   return (
     <View style={[styles.container, containerStyle]}>
       {isShowLeftArrow && (
-        <TouchableOpacity onPress={goBack}>
+        <TouchableOpacity activeOpacity={Opacity.opacity8} onPress={goBack}>
           <ArrowLeft
             color={theme.colors.primary}
             style={globalStyles.marginRight12}
@@ -68,14 +68,14 @@ const Header = ({
       )}
       {isLeftImage ? <Image style={styles.leftImage} source={imgUri} /> : null}
       <TouchableOpacity
-        disabled={title !== Buttons.BACK && title !=='Buttons.BACK'}
-        style={ styles.flex1}
-        onPress={goBack}
-      >
-      <Text
-        content={title ?? ''}
-        style={[globalStyles.header2, titleStyle]}
-      />
+        activeOpacity={Opacity.opacity8}
+        disabled={title !== Buttons.BACK && title !== 'Buttons.BACK'}
+        style={styles.flex1}
+        onPress={goBack}>
+        <Text
+          content={title ?? ''}
+          style={[globalStyles.header2, titleStyle]}
+        />
       </TouchableOpacity>
       <TouchableOpacity
         disabled={disabledHeaderRight}

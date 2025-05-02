@@ -157,3 +157,51 @@ export interface UpdateScoreFormatParams {
   uuid: string;
   score_format_id: string;
 }
+
+export interface CreateRecordGameApiParams {
+  title: string;
+  date_time: string;
+  system_location_id: string;
+  set_private: boolean;
+  count_in_dupr_ratings: boolean;
+  format_id: number;
+  score_format_id: number;
+}
+
+export interface RecordGameSwapPlayerApiParams {
+  uuid: string;
+  player_a_uuid: string;
+  player_b_uuid: string;
+}
+
+export interface RecordGameUpdateScoreFormatParams {
+  uuid: string;
+  score_format_id: number;
+}
+
+export interface RecordGameAddPlayerParams {
+  uuid: string;
+  team_one_player_one_uuid?: string;
+  team_one_player_two_uuid?: string;
+  team_two_player_one_uuid?: string;
+  team_two_player_two_uuid?: string;
+}
+
+export interface RecordGameChangePlayerParams {
+  uuid: string;
+  old_player_uuid: string;
+  new_player_uuid: string;
+}
+export interface RecordGameUpdateMatchScoreParams {
+  uuid: string;
+  team_one_game_one_score?: number;
+  team_one_game_two_score?: number;
+  team_one_game_three_score?: number;
+  team_one_game_four_score?: number;
+  team_one_game_five_score?: number;
+  team_two_game_one_score?: number;
+  team_two_game_two_score?: number;
+  team_two_game_three_score?: number;
+  team_two_game_four_score?: number;
+  team_two_game_five_score?: number;
+}

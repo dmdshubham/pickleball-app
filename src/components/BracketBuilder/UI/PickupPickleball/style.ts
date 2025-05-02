@@ -6,6 +6,7 @@ import {
   Flex,
   FlexDirection,
   FontWeight,
+  Percentages,
   Spacing,
 } from '@constants/common';
 import { Overflow } from '@enums/ENUM';
@@ -30,6 +31,7 @@ export const styles = StyleSheet.create({
   },
   description: {
     lineHeight: Spacing.large2,
+    width: Percentages.percent90,
   },
   iconContainer: {
     alignSelf: Alignment.center,

@@ -19,6 +19,7 @@ import {
   LocationDeltas,
   SearchLocationFilter,
   SignEnum,
+  TypeOfKeyEnum,
   UserPlayingStatus,
 } from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
@@ -932,6 +933,7 @@ export const formatPlayerName = (
   playerName: string,
   isDoubleGame: boolean,
 ): string => {
+  if (playerName?.includes(TypeOfKeyEnum.null)) return '';
   if (isDoubleGame) {
     const [firstName, lastName] = playerName?.split(' ');
     return `${firstName?.charAt(0).toUpperCase()}. ${lastName}`;

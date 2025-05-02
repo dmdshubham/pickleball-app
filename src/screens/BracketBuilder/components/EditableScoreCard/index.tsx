@@ -63,7 +63,7 @@ const AddPlayer = ({
       onPress={onPress}>
       {!disabled ? (
         <>
-          {playerProfileUrl ? (
+          {playerProfileUrl || playerName ? (
             <View style={editableScoreCardStyles.playerProfileWrapper}>
               <Image
                 style={editableScoreCardStyles.playerProfileStyle}
@@ -354,7 +354,7 @@ const EditableScoreCard = React.forwardRef(
                   color={Color.white}
                 />
               )}
-              { !isGameComplete && isOrganizer && (
+              {!isGameComplete && isOrganizer && (
                 <TouchableOpacity
                   style={editableScoreCardStyles.deleteIconButton}
                   onPress={() => {
@@ -399,13 +399,14 @@ const EditableScoreCard = React.forwardRef(
           <CustomeDropDown
             value={optionValue}
             onChange={val => {
-              setScoreFormatInfo(val);
+              handleOnChangeScore && handleOnChangeScore(val?.value);
             }}
             data={scoreFormatList}
             dropDownStyle={editableScoreCardStyles.bestOfPickerButton}
             selectedTextStyle={editableScoreCardStyles.selectedRoundOptionText}
             containerStyle={editableScoreCardStyles.pickerListContainer}
             itemContainer={editableScoreCardStyles.listItemContainer}
+            placeholderStyle={editableScoreCardStyles.placeHolderTextStyle}
           />
         )}
         {showScoreFormat && (
@@ -426,8 +427,8 @@ const EditableScoreCard = React.forwardRef(
             <AddPlayer
               playerName={
                 formatPlayerName(firstPlayerInfo?.name ?? '', false) ?? ''
-              } // Todo: this will come from api so as of now keeping this static
-              playerProfileUrl={firstPlayerInfo?.profile} // Todo: this will come from api so as of now keeping this static
+              }
+              playerProfileUrl={firstPlayerInfo?.profile}
               disabled
               addPlayerStyle={[
                 editableScoreCardStyles.playerMarginStyle,

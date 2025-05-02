@@ -1,6 +1,5 @@
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes, Height } from '@constants/common';
-import { rf } from '@utils/commonUtils';
+import { Color, Fonts, FontSizes, Height, Spacing } from '@constants/common';
 import React from 'react';
 import { View } from 'react-native';
 import { styles } from './style';

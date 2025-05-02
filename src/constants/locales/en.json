@@ -104,7 +104,9 @@
     "GO_TO_WAITING_LIST": "Go on Waiting List",
     "I_WANT_TO_PLAYING": "I want to Playing",
     "SAVE_AND_COMPLETE": "Save and complete the match",
-    "SAVE_AND_NOT_COMPLETE": "Save the score but do not complete the match"
+    "SAVE_AND_NOT_COMPLETE": "Save the score but do not complete the match",
+    "ADD": "Add",
+    "ADDED": "Added"
   },
 
   "Placeholders": {
@@ -1054,6 +1056,11 @@
       "addedToPlayingList": "Congratulations! You’ve been added to the “Playing” list.",
       "selectStatusBelowAndClickSave": "Select {{status}} below and click save to change.",
       "minimumPlayersAdd": "A minimum number of {{minimumPlayers}} players is required to create pools. There is currently {{currentPlayerCount}} player in the Playing list",
+      "recordGameCompletedAlertText": "All unplayed matches will be marked as deleted. This will complete the game day.",
+      "recordSingles": "Two players compete against each using the full court.",
+      "recordSkinnySingles": "Two players compete against each other although they only use half of the court rather than the full court.",
+      "recordDoubles": "Compete with 4 players in a match making up 2 teams.",
+      "recordGameEmptyMessage": "No record results matche available. Unplayed matches are automatically deleted once the game is completed.",
       "changeYourResponse": "Change your response",
       "waitingOthers": "Waiting for others to confirm..."
     },

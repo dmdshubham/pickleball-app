@@ -1,6 +1,7 @@
 import {
   FriendListTypes,
   GetPickupGameResponseTypes,
+  RecordMatchUpdateProps,
   UpdatedMatchesType,
 } from './common';
 export type RootStackParamList = {
@@ -19,9 +20,12 @@ export type RootStackParamList = {
   };
   RecordGame: {
     titleName: string;
+    gameFormatId: number;
   };
   RecordYourGame: {
     recordGameType: string;
+    recordGameId: string;
+    routeFrom: string;
   };
   GameDetails: {
     gameId: string;
@@ -73,7 +77,11 @@ export type RootStackParamList = {
     isWaiting: boolean;
     isOrganizer: boolean;
     isGameDayComplete?: boolean;
-    hideStatusButton?: boolean
+    hideStatusButton?: boolean;
+  };
+  UpdateRecordGameScore: {
+    matchInfo: RecordMatchUpdateProps;
+    gameType?: string;
   };
 };
 

@@ -1,0 +1,122 @@
+import {
+  Alignment,
+  BorderRadius,
+  Color,
+  CountInt,
+  Dimension,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  Height,
+  Percentages,
+  Position,
+  Spacing,
+} from '@constants/common';
+import { rw } from '@utils/commonUtils';
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  safeArea: {
+    backgroundColor: Color.black,
+    paddingTop: Spacing.xxSmall,
+  },
+  container: {
+    flex: Spacing.xSmall1,
+    paddingHorizontal: rw(Spacing.large3),
+  },
+  playNowText: {
+    marginTop: Spacing.large3,
+  },
+  enterTheDetailsText: {
+    marginTop: Spacing.large1,
+  },
+  eventNameInput: {
+    marginTop: Spacing.large2,
+  },
+  eventInputStyle: {
+    marginTop: Spacing.small4,
+    minHeight: Dimension.xSmall3,
+    height: null,
+  },
+  toggleOptionWrapper: {
+    marginTop: rw(Spacing.large2),
+  },
+  locationBottomSheet: {
+    height: Percentages.percent90,
+    paddingHorizontal: Spacing.xxSmall,
+  },
+  listHeaderContainerStyle: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    paddingVertical: Spacing.large3,
+    paddingHorizontal: Spacing.medium4,
+    backgroundColor: Color.greyDark,
+    marginBottom: Spacing.large3,
+    borderTopLeftRadius: BorderRadius.large2,
+    borderTopRightRadius: BorderRadius.large2,
+  },
+  popupHeaderCrossIcon: {
+    padding: Spacing.small2,
+  },
+  locationListContainer: {
+    flex: Spacing.xSmall1,
+    paddingHorizontal: Spacing.medium4,
+  },
+  buttonWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    paddingHorizontal: rw(Spacing.large3),
+    paddingVertical: rw(Spacing.small2),
+  },
+  addLocationWrapper: {
+    backgroundColor: Color.greyDark,
+    borderRadius: BorderRadius.medium4,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    paddingHorizontal: rw(Spacing.medium4),
+    paddingVertical: rw(Spacing.small4),
+    marginTop: Spacing.large2,
+  },
+  profileEdit: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    backgroundColor: Color.arcticLime,
+    width: Spacing.xLarge3,
+    height: Spacing.xLarge3,
+    borderRadius: Spacing.xLarge3 / Spacing.small1,
+  },
+  valueTextWrapper: {
+    flex: Spacing.xSmall1,
+    marginHorizontal: rw(Spacing.medium4),
+  },
+  label: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSansMedium,
+    marginVertical: Spacing.large1,
+  },
+  calendarIconBg: {
+    height: Dimension.xSmall3,
+    width: Dimension.xSmall3,
+    borderRadius: Dimension.xSmall3 / CountInt.count2,
+    backgroundColor: Color.lightGrey,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+  },
+  eventNameInputStyle: {
+    minHeight: Dimension.xSmall3,
+    height: null,
+    paddingVertical: Spacing.xxSmall,
+  },
+  indicatorComponent: {
+    position: Position.absolute,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    height: Percentages.hundred,
+    zIndex: CountInt.count2,
+    width: Percentages.hundred,
+    backgroundColor: Color.transparentLightBlack,
+  },
+});
