@@ -26,7 +26,6 @@ export const useSetTextData = () => {
 
   const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
   const { loading, updateUserDetailAPI } = useUpdateUserDetails();
-  //   const [selectedLocation, setSelectedLocation] = useState(null);
   const { lookUpRatings, getRatings } = useLookupRatings();
   const { lookupTimezone, getTimeZones } = useLookupTimezones();
 
@@ -220,7 +219,6 @@ export const useSetTextData = () => {
     };
     setAllState();
   }, [allState]);
-  console.log('AllState---', allState, country);
 
   const handleOnChange = (field: string, value: string) => {
     switch (true) {

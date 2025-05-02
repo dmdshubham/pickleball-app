@@ -435,6 +435,9 @@ const YourProfile = () => {
               date={date}
               month={month}
               year={year}
+              setDate={setDate}
+              setMonth={setMonth}
+              setYear={setYear}
               isChecked={isChecked}
               setIsChecked={setIsChecked}
               editProfile={true}

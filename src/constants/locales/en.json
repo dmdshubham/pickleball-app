@@ -1111,7 +1111,7 @@
     "VALID_LAST_NAME": "Surname must be greater than 2 characters and should not contain any numbers",
     "EMPTY_MIDDLE_NAME_ERROR": "Please enter middle name ",
     "EMPTY_EMAIL_ERROR": "Please enter email ",
-    "EMPTY_NICK_NAME_ERROR": "Please enter nick name ",
+    "EMPTY_NICK_NAME_ERROR": "Please enter nickname ",
     "EMPTY_ADDRESS1_ERROR": "Please enter address1 ",
     "EMPTY_ADDRESS2_ERROR": "Please enter address2 ",
     "EMPTY_CITY_ERROR": "Please enter city ",
