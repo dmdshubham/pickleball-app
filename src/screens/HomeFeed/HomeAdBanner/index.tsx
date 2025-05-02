@@ -26,4 +26,5 @@ const HomeAdBanner = () => {
     </Pressable >
   );
 };
+
 export default HomeAdBanner;

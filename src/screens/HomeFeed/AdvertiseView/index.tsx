@@ -43,8 +43,6 @@ const AdvertiseView = ({
     getBackgroundColor();
   }, []);
 
-  // TODO: just for the testing purpose trigger the paywall
-  // time being commenting out and actual functionality will add lateron
   const openPaywall = () => {
     triggerPaywall({
       offeringKey: PAYWALL_OFFERINGS.BANNER_ADS,
@@ -76,4 +74,5 @@ const AdvertiseView = ({
     </Pressable>
   );
 };
+
 export default AdvertiseView;

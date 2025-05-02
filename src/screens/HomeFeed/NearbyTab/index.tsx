@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Linking, View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 import { styles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -11,7 +11,13 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, BracketBuilderEnum, PaddleCards } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { CountInt, Keys, pickupGameViewType, Timeout } from '@constants/common';
+import {
+  CountInt,
+  Keys,
+  PAYWALL_OFFERINGS,
+  pickupGameViewType,
+  Timeout,
+} from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -35,6 +41,8 @@ import { Labels } from '@constants/labels';
 import ComingSoonModal from '@components/ComingSoonModal';
 import HomeAdBanner from '../HomeAdBanner';
 import { isGuestUser } from '@utils/authRoles';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { presentPaywall } from '@utils/presentPaywall';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -59,6 +67,9 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     limit: CountInt.count10,
     view: pickupGameViewType.upcomingGames,
   };
+  const { customerInfo, currentOffering } = useRevenueCatHook();
+  const activeSubscriptions = customerInfo?.activeSubscriptions || [];
+  const isSubscribed = activeSubscriptions.length > 0;
 
   useFocusEffect(
     useCallback(() => {
@@ -77,7 +88,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     try {
       const position = await getCurrentPosition();
       setLocation(position);
-    } catch (error) {}
+    } catch (error) { }
   }, []);
 
   const isHasPermissionCanBeCheck = useMemo(
@@ -155,7 +166,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
         if (enabled) {
           openSettings();
         } else {
-          Linking.openSettings().catch(() => {});
+          Linking.openSettings().catch(() => { });
         }
       }
     } catch (error) {
@@ -220,6 +231,10 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     }
   };
 
+  // TODO: just for the testing purpose trigger the paywall
+  // time being commenting out and actual functionality will add lateron
+  const openPaywall = async () => await presentPaywall(currentOffering, PAYWALL_OFFERINGS.BANNER_ADS)
+
   return (
     <View style={styles.container}>
       {loading ? (
@@ -229,7 +244,12 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           <GameList />
           <HorizontalRule style={styles.horizontalRule} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
-          <AdvertiseView />
+          {!isSubscribed && <Pressable
+            onPress={openPaywall}
+          >
+            <AdvertiseView />
+          </Pressable>}
+
           <HomeAdBanner />
           <GameCarousel />
           {showGuestModal ? (
