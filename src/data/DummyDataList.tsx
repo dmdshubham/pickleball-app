@@ -45,7 +45,7 @@ import User from '@assets/images/user';
 import PoolsIcon from '@assets/images/poolsIcon';
 import MatchIcon from '@assets/images/matcheIcon';
 import StatsIcon from '@assets/images/statsIcon';
-import { BracketBuilderEnum } from '@enums/ENUM';
+import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import CourtDetail from '@assets/images/court/courtDetail';
@@ -968,6 +968,13 @@ export const schedulePickupGames = [
       'Participants must lose twice to be eliminated, progressing through a winners bracket and a losers bracket.',
     CardIcon: DoubleElimination,
   },
+];
+
+export const filterGameTypeOptions = [
+  { id: '1', name: BracketFormatEnum.SCRAMBLE },
+  { id: '2', name: BracketFormatEnum.ROUND_ROBIN },
+  { id: '3', name: BracketFormatEnum.KING_OF_THE_COURT },
+  { id: '4', name: BracketFormatEnum.DUPR_RATING_SESSION },
 ];
 
 export const iconMapForPickupGame: Record<string, React.FC> = {

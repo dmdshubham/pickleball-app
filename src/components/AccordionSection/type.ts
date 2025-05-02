@@ -20,7 +20,8 @@ export interface AccordionSectionProps {
   initialExpanded?: boolean;
   initialCheckedItems?: Record<string, boolean>;
   selectedValues?: () => void;
-  isMultiSelect?:boolean
+  isMultiSelect?:boolean;
+  isAlwaysExpanded?: boolean;
 }
 
 export interface CheckedItemsState {

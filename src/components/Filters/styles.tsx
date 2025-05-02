@@ -11,6 +11,7 @@ import {
   FontSizes,
   BorderWidth,
   Height,
+  Fonts,
 } from '@constants/common';
 import { rw } from '@utils/commonUtils';
 
@@ -90,6 +91,7 @@ export const styles = StyleSheet.create({
     color: Color.white,
     fontWeight: FontWeight.medium,
     fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSansMedium,
     lineHeight: Spacing.large3,
   },
   sectionBlockContent: {
