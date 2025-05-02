@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
@@ -60,6 +59,8 @@ import {
   USER_PROFILE_OTHER,
   GAME_DAY_DETAILS,
   GAME_DETAILS,
+  GHOST_MODE,
+  MY_GROUPS,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -122,11 +123,11 @@ import ShareLinkModal from './component/ShareLinkModal';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
-import { presentPaywall } from '@utils/presentPaywall';
 import { ScanQrResponseTypes } from '../../types/common';
 import DeviceInfo from 'react-native-device-info';
 import Config from 'react-native-config';
 import { isiOS } from '@constants/platform';
+import { usePaywall } from '@hooks/usePaywall';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -188,6 +189,7 @@ const UserProfile = ({}) => {
     useState<string>('');
   const { userRatings, getUserRatings } = useGetUserRatings();
   const [joinedGameResponse, setJoinedGameResponse] = useState();
+  const { triggerPaywall } = usePaywall();
 
   useEffect(() => {
     if (userId && !isLoggedinUser) {
@@ -618,7 +620,7 @@ const UserProfile = ({}) => {
                       CountInt.count0
                     }
                     label={Labels.myAccount.myGroups}
-                    onPress={() => setIsComingSoonVisible(true)}
+                    onPress={() => navigate(MY_GROUPS)}
                     style={styles.topOptionsView}
                     labelStyle={styles.topOptionLabelStyle}
                   />
@@ -655,24 +657,23 @@ const UserProfile = ({}) => {
                   }
                   label={Labels.myAccount.clubsNCourts}
                   onPress={() => {
-                    navigate(GAME_FEED);
-
-                    setTimeout(() => {
-                      navigate(EXPLORE_FEED, {
-                        isUser: true,
-                      });
-                    }, Timeout.timeout0);
+                    navigate(GAME_FEED, {
+                      screen: EXPLORE_FEED,
+                      params: { isUser: true },
+                    });
                   }}
                   style={styles.topOptionsView}
                 />
                 <SettingItem
                   label={Labels.myAccount.ghostMode}
-                  value={false}
+                  value={userData?.ghost_mode}
                   onPress={async () => {
-                    setIsComingSoonVisible(true);
-                    // TODO: just for the testing purpose trigger the paywall
-                    // time being commenting out and actual functionality will add lateron
-                    // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.GHOST_MODE)
+                    triggerPaywall({
+                      offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
+                      onAlreadySubscribed: () => {
+                        navigate(GHOST_MODE, { ghostMode: userData?.ghost_mode })
+                      },
+                    });
                   }}
                 />
                 <View style={styles.duprHeraderRow}>
@@ -721,10 +722,8 @@ const UserProfile = ({}) => {
                     />
                   </View>
                 )}
-                <AdvertiseView
-                  customStyle={styles.adViewContainer}
-                  titleStyle={styles.adTitle}
-                />
+
+                <AdvertiseView customStyle={styles.adViewContainer} />
                 <MenuOptionItem
                   label={Labels.myAccount.yourProfile}
                   icon={<SettingIcon />}

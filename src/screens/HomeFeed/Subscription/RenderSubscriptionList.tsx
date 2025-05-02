@@ -1,40 +1,172 @@
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
-import { View } from 'react-native';
+import { Alert, Linking, View } from 'react-native';
 import { styles } from './styles';
-import { ButtonRole } from '@constants/common';
+import { ButtonRole, Color, SubscriptionType, TimeInSeconds, Timeout, ToastEnumType, Width } from '@constants/common';
 import Button from '@components/Button';
 import { RenderSubscriptionListProps } from './types';
+import Purchases from 'react-native-purchases';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { useTranslation } from 'react-i18next';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { useSubscriptionInfo } from '@hooks/useSubscriptionInfo';
+import { useFocusEffect } from '@react-navigation/native';
 
 const RenderSubscriptionList = ({
   label,
   monthly,
   totalAmt,
   isSubscribed = false,
-}: RenderSubscriptionListProps) => {
+  isUpgrade = false,
+  introPrice,
+  onSubscribeSuccess,
+  packageData,
+  activeProductId,
+}: RenderSubscriptionListProps & { onSubscribeSuccess?: () => void }) => {
+  const [purchasing, setPurchasing] = useState(false);
+  const { t } = useTranslation();
+  const [hasExpired, setHasExpired] = useState(false);
+  const listenerRef = useRef(null);
+  const { customerInfo } = useRevenueCatHook();
+
+  const fetchCustomerInfo = async () => {
+    try {
+      await Purchases.syncPurchases();
+      const customerInfo = await Purchases.getCustomerInfo();
+      const activeEntitlements = Object.values(customerInfo?.entitlements?.active || {});
+     
+      const entitlement = activeEntitlements?.[0];
+      const expirationDate = entitlement?.expirationDate;
+      const willRenew = entitlement?.willRenew;  
+
+      if (willRenew === false) {
+        setHasExpired(true);
+      } else {
+        setHasExpired(false);
+      }
+    } catch (e) {
+      sentryCaptureException(e, sentryEvents.PURCHASE_FAILED);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      fetchCustomerInfo();
+    }, []),
+  );
+
+  const getCurrentProductId = async (): Promise<string | undefined> => {
+    try {
+      const customerInfo = await Purchases.getCustomerInfo();
+      const activeEntitlements = customerInfo.entitlements.active;
+      const firstEntitlement = Object.values(activeEntitlements)?.[0];
+      return firstEntitlement?.productIdentifier;
+    } catch (e) {
+      sentryCaptureException(e, sentryEvents.GET_CUSTOMER_INFO_FAILED);
+      return undefined;
+    }
+  };
+  const handleSubscribe = async (
+    selectedPackage: Purchases.Package | undefined,
+    propProductId?: string
+  ) => {
+    if (!selectedPackage) return;
+
+    try {
+      setPurchasing(true);
+
+      // Give UI time to show loader
+      await new Promise(resolve => setTimeout(resolve, Timeout.timeout100));
+
+      let currentProductId = propProductId || await getCurrentProductId();
+      let upgradeInfo;
+
+      if (currentProductId && currentProductId !== selectedPackage.product.identifier) {
+        upgradeInfo = {
+          oldSku: currentProductId,
+        };
+      }
+
+
+      const purchaseResult = await Purchases.purchasePackage(selectedPackage, upgradeInfo);
+      const { customerInfo, productIdentifier } = purchaseResult;
+
+      ShowGlobalToast(
+        'Labels.myAccount.subscriptionScreen.subscriptionSuccess',
+        ToastEnumType.success
+      );
+
+      if (onSubscribeSuccess) onSubscribeSuccess();
+
+    } catch (e: any) {
+      ShowGlobalToast(`Something went wrong. Please check ${e}`, ToastEnumType.error);
+    } finally {
+      setPurchasing(false);
+    }
+  };
+
+  const handleCancelSubscription = async () => {
+    try {
+
+      const result = await Purchases.showManageSubscriptions();
+
+    } catch (error: any) {
+      sentryCaptureException(error?.message, sentryEvents.CANCEL_SUBSCRIPTION);
+    }
+  };
+
   return (
     <View style={[styles.container, globalStyles.marginBottom24]}>
-      <View>
+      <View style={styles.priceContainer}>
         <Text content={label} style={styles.weeklyText} />
-        <Text content={monthly} style={globalStyles.topTabText} />
-        <Text content={totalAmt} style={styles.secondaryText} />
+        {introPrice && (
+          <Text
+            content={`${introPrice} ${t('Labels.myAccount.subscriptionScreen.forFirstYear')}`}
+            style={globalStyles.topTabText}
+          />
+        )}
+        <Text content={totalAmt} style={[styles.secondaryText, introPrice && styles.introPriceText]} />
+        {hasExpired && isSubscribed && (
+          <View>
+            <Text content={'Labels.myAccount.subscriptionScreen.subscriptionCancelled'} style={styles.cancelSub} />
+          </View>
+        )}
       </View>
 
       <Button
         title={
-          isSubscribed
+          isSubscribed && !hasExpired
             ? 'Buttons.CANCEL'
-            : 'Labels.myAccount.subscriptionScreen.subscribe'
+            : isUpgrade
+              ? 'Labels.myAccount.subscriptionScreen.upgrade'
+              : 'Labels.myAccount.subscriptionScreen.subscribe'
         }
-        width={120}
+        width={Width.width120}
         role={ButtonRole.primarySmallHeight}
+        onPress={() =>
+          isSubscribed && !hasExpired
+            ? handleCancelSubscription()
+            : handleSubscribe(packageData, activeProductId)
+        }
       />
-      {isSubscribed ? (
+
+      {purchasing && (
+        <View style={styles.loader}>
+          <ActivityIndicatorComponent visible={true} />
+        </View>
+      )}
+
+      {isSubscribed && (
         <View style={styles.labelContainer}>
           <Text content={'Buttons.ACTIVE'} style={styles.activeText} />
         </View>
-      ) : null}
+      )}
     </View>
   );
 };
+
 export default RenderSubscriptionList;

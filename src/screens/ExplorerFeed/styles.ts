@@ -1,5 +1,18 @@
 import { StyleSheet } from 'react-native';
-import { Spacing, Color, Position, Dimension, BorderRadius, Height, FontSizes, FlexDirection, Alignment, Percentages, BorderWidth, Fonts } from '../../constants/common';
+import {
+  Spacing,
+  Color,
+  Position,
+  Dimension,
+  BorderRadius,
+  Height,
+  FontSizes,
+  FlexDirection,
+  Alignment,
+  Percentages,
+  BorderWidth,
+  Fonts,
+} from '../../constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -8,9 +21,9 @@ export const styles = StyleSheet.create({
   },
   headerContainer: {
     paddingHorizontal: Spacing.medium4,
- 
+
     zIndex: 1,
-    gap:Spacing.small4,
+    gap: Spacing.small4,
     flexDirection: FlexDirection.row,
   },
   tabContainer: {
@@ -37,36 +50,36 @@ export const styles = StyleSheet.create({
     color: Color.white,
   },
   marginBottom16: {
-    marginBottom: -Spacing.medium4
+    marginBottom: -Spacing.medium4,
   },
   marginRight10: {
-    marginRight: Spacing.medium1
+    marginRight: Spacing.medium1,
   },
-  dropdownModalContainer:{
+  dropdownModalContainer: {
     height: Percentages.hundred,
     backgroundColor: Color.jetBlack,
   },
-  itemContainer:{
+  itemContainer: {
     backgroundColor: Color.chineseBlack,
     height: 'auto',
     paddingVertical: Spacing.large2,
     paddingHorizontal: Spacing.medium4,
   },
-  headerStyle:{
-    height: 'auto', padding: Spacing.medium4,
+  headerStyle: {
+    height: 'auto',
+    padding: Spacing.medium4,
   },
-  toggleBtnContainer:{
+  toggleBtnContainer: {
     borderWidth: BorderWidth.small1,
     borderColor: Color.arcticLime,
     borderRadius: Spacing.medium2,
     height: Spacing.xxxLarge3,
     width: Spacing.xxxLarge3,
     margin: 'auto',
-    justifyContent: Alignment.center ,
+    justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
-  cardItemStyle:{
+  cardItemStyle: {
     fontSize: FontSizes.fontMedium1,
-
-  }
+  },
 });

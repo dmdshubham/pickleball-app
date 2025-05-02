@@ -20,4 +20,12 @@ export const styles = StyleSheet.create({
     color: Color.white,
   },
   marginBottom100: { marginBottom: Spacing.spacing100 },
+  headerStyle: {
+    fontSize: FontSizes.fontMedium3,
+    fontFamily: Fonts.workSansSemiBold,
+    color: Color.white,
+    lineHeight: Spacing.large3,
+    marginTop: Spacing.medium4,
+    marginLeft: Spacing.medium4,
+  },
 });

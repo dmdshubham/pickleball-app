@@ -19,6 +19,10 @@ import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { Labels } from '@constants/labels';
+import { isGuestUser } from '@utils/authRoles';
+import SignUpModal from '@components/SignUpModal';
+import FriendsFilter from '@components/Filters/FriendsFilter';
+import { SliderValues } from '@enums/ENUM';
 
 const LookingToPlay = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
@@ -27,16 +31,30 @@ const LookingToPlay = () => {
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
+  const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
   const { friendsLookingToPlayData, getFriendsLookingToPlay, pageNum } =
     useFriendsPlay();
+  const [selectedGender, setSelectedGender] = useState<number[]>([]);
+
+  const [showGuestModal, setShowGuestModal] = useState(false);
+  const [sliderValue, setSliderValue] = useState(
+    SliderValues.MIN,
+  );
   const hasPermission = useLocationPermission();
   const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
+  const isGuestLogin = isGuestUser();
+
   const openUserDetails = item => {
-    push(USER_PROFILE_OTHER, {
-      userId: item?.uuid,
-      routeFrom: Labels.exploreScreen.LookingToPlay,
-    });
+    if(isGuestLogin){
+      setShowGuestModal(true)
+    }
+    else{
+      push(USER_PROFILE_OTHER, {
+        userId: item?.uuid,
+        routeFrom: Labels.exploreScreen.LookingToPlay,
+      });
+    }
   };
 
   useEffect(() => {}, [location]);
@@ -80,6 +98,11 @@ const LookingToPlay = () => {
     }
   };
 
+  const handleClose = () => {
+    setIsVisiblePlayerFilter(false);
+  };
+
+
   const noFriends = () => {
     return <NoDataComponent noDataText={'Labels.homeFeed.NoPlayer'} />;
   };
@@ -88,7 +111,7 @@ const LookingToPlay = () => {
       <CustomSearch
         handleLocationSelect={handleLocationSelect}
         toggleFilter={() => {
-          setIsComingSoonVisible(true);
+          setIsVisiblePlayerFilter(true)
         }}
         isFilterOpen={isVisibleGamesNear}
         toggleListOrMapView={() => {
@@ -121,6 +144,18 @@ const LookingToPlay = () => {
         visible={isComingSoonVisible}
         onRequestClose={() => setIsComingSoonVisible(false)}
       />
+       {showGuestModal ? (
+        <SignUpModal handleClose={() => setShowGuestModal(false)} />
+      ) : null}
+       {isVisiblePlayerFilter ? (
+        <FriendsFilter 
+           sliderValue={sliderValue}
+          setSliderValue={setSliderValue}
+          handleClose={handleClose}
+          selectedGender={selectedGender}
+          setSelectedGender={setSelectedGender}
+        />
+      ) : null}
     </>
   );
 };

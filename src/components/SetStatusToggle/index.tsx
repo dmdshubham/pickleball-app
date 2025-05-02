@@ -1,10 +1,17 @@
 import Text from '@components/Text';
-import { Color, CountInt, Fonts, FontSizes, PAYWALL_OFFERINGS, Spacing } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  Fonts,
+  FontSizes,
+  PAYWALL_OFFERINGS,
+  Spacing,
+} from '@constants/common';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { useEffect, useState } from 'react';
-import { presentPaywall } from '@utils/presentPaywall';
-import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { usePaywall } from '@hooks/usePaywall';
+import ToggleSwitch from '@components/ToggleSwitch';
 
 const SetStatusToggle = ({ setVisibility, visibility }) => {
   const [canAnyoneCanSee, setCanAnyoneCanSee] = useState<boolean>(
@@ -14,61 +21,40 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
     visibility === CountInt.count1,
   );
 
-  const { currentOffering } = useRevenueCatHook(); 
-  
+  const { triggerPaywall } = usePaywall();
+
   useEffect(() => {
     setCanAnyoneCanSee(visibility === CountInt.count0);
     setCanMyFriendsCanSee(visibility === CountInt.count1);
   }, [visibility]);
 
-  const handleSelection = async () => {
-    switch (true) {
-      case canAnyoneCanSee === true:
-         // TODO: just for the testing purpose trigger the paywall
-         // time being commenting out and actual functionality will add lateron
-        // const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.DEFAULT);
-        setCanAnyoneCanSee(false);
-        setCanMyFriendsCanSee(true);
-        break;
-      case canAnyoneCanSee === false:
-        setCanAnyoneCanSee(true);
-        setCanMyFriendsCanSee(false);
-        break;
-      case canMyFriendsCanSee === true:
-        setCanMyFriendsCanSee(false);
-        setCanAnyoneCanSee(true);
-        break;
-      case canMyFriendsCanSee === false:
-        setCanMyFriendsCanSee(true);
-        setCanAnyoneCanSee(false);
-        break;
+  const handleAnyoneCanSeeToggle = () => {
+    const newState = !canAnyoneCanSee;
+    setCanAnyoneCanSee(newState);
+    if (newState) {
+      setCanMyFriendsCanSee(false);
+    }
+  };
+
+  const handleMyFriendsCanSeeToggle = () => {
+    if (!canMyFriendsCanSee) {
+      triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
+        onAlreadySubscribed: () => {
+          setCanMyFriendsCanSee(true);
+          setCanAnyoneCanSee(false);
+        },
+      });
+    } else {
+      setCanMyFriendsCanSee(false);
+      setCanAnyoneCanSee(true);
     }
   };
 
   useEffect(() => {
-    let visible = CountInt.count0;
-    if (canMyFriendsCanSee) {
-      visible = CountInt.count1;
-    } else {
-      visible = CountInt.count0;
-    }
+    const visible = canMyFriendsCanSee ? CountInt.count1 : CountInt.count0;
     setVisibility(visible);
   }, [canAnyoneCanSee, canMyFriendsCanSee]);
-
-  const toggleButton = (toggleSwitch: boolean, onSwitch: () => void) => {
-    return (
-      <TouchableOpacity
-        onPress={onSwitch}
-        style={[styles.toggleView, toggleSwitch && styles.toggleEnabledStyle]}>
-        <View
-          style={[
-            styles.toggleCircle,
-            toggleSwitch && styles.toggleCircleAlignment,
-          ]}
-        />
-      </TouchableOpacity>
-    );
-  };
 
   return (
     <>
@@ -81,7 +67,10 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
             color: Color.white,
           }}
         />
-        {toggleButton(canAnyoneCanSee, handleSelection)}
+        <ToggleSwitch
+          isToggled={canAnyoneCanSee}
+          onChangeToggle={handleAnyoneCanSeeToggle}
+        />
       </View>
       <View style={[styles.container, { marginTop: Spacing.medium2 }]}>
         <Text
@@ -92,9 +81,13 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
             color: Color.white,
           }}
         />
-        {toggleButton(canMyFriendsCanSee, handleSelection)}
+        <ToggleSwitch
+          isToggled={canMyFriendsCanSee}
+          onChangeToggle={handleMyFriendsCanSeeToggle}
+        />
       </View>
     </>
   );
 };
+
 export default SetStatusToggle;

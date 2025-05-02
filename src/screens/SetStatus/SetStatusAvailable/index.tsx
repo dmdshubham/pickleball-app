@@ -69,7 +69,7 @@ const SetStatusAvailable = ({
   return (
     <KeyboardAvoidView
       styles={globalStyles.flex1}
-      iosSpacing={Spacing.spacing100}>
+      iosSpacing={Spacing.spacing70}>
       <>
         <View style={globalStyles.marginTop16} />
         <SetStatusToggle

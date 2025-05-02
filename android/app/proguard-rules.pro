@@ -8,3 +8,12 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # Add any project specific keep options here:
+
+-keep class com.revenuecat.purchases.** { *; }
+-dontwarn com.revenuecat.purchases.**
+-dontwarn com.android.billingclient.**
+-dontwarn com.android.vending.billing.**
+-dontwarn com.google.android.gms.**
+-dontwarn com.google.android.gms.internal.**
+-dontwarn com.google.android.gms.tasks.**
+-dontwarn com.google.android.gms.ads.**

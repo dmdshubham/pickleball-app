@@ -288,6 +288,8 @@ export const Labels = {
       'Allow access to your location to see all the friends near you.',
     CourtAndClub: 'Clubs & Courts',
     LookingToPlay: 'Looking to play',
+    FriendsLookingToPlay: 'Friends Looking to play',
+    FindNewFriends: 'Find new friends',
     ShowOnlyFavorites: 'Show only favorites',
     EmptyCourt: 'No Clubs or Courts available right now',
     nearByGames: 'nearByGames',
@@ -415,6 +417,7 @@ export const Labels = {
     Opponent: 'Opponent',
     Your_Name: 'Your name',
     Rating: 'Rating',
+    RatingLevel: 'Rating level',
     Opponents_Name: 'Opponents name',
     Game_Time: 'Game Time',
     Team_One: 'Team 1 (Your team)',
@@ -546,6 +549,8 @@ export const Labels = {
       note8: 'Unique premium member discounts.',
       subscribe: 'Subscribe',
     },
+    self: "Self",
+    noRatingInShort: 'NR'
   },
   addCourt: {
     Add_New_Court: 'Add a new court or club',
@@ -729,6 +734,7 @@ export const Labels = {
     playoff: 'Playoff',
     setPrivate: 'Set private',
     countDuprRating: 'Count in DUPR Ratings',
+    duprCountMatch: 'DUPR counting matches',
     gender: 'Gender',
     from: 'From',
     to: 'To',

@@ -5,15 +5,22 @@ import Text from '@components/Text';
 interface RenderItemListProps {
   item: string;
   handleSelect: (item: string) => void;
-  objectKey?: string
+  objectKey?: string;
 }
 
-const RenderItemList = ({ item, handleSelect, objectKey }: RenderItemListProps) => {
+const RenderItemList = ({
+  item,
+  handleSelect,
+  objectKey,
+}: RenderItemListProps) => {
   return (
     <TouchableOpacity
       style={styles.itemStyle}
       onPress={() => handleSelect(item)}>
-      <Text content={objectKey ? item[`${objectKey}`] : item} style={styles.dropdownItem} />
+      <Text
+        content={objectKey ? item[`${objectKey}`] : item}
+        style={styles.dropdownItem}
+      />
     </TouchableOpacity>
   );
 };
