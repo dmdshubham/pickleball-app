@@ -2,8 +2,20 @@ import { PickleballGo } from '@assets/images';
 import PlusLogo from '@assets/images/plusLogo';
 import Card from '@components/Card';
 import Text from '@components/Text';
-import { Color, CountInt, PAYWALL_OFFERINGS, Percentages, ToastEnumType } from '@constants/common';
-import { Pressable, TextStyle, TouchableOpacity, View, ViewStyle } from 'react-native';
+import {
+  Color,
+  CountInt,
+  PAYWALL_OFFERINGS,
+  Percentages,
+  ToastEnumType,
+} from '@constants/common';
+import {
+  Pressable,
+  TextStyle,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from 'react-native';
 import { styles } from './styles';
 import ColorPalette from '@styles/theme/Palette';
 import { useEffect, useState } from 'react';
@@ -53,9 +65,7 @@ const AdvertiseView = ({
   };
 
   return (
-    <Pressable
-      onPress={openPaywall}
-    >
+    <Pressable onPress={openPaywall}>
       <Card
         cardStyle={[
           styles.container,
