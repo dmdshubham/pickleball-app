@@ -23,7 +23,9 @@ const FriendsFilters = ({
   setSliderValue,
   selectedGender,
   setSelectedGender,
+  selectedAgeRange,
   setAgeRange,
+  selectedRatingRange,
   setRatingRange,
 }: FriendsFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
@@ -98,6 +100,7 @@ const FriendsFilters = ({
               min={minimumAge}
               max={maximumAge}
               onValueChange={setAgeRange}
+              defaultValue={selectedAgeRange?.length ? selectedAgeRange : [minimumAge, maximumAge]}
             />
             <MultiSliderComponent
               multisliderTitle={'Labels.setStatus.RatingLevel'}
@@ -106,6 +109,7 @@ const FriendsFilters = ({
               stepValue={rangeStep}
               onValueChange={setRatingRange}
               showDecimal={true}
+              defaultValue={selectedRatingRange?.length ? selectedRatingRange : [minimumRating, maximumRating]}
             />
           </ScrollView>
         </View>

@@ -11,8 +11,7 @@ import Text from '@components/Text';
 interface SliderProps {
   min: number;
   max: number;
-  initialMinValue?: number;
-  initialMaxValue?: number;
+  defaultValue: number[];
   onValueChange?: (value: number[]) => void;
   multisliderTitle: string;
   stepValue?: number;
@@ -22,14 +21,13 @@ interface SliderProps {
 const MultiSliderComponent = ({
   min,
   max,
-  initialMinValue,
-  initialMaxValue,
+  defaultValue,
   onValueChange,
   multisliderTitle,
   stepValue = 1,
   showDecimal = false,
 }: SliderProps) => {
-  const [multiSliderValue, setMultiSliderValue] = useState([min, max]);
+  const [multiSliderValue, setMultiSliderValue] = useState(defaultValue);
   const trackWidth = windowWidth - Width.width50;
   const thumbSize = Height.height24;
   const { theme } = useTheme();

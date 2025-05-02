@@ -817,7 +817,7 @@ export const scrambleGenderDummyData = [
 export const GenderOptions = [
   { name: 'Any', id: 'Any' },
   { name: 'Mens', id: 'M' },
-  { name: 'Womens', id: 'W' },
+  { name: 'Womens', id: 'F' },
 ];
 
 export const scrambleRepeatDummyData = [

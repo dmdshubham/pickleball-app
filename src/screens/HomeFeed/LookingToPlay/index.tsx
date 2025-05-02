@@ -34,22 +34,21 @@ const LookingToPlay = () => {
   const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
   const { friendsLookingToPlayData, getFriendsLookingToPlay, pageNum } =
     useFriendsPlay();
-  const [selectedGender, setSelectedGender] = useState<number[]>([]);
+  const [selectedGender, setSelectedGender] = useState<string[]>([]);
+  const [ageRange, setAgeRange] = useState<number[]>([]);
+  const [ratingRange, setRatingRange] = useState<number[]>([]);
 
   const [showGuestModal, setShowGuestModal] = useState(false);
-  const [sliderValue, setSliderValue] = useState(
-    SliderValues.MIN,
-  );
+  const [sliderValue, setSliderValue] = useState(SliderValues.MIN);
   const hasPermission = useLocationPermission();
   const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const isGuestLogin = isGuestUser();
 
   const openUserDetails = item => {
-    if(isGuestLogin){
-      setShowGuestModal(true)
-    }
-    else{
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
       push(USER_PROFILE_OTHER, {
         userId: item?.uuid,
         routeFrom: Labels.exploreScreen.LookingToPlay,
@@ -99,9 +98,25 @@ const LookingToPlay = () => {
   };
 
   const handleClose = () => {
+    let filterParam = '';
+    if(selectedGender?.length){
+      filterParam += `&gender=${selectedGender[0]}`;
+    }
+    if(ageRange?.length){
+      filterParam += `&age_from=${ageRange[0]}&age_to=${ageRange[1]}`;
+    }
+    if(ratingRange?.length){
+      filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
+    }
+    
+    getFriendsLookingToPlay({
+      lat: location?.latitude,
+      long: location?.longitude,
+      page: CountInt.count1,
+      filterParam,
+    });
     setIsVisiblePlayerFilter(false);
   };
-
 
   const noFriends = () => {
     return <NoDataComponent noDataText={'Labels.homeFeed.NoPlayer'} />;
@@ -111,7 +126,7 @@ const LookingToPlay = () => {
       <CustomSearch
         handleLocationSelect={handleLocationSelect}
         toggleFilter={() => {
-          setIsVisiblePlayerFilter(true)
+          setIsVisiblePlayerFilter(true);
         }}
         isFilterOpen={isVisibleGamesNear}
         toggleListOrMapView={() => {
@@ -144,16 +159,20 @@ const LookingToPlay = () => {
         visible={isComingSoonVisible}
         onRequestClose={() => setIsComingSoonVisible(false)}
       />
-       {showGuestModal ? (
+      {showGuestModal ? (
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
       ) : null}
-       {isVisiblePlayerFilter ? (
-        <FriendsFilter 
-           sliderValue={sliderValue}
+      {isVisiblePlayerFilter ? (
+        <FriendsFilter
+          sliderValue={sliderValue}
           setSliderValue={setSliderValue}
           handleClose={handleClose}
           selectedGender={selectedGender}
           setSelectedGender={setSelectedGender}
+          selectedAgeRange={ageRange}
+          setAgeRange={setAgeRange}
+          selectedRatingRange={ratingRange}
+          setRatingRange={setRatingRange}
         />
       ) : null}
     </>
