@@ -10,33 +10,16 @@ import Players from '@assets/images/players';
 import ClubIcon from '@assets/images/clubIcon';
 import { CalendarWithClock, Location_marker } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
-import { navigate } from '@utils/navUtils';
-import { GAME_DETAILS } from '@constants/screens';
 import { useTranslation } from 'react-i18next';
-import { Labels } from '@constants/labels';
 import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
 import { EllipsizeMode } from '@enums/ENUM';
 
-const PublicGameCard = ({ item }) => {
+const PublicGameCard = ({ item, onPressGameCard }) => {
   const { t } = useTranslation();
-  const onPressGameCard = (
-    gameId: string,
-    isOrganizer: boolean,
-    gameDayId: string,
-  ) => {
-    navigate(GAME_DETAILS, {
-      gameId: gameId,
-      isOrganizer: isOrganizer,
-      gameDayId: gameDayId,
-      routeFrom: Labels.exploreScreen.nearByGames,
-    });
-  };
 
   return (
     <TouchableOpacity
-      onPress={() =>
-        onPressGameCard(item?.uuid, item?.is_organizer, item?.next_game_day_id)
-      }>
+      onPress={onPressGameCard}>
       <Card cardStyle={styles.cardContainer}>
         <View style={styles.titleContainer}>
           <Text

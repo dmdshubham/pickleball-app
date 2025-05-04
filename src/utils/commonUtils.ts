@@ -19,6 +19,7 @@ import {
   LocationDeltas,
   SearchLocationFilter,
   SignEnum,
+  TypeOfKeyEnum,
   UserPlayingStatus,
 } from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
@@ -71,6 +72,7 @@ import {
   OptOutBodyDataType,
   PoolPlayerType,
 } from '@screens/BracketBuilder/BracketPools/types';
+import { isEmailValid } from './authUtils';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -271,19 +273,57 @@ export const checkValidField = ({
   setCityError,
   setZipError,
   updateUserDetails,
+  middleName,
+  setMiddleNameError,
+  nicknameVal,
+  setNicknameError,
+  address1,
+  setAddress1Error,
+  address2,
+  setAddress2Error,
+  emailVal,
+  setemailError,
 }: ValidationProps) => {
   switch (true) {
     case nameVal === '':
       setNameError('InputFieldError.EMPTY_NAME');
       break;
+    case nameVal.length < 3:
+      setNameError('InputFieldError.VALID_FIRST_NAME');
+      break;
     case surNameVal === '':
       setSurnameError('InputFieldError.EMPTY_SURNAME');
+      break;
+    case surNameVal.length < CountInt.count3:
+      setSurnameError('InputFieldError.VALID_LAST_NAME');
       break;
     case city === '':
       setCityError('InputFieldError.EMPTY_CITY_ERROR');
       break;
+    case city.length < CountInt.count3:
+      setCityError('InputFieldError.VALID_CITY');
+      break;
     case zip === '':
       setZipError('InputFieldError.EMPTY_ZIP_ERROR');
+      break;
+    case middleName.length < CountInt.count3:
+      setMiddleNameError('InputFieldError.VALID_MIDDLE_NAME');
+      break;
+
+    case nicknameVal.length < CountInt.count3:
+      setNicknameError('InputFieldError.VALID_NICK_NAME');
+      break;
+    case address1.length < CountInt.count3:
+      setAddress1Error('InputFieldError.VALID_ADDRESS1');
+      break;
+    case address2.length < CountInt.count3:
+      setAddress2Error('InputFieldError.VALID_ADDRESS2');
+      break;
+    case emailVal === '':
+      setemailError('InputFieldError.EMPTY_EMAIL_ERROR');
+      break;
+    case !isEmailValid(emailVal):
+      setemailError('InputFieldError.VALID_EMAIL');
       break;
     default:
       updateUserDetails();
@@ -893,6 +933,7 @@ export const formatPlayerName = (
   playerName: string,
   isDoubleGame: boolean,
 ): string => {
+  if (playerName?.includes(TypeOfKeyEnum.null)) return '';
   if (isDoubleGame) {
     const [firstName, lastName] = playerName?.split(' ');
     return `${firstName?.charAt(0).toUpperCase()}. ${lastName}`;
@@ -955,7 +996,7 @@ export function decodeJWTPayload(
 }
 
 export const fixUserDuprRating = (rating: number) => {
-  return !rating ? 'NR' : String(rating);
+  return !rating ? Labels.myAccount.noRatingInShort : String(rating);
 };
 export const getLocationAndTime = (
   city?: string,

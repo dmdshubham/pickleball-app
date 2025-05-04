@@ -40,7 +40,8 @@ const CommonAlertModal = ({
   filledButtonStyle,
   hideFilledButton,
   transparentButtonStyle,
-  transparentButtonTitleStyle
+  transparentButtonTitleStyle,
+  disableOutsideClick = false,
 }: CommonAlertModalProps) => {
   return (
     <Modal
@@ -48,12 +49,22 @@ const CommonAlertModal = ({
       visible={isSheetVisible}
       animationType={ANIMATION_TYPE.FADE}
       onRequestClose={() => setSheetVisible(false)}>
-      <TouchableWithoutFeedback onPress={() => setSheetVisible(false)}>
+      <TouchableWithoutFeedback
+        onPress={() => {
+          if (!disableOutsideClick) {
+            setSheetVisible(false);
+          }
+        }}>
         <View style={styles.overlay}>
           {isShowToast && onToastHide && toastMessage && (
             <Toast onHide={onToastHide} message={toastMessage} />
           )}
-          <TouchableWithoutFeedback onPress={() => setSheetVisible(false)}>
+          <TouchableWithoutFeedback
+            onPress={() => {
+              if (!disableOutsideClick) {
+                setSheetVisible(false);
+              }
+            }}>
             <View style={styles.blurContainer}>
               {showBlurBackground ? (
                 <BlurView

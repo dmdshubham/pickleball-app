@@ -5,6 +5,7 @@ import { getToken } from '@utils/storageUtils';
 import { AppDispatch, RootState } from '@redux/store';
 import { GenderFromPrefix } from '@constants/common';
 import { getTimezoneString } from '@utils/commonUtils';
+import { days, months, years } from '../../../data/DummyDataList';
 
 export const useGetUserDetails = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -55,9 +56,21 @@ export const useGetUserDetails = () => {
       );
     setAboutYourSelf && setAboutYourSelf(userData?.bio ?? '');
     if (date?.length > 0) {
-      setDate(date[2]);
-      setMonth(date[1]);
-      setYear(date[0]);
+      months.map(month => {
+        if (date[1] == month.value) {
+          setMonth(month?.value);
+        }
+      });
+      days.map(day => {
+        if (date[2] == day.value) {
+          setDate(day?.value);
+        }
+      });
+      years.map(year => {
+        if (date[0] == year.value) {
+          setYear(year?.value);
+        }
+      });
     }
     setIsLastNameShow &&
       setIsLastNameShow(
@@ -66,7 +79,9 @@ export const useGetUserDetails = () => {
     setIsCityShow && setIsCityShow(userData?.show_city_to_public);
     setIsStateShow && setIsStateShow(userData?.show_state_to_public);
     setId && setId(userData?.timezone?.id);
-    setTimezone && setTimezone(getTimezoneString(userData?.timezone));
+    setTimezone &&
+      userData?.timezone &&
+      setTimezone(getTimezoneString(userData?.timezone));
     setNameSuffix && setNameSuffix(userData?.name_suffix);
     setCountry && setCountry(userData?.country);
     setStates && setStates(userData?.state);

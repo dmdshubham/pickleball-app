@@ -101,13 +101,13 @@ const UserProfileOther = ({}) => {
   const [userData, setUserData] = useState();
 
   const [isBlocked, setIsBlocked] = useState(false);
-  const { handleReportUser, reportUserData, clearReportUserStateData } =
-    useReportUser();
+  const { handleReportUser } = useReportUser();
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [showConfirmRequest, setShowConfirmRequest] = useState<boolean>(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [declineFriendId, setDeclineFriendId] = useState<string | null>(null);
   const [shareModal, setShareModal] = useState<boolean>(false);
+  const [isDuprConnected, setIsDuprConnected] = useState<boolean>(true);
 
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
@@ -127,7 +127,10 @@ const UserProfileOther = ({}) => {
     setShowIndicator(true);
     const userDataRes = await getUserProfileDetails(userId);
     setUserData(userDataRes);
-    setData(userDataRes?.get_user_response);
+    if(userDataRes?.get_user_response){
+      setData(userDataRes?.get_user_response);
+      setIsDuprConnected(userDataRes?.get_user_response.dupr_id !== "" ? true : false )
+    }
     setIsBlocked(userDataRes?.is_blocked);
     setShowIndicator(false);
   };
@@ -221,6 +224,7 @@ const UserProfileOther = ({}) => {
       const updatedUserData = {
         ...userData,
         friend_request_by_me: true,
+        friend_request_date: new Date()
       };
       setUserData(updatedUserData);
       ShowGlobalToast('Labels.toast.sendRequest', ToastEnumType.success);
@@ -252,17 +256,15 @@ const UserProfileOther = ({}) => {
   const getAddress = () => {
     var completeAddress = '';
     if (data) {
-      const { city = '', state, country } = data;
+      const { city = '', state_abbreviation = '', country_abbreviation = '' } = data;
       if (city) {
         completeAddress += city;
       }
-      const stateVar = state?.abbreviation ?? '';
-      if (stateVar) {
-        completeAddress += completeAddress ? `, ${stateVar}` : stateVar;
+      if (state_abbreviation) {
+        completeAddress += completeAddress ? `, ${state_abbreviation}` : state_abbreviation;
       }
-      const countryVar = country?.abbreviation ?? '';
-      if (countryVar) {
-        completeAddress += completeAddress ? `, ${countryVar}` : countryVar;
+      if (country_abbreviation) {
+        completeAddress += completeAddress ? `, ${country_abbreviation}` : country_abbreviation;
       }
     }
     return completeAddress;
@@ -322,7 +324,7 @@ const UserProfileOther = ({}) => {
   };
 
   const getUserFullName = () => {
-    return `${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''}`
+    return `${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''} ${data?.name_suffix ?? ''}`
   }
   return (
     <CommonSafeAreaView style={styles.container}>
@@ -506,18 +508,21 @@ const UserProfileOther = ({}) => {
             ]}>
             <DuprMenuItem
               icon={<DuprDoublesIcon />}
-              count={fixUserDuprRating(data?.single_rating ?? 0)}
+              count={fixUserDuprRating(isDuprConnected ? data?.dupr_doubles : data?.self_skill_doubles ? data?.self_skill_doubles?.title : 0)}
               label={Labels.ratings.Doubles}
+              isSelfRating={!isDuprConnected}
             />
             <DuprMenuItem
               icon={<DuprSinglesIcon />}
-              count={fixUserDuprRating(data?.doubles_rating ?? 0)}
+              count={fixUserDuprRating(isDuprConnected ? data?.dupr_singles : data?.self_skill_singles ? data?.self_skill_singles?.title : 0)}
               label={Labels.ratings.Singles}
+              isSelfRating={!isDuprConnected}
             />
             <DuprMenuItem
               icon={<DuprSkinySinglesIcon />}
-              count={fixUserDuprRating(data?.skinny_singles_rating ?? 0)}
+              count={fixUserDuprRating(data?.self_skill_skinny_singles ? data?.self_skill_skinny_singles?.title : 0)}
               label={Labels.ratings.Skinny_Singles}
+              isSelfRating={true}
             />
           </View>
         </View>

@@ -21,36 +21,32 @@ const OverlappingProfileCircles = ({
 
   return (
     <View style={[styles.container, { width: calculateViewWidth() }]}>
-      {displayImages?.map((image, index) =>
-          <View
-            key={index}
-            style={[
-              styles.imageWrapper,
-              {
-                borderRadius: imageDimension / 2,
-                marginRight: (-imageDimension * hidePercent) / 100,
-                zIndex: 3 - index,
-              },
-            ]}>
-            <Image
-              source={
-                image ? 
-                { uri: image } : 
-                CHAT_USER_DEFAULT_PIC
-              }
-              style={{
-                height: imageDimension,
-                width: imageDimension,
-                borderRadius: imageDimension / 2,
-              }}
-            />
-          </View>
-      )}
-      {displayImages.length === 0 ? 
+      {displayImages?.map((image, index) => (
+        <View
+          key={index}
+          style={[
+            styles.imageWrapper,
+            {
+              borderRadius: imageDimension,
+              marginRight: (-imageDimension * hidePercent) / 100,
+              zIndex: 3 - index,
+            },
+          ]}>
+          <Image
+            source={image ? { uri: image } : CHAT_USER_DEFAULT_PIC}
+            style={{
+              height: imageDimension,
+              width: imageDimension,
+              borderRadius: imageDimension / 2,
+            }}
+          />
+        </View>
+      ))}
+      {displayImages.length === 0 ? (
         <View style={[styles.imageWrapper, styles.defaultImage]}>
-          <DefaultUserImg  />
-        </View> : null
-      }
+          <DefaultUserImg />
+        </View>
+      ) : null}
     </View>
   );
 };

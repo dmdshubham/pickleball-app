@@ -18,7 +18,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignItems: Alignment.center,
     },
     activeTrack: {
-      height: Dimension.xxxSmall3,
+      height: Dimension.xxxSmall2,
       backgroundColor: theme.colors.linkColor,
       borderRadius: BorderRadius.large4,
       position: Position.absolute,
@@ -26,17 +26,17 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       top: Spacing.xxSmall,
     },
     inActiveTrack: {
-      height: Dimension.xxxSmall3,
+      height: Dimension.xxxSmall2,
       backgroundColor: Color.greyDark,
       position: Position.relative,
       borderRadius: BorderRadius.large4,
     },
     thumb: {
-      width: Dimension.medium1,
-      height: Dimension.medium1,
+      width: Dimension.xxSmall4,
+      height: Dimension.xxSmall4,
       borderRadius: BorderRadius.large2,
       backgroundColor: theme.colors.linkColor,
       position: Position.absolute,
-      top: Spacing.xxSmall,
+      top: Spacing.small2,
     },
   });

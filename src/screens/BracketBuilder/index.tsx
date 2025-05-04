@@ -12,7 +12,7 @@ import * as screens from '@constants/screens';
 import {
   pickupPickleball,
   schedulePickupGames,
-  // recordGameFormats,
+  recordGameFormats,
 } from '../../data/DummyDataList';
 import { bracketBuilderStyles } from './styles';
 import { goBack, navigate } from '@utils/navUtils';
@@ -49,12 +49,10 @@ const BracketBuilder = () => {
         navigate(screens.MY_GAMES);
         break;
       case BracketBuilderEnum.RECORD_A_GAME:
-        //TODO: UNCOMMENT AFTER THE API IS READY FROM THE BE SIDE.
-        // navigate(screens.SELECT_FORMAT, {
-        //   pickupGameOption: BracketBuilderEnum.RECORD_A_GAME,
-        //   listFormatData: recordGameFormats,
-        // });
-        setShowComingSoonModal(true);
+        navigate(screens.SELECT_FORMAT, {
+          pickupGameOption: BracketBuilderEnum.RECORD_A_GAME,
+          listFormatData: recordGameFormats,
+        });
         break;
       case BracketBuilderEnum.CREATE_AND_PLAY:
         //TODO: UNCOMMENT AFTER THE API IS READY FROM THE BE SIDE.
@@ -134,9 +132,7 @@ const BracketBuilder = () => {
         visible={showComingSoonModal}
       />
       {showGuestModal ? (
-        <SignUpModal
-          handleClose={() => setShowGuestModal(false)}
-        />
+        <SignUpModal handleClose={() => setShowGuestModal(false)} />
       ) : null}
     </CommonSafeAreaView>
   );

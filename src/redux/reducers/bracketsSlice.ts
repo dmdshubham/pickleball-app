@@ -17,23 +17,43 @@ import {
   updateGameRequest,
   getFinalStandings,
   deletePickupGame,
+  createRecordGame,
+  createRecordGameMatch,
+  deleteRecordGameMatch,
+  getRecordGameMatchList,
+  postCloneRecordGameMatch,
+  postRecordGameSwapPlayers,
+  patchUpdateRecordGameScoreFormat,
+  postChangeRecordGamePlayer,
+  postAddRecordGamePlayer,
+  postCompleteRecordGameDay,
+  postUpdateRecordGameMatchScore,
 } from '@apis/Services/bracketApiService';
 import {
   UpdateScoreForMatesApiParams,
   UpdateScoreFormatParams,
+  CreateRecordGameApiParams,
+  RecordGameSwapPlayerApiParams,
+  RecordGameUpdateScoreFormatParams,
+  RecordGameAddPlayerParams,
+  RecordGameChangePlayerParams,
+  RecordGameUpdateMatchScoreParams,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { SubstituteMatchPlayerParams } from '@apis/Types';
+import { RecordResultMatchListPropsTypes } from '../../types/common';
 
 export interface BracketInitialStateProps {
   loading: boolean;
   error: string | undefined | null;
   activeMatchPoolIndex: number;
+  recordGameMatchList: RecordResultMatchListPropsTypes | null;
 }
 
 const bracketInitialState: BracketInitialStateProps = {
   loading: false,
   error: null,
   activeMatchPoolIndex: 0,
+  recordGameMatchList: null,
 };
 
 export const postCreateMatchFromPools = createAsyncThunk(
@@ -236,6 +256,7 @@ export const postUpdateGameStatus = createAsyncThunk(
     }
   },
 );
+
 export const fetchFinalStandings = createAsyncThunk(
   `${SliceNames.bracketsSlice}/fetchFinalStandings`,
   async (gameDayId: string, { rejectWithValue }) => {
@@ -262,6 +283,175 @@ export const removePickupGame = createAsyncThunk(
   },
 );
 
+export const postRecordGame = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/postRecordGame`,
+  async (apiParams: CreateRecordGameApiParams, { rejectWithValue }) => {
+    try {
+      const response = await createRecordGame(apiParams);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.CREATE_RECORD_GAME);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const createRecordResultMatch = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/createRecordResultMatch`,
+  async (gameId: string, { rejectWithValue }) => {
+    try {
+      const response = await createRecordGameMatch(gameId);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.CREATE_RECORD_GAME_MATCH);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const deleteRecordResultMatch = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/deleteRecordResultMatch`,
+  async (matchId: string, { rejectWithValue }) => {
+    try {
+      const response = await deleteRecordGameMatch(matchId);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.DELETE_RECORD_GAME_MATCH);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const fetchRecordResultList = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/fetchRecordResultList`,
+  async (game_id: string, { rejectWithValue }) => {
+    try {
+      const response = await getRecordGameMatchList(game_id);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_RECORD_GAME_MATCH_LIST);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const cloneRecordResultMatch = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/cloneRecordResultMatch`,
+  async (
+    options: {
+      lastMatchId: string;
+      recordGameId: string;
+      apiParams: {
+        recording_game_uuid: string;
+        team_one_player_one_uuid: string;
+        team_one_player_two_uuid: string;
+        team_two_player_one_uuid: string;
+        team_two_player_two_uuid: string;
+      } | null;
+    },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await postCloneRecordGameMatch(
+        options.lastMatchId,
+        options.recordGameId,
+        options.apiParams,
+      );
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.CLONE_RECORD_GAME_RESULTS);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const swapRecordResultMatchPlayers = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/swapRecordResultMatchPlayers`,
+  async (apiParams: RecordGameSwapPlayerApiParams, { rejectWithValue }) => {
+    try {
+      const response = await postRecordGameSwapPlayers(apiParams);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.SWAP_RECORD_GAME_PLAYERS);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const updateRecordResultMatchFormat = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/updateRecordResultMatchFormat`,
+  async (apiParams: RecordGameUpdateScoreFormatParams, { rejectWithValue }) => {
+    try {
+      const response = await patchUpdateRecordGameScoreFormat(apiParams);
+      return response;
+    } catch (error) {
+      sentryCaptureException(
+        error,
+        sentryEvents.UPDATE_RECORD_GAME_MATCH_SCORE_FORMAT,
+      );
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const changeRecordResultMatchPlayer = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/changeRecordResultMatchPlayer`,
+  async (apiParams: RecordGameChangePlayerParams, { rejectWithValue }) => {
+    try {
+      const response = await postChangeRecordGamePlayer(apiParams);
+      return response;
+    } catch (error) {
+      sentryCaptureException(
+        error,
+        sentryEvents.CHANGE_RECORD_GAME_MATCH_PLAYERS,
+      );
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const addRecordResultMatchPlayer = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/addRecordResultMatchPlayer`,
+  async (apiParams: RecordGameAddPlayerParams, { rejectWithValue }) => {
+    try {
+      const response = await postAddRecordGamePlayer(apiParams);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.ADD_RECORD_GAME_MATCH_PLAYERS);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const completeRecordGameDay = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/completeRecordGameDay`,
+  async (game_id: string, { rejectWithValue }) => {
+    try {
+      const response = await postCompleteRecordGameDay(game_id);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.COMPLETE_RECORD_GAME_DAY);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const updateRecordResultMatchScore = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/updateRecordResultMatchScore`,
+  async (apiParams: RecordGameUpdateMatchScoreParams, { rejectWithValue }) => {
+    try {
+      const response = await postUpdateRecordGameMatchScore(apiParams);
+      return response;
+    } catch (error) {
+      sentryCaptureException(
+        error,
+        sentryEvents.UPDATE_RECORD_GAME_MATCH_SCORE,
+      );
+      return rejectWithValue(error);
+    }
+  },
+);
+
 const bracketsSlice = createSlice({
   name: SliceNames.editPickupGameDetails,
   initialState: bracketInitialState,
@@ -270,7 +460,20 @@ const bracketsSlice = createSlice({
       state.activeMatchPoolIndex = action.payload;
     },
   },
-  extraReducers: builder => {},
+  extraReducers: builder => {
+    builder.addCase(fetchRecordResultList.pending, state => {
+      state.loading = true;
+    });
+    builder.addCase(fetchRecordResultList.fulfilled, (state, action) => {
+      let data = action.payload as RecordResultMatchListPropsTypes;
+      state.loading = false;
+      state.recordGameMatchList = data;
+    });
+    builder.addCase(fetchRecordResultList.rejected, state => {
+      state.loading = false;
+      state.recordGameMatchList = null;
+    });
+  },
 });
 export const { setActiveMatchPoolIndex } = bracketsSlice.actions;
 export default bracketsSlice.reducer;

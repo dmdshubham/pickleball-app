@@ -8,6 +8,7 @@ import {
   ViewStyle,
   InputAccessoryView,
   Keyboard,
+  Platform
 } from 'react-native';
 import {
   Alignment,
@@ -46,6 +47,7 @@ interface InputProps extends TextInputProps {
   subLabel?: string;
   belowLink?: boolean;
   rightImageComponent?: ReactNode;
+  leftImageComponent?: ReactNode;
   inputStyle?: TextInputProps['style'];
   containerStyle?: ViewStyle | ViewStyle[];
   parentStyle?: ViewStyle;
@@ -69,6 +71,7 @@ const Input = forwardRef<TextInput, InputProps>(
       subLabel,
       belowLink = false,
       rightImageComponent,
+      leftImageComponent,
       inputStyle,
       containerStyle,
       parentStyle,
@@ -108,6 +111,9 @@ const Input = forwardRef<TextInput, InputProps>(
           />
         )}
         <View style={[styles.subContainer, containerStyle]}>
+          {leftImageComponent ? (
+            <View style={styles.leftIcon}>{leftImageComponent}</View>
+          ) : null}
           <TextInput
             allowFontScaling={false}
             ref={ref}
@@ -187,6 +193,9 @@ const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: theme.colors.text,
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.workSansMedium,
+    },
+    leftIcon: {
+      marginRight: Spacing.small4,
     },
     input: {
       flex: Spacing.xSmall1,

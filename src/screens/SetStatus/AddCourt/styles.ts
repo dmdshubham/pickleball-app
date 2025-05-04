@@ -74,4 +74,8 @@ export const styles = StyleSheet.create({
   courtListContainerStyle: {
     flexGrow: Flex.flex1,
   },
+  noLocationContainer: {
+    marginBottom: Spacing.xxLarge3,
+    justifyContent: Alignment.center,
+  },
 });

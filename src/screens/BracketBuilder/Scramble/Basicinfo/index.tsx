@@ -79,8 +79,7 @@ import { useEditPickupGameDetails } from '@redux/hooks/useEditPickupGameDetails'
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
-import { presentPaywall } from '@utils/presentPaywall';
-import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { usePaywall } from '@hooks/usePaywall';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -167,7 +166,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useEditPickupGameDetails();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
   const { duplicatePickupGameCall } = useDuplicatePickupGame();
-  const { currentOffering } = useRevenueCatHook();
+  const { triggerPaywall } = usePaywall();
+
+  const handlePaywall = (
+    offeringKey: string,
+    onAlreadySubscribed: () => void
+  ) => {
+    triggerPaywall({
+      offeringKey,
+      onAlreadySubscribed,
+    });
+  };
 
   useEffect(() => {
     if (isEdit) {
@@ -523,19 +532,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     setIsPlayOff(isEnabled);
   };
   const onPrivetToggle = async (isEnabled: boolean) => {
-    setIsPrivet(isEnabled);
-    // TODO: just for the testing purpose trigger the paywall
-    // time being commenting out and actual functionality will add lateron
-    // await presentPaywall(currentOffering, PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES)
+    handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES, () => {
+      setIsPrivet(isEnabled);
+    });
   };
   const onCountRatingToggle = (isEnabled: boolean) => {
     setCountRating(isEnabled);
   };
   const allowPlayerInviteToggle = async (isEnabled: boolean) => {
-    setAllowInvite(isEnabled);
-    // TODO: just for the testing purpose trigger the paywall
-    // time being commenting out and actual functionality will add lateron
-    //await presentPaywall(currentOffering, PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES)
+    handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES, () => {
+      setAllowInvite(isEnabled);
+    });
   };
 
   const allowPlayerToScoreToggle = (isEnabled: boolean) => {
@@ -594,11 +601,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     setRepeatValue(val);
 
     if (val !== 'Never') {
-      // TODO: just for the testing purpose trigger the paywall
-      // time being commenting out and actual functionality will add lateron
-      // setTimeout(async () => {
-      //   const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.RECURRING_GAME_DAY);
-      // }, Timeout.timeout200);
+      setTimeout(() => {
+        handlePaywall(PAYWALL_OFFERINGS.RECURRING_GAME_DAY, () => {
+          setRepeatValue(val);
+        });
+      }, Timeout.timeout200);
     }
   };
 
@@ -802,13 +809,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             value={maxPlayer}
             placeholder={t('Labels.scramble.unlimited')}
             setValue={async val => {
-              // TODO: just for the testing purpose trigger the paywall
-              // time being commenting out and actual functionality will add lateron
-              // if (val > 18) {
-              //const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES);
-              // } else {
-              setMaxPlayer(val);
-              //}
+              if (Number(val) > 18) {
+                handlePaywall(PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS, () => {
+                  setMaxPlayer(val);
+                });
+              } else {
+                setMaxPlayer(val);
+              }
             }}
             dropDownStyle={styles.dropDownStyle}
             placeholderStyle={styles.placeholderStyle}

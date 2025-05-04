@@ -1,6 +1,5 @@
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes, Height } from '@constants/common';
-import { rf } from '@utils/commonUtils';
+import { Color, Fonts, FontSizes, Height, Spacing } from '@constants/common';
 import React from 'react';
 import { View } from 'react-native';
 import { styles } from './style';
@@ -14,7 +13,7 @@ const Card: React.FC<CardProps> = ({ data, handlePress, style }) => {
   return (
     <TouchableOpacity
       onPress={handlePress}
-      style={[globalStyles.cardBorder,  styles.cardContainer, style]}>
+      style={[styles.cardBorder, styles.cardContainer, style]}>
       {CardIcon ? (
         <CardIcon
           color={Color.arcticLime}
@@ -26,14 +25,14 @@ const Card: React.FC<CardProps> = ({ data, handlePress, style }) => {
         <Text
           content={data.title}
           style={styles.title}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={rf(FontSizes.fontMedium3)}
+          fontFamily={Fonts.workSansSemiBold}
+          fontSize={FontSizes.fontMedium3}
           color={Color.white}
         />
         <Text
           content={data.description}
-          fontFamily={Fonts.sfProLight}
-          fontSize={rf(FontSizes.fontSmall4)}
+          fontFamily={Fonts.interRegular}
+          fontSize={FontSizes.fontSmall4}
           color={Color.white}
           style={styles.description}
         />

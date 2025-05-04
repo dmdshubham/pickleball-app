@@ -1,7 +1,7 @@
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 interface DeleteTrashIconProps extends SvgProps {
-  pathFill: string;
+  pathFill?: string;
 }
 
 export const DeleteTrashIcon = ({

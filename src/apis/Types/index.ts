@@ -73,6 +73,18 @@ export interface CourtFiltersProps {
   setSelectedAccess: React.Dispatch<React.SetStateAction<string>>;
 }
 
+export interface GameFiltersProps {
+  sliderValue?: number;
+  setSliderValue?: React.Dispatch<React.SetStateAction<number>>;
+  handleClose?: () => void;
+  selectedAgeRange?: number[];
+  setAgeRange?: React.Dispatch<React.SetStateAction<number[]>>;
+  selectedRatingRange?: number[];
+  setRatingRange?: React.Dispatch<React.SetStateAction<number[]>>;
+  selectedGameTypes?: number[];
+  setSelectedGameTypes?: React.Dispatch<React.SetStateAction<number[]>>;
+}
+
 export interface GameRequestEndpointParams {
   page: number;
   limit?: number;
@@ -133,6 +145,8 @@ export interface NearByGameParams {
   page: Number;
   limit: Number;
   date: string;
+  lat?: string;
+  long?: string;
 }
 
 export interface FriendsApiParam {
@@ -140,4 +154,5 @@ export interface FriendsApiParam {
   long?: number;
   page?: number;
   limit?: number;
+  filterParam?: string;
 }

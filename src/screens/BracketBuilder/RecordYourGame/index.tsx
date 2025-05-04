@@ -1,11 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import {
-  FlatList,
-  Image,
-  KeyboardAvoidingView,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { FlatList, Image, View } from 'react-native';
+import { RouteProp, useIsFocused, useRoute } from '@react-navigation/native';
+
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
 import {
@@ -15,43 +11,68 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
-  IconSize,
   Length,
   Opacity,
   Percentages,
+  Spacing,
+  Timeout,
 } from '@constants/common';
 import Button from '@components/Button';
-import { CrossIcon, PlusBlack } from '@assets/images';
-import { isiOS } from '@constants/platform';
-import globalStyles from '@styles/globalStyles';
-import { BehaviourType, BracketFormatEnum } from '@enums/ENUM';
+import { CHAT_USER_DEFAULT_PIC, PlusBlack } from '@assets/images';
+import {
+  BracketBuilderEnum,
+  BracketFormatEnum,
+  RecordGameStatusEnum,
+  Status,
+} from '@enums/ENUM';
 import CommonAlertModal from '@components/CommonAlertModal';
 import Draggable from '@components/Draggeble';
-import { formatNumber, rf, rw } from '@utils/commonUtils';
-import {
-  AlertModalDataTypes,
-  FriendsDataPropType,
-  swapPlayersData,
-} from '../types';
-import { IDraggablePosition } from '../../../types/common';
+import { formatNumber } from '@utils/commonUtils';
+import { goBack, navigate, pop, push } from '@utils/navUtils';
+import * as screens from '@constants/screens';
+import { useRecordGames } from '@redux/hooks/useRecordGames';
+import Header from '@components/Header';
 import EditableScoreCard from '../components/EditableScoreCard';
-import {
-  recordYourGameStyles,
-  createAndPlayStyles,
-  editableScoreCardStyles,
-} from '../styles';
-import { friendList, playersListData } from '../../../data/DummyDataList';
-import { RouteProp, useRoute } from '@react-navigation/native';
+import { IDraggablePosition } from '../../../types/common';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { updateRecordMatches } from '../../../models/recordMatchesModal';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import PlayerSearchModal from '../components/PlayerSearchModal';
 import PlayerStatusBadge from '../components/PlayerStatusBadge';
-import { navigate } from '@utils/navUtils';
-import * as screens from '@constants/screens';
+import { recordYourGameStyles } from './styles';
+import {
+  AlertModalDataTypes,
+  CloneApiParamsProps,
+  FriendsDataPropType,
+  MatchPlayerTypeProps,
+  swapPlayersData,
+} from '../types';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
+import { RecordGameAddPlayerParams } from '../BracketPools/types';
+import { get } from 'lodash';
 
 type RecordYourGameRouteProps = RouteProp<RootStackParamList, 'RecordYourGame'>;
 
 const RecordYourGames = () => {
   const route = useRoute<RecordYourGameRouteProps>();
+  const { recordGameId, recordGameType, routeFrom } = route.params;
+  const {
+    dispatch,
+    createRecordResultMatch,
+    fetchRecordResultList,
+    recordGameMatchList,
+    updateRecordResultMatchFormat,
+    deleteRecordResultMatch,
+    addRecordResultMatchPlayer,
+    cloneRecordResultMatch,
+    completeRecordGameDay,
+    changeRecordResultMatchPlayer,
+  } = useRecordGames();
+  const isFocused = useIsFocused();
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer.getUserDetails,
+  );
 
   const [showAddMatchAlert, setShowAddMatchAlert] = useState<boolean>(false);
   const [alertModalData, setAlertModalData] = useState<AlertModalDataTypes>({
@@ -61,60 +82,356 @@ const RecordYourGames = () => {
     hideTitleText: false,
   });
   const [buttonTitle, setButtonTitle] = useState<string>('');
-
   const [showPlayerList, setShowPlayerList] = useState<boolean>(false);
   const [subPlayerDetails, setSubPlayerDetails] = useState<
-    FriendsDataPropType | undefined
+    MatchPlayerTypeProps | undefined
   >();
   const [newPlayerDetails, setNewPlayerDetails] = useState<
     FriendsDataPropType | undefined
   >();
-  const [data, setData] = useState<swapPlayersData[]>(playersListData);
+  const [data, setData] = useState<swapPlayersData[]>();
   const [alertChildrenType, setAlertChildrenType] = useState<string>('');
+  const [loading, setLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [showCompleteAlert, setShowCompleteAlert] = useState<boolean>(false);
+  const [showCompleteWarningMessage, setShowCompleteWarningMessage] =
+    useState<boolean>(false);
+  const [modalType, setModalType] = useState<string>('');
+  const [matchInfo, setMatchInfo] = useState<{
+    match_id: string;
+    game_id: string;
+  }>({
+    match_id: '',
+    game_id: '',
+  });
+  const [addPlayerNumber, setAddPlayerNumber] = useState<number | null>(null);
+  const [addedPlayersArray, setAddedPlayersArray] = useState<string[]>([]);
+  const [cloneApiParams, setCloneApiParams] = useState<CloneApiParamsProps>({
+    recording_game_uuid: '',
+  });
+
+  const recordResultMatches = recordGameMatchList
+    ? updateRecordMatches(recordGameMatchList)
+    : [];
+
+  const recordGameUuid = get(recordGameMatchList?.results, 'uuid', '');
+  const recordGameName = get(recordGameMatchList?.results, 'title', '');
+  const isRecordGameComplete =
+    recordGameMatchList?.results?.status ===
+    RecordGameStatusEnum.RecordGameComplete
+      ? true
+      : false;
+
+  const LastMatchAdded = recordResultMatches[CountInt.count0];
+  const lastAddedMatchPlayers =
+    recordResultMatches &&
+    LastMatchAdded?.match_players_uuid?.filter(val => val != null);
+
+  const playersDataForSwap = LastMatchAdded
+    ? [
+        LastMatchAdded.player_one_info,
+        LastMatchAdded.player_three_info,
+        LastMatchAdded.player_two_info,
+        LastMatchAdded.player_four_info,
+      ]
+    : [];
+
+  useEffect(() => {
+    if (lastAddedMatchPlayers?.length === CountInt.count4) {
+      setData(playersDataForSwap);
+      updateTeamData(playersDataForSwap);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (recordGameId) {
+      _handleRecordMatchList(recordGameId, true);
+    }
+  }, [isFocused, recordGameId]);
+
+  const _handleRecordMatchList = useCallback(
+    (match_id: string, isLoading: boolean) => {
+      try {
+        setLoading(isLoading);
+        dispatch(fetchRecordResultList(match_id)).finally(() =>
+          setLoading(false),
+        );
+      } catch (error) {
+        setLoading(false);
+      }
+    },
+    [dispatch],
+  );
+
+  const createRecordGameMatch = useCallback(
+    (game_id: string) => {
+      setIsLoading(true);
+      dispatch(createRecordResultMatch(game_id))
+        .then(response => {
+          if (response.meta.requestStatus === Status.FULLFILLED) {
+            _handleRecordMatchList(game_id, false);
+          }
+        })
+        .finally(() => setIsLoading(false));
+    },
+    [dispatch],
+  );
+
+  const _handleCloneRecordGameMatch = useCallback(
+    (
+      match_id: string,
+      game_id: string,
+      apiParams: CloneApiParamsProps | null,
+    ) => {
+      setIsLoading(true);
+      dispatch(
+        cloneRecordResultMatch({
+          lastMatchId: match_id,
+          recordGameId: game_id,
+          apiParams: apiParams,
+        }),
+      )
+        .then(response => {
+          if (response.meta.requestStatus === Status.FULLFILLED) {
+            _handleRecordMatchList(game_id, false);
+          }
+        })
+        .finally(() => setIsLoading(false));
+    },
+    [dispatch],
+  );
+
+  const _handleRecordGameAddPlayer = useCallback(
+    (match_id: string, game_id: string, player_uuid: string) => {
+      const keyMap: Record<number, string> = {
+        2: 'team_one_player_two_uuid',
+        3: 'team_two_player_one_uuid',
+        4: 'team_two_player_two_uuid',
+      };
+      const dynamicKey = addPlayerNumber && keyMap[addPlayerNumber];
+      const addPlayerParams: RecordGameAddPlayerParams = {
+        uuid: match_id,
+      };
+
+      if (dynamicKey && player_uuid) {
+        addPlayerParams[dynamicKey] = player_uuid;
+      }
+      setIsLoading(true);
+      dispatch(addRecordResultMatchPlayer(addPlayerParams))
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            _handleRecordMatchList(game_id, false);
+          }
+        })
+        .finally(() => {
+          setMatchInfo({
+            game_id: '',
+            match_id: '',
+          });
+          setAddPlayerNumber(null);
+          setIsLoading(false);
+        });
+    },
+    [dispatch, addPlayerNumber],
+  );
+
+  const _handleDeleteRecordGameMatch = useCallback(
+    (match_id: string, game_id: string) => {
+      setIsLoading(true);
+      dispatch(deleteRecordResultMatch(match_id))
+        .then(response => {
+          if (response.meta.requestStatus === Status.FULLFILLED) {
+            _handleRecordMatchList(game_id, false);
+          }
+        })
+        .finally(() => {
+          setIsLoading(false);
+          setModalType('');
+          setMatchInfo({
+            match_id: '',
+            game_id: '',
+          });
+        });
+    },
+    [dispatch],
+  );
+
+  const _handleUpdateRecordGameFormat = useCallback(
+    (score_id: string | number, game_id: string, match_uuid: string) => {
+      let apiParams = {
+        uuid: match_uuid,
+        score_format_id: Number(score_id),
+      };
+      setIsLoading(true);
+      dispatch(updateRecordResultMatchFormat(apiParams))
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            _handleRecordMatchList(game_id, false);
+          }
+        })
+        .finally(() => setIsLoading(false));
+    },
+    [dispatch],
+  );
+
+  const _handleCompleteRecordGame = useCallback(
+    (game_id: string) => {
+      setIsLoading(true);
+      dispatch(completeRecordGameDay(game_id))
+        .then(response => {
+          if (response.meta.requestStatus === Status.FULLFILLED) {
+            _handleRecordMatchList(game_id, true);
+          }
+        })
+        .finally(() => setIsLoading(false));
+    },
+    [dispatch],
+  );
+
+  const _handleChangeRecordGamePlayer = useCallback(
+    (
+      match_id: string,
+      game_id: string,
+      old_player_id: string,
+      new_player_id: string,
+    ) => {
+      setIsLoading(true);
+      dispatch(
+        changeRecordResultMatchPlayer({
+          uuid: match_id,
+          old_player_uuid: old_player_id,
+          new_player_uuid: new_player_id,
+        }),
+      )
+        .then(response => {
+          if (response.meta.requestStatus === Status.FULLFILLED) {
+            _handleRecordMatchList(game_id, false);
+          }
+        })
+        .finally(() => {
+          setIsLoading(false);
+          setMatchInfo({
+            match_id: '',
+            game_id: '',
+          });
+        });
+    },
+    [dispatch],
+  );
 
   // TODO: THIS FUNCTION IS HANDLES ON PRESS EVENT OF ADD A MATCH BUTTON
   const _handleAddMatchButton = () => {
-    setButtonTitle(BracketFormatEnum.ADD_A_MATCH);
-    setShowAddMatchAlert(true);
-    setAlertModalData({
-      ...alertModalData,
-      filledButtonText: 'Buttons.USE_THE_SAME_PLAYERS',
-      alertTitle: 'Labels.brackets.whatWouldYouLike',
-      TransparentButtonText: 'Buttons.PICK_NEW_PLAYERS',
-      hideTitleText: false,
-      buttonDirection: FlexDirection.column,
-    });
+    if (recordResultMatches?.length === CountInt.count0) {
+      createRecordGameMatch(recordGameId);
+    } else {
+      setButtonTitle(BracketFormatEnum.ADD_A_MATCH);
+      setShowAddMatchAlert(true);
+      setAlertModalData({
+        ...alertModalData,
+        filledButtonText: 'Buttons.USE_THE_SAME_PLAYERS',
+        alertTitle: 'Labels.brackets.whatWouldYouLike',
+        TransparentButtonText: 'Buttons.PICK_NEW_PLAYERS',
+        hideTitleText: false,
+        buttonDirection: FlexDirection.column,
+      });
+    }
   };
   // TODO: THIS FUNCTION IS HANDLES ON PRESS EVENT OF FILLED BUTTON OF ALERT MODAL BASED ON THE TITLE OF THE BUTTON
   const _handlePressFilledButton = () => {
     if (buttonTitle === BracketFormatEnum.ADD_A_MATCH) {
-      if (route.params.recordGameType !== BracketFormatEnum.DOUBLES) {
-        // TODO :  Need to add a match card with the same players with here need to add the logic for that once api is completed.
+      if (recordGameType !== BracketFormatEnum.DOUBLES) {
+        // TODO :  FOR SINGLES MATCH NO NEED TO GRAD PLAYER JUST CREATE A MATCH DIRECTLY
         setShowAddMatchAlert(false);
+        setTimeout(() => {
+          _handleCloneRecordGameMatch(
+            LastMatchAdded.match_uuid,
+            recordGameUuid,
+            null,
+          );
+        }, Timeout.timeout150);
       } else {
-        setAlertModalData({
-          ...alertModalData,
-          filledButtonText: 'Buttons.DONE',
-          alertTitle: '',
-          TransparentButtonText: '',
-          hideTitleText: true,
-          buttonDirection: FlexDirection.row,
-        });
-        setButtonTitle(BracketFormatEnum.DONE);
-        setAlertChildrenType(BracketFormatEnum.DRAG_PLAYER_COMPONENT);
+        if (lastAddedMatchPlayers?.length === CountInt.count4) {
+          setAlertModalData({
+            ...alertModalData,
+            filledButtonText: 'Buttons.DONE',
+            alertTitle: '',
+            TransparentButtonText: '',
+            hideTitleText: true,
+            buttonDirection: FlexDirection.row,
+          });
+          setButtonTitle(BracketFormatEnum.DONE);
+          setAlertChildrenType(BracketFormatEnum.DRAG_PLAYER_COMPONENT);
+        } else {
+          setShowAddMatchAlert(false);
+          setTimeout(() => {
+            _handleCloneRecordGameMatch(
+              LastMatchAdded.match_uuid,
+              recordGameUuid,
+              null,
+            );
+          }, Timeout.timeout150);
+        }
       }
     } else if (buttonTitle === BracketFormatEnum.DONE) {
       setShowAddMatchAlert(false);
+      setTimeout(() => {
+        _handleCloneRecordGameMatch(
+          LastMatchAdded.match_uuid,
+          recordGameUuid,
+          cloneApiParams,
+        );
+      }, Timeout.timeout150);
     } else if (buttonTitle === BracketFormatEnum.CONTINUE) {
-      setShowAddMatchAlert(false);
+      if (modalType === BracketBuilderEnum.DELETE) {
+        setShowAddMatchAlert(false);
+        setTimeout(() => {
+          _handleDeleteRecordGameMatch(matchInfo.match_id, matchInfo.game_id);
+        }, Timeout.timeout1Sec);
+      }
+      if (
+        modalType === BracketFormatEnum.SUBSTITUTE_PLAYER_COMPONENT &&
+        subPlayerDetails &&
+        newPlayerDetails
+      ) {
+        setShowAddMatchAlert(false);
+        setTimeout(() => {
+          _handleChangeRecordGamePlayer(
+            matchInfo.match_id,
+            matchInfo.game_id,
+            subPlayerDetails?.uuid,
+            newPlayerDetails?.uuid,
+          );
+        }, Timeout.timeout150);
+      }
     }
   };
   // TODO: THIS FUNCTION IS HANDLES ON PRESS EVENT OF TRANSPARENT BUTTON OF ALERT MODAL BASED ON THE TITLE OF THE BUTTON
   const _handlePressTransparentButton = () => {
-    setShowAddMatchAlert(false);
+    if (alertModalData.TransparentButtonText === 'Buttons.PICK_NEW_PLAYERS') {
+      setShowAddMatchAlert(false);
+      setTimeout(() => {
+        createRecordGameMatch(recordGameUuid);
+      }, Timeout.timeout150);
+    } else {
+      setCloneApiParams({
+        recording_game_uuid: '',
+        team_one_player_one_uuid: '',
+        team_one_player_two_uuid: '',
+        team_two_player_one_uuid: '',
+        team_two_player_two_uuid: '',
+      });
+      setData(playersDataForSwap);
+      setShowAddMatchAlert(false);
+      setMatchInfo({
+        match_id: '',
+        game_id: '',
+      });
+    }
   };
+
   const _handleDeleteMatchCard = () => {
     setShowAddMatchAlert(true);
+    setModalType(BracketBuilderEnum.DELETE);
     setAlertModalData({
       ...alertModalData,
       filledButtonText: '',
@@ -125,13 +442,14 @@ const RecordYourGames = () => {
     });
     setButtonTitle(BracketFormatEnum.CONTINUE);
   };
-  // TODO: THIS FUNCTION IS HANDLES ON PRESS EVENT OF SEARCHED PLAYER CLCK.
+  // TODO: THIS FUNCTION IS HANDLES ON PRESS EVENT OF SEARCHED PLAYER CLICK.
   const _handleSelectPlayer = (val: FriendsDataPropType) => {
     if (subPlayerDetails) {
       setShowPlayerList(false);
       setShowAddMatchAlert(true);
       setButtonTitle(BracketFormatEnum.CONTINUE);
       setAlertChildrenType(BracketFormatEnum.SUBSTITUTE_PLAYER_COMPONENT);
+      setModalType(BracketFormatEnum.SUBSTITUTE_PLAYER_COMPONENT);
       setAlertModalData({
         ...alertModalData,
         filledButtonText: 'Buttons.CONTINUE',
@@ -142,9 +460,26 @@ const RecordYourGames = () => {
       });
       setNewPlayerDetails(val);
     } else {
-      setNewPlayerDetails(val);
       setShowPlayerList(false);
+      setTimeout(() => {
+        _handleRecordGameAddPlayer(
+          matchInfo.match_id,
+          matchInfo.game_id,
+          val.uuid,
+        );
+      }, Timeout.timeoutHalfSec);
     }
+  };
+  // Function to map the current data to team structure
+  const updateTeamData = (players: swapPlayersData[]) => {
+    const newTeamData = {
+      recording_game_uuid: recordGameId,
+      team_one_player_one_uuid: players[CountInt.count0]?.uuid,
+      team_one_player_two_uuid: players[CountInt.count2]?.uuid,
+      team_two_player_one_uuid: players[CountInt.count1]?.uuid,
+      team_two_player_two_uuid: players[CountInt.count3]?.uuid,
+    };
+    setCloneApiParams(newTeamData);
   };
 
   const DragAndDropPlayerComponent = () => {
@@ -174,16 +509,17 @@ const RecordYourGames = () => {
       arr[index1] = arr[index2];
       arr[index2] = temp;
       setData(arr);
+      updateTeamData(arr);
     };
 
     return (
       <View>
         <Text
-          fontSize={rf(FontSizes.fontMedium1)}
+          fontSize={FontSizes.fontMedium1}
           content="Labels.brackets.dragPlayersToMove"
         />
         <View style={recordYourGameStyles.dragViewContainer}>
-          {data.map((item, index) => (
+          {data?.map((item, index) => (
             <Draggable
               key={index}
               index={index}
@@ -192,39 +528,44 @@ const RecordYourGames = () => {
               releaseDraggable={releaseDraggable}
               onReleaseDraggable={onReleaseDraggable}
               swap={swap}
-              isDragItem={item.fixed}
+              isDragItem={item?.fixed}
               renderChild={isMovedOver => (
                 <View
                   style={[
                     recordYourGameStyles.playerDragCard,
-                    item.fixed && recordYourGameStyles.fixedPlayerCard,
+                    item?.fixed && recordYourGameStyles.fixedPlayerCard,
                     isMovedOver &&
                       !item.fixed &&
                       recordYourGameStyles.moveOverCard,
                   ]}>
-                  {!item.fixed ? (
-                    <View style={editableScoreCardStyles.dottedCircleWrapper}>
+                  {!item?.fixed ? (
+                    <View style={recordYourGameStyles.dottedCircleWrapper}>
                       {Array.from({ length: Length.length8 }).map(
                         (item, index) => (
                           <View
                             key={index}
-                            style={editableScoreCardStyles.dottedLines}
+                            style={recordYourGameStyles.dottedLines}
                           />
                         ),
                       )}
                     </View>
                   ) : null}
-                  <View
-                    style={editableScoreCardStyles.playerProfileAndTexrStyle}>
-                    <Image
-                      source={{ uri: item.image }}
-                      style={editableScoreCardStyles.playerProfileStyle}
-                    />
+                  <View style={recordYourGameStyles.playerProfileAndTextStyle}>
+                    <View style={recordYourGameStyles.dragPlayersImageWrapper}>
+                      <Image
+                        source={
+                          item?.profile
+                            ? { uri: item?.profile }
+                            : CHAT_USER_DEFAULT_PIC
+                        }
+                        style={recordYourGameStyles.playerProfileStyle}
+                      />
+                    </View>
                     <Text
                       numberOfLines={CountInt.count2}
-                      fontSize={rf(FontSizes.fontSmall2)}
+                      fontSize={FontSizes.fontSmall2}
                       style={recordYourGameStyles.playerNameText}
-                      content={item.name}
+                      content={item?.name}
                     />
                   </View>
                 </View>
@@ -240,28 +581,39 @@ const RecordYourGames = () => {
     return (
       <View>
         <PlayerStatusBadge
-          profileUrl={subPlayerDetails?.profile_image ?? ''}
+          profileUrl={subPlayerDetails?.profile ?? ''}
           disabledTextButton={true}
-          subTitle={subPlayerDetails?.last_name ?? ''}
-          title={subPlayerDetails?.first_name ?? ''}
+          title={subPlayerDetails?.name ?? ''}
+          subTitle={''}
           buttonTitle="Labels.brackets.out"
+          playerInfoStyle={recordYourGameStyles.outPlayerInfoStyle}
+          playerRowContainer={recordYourGameStyles.outPlayerContainerStyle}
         />
         <Text
-          fontSize={rf(FontSizes.fontMedium5)}
-          style={createAndPlayStyles.willBeReplacedText}
+          fontSize={FontSizes.fontMedium5}
+          style={recordYourGameStyles.willBeReplacedText}
           content={'Labels.brackets.willBeReplacedBy'}
         />
         <PlayerStatusBadge
           profileUrl={newPlayerDetails?.profile_image ?? ''}
           disabledTextButton={true}
-          subTitle={'US UT, ' + formatNumber(newPlayerDetails?.phone ?? '')}
           title={
             newPlayerDetails?.first_name ??
             'Labels.brackets.unnamedSubstitution'
           }
+          subTitle={
+            newPlayerDetails?.city +
+            (newPlayerDetails?.city ? ', ' : '') +
+            newPlayerDetails?.state_abbreviation +
+            (newPlayerDetails?.state_abbreviation ? ', ' : '') +
+            newPlayerDetails?.country_abbreviation +
+            ',' +
+            newPlayerDetails?.phone
+          }
           buttonTitle="Labels.brackets.in"
           backgroundColor={Color.dimGray}
           isBlankSubstitution={!newPlayerDetails}
+          ratings={`D: ${newPlayerDetails?.rating_doubles?.toFixed(CountInt.count3)} S: ${newPlayerDetails?.rating_singles?.toFixed(CountInt.count3)} SS: ${newPlayerDetails?.rating_skinny_singles?.toFixed(CountInt.count3)}`}
         />
       </View>
     );
@@ -277,136 +629,269 @@ const RecordYourGames = () => {
         return null;
     }
   };
-  const _handleBlankSubstitution = () => {
-    setShowPlayerList(false);
-    setShowAddMatchAlert(true);
-    setButtonTitle(BracketFormatEnum.CONTINUE);
-    setAlertChildrenType(BracketFormatEnum.SUBSTITUTE_PLAYER_COMPONENT);
-    setAlertModalData({
-      ...alertModalData,
-      filledButtonText: 'Buttons.CONTINUE',
-      alertTitle: '',
-      TransparentButtonText: '',
-      hideTitleText: true,
-      buttonDirection: FlexDirection.row,
-    });
-    setNewPlayerDetails(undefined);
+
+  const listEmptyComponent = () => {
+    return isRecordGameComplete ? (
+      <>
+        <View style={recordYourGameStyles.emptyListMessageContainer}>
+          <Text
+            color={Color.dimGray}
+            fontSize={FontSizes.fontMedium2}
+            fontFamily={Fonts.workSansMedium}
+            content="Labels.brackets.recordGameEmptyMessage"
+          />
+        </View>
+      </>
+    ) : null;
   };
 
   return (
-    <CommonSafeAreaView style={createAndPlayStyles.safeArea}>
-      <KeyboardAvoidingView
-        behavior={isiOS ? BehaviourType.PADDING : BehaviourType.HEIGHT}
-        style={globalStyles.flex1}>
-        <View style={recordYourGameStyles.container}>
-          <TouchableOpacity
-            style={recordYourGameStyles.crossIcon}
-            activeOpacity={Opacity.opacity7}
-            onPress={() => navigate(screens.BRACKET_PICKUP_PICKLEBALL)}>
-            <CrossIcon
-              height={rw(IconSize.large4)}
-              width={rw(IconSize.large4)}
+    <CommonSafeAreaView style={recordYourGameStyles.safeArea}>
+      <Header
+        goBack={() => {
+          if (routeFrom === screens.RECORD_GAME_SCREEN) {
+            pop(CountInt.count2);
+          } else {
+            goBack();
+          }
+        }}
+        containerStyle={recordYourGameStyles.headerContainerStyle}
+        titleStyle={recordYourGameStyles.backTitleStyle}
+        title="Buttons.BACK"
+        disabledHeaderRight={true}
+        activeOpacity={Opacity.opacity8}
+        disableOtherElement={true}
+      />
+      {loading ? (
+        <ActivityIndicatorComponent visible={loading} />
+      ) : (
+        <>
+          {isLoading && <ActivityIndicatorComponent visible={isLoading} />}
+          <View style={recordYourGameStyles.container}>
+            <Text
+              fontSize={FontSizes.fontLarge2}
+              fontFamily={Fonts.workSansSemiBold}
+              lineHeight={Spacing.xLarge3}
+              content={
+                isRecordGameComplete
+                  ? recordGameName
+                  : 'Labels.brackets.recordYourGames'
+              }
+              style={recordYourGameStyles.recordYourGamesText}
+              numberOfLines={CountInt.count1}
             />
-          </TouchableOpacity>
-          <Text
-            fontSize={FontSizes.fontLarge6}
-            fontFamily={Fonts.workSansMedium}
-            content="Labels.brackets.recordYourGames"
-            style={recordYourGameStyles.recordYourGamesText}
-          />
-          <Button
-            role={ButtonRole.primary}
-            activeOpacity={Opacity.opacity5}
-            width={Percentages.hundred}
-            onPress={_handleAddMatchButton}
-            title="Buttons.ADD_A_MATCH"
-            rightImageComponent={<PlusBlack />}
-            titleStyle={recordYourGameStyles.addMatchButtonTextStyle}
-            style={recordYourGameStyles.addMatchButton}
-          />
-          {/* TODO: THIS IS THE FLATLIST TO RENDER THE GAME SCORE CARD IT IS STATIC NOW WILL MAKE IT DYNAMIC WITH API */}
-          <FlatList
-            data={Array.from({ length: Length.length2 })}
-            contentContainerStyle={recordYourGameStyles.scoreCardListContainer}
-            renderItem={({ index }) => (
-              <EditableScoreCard
-                topLeftText={`Record game ${index + 1}`}
-                scoreError={false}
-                gameType={route.params.recordGameType}
-                onPressDelete={_handleDeleteMatchCard}
-                firstPlayerInfo={{
-                  name:
-                    friendList[CountInt.count1].first_name +
-                    ' ' +
-                    friendList[CountInt.count1].last_name,
-                  profile: friendList[CountInt.count1].profile_image,
-                  country: 'India',
-                  uuid: 'uniqueuid3u213u402u34uh123w',
-                }}
-                addSecondPlayer={() => {
-                  setShowPlayerList(true);
-                  setSubPlayerDetails(undefined);
-                }}
-                addFourthPlayer={() => {
-                  setShowPlayerList(true);
-                  setSubPlayerDetails(undefined);
-                }}
-                addThirdPlayer={() => {
-                  setShowPlayerList(true);
-                  setSubPlayerDetails(friendList[CountInt.count1]);
-                }}
-                roundScores={{
-                  team_one_game_1_score: 20,
-                  team_one_game_2_score: 0,
-                  team_one_game_3_score: 0,
-                  team_one_game_4_score: 0,
-                  team_one_game_5_score: 0,
-                  team_two_game_1_score: 8,
-                  team_two_game_2_score: 0,
-                  team_two_game_3_score: 0,
-                  team_two_game_4_score: 0,
-                  team_two_game_5_score: 0,
-                }}
-                disabledPlayerButton={false}
-                scoreEditable={false}
+            {!isRecordGameComplete && (
+              <Button
+                role={ButtonRole.primary}
+                activeOpacity={Opacity.opacity5}
+                width={Percentages.hundred}
+                onPress={_handleAddMatchButton}
+                title="Buttons.ADD_A_MATCH"
+                rightImageComponent={<PlusBlack />}
+                titleStyle={recordYourGameStyles.addMatchButtonTextStyle}
+                style={recordYourGameStyles.addButtonStyle}
               />
             )}
-            showsVerticalScrollIndicator={false}
+            <FlatList
+              data={recordResultMatches}
+              extraData={recordResultMatches}
+              contentContainerStyle={
+                recordYourGameStyles.scoreCardListContainer
+              }
+              renderItem={({ item, index }) => (
+                <EditableScoreCard
+                  scoreError={false}
+                  gameType={
+                    item?.format_id === CountInt.count1
+                      ? BracketFormatEnum.DOUBLES
+                      : BracketFormatEnum.SINGLES
+                  }
+                  onPressDelete={() => {
+                    _handleDeleteMatchCard();
+                    setMatchInfo({
+                      match_id: item.match_uuid,
+                      game_id: item.record_game_uuid,
+                    });
+                  }}
+                  firstPlayerInfo={item?.player_one_info}
+                  secondPlayerInfo={item?.player_two_info}
+                  thirdPlayerInfo={item?.player_three_info}
+                  fourthPlayerInfo={item.player_four_info}
+                  disabledScoreClick={
+                    userData?.uuid !== item.player_one_info.uuid
+                  }
+                  onPressScore={() => {
+                    push(screens.UPDATE_RECORD_GAME_SCORE, {
+                      matchInfo: item,
+                      gameType:
+                        item?.format_id === CountInt.count1
+                          ? BracketFormatEnum.DOUBLES
+                          : BracketFormatEnum.SINGLES,
+                    });
+                  }}
+                  addSecondPlayer={() => {
+                    setShowPlayerList(true);
+                    setAddPlayerNumber(2);
+                    setMatchInfo({
+                      match_id: item.match_uuid,
+                      game_id: item.record_game_uuid,
+                    });
+                    setAddedPlayersArray(item?.match_players_uuid);
+                    if (item.player_two_info.uuid) {
+                      setSubPlayerDetails({
+                        profile: item.player_two_info.profile,
+                        uuid: item.player_two_info.uuid,
+                        name: item.player_two_info.name,
+                        match_uuid: item.match_uuid,
+                        country: '',
+                      });
+                    } else {
+                      setSubPlayerDetails(undefined);
+                    }
+                  }}
+                  addThirdPlayer={() => {
+                    setAddPlayerNumber(3);
+                    setMatchInfo({
+                      match_id: item.match_uuid,
+                      game_id: item.record_game_uuid,
+                    });
+                    setAddedPlayersArray(item.match_players_uuid);
+                    if (item.player_three_info.uuid) {
+                      setSubPlayerDetails({
+                        profile: item.player_three_info.profile,
+                        uuid: item.player_three_info.uuid,
+                        name: item.player_three_info.name,
+                        match_uuid: item.match_uuid,
+                        country: '',
+                      });
+                    } else {
+                      setSubPlayerDetails(undefined);
+                    }
+                    setShowPlayerList(true);
+                  }}
+                  addFourthPlayer={() => {
+                    setShowPlayerList(true);
+                    setAddPlayerNumber(4);
+                    setMatchInfo({
+                      match_id: item.match_uuid,
+                      game_id: item.record_game_uuid,
+                    });
+                    setAddedPlayersArray(item.match_players_uuid);
+                    if (item.player_four_info.uuid) {
+                      setSubPlayerDetails({
+                        profile: item.player_four_info.profile,
+                        uuid: item.player_four_info.uuid,
+                        name: item.player_four_info.name,
+                        match_uuid: item.match_uuid,
+                        country: '',
+                      });
+                    } else {
+                      setSubPlayerDetails(undefined);
+                    }
+                  }}
+                  roundScores={item?.scores}
+                  disabledPlayerButton={
+                    userData?.uuid !== item.player_one_info.uuid ||
+                    isRecordGameComplete
+                  }
+                  scoreEditable={false}
+                  scoreFormatId={String(item?.score_format_id)}
+                  matchesScoreCard={isRecordGameComplete}
+                  isOrganizer={userData?.uuid === item.player_one_info.uuid}
+                  isGameComplete={isRecordGameComplete}
+                  handleOnChangeScore={val => {
+                    _handleUpdateRecordGameFormat(
+                      val,
+                      item.record_game_uuid,
+                      item.match_uuid,
+                    );
+                  }}
+                />
+              )}
+              showsVerticalScrollIndicator={false}
+              ListEmptyComponent={listEmptyComponent}
+            />
+          </View>
+          {!isRecordGameComplete &&
+            recordResultMatches?.length > Length.length0 && (
+              <Button
+                title="Buttons.COMPLETE_ALL_MATCHES"
+                role={ButtonRole.primary}
+                onPress={() => setShowCompleteAlert(true)}
+                activeOpacity={Opacity.opacity7}
+                style={recordYourGameStyles.completeAllMatchesButton}
+                width={Percentages.percent90}
+              />
+            )}
+          {/* TODO: COMMON ALERT MODAL BASED ON THE CONDITION LIKE - "DELETE", DRAG PLAYER OR SUBS PLAYER */}
+          <CommonAlertModal
+            content={alertModalData.alertTitle}
+            setSheetVisible={() => setShowAddMatchAlert(false)}
+            isSheetVisible={showAddMatchAlert}
+            showBlurBackground
+            disableOutsideClick={alertModalData.hideTitleText}
+            buttonDirection={alertModalData.buttonDirection}
+            onPressFilledButton={_handlePressFilledButton}
+            onPressTransparentButton={_handlePressTransparentButton}
+            filledButtonTitle={alertModalData.filledButtonText}
+            hideTextContent={alertModalData.hideTitleText}
+            transparentButtonTitle={alertModalData.TransparentButtonText}>
+            {alertModalData.hideTitleText
+              ? renderCommonAlertChildren(alertChildrenType)
+              : null}
+          </CommonAlertModal>
+          <CommonAlertModal
+            content={'Labels.brackets.whatWouldYouLike'}
+            setSheetVisible={() => setShowCompleteAlert(false)}
+            isSheetVisible={showCompleteAlert}
+            showBlurBackground
+            buttonDirection={FlexDirection.column}
+            onPressFilledButton={() => {
+              setShowCompleteAlert(false);
+              setTimeout(() => {
+                setShowCompleteWarningMessage(true);
+              }, Timeout.timeout150);
+            }}
+            onPressTransparentButton={() => setShowCompleteAlert(false)}
+            filledButtonTitle={'Buttons.COMPLETE_ALL_MATCHES'}
+            hideTextContent={false}
+            transparentButtonTitle={'Buttons.CANCEL'}
           />
-        </View>
-        <Button
-          title="Buttons.COMPLETE_ALL_MATCHES"
-          role={ButtonRole.primary}
-          onPress={() => {}}
-          style={recordYourGameStyles.completeAllMatchesButton}
-          width={Percentages.percent90}
-        />
-      </KeyboardAvoidingView>
-      {/* TODO: COMMON ALERT MODAL BASED ON THE CONDITION LIKE - "DELETE", DRAG PLAYER OR SUBS PLAYER */}
-      <CommonAlertModal
-        content={alertModalData.alertTitle}
-        setSheetVisible={() => setShowAddMatchAlert(false)}
-        isSheetVisible={showAddMatchAlert}
-        showBlurBackground
-        buttonDirection={alertModalData.buttonDirection}
-        onPressFilledButton={_handlePressFilledButton}
-        onPressTransparentButton={_handlePressTransparentButton}
-        filledButtonTitle={alertModalData.filledButtonText}
-        hideTextContent={alertModalData.hideTitleText}
-        transparentButtonTitle={alertModalData.TransparentButtonText}>
-        {alertModalData.hideTitleText
-          ? renderCommonAlertChildren(alertChildrenType)
-          : null}
-      </CommonAlertModal>
-      <PlayerSearchModal
-        onPressArrowLeft={() => setShowPlayerList(false)}
-        onPressUser={val => _handleSelectPlayer(val)}
-        isVisible={showPlayerList}
-        isMultiSelect={false}
-        data={friendList}
-        subPlayerDetails={subPlayerDetails}
-        onPressBlankSubstitution={_handleBlankSubstitution}
-      />
+          <CommonAlertModal
+            content={'Labels.brackets.recordGameCompletedAlertText'}
+            setSheetVisible={() => setShowCompleteWarningMessage(false)}
+            isSheetVisible={showCompleteWarningMessage}
+            showBlurBackground
+            buttonDirection={FlexDirection.row}
+            onPressFilledButton={() => {
+              setShowCompleteWarningMessage(false);
+              setTimeout(() => {
+                _handleCompleteRecordGame(recordGameUuid);
+              }, Timeout.timeout150);
+            }}
+            onPressTransparentButton={() =>
+              setShowCompleteWarningMessage(false)
+            }
+            filledButtonTitle={'Buttons.CONTINUE'}
+            hideTextContent={false}
+            transparentButtonTitle={'Buttons.CANCEL'}
+          />
+          <PlayerSearchModal
+            onPressArrowLeft={() => setShowPlayerList(false)}
+            onPressUser={val => {
+              _handleSelectPlayer(val);
+            }}
+            isVisible={showPlayerList}
+            isMultiSelect={false}
+            subPlayerDetails={subPlayerDetails}
+            isShowAddButton={!subPlayerDetails}
+            onPressAdd={val => _handleSelectPlayer(val)}
+            addedPlayers={addedPlayersArray}
+            isShowUnnamedSub={false}
+            isPickleBallPlayerSearch={true}
+          />
+        </>
+      )}
     </CommonSafeAreaView>
   );
 };

@@ -8,7 +8,7 @@ import Config from 'react-native-config';
 import * as amplitude from '@amplitude/analytics-react-native';
 import Purchases from 'react-native-purchases';
 
-export const initializeSDKs = () => {
+export const initializeSDKs = (userData: { uuid: string; }) => {
 
   const APIKeys = {
     apple: Config.REACT_APP_REVCAT_APPLE_KEY as string,
@@ -18,6 +18,7 @@ export const initializeSDKs = () => {
   Purchases.setLogLevel(Purchases.LOG_LEVEL.DEBUG);
   Purchases.configure({
     apiKey: isAndroid ? APIKeys.google : APIKeys.apple,
+    appUserID: userData?.uuid,
   });
 
   /** Adjust.com SDK initialisation */

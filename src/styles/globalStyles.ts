@@ -7,6 +7,7 @@ import {
   CountInt,
   Dimension,
   Elevation,
+  Flex,
   FlexDirection,
   FontSizes,
   FontWeight,
@@ -184,16 +185,16 @@ const globalStyles = StyleSheet.create({
     borderRadius: Dimension.xSmall3 / 2,
   },
   flex1: {
-    flex: 1,
+    flex: Flex.flex1,
   },
   flexGrow1: {
-    flexGrow: 1,
+    flexGrow: Flex.flex1,
   },
   marginBottom40: {
     marginBottom: Spacing.xxLarge3,
   },
   loadingStyle: {
-    flex: 1,
+    flex: Flex.flex1,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     position: Position.absolute,
@@ -275,6 +276,7 @@ const globalStyles = StyleSheet.create({
     borderWidth: BorderWidth.extraSmall03,
     borderColor: Color.aquaMarine1,
     overflow: Overflow.HIDDEN,
+    padding: BorderWidth.extraSmall03,
   },
 });
 

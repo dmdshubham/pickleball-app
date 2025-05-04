@@ -627,8 +627,8 @@ const BracketPools = ({
           gameDayData?.Status == PickupGameStatusType.GameComplete ||
           (gameFormatTypeId === CountInt.count2 ||
           gameFormatTypeId === CountInt.count6
-            ? gameDayData?.player_count !== CountInt.count2
-            : gameDayData?.player_count !== CountInt.count4) ? null : (
+            ? gameDayData?.player_count < CountInt.count2
+            : gameDayData?.player_count < CountInt.count4) ? null : (
             <View style={[styles.toggleContainer, styles.marginTopLarge]}>
               <Text
                 style={styles.normalText}
@@ -645,8 +645,8 @@ const BracketPools = ({
               {(
                 gameFormatTypeId === CountInt.count2 ||
                 gameFormatTypeId === CountInt.count6
-                  ? gameDayData?.player_count !== CountInt.count2
-                  : gameDayData?.player_count !== CountInt.count4
+                  ? gameDayData?.player_count < CountInt.count2
+                  : gameDayData?.player_count < CountInt.count4
               ) ? (
                 <Text
                   style={styles.lockOptText}
