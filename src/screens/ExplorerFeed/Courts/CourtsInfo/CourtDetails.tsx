@@ -23,7 +23,7 @@ import {
   ToastEnumType,
   Width,
 } from '@constants/common';
-import { LocationDeltas } from '@enums/ENUM';
+import { CourtDetailTabsEnum, LocationDeltas } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import Clipboard from '@react-native-clipboard/clipboard';
 import {
@@ -62,7 +62,7 @@ const getRandomSVG = () => {
   return randomSVG[randomIndex];
 };
 
-const CourtDetail = ({ setIsEditEnable }) => {
+const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<any>>();
   const { updateStatus, getStatus, loading } = useUserStatus();
@@ -102,6 +102,17 @@ const CourtDetail = ({ setIsEditEnable }) => {
   }, [favCourtData]);
 
   useEffect(() => {
+    if (
+      userData?.uuid === courtDetails?.owner_uuid &&
+      activeTabId === CourtDetailTabsEnum.details
+    ) {
+      setIsEditEnable(true);
+    } else {
+      setIsEditEnable(false);
+    }
+  }, [activeTabId]);
+
+  useEffect(() => {
     const fetchLocationDetails = async () => {
       try {
         const data = await getLocationByID(courtId);
@@ -114,7 +125,10 @@ const CourtDetail = ({ setIsEditEnable }) => {
           longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
         });
 
-        if (userData.uuid === locationData?.owner_uuid) {
+        if (
+          userData?.uuid === locationData?.owner_uuid &&
+          activeTabId === CourtDetailTabsEnum.details
+        ) {
           setIsEditEnable(true);
         }
       } catch {

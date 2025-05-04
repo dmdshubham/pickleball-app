@@ -2011,3 +2011,13 @@ export const scheduleCourt = [
     deleted_at: null,
   },
 ];
+
+export const daysOfWeek = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];

@@ -12,7 +12,6 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
     flexGrow: Dimension.xxxxSmall2,
     flex: Dimension.xxxxSmall2,
-    marginBottom: Spacing.xxLarge3,
     gap: Spacing.large2,
   },
   constainerBg: {
@@ -28,5 +27,16 @@ export const styles = StyleSheet.create({
   itemContainer: { padding: Spacing.medium2, gap: Spacing.medium2 },
   editButtonAlign: {
     alignItems: Alignment.center,
+    paddingTop: Spacing.medium1,
+  },
+  buttonPadding: {
+    paddingHorizontal: Spacing.xxLarge3,
+  },
+  contentContainer: {
+    paddingHorizontal: Spacing.large3,
+    alignItems: Alignment.center,
+  },
+  marginTop4: {
+    marginTop: Spacing.small2,
   },
 });

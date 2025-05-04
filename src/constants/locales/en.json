@@ -355,10 +355,11 @@
       "SearchGames": "Search Games",
       "SearchFriends": "Search Friends",
       "SearchLookingToPlay": "Search Looking to play",
-      "editSchedule": "Edit schedule",
+      "createSchedule": "Create court schedule",
       "favorite": "Favorite",
       "checkIn": "Check in",
-      "checkedIn": "Checked in"
+      "checkedIn": "Checked in",
+      "editCourtSchedule": "Edit court schedule"
     },
     "gameScreen": {
       "Game": "Game",
@@ -686,7 +687,15 @@
       "AccessReservation": "This location accepts reservations",
       "GetDirections": "Get Directions",
       "CopyAddress": "Copy Address",
-      "UpdateCourt": "Edit court or club"
+      "UpdateCourt": "Edit court or club",
+      "warningEndTime": "End time must be later than start time",
+      "warningStartTime": "Start time must be earlier than end time",
+      "warningUsedTimeSlot": "This time is already used for another slot",
+      "warningFormSubmit": "Please ensure at least one day has both start and end times set, start times are earlier than end times, and there are no duplicate times.",
+      "scheduleSuccess": "Court schedule saved successfully!",
+      "selectDayAndTime": "Select the days and times available",
+      "scheduleTitle": "You don’t have any schedule for this court",
+      "scheduleSubTitle": "You can start creating your court availability"
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
