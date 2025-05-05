@@ -9,10 +9,7 @@ import { CourtFilterSliderValues } from '@enums/ENUM';
 import { RootState } from '@redux/store';
 import { CourtFiltersProps } from '@apis/Types';
 import globalStyles from '@styles/globalStyles';
-import {
-  Length,
-  TimeInSeconds,
-} from '../../constants/common';
+import { Length, TimeInSeconds } from '../../constants/common';
 import { styles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
@@ -189,7 +186,7 @@ const CourtFilters = ({
                 items={courtAccessItems}
                 initialCheckedItems={selectedAccess}
                 selectedValues={handleSelectedAccess}
-                isMultiSelect={false}
+                isMultiSelect={true}
               />
             </View>
             <View style={styles.divider} />

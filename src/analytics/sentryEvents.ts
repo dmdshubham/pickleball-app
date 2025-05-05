@@ -124,5 +124,6 @@ export const sentryEvents = {
   PENDING_RESULT_STATUS: 'PENDING_RESULT_STATUS',
   PURCHASE_FAILED: 'Purchase Failed',
   CANCEL_SUBSCRIPTION: 'Cancel Subscription',
+  COURT_CHECKED_IN_PLAYERS: 'COURT CHECKEDIN PLAYERS',
   GHOST_MODE_FRIEND_REQUEST: 'Ghost mode friends request',
 };
