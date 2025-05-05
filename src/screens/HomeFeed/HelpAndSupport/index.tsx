@@ -118,7 +118,7 @@ const HelpAndSupport = () => {
               onPress={() =>
                 supportVal?.trim()?.length > CountInt.count1
                   ? handleSubmit()
-                  : setSupportError(Labels.myAccount.supportError)
+                  : setSupportError(t('Labels.myAccount.supportError'))
               }
             />
           </View>

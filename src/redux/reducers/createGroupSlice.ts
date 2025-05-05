@@ -14,11 +14,17 @@ import { sentryEvents } from '@analytics/sentryEvents';
 interface CreateNewGroupState {
   gameDictionary: GameDirectoryTypeProps;
   loading: boolean;
+  imageLink: string;
+  groupObj: object;
+  loadingImage: boolean;
 }
 
 const initialState: CreateNewGroupState = {
   gameDictionary: GameDirectoryData,
   loading: false,
+  imageLink: '',
+  groupObj: {},
+  loadingImage: false,
 };
 
 // Async thunk for fetch game formats
@@ -74,6 +80,26 @@ const createNewGroupSlice = createSlice({
         state.gameDictionary = data;
       })
       .addCase(fetchGameDictionaryInfo.rejected, state => {
+        state.loading = false;
+      })
+      .addCase(getImageUploadLink.pending, state => {
+        state.loadingImage = true;
+      })
+      .addCase(getImageUploadLink.fulfilled, (state, action) => {
+        state.loadingImage = false;
+        state.imageLink = action?.payload?.url ?? '';
+      })
+      .addCase(getImageUploadLink.rejected, state => {
+        state.loadingImage = false;
+      })
+      .addCase(postCreateGroup.pending, state => {
+        state.loading = true;
+      })
+      .addCase(postCreateGroup.fulfilled, (state, action) => {
+        state.loading = false;
+        state.groupObj = action?.payload ?? {};
+      })
+      .addCase(postCreateGroup.rejected, state => {
         state.loading = false;
       });
   },

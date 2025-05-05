@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { MyGroupsStyles } from './styles';
 import Header from '@components/Header';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import GroupListItem from './GroupListItem';
@@ -13,32 +13,54 @@ import PlusBlackHeader from '@assets/images/plusBlackHeader';
 import SearchBar from '@components/NewSearchBar';
 import { PAYWALL_OFFERINGS } from '@constants/common';
 import { usePaywall } from '@hooks/usePaywall';
+import { ADD_NEW_GROUP } from '@constants/screens';
+import { useIsFocused } from '@react-navigation/native';
 
 const MyGroups = () => {
   const { t } = useTranslation();
-  const { myGroupsList, loading, setMyGroups, getMyGroupsList } = useGetMyGroups();
+  const {
+    myGroupsList,
+    filteredList,
+    setFilteredGroups,
+    loading,
+    setMyGroups,
+    getMyGroupsList,
+  } = useGetMyGroups();
   const [searchText, setSearchText] = useState('');
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
   const { triggerPaywall } = usePaywall();
+  const isFocused = useIsFocused();
 
   useEffect(() => {
     getMyGroupsList();
     return () => {
       setMyGroups([]);
     };
-  }, []);
+  }, [isFocused]);
+
+  const handleSearch = (text: string) => {
+    setSearchText(text);
+    if (text?.trim() === '') {
+      setFilteredGroups(myGroupsList);
+    } else {
+      const newFiltered = myGroupsList.filter(group =>
+        group?.group_name.toLowerCase().includes(text.toLowerCase()),
+      );
+      setFilteredGroups(newFiltered);
+    }
+  };
 
   const handlePlusButton = () => {
-    if (myGroupsList?.length > 1) {
-      triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.MORE_PRIVATE_GROUPS,
-        onAlreadySubscribed: () => {
-          setIsComingSoonVisible(true);
-        },
-      });
-    } else {
-      // TODO: navigate to create group screen    
-    }
+    // if (myGroupsList?.length > 1) {
+    //   triggerPaywall({
+    //     offeringKey: PAYWALL_OFFERINGS.MORE_PRIVATE_GROUPS,
+    //     onAlreadySubscribed: () => {
+    //       setIsComingSoonVisible(true);
+    //     },
+    //   });
+    // } else {
+    navigate(ADD_NEW_GROUP);
+    // }
   };
 
   return (
@@ -59,7 +81,7 @@ const MyGroups = () => {
         <View style={MyGroupsStyles.searchContainer}>
           <SearchBar
             searchText={searchText}
-            handleSearch={val => setSearchText(val)}
+            handleSearch={val => handleSearch(val)}
             placeHolder={`${t('Labels.contacts.SearchByGroup')}`}
             autoFocus={true}
             isNumberAccept={true}
@@ -70,18 +92,22 @@ const MyGroups = () => {
         </View>
         <FlatList
           style={MyGroupsStyles.innerView}
-          data={myGroupsList}
+          data={filteredList}
           renderItem={GroupListItem}
           ListEmptyComponent={
             loading ? (
-              <View style={[MyGroupsStyles.container, MyGroupsStyles.loaderContainer]}>
+              <View
+                style={[
+                  MyGroupsStyles.container,
+                  MyGroupsStyles.loaderContainer,
+                ]}>
                 <ActivityIndicatorComponent visible withModal={false} />
               </View>
             ) : (
               <NoDataComponent noDataText={'Labels.homeFeed.NoGroups'} />
             )
           }
-          scrollEnabled={false}
+          contentContainerStyle={MyGroupsStyles.flatListContentContainer}
         />
       </CommonSafeAreaView>
     </View>

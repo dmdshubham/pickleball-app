@@ -26,6 +26,7 @@ export const DUPR_CONNECTION = 'DuprConnection';
 export const DUPR_SUCCESS = 'DuprSuccess';
 export const MY_GROUPS = 'MyGroups';
 export const MY_GROUPS_LIST = 'MyGroupsList';
+export const ADD_NEW_GROUP = 'AddNewGroup';
 export const FINAL_RATINGS = 'FinalRatings';
 export const PROFILE_RATING_NAVIGATION = 'ProfileRatingNavigation';
 export const SET_STATUS = 'SetStatus';
