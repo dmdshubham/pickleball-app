@@ -8,15 +8,12 @@ import {
   CountInt,
   DateFormat,
   MapRadius,
-  SkillLevelRange,
   Timeout,
 } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import { ArrowRight } from '@assets/images';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import Filters from '@components/Filters';
-import { GameFilterData } from './filterGameData';
 import SignUpModal from '@components/SignUpModal';
 import { useTranslation } from 'react-i18next';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -36,7 +33,6 @@ import {
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { Affirmatives, SliderValues } from '@enums/ENUM';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
