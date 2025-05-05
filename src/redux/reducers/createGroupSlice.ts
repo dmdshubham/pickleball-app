@@ -15,7 +15,7 @@ interface CreateNewGroupState {
   gameDictionary: GameDirectoryTypeProps;
   loading: boolean;
   imageLink: string;
-  groupObj: object;
+  groupObj: object | null;
   loadingImage: boolean;
 }
 
@@ -23,7 +23,7 @@ const initialState: CreateNewGroupState = {
   gameDictionary: GameDirectoryData,
   loading: false,
   imageLink: '',
-  groupObj: {},
+  groupObj: null,
   loadingImage: false,
 };
 
@@ -68,7 +68,12 @@ export const postCreateGroup = createAsyncThunk(
 const createNewGroupSlice = createSlice({
   name: SliceNames.createNewGroup,
   initialState,
-  reducers: {},
+  reducers: {
+    clearGroupData: state => {
+      state.groupObj = null;
+      state.imageLink = '';
+    },
+  },
   extraReducers: builder => {
     builder
       .addCase(fetchGameDictionaryInfo.pending, state => {
@@ -104,4 +109,6 @@ const createNewGroupSlice = createSlice({
       });
   },
 });
+
+export const { clearGroupData } = createNewGroupSlice.actions;
 export default createNewGroupSlice.reducer;
