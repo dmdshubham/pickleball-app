@@ -133,3 +133,4 @@ export const SCHEDULE = 'Schedule';
 export const SCHEDULE_COURT = 'ScheduleCourt';
 export const UPDATE_RECORD_GAME_SCORE = 'UpdateRecordGameScore';
 export const GHOST_MODE = 'GhostMode';
+export const COURT_PLAYERS = 'CourtPlayers';

@@ -6,6 +6,7 @@ import AddCourtSuccess from '@screens/AddNewCourt/AddCourtSuccess';
 import ViewCourt from '@screens/AddNewCourt/ViewCourt';
 import CreateScheduleCourt from '@screens/AddNewCourt/CreateSchedule';
 import CourtsInfo from '@screens/ExplorerFeed/Courts/CourtsInfo';
+import CourtPlayers from '@screens/ExplorerFeed/Courts/CourtsInfo/CourtPlayers';
 const AddCourtStack = createStackNavigator();
 
 const AddCourtNavigator = () => {
@@ -27,6 +28,10 @@ const AddCourtNavigator = () => {
         component={CreateScheduleCourt}
       />
       <AddCourtStack.Screen name={screens.COURT_INFO} component={CourtsInfo} />
+      <AddCourtStack.Screen
+        name={screens.COURT_PLAYERS}
+        component={CourtPlayers}
+      />
     </AddCourtStack.Navigator>
   );
 };

@@ -665,7 +665,13 @@
       "unblocked": "Unblocked",
       "showAgeToPublic": "Show age to public",
       "self": "Self",
-      "noRatingInShort": "NR"
+      "noRatingInShort": "NR",
+      "ghostMode": "Ghost Mode",
+      "ghostModeMsg": "Stay hidden from searches. Connect via invite link. Visible only to friends and on game days.",
+      "ghostModeOnMsg": "Copy the link below and paste it in a text or email to send as a friend request. This is the only way to invite friends while in ghost mode. ",
+      "expireLink": "This link expired after 48 hours.",
+      "maskLink": "http://pkl.fun/********",
+      "copy": "Copy"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",

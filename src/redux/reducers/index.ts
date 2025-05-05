@@ -80,6 +80,7 @@ import deletePendingInviteSlice from '@screens/UserProfile/reducers/deletePendin
 import getFriendsCountSlice from '@screens/Friends/reducers/getFriendsCountSlice';
 import lookupTimezonesSlice from '@screens/HomeFeed/YourProfile/reducers/lookupTimezonesSlice';
 import lookupRatingsSlice from '@screens/HomeFeed/YourProfile/reducers/lookupRatingsSlice';
+import ghostModeFriendsRequestSlice from '@screens/UserProfile/GhostMode/reducers/friendRequestSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -162,6 +163,7 @@ const appReducer = combineReducers({
   getFriendsCountSlice: getFriendsCountSlice,
   lookupTimezonesSlice: lookupTimezonesSlice,
   lookupRatingsSlice: lookupRatingsSlice,
+  ghostModeFriendsRequestSlice: ghostModeFriendsRequestSlice,
 });
 
 const rootReducer = (state, action) => {

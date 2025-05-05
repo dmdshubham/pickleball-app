@@ -23,7 +23,7 @@ export const useSetTextData = () => {
     fetchCountryCodeList();
   }, []);
   const [selectedCountry, setSelectedCountry] =
-    useState<CountryCodeListProps>(defaultCountryObj);
+    useState<CountryCodeListProps | null>(null);
 
   const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
   const { loading, updateUserDetailAPI } = useUpdateUserDetails();
@@ -225,6 +225,12 @@ export const useSetTextData = () => {
   useEffect(() => {
     const countryCodeList = [];
     CountryCodeList?.map(code => {
+      if (code?.abbreviation === 'USA') {
+        setSelectedCountry({
+          label: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
+          value: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
+        });
+      }
       countryCodeList.push({
         label: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
         value: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
