@@ -66,7 +66,7 @@ export const getPickleBallSearchUserList = async (
   search: string = '',
   page: number = 1,
   params: SearchParams = {},
-  limit: number = 15
+  limit: number = 15,
 ): Promise<any> => {
   const { lat, long, game_id, game_day_id } = params;
 
@@ -76,13 +76,21 @@ export const getPickleBallSearchUserList = async (
     limit: limit.toString(),
   });
 
-  if (lat !== undefined) queryParams.append('lat', lat.toString());
-  if (long !== undefined) queryParams.append('long', long.toString());
-  if (game_id !== undefined) queryParams.append('game_id', game_id.toString());
-  if (game_day_id !== undefined) queryParams.append('game_day_id', game_day_id.toString());
+  if (lat !== undefined) {
+    queryParams.append('lat', lat.toString());
+  }
+  if (long !== undefined) {
+    queryParams.append('long', long.toString());
+  }
+  if (game_id !== undefined) {
+    queryParams.append('game_id', game_id.toString());
+  }
+  if (game_day_id !== undefined) {
+    queryParams.append('game_day_id', game_day_id.toString());
+  }
 
   const response = await getData(
-    `${API_ENDPOINTS.PICKUP_SEARCH_USER}?${queryParams.toString()}`
+    `${API_ENDPOINTS.PICKUP_SEARCH_USER}?${queryParams.toString()}`,
   );
 
   return response;
@@ -92,7 +100,7 @@ export const getPickleBallSearchPlayerList = async (
   search: string = '',
   page: number = 1,
   params: SearchParams = {},
-  limit: number = 15
+  limit: number = 15,
 ): Promise<any> => {
   const { lat, long, game_id, game_day_id } = params;
 
@@ -102,18 +110,25 @@ export const getPickleBallSearchPlayerList = async (
     limit: limit.toString(),
   });
 
-  if (lat !== undefined) queryParams.append('lat', lat.toString());
-  if (long !== undefined) queryParams.append('long', long.toString());
-  if (game_id !== undefined) queryParams.append('game_id', game_id.toString());
-  if (game_day_id !== undefined) queryParams.append('game_day_id', game_day_id.toString());
+  if (lat !== undefined) {
+    queryParams.append('lat', lat.toString());
+  }
+  if (long !== undefined) {
+    queryParams.append('long', long.toString());
+  }
+  if (game_id !== undefined) {
+    queryParams.append('game_id', game_id.toString());
+  }
+  if (game_day_id !== undefined) {
+    queryParams.append('game_day_id', game_day_id.toString());
+  }
 
   const response = await getData(
-    `${API_ENDPOINTS.PICKUP_SEARCH_PLAYERS}?${queryParams.toString()}`
+    `${API_ENDPOINTS.PICKUP_SEARCH_PLAYERS}?${queryParams.toString()}`,
   );
 
   return response;
 };
-
 
 export const getFriendsApi = async params => {
   const response = await getData(
@@ -160,5 +175,10 @@ export const deletePendingInviteAPI = async (userId: string) => {
 
 export const getFriendsCountApi = async (page = 1, limit = 15) => {
   const response = await getData(API_ENDPOINTS.FRIENDS_COUNT);
+  return response;
+};
+
+export const postGhostModeFriendsRequestApi = async () => {
+  const response = await postData(API_ENDPOINTS.GHOST_MODE_FRIEND_REQUEST);
   return response;
 };

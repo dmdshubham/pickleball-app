@@ -44,7 +44,13 @@ import {
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground, SafeAreaView, ScrollView, View } from 'react-native';
+import {
+  ImageBackground,
+  Pressable,
+  SafeAreaView,
+  ScrollView,
+  View,
+} from 'react-native';
 import { FontWeight } from '../../../../constants/common';
 import { CourtDetails, CourtLocation, CourtsInfoRouteParams } from '../types';
 import CourtAmenities from './CourtAmenities';
@@ -55,6 +61,8 @@ import { Labels } from '@constants/labels';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import { navigate } from '@utils/navUtils';
+import * as screens from '@constants/screens';
 
 const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
 const getRandomSVG = () => {
@@ -199,6 +207,13 @@ const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
         CountInt.count1,
     };
     setCourtDetails(updatedDetail);
+  };
+
+  const handleCheckedInPlayers = () => {
+    navigate(screens.ADD_COURT_NAVIGATOR, {
+      screen: screens.COURT_PLAYERS,
+      params: { courtId: courtId, playerIds: courtDetails?.players_checkedin },
+    });
   };
 
   const renderFavIcon = () =>
@@ -353,13 +368,15 @@ const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
           </View>
 
           {courtDetails?.players_count_checkedin > Length.length0 && (
-            <View style={styles.marginTop12}>
+            <Pressable
+              onPress={handleCheckedInPlayers}
+              style={styles.marginTop12}>
               <Text
                 style={styles.playerCheckedInTitle}
                 content={`${courtDetails?.players_count_checkedin} players checked in`}
                 color={theme.colors.text}
               />
-            </View>
+            </Pressable>
           )}
           <View style={styles.wheatherContainer}>
             <View style={styles.iconDegree}>

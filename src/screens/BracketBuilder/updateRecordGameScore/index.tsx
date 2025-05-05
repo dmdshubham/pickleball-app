@@ -84,7 +84,7 @@ const UpdateRecordGameScore = () => {
       dispatch(updateRecordResultMatchScore(scoreUpdateParams))
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
-            let successMessage = res?.payload.message as string;
+            let successMessage = 'Labels.toast.success';
             ShowGlobalToast(successMessage, ToastEnumType.success);
             goBack();
           }

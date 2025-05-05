@@ -188,16 +188,6 @@ const RecordGame = () => {
             multiline
           />
           <EditableRowWithIcon
-            iconComponent={<ClockWithBackgroundIcon />}
-            value={
-              typeof time === TypeOfKeyEnum.number
-                ? moment(time).format(DateFormat.HH_MM_A)
-                : time
-            }
-            label="Labels.brackets.DateAndTime"
-            onPress={() => setShowTimePicker(true)}
-          />
-          <EditableRowWithIcon
             iconComponent={
               <View style={styles.calendarIconBg}>
                 <CalendarYellow pathFill={Color.black} />
@@ -208,8 +198,18 @@ const RecordGame = () => {
                 ? moment(date).format(DateFormat.MMM_DD_YYYY)
                 : date
             }
-            label=""
+            label="Labels.brackets.DateAndTime"
             onPress={() => setShowDatePicker(true)}
+          />
+          <EditableRowWithIcon
+            iconComponent={<ClockWithBackgroundIcon />}
+            value={
+              typeof time === TypeOfKeyEnum.number
+                ? moment(time).format(DateFormat.HH_MM_A)
+                : time
+            }
+            label=""
+            onPress={() => setShowTimePicker(true)}
           />
           <EditableRowWithIcon
             iconComponent={
