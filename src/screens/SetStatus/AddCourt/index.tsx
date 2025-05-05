@@ -18,6 +18,10 @@ import { RootState } from '@redux/store';
 import { Court } from '../SelectCourtsTimeView/Types/types';
 import { FlatList } from 'react-native-gesture-handler';
 import EmptyListComponent from './EmptyListComponent';
+import { useFetchLocation } from '@hooks/useFetchLocation';
+import NoLocationCourt from '@assets/images/noLocationCourt';
+import LocationDeniedView from '@components/LocationDeniedView';
+import { handleGoToSetting } from '@utils/commonUtils';
 
 const AddCourt = ({
   handleClose,
@@ -39,6 +43,12 @@ const AddCourt = ({
   const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
     useFetchCombinedCourts();
   const listData = courtsData?.locations;
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const [location, setLocation] = useState<any>(null);
+  const { isLoading: isLocationFetching } = useFetchLocation({
+    setLocation,
+    isRefreshing,
+  });
 
   const onEndReachedCalledDuringMomentum = useRef(false);
 
@@ -170,6 +180,18 @@ const AddCourt = ({
               }
             />
           </View>
+          {!location?.latitude && !isLocationFetching && (
+            <View style={styles.noLocationContainer}>
+              <NoLocationCourt />
+              <LocationDeniedView
+                handleGoToSetting={() => {
+                  handleGoToSetting(), handleClose();
+                }}
+                buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+                title={t('Labels.exploreScreen.NoLocationCourtText')}
+              />
+            </View>
+          )}
         </View>
       </View>
     </>

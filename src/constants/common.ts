@@ -207,6 +207,7 @@ export enum Spacing {
   spacing7 = 7,
   spacing3 = 3,
   spacing22 = 22,
+  spacing77 = 77,
 }
 
 // Width, Height, Length
@@ -354,6 +355,7 @@ export enum DateFormat {
   dddd = 'dddd',
   MMM_DD_h_mm_A_z = 'MMM DD h:mm A z',
   dddd_MMMM_DD = 'dddd MMMM DD',
+  hh_mm_ss = 'hh:mm:ss',
 }
 
 export enum Alignment {
@@ -478,6 +480,7 @@ export enum Width {
   width50 = 50,
   width60 = 60,
   width76 = 76,
+  width120 = 120,
   width180 = 180,
 }
 
@@ -663,6 +666,7 @@ export enum SliceNames {
   startOverMatches = 'startOverMatches',
   homeFeedStats = 'homeFeedStats',
   eventsTourney = 'eventsTourney',
+  myGroups = 'myGroups',
   nearByGame = 'nearbyGame',
   stateAndCountry = 'stateAndCountry',
   friendList = 'friendList',
@@ -741,7 +745,7 @@ export const SkillLevelRange = [
 
 export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone API.
 
-export const MapRadius = 20;
+export const MapRadius = 80;
 export const METERS_TO_KILOMETERS = 0.001; // 1 km = 1000 m
 export const METERS_TO_MILES = 0.000621371; // 1 mile = 1609.34 m
 export const KM_TO_MILES = 0.621371;
@@ -1046,6 +1050,7 @@ export const PAYWALL_OFFERINGS = {
   RECURRING_GAME_DAY: 'Recurring Game Day',
   SEARCH_DISTANCE: 'Search Distance',
   DEFAULT: 'Default',
+  SHOW_PUBLIC: 'Show Public'
 };
 
 export const pickupGameTabs = {
@@ -1057,3 +1062,10 @@ export const pickupGameTabs = {
   final: 'final',
   stats: 'stats',
 };
+
+export const SubscriptionType = {
+  MONTHLY:'MONTHLY',
+  ANNUAL: 'ANNUAL',
+  YEARLY: 'Yearly',
+  MONTHLY_SMALL: 'Monthly',
+}

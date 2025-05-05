@@ -18,7 +18,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       alignItems: Alignment.center,
-      padding: Spacing.medium1,
+      paddingVertical: Spacing.medium1,
     },
     subContainer: {
       flexDirection: FlexDirection.column,
@@ -30,7 +30,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: theme.colors.text,
     },
     iconContainer: {
-      paddingTop: isAndroid ? Spacing.medium4 : Spacing.small4,
+      paddingTop: Spacing.medium3,
       paddingRight: Spacing.medium2,
     },
   });
@@ -41,6 +41,7 @@ const baseViewStyle: ViewStyle = {
   borderColor: Color.gray,
   paddingRight: Percentages.percent20,
   borderRadius: Spacing.medium2,
+  height: Spacing.xxxLarge3,
 };
 
 const baseTextStyle: TextStyle = {

@@ -35,6 +35,7 @@ export const styles = StyleSheet.create({
     color: Color.white,
     paddingVertical: Spacing.small4,
     fontFamily: Fonts.workSansMedium,
+    lineHeight: Spacing.large3,
   },
   selectedTextStyle: {
     fontSize: FontSizes.fontMedium3,

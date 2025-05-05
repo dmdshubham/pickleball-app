@@ -200,7 +200,7 @@ const GameDetails = () => {
     pickupGameInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER ? false : true;
 
   const _handleGoToGameDay = useCallback(() => {
-    if (is24HoursPassed && !isRepeatedGame) {
+    if (is24HoursPassed && !isRepeatedGame && !isGameDayCompleted) {
       setShowGameDayPassedAlert(true);
     } else {
       push(screens.PICKUP_CREATED_GAMES, {

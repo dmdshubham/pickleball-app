@@ -9,6 +9,7 @@ import {
   Durations,
   GenderList,
   GenderPrefix,
+  PAYWALL_OFFERINGS,
   Spacing,
   Steps,
   ToastEnumType,
@@ -34,10 +35,14 @@ import CountryCodePicker from '@components/CountryCodePicker';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
+import { usePaywall } from '@hooks/usePaywall';
+
 import { includes } from 'lodash';
-import CustomDropdown from '@components/CustomDropdown';
 import CustomeDropDown from '@components/CustomeDropDown';
+import { useIsFocused } from '@react-navigation/native';
+
 const YourProfile = () => {
+  const isFocused = useIsFocused();
   const {
     handleOnChange,
     emailVal,
@@ -139,13 +144,29 @@ const YourProfile = () => {
     setSkinnyId,
   } = useSetTextData();
 
+  const { triggerPaywall } = usePaywall();
+
+  const openPaywall = async (
+    val: boolean,
+    setValue: React.Dispatch<React.SetStateAction<boolean>>
+  ) => {
+    const unlocked = await triggerPaywall({
+      offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
+      onAlreadySubscribed: () => setValue(val),
+    });
+  
+    if (unlocked) {
+      setValue(val);
+    }
+  };
+
   const handleEdit = () => {
     setModalVisible(true);
   };
 
   useEffect(() => {
     getUserDetailAPI();
-  }, []);
+  }, [isFocused]);
 
   useEffect(() => {
     updateDetail({
@@ -186,32 +207,15 @@ const YourProfile = () => {
       show_only_first_initial_of_last_name_to_public: isLastNameShow,
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
       name_suffix: nameSuffix,
+      nickname: nicknameVal,
+      email: emailVal,
+      address_1: address1,
+      address_2: address2,
+      dob: dob,
+      state: states,
+      country: country,
+      middle_name: middleName,
     };
-    if (emailVal) {
-      params.email = emailVal;
-    }
-
-    if (nicknameVal) {
-      params.nickname = nicknameVal;
-    }
-    if (address1) {
-      params.address_1 = address1;
-    }
-    if (address2) {
-      params.address_2 = address2;
-    }
-    if (dob) {
-      params.dob = dob;
-    }
-    if (states) {
-      params.state = states;
-    }
-    if (country) {
-      params.country = country;
-    }
-    if (middleName) {
-      params.middle_name = middleName;
-    }
     if (id) {
       params.timezone_id = Number(id);
     }
@@ -246,6 +250,16 @@ const YourProfile = () => {
       setCityError,
       setZipError,
       updateUserDetails,
+      middleName,
+      setMiddleNameError,
+      nicknameVal,
+      setNicknameError,
+      address1,
+      setAddress1Error,
+      address2,
+      setAddress2Error,
+      emailVal,
+      setemailError,
     });
   };
 
@@ -296,8 +310,8 @@ const YourProfile = () => {
   return (
     <CommonSafeAreaView style={{ backgroundColor: Color.jetBlack }}>
       <ActivityIndicatorComponent visible={loading} />
+      <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
       <KeyboardAvoidView keyboardVerticalOffset100={Spacing.spacing100}>
-        <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
         <ScrollView
           nestedScrollEnabled
           showsHorizontalScrollIndicator={false}
@@ -329,9 +343,8 @@ const YourProfile = () => {
                 handleOnChange('Labels.onboarding.email', value)
               }
               placeholder={'Placeholders.ENTER_EMAIL'}
-              label={'Labels.onboarding.email'}
+              label={t('Labels.onboarding.email') + '*'}
               error={emailError}
-              editable={false}
             />
             <View style={globalStyles.marginBottom18} />
             <InputBox
@@ -372,7 +385,8 @@ const YourProfile = () => {
               content={'Show full last name to public'}
               editProfile={true}
               isChecked={isLastNameShow}
-              setIsChecked={setIsLastNameShow}
+              setIsChecked={(val) => openPaywall(val, setIsLastNameShow)}
+              style={{ marginLeft: Spacing.small2 }}
             />
             <View style={globalStyles.marginBottom18} />
             <Text content={'Labels.onboarding.suffix'} style={styles.label} />
@@ -393,7 +407,7 @@ const YourProfile = () => {
               onChangeText={value =>
                 handleOnChange('Labels.onboarding.Nick_Name', value)
               }
-              placeholder={'Placeholders.ENTER_HANDLE'}
+              placeholder={'Placeholders.ENTER_NICK_NAME'}
               label={'Labels.onboarding.Nick_Name'}
               error={nicknameError}
               maxLength={CountInt.count20}
@@ -439,8 +453,11 @@ const YourProfile = () => {
               date={date}
               month={month}
               year={year}
+              setDate={setDate}
+              setMonth={setMonth}
+              setYear={setYear}
               isChecked={isChecked}
-              setIsChecked={setIsChecked}
+              setIsChecked={(val) => openPaywall(val, setIsChecked)}
               editProfile={true}
             />
             <View style={globalStyles.marginBottom18} />
@@ -493,7 +510,7 @@ const YourProfile = () => {
             <CheckBox
               editProfile={true}
               isChecked={isCityShow}
-              setIsChecked={setIsCityShow}
+              setIsChecked={(val) => openPaywall(val, setIsCityShow)}
             />
             <View style={globalStyles.marginBottom18} />
 
@@ -509,24 +526,29 @@ const YourProfile = () => {
             />
 
             <View style={globalStyles.marginBottom18} />
-
-            <Text content={'Labels.onboarding.state'} style={styles.label} />
-            <CustomeDropDown
-              data={allStatesData}
-              value={states}
-              setValue={setStates}
-              placeholder={t('Labels.scramble.select')}
-              dropDownStyle={styles.dropDownStyle}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.placeholderStyle}
-            />
-
+            {allStatesData ? (
+              <>
+                <Text
+                  content={'Labels.onboarding.state'}
+                  style={styles.label}
+                />
+                <CustomeDropDown
+                  data={allStatesData}
+                  value={states}
+                  setValue={setStates}
+                  placeholder={t('Labels.scramble.select')}
+                  dropDownStyle={styles.dropDownStyle}
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.placeholderStyle}
+                />
+              </>
+            ) : null}
             <View style={globalStyles.marginBottom8} />
             <CheckBox
               content={'Show state to public'}
               editProfile={true}
               isChecked={isStateShow}
-              setIsChecked={setIsStateShow}
+              setIsChecked={(val) => openPaywall(val, setIsStateShow)}
             />
             <View style={globalStyles.marginBottom18} />
 

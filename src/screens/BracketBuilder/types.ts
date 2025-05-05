@@ -213,6 +213,7 @@ export interface AddPlayerProps {
   playerProfileUrl?: string;
   addPlayerStyle?: ViewProps['style'];
   disabled?: boolean;
+  confirmed?: string;
 }
 
 export interface ScoreInputTypeProps {
@@ -258,6 +259,11 @@ export interface PlayerSearchModalProps {
   onPressBlankSubstitution?: () => void;
   setSearchSelectedFriends?: () => void;
   selectedFriends?: [];
+  isShowAddButton?: boolean;
+  onPressAdd?: (val: FriendsDataPropType) => void;
+  addedPlayers: string[];
+  isShowUnnamedSub?: boolean;
+  isPickleBallPlayerSearch?: boolean;
 }
 export interface FriendsDataPropType {
   uuid: string;
@@ -271,15 +277,18 @@ export interface FriendsDataPropType {
   is_followed: boolean;
   state_abbreviation: string;
   country_abbreviation: string;
-  rating_doubles: string | number;
+  rating_doubles: number;
+  rating_singles: number;
+  rating_skinny_singles: number;
   city: string;
   name_suffix: string;
+  is_invited: boolean;
 }
 
 export interface swapPlayersData {
-  id: string;
+  uuid: string | null;
   name: string;
-  image: string;
+  profile: string | null;
   fixed: boolean;
 }
 
@@ -295,6 +304,9 @@ export interface PlayerStatusBadgeProps {
   onPressPlayer?: () => void;
   isTouchable?: boolean;
   isBlankSubstitution?: boolean;
+  ratings?: string;
+  playerInfoStyle?: ViewProps['style'];
+  playerRowContainer?: ViewProps['style'];
 }
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
@@ -588,3 +600,25 @@ export interface InviteAcceptResponseTypes {
 }
 
 export type courtTabId = 'details' | 'schedule' | 'chat';
+
+export interface CloneApiParamsProps {
+  recording_game_uuid: '';
+  team_one_player_one_uuid?: '';
+  team_one_player_two_uuid?: '';
+  team_two_player_one_uuid?: '';
+  team_two_player_two_uuid?: '';
+}
+
+export interface RecordGameMatchUpdateScoreParams {
+  uuid: string;
+  team_one_game_one_score?: number
+  team_one_game_two_score?: number;
+  team_one_game_three_score?: number;
+  team_one_game_four_score?: number;
+  team_one_game_five_score?: number;
+  team_two_game_one_score?: number;
+  team_two_game_two_score?: number;
+  team_two_game_three_score?: number;
+  team_two_game_four_score?: number;
+  team_two_game_five_score?: number;
+}

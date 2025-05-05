@@ -170,7 +170,7 @@ const SetStatusPlaying = ({
     <View style={styles.mainContainer}>
       <KeyboardAvoidView>
         {loading && !isLoadMore && (
-          <ActivityIndicatorComponent visible={loading} withModal={false} />
+          <ActivityIndicatorComponent visible={loading} />
         )}
         <View style={styles.locationContainer}>
           <>

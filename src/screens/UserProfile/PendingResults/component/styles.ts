@@ -4,6 +4,7 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  CountInt,
   Dimension,
   Flex,
   FlexDirection,
@@ -54,14 +55,13 @@ export const styles = StyleSheet.create({
   playerProfileWrapper: {
     height: Dimension.xSmall3,
     width: Dimension.xSmall3,
-    borderRadius: Dimension.xSmall3 / Radius.radius2,
-    borderWidth: BorderWidth.extraSmall1,
-    borderColor: Color.white,
-    overflow: Overflow.HIDDEN,
   },
   playerProfileStyle: {
     height: Percentages.hundred,
     width: Percentages.hundred,
+    borderRadius: Dimension.xSmall3 / Radius.radius2,
+    borderWidth: BorderWidth.extraSmall1,
+    borderColor: Color.white,
   },
   playerNameText: {
     textAlign: Alignment.center,
@@ -110,8 +110,8 @@ export const styles = StyleSheet.create({
   },
   userStatusIcon: {
     position: Position.absolute,
-    right: Spacing.small5,
-    top: Spacing.large2,
+    right: -CountInt.count2,
+    bottom: CountInt.count0,
   },
   statusButtonText: {
     fontSize: FontSizes.fontMedium1,
@@ -143,5 +143,12 @@ export const styles = StyleSheet.create({
   },
   marginTopXL4: {
     marginTop: Spacing.xxxLarge4,
+  },
+  changeResponseText: {
+    fontSize: FontSizes.fontSmall4,
+    fontFamily: Fonts.interRegular,
+    color: Color.white,
+    textAlign: Alignment.center,
+    marginTop: Spacing.medium3,
   },
 });

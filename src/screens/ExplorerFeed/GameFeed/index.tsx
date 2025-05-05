@@ -13,19 +13,16 @@ import {
 } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import { ArrowRight } from '@assets/images';
-import GameListPopup from '../components/GameListPopup';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import Filters from '@components/Filters';
 import { GameFilterData } from './filterGameData';
 import SignUpModal from '@components/SignUpModal';
 import { useTranslation } from 'react-i18next';
-import { useExploreGame } from '@redux/hooks/useExploreGame';
-import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
-import { BRACKET_PICKUP_PICKLEBALL, EXPLORE_FEED } from '@constants/screens';
+import { BRACKET_PICKUP_PICKLEBALL, EXPLORE_FEED, GAME_DETAILS } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -53,18 +50,16 @@ import PublicGameCard from './PublicGameCard';
 import CalendarDateSelectModal from '@components/CalendarModal';
 import { DateData } from 'react-native-calendars';
 import PaginationFooter from '@components/PaginationFooter';
+import { Labels } from '@constants/labels';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { requestPermission } from '@utils/authUtils';
+import GameFilters from '@components/Filters/GameFilters';
 
 const GameFeed = () => {
-  const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
-  const [selectedLocation, setSelectedLocation] = useState();
-  const [gamesForLoc, setGamesForLoc] = useState([]);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
-  const [courtsData, setCourtData] = useState([]);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [selectedDate, setSelectedDate] = useState<DateData>();
@@ -75,8 +70,8 @@ const GameFeed = () => {
   const [showPermissionGranted, setShowPermissionGranted] = useState(false);
   const [isLocationAccessPopupOpened, setIsLocationAccessPopupOpened] =
     useState(false);
+  const [selectedGameTypes, setSelectedGameTypes] = useState<number[]>([]);
 
-  const { getGameCourtList, nearByGameData } = useExploreGame();
   const isGuestLogin = isGuestUser();
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
@@ -204,11 +199,6 @@ const GameFeed = () => {
     willing_to_travel_miles ?? SliderValues.MIN,
   );
   useEffect(() => {
-    if (location?.latitude && location?.longitude) {
-      getFilteredCourtList(location);
-    }
-  }, [location]);
-  useEffect(() => {
     setRequestLoadMore(false);
   }, [data]);
   useEffect(() => {
@@ -216,21 +206,6 @@ const GameFeed = () => {
       setLocation(searchedLocation);
     }
   }, [searchedLocation]);
-
-  useEffect(() => {
-    if (
-      nearByGameData &&
-      nearByGameData.locations &&
-      nearByGameData.locations.length
-    ) {
-      const courtsForMap = nearByGameData.locations.map(
-        gameLocation => gameLocation.location,
-      );
-      setCourtData(courtsForMap);
-    } else {
-      setCourtData([]);
-    }
-  }, [nearByGameData]);
 
   const clearFilter = () => {
     GameFilterData.map(filters => {
@@ -254,8 +229,15 @@ const GameFeed = () => {
     });
   };
 
+  const openMySchedule = () => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+    }
+  };
+
   const handleClose = () => {
-    getFilteredCourtList(location);
+    // getFilteredCourtList(location);
     setIsVisibleGamesFilter(false);
   };
 
@@ -274,7 +256,6 @@ const GameFeed = () => {
     }
     if (location?.latitude && location?.longitude) {
       const extraParam = `radius=${sliderValue}${filterParam}`;
-      getGameCourtList(location.latitude, location.longitude, extraParam);
     }
   };
 
@@ -330,30 +311,44 @@ const GameFeed = () => {
       />
     ) : null;
 
-  const onSelectLocation = item => {
-    setSelectedLocation(changeApiLocationObj(item.location));
-    setGamesForLoc(item?.games ?? []);
-    setIsVisibleGamesPopup(true);
-    amplitudeTrackEvent(`${item} clicked`, userProps, {
-      screenName: EXPLORE_FEED,
-    });
+  const onPressGameCard = (
+    gameId: string,
+    isOrganizer: boolean,
+    gameDayId: string,
+  ) => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    }
+    else{
+      navigate(GAME_DETAILS, {
+        gameId: gameId,
+        isOrganizer: isOrganizer,
+        gameDayId: gameDayId,
+        routeFrom: Labels.exploreScreen.nearByGames,
+      });
+    }
   };
 
   const renderGame = ({ item }) => {
-    return <PublicGameCard item={item} />;
+    return <PublicGameCard 
+      item={item} 
+      onPressGameCard={()=>onPressGameCard(item?.uuid, item?.is_organizer, item?.next_game_day_id)} 
+    />;
   };
 
   const listViewContent = () => (
     <View style={styles.listView}>
       <View style={styles.header}>
-        <View style={styles.headerView}>
+        <TouchableOpacity
+        onPress={openMySchedule}
+         style={styles.headerView}>
           <Text
             content="Labels.homeFeed.MySchedule"
             style={styles.headingText}
           />
           <ArrowRight />
-        </View>
-        <TouchableOpacity onPress={() => navigate(BRACKET_PICKUP_PICKLEBALL)}>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={createGame}>
           <Text
             content={'Labels.homeFeed.AddGame'}
             style={[styles.headingText, { color: Color.arcticLime }]}
@@ -383,7 +378,7 @@ const GameFeed = () => {
       <CustomMap
         location={location}
         radius={MapRadius}
-        courts={courtsData ?? []}
+        courts={[]}
         showBottomSheet={true}
         favCourtIds={[]}
         isFullScreenMap={true}
@@ -424,26 +419,24 @@ const GameFeed = () => {
           </View>
         </>
       )}
-      {isVisibleGamesPopup ? (
-        <GameListPopup
-          filterData={GameFilterData}
-          selectedLocation={selectedLocation}
-          handleClose={() => setIsVisibleGamesPopup(false)}
-          showSignupModal={() => setShowGuestModal(true)}
-          gameList={gamesForLoc}
-        />
-      ) : null}
       {isVisibleGamesFilter ? (
-        <Filters
-          filterData={GameFilterData}
-          handleClose={handleClose}
-          SkillLevelRangeData={ratingRangeData}
-          setRatingRangeData={setRatingRangeData}
-          isMultiSelection={true}
-          sliderValue={sliderValue}
+        // <Filters
+        //   filterData={GameFilterData}
+        //   handleClose={handleClose}
+        //   SkillLevelRangeData={ratingRangeData}
+        //   setRatingRangeData={setRatingRangeData}
+        //   isMultiSelection={true}
+        //   sliderValue={sliderValue}
+        //   setSliderValue={setSliderValue}
+        //   setSkillLevel={setSkillLevel}
+        //   clearFilter={clearFilter}
+        // />
+        <GameFilters 
+           sliderValue={sliderValue}
           setSliderValue={setSliderValue}
-          setSkillLevel={setSkillLevel}
-          clearFilter={clearFilter}
+          handleClose={handleClose}
+          selectedGameTypes={selectedGameTypes}
+          setSelectedGameTypes={setSelectedGameTypes}
         />
       ) : null}
       {showGuestModal ? (

@@ -60,6 +60,11 @@ export const getEventsTourneyApi = async (
   return response;
 };
 
+export const getMyGroupsApi = async () => {
+  const response = await getData(API_ENDPOINTS.MY_GROUPS);
+  return response;
+};
+
 export const getUpcomingGameApi = async (params: UpcomingGameParams) => {
   try {
     const url = `${API_ENDPOINTS.UPCOMING_GAME}?page=${params?.page}&limit=${params?.limit}`;
@@ -79,6 +84,8 @@ export const getPickupUpcomingGameApi = async (
 };
 
 export const homeFeedStatsApi = async ({ lat, long }) => {
-  const response = await getData(`${API_ENDPOINTS.HOME_FEED_STATS}?lat=${lat}&long=${long}`);
+  const response = await getData(
+    `${API_ENDPOINTS.HOME_FEED_STATS}?lat=${lat}&long=${long}`,
+  );
   return response;
 };

@@ -1,19 +1,15 @@
-import React, { useEffect, useState, useMemo, useCallback, memo } from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import React, { useEffect, useState, useCallback, memo } from 'react';
+import { View } from 'react-native';
 import { useSelector } from 'react-redux';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import Text from '../../components/Text';
-import { CloseYellow } from '@assets/images';
 import { Labels } from '@constants/labels';
 import { CourtFilterSliderValues } from '@enums/ENUM';
 import { RootState } from '@redux/store';
 import { CourtFiltersProps } from '@apis/Types';
 import globalStyles from '@styles/globalStyles';
 import {
-  FontSizes,
-  Fonts,
-  HitSlop,
   Length,
   TimeInSeconds,
 } from '../../constants/common';
@@ -28,6 +24,7 @@ import {
 } from '../../data/DummyDataList';
 import { useAmenities } from '@redux/hooks/useAmenities';
 import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
+import FilterHeader from './FilterHeader';
 
 const CourtFilters = ({
   handleClose,
@@ -126,36 +123,10 @@ const CourtFilters = ({
     <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
         <View style={[globalStyles.modalView, styles.modalHeight]}>
-          <View style={styles.topHeadingView}>
-            <View style={styles.headingTitleView}>
-              <Text
-                content={'Labels.exploreCourtScreen.Filters'}
-                fontFamily={Fonts.workSansSemiBold}
-                fontSize={FontSizes.fontMedium5}
-              />
-              <View style={styles.clearFiltersWrapper}>
-                <TouchableOpacity onPress={clearSelections}>
-                  <Text
-                    content={'Labels.exploreCourtScreen.ClearFilters'}
-                    fontFamily={Fonts.sfProSemibold}
-                    fontSize={FontSizes.fontSmall4}
-                    style={styles.countStyle}
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={handleClose}
-                  hitSlop={{
-                    top: HitSlop.hitSlop30,
-                    bottom: HitSlop.hitSlop30,
-                    left: HitSlop.hitSlop50,
-                    right: HitSlop.hitSlop50,
-                  }}
-                  style={styles.closeImgStyle}>
-                  <CloseYellow />
-                </TouchableOpacity>
-              </View>
-            </View>
-          </View>
+          <FilterHeader
+            handleClose={handleClose}
+            clearSelections={clearSelections}
+          />
           <ScrollView style={styles.container}>
             <View style={styles.bottomTexts}>
               <Text

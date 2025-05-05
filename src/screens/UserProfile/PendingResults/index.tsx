@@ -1,19 +1,80 @@
-import { useState } from 'react';
+import { useEffect } from 'react';
 import { SafeAreaView, View } from 'react-native';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
 import { FlatList } from 'react-native-gesture-handler';
-import { dummyPendingResults } from '../../../data/DummyDataList';
 import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
 import { styles } from './styles';
 import ResultScoreCard from './component/ResultScoreCard';
+import usePendingResult from '@redux/hooks/usePendingResult';
+import moment from 'moment';
+import { pendingResultMatchModal } from '../../../models/pendingResultMatchModal';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
+import {
+  BracketFormatEnum,
+  PlayerConfirmation,
+  PlayerConfirmationPosition,
+  PlayerConfirmationStatus,
+} from '@enums/ENUM';
+import usePendingResultStatus from '@redux/hooks/usePendingResultStatus';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import NoDataComponent from '@components/NoDataComponent';
+import { CountInt, DateFormat } from '@constants/common';
+import { DATE_FORMATS } from '@constants/formats';
 
 const PendingResults = () => {
-  const [isVisible, setIsVisible] = useState(false);
+  const { pendingResultData, pendingResultLoading, getPendingResult } =
+    usePendingResult();
+
+  const { pendingResultStatusData, pendingResultStatusChange } =
+    usePendingResultStatus();
+
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+  useEffect(() => {
+    getPendingResult();
+  }, [pendingResultStatusData]);
+
+  let updateMatchesData = pendingResultData
+    ? pendingResultMatchModal(pendingResultData)
+    : [];
+
+  const onConfirmResult = (val: number, item: any) => {
+    const playerUUID = userData?.uuid;
+    const allPlayers = item?.allPlayerStatus;
+    const myIndex = allPlayers.findIndex(
+      player => player.userId === playerUUID,
+    );
+    let playerKey = '';
+
+    switch (myIndex) {
+      case CountInt.count0:
+        playerKey = PlayerConfirmationPosition.TEAM_ONE_PLAYER_ONE;
+        break;
+      case CountInt.count1:
+        playerKey = PlayerConfirmationPosition.TEAM_ONE_PLAYER_TWO;
+        break;
+      case CountInt.count2:
+        playerKey = PlayerConfirmationPosition.TEAM_TWO_PLAYER_ONE;
+        break;
+      case CountInt.count3:
+        playerKey = PlayerConfirmationPosition.TEAM_TWO_PLAYER_TWO;
+        break;
+      default:
+        playerKey = PlayerConfirmationPosition.TEAM_ONE_PLAYER_ONE;
+    }
+    const data = {
+      [playerKey]: val,
+    };
+    pendingResultStatusChange(item?.matchUUID, data);
+  };
 
   return (
     <SafeAreaView style={styles.safeAreaStyle}>
+      <ActivityIndicatorComponent visible={pendingResultLoading} />
       <Header
         goBack={goBack}
         titleStyle={globalStyles.headerTitle}
@@ -22,8 +83,9 @@ const PendingResults = () => {
       />
       <View style={styles.listContainer}>
         <FlatList
-          data={dummyPendingResults}
-          keyExtractor={item => item.id}
+          data={updateMatchesData}
+          keyExtractor={item => item.matchUUID}
+          showsVerticalScrollIndicator={false}
           ListHeaderComponent={
             <View>
               <Text
@@ -34,23 +96,52 @@ const PendingResults = () => {
                 content={'Labels.brackets.pendingResultsDesc'}
                 style={styles.descText}
               />
-              <Text
-                content={'Labels.brackets.confirmScoreText'}
-                style={[styles.descText, styles.marginTopL2]}
-              />
+              {pendingResultLoading ? null : (
+                <Text
+                  content={
+                    updateMatchesData.length > 0
+                      ? 'Labels.brackets.confirmScoreText'
+                      : ''
+                  }
+                  style={[styles.descText, styles.marginTopL2]}
+                />
+              )}
             </View>
           }
-          renderItem={({ item }) => (
-            <ResultScoreCard
-              date={item.date}
-              time={item.time}
-              location={item.location}
-              scores={item.scores}
-              team1={item.team1}
-              team2={item.team2}
-              myResponse={item.myResponse}
-            />
-          )}
+          renderItem={({ item }) => {
+            const myPlayerStatus = item?.allPlayerStatus.find(
+              (player: { userId: string; status: string }) =>
+                player.userId === userData?.uuid,
+            );
+            const myResponse =
+              myPlayerStatus?.status ===
+              PlayerConfirmationStatus.UNDEFINED_CONFIRMATION_STATUS
+                ? PlayerConfirmation.NOT_CONFIRMED
+                : PlayerConfirmation.CONFIRMED;
+            return (
+              <ResultScoreCard
+                date={moment(item?.date_time).format(DATE_FORMATS.dddDDMMMM)}
+                time={moment(item?.date_time).format(DateFormat.HH_MM_A)}
+                location={item?.locationName}
+                scores={item?.scores}
+                team1={item?.team1}
+                team2={item?.team2}
+                myResponse={myResponse}
+                myResponseStatus={myPlayerStatus?.status}
+                onConfirmResult={(val: number) => onConfirmResult(val, item)}
+                gameType={
+                  item?.format_id == CountInt.count1
+                    ? BracketFormatEnum.DOUBLES
+                    : BracketFormatEnum.SINGLES
+                }
+              />
+            );
+          }}
+          ListEmptyComponent={
+            pendingResultLoading ? null : (
+              <NoDataComponent noDataText="Labels.brackets.noPendingResults" />
+            )
+          }
         />
       </View>
     </SafeAreaView>

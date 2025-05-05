@@ -1,12 +1,11 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, PanResponder } from 'react-native';
 import debounce from 'lodash.debounce';
-import { Height, PAYWALL_OFFERINGS, Timeout, Width, windowWidth } from '@constants/common';
+import { Dimension, Height, PAYWALL_OFFERINGS, Timeout, Width, windowWidth } from '@constants/common';
 import { createStyles } from './styles';
 import { SliderValues } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { presentPaywall } from '@utils/presentPaywall';
-import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { usePaywall } from '@hooks/usePaywall';
 
 interface SliderProps {
   min?: number;
@@ -25,20 +24,25 @@ const Slider = ({
 }: SliderProps) => {
   const [value, setValue] = useState(initialValue);
   const trackWidth = windowWidth - Width.width50;
-  const thumbSize = Height.height30;
+  const thumbSize = Dimension.xxSmall4;
   const { theme } = useTheme();
   const styles = createStyles(theme);
-  const { currentOffering } = useRevenueCatHook();
+  const { triggerPaywall } = usePaywall();
+  
   
   const debouncedUpdate = useCallback(
     debounce(async (newValue: number) => {
       if (onValueChange) {
-        // TODO: just for the testing purpose trigger the paywall
-        // time being commenting out and actual functionality will add lateron
-        // if(newValue > 80){
-        //   const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.SEARCH_DISTANCE);
-        // }
-        onValueChange(newValue);
+        if (newValue > 80) {
+          triggerPaywall({
+            offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
+            onAlreadySubscribed: () => {
+              onValueChange(newValue);
+            },
+          });
+        } else {
+          onValueChange(newValue); 
+        }
       }
     }, Timeout.timeout100),
     [onValueChange],
@@ -66,7 +70,7 @@ const Slider = ({
 
   const leftPos = () => {
     const left = ((value - min) / (max - min)) * trackWidth - thumbSize / 2;
-    return Math.max(0, Math.min(left, trackWidth - thumbSize + Height.height1));
+    return Math.max(0, Math.min(left, trackWidth + Height.height1));
   };
 
   const filledTrack = () => {

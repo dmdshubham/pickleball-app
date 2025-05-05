@@ -150,6 +150,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     checkBoxView: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
+      marginLeft: Spacing.small2,
     },
     width120: { width: 120 },
     rowInputWrapper: {
@@ -233,4 +234,23 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.large3,
       marginBottom: Spacing.small2,
     },
+    dropDownStyle: {
+      height: Spacing.xxxLarge4,
+      borderBottomColor: Color.dimGray,
+      borderBottomWidth: BorderWidth.small1,
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.shadowGray,
+      paddingHorizontal: Spacing.large2,
+      borderRadius: BorderRadius.medium2,
+    },
+    placeholderStyle: {
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.interRegular,
+    },
+    datePicker: {
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      marginBottom: Spacing.small4,
+    },
+    width30: { width: Percentages.percent30 },
   });

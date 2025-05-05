@@ -4,7 +4,7 @@ import { LocationProps } from '@screens/HomeFeed/NearbyTab/hooks/useFriendsPlayi
 import { FriendsApiParam } from '@apis/Types';
 
 export const friendsLookingToPlayApi = async (friendsApiParam: FriendsApiParam) => {
-  const url = `${API_ENDPOINTS.GET_LOOKING_TO_PLAY}?page=${friendsApiParam.page ?? 1}&limit=10&lat=${friendsApiParam.lat}&long=${friendsApiParam.long}&radius=200`;
+  const url = `${API_ENDPOINTS.GET_LOOKING_TO_PLAY}?page=${friendsApiParam.page ?? 1}&limit=10&lat=${friendsApiParam.lat}&long=${friendsApiParam.long}&radius=200${friendsApiParam.filterParam ?? ""}`;
   const response = await getData(url);
   return response;
 };

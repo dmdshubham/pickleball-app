@@ -1,5 +1,5 @@
 import API_ENDPOINTS, { LOCATION_ENDPOINT } from '@apis/Config/apiEndpoints';
-import { getData, postData } from '@apis/Config/commonRequests';
+import { getData, postData, putData } from '@apis/Config/commonRequests';
 import { SearchLocationParamsProps } from '@apis/Types';
 import { Length, MapRadius } from '@constants/common';
 import { calculateRadiusInMeter } from '@utils/commonUtils';
@@ -73,6 +73,11 @@ export const getCourtsNetlinesSurfaces = async () => {
 
 export const postCourtDetails = async params => {
   const response = await postData(API_ENDPOINTS.ADD_COURT, params);
+  return response;
+};
+
+export const updateCourtDetail = async params => {
+  const response = await putData(`${LOCATION_ENDPOINT}/${params?.location_id}`, params);
   return response;
 };
 

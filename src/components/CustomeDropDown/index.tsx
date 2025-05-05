@@ -60,7 +60,7 @@ const CustomeDropDown = ({
         )
       }
       renderItem={renderItem}
-      showsVerticalScrollIndicator={false}
+      showsVerticalScrollIndicator={true}
       keyboardAvoiding={true}
       {...rest}
     />

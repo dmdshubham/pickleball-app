@@ -50,9 +50,10 @@ const SelectFormat = () => {
         break;
     }
   };
-  const _handleRecordGameOptions = (val: String) => {
+  const _handleRecordGameOptions = (val: string, formatId: number) => {
     navigate(screens.RECORD_GAME_SCREEN, {
       titleName: val,
+      gameFormatId: formatId,
     });
   };
 
@@ -114,7 +115,7 @@ const SelectFormat = () => {
                   } else if (
                     pickupGameOption === BracketBuilderEnum.RECORD_A_GAME
                   ) {
-                    _handleRecordGameOptions(item.title);
+                    _handleRecordGameOptions(item?.title, item?.format_id);
                   } else {
                     __handleSchedulePickupOptions(item.title, item.id);
                   }
