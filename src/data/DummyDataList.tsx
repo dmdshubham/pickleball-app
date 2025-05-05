@@ -1652,7 +1652,6 @@ export const gameData = [
 ];
 
 export const courtAccessItems = [
-  { id: 'unknown', name: 'Unknown ' },
   { id: 'free', name: 'Free' },
   { id: 'membership required', name: 'Membership Required' },
   {
