@@ -633,7 +633,7 @@ const RecordYourGames = () => {
   const listEmptyComponent = () => {
     return isRecordGameComplete ? (
       <>
-        <View style={recordYourGameStyles.emptyListMessageContainer}>
+        <View>
           <Text
             color={Color.dimGray}
             fontSize={FontSizes.fontMedium2}
