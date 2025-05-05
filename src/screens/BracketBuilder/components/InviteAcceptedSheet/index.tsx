@@ -101,9 +101,6 @@ export const InviteAcceptedSheet = ({
               lineHeight={Spacing.large3}
             />
           </View>
-          <TouchableOpacity onPress={onPressClose}>
-            <CrossIcon />
-          </TouchableOpacity>
         </View>
         <View style={styles.sheetContentWrapper}>
           <Text
@@ -262,12 +259,9 @@ export const PublicInviteAcceptedSheet = ({
               lineHeight={Spacing.large3}
             />
           </View>
-          <TouchableOpacity onPress={onPressClose}>
-            <CrossIcon />
-          </TouchableOpacity>
         </View>
         <View style={styles.sheetContentWrapper}>
-          <View style={styles.rowContainer}>
+          <View>
             <Text
               fontFamily={Fonts.sfProMedium}
               fontSize={FontSizes.fontMedium1}

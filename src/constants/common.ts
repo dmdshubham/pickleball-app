@@ -91,7 +91,6 @@ export enum Color {
   orangeLogo = '#FF6600',
   lightOrangeLogo = '#FF692E',
   redLogo = '#F63D68',
-  transparent = 'transparent',
 }
 
 export enum POSITION {
@@ -999,6 +998,7 @@ export enum ToastEnumType {
   error = 'error',
   info = 'info',
   warning = 'warning',
+  modal = 'modal'
 }
 
 export const HitSlop = {

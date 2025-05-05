@@ -210,6 +210,7 @@ const inviteToGameSlice = createSlice({
           action?.payload?.response?.error,
           ToastEnumType.error,
           Timeout.timeout2Sec,
+          ToastEnumType.modal,
         );
         state.scanQrResponse = null;
       });

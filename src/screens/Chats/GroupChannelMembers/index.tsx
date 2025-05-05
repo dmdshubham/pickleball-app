@@ -13,7 +13,12 @@ import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import styles from './styles';
 import { SendbirdUser } from '@sendbird/uikit-utils';
 import Text from '@components/Text';
-import { ChatEnum, Color, Timeout, ToastEnumType } from '@constants/common';
+import {
+  ChatEnum,
+  Color,
+  Timeout,
+  ToastEnumType,
+} from '@constants/common';
 import { useBottomSheet } from '@sendbird/uikit-react-native-foundation';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -48,7 +53,10 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
     ),
   });
 
-  const handleUserAction = (user: SendbirdUser, action: ChatEnum.ban | ChatEnum.mute) => {
+  const handleUserAction = (
+    user: SendbirdUser,
+    action: ChatEnum.ban | ChatEnum.mute,
+  ) => {
     if (action === ChatEnum.ban) {
       setSelectedUser(user);
       setShowConfirmation(true);
@@ -65,7 +73,12 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
     try {
       await channel?.banUser(selectedUser, -1, ChatEnum.ban); // -1 is for permanent ban
     } catch (error) {
-      ShowGlobalToast(t('Alert.banUserError'), ToastEnumType.error, Timeout.timeout3Sec);
+      ShowGlobalToast(
+        t('Alert.banUserError'),
+        ToastEnumType.error,
+        Timeout.timeout3Sec,
+        ToastEnumType.modal,
+      );
     } finally {
       setShowConfirmation(false);
       setSelectedUser(null);
@@ -76,7 +89,12 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
     try {
       await channel?.muteUser(user, -1, ChatEnum.mute);
     } catch (error) {
-      ShowGlobalToast(t('Alert.muteUserError'), ToastEnumType.error, Timeout.timeout3Sec);
+      ShowGlobalToast(
+        t('Alert.muteUserError'),
+        ToastEnumType.error,
+        Timeout.timeout3Sec,
+        ToastEnumType.modal,
+      );
     }
   };
 
@@ -88,7 +106,10 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
           titleColor: Color.red,
           onPress: () => handleUserAction(user, ChatEnum.ban),
         },
-        { title: Labels.chatFeed.Mute, onPress: () => handleUserAction(user, ChatEnum.mute) },
+        {
+          title: Labels.chatFeed.Mute,
+          onPress: () => handleUserAction(user, ChatEnum.mute),
+        },
       ],
     });
 
@@ -137,7 +158,7 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
         channel={channel}
         onPressHeaderLeft={navigateToBack}
         onPressHeaderRight={navigateToGroupChannelInvite}
-        renderUser={(user) => renderAllUser(user)}
+        renderUser={user => renderAllUser(user)}
       />
 
       {showConfirmation && (

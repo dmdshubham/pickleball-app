@@ -11,6 +11,7 @@ import {
   Color,
   CountInt,
   DateFormat,
+  Durations,
   Fonts,
   FontSizes,
   IconSize,
@@ -180,6 +181,8 @@ const CreateAndPlay = () => {
       ShowGlobalToast(
         'Labels.toast.createPlayNowLocationRequire',
         ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
       );
       return;
     }
@@ -237,10 +240,9 @@ const CreateAndPlay = () => {
     setOpenDuplicateAlert(false);
   };
 
-
   const handlePaywall = (
     offeringKey: string,
-    onAlreadySubscribed: () => void
+    onAlreadySubscribed: () => void,
   ) => {
     triggerPaywall({
       offeringKey,
@@ -248,11 +250,11 @@ const CreateAndPlay = () => {
     });
   };
 
-   const onPrivetToggle = async (isEnabled: boolean) => {
-      handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES, () => {
-        setIsPrivate(isEnabled);
-      });
-    };
+  const onPrivetToggle = async (isEnabled: boolean) => {
+    handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES, () => {
+      setIsPrivate(isEnabled);
+    });
+  };
 
   return (
     <CommonSafeAreaView style={createAndPlayStyles.safeArea}>

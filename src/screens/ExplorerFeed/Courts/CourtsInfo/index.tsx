@@ -19,8 +19,6 @@ import { RouteProp, useRoute } from '@react-navigation/native';
 import CourtEdit from '@assets/images/courtEdit';
 import { Timeout } from '@constants/common';
 import { Labels } from '@constants/labels';
-import { useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
@@ -33,18 +31,22 @@ const CourtsInfo = () => {
   const handleTabPress = (tabId: TabId) => {
     setActiveTabId(tabId);
   };
-  const { userData } = useSelector(
-    (state: RootState) => state?.reducer?.getUserDetails,
-  );
 
   const [isEditEnable, setIsEditEnable] = useState(false);
 
   const renderTabContent = () => {
     switch (activeTabId) {
       case CourtDetailTabsEnum.details:
-        return <CourtDetail setIsEditEnable={setIsEditEnable} />;
+        return (
+          <CourtDetail
+            activeTabId={activeTabId}
+            setIsEditEnable={setIsEditEnable}
+          />
+        );
       case CourtDetailTabsEnum.schedule:
-        return <CourtSchedule />;
+        return (
+          <CourtSchedule courtId={courtId} setIsEditEnable={setIsEditEnable} />
+        );
       case CourtDetailTabsEnum.chat:
         return <ComingUp />;
       default:

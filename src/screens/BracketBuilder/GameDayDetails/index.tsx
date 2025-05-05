@@ -119,7 +119,7 @@ const GameDayDetails = () => {
           viewPosition: CountInt.count0,
         });
       }
-    }, Timeout.timeout100);
+    }, Timeout.timeout1Sec);
   }, []);
 
   const itemSeparatorComponent = () => (
@@ -200,9 +200,9 @@ const GameDayDetails = () => {
               const formattedDay = moment(item?.start_time).format(
                 DateFormat.dddd_D,
               );
-              const formattedTime = moment(item?.start_time).tz(deviceTimezone).format(
-                DateFormat.H_MM_A_Z,
-              );
+              const formattedTime = moment(item?.start_time)
+                .tz(deviceTimezone)
+                .format(DateFormat.H_MM_A_Z);
               return (
                 <TouchableOpacity
                   onPress={() => _HandleGameDayPress(item?.uuid)}

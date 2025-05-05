@@ -308,6 +308,36 @@ export const toastStyles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontWeight: FontWeight.medium,
   },
+
+  modalBackdrop: {
+    flex: Flex.flex1,
+    backgroundColor: Color.transparentLightBlack,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+  },
+  modalContainer: {
+    width: Percentages.percent85,
+    backgroundColor: Color.black,
+    borderRadius: BorderRadius.medium4,
+    padding: Spacing.large3,
+  },
+  modalTitle: {
+    marginBottom: Spacing.medium2,
+  },
+  modalMessage: {
+    marginBottom: Spacing.large3,
+  },
+  errorImageWrapper: {
+    alignSelf: Alignment.center,
+  },
+  blurViewStyle: {
+    position: Position.absolute,
+    top: Spacing.xxSmall,
+    left: Spacing.xxSmall,
+    bottom: Spacing.xxSmall,
+    right: Spacing.xxSmall,
+    backgroundColor: Color.shadedGray,
+  },
 });
 
 export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>

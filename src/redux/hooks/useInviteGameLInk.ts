@@ -10,7 +10,7 @@ import { Status } from '@enums/ENUM';
 import { changeApiGameObj } from '../../models/gameModel';
 import { GameInviteLink } from '../../data/DummyDataList';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { ToastEnumType } from '@constants/common';
+import { Durations, ToastEnumType } from '@constants/common';
 
 export const useInviteGameLink = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -20,20 +20,33 @@ export const useInviteGameLink = () => {
       const gameJoinCode = url.replace(GameInviteLink, '');
       dispatch(joinGame(gameJoinCode)).then(response => {
         if (response?.meta?.requestStatus === Status.FULLFILLED) {
-          if(response?.payload?.response && response?.payload?.response?.message){
+          if (
+            response?.payload?.response &&
+            response?.payload?.response?.message
+          ) {
             navigate(screens.GAME_INFO, {
               gameDetails: changeApiGameObj(response?.payload?.response?.game),
             });
-            ShowGlobalToast(response?.payload?.response?.message, ToastEnumType.success)
-          }
-          else{
-          navigate(screens.GAME_INFO, {
-            gameDetails: changeApiGameObj(response?.payload?.response),
-          });
-            ShowGlobalToast('Labels.gameScreen.gameJoined', ToastEnumType.success)
+            ShowGlobalToast(
+              response?.payload?.response?.message,
+              ToastEnumType.success,
+            );
+          } else {
+            navigate(screens.GAME_INFO, {
+              gameDetails: changeApiGameObj(response?.payload?.response),
+            });
+            ShowGlobalToast(
+              'Labels.gameScreen.gameJoined',
+              ToastEnumType.success,
+            );
           }
         } else if (response?.payload?.status === Status.STATUS409) {
-          ShowGlobalToast('Alert.memberAlreadyExists', ToastEnumType.error)
+          ShowGlobalToast(
+            'Alert.memberAlreadyExists',
+            ToastEnumType.error,
+            Durations.Intermidiate,
+            ToastEnumType.modal,
+          );
         }
       });
     } else {

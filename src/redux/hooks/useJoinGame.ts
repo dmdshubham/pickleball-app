@@ -3,7 +3,7 @@ import { joinGame, resetjoinGameData } from '@redux/reducers/joinGameSlice';
 import { AppDispatch, RootState } from '@redux/store';
 import { errorMessage } from '@constants/errorMessage';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { ToastEnumType } from '@constants/common';
+import { Durations, ToastEnumType } from '@constants/common';
 import { useEffect } from 'react';
 
 export const useJoinGame = () => {
@@ -20,11 +20,15 @@ export const useJoinGame = () => {
   }, [joinGameData]);
 
   const joinGameWithCode = (joiningCode: string) => {
-    if(joiningCode){
+    if (joiningCode) {
       dispatch(joinGame(joiningCode));
-    }
-    else{
-      ShowGlobalToast(errorMessage.NO_JOINING_CODE, ToastEnumType.error)
+    } else {
+      ShowGlobalToast(
+        errorMessage.NO_JOINING_CODE,
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     }
   };
 

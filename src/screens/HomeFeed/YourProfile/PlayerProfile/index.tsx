@@ -1,6 +1,6 @@
 import DropdownList from '@components/DropdownList';
 import Text from '@components/Text';
-import { Color, MapRadius, ToastEnumType } from '@constants/common';
+import { Color, Durations, MapRadius, ToastEnumType } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import { Pressable, View } from 'react-native';
 import { styles } from '../styles';
@@ -126,7 +126,12 @@ const PlayerProfile = ({
             onUpdateLocation(details);
           }}
           onFail={error => {
-            ShowGlobalToast(error, ToastEnumType.error);
+            ShowGlobalToast(
+              error,
+              ToastEnumType.error,
+              Durations.High,
+              ToastEnumType.modal,
+            );
           }}
           query={{
             key: `${Config.GOOOGLE_KEY}`,

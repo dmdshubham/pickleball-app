@@ -980,10 +980,10 @@ export const schedulePickupGames = [
 ];
 
 export const filterGameTypeOptions = [
-  { id: '1', name: BracketFormatEnum.SCRAMBLE },
-  { id: '2', name: BracketFormatEnum.ROUND_ROBIN },
-  { id: '3', name: BracketFormatEnum.KING_OF_THE_COURT },
-  { id: '4', name: BracketFormatEnum.DUPR_RATING_SESSION },
+  { id: 1, name: BracketFormatEnum.SCRAMBLE },
+  { id: 2, name: BracketFormatEnum.ROUND_ROBIN },
+  { id: 3, name: BracketFormatEnum.KING_OF_THE_COURT },
+  { id: 4, name: BracketFormatEnum.DUPR_RATING_SESSION },
 ];
 
 export const iconMapForPickupGame: Record<string, React.FC> = {
@@ -1993,6 +1993,15 @@ export const scheduleCourt = [
   },
 ];
 
+export const daysOfWeek = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
 export const months = [
   { label: 'Jan', value: 1 },
   { label: 'Feb', value: 2 },

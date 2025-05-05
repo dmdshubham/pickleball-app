@@ -8,7 +8,7 @@ import SaveCourtImageModal from '../SaveCourtImage';
 import { ADD_NEW_COURT } from '@constants/screens';
 import { profilePicUtil } from '@utils/commonUtils';
 import { useCourtPic } from '@redux/hooks/useCourtImage';
-import { Alignment, Color } from '@constants/common';
+import { Alignment, Color, ResizeMode } from '@constants/common';
 
 const UploadCourtImage = ({ selected }) => {
   const handleClose = () => setModalVisible(false);
@@ -38,7 +38,7 @@ const UploadCourtImage = ({ selected }) => {
           {courtPic?.length > 0 && isSaveClicked ? (
             <Image
               style={styles.imageStyle}
-              resizeMode={Alignment.stretch}
+              resizeMode={ResizeMode.contain}
               source={{ uri: courtPic }}
             />
           ) : (
