@@ -66,6 +66,9 @@ import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
 import UpdateRecordGameScore from '@screens/BracketBuilder/updateRecordGameScore';
 import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
 import BracketsNavigator from './BracketsNavigator';
+import GroupChannelList from '@screens/Chats/GroupChannelList';
+import CourtChannelList from '@screens/Chats/CourtChannelList';
+import PrivateChannelList from '@screens/Chats/PrivateChannelList';
 
 const AppStack = createStackNavigator();
 
@@ -264,6 +267,12 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.BRACKET_PICKUP_PICKLEBALL}
         component={BracketsNavigator}
+      />
+      <AppStack.Screen name={screens.GROUP_CHAT} component={GroupChannelList} />
+      <AppStack.Screen name={screens.COURT_CHAT} component={CourtChannelList} />
+      <AppStack.Screen
+        name={screens.PRIVATE_CHAT}
+        component={PrivateChannelList}
       />
     </AppStack.Navigator>
   );

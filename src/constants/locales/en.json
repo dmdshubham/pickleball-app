@@ -786,7 +786,12 @@
       "noChannels": "No channels",
       "startChat": "Start new chat",
       "selectFriend": "Select Friend",
-      "chatQrDescription": "Whoever scans this QR code will be invited to"
+      "chatQrDescription": "Whoever scans this QR code will be invited to",
+      "directChats":"Direct Chats",
+      "clubsCourtsChats":"Clubs & Courts Chats",
+      "groupChats":"Group Chats",
+      "showFavorites":"Show Favorites",
+      "showMyGroups":"Show My Groups"
     },
     "resetPassword": {
       "Reset_Password_Header": "Great. You’ve got a couple of options.",

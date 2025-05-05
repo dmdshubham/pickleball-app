@@ -8,6 +8,7 @@ import { useLocalization } from '@sendbird/uikit-react-native';
 import globalStyles from '@styles/globalStyles';
 import { ChatEnum, Length, Spacing } from '@constants/common';
 import { GroupListProps } from './type';
+import { t } from 'i18next';
 
 const GroupList = ({
   channel,
@@ -19,7 +20,7 @@ const GroupList = ({
   channelCoverUrl,
 }: GroupListProps) => {
   const { STRINGS } = useLocalization();
-  
+
   let imageUrl =
     channel?.customType === ChatEnum.PrivateChat
       ? channelCoverUrl
@@ -28,7 +29,7 @@ const GroupList = ({
   const channelUrl = imageUrl?.includes('https')
     ? { uri: imageUrl }
     : CHAT_USER_DEFAULT_PIC;
-    
+
   return (
     <>
       <Pressable
@@ -54,6 +55,12 @@ const GroupList = ({
               style={styles.timetext}
             />
           </View>
+          <Text
+            content={
+              channel?.members?.length + ' ' + t('Labels.chatFeed.members')
+            }
+            style={styles.membersText}
+          />
           <View style={styles.spaceBetweenView}>
             <Text content={lastMessage} style={styles.channelLastMessage} />
             {unreadMessageCount > Length.length0 ? (
