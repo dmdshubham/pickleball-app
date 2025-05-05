@@ -25,7 +25,6 @@ import FriendsFilter from '@components/Filters/FriendsFilter';
 import { SliderValues } from '@enums/ENUM';
 
 const LookingToPlay = () => {
-  const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
   const [isListView, setIsListView] = useState<boolean>(true);
   const [location, setLocation] = useState(null);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
@@ -60,11 +59,7 @@ const LookingToPlay = () => {
 
   useEffect(() => {
     if (location?.latitude && location?.longitude) {
-      getFriendsLookingToPlay({
-        lat: location?.latitude,
-        long: location?.longitude,
-        page: CountInt.count1,
-      });
+      getFilteredPlayerLookingToPlay()
     }
   }, [location]);
 
@@ -85,11 +80,7 @@ const LookingToPlay = () => {
     if (!isLoadingMore) {
       if (pageNum < friendsLookingToPlayData?.total_pages) {
         setIsLoadingMore(true);
-        getFriendsLookingToPlay({
-          lat: location?.latitude,
-          long: location?.longitude,
-          page: pageNum + 1,
-        });
+        getFilteredPlayerLookingToPlay(pageNum + 1);
         setTimeout(() => {
           setIsLoadingMore(false);
         }, Timeout.Timeout700);
@@ -97,7 +88,7 @@ const LookingToPlay = () => {
     }
   };
 
-  const handleClose = () => {
+  const getFilterParams = () => {
     let filterParam = '';
     if(selectedGender?.length){
       filterParam += `&gender=${selectedGender[0]}`;
@@ -108,13 +99,21 @@ const LookingToPlay = () => {
     if(ratingRange?.length){
       filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
     }
-    
+    return filterParam;
+  }
+
+  const getFilteredPlayerLookingToPlay = (pageNum = CountInt.count1) => {
+    const filterParam = getFilterParams();
     getFriendsLookingToPlay({
       lat: location?.latitude,
       long: location?.longitude,
-      page: CountInt.count1,
+      page: pageNum,
       filterParam,
     });
+  }
+
+  const handleClose = () => {
+    getFilteredPlayerLookingToPlay()
     setIsVisiblePlayerFilter(false);
   };
 
@@ -125,10 +124,8 @@ const LookingToPlay = () => {
     <>
       <CustomSearch
         handleLocationSelect={handleLocationSelect}
-        toggleFilter={() => {
-          setIsVisiblePlayerFilter(true);
-        }}
-        isFilterOpen={isVisibleGamesNear}
+        toggleFilter={() => { setIsVisiblePlayerFilter(true) }}
+        isFilterOpen={isVisiblePlayerFilter}
         toggleListOrMapView={() => {
           setIsComingSoonVisible(true);
         }}

@@ -440,16 +440,6 @@ export const groupSettingsMenu = [
     key: ChatEnum.members,
   },
   {
-    icon: <ChatGameIcon />,
-    label: 'Labels.exploreScreen.Games',
-    key: ChatEnum.games,
-  },
-  {
-    icon: <ChatCourtsIcon strokeWidth={2} />,
-    label: 'Labels.exploreScreen.Courts',
-    key: SliceNames.courts,
-  },
-  {
     icon: <LeaveIcon />,
     label: 'Labels.chatFeed.leaveGroup',
     key: ChatEnum.leaveGroup,
@@ -1652,7 +1642,6 @@ export const gameData = [
 ];
 
 export const courtAccessItems = [
-  { id: 'unknown', name: 'Unknown ' },
   { id: 'free', name: 'Free' },
   { id: 'membership required', name: 'Membership Required' },
   {

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Image, View } from 'react-native';
 import { RouteProp, useIsFocused, useRoute } from '@react-navigation/native';
 
@@ -27,8 +27,7 @@ import {
 } from '@enums/ENUM';
 import CommonAlertModal from '@components/CommonAlertModal';
 import Draggable from '@components/Draggeble';
-import { formatNumber } from '@utils/commonUtils';
-import { goBack, navigate, pop, push } from '@utils/navUtils';
+import { goBack, pop, push } from '@utils/navUtils';
 import * as screens from '@constants/screens';
 import { useRecordGames } from '@redux/hooks/useRecordGames';
 import Header from '@components/Header';
@@ -89,7 +88,7 @@ const RecordYourGames = () => {
   const [newPlayerDetails, setNewPlayerDetails] = useState<
     FriendsDataPropType | undefined
   >();
-  const [data, setData] = useState<swapPlayersData[]>();
+  const [data, setData] = useState<swapPlayersData[]>([]);
   const [alertChildrenType, setAlertChildrenType] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -110,9 +109,9 @@ const RecordYourGames = () => {
     recording_game_uuid: '',
   });
 
-  const recordResultMatches = recordGameMatchList
-    ? updateRecordMatches(recordGameMatchList)
-    : [];
+  const recordResultMatches = useMemo(() => {
+    return recordGameMatchList ? updateRecordMatches(recordGameMatchList) : [];
+  }, [recordGameMatchList]);
 
   const recordGameUuid = get(recordGameMatchList?.results, 'uuid', '');
   const recordGameName = get(recordGameMatchList?.results, 'title', '');
@@ -122,26 +121,33 @@ const RecordYourGames = () => {
       ? true
       : false;
 
-  const LastMatchAdded = recordResultMatches[CountInt.count0];
-  const lastAddedMatchPlayers =
-    recordResultMatches &&
-    LastMatchAdded?.match_players_uuid?.filter(val => val != null);
+  const LastMatchAdded = useMemo(() => {
+    return recordResultMatches[CountInt.count0];
+  }, [recordResultMatches]);
 
-  const playersDataForSwap = LastMatchAdded
-    ? [
-        LastMatchAdded.player_one_info,
-        LastMatchAdded.player_three_info,
-        LastMatchAdded.player_two_info,
-        LastMatchAdded.player_four_info,
-      ]
-    : [];
+  const lastAddedMatchPlayers = useMemo(() => {
+    return LastMatchAdded?.match_players_uuid?.filter(val => val != null);
+  }, [LastMatchAdded]);
+
+  const playersDataForSwap = useMemo(() => {
+    if (!LastMatchAdded) return [];
+    return [
+      LastMatchAdded.player_one_info,
+      LastMatchAdded.player_three_info,
+      LastMatchAdded.player_two_info,
+      LastMatchAdded.player_four_info,
+    ];
+  }, [LastMatchAdded]);
 
   useEffect(() => {
-    if (lastAddedMatchPlayers?.length === CountInt.count4) {
+    if (
+      lastAddedMatchPlayers?.length === CountInt.count4 &&
+      playersDataForSwap.length === CountInt.count4
+    ) {
       setData(playersDataForSwap);
       updateTeamData(playersDataForSwap);
     }
-  }, []);
+  }, [playersDataForSwap]);
 
   useEffect(() => {
     if (recordGameId) {
@@ -321,7 +327,10 @@ const RecordYourGames = () => {
 
   // TODO: THIS FUNCTION IS HANDLES ON PRESS EVENT OF ADD A MATCH BUTTON
   const _handleAddMatchButton = () => {
-    if (recordResultMatches?.length === CountInt.count0) {
+    if (
+      recordResultMatches?.length === CountInt.count0 ||
+      lastAddedMatchPlayers?.length === CountInt.count1
+    ) {
       createRecordGameMatch(recordGameId);
     } else {
       setButtonTitle(BracketFormatEnum.ADD_A_MATCH);
@@ -578,6 +587,8 @@ const RecordYourGames = () => {
   };
 
   const SubstitutePlayerComponent = () => {
+    const newPlayerName =
+      newPlayerDetails?.name_suffix + ' ' + newPlayerDetails?.last_name;
     return (
       <View>
         <PlayerStatusBadge
@@ -597,10 +608,7 @@ const RecordYourGames = () => {
         <PlayerStatusBadge
           profileUrl={newPlayerDetails?.profile_image ?? ''}
           disabledTextButton={true}
-          title={
-            newPlayerDetails?.first_name ??
-            'Labels.brackets.unnamedSubstitution'
-          }
+          title={newPlayerName ?? 'Labels.brackets.unnamedSubstitution'}
           subTitle={
             newPlayerDetails?.city +
             (newPlayerDetails?.city ? ', ' : '') +
@@ -633,7 +641,7 @@ const RecordYourGames = () => {
   const listEmptyComponent = () => {
     return isRecordGameComplete ? (
       <>
-        <View style={recordYourGameStyles.emptyListMessageContainer}>
+        <View>
           <Text
             color={Color.dimGray}
             fontSize={FontSizes.fontMedium2}

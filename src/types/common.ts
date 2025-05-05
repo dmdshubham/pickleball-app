@@ -16,6 +16,7 @@ export interface TourneyState {
 
 export interface MyGroupsState {
   myGroupsList: MyGroupItemProps[];
+  filteredList: MyGroupItemProps[];
   loading: boolean;
   error: object | null;
 }

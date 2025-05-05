@@ -8,15 +8,21 @@ import type { GroupChannel } from '@sendbird/chat/groupChannel';
 import { useIIFE } from '@sendbird/uikit-utils';
 import { PushTriggerOption } from '@sendbird/chat';
 
-import { navigate } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
 import { leaveFromGroup } from '@utils/commonUtils';
 import GroupList from './components/GroupList';
 import GroupOptionModal from './components/GroupOptionModal';
-import { ChatEnum, Length } from '@constants/common';
+import { ChatEnum, Color, Fonts, FontSizes, Length } from '@constants/common';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { styles } from '../styles';
+import Header from '@components/Header';
+import { DirectChatIcon } from '@assets/images/directChatIcon';
+import ToggleSwitch from '@components/ToggleSwitch';
+import Text from '@components/Text';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -29,6 +35,7 @@ const GroupChannelList = () => {
   const [selectedChannel, setSelectedChannel] = useState<
     GroupChannel | undefined
   >();
+  const [isMyGroup, setIsMyGroup] = useState(false);
   const userProps = useUserTrackingProps();
 
   const onChangeToggle = async () => {
@@ -46,12 +53,37 @@ const GroupChannelList = () => {
     setOpenModal(false);
     amplitudeTrackEvent(amplitudeEvents.LEAVE_CHANNEL, userProps, {
       screenName: GROUP_CHANNEL_LIST,
-      selectedChannel:selectedChannel
+      selectedChannel: selectedChannel,
     });
   };
 
+  const onChangeMyGroup = (isEnabled: boolean) => {
+    setIsMyGroup(isEnabled);
+  };
+
   return (
-    <>
+    <SafeAreaView style={styles.safeAreaContianer}>
+      <Header
+        goBack={() => goBack()}
+        title={'Buttons.BACK'}
+        titleStyle={styles.headerTitle}
+        containerStyle={styles.headerContainer}
+        rightElement={
+          <TouchableOpacity>
+            <DirectChatIcon />
+          </TouchableOpacity>
+        }
+        // onPressRightText={handlePlusButton}
+      />
+      <View style={styles.toggleContainer}>
+        <Text
+          content={'Labels.chatFeed.showMyGroups'}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontMedium1}
+          color={Color.white}
+        />
+        <ToggleSwitch isToggled={isMyGroup} onChangeToggle={onChangeMyGroup} />
+      </View>
       <GroupChannelListFragment
         onPressCreateChannel={() => {
           // Navigate to GroupChannelCreate function.
@@ -61,7 +93,7 @@ const GroupChannelList = () => {
           navigate(GROUP_CHANNEL, { channelUrl: channel?.url });
           amplitudeTrackEvent(amplitudeEvents.CHANNEL_CLICK, userProps, {
             screenName: GROUP_CHANNEL_LIST,
-            channelUrl:channel?.url
+            channelUrl: channel?.url,
           });
         }}
         renderGroupChannelPreview={({ channel }) => {
@@ -80,17 +112,23 @@ const GroupChannelList = () => {
                 unreadMessageCount={unreadMessageCount}
                 pressOnChannel={() => {
                   navigate(GROUP_CHANNEL, { channelUrl: channel?.url });
-                  amplitudeTrackEvent(amplitudeEvents.CHANNEL_CLICK, userProps, {
-                    screenName: GROUP_CHANNEL_LIST,
-                    channelUrl:channel?.url
-                  });
+                  amplitudeTrackEvent(
+                    amplitudeEvents.CHANNEL_CLICK,
+                    userProps,
+                    {
+                      screenName: GROUP_CHANNEL_LIST,
+                      channelUrl: channel?.url,
+                    },
+                  );
                 }}
                 openOptionModal={() => {
                   setMuteStatus(
-                    channel?.myPushTriggerOption === ChatEnum.off ? false : true,
+                    channel?.myPushTriggerOption === ChatEnum.off
+                      ? false
+                      : true,
                   ),
-                  setSelectedChannel(channel),
-                  setOpenModal(true);
+                    setSelectedChannel(channel),
+                    setOpenModal(true);
                 }}
               />
             </Fragment>
@@ -99,7 +137,7 @@ const GroupChannelList = () => {
         channelListQueryParams={{
           includeEmpty: true,
           includeFrozen: false,
-          customTypesFilter:[ChatEnum.group]
+          customTypesFilter: [ChatEnum.group],
         }}
       />
       <GroupOptionModal
@@ -110,7 +148,7 @@ const GroupChannelList = () => {
         selectedChannel={selectedChannel}
         muteStatus={muteStatus}
       />
-    </>
+    </SafeAreaView>
   );
 };
 

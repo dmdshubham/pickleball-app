@@ -1,6 +1,6 @@
 import type { UIKitPalette } from './types';
 
-// TODO: yet to explore some screns and UI elements of sendbird 
+// TODO: yet to explore some screns and UI elements of sendbird
 // so accordingly will replace colors with it's const vals
 
 const Palette: UIKitPalette = {
@@ -33,8 +33,8 @@ const Palette: UIKitPalette = {
   background200: '#E0E0E0',
   background300: '#BDBDBD',
   background400: '#393741',
-  background500: '#2C2C2C', //header bg color, button disabled, 
-  background600: '#15121E', //dark theme screen bg color
+  background500: '#2C2C2C', //header bg color, button disabled,
+  background600: '#060606', //dark theme screen bg color
   background700: '#000000',
   background800: '#2C2934',
 

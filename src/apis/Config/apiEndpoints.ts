@@ -147,6 +147,7 @@ const API_ENDPOINTS = {
   UPDATE_RECORD_GAME_MATCH_SCORE: `/${PICKUP_GAME_ENDPOINT}/recording-games/recording-match/score/update`,
   GET_PENDING_RESULTS: `${PICKUP_GAME_ENDPOINT}/recording-games/pending-results`,
   PENDING_RESULTS_CONFIRM_STATUS: `${PICKUP_GAME_ENDPOINT}/recording-games/pending-results`,
+  COURT_CHECK_IN_PLAYERS:'/v1/users/checkedin-details',
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

@@ -6,6 +6,7 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Height,
   Percentages,
   Position,
   Spacing,
@@ -70,7 +71,21 @@ const styles = StyleSheet.create({
     backgroundColor: Color.rgbaBlack,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    
+  },
+  searchContainer: {
+    padding: Spacing.medium4,
+    paddingBottom: Spacing.xxSmall,
+    backgroundColor: Color.jetBlack,
+    paddingTop: Spacing.large4,
+  },
+  searchBox: {
+    height: Height.height48,
+  },
+  searchTitle: {
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    marginLeft: Spacing.large2,
   },
 });
 

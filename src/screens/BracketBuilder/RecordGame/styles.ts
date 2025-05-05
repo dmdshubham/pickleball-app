@@ -1,6 +1,7 @@
 import {
   Alignment,
   BorderRadius,
+  BorderWidth,
   Color,
   CountInt,
   Dimension,
@@ -12,6 +13,7 @@ import {
   Position,
   Spacing,
 } from '@constants/common';
+import { isiOS } from '@constants/platform';
 import { rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 
@@ -32,11 +34,17 @@ export const styles = StyleSheet.create({
   },
   eventNameInput: {
     marginTop: Spacing.large2,
+    marginBottom: Spacing.xxSmall,
   },
   eventInputStyle: {
     marginTop: Spacing.small4,
     minHeight: Dimension.xSmall3,
     height: null,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    borderRadius: BorderRadius.medium2,
+    paddingHorizontal: Spacing.medium2,
+    paddingVertical: isiOS ? Spacing.medium1 : Spacing.xxSmall,
   },
   toggleOptionWrapper: {
     marginTop: rw(Spacing.large2),
@@ -109,6 +117,7 @@ export const styles = StyleSheet.create({
     minHeight: Dimension.xSmall3,
     height: null,
     paddingVertical: Spacing.xxSmall,
+    borderBottomWidth: Spacing.xxSmall,
   },
   indicatorComponent: {
     position: Position.absolute,

@@ -549,6 +549,8 @@
     "myAccount": {
       "myAccount": "Manage my account",
       "yourProfile": "Edit Profile",
+      "addNewGroup": "Add a new group",
+      "groupPhoto": "Group Photo",
       "yourPickleballRating": "Your Pickleball Rating",
       "yourCourts": "Your Courts",
       "yourAvailability": "Your Availability",
@@ -560,6 +562,8 @@
       "emailExample": "e.g. johndoe@university.com",
       "addStudentNote": "Please add your student email address to be added to your University’s Pickleball group.",
       "updateYourProfile": "Update your profile here.",
+      "supportError": "Please enter description",
+      "createGroupError": "Please enter group name",
       "logout": "Log out",
       "login": "Login",
       "changePassword": "Change password",
@@ -782,7 +786,12 @@
       "noChannels": "No channels",
       "startChat": "Start new chat",
       "selectFriend": "Select Friend",
-      "chatQrDescription": "Whoever scans this QR code will be invited to"
+      "chatQrDescription": "Whoever scans this QR code will be invited to",
+      "directChats":"Direct Chats",
+      "clubsCourtsChats":"Clubs & Courts Chats",
+      "groupChats":"Group Chats",
+      "showFavorites":"Show Favorites",
+      "showMyGroups":"Show My Groups"
     },
     "resetPassword": {
       "Reset_Password_Header": "Great. You’ve got a couple of options.",

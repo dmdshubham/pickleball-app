@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, TouchableOpacity, Image } from 'react-native';
 import {
   useSendbirdChat,
@@ -13,12 +13,7 @@ import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import styles from './styles';
 import { SendbirdUser } from '@sendbird/uikit-utils';
 import Text from '@components/Text';
-import {
-  ChatEnum,
-  Color,
-  Timeout,
-  ToastEnumType,
-} from '@constants/common';
+import { ChatEnum, Color, Timeout, ToastEnumType } from '@constants/common';
 import { useBottomSheet } from '@sendbird/uikit-react-native-foundation';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -28,6 +23,7 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { useTranslation } from 'react-i18next';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { ConfirmationAlert } from '@components/ConfirmationAlert';
+import SearchBar from '@components/NewSearchBar';
 
 const GroupChannelMembers = ({ route: { params } }: any) => {
   const { sdk } = useSendbirdChat();
@@ -38,18 +34,52 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
 
   const [selectedUser, setSelectedUser] = useState<SendbirdUser | null>(null);
   const [showConfirmation, setShowConfirmation] = useState<boolean>(false);
+  const [searchText, setSearchText] = useState<string>('');
+  const [filteredUsers, setFilteredUsers] = useState<SendbirdUser[]>([]);
+
+  useEffect(() => {
+    const filtered = channel?.members.filter((user: SendbirdUser) =>
+      user.nickname.toLowerCase().includes(searchText.toLowerCase()),
+    );
+    setFilteredUsers(filtered);
+  }, [searchText, channel?.members]);
 
   const navigateToBack = () => goBack();
   const navigateToGroupChannelInvite = () => {};
 
   const GroupChannelMembersFragment = createGroupChannelMembersFragment({
     Header: () => (
-      <Header
-        goBack={navigateToBack}
-        title={t('Labels.chatFeed.members')}
-        titleStyle={styles.title}
-        disabledHeaderRight={false}
-      />
+      <>
+        <Header
+          goBack={navigateToBack}
+          title={'Buttons.BACK'}
+          titleStyle={styles.title}
+          disabledHeaderRight={false}
+        />
+        <View style={styles.searchContainer}>
+          <SearchBar
+            searchText={searchText}
+            handleSearch={val => setSearchText(val)}
+            placeHolder={'Labels.contacts.SearchByGroup'}
+            autoFocus={true}
+            isNumberAccept={true}
+            style={styles.searchBox}
+            titleStyle={styles.searchTitle}
+            isLeftIcon
+          />
+        </View>
+      </>
+    ),
+    List: () => (
+      <View>
+        {(filteredUsers?.length > 0 ? filteredUsers : channel?.members)?.map(
+          user => (
+            <React.Fragment key={user.userId}>
+              {renderAllUser(user)}
+            </React.Fragment>
+          ),
+        )}
+      </View>
     ),
   });
 
@@ -158,7 +188,6 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
         channel={channel}
         onPressHeaderLeft={navigateToBack}
         onPressHeaderRight={navigateToGroupChannelInvite}
-        renderUser={user => renderAllUser(user)}
       />
 
       {showConfirmation && (

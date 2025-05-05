@@ -121,11 +121,7 @@ const GroupChannelSettings = () => {
     Header: () => (
       <Header
         goBack={() => navigation.goBack()}
-        title={
-          channel?.customType === ChatEnum.PrivateChat
-            ? privateChannelName
-            : channel?.name
-        }
+        title={'Buttons.BACK'}
         titleStyle={styles.title}
         rightTextStyle={styles.editText}
         rightText={isAccessible() ? 'Buttons.EDIT' : ''}
