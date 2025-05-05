@@ -68,4 +68,7 @@ export const MyGroupsStyles = StyleSheet.create({
     color: Color.white,
     marginLeft: Spacing.large2,
   },
+  flatListContentContainer: {
+    paddingBottom: Spacing.xLarge3,
+  },
 });
