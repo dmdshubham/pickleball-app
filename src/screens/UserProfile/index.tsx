@@ -668,12 +668,12 @@ const UserProfile = ({}) => {
                   label={Labels.myAccount.ghostMode}
                   value={userData?.ghost_mode}
                   onPress={async () => {
-                    triggerPaywall({
-                      offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
-                      onAlreadySubscribed: () => {
-                        navigate(GHOST_MODE, { ghostMode: userData?.ghost_mode })
-                      },
-                    });
+                    // triggerPaywall({
+                    //   offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
+                    //   onAlreadySubscribed: () => {
+                    navigate(GHOST_MODE, { ghostMode: userData?.ghost_mode });
+                    //   },
+                    // });
                   }}
                 />
                 <View style={styles.duprHeraderRow}>

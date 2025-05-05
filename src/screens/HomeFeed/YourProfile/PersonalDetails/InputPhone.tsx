@@ -35,7 +35,6 @@ const InputPhone = ({
   phoneNumberVal: string;
   setPhoneNumberVal: (phoneNumberVal: string) => void;
 }) => {
-  const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
   const [selectedCountry, setSelectedCountry] = useState<CountryCodeListProps>(
     selected ?? defaultCountryObj,
   );
@@ -59,7 +58,7 @@ const InputPhone = ({
 
   return (
     <View style={styles.rowInputWrapper}>
-      <View style={{ width: Percentages.percent35 }}>
+      <View style={{ width: Percentages.percent30 }}>
         {countryCode ? (
           <CustomeDropDown
             data={countryCode}
