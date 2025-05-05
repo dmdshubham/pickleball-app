@@ -71,15 +71,11 @@ const GameFeed = () => {
   const [isLocationAccessPopupOpened, setIsLocationAccessPopupOpened] =
     useState(false);
   const [selectedGameTypes, setSelectedGameTypes] = useState<number[]>([]);
+  const [ageRange, setAgeRange] = useState<number[]>([]);
+  const [ratingRange, setRatingRange] = useState<number[]>([]);
+  const [isDuprCountMatches, setIsDuprCountMatches] = useState(false);
 
   const isGuestLogin = isGuestUser();
-  const [ratingRangeData, setRatingRangeData] = useState(
-    JSON.parse(JSON.stringify(SkillLevelRange)),
-  );
-  const [skillLevel, setSkillLevel] = useState<{ min?: string; max?: string }>({
-    min: '',
-    max: '',
-  });
 
   const [count, setCount] = useState(0);
   const [date, setDate] = useState(moment().format(DateFormat.ddd_MMM_DD));
@@ -192,12 +188,8 @@ const GameFeed = () => {
   const { searchedLocation, handleLocationSelect } = useHandleLocationSelect();
   const userProps = useUserTrackingProps();
 
-  const { userData } = useGetUserDetails();
-  const { willing_to_travel_miles } = userData ?? {};
+  const [sliderValue, setSliderValue] = useState(SliderValues.MIN);
 
-  const [sliderValue, setSliderValue] = useState(
-    willing_to_travel_miles ?? SliderValues.MIN,
-  );
   useEffect(() => {
     setRequestLoadMore(false);
   }, [data]);
@@ -207,16 +199,6 @@ const GameFeed = () => {
     }
   }, [searchedLocation]);
 
-  const clearFilter = () => {
-    GameFilterData.map(filters => {
-      const filterContent = filters.content.map(filterOption => {
-        filterOption.isSelected = false;
-        return filterOption;
-      });
-      filters.content = filterContent;
-      return filters;
-    });
-  };
 
   const createGame = () => {
     if (isGuestLogin) {
@@ -237,26 +219,37 @@ const GameFeed = () => {
   };
 
   const handleClose = () => {
-    // getFilteredCourtList(location);
-    setIsVisibleGamesFilter(false);
-  };
-
-  const getFilteredCourtList = location => {
     let filterParam = '';
-    GameFilterData.map(filters => {
-      filters.content.map(filterOption => {
-        if (filterOption.isSelected) {
-          filterParam += `&${filters.apiKey}=${filterOption.apiValue}`;
-        }
-      });
-    });
-    if (skillLevel.min) {
-      // if Skill selected
-      filterParam += `&skill_min_level=${skillLevel.min}&skill_max_level=${skillLevel.max}`;
+    if(ageRange?.length){
+      filterParam += `&age_from=${ageRange[0]}&age_to=${ageRange[1]}`;
     }
-    if (location?.latitude && location?.longitude) {
-      const extraParam = `radius=${sliderValue}${filterParam}`;
+    if(ratingRange?.length){
+      filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
     }
+    if(selectedGameTypes?.length){
+      selectedGameTypes.map((gameType)=>{
+        filterParam += `&format_ids=${gameType}`;
+      })
+    }
+    if(sliderValue){
+      filterParam += `&radius=${Math.floor(sliderValue)}`;
+    }
+    if(isDuprCountMatches){
+      filterParam += `&is_dupr=${isDuprCountMatches}`;
+    }
+
+    const params = {
+      page: CountInt.count1,
+      limit: CountInt.count10,
+      date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      filterParam: filterParam,
+    };
+
+    if (location?.latitude) {
+      (params.lat = location?.latitude), (params.long = location?.longitude);
+    }
+    setIsVisibleGamesFilter(false);
+    getNearByGame(params);
   };
 
   const { t } = useTranslation();
@@ -355,7 +348,6 @@ const GameFeed = () => {
           />
         </TouchableOpacity>
       </View>
-
       <FlatList
         contentContainerStyle={globalStyles.marginTop16}
         style={styles.marginBottom200}
@@ -420,23 +412,18 @@ const GameFeed = () => {
         </>
       )}
       {isVisibleGamesFilter ? (
-        // <Filters
-        //   filterData={GameFilterData}
-        //   handleClose={handleClose}
-        //   SkillLevelRangeData={ratingRangeData}
-        //   setRatingRangeData={setRatingRangeData}
-        //   isMultiSelection={true}
-        //   sliderValue={sliderValue}
-        //   setSliderValue={setSliderValue}
-        //   setSkillLevel={setSkillLevel}
-        //   clearFilter={clearFilter}
-        // />
         <GameFilters 
-           sliderValue={sliderValue}
+          sliderValue={sliderValue}
           setSliderValue={setSliderValue}
           handleClose={handleClose}
           selectedGameTypes={selectedGameTypes}
           setSelectedGameTypes={setSelectedGameTypes}
+          selectedAgeRange={ageRange}
+          setAgeRange={setAgeRange}
+          selectedRatingRange={ratingRange}
+          setRatingRange={setRatingRange}
+          isDuprCountMatches={isDuprCountMatches}
+          setIsDuprCountMatches={setIsDuprCountMatches}
         />
       ) : null}
       {showGuestModal ? (

@@ -3,7 +3,6 @@ import { View } from 'react-native';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import Text from '../../components/Text';
-import { CloseYellow } from '@assets/images';
 import { Labels } from '@constants/labels';
 import { CourtFilterSliderValues } from '@enums/ENUM';
 import { GameFiltersProps } from '@apis/Types';
@@ -26,11 +25,14 @@ const GameFilters = ({
   setSliderValue,
   selectedGameTypes,
   setSelectedGameTypes,
+  selectedAgeRange,
   setAgeRange,
+  selectedRatingRange,
   setRatingRange,
+  isDuprCountMatches,
+  setIsDuprCountMatches
 }: GameFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
-  const [isDuprCountMatches, setIsDuprCountMatches] = useState(false);
 
   const { getAmenitiesData } = useAmenities();
   const { getCourtType, getCourtSurface } = useNetlinesAndSurfaces();
@@ -54,10 +56,13 @@ const GameFilters = ({
 
   const clearSelections = () => {
     setSelectedGameTypes([]);
+    setIsDuprCountMatches(false)
+    setAgeRange([])
+    setRatingRange([])
   };
 
-  const handleSelectedGameTypes = useCallback(item => {
-    setSelectedGameTypes(item);
+  const handleSelectedGameTypes = useCallback(gameId => {
+    setSelectedGameTypes(gameId);
   }, []);
 
   return (
@@ -93,6 +98,7 @@ const GameFilters = ({
               min={minimumAge}
               max={maximumAge}
               onValueChange={setAgeRange}
+              defaultValue={selectedAgeRange?.length ? selectedAgeRange : [minimumAge, maximumAge]}
             />
             <MultiSliderComponent
               multisliderTitle={'Labels.setStatus.RatingLevel'}
@@ -101,6 +107,7 @@ const GameFilters = ({
               stepValue={rangeStep}
               onValueChange={setRatingRange}
               showDecimal={true}
+              defaultValue={selectedRatingRange?.length ? selectedRatingRange : [minimumRating, maximumRating]}
             />
             <View style={styles.inputContainerStyle}>
               <AccordionSection
@@ -109,6 +116,7 @@ const GameFilters = ({
                 initialCheckedItems={selectedGameTypes}
                 selectedValues={handleSelectedGameTypes}
                 isAlwaysExpanded={true}
+                isMultiSelect={true}
               />
             </View>
             <ToggleOptions
