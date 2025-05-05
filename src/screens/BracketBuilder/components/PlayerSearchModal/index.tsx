@@ -32,7 +32,7 @@ import {
   Timeout,
 } from '@constants/common';
 import { ANIMATION_TYPE } from '@constants/enum';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import usePickleballSearchUser from '@redux/hooks/usePickleballSearchUser';
 import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import {
@@ -46,6 +46,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList } from 'react-native-gesture-handler';
 import PlayerStatusBadge from '../PlayerStatusBadge';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const PlayerSearchModal = ({
   onPressNext,
@@ -64,10 +65,15 @@ const PlayerSearchModal = ({
   isShowUnnamedSub = true,
   isPickleBallPlayerSearch = false,
 }: PlayerSearchModalProps) => {
+  const isFocused = useIsFocused();
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
   const onEndReachedCalledDuringMomentum = useRef(false);
+
+  useEffect(() => {
+    setSearchText('');
+  }, [isFocused]);
 
   const {
     pickleballUserData,
@@ -97,7 +103,13 @@ const PlayerSearchModal = ({
     } else {
       setFilteredList(pickleballUserData);
     }
-  }, [pickleballUserData, loading, isLoading, pickleballPlayerData, isPickleBallPlayerSearch]);
+  }, [
+    pickleballUserData,
+    loading,
+    isLoading,
+    pickleballPlayerData,
+    isPickleBallPlayerSearch,
+  ]);
 
   const debounceTimeout = useRef<NodeJS.Timeout | null>(null);
 
@@ -185,7 +197,7 @@ const PlayerSearchModal = ({
         disabled={!subPlayerDetails || playersAdded}
         onPress={() => {
           if (subPlayerDetails) {
-            setSearchText('')
+            setSearchText('');
             onPressUser && onPressUser(item);
             Keyboard.dismiss();
           }
@@ -199,7 +211,7 @@ const PlayerSearchModal = ({
         </View>
         <View style={playerSearchModalStyles.userInfoContainer}>
           <Text
-            content={item?.first_name + ' ' + item?.last_name}
+            content={item?.name_suffix + ' ' + item?.last_name}
             style={playerSearchModalStyles.searchUsername}
           />
           {item?.phone && (
@@ -248,7 +260,12 @@ const PlayerSearchModal = ({
           <Button
             activeOpacity={Opacity.opacity7}
             disabled={playersAdded}
-            onPress={() => onPressAdd && onPressAdd(item)}
+            onPress={() => {
+              setSearchText('');
+              if (onPressAdd) {
+                onPressAdd(item);
+              }
+            }}
             title={playersAdded ? 'Buttons.ADDED' : 'Buttons.ADD'}
             role={
               playersAdded
@@ -274,22 +291,23 @@ const PlayerSearchModal = ({
   };
 
   const handleBack = () => {
+    setSearchText('');
     onPressArrowLeft();
     setSearchSelectedFriends && setSearchSelectedFriends(selectedFriends);
-    setSearchText('');
   };
 
   let subPlayerName = subPlayerDetails?.name?.split(' ') ?? '';
+
+  const showIndicator = isPickleBallPlayerSearch ? isLoading : loading;
   return (
     <ModalView
       transparent={false}
       animationType={ANIMATION_TYPE.FADE}
       visible={isVisible}>
       <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
-        {/* Todo we will fix this later */}
-        {/* {loading ? (
-          <ActivityIndicatorComponent withModal={true} visible={loading} />
-        ) : null} */}
+        {showIndicator ? (
+          <ActivityIndicatorComponent visible={showIndicator} />
+        ) : null}
         {subPlayerDetails && (
           <PlayerStatusBadge
             profileUrl={subPlayerDetails.profile}
