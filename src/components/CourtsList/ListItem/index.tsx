@@ -17,7 +17,6 @@ import {
   Length,
   Spacing,
 } from '@constants/common';
-import { COURT_INFO } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { isGuestUser } from '@utils/authRoles';
@@ -27,6 +26,7 @@ import { Image, View } from 'react-native';
 import { createStyles } from '../../../screens/ProfileFavCourts/styles';
 import { Court } from '../../../types/common';
 import TouchableOpacity from '@components/Touchable';
+import * as screens from '@constants/screens';
 
 interface ListItemProps {
   item: Court;
@@ -69,7 +69,7 @@ const ListItem = ({
         : handleToggleFavourite(item?.location_id);
     } else {
       if (!isGuestLogin) {
-        navigate(COURT_INFO, {
+        navigate(screens.COURT_INFO, {
           courtId: item.location_id,
           isFavoriteCourt: checkIfFav(item),
         });
