@@ -23,6 +23,12 @@ const styles = StyleSheet.create({
     alignItems: Alignment.center,
   },
   menuTextStyle: {
+    color: Color.white,
+    fontFamily: Fonts.workSansMedium,
+    fontSize: Spacing.medium4,
+    marginLeft: Spacing.large2,
+  },
+  menuSubTextStyle: {
     color: Color.white + Spacing.xxxxLarge3,
     fontFamily: Fonts.workSansMedium,
     fontSize: Spacing.medium4,
