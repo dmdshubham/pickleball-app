@@ -16,6 +16,7 @@ import {
   Fonts,
   Steps,
   ToastEnumType,
+  Durations,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import GameCardHeader from '@components/GameCard/GameCardHeader';
@@ -291,7 +292,12 @@ const GameInfo = ({ route }) => {
         channelUrl: gameDetails?.channel_url,
       });
     } else {
-      ShowGlobalToast('Alert.cannotAccessTheChanne', ToastEnumType.error);
+      ShowGlobalToast(
+        'Alert.cannotAccessTheChannel',
+        ToastEnumType.error,
+        Durations.High,
+        ToastEnumType.modal,
+      );
     }
   };
 
@@ -403,7 +409,7 @@ const GameInfo = ({ route }) => {
               <ActivityIndicatorComponent withModal={false} visible={loading} />
             </View>
           ) : (
-            <ScrollView showsVerticalScrollIndicator={false} >
+            <ScrollView showsVerticalScrollIndicator={false}>
               <View style={styles.flexRow}>
                 <WhiteCheck />
                 <Text

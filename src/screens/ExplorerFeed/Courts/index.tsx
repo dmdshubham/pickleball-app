@@ -35,6 +35,7 @@ import Text from '../../../components/Text';
 import {
   Color,
   CountInt,
+  Durations,
   FontSizes,
   Fonts,
   Length,
@@ -185,6 +186,8 @@ const Courts = ({
             ShowGlobalToast(
               API_ERROR_RESPONSE.FAV_COURT_ERROR,
               ToastEnumType.error,
+              Durations.High,
+              ToastEnumType.modal,
             );
             return prevFavCourtIds;
           }

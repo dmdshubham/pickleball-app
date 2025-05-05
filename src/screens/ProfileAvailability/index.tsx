@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View, ScrollView } from 'react-native';
-import { ButtonRole, Steps, ToastEnumType } from '@constants/common';
+import { ButtonRole, Durations, Steps, ToastEnumType } from '@constants/common';
 import globalStyles, { commonStyles } from '@styles/globalStyles';
 // TODO: time being disabling, if required in future will enable
 // import Text from '@components/Text';
@@ -94,6 +94,8 @@ const ProfileAvailability = ({
       ShowGlobalToast(
         'Labels.availability.Alert_Select_Valid_Time',
         ToastEnumType.error,
+        Durations.High,
+        ToastEnumType.modal,
       );
       return;
     }

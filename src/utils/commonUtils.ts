@@ -40,6 +40,8 @@ import {
   METERS_TO_KILOMETERS,
   CountInt,
   CountString,
+  ToastEnumType,
+  Durations,
 } from '@constants/common';
 import {
   AlertBoxProps,
@@ -876,7 +878,12 @@ export function formatPhoneNumberWithCountryCode(
 
   if (countryCode === '+1') {
     if (cleanedNumber.length !== 10) {
-      ShowGlobalToast('Invalid US phone number: must be 10 digits.');
+      ShowGlobalToast(
+        'Invalid US phone number: must be 10 digits.',
+        ToastEnumType.error,
+        Durations.High,
+        ToastEnumType.modal,
+      );
     }
     return `+1 (${cleanedNumber.slice(0, 3)}) ${cleanedNumber.slice(
       3,
