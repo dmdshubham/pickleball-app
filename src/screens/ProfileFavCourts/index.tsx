@@ -2,6 +2,7 @@ import { View, RefreshControl, Animated, Alert } from 'react-native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Color,
+  Durations,
   Length,
   MapRadius,
   PointValue,
@@ -157,6 +158,8 @@ const ProfileFavCourts = ({ route }) => {
           ShowGlobalToast(
             API_ERROR_RESPONSE.FAV_COURT_ERROR,
             ToastEnumType.error,
+            Durations.High,
+            ToastEnumType.modal,
           );
           return prevFavCourtIds;
         }

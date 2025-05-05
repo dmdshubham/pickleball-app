@@ -8,6 +8,7 @@ import Text from '@components/Text';
 import {
   Color,
   DateFormat,
+  Durations,
   Fonts,
   FontSizes,
   Length,
@@ -62,7 +63,12 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
         ? navigate(GROUP_CHANNEL, {
             channelUrl: item?.channel_url,
           })
-        : ShowGlobalToast('Alert.cannotAccessTheChannel', ToastEnumType.error);
+        : ShowGlobalToast(
+            'Alert.cannotAccessTheChannel',
+            ToastEnumType.error,
+            Durations.Intermidiate,
+            ToastEnumType.modal,
+          );
     };
     const startTime = item?.start_date;
     let eventTime = `${foramtDateToTime(startTime)} | ${item.num_of_games} ${t('Labels.exploreScreen.Games')}`;
@@ -82,7 +88,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
             time: eventTime,
             address: item?.location_details?.court_name,
             players: gamePlayers,
-            channel_url:  item?.channel_url
+            channel_url: item?.channel_url,
           };
           navigate(GAME_INFO, {
             gameDetails: gameDetails,

@@ -15,6 +15,7 @@ import { RootState } from '@redux/store';
 import { useLookupRatings } from './useLookupRatings';
 import { useLookupTimezones } from './useLookupTimezones';
 import { getTimezoneString } from '@utils/commonUtils';
+import { values } from 'lodash';
 
 export const useSetTextData = () => {
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
@@ -22,7 +23,7 @@ export const useSetTextData = () => {
     fetchCountryCodeList();
   }, []);
   const [selectedCountry, setSelectedCountry] =
-    useState<CountryCodeListProps>(defaultCountryObj);
+    useState<CountryCodeListProps | null>(null);
 
   const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
   const { loading, updateUserDetailAPI } = useUpdateUserDetails();
@@ -35,6 +36,7 @@ export const useSetTextData = () => {
   const { country: countries, state: allState } = useSelector(
     (state: RootState) => state?.reducer?.stateAndCountry,
   );
+  const [countryCode, setCountryCode] = useState(null);
   const [currentTimeZone, setCurrentTimeZone] = useState<null | string>(null);
   const [allCountries, setAllcountries] = useState([]);
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
@@ -220,6 +222,23 @@ export const useSetTextData = () => {
     setAllState();
   }, [allState]);
 
+  useEffect(() => {
+    const countryCodeList = [];
+    CountryCodeList?.map(code => {
+      if (code?.abbreviation === 'USA') {
+        setSelectedCountry({
+          label: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
+          value: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
+        });
+      }
+      countryCodeList.push({
+        label: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
+        value: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
+      });
+    });
+    setCountryCode(countryCodeList);
+  }, [CountryCodeList]);
+
   const handleOnChange = (field: string, value: string) => {
     switch (true) {
       case field === 'Labels.onboarding.email':
@@ -324,7 +343,7 @@ export const useSetTextData = () => {
     setNickname,
     showCountryModal,
     setShowCountryModal,
-    CountryCodeList,
+    countryCode,
     selectedCountry,
     setSelectedCountry,
     setemailError,

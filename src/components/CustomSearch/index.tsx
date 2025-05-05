@@ -3,6 +3,7 @@ import LimeCurrentLocation from '@assets/images/limeCurrentLocation';
 import LimeFilter from '@assets/images/limeFilter';
 import {
   Color,
+  Durations,
   Height,
   IconSize,
   Percentages,
@@ -72,7 +73,12 @@ const CustomSearch = ({
           }
         }}
         onFail={error => {
-          ShowGlobalToast(error, ToastEnumType.error);
+          ShowGlobalToast(
+            error,
+            ToastEnumType.error,
+            Durations.High,
+            ToastEnumType.modal,
+          );
         }}
         query={{
           key: `${Config.GOOOGLE_KEY}`,

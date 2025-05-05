@@ -153,6 +153,7 @@ import { DetailsIcon } from './detailsIcon';
 import FindFriendIcon from './findFriendIcon';
 import LoginRequireImg from './loginRequireImg';
 import { SkinnySinglesBat } from './skinnySinglesBat';
+import { ErrorImageIcon } from './error';
 export {
   ProfileEdit,
   Camera,
@@ -308,7 +309,8 @@ export {
   DetailsIcon,
   FindFriendIcon,
   LoginRequireImg,
-  SkinnySinglesBat
+  SkinnySinglesBat,
+  ErrorImageIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

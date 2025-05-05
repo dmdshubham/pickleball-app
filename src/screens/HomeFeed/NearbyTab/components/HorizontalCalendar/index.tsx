@@ -12,7 +12,13 @@ import { CloseYellow } from '@assets/images';
 import { Props } from './types';
 import { getDaysOfWeek, formatDate } from './utils';
 import styles from './styles';
-import { Color, DateFormat, HitSlop } from '@constants/common';
+import {
+  Color,
+  DateFormat,
+  Durations,
+  HitSlop,
+  ToastEnumType,
+} from '@constants/common';
 import Text from '@components/Text';
 import { getLevelRange } from '../../../../../models/gameModel';
 import { FlatList } from 'react-native-gesture-handler';
@@ -23,9 +29,12 @@ const HorizontalEventCalendar = ({ events = [] }: Props) => {
   const { t } = useTranslation();
 
   const daysOfWeekData = getDaysOfWeek();
-  const todayDate = moment().tz(moment.tz.guess()).format(DateFormat.YYYY_MM_DD);
+  const todayDate = moment()
+    .tz(moment.tz.guess())
+    .format(DateFormat.YYYY_MM_DD);
 
-  const isEventDay = (date: string) => Array.isArray(events) && events.some(event => event.date === date);
+  const isEventDay = (date: string) =>
+    Array.isArray(events) && events.some(event => event.date === date);
 
   const handleDatePress = (date: string) => {
     if (isEventDay(date)) {
@@ -34,7 +43,9 @@ const HorizontalEventCalendar = ({ events = [] }: Props) => {
     }
   };
 
-  const selectedEvents = Array.isArray(events) ? events.find(event => event.date === selectedDate) : null;
+  const selectedEvents = Array.isArray(events)
+    ? events.find(event => event.date === selectedDate)
+    : null;
 
   const renderDayItem = ({ item }) => {
     const isToday = item.date === todayDate;
@@ -43,17 +54,30 @@ const HorizontalEventCalendar = ({ events = [] }: Props) => {
         <View style={styles.itemContainer}>
           <Text
             content={`${item.day}`}
-            style={[styles.dayText, isEventDay(item.date) && isToday ? styles.eventText : styles.dayText]}
+            style={[
+              styles.dayText,
+              isEventDay(item.date) && isToday
+                ? styles.eventText
+                : styles.dayText,
+            ]}
           />
           <View style={isToday ? styles.underline : styles.defaultStyle} />
           <View
-            style={[styles.card, isEventDay(item.date) && styles.eventCard, {
-              borderColor: isEventDay(item.date) ? Color.arcticLime : Color.white,
-            }]}
-          >
+            style={[
+              styles.card,
+              isEventDay(item.date) && styles.eventCard,
+              {
+                borderColor: isEventDay(item.date)
+                  ? Color.arcticLime
+                  : Color.white,
+              },
+            ]}>
             <Text
               content={`${moment(item.date).date()}`}
-              style={[styles.dateText, isEventDay(item.date) && styles.eventText]}
+              style={[
+                styles.dateText,
+                isEventDay(item.date) && styles.eventText,
+              ]}
             />
           </View>
         </View>
@@ -66,14 +90,20 @@ const HorizontalEventCalendar = ({ events = [] }: Props) => {
       setSheetVisible(false);
       item?.channel_url
         ? navigate(GROUP_CHANNEL, { channelUrl: item.channel_url })
-        : ShowGlobalToast('Alert.cannotAccessTheChannel', 'error');
+        : ShowGlobalToast(
+            'Alert.cannotAccessTheChannel',
+            ToastEnumType.error,
+            Durations.High,
+            ToastEnumType.modal,
+          );
     };
 
     const eventTime = `${foramtDateToTime(item.start_date)} | ${item.num_of_games} ${t('Labels.exploreScreen.Games')}`;
     const gameLevel = `${getLevelRange(item.skill_min_level, item.skill_max_level)}`;
-    const gamePlayers = item.max_players === 0
-      ? t('Labels.calendarFeed.noLimit')
-      : `${item.how_many_joined}/${item.max_players} ${t('Labels.calendarFeed.Players')}`;
+    const gamePlayers =
+      item.max_players === 0
+        ? t('Labels.calendarFeed.noLimit')
+        : `${item.how_many_joined}/${item.max_players} ${t('Labels.calendarFeed.Players')}`;
 
     return (
       <CalendarEventCard
@@ -93,7 +123,11 @@ const HorizontalEventCalendar = ({ events = [] }: Props) => {
         eventTime={eventTime}
         eventType={item?.game_format?.game_format}
         onPressShare={handleChatNavigation}
-        status={item?.is_private ? t('Labels.homeFeed.PrivateGame') : t('Labels.homeFeed.Public')}
+        status={
+          item?.is_private
+            ? t('Labels.homeFeed.PrivateGame')
+            : t('Labels.homeFeed.Public')
+        }
         gameLevel={gameLevel}
         participants={gamePlayers}
         style={styles.eventCardStyle}
@@ -114,11 +148,16 @@ const HorizontalEventCalendar = ({ events = [] }: Props) => {
       />
 
       {isSheetVisible && selectedEvents && (
-        <ModalView showBlurBackground onRequestClose={() => setSheetVisible(false)}>
+        <ModalView
+          showBlurBackground
+          onRequestClose={() => setSheetVisible(false)}>
           <View style={styles.centeredView}>
             <View style={styles.modalView}>
               <View style={styles.topHeadingView}>
-                <Text content={`${formatDate(selectedEvents.date)}`} style={styles.modalHeadText} />
+                <Text
+                  content={`${formatDate(selectedEvents.date)}`}
+                  style={styles.modalHeadText}
+                />
                 <TouchableOpacity
                   onPress={() => setSheetVisible(false)}
                   style={styles.closeImgStyle}
@@ -127,8 +166,7 @@ const HorizontalEventCalendar = ({ events = [] }: Props) => {
                     bottom: HitSlop.hitSlop30,
                     left: HitSlop.hitSlop50,
                     right: HitSlop.hitSlop50,
-                  }}
-                >
+                  }}>
                   <CloseYellow />
                 </TouchableOpacity>
               </View>

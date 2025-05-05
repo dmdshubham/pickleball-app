@@ -9,6 +9,7 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  Durations,
   FlexDirection,
   letterCount,
   Opacity,
@@ -156,7 +157,9 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     if (!matchScores || matchScores.length === CountInt.count0) {
       ShowGlobalToast(
         errorMessage.PLEASE_ENTER_GAME_SCORE,
-        ToastEnumType.warning,
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
       );
       return;
     }

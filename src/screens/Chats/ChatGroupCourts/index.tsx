@@ -19,7 +19,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useLocationsByGroupId } from '@redux/hooks/useLocationsByGroupId';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useRoute } from '@react-navigation/native';
-import { Length, ToastEnumType } from '@constants/common';
+import { Durations, Length, ToastEnumType } from '@constants/common';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
@@ -72,7 +72,9 @@ const ChatGroupCourts = () => {
     } else {
       setFavCourtIds(prevFavCourtIds => {
         if (prevFavCourtIds.includes(id)) {
-          const updatedFavCourtIds = prevFavCourtIds.filter(item => item !== id);
+          const updatedFavCourtIds = prevFavCourtIds.filter(
+            item => item !== id,
+          );
           toggleFavourite(updatedFavCourtIds);
           return updatedFavCourtIds;
         } else {
@@ -80,6 +82,8 @@ const ChatGroupCourts = () => {
             ShowGlobalToast(
               API_ERROR_RESPONSE.FAV_COURT_ERROR,
               ToastEnumType.error,
+              Durations.Intermidiate,
+              ToastEnumType.modal,
             );
             return prevFavCourtIds;
           }
@@ -131,9 +135,7 @@ const ChatGroupCourts = () => {
         )}
       </View>
       {showSignUpModal && (
-        <SignUpModal
-          handleClose={() => setShowSignUpModal(false)}
-        />
+        <SignUpModal handleClose={() => setShowSignUpModal(false)} />
       )}
     </CommonSafeAreaView>
   );

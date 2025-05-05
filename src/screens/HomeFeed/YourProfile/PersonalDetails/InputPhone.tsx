@@ -10,6 +10,7 @@ import {
   FontSizes,
   Length,
   Opacity,
+  Percentages,
   Spacing,
   Thickness,
 } from '@constants/common';
@@ -22,12 +23,14 @@ import {
   countryPhoneLengthArr,
   defaultCountryObj,
 } from '../../../../data/DummyDataList';
+import CustomeDropDown from '@components/CustomeDropDown';
 
 const InputPhone = ({
   phoneNumberVal,
   setPhoneNumberVal,
   setShowModal,
   selected,
+  countryCode,
 }: {
   phoneNumberVal: string;
   setPhoneNumberVal: (phoneNumberVal: string) => void;
@@ -56,36 +59,19 @@ const InputPhone = ({
 
   return (
     <View style={styles.rowInputWrapper}>
-      <TouchableOpacity
-        onPress={() => {
-          setShowCountryModal(true);
-          setShowModal(true);
-        }}
-        activeOpacity={Opacity.opacity8}>
-        <View style={[styles.countryCodeWrapper, { padding: Spacing.small2 }]}>
-          <Text
-            content={`${selectedCountry?.abbreviation_2_digit} ${selectedCountry?.international_country_calling_code}`}
-            fontFamily={Fonts.interRegular}
-            fontSize={FontSizes.fontMedium1}
-            style={styles.countryCodeText}
+      <View style={{ width: Percentages.percent35 }}>
+        {countryCode ? (
+          <CustomeDropDown
+            data={countryCode}
+            value={selectedCountry}
+            setValue={setSelectedCountry}
+            placeholder={''}
+            dropDownStyle={styles.dropDownStyle}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.placeholderStyle}
           />
-          {showCountryModal ? (
-            <ChevronUp
-              pathStroke={Color.white}
-              strokeWidth={Thickness.small2}
-              height={Dimension.xSmall1}
-              width={Dimension.xSmall1}
-            />
-          ) : (
-            <ChevronDown
-              pathStroke={Color.white}
-              strokeWidth={Thickness.small2}
-              height={Dimension.xSmall1}
-              width={Dimension.xSmall1}
-            />
-          )}
-        </View>
-      </TouchableOpacity>
+        ) : null}
+      </View>
       <View style={styles.phoneInputWrapper}>
         <InputBox
           value={phoneNumberVal}
