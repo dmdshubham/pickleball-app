@@ -5,7 +5,7 @@ import { AppDispatch, RootState } from '@redux/store';
 import { navigate } from '@utils/navUtils';
 import { setToken } from '@utils/storageUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { CountInt, Timeout, ToastEnumType } from '@constants/common';
+import { CountInt, Durations, Timeout, ToastEnumType } from '@constants/common';
 import { errorMessage } from '@constants/errorMessage';
 import * as screens from '@constants/screens';
 import { authUser, unAuthUser } from '@redux/reducers/authRoles';
@@ -94,7 +94,12 @@ export const useDeepLinkHandler = () => {
             );
           }
         } else if (response?.payload?.status === Status.STATUS409) {
-          ShowGlobalToast('Alert.memberAlreadyExists', ToastEnumType.error);
+          ShowGlobalToast(
+            'Alert.memberAlreadyExists',
+            ToastEnumType.error,
+            Durations.Intermidiate,
+            ToastEnumType.modal,
+          );
         }
       });
     } else if (url.startsWith(GroupInviteLink)) {
@@ -103,7 +108,12 @@ export const useDeepLinkHandler = () => {
         if (response?.meta?.requestStatus === Status.FULLFILLED) {
           ShowGlobalToast('Alert.groupJoinedMessage', ToastEnumType.success);
         } else if (response?.payload?.status === Status.STATUS409) {
-          ShowGlobalToast('Alert.memberAlreadyExists', ToastEnumType.error);
+          ShowGlobalToast(
+            'Alert.memberAlreadyExists',
+            ToastEnumType.error,
+            Durations.Intermidiate,
+            ToastEnumType.modal,
+          );
         }
       });
     } else if (params?.op === DeepLinkType.forgotPassword) {

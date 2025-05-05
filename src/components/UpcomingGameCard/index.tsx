@@ -11,6 +11,7 @@ import {
 import {
   Color,
   Dimension,
+  Durations,
   Fonts,
   FontSizes,
   GameType,
@@ -75,7 +76,12 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
         channelUrl: item?.channel_url,
       });
     } else {
-      ShowGlobalToast('Alert.cannotAccessTheChannel', ToastEnumType.error);
+      ShowGlobalToast(
+        'Alert.cannotAccessTheChannel',
+        ToastEnumType.error,
+        Durations.High,
+        ToastEnumType.modal,
+      );
     }
   };
 

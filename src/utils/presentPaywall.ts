@@ -1,87 +1,96 @@
-import { isAndroid, isiOS } from "@constants/platform";
-import { Offerings } from "../types/paywall";
-import Purchases from "react-native-purchases";
-import RevenueCatUI, { PAYWALL_RESULT } from "react-native-purchases-ui";
-import { PAYWALL_OFFERINGS, Timeout, ToastEnumType } from "@constants/common";
-import { ShowGlobalToast } from "./toastProvider";
+import { isAndroid, isiOS } from '@constants/platform';
+import { Offerings } from '../types/paywall';
+import Purchases from 'react-native-purchases';
+import RevenueCatUI, { PAYWALL_RESULT } from 'react-native-purchases-ui';
+import { PAYWALL_OFFERINGS, Timeout, ToastEnumType } from '@constants/common';
+import { ShowGlobalToast } from './toastProvider';
 
 export async function presentPaywall(
-    offerings: Offerings | null,
-    param?: string
+  offerings: Offerings | null,
+  param?: string,
 ): Promise<boolean> {
-    if (!offerings) {
-        ShowGlobalToast('No offering found.', ToastEnumType.info, Timeout.timeout3Sec);
-        return false;
-    }
+  if (!offerings) {
+    ShowGlobalToast(
+      'No offering found.',
+      ToastEnumType.error,
+      Timeout.timeout3Sec,
+      ToastEnumType.modal,
+    );
+    return false;
+  }
 
-    let selectedOffering;
+  let selectedOffering;
 
-    switch (param) {
-        case PAYWALL_OFFERINGS.ADD_COURT:
-            selectedOffering = offerings.all?.add_court;
-            break;
-        case PAYWALL_OFFERINGS.CHAT:
-            selectedOffering = offerings.all?.chat;
-            break;
-        case PAYWALL_OFFERINGS.BANNER_ADS:
-            selectedOffering = offerings.all?.banner_ads;
-            break;
-        case PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES:
-            selectedOffering = offerings.all?.annual;
-            break;
-        case PAYWALL_OFFERINGS.GHOST_MODE:
-            selectedOffering = offerings.all?.ghost_mode;
-            break;
-        case PAYWALL_OFFERINGS.RECURRING_GAME_DAY:
-            selectedOffering = offerings.all?.recurring_game;
-            break;
-        case PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS:
-            selectedOffering = offerings.all?.set_max_players;
-            break;
-        case PAYWALL_OFFERINGS.SEARCH_DISTANCE:
-            selectedOffering = offerings.all?.search_distance;
-            break;
-        case PAYWALL_OFFERINGS.SHOW_PUBLIC:
-            selectedOffering = offerings.all?.show_public;
-            break;
-        case PAYWALL_OFFERINGS.MORE_PRIVATE_GROUPS:
-            selectedOffering = offerings.all?.private_groups;
-            break;
-        default:
-            selectedOffering = offerings.current;
-            break;
-    }
+  switch (param) {
+    case PAYWALL_OFFERINGS.ADD_COURT:
+      selectedOffering = offerings.all?.add_court;
+      break;
+    case PAYWALL_OFFERINGS.CHAT:
+      selectedOffering = offerings.all?.chat;
+      break;
+    case PAYWALL_OFFERINGS.BANNER_ADS:
+      selectedOffering = offerings.all?.banner_ads;
+      break;
+    case PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES:
+      selectedOffering = offerings.all?.annual;
+      break;
+    case PAYWALL_OFFERINGS.GHOST_MODE:
+      selectedOffering = offerings.all?.ghost_mode;
+      break;
+    case PAYWALL_OFFERINGS.RECURRING_GAME_DAY:
+      selectedOffering = offerings.all?.recurring_game;
+      break;
+    case PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS:
+      selectedOffering = offerings.all?.set_max_players;
+      break;
+    case PAYWALL_OFFERINGS.SEARCH_DISTANCE:
+      selectedOffering = offerings.all?.search_distance;
+      break;
+    case PAYWALL_OFFERINGS.SHOW_PUBLIC:
+      selectedOffering = offerings.all?.show_public;
+      break;
+    case PAYWALL_OFFERINGS.MORE_PRIVATE_GROUPS:
+      selectedOffering = offerings.all?.private_groups;
+      break;
+    default:
+      selectedOffering = offerings.current;
+      break;
+  }
 
-    if (!selectedOffering) {
-        ShowGlobalToast(`No offering found for ${param}`, ToastEnumType.info, Timeout.timeout3Sec);
-        return false;
-    }
+  if (!selectedOffering) {
+    ShowGlobalToast(
+      `No offering found for ${param}`,
+      ToastEnumType.error,
+      Timeout.timeout3Sec,
+      ToastEnumType.modal,
+    );
+    return false;
+  }
 
-    const paywallResult: PAYWALL_RESULT = await RevenueCatUI.presentPaywall({
-        offering: selectedOffering,
-    });
+  const paywallResult: PAYWALL_RESULT = await RevenueCatUI.presentPaywall({
+    offering: selectedOffering,
+  });
 
-    switch (paywallResult) {
-        case PAYWALL_RESULT.NOT_PRESENTED:
-        case PAYWALL_RESULT.ERROR:
-        case PAYWALL_RESULT.CANCELLED:
-            return false;
-        case PAYWALL_RESULT.PURCHASED:
-        case PAYWALL_RESULT.RESTORED:
-            return true;
-        default:
-            return false;
-    }
+  switch (paywallResult) {
+    case PAYWALL_RESULT.NOT_PRESENTED:
+    case PAYWALL_RESULT.ERROR:
+    case PAYWALL_RESULT.CANCELLED:
+      return false;
+    case PAYWALL_RESULT.PURCHASED:
+    case PAYWALL_RESULT.RESTORED:
+      return true;
+    default:
+      return false;
+  }
 }
-
 
 //cancel subscription
 export const manageSubscriptions = async () => {
-    if (isiOS) {
-        await Purchases.showManageSubscriptions();
-    } else if (isAndroid) {
-        // (optional) handle Android separately
-    }
+  if (isiOS) {
+    await Purchases.showManageSubscriptions();
+  } else if (isAndroid) {
+    // (optional) handle Android separately
+  }
 };
 
 // TODO: just for refence, will remove it if not required
@@ -115,27 +124,25 @@ export const manageSubscriptions = async () => {
 //     }
 //   };
 
-
 export const getActiveEntitlements = async (): Promise<string[]> => {
-    const customerInfo = await Purchases.getCustomerInfo();
-    return customerInfo.activeSubscriptions ?? [];
+  const customerInfo = await Purchases.getCustomerInfo();
+  return customerInfo.activeSubscriptions ?? [];
 };
 
 export const getAvailablePackages = async () => {
-    const offerings = await Purchases.getOfferings();
-    return offerings?.current?.availablePackages ?? [];
+  const offerings = await Purchases.getOfferings();
+  return offerings?.current?.availablePackages ?? [];
 };
 
 // cancel subscription status
 export const checkSubscriptionStatus = async () => {
-    const customerInfo = await Purchases.getCustomerInfo();
-    const entitlement = customerInfo.entitlements.active["entitlement_identifier"];
-    if (entitlement) {
-      const isCancelled = !!entitlement.unsubscribeDetectedAt;
-      return isCancelled
-     
-    } else {
-      return false
-    }
-  };
-
+  const customerInfo = await Purchases.getCustomerInfo();
+  const entitlement =
+    customerInfo.entitlements.active['entitlement_identifier'];
+  if (entitlement) {
+    const isCancelled = !!entitlement.unsubscribeDetectedAt;
+    return isCancelled;
+  } else {
+    return false;
+  }
+};

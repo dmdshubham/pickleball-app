@@ -11,6 +11,7 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  Durations,
   FontSizes,
   Fonts,
   IconSize,
@@ -170,7 +171,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
   const handlePaywall = (
     offeringKey: string,
-    onAlreadySubscribed: () => void
+    onAlreadySubscribed: () => void,
   ) => {
     triggerPaywall({
       offeringKey,
@@ -375,28 +376,50 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       (fromValue != '' && toValue == '') ||
       (toValue != '' && fromValue == '')
     ) {
-      return ShowGlobalToast('Alert.ageRangeError', ToastEnumType.error);
+      return ShowGlobalToast(
+        'Alert.ageRangeError',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     } else if (
       parseInt(fromValue) < CountInt.count9 ||
       parseInt(toValue) > CountInt.count91 ||
       parseInt(fromValue) > parseInt(toValue) ||
       parseInt(fromValue) == parseInt(toValue)
     ) {
-      return ShowGlobalToast('Alert.ageRangeError', ToastEnumType.error);
+      return ShowGlobalToast(
+        'Alert.ageRangeError',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     } else if (
       (ratingFrom != '' && ratingTo == '') ||
       (ratingTo != '' && ratingFrom == '')
     ) {
-      return ShowGlobalToast('Alert.ratingRangeError', ToastEnumType.error);
+      return ShowGlobalToast(
+        'Alert.ratingRangeError',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     } else if (
       parseFloat(ratingFrom) > parseFloat(ratingTo) ||
       parseFloat(ratingFrom) == parseFloat(ratingTo)
     ) {
-      return ShowGlobalToast('Alert.ratingRangeError', ToastEnumType.error);
+      return ShowGlobalToast(
+        'Alert.ratingRangeError',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     } else if (!isPrivet && !location?.court_name) {
       return ShowGlobalToast(
         'Labels.toast.scheduledPickupGamesLocationRequire',
         ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
       );
     }
 
@@ -810,9 +833,12 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             placeholder={t('Labels.scramble.unlimited')}
             setValue={async val => {
               if (Number(val) > 18) {
-                handlePaywall(PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS, () => {
-                  setMaxPlayer(val);
-                });
+                handlePaywall(
+                  PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+                  () => {
+                    setMaxPlayer(val);
+                  },
+                );
               } else {
                 setMaxPlayer(val);
               }

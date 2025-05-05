@@ -1112,7 +1112,8 @@
       "deleteRequest": "Friend request deleted successfully.",
       "unfriendUser": "User unfriend successfully.",
       "createPlayNowLocationRequire": "Public Create & Play Now game require a location",
-      "scheduledPickupGamesLocationRequire": "Public Scheduled Pickup Games require a location"
+      "scheduledPickupGamesLocationRequire": "Public Scheduled Pickup Games require a location",
+      "exclamationError": "Error!"
     }
   },
 

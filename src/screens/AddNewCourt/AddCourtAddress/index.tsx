@@ -7,7 +7,13 @@ import Config from 'react-native-config';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { LimeGreenCrossIcon, Search } from '@assets/images';
-import { Color, Length, MapRadius, ToastEnumType } from '@constants/common';
+import {
+  Color,
+  Durations,
+  Length,
+  MapRadius,
+  ToastEnumType,
+} from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import {
   cleanAddress,
@@ -160,7 +166,12 @@ const AddCourtAddress = ({
             });
           }}
           onFail={error => {
-            ShowGlobalToast(error, ToastEnumType.error);
+            ShowGlobalToast(
+              error,
+              ToastEnumType.error,
+              Durations.Intermidiate,
+              ToastEnumType.modal,
+            );
           }}
           query={{
             key: `${Config.GOOOGLE_KEY}`,
