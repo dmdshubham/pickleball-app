@@ -23,15 +23,15 @@ export interface SelectedCourtTypeProps {
 
 export interface CreateGroupParamsProps {
   group_name: string;
-  group_description: string;
-  group_image: string;
-  skill_min_level: number;
-  skill_max_level: number;
-  is_private: true;
-  game_formats_id: Number[];
-  locations: {
-    location_id: number | string;
-    is_home_court: boolean;
+  group_description?: string;
+  group_image?: string;
+  skill_min_level?: number;
+  skill_max_level?: number;
+  is_private?: true;
+  game_formats_id?: Number[];
+  locations?: {
+    location_id?: number | string;
+    is_home_court?: boolean;
   }[];
 }
 

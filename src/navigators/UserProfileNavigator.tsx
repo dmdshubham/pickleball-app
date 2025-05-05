@@ -27,8 +27,6 @@ import DuprSuccess from '@screens/ProfileRating/DuprSuccess';
 import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
 import ChatFeed from '@screens/Chats';
 import GhostMode from '@screens/UserProfile/GhostMode';
-import MyGroups from '@screens/MyGroups';
-import MyGroupNavigator from './MyGroupNavigator';
 
 const AppStack = createStackNavigator();
 

@@ -34,7 +34,7 @@ const CreateNewGroup = ({
   preselectedValue,
 }: CreateNewGroupProps) => {
   const dispatch = useDispatch<AppDispatch>();
-  const { gameFormatInfo, updateGroupImageApi, uploadImageLink } =
+  const { gameFormatInfo, updateGroupImageApi, imageLink } =
     useCreateNewGroup();
 
   const gameTypeData = CreateGroupTypeData ? CreateGroupTypeData : [];
@@ -150,7 +150,7 @@ const CreateNewGroup = ({
   const handleClose = () => setModalVisible(false);
 
   const createGameParams = {
-    group_image: uploadImageLink,
+    group_image: imageLink,
     group_name: groupName,
     group_description: groupDescription,
     is_private: gameType === NewGroup.PUBLIC ? false : true,
@@ -167,8 +167,7 @@ const CreateNewGroup = ({
     });
   }, [setCurrentStep, Steps.Step2, createGameParams]);
 
-  const isButtonDisabled =
-    groupName ? false : true;
+  const isButtonDisabled = groupName ? false : true;
 
   return (
     <View style={styles.container}>

@@ -22,6 +22,9 @@ export const calendarDateStyles = StyleSheet.create({
     paddingHorizontal: Spacing.large2,
     justifyContent: Alignment.center,
   },
+  calendarModalBackground:{
+    backgroundColor: Color.transparent,
+  },
   dateTextContainer: {
     paddingVertical: Spacing.medium1,
     marginBottom: Spacing.medium1,

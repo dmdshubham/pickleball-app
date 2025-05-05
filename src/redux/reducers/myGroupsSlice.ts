@@ -21,6 +21,7 @@ export const getMyGroups = createAsyncThunk(
 
 const initialState: MyGroupsState = {
   myGroupsList: [],
+  filteredList: [],
   loading: false,
   error: null,
 };
@@ -31,6 +32,9 @@ const myGroupsSlice = createSlice({
   reducers: {
     setGroupsList: (state, action) => {
       state.myGroupsList = action.payload;
+    },
+    setFilteredList: (state, action) => {
+      state.filteredList = action.payload;
     },
   },
   extraReducers: builder => {
@@ -44,6 +48,9 @@ const myGroupsSlice = createSlice({
         state.myGroupsList = Array.isArray(action?.payload)
           ? groupDataFactory(action.payload)
           : [];
+        state.filteredList = Array.isArray(action?.payload)
+          ? groupDataFactory(action.payload)
+          : [];
       })
       .addCase(getMyGroups.rejected, (state, action) => {
         state.loading = false;
@@ -52,5 +59,5 @@ const myGroupsSlice = createSlice({
   },
 });
 
-export const { setGroupsList } = myGroupsSlice.actions;
+export const { setGroupsList, setFilteredList } = myGroupsSlice.actions;
 export default myGroupsSlice.reducer;
