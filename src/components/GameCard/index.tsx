@@ -7,6 +7,7 @@ import {
   Percentages,
   Color,
   ToastEnumType,
+  Timeout,
 } from '@constants/common';
 import * as screens from '@constants/screens';
 import { Buttons } from '@constants/labels';
@@ -57,7 +58,7 @@ const GameCard = ({
 
   const deleteGameRequest = () => {
     closePopup && closePopup();
-    rejectGameRequest(item.id ?? 0)
+    rejectGameRequest(item.id ?? 0);
   };
   const confirmGameRequest = () => {
     closePopup && closePopup();
@@ -71,7 +72,12 @@ const GameCard = ({
         channelUrl: item?.channel_url,
       });
     } else {
-      ShowGlobalToast('Alert.cannotAccessTheChannel', ToastEnumType.error);
+      ShowGlobalToast(
+        'Alert.cannotAccessTheChannel',
+        ToastEnumType.error,
+        Timeout.timeout2Sec,
+        ToastEnumType.modal,
+      );
     }
   };
 

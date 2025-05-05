@@ -15,6 +15,7 @@ import Header from '@components/Header';
 import {
   ChatEnum,
   Color,
+  Durations,
   Fonts,
   FontSizes,
   Opacity,
@@ -121,7 +122,12 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
         });
       }
     } catch (error) {
-      ShowGlobalToast(error?.toString() ?? '', ToastEnumType.error)
+      ShowGlobalToast(
+        error?.toString() ?? '',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     }
   }, [selectedUsers, replaceToGroupChannelScreen]);
 

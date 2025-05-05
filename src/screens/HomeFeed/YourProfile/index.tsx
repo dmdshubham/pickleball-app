@@ -104,7 +104,7 @@ const YourProfile = () => {
     setNickname,
     showCountryModal,
     setShowCountryModal,
-    CountryCodeList,
+    countryCode,
     selectedCountry,
     setSelectedCountry,
     setemailError,
@@ -148,13 +148,13 @@ const YourProfile = () => {
 
   const openPaywall = async (
     val: boolean,
-    setValue: React.Dispatch<React.SetStateAction<boolean>>
+    setValue: React.Dispatch<React.SetStateAction<boolean>>,
   ) => {
     const unlocked = await triggerPaywall({
       offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
       onAlreadySubscribed: () => setValue(val),
     });
-  
+
     if (unlocked) {
       setValue(val);
     }
@@ -385,7 +385,7 @@ const YourProfile = () => {
               content={'Show full last name to public'}
               editProfile={true}
               isChecked={isLastNameShow}
-              setIsChecked={(val) => openPaywall(val, setIsLastNameShow)}
+              setIsChecked={val => openPaywall(val, setIsLastNameShow)}
               style={{ marginLeft: Spacing.small2 }}
             />
             <View style={globalStyles.marginBottom18} />
@@ -423,9 +423,10 @@ const YourProfile = () => {
               setShowModal={() => setShowCountryModal(true)}
               phoneNumberVal={phoneNumberVal}
               setPhoneNumberVal={setPhoneNumberVal}
+              countryCode={countryCode}
+              
             />
-
-            <View style={globalStyles.marginBottom18} />
+         <View style={globalStyles.marginBottom18} />
             <Text
               content={t('Labels.myAccount.gender') + '*'}
               style={styles.label}
@@ -457,7 +458,7 @@ const YourProfile = () => {
               setMonth={setMonth}
               setYear={setYear}
               isChecked={isChecked}
-              setIsChecked={(val) => openPaywall(val, setIsChecked)}
+              setIsChecked={val => openPaywall(val, setIsChecked)}
               editProfile={true}
             />
             <View style={globalStyles.marginBottom18} />
@@ -510,7 +511,7 @@ const YourProfile = () => {
             <CheckBox
               editProfile={true}
               isChecked={isCityShow}
-              setIsChecked={(val) => openPaywall(val, setIsCityShow)}
+              setIsChecked={val => openPaywall(val, setIsCityShow)}
             />
             <View style={globalStyles.marginBottom18} />
 
@@ -548,7 +549,7 @@ const YourProfile = () => {
               content={'Show state to public'}
               editProfile={true}
               isChecked={isStateShow}
-              setIsChecked={(val) => openPaywall(val, setIsStateShow)}
+              setIsChecked={val => openPaywall(val, setIsStateShow)}
             />
             <View style={globalStyles.marginBottom18} />
 
@@ -622,15 +623,6 @@ const YourProfile = () => {
           onPress={handleOnSave}
         />
       </View>
-      {showCountryModal ? (
-        <CountryCodePicker
-          countryData={CountryCodeList}
-          selectedCountryCode={val => setSelectedCountry(val)}
-          onDismiss={_handleToggleModal}
-          onRequestClose={_handleToggleModal}
-          isVisible={showCountryModal}
-        />
-      ) : null}
     </CommonSafeAreaView>
   );
 };

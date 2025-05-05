@@ -2,7 +2,16 @@ import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { Alert, Linking, View } from 'react-native';
 import { styles } from './styles';
-import { ButtonRole, Color, SubscriptionType, TimeInSeconds, Timeout, ToastEnumType, Width } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  Durations,
+  SubscriptionType,
+  TimeInSeconds,
+  Timeout,
+  ToastEnumType,
+  Width,
+} from '@constants/common';
 import Button from '@components/Button';
 import { RenderSubscriptionListProps } from './types';
 import Purchases from 'react-native-purchases';
@@ -37,11 +46,13 @@ const RenderSubscriptionList = ({
     try {
       await Purchases.syncPurchases();
       const customerInfo = await Purchases.getCustomerInfo();
-      const activeEntitlements = Object.values(customerInfo?.entitlements?.active || {});
-     
+      const activeEntitlements = Object.values(
+        customerInfo?.entitlements?.active || {},
+      );
+
       const entitlement = activeEntitlements?.[0];
       const expirationDate = entitlement?.expirationDate;
-      const willRenew = entitlement?.willRenew;  
+      const willRenew = entitlement?.willRenew;
 
       if (willRenew === false) {
         setHasExpired(true);
@@ -72,7 +83,7 @@ const RenderSubscriptionList = ({
   };
   const handleSubscribe = async (
     selectedPackage: Purchases.Package | undefined,
-    propProductId?: string
+    propProductId?: string,
   ) => {
     if (!selectedPackage) return;
 
@@ -82,28 +93,37 @@ const RenderSubscriptionList = ({
       // Give UI time to show loader
       await new Promise(resolve => setTimeout(resolve, Timeout.timeout100));
 
-      let currentProductId = propProductId || await getCurrentProductId();
+      let currentProductId = propProductId || (await getCurrentProductId());
       let upgradeInfo;
 
-      if (currentProductId && currentProductId !== selectedPackage.product.identifier) {
+      if (
+        currentProductId &&
+        currentProductId !== selectedPackage.product.identifier
+      ) {
         upgradeInfo = {
           oldSku: currentProductId,
         };
       }
 
-
-      const purchaseResult = await Purchases.purchasePackage(selectedPackage, upgradeInfo);
+      const purchaseResult = await Purchases.purchasePackage(
+        selectedPackage,
+        upgradeInfo,
+      );
       const { customerInfo, productIdentifier } = purchaseResult;
 
       ShowGlobalToast(
         'Labels.myAccount.subscriptionScreen.subscriptionSuccess',
-        ToastEnumType.success
+        ToastEnumType.success,
       );
 
       if (onSubscribeSuccess) onSubscribeSuccess();
-
     } catch (e: any) {
-      ShowGlobalToast(`Something went wrong. Please check ${e}`, ToastEnumType.error);
+      ShowGlobalToast(
+        `Something went wrong. Please check ${e}`,
+        ToastEnumType.error,
+        Durations.High,
+        ToastEnumType.modal,
+      );
     } finally {
       setPurchasing(false);
     }
@@ -111,9 +131,7 @@ const RenderSubscriptionList = ({
 
   const handleCancelSubscription = async () => {
     try {
-
       const result = await Purchases.showManageSubscriptions();
-
     } catch (error: any) {
       sentryCaptureException(error?.message, sentryEvents.CANCEL_SUBSCRIPTION);
     }
@@ -129,10 +147,18 @@ const RenderSubscriptionList = ({
             style={globalStyles.topTabText}
           />
         )}
-        <Text content={totalAmt} style={[styles.secondaryText, introPrice && styles.introPriceText]} />
+        <Text
+          content={totalAmt}
+          style={[styles.secondaryText, introPrice && styles.introPriceText]}
+        />
         {hasExpired && isSubscribed && (
           <View>
-            <Text content={'Labels.myAccount.subscriptionScreen.subscriptionCancelled'} style={styles.cancelSub} />
+            <Text
+              content={
+                'Labels.myAccount.subscriptionScreen.subscriptionCancelled'
+              }
+              style={styles.cancelSub}
+            />
           </View>
         )}
       </View>

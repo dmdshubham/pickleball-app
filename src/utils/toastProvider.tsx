@@ -5,18 +5,20 @@ import React, {
   useContext,
   useEffect,
   useRef,
-  ReactNode,
 } from 'react';
-import { Animated, Easing, View } from 'react-native';
+import { Animated, Easing, Modal, View } from 'react-native';
 
 import Text from '@components/Text';
 import {
+  ButtonRole,
   Color,
   CountInt,
   Dimension,
+  Durations,
   Fonts,
   FontSizes,
   Length,
+  Radius,
   Spacing,
   Timeout,
   ToastEnumType,
@@ -31,15 +33,26 @@ import {
 } from '../types/common';
 import { rf, rh } from './commonUtils';
 import {
+  ErrorImageIcon,
   ToastErrorIcon,
   ToastInfoIcon,
   ToastSuccessIcon,
   ToastWarningIcon,
 } from '@assets/images';
+import Button from '@components/Button';
+import { BlurView } from '@react-native-community/blur';
+import { BlurTypeEnum } from '@enums/ENUM';
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
+type ToastRenderType = 'toast' | 'modal';
+
 let toastRef:
-  | ((message: string, type?: ToastType, duration?: number) => void)
+  | ((
+      message: string,
+      type?: ToastType,
+      duration?: number,
+      renderAs?: ToastRenderType,
+    ) => void)
   | null = null;
 
 export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
@@ -53,8 +66,9 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
       message: string,
       type: ToastType = ToastEnumType.info,
       duration: number = Timeout.timeout2Sec,
+      renderAs: ToastRenderType = 'toast',
     ) => {
-      setToastQueue(prev => [...prev, { message, type, duration }]);
+      setToastQueue(prev => [...prev, { message, type, duration, renderAs }]);
     },
     [],
   );
@@ -72,17 +86,18 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
       setCurrentToast(nextToast);
       setToastQueue(prev => prev.slice(CountInt.count1));
       setToastVisible(true);
+      if (nextToast?.renderAs === 'toast') {
+        Animated.timing(slideAnim, {
+          toValue: rh(Spacing.small1),
+          duration: Timeout.timeout150,
+          useNativeDriver: true,
+          easing: Easing.ease,
+        }).start();
 
-      Animated.timing(slideAnim, {
-        toValue: rh(Spacing.small1),
-        duration: Timeout.timeout150,
-        useNativeDriver: true,
-        easing: Easing.ease,
-      }).start();
-
-      setTimeout(() => {
-        hideToast();
-      }, nextToast.duration);
+        setTimeout(() => {
+          hideToast();
+        }, nextToast.duration);
+      }
     }
   }, [toastQueue, toastVisible, slideAnim]);
 
@@ -105,7 +120,12 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      {currentToast && <Toast message={currentToast} onHide={hideToast} />}
+      {currentToast &&
+        (currentToast.renderAs === 'modal' ? (
+          <ToastModal message={currentToast} onHide={hideToast} />
+        ) : (
+          <Toast message={currentToast} onHide={hideToast} />
+        ))}
     </ToastContext.Provider>
   );
 };
@@ -122,32 +142,34 @@ export const ShowGlobalToast = (
   message: string,
   type: ToastType = ToastEnumType.info,
   duration: number = Timeout.timeout3Sec,
+  renderAs: ToastRenderType = 'toast',
 ): void => {
   if (toastRef) {
-    toastRef(message, type, duration);
+    toastRef(message, type, duration, renderAs);
   }
 };
 
-export const Toast: React.FC<{ message: ToastMessage | null; onHide: () => void }> = ({
-  message,
-  onHide,
-}) => {
+export const Toast: React.FC<{
+  message: ToastMessage | null;
+  onHide: () => void;
+}> = ({ message, onHide }) => {
   const slideAnim = useRef(new Animated.Value(-Dimension.dimension110)).current;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (message) {
       setVisible(true);
-      Animated.timing(slideAnim, {
-        toValue: rh(Spacing.small1),
-        duration: Timeout.timeout150,
-        useNativeDriver: true,
-        easing: Easing.ease,
-      }).start();
-
-      setTimeout(() => {
-        hideToast();
-      }, message.duration || Timeout.timeout2Sec);
+      if (message.renderAs !== 'modal') {
+        Animated.timing(slideAnim, {
+          toValue: rh(Spacing.small1),
+          duration: Timeout.timeout150,
+          useNativeDriver: true,
+          easing: Easing.ease,
+        }).start();
+        setTimeout(() => {
+          hideToast();
+        }, message.duration || Timeout.timeout2Sec);
+      }
     }
   }, [message]);
 
@@ -194,12 +216,69 @@ export const Toast: React.FC<{ message: ToastMessage | null; onHide: () => void 
   );
 };
 
+export const ToastModal: React.FC<{
+  message: ToastMessage;
+  onHide: () => void;
+}> = ({ message, onHide }) => {
+  const fadeAnim = useRef(new Animated.Value(CountInt.count0)).current;
+
+  useEffect(() => {
+    Animated.timing(fadeAnim, {
+      toValue: CountInt.count1,
+      duration: Durations.Low,
+      useNativeDriver: true,
+    }).start();
+  }, []);
+
+  return (
+    <Modal animationType="none" transparent visible>
+      <Animated.View style={[toastStyles.modalBackdrop, { opacity: fadeAnim }]}>
+        <BlurView
+          style={toastStyles.blurViewStyle}
+          blurType={BlurTypeEnum.DARK}
+          blurAmount={Radius.radius5}
+          reducedTransparencyFallbackColor={Color.white}
+        />
+        <View style={toastStyles.modalContainer}>
+          <View style={toastStyles.errorImageWrapper}>
+            <ErrorImageIcon />
+          </View>
+          <Text
+            content={'Labels.toast.exclamationError'}
+            fontSize={FontSizes.fontMedium3}
+            fontFamily={Fonts.workSansSemiBold}
+            color={Color.white}
+            style={toastStyles.modalTitle}
+            lineHeight={Spacing.large3}
+          />
+          <Text
+            content={message.message}
+            fontSize={FontSizes.fontMedium1}
+            fontFamily={Fonts.interRegular}
+            color={Color.white}
+            style={toastStyles.modalMessage}
+            lineHeight={Spacing.large3}
+          />
+          <Button
+            color={Color.white}
+            role={ButtonRole.primary}
+            onPress={onHide}
+            title="Buttons.CLOSE"
+          />
+        </View>
+      </Animated.View>
+    </Modal>
+  );
+};
+
 const getToastIcon = (type: ToastType) => {
   switch (type) {
     case ToastEnumType.success:
       return <ToastSuccessIcon stroke={Color.green} />;
     case ToastEnumType.error:
-      return <ToastErrorIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />;
+      return (
+        <ToastErrorIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+      );
     case ToastEnumType.info:
       return <ToastInfoIcon strokeWidth={Width.width2} />;
     case ToastEnumType.warning:

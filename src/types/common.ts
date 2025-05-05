@@ -445,6 +445,7 @@ export interface ToastMessage {
   message: string;
   type?: ToastType;
   duration?: number;
+  renderAs?: 'toast' | 'modal';
 }
 
 export interface ToastContextType {
