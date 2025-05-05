@@ -90,45 +90,45 @@ const BracketsInviteCard = ({
           </View>
         </View>
         <View style={gameCardStyles.dateTextRowWrapper}>
-          <GrayCalendarIcon />
+          <GrayCalendarIcon color={Color.white} />
           <Text
             fontSize={rf(FontSizes.fontSmall4)}
             fontFamily={Fonts.workSansRegular}
-            color={Color.aquaMarine1}
+            color={Color.white}
             content={date}
             style={{ marginLeft: Spacing.medium4 }}
           />
         </View>
         {ratingRange && (
           <View style={gameCardStyles.ageAndLevelTextWrapper}>
-            <RatingRange />
+            <RatingRange color={Color.white} />
             <Text
               fontSize={rf(FontSizes.fontSmall4)}
               fontFamily={Fonts.workSansRegular}
-              color={Color.aquaMarine1}
+              color={Color.white}
               content={ratingRange}
               style={{ marginLeft: Spacing.medium1 }}
             />
           </View>
         )}
         <View style={gameCardStyles.ageAndLevelTextWrapper}>
-          <AgeRate />
+          <AgeRate color={Color.white} />
           <Text
             fontSize={rf(FontSizes.fontSmall4)}
             fontFamily={Fonts.interRegular}
             content={age}
-            color={Color.aquaMarine1}
+            color={Color.white}
             style={{ marginLeft: Spacing.medium1 }}
           />
         </View>
         <View style={gameCardStyles.playersRowContainer}>
-          <Players />
+          <Players color={Color.white} />
           <Text
             fontSize={rf(FontSizes.fontSmall4)}
             fontFamily={Fonts.interRegular}
             content={String(players)}
             additionalText={t('Labels.brackets.players')}
-            color={Color.aquaMarine1}
+            color={Color.white}
             style={{ marginLeft: Spacing.medium1 }}
           />
         </View>

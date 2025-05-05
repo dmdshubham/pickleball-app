@@ -3,6 +3,7 @@ import { NewGroup } from '@enums/ENUM';
 import {
   getImageUploadLink,
   postCreateGroup,
+  clearGroupData,
 } from '@redux/reducers/createGroupSlice';
 import { AppDispatch, RootState } from '@redux/store';
 import { profilePicUtil } from '@utils/commonUtils';
@@ -29,13 +30,22 @@ const useCreateNewGroup = () => {
       content: modifyGameFormatContent,
     },
   ];
-  const createGroupApi = (params: CreateGroupParamsProps) => {
-    dispatch(postCreateGroup(params));
+  const createGroupApi = (
+    params: CreateGroupParamsProps,
+    callback = () => {},
+  ) => {
+    dispatch(postCreateGroup(params)).then(() => {
+      callback();
+    });
   };
 
   const updateGroupImageApi = (path: string) => {
     const params = profilePicUtil(path);
     dispatch(getImageUploadLink(params));
+  };
+
+  const clearGroupInfo = () => {
+    dispatch(clearGroupData());
   };
 
   return {
@@ -45,6 +55,7 @@ const useCreateNewGroup = () => {
     imageLink,
     groupObj,
     loadingImage,
+    clearGroupInfo,
     updateGroupImageApi,
     createGroupApi,
   };

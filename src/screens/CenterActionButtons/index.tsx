@@ -75,7 +75,7 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      push(screens.CREATE_GROUP);
+      navigate(screens.MY_GROUPS);
     }
   };
   const isGuestLogin = isGuestUser();
@@ -152,8 +152,8 @@ const CenterActionButtons = ({
         buttonText={'ActionBottons.CREATE_GAROUP'}
         buttonIcon={<CreateGroup style={{ color: Color.chineseBlack }} />}
         onButtonPress={() => {
-          setShowComingSoonModal(true);
-          // createGroup();
+          // setShowComingSoonModal(true)
+          createGroup();
           amplitudeTrackEvent(
             `${t('ActionBottons.CREATE_GAROUP')} clicked`,
             userProps,
