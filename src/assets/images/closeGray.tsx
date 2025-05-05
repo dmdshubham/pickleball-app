@@ -11,7 +11,7 @@ const CloseGray = props => (
     <Path
       d="M15 5L5 15M5 5L15 15"
       stroke="#7F7D84"
-      stroke-width="1.5"
+      strokeWidth="1.5"
       stroke-linecap="round"
       stroke-linejoin="round"
     />
