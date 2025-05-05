@@ -1,8 +1,10 @@
 export interface LocationFilterProps {
   handleLocationSelect?: (location: string) => void; 
-  toggleFilter?: () => void;
+  toggleFilter: React.Dispatch<React.SetStateAction<boolean>>;
   isFilterOpen?: boolean;
-  toggleListOrMapView?: () => void;
+  toggleListOrMapView: React.Dispatch<React.SetStateAction<boolean>>;
   isListView?: boolean;
   placeholder?:string
+  setSearchText?:()=>void;
+  setIsLocationSelected: React.Dispatch<React.SetStateAction<boolean>>;
 }

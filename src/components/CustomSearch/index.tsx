@@ -27,6 +27,8 @@ const CustomSearch = ({
   isFilterOpen,
   toggleListOrMapView,
   isListView,
+  setSearchText,
+  setIsLocationSelected,
   placeholder = 'Placeholders.SEARCH_LOOKING_TO_PLAY',
 }: LocationFilterProps) => {
   const googlePlacesRef = useRef(null);
@@ -44,6 +46,8 @@ const CustomSearch = ({
 
   const handleClear = async () => {
     setInputText('');
+    setSearchText && setSearchText('');
+    setIsLocationSelected(false);
     googlePlacesRef.current?.setAddressText('');
     const currentLocation = {
       geometry: {
@@ -63,6 +67,7 @@ const CustomSearch = ({
         placeholder={t(placeholder)}
         onPress={(data, details = null) => {
           if (details) {
+            setIsLocationSelected(true);
             handleLocationSelect(details);
           }
         }}
@@ -80,6 +85,7 @@ const CustomSearch = ({
           value: inputText,
           onChangeText: text => {
             setInputText(text);
+            setSearchText && setSearchText(text);
           },
           clearButtonMode: ClearButtonMode.never,
         }}
