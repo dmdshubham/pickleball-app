@@ -26,6 +26,8 @@ import { convertTo12HourFormat } from '@utils/commonUtils';
 import { LocationAvailability } from '@screens/AddNewCourt/CreateSchedule/type';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 const CourtSchedule = ({ courtId, setIsEditEnable }) => {
   const [courtDetails, setCourtDetails] = useState<CourtDetails>();
@@ -55,8 +57,8 @@ const CourtSchedule = ({ courtId, setIsEditEnable }) => {
           }, [] as LocationAvailability[][]);
 
         setCourtDetails(availabilitiesByDayArray);
-      } catch {
-        // Handle error
+      } catch (err) {
+        sentryCaptureException(err, sentryEvents.GET_LOCATION_DETAILS);
       } finally {
         setIsLoading(false);
       }
@@ -132,7 +134,7 @@ const CourtSchedule = ({ courtId, setIsEditEnable }) => {
                 scrollEnabled={true}
                 showsVerticalScrollIndicator={false}
                 renderItem={renderSchedule}
-                contentContainerStyle={{ gap: 12 }}
+                contentContainerStyle={styles.gap12}
               />
               {userData?.uuid === locationData?.owner_uuid && (
                 <View style={styles.editButtonAlign}>
