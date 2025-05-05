@@ -153,7 +153,7 @@ import { DetailsIcon } from './detailsIcon';
 import FindFriendIcon from './findFriendIcon';
 import LoginRequireImg from './loginRequireImg';
 import { SkinnySinglesBat } from './skinnySinglesBat';
-import { ErrorImageIcon } from './Error';
+import { ErrorImageIcon } from './error';
 export {
   ProfileEdit,
   Camera,
