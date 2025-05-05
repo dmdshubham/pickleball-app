@@ -226,10 +226,9 @@ export const useSetTextData = () => {
     const countryCodeList = [];
     CountryCodeList?.map(code => {
       if (code?.abbreviation === 'USA') {
-        setSelectedCountry({
-          label: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
-          value: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
-        });
+        setSelectedCountry(
+          `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
+        );
       }
       countryCodeList.push({
         label: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,

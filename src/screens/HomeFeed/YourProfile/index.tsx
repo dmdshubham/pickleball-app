@@ -267,9 +267,6 @@ const YourProfile = () => {
     setProfilePic(image);
   };
 
-  const _handleToggleModal = () => {
-    setShowCountryModal(false);
-  };
   const handleTimeZone = val => {
     setTimezone && setTimezone(val);
     if (val) {
