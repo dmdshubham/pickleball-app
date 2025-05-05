@@ -23,7 +23,7 @@ import {
   ToastEnumType,
   Width,
 } from '@constants/common';
-import { LocationDeltas } from '@enums/ENUM';
+import { CourtDetailTabsEnum, LocationDeltas } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import Clipboard from '@react-native-clipboard/clipboard';
 import {
@@ -44,7 +44,13 @@ import {
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ImageBackground, SafeAreaView, ScrollView, View } from 'react-native';
+import {
+  ImageBackground,
+  Pressable,
+  SafeAreaView,
+  ScrollView,
+  View,
+} from 'react-native';
 import { FontWeight } from '../../../../constants/common';
 import { CourtDetails, CourtLocation, CourtsInfoRouteParams } from '../types';
 import CourtAmenities from './CourtAmenities';
@@ -55,6 +61,8 @@ import { Labels } from '@constants/labels';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import { navigate } from '@utils/navUtils';
+import * as screens from '@constants/screens';
 
 const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
 const getRandomSVG = () => {
@@ -62,7 +70,7 @@ const getRandomSVG = () => {
   return randomSVG[randomIndex];
 };
 
-const CourtDetail = ({ setIsEditEnable }) => {
+const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<any>>();
   const { updateStatus, getStatus, loading } = useUserStatus();
@@ -102,6 +110,17 @@ const CourtDetail = ({ setIsEditEnable }) => {
   }, [favCourtData]);
 
   useEffect(() => {
+    if (
+      userData?.uuid === courtDetails?.owner_uuid &&
+      activeTabId === CourtDetailTabsEnum.details
+    ) {
+      setIsEditEnable(true);
+    } else {
+      setIsEditEnable(false);
+    }
+  }, [activeTabId]);
+
+  useEffect(() => {
     const fetchLocationDetails = async () => {
       try {
         const data = await getLocationByID(courtId);
@@ -114,7 +133,10 @@ const CourtDetail = ({ setIsEditEnable }) => {
           longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
         });
 
-        if (userData.uuid === locationData?.owner_uuid) {
+        if (
+          userData?.uuid === locationData?.owner_uuid &&
+          activeTabId === CourtDetailTabsEnum.details
+        ) {
           setIsEditEnable(true);
         }
       } catch {
@@ -185,6 +207,13 @@ const CourtDetail = ({ setIsEditEnable }) => {
         CountInt.count1,
     };
     setCourtDetails(updatedDetail);
+  };
+
+  const handleCheckedInPlayers = () => {
+    navigate(screens.ADD_COURT_NAVIGATOR, {
+      screen: screens.COURT_PLAYERS,
+      params: { courtId: courtId, playerIds: courtDetails?.players_checkedin },
+    });
   };
 
   const renderFavIcon = () =>
@@ -339,13 +368,15 @@ const CourtDetail = ({ setIsEditEnable }) => {
           </View>
 
           {courtDetails?.players_count_checkedin > Length.length0 && (
-            <View style={styles.marginTop12}>
+            <Pressable
+              onPress={handleCheckedInPlayers}
+              style={styles.marginTop12}>
               <Text
                 style={styles.playerCheckedInTitle}
                 content={`${courtDetails?.players_count_checkedin} players checked in`}
                 color={theme.colors.text}
               />
-            </View>
+            </Pressable>
           )}
           <View style={styles.wheatherContainer}>
             <View style={styles.iconDegree}>

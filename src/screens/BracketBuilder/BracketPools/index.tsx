@@ -4,6 +4,7 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  Durations,
   FontSizes,
   Length,
   ToastEnumType,
@@ -497,7 +498,9 @@ const BracketPools = ({
               ? CountInt.count2
               : CountInt.count4,
         }),
-        ToastEnumType.info,
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
       );
       return;
     }
@@ -577,7 +580,9 @@ const BracketPools = ({
       if (invalidPools.length > Length.length0) {
         ShowGlobalToast(
           t('Labels.brackets.minimumTwoPlayerRequired'),
-          ToastEnumType.info,
+          ToastEnumType.error,
+          Durations.Intermidiate,
+          ToastEnumType.modal,
         );
         return;
       }
@@ -588,7 +593,9 @@ const BracketPools = ({
       if (invalidPools.length > Length.length0) {
         ShowGlobalToast(
           t('Labels.brackets.minimumFourPlayerRequired'),
-          ToastEnumType.info,
+          ToastEnumType.error,
+          Durations.Intermidiate,
+          ToastEnumType.modal,
         );
         return;
       }

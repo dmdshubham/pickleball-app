@@ -40,6 +40,8 @@ import {
   METERS_TO_KILOMETERS,
   CountInt,
   CountString,
+  ToastEnumType,
+  Durations,
 } from '@constants/common';
 import {
   AlertBoxProps,
@@ -876,7 +878,12 @@ export function formatPhoneNumberWithCountryCode(
 
   if (countryCode === '+1') {
     if (cleanedNumber.length !== 10) {
-      ShowGlobalToast('Invalid US phone number: must be 10 digits.');
+      ShowGlobalToast(
+        'Invalid US phone number: must be 10 digits.',
+        ToastEnumType.error,
+        Durations.High,
+        ToastEnumType.modal,
+      );
     }
     return `+1 (${cleanedNumber.slice(0, 3)}) ${cleanedNumber.slice(
       3,
@@ -1071,3 +1078,37 @@ const capitalizedEnvLabel =
 export const finalVersion = isiOS
   ? `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`
   : `PickleballGo V${appVersion} (${buildNumber})`;
+
+
+export  const convertTo24HourFormat = (time12h: string | null): string => {
+  if (!time12h) return '00:00';
+
+  const [timePart, modifier] = time12h.toLowerCase().split(' ');
+  let [hours, minutes] = timePart.split(':').map(num => parseInt(num, 10));
+
+  if (modifier === 'pm' && hours < 12) {
+    hours += 12;
+  } else if (modifier === 'am' && hours === 12) {
+    hours = 0;
+  }
+
+  const hoursStr = hours.toString().padStart(2, '0');
+  const minutesStr = minutes.toString().padStart(2, '0');
+
+  return `${hoursStr}:${minutesStr}`;
+};
+export const convert12HourFormat = (time24: string): string => {
+  if (time24.includes('AM') || time24.includes('PM')) {
+    return time24;
+  }
+
+  const [hourStr, minuteStr] = time24.split(':');
+  let hour = parseInt(hourStr, 10);
+  const minute = parseInt(minuteStr, 10);
+
+  const period = hour >= 12 ? 'PM' : 'AM';
+  hour = hour % 12;
+  hour = hour === 0 ? 12 : hour;
+
+  return `${hour}:${minute.toString().padStart(2, '0')} ${period}`;
+};

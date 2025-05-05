@@ -91,7 +91,6 @@ export enum Color {
   orangeLogo = '#FF6600',
   lightOrangeLogo = '#FF692E',
   redLogo = '#F63D68',
-  transparent = 'transparent',
 }
 
 export enum POSITION {
@@ -679,6 +678,7 @@ export enum SliceNames {
   friendsCount = 'friendsCount',
   lookupRatings = 'lookupRatings',
   lookupTimezones = 'lookupTimezones',
+  ghostModeFriendsRequest = 'ghostModeFriendsRequest',
 }
 
 export enum GameType {
@@ -998,6 +998,7 @@ export enum ToastEnumType {
   error = 'error',
   info = 'info',
   warning = 'warning',
+  modal = 'modal'
 }
 
 export const HitSlop = {
@@ -1050,7 +1051,7 @@ export const PAYWALL_OFFERINGS = {
   RECURRING_GAME_DAY: 'Recurring Game Day',
   SEARCH_DISTANCE: 'Search Distance',
   DEFAULT: 'Default',
-  SHOW_PUBLIC: 'Show Public'
+  SHOW_PUBLIC: 'Show Public',
 };
 
 export const pickupGameTabs = {
@@ -1064,8 +1065,8 @@ export const pickupGameTabs = {
 };
 
 export const SubscriptionType = {
-  MONTHLY:'MONTHLY',
+  MONTHLY: 'MONTHLY',
   ANNUAL: 'ANNUAL',
   YEARLY: 'Yearly',
   MONTHLY_SMALL: 'Monthly',
-}
+};

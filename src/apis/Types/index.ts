@@ -74,15 +74,17 @@ export interface CourtFiltersProps {
 }
 
 export interface GameFiltersProps {
-  sliderValue?: number;
-  setSliderValue?: React.Dispatch<React.SetStateAction<number>>;
-  handleClose?: () => void;
-  selectedAgeRange?: number[];
-  setAgeRange?: React.Dispatch<React.SetStateAction<number[]>>;
-  selectedRatingRange?: number[];
-  setRatingRange?: React.Dispatch<React.SetStateAction<number[]>>;
-  selectedGameTypes?: number[];
-  setSelectedGameTypes?: React.Dispatch<React.SetStateAction<number[]>>;
+  sliderValue: number;
+  setSliderValue: React.Dispatch<React.SetStateAction<number>>;
+  handleClose: () => void;
+  selectedAgeRange: number[];
+  setAgeRange: React.Dispatch<React.SetStateAction<number[]>>;
+  selectedRatingRange: number[];
+  setRatingRange: React.Dispatch<React.SetStateAction<number[]>>;
+  selectedGameTypes: number[];
+  setSelectedGameTypes: React.Dispatch<React.SetStateAction<number[]>>;
+  isDuprCountMatches: boolean;
+  setIsDuprCountMatches: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export interface GameRequestEndpointParams {
@@ -147,6 +149,7 @@ export interface NearByGameParams {
   date: string;
   lat?: string;
   long?: string;
+  filterParam?: string;
 }
 
 export interface FriendsApiParam {

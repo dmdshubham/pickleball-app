@@ -3,6 +3,7 @@ import LimeCurrentLocation from '@assets/images/limeCurrentLocation';
 import LimeFilter from '@assets/images/limeFilter';
 import {
   Color,
+  Durations,
   Height,
   IconSize,
   Percentages,
@@ -27,6 +28,8 @@ const CustomSearch = ({
   isFilterOpen,
   toggleListOrMapView,
   isListView,
+  setSearchText,
+  setIsLocationSelected,
   placeholder = 'Placeholders.SEARCH_LOOKING_TO_PLAY',
 }: LocationFilterProps) => {
   const googlePlacesRef = useRef(null);
@@ -44,6 +47,8 @@ const CustomSearch = ({
 
   const handleClear = async () => {
     setInputText('');
+    setSearchText && setSearchText('');
+    setIsLocationSelected(false);
     googlePlacesRef.current?.setAddressText('');
     const currentLocation = {
       geometry: {
@@ -63,11 +68,17 @@ const CustomSearch = ({
         placeholder={t(placeholder)}
         onPress={(data, details = null) => {
           if (details) {
+            setIsLocationSelected(true);
             handleLocationSelect(details);
           }
         }}
         onFail={error => {
-          ShowGlobalToast(error, ToastEnumType.error);
+          ShowGlobalToast(
+            error,
+            ToastEnumType.error,
+            Durations.High,
+            ToastEnumType.modal,
+          );
         }}
         query={{
           key: `${Config.GOOOGLE_KEY}`,
@@ -80,6 +91,7 @@ const CustomSearch = ({
           value: inputText,
           onChangeText: text => {
             setInputText(text);
+            setSearchText && setSearchText(text);
           },
           clearButtonMode: ClearButtonMode.never,
         }}

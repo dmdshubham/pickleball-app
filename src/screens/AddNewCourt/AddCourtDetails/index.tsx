@@ -73,7 +73,6 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   );
   const { triggerPaywall } = usePaywall();
 
-
   useEffect(() => {
     getAllCountries();
   }, []);
@@ -256,6 +255,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
             isSearchEnable={false}
             inputSearchStyle={styles.countrySearchStyle}
             autoScroll={false}
+            disable={!courtDetails?.country}
           />
         </View>
         <View style={styles.inputContainerStyle}>

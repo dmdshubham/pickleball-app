@@ -35,6 +35,7 @@ import Text from '../../../components/Text';
 import {
   Color,
   CountInt,
+  Durations,
   FontSizes,
   Fonts,
   Length,
@@ -60,11 +61,11 @@ import EmptyCourt from '@components/EmptyCourt';
 const Courts = ({
   refreshController,
   locationChange,
-  searchText,
   isUser,
   setSliderValueToDropdown,
 }: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
+  const [searchText, setSearchText] = useState<string>('');
   const isGuestLogin = isGuestUser();
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
@@ -101,6 +102,7 @@ const Courts = ({
   const [totalCourts, setTotalCourts] = useState<number>(0);
   const [hideDistance, setHideDistance] = useState<boolean>(false);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
+  const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   const [isFavoriteChecked, setIsFavoriteChecked] = useState(false);
   const { courtsData, loading, refetch } = useFetchCourts(
     radius,
@@ -184,6 +186,8 @@ const Courts = ({
             ShowGlobalToast(
               API_ERROR_RESPONSE.FAV_COURT_ERROR,
               ToastEnumType.error,
+              Durations.High,
+              ToastEnumType.modal,
             );
             return prevFavCourtIds;
           }
@@ -207,7 +211,7 @@ const Courts = ({
   };
 
   useEffect(() => {
-    if (searchText && courtsData?.Data) {
+    if (searchText && courtsData?.Data && !isLocationSelected) {
       const filteredResults = courtsData.Data.filter(court =>
         court?.court_name?.toLowerCase().includes(searchText.toLowerCase()),
       );
@@ -217,7 +221,7 @@ const Courts = ({
       setFilteredData(courtsData?.Data || []);
       setOriginalData(courtsData?.Data || []);
     }
-  }, [searchText, courtsData?.Data]);
+  }, [searchText, courtsData?.Data, isLocationSelected]);
 
   const onRefresh = async () => {
     setIsRefreshing(true);
@@ -321,6 +325,8 @@ const Courts = ({
         toggleListOrMapView={setIsListView}
         isListView={isListView}
         placeholder={'Labels.exploreScreen.SearchCourtOfClub'}
+        setSearchText={setSearchText}
+        setIsLocationSelected={setIsLocationSelected}
       />
       <View style={styles.contentContainer}>
         <ActivityIndicatorComponent visible={loading} withModal={true} />

@@ -69,9 +69,6 @@ export const StatusUpdateSheet = ({
               lineHeight={Spacing.large3}
             />
           </View>
-          <TouchableOpacity onPress={onPressClose}>
-            <CrossIcon />
-          </TouchableOpacity>
         </View>
         <View style={styles.sheetContentWrapper}>
           <Text

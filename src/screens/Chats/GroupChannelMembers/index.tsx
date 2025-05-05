@@ -107,6 +107,7 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
         t('Alert.banUserError'),
         ToastEnumType.error,
         Timeout.timeout3Sec,
+        ToastEnumType.modal,
       );
     } finally {
       setShowConfirmation(false);
@@ -122,6 +123,7 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
         t('Alert.muteUserError'),
         ToastEnumType.error,
         Timeout.timeout3Sec,
+        ToastEnumType.modal,
       );
     }
   };

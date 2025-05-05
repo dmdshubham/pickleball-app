@@ -121,3 +121,8 @@ export const getStateAPI = async params => {
   );
   return response;
 };
+
+export const getCourtPlayers = async (playerIds: string) => {
+  const response = await postData(`${API_ENDPOINTS.COURT_CHECK_IN_PLAYERS}`, playerIds);
+  return response;
+};

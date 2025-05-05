@@ -454,6 +454,8 @@ export const Labels = {
   myAccount: {
     myAccount: 'Manage my account',
     yourProfile: 'Edit Profile',
+    addNewGroup: 'Add a new group',
+    groupPhoto: 'Group Photo',
     yourPickleballRating: 'Your Pickleball Rating',
     yourCourts: 'Your Courts',
     yourAvailability: 'Your Availability',
@@ -485,6 +487,7 @@ export const Labels = {
     submissionSuccessfulDesc:
       'Thank you for reaching out! Your request has been submitted successfully. Our support team will review it and get back to you as soon as possible.',
     supportError: 'Please enter description',
+    createGroupError: 'Please enter group name',
     deleteMyAccount: 'Delete my account',
     logoutMessage: 'Are you sure you want to logout ?',
     personalInfo: 'Personal info',

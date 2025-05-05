@@ -16,6 +16,7 @@ export interface TourneyState {
 
 export interface MyGroupsState {
   myGroupsList: MyGroupItemProps[];
+  filteredList: MyGroupItemProps[];
   loading: boolean;
   error: object | null;
 }
@@ -445,6 +446,7 @@ export interface ToastMessage {
   message: string;
   type?: ToastType;
   duration?: number;
+  renderAs?: 'toast' | 'modal';
 }
 
 export interface ToastContextType {

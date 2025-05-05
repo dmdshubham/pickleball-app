@@ -17,7 +17,7 @@ import {
   getTimeWithCurrentTimeZone,
 } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
-import { MY_GAMES } from '@constants/screens';
+import { GAME_DETAILS } from '@constants/screens';
 import { ITEM_WIDTH } from '../../UpcomingGames';
 
 interface GameItemProps {
@@ -36,6 +36,10 @@ interface GameItemProps {
     country_abbreviation?: string;
   };
   upcoming_game_days?: []
+  uuid?: string,
+  is_organizer?: boolean,
+  category_id?: number,
+  past_game_days?: object
 }
 
 const itemWidth = windowWidth * 0.7;
@@ -67,6 +71,10 @@ const GameItem: React.FC<GameItemProps> = ({
   location_description,
   location_details,
   upcoming_game_days,
+  uuid,
+  is_organizer,
+  category_id,
+  past_game_days
 }) => {
   const city = location_details?.city || '';
   const state_abbreviation = location_details?.state_abbreviation || '';
@@ -77,7 +85,14 @@ const GameItem: React.FC<GameItemProps> = ({
     .join(', ');
 
   return (
-    <Pressable onPress={() => navigate(MY_GAMES)}>
+    <Pressable onPress={() => {
+      navigate(GAME_DETAILS, {
+        gameId: uuid,
+        isOrganizer: is_organizer,
+        gameDayId: upcoming_game_days?.[0]?.uuid ? upcoming_game_days?.[0]?.uuid : past_game_days?.[0]?.uuid,
+        categoryId: category_id,
+      });
+    }}>
       <View style={[styles.container, { width: ITEM_WIDTH }]}>
         <View style={styles.iconContainer}>
           {getGameIcon(getPickupGameFormat(format_id))}
@@ -89,10 +104,10 @@ const GameItem: React.FC<GameItemProps> = ({
             numberOfLines={CountInt.count1}
             ellipsizeMode={EllipsizeMode.TAIL}>
             {name}
-            </Text>
+          </Text>
           <Text style={styles.info}>
-            {upcoming_game_days?.[0]?.start_time 
-              ? getTimeWithCurrentTimeZone(upcoming_game_days[0].start_time) 
+            {upcoming_game_days?.[0]?.start_time
+              ? getTimeWithCurrentTimeZone(upcoming_game_days[0].start_time)
               : null}
           </Text>
           {location_description && (

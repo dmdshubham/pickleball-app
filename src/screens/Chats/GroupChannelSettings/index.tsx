@@ -34,6 +34,7 @@ import {
   ButtonRole,
   ChatEnum,
   Color,
+  Durations,
   Opacity,
   Percentages,
   Thickness,
@@ -151,7 +152,12 @@ const GroupChannelSettings = () => {
               channelUrl: params.channelUrl,
             });
           } else {
-            ShowGlobalToast('Alert.JoinChannel', ToastEnumType.error);
+            ShowGlobalToast(
+              'Alert.JoinChannel',
+              ToastEnumType.error,
+              Durations.Intermidiate,
+              ToastEnumType.modal,
+            );
           }
         }}
         onPressLeaveGroup={() => leaveGroup()}

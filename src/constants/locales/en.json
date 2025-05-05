@@ -357,12 +357,14 @@
       "SearchGames": "Search Games",
       "SearchFriends": "Search Friends",
       "SearchLookingToPlay": "Search Looking to play",
+      "createSchedule": "Create court schedule",
       "FriendsLookingToPlay": "Friends Looking to play",
       "FindNewFriends": "Find new friends",
       "editSchedule": "Edit schedule",
       "favorite": "Favorite",
       "checkIn": "Check in",
-      "checkedIn": "Checked in"
+      "checkedIn": "Checked in",
+      "editCourtSchedule": "Edit court schedule"
     },
     "gameScreen": {
       "Game": "Game",
@@ -547,6 +549,8 @@
     "myAccount": {
       "myAccount": "Manage my account",
       "yourProfile": "Edit Profile",
+      "addNewGroup": "Add a new group",
+      "groupPhoto": "Group Photo",
       "yourPickleballRating": "Your Pickleball Rating",
       "yourCourts": "Your Courts",
       "yourAvailability": "Your Availability",
@@ -558,6 +562,8 @@
       "emailExample": "e.g. johndoe@university.com",
       "addStudentNote": "Please add your student email address to be added to your University’s Pickleball group.",
       "updateYourProfile": "Update your profile here.",
+      "supportError": "Please enter description",
+      "createGroupError": "Please enter group name",
       "logout": "Log out",
       "login": "Login",
       "changePassword": "Change password",
@@ -663,7 +669,13 @@
       "unblocked": "Unblocked",
       "showAgeToPublic": "Show age to public",
       "self": "Self",
-      "noRatingInShort": "NR"
+      "noRatingInShort": "NR",
+      "ghostMode": "Ghost Mode",
+      "ghostModeMsg": "Stay hidden from searches. Connect via invite link. Visible only to friends and on game days.",
+      "ghostModeOnMsg": "Copy the link below and paste it in a text or email to send as a friend request. This is the only way to invite friends while in ghost mode. ",
+      "expireLink": "This link expired after 48 hours.",
+      "maskLink": "http://pkl.fun/********",
+      "copy": "Copy"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -701,7 +713,15 @@
       "AccessReservation": "This location accepts reservations",
       "GetDirections": "Get Directions",
       "CopyAddress": "Copy Address",
-      "UpdateCourt": "Edit court or club"
+      "UpdateCourt": "Edit court or club",
+      "warningEndTime": "End time must be later than start time",
+      "warningStartTime": "Start time must be earlier than end time",
+      "warningUsedTimeSlot": "This time is already used for another slot",
+      "warningFormSubmit": "Please ensure at least one day has both start and end times set, start times are earlier than end times, and there are no duplicate times.",
+      "scheduleSuccess": "Court schedule saved successfully!",
+      "selectDayAndTime": "Select the days and times available",
+      "scheduleTitle": "You don’t have any schedule for this court",
+      "scheduleSubTitle": "You can start creating your court availability"
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
@@ -1107,7 +1127,8 @@
       "deleteRequest": "Friend request deleted successfully.",
       "unfriendUser": "User unfriend successfully.",
       "createPlayNowLocationRequire": "Public Create & Play Now game require a location",
-      "scheduledPickupGamesLocationRequire": "Public Scheduled Pickup Games require a location"
+      "scheduledPickupGamesLocationRequire": "Public Scheduled Pickup Games require a location",
+      "exclamationError": "Error!"
     }
   },
 
