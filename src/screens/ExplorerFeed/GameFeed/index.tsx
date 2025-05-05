@@ -144,19 +144,23 @@ const GameFeed = () => {
 
   useEffect(() => {
     if (location) {
-      const params = {
-        page: CountInt.count1,
-        limit: CountInt.count10,
-        date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
-      };
-
-      if (location?.latitude) {
-        (params.lat = location?.latitude), (params.long = location?.longitude);
-      }
-
-      getNearByGame(params);
+      getFilteredGames(location);
     }
   }, [date, location]);
+
+
+  const getFilteredGames = (location, pageNum = CountInt.count1) => {
+    const filterParams = getFilterParams()
+    const params = {
+      page: pageNum,
+      limit: CountInt.count10,
+      date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      lat: location?.latitude,
+      long: location?.longitude,
+      filterParam: filterParams,
+    };
+    getNearByGame(params);
+  }
 
   useFocusEffect(
     useCallback(() => {
@@ -218,7 +222,7 @@ const GameFeed = () => {
     }
   };
 
-  const handleClose = () => {
+  const getFilterParams = () => {
     let filterParam = '';
     if(ageRange?.length){
       filterParam += `&age_from=${ageRange[0]}&age_to=${ageRange[1]}`;
@@ -237,19 +241,12 @@ const GameFeed = () => {
     if(isDuprCountMatches){
       filterParam += `&is_dupr=${isDuprCountMatches}`;
     }
+    return filterParam;
+  }
 
-    const params = {
-      page: CountInt.count1,
-      limit: CountInt.count10,
-      date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
-      filterParam: filterParam,
-    };
-
-    if (location?.latitude) {
-      (params.lat = location?.latitude), (params.long = location?.longitude);
-    }
+  const handleClose = () => {
     setIsVisibleGamesFilter(false);
-    getNearByGame(params);
+    getFilteredGames(location)
   };
 
   const { t } = useTranslation();
@@ -277,21 +274,9 @@ const GameFeed = () => {
     }
   };
 
-  const listFooterComponent = () => {
-    return <View style={globalStyles.listBottomView} />;
-  };
-
   const handleLoadMore = () => {
     if (!isLoadingMore && hasMore) {
-      const params = {
-        page: page + CountInt.count1,
-        limit: CountInt.count10,
-        date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
-      };
-      if (location?.latitude) {
-        (params.lat = location?.latitude), (params.long = location?.longitude);
-      }
-      getNearByGame(params);
+      getFilteredGames(location, page + CountInt.count1)
     }
   };
 
