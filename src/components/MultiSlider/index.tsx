@@ -33,6 +33,10 @@ const MultiSliderComponent = ({
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
+  useEffect(()=>{
+    setMultiSliderValue(defaultValue)
+  }, [defaultValue])
+
   const debouncedUpdate = useCallback(
     debounce(async newValue => {
       if (onValueChange) {
