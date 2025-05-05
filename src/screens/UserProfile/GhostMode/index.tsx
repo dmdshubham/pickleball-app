@@ -2,7 +2,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
 import Text from '@components/Text';
 import ToggleSwitch from '@components/ToggleSwitch';
-import { Color, Spacing, ToastEnumType } from '@constants/common';
+import { Color, PAYWALL_OFFERINGS, Spacing, ToastEnumType } from '@constants/common';
 import { goBack } from '@utils/navUtils';
 import { t } from 'i18next';
 import { StatusBar, TouchableOpacity, View } from 'react-native';
@@ -12,6 +12,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { usePaywall } from '@hooks/usePaywall';
 
 interface GhostModeProps {
   route: { params: { ghostMode: boolean } };
@@ -22,6 +23,7 @@ const GhostMode = ({ route }: GhostModeProps) => {
   );
   const { updateUserDetailAPI, loading } = useUpdateUserDetails();
   const isFirstRun = useRef(true);
+  const { triggerPaywall } = usePaywall();
 
   const copyLink = () => {
     Clipboard.setString('link');
@@ -57,7 +59,12 @@ const GhostMode = ({ route }: GhostModeProps) => {
           />
           <ToggleSwitch
             isToggled={isGhostMode}
-            onChangeToggle={setIsGhostMode}
+            onChangeToggle={() => {
+              triggerPaywall({
+                offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
+                onAlreadySubscribed: () => setIsGhostMode,
+              });
+            }}
           />
         </View>
 
