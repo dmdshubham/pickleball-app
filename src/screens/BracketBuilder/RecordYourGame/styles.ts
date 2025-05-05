@@ -14,6 +14,7 @@ import {
   Position,
   Spacing,
 } from '@constants/common';
+import { isiOS } from '@constants/platform';
 import { Overflow } from '@enums/ENUM';
 import { rh, rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
@@ -78,7 +79,7 @@ export const recordYourGameStyles = StyleSheet.create({
   },
   completeAllMatchesButton: {
     position: Position.absolute,
-    bottom: Spacing.xLarge2,
+    bottom: isiOS ? Spacing.xLarge2 : Spacing.small1,
     alignSelf: Alignment.center,
   },
   scoreCardListContainer: {
@@ -129,7 +130,5 @@ export const recordYourGameStyles = StyleSheet.create({
   },
   addButtonStyle: {
     marginBottom: Spacing.large3,
-  },
-  emptyListMessageContainer: {
   },
 });

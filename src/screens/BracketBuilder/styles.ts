@@ -591,7 +591,7 @@ export const editableScoreCardStyles = StyleSheet.create({
     paddingHorizontal: Spacing.large2,
     paddingVertical: rw(Spacing.small2),
     marginBottom: Spacing.medium4,
-    width: Percentages.percent70,
+    width: Percentages.percent65,
     alignSelf: Alignment.center,
     borderRadius: BorderRadius.medium4,
     borderBottomColor: Color.arcticLime,
@@ -705,6 +705,7 @@ export const editableScoreCardStyles = StyleSheet.create({
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
     lineHeight: Spacing.large3,
+    textAlign: Alignment.center,
   },
   dottedLines: {
     height: rw(Dimension.xxxSmall1),

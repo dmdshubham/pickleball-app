@@ -52,6 +52,9 @@ const CalendarDateSelectModal = ({
   useEffect(() => {
     if (mode === CalenderMode.TIME) {
       setShowTimePicker(true);
+      if (isAndroid) {
+        hideCalendarView.current = true;
+      }
     } else {
       setShowTimePicker(false);
     }
@@ -80,7 +83,13 @@ const CalendarDateSelectModal = ({
           onPressClose();
           setShowTimePicker(false);
         }}>
-        <View style={calendarDateStyles.calendarModal}>
+        <View
+          style={[
+            calendarDateStyles.calendarModal,
+            isAndroid &&
+              isTimeSelect &&
+              calendarDateStyles.calendarModalBackground,
+          ]}>
           <TouchableWithoutFeedback accessible={false}>
             <View>
               {!hideCalendarView.current && (
