@@ -39,4 +39,7 @@ export const styles = StyleSheet.create({
   marginTop4: {
     marginTop: Spacing.small2,
   },
+  gap12: {
+    gap: 12,
+  },
 });
