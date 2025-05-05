@@ -13,6 +13,9 @@ import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { usePaywall } from '@hooks/usePaywall';
+import { useDispatch, useSelector } from 'react-redux';
+import { ghostModeFriendsRequest } from './reducers/friendRequestSlice';
+import { RootState } from '@redux/store';
 
 interface GhostModeProps {
   route: { params: { ghostMode: boolean } };
@@ -24,9 +27,16 @@ const GhostMode = ({ route }: GhostModeProps) => {
   const { updateUserDetailAPI, loading } = useUpdateUserDetails();
   const isFirstRun = useRef(true);
   const { triggerPaywall } = usePaywall();
+  const { ghostModeData } = useSelector(
+    (state: RootState) => state?.reducer?.ghostModeFriendsRequestSlice,
+  );
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(ghostModeFriendsRequest());
+  }, []);
 
   const copyLink = () => {
-    Clipboard.setString('link');
+    Clipboard.setString(ghostModeData?.url);
     ShowGlobalToast('Copied!', ToastEnumType.success);
   };
   useEffect(() => {
