@@ -2,6 +2,8 @@ import {
   Alignment,
   Color,
   Dimension,
+  Flex,
+  FlexDirection,
   Fonts,
   FontSizes,
   Height,
@@ -16,7 +18,7 @@ const HeightWidth = {
   editIcon: 32,
 };
 
-export const styles = StyleSheet.create({
+export const ownStyle = StyleSheet.create({
   container: { backgroundColor: Color.jetBlack },
   subView: {
     flexGrow: Spacing.xSmall1,
@@ -62,5 +64,29 @@ export const styles = StyleSheet.create({
     lineHeight: Height.height24,
     color: Color.white,
     marginTop: Spacing.xLarge3,
+  },
+  userItem: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    paddingHorizontal: Spacing.medium4,
+    backgroundColor: Color.jetBlack,
+    paddingBottom: Spacing.medium2,
+  },
+  borderLine: {
+    flex: Flex.flex1,
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+  },
+  name: {
+    color: Color.white,
+    fontSize: Spacing.medium4,
+    fontFamily: Fonts.workSansMedium,
+    lineHeight: Spacing.large3,
+  },
+  searchContainer: {
+    padding: Spacing.medium4,
+    paddingBottom: Spacing.xxSmall,
+    backgroundColor: Color.jetBlack,
+    paddingTop: Spacing.small4,
   },
 });

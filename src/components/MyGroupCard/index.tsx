@@ -8,53 +8,47 @@ import { useTranslation } from 'react-i18next';
 import { Color, CountInt, Dimension, Height } from '@constants/common';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import RightChevron from '@assets/images/rightChevron';
+import { navigate } from '@utils/navUtils';
+import { GROUP_FRIENDS } from '@constants/screens';
+import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 
-const MyGroupCard: React.FC<MyGroupCardProps> = ({
-  id,
-  created_by_uuid,
-  group_name,
-  group_image,
-  created_at,
-  updated_at,
-  channel_url,
-  member_images,
-  imageViewStyle = {},
-  logoStyle = {},
-  onPress = () => {},
-  customStyle = {},
-}) => {
+const MyGroupCard: React.FC<MyGroupCardProps> = item => {
   const { t } = useTranslation();
+  const { setGroupInfo } = useCreateNewGroup();
+  const searchGroupItem = () => {
+    setGroupInfo(item);
+    setTimeout(() => navigate(GROUP_FRIENDS), 500);
+  };
   return (
-    <TouchableOpacity onPress={onPress} style={styles.userItem}>
-      {group_image ? (
-        <TouchableOpacity onPress={onPress}>
-          <Image
-            source={{ uri: group_image }}
-            style={[styles.imageWrapper, styles.avatar]}
-          />
-        </TouchableOpacity>
+    <TouchableOpacity
+      onPress={searchGroupItem}
+      style={styles.userItem}
+      key={item?.id}>
+      {item?.group_image ? (
+        <Image
+          source={{ uri: item?.group_image }}
+          style={[styles.imageWrapper, styles.avatar]}
+        />
       ) : (
-        <TouchableOpacity
-          onPress={onPress}
-          style={[styles.imageWrapper, styles.defaultImage]}>
+        <View style={[styles.imageWrapper, styles.defaultImage]}>
           <DefaultUserImg />
-        </TouchableOpacity>
+        </View>
       )}
       <View style={styles.borderLine}>
-        <TouchableOpacity onPress={onPress} style={styles.innnerView}>
+        <View style={styles.innnerView}>
           <Text
             style={styles.name}
-            content={group_name ?? ''}
+            content={item?.group_name ?? ''}
             numberOfLines={1}
             ellipsizeMode="tail"
           />
           <Text
             style={styles.details}
-            content={`${member_images?.length ?? CountInt.count0} ${t('Labels.homeFeed.Friends')}`}
+            content={`${item?.member_images?.length ?? CountInt.count0} ${t('Labels.homeFeed.Friends')}`}
           />
-        </TouchableOpacity>
+        </View>
         <OverlappingProfileCircles
-          images={member_images ?? []}
+          images={item?.member_images ?? []}
           imageDimension={Dimension.xSmall1}
         />
         <RightChevron
