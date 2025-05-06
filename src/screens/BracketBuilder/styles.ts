@@ -960,6 +960,7 @@ export const playerSearchModalStyles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     backgroundColor: Color.transparentBlack80Percent,
+    zIndex:CountInt.count1
   },
 });
 

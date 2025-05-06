@@ -1,10 +1,13 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   Image,
   Keyboard,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { FlatList } from 'react-native-gesture-handler';
 
 import {
   ArrowLeft,
@@ -26,6 +29,7 @@ import {
   Fonts,
   FontSizes,
   Length,
+  LoaderSize,
   Opacity,
   PointValue,
   Spacing,
@@ -42,11 +46,8 @@ import {
 import globalStyles from '@styles/globalStyles';
 import { rf } from '@utils/commonUtils';
 import { t } from 'i18next';
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
-import { FlatList } from 'react-native-gesture-handler';
 import PlayerStatusBadge from '../PlayerStatusBadge';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const PlayerSearchModal = ({
   onPressNext,
@@ -307,118 +308,111 @@ const PlayerSearchModal = ({
       animationType={ANIMATION_TYPE.FADE}
       style={playerSearchModalStyles.safeAreaStyles}
       visible={isVisible}>
-      {showIndicator ? (
+      {showIndicator && (
         <View style={playerSearchModalStyles.absoluteView}>
-          <ActivityIndicatorComponent
-            withModal={false}
-            visible={showIndicator}
-          />
+          <ActivityIndicator size={LoaderSize.Large} color={Color.white} />
         </View>
-      ) : (
-        <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
-          {subPlayerDetails && (
-            <PlayerStatusBadge
-              profileUrl={subPlayerDetails.profile}
-              disabledTextButton={false}
-              subTitle={subPlayerName[CountInt.count1]}
-              title={subPlayerName[CountInt.count0]}
+      )}
+      <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
+        {subPlayerDetails && (
+          <PlayerStatusBadge
+            profileUrl={subPlayerDetails.profile}
+            disabledTextButton={false}
+            subTitle={subPlayerName[CountInt.count1]}
+            title={subPlayerName[CountInt.count0]}
+            onPress={() => {
+              onPressArrowLeft();
+              setSearchText('');
+            }}
+            buttonTitle="Buttons.CANCEL"
+          />
+        )}
+        <View style={playerSearchModalStyles.searchContainer}>
+          <TouchableOpacity onPress={handleBack}>
+            <ArrowLeft style={globalStyles.marginRight12} />
+          </TouchableOpacity>
+          <View style={playerSearchModalStyles.inputContainer}>
+            <TextInput
+              allowFontScaling={false}
+              onChangeText={onChangeText}
+              value={searchText}
+              placeholder={`${t('Labels.brackets.searchName')}`}
+              placeholderTextColor={Color.aquaMarine1}
+              style={playerSearchModalStyles.searchInput}
+              autoFocus={true}
+            />
+          </View>
+          {searchText?.length > Length.length0 && (
+            <TouchableOpacity onPress={() => setSearchText('')}>
+              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+            </TouchableOpacity>
+          )}
+        </View>
+        <View style={playerSearchModalStyles.friendsContainer}>
+          {isShowUnnamedSub && subPlayerDetails ? (
+            <TouchableOpacity
+              activeOpacity={Opacity.opacity7}
               onPress={() => {
-                onPressArrowLeft();
+                onPressBlankSubstitution && onPressBlankSubstitution();
                 setSearchText('');
               }}
-              buttonTitle="Buttons.CANCEL"
-            />
-          )}
-          <View style={playerSearchModalStyles.searchContainer}>
-            <TouchableOpacity onPress={handleBack}>
-              <ArrowLeft style={globalStyles.marginRight12} />
-            </TouchableOpacity>
-            <View style={playerSearchModalStyles.inputContainer}>
-              <TextInput
-                allowFontScaling={false}
-                onChangeText={onChangeText}
-                value={searchText}
-                placeholder={`${t('Labels.brackets.searchName')}`}
-                placeholderTextColor={Color.aquaMarine1}
-                style={playerSearchModalStyles.searchInput}
-                autoFocus={true}
+              style={playerSearchModalStyles.blackSubstitutionStyle}>
+              <Text
+                fontFamily={Fonts.sfProRegular}
+                fontSize={rf(FontSizes.fontMedium1)}
+                content={'Labels.brackets.unnamedSubstitution'}
               />
-            </View>
-            {searchText?.length > Length.length0 && (
-              <TouchableOpacity onPress={() => setSearchText('')}>
-                <CrossIcon
-                  height={Dimension.xSmall1}
-                  width={Dimension.xSmall1}
-                />
-              </TouchableOpacity>
-            )}
-          </View>
-          <View style={playerSearchModalStyles.friendsContainer}>
-            {isShowUnnamedSub && subPlayerDetails ? (
-              <TouchableOpacity
-                activeOpacity={Opacity.opacity7}
-                onPress={() => {
-                  onPressBlankSubstitution && onPressBlankSubstitution();
-                  setSearchText('');
-                }}
-                style={playerSearchModalStyles.blackSubstitutionStyle}>
-                <Text
-                  fontFamily={Fonts.sfProRegular}
-                  fontSize={rf(FontSizes.fontMedium1)}
-                  content={'Labels.brackets.unnamedSubstitution'}
-                />
-                <Text
-                  fontFamily={Fonts.sfProRegular}
-                  fontSize={rf(FontSizes.fontMedium1)}
-                  content={'Labels.brackets.sub'}
-                />
-              </TouchableOpacity>
-            ) : null}
-            <FlatList
-              data={filteredList}
-              extraData={filteredList}
-              keyExtractor={(_, index) => index?.toString()}
-              showsVerticalScrollIndicator={false}
-              keyboardShouldPersistTaps="handled"
-              scrollEnabled={true}
-              renderItem={renderFriends}
-              contentContainerStyle={{ marginBottom: 10 }}
-              ListEmptyComponent={
-                <View style={playerSearchModalStyles.emptyListContainer}>
-                  {/* TODO we will uncomment later after json comment */}
-                  {/* <Text
+              <Text
+                fontFamily={Fonts.sfProRegular}
+                fontSize={rf(FontSizes.fontMedium1)}
+                content={'Labels.brackets.sub'}
+              />
+            </TouchableOpacity>
+          ) : null}
+          <FlatList
+            data={filteredList}
+            extraData={filteredList}
+            keyExtractor={(_, index) => index?.toString()}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            scrollEnabled={true}
+            renderItem={renderFriends}
+            contentContainerStyle={{ marginBottom: 10 }}
+            ListEmptyComponent={
+              <View style={playerSearchModalStyles.emptyListContainer}>
+                {/* TODO we will uncomment later after json comment */}
+                {/* <Text
                 content={`${t('Labels.brackets.emptyFriendText')}`}
                 style={playerSearchModalStyles.emptyListText}
               /> */}
-                </View>
-              }
-              onEndReachedThreshold={PointValue.point5}
-              onEndReached={handleLoadMore}
-              onMomentumScrollBegin={resetMomentumFlag}
-              ListFooterComponent={() =>
-                loadingMore || isLoadingMore ? <PaginationFooter /> : null
-              }
-            />
-            {isMultiSelect && (
-              <Button
-                onPress={() => {
-                  if (onPressNext) {
-                    onPressNext();
-                    setSearchText('');
-                  }
-                }}
-                role={
-                  !selectedUser?.length > CountInt.count0
-                    ? ButtonRole.default
-                    : ButtonRole.primary
+              </View>
+            }
+            onEndReachedThreshold={PointValue.point5}
+            onEndReached={handleLoadMore}
+            onMomentumScrollBegin={resetMomentumFlag}
+            ListFooterComponent={() =>
+              loadingMore || isLoadingMore ? <PaginationFooter /> : null
+            }
+          />
+          {isMultiSelect && (
+            <Button
+              onPress={() => {
+                if (onPressNext) {
+                  onPressNext();
+                  setSearchText('');
                 }
-                title={'Buttons.NEXT'}
-                disabled={!selectedUser?.length > CountInt.count0}
-              />
-            )}
-          </View>
-        </CommonSafeAreaView>
-      )}
+              }}
+              role={
+                !selectedUser?.length > CountInt.count0
+                  ? ButtonRole.default
+                  : ButtonRole.primary
+              }
+              title={'Buttons.NEXT'}
+              disabled={!selectedUser?.length > CountInt.count0}
+            />
+          )}
+        </View>
+      </CommonSafeAreaView>
     </ModalView>
   );
 };
