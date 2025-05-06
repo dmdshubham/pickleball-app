@@ -680,6 +680,7 @@ export enum SliceNames {
   lookupRatings = 'lookupRatings',
   lookupTimezones = 'lookupTimezones',
   ghostModeFriendsRequest = 'ghostModeFriendsRequest',
+  connectByFriendsRequest = 'connectByFriendsRequest',
 }
 
 export enum GameType {
@@ -999,7 +1000,7 @@ export enum ToastEnumType {
   error = 'error',
   info = 'info',
   warning = 'warning',
-  modal = 'modal'
+  modal = 'modal',
 }
 
 export const HitSlop = {

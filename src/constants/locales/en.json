@@ -1227,6 +1227,7 @@
     "areYouSureWantToDeleteInvite": "Are you sure you want to delete the invite?",
     "CompletedGameCannotDeleted": "Completed game days cannot be deleted.",
     "deleteModalDescription": "Would you like to cancel recurring of this pickup game and delete all game days that have not been completed?",
-    "gameDayPassed": "the game day {{date}} was not played. As a result of this game day being over 24 hours past there is no access."
+    "gameDayPassed": "the game day {{date}} was not played. As a result of this game day being over 24 hours past there is no access.",
+    "sentRequestSuccess": "Friend requuest sent successfully!"
   }
 }

@@ -231,6 +231,7 @@ export const useSetTextData = () => {
         );
       }
       countryCodeList.push({
+        id: Number(code?.id),
         label: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
         value: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
       });

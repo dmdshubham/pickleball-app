@@ -198,7 +198,9 @@ const YourProfile = () => {
     const params = {
       first_name: nameVal,
       last_name: surNameVal,
-      // phone: phoneNumberVal, todo : uncomment once done from BE side
+      // phone: phoneNumberVal,
+      // phone_country_id: "",
+      // calling_code: '',
       city: city,
       zip: zip,
       display_age_consent: isChecked,

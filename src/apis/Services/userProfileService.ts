@@ -182,3 +182,8 @@ export const postGhostModeFriendsRequestApi = async () => {
   const response = await postData(API_ENDPOINTS.GHOST_MODE_FRIEND_REQUEST);
   return response;
 };
+
+export const connectByFriendsRequestApi = async (token: string) => {
+  const response = await postData(`${API_ENDPOINTS.CONNECT_BY_FRIEND_REQUEST}${token}`);
+  return response;
+};

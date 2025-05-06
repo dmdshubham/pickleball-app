@@ -24,6 +24,7 @@ import {
 import { SIGNUP_EMAIL } from '@constants/screens';
 import { joinCourtById } from '@redux/reducers/courtsSlice';
 import useJoinGameViaLink from './useJoinGameViaLink';
+import { connectByFriendsRequest } from '@redux/reducers/connectByFriendRequestSlice';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -168,6 +169,18 @@ export const useDeepLinkHandler = () => {
           }
         });
       }
+    } else if (url?.includes(DeepLinkType.connectFriendByToken)) {
+      var token = url.match(/token=([^&]+)/);
+      token = token?.[CountInt.count1];
+
+      dispatch(connectByFriendsRequest(token)).then(response => {
+        if (response?.meta?.requestStatus === Status.FULLFILLED) {
+          ShowGlobalToast('Alert.sentRequestSuccess', ToastEnumType.success);
+          // navigate(screens.PENDING_INVITE); // Commenting due to 1 error
+        } else if (response?.payload?.status === Status.STATUS409) {
+          // TODO: BE change required
+        }
+      });
     } else if (url.includes(DeepLinkType.courtDetail)) {
       const idMatch = url.match(/id=([^&]+)/);
       if (idMatch && idMatch[CountInt.count1]) {
