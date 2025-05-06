@@ -211,7 +211,9 @@ const PlayerSearchModal = ({
         </View>
         <View style={playerSearchModalStyles.userInfoContainer}>
           <Text
-            content={item?.name_suffix + ' ' + item?.last_name}
+            content={
+              item?.first_name + ' ' + item?.last_name + ' ' + item?.name_suffix
+            }
             style={playerSearchModalStyles.searchUsername}
           />
           {item?.phone && (
@@ -303,110 +305,120 @@ const PlayerSearchModal = ({
     <ModalView
       transparent={false}
       animationType={ANIMATION_TYPE.FADE}
+      style={playerSearchModalStyles.safeAreaStyles}
       visible={isVisible}>
-      <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
-        {showIndicator ? (
-          <ActivityIndicatorComponent visible={showIndicator} />
-        ) : null}
-        {subPlayerDetails && (
-          <PlayerStatusBadge
-            profileUrl={subPlayerDetails.profile}
-            disabledTextButton={false}
-            subTitle={subPlayerName[CountInt.count1]}
-            title={subPlayerName[CountInt.count0]}
-            onPress={() => {
-              onPressArrowLeft();
-              setSearchText('');
-            }}
-            buttonTitle="Buttons.CANCEL"
+      {showIndicator ? (
+        <View style={playerSearchModalStyles.absoluteView}>
+          <ActivityIndicatorComponent
+            withModal={false}
+            visible={showIndicator}
           />
-        )}
-        <View style={playerSearchModalStyles.searchContainer}>
-          <TouchableOpacity onPress={handleBack}>
-            <ArrowLeft style={globalStyles.marginRight12} />
-          </TouchableOpacity>
-          <View style={playerSearchModalStyles.inputContainer}>
-            <TextInput
-              allowFontScaling={false}
-              onChangeText={onChangeText}
-              value={searchText}
-              placeholder={`${t('Labels.brackets.searchName')}`}
-              placeholderTextColor={Color.aquaMarine1}
-              style={playerSearchModalStyles.searchInput}
-              autoFocus={true}
-            />
-          </View>
-          {searchText?.length > Length.length0 && (
-            <TouchableOpacity onPress={() => setSearchText('')}>
-              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-            </TouchableOpacity>
-          )}
         </View>
-        <View style={playerSearchModalStyles.friendsContainer}>
-          {isShowUnnamedSub && subPlayerDetails ? (
-            <TouchableOpacity
-              activeOpacity={Opacity.opacity7}
+      ) : (
+        <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
+          {subPlayerDetails && (
+            <PlayerStatusBadge
+              profileUrl={subPlayerDetails.profile}
+              disabledTextButton={false}
+              subTitle={subPlayerName[CountInt.count1]}
+              title={subPlayerName[CountInt.count0]}
               onPress={() => {
-                onPressBlankSubstitution && onPressBlankSubstitution();
+                onPressArrowLeft();
                 setSearchText('');
               }}
-              style={playerSearchModalStyles.blackSubstitutionStyle}>
-              <Text
-                fontFamily={Fonts.sfProRegular}
-                fontSize={rf(FontSizes.fontMedium1)}
-                content={'Labels.brackets.unnamedSubstitution'}
-              />
-              <Text
-                fontFamily={Fonts.sfProRegular}
-                fontSize={rf(FontSizes.fontMedium1)}
-                content={'Labels.brackets.sub'}
-              />
-            </TouchableOpacity>
-          ) : null}
-          <FlatList
-            data={filteredList}
-            extraData={filteredList}
-            keyExtractor={(_, index) => index?.toString()}
-            showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps="handled"
-            scrollEnabled={true}
-            renderItem={renderFriends}
-            contentContainerStyle={{ marginBottom: 10 }}
-            ListEmptyComponent={
-              <View style={playerSearchModalStyles.emptyListContainer}>
-                {/* TODO we will uncomment later after json comment */}
-                {/* <Text
-                  content={`${t('Labels.brackets.emptyFriendText')}`}
-                  style={playerSearchModalStyles.emptyListText}
-                /> */}
-              </View>
-            }
-            onEndReachedThreshold={PointValue.point5}
-            onEndReached={handleLoadMore}
-            onMomentumScrollBegin={resetMomentumFlag}
-            ListFooterComponent={() =>
-              loadingMore || isLoadingMore ? <PaginationFooter /> : null
-            }
-          />
-          {isMultiSelect && (
-            <Button
-              onPress={() => {
-                if (onPressNext) {
-                  onPressNext();
-                  setSearchText('');
-                }
-              }}
-              role={
-                !selectedUser?.length > CountInt.count0
-                  ? ButtonRole.default
-                  : ButtonRole.primary
-              }
-              title={'Buttons.NEXT'}
-              disabled={!selectedUser?.length > CountInt.count0}
+              buttonTitle="Buttons.CANCEL"
             />
           )}
-        </View>
-      </CommonSafeAreaView>
+          <View style={playerSearchModalStyles.searchContainer}>
+            <TouchableOpacity onPress={handleBack}>
+              <ArrowLeft style={globalStyles.marginRight12} />
+            </TouchableOpacity>
+            <View style={playerSearchModalStyles.inputContainer}>
+              <TextInput
+                allowFontScaling={false}
+                onChangeText={onChangeText}
+                value={searchText}
+                placeholder={`${t('Labels.brackets.searchName')}`}
+                placeholderTextColor={Color.aquaMarine1}
+                style={playerSearchModalStyles.searchInput}
+                autoFocus={true}
+              />
+            </View>
+            {searchText?.length > Length.length0 && (
+              <TouchableOpacity onPress={() => setSearchText('')}>
+                <CrossIcon
+                  height={Dimension.xSmall1}
+                  width={Dimension.xSmall1}
+                />
+              </TouchableOpacity>
+            )}
+          </View>
+          <View style={playerSearchModalStyles.friendsContainer}>
+            {isShowUnnamedSub && subPlayerDetails ? (
+              <TouchableOpacity
+                activeOpacity={Opacity.opacity7}
+                onPress={() => {
+                  onPressBlankSubstitution && onPressBlankSubstitution();
+                  setSearchText('');
+                }}
+                style={playerSearchModalStyles.blackSubstitutionStyle}>
+                <Text
+                  fontFamily={Fonts.sfProRegular}
+                  fontSize={rf(FontSizes.fontMedium1)}
+                  content={'Labels.brackets.unnamedSubstitution'}
+                />
+                <Text
+                  fontFamily={Fonts.sfProRegular}
+                  fontSize={rf(FontSizes.fontMedium1)}
+                  content={'Labels.brackets.sub'}
+                />
+              </TouchableOpacity>
+            ) : null}
+            <FlatList
+              data={filteredList}
+              extraData={filteredList}
+              keyExtractor={(_, index) => index?.toString()}
+              showsVerticalScrollIndicator={false}
+              keyboardShouldPersistTaps="handled"
+              scrollEnabled={true}
+              renderItem={renderFriends}
+              contentContainerStyle={{ marginBottom: 10 }}
+              ListEmptyComponent={
+                <View style={playerSearchModalStyles.emptyListContainer}>
+                  {/* TODO we will uncomment later after json comment */}
+                  {/* <Text
+                content={`${t('Labels.brackets.emptyFriendText')}`}
+                style={playerSearchModalStyles.emptyListText}
+              /> */}
+                </View>
+              }
+              onEndReachedThreshold={PointValue.point5}
+              onEndReached={handleLoadMore}
+              onMomentumScrollBegin={resetMomentumFlag}
+              ListFooterComponent={() =>
+                loadingMore || isLoadingMore ? <PaginationFooter /> : null
+              }
+            />
+            {isMultiSelect && (
+              <Button
+                onPress={() => {
+                  if (onPressNext) {
+                    onPressNext();
+                    setSearchText('');
+                  }
+                }}
+                role={
+                  !selectedUser?.length > CountInt.count0
+                    ? ButtonRole.default
+                    : ButtonRole.primary
+                }
+                title={'Buttons.NEXT'}
+                disabled={!selectedUser?.length > CountInt.count0}
+              />
+            )}
+          </View>
+        </CommonSafeAreaView>
+      )}
     </ModalView>
   );
 };

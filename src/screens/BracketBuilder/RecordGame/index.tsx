@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
+import TimePicker from '@react-native-community/datetimepicker';
+import { t } from 'i18next';
 import moment from 'moment';
 
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -15,7 +17,11 @@ import {
   IconSize,
   Opacity,
   Percentages,
+  PickerDisplayEnum,
+  PickerModeEnum,
   Spacing,
+  Timeout,
+  TimePickerButtonEnum,
 } from '@constants/common';
 import Input from '@components/TextInput';
 import {
@@ -31,12 +37,7 @@ import CustomBottomSheet from '@components/CustomBottomSheet';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
 import * as screens from '@constants/screens';
-import {
-  CalendarGameType,
-  CalenderMode,
-  Status,
-  TypeOfKeyEnum,
-} from '@enums/ENUM';
+import { CalendarGameType, Status, TypeOfKeyEnum } from '@enums/ENUM';
 import { EditableRowPropTypes } from '../types';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import ToggleOptions from '../components/ToggleOption';
@@ -94,7 +95,6 @@ const RecordGame = () => {
     moment().format(DateFormat.MMM_DD_YYYY),
   );
   const [location, setLocation] = useState<CourtTypeProps>();
-  const [isPrivate, setIsPrivate] = useState<boolean>(true);
   const [countInDupr, setCountInDupr] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [showTimePicker, setShowTimePicker] = useState<boolean>(false);
@@ -136,7 +136,7 @@ const RecordGame = () => {
       title: eventName,
       date_time: dateAndTime,
       system_location_id: courtLocation,
-      set_private: isPrivate,
+      set_private: true,
       count_in_dupr_ratings: countInDupr,
       format_id: gameFormatId,
       score_format_id: CountInt.count2,
@@ -157,7 +157,7 @@ const RecordGame = () => {
     } catch (error) {
       setLoading(false);
     }
-  }, [eventName, location, isPrivate, countInDupr, date, time, dispatch]);
+  }, [eventName, location, countInDupr, date, time, dispatch]);
 
   return (
     <CommonSafeAreaView style={styles.safeArea}>
@@ -229,11 +229,6 @@ const RecordGame = () => {
           />
           <View style={styles.toggleOptionWrapper}>
             <ToggleOptions
-              title="Labels.scramble.setPrivate"
-              isToggled={isPrivate}
-              onChangeToggle={setIsPrivate}
-            />
-            <ToggleOptions
               title="Labels.scramble.countDuprRating"
               isToggled={countInDupr}
               onChangeToggle={setCountInDupr}
@@ -287,21 +282,6 @@ const RecordGame = () => {
         </View>
       </CustomBottomSheet>
       <CalendarDateSelectModal
-        onPressClose={() => setShowTimePicker(false)}
-        isVisible={showTimePicker}
-        initialDate={moment().toString()}
-        isTimeSelect
-        selectedTime={val => {
-          setTime(val);
-        }}
-        mode={CalenderMode.TIME}
-        timeValue={
-          typeof time === TypeOfKeyEnum.number
-            ? moment(time).toDate()
-            : moment().toDate()
-        }
-      />
-      <CalendarDateSelectModal
         onPressClose={() => setShowDatePicker(false)}
         isVisible={showDatePicker}
         initialDate={moment().toString()}
@@ -313,6 +293,31 @@ const RecordGame = () => {
         minDate={minDate}
         maxDate={maxDate}
       />
+      {showTimePicker && (
+        <TimePicker
+          mode={PickerModeEnum.time}
+          onChange={val => {
+            if (val?.type === TimePickerButtonEnum.dismissed) {
+              setTimeout(() => {
+                setShowTimePicker(false);
+              }, Timeout.timeout200);
+            }
+            if (val?.type === TimePickerButtonEnum.set) {
+              setTime(val.nativeEvent.timestamp);
+              setShowTimePicker(false);
+            }
+          }}
+          value={
+            typeof time === TypeOfKeyEnum.number
+              ? moment(time).toDate()
+              : moment().toDate()
+          }
+          display={PickerDisplayEnum.clock}
+          positiveButton={{
+            label: t('Buttons.CONFIRM'),
+          }}
+        />
+      )}
     </CommonSafeAreaView>
   );
 };
