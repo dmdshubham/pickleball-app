@@ -1115,3 +1115,10 @@ export const convert12HourFormat = (time24: string): string => {
 
   return `${hour}:${minute.toString().padStart(2, '0')} ${period}`;
 };
+export const isvalidPhone = (txt: string) => {
+  if (/^\d*$/.test(txt)) {
+    return true;
+  } else {
+    return false;
+  }
+};

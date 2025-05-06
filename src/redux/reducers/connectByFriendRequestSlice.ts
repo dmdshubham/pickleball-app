@@ -16,8 +16,13 @@ export const connectByFriendsRequest = createAsyncThunk(
     }
   },
 );
+interface initialStateProps {
+  data: null | { success: boolean };
+  loading: boolean;
+  error: null | Object;
+}
 
-const initialState = {
+const initialState: initialStateProps = {
   data: null,
   loading: false,
   error: null,

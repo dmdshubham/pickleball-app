@@ -24,6 +24,7 @@ import {
   defaultCountryObj,
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
+import { isvalidPhone } from '@utils/commonUtils';
 
 const InputPhone = ({
   phoneNumberVal,
@@ -75,7 +76,7 @@ const InputPhone = ({
         <InputBox
           value={phoneNumberVal}
           onChangeText={(txt: string) => {
-            if (/^\d*$/.test(txt)) {
+            if (isvalidPhone(txt)) {
               setPhoneNumberVal(txt);
             }
           }}

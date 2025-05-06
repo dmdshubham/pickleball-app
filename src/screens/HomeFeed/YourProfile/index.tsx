@@ -295,7 +295,6 @@ const YourProfile = () => {
       }
     });
   };
-console.log('phoneNumberVal',phoneNumberVal);
 
   const handleSkinny = (val: string) => {
     setSkinny && setSkinny(val);
