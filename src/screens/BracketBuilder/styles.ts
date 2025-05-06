@@ -648,6 +648,10 @@ export const editableScoreCardStyles = StyleSheet.create({
     fontSize: FontSizes.fontLarge2,
     color: Color.black,
     paddingVertical: Spacing.xxSmall,
+    height: Percentages.hundred,
+    width: Percentages.hundred,
+    textAlign: Alignment.center,
+    borderRadius: BorderRadius.medium1,
   },
   dashTextStyle: {
     marginHorizontal: rw(Spacing.small1),
@@ -953,9 +957,9 @@ export const playerSearchModalStyles = StyleSheet.create({
     position: Position.absolute,
     height: Percentages.hundred,
     width: Percentages.hundred,
-    justifyContent:Alignment.center,
-    alignItems:Alignment.center,
-    backgroundColor:Color.transparentBlack80Percent,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    backgroundColor: Color.transparentBlack80Percent,
   },
 });
 

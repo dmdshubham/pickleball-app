@@ -59,7 +59,16 @@ const UpdateRecordGameScore = () => {
 
   const [matchScores, setMatchScores] =
     useState<{ teamA: number; teamB: number }[]>();
+  const [results, setResults] = useState<{
+    teamAWins: number;
+    teamBWins: number;
+  }>({
+    teamAWins: 0,
+    teamBWins: 0,
+  });
   const [showWarning, setShowWarning] = useState<boolean>(false);
+  const [showMultiGameWarning, setShowMultiGameWarning] =
+    useState<boolean>(false);
 
   const _handleUpdateScore = () => {
     if (matchScores) {
@@ -102,6 +111,41 @@ const UpdateRecordGameScore = () => {
       );
       return;
     }
+    const scoreConfig = filterScoreFormat?.[CountInt.count0];
+    const { max_score, win_difference, game_best, max_games } = scoreConfig;
+
+    const isScoreExceeded = matchScores.some(
+      ({ teamA, teamB }) => teamA > max_score || teamB > max_score,
+    );
+    if (isScoreExceeded) {
+      max_games > CountInt.count1
+        ? setShowMultiGameWarning(true)
+        : setShowWarning(true);
+      return;
+    }
+    const hasInvalidWinDiff = matchScores.some(({ teamA, teamB }) => {
+      const bothTeamsScored =
+        teamA > CountInt.count0 && teamB > CountInt.count0;
+      return bothTeamsScored && Math.abs(teamA - teamB) < win_difference;
+    });
+    if (hasInvalidWinDiff) {
+      max_games > CountInt.count1
+        ? setShowMultiGameWarning(true)
+        : setShowWarning(true);
+      return;
+    }
+    const allRoundsHaveScores = matchScores.every(
+      ({ teamA, teamB }) => teamA > CountInt.count0 || teamB > CountInt.count0,
+    );
+    if (allRoundsHaveScores) {
+      const hasValidGameWins =
+        results.teamAWins === game_best || results.teamBWins === game_best;
+      if (!hasValidGameWins && isScoreExceeded) {
+        max_games > CountInt.count1
+          ? setShowMultiGameWarning(true)
+          : setShowWarning(true);
+      }
+    }
     _handleUpdateScore();
   };
   return (
@@ -138,7 +182,8 @@ const UpdateRecordGameScore = () => {
                   isUpdateScore={false}
                   style={styles.scoreCardStyle}
                   onScoreChange={score => setMatchScores(score)}
-                  showScoreFormat
+                  showScoreFor
+                  matchResults={result => setResults(result)}
                 />
               </View>
               <View style={styles.buttonRowWrapper}>
@@ -175,6 +220,31 @@ const UpdateRecordGameScore = () => {
                 filledButtonTitle="Buttons.CONTINUE_ANYWAY"
                 buttonDirection={FlexDirection.column}
                 blurBackgroundColor={Color.transparentGrey90Per}
+              />
+              <CommonAlertModal
+                showBlurBackground
+                isSheetVisible={showMultiGameWarning}
+                setSheetVisible={setShowMultiGameWarning}
+                content={'Labels.brackets.scoreConfirmation'}
+                contentStyle={styles.scoreConfirmationTextStyle}
+                onPressFilledButton={() => {
+                  setShowMultiGameWarning(false);
+                  setTimeout(() => {
+                    _handleUpdateScore();
+                  }, Timeout.timeout1Sec);
+                }}
+                onPressTransparentButton={() => {
+                  setShowMultiGameWarning(false);
+                  setTimeout(() => {
+                    _handleUpdateScore();
+                  }, Timeout.timeout1Sec);
+                }}
+                filledButtonTitle="Buttons.SAVE_AND_COMPLETE"
+                transparentButtonTitle="Buttons.SAVE_AND_NOT_COMPLETE"
+                buttonDirection={FlexDirection.column}
+                blurBackgroundColor={Color.transparentGrey90Per}
+                transparentButtonStyle={styles.transparentButtonStyle}
+                transparentButtonTitleStyle={styles.transparentButtonTitleStyle}
               />
             </View>
           </TouchableWithoutFeedback>
