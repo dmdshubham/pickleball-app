@@ -234,7 +234,7 @@ export enum RequestMethodsEnum {
   POST = 'POST',
   PATCH = 'PATCH',
   DELETE = 'DELETE',
-  HEAD = 'HEAD'
+  HEAD = 'HEAD',
 }
 
 export const SearchLocationFilter = Object.freeze({
@@ -395,6 +395,7 @@ export enum DeepLinkType {
   joinGroup = 'joinGroup',
   joinCourt = 'joinCourt',
   pickupGame = 'joinPickupGame',
+  connectFriendByToken = 'connect-friend-by-token',
 }
 
 export enum PickupGameStatusType {
@@ -481,9 +482,9 @@ export enum RecordGameStatusEnum {
 }
 
 export enum TypeOfKeyEnum {
-  number= 'number',
+  number = 'number',
   string = 'string',
-  null = 'null'
+  null = 'null',
 }
 
 export enum PlayerConfirmationStatus {
