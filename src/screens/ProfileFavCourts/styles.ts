@@ -130,7 +130,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     courtItemContainer: {
       paddingHorizontal: Spacing.medium2,
       flexDirection: FlexDirection.row,
-      alignItems:Alignment.center 
+      alignItems:Alignment.center ,
+      width: windowWidth - windowWidth * 0.45
     },
    
     cardBottom: {
@@ -147,7 +148,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: Color.aquaMarine1,
       fontSize: FontSizes.fontSmall4,
       marginLeft: Spacing.small5,
-      marginRight:Spacing.medium4
+      marginRight:Spacing.medium4,
     },
     playingText: {
       color: Color.arcticLime,
