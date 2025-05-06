@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
+import TimePicker from '@react-native-community/datetimepicker';
+import { t } from 'i18next';
 import moment from 'moment';
 
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -15,7 +17,11 @@ import {
   IconSize,
   Opacity,
   Percentages,
+  PickerDisplayEnum,
+  PickerModeEnum,
   Spacing,
+  Timeout,
+  TimePickerButtonEnum,
 } from '@constants/common';
 import Input from '@components/TextInput';
 import {
@@ -31,12 +37,7 @@ import CustomBottomSheet from '@components/CustomBottomSheet';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
 import * as screens from '@constants/screens';
-import {
-  CalendarGameType,
-  CalenderMode,
-  Status,
-  TypeOfKeyEnum,
-} from '@enums/ENUM';
+import { CalendarGameType, Status, TypeOfKeyEnum } from '@enums/ENUM';
 import { EditableRowPropTypes } from '../types';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import ToggleOptions from '../components/ToggleOption';
@@ -281,21 +282,6 @@ const RecordGame = () => {
         </View>
       </CustomBottomSheet>
       <CalendarDateSelectModal
-        onPressClose={() => setShowTimePicker(false)}
-        isVisible={showTimePicker}
-        initialDate={moment().toString()}
-        isTimeSelect
-        selectedTime={val => {
-          setTime(val);
-        }}
-        mode={CalenderMode.TIME}
-        timeValue={
-          typeof time === TypeOfKeyEnum.number
-            ? moment(time).toDate()
-            : moment().toDate()
-        }
-      />
-      <CalendarDateSelectModal
         onPressClose={() => setShowDatePicker(false)}
         isVisible={showDatePicker}
         initialDate={moment().toString()}
@@ -307,6 +293,31 @@ const RecordGame = () => {
         minDate={minDate}
         maxDate={maxDate}
       />
+      {showTimePicker && (
+        <TimePicker
+          mode={PickerModeEnum.time}
+          onChange={val => {
+            if (val?.type === TimePickerButtonEnum.dismissed) {
+              setTimeout(() => {
+                setShowTimePicker(false);
+              }, Timeout.timeout200);
+            }
+            if (val?.type === TimePickerButtonEnum.set) {
+              setTime(val.nativeEvent.timestamp);
+              setShowTimePicker(false);
+            }
+          }}
+          value={
+            typeof time === TypeOfKeyEnum.number
+              ? moment(time).toDate()
+              : moment().toDate()
+          }
+          display={PickerDisplayEnum.clock}
+          positiveButton={{
+            label: t('Buttons.CONFIRM'),
+          }}
+        />
+      )}
     </CommonSafeAreaView>
   );
 };
