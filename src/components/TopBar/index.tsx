@@ -156,12 +156,13 @@ const TopBar = ({
         <TouchableOpacity
           style={styles.topBarIcons}
           onPress={async () => { 
-            triggerPaywall({
-              offeringKey: PAYWALL_OFFERINGS.CHAT,
-              onAlreadySubscribed: () => {
-                setIsComingSoonVisible(true);
-              },
-            });
+            setIsComingSoonVisible(true);
+            // triggerPaywall({
+            //   offeringKey: PAYWALL_OFFERINGS.CHAT,
+            //   onAlreadySubscribed: () => {
+            //     setIsComingSoonVisible(true);
+            //   },
+            // });
           }}>
           <MessageIcon color={Color.white} />
         </TouchableOpacity>

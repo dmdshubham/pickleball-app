@@ -244,16 +244,17 @@ const CreateAndPlay = () => {
     offeringKey: string,
     onAlreadySubscribed: () => void,
   ) => {
-    triggerPaywall({
-      offeringKey,
-      onAlreadySubscribed,
-    });
+    // triggerPaywall({
+    //   offeringKey,
+    //   onAlreadySubscribed,
+    // });
   };
 
   const onPrivetToggle = async (isEnabled: boolean) => {
-    handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES, () => {
-      setIsPrivate(isEnabled);
-    });
+    setIsPrivate(isEnabled);
+    // handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES, () => {
+    //   setIsPrivate(isEnabled);
+    // });
   };
 
   return (

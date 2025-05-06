@@ -51,6 +51,15 @@ const GhostMode = ({ route }: GhostModeProps) => {
     }
   }, [isFirstRun, isGhostMode]);
 
+  // useEffect(() => {
+  //   if (isGhostMode) {
+  //     triggerPaywall({
+  //       offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
+  //       onAlreadySubscribed: () => setIsGhostMode(true),
+  //     });
+  //   }
+  // }, [isGhostMode]);
+
   return (
     <CommonSafeAreaView style={styles.mainContainer}>
       <StatusBar backgroundColor={Color.chineseBlack} />
@@ -69,12 +78,7 @@ const GhostMode = ({ route }: GhostModeProps) => {
           />
           <ToggleSwitch
             isToggled={isGhostMode}
-            onChangeToggle={() => {
-              triggerPaywall({
-                offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
-                onAlreadySubscribed: () => setIsGhostMode,
-              });
-            }}
+            onChangeToggle={setIsGhostMode}
           />
         </View>
 
