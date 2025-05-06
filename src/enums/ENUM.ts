@@ -397,6 +397,7 @@ export enum DeepLinkType {
   joinGroup = 'joinGroup',
   joinCourt = 'joinCourt',
   pickupGame = 'joinPickupGame',
+  courtDetail='courtDetail'
 }
 
 export enum PickupGameStatusType {

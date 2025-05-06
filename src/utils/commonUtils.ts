@@ -84,6 +84,7 @@ if (isAndroid) {
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
+const deviceTimeZone = moment.tz.guess();
 
 export const dayAbbreviations = {
   monday: 'Mon',
@@ -1111,4 +1112,11 @@ export const convert12HourFormat = (time24: string): string => {
   hour = hour === 0 ? 12 : hour;
 
   return `${hour}:${minute.toString().padStart(2, '0')} ${period}`;
+};
+
+export const formatTimeWithZone = (time24h :string) => {
+  const today = moment().format(DateFormat.YYYY_MM_DD);
+  const fullTime = `${today} ${time24h}`;
+
+  return moment.tz(fullTime, DateFormat.YYYY_MM_DD_HH_mm, deviceTimeZone).format(DateFormat.H_MM_A_Z);
 };

@@ -4,6 +4,7 @@ import {
   BorderWidth,
   Color,
   Dimension,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -161,9 +162,15 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: windowHeight * 0.25, overflow: 'hidden' 
     },
     padding12:{
-     paddingHorizontal: Spacing.medium2
+      paddingHorizontal: Spacing.medium2
     },
     tabContainer:{
       marginVertical: Spacing.large3, marginHorizontal: Spacing.medium4 
+    },
+    editCourtIcon:{
+      flex: Flex.flex1,
+      paddingLeft: Spacing.medium4,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.center,
     }
   });
