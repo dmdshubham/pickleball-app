@@ -1,46 +1,72 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import NoDataComponent from '@components/NoDataComponent';
-import useGetMyGroups from '@redux/hooks/useGetMyGroups';
 import SearchBar from '@components/NewSearchBar';
 import { useIsFocused } from '@react-navigation/native';
 import { MyGroupsStyles } from '../styles';
-import GroupListItem from '../GroupListItem';
+import MyGroupHeader from '@components/MyGroupHeader';
+import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
+import { useGetFriends } from '@screens/Friends/hooks/useGetFriends';
+import { CountInt } from '@constants/common';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { ownStyle } from '../GroupFriends/styles';
+import MyGroupFriend from '@components/MyGroupFriend';
+import { MyGroupFriendProps } from '@components/MyGroupCard/Types';
 
 const AddGroupsFriends = () => {
   const { t } = useTranslation();
+  const onEndReachedFriendsList = useRef(false);
+  const [filteredFriends, setFilteredFriends] = useState([]);
+
   const {
-    myGroupsList,
-    filteredList,
-    setFilteredGroups,
-    loading,
-    setMyGroups,
-    getMyGroupsList,
-  } = useGetMyGroups();
+    friendsList,
+    friendsLoading,
+    loadMorefriendsList,
+    friendsLoadMore,
+    friendsHasMoreData,
+    fetchFriends,
+  } = useGetFriends();
+
+  const { groupObj } = useCreateNewGroup();
   const [searchText, setSearchText] = useState('');
   const isFocused = useIsFocused();
 
   useEffect(() => {
-    getMyGroupsList();
-    return () => {
-      setMyGroups([]);
-    };
+    if (isFocused) {
+      fetchFriends(CountInt.count1, CountInt.count10);
+    }
   }, [isFocused]);
 
   const handleSearch = (text: string) => {
     setSearchText(text);
     if (text?.trim() === '') {
-      setFilteredGroups(myGroupsList);
+      setFilteredFriends(friendsList?.data);
     } else {
-      const newFiltered = myGroupsList.filter(group =>
-        group?.group_name.toLowerCase().includes(text.toLowerCase()),
+      const newFiltered = friendsList?.data.filter(
+        (friend: MyGroupFriendProps) =>
+          friend?.first_name?.toLowerCase().includes(text.toLowerCase()),
       );
-      setFilteredGroups(newFiltered);
+      setFilteredFriends(newFiltered);
+    }
+  };
+
+  useEffect(() => {
+    if (friendsList?.data?.length > CountInt.count0) {
+      setFilteredFriends(friendsList.data);
+    }
+  }, [friendsList?.data]);
+
+  const resetMomentumFriends = () => {
+    onEndReachedFriendsList.current = false;
+  };
+
+  const handleLoadMoreFriends = () => {
+    if (friendsHasMoreData && !friendsLoadMore) {
+      onEndReachedFriendsList.current = true;
+      loadMorefriendsList();
     }
   };
 
@@ -53,37 +79,31 @@ const AddGroupsFriends = () => {
           titleStyle={MyGroupsStyles.headerTitle}
           containerStyle={MyGroupsStyles.headerContainer}
         />
-        <View style={MyGroupsStyles.searchContainer}>
-          <SearchBar
-            searchText={searchText}
-            handleSearch={val => handleSearch(val)}
-            placeHolder={`${t('Labels.contacts.SearchByGroup')}`}
-            autoFocus={true}
-            isNumberAccept={true}
-            style={MyGroupsStyles.searchBox}
-            titleStyle={MyGroupsStyles.searchTitle}
-            isLeftIcon
-          />
-        </View>
+        <MyGroupHeader {...groupObj} />
+
+        {friendsList?.data?.length > CountInt.count0 ? (
+          <View style={ownStyle.searchContainer}>
+            <SearchBar
+              searchText={searchText}
+              handleSearch={val => handleSearch(val)}
+              placeHolder={t('Labels.homeFeed.SearchFriends')}
+              autoFocus={true}
+              isNumberAccept={true}
+              style={MyGroupsStyles.searchBox}
+              titleStyle={MyGroupsStyles.searchTitle}
+              isLeftIcon
+            />
+          </View>
+        ) : null}
         <FlatList
-          style={MyGroupsStyles.innerView}
-          data={filteredList}
-          renderItem={GroupListItem}
-          ListEmptyComponent={
-            loading ? (
-              <View
-                style={[
-                  MyGroupsStyles.container,
-                  MyGroupsStyles.loaderContainer,
-                ]}>
-                <ActivityIndicatorComponent visible withModal={false} />
-              </View>
-            ) : (
-              <NoDataComponent noDataText={'Labels.homeFeed.NoGroups'} />
-            )
-          }
-          contentContainerStyle={MyGroupsStyles.flatListContentContainer}
+          style={ownStyle.subView}
+          data={filteredFriends}
+          renderItem={MyGroupFriend}
+          keyExtractor={item => `${item.uuid}`}
+          onMomentumScrollBegin={resetMomentumFriends}
+          onEndReached={() => handleLoadMoreFriends()}
         />
+        <ActivityIndicatorComponent visible={friendsLoading} />
       </CommonSafeAreaView>
     </View>
   );

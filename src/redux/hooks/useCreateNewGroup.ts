@@ -4,10 +4,18 @@ import {
   getImageUploadLink,
   postCreateGroup,
   clearGroupData,
+  setGroupData,
+  fetchGroupDetails,
+  addFriendToGroup,
+  removeFriendToGroup,
 } from '@redux/reducers/createGroupSlice';
 import { AppDispatch, RootState } from '@redux/store';
 import { profilePicUtil } from '@utils/commonUtils';
 import { CreateGroupParamsProps } from '@screens/CreateGroup/types';
+import {
+  MyGroupFriendProps,
+  MyGroupItemProps,
+} from '@components/MyGroupCard/Types';
 
 const useCreateNewGroup = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -39,6 +47,24 @@ const useCreateNewGroup = () => {
     });
   };
 
+  const addMemberIntoGroupApi = (member: MyGroupFriendProps) => {
+    addFriendToGroup({
+      groupId: groupObj?.id ?? '',
+      friendId: member?.uuid ?? '',
+    });
+  };
+
+  const removeMemberIntoGroupApi = (member: MyGroupFriendProps) => {
+    removeFriendToGroup({
+      groupId: groupObj?.id ?? '',
+      friendId: member?.uuid ?? '',
+    });
+  };
+
+  const fetchGroupDetailsApi = () => {
+    dispatch(fetchGroupDetails(groupObj?.id ?? ''));
+  };
+
   const updateGroupImageApi = (path: string) => {
     const params = profilePicUtil(path);
     dispatch(getImageUploadLink(params));
@@ -46,6 +72,10 @@ const useCreateNewGroup = () => {
 
   const clearGroupInfo = () => {
     dispatch(clearGroupData());
+  };
+
+  const setGroupInfo = (groupObj: MyGroupItemProps) => {
+    dispatch(setGroupData(groupObj));
   };
 
   return {
@@ -56,8 +86,12 @@ const useCreateNewGroup = () => {
     groupObj,
     loadingImage,
     clearGroupInfo,
+    setGroupInfo,
     updateGroupImageApi,
     createGroupApi,
+    addMemberIntoGroupApi,
+    fetchGroupDetailsApi,
+    removeMemberIntoGroupApi,
   };
 };
 

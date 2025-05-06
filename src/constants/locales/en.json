@@ -447,6 +447,7 @@
       "Login_Discover": "Login and discover the app!",
       "MinutesRead": "min read",
       "Friends": "friends",
+      "SearchFriends": "Search friends",
       "Playing": "playing",
       "PlayingPickleball": "playing pickleball",
       "at": "at",
@@ -789,11 +790,11 @@
       "startChat": "Start new chat",
       "selectFriend": "Select Friend",
       "chatQrDescription": "Whoever scans this QR code will be invited to",
-      "directChats":"Direct Chats",
-      "clubsCourtsChats":"Clubs & Courts Chats",
-      "groupChats":"Group Chats",
-      "showFavorites":"Show Favorites",
-      "showMyGroups":"Show My Groups"
+      "directChats": "Direct Chats",
+      "clubsCourtsChats": "Clubs & Courts Chats",
+      "groupChats": "Group Chats",
+      "showFavorites": "Show Favorites",
+      "showMyGroups": "Show My Groups"
     },
     "resetPassword": {
       "Reset_Password_Header": "Great. You’ve got a couple of options.",
@@ -912,6 +913,8 @@
       "never": "never",
       "searchPlayers": "Search Players",
       "addFriends": "Add Friends",
+      "add": "Add",
+      "added": "Added",
       "playersLable": "Players",
       "tournamentA": "Tournament A",
       "selectTime": "Select Time",

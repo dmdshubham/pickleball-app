@@ -143,6 +143,11 @@ export interface EventsTourneyEndpointParams {
   page?: number;
   limit?: number;
 }
+
+export interface GroupFriendParams {
+  groupId: number | string;
+  friendId: number | string;
+}
 export interface NearByGameParams {
   page: Number;
   limit: Number;

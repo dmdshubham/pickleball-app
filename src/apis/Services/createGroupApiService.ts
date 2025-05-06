@@ -1,9 +1,33 @@
-import API_ENDPOINTS from '@apis/Config/apiEndpoints';
-import { getData, postData } from '@apis/Config/commonRequests';
+import API_ENDPOINTS, {
+  addRemoveFriendIntoGroup,
+  getGroupDetailsById,
+} from '@apis/Config/apiEndpoints';
+import {
+  deleteData,
+  getData,
+  postData,
+  putData,
+} from '@apis/Config/commonRequests';
+import { GroupFriendParams } from '@apis/Types';
 import { CreateGroupParamsProps } from '@screens/CreateGroup/types';
 
 export const getGameDictionary = async () => {
   const response = await getData(API_ENDPOINTS.GAME_FORMATS);
+  return response;
+};
+
+export const getGroupDetails = async (groupId: string | number) => {
+  const response = await getData(getGroupDetailsById(groupId));
+  return response;
+};
+
+export const addFriendIntoGroup = async (params: GroupFriendParams) => {
+  const response = await putData(addRemoveFriendIntoGroup(params));
+  return response;
+};
+
+export const removeFriendFromGroup = async (params: GroupFriendParams) => {
+  const response = await deleteData(addRemoveFriendIntoGroup(params));
   return response;
 };
 
