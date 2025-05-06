@@ -5,8 +5,11 @@ import { courtTabId, TabId } from '@screens/BracketBuilder/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { goBack, navigate } from '@utils/navUtils';
 import { useState } from 'react';
-import { SafeAreaView, View } from 'react-native';
-import { tabsForCourtInfo } from '../../../../data/DummyDataList';
+import { SafeAreaView, Share, View } from 'react-native';
+import {
+  CourtDetailLink,
+  tabsForCourtInfo,
+} from '../../../../data/DummyDataList';
 import CourtDetail from './CourtDetails';
 import { createStyles } from './styles';
 import CourtSchedule from '../CourtSchedule';
@@ -17,8 +20,9 @@ import * as screens from '@constants/screens';
 import { CourtsInfoRouteParams } from '../types';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import CourtEdit from '@assets/images/courtEdit';
-import { Timeout } from '@constants/common';
+import { Height, Timeout, Width } from '@constants/common';
 import { Labels } from '@constants/labels';
+import ShareIconNew from '@assets/images/shareIconNew';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
@@ -33,6 +37,7 @@ const CourtsInfo = () => {
   };
 
   const [isEditEnable, setIsEditEnable] = useState(false);
+  const [isShareEnable, setIsShareEnable] = useState(true);
 
   const renderTabContent = () => {
     switch (activeTabId) {
@@ -41,11 +46,16 @@ const CourtsInfo = () => {
           <CourtDetail
             activeTabId={activeTabId}
             setIsEditEnable={setIsEditEnable}
+            setIsShareEnable={setIsShareEnable}
           />
         );
       case CourtDetailTabsEnum.schedule:
         return (
-          <CourtSchedule courtId={courtId} setIsEditEnable={setIsEditEnable} />
+          <CourtSchedule
+            courtId={courtId}
+            setIsEditEnable={setIsEditEnable}
+            setIsShareEnable={setIsShareEnable}
+          />
         );
       case CourtDetailTabsEnum.chat:
         return <ComingUp />;
@@ -63,13 +73,31 @@ const CourtsInfo = () => {
     }, Timeout.timeout0);
   };
 
+  const handleShare = async () => {
+    const link = `${CourtDetailLink}${courtId}`;
+    const result = await Share.share({
+      message: link,
+    });
+  };
   return (
     <SafeAreaView style={styles.mainContainer}>
       <Header
         goBack={handleBack}
         title={'Buttons.BACK'}
-        rightElement={isEditEnable ? <CourtEdit /> : null}
-        onPressRightText={() => {
+        rightElement={
+          isShareEnable && (
+            <ShareIconNew width={Width.width20} height={Height.height20} />
+          )
+        }
+        onPressRightText={handleShare}
+        otherElement={
+          isEditEnable && (
+            <View style={styles.editCourtIcon}>
+              <CourtEdit />
+            </View>
+          )
+        }
+        onPressOtherElement={() => {
           navigate(screens.ADD_COURT_NAVIGATOR, {
             screen: screens.ADD_NEW_COURT,
             params: { isEdit: true, courtId: courtId },
