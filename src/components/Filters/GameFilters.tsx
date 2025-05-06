@@ -4,12 +4,10 @@ import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import Text from '../../components/Text';
 import { Labels } from '@constants/labels';
-import { CourtFilterSliderValues } from '@enums/ENUM';
+import { CourtFilterSliderValues, SliderValues } from '@enums/ENUM';
 import { GameFiltersProps } from '@apis/Types';
 import globalStyles from '@styles/globalStyles';
-import {
-  TimeInSeconds,
-} from '../../constants/common';
+import { TimeInSeconds } from '../../constants/common';
 import { styles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
@@ -30,7 +28,7 @@ const GameFilters = ({
   selectedRatingRange,
   setRatingRange,
   isDuprCountMatches,
-  setIsDuprCountMatches
+  setIsDuprCountMatches,
 }: GameFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
 
@@ -56,9 +54,10 @@ const GameFilters = ({
 
   const clearSelections = () => {
     setSelectedGameTypes([]);
-    setIsDuprCountMatches(false)
-    setAgeRange([])
-    setRatingRange([])
+    setIsDuprCountMatches(false);
+    setAgeRange([]);
+    setRatingRange([]);
+    setSliderValue(SliderValues.DEFAULT);
   };
 
   const handleSelectedGameTypes = useCallback(gameId => {
@@ -69,7 +68,7 @@ const GameFilters = ({
     <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
         <View style={[globalStyles.modalView, globalStyles.fullHeightModal]}>
-        <FilterHeader
+          <FilterHeader
             handleClose={handleClose}
             clearSelections={clearSelections}
           />
@@ -90,7 +89,7 @@ const GameFilters = ({
                 max={CourtFilterSliderValues.MAX}
                 sliderValue={sliderValue}
                 onValueChange={setSliderValue}
-                initialValue={CourtFilterSliderValues.MIN}
+                initialValue={CourtFilterSliderValues.DEFAULT}
               />
             </View>
             <MultiSliderComponent
@@ -98,7 +97,11 @@ const GameFilters = ({
               min={minimumAge}
               max={maximumAge}
               onValueChange={setAgeRange}
-              defaultValue={selectedAgeRange?.length ? selectedAgeRange : [minimumAge, maximumAge]}
+              defaultValue={
+                selectedAgeRange?.length
+                  ? selectedAgeRange
+                  : [minimumAge, maximumAge]
+              }
             />
             <MultiSliderComponent
               multisliderTitle={'Labels.setStatus.RatingLevel'}
@@ -107,7 +110,11 @@ const GameFilters = ({
               stepValue={rangeStep}
               onValueChange={setRatingRange}
               showDecimal={true}
-              defaultValue={selectedRatingRange?.length ? selectedRatingRange : [minimumRating, maximumRating]}
+              defaultValue={
+                selectedRatingRange?.length
+                  ? selectedRatingRange
+                  : [minimumRating, maximumRating]
+              }
             />
             <View style={styles.inputContainerStyle}>
               <AccordionSection

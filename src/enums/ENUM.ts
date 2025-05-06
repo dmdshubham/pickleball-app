@@ -28,11 +28,13 @@ export const MapType = Object.freeze({
 export const SliderValues = {
   MIN: 20,
   MAX: 120,
+  DEFAULT: 80,
+  PAYWALL_VALUE: 80,
 };
-
 export const CourtFilterSliderValues = {
   MIN: 20,
   MAX: 200,
+  DEFAULT: 80,
 };
 
 export const LocationDeltas = {
