@@ -66,7 +66,7 @@ export const addFriendToGroup = createAsyncThunk(
   async (params: GroupFriendParams, { rejectWithValue }) => {
     try {
       const response = await addFriendIntoGroup(params);
-      return response;
+      return { response: response, params: params };
     } catch (error) {
       rejectWithValue(error);
       sentryCaptureException(error, sentryEvents.ADD_FRIEND_GROUP);
@@ -79,7 +79,7 @@ export const removeFriendToGroup = createAsyncThunk(
   async (params: GroupFriendParams, { rejectWithValue }) => {
     try {
       const response = await removeFriendFromGroup(params);
-      return response;
+      return { response: response, params: params };
     } catch (error) {
       rejectWithValue(error);
       sentryCaptureException(error, sentryEvents.REMOVE_FRIEND_GROUP);
@@ -173,6 +173,13 @@ const createNewGroupSlice = createSlice({
       })
       .addCase(addFriendToGroup.fulfilled, (state, action) => {
         state.loadingFriends = false;
+        state.groupObj = {
+          ...state.groupObj,
+          members: [
+            ...(state.groupObj?.members ?? []),
+            action?.payload?.params?.friend ?? {},
+          ],
+        };
       })
       .addCase(addFriendToGroup.rejected, state => {
         state.loadingFriends = false;
@@ -182,6 +189,15 @@ const createNewGroupSlice = createSlice({
       })
       .addCase(removeFriendToGroup.fulfilled, (state, action) => {
         state.loadingFriends = false;
+        console.log('filtered list before...', state.groupObj?.members);
+        const filteredMembers = state.groupObj?.members?.filter(
+          member => member?.uuid !== action?.payload?.params?.friend?.uuid,
+        );
+        console.log('filtered list...', filteredMembers);
+        state.groupObj = {
+          ...state.groupObj,
+          members: filteredMembers,
+        };
       })
       .addCase(removeFriendToGroup.rejected, state => {
         state.loadingFriends = false;

@@ -1,3 +1,5 @@
+import { MyGroupFriendProps } from '@components/MyGroupCard/Types';
+
 export interface LoginEndpointParams {
   email: string;
   password: string;
@@ -146,7 +148,7 @@ export interface EventsTourneyEndpointParams {
 
 export interface GroupFriendParams {
   groupId: number | string;
-  friendId: number | string;
+  friend: MyGroupFriendProps;
 }
 export interface NearByGameParams {
   page: Number;

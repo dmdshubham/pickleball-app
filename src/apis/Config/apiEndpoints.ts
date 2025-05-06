@@ -181,7 +181,7 @@ export const getGroupDetailsById = (groupId: string | number) => {
 };
 
 export const addRemoveFriendIntoGroup = (params: GroupFriendParams) => {
-  return `${API_ENDPOINTS.CREATE_NEW_GROUP}${params.groupId}/friend/${params.friendId}`;
+  return `${API_ENDPOINTS.CREATE_NEW_GROUP}${params.groupId}/friend/${params.friend?.uuid}`;
 };
 
 export default API_ENDPOINTS;

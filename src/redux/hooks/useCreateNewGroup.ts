@@ -19,8 +19,14 @@ import {
 
 const useCreateNewGroup = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { gameDictionary, loading, imageLink, loadingImage, groupObj } =
-    useSelector((state: RootState) => state.reducer.createNewGroup);
+  const {
+    gameDictionary,
+    loading,
+    imageLink,
+    loadingImage,
+    groupObj,
+    loadingFriends,
+  } = useSelector((state: RootState) => state.reducer.createNewGroup);
 
   const modifyGameFormatContent = gameDictionary?.game_formats.map(game => {
     const updatedContent = {
@@ -48,17 +54,21 @@ const useCreateNewGroup = () => {
   };
 
   const addMemberIntoGroupApi = (member: MyGroupFriendProps) => {
-    addFriendToGroup({
-      groupId: groupObj?.id ?? '',
-      friendId: member?.uuid ?? '',
-    });
+    dispatch(
+      addFriendToGroup({
+        groupId: groupObj?.id ?? '',
+        friend: member,
+      }),
+    );
   };
 
   const removeMemberIntoGroupApi = (member: MyGroupFriendProps) => {
-    removeFriendToGroup({
-      groupId: groupObj?.id ?? '',
-      friendId: member?.uuid ?? '',
-    });
+    dispatch(
+      removeFriendToGroup({
+        groupId: groupObj?.id ?? '',
+        friend: member,
+      }),
+    );
   };
 
   const fetchGroupDetailsApi = () => {
@@ -85,6 +95,7 @@ const useCreateNewGroup = () => {
     imageLink,
     groupObj,
     loadingImage,
+    loadingFriends,
     clearGroupInfo,
     setGroupInfo,
     updateGroupImageApi,

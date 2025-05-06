@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
@@ -30,7 +30,7 @@ const AddGroupsFriends = () => {
     fetchFriends,
   } = useGetFriends();
 
-  const { groupObj } = useCreateNewGroup();
+  const { groupObj, loadingFriends } = useCreateNewGroup();
   const [searchText, setSearchText] = useState('');
   const isFocused = useIsFocused();
 
@@ -70,6 +70,14 @@ const AddGroupsFriends = () => {
     }
   };
 
+  const renderItem = ({
+    item,
+    index,
+  }: {
+    item: MyGroupFriendProps;
+    index: number;
+  }) => <MyGroupFriend {...item} key={index} isGroup={false} />;
+
   return (
     <View style={MyGroupsStyles.container}>
       <CommonSafeAreaView style={MyGroupsStyles.container}>
@@ -98,12 +106,16 @@ const AddGroupsFriends = () => {
         <FlatList
           style={ownStyle.subView}
           data={filteredFriends}
-          renderItem={MyGroupFriend}
+          renderItem={renderItem}
           keyExtractor={item => `${item.uuid}`}
           onMomentumScrollBegin={resetMomentumFriends}
           onEndReached={() => handleLoadMoreFriends()}
         />
-        <ActivityIndicatorComponent visible={friendsLoading} />
+        {friendsLoading || loadingFriends ? (
+          <View style={StyleSheet.absoluteFill}>
+            <ActivityIndicatorComponent visible withModal={false} />
+          </View>
+        ) : null}
       </CommonSafeAreaView>
     </View>
   );
