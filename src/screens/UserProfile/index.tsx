@@ -667,7 +667,7 @@ const UserProfile = ({}) => {
                   label={Labels.myAccount.ghostMode}
                   value={userData?.ghost_mode}
                   onPress={async () => {
-                    navigate(GHOST_MODE, { ghostMode: userData?.ghost_mode })
+                    navigate(GHOST_MODE, { ghostMode: userData?.ghost_mode });
                   }}
                 />
                 <View style={styles.duprHeraderRow}>

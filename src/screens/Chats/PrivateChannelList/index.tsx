@@ -6,16 +6,27 @@ import {
 import { PushTriggerOption } from '@sendbird/chat';
 import { useIIFE } from '@sendbird/uikit-utils';
 import type { GroupChannel } from '@sendbird/chat/groupChannel';
-import { navigate } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
-import { getChannelName, getChannelProfileUrl, leaveFromGroup } from '@utils/commonUtils';
+import {
+  getChannelName,
+  getChannelProfileUrl,
+  leaveFromGroup,
+} from '@utils/commonUtils';
 import { GROUP_CHANNEL, PRIVATE_CHAT } from '@constants/screens';
 import GroupOptionModal from '../GroupChannelList/components/GroupOptionModal';
 import GroupList from '../GroupChannelList/components/GroupList';
-import { ChatEnum, Length } from '@constants/common';
+import { ChatEnum, Color, Fonts, FontSizes } from '@constants/common';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { styles } from '../styles';
+import Header from '@components/Header';
+import { DirectChatIcon } from '@assets/images/directChatIcon';
+import Text from '@components/Text';
+import ToggleSwitch from '@components/ToggleSwitch';
+import SearchBar from '@components/NewSearchBar';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -28,6 +39,8 @@ const PrivateChannelList = () => {
   const [selectedChannel, setSelectedChannel] = useState<
     GroupChannel | undefined
   >();
+  const [isMyFriend, setIsMyFriend] = useState<boolean>(false);
+  const [searchText, setSearchText] = useState<string>('');
   const userProps = useUserTrackingProps();
 
   const onChangeToggle = async () => {
@@ -47,10 +60,50 @@ const PrivateChannelList = () => {
       screenName: PRIVATE_CHAT,
     });
   };
-  
+
+  const showOnlyFriend = (isEnabled: boolean) => {
+    setIsMyFriend(isEnabled);
+  };
+
   return (
-    <>
+    <SafeAreaView style={styles.safeAreaContianer}>
+      <Header
+        goBack={() => goBack()}
+        title={'Buttons.BACK'}
+        titleStyle={styles.headerTitle}
+        containerStyle={styles.headerContainer}
+        rightElement={
+          <TouchableOpacity>
+            <DirectChatIcon />
+          </TouchableOpacity>
+        }
+        // onPressRightText={handlePlusButton}
+      />
+
+      <View style={styles.searchContainer}>
+        <SearchBar
+          searchText={searchText}
+          handleSearch={val => setSearchText(val)}
+          placeHolder={'Labels.contacts.SearchByGroup'}
+          autoFocus={true}
+          isNumberAccept={true}
+          style={styles.searchBox}
+          titleStyle={styles.searchTitle}
+          isLeftIcon
+        />
+      </View>
+
+      <View style={[styles.toggleContainer, styles.paddingTop]}>
+        <Text
+          content={'Labels.chatFeed.showFavorites'}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontMedium1}
+          color={Color.white}
+        />
+        <ToggleSwitch isToggled={isMyFriend} onChangeToggle={showOnlyFriend} />
+      </View>
       <GroupChannelListFragment
+        key={searchText}
         onPressCreateChannel={() => {
           // Navigate to GroupChannelCreate function.
         }}
@@ -62,8 +115,14 @@ const PrivateChannelList = () => {
           });
         }}
         renderGroupChannelPreview={({ channel }) => {
-          const privateChannelName = getChannelName(channel, currentUser?.userId);
-          const privateChannelCover = getChannelProfileUrl(channel, currentUser?.userId)          
+          const privateChannelName = getChannelName(
+            channel,
+            currentUser?.userId,
+          );
+          const privateChannelCover = getChannelProfileUrl(
+            channel,
+            currentUser?.userId,
+          );
           const lastMessage =
             channel?.lastMessage?.message || Labels.chatFeed.NoMessages;
           const unreadMessageCount = useIIFE(() =>
@@ -71,30 +130,33 @@ const PrivateChannelList = () => {
           );
           return (
             <>
-                <GroupList
-                  channel={channel}
-                  channelName={privateChannelName}
-                  channelCoverUrl={privateChannelCover}
-                  lastMessage={lastMessage}
-                  unreadMessageCount={unreadMessageCount}
-                  pressOnChannel={() =>
-                    navigate(GROUP_CHANNEL, { channelUrl: channel?.url })
-                  }
-                  openOptionModal={() => {
-                    setMuteStatus(
-                      channel?.myPushTriggerOption === ChatEnum.off ? false : true,
-                    ),
-                      setSelectedChannel(channel),
-                      setOpenModal(true);
-                  }}
-                />
+              <GroupList
+                channel={channel}
+                channelName={privateChannelName}
+                channelCoverUrl={privateChannelCover}
+                lastMessage={lastMessage}
+                unreadMessageCount={unreadMessageCount}
+                pressOnChannel={() =>
+                  navigate(GROUP_CHANNEL, { channelUrl: channel?.url })
+                }
+                openOptionModal={() => {
+                  setMuteStatus(
+                    channel?.myPushTriggerOption === ChatEnum.off
+                      ? false
+                      : true,
+                  ),
+                    setSelectedChannel(channel),
+                    setOpenModal(true);
+                }}
+              />
             </>
           );
         }}
         channelListQueryParams={{
           includeEmpty: true,
           includeFrozen: false,
-          customTypesFilter:[ChatEnum.PrivateChat]
+          customTypesFilter: [ChatEnum.PrivateChat],
+          nicknameContainsFilter: searchText,
         }}
       />
       <GroupOptionModal
@@ -105,7 +167,7 @@ const PrivateChannelList = () => {
         selectedChannel={selectedChannel}
         muteStatus={muteStatus}
       />
-    </>
+    </SafeAreaView>
   );
 };
 

@@ -5,6 +5,7 @@ import { RightArrow } from '@assets/images';
 import { Color, Spacing } from '@constants/common';
 import styles from './styles';
 import { GroupSettingsMenuItem } from './types';
+import { t } from 'i18next';
 
 const MenuItem = ({
   item,
@@ -26,8 +27,10 @@ const MenuItem = ({
       {item?.subtitle ? (
         <View style={styles.rowCenter}>
           <Text
-            content={String(totalMembers) ?? ''}
-            style={styles.menuTextStyle}
+            content={
+              String(totalMembers) + ' ' + t('Labels.chatFeed.members') ?? ''
+            }
+            style={styles.menuSubTextStyle}
           />
           <RightArrow
             color={Color.white}

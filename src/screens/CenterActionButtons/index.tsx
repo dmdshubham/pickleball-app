@@ -30,7 +30,8 @@ const CenterActionButtons = ({
 }: ActionButtonSheetProps) => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
-  const [showComingSoonModal, setShowComingSoonModal] = useState<boolean>(false);
+  const [showComingSoonModal, setShowComingSoonModal] =
+    useState<boolean>(false);
   const checkIn = () => {
     hideCenterActionButtons();
     if (isGuestLogin) {
@@ -44,8 +45,8 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      let channelType = ChatType.GROUP;
-      push(screens.GROUP_CHANNEL_CREATE, { channelType });
+      // let channelType = ChatType.GROUP;
+      push(screens.MESSAGE_FEED);
     }
     amplitudeTrackEvent(amplitudeEvents.FRIENDS, userProps, {
       screenName: screens.MESSAGE_FEED,
@@ -74,7 +75,7 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      push(screens.CREATE_GROUP);
+      navigate(screens.MY_GROUPS);
     }
   };
   const isGuestLogin = isGuestUser();
@@ -125,11 +126,9 @@ const CenterActionButtons = ({
       />
       <ActionButtonCard
         buttonText={'ActionBottons.EXPLORE_FREINDS'}
-        buttonIcon={
-          <FindFriendIcon />
-        }
+        buttonIcon={<FindFriendIcon />}
         onButtonPress={() => {
-          setShowComingSoonModal(true)
+          setShowComingSoonModal(true);
           // exploreFreinds();
           amplitudeTrackEvent(
             `${t('ActionBottons.EXPLORE_FREINDS')} clicked`,
@@ -141,8 +140,8 @@ const CenterActionButtons = ({
         buttonText={'ActionBottons.SEND_MESSAGE'}
         buttonIcon={<MessageImg style={styles.messageIcon} />}
         onButtonPress={() => {
-          setShowComingSoonModal(true)
-          // sendMessage();
+          // setShowComingSoonModal(true);
+          sendMessage();
           amplitudeTrackEvent(
             `${t('ActionBottons.SEND_MESSAGE')} clicked`,
             userProps,
@@ -153,8 +152,8 @@ const CenterActionButtons = ({
         buttonText={'ActionBottons.CREATE_GAROUP'}
         buttonIcon={<CreateGroup style={{ color: Color.chineseBlack }} />}
         onButtonPress={() => {
-          setShowComingSoonModal(true)
-          // createGroup();
+          // setShowComingSoonModal(true)
+          createGroup();
           amplitudeTrackEvent(
             `${t('ActionBottons.CREATE_GAROUP')} clicked`,
             userProps,
@@ -172,7 +171,7 @@ const CenterActionButtons = ({
           );
         }}
       />
-       <ComingSoonModal
+      <ComingSoonModal
         visible={showComingSoonModal}
         onRequestClose={() => setShowComingSoonModal(false)}
       />

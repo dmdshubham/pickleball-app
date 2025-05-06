@@ -51,6 +51,8 @@ const FriendsFilters = ({
 
   const clearSelections = () => {
     setSelectedGender([]);
+    setAgeRange([])
+    setRatingRange([])
   };
 
   const handleSelectedGender = useCallback(item => {

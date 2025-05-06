@@ -622,13 +622,22 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
   const handleRepeatValueChange = async (val: string) => {
     setRepeatValue(val);
-
     if (val !== 'Never') {
       setTimeout(() => {
-        handlePaywall(PAYWALL_OFFERINGS.RECURRING_GAME_DAY, () => {
-          setRepeatValue(val);
+        triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
+          onAlreadySubscribed: () => {
+            setRepeatValue(val);
+          },
+          onClose: () => {
+            setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
+          },
         });
       }, Timeout.timeout200);
+      
+    }
+    else {
+      setRepeatValue(val);
     }
   };
 
@@ -833,15 +842,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             placeholder={t('Labels.scramble.unlimited')}
             setValue={async val => {
               if (Number(val) > 18) {
-                handlePaywall(
-                  PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-                  () => {
-                    setMaxPlayer(val);
-                  },
-                );
+                setTimeout(() => {
+                  triggerPaywall({
+                    offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+                    onAlreadySubscribed: () => {
+                      setMaxPlayer(val);
+                    },
+                    onClose: () => {
+                      setMaxPlayer(18);
+                    },
+                  });
+                }, Timeout.timeout200);
               } else {
                 setMaxPlayer(val);
-              }
+              }             
             }}
             dropDownStyle={styles.dropDownStyle}
             placeholderStyle={styles.placeholderStyle}

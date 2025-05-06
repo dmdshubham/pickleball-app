@@ -12,7 +12,7 @@ import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
   menuContainer: {
-    backgroundColor: Color.chineseBlack,
+    backgroundColor: Color.jetBlack,
     paddingVertical: Spacing.small4,
   },
   menuItem: {

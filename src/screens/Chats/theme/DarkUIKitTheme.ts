@@ -3,7 +3,7 @@ import createTheme from './createTheme';
 
 const DarkUIKitTheme = createTheme({
   colorScheme: Themes.DARK,
-  colors: (palette) => {
+  colors: palette => {
     return {
       primary: palette.primary200,
       secondary: palette.secondary200,
