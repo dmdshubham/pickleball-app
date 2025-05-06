@@ -18,7 +18,7 @@ interface SliderProps {
 const Slider = ({
   min = SliderValues.MIN,
   max = SliderValues.MAX,
-  initialValue = SliderValues.MIN,
+  initialValue = SliderValues.DEFAULT,
   onValueChange,
   sliderValue,
 }: SliderProps) => {
@@ -33,7 +33,7 @@ const Slider = ({
   const debouncedUpdate = useCallback(
     debounce(async (newValue: number) => {
       if (onValueChange) {
-        if (newValue > 80) {
+        if (newValue > SliderValues.PAYWALL_VALUE) {
           isResetting.current = true;
           triggerPaywall({
             offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
@@ -42,8 +42,8 @@ const Slider = ({
               isResetting.current = false;
             },
             onClose: () => {
-              setValue(80);
-              onValueChange(80);
+              setValue(SliderValues.PAYWALL_VALUE);
+              onValueChange(SliderValues.PAYWALL_VALUE);
               isResetting.current = false;
             },
           });

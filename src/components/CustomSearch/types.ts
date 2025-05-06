@@ -5,6 +5,6 @@ export interface LocationFilterProps {
   toggleListOrMapView: React.Dispatch<React.SetStateAction<boolean>>;
   isListView?: boolean;
   placeholder?:string
-  setSearchText?:()=>void;
+  setSearchText?: React.Dispatch<React.SetStateAction<string>>;
   setIsLocationSelected: React.Dispatch<React.SetStateAction<boolean>>;
 }
