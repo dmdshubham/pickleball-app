@@ -1,8 +1,16 @@
+import { getLocationByID } from '@apis/Services/courtsApiService';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import StepHeader from '@components/StepHeader';
-import { ButtonRole, FontWeight, Spacing } from '@constants/common';
+import {
+  ButtonRole,
+  Durations,
+  FontWeight,
+  Spacing,
+  ToastEnumType,
+} from '@constants/common';
+import * as screens from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import {
   NavigationProp,
@@ -13,6 +21,10 @@ import useAddCourtDetails from '@redux/hooks/useAddCourtDetails';
 import { useAmenities } from '@redux/hooks/useAmenities';
 import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
 import globalStyles from '@styles/globalStyles';
+import { isValidUrl } from '@utils/commonUtils';
+import { navigate } from '@utils/navUtils';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { t } from 'i18next';
 import React, { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useSelector } from 'react-redux';
@@ -22,10 +34,7 @@ import AddCourtAddress from './AddCourtAddress';
 import AddCourtDetails from './AddCourtDetails';
 import { CourtDetails } from './AddCourtDetails/Types';
 import { styles } from './styles';
-import { getCountryAndState, getCountryStateZip } from './utils';
-import * as screens from '@constants/screens';
-import { navigate } from '@utils/navUtils';
-import { getLocationByID } from '@apis/Services/courtsApiService';
+import { getCountryStateZip } from './utils';
 
 const initialCourtDetails: CourtDetails = {
   location_availabilities: [
@@ -148,6 +157,17 @@ const AddNewCourt: React.FC = () => {
 
   const handleNext = useCallback(async () => {
     if (isEdit) {
+      if (courtDetails?.website) {
+        if (!isValidUrl(courtDetails.website)) {
+          ShowGlobalToast(
+            t('Labels.addCourt.websiteError'),
+            ToastEnumType.warning,
+            Durations.High,
+          );
+          return;
+        }
+      }
+
       const resp = await updateCourtDetails(courtDetails);
       if (resp) {
         const newLocationId = resp?.location_id;
@@ -158,6 +178,17 @@ const AddNewCourt: React.FC = () => {
       if (showMap) {
         setShowMap(false);
       } else {
+        if (courtDetails?.website) {
+          if (!isValidUrl(courtDetails.website)) {
+            ShowGlobalToast(
+              t('Labels.addCourt.websiteError'),
+              ToastEnumType.warning,
+              Durations.High,
+            );
+            return;
+          }
+        }
+
         const resp = await sendCourtDetails(courtDetails);
         if (resp) {
           const newLocationId = resp?.data?.location_id;

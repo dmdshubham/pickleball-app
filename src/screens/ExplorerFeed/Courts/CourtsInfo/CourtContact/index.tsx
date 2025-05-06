@@ -1,18 +1,27 @@
-import React from 'react';
-import { Pressable, View } from 'react-native';
-import Text from '@components/Text';
-import { styles } from './styles';
 import { Location_marker, Phone, WebSite } from '@assets/images';
-import { openDialer, openInExternalBrowser } from '@utils/commonUtils';
-import { navigate } from '@utils/navUtils';
-import { WEBVIEW } from '@constants/screens';
-import { Color, Dimension } from '@constants/common';
+import Text from '@components/Text';
+import TouchableOpacity from '@components/Touchable';
+import { Color, Dimension, Durations, ToastEnumType } from '@constants/common';
+import { Labels } from '@constants/labels';
+import { alertBox, isValidUrl, openDialer } from '@utils/commonUtils';
+import React from 'react';
+import { Linking, Pressable, View } from 'react-native';
+import { styles } from './styles';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { t } from 'i18next';
 
 const CourtContact = ({ courtInfo }) => {
-  const openWebView = (webUrl: string) => {
-    navigate(WEBVIEW, {
-      url: webUrl,
-    });
+  const openLink = (item: string) => {
+    const link = item;
+    if (!link || !isValidUrl(link)) {
+      ShowGlobalToast(
+        t('Labels.addCourt.viewWebsiteError'),
+        ToastEnumType.warning,
+        Durations.High,
+      );
+      return;
+    }
+    Linking.openURL(link);
   };
 
   return (
@@ -26,12 +35,12 @@ const CourtContact = ({ courtInfo }) => {
         </View>
       )}
       {courtInfo?.website && (
-        <Pressable onPress={() => openInExternalBrowser(courtInfo?.website)}>
+        <TouchableOpacity onPress={() => openLink(courtInfo?.website)}>
           <View style={styles.contactRow}>
             <WebSite />
             <Text content={courtInfo.website} style={styles.contactContent} />
           </View>
-        </Pressable>
+        </TouchableOpacity>
       )}
       {courtInfo?.full_address && (
         <View style={styles.contactRow}>

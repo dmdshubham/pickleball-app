@@ -721,7 +721,9 @@
       "scheduleSuccess": "Court schedule saved successfully!",
       "selectDayAndTime": "Select the days and times available",
       "scheduleTitle": "You don’t have any schedule for this court",
-      "scheduleSubTitle": "You can start creating your court availability"
+      "scheduleSubTitle": "You can start creating your court availability",
+      "websiteError": "Please enter valid website url",
+      "viewWebsiteError": "The website URL is not valid."
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
