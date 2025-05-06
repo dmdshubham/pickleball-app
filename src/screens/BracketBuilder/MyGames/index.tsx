@@ -555,6 +555,7 @@ const MyGames = () => {
                   item.repeated === BracketBuilderEnum.REPEAT_NEVER
                 }
                 is_Delete_enabled={item?.is_Delete_enabled}
+                isShowOptions={item?.category_id === CountInt.count3}
               />
             )}
             ListFooterComponent={() =>
