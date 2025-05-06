@@ -54,6 +54,7 @@ export interface GameCardItemProps {
   isNeverRepeated: boolean;
   organizerName: string;
   is_Delete_enabled: boolean;
+  isShowOptions?: boolean
 }
 
 export interface InviteGameCardProps {
