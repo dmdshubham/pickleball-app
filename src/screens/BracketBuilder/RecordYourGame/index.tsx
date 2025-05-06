@@ -732,9 +732,21 @@ const RecordYourGames = () => {
                   }
                   onPressScore={() => {
                     if (
+                      item?.format_id === CountInt.count1 &&
                       item?.player_two_info.uuid &&
                       item?.player_three_info?.uuid &&
                       item?.player_four_info?.uuid
+                    ) {
+                      push(screens.UPDATE_RECORD_GAME_SCORE, {
+                        matchInfo: item,
+                        gameType:
+                          item?.format_id === CountInt.count1
+                            ? BracketFormatEnum.DOUBLES
+                            : BracketFormatEnum.SINGLES,
+                      });
+                    } else if (
+                      item?.format_id !== CountInt.count1 &&
+                      item?.player_three_info.uuid
                     ) {
                       push(screens.UPDATE_RECORD_GAME_SCORE, {
                         matchInfo: item,
