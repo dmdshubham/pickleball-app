@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Pressable } from 'react-native';
+import { View, Pressable } from 'react-native';
 import {
   DoubleElimination,
   DuprRatingIcon,
@@ -19,6 +19,7 @@ import {
 import { navigate } from '@utils/navUtils';
 import { GAME_DETAILS } from '@constants/screens';
 import { ITEM_WIDTH } from '../../UpcomingGames';
+import Text from '@components/Text';
 
 interface GameItemProps {
   name: string;
@@ -102,23 +103,29 @@ const GameItem: React.FC<GameItemProps> = ({
           <Text
             style={styles.name}
             numberOfLines={CountInt.count1}
-            ellipsizeMode={EllipsizeMode.TAIL}>
-            {name}
-          </Text>
-          <Text style={styles.info}>
-            {upcoming_game_days?.[0]?.start_time
+            ellipsizeMode={EllipsizeMode.TAIL} content={name} />
+          <Text 
+            style={styles.info} 
+            content={upcoming_game_days?.[0]?.start_time
               ? getTimeWithCurrentTimeZone(upcoming_game_days[0].start_time)
-              : null}
-          </Text>
+              : null} 
+            numberOfLines={CountInt.count1}
+            ellipsizeMode={EllipsizeMode.TAIL}
+          />
           {location_description && (
             <Text
               style={styles.info}
               numberOfLines={CountInt.count1}
-              ellipsizeMode={EllipsizeMode.TAIL}>
-              {location_description}
+              ellipsizeMode={EllipsizeMode.TAIL} 
+              content={location_description}>
             </Text>
           )}
-          {locationString && <Text style={styles.info}>{locationString}</Text>}
+          {locationString && <Text 
+            style={styles.info} 
+            content={locationString} 
+            numberOfLines={CountInt.count1}
+            ellipsizeMode={EllipsizeMode.TAIL} 
+          />}
         </View>
       </View>
     </Pressable>

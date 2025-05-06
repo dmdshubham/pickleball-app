@@ -7,7 +7,7 @@ export const DATA_ENDPOINT = '/v2/data';
 export const PICKUP_GAME_ENDPOINT = 'v1/pickup-games';
 export const USER_FEEDS_ENDPOINT = 'v1/users/feeds';
 
-import { EventsTourneyEndpointParams } from '@apis/Types';
+import { EventsTourneyEndpointParams, GroupFriendParams } from '@apis/Types';
 import { CountInt } from '@constants/common';
 
 const API_ENDPOINTS = {
@@ -61,6 +61,7 @@ const API_ENDPOINTS = {
   LOOKUP_TIMEZONES: '/v1/data/lookup/timezones',
   CONTACT_SUPPORT: '/v1/users/support',
   GHOST_MODE_FRIEND_REQUEST: '/v1/users/friend-request-token',
+  CONNECT_BY_FRIEND_REQUEST: '/v1/users/join-friend-by-token/',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -147,7 +148,7 @@ const API_ENDPOINTS = {
   UPDATE_RECORD_GAME_MATCH_SCORE: `/${PICKUP_GAME_ENDPOINT}/recording-games/recording-match/score/update`,
   GET_PENDING_RESULTS: `${PICKUP_GAME_ENDPOINT}/recording-games/pending-results`,
   PENDING_RESULTS_CONFIRM_STATUS: `${PICKUP_GAME_ENDPOINT}/recording-games/pending-results`,
-  COURT_CHECK_IN_PLAYERS:'/v1/users/checkedin-details',
+  COURT_CHECK_IN_PLAYERS: '/v1/users/checkedin-details',
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
@@ -174,5 +175,13 @@ export const getEventsTourneyEndpoint = ({
   limit = CountInt.count10,
 }: EventsTourneyEndpointParams) =>
   `v1/users/feeds/data/pbgo_events?event_type=${module}&latitude=${lat}&longitude=${long}&page=${page}&limit=${limit}`;
+
+export const getGroupDetailsById = (groupId: string | number) => {
+  return `${API_ENDPOINTS.CREATE_NEW_GROUP}${groupId}`;
+};
+
+export const addRemoveFriendIntoGroup = (params: GroupFriendParams) => {
+  return `${API_ENDPOINTS.CREATE_NEW_GROUP}${params.groupId}/friend/${params.friendId}`;
+};
 
 export default API_ENDPOINTS;

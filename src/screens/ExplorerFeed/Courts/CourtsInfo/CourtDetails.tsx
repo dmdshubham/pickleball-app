@@ -70,7 +70,7 @@ const getRandomSVG = () => {
   return randomSVG[randomIndex];
 };
 
-const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
+const CourtDetail = ({ setIsEditEnable, activeTabId, setIsShareEnable }) => {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<any>>();
   const { updateStatus, getStatus, loading } = useUserStatus();
@@ -126,6 +126,7 @@ const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
     } else {
       setIsEditEnable(false);
     }
+    setIsShareEnable(true);
   }, [activeTabId]);
 
   useEffect(() => {

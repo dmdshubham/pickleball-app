@@ -10,14 +10,12 @@ const GroupListItem = ({
   item: MyGroupItemProps;
   index: number;
 }) => {
-  const searchTourneyItem = () => {};
   return (
     <MyGroupCard
       key={index}
       customStyle={MyGroupsStyles.listItemStyle}
       logoStyle={MyGroupsStyles.itemBannerStyle}
       imageViewStyle={MyGroupsStyles.imageViewStyle}
-      onPress={searchTourneyItem}
       {...item}
     />
   );

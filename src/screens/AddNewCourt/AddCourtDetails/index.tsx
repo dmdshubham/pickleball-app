@@ -110,12 +110,13 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   }, []);
 
   const openPaywall = (item: Item) => {
-    triggerPaywall({
-      offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
-      onAlreadySubscribed: () => {
-        onDetailsChange({ type: t(item?.id || '') });
-      },
-    });
+    onDetailsChange({ type: t(item?.id || '') });
+    // triggerPaywall({
+    //   offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
+    //   onAlreadySubscribed: () => {
+    //     onDetailsChange({ type: t(item?.id || '') });
+    //   },
+    // });
   };
 
   const handleCourtType = useCallback(

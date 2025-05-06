@@ -447,6 +447,7 @@
       "Login_Discover": "Login and discover the app!",
       "MinutesRead": "min read",
       "Friends": "friends",
+      "SearchFriends": "Search friends",
       "Playing": "playing",
       "PlayingPickleball": "playing pickleball",
       "at": "at",
@@ -789,11 +790,11 @@
       "startChat": "Start new chat",
       "selectFriend": "Select Friend",
       "chatQrDescription": "Whoever scans this QR code will be invited to",
-      "directChats":"Direct Chats",
-      "clubsCourtsChats":"Clubs & Courts Chats",
-      "groupChats":"Group Chats",
-      "showFavorites":"Show Favorites",
-      "showMyGroups":"Show My Groups"
+      "directChats": "Direct Chats",
+      "clubsCourtsChats": "Clubs & Courts Chats",
+      "groupChats": "Group Chats",
+      "showFavorites": "Show Favorites",
+      "showMyGroups": "Show My Groups"
     },
     "resetPassword": {
       "Reset_Password_Header": "Great. You’ve got a couple of options.",
@@ -912,6 +913,8 @@
       "never": "never",
       "searchPlayers": "Search Players",
       "addFriends": "Add Friends",
+      "add": "Add",
+      "added": "Added",
       "playersLable": "Players",
       "tournamentA": "Tournament A",
       "selectTime": "Select Time",
@@ -1130,7 +1133,8 @@
       "unfriendUser": "User unfriend successfully.",
       "createPlayNowLocationRequire": "Public Create & Play Now game require a location",
       "scheduledPickupGamesLocationRequire": "Public Scheduled Pickup Games require a location",
-      "exclamationError": "Error!"
+      "exclamationError": "Error!",
+      "addPlayerToEnterScore": "Scores can not be entered untill all players are added."
     }
   },
 
@@ -1227,6 +1231,7 @@
     "areYouSureWantToDeleteInvite": "Are you sure you want to delete the invite?",
     "CompletedGameCannotDeleted": "Completed game days cannot be deleted.",
     "deleteModalDescription": "Would you like to cancel recurring of this pickup game and delete all game days that have not been completed?",
-    "gameDayPassed": "the game day {{date}} was not played. As a result of this game day being over 24 hours past there is no access."
+    "gameDayPassed": "the game day {{date}} was not played. As a result of this game day being over 24 hours past there is no access.",
+    "sentRequestSuccess": "Friend requuest sent successfully!"
   }
 }

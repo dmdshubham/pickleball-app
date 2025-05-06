@@ -84,6 +84,7 @@ if (isAndroid) {
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
+const deviceTimeZone = moment.tz.guess();
 
 export const dayAbbreviations = {
   monday: 'Mon',
@@ -308,17 +309,17 @@ export const checkValidField = ({
     case zip === '':
       setZipError('InputFieldError.EMPTY_ZIP_ERROR');
       break;
-    case middleName.length < CountInt.count3:
+    case middleName && middleName.length < CountInt.count3:
       setMiddleNameError('InputFieldError.VALID_MIDDLE_NAME');
       break;
 
-    case nicknameVal.length < CountInt.count3:
+    case nicknameVal && nicknameVal.length < CountInt.count3:
       setNicknameError('InputFieldError.VALID_NICK_NAME');
       break;
-    case address1.length < CountInt.count3:
+    case address1 && address1.length < CountInt.count3:
       setAddress1Error('InputFieldError.VALID_ADDRESS1');
       break;
-    case address2.length < CountInt.count3:
+    case address2 && address2.length < CountInt.count3:
       setAddress2Error('InputFieldError.VALID_ADDRESS2');
       break;
     case emailVal === '':
@@ -940,7 +941,9 @@ export const formatPlayerName = (
   playerName: string,
   isDoubleGame: boolean,
 ): string => {
-  if (playerName?.includes(TypeOfKeyEnum.null)) return '';
+  if (playerName?.includes(TypeOfKeyEnum.null)) {
+    return '';
+  }
   if (isDoubleGame) {
     const [firstName, lastName] = playerName?.split(' ');
     return `${firstName?.charAt(0).toUpperCase()}. ${lastName}`;
@@ -1079,9 +1082,10 @@ export const finalVersion = isiOS
   ? `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`
   : `PickleballGo V${appVersion} (${buildNumber})`;
 
-
-export  const convertTo24HourFormat = (time12h: string | null): string => {
-  if (!time12h) return '00:00';
+export const convertTo24HourFormat = (time12h: string | null): string => {
+  if (!time12h) {
+    return '00:00';
+  }
 
   const [timePart, modifier] = time12h.toLowerCase().split(' ');
   let [hours, minutes] = timePart.split(':').map(num => parseInt(num, 10));
@@ -1111,4 +1115,18 @@ export const convert12HourFormat = (time24: string): string => {
   hour = hour === 0 ? 12 : hour;
 
   return `${hour}:${minute.toString().padStart(2, '0')} ${period}`;
+};
+export const isvalidPhone = (txt: string) => {
+  if (/^\d*$/.test(txt)) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
+export const formatTimeWithZone = (time24h :string) => {
+  const today = moment().format(DateFormat.YYYY_MM_DD);
+  const fullTime = `${today} ${time24h}`;
+
+  return moment.tz(fullTime, DateFormat.YYYY_MM_DD_HH_mm, deviceTimeZone).format(DateFormat.H_MM_A_Z);
 };

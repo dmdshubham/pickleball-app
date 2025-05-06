@@ -150,14 +150,15 @@ const YourProfile = () => {
     val: boolean,
     setValue: React.Dispatch<React.SetStateAction<boolean>>,
   ) => {
-    const unlocked = await triggerPaywall({
-      offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
-      onAlreadySubscribed: () => setValue(val),
-    });
+    setValue(val)
+    // const unlocked = await triggerPaywall({
+    //   offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
+    //   onAlreadySubscribed: () => setValue(val),
+    // });
 
-    if (unlocked) {
-      setValue(val);
-    }
+    // if (unlocked) {
+    //   setValue(val);
+    // }
   };
 
   const handleEdit = () => {
@@ -198,7 +199,9 @@ const YourProfile = () => {
     const params = {
       first_name: nameVal,
       last_name: surNameVal,
-      // phone: phoneNumberVal, todo : uncomment once done from BE side
+      // phone: phoneNumberVal,
+      // phone_country_id: "",
+      // calling_code: '',
       city: city,
       zip: zip,
       display_age_consent: isChecked,

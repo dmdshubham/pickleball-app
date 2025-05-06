@@ -81,7 +81,7 @@ import getFriendsCountSlice from '@screens/Friends/reducers/getFriendsCountSlice
 import lookupTimezonesSlice from '@screens/HomeFeed/YourProfile/reducers/lookupTimezonesSlice';
 import lookupRatingsSlice from '@screens/HomeFeed/YourProfile/reducers/lookupRatingsSlice';
 import ghostModeFriendsRequestSlice from '@screens/UserProfile/GhostMode/reducers/friendRequestSlice';
-
+import connectByFriendsRequestSlice from './connectByFriendRequestSlice';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -164,6 +164,7 @@ const appReducer = combineReducers({
   lookupTimezonesSlice: lookupTimezonesSlice,
   lookupRatingsSlice: lookupRatingsSlice,
   ghostModeFriendsRequestSlice: ghostModeFriendsRequestSlice,
+  connectByFriendsRequestSlice: connectByFriendsRequestSlice,
 });
 
 const rootReducer = (state, action) => {
