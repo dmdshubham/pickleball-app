@@ -94,7 +94,6 @@ const RecordGame = () => {
     moment().format(DateFormat.MMM_DD_YYYY),
   );
   const [location, setLocation] = useState<CourtTypeProps>();
-  const [isPrivate, setIsPrivate] = useState<boolean>(true);
   const [countInDupr, setCountInDupr] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [showTimePicker, setShowTimePicker] = useState<boolean>(false);
@@ -136,7 +135,7 @@ const RecordGame = () => {
       title: eventName,
       date_time: dateAndTime,
       system_location_id: courtLocation,
-      set_private: isPrivate,
+      set_private: true,
       count_in_dupr_ratings: countInDupr,
       format_id: gameFormatId,
       score_format_id: CountInt.count2,
@@ -157,7 +156,7 @@ const RecordGame = () => {
     } catch (error) {
       setLoading(false);
     }
-  }, [eventName, location, isPrivate, countInDupr, date, time, dispatch]);
+  }, [eventName, location, countInDupr, date, time, dispatch]);
 
   return (
     <CommonSafeAreaView style={styles.safeArea}>
@@ -228,11 +227,6 @@ const RecordGame = () => {
             onPress={() => setShowLocations(true)}
           />
           <View style={styles.toggleOptionWrapper}>
-            <ToggleOptions
-              title="Labels.scramble.setPrivate"
-              isToggled={isPrivate}
-              onChangeToggle={setIsPrivate}
-            />
             <ToggleOptions
               title="Labels.scramble.countDuprRating"
               isToggled={countInDupr}
