@@ -949,6 +949,14 @@ export const playerSearchModalStyles = StyleSheet.create({
     height: Dimension.xSmall2,
     width: Dimension.xxLarge3,
   },
+  absoluteView: {
+    position: Position.absolute,
+    height: Percentages.hundred,
+    width: Percentages.hundred,
+    justifyContent:Alignment.center,
+    alignItems:Alignment.center,
+    backgroundColor:Color.transparentBlack80Percent,
+  },
 });
 
 export const gameDayPopupStyles = StyleSheet.create({
