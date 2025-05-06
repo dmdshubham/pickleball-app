@@ -74,7 +74,11 @@ const InputPhone = ({
       <View style={styles.phoneInputWrapper}>
         <InputBox
           value={phoneNumberVal}
-          onChangeText={setPhoneNumberVal}
+          onChangeText={(txt: string) => {
+            if (/^\d*$/.test(txt)) {
+              setPhoneNumberVal(txt);
+            }
+          }}
           placeholder={'Placeholders.PHONE_NUMBER'}
           parentStyle={styles.phoneInputParent}
           keyboardType={KeyboardType.PHONE_PAD}
