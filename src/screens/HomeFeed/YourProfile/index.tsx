@@ -150,14 +150,15 @@ const YourProfile = () => {
     val: boolean,
     setValue: React.Dispatch<React.SetStateAction<boolean>>,
   ) => {
-    const unlocked = await triggerPaywall({
-      offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
-      onAlreadySubscribed: () => setValue(val),
-    });
+    setValue(val)
+    // const unlocked = await triggerPaywall({
+    //   offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
+    //   onAlreadySubscribed: () => setValue(val),
+    // });
 
-    if (unlocked) {
-      setValue(val);
-    }
+    // if (unlocked) {
+    //   setValue(val);
+    // }
   };
 
   const handleEdit = () => {
