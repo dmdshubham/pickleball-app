@@ -169,9 +169,18 @@ export const useDeepLinkHandler = () => {
         });
       }
     } else if (url?.includes(DeepLinkType.connectFriendByToken)) {
-      const parsedUrl = new URL(url);
-      const token = parsedUrl.searchParams.get('token');
-      dispatch(connectByFriendsRequest(token));
+      var token = url.match(/token=([^&]+)/);
+      token = token?.[CountInt.count1];
+
+      dispatch(connectByFriendsRequest(token)).then(response => {
+        if (response?.meta?.requestStatus === Status.FULLFILLED) {
+          ShowGlobalToast('Alert.sentRequestSuccess', ToastEnumType.success);
+          // navigate(screens.PENDING_INVITE); // Commenting due to 1 error
+        } else if (response?.payload?.status === Status.STATUS409) {
+          // TODO: BE change required
+        }
+      });
+
     }
   };
 
