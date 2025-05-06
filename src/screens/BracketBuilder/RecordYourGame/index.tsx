@@ -395,7 +395,7 @@ const RecordYourGames = () => {
         setShowAddMatchAlert(false);
         setTimeout(() => {
           _handleDeleteRecordGameMatch(matchInfo.match_id, matchInfo.game_id);
-        }, Timeout.timeout1Sec);
+        }, Timeout.timeout100);
       }
       if (
         modalType === BracketFormatEnum.SUBSTITUTE_PLAYER_COMPONENT &&
@@ -658,7 +658,7 @@ const RecordYourGames = () => {
       <Header
         goBack={() => {
           if (routeFrom === screens.RECORD_GAME_SCREEN) {
-            pop(CountInt.count2);
+            pop(CountInt.count3);
           } else {
             goBack();
           }
