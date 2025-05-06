@@ -1,10 +1,13 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  ActivityIndicator,
   Image,
   Keyboard,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { FlatList } from 'react-native-gesture-handler';
 
 import {
   ArrowLeft,
@@ -26,6 +29,7 @@ import {
   Fonts,
   FontSizes,
   Length,
+  LoaderSize,
   Opacity,
   PointValue,
   Spacing,
@@ -42,11 +46,8 @@ import {
 import globalStyles from '@styles/globalStyles';
 import { rf } from '@utils/commonUtils';
 import { t } from 'i18next';
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
-import { FlatList } from 'react-native-gesture-handler';
 import PlayerStatusBadge from '../PlayerStatusBadge';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const PlayerSearchModal = ({
   onPressNext,
@@ -211,7 +212,9 @@ const PlayerSearchModal = ({
         </View>
         <View style={playerSearchModalStyles.userInfoContainer}>
           <Text
-            content={item?.name_suffix + ' ' + item?.last_name}
+            content={
+              item?.first_name + ' ' + item?.last_name + ' ' + item?.name_suffix
+            }
             style={playerSearchModalStyles.searchUsername}
           />
           {item?.phone && (
@@ -303,11 +306,14 @@ const PlayerSearchModal = ({
     <ModalView
       transparent={false}
       animationType={ANIMATION_TYPE.FADE}
+      style={playerSearchModalStyles.safeAreaStyles}
       visible={isVisible}>
+      {showIndicator && (
+        <View style={playerSearchModalStyles.absoluteView}>
+          <ActivityIndicator size={LoaderSize.Large} color={Color.white} />
+        </View>
+      )}
       <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
-        {showIndicator ? (
-          <ActivityIndicatorComponent visible={showIndicator} />
-        ) : null}
         {subPlayerDetails && (
           <PlayerStatusBadge
             profileUrl={subPlayerDetails.profile}
@@ -376,9 +382,9 @@ const PlayerSearchModal = ({
               <View style={playerSearchModalStyles.emptyListContainer}>
                 {/* TODO we will uncomment later after json comment */}
                 {/* <Text
-                  content={`${t('Labels.brackets.emptyFriendText')}`}
-                  style={playerSearchModalStyles.emptyListText}
-                /> */}
+                content={`${t('Labels.brackets.emptyFriendText')}`}
+                style={playerSearchModalStyles.emptyListText}
+              /> */}
               </View>
             }
             onEndReachedThreshold={PointValue.point5}

@@ -144,7 +144,11 @@ const ListItem = ({
               {item?.badges && (
                 <View style={styles.courtItemContainer}>
                   <Member />
-                  <Text content={item?.badges} style={styles.text} />
+                  <Text
+                    content={item?.badges}
+                    style={styles.text}
+                    numberOfLines={Length.length1}
+                  />
                 </View>
               )}
             </View>

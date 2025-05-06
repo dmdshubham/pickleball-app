@@ -70,7 +70,13 @@ const GameFeed = () => {
   const [ageRange, setAgeRange] = useState<number[]>([]);
   const [ratingRange, setRatingRange] = useState<number[]>([]);
   const [isDuprCountMatches, setIsDuprCountMatches] = useState(false);
+  const [searchText, setSearchText] = useState<string>('');
+  const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
+  useFetchLocation({ setLocation });
+  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
+  const userProps = useUserTrackingProps();
 
+  const [sliderValue, setSliderValue] = useState(SliderValues.DEFAULT);
   const isGuestLogin = isGuestUser();
 
   const [count, setCount] = useState(0);
@@ -139,11 +145,16 @@ const GameFeed = () => {
   }, [hasPermission]);
 
   useEffect(() => {
-    if (location) {
+    if (location && !isLocationSelected) {
       getFilteredGames(location);
     }
-  }, [date, location]);
+  }, [date, location, searchText]);
 
+  useEffect(() => {
+    if (selectedLocation && selectedLocation.latitude) {
+      getFilteredGames(selectedLocation);
+    }
+  }, [selectedLocation]);
 
   const getFilteredGames = (location, pageNum = CountInt.count1) => {
     const filterParams = getFilterParams()
@@ -184,20 +195,12 @@ const GameFeed = () => {
     setCount(days);
   };
 
-  useFetchLocation({ setLocation });
-  const { searchedLocation, handleLocationSelect } = useHandleLocationSelect();
-  const userProps = useUserTrackingProps();
-
-  const [sliderValue, setSliderValue] = useState(SliderValues.MIN);
+ 
 
   useEffect(() => {
     setRequestLoadMore(false);
   }, [data]);
-  useEffect(() => {
-    if (searchedLocation) {
-      setLocation(searchedLocation);
-    }
-  }, [searchedLocation]);
+
 
 
   const createGame = () => {
@@ -220,6 +223,12 @@ const GameFeed = () => {
 
   const getFilterParams = () => {
     let filterParam = '';
+    if(sliderValue){
+      filterParam += `&radius=${Math.floor(sliderValue)}`;
+    }
+    if(searchText && !isLocationSelected){
+      filterParam += `&search=${searchText}`;
+    }
     if(ageRange?.length){
       filterParam += `&age_from=${ageRange[0]}&age_to=${ageRange[1]}`;
     }
@@ -230,9 +239,6 @@ const GameFeed = () => {
       selectedGameTypes.map((gameType)=>{
         filterParam += `&format_ids=${gameType}`;
       })
-    }
-    if(sliderValue){
-      filterParam += `&radius=${Math.floor(sliderValue)}`;
     }
     if(isDuprCountMatches){
       filterParam += `&is_dupr=${isDuprCountMatches}`;
@@ -369,6 +375,8 @@ const GameFeed = () => {
         toggleListOrMapView={setIsListView}
         isListView={isListView}
         placeholder={'Labels.exploreScreen.SearchGames'}
+        setSearchText={setSearchText}
+        setIsLocationSelected={setIsLocationSelected}
       />
       {loading ? (
         <ActivityIndicatorComponent

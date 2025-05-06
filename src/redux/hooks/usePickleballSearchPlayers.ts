@@ -10,7 +10,7 @@ import { useState } from 'react';
 
 const usePickleballSearchPlayer = () => {
   const [pickleballPlayerData, setPickleballPlayerData] = useState<pickleballUserDataProps>();
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [hasMoreData, setHasMoreData] = useState<boolean>(false);
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
@@ -29,6 +29,7 @@ const usePickleballSearchPlayer = () => {
 
   ) => {
     try {
+      setLoading(true);
       const isFirstPage = currentPage === CountInt.count1;
       const response = await getPickleBallSearchPlayerList(searchQuery,currentPage,params);
       setPickleballPlayerData(prevData =>
