@@ -211,7 +211,9 @@ const PlayerSearchModal = ({
         </View>
         <View style={playerSearchModalStyles.userInfoContainer}>
           <Text
-            content={item?.name_suffix + ' ' + item?.last_name}
+            content={
+              item?.first_name + ' ' + item?.last_name + ' ' + item?.name_suffix
+            }
             style={playerSearchModalStyles.searchUsername}
           />
           {item?.phone && (
@@ -307,7 +309,10 @@ const PlayerSearchModal = ({
       visible={isVisible}>
       {showIndicator ? (
         <View style={playerSearchModalStyles.absoluteView}>
-          <ActivityIndicatorComponent withModal={false} visible={showIndicator} />
+          <ActivityIndicatorComponent
+            withModal={false}
+            visible={showIndicator}
+          />
         </View>
       ) : (
         <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
