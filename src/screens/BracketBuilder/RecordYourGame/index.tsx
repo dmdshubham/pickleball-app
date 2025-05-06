@@ -16,6 +16,7 @@ import {
   Percentages,
   Spacing,
   Timeout,
+  ToastEnumType,
 } from '@constants/common';
 import Button from '@components/Button';
 import { CHAT_USER_DEFAULT_PIC, PlusBlack } from '@assets/images';
@@ -50,6 +51,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { RecordGameAddPlayerParams } from '../BracketPools/types';
 import { get } from 'lodash';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 type RecordYourGameRouteProps = RouteProp<RootStackParamList, 'RecordYourGame'>;
 
@@ -729,13 +731,26 @@ const RecordYourGames = () => {
                     userData?.uuid !== item.player_one_info.uuid
                   }
                   onPressScore={() => {
-                    push(screens.UPDATE_RECORD_GAME_SCORE, {
-                      matchInfo: item,
-                      gameType:
-                        item?.format_id === CountInt.count1
-                          ? BracketFormatEnum.DOUBLES
-                          : BracketFormatEnum.SINGLES,
-                    });
+                    if (
+                      item?.player_two_info.uuid &&
+                      item?.player_three_info?.uuid &&
+                      item?.player_four_info?.uuid
+                    ) {
+                      push(screens.UPDATE_RECORD_GAME_SCORE, {
+                        matchInfo: item,
+                        gameType:
+                          item?.format_id === CountInt.count1
+                            ? BracketFormatEnum.DOUBLES
+                            : BracketFormatEnum.SINGLES,
+                      });
+                    } else {
+                      ShowGlobalToast(
+                        'Labels.toast.addPlayerToEnterScore',
+                        ToastEnumType.error,
+                        Timeout.timeout1Sec,
+                        ToastEnumType.modal,
+                      );
+                    }
                   }}
                   addSecondPlayer={() => {
                     setShowPlayerList(true);
