@@ -102,7 +102,6 @@ export const changeFriendObj = (
     gender: '',
     is_friend: false,
   };
-  console.log(apiFriendObj.profile_image, '==========');
 
   if (apiFriendObj) {
     playerObj.name = `${apiFriendObj.first_name} ${apiFriendObj.last_name}`;
