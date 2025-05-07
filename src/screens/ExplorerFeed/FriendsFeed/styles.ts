@@ -36,6 +36,11 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.xxLarge3,
   },
   marginTop24:{
-    marginTop:Spacing.large3
-  }
+    marginTop:Spacing.large3,
+    marginBottom:Spacing.xxLarge3
+  },
+  mapView: {
+    flex: Dimension.xxxxSmall2,
+    flexGrow: Dimension.xxxxSmall2,
+  },
 });

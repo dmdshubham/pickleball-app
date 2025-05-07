@@ -1,7 +1,13 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View } from 'react-native';
 import debounce from 'lodash.debounce';
-import { Height, Timeout, Width, windowWidth } from '@constants/common';
+import {
+  CountInt,
+  Height,
+  Timeout,
+  Width,
+  windowWidth,
+} from '@constants/common';
 import { createStyles } from './styles';
 import { SliderValues } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -28,14 +34,14 @@ const MultiSliderComponent = ({
   showDecimal = false,
 }: SliderProps) => {
   const [multiSliderValue, setMultiSliderValue] = useState(defaultValue);
-  const trackWidth = windowWidth - Width.width50;
+  const trackWidth = windowWidth - CountInt.count10 - Width.width50;
   const thumbSize = Height.height24;
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
-  useEffect(()=>{
-    setMultiSliderValue(defaultValue)
-  }, [defaultValue])
+  useEffect(() => {
+    setMultiSliderValue(defaultValue);
+  }, [defaultValue]);
 
   const debouncedUpdate = useCallback(
     debounce(async newValue => {

@@ -153,4 +153,8 @@ export const styles = StyleSheet.create({
     flexShrink: Dimension.xxxxSmall2,
     maxWidth: Percentages.percent60,
   },
+  mapView: {
+    flex: Dimension.xxxxSmall2,
+    flexGrow: Dimension.xxxxSmall2,
+  },
 });
