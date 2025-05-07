@@ -9,7 +9,7 @@ import { CourtFilterSliderValues } from '@enums/ENUM';
 import { RootState } from '@redux/store';
 import { CourtFiltersProps } from '@apis/Types';
 import globalStyles from '@styles/globalStyles';
-import { Length, TimeInSeconds } from '../../constants/common';
+import { CountInt, Length, TimeInSeconds } from '../../constants/common';
 import { styles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
@@ -141,6 +141,7 @@ const CourtFilters = ({
                 max={CourtFilterSliderValues.MAX}
                 sliderValue={sliderValue}
                 onValueChange={setSliderValue}
+                step={CountInt.count20}
                 initialValue={CourtFilterSliderValues.MIN}
               />
             </View>
@@ -164,7 +165,9 @@ const CourtFilters = ({
                       ]}>
                       <Text style={styles.text} content={item.name} />
                       <RNCheckBox
-                        callBack={() => handleToggleItem(item.id)}
+                        callBack={() =>
+                          handleToggleItem(item.isChecked ? null : item.id)
+                        }
                         value={item.isChecked}
                       />
                     </View>

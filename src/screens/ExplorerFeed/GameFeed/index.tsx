@@ -7,9 +7,11 @@ import {
   Color,
   CountInt,
   DateFormat,
+  Flex,
   MapRadius,
   SkillLevelRange,
   Timeout,
+  windowHeight,
 } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import { ArrowRight } from '@assets/images';
@@ -60,6 +62,7 @@ import { getCurrentPosition } from '@utils/commonUtils';
 import { requestPermission } from '@utils/authUtils';
 import GameFilters from '@components/Filters/GameFilters';
 
+// eslint-disable-next-line complexity
 const GameFeed = () => {
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
@@ -68,7 +71,7 @@ const GameFeed = () => {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [selectedDate, setSelectedDate] = useState<DateData>();
   const [dateAndTime, setDateAndTime] = useState<string>('Labels.brackets.now');
-  const [pageCount, setPageCount] = useState<Number>(CountInt.count1);
+  const [pageCount, setPageCount] = useState<number>(CountInt.count1);
   const [requestLoadMore, setRequestLoadMore] = useState<boolean>(false);
   const [askLocationPermission, setAskLocationPermission] = useState(false);
   const [showPermissionGranted, setShowPermissionGranted] = useState(false);
@@ -90,7 +93,6 @@ const GameFeed = () => {
   const [dateForm, setDateForm] = useState(
     moment().utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
   );
-
   const {
     data,
     getNearByGame,
@@ -384,15 +386,17 @@ const GameFeed = () => {
 
   const mapViewContent = () => {
     return (
-      <CustomMap
-        location={location}
-        radius={MapRadius}
-        courts={[]}
-        showBottomSheet={true}
-        favCourtIds={[]}
-        isFullScreenMap={true}
-        isCurrentLocationMarker={false}
-      />
+      <View style={styles.mapView}>
+        <CustomMap
+          location={location}
+          radius={MapRadius}
+          courts={[]}
+          showBottomSheet={true}
+          favCourtIds={[]}
+          isFullScreenMap={true}
+          isCurrentLocationMarker={false}
+        />
+      </View>
     );
   };
 

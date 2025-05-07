@@ -172,5 +172,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingLeft: Spacing.medium4,
       alignItems: Alignment.center,
       justifyContent: Alignment.center,
+    },
+    paddingLeft8:{
+      paddingLeft:Spacing.small4
+    },
+    paddingLeft4:{
+      paddingLeft:Spacing.small2
     }
   });

@@ -215,6 +215,24 @@ const CourtDetail = ({ setIsEditEnable, activeTabId, setIsShareEnable }) => {
     setCourtDetails(updatedDetail);
   };
 
+  const handleUnCheck = async () => {
+    let statusPayload = {
+      status: CountInt.count1,
+      playing_location_id: courtId,
+    };
+    const updateStatusRes = await updateStatus(statusPayload);
+    getStatus();
+    const updatedDetail = {
+      ...courtDetails,
+      user_checked_in: false,
+      players_count_checkedin:
+        courtDetails?.players_count_checkedin > CountInt.count0
+          ? courtDetails?.players_count_checkedin - CountInt.count1
+          : courtDetails?.players_count_checkedin,
+    };
+    setCourtDetails(updatedDetail);
+  };
+
   const handleCheckedInPlayers = () => {
     navigate(screens.ADD_COURT_NAVIGATOR, {
       screen: screens.COURT_PLAYERS,
@@ -224,9 +242,13 @@ const CourtDetail = ({ setIsEditEnable, activeTabId, setIsShareEnable }) => {
 
   const renderFavIcon = () =>
     isFavorite ? (
-      <Pink_heart height={Height.height30} width={Width.width30} />
+      <View style={styles.paddingLeft4}>
+        <Pink_heart height={Height.height30} width={Width.width30} />
+      </View>
     ) : (
-      <EmptyHeart />
+      <View style={styles.paddingLeft8}>
+        <EmptyHeart />
+      </View>
     );
 
   const renderCourtType = () => (
@@ -318,8 +340,12 @@ const CourtDetail = ({ setIsEditEnable, activeTabId, setIsShareEnable }) => {
                 title={Labels.exploreScreen.checkedIn}
                 role={ButtonRole.transparentContainerYellow}
                 color={theme.colors.text}
-                rightImageComponent={<CheckIn />}
-                onPress={() => {}}
+                rightImageComponent={
+                  <View style={styles.paddingLeft8}>
+                    <CheckIn />
+                  </View>
+                }
+                onPress={() => handleUnCheck()}
               />
             ) : (
               <Button
@@ -327,7 +353,11 @@ const CourtDetail = ({ setIsEditEnable, activeTabId, setIsShareEnable }) => {
                 title={Labels.exploreScreen.checkIn}
                 role={ButtonRole.transparentContainerYellow}
                 color={theme.colors.text}
-                rightImageComponent={<CheckIn />}
+                rightImageComponent={
+                  <View style={styles.paddingLeft8}>
+                    <CheckIn />
+                  </View>
+                }
                 onPress={() => handleCheckIn()}
                 loading={loading}
                 showLoadingIndicator={loading}

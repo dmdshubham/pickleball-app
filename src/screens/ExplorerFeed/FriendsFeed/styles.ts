@@ -34,8 +34,13 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.flex_end,
     marginBottom: Spacing.xxLarge3,
   },
-  marginTop24: {
-    marginTop: Spacing.large3,
+  marginTop24:{
+    marginTop:Spacing.large3,
+    marginBottom:Spacing.xxLarge3
+  },
+  mapView: {
+    flex: Dimension.xxxxSmall2,
+    flexGrow: Dimension.xxxxSmall2,
   },
   marginLeft16: { marginLeft: Spacing.medium4 },
 });

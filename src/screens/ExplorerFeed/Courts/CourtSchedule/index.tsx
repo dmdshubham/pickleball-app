@@ -161,22 +161,26 @@ const CourtSchedule = ({ courtId, setIsEditEnable, setIsShareEnable }) => {
                   fontWeight={FontWeight.semiBold}
                   content="Labels.addCourt.scheduleTitle"
                 />
-                <Text
-                  style={styles.marginTop4}
-                  content="Labels.addCourt.scheduleSubTitle"
-                />
+                {userData?.uuid === locationData?.owner_uuid && (
+                  <Text
+                    style={styles.marginTop4}
+                    content="Labels.addCourt.scheduleSubTitle"
+                  />
+                )}
 
                 <NoCourtIcon />
               </View>
-              <View style={styles.editButtonAlign}>
-                <Button
-                  title={'Labels.exploreScreen.createSchedule'}
-                  role={ButtonRole.transparentContainerYellow}
-                  color={Color.white}
-                  onPress={() => handleCreateCourt()}
-                  style={styles.buttonPadding}
-                />
-              </View>
+              {userData?.uuid === locationData?.owner_uuid && (
+                <View style={styles.editButtonAlign}>
+                  <Button
+                    title={'Labels.exploreScreen.createSchedule'}
+                    role={ButtonRole.transparentContainerYellow}
+                    color={Color.white}
+                    onPress={() => handleCreateCourt()}
+                    style={styles.buttonPadding}
+                  />
+                </View>
+              )}
             </View>
           )}
         </>

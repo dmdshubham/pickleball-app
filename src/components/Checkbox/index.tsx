@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     marginRight: Spacing.small1,
     ...Platform.select({
       android: {
-        transform: [{ scaleX: 1.1 }, { scaleY: 1.1 }],
+        transform: [{ scaleX: 1.2 }, { scaleY: 1.2 }],
         marginRight: Spacing.small4,
       },
     }),
