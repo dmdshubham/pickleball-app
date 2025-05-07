@@ -52,6 +52,15 @@ export const styles = StyleSheet.create({
     borderBottomWidth: BorderWidth.small1,
     borderBottomColor: Color.greyDark,
   },
+  searchBox: {
+    height: Height.height48,
+  },
+  searchTitle: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    marginLeft: Spacing.large2,
+  },
   poweredContainer: {
     display: 'none',
   },

@@ -40,7 +40,6 @@ import { usePaywall } from '@hooks/usePaywall';
 import { includes } from 'lodash';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useIsFocused } from '@react-navigation/native';
-
 const YourProfile = () => {
   const isFocused = useIsFocused();
   const {
