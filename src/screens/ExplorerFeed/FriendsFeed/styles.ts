@@ -15,8 +15,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
     flex: Dimension.xxxxSmall2,
   },
-  listView: {
-  },
+  listView: {},
   hrFlex: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
@@ -30,12 +29,13 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontLarge2,
   },
-  accessLocationContainer:{
-    flex:Dimension.xxxxSmall2,
+  accessLocationContainer: {
+    flex: Dimension.xxxxSmall2,
     justifyContent: Alignment.flex_end,
     marginBottom: Spacing.xxLarge3,
   },
-  marginTop24:{
-    marginTop:Spacing.large3
-  }
+  marginTop24: {
+    marginTop: Spacing.large3,
+  },
+  marginLeft16: { marginLeft: Spacing.medium4 },
 });
