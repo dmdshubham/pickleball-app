@@ -15,6 +15,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { ownStyle } from '../GroupFriends/styles';
 import MyGroupFriend from '@components/MyGroupFriend';
 import { MyGroupFriendProps } from '@components/MyGroupCard/Types';
+import NoDataComponent from '@components/NoDataComponent';
 
 const AddGroupsFriends = () => {
   const { t } = useTranslation();
@@ -90,25 +91,25 @@ const AddGroupsFriends = () => {
           containerStyle={MyGroupsStyles.headerContainer}
         />
         <MyGroupHeader {...groupObj} />
-
-        {friendsList?.data?.length > CountInt.count0 ? (
-          <View style={ownStyle.searchContainer}>
-            <SearchBar
-              searchText={searchText}
-              handleSearch={val => handleSearch(val)}
-              placeHolder={t('Labels.homeFeed.SearchFriends')}
-              autoFocus={true}
-              isNumberAccept={true}
-              style={MyGroupsStyles.searchBox}
-              titleStyle={MyGroupsStyles.searchTitle}
-              isLeftIcon
-            />
-          </View>
-        ) : null}
+        <View style={ownStyle.searchContainer}>
+          <SearchBar
+            searchText={searchText}
+            handleSearch={val => handleSearch(val)}
+            placeHolder={t('Labels.homeFeed.SearchFriends')}
+            autoFocus={true}
+            isNumberAccept={true}
+            style={MyGroupsStyles.searchBox}
+            titleStyle={MyGroupsStyles.searchTitle}
+            isLeftIcon
+          />
+        </View>
         <FlatList
           style={ownStyle.subView}
           data={filteredFriends}
           renderItem={renderItem}
+          ListEmptyComponent={() => (
+            <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />
+          )}
           keyExtractor={item => `${item.uuid}`}
           onMomentumScrollBegin={resetMomentumFriends}
           onEndReached={() => handleLoadMoreFriends()}

@@ -6,7 +6,9 @@ import {
   getGameDictionary,
   uploadGroupImage,
   createNewGroup,
+  updateGroupDetails,
   getGroupDetails,
+  deleteGroup,
   addFriendIntoGroup,
   removeFriendFromGroup,
 } from '@apis/Services/createGroupApiService';
@@ -111,6 +113,31 @@ export const postCreateGroup = createAsyncThunk(
     }
   },
 );
+export const updateExistingGroup = createAsyncThunk(
+  `${SliceNames.createNewGroup}/updateExistingGroup`,
+  async (groupParams: CreateGroupParamsProps, { rejectWithValue }) => {
+    try {
+      const response = await updateGroupDetails(groupParams);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPDATE_GROUP);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const deleteGroupAction = createAsyncThunk(
+  `${SliceNames.createNewGroup}/deleteGroupAction`,
+  async (groupId: string | number, { rejectWithValue }) => {
+    try {
+      const response = await deleteGroup(groupId);
+      return response;
+    } catch (error) {
+      rejectWithValue(error);
+      sentryCaptureException(error, sentryEvents.GET_GROUP_DETAILS);
+    }
+  },
+);
 
 const createNewGroupSlice = createSlice({
   name: SliceNames.createNewGroup,
@@ -198,6 +225,26 @@ const createNewGroupSlice = createSlice({
       })
       .addCase(removeFriendToGroup.rejected, state => {
         state.loadingFriends = false;
+      })
+      .addCase(updateExistingGroup.pending, state => {
+        state.loading = true;
+      })
+      .addCase(updateExistingGroup.fulfilled, (state, action) => {
+        state.loading = false;
+        state.groupObj = action?.payload ?? {};
+      })
+      .addCase(updateExistingGroup.rejected, state => {
+        state.loading = false;
+      })
+      .addCase(deleteGroupAction.pending, state => {
+        state.loading = true;
+      })
+      .addCase(deleteGroupAction.fulfilled, (state, action) => {
+        state.loading = false;
+        state.groupObj = null;
+      })
+      .addCase(deleteGroupAction.rejected, state => {
+        state.loading = false;
       });
   },
 });

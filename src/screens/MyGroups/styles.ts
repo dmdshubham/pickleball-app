@@ -4,6 +4,7 @@ import {
   BorderRadius,
   Color,
   Flex,
+  FlexDirection,
   Fonts,
   FontSizes,
   Height,
@@ -70,5 +71,23 @@ export const MyGroupsStyles = StyleSheet.create({
   },
   flatListContentContainer: {
     paddingBottom: Spacing.xLarge3,
+  },
+  moreOptions: {
+    width: Spacing.xLarge3,
+    height: Spacing.xLarge3,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+  },
+  chatOption: {
+    width: Spacing.xLarge3,
+    height: Spacing.xLarge3,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    marginRight: Spacing.small5,
+    marginTop: Spacing.small5,
+  },
+  topRightHeader: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
   },
 });

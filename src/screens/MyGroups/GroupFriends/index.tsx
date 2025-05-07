@@ -9,8 +9,12 @@ import { useIsFocused } from '@react-navigation/native';
 import { MyGroupsStyles } from '../styles';
 import MyGroupHeader from '@components/MyGroupHeader';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
-import { CountInt } from '@constants/common';
-import { ADD_GROUP_FRIENDS } from '@constants/screens';
+import { CountInt, Durations, ToastEnumType } from '@constants/common';
+import {
+  ADD_GROUP_FRIENDS,
+  ADD_NEW_GROUP,
+  GROUP_CHAT,
+} from '@constants/screens';
 import Text from '@components/Text';
 import { ownStyle } from './styles';
 import PlusBlackHeader from '@assets/images/plusBlackHeader';
@@ -20,14 +24,26 @@ import { MyGroupFriendProps } from '@components/MyGroupCard/Types';
 import MyGroupFriend from '@components/MyGroupFriend';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import MoreOptions from '@assets/images/moreOptions';
+import ChatIcon from '@assets/images/chatIcon';
+import GroupOptionModal from '../GroupOptionModal/GroupOptionModal';
+import CommonAlertModal from '@components/CommonAlertModal';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const GroupsFriends = () => {
   const { t } = useTranslation();
   const [filteredFriends, setFilteredFriends] = useState<
     Array<MyGroupFriendProps>
   >([]);
-  const { groupObj, fetchGroupDetailsApi, loading, loadingFriends } =
-    useCreateNewGroup();
+  const [sheetVisible, setSheetVisible] = useState<boolean>(false);
+  const [deleteVisible, setDeleteVisible] = useState<boolean>(false);
+  const {
+    groupObj,
+    fetchGroupDetailsApi,
+    deleteGroupApi,
+    loading,
+    loadingFriends,
+  } = useCreateNewGroup();
   const [searchText, setSearchText] = useState('');
   const isFocused = useIsFocused();
 
@@ -61,6 +77,28 @@ const GroupsFriends = () => {
     }
   }, [groupObj]);
 
+  const onPressEdit = () => {
+    setSheetVisible(false);
+    setTimeout(() => {
+      navigate(ADD_NEW_GROUP);
+    }, Durations.Low);
+  };
+
+  const onPressDelete = () => {
+    setSheetVisible(false);
+    setTimeout(() => {
+      setDeleteVisible(true);
+    }, Durations.Low);
+  };
+
+  const deleteUser = () => {
+    setDeleteVisible(false);
+    deleteGroupApi(() => {
+      ShowGlobalToast(Labels.newGroup.groupDeleted, ToastEnumType.success);
+      setTimeout(() => goBack(), 200);
+    });
+  };
+
   const renderItem = ({
     item,
     index,
@@ -77,6 +115,22 @@ const GroupsFriends = () => {
           title={t('Buttons.BACK')}
           titleStyle={MyGroupsStyles.headerTitle}
           containerStyle={MyGroupsStyles.headerContainer}
+          rightElement={
+            userData?.uuid === groupObj?.created_by_uuid ? (
+              <View style={MyGroupsStyles.topRightHeader}>
+                <TouchableOpacity
+                  onPress={() => navigate(GROUP_CHAT)}
+                  style={MyGroupsStyles.chatOption}>
+                  <ChatIcon />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => setSheetVisible(true)}
+                  style={MyGroupsStyles.moreOptions}>
+                  <MoreOptions />
+                </TouchableOpacity>
+              </View>
+            ) : null
+          }
         />
         <MyGroupHeader {...groupObj} />
         <View style={ownStyle.userItem}>
@@ -125,6 +179,21 @@ const GroupsFriends = () => {
             <ActivityIndicatorComponent visible withModal={false} />
           </View>
         ) : null}
+        <GroupOptionModal
+          isSheetVisible={sheetVisible}
+          setSheetVisible={setSheetVisible}
+          onPressEdit={onPressEdit}
+          onPressDelete={onPressDelete}
+        />
+        <CommonAlertModal
+          isSheetVisible={deleteVisible}
+          setSheetVisible={setDeleteVisible}
+          content={'Labels.newGroup.groupDelete'}
+          filledButtonTitle={'Buttons.DELETE'}
+          onPressFilledButton={deleteUser}
+          onPressTransparentButton={() => setDeleteVisible(false)}
+          showBlurBackground
+        />
       </CommonSafeAreaView>
     </View>
   );
