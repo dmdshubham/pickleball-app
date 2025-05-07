@@ -18,6 +18,7 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   userItem: {
     flexDirection: FlexDirection.row,
+    alignItems: Alignment.flex_start,
   },
   avatar: {
     width: Height.height40,
@@ -27,7 +28,13 @@ export const styles = StyleSheet.create({
   },
   borderLine: {
     flex: Flex.flex1,
+  },
+  innerView: {
+    flex: Flex.flex1,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.flex_start,
     paddingBottom: Spacing.medium1,
+    marginBottom: Spacing.medium4,
     borderBottomWidth: BorderWidth.small1,
     borderBottomColor: Color.dimGray,
   },
@@ -62,16 +69,6 @@ export const styles = StyleSheet.create({
     overflow: Overflow.HIDDEN,
     marginRight: Spacing.medium4,
   },
-  followButton: {
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.arcticLime,
-    borderRadius: BorderRadius.large2,
-    alignItems: Alignment.flex_end,
-    justifyContent: Alignment.center,
-    paddingHorizontal: Spacing.large3,
-    paddingVertical: Spacing.small3,
-  },
-
   buttonText: {
     fontFamily: Fonts.workSansMedium,
     color: Color.white,
@@ -88,6 +85,10 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.large2,
     alignItems: Alignment.center,
     borderWidth: BorderWidth.small1,
-    width: windowWidth * 0.34,
+    width: windowWidth * 0.25,
+    borderColor: Color.arcticLime,
+    justifyContent: Alignment.center,
+    paddingHorizontal: Spacing.large1,
   },
+  btnColor: { backgroundColor: Color.chineseBlack },
 });

@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { styles } from './styles';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ButtonRole, Color, CountInt, ToastEnumType } from '@constants/common';
 import Header from '@components/Header';
 import Button from '@components/Button';
@@ -28,20 +28,11 @@ const CreateGroup = () => {
     setGroupVal(val);
   };
 
-  const { loading, createGroupApi, imageLink, groupObj, clearGroupInfo } =
-    useCreateNewGroup();
+  const { loading, createGroupApi, imageLink, groupObj } = useCreateNewGroup();
 
   const handleEdit = () => {
     setModalVisible(true);
   };
-
-  useEffect(() => {
-    if (groupObj) {
-      setGroupVal(groupObj.group_name ?? '');
-      setProfilePic(groupObj.group_image ?? '');
-    }
-    return () => {};
-  }, [groupObj]);
 
   const handleSubmit = () => {
     if (groupObj) {
@@ -49,7 +40,7 @@ const CreateGroup = () => {
     } else {
       createGroupApi({ group_name: groupVal, group_image: imageLink }, () => {
         ShowGlobalToast(Labels.newGroup.groupCreated, ToastEnumType.success);
-        setTimeout(() => navigate(GROUP_FRIENDS), 500);
+        setTimeout(() => navigate(GROUP_FRIENDS), 200);
       });
     }
   };
@@ -58,14 +49,9 @@ const CreateGroup = () => {
     setProfilePic(image);
   };
 
-  const handleBack = () => {
-    clearGroupInfo();
-    goBack();
-  };
-
   return (
     <CommonSafeAreaView style={styles.container}>
-      <Header title={'Buttons.BACK'} goBack={handleBack} />
+      <Header title={'Buttons.BACK'} goBack={goBack} />
       <View style={styles.subView}>
         <KeyboardAvoidView>
           <Text
@@ -85,7 +71,6 @@ const CreateGroup = () => {
             profileViewStyle={styles.profileView}
             profileEditStyle={styles.profileEdit}
             imageStyle={styles.imageStyle}
-            isFromYourProfile={true}
           />
           <InputBox
             value={groupVal}
