@@ -1,46 +1,91 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
 import Text from '@components/Text';
 import { DefaultUserImg } from '@assets/images';
 import { MyGroupFriendProps } from '@components/MyGroupCard/Types';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
-import { Color, CountInt } from '@constants/common';
+import { CountInt } from '@constants/common';
 import { styles } from './styles';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
+import { fixUserDuprRating } from '@utils/commonUtils';
 
-const MyGroupFriend = ({
-  item,
-  index,
-}: {
-  item: MyGroupFriendProps;
-  index: number;
-}) => {
+const MyGroupFriend: React.FC<
+  MyGroupFriendProps & { isGroup: boolean }
+> = item => {
+  const [duprSingles, setDuprSingles] = useState<number | null>(null);
+  const [duprDoubles, setDuprDoubles] = useState<number | null>(null);
+  const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
+    number | null
+  >(null);
+  useEffect(() => {
+    setDuprSingles(
+      fixUserDuprRating(
+        item?.dupr_id
+          ? item?.dupr_singles
+          : (item?.self_skill_singles ?? item?.rating_singles),
+      ),
+    );
+    setDuprDoubles(
+      fixUserDuprRating(
+        item?.dupr_id
+          ? item?.dupr_doubles
+          : (item?.self_skill_doubles ?? item?.rating_doubles),
+      ),
+    );
+    setDuprSkinnySinglesRating(
+      fixUserDuprRating(
+        item?.self_skill_skinny_singles ?? item?.rating_skinny_singles,
+      ),
+    );
+  }, [item]);
+
   const openUserDetails = () => {
     navigate(USER_PROFILE_OTHER, {
       userId: item?.uuid,
     });
   };
 
-  const { groupObj, addMemberIntoGroupApi } = useCreateNewGroup();
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+
+  const { groupObj, addMemberIntoGroupApi, removeMemberIntoGroupApi } =
+    useCreateNewGroup();
 
   function renderButton() {
-    if (groupObj?.members?.map(member => member?.uuid)?.includes(item?.uuid)) {
+    if (userData?.uuid !== groupObj?.created_by_uuid) {
+      return null;
+    }
+    if (
+      groupObj?.members?.map(member => member?.uuid)?.includes(item?.uuid) &&
+      !item?.isGroup
+    ) {
       return (
-        <View
-          style={[
-            styles.followButton,
-            styles.followButtonNew,
-            { backgroundColor: Color.chineseBlack },
-          ]}>
+        <View style={[styles.followButtonNew, styles.btnColor]}>
           <Text content={'Labels.scramble.added'} style={styles.buttonText} />
         </View>
       );
     }
 
+    if (item?.isGroup) {
+      return (
+        <TouchableOpacity
+          style={[styles.followButtonNew, styles.btnColor]}
+          onPress={() => removeMemberIntoGroupApi(item)}>
+          <Text
+            content={'Labels.gameScreen.remove'}
+            style={styles.buttonText}
+          />
+        </TouchableOpacity>
+      );
+    }
+
     return (
       <TouchableOpacity
-        style={[styles.followButtonNew]}
+        style={styles.followButtonNew}
         onPress={() => addMemberIntoGroupApi(item)}>
         <Text content={'Labels.scramble.add'} style={styles.followButtonText} />
       </TouchableOpacity>
@@ -48,10 +93,7 @@ const MyGroupFriend = ({
   }
 
   return (
-    <TouchableOpacity
-      key={index}
-      onPress={openUserDetails}
-      style={styles.userItem}>
+    <TouchableOpacity onPress={openUserDetails} style={styles.userItem}>
       {item.profile_image ? (
         <Image
           source={{ uri: item.profile_image }}
@@ -62,30 +104,32 @@ const MyGroupFriend = ({
           <DefaultUserImg />
         </View>
       )}
-      <View style={styles.borderLine}>
-        <Text
-          style={styles.name}
-          content={`${item.first_name} ${item.last_name}`}
-        />
-        {item?.state || item?.country_abbreviation ? (
+      <View style={styles.innerView}>
+        <View style={styles.borderLine}>
           <Text
-            content={
-              item?.state && item?.country_abbreviation
-                ? `${item?.state}, ${item?.country_abbreviation}`
-                : item?.state
-                  ? item?.state
-                  : ''
-            }
-            style={styles.details}
-            numberOfLines={CountInt.count1}
+            style={styles.name}
+            content={`${item.first_name} ${item.last_name}`}
           />
-        ) : null}
-        <Text
-          content={`D: ${item?.rating_doubles ?? CountInt.count0}  S: ${item?.rating_singles ?? CountInt.count0}  SS: ${item?.rating_skinny_singles ?? CountInt.count0}`}
-          style={styles.ratings}
-        />
+          {item?.state || item?.country_abbreviation ? (
+            <Text
+              content={
+                item?.state && item?.country_abbreviation
+                  ? `${item?.state}, ${item?.country_abbreviation}`
+                  : item?.state
+                    ? item?.state
+                    : ''
+              }
+              style={styles.details}
+              numberOfLines={CountInt.count1}
+            />
+          ) : null}
+          <Text
+            content={`D: ${duprDoubles}  S: ${duprSingles}  SS: ${duprSkinnySinglesRating}`}
+            style={styles.ratings}
+          />
+        </View>
+        {renderButton()}
       </View>
-      {renderButton()}
     </TouchableOpacity>
   );
 };

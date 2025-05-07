@@ -37,7 +37,12 @@ import CustomBottomSheet from '@components/CustomBottomSheet';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
 import * as screens from '@constants/screens';
-import { CalendarGameType, Status, TypeOfKeyEnum } from '@enums/ENUM';
+import {
+  CalendarGameType,
+  CalenderMode,
+  Status,
+  TypeOfKeyEnum,
+} from '@enums/ENUM';
 import { EditableRowPropTypes } from '../types';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import ToggleOptions from '../components/ToggleOption';
@@ -46,6 +51,7 @@ import CalendarDateSelectModal from '@components/CalendarModal';
 import { get } from 'lodash';
 import { useRecordGames } from '@redux/hooks/useRecordGames';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { isAndroid, isiOS } from '@constants/platform';
 
 type RecordGameRouteProps = RouteProp<RootStackParamList, 'RecordGame'>;
 
@@ -293,7 +299,24 @@ const RecordGame = () => {
         minDate={minDate}
         maxDate={maxDate}
       />
-      {showTimePicker && (
+      {isiOS && (
+        <CalendarDateSelectModal
+          onPressClose={() => setShowTimePicker(false)}
+          isVisible={showTimePicker}
+          initialDate={moment().toString()}
+          isTimeSelect
+          selectedTime={val => {
+            setTime(val);
+          }}
+          mode={CalenderMode.TIME}
+          timeValue={
+            typeof time === TypeOfKeyEnum.number
+              ? moment(time).toDate()
+              : moment().toDate()
+          }
+        />
+      )}
+      {isAndroid && showTimePicker && (
         <TimePicker
           mode={PickerModeEnum.time}
           onChange={val => {

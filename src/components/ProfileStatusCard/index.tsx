@@ -8,6 +8,7 @@ import {
   DefaultBoyImg,
   DefaultGirlImg,
   FavouriteSelected,
+  Pink_heart,
 } from '@assets/images';
 import {
   Color,
@@ -17,6 +18,7 @@ import {
   FontSizes,
   GenderPrefix,
   Height,
+  Width,
 } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { FriendListProps } from './types';
@@ -25,8 +27,14 @@ import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
 import Resting from '@components/Resting';
 import TouchableOpacity from '@components/Touchable';
+import WhiteHeart from '@assets/images/whiteHeart';
 
-const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
+const ProfileStatusCard = ({
+  item,
+  onCardPress,
+  fromFindNewFriend,
+  onFollow,
+}: FriendListProps) => {
   const { t } = useTranslation();
 
   const getUserStatus = () => {
@@ -79,17 +87,27 @@ const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
               <View style={styles.nameContainer}>
                 <Text
                   content={`${item?.name}`}
-                  fontFamily={Fonts.workSansRegular}
+                  fontFamily={
+                    fromFindNewFriend
+                      ? Fonts.interRegular
+                      : Fonts.workSansRegular
+                  }
                   fontSize={FontSizes.fontSmall4}
                   color={Color.white}
                 />
-                <Text
-                  content={`${item?.address}`}
-                  fontFamily={Fonts.workSansRegular}
-                  fontSize={FontSizes.fontSmall4}
-                  color={Color.aquaMarine1}
-                  style={styles.marginTop2}
-                />
+                {item?.address ? (
+                  <Text
+                    content={item?.address}
+                    fontFamily={
+                      fromFindNewFriend
+                        ? Fonts.interRegular
+                        : Fonts.workSansRegular
+                    }
+                    fontSize={FontSizes.fontSmall4}
+                    color={fromFindNewFriend ? Color.white : Color.aquaMarine1}
+                    style={styles.marginTop2}
+                  />
+                ) : null}
               </View>
               {item.is_friend ? (
                 <FavouriteSelected
@@ -101,33 +119,43 @@ const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
             <View style={styles.bottomContainer}>
               <Text
                 content={`D: ${item.dupr_doubles}  S: ${item.dupr_singles}  SS: ${item.dupr_skinny_singles}`}
-                fontFamily={Fonts.workSansRegular}
+                fontFamily={
+                  fromFindNewFriend ? Fonts.interRegular : Fonts.workSansRegular
+                }
                 fontSize={FontSizes.fontSmall4}
-                color={Color.aquaMarine1}
+                color={fromFindNewFriend ? Color.white : Color.aquaMarine1}
                 style={styles.marginTop4}
               />
-              {item?.location_count === CountInt.count1 ? (
-                <Text
-                  content={`${item?.locations?.court_name ?? ''}`}
-                  fontFamily={Fonts.workSansMedium}
-                  fontSize={FontSizes.fontSmall4}
-                  color={Color.white}
-                  style={styles.marginTop4}
-                  numberOfLines={CountInt.count1}
-                />
-              ) : (
-                <View style={styles.locationContainer}>
+              {!fromFindNewFriend ? (
+                item?.location_count === CountInt.count1 ? (
                   <Text
-                    content={`${item?.location_count} ${t('Labels.homeFeed.locations')} `}
+                    content={`${item?.locations?.court_name ?? ''}`}
                     fontFamily={Fonts.workSansMedium}
                     fontSize={FontSizes.fontSmall4}
                     color={Color.white}
+                    style={styles.marginTop4}
+                    numberOfLines={CountInt.count1}
                   />
-                  <ArrowRight />
-                </View>
-              )}
+                ) : (
+                  <View style={styles.locationContainer}>
+                    <Text
+                      content={`${item?.location_count} ${t('Labels.homeFeed.locations')} `}
+                      fontFamily={Fonts.workSansMedium}
+                      fontSize={FontSizes.fontSmall4}
+                      color={Color.white}
+                    />
+                    <ArrowRight />
+                  </View>
+                )
+              ) : null}
             </View>
           </View>
+          {!item?.is_friend ?<TouchableOpacity
+            onPress={() => onFollow && onFollow(item?.userId)}
+            style={styles.favView}>
+            <WhiteHeart />
+          </TouchableOpacity> : 
+          <Pink_heart />}
         </View>
       </Card>
     </TouchableOpacity>

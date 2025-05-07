@@ -1,34 +1,34 @@
 import {
-    Alignment,
-    BorderRadius,
-    BorderWidth,
-    Color,
-    CountInt,
-    Dimension,
-    Flex,
-    FlexDirection,
-    FontWeight,
-    Percentages,
-    Position,
-    ResizeMode,
-    Spacing,
-  } from '@constants/common';
-  import { StyleSheet } from 'react-native';
-  
-  export const styles = StyleSheet.create({
-    mainView: {
-      marginHorizontal: Spacing.medium4,
-    },
-    cardContainer: {
-      flexDirection: FlexDirection.row,
-    },
-    statusContainer:{
-      height: Spacing.large2,
-      width: Spacing.large2,
-      backgroundColor: Color.arcticLime,
-      borderRadius: BorderRadius.large1,
-      alignItems: Alignment.center,
-      justifyContent: Alignment.center,
+  Alignment,
+  BorderRadius,
+  BorderWidth,
+  Color,
+  CountInt,
+  Dimension,
+  Flex,
+  FlexDirection,
+  FontWeight,
+  Percentages,
+  Position,
+  ResizeMode,
+  Spacing,
+} from '@constants/common';
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  mainView: {
+    marginHorizontal: Spacing.medium4,
+  },
+  cardContainer: {
+    flexDirection: FlexDirection.row,
+  },
+  statusContainer: {
+    height: Spacing.large2,
+    width: Spacing.large2,
+    backgroundColor: Color.arcticLime,
+    borderRadius: BorderRadius.large1,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
   },
   restingTxt: {
     height: Spacing.medium2,
@@ -36,7 +36,7 @@ import {
     fontWeight: FontWeight.bold,
     color: Color.white,
   },
-   
+
   circle: {
     width: Dimension.medium3,
     height: Dimension.medium3,
@@ -57,7 +57,7 @@ import {
     borderRadius: BorderRadius.large50,
   },
   rightContainer: {
-    flex: Flex.flex1
+    flex: Flex.flex1,
   },
   topContainer: {
     flexDirection: FlexDirection.row,
@@ -70,18 +70,25 @@ import {
     flex: Flex.flex1,
   },
   nameContainer: {
-    flex: Flex.flex1
+    flex: Flex.flex1,
   },
   marginTop2: {
-    marginTop: Spacing.small1
+    marginTop: Spacing.small1,
   },
   marginTop4: {
-    marginTop: Spacing.small2
+    marginTop: Spacing.small2,
   },
   locationContainer: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginTop: Spacing.small2
+    marginTop: Spacing.small2,
   },
-  });
-  
+  favView: {
+    height: Spacing.large3,
+    width: Spacing.large3,
+    borderRadius: Spacing.medium2,
+    backgroundColor: Color.pink,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+  },
+});

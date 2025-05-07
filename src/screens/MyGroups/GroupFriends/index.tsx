@@ -10,7 +10,7 @@ import { MyGroupsStyles } from '../styles';
 import MyGroupHeader from '@components/MyGroupHeader';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 import { CountInt } from '@constants/common';
-// import { ADD_GROUP_FRIENDS } from '@constants/screens';
+import { ADD_GROUP_FRIENDS } from '@constants/screens';
 import Text from '@components/Text';
 import { ownStyle } from './styles';
 import PlusBlackHeader from '@assets/images/plusBlackHeader';
@@ -18,15 +18,22 @@ import { Labels } from '@constants/labels';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { MyGroupFriendProps } from '@components/MyGroupCard/Types';
 import MyGroupFriend from '@components/MyGroupFriend';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const GroupsFriends = () => {
   const { t } = useTranslation();
   const [filteredFriends, setFilteredFriends] = useState<
     Array<MyGroupFriendProps>
   >([]);
-  const { groupObj, fetchGroupDetailsApi, loading } = useCreateNewGroup();
+  const { groupObj, fetchGroupDetailsApi, loading, loadingFriends } =
+    useCreateNewGroup();
   const [searchText, setSearchText] = useState('');
   const isFocused = useIsFocused();
+
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
   useEffect(() => {
     if (isFocused) {
@@ -40,17 +47,27 @@ const GroupsFriends = () => {
       setFilteredFriends(groupObj?.members ?? []);
     } else {
       const newFiltered = (groupObj?.members ?? []).filter(member =>
-        member?.first_name?.toLowerCase().includes(text.toLowerCase()),
+        `${member.first_name} ${member.last_name}`
+          ?.toLowerCase()
+          .includes(text.toLowerCase()),
       );
       setFilteredFriends(newFiltered);
     }
   };
 
   useEffect(() => {
-    if ((groupObj?.members ?? []).length > CountInt.count0) {
+    if (groupObj) {
       setFilteredFriends(groupObj?.members ?? []);
     }
-  }, [groupObj?.members]);
+  }, [groupObj]);
+
+  const renderItem = ({
+    item,
+    index,
+  }: {
+    item: MyGroupFriendProps;
+    index: number;
+  }) => <MyGroupFriend {...item} key={index} isGroup={true} />;
 
   return (
     <View style={MyGroupsStyles.container}>
@@ -74,11 +91,13 @@ const GroupsFriends = () => {
               ellipsizeMode="tail"
             />
           </View>
-          <TouchableOpacity
-            style={MyGroupsStyles.headerRightView}
-            onPress={() => {}}>
-            <PlusBlackHeader />
-          </TouchableOpacity>
+          {userData?.uuid === groupObj?.created_by_uuid ? (
+            <TouchableOpacity
+              style={MyGroupsStyles.headerRightView}
+              onPress={() => navigate(ADD_GROUP_FRIENDS)}>
+              <PlusBlackHeader />
+            </TouchableOpacity>
+          ) : null}
         </View>
 
         {(groupObj?.members?.length ?? CountInt.count0) > CountInt.count0 ? (
@@ -98,10 +117,10 @@ const GroupsFriends = () => {
         <FlatList
           style={ownStyle.subView}
           data={filteredFriends}
-          renderItem={MyGroupFriend}
+          renderItem={renderItem}
           keyExtractor={item => `${item.uuid}`}
         />
-        {loading ? (
+        {loading || loadingFriends ? (
           <View style={StyleSheet.absoluteFill}>
             <ActivityIndicatorComponent visible withModal={false} />
           </View>

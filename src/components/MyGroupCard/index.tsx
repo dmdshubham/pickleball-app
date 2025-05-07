@@ -17,7 +17,7 @@ const MyGroupCard: React.FC<MyGroupCardProps> = item => {
   const { setGroupInfo } = useCreateNewGroup();
   const searchGroupItem = () => {
     setGroupInfo(item);
-    setTimeout(() => navigate(GROUP_FRIENDS), 500);
+    navigate(GROUP_FRIENDS);
   };
   return (
     <TouchableOpacity

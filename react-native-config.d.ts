@@ -13,7 +13,8 @@ declare module 'react-native-config' {
         ADJUST_COM_TIMEZONE_INFO_TOKEN?: string;
         AMLITUDE_API_KEY?: string;
         REACT_APP_REVCAT_APPLE_KEY?: string;
-        REACT_APP_REVCAT_ANDROID_KEY?:string
+        REACT_APP_REVCAT_ANDROID_KEY?:string;
+        BEAM_INSTANCE_ID?: string;
     }
     
     export const Config: NativeConfig;

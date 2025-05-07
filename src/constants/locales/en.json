@@ -656,6 +656,7 @@
       "searchByUser": "Search by user",
       "friendRequests": "friend requests",
       "friendRequestsHeading": "Friend Requests",
+
       "pendingInvites": "pending invites",
       "pendingInvitesHeading": "Pending Invites",
       "youHave": "You have",
@@ -1009,10 +1010,10 @@
       "subPlayer": "Substitute a player",
       "sub": "Sub",
       "unnamedSubstitution": "Unnamed Substitution",
-      "playingText": "No players currently marked as playing. Click \"Invite players\" above to add players.",
-      "notPlayingText": "No players currently marked as Not Playing.",
-      "waitlistedText": "No players currently marked as Waitlisted.",
-      "invitedText": "No players currently marked as Invited.",
+      "playingText": "No players on the Playing list. Click \"Invite players\" above to add players.",
+      "notPlayingText": "No players on the Not Playing list",
+      "waitlistedText": "No players on the Waiting list",
+      "invitedText": "No players on the No Reply list.",
       "at": "at",
       "allMatchedMarkedAsCompleted": "All unplayed matches will be marked as canceled. This will complete the game day.",
       "allGameDays": "All game days",
@@ -1134,7 +1135,8 @@
       "createPlayNowLocationRequire": "Public Create & Play Now game require a location",
       "scheduledPickupGamesLocationRequire": "Public Scheduled Pickup Games require a location",
       "exclamationError": "Error!",
-      "addPlayerToEnterScore": "Scores can not be entered untill all players are added."
+      "addPlayerToEnterScore": "Scores can not be entered untill all players are added.",
+      "friendRequestSentSuccessfully": "Friend request sent successfully!"
     }
   },
 

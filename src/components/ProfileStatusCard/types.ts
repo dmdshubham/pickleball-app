@@ -12,9 +12,10 @@ export interface UserDetailsProps {
   dupr_doubles?: string;
   dupr_skinny_singles?: string;
   gender?: string;
-  is_friend?: boolean
+  is_friend?: boolean;
 }
 export interface FriendListProps {
   item: UserDetailsProps;
   onCardPress?: () => void;
+  fromFindNewFriend?: boolean;
 }

@@ -16,6 +16,7 @@ import { usePaywall } from '@hooks/usePaywall';
 import { ADD_NEW_GROUP } from '@constants/screens';
 import { useIsFocused } from '@react-navigation/native';
 import { MyGroupItemProps } from '@components/MyGroupCard/Types';
+import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 
 const MyGroups = () => {
   const { t } = useTranslation();
@@ -31,8 +32,10 @@ const MyGroups = () => {
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
   const { triggerPaywall } = usePaywall();
   const isFocused = useIsFocused();
+  const { clearGroupInfo } = useCreateNewGroup();
 
   useEffect(() => {
+    clearGroupInfo();
     getMyGroupsList();
     return () => {
       setMyGroups([]);
