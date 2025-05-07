@@ -82,7 +82,6 @@ const FriendsFeed = () => {
       setOthers([]);
     }
   }, [searchData]);
-  console.log('searchData', searchData);
 
   const noFriends = () => {
     return <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />;
