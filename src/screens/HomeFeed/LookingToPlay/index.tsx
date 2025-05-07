@@ -59,7 +59,7 @@ const LookingToPlay = () => {
 
   useEffect(() => {
     if (location?.latitude && location?.longitude) {
-      getFilteredPlayerLookingToPlay()
+      getFilteredPlayerLookingToPlay();
     }
   }, [location]);
 
@@ -90,17 +90,17 @@ const LookingToPlay = () => {
 
   const getFilterParams = () => {
     let filterParam = '';
-    if(selectedGender?.length){
+    if (selectedGender?.length) {
       filterParam += `&gender=${selectedGender[0]}`;
     }
-    if(ageRange?.length){
+    if (ageRange?.length) {
       filterParam += `&age_from=${ageRange[0]}&age_to=${ageRange[1]}`;
     }
-    if(ratingRange?.length){
+    if (ratingRange?.length) {
       filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
     }
     return filterParam;
-  }
+  };
 
   const getFilteredPlayerLookingToPlay = (pageNum = CountInt.count1) => {
     const filterParam = getFilterParams();
@@ -110,10 +110,10 @@ const LookingToPlay = () => {
       page: pageNum,
       filterParam,
     });
-  }
+  };
 
   const handleClose = () => {
-    getFilteredPlayerLookingToPlay()
+    getFilteredPlayerLookingToPlay();
     setIsVisiblePlayerFilter(false);
   };
 
@@ -124,7 +124,9 @@ const LookingToPlay = () => {
     <>
       <CustomSearch
         handleLocationSelect={handleLocationSelect}
-        toggleFilter={() => { setIsVisiblePlayerFilter(true) }}
+        toggleFilter={() => {
+          setIsVisiblePlayerFilter(true);
+        }}
         isFilterOpen={isVisiblePlayerFilter}
         toggleListOrMapView={() => {
           setIsComingSoonVisible(true);
