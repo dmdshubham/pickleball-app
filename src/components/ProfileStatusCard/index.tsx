@@ -151,7 +151,7 @@ const ProfileStatusCard = ({
             </View>
           </View>
           {!item?.is_friend ?<TouchableOpacity
-            onPress={() => onFollow(item?.userId)}
+            onPress={() => onFollow && onFollow(item?.userId)}
             style={styles.favView}>
             <WhiteHeart />
           </TouchableOpacity> : 
