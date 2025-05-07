@@ -3,6 +3,7 @@ import { sentryEvents } from '@analytics/sentryEvents';
 import { followService, unFollowService } from '@apis/Services/followService';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { ToastEnumType } from '@constants/common';
+import { Status } from '@enums/ENUM';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { AxiosResponse } from 'axios';
 import { useState } from 'react';
@@ -25,8 +26,6 @@ const useFollowUser = () => {
       return response;
     } catch (err) {
       setLoading(false);
-      setError(API_ERROR_RESPONSE.SOMETHING_WENT_WRONG);
-      sentryCaptureException(error, sentryEvents.FOLLOW_USER);
     } finally {
       setLoading(false);
     }
