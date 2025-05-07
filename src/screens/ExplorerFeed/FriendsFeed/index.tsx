@@ -153,7 +153,7 @@ const FriendsFeed = () => {
         data={others ? others : []}
         renderItem={({ item }) => (
           <ProfileStatusCard
-            item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
+            item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay', true)} // All user status will be looking to play
             onCardPress={() => openUserDetails(item)}
             fromFindNewFriend={true}
             onFollow={onFollow}
