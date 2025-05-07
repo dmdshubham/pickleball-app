@@ -430,8 +430,8 @@ export interface GeoAddressComponentType {
 export interface CalendarDateSelectTypeProps {
   isVisible: boolean;
   onPressClose: () => void;
-  minDate?: number;
-  maxDate?: number;
+  minDate?: string | number;
+  maxDate?: string | number;
   markedDates?: CalendarProps['markedDates'];
   theme?: CalendarProps['theme'];
   onDayPress?: CalendarProps['onDayPress'];
