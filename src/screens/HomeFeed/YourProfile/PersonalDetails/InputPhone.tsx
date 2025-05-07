@@ -30,19 +30,13 @@ const InputPhone = ({
   phoneNumberVal,
   setPhoneNumberVal,
   setShowModal,
-  selected,
   countryCode,
+  selectedCountry,
+  setSelectedCountry,
 }: {
   phoneNumberVal: string;
   setPhoneNumberVal: (phoneNumberVal: string) => void;
 }) => {
-  const [selectedCountry, setSelectedCountry] = useState<CountryCodeListProps>(
-    selected ?? defaultCountryObj,
-  );
-
-  useEffect(() => {
-    selected ? setSelectedCountry(selected) : null;
-  }, [selected]);
   const getMaxNumberLength = useCallback(
     (code: string) => {
       const countryData = countryPhoneLengthArr.find(

@@ -42,6 +42,7 @@ export const useGetUserDetails = () => {
     setTimezone,
     setNameSuffix,
     setCountry,
+    setPhoneNumberVal,
   }: UpdateDetailProps) => {
     const date = userData?.dob && userData?.dob.split('-');
     setName(userData?.first_name);
@@ -85,6 +86,7 @@ export const useGetUserDetails = () => {
     setNameSuffix && setNameSuffix(userData?.name_suffix);
     setCountry && setCountry(userData?.country);
     setStates && setStates(userData?.state);
+    setPhoneNumberVal && setPhoneNumberVal(userData?.phone);
   };
 
   return { userData, loading, error, getUserDetailAPI, updateDetail };

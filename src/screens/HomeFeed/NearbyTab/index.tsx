@@ -88,7 +88,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     try {
       const position = await getCurrentPosition();
       setLocation(position);
-    } catch (error) { }
+    } catch (error) {}
   }, []);
 
   const isHasPermissionCanBeCheck = useMemo(
@@ -166,7 +166,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
         if (enabled) {
           openSettings();
         } else {
-          Linking.openSettings().catch(() => { });
+          Linking.openSettings().catch(() => {});
         }
       }
     } catch (error) {
@@ -233,7 +233,8 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   // TODO: just for the testing purpose trigger the paywall
   // time being commenting out and actual functionality will add lateron
-  const openPaywall = async () => await presentPaywall(currentOffering, PAYWALL_OFFERINGS.BANNER_ADS)
+  const openPaywall = async () =>
+    await presentPaywall(currentOffering, PAYWALL_OFFERINGS.BANNER_ADS);
 
   return (
     <View style={styles.container}>
@@ -244,11 +245,11 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           <GameList />
           <HorizontalRule style={styles.horizontalRule} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
-          {!isSubscribed && <Pressable
-            onPress={openPaywall}
-          >
-            <AdvertiseView />
-          </Pressable>}
+          {!isSubscribed && (
+            <Pressable onPress={openPaywall}>
+              <AdvertiseView />
+            </Pressable>
+          )}
 
           <HomeAdBanner />
           <GameCarousel />

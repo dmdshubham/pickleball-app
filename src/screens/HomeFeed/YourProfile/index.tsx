@@ -191,16 +191,30 @@ const YourProfile = () => {
       setTimezone,
       setNameSuffix,
       setCountry,
+      setPhoneNumberVal
     });
   }, [userData]);
 
+const getCallingCode = () => {
+ return  selectedCountry?.split(' ')[1]
+}
+
+const getCallingId = () => {
+  countryCode?.map((code) => {
+    if(selectedCountry?.split(' ')[1] == code?.international_country_calling_code) {
+      return code?.id
+    }
+  })
+}
+
   const updateUserDetails = () => {
+
     const params = {
       first_name: nameVal,
       last_name: surNameVal,
-      // phone: phoneNumberVal,
-      // phone_country_id: "",
-      // calling_code: '',
+      phone: phoneNumberVal,
+      phone_country_id: getCallingId(),
+      calling_code: getCallingCode(),
       city: city,
       zip: zip,
       display_age_consent: isChecked,
@@ -337,8 +351,8 @@ const YourProfile = () => {
             </View>
 
             <InputBox
-              value={emailVal === '' ? userData?.email : emailVal}
-              onChangeText={value =>
+  value={emailVal ?? userData?.email ?? ''}
+  onChangeText={value =>
                 handleOnChange('Labels.onboarding.email', value)
               }
               placeholder={'Placeholders.ENTER_EMAIL'}
@@ -418,11 +432,12 @@ const YourProfile = () => {
               style={globalStyles.header2}
             />
             <InputPhone
-              selected={selectedCountry}
+              selectedCountry={selectedCountry}
               setShowModal={() => setShowCountryModal(true)}
               phoneNumberVal={phoneNumberVal}
               setPhoneNumberVal={setPhoneNumberVal}
               countryCode={countryCode}
+              setSelectedCountry={setSelectedCountry}
               
             />
          <View style={globalStyles.marginBottom18} />

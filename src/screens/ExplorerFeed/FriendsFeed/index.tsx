@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { FlatList, View, Linking } from 'react-native';
+import { FlatList, View, Linking, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
@@ -31,11 +31,23 @@ import { USER_PROFILE_OTHER } from '@constants/screens';
 import { push } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
-import { CountInt, PointValue, Timeout } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  Fonts,
+  FontSizes,
+  PointValue,
+  Timeout,
+  ToastEnumType,
+} from '@constants/common';
 import FriendsFilter from '@components/Filters/FriendsFilter';
 import { SliderValues } from '@enums/ENUM';
 import useGlobalSearchUser from '@redux/hooks/useGlobalSearchUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import useFollowUser from '@redux/hooks/useFollowUser';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import Text from '@components/Text';
+import ComingSoonModal from '@components/ComingSoonModal';
 
 // Friends Looking to play
 const FriendsFeed = () => {
@@ -51,7 +63,9 @@ const FriendsFeed = () => {
   const [sliderValue, setSliderValue] = useState(SliderValues.MIN);
   const onEndReachedCalledDuringMomentum = useRef(false);
   const [others, setOthers] = useState([]);
-
+  const { loading: loadingFriendRequest, followUser } = useFollowUser();
+  const [showComingSoonModal, setShowComingSoonModal] =
+    useState<boolean>(false);
   const {
     searchData,
     loading,
@@ -68,9 +82,23 @@ const FriendsFeed = () => {
       setOthers([]);
     }
   }, [searchData]);
+  console.log('searchData', searchData);
 
   const noFriends = () => {
     return <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />;
+  };
+
+  const onFollow = (id: string) => {
+    const updatedContacts = others.map(contact => {
+      if (contact.uuid === id) {
+        contact.isFollowing = !contact.isFollowing;
+        if (contact.isFollowing) {
+          followUser(id);
+        }
+      }
+      return contact;
+    });
+    setOthers(updatedContacts);
   };
 
   const openUserDetails = item => {
@@ -84,19 +112,19 @@ const FriendsFeed = () => {
     }
   };
 
-  const getFilterParams = () => {
-    let filterParam = '';
-    if (selectedGender?.length) {
-      filterParam += `&gender=${selectedGender[0]}`;
-    }
-    if (ageRange?.length) {
-      filterParam += `&age_from=${ageRange[0]}&age_to=${ageRange[1]}`;
-    }
-    if (ratingRange?.length) {
-      filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
-    }
-    return filterParam;
-  };
+  // const getFilterParams = () => {
+  //   let filterParam = '';
+  //   if (selectedGender?.length) {
+  //     filterParam += `&gender=${selectedGender[0]}`;
+  //   }
+  //   if (ageRange?.length) {
+  //     filterParam += `&age_from=${ageRange[0]}&age_to=${ageRange[1]}`;
+  //   }
+  //   if (ratingRange?.length) {
+  //     filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
+  //   }
+  //   return filterParam;
+  // };
 
   // const getFilteredPlayerLookingToPlay = (pageNum = CountInt.count1) => {
   //   const filterParam = getFilterParams();
@@ -126,8 +154,10 @@ const FriendsFeed = () => {
         data={others ? others : []}
         renderItem={({ item }) => (
           <ProfileStatusCard
-            item={changeFriendObj(item, 'find new friend')} // All user status will be looking to play
+            item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
             onCardPress={() => openUserDetails(item)}
+            fromFindNewFriend={true}
+            onFollow={onFollow}
           />
         )}
         ListEmptyComponent={noFriends}
@@ -203,8 +233,19 @@ const FriendsFeed = () => {
         placeholder={'Labels.exploreScreen.SearchFriends'}
         fromFindNewFriend={true}
       />
-      <ActivityIndicatorComponent visible={loading} />
+
+      <ActivityIndicatorComponent visible={loading || loadingFriendRequest} />
       <View style={styles.marginTop24}>
+        <TouchableOpacity onPress={() => setShowComingSoonModal(true)}>
+          <Text
+            content="Invite manually"
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={CountInt.count24}
+            color={Color.arcticLime}
+            style={styles.marginLeft16}
+          />
+        </TouchableOpacity>
         {isListView ? listViewContent() : mapViewContent()}
 
         {showGuestModal ? (
@@ -224,6 +265,10 @@ const FriendsFeed = () => {
           />
         ) : null}
       </View>
+      <ComingSoonModal
+        visible={showComingSoonModal}
+        onRequestClose={() => setShowComingSoonModal(false)}
+      />
     </View>
   );
 };
