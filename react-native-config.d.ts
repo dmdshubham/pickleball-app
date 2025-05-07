@@ -14,7 +14,7 @@ declare module 'react-native-config' {
         AMLITUDE_API_KEY?: string;
         REACT_APP_REVCAT_APPLE_KEY?: string;
         REACT_APP_REVCAT_ANDROID_KEY?:string;
-        BEAM_INSANCE_ID?: string;
+        BEAM_INSTANCE_ID?: string;
     }
     
     export const Config: NativeConfig;

@@ -35,8 +35,7 @@ const MainApp = () => {
         // const cleanupBackgroundGeolocation = configureBackgroundGeolocation();
         // Cleanup on unmount
         // return cleanupBackgroundGeolocation;
-        RNPusherPushNotifications.setInstanceId(`${Config.BEAM_INSANCE_ID}`);
-        console.log(`beam id ${Config.BEAM_INSANCE_ID}`)
+        RNPusherPushNotifications.setInstanceId(`${Config.BEAM_INSTANCE_ID}`);
         RNPusherPushNotifications.on('registered', () => { // TODO: this is just for testing purpose need to replace it properly with topic
             subscribe('debug-donuts');
           });
