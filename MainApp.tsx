@@ -35,14 +35,36 @@ const MainApp = () => {
         // const cleanupBackgroundGeolocation = configureBackgroundGeolocation();
         // Cleanup on unmount
         // return cleanupBackgroundGeolocation;
-        RNPusherPushNotifications.setInstanceId('PUSHER_BEAMS_INSTANCE_ID');//TODO: need to get this from client
-
+        RNPusherPushNotifications.setInstanceId(`${Config.BEAM_INSANCE_ID}`);
+        console.log(`beam id ${Config.BEAM_INSANCE_ID}`)
+        RNPusherPushNotifications.on('registered', () => { // TODO: this is just for testing purpose need to replace it properly with topic
+            subscribe('debug-donuts');
+          });
         RNPusherPushNotifications.on('notification', handleNotification);
+        RNPusherPushNotifications.setOnSubscriptionsChangedListener(onSubscriptionsChanged);
         initializeSDKs(userData);
         return () => {
             unregisterAdjust();
         };
     }, []);
+
+    /** TODO: need to replace consoles here, timebeing added those for debugging */
+    const subscribe = (interest: string): void => {
+        RNPusherPushNotifications.subscribe(
+            interest,
+            (statusCode, response) => {
+                console.error(statusCode, response);
+            },
+            () => {
+                console.log(`CALLBACK: Subscribed to ${interest}`);
+            }
+        );
+    };
+
+    /** TODO: need to replace consoles here, timebeing added those for debugging */
+    const onSubscriptionsChanged = (interests: string[]): void => {
+        console.log(interests);
+    }
 
     // Handle notifications received
     const handleNotification = notification => {

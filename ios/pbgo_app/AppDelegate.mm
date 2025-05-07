@@ -19,7 +19,22 @@
   
   [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
 
-  return [super application:application didFinishLaunchingWithOptions:launchOptions];
+  UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
+      center.delegate = self;
+
+      UNAuthorizationOptions options = UNAuthorizationOptionAlert | UNAuthorizationOptionSound | UNAuthorizationOptionBadge;
+
+      [center requestAuthorizationWithOptions:options
+                            completionHandler:^(BOOL granted, NSError * _Nullable error) {
+          if (granted) {
+              dispatch_async(dispatch_get_main_queue(), ^{
+                  [application registerForRemoteNotifications];
+              });
+          }
+      }];
+
+      return [super application:application didFinishLaunchingWithOptions:launchOptions];
+
 }
 
 - (NSURL *)sourceURLForBridge:(RCTBridge *)bridge
