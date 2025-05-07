@@ -208,7 +208,7 @@ const GameDetails = () => {
         isOrganiser: isOrganizer,
         gameFormatId: pickupGameInfo?.game_format_id,
         gameDayId: currentGameDay?.UUID,
-        routeFrom: routeFrom
+        routeFrom: routeFrom,
       });
     }
   }, [

@@ -79,7 +79,15 @@ const CenterActionButtons = ({
     }
   };
   const isGuestLogin = isGuestUser();
-
+  const findFriend = () => {
+    hideCenterActionButtons();
+    navigate(screens.GAME_FEED);
+    setTimeout(() => {
+      navigate(screens.EXPLORE_FEED, {
+        tabName: Labels.exploreScreen.FindNewFriends,
+      });
+    }, Timeout.timeout0);
+  };
   const createGame = () => {
     hideCenterActionButtons();
     if (isGuestLogin) {
@@ -128,8 +136,8 @@ const CenterActionButtons = ({
         buttonText={'ActionBottons.EXPLORE_FREINDS'}
         buttonIcon={<FindFriendIcon />}
         onButtonPress={() => {
-          setShowComingSoonModal(true);
-          // exploreFreinds();
+          findFriend();
+
           amplitudeTrackEvent(
             `${t('ActionBottons.EXPLORE_FREINDS')} clicked`,
             userProps,

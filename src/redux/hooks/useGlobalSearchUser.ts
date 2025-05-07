@@ -69,6 +69,7 @@ const useGlobalSearchUser = () => {
     loadingMore,
     hasMoreData,
     setCurrentSearchText,
+    fetchUserData,
   };
 };
 

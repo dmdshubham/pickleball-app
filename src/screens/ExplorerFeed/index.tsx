@@ -128,6 +128,9 @@ const ExploreFeed = ({ route }) => {
       [Labels.exploreScreen.LookingToPlay]: {
         label: Labels.exploreScreen.LookingToPlay,
       },
+      [Labels.exploreScreen.FindNewFriends]: {
+        label: Labels.exploreScreen.FindNewFriends,
+      },
     };
 
     setTimeout(() => {

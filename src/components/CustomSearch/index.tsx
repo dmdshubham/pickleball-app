@@ -23,6 +23,7 @@ import { styles } from './style';
 import ListViewIcon from '@assets/images/listView';
 import { LocationFilterProps } from './types';
 import debounce from 'lodash.debounce';
+import SearchBar from '@components/NewSearchBar';
 
 const CustomSearch = ({
   handleLocationSelect,
@@ -31,8 +32,10 @@ const CustomSearch = ({
   toggleListOrMapView,
   isListView,
   setSearchText,
+  searchData,
   setIsLocationSelected,
   placeholder = 'Placeholders.SEARCH_LOOKING_TO_PLAY',
+  fromFindNewFriend
 }: LocationFilterProps) => {
   const googlePlacesRef = useRef(null);
   const [inputText, setInputText] = useState('');
@@ -146,7 +149,17 @@ const CustomSearch = ({
       <View style={styles.headerContainer}>
         <View style={{ width: Percentages.percent85 }}>
           <View style={styles.suggestionsContainer}>
-            {googlePlacesAutocomplete}
+            {fromFindNewFriend ? 
+            <SearchBar
+              searchText={searchData}
+              handleSearch={setSearchText}
+              placeHolder={`${t('Labels.contacts.searchByName')}`}
+              autoFocus={true}
+              isNumberAccept={true}
+              style={styles.searchBox}
+              titleStyle={styles.searchTitle}
+            />: 
+           googlePlacesAutocomplete }
           </View>
         </View>
         <View style={styles.viewIconContainer}>

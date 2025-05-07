@@ -656,6 +656,7 @@
       "searchByUser": "Search by user",
       "friendRequests": "friend requests",
       "friendRequestsHeading": "Friend Requests",
+
       "pendingInvites": "pending invites",
       "pendingInvitesHeading": "Pending Invites",
       "youHave": "You have",
@@ -1134,7 +1135,8 @@
       "createPlayNowLocationRequire": "Public Create & Play Now game require a location",
       "scheduledPickupGamesLocationRequire": "Public Scheduled Pickup Games require a location",
       "exclamationError": "Error!",
-      "addPlayerToEnterScore": "Scores can not be entered untill all players are added."
+      "addPlayerToEnterScore": "Scores can not be entered untill all players are added.",
+      "friendRequestSentSuccessfully": "Friend request sent successfully!"
     }
   },
 
