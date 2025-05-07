@@ -1,37 +1,70 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
 import Text from '@components/Text';
 import { DefaultUserImg } from '@assets/images';
 import { MyGroupFriendProps } from '@components/MyGroupCard/Types';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
-import { Color, CountInt } from '@constants/common';
+import { CountInt } from '@constants/common';
 import { styles } from './styles';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
+import { fixUserDuprRating } from '@utils/commonUtils';
 
 const MyGroupFriend: React.FC<
   MyGroupFriendProps & { isGroup: boolean }
 > = item => {
+  const [duprSingles, setDuprSingles] = useState<number | null>(null);
+  const [duprDoubles, setDuprDoubles] = useState<number | null>(null);
+  const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
+    number | null
+  >(null);
+  useEffect(() => {
+    setDuprSingles(
+      fixUserDuprRating(
+        item?.dupr_id
+          ? item?.dupr_singles
+          : (item?.self_skill_singles ?? item?.rating_singles),
+      ),
+    );
+    setDuprDoubles(
+      fixUserDuprRating(
+        item?.dupr_id
+          ? item?.dupr_doubles
+          : (item?.self_skill_doubles ?? item?.rating_doubles),
+      ),
+    );
+    setDuprSkinnySinglesRating(
+      fixUserDuprRating(
+        item?.self_skill_skinny_singles ?? item?.rating_skinny_singles,
+      ),
+    );
+  }, [item]);
+
   const openUserDetails = () => {
     navigate(USER_PROFILE_OTHER, {
       userId: item?.uuid,
     });
   };
 
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+
   const { groupObj, addMemberIntoGroupApi, removeMemberIntoGroupApi } =
     useCreateNewGroup();
 
   function renderButton() {
+    if (userData?.uuid !== groupObj?.created_by_uuid) {
+      return null;
+    }
     if (
       groupObj?.members?.map(member => member?.uuid)?.includes(item?.uuid) &&
       !item?.isGroup
     ) {
       return (
-        <View
-          style={[
-            styles.followButtonNew,
-            { backgroundColor: Color.chineseBlack },
-          ]}>
+        <View style={[styles.followButtonNew, styles.btnColor]}>
           <Text content={'Labels.scramble.added'} style={styles.buttonText} />
         </View>
       );
@@ -40,10 +73,7 @@ const MyGroupFriend: React.FC<
     if (item?.isGroup) {
       return (
         <TouchableOpacity
-          style={[
-            styles.followButtonNew,
-            { backgroundColor: Color.chineseBlack },
-          ]}
+          style={[styles.followButtonNew, styles.btnColor]}
           onPress={() => removeMemberIntoGroupApi(item)}>
           <Text
             content={'Labels.gameScreen.remove'}
@@ -94,7 +124,7 @@ const MyGroupFriend: React.FC<
             />
           ) : null}
           <Text
-            content={`D: ${item?.rating_doubles ?? CountInt.count0}  S: ${item?.rating_singles ?? CountInt.count0}  SS: ${item?.rating_skinny_singles ?? CountInt.count0}`}
+            content={`D: ${duprDoubles}  S: ${duprSingles}  SS: ${duprSkinnySinglesRating}`}
             style={styles.ratings}
           />
         </View>

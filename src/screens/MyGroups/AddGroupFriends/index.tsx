@@ -47,7 +47,9 @@ const AddGroupsFriends = () => {
     } else {
       const newFiltered = friendsList?.data.filter(
         (friend: MyGroupFriendProps) =>
-          friend?.first_name?.toLowerCase().includes(text.toLowerCase()),
+          `${friend.first_name} ${friend.last_name}`
+            ?.toLowerCase()
+            .includes(text.toLowerCase()),
       );
       setFilteredFriends(newFiltered);
     }

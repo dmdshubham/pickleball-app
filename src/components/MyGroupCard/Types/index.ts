@@ -31,6 +31,13 @@ export interface MyGroupFriendProps {
   rating_doubles: number;
   rating_skinny_singles: number;
   is_invited: boolean;
+  phone_country_id: number;
+  dupr_id: string;
+  dupr_singles: number;
+  dupr_doubles: number;
+  self_skill_doubles: string;
+  self_skill_singles: string;
+  self_skill_skinny_singles: string;
 }
 
 export interface MyGroupCardProps extends MyGroupItemProps {

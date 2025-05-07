@@ -47,7 +47,9 @@ const GroupsFriends = () => {
       setFilteredFriends(groupObj?.members ?? []);
     } else {
       const newFiltered = (groupObj?.members ?? []).filter(member =>
-        member?.first_name?.toLowerCase().includes(text.toLowerCase()),
+        `${member.first_name} ${member.last_name}`
+          ?.toLowerCase()
+          .includes(text.toLowerCase()),
       );
       setFilteredFriends(newFiltered);
     }

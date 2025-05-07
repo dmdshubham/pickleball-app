@@ -34,6 +34,7 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.flex_start,
     paddingBottom: Spacing.medium1,
+    marginBottom: Spacing.medium4,
     borderBottomWidth: BorderWidth.small1,
     borderBottomColor: Color.dimGray,
   },
@@ -89,4 +90,5 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     paddingHorizontal: Spacing.large1,
   },
+  btnColor: { backgroundColor: Color.chineseBlack },
 });

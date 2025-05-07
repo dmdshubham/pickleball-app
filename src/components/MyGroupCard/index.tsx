@@ -10,10 +10,13 @@ import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import RightChevron from '@assets/images/rightChevron';
 import { navigate } from '@utils/navUtils';
 import { GROUP_FRIENDS } from '@constants/screens';
+import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 
 const MyGroupCard: React.FC<MyGroupCardProps> = item => {
   const { t } = useTranslation();
+  const { setGroupInfo } = useCreateNewGroup();
   const searchGroupItem = () => {
+    setGroupInfo(item);
     navigate(GROUP_FRIENDS);
   };
   return (

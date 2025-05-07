@@ -122,7 +122,6 @@ const createNewGroupSlice = createSlice({
     },
     setGroupData: (state, action) => {
       state.groupObj = action?.payload;
-      state.imageLink = action?.payload?.group_image ?? '';
     },
   },
   extraReducers: builder => {
@@ -189,11 +188,9 @@ const createNewGroupSlice = createSlice({
       })
       .addCase(removeFriendToGroup.fulfilled, (state, action) => {
         state.loadingFriends = false;
-        console.log('filtered list before...', state.groupObj?.members);
         const filteredMembers = state.groupObj?.members?.filter(
           member => member?.uuid !== action?.payload?.params?.friend?.uuid,
         );
-        console.log('filtered list...', filteredMembers);
         state.groupObj = {
           ...state.groupObj,
           members: filteredMembers,
