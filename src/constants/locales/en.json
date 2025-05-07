@@ -25,6 +25,8 @@
     "ALLOW": "Allow",
     "OK": "Ok",
     "NEW_GROUP": "New group",
+    "EDIT_GROUP": "Edit Group",
+    "DELETE_GROUP": "Delete Group",
     "NEW_GAME": "New game",
     "EXPLORE_APP": "Explore the app",
     "REGISTER_NOW": "Register Now",
@@ -551,6 +553,7 @@
       "myAccount": "Manage my account",
       "yourProfile": "Edit Profile",
       "addNewGroup": "Add a new group",
+      "editGroup": "Edit group",
       "groupPhoto": "Group Photo",
       "yourPickleballRating": "Your Pickleball Rating",
       "yourCourts": "Your Courts",
@@ -834,7 +837,11 @@
       "ChooseYouFavCourt": "Choose your favourite courts",
       "InviteSent": "Your group was created!",
       "InvitedLable": "You invited:",
-      "createGroupSetup": "Now that your group is set up you can:"
+      "createGroupSetup": "Now that your group is set up you can:",
+      "groupCreated": "group created, please add your friend now to the group",
+      "groupUpdated": "group updated, please add your friend now to the group",
+      "groupDelete": "Are you sure you want to delete this group?",
+      "groupDeleted": "group deleted successfully."
     },
     "contacts": {
       "findFriends": "Find your friends and follow to play",
