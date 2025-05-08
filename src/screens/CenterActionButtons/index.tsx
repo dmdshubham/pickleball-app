@@ -75,11 +75,19 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      push(screens.CREATE_GROUP);
+      navigate(screens.MY_GROUPS);
     }
   };
   const isGuestLogin = isGuestUser();
-
+  const findFriend = () => {
+    hideCenterActionButtons();
+    navigate(screens.GAME_FEED);
+    setTimeout(() => {
+      navigate(screens.EXPLORE_FEED, {
+        tabName: Labels.exploreScreen.FindNewFriends,
+      });
+    }, Timeout.timeout0);
+  };
   const createGame = () => {
     hideCenterActionButtons();
     if (isGuestLogin) {
@@ -128,8 +136,8 @@ const CenterActionButtons = ({
         buttonText={'ActionBottons.EXPLORE_FREINDS'}
         buttonIcon={<FindFriendIcon />}
         onButtonPress={() => {
-          setShowComingSoonModal(true);
-          // exploreFreinds();
+          findFriend();
+
           amplitudeTrackEvent(
             `${t('ActionBottons.EXPLORE_FREINDS')} clicked`,
             userProps,
@@ -152,8 +160,8 @@ const CenterActionButtons = ({
         buttonText={'ActionBottons.CREATE_GAROUP'}
         buttonIcon={<CreateGroup style={{ color: Color.chineseBlack }} />}
         onButtonPress={() => {
-          setShowComingSoonModal(true);
-          // createGroup();
+          // setShowComingSoonModal(true)
+          createGroup();
           amplitudeTrackEvent(
             `${t('ActionBottons.CREATE_GAROUP')} clicked`,
             userProps,

@@ -15,6 +15,8 @@ import { PAYWALL_OFFERINGS } from '@constants/common';
 import { usePaywall } from '@hooks/usePaywall';
 import { ADD_NEW_GROUP } from '@constants/screens';
 import { useIsFocused } from '@react-navigation/native';
+import { MyGroupItemProps } from '@components/MyGroupCard/Types';
+import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 
 const MyGroups = () => {
   const { t } = useTranslation();
@@ -30,8 +32,10 @@ const MyGroups = () => {
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
   const { triggerPaywall } = usePaywall();
   const isFocused = useIsFocused();
+  const { clearGroupInfo } = useCreateNewGroup();
 
   useEffect(() => {
+    clearGroupInfo();
     getMyGroupsList();
     return () => {
       setMyGroups([]);
@@ -43,8 +47,8 @@ const MyGroups = () => {
     if (text?.trim() === '') {
       setFilteredGroups(myGroupsList);
     } else {
-      const newFiltered = myGroupsList.filter(group =>
-        group?.group_name.toLowerCase().includes(text.toLowerCase()),
+      const newFiltered = myGroupsList?.filter((group: MyGroupItemProps) =>
+        group?.group_name?.toLowerCase().includes(text.toLowerCase()),
       );
       setFilteredGroups(newFiltered);
     }

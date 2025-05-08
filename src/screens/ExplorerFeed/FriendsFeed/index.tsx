@@ -1,9 +1,8 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { FlatList, View, Linking } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { FlatList, View, Linking, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import SignUpModal from '@components/SignUpModal';
 import { openSettings } from 'react-native-permissions';
 import { useTranslation } from 'react-i18next';
@@ -27,68 +26,158 @@ import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { changeFriendObj } from '../../../models/friendsGameModel';
 import NoDataComponent from '@components/NoDataComponent';
+import PaginationFooter from '@components/PaginationFooter';
+import { USER_PROFILE_OTHER } from '@constants/screens';
+import { push } from '@utils/navUtils';
+import { Labels } from '@constants/labels';
+import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
+import {
+  Color,
+  CountInt,
+  Fonts,
+  FontSizes,
+  PointValue,
+  Timeout,
+  ToastEnumType,
+} from '@constants/common';
+import FriendsFilter from '@components/Filters/FriendsFilter';
+import { SliderValues } from '@enums/ENUM';
+import useGlobalSearchUser from '@redux/hooks/useGlobalSearchUser';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import useFollowUser from '@redux/hooks/useFollowUser';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import Text from '@components/Text';
+import ComingSoonModal from '@components/ComingSoonModal';
 
+// Friends Looking to play
 const FriendsFeed = () => {
-  const [listData, setListData] = useState([]);
-  useState(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
-  const sliderValue = 200;
-  const { courtsData, loading, error } = useFetchCourts(sliderValue);
-  const hasPermission = useLocationPermission();
   const isGuestLogin = isGuestUser();
-  const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
-  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const { t } = useTranslation();
-
-  const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
-
-  const { friendsPlayingList, handleFriendsPlaying } = useFriendsPlaying();
-
-  useEffect(() => {
-    if (location?.latitude && location?.longitude) {
-      handleFriendsPlaying({
-        latitude: location?.latitude,
-        longitude: location?.longitude,
-      });
-    }
-  }, [location]);
-
-  const fetchLocation = useCallback(async () => {
-    try {
-      const position = await getCurrentPosition();
-      setLocation(position);
-    } catch (error) {}
-  }, []);
+  const [selectedGender, setSelectedGender] = useState<string[]>([]);
+  const [ageRange, setAgeRange] = useState<number[]>([]);
+  const [ratingRange, setRatingRange] = useState<number[]>([]);
+  const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
+  const [sliderValue, setSliderValue] = useState(SliderValues.MIN);
+  const onEndReachedCalledDuringMomentum = useRef(false);
+  const [others, setOthers] = useState([]);
+  const { loading: loadingFriendRequest, followUser } = useFollowUser();
+  const [showComingSoonModal, setShowComingSoonModal] =
+    useState<boolean>(false);
+  const {
+    searchData,
+    loading,
+    loadMoreUser,
+    loadingMore,
+    hasMoreData,
+    setCurrentSearchText,
+  } = useGlobalSearchUser();
 
   useEffect(() => {
-    if (hasPermission && !isGuestLogin) {
-      fetchLocation();
-      setListData(friendsPlayingList?.data);
+    if (searchData?.data) {
+      setOthers(searchData?.data);
+    } else {
+      setOthers([]);
     }
-  }, [hasPermission]);
+  }, [searchData]);
 
   const noFriends = () => {
     return <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />;
+  };
+
+  const onFollow = (id: string) => {
+    const updatedContacts = others.map(contact => {
+      if (contact.uuid === id) {
+        contact.isFollowing = !contact.isFollowing;
+        if (contact.isFollowing) {
+          followUser(id);
+        }
+      }
+      return contact;
+    });
+    setOthers(updatedContacts);
+  };
+
+  const openUserDetails = item => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+      push(USER_PROFILE_OTHER, {
+        userId: item?.uuid,
+        routeFrom: Labels.exploreScreen.LookingToPlay,
+      });
+    }
+  };
+
+  // const getFilterParams = () => {
+  //   let filterParam = '';
+  //   if (selectedGender?.length) {
+  //     filterParam += `&gender=${selectedGender[0]}`;
+  //   }
+  //   if (ageRange?.length) {
+  //     filterParam += `&age_from=${ageRange[0]}&age_to=${ageRange[1]}`;
+  //   }
+  //   if (ratingRange?.length) {
+  //     filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
+  //   }
+  //   return filterParam;
+  // };
+
+  // const getFilteredPlayerLookingToPlay = (pageNum = CountInt.count1) => {
+  //   const filterParam = getFilterParams();
+  //   getFriendsLookingToPlay({
+  //     lat: location?.latitude,
+  //     long: location?.longitude,
+  //     page: pageNum,
+  //     filterParam,
+  //   });
+  // };
+
+  const handleLoadMore = () => {
+    if (hasMoreData && !loadingMore) {
+      onEndReachedCalledDuringMomentum.current = true;
+      loadMoreUser();
+    }
+  };
+
+  const resetMomentumFlag = () => {
+    onEndReachedCalledDuringMomentum.current = false;
   };
 
   const listViewContent = () => (
     <View style={styles.listView}>
       <FlatList
         style={globalStyles.marginTop16}
-        data={listData ?? []}
-        extraData={listData ?? []}
+        data={others ? others : []}
         renderItem={({ item }) => (
           <ProfileStatusCard
-            item={changeFriendObj(item)}
+            item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay', true)} // All user status will be looking to play
+            onCardPress={() => openUserDetails(item)}
+            fromFindNewFriend={true}
+            onFollow={onFollow}
           />
         )}
-        keyExtractor={({ index }) => index + ''}
         ListEmptyComponent={noFriends}
+        onMomentumScrollBegin={resetMomentumFlag}
+        ListFooterComponent={() =>
+          loadingMore ? (
+            <PaginationFooter />
+          ) : (
+            <View style={globalStyles.listBottomLargeView} />
+          )
+        }
+        keyExtractor={({ index }) => index + ''}
+        onEndReached={handleLoadMore}
+        onEndReachedThreshold={PointValue.point8}
       />
     </View>
   );
+
+  const handleClose = () => {
+    setIsVisiblePlayerFilter(false);
+  };
 
   const handleGoToSetting = async () => {
     try {
@@ -115,7 +204,7 @@ const FriendsFeed = () => {
       <CustomMap
         location={location}
         radius={sliderValue}
-        courts={courtsData?.Data}
+        courts={[]}
         showBottomSheet={true}
         favCourtIds={[]}
         isFullScreenMap={true}
@@ -132,32 +221,53 @@ const FriendsFeed = () => {
   return (
     <View style={styles.container}>
       <CustomSearch
-        handleLocationSelect={handleLocationSelect}
-        toggleFilter={setIsVisibleGamesNear}
-        isFilterOpen={isVisibleGamesNear}
+        toggleFilter={() => {
+          setIsVisiblePlayerFilter(true);
+        }}
+        isFilterOpen={isVisiblePlayerFilter}
         toggleListOrMapView={setIsListView}
         isListView={isListView}
+        setSearchText={setCurrentSearchText}
+        searchText={searchData}
         placeholder={'Labels.exploreScreen.SearchFriends'}
+        fromFindNewFriend={true}
       />
+
+      <ActivityIndicatorComponent visible={loading || loadingFriendRequest} />
       <View style={styles.marginTop24}>
+        <TouchableOpacity onPress={() => setShowComingSoonModal(true)}>
+          <Text
+            content="Invite manually"
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={CountInt.count24}
+            color={Color.arcticLime}
+            style={styles.marginLeft16}
+          />
+        </TouchableOpacity>
         {isListView ? listViewContent() : mapViewContent()}
 
-        {!location?.latitude && !isLocationFetching && (
-          <>
-            <NoLocationFriends />
-            <View style={styles.accessLocationContainer}>
-              <LocationDeniedView
-                handleGoToSetting={() => handleGoToSetting()}
-                buttonLabel={t('Labels.exploreScreen.AllowAccess')}
-                title={t('Labels.exploreScreen.NoLocationFriendsText')}
-              />
-            </View>
-          </>
-        )}
         {showGuestModal ? (
           <SignUpModal handleClose={() => setShowGuestModal(false)} />
         ) : null}
+        {isVisiblePlayerFilter ? (
+          <FriendsFilter
+            sliderValue={sliderValue}
+            setSliderValue={setSliderValue}
+            handleClose={handleClose}
+            selectedGender={selectedGender}
+            setSelectedGender={setSelectedGender}
+            selectedAgeRange={ageRange}
+            setAgeRange={setAgeRange}
+            selectedRatingRange={ratingRange}
+            setRatingRange={setRatingRange}
+          />
+        ) : null}
       </View>
+      <ComingSoonModal
+        visible={showComingSoonModal}
+        onRequestClose={() => setShowComingSoonModal(false)}
+      />
     </View>
   );
 };

@@ -48,6 +48,7 @@ const GameCard = ({
   isNeverRepeated,
   organizerName,
   is_Delete_enabled,
+  isShowOptions,
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
 
@@ -75,7 +76,7 @@ const GameCard = ({
             content={gameTitle}
             style={bracketBuilderStyles.width90Percentage}
           />
-          {isNeverRepeated && !isOrganizer ? null : (
+          {isShowOptions || (isNeverRepeated && !isOrganizer) ? null : (
             <TouchableOpacity
               style={gameCardStyles.verticalDotsWrapper}
               onPress={() => setShowOptions(!showOptions)}

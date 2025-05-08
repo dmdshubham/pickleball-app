@@ -7,7 +7,7 @@ import {
   ownProfileMoreOptionData,
   profileMoreOptionData,
 } from '../../../data/DummyDataList';
-import { ProfileEnum } from '@constants/common';
+import { Color, ProfileEnum } from '@constants/common';
 import { ProfileOptionModalProps } from './types';
 import { useTranslation } from 'react-i18next';
 import { Labels } from '@constants/labels';
@@ -69,6 +69,8 @@ const ProfileOptionOthers = ({
 
   return (
     <CustomBottomSheet
+      closeActionSheet
+      showBlurBackground
       visible={isSheetVisible}
       onClose={() => setSheetVisible(false)}>
       <View style={styles.bottomsheetView}>

@@ -449,7 +449,7 @@ const PickupCreatedGames = () => {
         gameDayId: activeGameDayData?.UUID,
         gameId: activeGameDayData?.PickupGameUUID,
         isOrganizer: isOrganiser,
-        routeFrom: PICKUP_CREATED_GAMES,
+        routeFrom: routeFrom,
       });
     } else {
       if (
@@ -470,7 +470,7 @@ const PickupCreatedGames = () => {
           gameDayId: activeGameDayData?.UUID,
           gameId: activeGameDayData?.PickupGameUUID,
           isOrganizer: isOrganiser,
-          routeFrom: PICKUP_CREATED_GAMES,
+          routeFrom: routeFrom,
         });
       }
     }
@@ -498,13 +498,7 @@ const PickupCreatedGames = () => {
               bracketBuilderStyles.leaderBoardContainer,
           ]}>
           <Header
-            goBack={() => {
-              if (routeFrom === BracketFormatEnum.BASIC_INFO) {
-                pop(CountInt.count2);
-              } else {
-                goBack();
-              }
-            }}
+            goBack={goBack}
             containerStyle={styles.topHeaderContainer}
             titleStyle={GameInfoStyles.backTitleStyle}
             title="Buttons.BACK"

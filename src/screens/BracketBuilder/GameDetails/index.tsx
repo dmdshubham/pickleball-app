@@ -208,6 +208,7 @@ const GameDetails = () => {
         isOrganiser: isOrganizer,
         gameFormatId: pickupGameInfo?.game_format_id,
         gameDayId: currentGameDay?.UUID,
+        routeFrom: routeFrom,
       });
     }
   }, [
@@ -484,7 +485,7 @@ const GameDetails = () => {
       <Header
         goBack={() => {
           if (routeFrom === BracketFormatEnum.BASIC_INFO) {
-            pop(CountInt.count2);
+            navigate(screens.BRACKET_PICKUP_PICKLEBALL);
           } else if (routeFrom === Labels.exploreScreen.nearByGames) {
             setTimeout(() => {
               navigate(screens.EXPLORE_FEED, {

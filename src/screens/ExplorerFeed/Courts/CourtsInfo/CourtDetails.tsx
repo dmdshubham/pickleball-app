@@ -70,7 +70,7 @@ const getRandomSVG = () => {
   return randomSVG[randomIndex];
 };
 
-const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
+const CourtDetail = ({ setIsEditEnable, activeTabId, setIsShareEnable }) => {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<any>>();
   const { updateStatus, getStatus, loading } = useUserStatus();
@@ -93,21 +93,29 @@ const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
-  const { favCourtData, toggleFavourite } = useFavCourtLocation();
+  const {
+    favCourtData,
+    toggleFavourite,
+    loading: favCourtLoading,
+  } = useFavCourtLocation();
+
   const [favCourtIds, setFavCourtIds] = useState([]);
   const [isFavorite, setIsFavorite] = useState(isFavoriteCourt);
 
   const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
   const { theme } = useTheme();
   const styles = createStyles(theme);
+
   useEffect(() => {
     if (favCourtData?.data?.locations) {
       const locationIds = favCourtData.data.locations.map(
         location => location?.location_id,
       );
+      const isFavourite = locationIds.includes(courtId);
+      setIsFavorite(isFavourite);
       setFavCourtIds(locationIds);
     }
-  }, [favCourtData]);
+  }, []);
 
   useEffect(() => {
     if (
@@ -118,6 +126,7 @@ const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
     } else {
       setIsEditEnable(false);
     }
+    setIsShareEnable(true);
   }, [activeTabId]);
 
   useEffect(() => {
@@ -167,10 +176,8 @@ const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
       const updatedFavCourtIds = isFavourite
         ? prevFavCourtIds.filter(item => item !== id)
         : [...prevFavCourtIds, id];
-
-      setIsFavorite(!isFavourite);
+      setIsFavorite(!isFavorite);
       toggleFavourite(updatedFavCourtIds);
-
       return updatedFavCourtIds;
     });
   };
@@ -179,7 +186,6 @@ const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
     () => courtDetails && getCourtAvailabilityMessage(courtDetails),
     [courtDetails],
   );
-
   if (isLoading) {
     return (
       <SafeAreaView style={styles.mainContainer}>
@@ -209,6 +215,24 @@ const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
     setCourtDetails(updatedDetail);
   };
 
+  const handleUnCheck = async () => {
+    let statusPayload = {
+      status: CountInt.count1,
+      playing_location_id: courtId,
+    };
+    const updateStatusRes = await updateStatus(statusPayload);
+    getStatus();
+    const updatedDetail = {
+      ...courtDetails,
+      user_checked_in: false,
+      players_count_checkedin:
+        courtDetails?.players_count_checkedin > CountInt.count0
+          ? courtDetails?.players_count_checkedin - CountInt.count1
+          : courtDetails?.players_count_checkedin,
+    };
+    setCourtDetails(updatedDetail);
+  };
+
   const handleCheckedInPlayers = () => {
     navigate(screens.ADD_COURT_NAVIGATOR, {
       screen: screens.COURT_PLAYERS,
@@ -218,9 +242,13 @@ const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
 
   const renderFavIcon = () =>
     isFavorite ? (
-      <Pink_heart height={Height.height30} width={Width.width30} />
+      <View style={styles.paddingLeft4}>
+        <Pink_heart height={Height.height30} width={Width.width30} />
+      </View>
     ) : (
-      <EmptyHeart />
+      <View style={styles.paddingLeft8}>
+        <EmptyHeart />
+      </View>
     );
 
   const renderCourtType = () => (
@@ -302,6 +330,8 @@ const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
               role={ButtonRole.transparentContainerYellow}
               color={theme.colors.text}
               rightImageComponent={renderFavIcon()}
+              loading={favCourtLoading}
+              showLoadingIndicator={favCourtLoading}
               onPress={() => handleToggleFavourite(courtDetails?.location_id)}
             />
             {courtDetails?.user_checked_in ? (
@@ -310,8 +340,12 @@ const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
                 title={Labels.exploreScreen.checkedIn}
                 role={ButtonRole.transparentContainerYellow}
                 color={theme.colors.text}
-                rightImageComponent={<CheckIn />}
-                onPress={() => {}}
+                rightImageComponent={
+                  <View style={styles.paddingLeft8}>
+                    <CheckIn />
+                  </View>
+                }
+                onPress={() => handleUnCheck()}
               />
             ) : (
               <Button
@@ -319,7 +353,11 @@ const CourtDetail = ({ setIsEditEnable, activeTabId }) => {
                 title={Labels.exploreScreen.checkIn}
                 role={ButtonRole.transparentContainerYellow}
                 color={theme.colors.text}
-                rightImageComponent={<CheckIn />}
+                rightImageComponent={
+                  <View style={styles.paddingLeft8}>
+                    <CheckIn />
+                  </View>
+                }
                 onPress={() => handleCheckIn()}
                 loading={loading}
                 showLoadingIndicator={loading}

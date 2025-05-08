@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Image, TouchableOpacity } from 'react-native';
+import { View, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { ProfileEdit, ProfilePic } from '@assets/images';
 import ImagePickerModal from '@components/ImagePicker';
 import { ResizeMode, Spacing } from '@constants/common';
@@ -33,7 +33,6 @@ const AddGroupImage = (props: AddProfilePicProps) => {
 
   return (
     <View style={styles.container}>
-      <ActivityIndicatorComponent visible={imageLoading || loadingImage} />
       <View
         style={{
           marginTop: Spacing.small4,
@@ -71,6 +70,11 @@ const AddGroupImage = (props: AddProfilePicProps) => {
         setModalVisible={setModalVisible}
         hitUpdateProfileImageApi={updateGroupImageApi}
       />
+      {imageLoading || loadingImage ? (
+        <View style={StyleSheet.absoluteFill}>
+          <ActivityIndicatorComponent visible withModal={false} />
+        </View>
+      ) : null}
     </View>
   );
 };

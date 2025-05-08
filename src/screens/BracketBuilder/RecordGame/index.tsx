@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
+import TimePicker from '@react-native-community/datetimepicker';
+import { t } from 'i18next';
 import moment from 'moment';
 
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -15,7 +17,11 @@ import {
   IconSize,
   Opacity,
   Percentages,
+  PickerDisplayEnum,
+  PickerModeEnum,
   Spacing,
+  Timeout,
+  TimePickerButtonEnum,
 } from '@constants/common';
 import Input from '@components/TextInput';
 import {
@@ -45,6 +51,7 @@ import CalendarDateSelectModal from '@components/CalendarModal';
 import { get } from 'lodash';
 import { useRecordGames } from '@redux/hooks/useRecordGames';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { isAndroid, isiOS } from '@constants/platform';
 
 type RecordGameRouteProps = RouteProp<RootStackParamList, 'RecordGame'>;
 
@@ -94,7 +101,6 @@ const RecordGame = () => {
     moment().format(DateFormat.MMM_DD_YYYY),
   );
   const [location, setLocation] = useState<CourtTypeProps>();
-  const [isPrivate, setIsPrivate] = useState<boolean>(true);
   const [countInDupr, setCountInDupr] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [showTimePicker, setShowTimePicker] = useState<boolean>(false);
@@ -103,40 +109,42 @@ const RecordGame = () => {
   const [time, setTime] = useState<string | number>('Labels.brackets.now');
   const [date, setDate] = useState<string | number>('Labels.brackets.now');
 
-  const maxDate = moment().endOf(CalendarGameType.DAY).valueOf();
+  const maxDate = moment().format(DateFormat.YYYY_MM_DD);
   const minDate = moment()
     .subtract(CountInt.count1, CalendarGameType.MONTH)
-    .valueOf();
+    .format(DateFormat.YYYY_MM_DD);
 
   const isDisabled = !eventName;
 
-  const convertTimeToUtc = (time: string) => moment(time).utc();
+  const convertTimeToUtc = (time: string) => moment(time).utc().format();
 
   const _handleContinueButton = React.useCallback(() => {
     const currentDate = moment().format(DateFormat.YYYY_MM_DD);
-    const currentTime = moment().format(DateFormat.hh_mm_ss);
+    const currentTime = moment().format(DateFormat.HH_mm_ss);
     const newDate = moment(date).format(DateFormat.YYYY_MM_DD);
-    const newTime = moment(time).format(DateFormat.hh_mm_ss);
+    const newTime = moment(time).format(DateFormat.HH_mm_ss);
     const dateAndTime =
       typeof date === TypeOfKeyEnum.string &&
       typeof time === TypeOfKeyEnum.string
-        ? convertTimeToUtc(`${currentDate}T${currentTime}Z`)
+        ? convertTimeToUtc(`${currentDate} ${currentTime}`)
         : typeof date === TypeOfKeyEnum.number &&
             typeof time === TypeOfKeyEnum.number
-          ? convertTimeToUtc(`${newDate}T${newTime}Z`)
+          ? convertTimeToUtc(`${newDate} ${newTime}`)
           : typeof date === TypeOfKeyEnum.number &&
               typeof time === TypeOfKeyEnum.string
-            ? convertTimeToUtc(`${newDate}T${currentTime}Z`)
-            : date === 'string' && typeof time === TypeOfKeyEnum.number
-              ? convertTimeToUtc(`${currentDate}T${newTime}Z`)
-              : convertTimeToUtc(`${currentDate}T${currentTime}Z`);
-    const courtLocation = get(location?.location_id, '', '');
+            ? convertTimeToUtc(`${newDate} ${currentTime}`)
+            : date === TypeOfKeyEnum.string &&
+                typeof time === TypeOfKeyEnum.number
+              ? convertTimeToUtc(`${currentDate} ${newTime}`)
+              : convertTimeToUtc(`${currentDate} ${currentTime}`);
+
+    const courtLocation = get(location, 'location_id', '');
 
     let recordGameParams = {
       title: eventName,
       date_time: dateAndTime,
-      system_location_id: courtLocation,
-      set_private: isPrivate,
+      system_location_id: String(courtLocation),
+      set_private: true,
       count_in_dupr_ratings: countInDupr,
       format_id: gameFormatId,
       score_format_id: CountInt.count2,
@@ -157,7 +165,7 @@ const RecordGame = () => {
     } catch (error) {
       setLoading(false);
     }
-  }, [eventName, location, isPrivate, countInDupr, date, time, dispatch]);
+  }, [eventName, location, countInDupr, date, time, dispatch]);
 
   return (
     <CommonSafeAreaView style={styles.safeArea}>
@@ -229,11 +237,6 @@ const RecordGame = () => {
           />
           <View style={styles.toggleOptionWrapper}>
             <ToggleOptions
-              title="Labels.scramble.setPrivate"
-              isToggled={isPrivate}
-              onChangeToggle={setIsPrivate}
-            />
-            <ToggleOptions
               title="Labels.scramble.countDuprRating"
               isToggled={countInDupr}
               onChangeToggle={setCountInDupr}
@@ -287,21 +290,6 @@ const RecordGame = () => {
         </View>
       </CustomBottomSheet>
       <CalendarDateSelectModal
-        onPressClose={() => setShowTimePicker(false)}
-        isVisible={showTimePicker}
-        initialDate={moment().toString()}
-        isTimeSelect
-        selectedTime={val => {
-          setTime(val);
-        }}
-        mode={CalenderMode.TIME}
-        timeValue={
-          typeof time === TypeOfKeyEnum.number
-            ? moment(time).toDate()
-            : moment().toDate()
-        }
-      />
-      <CalendarDateSelectModal
         onPressClose={() => setShowDatePicker(false)}
         isVisible={showDatePicker}
         initialDate={moment().toString()}
@@ -313,6 +301,48 @@ const RecordGame = () => {
         minDate={minDate}
         maxDate={maxDate}
       />
+      {isiOS && (
+        <CalendarDateSelectModal
+          onPressClose={() => setShowTimePicker(false)}
+          isVisible={showTimePicker}
+          initialDate={moment().toString()}
+          isTimeSelect
+          selectedTime={val => {
+            setTime(val);
+          }}
+          mode={CalenderMode.TIME}
+          timeValue={
+            typeof time === TypeOfKeyEnum.number
+              ? moment(time).toDate()
+              : moment().toDate()
+          }
+        />
+      )}
+      {isAndroid && showTimePicker && (
+        <TimePicker
+          mode={PickerModeEnum.time}
+          onChange={val => {
+            if (val?.type === TimePickerButtonEnum.dismissed) {
+              setTimeout(() => {
+                setShowTimePicker(false);
+              }, Timeout.timeout200);
+            }
+            if (val?.type === TimePickerButtonEnum.set) {
+              setTime(val.nativeEvent.timestamp);
+              setShowTimePicker(false);
+            }
+          }}
+          value={
+            typeof time === TypeOfKeyEnum.number
+              ? moment(time).toDate()
+              : moment().toDate()
+          }
+          display={PickerDisplayEnum.clock}
+          positiveButton={{
+            label: t('Buttons.CONFIRM'),
+          }}
+        />
+      )}
     </CommonSafeAreaView>
   );
 };

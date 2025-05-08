@@ -221,23 +221,40 @@ export const useSetTextData = () => {
     };
     setAllState();
   }, [allState]);
-
   useEffect(() => {
+    if (!CountryCodeList?.length) {
+      return;
+    }
     const countryCodeList = [];
-    CountryCodeList?.map(code => {
-      if (code?.abbreviation === 'USA') {
-        setSelectedCountry({
-          label: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
-          value: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
-        });
-      }
+    let isUserCountrySet = false;
+    CountryCodeList.forEach(code => {
+      const label = `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`;
+      const value = label;
       countryCodeList.push({
-        label: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
-        value: `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`,
+        id: Number(code?.id),
+        label,
+        value,
       });
+
+      if (
+        userData?.calling_code === code?.international_country_calling_code &&
+        !isUserCountrySet
+      ) {
+        setSelectedCountry(label);
+        isUserCountrySet = true;
+      }
     });
+
+    if (!isUserCountrySet) {
+      const usaCode = CountryCodeList.find(c => c?.abbreviation === 'USA');
+      if (usaCode) {
+        const fallbackLabel = `${usaCode.abbreviation_2_digit} ${usaCode.international_country_calling_code}`;
+        setSelectedCountry(fallbackLabel);
+      }
+    }
+
     setCountryCode(countryCodeList);
-  }, [CountryCodeList]);
+  }, [CountryCodeList, userData]);
 
   const handleOnChange = (field: string, value: string) => {
     switch (true) {

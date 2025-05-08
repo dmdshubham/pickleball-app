@@ -156,7 +156,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: BorderWidth.small1,
     borderWidth: BorderWidth.small1,
     borderColor: Color.shadowGray,
-    paddingHorizontal: Spacing.large2,
+    paddingHorizontal: Spacing.medium2,
     borderRadius: BorderRadius.medium2,
   },
   placeholderStyle: {

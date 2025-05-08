@@ -13,14 +13,14 @@ import { AppDispatch } from '@redux/store';
 import { postCreateGroup } from '@redux/reducers/createGroupSlice';
 import { Status } from '@enums/ENUM';
 import { navigate } from '@utils/navUtils';
-import * as Screens from '@constants/screens'
+import * as Screens from '@constants/screens';
 
 const CreateGroup = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   const [currentStep, setCurrentStep] = useState<number>(Steps.Step1);
   const [loading, setLoading] = useState<boolean>(false);
-  const [joiningCode, setJoiningCode] = useState<string>("");
+  const [joiningCode, setJoiningCode] = useState<string>('');
   const [createGroupParams, setCreateGroupParams] =
     useState<CreateGroupParamsProps>({
       group_name: '',
@@ -34,7 +34,7 @@ const CreateGroup = () => {
     });
 
   const _handleInviteBackPress = useCallback(() => {
-    navigate(Screens.HOME_FEED)
+    navigate(Screens.HOME_FEED);
   }, [navigate]);
 
   const _handleGroupCreate = useCallback(() => {
@@ -43,11 +43,11 @@ const CreateGroup = () => {
       .then(res => {
         if (res.meta.requestStatus === Status.FULLFILLED) {
           setCurrentStep(Steps.Step3);
-          setJoiningCode(res?.payload?.joining_code ?? "")
+          setJoiningCode(res?.payload?.joining_code ?? '');
         }
       })
       .finally(() => setLoading(false));
-  }, [dispatch,createGroupParams]);
+  }, [dispatch, createGroupParams]);
 
   const renderStepContent = () => {
     switch (currentStep) {

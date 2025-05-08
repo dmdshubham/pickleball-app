@@ -49,10 +49,17 @@ export const getSearchUserList = async (
   page = 1,
   limit = 15,
 ) => {
-  const response = await getData(
-    `${API_ENDPOINTS.GET_SEARCH_LIST}?query=${search}&page=${page}&limit=${limit}`,
-  );
-  return response;
+  if (search) {
+    const response = await getData(
+      `${API_ENDPOINTS.GET_SEARCH_LIST}?query=${search}&page=${page}&limit=${limit}`,
+    );
+    return response;
+  } else {
+    const response = await getData(
+      `${API_ENDPOINTS.GET_SEARCH_LIST}?page=${page}&limit=${limit}`,
+    );
+    return response;
+  }
 };
 
 interface SearchParams {
@@ -184,5 +191,11 @@ export const postGhostModeFriendsRequestApi = async () => {
 };
 export const getFriendNameApi = async () => {
   const response = await getData(API_ENDPOINTS.GET_FRIEND_NAME);
+};
+
+export const connectByFriendsRequestApi = async (token: string) => {
+  const response = await postData(
+    `${API_ENDPOINTS.CONNECT_BY_FRIEND_REQUEST}${token}`,
+  );
   return response;
 };

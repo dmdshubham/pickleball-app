@@ -24,10 +24,10 @@ const GameListEmptyView = ({ tab }) => {
   return (
     <View style={styles.wrapper}>
       <Text
-        fontSize={rf(FontSizes.fontMedium1)}
+        fontSize={FontSizes.fontMedium1}
         content={getDynamicEmptyText()}
         fontFamily={Fonts.sfProLight}
-        color={Color.lightWhite}
+        color={Color.white}
       />
     </View>
   );

@@ -23,6 +23,7 @@ import {
 import { SIGNUP_EMAIL } from '@constants/screens';
 import { joinCourtById } from '@redux/reducers/courtsSlice';
 import useJoinGameViaLink from './useJoinGameViaLink';
+import { connectByFriendsRequest } from '@redux/reducers/connectByFriendRequestSlice';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -167,6 +168,22 @@ export const useDeepLinkHandler = () => {
           }
         });
       }
+    } else if (url?.includes(DeepLinkType.connectFriendByToken)) {
+      const parsedUrl = new URL(url);
+      const token = parsedUrl.searchParams.get('token');
+      dispatch(connectByFriendsRequest(token)).then(response => {
+        if (response?.meta?.requestStatus === Status.FULLFILLED) {
+          navigate(screens.PENDING_INVITE);
+          ShowGlobalToast(ToastEnumType.success);
+        } else if (response?.payload?.status === Status.STATUS409) {
+          ShowGlobalToast(
+            'Alert.memberAlreadyExists',
+            ToastEnumType.error,
+            Durations.Intermidiate,
+            ToastEnumType.modal,
+          );
+        }
+      });
     }
   };
 

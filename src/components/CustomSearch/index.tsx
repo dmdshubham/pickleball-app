@@ -7,6 +7,7 @@ import {
   Height,
   IconSize,
   Percentages,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import { ClearButtonMode } from '@enums/ENUM';
@@ -21,6 +22,8 @@ import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplet
 import { styles } from './style';
 import ListViewIcon from '@assets/images/listView';
 import { LocationFilterProps } from './types';
+import debounce from 'lodash.debounce';
+import SearchBar from '@components/NewSearchBar';
 
 const CustomSearch = ({
   handleLocationSelect,
@@ -29,8 +32,10 @@ const CustomSearch = ({
   toggleListOrMapView,
   isListView,
   setSearchText,
+  searchData,
   setIsLocationSelected,
   placeholder = 'Placeholders.SEARCH_LOOKING_TO_PLAY',
+  fromFindNewFriend
 }: LocationFilterProps) => {
   const googlePlacesRef = useRef(null);
   const [inputText, setInputText] = useState('');
@@ -44,6 +49,15 @@ const CustomSearch = ({
   const toggleView = useCallback(() => {
     toggleListOrMapView(isListView => !isListView);
   }, []);
+
+  const debouncedSearchUpdate = useCallback(
+    debounce(async (newValue: string) => {
+      if (setSearchText) {
+        setSearchText(newValue);
+      }
+    }, Timeout.timeoutHalfSec),
+    [setSearchText],
+  );
 
   const handleClear = async () => {
     setInputText('');
@@ -91,7 +105,7 @@ const CustomSearch = ({
           value: inputText,
           onChangeText: text => {
             setInputText(text);
-            setSearchText && setSearchText(text);
+            debouncedSearchUpdate(text)
           },
           clearButtonMode: ClearButtonMode.never,
         }}
@@ -135,7 +149,17 @@ const CustomSearch = ({
       <View style={styles.headerContainer}>
         <View style={{ width: Percentages.percent85 }}>
           <View style={styles.suggestionsContainer}>
-            {googlePlacesAutocomplete}
+            {fromFindNewFriend ? 
+            <SearchBar
+              searchText={searchData}
+              handleSearch={setSearchText}
+              placeHolder={`${t('Labels.contacts.searchByName')}`}
+              autoFocus={true}
+              isNumberAccept={true}
+              style={styles.searchBox}
+              titleStyle={styles.searchTitle}
+            />: 
+           googlePlacesAutocomplete }
           </View>
         </View>
         <View style={styles.viewIconContainer}>

@@ -24,25 +24,19 @@ import {
   defaultCountryObj,
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
+import { isvalidPhone } from '@utils/commonUtils';
 
 const InputPhone = ({
   phoneNumberVal,
   setPhoneNumberVal,
   setShowModal,
-  selected,
   countryCode,
+  selectedCountry,
+  setSelectedCountry,
 }: {
   phoneNumberVal: string;
   setPhoneNumberVal: (phoneNumberVal: string) => void;
 }) => {
-  const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
-  const [selectedCountry, setSelectedCountry] = useState<CountryCodeListProps>(
-    selected ?? defaultCountryObj,
-  );
-
-  useEffect(() => {
-    selected ? setSelectedCountry(selected) : null;
-  }, [selected]);
   const getMaxNumberLength = useCallback(
     (code: string) => {
       const countryData = countryPhoneLengthArr.find(
@@ -59,7 +53,7 @@ const InputPhone = ({
 
   return (
     <View style={styles.rowInputWrapper}>
-      <View style={{ width: Percentages.percent35 }}>
+      <View style={{ width: Percentages.percent30 }}>
         {countryCode ? (
           <CustomeDropDown
             data={countryCode}
@@ -75,7 +69,11 @@ const InputPhone = ({
       <View style={styles.phoneInputWrapper}>
         <InputBox
           value={phoneNumberVal}
-          onChangeText={setPhoneNumberVal}
+          onChangeText={(txt: string) => {
+            if (isvalidPhone(txt)) {
+              setPhoneNumberVal(txt);
+            }
+          }}
           placeholder={'Placeholders.PHONE_NUMBER'}
           parentStyle={styles.phoneInputParent}
           keyboardType={KeyboardType.PHONE_PAD}

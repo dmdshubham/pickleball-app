@@ -22,14 +22,14 @@ import { getLocationByID } from '@apis/Services/courtsApiService';
 import { CourtDetails } from '../types';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { convertTo12HourFormat } from '@utils/commonUtils';
+import { formatTimeWithZone } from '@utils/commonUtils';
 import { LocationAvailability } from '@screens/AddNewCourt/CreateSchedule/type';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 
-const CourtSchedule = ({ courtId, setIsEditEnable }) => {
+const CourtSchedule = ({ courtId, setIsEditEnable, setIsShareEnable }) => {
   const [courtDetails, setCourtDetails] = useState<CourtDetails>();
   const [locationData, setLocationData] = useState<CourtDetails>();
   const [isLoading, setIsLoading] = useState(true);
@@ -64,6 +64,7 @@ const CourtSchedule = ({ courtId, setIsEditEnable }) => {
       }
     };
     setIsEditEnable(false);
+    setIsShareEnable(false);
     fetchLocationDetails();
   }, [courtId]);
 
@@ -85,9 +86,11 @@ const CourtSchedule = ({ courtId, setIsEditEnable }) => {
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
               style={globalStyles.header3}
-              content={convertTo12HourFormat(
-                time?.start_time + ' - ' + time?.end_time,
-              )}
+              content={
+                formatTimeWithZone(time?.start_time) +
+                ' - ' +
+                formatTimeWithZone(time?.end_time)
+              }
             />
           ))}
         </View>
@@ -158,22 +161,26 @@ const CourtSchedule = ({ courtId, setIsEditEnable }) => {
                   fontWeight={FontWeight.semiBold}
                   content="Labels.addCourt.scheduleTitle"
                 />
-                <Text
-                  style={styles.marginTop4}
-                  content="Labels.addCourt.scheduleSubTitle"
-                />
+                {userData?.uuid === locationData?.owner_uuid && (
+                  <Text
+                    style={styles.marginTop4}
+                    content="Labels.addCourt.scheduleSubTitle"
+                  />
+                )}
 
                 <NoCourtIcon />
               </View>
-              <View style={styles.editButtonAlign}>
-                <Button
-                  title={'Labels.exploreScreen.createSchedule'}
-                  role={ButtonRole.transparentContainerYellow}
-                  color={Color.white}
-                  onPress={() => handleCreateCourt()}
-                  style={styles.buttonPadding}
-                />
-              </View>
+              {userData?.uuid === locationData?.owner_uuid && (
+                <View style={styles.editButtonAlign}>
+                  <Button
+                    title={'Labels.exploreScreen.createSchedule'}
+                    role={ButtonRole.transparentContainerYellow}
+                    color={Color.white}
+                    onPress={() => handleCreateCourt()}
+                    style={styles.buttonPadding}
+                  />
+                </View>
+              )}
             </View>
           )}
         </>

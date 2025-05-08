@@ -7,7 +7,7 @@ export const DATA_ENDPOINT = '/v2/data';
 export const PICKUP_GAME_ENDPOINT = 'v1/pickup-games';
 export const USER_FEEDS_ENDPOINT = 'v1/users/feeds';
 
-import { EventsTourneyEndpointParams } from '@apis/Types';
+import { EventsTourneyEndpointParams, GroupFriendParams } from '@apis/Types';
 import { CountInt } from '@constants/common';
 
 const API_ENDPOINTS = {
@@ -62,6 +62,7 @@ const API_ENDPOINTS = {
   CONTACT_SUPPORT: '/v1/users/support',
   GHOST_MODE_FRIEND_REQUEST: '/v1/users/friend-request-token',
   GET_FRIEND_NAME: '/v1/users/friends/names',
+  CONNECT_BY_FRIEND_REQUEST: '/v1/users/join-friend-by-token/',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -175,5 +176,13 @@ export const getEventsTourneyEndpoint = ({
   limit = CountInt.count10,
 }: EventsTourneyEndpointParams) =>
   `v1/users/feeds/data/pbgo_events?event_type=${module}&latitude=${lat}&longitude=${long}&page=${page}&limit=${limit}`;
+
+export const getGroupDetailsById = (groupId: string | number) => {
+  return `${API_ENDPOINTS.CREATE_NEW_GROUP}${groupId}`;
+};
+
+export const addRemoveFriendIntoGroup = (params: GroupFriendParams) => {
+  return `${API_ENDPOINTS.CREATE_NEW_GROUP}${params.groupId}/friend/${params.friend?.uuid}`;
+};
 
 export default API_ENDPOINTS;

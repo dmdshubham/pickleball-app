@@ -22,6 +22,7 @@ export interface SelectedCourtTypeProps {
 }
 
 export interface CreateGroupParamsProps {
+  id?: string;
   group_name: string;
   group_description?: string;
   group_image?: string;

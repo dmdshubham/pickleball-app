@@ -2,10 +2,12 @@ import {
   Alignment,
   BorderRadius,
   Color,
+  CountInt,
   Dimension,
   Height,
   Position,
   Spacing,
+  Width,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
@@ -32,11 +34,19 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: BorderRadius.large4,
     },
     thumb: {
-      width: Dimension.xxSmall4,
-      height: Dimension.xxSmall4,
+      width: Dimension.xxSmall1,
+      height: Dimension.xxSmall1,
       borderRadius: BorderRadius.large2,
       backgroundColor: theme.colors.linkColor,
       position: Position.absolute,
-      top: Spacing.small2,
+      top: -Spacing.small3,
     },
+    stepMarker: {
+      position: Position.absolute,
+      width: Width.width1,
+      height:Spacing.medium2,
+      backgroundColor: theme.colors.linkColor,
+      top: -CountInt.count2,
+    },
+
   });

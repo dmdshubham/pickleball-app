@@ -354,7 +354,8 @@ export enum DateFormat {
   dddd = 'dddd',
   MMM_DD_h_mm_A_z = 'MMM DD h:mm A z',
   dddd_MMMM_DD = 'dddd MMMM DD',
-  hh_mm_ss = 'hh:mm:ss',
+  HH_mm_ss = 'HH:mm:ss',
+  YYYY_MM_DD_HH_mm= 'YYYY-MM-DD HH:mm'
 }
 
 export enum Alignment {
@@ -679,6 +680,7 @@ export enum SliceNames {
   lookupRatings = 'lookupRatings',
   lookupTimezones = 'lookupTimezones',
   ghostModeFriendsRequest = 'ghostModeFriendsRequest',
+  connectByFriendsRequest = 'connectByFriendsRequest',
 }
 
 export enum GameType {
@@ -998,7 +1000,7 @@ export enum ToastEnumType {
   error = 'error',
   info = 'info',
   warning = 'warning',
-  modal = 'modal'
+  modal = 'modal',
 }
 
 export const HitSlop = {
