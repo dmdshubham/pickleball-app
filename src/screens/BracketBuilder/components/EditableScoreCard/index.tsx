@@ -280,7 +280,9 @@ const EditableScoreCard = React.forwardRef(
             }}
             data={scoreFormatList}
             dropDownStyle={editableScoreCardStyles.absolutePickerDropDown}
-            selectedTextStyle={editableScoreCardStyles.selectedRoundOptionText}
+            selectedTextStyle={
+              editableScoreCardStyles.selectedPickerRoundOptionText
+            }
             containerStyle={editableScoreCardStyles.absolutePickerListContainer}
             itemContainer={editableScoreCardStyles.listItemContainer}
             iconSize={Spacing.large3}
