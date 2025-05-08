@@ -104,13 +104,8 @@ const MyTabBar = ({
 const InviteTopTab = ({
   initialTab,
   userId,
-  setIsSearchEnable,
-  friendListInfo,
   gameId,
-  setSelectedFriends,
   gameDayId,
-  onScanQRCode,
-  setSearchSelectedFriends,
 }: UserTopTabProps) => {
   return (
     <View style={globalStyles.flex1}>

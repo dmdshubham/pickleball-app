@@ -36,8 +36,7 @@ import {
   Timeout,
 } from '@constants/common';
 import { ANIMATION_TYPE } from '@constants/enum';
-import { useFocusEffect, useIsFocused } from '@react-navigation/native';
-import usePickleballSearchUser from '@redux/hooks/usePickleballSearchUser';
+import { useIsFocused } from '@react-navigation/native';
 import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import {
   FriendsDataPropType,
@@ -48,6 +47,21 @@ import { rf } from '@utils/commonUtils';
 import { t } from 'i18next';
 import PlayerStatusBadge from '../PlayerStatusBadge';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
+import { fetchPickleBallPlayers } from '@redux/reducers/bracketsSlice';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@redux/store';
+import { Status } from '@enums/ENUM';
+
+interface SearchPlayersApiParams {
+  currentPage: number;
+  searchQuery?: string;
+  params?: {
+    lat?: number;
+    long?: number;
+    game_id?: number | string;
+    game_day_id?: number | string;
+  };
+}
 
 const PlayerSearchModal = ({
   onPressNext,
@@ -64,124 +78,92 @@ const PlayerSearchModal = ({
   onPressAdd,
   addedPlayers,
   isShowUnnamedSub = true,
-  isPickleBallPlayerSearch = false,
 }: PlayerSearchModalProps) => {
   const isFocused = useIsFocused();
+  const dispatch = useDispatch<AppDispatch>();
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
   const onEndReachedCalledDuringMomentum = useRef(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
+  const [page, setPage] = useState<number>(CountInt.count1);
+  const [totalRecords, setTotalRecords] = useState<number>(0);
 
   useEffect(() => {
     setSearchText('');
   }, [isFocused]);
 
-  const {
-    pickleballUserData,
-    loading,
-    getPickleballUserList,
-    hasMoreData,
-    loadingMore,
-    loadMoreUser,
-    page,
-    setPage,
-  } = usePickleballSearchUser();
+  const _handleSearchPickleBallPlayers = useCallback(
+    (data: SearchPlayersApiParams, loading: boolean, isLoadMore: boolean) => {
+      setLoading(loading);
+      setIsLoadingMore(isLoadMore);
 
-  const {
-    pickleballPlayerData,
-    getPickleballPlayerList,
-    hasMoreData: hasMorePlayerData,
-    loadingMore: isLoadingMore,
-    loadMoreUser: isLoadMoreUser,
-    page: isPage,
-    setPage: isSetPage,
-    loading: isLoading,
-  } = usePickleballSearchPlayer();
+      dispatch(fetchPickleBallPlayers(data))
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            const users = res?.payload?.results?.users || [];
+            setFilteredList(prev =>
+              data?.currentPage === CountInt.count1
+                ? users
+                : [...prev, ...users],
+            );
+
+            setPage(res.payload?.current_page);
+            setTotalRecords(res.payload?.total_records);
+          }
+        })
+        .finally(() => {
+          setLoading(false);
+          setIsLoadingMore(false);
+        });
+    },
+    [dispatch],
+  );
 
   useEffect(() => {
-    if (isPickleBallPlayerSearch) {
-      setFilteredList(pickleballPlayerData);
-    } else {
-      setFilteredList(pickleballUserData);
-    }
-  }, [
-    pickleballUserData,
-    loading,
-    isLoading,
-    pickleballPlayerData,
-    isPickleBallPlayerSearch,
-  ]);
+    const handler = setTimeout(() => {
+      setDebouncedSearchText(searchText);
+    }, Timeout.timeoutHalfSec); // debounce time
 
-  const debounceTimeout = useRef<NodeJS.Timeout | null>(null);
-
-  const updateDebouncedText = useCallback(() => {
-    setDebouncedSearchText(searchText);
+    return () => {
+      clearTimeout(handler);
+    };
   }, [searchText]);
 
   useEffect(() => {
-    if (debounceTimeout.current) {
-      clearTimeout(debounceTimeout.current);
-    }
-    debounceTimeout.current = setTimeout(
-      updateDebouncedText,
-      Timeout.timeoutHalfSec,
-    );
-    return () => {
-      if (debounceTimeout.current) {
-        clearTimeout(debounceTimeout.current);
-      }
-    };
-  }, [searchText, updateDebouncedText]);
+    if (!isVisible) return;
 
-  useEffect(() => {
-    if (isPickleBallPlayerSearch) {
-      isLoadMoreUser();
-    } else {
-      loadMoreUser();
+    _handleSearchPickleBallPlayers(
+      {
+        currentPage: CountInt.count1,
+        searchQuery: debouncedSearchText,
+      },
+      true,
+      false,
+    );
+  }, [debouncedSearchText, isVisible]);
+
+  const handleLoadMore = () => {
+    if (page < Math.ceil(totalRecords / CountInt.count15)) {
+      _handleSearchPickleBallPlayers(
+        {
+          currentPage: page + CountInt.count1,
+          searchQuery: searchText,
+        },
+        false,
+        true,
+      );
     }
-  }, [isPickleBallPlayerSearch]);
+  };
 
   const onChangeText = (text: string) => {
     const q = text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');
     setSearchText(q);
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      if (isPickleBallPlayerSearch) {
-        getPickleballPlayerList(isPage, debouncedSearchText);
-      } else {
-        getPickleballUserList(page, debouncedSearchText);
-      }
-    }, [page, isPage, isPickleBallPlayerSearch]),
-  );
-
-  useEffect(() => {
-    if (isPickleBallPlayerSearch) {
-      isSetPage(CountInt.count1);
-      getPickleballPlayerList(CountInt.count1, debouncedSearchText);
-    } else {
-      setPage(CountInt.count1);
-      getPickleballUserList(CountInt.count1, debouncedSearchText);
-    }
-  }, [debouncedSearchText, isPickleBallPlayerSearch]);
-
   const resetMomentumFlag = () => {
     onEndReachedCalledDuringMomentum.current = false;
-  };
-
-  const handleLoadMore = () => {
-    if (isPickleBallPlayerSearch) {
-      if (hasMorePlayerData && !isLoadingMore) {
-        onEndReachedCalledDuringMomentum.current = true;
-        isLoadMoreUser();
-      }
-    } else {
-      if (hasMoreData && !loadingMore) {
-        onEndReachedCalledDuringMomentum.current = true;
-        loadMoreUser();
-      }
-    }
   };
 
   const renderFriends = ({ item }: { item: FriendsDataPropType }) => {
@@ -190,7 +172,7 @@ const PlayerSearchModal = ({
           uri: item?.profile_image,
         }
       : CHAT_USER_DEFAULT_PIC;
-    const playersAdded = addedPlayers.includes(item.uuid);
+    const playersAdded = addedPlayers?.includes(item?.uuid);
 
     return (
       <TouchableOpacity
@@ -301,14 +283,13 @@ const PlayerSearchModal = ({
 
   let subPlayerName = subPlayerDetails?.name?.split(' ') ?? '';
 
-  const showIndicator = isPickleBallPlayerSearch ? isLoading : loading;
   return (
     <ModalView
       transparent={false}
       animationType={ANIMATION_TYPE.FADE}
       style={playerSearchModalStyles.safeAreaStyles}
       visible={isVisible}>
-      {showIndicator && (
+      {loading && (
         <View style={playerSearchModalStyles.absoluteView}>
           <ActivityIndicator size={LoaderSize.Large} color={Color.white} />
         </View>
@@ -387,11 +368,11 @@ const PlayerSearchModal = ({
               /> */}
               </View>
             }
-            onEndReachedThreshold={PointValue.point5}
+            onEndReachedThreshold={PointValue.point9}
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}
             ListFooterComponent={() =>
-              loadingMore || isLoadingMore ? <PaginationFooter /> : null
+              isLoadingMore ? <PaginationFooter /> : null
             }
           />
           {isMultiSelect && (
