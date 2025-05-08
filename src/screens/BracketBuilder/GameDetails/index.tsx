@@ -707,9 +707,9 @@ const GameDetails = () => {
           setUpdateStatus('');
           setStatusSelected(false);
         }}
-        gameDayDate={moment(gameDayStatusInfo?.gameDayStartDate).format(
-          DateFormat.dddd_MMM_DD,
-        )}
+        gameDayDate={moment(gameDayStatusInfo?.gameDayStartDate)
+          .tz(deviceTimezone)
+          .format(`${DateFormat.dddd_MMM_DD}, ${DateFormat.H_MM_A_Z}`)}
         visible={showUpdateStatusSheet}
         onPressClose={() => {
           setShowUpdateStatusSheet(false);
