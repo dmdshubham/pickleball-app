@@ -17,6 +17,7 @@ const AlertModal = ({
   unfollowUser,
   blockUser,
   reportUser,
+  followUser,
   title = '',
   subTitle = '',
   titleStyle = {},
@@ -27,7 +28,16 @@ const AlertModal = ({
   onPressBtn = () => {},
 }: AlertModalProps) => {
   const { t } = useTranslation();
-
+  const handleOnPress = () => {
+    alertFor === 'Buttons.YES'
+      ? followUser()
+      : alertFor === t('Labels.contacts.block') ||
+          alertFor === t('Labels.contacts.unBlock')
+        ? blockUser()
+        : alertFor === t('Labels.contacts.report')
+          ? reportUser && reportUser()
+          : unfollowUser();
+  };
   return (
     <ModalView
       transparent
@@ -70,14 +80,7 @@ const AlertModal = ({
                     />
                     <TextWrapper style={styles.spacing16} />
                     <Button
-                      onPress={() =>
-                        alertFor === t('Labels.contacts.block') ||
-                        alertFor === t('Labels.contacts.unBlock')
-                          ? blockUser()
-                          :  alertFor === t('Labels.contacts.report') ?
-                          reportUser && reportUser()
-                          : unfollowUser()
-                      }
+                      onPress={() => handleOnPress()}
                       width={Percentages.percent45}
                       color={Color.chineseBlack}
                       title={alertFor}

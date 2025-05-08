@@ -116,6 +116,12 @@ export const changeFriendObj = (
     playerObj.locations = apiFriendObj.location_details;
     playerObj.dupr_singles = fixUserDuprRating(apiFriendObj.dupr_singles);
     playerObj.dupr_doubles = fixUserDuprRating(apiFriendObj.dupr_doubles);
+    playerObj.ratingDoubles = fixUserDuprRating(apiFriendObj.rating_doubles);
+    playerObj.ratingSingles = fixUserDuprRating(apiFriendObj.rating_singles);
+    playerObj.ratingSkinnySingles = fixUserDuprRating(
+      apiFriendObj.rating_skinny_singles,
+    );
+
     playerObj.dupr_skinny_singles = fixUserDuprRating(
       apiFriendObj.skinny_singles_rating,
     );

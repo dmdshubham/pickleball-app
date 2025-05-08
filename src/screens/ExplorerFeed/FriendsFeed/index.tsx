@@ -10,7 +10,7 @@ import globalStyles from '@styles/globalStyles';
 import useLocationPermission from '@hooks/useLocationPermission';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { isiOS } from '@constants/platform';
-import { getCurrentPosition } from '@utils/commonUtils';
+import { getCurrentPosition, getStatusNameById } from '@utils/commonUtils';
 import { isGuestUser } from '@utils/authRoles';
 import {
   OPEN_APP_SETTINGS,
@@ -48,8 +48,8 @@ import useFollowUser from '@redux/hooks/useFollowUser';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import Text from '@components/Text';
 import ComingSoonModal from '@components/ComingSoonModal';
+import AlertModal from '@screens/UserProfile/component/AlertModal';
 
-// Friends Looking to play
 const FriendsFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
@@ -66,6 +66,9 @@ const FriendsFeed = () => {
   const { loading: loadingFriendRequest, followUser } = useFollowUser();
   const [showComingSoonModal, setShowComingSoonModal] =
     useState<boolean>(false);
+  const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
+  const [selectedItem, setSelectedItem] = useState<boolean>(null);
+
   const {
     searchData,
     loading,
@@ -75,29 +78,12 @@ const FriendsFeed = () => {
     setCurrentSearchText,
   } = useGlobalSearchUser();
 
-  useEffect(() => {
-    if (searchData?.data) {
-      setOthers(searchData?.data);
-    } else {
-      setOthers([]);
-    }
-  }, [searchData]);
-
   const noFriends = () => {
     return <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />;
   };
 
   const onFollow = (id: string) => {
-    const updatedContacts = others.map(contact => {
-      if (contact.uuid === id) {
-        contact.isFollowing = !contact.isFollowing;
-        if (contact.isFollowing) {
-          followUser(id);
-        }
-      }
-      return contact;
-    });
-    setOthers(updatedContacts);
+    followUser(id);
   };
 
   const openUserDetails = item => {
@@ -110,7 +96,7 @@ const FriendsFeed = () => {
       });
     }
   };
-
+  // TODO this code will requred in next sprint
   // const getFilterParams = () => {
   //   let filterParam = '';
   //   if (selectedGender?.length) {
@@ -150,16 +136,23 @@ const FriendsFeed = () => {
     <View style={styles.listView}>
       <FlatList
         style={globalStyles.marginTop16}
-        data={others ? others : []}
+        data={searchData ? searchData.data : []}
         renderItem={({ item }) => (
           <ProfileStatusCard
-            item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay', true)} // All user status will be looking to play
+            item={changeFriendObj(
+              item,
+              getStatusNameById(item.playing_status),
+              true,
+            )}
             onCardPress={() => openUserDetails(item)}
             fromFindNewFriend={true}
-            onFollow={onFollow}
+            setIsShowConfirmation={setIsShowConfirmation}
+            setSelectedItem={setSelectedItem}
           />
         )}
-        ListEmptyComponent={noFriends}
+        ListEmptyComponent={
+          searchData.data.length > CountInt.count0 ? null : noFriends
+        }
         onMomentumScrollBegin={resetMomentumFlag}
         ListFooterComponent={() =>
           loadingMore ? (
@@ -168,7 +161,7 @@ const FriendsFeed = () => {
             <View style={globalStyles.listBottomLargeView} />
           )
         }
-        keyExtractor={({ index }) => index + ''}
+        keyExtractor={(_, index) => index?.toString()}
         onEndReached={handleLoadMore}
         onEndReachedThreshold={PointValue.point8}
       />
@@ -267,6 +260,16 @@ const FriendsFeed = () => {
       <ComingSoonModal
         visible={showComingSoonModal}
         onRequestClose={() => setShowComingSoonModal(false)}
+      />
+      <AlertModal
+        isSheetVisible={isShowConfirmation}
+        setSheetVisible={() => setIsShowConfirmation(false)}
+        title={'Labels.exploreScreen.confirmFriendRequestSend'}
+        alertFor={'Buttons.YES'}
+        followUser={() => {
+          setIsShowConfirmation(false);
+          onFollow(selectedItem?.userId);
+        }}
       />
     </View>
   );
