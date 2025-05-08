@@ -12,16 +12,8 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import CommonAlertModal from '@components/CommonAlertModal';
 import Header from '@components/Header';
 import Text from '@components/Text';
-import {
-  DateFormat,
-  FlexDirection,
-  Fonts,
-  FontSizes,
-  Timeout,
-} from '@constants/common';
-import { Labels } from '@constants/labels';
+import { DateFormat, FlexDirection, Fonts, FontSizes } from '@constants/common';
 import { isiOS } from '@constants/platform';
-import * as screens from '@constants/screens';
 import { BehaviourType, Status } from '@enums/ENUM';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
@@ -31,7 +23,6 @@ import { rf } from '@utils/commonUtils';
 import { goBack, navigate } from '@utils/navUtils';
 import moment from 'moment';
 import { UserProfileLink } from '../../../data/DummyDataList';
-import PlayerSearchModal from '../components/PlayerSearchModal';
 import InviteTopTab from './inviteTopTab';
 import { friendListStyles } from './Players/styles';
 import QrCodeModal from './QrCodeModal';
@@ -46,28 +37,12 @@ const InviteFriendsGroupContact = () => {
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
 
-  const [isSearchEnable, setIsSearchEnable] = useState(false);
-  const [searchSelectedFriends, setSearchSelectedFriends] = useState([]);
-  const [selectedFriends, setSelectedFriends] = useState([]);
   const {
     joinGameStatus,
     loading: inviteLoading,
     pickupGameInviteFriendWithQRScan,
     scanQrResponse,
   } = useGameInvite();
-
-  const handleSelectItem = item => {
-    setSearchSelectedFriends(prevSelected => {
-      const isAlreadySelected = prevSelected.find(
-        selectedFriend => selectedFriend.uuid === item.uuid,
-      );
-      return isAlreadySelected
-        ? prevSelected.filter(
-            selectedFriend => selectedFriend.uuid !== item.uuid,
-          )
-        : [...prevSelected, item];
-    });
-  };
 
   useFocusEffect(
     useCallback(() => {
@@ -86,11 +61,6 @@ const InviteFriendsGroupContact = () => {
       gameDayId: gameDayId,
     });
   }, []);
-
-  const onNextSearch = () => {
-    setIsSearchEnable(false);
-    setSelectedFriends(searchSelectedFriends);
-  };
 
   const { getPickupGameData, pickupGameData } = useGetPickupGameDetails();
 
@@ -125,25 +95,11 @@ const InviteFriendsGroupContact = () => {
             onPressRightText={() => setIsQrModalOpen(true)}
           />
           <InviteTopTab
-            friendListInfo={selectedFriends}
-            setIsSearchEnable={setIsSearchEnable}
             initialTab={initialTab}
             gameId={gameId}
             gameDayId={gameDayId}
-            onScanQRCode={_handleQRCodeScan}
-            setSelectedFriends={setSelectedFriends}
-            setSearchSelectedFriends={setSearchSelectedFriends}
           />
         </View>
-        <PlayerSearchModal
-          onPressUser={val => handleSelectItem(val)}
-          onPressNext={() => onNextSearch()}
-          isVisible={isSearchEnable}
-          onPressArrowLeft={() => setIsSearchEnable(false)}
-          selectedUser={searchSelectedFriends}
-          setSearchSelectedFriends={setSearchSelectedFriends}
-          selectedFriends={selectedFriends}
-        />
         <QrCodeModal
           modalVisible={isQrModalOpen}
           handleClose={() => setIsQrModalOpen(false)}
