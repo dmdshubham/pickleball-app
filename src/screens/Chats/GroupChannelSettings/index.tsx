@@ -1,5 +1,9 @@
 /* eslint-disable complexity */
-import { useNavigation, useRoute } from '@react-navigation/native';
+import {
+  useFocusEffect,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
 import {
   createGroupChannelSettingsFragment,
   useSendbirdChat,
@@ -8,6 +12,7 @@ import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
 import {
   CHAT_GROUP_COURTS,
   CHAT_GROUP_GAMES,
+  EDIT_CHAT_GROUP,
   GROUP_CHANNEL_MEMBERS,
   GROUP_CHANNEL_SETTINGS,
   MESSAGE_FEED,
@@ -101,9 +106,23 @@ const GroupChannelSettings = () => {
     }
   };
 
+  useFocusEffect(
+    useCallback(() => {
+      const refreshChannelData = async () => {
+        try {
+          forceUpdate();
+        } catch (error) {}
+      };
+      refreshChannelData();
+    }, [channel]),
+  );
+
   const onPressHeaderRight = () => {
     if (isAccessible()) {
-      setSheetVisible(true);
+      // setSheetVisible(true);
+      navigate(EDIT_CHAT_GROUP, {
+        channelUrl: params.channelUrl,
+      });
     } else {
       null;
     }

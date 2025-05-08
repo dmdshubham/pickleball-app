@@ -69,6 +69,8 @@ import BracketsNavigator from './BracketsNavigator';
 import GroupChannelList from '@screens/Chats/GroupChannelList';
 import CourtChannelList from '@screens/Chats/CourtChannelList';
 import PrivateChannelList from '@screens/Chats/PrivateChannelList';
+import EditChatGroup from '@screens/Chats/EditChatGroup';
+import AddMemberToGroup from '@screens/Chats/AddMemberToGroup';
 
 const AppStack = createStackNavigator();
 
@@ -273,6 +275,14 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.PRIVATE_CHAT}
         component={PrivateChannelList}
+      />
+      <AppStack.Screen
+        name={screens.EDIT_CHAT_GROUP}
+        component={EditChatGroup}
+      />
+      <AppStack.Screen
+        name={screens.ADD_MEMBER_CHAT_GROUP}
+        component={AddMemberToGroup}
       />
     </AppStack.Navigator>
   );

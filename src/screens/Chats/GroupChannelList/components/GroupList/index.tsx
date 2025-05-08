@@ -18,6 +18,7 @@ const GroupList = ({
   pressOnChannel,
   openOptionModal,
   channelCoverUrl,
+  isPrivet,
 }: GroupListProps) => {
   const { STRINGS } = useLocalization();
 
@@ -55,12 +56,14 @@ const GroupList = ({
               style={styles.timetext}
             />
           </View>
-          <Text
-            content={
-              channel?.members?.length + ' ' + t('Labels.chatFeed.members')
-            }
-            style={styles.membersText}
-          />
+          {!isPrivet && (
+            <Text
+              content={
+                channel?.members?.length + ' ' + t('Labels.chatFeed.members')
+              }
+              style={styles.membersText}
+            />
+          )}
           <View style={styles.spaceBetweenView}>
             <Text content={lastMessage} style={styles.channelLastMessage} />
             {unreadMessageCount > Length.length0 ? (

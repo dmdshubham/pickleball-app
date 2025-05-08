@@ -6,8 +6,8 @@ export interface ChatHeaderProps {
 
 export interface ChatUserListProps {
   user: SendbirdUser;
-  onToggle: () => void;
-  selectedUser: boolean;
+  onToggle?: () => void;
+  selectedUser?: boolean;
 }
 
 export interface ContactsTypeProps {

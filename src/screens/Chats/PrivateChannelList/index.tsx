@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   createGroupChannelListFragment,
   useSendbirdChat,
@@ -27,6 +27,7 @@ import { DirectChatIcon } from '@assets/images/directChatIcon';
 import Text from '@components/Text';
 import ToggleSwitch from '@components/ToggleSwitch';
 import SearchBar from '@components/NewSearchBar';
+import useGetMyFriendsName from '@redux/hooks/useGetMyFriendsName';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -42,6 +43,11 @@ const PrivateChannelList = () => {
   const [isMyFriend, setIsMyFriend] = useState<boolean>(false);
   const [searchText, setSearchText] = useState<string>('');
   const userProps = useUserTrackingProps();
+  const { friendsData, getMyFriendsName } = useGetMyFriendsName();
+
+  useEffect(() => {
+    getMyFriendsName();
+  }, []);
 
   const onChangeToggle = async () => {
     if (selectedChannel?.myPushTriggerOption === ChatEnum.off) {
@@ -95,7 +101,7 @@ const PrivateChannelList = () => {
 
       <View style={[styles.toggleContainer, styles.paddingTop]}>
         <Text
-          content={'Labels.chatFeed.showFavorites'}
+          content={'Labels.chatFeed.showOnlyFriends'}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
           color={Color.white}
@@ -115,6 +121,13 @@ const PrivateChannelList = () => {
           });
         }}
         renderGroupChannelPreview={({ channel }) => {
+          const channelMembers = channel?.members || [];
+          const isFriendChannel = channelMembers.some(member =>
+            friendsData?.some(friend => friend.uuid === member.userId),
+          );
+          if (!isFriendChannel && isMyFriend) {
+            return null;
+          }
           const privateChannelName = getChannelName(
             channel,
             currentUser?.userId,
@@ -132,6 +145,7 @@ const PrivateChannelList = () => {
             <>
               <GroupList
                 channel={channel}
+                isPrivet={channel?._name == ChatEnum.PrivateChat}
                 channelName={privateChannelName}
                 channelCoverUrl={privateChannelCover}
                 lastMessage={lastMessage}

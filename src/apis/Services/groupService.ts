@@ -1,5 +1,10 @@
 import API_ENDPOINTS, { GROUP_ENDPOINT } from '@apis/Config/apiEndpoints';
-import { getData, postData } from '@apis/Config/commonRequests';
+import {
+  deleteData,
+  getData,
+  postData,
+  putData,
+} from '@apis/Config/commonRequests';
 import { GamesForGroupParams, LocationsByGroupIdParams } from '@apis/Types';
 
 export const joinGroupApi = async (joiningCode: string) => {
@@ -24,8 +29,24 @@ export const getGroupGames = async (params: GamesForGroupParams) => {
   return response;
 };
 
-export const getLocationsByGroupId = async (params: LocationsByGroupIdParams) => {
+export const getLocationsByGroupId = async (
+  params: LocationsByGroupIdParams,
+) => {
   const url = `${GROUP_ENDPOINT}/get-location-info/${params?.groupId}?lat=${params?.lat}&long=${params?.long}`;
   const response = await getData(url);
+  return response;
+};
+
+export const addUserToChatGroup = async (groupId: string, userId: string) => {
+  const url = `${GROUP_ENDPOINT}/${groupId}/friend/${userId}`;
+  const response = await putData(url);
+  return response;
+};
+export const removeUserToChatGroup = async (
+  groupId: string,
+  userId: string,
+) => {
+  const url = `${GROUP_ENDPOINT}/${groupId}/friend/${userId}`;
+  const response = await deleteData(url);
   return response;
 };

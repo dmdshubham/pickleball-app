@@ -137,3 +137,5 @@ export const SCHEDULE_COURT = 'ScheduleCourt';
 export const UPDATE_RECORD_GAME_SCORE = 'UpdateRecordGameScore';
 export const GHOST_MODE = 'GhostMode';
 export const COURT_PLAYERS = 'CourtPlayers';
+export const EDIT_CHAT_GROUP = 'EditChatGroup';
+export const ADD_MEMBER_CHAT_GROUP = 'AddMemberChatGroup';
