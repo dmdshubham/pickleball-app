@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
     height: Spacing.large3,
     width: Spacing.large3,
     borderRadius: Spacing.medium2,
-    backgroundColor: Color.pink,
+    backgroundColor: Color.gray,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },

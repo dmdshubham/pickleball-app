@@ -28,15 +28,17 @@ import OnTheCourt from '@components/OnTheCourt';
 import Resting from '@components/Resting';
 import TouchableOpacity from '@components/Touchable';
 import WhiteHeart from '@assets/images/whiteHeart';
+import AlertModal from '@screens/UserProfile/component/AlertModal';
+import { useState } from 'react';
 
 const ProfileStatusCard = ({
   item,
   onCardPress,
   fromFindNewFriend,
-  onFollow,
+  setSelectedItem,
+  setIsShowConfirmation,
 }: FriendListProps) => {
   const { t } = useTranslation();
-
   const getUserStatus = () => {
     const availabilityText = item.status;
     return (
@@ -110,15 +112,23 @@ const ProfileStatusCard = ({
                 ) : null}
               </View>
               {item.is_friend ? (
-                <FavouriteSelected
-                  height={Height.height24}
-                  width={Height.height24}
-                />
-              ) : null}
+                <View style={[styles.favView, { backgroundColor: Color.pink }]}>
+                  <WhiteHeart />
+                </View>
+              ) : (
+                <TouchableOpacity
+                  onPress={() => {
+                    setSelectedItem(item);
+                    setIsShowConfirmation(true);
+                  }}
+                  style={styles.favView}>
+                  <WhiteHeart />
+                </TouchableOpacity>
+              )}
             </View>
             <View style={styles.bottomContainer}>
               <Text
-                content={`D: ${item.dupr_doubles}  S: ${item.dupr_singles}  SS: ${item.dupr_skinny_singles}`}
+                content={`D: ${item.ratingDoubles ?? item.dupr_doubles}  S: ${item?.ratingSingles ?? item.dupr_singles}  SS: ${item?.ratingSkinnySingles ?? item.dupr_skinny_singles}`}
                 fontFamily={
                   fromFindNewFriend ? Fonts.interRegular : Fonts.workSansRegular
                 }
@@ -150,12 +160,6 @@ const ProfileStatusCard = ({
               ) : null}
             </View>
           </View>
-          {!item?.is_friend ?<TouchableOpacity
-            onPress={() => onFollow && onFollow(item?.userId)}
-            style={styles.favView}>
-            <WhiteHeart />
-          </TouchableOpacity> : 
-          <Pink_heart />}
         </View>
       </Card>
     </TouchableOpacity>

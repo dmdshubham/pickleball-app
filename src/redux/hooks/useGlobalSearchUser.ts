@@ -41,6 +41,11 @@ const useGlobalSearchUser = () => {
       setPage(prevPage => prevPage + 1);
     }
   };
+  useEffect(() => {
+    setLoading(true);
+    setPage(1);
+    fetchUserData('', 1);
+  }, []);
 
   useEffect(() => {
     const delayDebounce = setTimeout(() => {

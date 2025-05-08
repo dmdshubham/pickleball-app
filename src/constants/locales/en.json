@@ -364,7 +364,8 @@
       "favorite": "Favorite",
       "checkIn": "Check in",
       "checkedIn": "Checked in",
-      "editCourtSchedule": "Edit court schedule"
+      "editCourtSchedule": "Edit court schedule",
+      "confirmFriendRequestSend": "Are you sure you want to send friend request?"
     },
     "gameScreen": {
       "Game": "Game",
