@@ -44,6 +44,7 @@ export const useAuth = () => {
           authState.accessToken,
         );
         if (userData) {
+          console.log("pb_user_token", userData.accessToken.ext.pb_user_token)
           setAccessToken(authState.accessToken);
           await login(userData.accessToken.ext.pb_user_token);
           amplitudeTrackEvent(amplitudeEvents.CONTINUE, userProps, {

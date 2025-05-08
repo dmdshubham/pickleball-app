@@ -29,19 +29,22 @@ const MainApp = () => {
     );
 
     useEffect(() => {
+        console.log("userData?.uuid", userData?.uuid)
         firebase.initializeApp(firebaseConfig);
-        // TODO: time being i am commenting this else it will triggers unnecessory bg geo location events
-        // utility function for background geolocation
-        // const cleanupBackgroundGeolocation = configureBackgroundGeolocation();
-        // Cleanup on unmount
-        // return cleanupBackgroundGeolocation;
+    
         RNPusherPushNotifications.setInstanceId(`${Config.BEAM_INSTANCE_ID}`);
-        RNPusherPushNotifications.on('registered', () => { // TODO: this is just for testing purpose need to replace it properly with topic
-            subscribe('debug-donuts');
-          });
+    
+        RNPusherPushNotifications.on('registered', () => {
+            // Subscribe to the current user's UUID as an interest
+            if (userData?.uuid) {
+                subscribe(userData.uuid);
+            }
+        });
+    
         RNPusherPushNotifications.on('notification', handleNotification);
         RNPusherPushNotifications.setOnSubscriptionsChangedListener(onSubscriptionsChanged);
         initializeSDKs(userData);
+    
         return () => {
             unregisterAdjust();
         };
