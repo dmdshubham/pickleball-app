@@ -50,7 +50,6 @@ import Text from '@components/Text';
 import ComingSoonModal from '@components/ComingSoonModal';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 
-// Friends Looking to play
 const FriendsFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
@@ -79,29 +78,12 @@ const FriendsFeed = () => {
     setCurrentSearchText,
   } = useGlobalSearchUser();
 
-  // useEffect(() => {
-  //   // if (searchData?.data) {
-  //   setOthers(searchData?.data);
-  //   // } else {
-  //   //   setOthers([]);
-  //   // }
-  // }, [searchData]);
-
   const noFriends = () => {
     return <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />;
   };
 
   const onFollow = (id: string) => {
-    // const updatedContacts = others.map(contact => {
-    //   if (contact.uuid === id) {
-    //     contact.isFollowing = !contact.isFollowing;
-    //     if (contact.isFollowing) {
     followUser(id);
-    //   }
-    // }
-    //   return contact;
-    // });
-    // setOthers(updatedContacts);
   };
 
   const openUserDetails = item => {
@@ -114,7 +96,7 @@ const FriendsFeed = () => {
       });
     }
   };
-
+  // TODO this code will requred in next sprint
   // const getFilterParams = () => {
   //   let filterParam = '';
   //   if (selectedGender?.length) {
@@ -161,14 +143,14 @@ const FriendsFeed = () => {
               item,
               getStatusNameById(item.playing_status),
               true,
-            )} // All user status will be looking to play
+            )}
             onCardPress={() => openUserDetails(item)}
             fromFindNewFriend={true}
             setIsShowConfirmation={setIsShowConfirmation}
             setSelectedItem={setSelectedItem}
           />
         )}
-        ListEmptyComponent={noFriends}
+        ListEmptyComponent={searchData.data.length > 0 ? null : noFriends}
         onMomentumScrollBegin={resetMomentumFlag}
         ListFooterComponent={() =>
           loadingMore ? (
@@ -177,7 +159,7 @@ const FriendsFeed = () => {
             <View style={globalStyles.listBottomLargeView} />
           )
         }
-        keyExtractor={({ index }) => index + ''}
+        keyExtractor={(_, index) => index?.toString()}
         onEndReached={handleLoadMore}
         onEndReachedThreshold={PointValue.point8}
       />
