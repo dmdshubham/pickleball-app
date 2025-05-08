@@ -8,7 +8,7 @@ import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Labels } from '@constants/labels';
-import { Color } from '@constants/common';
+import { Color, Timeout } from '@constants/common';
 import { push } from '@utils/navUtils';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 
@@ -74,7 +74,7 @@ const RenderUser = ({
                 push(USER_PROFILE_OTHER, {
                   userId: item?.uuid,
                 });
-              }, 200);
+              }, Timeout.timeout200);
             } else {
               push(USER_PROFILE_OTHER, {
                 userId: item?.uuid,

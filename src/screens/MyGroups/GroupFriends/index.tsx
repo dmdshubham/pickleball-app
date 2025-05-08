@@ -9,7 +9,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { MyGroupsStyles } from '../styles';
 import MyGroupHeader from '@components/MyGroupHeader';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
-import { CountInt, Durations, ToastEnumType } from '@constants/common';
+import { CountInt, Durations, Timeout, ToastEnumType } from '@constants/common';
 import {
   ADD_GROUP_FRIENDS,
   ADD_NEW_GROUP,
@@ -95,7 +95,7 @@ const GroupsFriends = () => {
     setDeleteVisible(false);
     deleteGroupApi(() => {
       ShowGlobalToast(Labels.newGroup.groupDeleted, ToastEnumType.success);
-      setTimeout(() => popToTop(), 200);
+      setTimeout(() => popToTop(), Timeout.timeout200);
     });
   };
 
