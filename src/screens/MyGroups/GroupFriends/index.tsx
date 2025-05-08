@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, StyleSheet, TouchableOpacity, View } from 'react-native';
 import Header from '@components/Header';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, navigate, popToTop } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import SearchBar from '@components/NewSearchBar';
@@ -95,7 +95,7 @@ const GroupsFriends = () => {
     setDeleteVisible(false);
     deleteGroupApi(() => {
       ShowGlobalToast(Labels.newGroup.groupDeleted, ToastEnumType.success);
-      setTimeout(() => goBack(), 200);
+      setTimeout(() => popToTop(), 200);
     });
   };
 
@@ -116,20 +116,20 @@ const GroupsFriends = () => {
           titleStyle={MyGroupsStyles.headerTitle}
           containerStyle={MyGroupsStyles.headerContainer}
           rightElement={
-            userData?.uuid === groupObj?.created_by_uuid ? (
-              <View style={MyGroupsStyles.topRightHeader}>
-                <TouchableOpacity
-                  onPress={() => navigate(GROUP_CHAT)}
-                  style={MyGroupsStyles.chatOption}>
-                  <ChatIcon />
-                </TouchableOpacity>
+            <View style={MyGroupsStyles.topRightHeader}>
+              <TouchableOpacity
+                onPress={() => navigate(GROUP_CHAT)}
+                style={MyGroupsStyles.chatOption}>
+                <ChatIcon />
+              </TouchableOpacity>
+              {userData?.uuid === groupObj?.created_by_uuid ? (
                 <TouchableOpacity
                   onPress={() => setSheetVisible(true)}
                   style={MyGroupsStyles.moreOptions}>
                   <MoreOptions />
                 </TouchableOpacity>
-              </View>
-            ) : null
+              ) : null}
+            </View>
           }
         />
         <MyGroupHeader {...groupObj} />

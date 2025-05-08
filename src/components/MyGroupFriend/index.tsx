@@ -56,7 +56,10 @@ const MyGroupFriend: React.FC<
     useCreateNewGroup();
 
   function renderButton() {
-    if (userData?.uuid !== groupObj?.created_by_uuid) {
+    if (
+      userData?.uuid !== groupObj?.created_by_uuid ||
+      userData?.uuid === item?.uuid
+    ) {
       return null;
     }
     if (
