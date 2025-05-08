@@ -139,6 +139,7 @@ const RecordGame = () => {
               : convertTimeToUtc(`${currentDate} ${currentTime}`);
 
     const courtLocation = get(location, 'location_id', '');
+    const courtName = get(location, 'court_name', '');
 
     let recordGameParams = {
       title: eventName,
@@ -148,6 +149,7 @@ const RecordGame = () => {
       count_in_dupr_ratings: countInDupr,
       format_id: gameFormatId,
       score_format_id: CountInt.count2,
+      location_description: courtName
     };
     try {
       setLoading(true);
