@@ -182,3 +182,7 @@ export const postGhostModeFriendsRequestApi = async () => {
   const response = await postData(API_ENDPOINTS.GHOST_MODE_FRIEND_REQUEST);
   return response;
 };
+export const getFriendNameApi = async () => {
+  const response = await getData(API_ENDPOINTS.GET_FRIEND_NAME);
+  return response;
+};

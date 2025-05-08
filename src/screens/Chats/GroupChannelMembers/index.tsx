@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { View, TouchableOpacity, Image } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { View, TouchableOpacity, Image, ScrollView } from 'react-native';
 import {
   useSendbirdChat,
   createGroupChannelMembersFragment,
 } from '@sendbird/uikit-react-native';
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import Header from '@components/Header';
 import { Labels } from '@constants/labels';
 import MoreIcon from '@assets/images/moreIcon';
@@ -18,12 +18,18 @@ import { useBottomSheet } from '@sendbird/uikit-react-native-foundation';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { GROUP_CHANNEL_MEMBERS } from '@constants/screens';
+import {
+  ADD_MEMBER_CHAT_GROUP,
+  GROUP_CHANNEL_MEMBERS,
+} from '@constants/screens';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { useTranslation } from 'react-i18next';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { ConfirmationAlert } from '@components/ConfirmationAlert';
 import SearchBar from '@components/NewSearchBar';
+import PlusYellowRoundIcon from '@assets/images/plusYellowRoundIcon';
+import _ from 'lodash';
+import { useFocusEffect } from '@react-navigation/native';
 
 const GroupChannelMembers = ({ route: { params } }: any) => {
   const { sdk } = useSendbirdChat();
@@ -37,6 +43,24 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
   const [searchText, setSearchText] = useState<string>('');
   const [filteredUsers, setFilteredUsers] = useState<SendbirdUser[]>([]);
 
+  useFocusEffect(
+    useCallback(() => {
+      refreshChannelData();
+    }, [channel]),
+  );
+
+  const refreshChannelData = async () => {
+    try {
+      await channel?.refresh();
+      const filtered = channel?.members.filter((user: SendbirdUser) =>
+        user.nickname.toLowerCase().includes(searchText.toLowerCase()),
+      );
+      setFilteredUsers(filtered);
+    } catch (error) {
+      console.error('Failed to refresh channel data:', error);
+    }
+  };
+
   useEffect(() => {
     const filtered = channel?.members.filter((user: SendbirdUser) =>
       user.nickname.toLowerCase().includes(searchText.toLowerCase()),
@@ -47,6 +71,13 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
   const navigateToBack = () => goBack();
   const navigateToGroupChannelInvite = () => {};
 
+  const debouncedSearch = useCallback(
+    _.debounce(text => {
+      setSearchText(text);
+    }, 600),
+    [],
+  );
+
   const GroupChannelMembersFragment = createGroupChannelMembersFragment({
     Header: () => (
       <>
@@ -55,11 +86,22 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
           title={'Buttons.BACK'}
           titleStyle={styles.title}
           disabledHeaderRight={false}
+          otherElement={
+            <View style={{}}>
+              <PlusYellowRoundIcon />
+            </View>
+          }
+          onPressOtherElement={() =>
+            navigate(ADD_MEMBER_CHAT_GROUP, {
+              channelUrl: params.channelUrl,
+              oldMembers: channel?.members,
+            })
+          }
         />
         <View style={styles.searchContainer}>
           <SearchBar
             searchText={searchText}
-            handleSearch={val => setSearchText(val)}
+            handleSearch={debouncedSearch}
             placeHolder={'Labels.contacts.SearchByGroup'}
             autoFocus={true}
             isNumberAccept={true}
@@ -71,7 +113,7 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
       </>
     ),
     List: () => (
-      <View>
+      <ScrollView showsVerticalScrollIndicator={false}>
         {(filteredUsers?.length > 0 ? filteredUsers : channel?.members)?.map(
           user => (
             <React.Fragment key={user.userId}>
@@ -79,7 +121,7 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
             </React.Fragment>
           ),
         )}
-      </View>
+      </ScrollView>
     ),
   });
 

@@ -791,7 +791,10 @@
       "clubsCourtsChats":"Clubs & Courts Chats",
       "groupChats":"Group Chats",
       "showFavorites":"Show Favorites",
-      "showMyGroups":"Show My Groups"
+      "showMyGroups":"Show My Groups",
+      "searchMembers":"Search members",
+      "addMembers":"Add members",
+      "showOnlyFriends":"Show Only Friends"
     },
     "resetPassword": {
       "Reset_Password_Header": "Great. You’ve got a couple of options.",

@@ -37,6 +37,7 @@ interface props {
   imageUrl?: string;
   disabled?: boolean;
   gender?: string;
+  handleChatPress: () => void;
 }
 
 const TopBar = ({
@@ -48,6 +49,7 @@ const TopBar = ({
   imageUrl,
   disabled,
   gender,
+  handleChatPress,
 }: props) => {
   const isGuestLogin = isGuestUser();
   const [duprSingles, setDuprSingles] = useState<number | null>(null);
@@ -60,7 +62,7 @@ const TopBar = ({
     (state: RootState) => state.reducer.getUserDetails,
   );
 
-  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false); 
+  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
   const { triggerPaywall } = usePaywall();
 
   useEffect(() => {
@@ -155,11 +157,11 @@ const TopBar = ({
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.topBarIcons}
-          onPress={async () => { 
+          onPress={async () => {
             triggerPaywall({
               offeringKey: PAYWALL_OFFERINGS.CHAT,
               onAlreadySubscribed: () => {
-                setIsComingSoonVisible(true);
+                handleChatPress();
               },
             });
           }}>

@@ -5,10 +5,7 @@ import { styles } from './styles';
 import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
-import {
-  HOME_FEED,
-  SET_STATUS_NAVIGATOR,
-} from '@constants/screens';
+import { HOME_FEED, SET_STATUS_NAVIGATOR } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
@@ -16,7 +13,7 @@ import { RootState } from '@redux/store';
 import { Color } from '@constants/common';
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
-import { AuthRoles  } from '@enums/ENUM';
+import { AuthRoles } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
@@ -64,7 +61,7 @@ const HomeFeed = () => {
   }, [isFocused]);
 
   useEffect(() => {
-    setUserStatus(getStatusNameById(status))
+    setUserStatus(getStatusNameById(status));
   }, [status]);
 
   const dispatch = useDispatch();
@@ -135,6 +132,10 @@ const HomeFeed = () => {
     }
   };
 
+  const _handleChatPress = () => {
+    navigate(screen.MESSAGE_FEED);
+  };
+
   const shouldContentScroll = () => {
     return true;
   };
@@ -151,11 +152,7 @@ const HomeFeed = () => {
   const RenderUI = () => {
     switch (true) {
       case showGuestModal:
-        return (
-          <SignUpModal
-            handleClose={() => setShowGuestModal(false)}
-          />
-        );
+        return <SignUpModal handleClose={() => setShowGuestModal(false)} />;
       default:
         return (
           <View>
@@ -166,7 +163,8 @@ const HomeFeed = () => {
               availabilityText={userStatus}
               navigateToMyAccount={navigateMyAccount}
               imageUrl={userData?.profile_image}
-              gender={userData?.gender ?? ""}
+              gender={userData?.gender ?? ''}
+              handleChatPress={_handleChatPress}
             />
             <ScrollView
               style={globalStyles.flexGrow}
