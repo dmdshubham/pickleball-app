@@ -55,6 +55,7 @@ export interface GameCardItemProps {
   organizerName: string;
   is_Delete_enabled: boolean;
   isShowOptions?: boolean
+  gameStatus?: string
 }
 
 export interface InviteGameCardProps {

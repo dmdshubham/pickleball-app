@@ -88,7 +88,7 @@ const PublicGameCard = ({ item, onPressGameCard }) => {
           />
         </View>
 
-        {item.location_description ? (
+        {item?.location_details?.court_name ? (
           <View style={styles.cardBottom}>
             <View style={styles.footerView}>
               <Location_marker
@@ -97,7 +97,7 @@ const PublicGameCard = ({ item, onPressGameCard }) => {
                 width={Spacing.large2}
               />
               <Text
-                content={item.location_description}
+                content={item?.location_details?.court_name}
                 style={[styles.text, { color: Color.white }]}
               />
             </View>

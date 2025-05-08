@@ -32,7 +32,7 @@ import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
 import Players from '@assets/images/players';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { BracketFormatEnum } from '@enums/ENUM';
+import { BracketFormatEnum, PickupGameStatusType } from '@enums/ENUM';
 
 const GameCard = ({
   gameTitle,
@@ -49,12 +49,30 @@ const GameCard = ({
   organizerName,
   is_Delete_enabled,
   isShowOptions,
+  gameStatus,
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
 
+  const isGameDayCompleted = gameStatus === PickupGameStatusType.GameComplete;
+  const isGameDayStarted = gameStatus === PickupGameStatusType.MatchStarted;
+  const isGameOptInOrCreated =
+    gameStatus === PickupGameStatusType.OptIn ||
+    gameStatus === PickupGameStatusType.PoolsCreated;
+
   const filterOptionsByDelete = (options: any[]) => {
     return options.filter(option => {
-      return option.value !== BracketFormatEnum.DELETE || is_Delete_enabled;
+      const isDelete = option.value === BracketFormatEnum.DELETE;
+      const isEdit = option.value === BracketFormatEnum.EDIT;
+      if (isDelete && !is_Delete_enabled) {
+        return false;
+      }
+      if (
+        isEdit &&
+        (isGameDayCompleted || isGameDayStarted || isGameOptInOrCreated)
+      ) {
+        return false;
+      }
+      return true;
     });
   };
 
