@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import { useEffect, useState } from 'react';
 import { Linking } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -170,11 +169,12 @@ export const useDeepLinkHandler = () => {
         });
       }
     } else if (url?.includes(DeepLinkType.connectFriendByToken)) {
-      const parsedUrl = new URL(url);
-      const token = parsedUrl.searchParams.get('token');
+      const token = url?.split('token=')[1];
       dispatch(connectByFriendsRequest(token)).then(response => {
         if (response?.meta?.requestStatus === Status.FULLFILLED) {
-          navigate(screens.PENDING_INVITE);
+          navigate(screens.USER_PROFILE_NAVIGATOR, {
+            screen: screens.PENDING_INVITE,
+          });
           ShowGlobalToast(ToastEnumType.success);
         } else if (response?.payload?.status === Status.STATUS409) {
           ShowGlobalToast(
@@ -185,11 +185,6 @@ export const useDeepLinkHandler = () => {
           );
         }
       });
-    }else if (url.includes(DeepLinkType.courtDetail)) {
-      const idMatch = url.match(/id=([^&]+)/);
-      if (idMatch && idMatch[CountInt.count1]) {
-        navigate(screens.COURT_INFO, { courtId: idMatch[CountInt.count1] });
-      }
     }
   };
 
