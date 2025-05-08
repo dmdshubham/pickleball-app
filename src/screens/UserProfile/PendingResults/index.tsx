@@ -23,6 +23,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import NoDataComponent from '@components/NoDataComponent';
 import { CountInt, DateFormat } from '@constants/common';
 import { DATE_FORMATS } from '@constants/formats';
+import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 
 const PendingResults = () => {
   const { pendingResultData, pendingResultLoading, getPendingResult } =
@@ -31,9 +32,14 @@ const PendingResults = () => {
   const { pendingResultStatusData, pendingResultStatusChange } =
     usePendingResultStatus();
 
+  const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
+  useEffect(() => {
+    getScoreFormatsList();
+  }, []);
+
   useEffect(() => {
     getPendingResult();
   }, [pendingResultStatusData]);
@@ -118,6 +124,12 @@ const PendingResults = () => {
               PlayerConfirmationStatus.UNDEFINED_CONFIRMATION_STATUS
                 ? PlayerConfirmation.NOT_CONFIRMED
                 : PlayerConfirmation.CONFIRMED;
+            const matchedScoreFormat = scoreFormat.find(
+              format => format.score_format_id == item.score_format_id,
+            );
+            const maxScore = matchedScoreFormat
+              ? matchedScoreFormat.max_score
+              : CountInt.count0;
             return (
               <ResultScoreCard
                 date={moment(item?.date_time).format(DATE_FORMATS.dddDDMMMM)}
@@ -128,6 +140,7 @@ const PendingResults = () => {
                 team2={item?.team2}
                 myResponse={myResponse}
                 myResponseStatus={myPlayerStatus?.status}
+                maxScore={maxScore}
                 onConfirmResult={(val: number) => onConfirmResult(val, item)}
                 gameType={
                   item?.format_id == CountInt.count1

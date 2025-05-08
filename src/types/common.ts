@@ -1099,7 +1099,7 @@ export interface RecordMatchUpdateProps {
 }
 export interface PendingResultDataProps {
   date_time: string;
-  score_format_uuid: string;
+  score_format_id: string;
   recording_game_system_location_Desc: string;
   recording_game_matches: RecordingGameMatch[];
 }
@@ -1137,6 +1137,7 @@ export interface RecordingGameMatch {
   team_one_player_two_confirmed_status: number;
   team_two_player_one_confirmed_status: number;
   team_two_player_two_confirmed_status: number;
+  score_format_id: number;
 }
 
 export interface PlayerStatus {
@@ -1155,7 +1156,7 @@ export interface PendingResultMatchModalItem {
   format_id: string | number;
   matchUUID: string;
   locationName: string;
-  score_format_uuid: string;
+  score_format_id: string;
   allPlayerStatus: PlayerStatus[];
   scores: number[][];
   team1: TeamPlayer[];
