@@ -1,6 +1,9 @@
-import { FlatList, FlatListProps } from 'react-native';
+import { FlatList, FlatListProps, View } from 'react-native';
 import ListItem from './ListItem';
 import { Court } from '../../types/common';
+import EmptyCourt from '@components/EmptyCourt';
+import { t } from 'i18next';
+import { CountInt } from '@constants/common';
 
 interface CourtsListProps {
   filteredData: Court[] | null;
@@ -15,9 +18,10 @@ interface CourtsListProps {
   onEndReached?: FlatListProps<FlatList>['onEndReached'];
   onEndReachedThreshold?: FlatListProps<FlatList>['onEndReachedThreshold'];
   ListFooterComponent?: FlatListProps<FlatList>['ListFooterComponent'];
-  refreshControl?: FlatListProps<FlatList>['refreshControl']
-  scrollEventThrottle?:FlatListProps<FlatList>['scrollEventThrottle']
-  hideDistance?: boolean
+  refreshControl?: FlatListProps<FlatList>['refreshControl'];
+  scrollEventThrottle?: FlatListProps<FlatList>['scrollEventThrottle'];
+  hideDistance?: boolean;
+  loading?: boolean;
 }
 
 const CourtsList = ({
@@ -34,7 +38,8 @@ const CourtsList = ({
   ListFooterComponent,
   refreshControl,
   scrollEventThrottle,
-  hideDistance
+  hideDistance,
+  loading,
 }: CourtsListProps) => {
   return (
     <FlatList
@@ -47,6 +52,13 @@ const CourtsList = ({
       nestedScrollEnabled
       refreshControl={refreshControl}
       scrollEventThrottle={scrollEventThrottle}
+      ListEmptyComponent={
+        <View>
+          {!loading && (
+            <EmptyCourt title={t('Labels.exploreScreen.EmptyCourt')} />
+          )}
+        </View>
+      }
       renderItem={({ item }) => (
         <ListItem
           item={item}
@@ -58,7 +70,11 @@ const CourtsList = ({
           hideDistance={hideDistance}
         />
       )}
-      ListFooterComponent={ListFooterComponent}
+      ListFooterComponent={
+        filteredData && filteredData?.length > CountInt.count0
+          ? ListFooterComponent
+          : null
+      }
     />
   );
 };

@@ -201,7 +201,7 @@ const CourtDetail = ({ setIsEditEnable, activeTabId, setIsShareEnable }) => {
   const handleCheckIn = async () => {
     let statusPayload = {
       status: CountInt.count3,
-      playing_location_id: courtId,
+      playing_location_id: Number(courtId),
     };
     const updateStatusRes = await updateStatus(statusPayload);
     getStatus();

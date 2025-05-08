@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import { useEffect, useState } from 'react';
 import { Linking } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -184,6 +185,11 @@ export const useDeepLinkHandler = () => {
           );
         }
       });
+    }else if (url.includes(DeepLinkType.courtDetail)) {
+      const idMatch = url.match(/id=([^&]+)/);
+      if (idMatch && idMatch[CountInt.count1]) {
+        navigate(screens.COURT_INFO, { courtId: idMatch[CountInt.count1] });
+      }
     }
   };
 

@@ -96,7 +96,10 @@ const Courts = ({
     number[]
   >([]);
   const [selectedNumber, setSelectedNumber] = useState<number>();
-  const [selectedCourtOrClub, setSelectedCourtOrClub] = useState<string[]>([]);
+  const [selectedCourtOrClub, setSelectedCourtOrClub] = useState<string[]>([
+    'club',
+    'court',
+  ]);
   const [selectedAccess, setSelectedAccess] = useState<string>('');
 
   const [totalCourts, setTotalCourts] = useState<number>(0);
@@ -228,6 +231,8 @@ const Courts = ({
     refreshController();
     if (!isGuestLogin) {
       getFavCourt();
+      fetchLocation();
+      pullToRefreshCourt();
     }
     setIsRefreshing(false);
   };
@@ -244,6 +249,12 @@ const Courts = ({
       fetchLocation();
     }
   }, [hasPermission]);
+
+  const pullToRefreshCourt = async () => {
+    if (location) {
+      handleLocationSelect(location);
+    }
+  };
 
   const handleCloseFilter = async () => {
     setIsVisibleGamesNear(false);
@@ -360,86 +371,53 @@ const Courts = ({
           </View>
         )}
         <View style={styles.subContainer}>
-          {(!loading && filteredData?.length === Length.length0) ||
-          filteredData === null ? (
-            <ScrollView
-              refreshControl={
-                <RefreshControl
-                  refreshing={isRefreshing}
-                  onRefresh={onRefresh}
-                  tintColor={Color.white}
-                  colors={[Color.white]}
-                />
-              }>
-              {isListView ? (
-                <View style={styles.noCourtsView}>
-                  <EmptyCourt title={t('Labels.exploreScreen.EmptyCourt')} />
-                </View>
-              ) : (
-                <View style={styles.fullFlex} onLayout={handleLayout}>
-                  <View style={{ ...styles.mapView, height: viewHeight }}>
-                    <CustomMap
-                      location={mapLocation}
-                      radius={radius}
-                      courts={filteredData}
-                      showBottomSheet={true}
-                      isFullScreenMap
-                      favCourtIds={favCourtIds}
-                      isCurrentLocationMarker={false}
-                      setLocation={setLocation}
-                      handleLocationSelect={handleLocationSelect}
+          <View style={styles.fullFlex}>
+            {isListView ? (
+              <View style={styles.listView}>
+                <CourtsList
+                  loading={loading}
+                  filteredData={filteredData}
+                  handleToggleFavourite={handleToggleFavorite}
+                  favCourtIds={favCourtIds}
+                  onPressCall={true}
+                  ListFooterComponent={() => {
+                    return <>{isLoadMore ? <PaginationFooter /> : null}</>;
+                  }}
+                  onEndReached={_handleLoadMore}
+                  onEndReachedThreshold={PointValue.point2}
+                  scrollEnabled
+                  scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
+                  refreshControl={
+                    <RefreshControl
+                      refreshing={isRefreshing}
+                      onRefresh={onRefresh}
+                      tintColor={Color.white}
+                      colors={[Color.white]}
                     />
-                  </View>
-                </View>
-              )}
-            </ScrollView>
-          ) : (
-            <View style={styles.fullFlex}>
-              {isListView ? (
-                <View style={styles.listView}>
-                  <CourtsList
-                    filteredData={filteredData}
-                    handleToggleFavourite={handleToggleFavorite}
+                  }
+                  hideDistance={hideDistance}
+                />
+              </View>
+            ) : (
+              <View style={styles.fullFlex} onLayout={handleLayout}>
+                <View style={{ ...styles.mapView, height: viewHeight }}>
+                  <CustomMap
+                    location={mapLocation}
+                    radius={radius}
+                    courts={filteredData}
+                    showBottomSheet={true}
+                    isFullScreenMap
                     favCourtIds={favCourtIds}
-                    onPressCall={true}
-                    ListFooterComponent={() => {
-                      return <>{isLoadMore ? <PaginationFooter /> : null}</>;
-                    }}
-                    onEndReached={_handleLoadMore}
-                    onEndReachedThreshold={PointValue.point2}
-                    scrollEnabled
-                    scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
-                    refreshControl={
-                      <RefreshControl
-                        refreshing={isRefreshing}
-                        onRefresh={onRefresh}
-                        tintColor={Color.white}
-                        colors={[Color.white]}
-                      />
-                    }
-                    hideDistance={hideDistance}
+                    isCurrentLocationMarker={false}
+                    setLocation={setLocation}
+                    handleLocationSelect={handleLocationSelect}
                   />
                 </View>
-              ) : (
-                <View style={styles.fullFlex} onLayout={handleLayout}>
-                  <View style={{ ...styles.mapView, height: viewHeight }}>
-                    <CustomMap
-                      location={mapLocation}
-                      radius={radius}
-                      courts={filteredData}
-                      showBottomSheet={true}
-                      isFullScreenMap
-                      favCourtIds={favCourtIds}
-                      isCurrentLocationMarker={false}
-                      setLocation={setLocation}
-                      handleLocationSelect={handleLocationSelect}
-                    />
-                  </View>
-                </View>
-              )}
-            </View>
-          )}
+              </View>
+            )}
+          </View>
         </View>
+
         {!location?.latitude && !isLocationFetching && (
           <View style={styles.noLocationContainer}>
             <NoLocationCourt />

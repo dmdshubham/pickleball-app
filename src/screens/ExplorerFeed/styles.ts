@@ -68,6 +68,7 @@ export const styles = StyleSheet.create({
   headerStyle: {
     height: 'auto',
     padding: Spacing.medium4,
+    maxHeight:Height.height80
   },
   toggleBtnContainer: {
     borderWidth: BorderWidth.small1,

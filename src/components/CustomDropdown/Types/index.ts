@@ -14,4 +14,5 @@ export interface DropdownProps {
   headerStyle?: object;
   itemContainer?: object;
   customCardTitleStyle?:object
+  fromExploreFeed?:boolean
 }

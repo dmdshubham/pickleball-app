@@ -26,6 +26,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   headerStyle,
   itemContainer,
   customCardTitleStyle,
+  fromExploreFeed = false,
 }) => {
   const [expanded, setExpanded] = useState(false);
   const [selectedOption, setSelectedOption] = useState(
@@ -85,6 +86,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
         style={{ ...styles.header, ...headerStyle }}
         onPress={toggleExpand}>
         <View style={styles.headerContent}>
+          {fromExploreFeed && selectedOption?.icon}
           <Text content={selectedOption.label} style={styles.headerText} />
           {expanded ? <ArrowUpIcon /> : <ArrowDownIcon />}
         </View>
