@@ -5,8 +5,10 @@ import {
   Color,
   CountInt,
   Durations,
+  Fonts,
   FontSizes,
   Length,
+  Spacing,
   ToastEnumType,
 } from '@constants/common';
 import Text from '@components/Text';
@@ -656,7 +658,10 @@ const BracketPools = ({
                   : gameDayData?.player_count < CountInt.count4
               ) ? (
                 <Text
-                  style={styles.lockOptText}
+                  color={Color.white}
+                  lineHeight={Spacing.large1}
+                  fontFamily={Fonts.sfProRegular}
+                  fontSize={FontSizes.fontMedium1}
                   content={t('Labels.brackets.minimumPlayersAdd', {
                     minimumPlayers:
                       gameFormatTypeId === CountInt.count2 ||
@@ -668,7 +673,10 @@ const BracketPools = ({
                 />
               ) : (
                 <Text
-                  style={styles.lockOptText}
+                  color={Color.white}
+                  lineHeight={Spacing.large1}
+                  fontFamily={Fonts.sfProRegular}
+                  fontSize={FontSizes.fontMedium1}
                   content={'Labels.brackets.lockOptPoolsText'}
                 />
               )}
