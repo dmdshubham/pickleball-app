@@ -115,6 +115,7 @@ const BlockedList = () => {
         setSheetVisible={setAlertModal}
         alertFor={alertFor}
         blockUser={blockUser}
+        titleStyle={styles.alertText}
       />
       {sheetVisible ? (
         <SearchUserForBlock setSheetVisible={setSheetVisible} />
