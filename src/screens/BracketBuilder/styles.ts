@@ -711,6 +711,13 @@ export const editableScoreCardStyles = StyleSheet.create({
     lineHeight: Spacing.large3,
     textAlign: Alignment.center,
   },
+  selectedPickerRoundOptionText:{
+    fontSize: FontSizes.fontMedium1,
+    fontWeight: FontWeight.medium,
+    color: Color.white,
+    fontFamily: Fonts.workSansMedium,
+    lineHeight: Spacing.large3,
+  },
   dottedLines: {
     height: rw(Dimension.xxxSmall1),
     width: rw(Dimension.xxxSmall1),
