@@ -531,7 +531,12 @@ const MyGames = () => {
                     ? item?.upcoming_game_days?.[0]?.start_time
                     : item?.past_game_days?.[0]?.start_time,
                 )}
-                location={item.location_description}
+                gameStatus={
+                  item?.upcoming_game_days?.[CountInt.count0]?.status
+                    ? item?.upcoming_game_days?.[CountInt.count0]?.status
+                    : item?.past_game_days?.[CountInt.count0]?.status
+                }
+                location={item?.location_details?.court_name}
                 onPressOptions={val =>
                   _handleOptionSelect(
                     val,
@@ -649,14 +654,14 @@ const MyGames = () => {
           filledButtonTitle={'Buttons.NO'}
           transparentButtonTitle="Buttons.DELETE"
           buttonDirection={FlexDirection.row}
-          content="Alert.CompletedGameCannotDeleted"
+          content="Alert.deleteConfirmation"
           contentStyle={GameInfoStyles.contentTextStyle}
           modalContainerStyle={GameInfoStyles.alertBoxContainer}
           buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
           <Text
             fontSize={FontSizes.fontSmall4}
             fontFamily={Fonts.interRegular}
-            content="Alert.deleteModalDescription"
+            content="Alert.deleteDescription"
           />
         </CommonAlertModal>
 

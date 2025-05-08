@@ -88,6 +88,7 @@ const ResultScoreCard = ({
   onConfirmResult,
   myResponseStatus,
   gameType,
+  maxScore,
 }: pendingResultScoreCardProps) => {
   const [openConfirmAlert, setOpenConfirmAlert] = useState<boolean>(false);
   const [openDeclineAlert, setOpenDeclineAlert] = useState<boolean>(false);
@@ -188,48 +189,43 @@ const ResultScoreCard = ({
         </View>
 
         <View style={styles.gameScoreWrapper}>
-          {scores.map((scoreSet, index) => {
-            return (
-              <>
-                {scoreSet[index] ? (
-                  <View
-                    key={index}
-                    style={[
-                      styles.multipleScoreBoxStyle,
-                      styles.marginBottomS4,
-                    ]}>
-                    <TouchableOpacity
-                      activeOpacity={Opacity.opacity8}
-                      disabled={true}>
-                      <ScoreInput
-                        onChangeValue={() => {}}
-                        roundType={BracketBuilderEnum.MULTIPLE}
-                        value={scoreSet[0]?.toString()}
-                        maxScore={'11'}
-                        editable={false}
-                      />
-                    </TouchableOpacity>
-                    <Text
-                      fontSize={FontSizes.fontSmall2}
-                      style={styles.dashTextStyle}
-                      content="-"
+          {scores
+            .filter(scoreSet => scoreSet[0] !== null && scoreSet[1] !== null)
+            .map((scoreSet, index) => {
+              return (
+                <View
+                  key={index}
+                  style={[styles.multipleScoreBoxStyle, styles.marginBottomS4]}>
+                  <TouchableOpacity
+                    activeOpacity={Opacity.opacity8}
+                    disabled={true}>
+                    <ScoreInput
+                      onChangeValue={() => {}}
+                      roundType={BracketBuilderEnum.MULTIPLE}
+                      value={scoreSet[0]?.toString() ?? ''}
+                      maxScore={maxScore}
+                      editable={false}
                     />
-                    <TouchableOpacity
-                      activeOpacity={Opacity.opacity8}
-                      disabled={true}>
-                      <ScoreInput
-                        onChangeValue={() => {}}
-                        roundType={BracketBuilderEnum.MULTIPLE}
-                        value={scoreSet[1]?.toString()}
-                        maxScore={'11'}
-                        editable={false}
-                      />
-                    </TouchableOpacity>
-                  </View>
-                ) : null}
-              </>
-            );
-          })}
+                  </TouchableOpacity>
+                  <Text
+                    fontSize={FontSizes.fontSmall2}
+                    style={styles.dashTextStyle}
+                    content="-"
+                  />
+                  <TouchableOpacity
+                    activeOpacity={Opacity.opacity8}
+                    disabled={true}>
+                    <ScoreInput
+                      onChangeValue={() => {}}
+                      roundType={BracketBuilderEnum.MULTIPLE}
+                      value={scoreSet[1]?.toString() ?? ''}
+                      maxScore={maxScore}
+                      editable={false}
+                    />
+                  </TouchableOpacity>
+                </View>
+              );
+            })}
         </View>
 
         <View style={styles.secondTeamWrapper}>

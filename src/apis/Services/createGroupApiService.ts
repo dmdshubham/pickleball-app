@@ -39,3 +39,16 @@ export const createNewGroup = async (param: CreateGroupParamsProps) => {
   const response = await postData(API_ENDPOINTS.CREATE_NEW_GROUP, param);
   return response;
 };
+
+export const updateGroupDetails = async (param: CreateGroupParamsProps) => {
+  const response = await putData(getGroupDetailsById(param?.id ?? ''), {
+    group_name: param?.group_name ?? '',
+    group_image: param?.group_image ?? '',
+  });
+  return response;
+};
+
+export const deleteGroup = async (groupId: string | number) => {
+  const response = await deleteData(getGroupDetailsById(groupId));
+  return response;
+};

@@ -6,6 +6,7 @@ import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { styles } from '../styles';
 import DuprSuccessPopup from '../DuprSuccessPopup';
+import { Timeout } from '@constants/common';
 
 const DuprConnection = ({ route }) => {
   const {
@@ -18,7 +19,7 @@ const DuprConnection = ({ route }) => {
     setAlertModal(true);
     setTimeout(() => {
       closePopup();
-    }, 2000);
+    }, Timeout.timeout2Sec);
   };
 
   const closePopup = () => {

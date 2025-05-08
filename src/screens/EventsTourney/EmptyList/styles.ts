@@ -31,7 +31,7 @@ export default StyleSheet.create({
   },
   message: {
     flex: Flex.flexPoint7,
-    fontFamily: Fonts.workSansRegular,
+    fontFamily: Fonts.workSansMedium,
     color: Color.white,
     fontSize: FontSizes.fontSmall2,
     lineHeight: Height.height16,

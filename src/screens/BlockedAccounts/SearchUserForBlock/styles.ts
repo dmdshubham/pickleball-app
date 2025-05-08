@@ -70,4 +70,10 @@ export const styles = StyleSheet.create({
     color: Color.white,
     alignSelf: Alignment.center,
   },
+  alertText: {
+    color: Color.white,
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Spacing.large3,
+  },
 });

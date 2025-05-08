@@ -85,7 +85,7 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.large2,
     alignItems: Alignment.center,
     borderWidth: BorderWidth.small1,
-    width: windowWidth * 0.25,
+    width: windowWidth * 0.28,
     borderColor: Color.arcticLime,
     justifyContent: Alignment.center,
     paddingHorizontal: Spacing.large1,

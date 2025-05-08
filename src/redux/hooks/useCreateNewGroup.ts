@@ -3,6 +3,8 @@ import { NewGroup } from '@enums/ENUM';
 import {
   getImageUploadLink,
   postCreateGroup,
+  updateExistingGroup,
+  deleteGroupAction,
   clearGroupData,
   setGroupData,
   fetchGroupDetails,
@@ -53,6 +55,15 @@ const useCreateNewGroup = () => {
     });
   };
 
+  const updateGroupApi = (
+    params: CreateGroupParamsProps,
+    callback = () => {},
+  ) => {
+    dispatch(updateExistingGroup(params)).then(() => {
+      callback();
+    });
+  };
+
   const addMemberIntoGroupApi = (member: MyGroupFriendProps) => {
     dispatch(
       addFriendToGroup({
@@ -73,6 +84,12 @@ const useCreateNewGroup = () => {
 
   const fetchGroupDetailsApi = () => {
     dispatch(fetchGroupDetails(groupObj?.id ?? ''));
+  };
+
+  const deleteGroupApi = (callback = () => {}) => {
+    dispatch(deleteGroupAction(groupObj?.id ?? '')).then(() => {
+      callback();
+    });
   };
 
   const updateGroupImageApi = (path: string) => {
@@ -100,8 +117,10 @@ const useCreateNewGroup = () => {
     setGroupInfo,
     updateGroupImageApi,
     createGroupApi,
+    updateGroupApi,
     addMemberIntoGroupApi,
     fetchGroupDetailsApi,
+    deleteGroupApi,
     removeMemberIntoGroupApi,
   };
 };

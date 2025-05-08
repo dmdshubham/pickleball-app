@@ -354,8 +354,8 @@ export enum DateFormat {
   dddd = 'dddd',
   MMM_DD_h_mm_A_z = 'MMM DD h:mm A z',
   dddd_MMMM_DD = 'dddd MMMM DD',
-  hh_mm_ss = 'hh:mm:ss',
- YYYY_MM_DD_HH_mm= 'YYYY-MM-DD HH:mm'
+  HH_mm_ss = 'HH:mm:ss',
+  YYYY_MM_DD_HH_mm = 'YYYY-MM-DD HH:mm',
 }
 
 export enum Alignment {
@@ -918,6 +918,7 @@ export const Timeout = {
   timeout200: 200,
   timeout150: 150,
   timeoutHalfSec: 500,
+  timeout600: 600,
   Timeout700: 700,
   timeout1Sec: 1000,
   timeout2Sec: 2000,

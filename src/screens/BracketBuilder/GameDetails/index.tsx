@@ -707,9 +707,9 @@ const GameDetails = () => {
           setUpdateStatus('');
           setStatusSelected(false);
         }}
-        gameDayDate={moment(gameDayStatusInfo?.gameDayStartDate).format(
-          DateFormat.dddd_MMM_DD,
-        )}
+        gameDayDate={moment(gameDayStatusInfo?.gameDayStartDate)
+          .tz(deviceTimezone)
+          .format(`${DateFormat.dddd_MMM_DD}, ${DateFormat.H_MM_A_Z}`)}
         visible={showUpdateStatusSheet}
         onPressClose={() => {
           setShowUpdateStatusSheet(false);
@@ -840,14 +840,14 @@ const GameDetails = () => {
         filledButtonTitle={'Buttons.NO'}
         transparentButtonTitle="Buttons.DELETE"
         buttonDirection={FlexDirection.row}
-        content="Alert.CompletedGameCannotDeleted"
+        content="Alert.deleteConfirmation"
         contentStyle={GameInfoStyles.contentTextStyle}
         modalContainerStyle={GameInfoStyles.alertBoxContainer}
         buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
         <Text
           fontSize={FontSizes.fontSmall4}
           fontFamily={Fonts.interRegular}
-          content="Alert.deleteModalDescription"
+          content="Alert.deleteDescription"
           lineHeight={Spacing.large2}
           color={Color.white}
         />

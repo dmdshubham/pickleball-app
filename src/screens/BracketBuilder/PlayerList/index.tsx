@@ -24,7 +24,7 @@ import {
 import globalStyles from '@styles/globalStyles';
 import { CHAT_USER_DEFAULT_PIC, CrossIcon } from '@assets/images';
 import { goBack } from '@utils/navUtils';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import Button from '@components/Button';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
@@ -283,6 +283,7 @@ const PlayerList = () => {
       </View>
     );
   };
+  const deviceTimezone = moment.tz.guess();
 
   return (
     <CommonSafeAreaView>
@@ -344,9 +345,9 @@ const PlayerList = () => {
         onPressSaveButton={() => _handleUpdateGameDayStatus()}
         onPressStatusButton={() => setStatusSelected(!statusSelected)}
         isLoading={isLoading}
-        gameDayDate={moment(gameDayStatusInfo?.gameDayStartDate).format(
-          DateFormat.dddd_MMM_DD,
-        )}
+        gameDayDate={moment(gameDayStatusInfo?.gameDayStartDate)
+          .tz(deviceTimezone)
+          .format(`${DateFormat.dddd_MMM_DD}, ${DateFormat.H_MM_A_Z}`)}
         currentStatus={gameDayStatusInfo?.userStatus ?? ''}
       />
     </CommonSafeAreaView>

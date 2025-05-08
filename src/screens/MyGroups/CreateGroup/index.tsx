@@ -1,10 +1,16 @@
 import { StyleSheet, View } from 'react-native';
 import { styles } from './styles';
-import { useState } from 'react';
-import { ButtonRole, Color, CountInt, ToastEnumType } from '@constants/common';
+import { useEffect, useState } from 'react';
+import {
+  ButtonRole,
+  Color,
+  CountInt,
+  Timeout,
+  ToastEnumType,
+} from '@constants/common';
 import Header from '@components/Header';
 import Button from '@components/Button';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, replace } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -28,7 +34,8 @@ const CreateGroup = () => {
     setGroupVal(val);
   };
 
-  const { loading, createGroupApi, imageLink, groupObj } = useCreateNewGroup();
+  const { loading, createGroupApi, updateGroupApi, imageLink, groupObj } =
+    useCreateNewGroup();
 
   const handleEdit = () => {
     setModalVisible(true);
@@ -36,11 +43,21 @@ const CreateGroup = () => {
 
   const handleSubmit = () => {
     if (groupObj) {
-      navigate(GROUP_FRIENDS);
+      updateGroupApi(
+        {
+          id: `${groupObj?.id}`,
+          group_name: groupVal,
+          group_image: imageLink ?? profilePic,
+        },
+        () => {
+          ShowGlobalToast(Labels.newGroup.groupUpdated, ToastEnumType.success);
+          setTimeout(() => goBack(), Timeout.timeout200);
+        },
+      );
     } else {
       createGroupApi({ group_name: groupVal, group_image: imageLink }, () => {
         ShowGlobalToast(Labels.newGroup.groupCreated, ToastEnumType.success);
-        setTimeout(() => navigate(GROUP_FRIENDS), 200);
+        setTimeout(() => replace(GROUP_FRIENDS), Timeout.timeout200);
       });
     }
   };
@@ -49,13 +66,24 @@ const CreateGroup = () => {
     setProfilePic(image);
   };
 
+  useEffect(() => {
+    if (groupObj) {
+      setGroupVal(groupObj.group_name ?? '');
+      setProfilePic(groupObj.group_image ?? '');
+    }
+  }, [groupObj]);
+
   return (
     <CommonSafeAreaView style={styles.container}>
       <Header title={'Buttons.BACK'} goBack={goBack} />
       <View style={styles.subView}>
         <KeyboardAvoidView>
           <Text
-            content={'Labels.myAccount.addNewGroup'}
+            content={
+              groupObj
+                ? 'Labels.myAccount.editGroup'
+                : 'Labels.myAccount.addNewGroup'
+            }
             style={styles.headerStyle}
           />
           <Text
@@ -83,7 +111,7 @@ const CreateGroup = () => {
       </View>
       <View style={styles.saveStyle}>
         <Button
-          title={'Buttons.CREATE'}
+          title={groupObj ? 'Buttons.UPDATE' : 'Buttons.CREATE'}
           role={ButtonRole.primary}
           color={Color.black}
           onPress={() =>

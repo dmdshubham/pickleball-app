@@ -59,6 +59,10 @@ const MyGroupFriend: React.FC<
     if (userData?.uuid !== groupObj?.created_by_uuid) {
       return null;
     }
+
+    if (userData?.uuid === item?.uuid) {
+      return null;
+    }
     if (
       groupObj?.members?.map(member => member?.uuid)?.includes(item?.uuid) &&
       !item?.isGroup

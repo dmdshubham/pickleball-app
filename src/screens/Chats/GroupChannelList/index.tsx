@@ -7,13 +7,12 @@ import {
 import type { GroupChannel } from '@sendbird/chat/groupChannel';
 import { useIIFE } from '@sendbird/uikit-utils';
 import { PushTriggerOption } from '@sendbird/chat';
-
 import { goBack, navigate } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
 import { leaveFromGroup } from '@utils/commonUtils';
 import GroupList from './components/GroupList';
 import GroupOptionModal from './components/GroupOptionModal';
-import { ChatEnum, Color, Fonts, FontSizes, Length } from '@constants/common';
+import { ChatEnum, Color, Fonts, FontSizes } from '@constants/common';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -23,6 +22,8 @@ import Header from '@components/Header';
 import { DirectChatIcon } from '@assets/images/directChatIcon';
 import ToggleSwitch from '@components/ToggleSwitch';
 import Text from '@components/Text';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -37,6 +38,9 @@ const GroupChannelList = () => {
   >();
   const [isMyGroup, setIsMyGroup] = useState(false);
   const userProps = useUserTrackingProps();
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
   const onChangeToggle = async () => {
     if (selectedChannel?.myPushTriggerOption === ChatEnum.off) {
@@ -103,6 +107,10 @@ const GroupChannelList = () => {
           const unreadMessageCount = useIIFE(() =>
             channel.isEphemeral ? 0 : channel?.unreadMessageCount,
           );
+          const channelData = channel?.data ? JSON.parse(channel.data) : {};
+          if (channelData.organiser_id !== userData?.uuid && isMyGroup) {
+            return null;
+          }
           return (
             <Fragment>
               <GroupList

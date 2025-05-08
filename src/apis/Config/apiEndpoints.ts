@@ -61,6 +61,7 @@ const API_ENDPOINTS = {
   LOOKUP_TIMEZONES: '/v1/data/lookup/timezones',
   CONTACT_SUPPORT: '/v1/users/support',
   GHOST_MODE_FRIEND_REQUEST: '/v1/users/friend-request-token',
+  GET_FRIEND_NAME: '/v1/users/friends/names',
   CONNECT_BY_FRIEND_REQUEST: '/v1/users/join-friend-by-token/',
 
   // Game Endpoints :

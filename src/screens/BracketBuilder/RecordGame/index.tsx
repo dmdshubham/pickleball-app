@@ -109,43 +109,47 @@ const RecordGame = () => {
   const [time, setTime] = useState<string | number>('Labels.brackets.now');
   const [date, setDate] = useState<string | number>('Labels.brackets.now');
 
-  const maxDate = moment().endOf(CalendarGameType.DAY).valueOf();
+  const maxDate = moment().format(DateFormat.YYYY_MM_DD);
   const minDate = moment()
     .subtract(CountInt.count1, CalendarGameType.MONTH)
-    .valueOf();
+    .format(DateFormat.YYYY_MM_DD);
 
   const isDisabled = !eventName;
 
-  const convertTimeToUtc = (time: string) => moment(time).utc();
+  const convertTimeToUtc = (time: string) => moment(time).utc().format();
 
   const _handleContinueButton = React.useCallback(() => {
     const currentDate = moment().format(DateFormat.YYYY_MM_DD);
-    const currentTime = moment().format(DateFormat.hh_mm_ss);
+    const currentTime = moment().format(DateFormat.HH_mm_ss);
     const newDate = moment(date).format(DateFormat.YYYY_MM_DD);
-    const newTime = moment(time).format(DateFormat.hh_mm_ss);
+    const newTime = moment(time).format(DateFormat.HH_mm_ss);
     const dateAndTime =
       typeof date === TypeOfKeyEnum.string &&
       typeof time === TypeOfKeyEnum.string
-        ? convertTimeToUtc(`${currentDate}T${currentTime}Z`)
+        ? convertTimeToUtc(`${currentDate} ${currentTime}`)
         : typeof date === TypeOfKeyEnum.number &&
             typeof time === TypeOfKeyEnum.number
-          ? convertTimeToUtc(`${newDate}T${newTime}Z`)
+          ? convertTimeToUtc(`${newDate} ${newTime}`)
           : typeof date === TypeOfKeyEnum.number &&
               typeof time === TypeOfKeyEnum.string
-            ? convertTimeToUtc(`${newDate}T${currentTime}Z`)
-            : date === 'string' && typeof time === TypeOfKeyEnum.number
-              ? convertTimeToUtc(`${currentDate}T${newTime}Z`)
-              : convertTimeToUtc(`${currentDate}T${currentTime}Z`);
-    const courtLocation = get(location?.location_id, '', '');
+            ? convertTimeToUtc(`${newDate} ${currentTime}`)
+            : date === TypeOfKeyEnum.string &&
+                typeof time === TypeOfKeyEnum.number
+              ? convertTimeToUtc(`${currentDate} ${newTime}`)
+              : convertTimeToUtc(`${currentDate} ${currentTime}`);
+
+    const courtLocation = get(location, 'location_id', '');
+    const courtName = get(location, 'court_name', '');
 
     let recordGameParams = {
       title: eventName,
       date_time: dateAndTime,
-      system_location_id: courtLocation,
+      system_location_id: String(courtLocation),
       set_private: true,
       count_in_dupr_ratings: countInDupr,
       format_id: gameFormatId,
       score_format_id: CountInt.count2,
+      location_description: courtName
     };
     try {
       setLoading(true);
