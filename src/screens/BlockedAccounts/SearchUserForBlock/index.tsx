@@ -138,6 +138,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
             setSheetVisible={setAlertModal}
             alertFor={alertFor}
             blockUser={blockUser}
+            titleStyle={styles.alertText}
           />
           <ActivityIndicatorComponent
             style={{

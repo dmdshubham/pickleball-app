@@ -51,7 +51,7 @@ const CreateGroup = () => {
         },
         () => {
           ShowGlobalToast(Labels.newGroup.groupUpdated, ToastEnumType.success);
-          setTimeout(() => replace(GROUP_FRIENDS), Timeout.timeout200);
+          setTimeout(() => goBack(), Timeout.timeout200);
         },
       );
     } else {

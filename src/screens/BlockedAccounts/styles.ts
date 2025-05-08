@@ -125,4 +125,10 @@ export const styles = StyleSheet.create({
     borderWidth: BorderWidth.small1,
     width: windowWidth * 0.34,
   },
+  alertText: {
+    color: Color.white,
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Spacing.large3,
+  },
 });
