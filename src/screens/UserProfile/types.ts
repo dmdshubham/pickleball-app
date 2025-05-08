@@ -65,4 +65,5 @@ export interface pendingResultScoreCardProps {
   onConfirmResult: any;
   myResponseStatus: string;
   gameType: string;
+  maxScore: number;
 }
