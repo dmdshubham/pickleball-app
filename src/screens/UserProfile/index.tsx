@@ -135,8 +135,8 @@ const UserProfile = ({}) => {
   const { sdk, currentUser } = useSendbirdChat();
   const userProps = useUserTrackingProps();
   const route = useRoute();
-  const { userId } = route?.params;
-  const isLoggedinUser = checkIsLoginUser(userId);
+  const userId = route?.params?.userId || userData?.uuid;
+  const isLoggedinUser = checkIsLoginUser(route?.params?.userId);
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [alertModal, setAlertModal] = useState(false);
   const [reportModal, setReportModal] = useState(false);
