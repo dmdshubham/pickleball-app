@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import {
   createGroupChannelListFragment,
   useSendbirdChat,
@@ -22,6 +22,7 @@ import Header from '@components/Header';
 import { DirectChatIcon } from '@assets/images/directChatIcon';
 import Text from '@components/Text';
 import ToggleSwitch from '@components/ToggleSwitch';
+import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -34,9 +35,22 @@ const CourtChannelList = () => {
   const [selectedChannel, setSelectedChannel] = useState<
     GroupChannel | undefined
   >();
-  const [isMyGroup, setIsMyGroup] = useState(false);
+  const [isMyGroup, setIsMyGroup] = useState<boolean>(false);
+  const { favCourtData, getFavCourt } = useFavCourtLocation();
+  const [favLocationId, setFavLocationIds] = useState<number[]>([]);
 
   const userProps = useUserTrackingProps();
+
+  useEffect(() => {
+    getFavCourt();
+  }, []);
+
+  useEffect(() => {
+    const locationIds = favCourtData?.data?.locations?.map(
+      court => court.location_id,
+    );
+    setFavLocationIds(locationIds);
+  }, [favCourtData]);
 
   const onChangeToggle = async () => {
     if (selectedChannel?.myPushTriggerOption === ChatEnum.off) {
@@ -92,6 +106,12 @@ const CourtChannelList = () => {
           });
         }}
         renderGroupChannelPreview={({ channel }) => {
+          const channelData = channel?.data ? JSON.parse(channel.data) : {};
+          const channelLocationId = channelData.location_id;
+          if (isMyGroup && !favLocationId.includes(channelLocationId)) {
+            return null;
+          }
+
           const channelName = channel?.name || Labels.chatFeed.UnnamedGroup;
           const lastMessage =
             channel?.lastMessage?.message || Labels.chatFeed.NoMessages;
