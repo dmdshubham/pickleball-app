@@ -510,7 +510,7 @@ const PickupCreatedGames = () => {
           <TabWithIconAndCalendar
             onPressInvite={() =>
               push(BRACKET_INVITE_PLAYERS, {
-                initialTab: INVITE_PLAYERS_TAB,
+                initialTab: INVITE_FRIENDS_TAB,
                 gameId: gameId,
                 gameDayId: gameDayId,
               })

@@ -114,10 +114,12 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
   },
   eventNameInputStyle: {
-    minHeight: Dimension.xSmall3,
     height: null,
     paddingVertical: Spacing.xxSmall,
     borderBottomWidth: Spacing.xxSmall,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.interRegular,
+    lineHeight: Spacing.large3,
   },
   indicatorComponent: {
     position: Position.absolute,
