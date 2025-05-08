@@ -13,7 +13,13 @@ import {
 } from '@sendbird/uikit-utils';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
-import { ButtonRole, ChatEnum, Color, Percentages } from '@constants/common';
+import {
+  ButtonRole,
+  ChatEnum,
+  Color,
+  Percentages,
+  Timeout,
+} from '@constants/common';
 import ImagePicker from 'react-native-image-crop-picker';
 import Text from '@components/Text';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -39,10 +45,11 @@ const EditChatGroup = () => {
   const { sdk, currentUser } = useSendbirdChat();
   const { channel } = useGroupChannel(sdk, params.channelUrl);
   const [openImageModal, setOpenImageModal] = useState<boolean>(false);
-  const [visible, setVisible] = useState(false);
-  const [searchText, setSearchText] = useState('');
+  const [visible, setVisible] = useState<boolean>(false);
+  const [searchText, setSearchText] = useState<string>('');
   const [groupName, setGroupName] = useState(channel?.name);
-  const [updateCurrentChannel, setUpdateCurrentChannel] = useState(false);
+  const [updateCurrentChannel, setUpdateCurrentChannel] =
+    useState<boolean>(false);
   const forceUpdate = useForceUpdate();
   const userProps = useUserTrackingProps();
   const [filteredUsers, setFilteredUsers] = useState<SendbirdUser[]>([]);
@@ -51,7 +58,7 @@ const EditChatGroup = () => {
   const debouncedSearch = useCallback(
     _.debounce(text => {
       setSearchText(text);
-    }, 600),
+    }, Timeout.timeout600),
     [],
   );
 

@@ -62,7 +62,8 @@ const TopBar = ({
     (state: RootState) => state.reducer.getUserDetails,
   );
 
-  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
+  const [isComingSoonVisible, setIsComingSoonVisible] =
+    useState<boolean>(false);
   const { triggerPaywall } = usePaywall();
 
   useEffect(() => {

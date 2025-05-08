@@ -11,7 +11,7 @@ import SearchBar from '@components/NewSearchBar';
 import styles from './styles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { SendbirdUser } from '@sendbird/uikit-utils';
-import { Color, Fonts, FontSizes } from '@constants/common';
+import { Color, Fonts, FontSizes, Timeout } from '@constants/common';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import { channelCreateStyles } from '../GroupChannelCreate/styles';
 import { ChatUserListProps } from '../types';
@@ -31,7 +31,7 @@ const AddMemberToGroup = ({ route: { params } }: any) => {
   const debouncedSearch = useCallback(
     _.debounce(text => {
       setSearchText(text);
-    }, 600),
+    }, Timeout.timeout600),
     [],
   );
 
