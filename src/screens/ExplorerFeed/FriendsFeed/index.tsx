@@ -150,7 +150,9 @@ const FriendsFeed = () => {
             setSelectedItem={setSelectedItem}
           />
         )}
-        ListEmptyComponent={searchData.data.length > 0 ? null : noFriends}
+        ListEmptyComponent={
+          searchData.data.length > CountInt.count0 ? null : noFriends
+        }
         onMomentumScrollBegin={resetMomentumFlag}
         ListFooterComponent={() =>
           loadingMore ? (
@@ -266,8 +268,6 @@ const FriendsFeed = () => {
         alertFor={'Buttons.YES'}
         followUser={() => {
           setIsShowConfirmation(false);
-          console.log('selectedItem', selectedItem);
-
           onFollow(selectedItem?.userId);
         }}
       />
