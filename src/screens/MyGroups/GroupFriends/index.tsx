@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, StyleSheet, TouchableOpacity, View } from 'react-native';
 import Header from '@components/Header';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, navigate, popToTop } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import SearchBar from '@components/NewSearchBar';
@@ -9,7 +9,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { MyGroupsStyles } from '../styles';
 import MyGroupHeader from '@components/MyGroupHeader';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
-import { CountInt, Durations, ToastEnumType } from '@constants/common';
+import { CountInt, Durations, Timeout, ToastEnumType } from '@constants/common';
 import {
   ADD_GROUP_FRIENDS,
   ADD_NEW_GROUP,
@@ -95,7 +95,7 @@ const GroupsFriends = () => {
     setDeleteVisible(false);
     deleteGroupApi(() => {
       ShowGlobalToast(Labels.newGroup.groupDeleted, ToastEnumType.success);
-      setTimeout(() => goBack(), 200);
+      setTimeout(() => popToTop(), Timeout.timeout200);
     });
   };
 
@@ -116,20 +116,20 @@ const GroupsFriends = () => {
           titleStyle={MyGroupsStyles.headerTitle}
           containerStyle={MyGroupsStyles.headerContainer}
           rightElement={
-            userData?.uuid === groupObj?.created_by_uuid ? (
-              <View style={MyGroupsStyles.topRightHeader}>
-                <TouchableOpacity
-                  onPress={() => navigate(GROUP_CHAT)}
-                  style={MyGroupsStyles.chatOption}>
-                  <ChatIcon />
-                </TouchableOpacity>
+            <View style={MyGroupsStyles.topRightHeader}>
+              <TouchableOpacity
+                onPress={() => navigate(GROUP_CHAT)}
+                style={MyGroupsStyles.chatOption}>
+                <ChatIcon />
+              </TouchableOpacity>
+              {userData?.uuid === groupObj?.created_by_uuid ? (
                 <TouchableOpacity
                   onPress={() => setSheetVisible(true)}
                   style={MyGroupsStyles.moreOptions}>
                   <MoreOptions />
                 </TouchableOpacity>
-              </View>
-            ) : null
+              ) : null}
+            </View>
           }
         />
         <MyGroupHeader {...groupObj} />

@@ -1,10 +1,16 @@
 import { StyleSheet, View } from 'react-native';
 import { styles } from './styles';
 import { useEffect, useState } from 'react';
-import { ButtonRole, Color, CountInt, ToastEnumType } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  CountInt,
+  Timeout,
+  ToastEnumType,
+} from '@constants/common';
 import Header from '@components/Header';
 import Button from '@components/Button';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, replace } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -45,13 +51,13 @@ const CreateGroup = () => {
         },
         () => {
           ShowGlobalToast(Labels.newGroup.groupUpdated, ToastEnumType.success);
-          setTimeout(() => navigate(GROUP_FRIENDS), 200);
+          setTimeout(() => replace(GROUP_FRIENDS), Timeout.timeout200);
         },
       );
     } else {
       createGroupApi({ group_name: groupVal, group_image: imageLink }, () => {
         ShowGlobalToast(Labels.newGroup.groupCreated, ToastEnumType.success);
-        setTimeout(() => navigate(GROUP_FRIENDS), 200);
+        setTimeout(() => replace(GROUP_FRIENDS), Timeout.timeout200);
       });
     }
   };
