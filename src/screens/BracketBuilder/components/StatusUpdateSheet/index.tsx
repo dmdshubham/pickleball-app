@@ -64,7 +64,7 @@ export const StatusUpdateSheet = ({
             />
             <Text
               fontSize={FontSizes.fontMedium1}
-              fontFamily={Fonts.workSansRegular}
+              fontFamily={Fonts.interRegular}
               content={gameDayDate}
               lineHeight={Spacing.large3}
             />
