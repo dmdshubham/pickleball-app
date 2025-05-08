@@ -263,9 +263,8 @@ export interface PlayerSearchModalProps {
   selectedFriends?: [];
   isShowAddButton?: boolean;
   onPressAdd?: (val: FriendsDataPropType) => void;
-  addedPlayers: string[];
+  addedPlayers?: string[];
   isShowUnnamedSub?: boolean;
-  isPickleBallPlayerSearch?: boolean;
 }
 export interface FriendsDataPropType {
   uuid: string;

@@ -7,15 +7,9 @@ export interface TabBarProps {
 }
 export interface UserTopTabProps {
   initialTab: string;
-  userId: string;
-  setIsSearchEnable: () => void;
-  friendListInfo?: [];
+  userId?: string;
   gameId: string;
-  setSelectedFriends: () => void;
   gameDayId?: string;
-  onPressDelete: (val: FriendListTypes) => void;
-  onScanQRCode?: (val: string) => void;
-  setSearchSelectedFriends?: () => void;
 }
 export interface Friend {
   uuid: string;

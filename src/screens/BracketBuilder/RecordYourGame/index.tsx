@@ -911,20 +911,21 @@ const RecordYourGames = () => {
             hideTextContent={false}
             transparentButtonTitle={'Buttons.CANCEL'}
           />
-          <PlayerSearchModal
-            onPressArrowLeft={() => setShowPlayerList(false)}
-            onPressUser={val => {
-              _handleSelectPlayer(val);
-            }}
-            isVisible={showPlayerList}
-            isMultiSelect={false}
-            subPlayerDetails={subPlayerDetails}
-            isShowAddButton={!subPlayerDetails}
-            onPressAdd={val => _handleSelectPlayer(val)}
-            addedPlayers={addedPlayersArray}
-            isShowUnnamedSub={false}
-            isPickleBallPlayerSearch={true}
-          />
+          {showPlayerList && (
+            <PlayerSearchModal
+              onPressArrowLeft={() => setShowPlayerList(false)}
+              onPressUser={val => {
+                _handleSelectPlayer(val);
+              }}
+              isVisible={showPlayerList}
+              isMultiSelect={false}
+              subPlayerDetails={subPlayerDetails}
+              isShowAddButton={!subPlayerDetails}
+              onPressAdd={val => _handleSelectPlayer(val)}
+              addedPlayers={addedPlayersArray}
+              isShowUnnamedSub={false}
+            />
+          )}
         </>
       )}
     </CommonSafeAreaView>

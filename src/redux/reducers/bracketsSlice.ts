@@ -41,6 +41,7 @@ import {
 } from '@screens/BracketBuilder/BracketPools/types';
 import { SubstituteMatchPlayerParams } from '@apis/Types';
 import { RecordResultMatchListPropsTypes } from '../../types/common';
+import { getPickleBallSearchPlayerList } from '@apis/Services/userProfileService';
 
 export interface BracketInitialStateProps {
   loading: boolean;
@@ -447,6 +448,35 @@ export const updateRecordResultMatchScore = createAsyncThunk(
         error,
         sentryEvents.UPDATE_RECORD_GAME_MATCH_SCORE,
       );
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const fetchPickleBallPlayers = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/fetchPickleBallPlayers`,
+  async (
+    options: {
+      currentPage: number;
+      searchQuery?: string;
+      params?: {
+        lat?: number;
+        long?: number;
+        game_id?: number | string;
+        game_day_id?: number | string;
+      };
+    },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await getPickleBallSearchPlayerList(
+        options.searchQuery,
+        options.currentPage,
+        options.params,
+      );
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.PICKLE_BALL_PLAYER_SEARCH);
       return rejectWithValue(error);
     }
   },
