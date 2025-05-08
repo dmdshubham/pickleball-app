@@ -636,7 +636,7 @@ const MatchesList = ({
                   <Text
                     fontFamily={Fonts.sfProRegular}
                     fontSize={FontSizes.fontMedium1}
-                    color={Color.lightWhite}
+                    color={Color.white}
                     content={
                       isOrganizer &&
                       gameDayData?.Status === PickupGameStatusType.PoolsCreated
