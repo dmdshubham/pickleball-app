@@ -166,6 +166,7 @@ export interface CreateRecordGameApiParams {
   count_in_dupr_ratings: boolean;
   format_id: number;
   score_format_id: number;
+  location_description: string
 }
 
 export interface RecordGameSwapPlayerApiParams {
