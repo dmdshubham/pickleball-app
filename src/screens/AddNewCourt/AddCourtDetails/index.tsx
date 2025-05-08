@@ -3,6 +3,7 @@ import CountryCodePicker from '@components/CountryCodePicker';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import {
+  CountInt,
   Dimension,
   Fonts,
   FontSizes,
@@ -363,9 +364,19 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         <View style={styles.inputContainerStyle24}>
           <Input
             value={courtDetails?.number_of_indoor_courts?.toString() || ''}
-            onChangeText={value =>
-              onDetailsChange({ number_of_indoor_courts: Number(value) })
-            }
+            onChangeText={value => {
+              const numValue = Number(value);
+              if (
+                value === '' ||
+                (!isNaN(numValue) &&
+                  numValue >= CountInt.count0 &&
+                  numValue <= CountInt.count100)
+              ) {
+                onDetailsChange({
+                  number_of_indoor_courts: value === '' ? null : numValue,
+                });
+              }
+            }}
             placeholder={'Labels.addCourt.numberPlaceholder'}
             label={'Labels.addCourt.NumberOfIndoreCourt'}
             containerStyle={styles.innerInputStyle}
@@ -381,9 +392,19 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         <View style={styles.inputContainerStyle24}>
           <Input
             value={courtDetails?.number_of_outdoor_courts?.toString() || ''}
-            onChangeText={value =>
-              onDetailsChange({ number_of_outdoor_courts: Number(value) })
-            }
+            onChangeText={value => {
+              const numValue = Number(value);
+              if (
+                value === '' ||
+                (!isNaN(numValue) &&
+                  numValue >= CountInt.count0 &&
+                  numValue <= CountInt.count100)
+              ) {
+                onDetailsChange({
+                  number_of_outdoor_courts: value === '' ? null : numValue,
+                });
+              }
+            }}
             keyboardType={KeyboardType.NUMBER_PAD}
             placeholder={'Labels.addCourt.numberPlaceholder'}
             label={'Labels.addCourt.NumberOfOutdoorCourt'}

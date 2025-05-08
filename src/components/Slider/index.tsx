@@ -114,7 +114,6 @@ const Slider = ({
     setTrackWidth(e.nativeEvent.layout.width);
   };
 
-  // Render step markers if step is greater than 10
   const renderStepMarkers = () => {
     if (step <= 10) return null;
 
@@ -123,7 +122,8 @@ const Slider = ({
 
     for (let i = 0; i < numSteps; i++) {
       const stepValue = min + i * step;
-      if (stepValue <= max) {
+
+      if (stepValue <= max && stepValue !== min && stepValue !== max) {
         const position = ((stepValue - min) / (max - min)) * trackWidth;
         markers.push(
           <View

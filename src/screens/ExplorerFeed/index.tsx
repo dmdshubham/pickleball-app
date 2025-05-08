@@ -217,6 +217,7 @@ const ExploreFeed = ({ route }) => {
             itemContainer={styles.itemContainer}
             headerStyle={styles.headerStyle}
             customCardTitleStyle={styles.cardItemStyle}
+            fromExploreFeed={true}
           />
           {renderTabContent()}
         </View>

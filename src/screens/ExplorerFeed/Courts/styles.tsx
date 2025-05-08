@@ -4,9 +4,11 @@ import {
   BorderRadius,
   Color,
   Dimension,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
+  Height,
   Spacing,
   windowHeight,
 } from '@constants/common';
@@ -31,7 +33,7 @@ export const styles = StyleSheet.create({
     flex: Dimension.xxxxSmall2,
   },
   listView: {
-    height: windowHeight,
+    height: windowHeight - Height.height100,
     paddingHorizontal: Spacing.medium4,
     paddingBottom: Dimension.xxSmall1,
     flex: Dimension.xxxxSmall2,
@@ -41,6 +43,9 @@ export const styles = StyleSheet.create({
     flexGrow: Dimension.xxxxSmall2,
   },
   noCourtsView: {
+    flexGrow: Flex.flex1,
+    height: windowHeight,
+    flex: Dimension.xxxxSmall2,
     marginHorizontal: Spacing.large3,
   },
   listFooterStyle: {

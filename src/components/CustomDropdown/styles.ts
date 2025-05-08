@@ -29,7 +29,7 @@ export default StyleSheet.create({
     color: Color.white,
     fontSize: FontSizes.fontMedium1,
     lineHeight: Height.height24,
-    marginRight: Spacing.medium2,
+    marginHorizontal: Spacing.medium2,
     fontWeight: FontWeight.medium,
   },
   overlay: {
