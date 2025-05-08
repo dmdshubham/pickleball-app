@@ -136,7 +136,7 @@ const FriendsFeed = () => {
     <View style={styles.listView}>
       <FlatList
         style={globalStyles.marginTop16}
-        data={searchData ? searchData.data : []}
+        data={searchData?.data ? searchData.data : []}
         renderItem={({ item }) => (
           <ProfileStatusCard
             item={changeFriendObj(
@@ -151,7 +151,7 @@ const FriendsFeed = () => {
           />
         )}
         ListEmptyComponent={
-          searchData.data.length > CountInt.count0 ? null : noFriends
+          searchData?.data?.length > CountInt.count0 ? null : noFriends
         }
         onMomentumScrollBegin={resetMomentumFlag}
         ListFooterComponent={() =>
