@@ -23,6 +23,7 @@ import { CHAT_USER_DEFAULT_PIC, PlusBlack } from '@assets/images';
 import {
   BracketBuilderEnum,
   BracketFormatEnum,
+  PickupGameStatusType,
   RecordGameStatusEnum,
   Status,
 } from '@enums/ENUM';
@@ -118,8 +119,7 @@ const RecordYourGames = () => {
   const recordGameUuid = get(recordGameMatchList?.results, 'uuid', '');
   const recordGameName = get(recordGameMatchList?.results, 'title', '');
   const isRecordGameComplete =
-    recordGameMatchList?.results?.status ===
-    RecordGameStatusEnum.RecordGameComplete
+    recordGameMatchList?.results?.status === PickupGameStatusType.GameComplete
       ? true
       : false;
 
