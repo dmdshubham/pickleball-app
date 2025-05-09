@@ -1143,10 +1143,14 @@
       "sendRequest": "Friend request sent successfully.",
       "deleteRequest": "Friend request deleted successfully.",
       "unfriendUser": "User unfriend successfully.",
+      "blockSuccess": "User blocked successfully.",
+      "unblockSuccess": "User unblocked successfully.",
       "createPlayNowLocationRequire": "Public Create & Play Now game require a location",
       "scheduledPickupGamesLocationRequire": "Public Scheduled Pickup Games require a location",
       "exclamationError": "Error!",
       "addPlayerToEnterScore": "Scores can not be entered untill all players are added.",
+      "canNotSendFriendRequest": "You do not have access to send a friend request to this player.",
+      "canNotChat": "You do not have access to chat with this player.",
       "friendRequestSentSuccessfully": "Friend request sent successfully!"
     }
   },

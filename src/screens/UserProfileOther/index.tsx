@@ -127,9 +127,11 @@ const UserProfileOther = ({}) => {
     setShowIndicator(true);
     const userDataRes = await getUserProfileDetails(userId);
     setUserData(userDataRes);
-    if(userDataRes?.get_user_response){
+    if (userDataRes?.get_user_response) {
       setData(userDataRes?.get_user_response);
-      setIsDuprConnected(userDataRes?.get_user_response.dupr_id !== "" ? true : false )
+      setIsDuprConnected(
+        userDataRes?.get_user_response.dupr_id !== '' ? true : false,
+      );
     }
     setIsBlocked(userDataRes?.is_blocked);
     setShowIndicator(false);
@@ -144,7 +146,7 @@ const UserProfileOther = ({}) => {
 
   const unfollowUser = () => {
     setAlertModal(false);
-    handleFollow();
+    openConfirmUnfriend();
   };
   const blockUser = () => {
     if (isBlocked) {
@@ -152,8 +154,19 @@ const UserProfileOther = ({}) => {
     } else {
       handleBlockUser(userId);
     }
-    setIsBlocked(prevBlockState => !prevBlockState);
     setAlertModal(false);
+    ShowGlobalToast(
+      isBlocked ? 'Labels.toast.unblockSuccess' : 'Labels.toast.blockSuccess',
+      ToastEnumType.success,
+    );
+    const updatedUserData = {
+      ...userData,
+      friend_request_by_me: false,
+      friend_request_by_user: false,
+      is_friend: false,
+    };
+    setUserData(updatedUserData);
+    setIsBlocked(prevBlockState => !prevBlockState);
   };
 
   const reportUser = (groupDescription?: string) => {
@@ -165,16 +178,6 @@ const UserProfileOther = ({}) => {
     setAlertModal(false);
   };
 
-  // const onPressUnfollow = () => {
-  //   setSheetVisible(false);
-  //   if (data?.is_followed) {
-  //     setAlertFor(t('Labels.contacts.unfollow'));
-  //     setAlertModal(true);
-  //   } else {
-  //     handleFollow();
-  //   }
-  // };
-
   const onPressBlock = () => {
     setSheetVisible(false);
     setAlertFor(
@@ -185,17 +188,20 @@ const UserProfileOther = ({}) => {
 
   const onPressReport = () => {
     setSheetVisible(false);
-      navigate(screens.HELP_SUPPORT, {
-        isForReportUser: true,
-        userDetail: {
-          name: getUserFullName(),
-          email: data?.email ?? '',
-          uuid: data?.uuid ?? '',
-        },
-      });
+    navigate(screens.HELP_SUPPORT, {
+      isForReportUser: true,
+      userDetail: {
+        name: getUserFullName(),
+        email: data?.email ?? '',
+        uuid: data?.uuid ?? '',
+      },
+    });
   };
 
   const onClickMessage = async () => {
+    if (isBlocked) {
+      ShowGlobalToast('Labels.toast.canNotChat', ToastEnumType.error);
+    } else {
     const params: SendbirdGroupChannelCreateParams = {
       invitedUserIds: [currentUser?.userId, userId],
       name: ChatEnum.PrivateChat,
@@ -212,6 +218,7 @@ const UserProfileOther = ({}) => {
       screenName: USER_PROFILE,
       channel: channel,
     });
+  }
   };
 
   const replaceToGroupChannelScreen = (channel: SendbirdGroupChannel) => {
@@ -220,24 +227,40 @@ const UserProfileOther = ({}) => {
 
   const handleFollow = () => {
     if (!userData.is_friend) {
+    if (isBlocked) {
+      ShowGlobalToast(
+        'Labels.toast.canNotSendFriendRequest',
+        ToastEnumType.error,
+      );
+    } else {
       followUser(userId); // Send Friend Request
       const updatedUserData = {
         ...userData,
         friend_request_by_me: true,
-        friend_request_date: new Date()
+        friend_request_date: new Date(),
       };
       setUserData(updatedUserData);
       ShowGlobalToast('Labels.toast.sendRequest', ToastEnumType.success);
+    }
     } else {
-      const updatedUserData = {
-        ...userData,
-        is_friend: false,
-      };
-      setUserData(updatedUserData);
-      dispatch(removeFriend(userId));
-      ShowGlobalToast('Labels.toast.unfriendUser', ToastEnumType.success);
+      openUnfriendConfirmation();
     }
     getUserProfileDetails(userId);
+  };
+
+  const openUnfriendConfirmation = () => {
+    setAlertFor(t('Buttons.UNFRIEND'));
+    setAlertModal(true);
+  };
+
+  const openConfirmUnfriend = () => {
+    const updatedUserData = {
+      ...userData,
+      is_friend: false,
+    };
+    setUserData(updatedUserData);
+    dispatch(removeFriend(userId));
+    ShowGlobalToast('Labels.toast.unfriendUser', ToastEnumType.success);
   };
 
   const onPressSetting = () => {
@@ -256,15 +279,23 @@ const UserProfileOther = ({}) => {
   const getAddress = () => {
     var completeAddress = '';
     if (data) {
-      const { city = '', state_abbreviation = '', country_abbreviation = '' } = data;
+      const {
+        city = '',
+        state_abbreviation = '',
+        country_abbreviation = '',
+      } = data;
       if (city) {
         completeAddress += city;
       }
       if (state_abbreviation) {
-        completeAddress += completeAddress ? `, ${state_abbreviation}` : state_abbreviation;
+        completeAddress += completeAddress
+          ? `, ${state_abbreviation}`
+          : state_abbreviation;
       }
       if (country_abbreviation) {
-        completeAddress += completeAddress ? `, ${country_abbreviation}` : country_abbreviation;
+        completeAddress += completeAddress
+          ? `, ${country_abbreviation}`
+          : country_abbreviation;
       }
     }
     return completeAddress;
@@ -324,8 +355,8 @@ const UserProfileOther = ({}) => {
   };
 
   const getUserFullName = () => {
-    return `${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''} ${data?.name_suffix ?? ''}`
-  }
+    return `${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''} ${data?.name_suffix ?? ''}`;
+  };
   return (
     <CommonSafeAreaView style={styles.container}>
       {!data ||
@@ -376,10 +407,7 @@ const UserProfileOther = ({}) => {
             </TouchableOpacity>
           </View>
           <View style={styles.addressContainer}>
-            <Text
-              content={getUserFullName()}
-              style={styles.userNameFont}
-            />
+            <Text content={getUserFullName()} style={styles.userNameFont} />
             <Text
               content={
                 data?.dob
@@ -508,19 +536,35 @@ const UserProfileOther = ({}) => {
             ]}>
             <DuprMenuItem
               icon={<DuprDoublesIcon />}
-              count={fixUserDuprRating(isDuprConnected ? data?.dupr_doubles : data?.self_skill_doubles ? data?.self_skill_doubles?.title : 0)}
+              count={fixUserDuprRating(
+                isDuprConnected
+                  ? data?.dupr_doubles
+                  : data?.self_skill_doubles
+                    ? data?.self_skill_doubles?.title
+                    : 0,
+              )}
               label={Labels.ratings.Doubles}
               isSelfRating={!isDuprConnected}
             />
             <DuprMenuItem
               icon={<DuprSinglesIcon />}
-              count={fixUserDuprRating(isDuprConnected ? data?.dupr_singles : data?.self_skill_singles ? data?.self_skill_singles?.title : 0)}
+              count={fixUserDuprRating(
+                isDuprConnected
+                  ? data?.dupr_singles
+                  : data?.self_skill_singles
+                    ? data?.self_skill_singles?.title
+                    : 0,
+              )}
               label={Labels.ratings.Singles}
               isSelfRating={!isDuprConnected}
             />
             <DuprMenuItem
               icon={<DuprSkinySinglesIcon />}
-              count={fixUserDuprRating(data?.self_skill_skinny_singles ? data?.self_skill_skinny_singles?.title : 0)}
+              count={fixUserDuprRating(
+                data?.self_skill_skinny_singles
+                  ? data?.self_skill_skinny_singles?.title
+                  : 0,
+              )}
               label={Labels.ratings.Skinny_Singles}
               isSelfRating={true}
             />
