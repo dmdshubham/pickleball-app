@@ -198,6 +198,7 @@ const CourtDetail = ({ setIsEditEnable, activeTabId, setIsShareEnable }) => {
     Clipboard.setString(courtDetails?.full_address);
     ShowGlobalToast('Address Copied!', ToastEnumType.success);
   };
+
   const handleCheckIn = async () => {
     let statusPayload = {
       status: CountInt.count3,
@@ -211,6 +212,10 @@ const CourtDetail = ({ setIsEditEnable, activeTabId, setIsShareEnable }) => {
       players_count_checkedin:
         (courtDetails?.players_count_checkedin || CountInt.count0) +
         CountInt.count1,
+      players_checkedin: [
+        ...(courtDetails?.players_checkedin ?? []),
+        userData.uuid,
+      ],
     };
     setCourtDetails(updatedDetail);
   };
@@ -229,6 +234,9 @@ const CourtDetail = ({ setIsEditEnable, activeTabId, setIsShareEnable }) => {
         courtDetails?.players_count_checkedin > CountInt.count0
           ? courtDetails?.players_count_checkedin - CountInt.count1
           : courtDetails?.players_count_checkedin,
+      players_checkedin: courtDetails?.players_checkedin?.filter(
+        uuid => uuid !== userData?.uuid,
+      ),
     };
     setCourtDetails(updatedDetail);
   };

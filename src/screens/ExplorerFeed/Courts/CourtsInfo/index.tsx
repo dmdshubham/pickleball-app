@@ -4,8 +4,8 @@ import Header from '@components/Header';
 import { courtTabId, TabId } from '@screens/BracketBuilder/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { goBack, navigate } from '@utils/navUtils';
-import { useState } from 'react';
-import { SafeAreaView, Share, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { BackHandler, SafeAreaView, Share, View } from 'react-native';
 import {
   CourtDetailLink,
   tabsForCourtInfo,
@@ -55,6 +55,7 @@ const CourtsInfo = () => {
             courtId={courtId}
             setIsEditEnable={setIsEditEnable}
             setIsShareEnable={setIsShareEnable}
+            activeTabId={activeTabId}
           />
         );
       case CourtDetailTabsEnum.chat:
@@ -65,12 +66,16 @@ const CourtsInfo = () => {
   };
 
   const handleBack = () => {
-    navigate(screens.GAME_FEED);
-    setTimeout(() => {
-      navigate(screens.EXPLORE_FEED, {
-        tabName: Labels.exploreScreen.CourtAndClub,
-      });
-    }, Timeout.timeout0);
+    if (activeTabId === CourtDetailTabsEnum.details) {
+      navigate(screens.GAME_FEED);
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.CourtAndClub,
+        });
+      }, Timeout.timeout0);
+    } else {
+      setActiveTabId(CourtDetailTabsEnum.details);
+    }
   };
 
   const handleShare = async () => {
@@ -79,6 +84,21 @@ const CourtsInfo = () => {
       message: link,
     });
   };
+
+  useEffect(() => {
+    const onBackPress = () => {
+      handleBack();
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      onBackPress,
+    );
+
+    return () => backHandler.remove();
+  }, []);
+
   return (
     <SafeAreaView style={styles.mainContainer}>
       <Header

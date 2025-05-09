@@ -25,7 +25,7 @@ const ComingUp: React.FC = () => {
         <Text
           content="Labels.common.featureNextDescription"
           fontFamily={Fonts.sfProRegular}
-          fontSize={rf(FontSizes.fontSmall2)}
+          fontSize={rf(FontSizes.fontMedium1)}
           color={Color.lightWhite}
         />
       </View>

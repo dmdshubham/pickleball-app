@@ -1,102 +1,111 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
+import { getLocationByID } from '@apis/Services/courtsApiService';
+import NoCourtIcon from '@assets/images/court/noCourt';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import Button from '@components/Button';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
-import { scheduleCourt } from '../../../../data/DummyDataList';
-import React, { useEffect, useState } from 'react';
-import { FlatList, SafeAreaView, ScrollView, View } from 'react-native';
-import { styles } from './style';
 import {
   ButtonRole,
   Color,
   Fonts,
   FontSizes,
   FontWeight,
-  Percentages,
   Spacing,
 } from '@constants/common';
-import globalStyles from '@styles/globalStyles';
-import Button from '@components/Button';
-import ComingSoonModal from '@components/ComingSoonModal';
-import NoCourtIcon from '@assets/images/court/noCourt';
-import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, SCHEDULE_COURT } from '@constants/screens';
-import { getLocationByID } from '@apis/Services/courtsApiService';
-import { CourtDetails } from '../types';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { formatTimeWithZone } from '@utils/commonUtils';
-import { LocationAvailability } from '@screens/AddNewCourt/CreateSchedule/type';
-import { useSelector } from 'react-redux';
+import { useFocusEffect } from '@react-navigation/native';
 import { RootState } from '@redux/store';
-import { sentryCaptureException } from '@analytics/sentryAnalytics';
-import { sentryEvents } from '@analytics/sentryEvents';
+import { LocationAvailability } from '@screens/AddNewCourt/CreateSchedule/type';
+import globalStyles from '@styles/globalStyles';
+import { formatTimeWithZone } from '@utils/commonUtils';
+import { navigate } from '@utils/navUtils';
+import React, { FC, useCallback, useState } from 'react';
+import { FlatList, ListRenderItem, View } from 'react-native';
+import { useSelector } from 'react-redux';
+import { CourtDetails, CourtScheduleProps } from '../types';
+import { styles } from './style';
 
-const CourtSchedule = ({ courtId, setIsEditEnable, setIsShareEnable }) => {
+export type GroupedAvailability = LocationAvailability[];
+
+const CourtSchedule: FC<CourtScheduleProps> = ({
+  courtId,
+  setIsEditEnable,
+  setIsShareEnable,
+  activeTabId,
+}) => {
   const [courtDetails, setCourtDetails] = useState<CourtDetails>();
   const [locationData, setLocationData] = useState<CourtDetails>();
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
-  useEffect(() => {
-    const fetchLocationDetails = async () => {
-      try {
-        const data = await getLocationByID(courtId);
-        const locationData = data?.location?.[0];
-        setLocationData(locationData);
-        const availabilitiesByDayArray =
-          locationData?.location_availabilities?.reduce((acc, availability) => {
-            const { day } = availability;
-            let group = acc.find(group => group[0]?.day === day);
-            if (group) {
-              group.push(availability);
-            } else {
-              acc.push([availability]);
-            }
-            return acc;
-          }, [] as LocationAvailability[][]);
+  useFocusEffect(
+    useCallback(() => {
+      const fetchLocationDetails = async () => {
+        try {
+          const data = await getLocationByID(courtId);
+          const locationData = data?.location?.[0];
+          setLocationData(locationData);
+          const availabilitiesByDayArray =
+            locationData?.location_availabilities?.reduce(
+              (acc, availability) => {
+                const { day } = availability;
+                let group = acc.find(group => group[0]?.day === day);
+                if (group) {
+                  group.push(availability);
+                } else {
+                  acc.push([availability]);
+                }
+                return acc;
+              },
+              [] as LocationAvailability[][],
+            );
 
-        setCourtDetails(availabilitiesByDayArray);
-      } catch (err) {
-        sentryCaptureException(err, sentryEvents.GET_LOCATION_DETAILS);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    setIsEditEnable(false);
-    setIsShareEnable(false);
-    fetchLocationDetails();
-  }, [courtId]);
+          setCourtDetails(availabilitiesByDayArray);
+        } catch (err) {
+          sentryCaptureException(err, sentryEvents.GET_LOCATION_DETAILS);
+        } finally {
+          setIsLoading(false);
+        }
+      };
 
-  const renderSchedule = ({ item }) => {
-    return (
-      <View style={styles.constainerBg}>
-        <View style={styles.headerContainer}>
+      setIsEditEnable(false);
+      setIsShareEnable(false);
+      fetchLocationDetails();
+    }, [courtId, activeTabId]),
+  );
+
+  const renderSchedule: ListRenderItem<GroupedAvailability> = ({ item }) => (
+    <View style={styles.constainerBg}>
+      <View style={styles.headerContainer}>
+        <Text
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontMedium1}
+          style={globalStyles.header3}
+          content={item?.[0]?.day}
+        />
+      </View>
+      <View style={styles.itemContainer}>
+        {item?.map(time => (
           <Text
+            key={time?.ID}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
             style={globalStyles.header3}
-            content={item?.[0]?.day}
+            content={
+              formatTimeWithZone(time?.start_time) +
+              ' - ' +
+              formatTimeWithZone(time?.end_time)
+            }
           />
-        </View>
-        <View style={styles.itemContainer}>
-          {item?.map(time => (
-            <Text
-              key={time?.ID}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium1}
-              style={globalStyles.header3}
-              content={
-                formatTimeWithZone(time?.start_time) +
-                ' - ' +
-                formatTimeWithZone(time?.end_time)
-              }
-            />
-          ))}
-        </View>
+        ))}
       </View>
-    );
-  };
+    </View>
+  );
 
   const handleCreateCourt = () => {
     navigate(ADD_COURT_NAVIGATOR, {
