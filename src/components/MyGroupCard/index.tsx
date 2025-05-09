@@ -47,10 +47,12 @@ const MyGroupCard: React.FC<MyGroupCardProps> = item => {
             content={`${item?.member_images?.length ?? CountInt.count0} ${t('Labels.homeFeed.Friends')}`}
           />
         </View>
-        <OverlappingProfileCircles
-          images={item?.member_images ?? []}
-          imageDimension={Dimension.xSmall1}
-        />
+        {(item?.member_images ?? [])?.length > CountInt.count0 ? (
+          <OverlappingProfileCircles
+            images={item?.member_images ?? []}
+            imageDimension={Dimension.xSmall1}
+          />
+        ) : null}
         <RightChevron
           color={Color.white}
           height={Height.height14}
