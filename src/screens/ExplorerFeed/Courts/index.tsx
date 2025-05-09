@@ -291,9 +291,9 @@ const Courts = ({
           radius: sliderValue,
           fav: favCourtIds,
         };
-        if (isUser) {
-          courtParams.is_user_flag = true;
-        }
+        // if (isUser) {
+        //   courtParams.is_user_flag = true;
+        // }
         setIsLoadMore(true);
         dispatch(getCourts(courtParams))
           .then(res => {
