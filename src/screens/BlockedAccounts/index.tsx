@@ -15,11 +15,11 @@ import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import SearchUserForBlock from './SearchUserForBlock';
-import { Labels } from '@constants/labels';
-import { Color, CountInt } from '@constants/common';
+import { Color } from '@constants/common';
 import { clearBlockUserState } from '@screens/UserProfile/reducers/blockUserSlice';
 import { clearUnblockUserState } from '@screens/UserProfile/reducers/unblockUserSlice';
 import PlusBlackHeader from '@assets/images/plusBlackHeader';
+import NoDataComponent from '@components/NoDataComponent';
 
 const BlockedList = () => {
   const { t } = useTranslation();
@@ -88,25 +88,22 @@ const BlockedList = () => {
         keyExtractor={(item, index) => index?.toString()}
         contentContainerStyle={styles.listContainer}
         ItemSeparatorComponent={renderSeparator}
+        ListEmptyComponent={
+          loading ? null : (
+            <NoDataComponent noDataText="Labels.contacts.noBlockedListFound" />
+          )
+        }
         ListHeaderComponent={
-          <>
+          <View>
             <Text
               content={'Labels.contacts.blockedAccounts'}
-              style={styles.noUserFound}
-              numberOfLines={1}
+              style={styles.headText}
             />
-            {blockUserList?.length === CountInt.count0 ? (
-              <Text
-                content={'Labels.contacts.noBlockedListFound'}
-                style={[styles.noUserFound, styles.noTopSpace]}
-                numberOfLines={1}
-              />
-            ) : null}
             <Text
-              content={Labels.myAccount.blockedAccountDesc}
-              style={[styles.headerDesc, styles.marginBottom]}
+              content={'Labels.myAccount.blockedAccountDesc'}
+              style={[styles.descText, styles.marginBtm]}
             />
-          </>
+          </View>
         }
         style={styles.innerContainer}
       />

@@ -131,4 +131,19 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium3,
     lineHeight: Spacing.large3,
   },
+  headText: {
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    color: Color.arcticLime,
+  },
+  descText: {
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    lineHeight: Height.height24,
+    marginTop: Spacing.medium1,
+  },
+  marginBtm: {
+    marginBottom: Spacing.large2,
+  },
 });
