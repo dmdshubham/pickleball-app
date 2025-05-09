@@ -13,13 +13,6 @@ import HomeAdBanner from '@screens/HomeFeed/HomeAdBanner';
 const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
   return (
     <View style={globalStyles.flex1}>
-      <Text
-        content={'Labels.setStatus.You_Not_Looking'}
-        fontFamily={Fonts.workSansRegular}
-        fontSize={FontSizes.fontMedium1}
-        style={styles.youNotLooking}
-      />
-
       <View style={styles.notPlaying}>
         {adData && adData.image_url ? (
           <AdView
@@ -31,6 +24,12 @@ const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
         ) : (
           <>
             <NotPlaying />
+            <Text
+              content={'Labels.setStatus.You_Not_Looking'}
+              fontFamily={Fonts.workSansRegular}
+              fontSize={FontSizes.fontMedium1}
+              style={styles.youNotLooking}
+            />
             <HomeAdBanner />
           </>
         )}

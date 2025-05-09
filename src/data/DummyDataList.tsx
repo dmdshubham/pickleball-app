@@ -931,7 +931,7 @@ export const schedulePickupGames = [
     id: 2,
     title: 'Round Robin',
     description:
-      'Has players or teams competing against each other, with points scored per win.',
+      'Doubles or singles compete against each other, accumulating leaderboard stats.',
     CardIcon: RoundRobinIcon,
   },
   {
