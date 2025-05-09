@@ -1,6 +1,6 @@
 import NotPlaying from '@assets/images/notPlaying';
 import AdView from '@components/AdView';
-import { Fonts, FontSizes, Height } from '@constants/common';
+import { Fonts, FontSizes, Height, Spacing } from '@constants/common';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import React from 'react';
@@ -13,13 +13,6 @@ import HomeAdBanner from '@screens/HomeFeed/HomeAdBanner';
 const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
   return (
     <View style={globalStyles.flex1}>
-      <Text
-        content={'Labels.setStatus.You_Not_Looking'}
-        fontFamily={Fonts.workSansRegular}
-        fontSize={FontSizes.fontMedium1}
-        style={styles.youNotLooking}
-      />
-
       <View style={styles.notPlaying}>
         {adData && adData.image_url ? (
           <AdView
@@ -31,7 +24,15 @@ const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
         ) : (
           <>
             <NotPlaying />
-            <HomeAdBanner />
+            <Text
+              content={'Labels.setStatus.You_Not_Looking'}
+              fontFamily={Fonts.workSansRegular}
+              fontSize={FontSizes.fontMedium1}
+              style={styles.youNotLooking}
+            />
+            <View style={styles.addBanner}>
+              <HomeAdBanner />
+            </View>
           </>
         )}
       </View>

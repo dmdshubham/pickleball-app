@@ -67,15 +67,12 @@ const SetStatusAvailable = ({
   };
 
   return (
-    <KeyboardAvoidView
-      styles={globalStyles.flex1}
-      iosSpacing={Spacing.spacing70}>
-      <>
-        <View style={globalStyles.marginTop16} />
-        <SetStatusToggle
-          setVisibility={setVisibility}
-          visibility={visibility}
-        />
+    <>
+      <View style={globalStyles.marginTop16} />
+      <SetStatusToggle setVisibility={setVisibility} visibility={visibility} />
+      <KeyboardAvoidView
+        styles={[globalStyles.flex1]}
+        iosSpacing={Spacing.spacing70}>
         <FlatList
           data={flatListData}
           style={styles.container}
@@ -104,22 +101,22 @@ const SetStatusAvailable = ({
             </>
           )}
         />
-        <View style={styles.bottomSpace}>
-          <OnboardingFooter
-            isNextDisable={saveDisabled}
-            nextTitle={Buttons.SAVE}
-            backTitle={
-              currentStep === CourtAndTimeListType.COURTS
-                ? Buttons.CANCEL
-                : Buttons.BACK
-            }
-            onBackPress={() => onBackPress()}
-            onNextPress={() => onNextPress()}
-            role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
-          />
-        </View>
-      </>
-    </KeyboardAvoidView>
+      </KeyboardAvoidView>
+      <View style={styles.bottomSpace}>
+        <OnboardingFooter
+          isNextDisable={saveDisabled}
+          nextTitle={Buttons.SAVE}
+          backTitle={
+            currentStep === CourtAndTimeListType.COURTS
+              ? Buttons.CANCEL
+              : Buttons.BACK
+          }
+          onBackPress={() => onBackPress()}
+          onNextPress={() => onNextPress()}
+          role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
+        />
+      </View>
+    </>
   );
 };
 
