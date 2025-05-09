@@ -172,9 +172,11 @@ const GroupsFriends = () => {
           style={ownStyle.subView}
           data={filteredFriends}
           renderItem={renderItem}
-          ListEmptyComponent={() => (
-            <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />
-          )}
+          ListEmptyComponent={() =>
+            loading || loadingFriends ? null : (
+              <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />
+            )
+          }
           keyExtractor={item => `${item.uuid}`}
         />
         {loading || loadingFriends ? (

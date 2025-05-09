@@ -108,9 +108,11 @@ const AddGroupsFriends = () => {
           style={ownStyle.subView}
           data={filteredFriends}
           renderItem={renderItem}
-          ListEmptyComponent={() => (
-            <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />
-          )}
+          ListEmptyComponent={() =>
+            friendsLoading || loadingFriends ? null : (
+              <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />
+            )
+          }
           keyExtractor={item => `${item.uuid}`}
           onMomentumScrollBegin={resetMomentumFriends}
           onEndReached={() => handleLoadMoreFriends()}
