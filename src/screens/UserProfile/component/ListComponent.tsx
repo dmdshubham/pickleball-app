@@ -30,11 +30,10 @@ const ListComponent = ({
   onPressButton1,
   onPressButton2,
 }: ListComponentProps) => {
-
   const openUserDetails = () => {
     push(USER_PROFILE_OTHER, {
       userId: item.uuid,
-    })
+    });
   };
   return (
     <TouchableOpacity onPress={openUserDetails} style={styles.container}>
@@ -64,6 +63,9 @@ const ListComponent = ({
             item?.city,
             item?.state,
             item?.time_ago_hours,
+            item?.state_abbreviation,
+            item?.country,
+            item?.country_abbreviation,
           )}
         />
         <View style={[styles.btnContainer, { marginTop: Spacing.small2 }]}>

@@ -1008,12 +1008,37 @@ export function decodeJWTPayload(
 export const fixUserDuprRating = (rating: number) => {
   return !rating ? Labels.myAccount.noRatingInShort : String(rating);
 };
+const getAddress = (
+  city,
+  state,
+  timeAgoHours,
+  stateAbbreviation,
+  country,
+  countryAbbreviation,
+) => {
+  const cityVal = city;
+  const stateVal = state ? stateAbbreviation : '';
+  const countryVal = country ? countryAbbreviation : '';
+
+  return [cityVal, stateVal, countryVal].filter(Boolean).join(', ');
+};
+
 export const getLocationAndTime = (
   city?: string,
   state?: string,
   timeAgoHours?: string,
+  stateAbbreviation,
+  country,
+  countryAbbreviation,
 ): string => {
-  const location = city && state ? `${city}, ${state}` : state || city || '';
+  const location = getAddress(
+    city,
+    state,
+    timeAgoHours,
+    stateAbbreviation,
+    country,
+    countryAbbreviation,
+  );
   const time = timeAgoHours ? timeAgoShort(timeAgoHours) : 'now';
 
   return location ? `${location} • ${time}` : time;
@@ -1122,11 +1147,13 @@ export const isvalidPhone = (txt: string) => {
   } else {
     return false;
   }
-}
+};
 
-export const formatTimeWithZone = (time24h :string) => {
+export const formatTimeWithZone = (time24h: string) => {
   const today = moment().format(DateFormat.YYYY_MM_DD);
   const fullTime = `${today} ${time24h}`;
 
-  return moment.tz(fullTime, DateFormat.YYYY_MM_DD_HH_mm, deviceTimeZone).format(DateFormat.H_MM_A_Z);
+  return moment
+    .tz(fullTime, DateFormat.YYYY_MM_DD_HH_mm, deviceTimeZone)
+    .format(DateFormat.H_MM_A_Z);
 };

@@ -265,6 +265,9 @@ const Friends = () => {
               item?.city,
               item?.state,
               item?.time_ago_hours,
+              item?.state_abbreviation,
+              item?.country,
+              item?.country_abbreviation
             )}
           />
         </TouchableOpacity>
