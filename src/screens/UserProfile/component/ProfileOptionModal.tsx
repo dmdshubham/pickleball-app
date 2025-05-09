@@ -110,6 +110,7 @@ const ProfileOptionModal = ({
     <CustomBottomSheet
       visible={isSheetVisible}
       containerStyle={styles.sheetStyle}
+      closeActionSheet={true}
       onClose={() => setSheetVisible(false)}>
       <View
         style={[styles.userItem, { justifyContent: Alignment.space_between }]}>
