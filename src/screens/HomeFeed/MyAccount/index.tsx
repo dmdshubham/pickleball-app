@@ -1,7 +1,7 @@
 import { useCallback, useState, useEffect } from 'react';
 import { FlatList, View } from 'react-native';
 import Superwall from '@superwall/react-native-superwall';
-import { Logout, TabFifthIcon } from '@assets/images';
+import { Logout } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import User from '@assets/images/user';
@@ -26,7 +26,6 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import Header from '@components/Header';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { finalVersion } from '@utils/commonUtils';
-import { Color, Height } from '@constants/common';
 
 const MyAccount = () => {
   const { t } = useTranslation();
@@ -37,16 +36,6 @@ const MyAccount = () => {
     { image: <User />, label: 'Labels.myAccount.yourProfile' },
     { image: <Settings />, label: 'Labels.myAccount.account' },
     { image: <Frame />, label: 'Labels.myAccount.subscription' },
-    {
-      image: (
-        <TabFifthIcon
-          color={Color.greyDark}
-          height={Height.height24}
-          width={Height.height24}
-        />
-      ),
-      label: 'Labels.myAccount.groups',
-    },
     { image: <PrivacyPolicy />, label: 'Labels.myAccount.privacyPolicy' },
     {
       image: <TermAndCondition />,
@@ -84,9 +73,6 @@ const MyAccount = () => {
         break;
       case 'Labels.myAccount.subscription':
         navigate(screens.SUBSCRIPTION);
-        break;
-      case 'Labels.myAccount.groups':
-        navigate(screens.MY_GROUPS);
         break;
       case 'Labels.myAccount.termAndConditions':
         navigateToWebPage({
