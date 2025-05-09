@@ -7,28 +7,19 @@ import {
   Color,
   CountInt,
   DateFormat,
-  Flex,
   MapRadius,
-  SkillLevelRange,
   Timeout,
-  windowHeight,
 } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import { ArrowRight } from '@assets/images';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import Filters from '@components/Filters';
-import { GameFilterData } from './filterGameData';
 import SignUpModal from '@components/SignUpModal';
 import { useTranslation } from 'react-i18next';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
-import {
-  BRACKET_PICKUP_PICKLEBALL,
-  EXPLORE_FEED,
-  GAME_DETAILS,
-} from '@constants/screens';
+import { BRACKET_PICKUP_PICKLEBALL, EXPLORE_FEED, GAME_DETAILS } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -42,7 +33,6 @@ import {
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { Affirmatives, SliderValues } from '@enums/ENUM';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
@@ -62,7 +52,6 @@ import { getCurrentPosition } from '@utils/commonUtils';
 import { requestPermission } from '@utils/authUtils';
 import GameFilters from '@components/Filters/GameFilters';
 
-// eslint-disable-next-line complexity
 const GameFeed = () => {
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
@@ -71,28 +60,31 @@ const GameFeed = () => {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [selectedDate, setSelectedDate] = useState<DateData>();
   const [dateAndTime, setDateAndTime] = useState<string>('Labels.brackets.now');
-  const [pageCount, setPageCount] = useState<number>(CountInt.count1);
+  const [pageCount, setPageCount] = useState<Number>(CountInt.count1);
   const [requestLoadMore, setRequestLoadMore] = useState<boolean>(false);
   const [askLocationPermission, setAskLocationPermission] = useState(false);
   const [showPermissionGranted, setShowPermissionGranted] = useState(false);
   const [isLocationAccessPopupOpened, setIsLocationAccessPopupOpened] =
     useState(false);
   const [selectedGameTypes, setSelectedGameTypes] = useState<number[]>([]);
+  const [ageRange, setAgeRange] = useState<number[]>([]);
+  const [ratingRange, setRatingRange] = useState<number[]>([]);
+  const [isDuprCountMatches, setIsDuprCountMatches] = useState(false);
+  const [searchText, setSearchText] = useState<string>('');
+  const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
+  useFetchLocation({ setLocation });
+  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
+  const userProps = useUserTrackingProps();
 
+  const [sliderValue, setSliderValue] = useState(SliderValues.DEFAULT);
   const isGuestLogin = isGuestUser();
-  const [ratingRangeData, setRatingRangeData] = useState(
-    JSON.parse(JSON.stringify(SkillLevelRange)),
-  );
-  const [skillLevel, setSkillLevel] = useState<{ min?: string; max?: string }>({
-    min: '',
-    max: '',
-  });
 
   const [count, setCount] = useState(0);
   const [date, setDate] = useState(moment().format(DateFormat.ddd_MMM_DD));
   const [dateForm, setDateForm] = useState(
     moment().utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
   );
+
   const {
     data,
     getNearByGame,
@@ -153,20 +145,29 @@ const GameFeed = () => {
   }, [hasPermission]);
 
   useEffect(() => {
-    if (location) {
-      const params = {
-        page: CountInt.count1,
-        limit: CountInt.count10,
-        date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
-      };
-
-      if (location?.latitude) {
-        (params.lat = location?.latitude), (params.long = location?.longitude);
-      }
-
-      getNearByGame(params);
+    if (location && !isLocationSelected) {
+      getFilteredGames(location);
     }
-  }, [date, location]);
+  }, [date, location, searchText]);
+
+  useEffect(() => {
+    if (selectedLocation && selectedLocation.latitude) {
+      getFilteredGames(selectedLocation);
+    }
+  }, [selectedLocation]);
+
+  const getFilteredGames = (location, pageNum = CountInt.count1) => {
+    const filterParams = getFilterParams()
+    const params = {
+      page: pageNum,
+      limit: CountInt.count10,
+      date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      lat: location?.latitude,
+      long: location?.longitude,
+      filterParam: filterParams,
+    };
+    getNearByGame(params);
+  }
 
   useFocusEffect(
     useCallback(() => {
@@ -194,35 +195,13 @@ const GameFeed = () => {
     setCount(days);
   };
 
-  useFetchLocation({ setLocation });
-  const { searchedLocation, handleLocationSelect } = useHandleLocationSelect();
-  const userProps = useUserTrackingProps();
+ 
 
-  const { userData } = useGetUserDetails();
-  const { willing_to_travel_miles } = userData ?? {};
-
-  const [sliderValue, setSliderValue] = useState(
-    willing_to_travel_miles ?? SliderValues.MIN,
-  );
   useEffect(() => {
     setRequestLoadMore(false);
   }, [data]);
-  useEffect(() => {
-    if (searchedLocation) {
-      setLocation(searchedLocation);
-    }
-  }, [searchedLocation]);
 
-  const clearFilter = () => {
-    GameFilterData.map(filters => {
-      const filterContent = filters.content.map(filterOption => {
-        filterOption.isSelected = false;
-        return filterOption;
-      });
-      filters.content = filterContent;
-      return filters;
-    });
-  };
+
 
   const createGame = () => {
     if (isGuestLogin) {
@@ -242,27 +221,34 @@ const GameFeed = () => {
     }
   };
 
-  const handleClose = () => {
-    // getFilteredCourtList(location);
-    setIsVisibleGamesFilter(false);
-  };
-
-  const getFilteredCourtList = location => {
+  const getFilterParams = () => {
     let filterParam = '';
-    GameFilterData.map(filters => {
-      filters.content.map(filterOption => {
-        if (filterOption.isSelected) {
-          filterParam += `&${filters.apiKey}=${filterOption.apiValue}`;
-        }
-      });
-    });
-    if (skillLevel.min) {
-      // if Skill selected
-      filterParam += `&skill_min_level=${skillLevel.min}&skill_max_level=${skillLevel.max}`;
+    if(sliderValue){
+      filterParam += `&radius=${Math.floor(sliderValue)}`;
     }
-    if (location?.latitude && location?.longitude) {
-      const extraParam = `radius=${sliderValue}${filterParam}`;
+    if(searchText && !isLocationSelected){
+      filterParam += `&search=${searchText}`;
     }
+    if(ageRange?.length){
+      filterParam += `&age_from=${ageRange[0]}&age_to=${ageRange[1]}`;
+    }
+    if(ratingRange?.length){
+      filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
+    }
+    if(selectedGameTypes?.length){
+      selectedGameTypes.map((gameType)=>{
+        filterParam += `&format_ids=${gameType}`;
+      })
+    }
+    if(isDuprCountMatches){
+      filterParam += `&is_dupr=${isDuprCountMatches}`;
+    }
+    return filterParam;
+  }
+
+  const handleClose = () => {
+    setIsVisibleGamesFilter(false);
+    getFilteredGames(location)
   };
 
   const { t } = useTranslation();
@@ -290,21 +276,9 @@ const GameFeed = () => {
     }
   };
 
-  const listFooterComponent = () => {
-    return <View style={globalStyles.listBottomView} />;
-  };
-
   const handleLoadMore = () => {
     if (!isLoadingMore && hasMore) {
-      const params = {
-        page: page + CountInt.count1,
-        limit: CountInt.count10,
-        date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
-      };
-      if (location?.latitude) {
-        (params.lat = location?.latitude), (params.long = location?.longitude);
-      }
-      getNearByGame(params);
+      getFilteredGames(location, page + CountInt.count1)
     }
   };
 
@@ -324,7 +298,8 @@ const GameFeed = () => {
   ) => {
     if (isGuestLogin) {
       setShowGuestModal(true);
-    } else {
+    }
+    else{
       navigate(GAME_DETAILS, {
         gameId: gameId,
         isOrganizer: isOrganizer,
@@ -335,24 +310,18 @@ const GameFeed = () => {
   };
 
   const renderGame = ({ item }) => {
-    return (
-      <PublicGameCard
-        item={item}
-        onPressGameCard={() =>
-          onPressGameCard(
-            item?.uuid,
-            item?.is_organizer,
-            item?.next_game_day_id,
-          )
-        }
-      />
-    );
+    return <PublicGameCard 
+      item={item} 
+      onPressGameCard={()=>onPressGameCard(item?.uuid, item?.is_organizer, item?.next_game_day_id)} 
+    />;
   };
 
   const listViewContent = () => (
     <View style={styles.listView}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={openMySchedule} style={styles.headerView}>
+        <TouchableOpacity
+        onPress={openMySchedule}
+         style={styles.headerView}>
           <Text
             content="Labels.homeFeed.MySchedule"
             style={styles.headingText}
@@ -366,7 +335,6 @@ const GameFeed = () => {
           />
         </TouchableOpacity>
       </View>
-
       <FlatList
         contentContainerStyle={globalStyles.marginTop16}
         style={styles.marginBottom200}
@@ -386,17 +354,15 @@ const GameFeed = () => {
 
   const mapViewContent = () => {
     return (
-      <View style={styles.mapView}>
-        <CustomMap
-          location={location}
-          radius={MapRadius}
-          courts={[]}
-          showBottomSheet={true}
-          favCourtIds={[]}
-          isFullScreenMap={true}
-          isCurrentLocationMarker={false}
-        />
-      </View>
+      <CustomMap
+        location={location}
+        radius={MapRadius}
+        courts={[]}
+        showBottomSheet={true}
+        favCourtIds={[]}
+        isFullScreenMap={true}
+        isCurrentLocationMarker={false}
+      />
     );
   };
 
@@ -409,6 +375,8 @@ const GameFeed = () => {
         toggleListOrMapView={setIsListView}
         isListView={isListView}
         placeholder={'Labels.exploreScreen.SearchGames'}
+        setSearchText={setSearchText}
+        setIsLocationSelected={setIsLocationSelected}
       />
       {loading ? (
         <ActivityIndicatorComponent
@@ -433,23 +401,18 @@ const GameFeed = () => {
         </>
       )}
       {isVisibleGamesFilter ? (
-        // <Filters
-        //   filterData={GameFilterData}
-        //   handleClose={handleClose}
-        //   SkillLevelRangeData={ratingRangeData}
-        //   setRatingRangeData={setRatingRangeData}
-        //   isMultiSelection={true}
-        //   sliderValue={sliderValue}
-        //   setSliderValue={setSliderValue}
-        //   setSkillLevel={setSkillLevel}
-        //   clearFilter={clearFilter}
-        // />
-        <GameFilters
+        <GameFilters 
           sliderValue={sliderValue}
           setSliderValue={setSliderValue}
           handleClose={handleClose}
           selectedGameTypes={selectedGameTypes}
           setSelectedGameTypes={setSelectedGameTypes}
+          selectedAgeRange={ageRange}
+          setAgeRange={setAgeRange}
+          selectedRatingRange={ratingRange}
+          setRatingRange={setRatingRange}
+          isDuprCountMatches={isDuprCountMatches}
+          setIsDuprCountMatches={setIsDuprCountMatches}
         />
       ) : null}
       {showGuestModal ? (
