@@ -291,6 +291,7 @@ const MyGames = () => {
         routeFrom: MY_GAMES,
         recordGameId: gameId,
         recordGameType: format_id === CountInt.count1 ? 'Doubles' : 'Singles',
+        isOrganizer: isOrganizer
       });
     } else {
       navigate(GAME_DETAILS, {
