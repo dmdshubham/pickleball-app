@@ -218,8 +218,10 @@ const SetStatus = ({ route }: SetStatusProps) => {
             />
           </View>
           {renderContent(tabName)}
-          {tabName !== 'Labels.setStatus.LookingToPlay' ? (
-            <View style={styles.bottomSpace}>
+        </View>
+        {tabName !== 'Labels.setStatus.LookingToPlay' ? (
+          <View style={styles.bottomSpace}>
+            <View style={styles.footerStyle}>
               <OnboardingFooter
                 backTitle={Buttons.CANCEL}
                 nextTitle={getNextTitle()}
@@ -228,8 +230,8 @@ const SetStatus = ({ route }: SetStatusProps) => {
                 role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
               />
             </View>
-          ) : null}
-        </View>
+          </View>
+        ) : null}
       </CommonSafeAreaView>
     </View>
   );

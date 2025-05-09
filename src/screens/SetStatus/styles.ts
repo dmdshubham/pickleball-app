@@ -43,11 +43,11 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.medium4,
   },
   bottomSpace: {
-    height: Dimension.xxxLarge1,
+    height: Dimension.dimension120,
     backgroundColor: Color.chineseBlack,
     position: Position.absolute,
-    bottom: Dimension.xxxxSmall1,
     width: Percentages.percent110,
+    bottom: Spacing.xxSmall,
   },
   crossIconStyle: {
     justifyContent: Alignment.center,
@@ -56,5 +56,11 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     marginTop: Spacing.medium2,
+  },
+  footerStyle: {
+    bottom: Spacing.xLarge4,
+    position: Position.absolute,
+    width: Percentages.percent90,
+    alignItems: Alignment.center,
   },
 });

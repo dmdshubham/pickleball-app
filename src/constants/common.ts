@@ -245,6 +245,7 @@ export enum Dimension {
   xxxxLarge1 = 96,
   xxxxLarge2 = 100,
   dimension110 = 110,
+  dimension120 = 120,
   dimension125 = 125,
   dimension129 = 129,
   dimension140 = 140,
