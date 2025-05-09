@@ -30,7 +30,6 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
     radius ? `radius_in_meters=${calculateRadiusInMeter(radius)}` : '',
     params?.page ? `page=${params.page}` : '',
     limit ? `limit=${limit}` : '',
-    // params?.is_user_flag ? `is_user_flag=${params?.is_user_flag}` : '',
 
     amenities?.length ? `amenities=${amenities.join(',')}` : '',
     surfaceFeatures?.length
