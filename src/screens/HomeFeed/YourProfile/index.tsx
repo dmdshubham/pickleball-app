@@ -200,11 +200,11 @@ const getCallingCode = () => {
 }
 
 const getCallingId = () => {
-  countryCode?.map((code) => {
-    if(selectedCountry?.split(' ')[1] == code?.international_country_calling_code) {
-      return code?.id
-    }
-  })
+  const matchedCode = countryCode?.find(code => selectedCountry === code?.value);
+
+
+  return matchedCode?.id;
+
 }
 
   const updateUserDetails = () => {

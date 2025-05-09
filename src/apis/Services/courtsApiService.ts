@@ -30,7 +30,6 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
     radius ? `radius_in_meters=${calculateRadiusInMeter(radius)}` : '',
     params?.page ? `page=${params.page}` : '',
     limit ? `limit=${limit}` : '',
-    params?.is_user_flag ? `is_user_flag=${params?.is_user_flag}` : '',
 
     amenities?.length ? `amenities=${amenities.join(',')}` : '',
     surfaceFeatures?.length
@@ -77,7 +76,10 @@ export const postCourtDetails = async params => {
 };
 
 export const updateCourtDetail = async params => {
-  const response = await putData(`${LOCATION_ENDPOINT}/${params?.location_id}`, params);
+  const response = await putData(
+    `${LOCATION_ENDPOINT}/${params?.location_id}`,
+    params,
+  );
   return response;
 };
 
@@ -123,6 +125,9 @@ export const getStateAPI = async params => {
 };
 
 export const getCourtPlayers = async (playerIds: string) => {
-  const response = await postData(`${API_ENDPOINTS.COURT_CHECK_IN_PLAYERS}`, playerIds);
+  const response = await postData(
+    `${API_ENDPOINTS.COURT_CHECK_IN_PLAYERS}`,
+    playerIds,
+  );
   return response;
 };
