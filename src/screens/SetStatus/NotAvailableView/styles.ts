@@ -4,6 +4,7 @@ import {
   Color,
   Alignment,
   Dimension,
+  Position,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -11,9 +12,9 @@ export const styles = StyleSheet.create({
     color: Color.lightGrey,
     marginTop: Spacing.large2,
   },
-  notPlaying: { 
-    flex: Dimension.xxxxSmall2, 
-    justifyContent: Alignment.center, 
+  notPlaying: {
+    flex: Dimension.xxxxSmall2,
     alignItems: Alignment.center,
   },
+  addBanner: { position: Position.absolute, bottom: Spacing.xxxxLarge4 },
 });

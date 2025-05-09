@@ -1,6 +1,6 @@
 import NotPlaying from '@assets/images/notPlaying';
 import AdView from '@components/AdView';
-import { Fonts, FontSizes, Height } from '@constants/common';
+import { Fonts, FontSizes, Height, Spacing } from '@constants/common';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import React from 'react';
@@ -30,7 +30,9 @@ const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
               fontSize={FontSizes.fontMedium1}
               style={styles.youNotLooking}
             />
-            <HomeAdBanner />
+            <View style={styles.addBanner}>
+              <HomeAdBanner />
+            </View>
           </>
         )}
       </View>
