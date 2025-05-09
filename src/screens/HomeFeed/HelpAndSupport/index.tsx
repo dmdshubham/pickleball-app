@@ -24,18 +24,26 @@ import { useRoute } from '@react-navigation/native';
 import useReportUser from '@screens/UserProfile/hooks/useReportUser';
 
 const HelpAndSupport = () => {
-  const [supportVal, setSupportVal] = useState('');
-  const [supportError, setSupportError] = useState('');
-  const [alertModal, setAlertModal] = useState(false);
+  const [supportVal, setSupportVal] = useState<string>('');
+  const [supportError, setSupportError] = useState<string>('');
+  const [alertModal, setAlertModal] = useState<boolean>(false);
+
   const { t } = useTranslation();
   const route = useRoute();
   const { isForReportUser = false, userDetail } = route?.params;
-  const { callContactSupport, loading, contactSupportData, error } =
-    useContactSupport();
+  const {
+    callContactSupport,
+    loading,
+    contactSupportData,
+    callResetContactSupport,
+  } = useContactSupport();
   const { handleReportUser, reportUserData, clearReportUserStateData } =
     useReportUser();
   const state = useSelector((state: RootState) => state);
   const { userData } = state?.reducer?.getUserDetails;
+  const [emailVal, setEmailVal] = useState<boolean>(
+    isForReportUser ? userDetail?.email : userData?.email,
+  );
 
   const handleOnChange = (val: string) => {
     setSupportError('');
@@ -46,12 +54,15 @@ const HelpAndSupport = () => {
     if (contactSupportData?.success) {
       setAlertModal(true);
     }
+
+    callResetContactSupport();
   }, [contactSupportData]);
 
   useEffect(() => {
     if (reportUserData?.success) {
       setAlertModal(true);
     }
+
     clearReportUserStateData();
   }, [reportUserData]);
 
@@ -83,8 +94,8 @@ const HelpAndSupport = () => {
             />
           ) : null}
           <Input
-            value={isForReportUser ? userDetail?.email : userData?.email}
-            onChangeText={() => {}}
+            value={emailVal}
+            onChangeText={setEmailVal}
             label={'Labels.common.Email'}
             containerStyle={[styles.containerStyle, styles.normalInput]}
             style={[styles.inputConatiner, styles.normalInput]}

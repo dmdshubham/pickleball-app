@@ -330,8 +330,7 @@ const CourtSchedule: React.FC = () => {
           Timeout.timeout3Sec,
         );
         handleResetSchedule();
-        const newLocationId = resp?.location_id;
-        navigate(screens.COURT_INFO, { courtId: newLocationId });
+        goBack();
       }
     } catch (error) {}
   };

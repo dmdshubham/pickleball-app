@@ -64,3 +64,9 @@ export interface CourtDetails  {
   latitude?: number;
   longitude?: number;
 }
+export interface CourtScheduleProps {
+  courtId: number | string;
+  setIsEditEnable: (value: boolean) => void;
+  setIsShareEnable: (value: boolean) => void;
+  activeTabId: string;
+}

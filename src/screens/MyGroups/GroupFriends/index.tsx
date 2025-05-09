@@ -160,7 +160,6 @@ const GroupsFriends = () => {
               searchText={searchText}
               handleSearch={val => handleSearch(val)}
               placeHolder={t('Labels.homeFeed.SearchFriends')}
-              autoFocus={true}
               isNumberAccept={true}
               style={MyGroupsStyles.searchBox}
               titleStyle={MyGroupsStyles.searchTitle}
