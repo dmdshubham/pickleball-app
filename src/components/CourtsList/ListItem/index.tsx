@@ -21,7 +21,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { isGuestUser } from '@utils/authRoles';
 import { navigate } from '@utils/navUtils';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Image, View } from 'react-native';
 import { createStyles } from '../../../screens/ProfileFavCourts/styles';
 import { Court } from '../../../types/common';
@@ -81,6 +81,13 @@ const ListItem = ({
     }
   };
 
+  const totalCourts = useMemo(() => {
+    return (
+      (item?.number_of_indoor_courts || 0) +
+      (item?.number_of_outdoor_courts || 0)
+    );
+  }, [item?.number_of_indoor_courts, item?.number_of_outdoor_courts]);
+
   return (
     <TouchableOpacity onPress={toggleSelectedItem}>
       <Card cardStyle={styles.overrideCardStyle}>
@@ -123,13 +130,10 @@ const ListItem = ({
                   style={styles.playingText}
                 />
               </View>
-              {item?.total_courts > Length.length0 && (
+              {totalCourts > Length.length0 && (
                 <View style={styles.courtItemContainer}>
                   <CourtIcon />
-                  <Text
-                    content={`${item?.total_courts} Courts`}
-                    style={styles.text}
-                  />
+                  <Text content={`${totalCourts} Courts`} style={styles.text} />
                 </View>
               )}
               {item?.surface_and_features && (
