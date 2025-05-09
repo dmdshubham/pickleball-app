@@ -124,9 +124,13 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
             ItemSeparatorComponent={() => <View style={styles.sepreterView} />}
             onEndReachedThreshold={0.5}
             onEndReached={handleLoadMore}
-            ListEmptyComponent={() => (
-              <NoDataComponent noDataText={'Labels.homeFeed.NoUserForBlock'} />
-            )}
+            ListEmptyComponent={() =>
+              loadingMore ? null : (
+                <NoDataComponent
+                  noDataText={'Labels.homeFeed.NoUserForBlock'}
+                />
+              )
+            }
             onMomentumScrollBegin={resetMomentumFlag}
             style={styles.innerContainer}
             ListFooterComponent={() =>

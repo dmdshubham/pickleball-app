@@ -425,7 +425,7 @@
       "NoNews": "Huh.. Looks like there is no news at the moment. Try back later.",
       "NoPlayer": "No players available for a game right now",
       "NoFriends": "No friends available right now",
-      "NoUserForBlock": "There are no users to block right now.",
+      "NoUserForBlock": "No results. Modify your search and try again.",
       "NoGroups": "There are no groups right now.",
       "LessThanHour": "Less than an hour ago",
       "Games_near_you": "Games nearby",
@@ -625,6 +625,7 @@
       "sentRequestOn": "You sent a friend request on",
       "receivedRequest": "You’ve received a friend request",
       "friendSince": "Friends since",
+      "blockedAccountDesc": "Anywhere you can search for a player in PBGO blocked accounts will not be able to search for you. In addition their accounts will not show when you search.",
       "subscriptionScreen": {
         "YourSubscription": "Your subscription",
         "subscriptions": "Subscriptions",
