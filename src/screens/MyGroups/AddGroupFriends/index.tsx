@@ -91,17 +91,19 @@ const AddGroupsFriends = () => {
           containerStyle={MyGroupsStyles.headerContainer}
         />
         <MyGroupHeader {...groupObj} />
-        <View style={ownStyle.searchContainer}>
-          <SearchBar
-            searchText={searchText}
-            handleSearch={val => handleSearch(val)}
-            placeHolder={t('Labels.homeFeed.SearchFriends')}
-            isNumberAccept={true}
-            style={MyGroupsStyles.searchBox}
-            titleStyle={MyGroupsStyles.searchTitle}
-            isLeftIcon
-          />
-        </View>
+        {(friendsList?.data?.length ?? CountInt.count0) > CountInt.count0 ? (
+          <View style={ownStyle.searchContainer}>
+            <SearchBar
+              searchText={searchText}
+              handleSearch={val => handleSearch(val)}
+              placeHolder={t('Labels.homeFeed.SearchFriends')}
+              isNumberAccept={true}
+              style={MyGroupsStyles.searchBox}
+              titleStyle={MyGroupsStyles.searchTitle}
+              isLeftIcon
+            />
+          </View>
+        ) : null}
         <FlatList
           style={ownStyle.subView}
           data={filteredFriends}

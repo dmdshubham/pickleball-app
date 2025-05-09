@@ -29,6 +29,7 @@ import ChatIcon from '@assets/images/chatIcon';
 import GroupOptionModal from '../GroupOptionModal/GroupOptionModal';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import NoDataComponent from '@components/NoDataComponent';
 
 const GroupsFriends = () => {
   const { t } = useTranslation();
@@ -171,6 +172,9 @@ const GroupsFriends = () => {
           style={ownStyle.subView}
           data={filteredFriends}
           renderItem={renderItem}
+          ListEmptyComponent={() => (
+            <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />
+          )}
           keyExtractor={item => `${item.uuid}`}
         />
         {loading || loadingFriends ? (
