@@ -12,6 +12,7 @@ import {
   CountInt,
   DateFormat,
   Durations,
+  FlexDirection,
   Fonts,
   FontSizes,
   IconSize,
@@ -19,6 +20,7 @@ import {
   PAYWALL_OFFERINGS,
   Percentages,
   Spacing,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import * as screens from '@constants/screens';
@@ -60,6 +62,7 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { usePaywall } from '@hooks/usePaywall';
+import { GameInfoStyles } from '../GameDetails/styles';
 
 type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
 
@@ -454,14 +457,29 @@ const CreateAndPlay = () => {
       />
 
       <CommonAlertModal
+        showBlurBackground
         isSheetVisible={openDeleteAlert}
         setSheetVisible={setOpenDeleteAlert}
-        content={'Labels.scramble.deleteGameText'}
-        onPressFilledButton={() => deleteGameCall()}
-        onPressTransparentButton={() => setOpenDeleteAlert(false)}
-        filledButtonTitle={'Buttons.YES'}
-        showBlurBackground={true}
-      />
+        onPressFilledButton={() => setOpenDeleteAlert(false)}
+        onPressTransparentButton={() => {
+          setOpenDeleteAlert(false);
+          setTimeout(() => {
+            deleteGameCall();
+          }, Timeout.timeout200);
+        }}
+        filledButtonTitle={'Buttons.NO'}
+        transparentButtonTitle="Buttons.DELETE"
+        buttonDirection={FlexDirection.row}
+        content="Alert.deleteConfirmation"
+        contentStyle={GameInfoStyles.contentTextStyle}
+        modalContainerStyle={GameInfoStyles.alertBoxContainer}
+        buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
+        <Text
+          fontSize={FontSizes.fontSmall4}
+          fontFamily={Fonts.interRegular}
+          content="Alert.deleteDescription"
+        />
+      </CommonAlertModal>
 
       <CommonAlertModal
         isSheetVisible={openDuplicateAlert}
