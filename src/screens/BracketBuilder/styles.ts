@@ -792,6 +792,7 @@ export const editableScoreCardStyles = StyleSheet.create({
   },
   scoreFormatText: {
     textAlign: Alignment.center,
+    marginBottom:Spacing.medium2
   },
   textMargins: {
     marginVertical: Spacing.medium2,

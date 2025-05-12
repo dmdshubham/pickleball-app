@@ -58,7 +58,7 @@ type RecordYourGameRouteProps = RouteProp<RootStackParamList, 'RecordYourGame'>;
 
 const RecordYourGames = () => {
   const route = useRoute<RecordYourGameRouteProps>();
-  const { recordGameId, recordGameType, routeFrom } = route.params;
+  const { recordGameId, recordGameType, routeFrom, isOrganizer } = route.params;
   const {
     dispatch,
     createRecordResultMatch,
@@ -683,14 +683,14 @@ const RecordYourGames = () => {
               fontFamily={Fonts.workSansSemiBold}
               lineHeight={Spacing.xLarge3}
               content={
-                isRecordGameComplete
+                isRecordGameComplete || !isOrganizer
                   ? recordGameName
                   : 'Labels.brackets.recordYourGames'
               }
               style={recordYourGameStyles.recordYourGamesText}
               numberOfLines={CountInt.count1}
             />
-            {!isRecordGameComplete && (
+            {isOrganizer && !isRecordGameComplete && (
               <Button
                 role={ButtonRole.primary}
                 activeOpacity={Opacity.opacity5}
@@ -831,7 +831,8 @@ const RecordYourGames = () => {
                   }
                   scoreEditable={false}
                   scoreFormatId={String(item?.score_format_id)}
-                  matchesScoreCard={isRecordGameComplete}
+                  matchesScoreCard={!isOrganizer || isRecordGameComplete}
+                  showScoreFormat={!isRecordGameComplete && !isOrganizer}
                   isOrganizer={userData?.uuid === item.player_one_info.uuid}
                   isGameComplete={isRecordGameComplete}
                   handleOnChangeScore={val => {
@@ -847,7 +848,8 @@ const RecordYourGames = () => {
               ListEmptyComponent={listEmptyComponent}
             />
           </View>
-          {!isRecordGameComplete &&
+          {isOrganizer &&
+            !isRecordGameComplete &&
             recordResultMatches?.length > Length.length0 && (
               <Button
                 title="Buttons.COMPLETE_ALL_MATCHES"
