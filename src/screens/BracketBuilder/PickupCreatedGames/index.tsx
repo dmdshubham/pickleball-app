@@ -129,6 +129,7 @@ const PickupCreatedGames = () => {
   }, [
     activeGameDayData?.UUID,
     activeGameDayData?.PickupGameUUID,
+    activeGameDayData?.Status,
     currentRouteName,
   ]);
 
