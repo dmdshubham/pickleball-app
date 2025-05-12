@@ -208,6 +208,7 @@ const BracketPools = ({
 
   useEffect(() => {
     if (
+      gameDayData?.Status &&
       gameDayData?.Status !== PickupGameStatusType.MatchStarted &&
       gameDayData?.Status !== PickupGameStatusType.GameDefault
     ) {
