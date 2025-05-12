@@ -101,6 +101,7 @@ const PickupCreatedGames = () => {
 
   useEffect(() => {
     if (currentRouteName === BRACKET_INVITE_PLAYERS) return;
+    if (activeGameDayData?.Status === PickupGameStatusType.GameComplete) return;
     if (!activeGameDayData?.UUID || !activeGameDayData?.PickupGameUUID) return;
     const interval = setInterval(async () => {
       try {

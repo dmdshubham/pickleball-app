@@ -268,7 +268,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                 onPressFilledButton={() => {
                   setShowWarning(false);
                   setTimeout(() => {
-                    _handleUpdateScore(selectedOption);
+                    _handleUpdateScore(BracketBuilderEnum.NO);
                   }, Timeout.timeout1Sec);
                 }}
                 onPressTransparentButton={() => setShowWarning(false)}
