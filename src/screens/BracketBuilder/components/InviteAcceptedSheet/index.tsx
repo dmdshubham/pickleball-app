@@ -324,7 +324,7 @@ export const PublicInviteAcceptedSheet = ({
                 title={
                   gameDayInfo?.isWaiting
                     ? 'Buttons.GO_TO_WAITING_LIST'
-                    : 'Buttons.I_WANT_TO_PLAYING'
+                    : 'Buttons.I_WANT_TO_PLAY'
                 }
               />
             </View>
