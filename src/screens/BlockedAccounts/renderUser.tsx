@@ -46,7 +46,7 @@ const RenderUser = ({
       return (
         <TouchableOpacity
           onPress={() => handleUnblock(item)}
-          style={styles.followButton}>
+          style={[styles.followButton, styles.smallHorizontalPadding]}>
           <Text content={title} style={styles.buttonText} />
         </TouchableOpacity>
       );
