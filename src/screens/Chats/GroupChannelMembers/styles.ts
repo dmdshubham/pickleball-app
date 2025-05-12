@@ -58,6 +58,7 @@ const styles = StyleSheet.create({
     fontSize: FontSizes.fontSmall4,
     color: Color.lightGrey,
     fontFamily: Fonts.sfProRegular,
+    marginRight: Spacing.medium1,
   },
   moreOptionsButton: {
     padding: Spacing.small4,
@@ -86,6 +87,13 @@ const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
     marginLeft: Spacing.large2,
+  },
+  membersText: {
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    color: Color.white,
+    marginLeft: Spacing.large2,
+    marginTop: Spacing.large2,
   },
 });
 

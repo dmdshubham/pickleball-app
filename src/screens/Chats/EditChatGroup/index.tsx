@@ -3,7 +3,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
-import { GROUP_CHANNEL_SETTINGS } from '@constants/screens';
+import {
+  ADD_MEMBER_CHAT_GROUP,
+  GROUP_CHANNEL_SETTINGS,
+} from '@constants/screens';
 import { Image, ScrollView, TouchableOpacity, View } from 'react-native';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import {
@@ -38,6 +41,7 @@ import Input from '@components/TextInput';
 import { t } from 'i18next';
 import _ from 'lodash';
 import useRemoveMemberToChatGroup from '@redux/hooks/useRemoveMemberToChatGroup';
+import PlusYellowRoundIcon from '@assets/images/plusYellowRoundIcon';
 
 const EditChatGroup = () => {
   const navigation = useNavigation<any>();
@@ -226,6 +230,15 @@ const EditChatGroup = () => {
             }
             style={styles.groupName}
           />
+          <TouchableOpacity
+            onPress={() =>
+              navigate(ADD_MEMBER_CHAT_GROUP, {
+                channelUrl: params.channelUrl,
+                oldMembers: channel?.members,
+              })
+            }>
+            <PlusYellowRoundIcon />
+          </TouchableOpacity>
         </View>
         <View style={styles.searchContainer}>
           <SearchBar

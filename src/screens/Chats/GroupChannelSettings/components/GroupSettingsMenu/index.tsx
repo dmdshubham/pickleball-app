@@ -86,7 +86,8 @@ const GroupSettingsMenu = ({
 
   return (
     <View style={styles.menuContainer}>
-      {channel?.joinedAt !== 0 ? (
+      {/* Comment this section temporary */}
+      {/* {channel?.joinedAt !== 0 ? (
         <View style={styles.menuItem}>
           <View style={styles.rowCenter}>
             <View style={styles.notificationIconView}>
@@ -99,7 +100,7 @@ const GroupSettingsMenu = ({
           </View>
           <ToggleSwitch isToggled={isToggled} onChangeToggle={setIsToggled} />
         </View>
-      ) : null}
+      ) : null} */}
       <FlatList
         data={filteredMenuItem}
         extraData={filteredMenuItem}
