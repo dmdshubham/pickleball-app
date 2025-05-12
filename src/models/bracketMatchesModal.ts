@@ -74,6 +74,12 @@ export const updatePoolsMatches = (data: SystemMatchesInfoProps[]) => {
             country: item.team_two_player_two_country,
             uuid: item.team_two_player_two_uuid,
           },
+          playersIds: [
+            item.team_one_player_one_uuid,
+            item.team_one_player_two_uuid,
+            item.team_two_player_one_uuid,
+            item.team_two_player_two_uuid,
+          ],
         };
       })
     : [];
