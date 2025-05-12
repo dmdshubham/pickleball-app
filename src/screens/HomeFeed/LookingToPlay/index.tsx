@@ -90,7 +90,7 @@ const LookingToPlay = ({isFriendsLookingToPlay = false}: LookingToPlayProps) => 
   };
 
   const getFilterParams = () => {
-    let filterParam = '';
+    let filterParam = `&radius=${sliderValue}`;
     if (selectedGender?.length) {
       filterParam += `&gender=${selectedGender[0]}`;
     }

@@ -7,8 +7,6 @@ import {
   CHAT_USER_DEFAULT_PIC,
   DefaultBoyImg,
   DefaultGirlImg,
-  FavouriteSelected,
-  Pink_heart,
 } from '@assets/images';
 import {
   Color,
@@ -17,8 +15,6 @@ import {
   Fonts,
   FontSizes,
   GenderPrefix,
-  Height,
-  Width,
 } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { FriendListProps } from './types';
@@ -28,8 +24,6 @@ import OnTheCourt from '@components/OnTheCourt';
 import Resting from '@components/Resting';
 import TouchableOpacity from '@components/Touchable';
 import WhiteHeart from '@assets/images/whiteHeart';
-import AlertModal from '@screens/UserProfile/component/AlertModal';
-import { useState } from 'react';
 
 const ProfileStatusCard = ({
   item,
@@ -118,8 +112,8 @@ const ProfileStatusCard = ({
               ) : (
                 <TouchableOpacity
                   onPress={() => {
-                    setSelectedItem(item);
-                    setIsShowConfirmation(true);
+                    setSelectedItem && setSelectedItem(item);
+                    setIsShowConfirmation && setIsShowConfirmation(true);
                   }}
                   style={styles.favView}>
                   <WhiteHeart />
