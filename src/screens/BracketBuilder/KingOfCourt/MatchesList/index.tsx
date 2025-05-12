@@ -100,6 +100,9 @@ const MatchesList = ({
   const { activeMatchPoolIndex } = useSelector(
     (state: RootState) => state.reducer.bracketGame,
   );
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer.getUserDetails,
+  );
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const [activeRound, setActiveRound] = useState(CountInt.count0);
   const [openCompletedModal, setOpenCompletedModal] = useState<boolean>(false);
@@ -322,7 +325,9 @@ const MatchesList = ({
         onPressScore={() => {
           if (
             !isOrganizer &&
-            pickupGameInfo?.pickup_game.allow_players_to_enter_score
+            pickupGameInfo?.pickup_game?.allow_players_to_enter_score &&
+            userData?.uuid &&
+            item?.playersIds.includes(userData?.uuid)
           ) {
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
@@ -343,6 +348,13 @@ const MatchesList = ({
                 CountInt.count1,
               gameType: gameType,
             });
+          } else {
+            ShowGlobalToast(
+              'Labels.toast.enterScoreWarning',
+              ToastEnumType.error,
+              Timeout.timeout100,
+              ToastEnumType.modal,
+            );
           }
         }}
         disabledScoreClick={isGameCancelled}
