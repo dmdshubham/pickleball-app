@@ -160,6 +160,7 @@ const RecordGame = () => {
               recordGameType: titleName,
               routeFrom: screens.RECORD_GAME_SCREEN,
               recordGameId: res.payload?.results?.uuid,
+              isOrganizer: true,
             });
           }
         })
