@@ -4,7 +4,7 @@ import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import Text from '../../components/Text';
 import { Labels } from '@constants/labels';
-import { CourtFilterSliderValues, SliderValues } from '@enums/ENUM';
+import { AgeFilterValue, RatingsFilterValue, SliderValues } from '@enums/ENUM';
 import { GameFiltersProps } from '@apis/Types';
 import globalStyles from '@styles/globalStyles';
 import { TimeInSeconds } from '../../constants/common';
@@ -12,8 +12,6 @@ import { styles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
 import { filterGameTypeOptions } from '../../data/DummyDataList';
-import { useAmenities } from '@redux/hooks/useAmenities';
-import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
 import MultiSliderComponent from '@components/MultiSlider';
 import ToggleOptions from '@screens/BracketBuilder/components/ToggleOption';
 import FilterHeader from './FilterHeader';
@@ -31,18 +29,6 @@ const GameFilters = ({
   setIsDuprCountMatches,
 }: GameFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
-
-  const { getAmenitiesData } = useAmenities();
-  const { getCourtType, getCourtSurface } = useNetlinesAndSurfaces();
-  const minimumRating = 1;
-  const maximumRating = 8;
-  const minimumAge = 10;
-  const maximumAge = 80;
-  const rangeStep = 0.5;
-  useEffect(() => {
-    getAmenitiesData();
-    getCourtType(), getCourtSurface();
-  }, []);
 
   useEffect(() => {
     const timer = setTimeout(
@@ -85,35 +71,35 @@ const GameFilters = ({
             </View>
             <View style={styles.sliderContainer}>
               <Slider
-                min={CourtFilterSliderValues.MIN}
-                max={CourtFilterSliderValues.MAX}
+                min={SliderValues.MIN}
+                max={SliderValues.MAX}
                 sliderValue={sliderValue}
                 onValueChange={setSliderValue}
-                initialValue={CourtFilterSliderValues.DEFAULT}
+                initialValue={SliderValues.DEFAULT}
               />
             </View>
             <MultiSliderComponent
               multisliderTitle={'Labels.onboarding.Age'}
-              min={minimumAge}
-              max={maximumAge}
+              min={AgeFilterValue.MIN}
+              max={AgeFilterValue.MAX}
               onValueChange={setAgeRange}
               defaultValue={
                 selectedAgeRange?.length
                   ? selectedAgeRange
-                  : [minimumAge, maximumAge]
+                  : [AgeFilterValue.MIN, AgeFilterValue.MAX]
               }
             />
             <MultiSliderComponent
               multisliderTitle={'Labels.setStatus.RatingLevel'}
-              min={minimumRating}
-              max={maximumRating}
-              stepValue={rangeStep}
+              min={RatingsFilterValue.MIN}
+              max={RatingsFilterValue.MAX}
+              stepValue={RatingsFilterValue.STEP}
               onValueChange={setRatingRange}
               showDecimal={true}
               defaultValue={
                 selectedRatingRange?.length
                   ? selectedRatingRange
-                  : [minimumRating, maximumRating]
+                  : [RatingsFilterValue.MIN, RatingsFilterValue.MAX]
               }
             />
             <View style={styles.inputContainerStyle}>

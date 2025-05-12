@@ -60,7 +60,7 @@ const FriendsFeed = () => {
   const [ageRange, setAgeRange] = useState<number[]>([]);
   const [ratingRange, setRatingRange] = useState<number[]>([]);
   const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
-  const [sliderValue, setSliderValue] = useState(SliderValues.MIN);
+  const [sliderValue, setSliderValue] = useState(SliderValues.DEFAULT);
   const onEndReachedCalledDuringMomentum = useRef(false);
   const [others, setOthers] = useState([]);
   const { loading: loadingFriendRequest, followUser } = useFollowUser();

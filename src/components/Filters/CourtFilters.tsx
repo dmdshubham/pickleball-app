@@ -5,7 +5,7 @@ import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import Text from '../../components/Text';
 import { Labels } from '@constants/labels';
-import { CourtFilterSliderValues } from '@enums/ENUM';
+import { SliderValues } from '@enums/ENUM';
 import { RootState } from '@redux/store';
 import { CourtFiltersProps } from '@apis/Types';
 import globalStyles from '@styles/globalStyles';
@@ -60,7 +60,7 @@ const CourtFilters = ({
   }, [resetRating]);
 
   const clearSelections = () => {
-    setSliderValue(CourtFilterSliderValues.MIN);
+    setSliderValue(SliderValues.DEFAULT);
     setSelectedAmenities([]);
     setSelectedCourtType([]);
     setSelectedSurfaceFeatures([]);
@@ -137,12 +137,12 @@ const CourtFilters = ({
             </View>
             <View style={styles.sliderContainer}>
               <Slider
-                min={CourtFilterSliderValues.MIN}
-                max={CourtFilterSliderValues.MAX}
+                min={SliderValues.MIN}
+                max={SliderValues.MAX}
                 sliderValue={sliderValue}
                 onValueChange={setSliderValue}
                 step={CountInt.count20}
-                initialValue={CourtFilterSliderValues.MIN}
+                initialValue={SliderValues.DEFAULT}
               />
             </View>
             <View style={styles.inputContainerStyle}>

@@ -27,14 +27,20 @@ export const MapType = Object.freeze({
 
 export const SliderValues = {
   MIN: 20,
-  MAX: 120,
-  DEFAULT: 80,
+  MAX: 200,
+  DEFAULT: 40,
   PAYWALL_VALUE: 80,
 };
-export const CourtFilterSliderValues = {
-  MIN: 20,
-  MAX: 200,
-  DEFAULT: 80,
+
+export const AgeFilterValue = {
+  MIN: 10,
+  MAX: 80,
+};
+
+export const RatingsFilterValue = {
+  MIN: 1,
+  MAX: 8,
+  STEP: 0.5,
 };
 
 export const LocationDeltas = {
@@ -329,7 +335,7 @@ export enum BracketFormatEnum {
   DRAG_PLAYER_COMPONENT = 'drag player component',
   SUBSTITUTE_PLAYER_COMPONENT = 'Substitute player component',
   BASIC_INFO = 'BasicInfo',
-  EDIT = 'Edit'
+  EDIT = 'Edit',
 }
 
 export enum BlurTypeEnum {
@@ -399,7 +405,7 @@ export enum DeepLinkType {
   joinCourt = 'joinCourt',
   pickupGame = 'joinPickupGame',
   connectFriendByToken = 'connect-friend-by-token',
-  courtDetail='courtDetail'
+  courtDetail = 'courtDetail',
 }
 
 export enum PickupGameStatusType {

@@ -3,9 +3,9 @@ import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import { Labels } from '@constants/labels';
 import {
-  CourtFilterSliderValues,
   FilterType,
   SkillSelectionMode,
+  SliderValues,
 } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import React, { useEffect, useState } from 'react';
@@ -161,11 +161,11 @@ const Filters = ({
               </View>
               <View style={styles.sliderContainer}>
                 <Slider
-                  min={CourtFilterSliderValues.MIN}
-                  max={CourtFilterSliderValues.MAX}
+                  min={SliderValues.MIN}
+                  max={SliderValues.MAX}
                   sliderValue={sliderValue}
                   onValueChange={setSliderValue}
-                  initialValue={CourtFilterSliderValues.MIN}
+                  initialValue={SliderValues.DEFAULT}
                 />
               </View>
             </View>

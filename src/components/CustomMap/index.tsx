@@ -101,7 +101,7 @@ const CustomMap = ({
         latitudeDelta: LocationDeltas.MAX_LATITUDE_DELTA,
         longitudeDelta: LocationDeltas.MAX_LONGITUDE_DELTA,
       });
-      resetSliderValue && resetSliderValue(SliderValues.MIN);
+      resetSliderValue && resetSliderValue(SliderValues.DEFAULT);
     } else {
       setRegion({
         latitude: userCurrentLocation?.latitude ?? 0,

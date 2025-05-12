@@ -18,4 +18,6 @@ export interface FriendListProps {
   item: UserDetailsProps;
   onCardPress?: () => void;
   fromFindNewFriend?: boolean;
+  setSelectedItem?: (arg0: UserDetailsProps) => void;
+  setIsShowConfirmation?: (arg0: boolean)=> void;
 }

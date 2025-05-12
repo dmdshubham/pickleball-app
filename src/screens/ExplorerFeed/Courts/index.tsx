@@ -17,7 +17,7 @@ import {
   ADD_NEW_COURT,
   EXPLORE_FEED,
 } from '@constants/screens';
-import { Status } from '@enums/ENUM';
+import { SliderValues, Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import useLocationPermission from '@hooks/useLocationPermission';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -30,7 +30,7 @@ import { isGuestUser } from '@utils/authRoles';
 import { getCurrentPosition, handleGoToSetting } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
-import { Pressable, RefreshControl, ScrollView, View } from 'react-native';
+import { Pressable, RefreshControl, View } from 'react-native';
 import Text from '../../../components/Text';
 import {
   Color,
@@ -39,7 +39,6 @@ import {
   FontSizes,
   Fonts,
   Length,
-  MapRadius,
   PAYWALL_OFFERINGS,
   PointValue,
   Timeout,
@@ -48,7 +47,6 @@ import {
 } from '../../../constants/common';
 import { styles } from './styles';
 import { CourtsProps } from './types';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { isiOS } from '@constants/platform';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import CourtFilters from '@components/Filters/CourtFilters';
@@ -56,7 +54,6 @@ import { Court, Location } from '../../../types/common';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import RNCheckBox from '@components/Checkbox';
-import EmptyCourt from '@components/EmptyCourt';
 
 const Courts = ({
   refreshController,
@@ -83,9 +80,7 @@ const Courts = ({
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
   const [viewHeight, setViewHeight] = useState<number>(windowHeight);
-  const { userData } = useGetUserDetails();
-  const { willing_to_travel_miles } = userData || {};
-  const radius = willing_to_travel_miles || MapRadius;
+  const radius = SliderValues.DEFAULT;
   const [sliderValue, setSliderValue] = useState<number>(radius);
   const hasPermission = useLocationPermission();
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);

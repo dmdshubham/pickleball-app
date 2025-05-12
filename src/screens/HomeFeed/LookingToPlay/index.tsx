@@ -23,8 +23,9 @@ import { isGuestUser } from '@utils/authRoles';
 import SignUpModal from '@components/SignUpModal';
 import FriendsFilter from '@components/Filters/FriendsFilter';
 import { SliderValues } from '@enums/ENUM';
+import { LookingToPlayProps } from './types';
 
-const LookingToPlay = () => {
+const LookingToPlay = ({isFriendsLookingToPlay = false}: LookingToPlayProps) => {
   const [isListView, setIsListView] = useState<boolean>(true);
   const [location, setLocation] = useState(null);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
@@ -38,7 +39,7 @@ const LookingToPlay = () => {
   const [ratingRange, setRatingRange] = useState<number[]>([]);
 
   const [showGuestModal, setShowGuestModal] = useState(false);
-  const [sliderValue, setSliderValue] = useState(SliderValues.MIN);
+  const [sliderValue, setSliderValue] = useState(SliderValues.DEFAULT);
   const hasPermission = useLocationPermission();
   const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
@@ -89,7 +90,7 @@ const LookingToPlay = () => {
   };
 
   const getFilterParams = () => {
-    let filterParam = '';
+    let filterParam = `&radius=${sliderValue}`;
     if (selectedGender?.length) {
       filterParam += `&gender=${selectedGender[0]}`;
     }
@@ -98,6 +99,9 @@ const LookingToPlay = () => {
     }
     if (ratingRange?.length) {
       filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
+    }
+    if(isFriendsLookingToPlay){
+      filterParam += `&is_friend=true`
     }
     return filterParam;
   };

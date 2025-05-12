@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Court } from '../../types/common';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
-import { SearchLocationFilter } from '@enums/ENUM';
+import { SearchLocationFilter, SliderValues } from '@enums/ENUM';
 import { CountInt } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
@@ -26,10 +26,9 @@ export const useFetchCourts = (
   const [error, setError] = useState(null);
 
   const { userData } = useGetUserDetails();
-  const { willing_to_travel_miles } = userData || {};
 
   const [radius, setRadius] = useState(
-    () => willing_to_travel_miles ?? initialRadius,
+    () => initialRadius ?? SliderValues.DEFAULT,
   );
   const [currentLat, setCurrentLat] = useState<number | null>(null);
   const [currentLong, setCurrentLong] = useState<number | null>(null);
@@ -97,11 +96,11 @@ export const useFetchCourts = (
   }, [radius, currentLat, currentLong, fetchCourts]);
 
   useEffect(() => {
-    const updatedRadius = willing_to_travel_miles ?? initialRadius;
+    const updatedRadius = initialRadius;
     if (updatedRadius !== radius) {
       setRadius(updatedRadius);
     }
-  }, [initialRadius, willing_to_travel_miles, radius]);
+  }, [initialRadius, radius]);
 
   const refetch = (newRadius: number) => {
     setRadius(newRadius);
