@@ -55,7 +55,7 @@ const AddMemberToGroup = ({ route: { params } }: any) => {
           <SearchBar
             searchText={searchText}
             handleSearch={debouncedSearch}
-            placeHolder={'Labels.contacts.SearchByGroup'}
+            placeHolder={'Labels.homeFeed.SearchFriends'}
             autoFocus={true}
             isNumberAccept={true}
             style={styles.searchBox}

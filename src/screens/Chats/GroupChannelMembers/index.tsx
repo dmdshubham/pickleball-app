@@ -30,6 +30,8 @@ import SearchBar from '@components/NewSearchBar';
 import PlusYellowRoundIcon from '@assets/images/plusYellowRoundIcon';
 import _ from 'lodash';
 import { useFocusEffect } from '@react-navigation/native';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const GroupChannelMembers = ({ route: { params } }: any) => {
   const { sdk } = useSendbirdChat();
@@ -37,11 +39,14 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
   const { openSheet } = useBottomSheet();
   const userProps = useUserTrackingProps();
   const { t } = useTranslation();
-
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
   const [selectedUser, setSelectedUser] = useState<SendbirdUser | null>(null);
   const [showConfirmation, setShowConfirmation] = useState<boolean>(false);
   const [searchText, setSearchText] = useState<string>('');
   const [filteredUsers, setFilteredUsers] = useState<SendbirdUser[]>([]);
+  const [isOrganizer, setIsOrganizer] = useState<boolean>(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -60,6 +65,13 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
       console.error('Failed to refresh channel data:', error);
     }
   };
+
+  useEffect(() => {
+    const channelData = channel?.data ? JSON.parse(channel.data) : {};
+    if (channelData.organiser_id === userData?.uuid) {
+      setIsOrganizer(true);
+    }
+  }, [channel?.members]);
 
   useEffect(() => {
     const filtered = channel?.members.filter((user: SendbirdUser) =>
@@ -88,7 +100,7 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
           disabledHeaderRight={false}
           otherElement={
             <View style={{}}>
-              <PlusYellowRoundIcon />
+              {isOrganizer ? <PlusYellowRoundIcon /> : null}
             </View>
           }
           onPressOtherElement={() =>
@@ -98,11 +110,17 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
             })
           }
         />
+        <Text
+          content={
+            t('Labels.chatFeed.members') + ' (' + channel?.members?.length + ')'
+          }
+          style={styles.membersText}
+        />
         <View style={styles.searchContainer}>
           <SearchBar
             searchText={searchText}
             handleSearch={debouncedSearch}
-            placeHolder={'Labels.contacts.SearchByGroup'}
+            placeHolder={'Labels.homeFeed.SearchFriends'}
             autoFocus={true}
             isNumberAccept={true}
             style={styles.searchBox}
@@ -213,11 +231,13 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
           {user?.role === ChatEnum.operator && (
             <Text content={t('Labels.chatFeed.Admin')} style={styles.role} />
           )}
-          <TouchableOpacity
-            onPress={() => onMorePress(user)}
-            style={styles.moreOptionsButton}>
-            <MoreIcon />
-          </TouchableOpacity>
+          {isOrganizer ? (
+            <TouchableOpacity
+              onPress={() => onMorePress(user)}
+              style={styles.moreOptionsButton}>
+              <MoreIcon />
+            </TouchableOpacity>
+          ) : null}
         </View>
         <View style={styles.borderStyle} />
       </>
