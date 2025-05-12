@@ -38,8 +38,12 @@ const LookingToPlay = ({
   const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
   const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
-  const { friendsLookingToPlayData, getFriendsLookingToPlay, pageNum, loading } =
-    useFriendsPlay();
+  const {
+    friendsLookingToPlayData,
+    getFriendsLookingToPlay,
+    pageNum,
+    loading,
+  } = useFriendsPlay();
   const [selectedGender, setSelectedGender] = useState<string[]>([]);
   const [ageRange, setAgeRange] = useState<number[]>([]);
   const [ratingRange, setRatingRange] = useState<number[]>([]);
@@ -152,36 +156,36 @@ const LookingToPlay = ({
         }}
         isListView={isListView}
       />
-      <ActivityIndicatorComponent visible={loadingFriendRequest} />
-      <FlatList
-        style={globalStyles.marginTop16}
-        data={friendsLookingToPlayData ? friendsLookingToPlayData?.data : []}
-        extraData={friendsLookingToPlayData ? friendsLookingToPlayData?.data : []}
-        renderItem={({ item }) => (
-          <ProfileStatusCard
-            item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
-            onCardPress={() => openUserDetails(item)}
-            setIsShowConfirmation={setIsShowConfirmation}
-            setSelectedItem={setSelectedItem}
-          />
-        )}
-        ListEmptyComponent={noFriends}
-        ListFooterComponent={() =>
-          isLoadingMore ? (
-            <PaginationFooter />
-          ) : (
-            <View style={globalStyles.listBottomLargeView} />
-          )
-        }
-        keyExtractor={({ index }) => index + ''}
-        onEndReached={_handleLoadMore}
-        onEndReachedThreshold={PointValue.point8}
-      />
       {loading ? (
-        <ActivityIndicatorComponent
-          visible={loading}
-        />) : null
-      }
+        <ActivityIndicatorComponent visible={loading || loadingFriendRequest } />
+      ) : (
+        <FlatList
+          style={globalStyles.marginTop16}
+          data={friendsLookingToPlayData ? friendsLookingToPlayData?.data : []}
+          extraData={
+            friendsLookingToPlayData ? friendsLookingToPlayData?.data : []
+          }
+          renderItem={({ item }) => (
+            <ProfileStatusCard
+              item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
+              onCardPress={() => openUserDetails(item)}
+              setIsShowConfirmation={setIsShowConfirmation}
+              setSelectedItem={setSelectedItem}
+            />
+          )}
+          ListEmptyComponent={noFriends}
+          ListFooterComponent={() =>
+            isLoadingMore ? (
+              <PaginationFooter />
+            ) : (
+              <View style={globalStyles.listBottomLargeView} />
+            )
+          }
+          keyExtractor={({ index }) => index + ''}
+          onEndReached={_handleLoadMore}
+          onEndReachedThreshold={PointValue.point8}
+        />
+      )}
       <ComingSoonModal
         visible={isComingSoonVisible}
         onRequestClose={() => setIsComingSoonVisible(false)}

@@ -39,7 +39,7 @@ const friendsPlaySlice = createSlice({
         state.loading = false;
         state.pageNum = action.payload.pageNum;
         if(action.payload.pageNum > Length.length1 ){
-          let updatedData = [... state?.friendsLookingToPlayData?.data, ...action.payload.modifiedRes.data]
+          let updatedData = [...state?.friendsLookingToPlayData?.data, ...action.payload.modifiedRes.data]
           state.friendsLookingToPlayData = {...state.friendsLookingToPlayData, data: updatedData} 
         }
         else{

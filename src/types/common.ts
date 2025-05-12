@@ -796,6 +796,7 @@ export interface UpdatedMatchesType {
     uuid: string;
   };
   match_number: number;
+  playersIds: string[];
 }
 
 export interface JWTIdTokenPayload {
