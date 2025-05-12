@@ -680,7 +680,7 @@
       "ghostMode": "Ghost Mode",
       "ghostModeMsg": "Stay hidden from searches. Connect via invite link. Visible only to friends and on game days.",
       "ghostModeOnMsg": "Copy the link below and paste it in a text or email to send as a friend request. This is the only way to invite friends while in ghost mode. ",
-      "expireLink": "This link expired after 48 hours.",
+      "expireLink": "This link expires after 48 hours.",
       "maskLink": "http://pkl.fan/********",
       "copy": "Copy"
     },
