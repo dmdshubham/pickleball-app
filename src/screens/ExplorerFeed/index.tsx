@@ -22,7 +22,6 @@ import Games from '@assets/images/games';
 import ClubAndCourts from '@assets/images/clubAndCourts';
 import Friends from '@assets/images/friends';
 import LookingToPlayIcon from '@assets/images/lookingToPlayIcon';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { isGuestUser } from '@utils/authRoles';
 import { FindFriendIcon } from '@assets/images';
 
@@ -39,9 +38,7 @@ const ExploreFeed = ({ route }) => {
   const isFocused = useIsFocused();
   useFetchLocation({ setLocation });
 
-  const { userData } = useGetUserDetails();
-  const { willing_to_travel_miles } = userData || {};
-  const radius = willing_to_travel_miles || MapRadius;
+  const radius = MapRadius;
   const [sliderValue, setSliderValue] = useState<number>(radius);
   const isGuestLogin = isGuestUser();
 

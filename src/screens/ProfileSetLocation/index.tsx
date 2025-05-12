@@ -46,7 +46,7 @@ interface LocationTypeProps {
 }
 
 const ProfileSetLocation = () => {
-  const [sliderValue, setSliderValue] = useState(SliderValues.MIN);
+  const [sliderValue, setSliderValue] = useState(SliderValues.DEFAULT);
   const [location, setLocation] = useState<LocationTypeProps>();
   const mapRef = useRef<MapView>(null);
   const { updateUserDetailAPI } = useUpdateUserDetails();
@@ -180,7 +180,7 @@ const ProfileSetLocation = () => {
                 max={SliderValues.MAX}
                 sliderValue={sliderValue}
                 onValueChange={handleSliderChange}
-                initialValue={SliderValues.MIN}
+                initialValue={SliderValues.DEFAULT}
               />
             </BottomView>
           ) : null}

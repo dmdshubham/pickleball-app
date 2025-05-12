@@ -38,7 +38,7 @@ const LookingToPlay = () => {
   const [ratingRange, setRatingRange] = useState<number[]>([]);
 
   const [showGuestModal, setShowGuestModal] = useState(false);
-  const [sliderValue, setSliderValue] = useState(SliderValues.MIN);
+  const [sliderValue, setSliderValue] = useState(SliderValues.DEFAULT);
   const hasPermission = useLocationPermission();
   const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);

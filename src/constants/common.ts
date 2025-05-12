@@ -6,6 +6,7 @@
 
 import { Dimensions } from 'react-native';
 import { Labels } from './labels';
+import { SliderValues } from '@enums/ENUM';
 
 export enum Color {
   arcticLime = '#D9F518',
@@ -749,7 +750,7 @@ export const SkillLevelRange = [
 
 export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone API.
 
-export const MapRadius = 80;
+export const MapRadius = SliderValues.DEFAULT;
 export const METERS_TO_KILOMETERS = 0.001; // 1 km = 1000 m
 export const METERS_TO_MILES = 0.000621371; // 1 mile = 1609.34 m
 export const KM_TO_MILES = 0.621371;

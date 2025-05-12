@@ -4,7 +4,7 @@ import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import Text from '../../components/Text';
 import { Labels } from '@constants/labels';
-import { CourtFilterSliderValues, SliderValues } from '@enums/ENUM';
+import { SliderValues } from '@enums/ENUM';
 import { GameFiltersProps } from '@apis/Types';
 import globalStyles from '@styles/globalStyles';
 import { TimeInSeconds } from '../../constants/common';
@@ -85,11 +85,11 @@ const GameFilters = ({
             </View>
             <View style={styles.sliderContainer}>
               <Slider
-                min={CourtFilterSliderValues.MIN}
-                max={CourtFilterSliderValues.MAX}
+                min={SliderValues.MIN}
+                max={SliderValues.MAX}
                 sliderValue={sliderValue}
                 onValueChange={setSliderValue}
-                initialValue={CourtFilterSliderValues.DEFAULT}
+                initialValue={SliderValues.DEFAULT}
               />
             </View>
             <MultiSliderComponent
