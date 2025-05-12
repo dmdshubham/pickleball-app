@@ -25,9 +25,13 @@ import FriendsFilter from '@components/Filters/FriendsFilter';
 import { SliderValues } from '@enums/ENUM';
 import { LookingToPlayProps } from './types';
 import { useFocusEffect } from '@react-navigation/native';
+import AlertModal from '@screens/UserProfile/component/AlertModal';
+import useFollowUser from '@redux/hooks/useFollowUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
-const LookingToPlay = ({isFriendsLookingToPlay = false}: LookingToPlayProps) => {
+const LookingToPlay = ({
+  isFriendsLookingToPlay = false,
+}: LookingToPlayProps) => {
   const [isListView, setIsListView] = useState<boolean>(true);
   const [location, setLocation] = useState(null);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
@@ -46,6 +50,9 @@ const LookingToPlay = ({isFriendsLookingToPlay = false}: LookingToPlayProps) => 
   const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const isGuestLogin = isGuestUser();
+  const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
+  const [selectedItem, setSelectedItem] = useState<boolean>(null);
+  const { loading: loadingFriendRequest, followUser } = useFollowUser();
 
   const openUserDetails = item => {
     if (isGuestLogin) {
@@ -104,10 +111,14 @@ const LookingToPlay = ({isFriendsLookingToPlay = false}: LookingToPlayProps) => 
     if (ratingRange?.length) {
       filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
     }
-    if(isFriendsLookingToPlay){
-      filterParam += `&is_friend=true`
+    if (isFriendsLookingToPlay) {
+      filterParam += '&is_friend=true';
     }
     return filterParam;
+  };
+
+  const onFollow = (id: string) => {
+    followUser(id);
   };
 
   const getFilteredPlayerLookingToPlay = (pageNum = CountInt.count1) => {
@@ -141,6 +152,7 @@ const LookingToPlay = ({isFriendsLookingToPlay = false}: LookingToPlayProps) => 
         }}
         isListView={isListView}
       />
+      <ActivityIndicatorComponent visible={loadingFriendRequest} />
       <FlatList
         style={globalStyles.marginTop16}
         data={friendsLookingToPlayData ? friendsLookingToPlayData?.data : []}
@@ -149,6 +161,8 @@ const LookingToPlay = ({isFriendsLookingToPlay = false}: LookingToPlayProps) => 
           <ProfileStatusCard
             item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
             onCardPress={() => openUserDetails(item)}
+            setIsShowConfirmation={setIsShowConfirmation}
+            setSelectedItem={setSelectedItem}
           />
         )}
         ListEmptyComponent={noFriends}
@@ -188,6 +202,16 @@ const LookingToPlay = ({isFriendsLookingToPlay = false}: LookingToPlayProps) => 
           setRatingRange={setRatingRange}
         />
       ) : null}
+      <AlertModal
+        isSheetVisible={isShowConfirmation}
+        setSheetVisible={() => setIsShowConfirmation(false)}
+        title={'Labels.exploreScreen.confirmFriendRequestSend'}
+        alertFor={'Buttons.YES'}
+        followUser={() => {
+          setIsShowConfirmation(false);
+          onFollow(selectedItem?.userId);
+        }}
+      />
     </>
   );
 };

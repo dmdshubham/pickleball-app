@@ -33,6 +33,7 @@ import AgeRate from '@assets/images/ageRate';
 import Players from '@assets/images/players';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { BracketFormatEnum, PickupGameStatusType } from '@enums/ENUM';
+import PrivetGameIcon from '@assets/images/privetGameIcon';
 
 const GameCard = ({
   gameTitle,
@@ -50,6 +51,7 @@ const GameCard = ({
   is_Delete_enabled,
   isShowOptions,
   gameStatus,
+  isPrivet,
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
 
@@ -183,19 +185,28 @@ const GameCard = ({
           />
         </View>
       </View>
-      {location && (
+      {(location || isPrivet) && (
         <View style={inviteCardStyles.cardBottom}>
-          <Location_marker
-            color={Color.textLight}
-            height={Spacing.large3}
-            width={Spacing.large3}
-          />
-          <Text
-            fontSize={rf(FontSizes.fontSmall4)}
-            fontFamily={Fonts.interRegular}
-            content={location}
-            style={{ marginLeft: Spacing.small3 }}
-          />
+          {location && (
+            <View style={inviteCardStyles.inviterUserWrapper}>
+              <Location_marker
+                color={Color.textLight}
+                height={Spacing.large3}
+                width={Spacing.large3}
+              />
+              <Text
+                fontSize={rf(FontSizes.fontSmall4)}
+                fontFamily={Fonts.interRegular}
+                content={location}
+                style={{ marginLeft: Spacing.small3 }}
+              />
+            </View>
+          )}
+          {isPrivet ? (
+            <View style={inviteCardStyles.leftAuto}>
+              <PrivetGameIcon />
+            </View>
+          ) : null}
         </View>
       )}
     </TouchableOpacity>

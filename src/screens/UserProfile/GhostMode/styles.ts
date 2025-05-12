@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.medium2,
     paddingVertical: Spacing.medium1,
     justifyContent: Alignment.space_between,
-    marginTop: Spacing.small4,
+    marginTop: Spacing.medium4,
   },
   link: {
     fontFamily: Fonts.interRegular,

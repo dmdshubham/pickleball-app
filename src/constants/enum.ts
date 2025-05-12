@@ -17,3 +17,9 @@ export enum MODAL_ANIMATION_TYPE {
   FADE_OUT = 'fadeOut',
   SWIPE_DIRECTION_DOWN = 'down',
 }
+
+export enum DROP_DOWN_POSITIONS {
+  AUTO = 'auto',
+  BOTTOM = 'bottom',
+  TOP = 'top',
+}

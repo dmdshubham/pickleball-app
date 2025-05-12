@@ -33,6 +33,7 @@ import RatingRange from '@assets/images/ratingRange';
 import Players from '@assets/images/players';
 import AgeRate from '@assets/images/ageRate';
 import TouchableOpacity from '@components/Touchable';
+import PrivetGameIcon from '@assets/images/privetGameIcon';
 
 const BracketsInviteCard = ({
   tournamentName,
@@ -48,6 +49,7 @@ const BracketsInviteCard = ({
   declineInvitedGame,
   onPressInviteCard,
   ratingRange,
+  isPrivet,
 }: InviteGameCardProps) => {
   return (
     <TouchableOpacity
@@ -159,19 +161,28 @@ const BracketsInviteCard = ({
           />
         </View>
       </View>
-      {location && (
+      {(location || isPrivet) && (
         <View style={inviteCardStyles.cardBottom}>
-          <Location_marker
-            color={Color.textLight}
-            height={Spacing.large3}
-            width={Spacing.large3}
-          />
-          <Text
-            fontSize={rf(FontSizes.fontSmall4)}
-            fontFamily={Fonts.interRegular}
-            content={location}
-            style={{ marginLeft: Spacing.small3 }}
-          />
+          {location && (
+            <View style={inviteCardStyles.inviterUserWrapper}>
+              <Location_marker
+                color={Color.textLight}
+                height={Spacing.large3}
+                width={Spacing.large3}
+              />
+              <Text
+                fontSize={rf(FontSizes.fontSmall4)}
+                fontFamily={Fonts.interRegular}
+                content={location}
+                style={{ marginLeft: Spacing.small3 }}
+              />
+            </View>
+          )}
+          {isPrivet ? (
+            <View style={inviteCardStyles.leftAuto}>
+              <PrivetGameIcon />
+            </View>
+          ) : null}
         </View>
       )}
     </TouchableOpacity>

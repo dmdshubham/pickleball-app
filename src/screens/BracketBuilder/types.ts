@@ -54,8 +54,9 @@ export interface GameCardItemProps {
   isNeverRepeated: boolean;
   organizerName: string;
   is_Delete_enabled: boolean;
-  isShowOptions?: boolean
-  gameStatus?: string
+  isShowOptions?: boolean;
+  gameStatus?: string;
+  isPrivet?: boolean;
 }
 
 export interface InviteGameCardProps {
@@ -72,6 +73,7 @@ export interface InviteGameCardProps {
   onPressInviteCard: () => void;
   ratingRange: string;
   formatIcon: ReactNode;
+  isPrivet: boolean;
 }
 
 export interface AbsoluteOptionsProps {
@@ -612,7 +614,7 @@ export interface CloneApiParamsProps {
 
 export interface RecordGameMatchUpdateScoreParams {
   uuid: string;
-  team_one_game_one_score?: number
+  team_one_game_one_score?: number;
   team_one_game_two_score?: number;
   team_one_game_three_score?: number;
   team_one_game_four_score?: number;

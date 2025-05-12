@@ -26,6 +26,7 @@ export type RootStackParamList = {
     recordGameType: string;
     recordGameId: string;
     routeFrom: string;
+    isOrganizer?: boolean
   };
   GameDetails: {
     gameId: string;

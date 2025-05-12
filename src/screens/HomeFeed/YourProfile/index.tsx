@@ -40,6 +40,7 @@ import { usePaywall } from '@hooks/usePaywall';
 import { includes } from 'lodash';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useIsFocused } from '@react-navigation/native';
+import { DROP_DOWN_POSITIONS } from '@constants/enum';
 const YourProfile = () => {
   const isFocused = useIsFocused();
   const {
@@ -595,6 +596,7 @@ const getCallingId = () => {
                   dropDownStyle={styles.dropDownStyle}
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.placeholderStyle}
+                  dropdownPosition={DROP_DOWN_POSITIONS.TOP}
                 />
               </View>
 
@@ -608,6 +610,7 @@ const getCallingId = () => {
                   dropDownStyle={styles.dropDownStyle}
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.placeholderStyle}
+                  dropdownPosition={DROP_DOWN_POSITIONS.TOP}
                 />
               </View>
 
@@ -621,6 +624,7 @@ const getCallingId = () => {
                   dropDownStyle={styles.dropDownStyle}
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.placeholderStyle}
+                  dropdownPosition={DROP_DOWN_POSITIONS.TOP}
                 />
               </View>
             </View>
