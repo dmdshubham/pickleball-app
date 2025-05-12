@@ -1157,3 +1157,34 @@ export const formatTimeWithZone = (time24h: string) => {
     .tz(fullTime, DateFormat.YYYY_MM_DD_HH_mm, deviceTimeZone)
     .format(DateFormat.H_MM_A_Z);
 };
+
+export const extractAddress = (item: object) => {
+  let locationString = '';
+
+  if (item?.city && item?.state_abbreviation && item?.country_abbreviation) {
+    locationString =
+      typeof item?.time_ago === 'number'
+        ? `${item.city}, ${item.state_abbreviation}, ${item.country_abbreviation} · ${timeAgoShort(item.time_ago)}`
+        : `${item.city}, ${item.state_abbreviation}, ${item.country_abbreviation}`;
+  } else if (item?.state_abbreviation && item?.country_abbreviation) {
+    locationString =
+      typeof item?.time_ago === 'number'
+        ? `${item.state_abbreviation}, ${item.country_abbreviation} · ${timeAgoShort(item.time_ago)}`
+        : `${item.state_abbreviation}, ${item.country_abbreviation}`;
+  } else if (item?.country_abbreviation) {
+    locationString =
+      typeof item?.time_ago === 'number'
+        ? `${item.country_abbreviation} · ${timeAgoShort(item.time_ago)}`
+        : `${item.country_abbreviation}`;
+  } else if (typeof item?.time_ago === 'number') {
+    locationString = timeAgoShort(item.time_ago);
+  } else {
+    locationString = '';
+  }
+  return locationString;
+};
+
+export function maskPhone(phone: string): string {
+  const lastFour = phone.slice(-4);
+  return `*** *** ${lastFour}`;
+}

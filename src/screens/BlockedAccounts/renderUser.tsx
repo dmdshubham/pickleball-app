@@ -3,7 +3,7 @@ import Text from '@components/Text';
 import { default as React } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { timeAgoShort } from '@utils/commonUtils';
+import { extractAddress, maskPhone } from '@utils/commonUtils';
 import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -34,6 +34,8 @@ const RenderUser = ({
           style={[
             styles.followButton,
             styles.followButtonNew,
+            styles.smallWidth,
+            styles.noHorizontalPadding,
             { backgroundColor: Color.chineseBlack },
           ]}>
           <Text content={Labels.contacts.blocked} style={styles.buttonText} />
@@ -51,7 +53,11 @@ const RenderUser = ({
     } else {
       return (
         <TouchableOpacity
-          style={[styles.followButtonNew]}
+          style={[
+            styles.followButtonNew,
+            styles.smallWidth,
+            styles.noHorizontalPadding,
+          ]}
           onPress={() => handleUnblock(item)}>
           <Text
             content={t('Labels.contacts.block')}
@@ -96,23 +102,20 @@ const RenderUser = ({
               style={styles.userNameFont}
               numberOfLines={1}
             />
-            {item?.state || item?.country_abbreviation || item?.time_ago ? (
+            {item?.phone_full ? (
               <Text
-                content={
-                  item?.state &&
-                  item?.country_abbreviation &&
-                  typeof item?.time_ago === 'number'
-                    ? `${item?.state}, ${item?.country_abbreviation} · ${timeAgoShort(item?.time_ago)}`
-                    : item?.state && item?.country_abbreviation
-                      ? `${item?.state}, ${item?.country_abbreviation}`
-                      : item?.state && typeof item?.time_ago === 'number'
-                        ? `${item?.state} · ${timeAgoShort(item?.time_ago)}`
-                        : item?.state
-                          ? `${item?.state}`
-                          : typeof item?.time_ago === 'number'
-                            ? `${timeAgoShort(item?.time_ago)}`
-                            : ''
-                }
+                content={maskPhone(item?.phone_full)}
+                style={styles.headerDesc}
+                numberOfLines={1}
+              />
+            ) : null}
+
+            {item?.city ||
+            item?.state_abbreviation ||
+            item?.country_abbreviation ||
+            item?.time_ago ? (
+              <Text
+                content={extractAddress(item)}
                 style={styles.headerDesc}
                 numberOfLines={1}
               />

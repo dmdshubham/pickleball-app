@@ -52,9 +52,9 @@ export const styles = StyleSheet.create({
   },
 
   profileImageView: {
-    height: Spacing.xxLarge1,
-    width: Spacing.xxLarge1,
-    borderRadius: BorderRadius.large1,
+    height: Spacing.xxxLarge3,
+    width: Spacing.xxxLarge3,
+    borderRadius: BorderRadius.large4,
     borderWidth: BorderWidth.borderWidth2,
     borderColor: Color.white,
   },
@@ -125,6 +125,7 @@ export const styles = StyleSheet.create({
     borderWidth: BorderWidth.small1,
     width: windowWidth * 0.34,
   },
+  smallWidth: { width: windowWidth * 0.2 },
   alertText: {
     color: Color.white,
     fontFamily: Fonts.workSansSemiBold,
@@ -145,5 +146,8 @@ export const styles = StyleSheet.create({
   },
   marginBtm: {
     marginBottom: Spacing.large2,
+  },
+  noHorizontalPadding: {
+    paddingHorizontal: Spacing.xxSmall,
   },
 });
