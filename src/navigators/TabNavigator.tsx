@@ -199,17 +199,24 @@ const TabNavigator = () => {
           }}
         />
         <Tab.Screen
-          name={MY_GROUPS}
-          component={MyGroupNavigator}
+          name={BRACKET_PICKUP_PICKLEBALL}
+          component={BracketsNavigator}
           options={{
+            tabBarButton: _handleTabBarButton,
             tabBarIcon: ({ focused }) => (
               <CenterFeedIcon focused={focused} TabIcon={TabFifthIcon} />
             ),
             tabBarLabel: '',
-            tabBarLabelStyle: {
-              backgroundColor: Color.transparent,
-            },
+            unmountOnBlur: true,
           }}
+          listeners={({ navigation }) => ({
+            tabPress: e => {
+              e.preventDefault();
+              navigation.navigate(BRACKET_PICKUP_PICKLEBALL, {
+                screen: BRACKET_PICKUP_PICKLEBALL,
+              });
+            },
+          })}
         />
       </Tab.Navigator>
       <CustomBottomSheet
