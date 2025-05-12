@@ -11,8 +11,6 @@ import { CountInt, PointValue, Timeout } from '@constants/common';
 import NoDataComponent from '@components/NoDataComponent';
 import { changeFriendObj } from '../../../models/friendsGameModel';
 import PaginationFooter from '@components/PaginationFooter';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '@redux/store';
 import { push } from '@utils/navUtils';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import useLocationPermission from '@hooks/useLocationPermission';
@@ -47,11 +45,11 @@ const LookingToPlay = ({
   const [selectedGender, setSelectedGender] = useState<string[]>([]);
   const [ageRange, setAgeRange] = useState<number[]>([]);
   const [ratingRange, setRatingRange] = useState<number[]>([]);
-
+  const [searchText, setSearchText] = useState<string>('');
+  const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [sliderValue, setSliderValue] = useState(SliderValues.DEFAULT);
   const hasPermission = useLocationPermission();
-  const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const isGuestLogin = isGuestUser();
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
@@ -69,15 +67,19 @@ const LookingToPlay = ({
     }
   };
 
-  useEffect(() => {}, [location]);
-
   useFocusEffect(
     useCallback(() => {
       if (location?.latitude && location?.longitude) {
         getFilteredPlayerLookingToPlay();
       }
-    }, [location, isFriendsLookingToPlay]),
+    }, [location, isFriendsLookingToPlay, searchText]),
   );
+
+  useEffect(() => {
+    if (selectedLocation && selectedLocation.latitude) {
+      getFilteredPlayerLookingToPlay();
+    }
+  }, [selectedLocation]);
 
   const fetchLocation = useCallback(async () => {
     try {
@@ -106,6 +108,9 @@ const LookingToPlay = ({
 
   const getFilterParams = () => {
     let filterParam = `&radius=${sliderValue}`;
+    if(searchText && !isLocationSelected){
+      filterParam += `&search=${searchText}`;
+    }
     if (selectedGender?.length) {
       filterParam += `&gender=${selectedGender[0]}`;
     }
@@ -128,8 +133,8 @@ const LookingToPlay = ({
   const getFilteredPlayerLookingToPlay = (pageNum = CountInt.count1) => {
     const filterParam = getFilterParams();
     getFriendsLookingToPlay({
-      lat: location?.latitude,
-      long: location?.longitude,
+      lat:  selectedLocation ? selectedLocation.latitude : location?.latitude,
+      long:  selectedLocation ? selectedLocation.longitude : location?.longitude,
       page: pageNum,
       filterParam,
     });
@@ -155,6 +160,8 @@ const LookingToPlay = ({
           setIsComingSoonVisible(true);
         }}
         isListView={isListView}
+        setSearchText={setSearchText}
+        setIsLocationSelected={setIsLocationSelected}
       />
       {loading ? (
         <ActivityIndicatorComponent visible={loading || loadingFriendRequest } />
