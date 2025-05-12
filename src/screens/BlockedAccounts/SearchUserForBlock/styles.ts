@@ -63,6 +63,7 @@ export const styles = StyleSheet.create({
   },
   listItemContainer: {
     marginVertical: Spacing.medium1,
+    alignItems: Alignment.flex_start,
   },
   noUserFound: {
     fontFamily: Fonts.workSansMedium,

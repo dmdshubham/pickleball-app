@@ -1,9 +1,16 @@
 /* eslint-disable complexity */
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import {
+  useFocusEffect,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
-import { GROUP_CHANNEL_SETTINGS } from '@constants/screens';
+import {
+  ADD_MEMBER_CHAT_GROUP,
+  GROUP_CHANNEL_SETTINGS,
+} from '@constants/screens';
 import { Image, ScrollView, TouchableOpacity, View } from 'react-native';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import {
@@ -17,6 +24,7 @@ import {
   ButtonRole,
   ChatEnum,
   Color,
+  CountInt,
   Percentages,
   Timeout,
 } from '@constants/common';
@@ -38,6 +46,7 @@ import Input from '@components/TextInput';
 import { t } from 'i18next';
 import _ from 'lodash';
 import useRemoveMemberToChatGroup from '@redux/hooks/useRemoveMemberToChatGroup';
+import PlusYellowRoundIcon from '@assets/images/plusYellowRoundIcon';
 
 const EditChatGroup = () => {
   const navigation = useNavigation<any>();
@@ -62,12 +71,24 @@ const EditChatGroup = () => {
     [],
   );
 
+  useFocusEffect(
+    useCallback(() => {
+      refreshChannelData();
+    }, [channel]),
+  );
+
   useEffect(() => {
-    const filtered = channel?.members.filter((user: SendbirdUser) =>
-      user.nickname.toLowerCase().includes(searchText.toLowerCase()),
+    refreshChannelData();
+  }, [searchText, channel?.members, updateCurrentChannel]);
+
+  const refreshChannelData = () => {
+    const filtered = channel?.members.filter(
+      (user: SendbirdUser) =>
+        user.role !== ChatEnum.operator &&
+        user.nickname.toLowerCase().includes(searchText.toLowerCase()),
     );
     setFilteredUsers(filtered);
-  }, [searchText, channel?.members, updateCurrentChannel]);
+  };
 
   const updateChannel = useCallback(
     async (params: SendbirdGroupChannelUpdateParams) => {
@@ -221,11 +242,20 @@ const EditChatGroup = () => {
             content={
               t('Labels.chatFeed.members') +
               ' (' +
-              channel?.members?.length +
+              (channel?.members?.length - CountInt.count1) +
               ')'
             }
             style={styles.groupName}
           />
+          <TouchableOpacity
+            onPress={() =>
+              navigate(ADD_MEMBER_CHAT_GROUP, {
+                channelUrl: params.channelUrl,
+                oldMembers: channel?.members,
+              })
+            }>
+            <PlusYellowRoundIcon />
+          </TouchableOpacity>
         </View>
         <View style={styles.searchContainer}>
           <SearchBar
@@ -239,11 +269,9 @@ const EditChatGroup = () => {
             isLeftIcon
           />
         </View>
-        {(filteredUsers?.length > 0 ? filteredUsers : channel?.members)?.map(
-          i => {
-            return renderAllUser(i);
-          },
-        )}
+        {filteredUsers?.map(i => {
+          return renderAllUser(i);
+        })}
       </ScrollView>
 
       <View style={styles.footerBg}>

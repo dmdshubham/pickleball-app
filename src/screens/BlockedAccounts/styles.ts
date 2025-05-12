@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.space_between,
   },
   contentContainer: {
-    maxWidth: Percentages.percent60,
+    flex: Flex.flex1,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
@@ -149,5 +149,12 @@ export const styles = StyleSheet.create({
   },
   noHorizontalPadding: {
     paddingHorizontal: Spacing.xxSmall,
+  },
+  smallHorizontalPadding: {
+    paddingHorizontal: Spacing.medium1,
+    paddingVertical: Spacing.small2,
+  },
+  listItemContainer: {
+    alignItems: Alignment.flex_start,
   },
 });

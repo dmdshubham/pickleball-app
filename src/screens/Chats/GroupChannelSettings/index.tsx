@@ -328,7 +328,8 @@ const GroupChannelSettings = () => {
         onPressMenuSearchInChannel={() => {}}
       />
 
-      {parseData?.joining_code &&
+      {/* Commenting this section temporary */}
+      {/* {parseData?.joining_code &&
       channel?.myMemberState === String(ChatEnum.joined) &&
       channel?.customType !== String(ChatEnum.PrivateChat) ? (
         <View style={styles.inviteLinkContainer}>
@@ -350,7 +351,7 @@ const GroupChannelSettings = () => {
             onPress={() => setShowQrModal(true)}
           />
         </View>
-      ) : null}
+      ) : null} */}
       {channel?.myMemberState === String(ChatEnum.joined) ? null : (
         <View style={styles.bottomButton}>
           <Button
