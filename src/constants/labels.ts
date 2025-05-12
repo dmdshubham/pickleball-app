@@ -457,6 +457,7 @@ export const Labels = {
   myAccount: {
     myAccount: 'Manage my account',
     yourProfile: 'Edit Profile',
+    settings: 'Settings',
     addNewGroup: 'Add a new group',
     editGroup: 'Edit group',
     groupPhoto: 'Group Photo',

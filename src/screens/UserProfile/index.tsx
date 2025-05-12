@@ -719,7 +719,7 @@ const UserProfile = ({}) => {
 
                 <AdvertiseView customStyle={styles.adViewContainer} />
                 <MenuOptionItem
-                  label={Labels.myAccount.yourProfile}
+                  label={Labels.myAccount.settings}
                   icon={<SettingIcon />}
                   onPress={handleEditPofile}
                 />
