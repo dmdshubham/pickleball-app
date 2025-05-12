@@ -26,7 +26,8 @@ export const useSetTextData = () => {
     useState<CountryCodeListProps | null>(null);
 
   const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
-  const { loading, updateUserDetailAPI } = useUpdateUserDetails();
+  const { loading, updateUserDetailAPI, clearUserStateData } =
+    useUpdateUserDetails();
   const { lookUpRatings, getRatings } = useLookupRatings();
   const { lookupTimezone, getTimeZones } = useLookupTimezones();
 
@@ -118,6 +119,7 @@ export const useSetTextData = () => {
   );
 
   useEffect(() => {
+    clearUserStateData();
     getAllCountries();
     getRatings();
     getTimeZones();

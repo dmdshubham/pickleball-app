@@ -287,6 +287,8 @@ const Friends = () => {
     <CommonSafeAreaView style={styles.container}>
       <ActivityIndicatorComponent
         visible={friendsLoading || removeFriendLoading}
+        withModal={false}
+
       />
       <Header
         goBack={() => goBack()}
