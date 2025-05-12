@@ -285,6 +285,9 @@ export const inviteCardStyles = StyleSheet.create({
     borderBottomRightRadius: Spacing.medium4,
     alignItems: Alignment.center,
   },
+  leftAuto: {
+    marginLeft: Alignment.auto,
+  },
 });
 
 export const createAndPlayStyles = StyleSheet.create({
@@ -711,7 +714,7 @@ export const editableScoreCardStyles = StyleSheet.create({
     lineHeight: Spacing.large3,
     textAlign: Alignment.center,
   },
-  selectedPickerRoundOptionText:{
+  selectedPickerRoundOptionText: {
     fontSize: FontSizes.fontMedium1,
     fontWeight: FontWeight.medium,
     color: Color.white,
@@ -968,7 +971,7 @@ export const playerSearchModalStyles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     backgroundColor: Color.transparentBlack80Percent,
-    zIndex:CountInt.count1
+    zIndex: CountInt.count1,
   },
 });
 
