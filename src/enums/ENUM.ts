@@ -32,6 +32,16 @@ export const SliderValues = {
   PAYWALL_VALUE: 80,
 };
 
+export const AgeFilterValue = {
+  MIN: 10,
+  MAX: 80,
+};
+
+export const RatingsFilterValue = {
+  MIN: 1,
+  MAX: 8,
+  STEP: 0.5,
+};
 
 export const LocationDeltas = {
   LATITUDE_DELTA: 1.15,
@@ -325,7 +335,7 @@ export enum BracketFormatEnum {
   DRAG_PLAYER_COMPONENT = 'drag player component',
   SUBSTITUTE_PLAYER_COMPONENT = 'Substitute player component',
   BASIC_INFO = 'BasicInfo',
-  EDIT = 'Edit'
+  EDIT = 'Edit',
 }
 
 export enum BlurTypeEnum {
@@ -395,7 +405,7 @@ export enum DeepLinkType {
   joinCourt = 'joinCourt',
   pickupGame = 'joinPickupGame',
   connectFriendByToken = 'connect-friend-by-token',
-  courtDetail='courtDetail'
+  courtDetail = 'courtDetail',
 }
 
 export enum PickupGameStatusType {

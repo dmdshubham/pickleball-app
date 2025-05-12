@@ -189,9 +189,9 @@ const ExploreFeed = ({ route }) => {
           />
         );
       case Labels.exploreScreen.LookingToPlay:
-        return <LookingToPlay />;
+        return <LookingToPlay isFriendsLookingToPlay={false}/>;
       case Labels.exploreScreen.FriendsLookingToPlay:
-        return <FriendsFeed />;
+        return <LookingToPlay isFriendsLookingToPlay={true} />;
       case Labels.exploreScreen.FindNewFriends:
         return <FriendsFeed />;
       default:

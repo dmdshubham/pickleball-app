@@ -4,15 +4,13 @@ import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import Text from '../../components/Text';
 import { Labels } from '@constants/labels';
-import { SliderValues } from '@enums/ENUM';
+import { AgeFilterValue, RatingsFilterValue, SliderValues } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import { TimeInSeconds } from '../../constants/common';
 import { styles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
 import { GenderOptions } from '../../data/DummyDataList';
-import { useAmenities } from '@redux/hooks/useAmenities';
-import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
 import MultiSliderComponent from '@components/MultiSlider';
 import { FriendsFiltersProps } from './types';
 import FilterHeader from './FilterHeader';
@@ -29,17 +27,6 @@ const FriendsFilters = ({
   setRatingRange,
 }: FriendsFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
-  const { getAmenitiesData } = useAmenities();
-  const { getCourtType, getCourtSurface } = useNetlinesAndSurfaces();
-  const minimumRating = 1;
-  const maximumRating = 8;
-  const minimumAge = 10;
-  const maximumAge = 80;
-  const rangeStep = 0.5;
-  useEffect(() => {
-    getAmenitiesData();
-    getCourtType(), getCourtSurface();
-  }, []);
 
   useEffect(() => {
     const timer = setTimeout(
@@ -99,19 +86,19 @@ const FriendsFilters = ({
             </View>
             <MultiSliderComponent
               multisliderTitle={'Labels.onboarding.Age'}
-              min={minimumAge}
-              max={maximumAge}
+              min={AgeFilterValue.MIN}
+              max={AgeFilterValue.MAX}
               onValueChange={setAgeRange}
-              defaultValue={selectedAgeRange?.length ? selectedAgeRange : [minimumAge, maximumAge]}
+              defaultValue={selectedAgeRange?.length ? selectedAgeRange : [AgeFilterValue.MIN, AgeFilterValue.MAX]}
             />
             <MultiSliderComponent
               multisliderTitle={'Labels.setStatus.RatingLevel'}
-              min={minimumRating}
-              max={maximumRating}
-              stepValue={rangeStep}
+              min={RatingsFilterValue.MIN}
+              max={RatingsFilterValue.MAX}
+              stepValue={RatingsFilterValue.STEP}
               onValueChange={setRatingRange}
               showDecimal={true}
-              defaultValue={selectedRatingRange?.length ? selectedRatingRange : [minimumRating, maximumRating]}
+              defaultValue={selectedRatingRange?.length ? selectedRatingRange : [RatingsFilterValue.MIN, RatingsFilterValue.MAX]}
             />
           </ScrollView>
         </View>
