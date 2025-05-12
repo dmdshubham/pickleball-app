@@ -43,7 +43,8 @@ const friendsPlaySlice = createSlice({
           state.friendsLookingToPlayData = {...state.friendsLookingToPlayData, data: updatedData} 
         }
         else{
-          state.friendsLookingToPlayData = action.payload.modifiedRes;
+          let updatedData = [...action.payload.modifiedRes.data];
+          state.friendsLookingToPlayData = {...state.friendsLookingToPlayData, data: updatedData} 
         }
       })
       .addCase(friendsLookingToPlay.rejected, (state, action) => {

@@ -24,6 +24,7 @@ import SignUpModal from '@components/SignUpModal';
 import FriendsFilter from '@components/Filters/FriendsFilter';
 import { SliderValues } from '@enums/ENUM';
 import { LookingToPlayProps } from './types';
+import { useFocusEffect } from '@react-navigation/native';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useFollowUser from '@redux/hooks/useFollowUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -37,7 +38,7 @@ const LookingToPlay = ({
   const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
   const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
-  const { friendsLookingToPlayData, getFriendsLookingToPlay, pageNum } =
+  const { friendsLookingToPlayData, getFriendsLookingToPlay, pageNum, loading } =
     useFriendsPlay();
   const [selectedGender, setSelectedGender] = useState<string[]>([]);
   const [ageRange, setAgeRange] = useState<number[]>([]);
@@ -66,11 +67,13 @@ const LookingToPlay = ({
 
   useEffect(() => {}, [location]);
 
-  useEffect(() => {
-    if (location?.latitude && location?.longitude) {
-      getFilteredPlayerLookingToPlay();
-    }
-  }, [location]);
+  useFocusEffect(
+    useCallback(() => {
+      if (location?.latitude && location?.longitude) {
+        getFilteredPlayerLookingToPlay();
+      }
+    }, [location, isFriendsLookingToPlay]),
+  );
 
   const fetchLocation = useCallback(async () => {
     try {
@@ -150,10 +153,10 @@ const LookingToPlay = ({
         isListView={isListView}
       />
       <ActivityIndicatorComponent visible={loadingFriendRequest} />
-
       <FlatList
         style={globalStyles.marginTop16}
         data={friendsLookingToPlayData ? friendsLookingToPlayData?.data : []}
+        extraData={friendsLookingToPlayData ? friendsLookingToPlayData?.data : []}
         renderItem={({ item }) => (
           <ProfileStatusCard
             item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
@@ -174,6 +177,11 @@ const LookingToPlay = ({
         onEndReached={_handleLoadMore}
         onEndReachedThreshold={PointValue.point8}
       />
+      {loading ? (
+        <ActivityIndicatorComponent
+          visible={loading}
+        />) : null
+      }
       <ComingSoonModal
         visible={isComingSoonVisible}
         onRequestClose={() => setIsComingSoonVisible(false)}
