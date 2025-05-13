@@ -150,6 +150,11 @@ export interface GroupFriendParams {
   groupId: number | string;
   friend: MyGroupFriendProps;
 }
+
+export interface ScheduleListParams {
+  from: string;
+  to: string;
+}
 export interface NearByGameParams {
   page: Number;
   limit: Number;

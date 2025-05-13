@@ -1,14 +1,19 @@
-export interface ScheduleItemProps {
-  day: string;
-  date: string;
-  gameName: string;
+export interface Game {
+  game_id: string;
+  game_day_id: string;
+  game_name: string;
+  start_time: string;
+  month_year: string;
+  location_id: number;
   location: string;
-  time: string;
-  organizer: string;
-  status: 'Playing' | 'Not Playing' | 'Waiting' | 'Invited';
+  organizer_first_name: string;
+  organizer_last_name: string;
+  game_format_id: number;
+  category_id: number;
+  status: string;
 }
 
 export interface ScheduleSection {
-  month: string;
-  data: ScheduleItemProps[];
+  month_year: string;
+  games: Game[] | null;
 }

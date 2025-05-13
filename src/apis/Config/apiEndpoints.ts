@@ -7,7 +7,11 @@ export const DATA_ENDPOINT = '/v2/data';
 export const PICKUP_GAME_ENDPOINT = 'v1/pickup-games';
 export const USER_FEEDS_ENDPOINT = 'v1/users/feeds';
 
-import { EventsTourneyEndpointParams, GroupFriendParams } from '@apis/Types';
+import {
+  EventsTourneyEndpointParams,
+  GroupFriendParams,
+  ScheduleListParams,
+} from '@apis/Types';
 import { CountInt } from '@constants/common';
 
 const API_ENDPOINTS = {
@@ -183,6 +187,10 @@ export const getGroupDetailsById = (groupId: string | number) => {
 
 export const addRemoveFriendIntoGroup = (params: GroupFriendParams) => {
   return `${API_ENDPOINTS.CREATE_NEW_GROUP}${params.groupId}/friend/${params.friend?.uuid}`;
+};
+
+export const getScheduleList = (params: ScheduleListParams) => {
+  return `${PICKUP_GAME_ENDPOINT}/schedule?from_date=${params.from}&to_date=${params.to}`;
 };
 
 export default API_ENDPOINTS;

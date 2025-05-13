@@ -75,6 +75,7 @@ import {
   PoolPlayerType,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { isEmailValid } from './authUtils';
+import { ScheduleListParams } from '@apis/Types';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -1188,3 +1189,20 @@ export function maskPhone(phone: string): string {
   const lastFour = phone.slice(-4);
   return `*** *** ${lastFour}`;
 }
+
+export const getFutureRange = (
+  lastLoadedMonth: moment.Moment,
+  monthsToAdd = CountInt.count2,
+): ScheduleListParams => {
+  const from = lastLoadedMonth
+    .clone()
+    .add(1, 'month')
+    .startOf('month')
+    .toISOString();
+  const to = lastLoadedMonth
+    .clone()
+    .add(monthsToAdd, 'month')
+    .endOf('month')
+    .toISOString();
+  return { from, to };
+};

@@ -26,6 +26,7 @@ const API_ERROR_RESPONSE = {
   SSO_LOGIN_ERROR: 'Error logging in with SSO',
   ADD_MEMBER_TO_CHAT_GROUP: 'Add Member To Chat Group',
   REMOVE_USER_TO_CHAT_GROUP: 'Remove User To Chat Group',
+  SCHEDULE_ERROR: 'Error fetching schedule',
 };
 
 const API_RESPONSE = {
