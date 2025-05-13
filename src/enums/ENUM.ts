@@ -34,7 +34,7 @@ export const SliderValues = {
 
 export const AgeFilterValue = {
   MIN: 10,
-  MAX: 80,
+  MAX: 90,
 };
 
 export const RatingsFilterValue = {
