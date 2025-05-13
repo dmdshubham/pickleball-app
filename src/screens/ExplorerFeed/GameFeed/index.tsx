@@ -19,7 +19,12 @@ import { useTranslation } from 'react-i18next';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
-import { BRACKET_PICKUP_PICKLEBALL, EXPLORE_FEED, GAME_DETAILS } from '@constants/screens';
+import {
+  BRACKET_PICKUP_PICKLEBALL,
+  EXPLORE_FEED,
+  GAME_DETAILS,
+  SCHEDULE,
+} from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -157,7 +162,7 @@ const GameFeed = () => {
   }, [selectedLocation]);
 
   const getFilteredGames = (location, pageNum = CountInt.count1) => {
-    const filterParams = getFilterParams()
+    const filterParams = getFilterParams();
     const params = {
       page: pageNum,
       limit: CountInt.count10,
@@ -167,7 +172,7 @@ const GameFeed = () => {
       filterParam: filterParams,
     };
     getNearByGame(params);
-  }
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -195,13 +200,9 @@ const GameFeed = () => {
     setCount(days);
   };
 
- 
-
   useEffect(() => {
     setRequestLoadMore(false);
   }, [data]);
-
-
 
   const createGame = () => {
     if (isGuestLogin) {
@@ -218,37 +219,38 @@ const GameFeed = () => {
     if (isGuestLogin) {
       setShowGuestModal(true);
     } else {
+      navigate(SCHEDULE);
     }
   };
 
   const getFilterParams = () => {
     let filterParam = '';
-    if(sliderValue){
+    if (sliderValue) {
       filterParam += `&radius=${Math.floor(sliderValue)}`;
     }
-    if(searchText && !isLocationSelected){
+    if (searchText && !isLocationSelected) {
       filterParam += `&search=${searchText}`;
     }
-    if(ageRange?.length){
+    if (ageRange?.length) {
       filterParam += `&age_from=${ageRange[0]}&age_to=${ageRange[1]}`;
     }
-    if(ratingRange?.length){
+    if (ratingRange?.length) {
       filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
     }
-    if(selectedGameTypes?.length){
-      selectedGameTypes.map((gameType)=>{
+    if (selectedGameTypes?.length) {
+      selectedGameTypes.map(gameType => {
         filterParam += `&format_ids=${gameType}`;
-      })
+      });
     }
-    if(isDuprCountMatches){
+    if (isDuprCountMatches) {
       filterParam += `&is_dupr=${isDuprCountMatches}`;
     }
     return filterParam;
-  }
+  };
 
   const handleClose = () => {
     setIsVisibleGamesFilter(false);
-    getFilteredGames(location)
+    getFilteredGames(location);
   };
 
   const { t } = useTranslation();
@@ -278,7 +280,7 @@ const GameFeed = () => {
 
   const handleLoadMore = () => {
     if (!isLoadingMore && hasMore) {
-      getFilteredGames(location, page + CountInt.count1)
+      getFilteredGames(location, page + CountInt.count1);
     }
   };
 
@@ -298,8 +300,7 @@ const GameFeed = () => {
   ) => {
     if (isGuestLogin) {
       setShowGuestModal(true);
-    }
-    else{
+    } else {
       navigate(GAME_DETAILS, {
         gameId: gameId,
         isOrganizer: isOrganizer,
@@ -310,18 +311,24 @@ const GameFeed = () => {
   };
 
   const renderGame = ({ item }) => {
-    return <PublicGameCard 
-      item={item} 
-      onPressGameCard={()=>onPressGameCard(item?.uuid, item?.is_organizer, item?.next_game_day_id)} 
-    />;
+    return (
+      <PublicGameCard
+        item={item}
+        onPressGameCard={() =>
+          onPressGameCard(
+            item?.uuid,
+            item?.is_organizer,
+            item?.next_game_day_id,
+          )
+        }
+      />
+    );
   };
 
   const listViewContent = () => (
     <View style={styles.listView}>
       <View style={styles.header}>
-        <TouchableOpacity
-        onPress={openMySchedule}
-         style={styles.headerView}>
+        <TouchableOpacity onPress={openMySchedule} style={styles.headerView}>
           <Text
             content="Labels.homeFeed.MySchedule"
             style={styles.headingText}
@@ -401,7 +408,7 @@ const GameFeed = () => {
         </>
       )}
       {isVisibleGamesFilter ? (
-        <GameFilters 
+        <GameFilters
           sliderValue={sliderValue}
           setSliderValue={setSliderValue}
           handleClose={handleClose}
