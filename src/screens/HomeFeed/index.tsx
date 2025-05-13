@@ -25,6 +25,7 @@ import * as screen from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
 import HomeHeader from '@components/HomeHeader';
 import { getStatusNameById } from '@utils/commonUtils';
+import { useSchedule } from '@redux/hooks/useSchedule';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.Nearby');
@@ -42,12 +43,15 @@ const HomeFeed = () => {
   );
 
   const { getUserDetailAPI } = useGetUserDetails();
+  const { clearScheduleData } = useSchedule();
+
   const role = useUserRole();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
   const userProps = useUserTrackingProps();
 
   useEffect(() => {
+    clearScheduleData();
     if (!isGuestLogin) {
       getStatus();
       getData(); // get availability

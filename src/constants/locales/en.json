@@ -426,6 +426,7 @@
       "NoPlayer": "No players available for a game right now",
       "NoFriends": "No friends available right now",
       "NoUserForBlock": "No results. Modify your search and try again.",
+      "NoGamesRightNow": "No games right now.",
       "NoGroups": "There are no groups right now.",
       "LessThanHour": "Less than an hour ago",
       "Games_near_you": "Games nearby",
@@ -458,7 +459,8 @@
       "AddGame": "Add new",
       "MySchedule": "My Schedule",
       "locations": "locations",
-      "CreateGameNow": "Create a Game Now"
+      "CreateGameNow": "Create a Game Now",
+      "NoGamesThisMonth": "No games this month"
     },
     "availability": {
       "Availability_Header": "When do you play?",
@@ -1154,8 +1156,8 @@
       "canNotSendFriendRequest": "You do not have access to send a friend request to this player.",
       "canNotChat": "You do not have access to chat with this player.",
       "friendRequestSentSuccessfully": "Friend request sent successfully!",
-      "enterScoreWarning":"You can only enter scores for matches you’re playing. Only the organiser can update all scores.",
-      "enterScoreNotGivenAccess":"You don’t have access to enter the match score. Only the organiser can update all scores."
+      "enterScoreWarning": "You can only enter scores for matches you’re playing. Only the organiser can update all scores.",
+      "enterScoreNotGivenAccess": "You don’t have access to enter the match score. Only the organiser can update all scores."
     }
   },
 

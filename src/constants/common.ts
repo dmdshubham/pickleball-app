@@ -636,6 +636,7 @@ export enum SliceNames {
   tournament = 'tournament',
   recentCourts = 'recentCourts',
   createNewGroup = 'createNewGroup',
+  mySchedule = 'mySchedule',
   exploreGame = 'exploreGame',
   joinGame = 'joinGame',
   gameSetting = 'gameSetting',

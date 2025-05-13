@@ -19,7 +19,7 @@ export default StyleSheet.create({
   rowBetween: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
-    alignItems: Alignment.center,
+    alignItems: Alignment.flex_start,
   },
   leftColumn: {
     alignItems: Alignment.flex_start,
@@ -58,7 +58,7 @@ export default StyleSheet.create({
   },
   detailsRow: {
     flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
+    alignItems: Alignment.flex_end,
     marginTop: Spacing.medium4,
   },
   timeColumn: {
