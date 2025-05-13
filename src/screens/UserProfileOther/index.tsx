@@ -21,6 +21,7 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  PAYWALL_OFFERINGS,
   Timeout,
   ToastEnumType,
 } from '@constants/common';
@@ -76,6 +77,7 @@ import { resendInvite } from '@screens/UserProfile/reducers/handlePendingInviteS
 import { deletePendingInvite } from '@screens/UserProfile/reducers/deletePendingInviteSlice';
 import * as screens from '@constants/screens';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { usePaywall } from '@hooks/usePaywall';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -108,6 +110,7 @@ const UserProfileOther = ({}) => {
   const [declineFriendId, setDeclineFriendId] = useState<string | null>(null);
   const [shareModal, setShareModal] = useState<boolean>(false);
   const [isDuprConnected, setIsDuprConnected] = useState<boolean>(true);
+  const { triggerPaywall } = usePaywall();
 
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
@@ -201,7 +204,19 @@ const UserProfileOther = ({}) => {
   const onClickMessage = async () => {
     if (isBlocked) {
       ShowGlobalToast('Labels.toast.canNotChat', ToastEnumType.error);
+    } else if (userData?.is_friend) {
+      createChatRoom();
     } else {
+      triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.CHAT,
+        onAlreadySubscribed: () => {
+          createChatRoom();
+        },
+      });
+    }
+  };
+
+  const createChatRoom = async () => {
     const params: SendbirdGroupChannelCreateParams = {
       invitedUserIds: [currentUser?.userId, userId],
       name: ChatEnum.PrivateChat,
@@ -218,7 +233,6 @@ const UserProfileOther = ({}) => {
       screenName: USER_PROFILE,
       channel: channel,
     });
-  }
   };
 
   const replaceToGroupChannelScreen = (channel: SendbirdGroupChannel) => {
@@ -227,21 +241,21 @@ const UserProfileOther = ({}) => {
 
   const handleFollow = () => {
     if (!userData.is_friend) {
-    if (isBlocked) {
-      ShowGlobalToast(
-        'Labels.toast.canNotSendFriendRequest',
-        ToastEnumType.error,
-      );
-    } else {
-      followUser(userId); // Send Friend Request
-      const updatedUserData = {
-        ...userData,
-        friend_request_by_me: true,
-        friend_request_date: new Date(),
-      };
-      setUserData(updatedUserData);
-      ShowGlobalToast('Labels.toast.sendRequest', ToastEnumType.success);
-    }
+      if (isBlocked) {
+        ShowGlobalToast(
+          'Labels.toast.canNotSendFriendRequest',
+          ToastEnumType.error,
+        );
+      } else {
+        followUser(userId); // Send Friend Request
+        const updatedUserData = {
+          ...userData,
+          friend_request_by_me: true,
+          friend_request_date: new Date(),
+        };
+        setUserData(updatedUserData);
+        ShowGlobalToast('Labels.toast.sendRequest', ToastEnumType.success);
+      }
     } else {
       openUnfriendConfirmation();
     }
@@ -372,205 +386,205 @@ const UserProfileOther = ({}) => {
         onPressRightText={() => onPressSetting()}
       />
       {!showIndicator ? (
-      <ScrollView>
-        <View style={styles.semiContainer}>
-          <View style={styles.actionButtons}>
-            <Image
-              source={
-                data?.profile_image
-                  ? { uri: data?.profile_image }
-                  : CHAT_USER_DEFAULT_PIC
-              }
-              style={[
-                styles.profileImageView,
-                { borderColor: getUserStatusColor(userStatus) },
-              ]}
-            />
-
-            <TouchableOpacity
-              style={[
-                styles.statusViewContainer,
-                { backgroundColor: getUserStatusColor(userStatus) },
-              ]}
-              disabled={!isLoggedinUser}
-              onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
-              {getIcon(userStatus, styles.iconPosition)}
-              <Text
-                content={userStatus}
-                style={styles.userStatus}
-                color={
-                  userStatus === 'Labels.setStatus.Resting'
-                    ? Color.white
-                    : Color.black
+        <ScrollView>
+          <View style={styles.semiContainer}>
+            <View style={styles.actionButtons}>
+              <Image
+                source={
+                  data?.profile_image
+                    ? { uri: data?.profile_image }
+                    : CHAT_USER_DEFAULT_PIC
                 }
+                style={[
+                  styles.profileImageView,
+                  { borderColor: getUserStatusColor(userStatus) },
+                ]}
               />
-            </TouchableOpacity>
-          </View>
-          <View style={styles.addressContainer}>
-            <Text content={getUserFullName()} style={styles.userNameFont} />
-            <Text
-              content={
-                data?.dob
-                  ? ' ' + `(${moment().diff(moment(data?.dob), 'years')})`
-                  : ''
-              }
-              style={styles.userCountFont}
-            />
-          </View>
-          {getAddress() ? (
-            <View style={styles.addressContainer}>
-              <Text content={getAddress()} style={styles.userLocation} />
+
+              <TouchableOpacity
+                style={[
+                  styles.statusViewContainer,
+                  { backgroundColor: getUserStatusColor(userStatus) },
+                ]}
+                disabled={!isLoggedinUser}
+                onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
+                {getIcon(userStatus, styles.iconPosition)}
+                <Text
+                  content={userStatus}
+                  style={styles.userStatus}
+                  color={
+                    userStatus === 'Labels.setStatus.Resting'
+                      ? Color.white
+                      : Color.black
+                  }
+                />
+              </TouchableOpacity>
             </View>
-          ) : null}
-          {userData?.is_friend && userData?.friends_count ? (
-            <View style={styles.friendsCount}>
+            <View style={styles.addressContainer}>
+              <Text content={getUserFullName()} style={styles.userNameFont} />
               <Text
-                content={userData?.friends_count ?? 0}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontMedium1}
+                content={
+                  data?.dob
+                    ? ' ' + `(${moment().diff(moment(data?.dob), 'years')})`
+                    : ''
+                }
+                style={styles.userCountFont}
               />
+            </View>
+            {getAddress() ? (
+              <View style={styles.addressContainer}>
+                <Text content={getAddress()} style={styles.userLocation} />
+              </View>
+            ) : null}
+            {userData?.is_friend && userData?.friends_count ? (
+              <View style={styles.friendsCount}>
+                <Text
+                  content={userData?.friends_count ?? 0}
+                  fontFamily={Fonts.workSansMedium}
+                  fontSize={FontSizes.fontMedium1}
+                />
+                <Text
+                  content={` ${t('Labels.exploreScreen.Friends')}`}
+                  fontFamily={Fonts.workSansMedium}
+                  fontSize={FontSizes.fontSmall4}
+                  color={Color.lightGrey}
+                />
+              </View>
+            ) : null}
+            {userData?.is_friend && userData?.friends_since ? (
               <Text
-                content={` ${t('Labels.exploreScreen.Friends')}`}
-                fontFamily={Fonts.workSansMedium}
+                content={`${t('Labels.myAccount.friendSince')} ${formatDate(userData?.friends_since)}`}
+                fontFamily={Fonts.interRegular}
                 fontSize={FontSizes.fontSmall4}
                 color={Color.lightGrey}
               />
-            </View>
-          ) : null}
-          {userData?.is_friend && userData?.friends_since ? (
-            <Text
-              content={`${t('Labels.myAccount.friendSince')} ${formatDate(userData?.friends_since)}`}
-              fontFamily={Fonts.interRegular}
-              fontSize={FontSizes.fontSmall4}
-              color={Color.lightGrey}
-            />
-          ) : null}
-          <View style={styles.actionButtons}>
-            {!userData?.friend_request_by_user &&
-            !userData?.friend_request_by_me ? (
-              <TouchableOpacity
-                onPress={() => handleFollow()}
-                disabled={userData?.friend_request_by_me}
-                style={[
-                  userData?.is_friend
-                    ? styles.followButton
-                    : styles.unFollowButton,
-                ]}>
-                <Text
-                  content={
-                    userData?.is_friend
-                      ? t('Buttons.UNFRIEND')
-                      : t('Buttons.FRIEND')
-                  }
+            ) : null}
+            <View style={styles.actionButtons}>
+              {!userData?.friend_request_by_user &&
+              !userData?.friend_request_by_me ? (
+                <TouchableOpacity
+                  onPress={() => handleFollow()}
+                  disabled={userData?.friend_request_by_me}
                   style={[
                     userData?.is_friend
-                      ? styles.buttonText
-                      : styles.unFollowButtonText,
-                  ]}
-                />
+                      ? styles.followButton
+                      : styles.unFollowButton,
+                  ]}>
+                  <Text
+                    content={
+                      userData?.is_friend
+                        ? t('Buttons.UNFRIEND')
+                        : t('Buttons.FRIEND')
+                    }
+                    style={[
+                      userData?.is_friend
+                        ? styles.buttonText
+                        : styles.unFollowButtonText,
+                    ]}
+                  />
+                </TouchableOpacity>
+              ) : null}
+              <TouchableOpacity
+                onPress={() => onClickMessage()}
+                style={styles.followButton}>
+                <Text content={t('Buttons.CHAT')} style={styles.buttonText} />
               </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => setSheetVisible(true)}
+                style={styles.moreButton}>
+                <Text content="•••" />
+              </TouchableOpacity>
+            </View>
+            {userData?.friend_request_by_user ? (
+              <>
+                <Text
+                  content={'Labels.myAccount.receivedRequest'}
+                  style={styles.requestText}
+                />
+                <View style={styles.actionButtons}>
+                  <Button
+                    title={'Buttons.CONFIRM'}
+                    role={ButtonRole.primary}
+                    onPress={() => confirmFriendRequest(userId)}
+                    titleStyle={[styles.textStyle, { color: Color.black }]}
+                    style={styles.btnStyle}
+                  />
+                  <Button
+                    title={'Buttons.DECLINE'}
+                    role={ButtonRole.transparentContainerYellow}
+                    onPress={() => handleDeclineRequest(userId)}
+                    titleStyle={styles.textStyle}
+                    style={styles.btnStyle}
+                  />
+                </View>
+              </>
             ) : null}
-            <TouchableOpacity
-              onPress={() => onClickMessage()}
-              style={styles.followButton}>
-              <Text content={t('Buttons.CHAT')} style={styles.buttonText} />
-            </TouchableOpacity>
-            <TouchableOpacity
-              onPress={() => setSheetVisible(true)}
-              style={styles.moreButton}>
-              <Text content="•••" />
-            </TouchableOpacity>
-          </View>
-          {userData?.friend_request_by_user ? (
-            <>
-              <Text
-                content={'Labels.myAccount.receivedRequest'}
-                style={styles.requestText}
+            {userData?.friend_request_by_me ? (
+              <>
+                <Text
+                  content={`${t('Labels.myAccount.sentRequestOn')} ${formatDate(userData?.friend_request_date)} `}
+                  style={styles.requestText}
+                />
+                <View style={styles.actionButtons}>
+                  <Button
+                    title={'Buttons.RESEND'}
+                    role={ButtonRole.primary}
+                    onPress={handleResendInvite}
+                    titleStyle={[styles.textStyle, { color: Color.black }]}
+                    style={styles.btnStyle}
+                  />
+                  <Button
+                    title={'Buttons.DELETE'}
+                    role={ButtonRole.transparentContainerYellow}
+                    onPress={() => setShowDeleteModal(true)}
+                    titleStyle={styles.textStyle}
+                    style={styles.btnStyle}
+                  />
+                </View>
+              </>
+            ) : null}
+            <View
+              style={[
+                styles.adViewContainer,
+                { backgroundColor: Color.transparent },
+              ]}>
+              <DuprMenuItem
+                icon={<DuprDoublesIcon />}
+                count={fixUserDuprRating(
+                  isDuprConnected
+                    ? data?.dupr_doubles
+                    : data?.self_skill_doubles
+                      ? data?.self_skill_doubles?.title
+                      : 0,
+                )}
+                label={Labels.ratings.Doubles}
+                isSelfRating={!isDuprConnected}
               />
-              <View style={styles.actionButtons}>
-                <Button
-                  title={'Buttons.CONFIRM'}
-                  role={ButtonRole.primary}
-                  onPress={() => confirmFriendRequest(userId)}
-                  titleStyle={[styles.textStyle, { color: Color.black }]}
-                  style={styles.btnStyle}
-                />
-                <Button
-                  title={'Buttons.DECLINE'}
-                  role={ButtonRole.transparentContainerYellow}
-                  onPress={() => handleDeclineRequest(userId)}
-                  titleStyle={styles.textStyle}
-                  style={styles.btnStyle}
-                />
-              </View>
-            </>
-          ) : null}
-          {userData?.friend_request_by_me ? (
-            <>
-              <Text
-                content={`${t('Labels.myAccount.sentRequestOn')} ${formatDate(userData?.friend_request_date)} `}
-                style={styles.requestText}
+              <DuprMenuItem
+                icon={<DuprSinglesIcon />}
+                count={fixUserDuprRating(
+                  isDuprConnected
+                    ? data?.dupr_singles
+                    : data?.self_skill_singles
+                      ? data?.self_skill_singles?.title
+                      : 0,
+                )}
+                label={Labels.ratings.Singles}
+                isSelfRating={!isDuprConnected}
               />
-              <View style={styles.actionButtons}>
-                <Button
-                  title={'Buttons.RESEND'}
-                  role={ButtonRole.primary}
-                  onPress={handleResendInvite}
-                  titleStyle={[styles.textStyle, { color: Color.black }]}
-                  style={styles.btnStyle}
-                />
-                <Button
-                  title={'Buttons.DELETE'}
-                  role={ButtonRole.transparentContainerYellow}
-                  onPress={() => setShowDeleteModal(true)}
-                  titleStyle={styles.textStyle}
-                  style={styles.btnStyle}
-                />
-              </View>
-            </>
-          ) : null}
-          <View
-            style={[
-              styles.adViewContainer,
-              { backgroundColor: Color.transparent },
-            ]}>
-            <DuprMenuItem
-              icon={<DuprDoublesIcon />}
-              count={fixUserDuprRating(
-                isDuprConnected
-                  ? data?.dupr_doubles
-                  : data?.self_skill_doubles
-                    ? data?.self_skill_doubles?.title
+              <DuprMenuItem
+                icon={<DuprSkinySinglesIcon />}
+                count={fixUserDuprRating(
+                  data?.self_skill_skinny_singles
+                    ? data?.self_skill_skinny_singles?.title
                     : 0,
-              )}
-              label={Labels.ratings.Doubles}
-              isSelfRating={!isDuprConnected}
-            />
-            <DuprMenuItem
-              icon={<DuprSinglesIcon />}
-              count={fixUserDuprRating(
-                isDuprConnected
-                  ? data?.dupr_singles
-                  : data?.self_skill_singles
-                    ? data?.self_skill_singles?.title
-                    : 0,
-              )}
-              label={Labels.ratings.Singles}
-              isSelfRating={!isDuprConnected}
-            />
-            <DuprMenuItem
-              icon={<DuprSkinySinglesIcon />}
-              count={fixUserDuprRating(
-                data?.self_skill_skinny_singles
-                  ? data?.self_skill_skinny_singles?.title
-                  : 0,
-              )}
-              label={Labels.ratings.Skinny_Singles}
-              isSelfRating={true}
-            />
+                )}
+                label={Labels.ratings.Skinny_Singles}
+                isSelfRating={true}
+              />
+            </View>
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
       ) : null}
       <AlertModal
         isSheetVisible={alertModal}
