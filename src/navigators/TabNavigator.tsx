@@ -182,16 +182,8 @@ const TabNavigator = () => {
         <Tab.Screen
           name={SCHEDULE}
           component={MyScheduleScreen}
-          // name={'Hidden'} //TODO: once screen availble need to replace it
-          // component={() => null}
           options={{
             tabBarButton: _handleTabBarButton,
-            // tabBarButton: props => (
-            //   <TouchableOpacity
-            //     {...props}
-            //     onPress={() => setShowComingSoonModal(true)}
-            //   />
-            // ),
             tabBarIcon: ({ focused }) => (
               <CenterFeedIcon focused={focused} TabIcon={TabFourthIcon} />
             ),
