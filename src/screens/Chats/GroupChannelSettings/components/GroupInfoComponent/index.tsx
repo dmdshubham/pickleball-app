@@ -7,11 +7,13 @@ import styles from './styles';
 interface GroupInfoComponentProps {
   channelName: string | undefined;
   channelCover: string | undefined;
+  organizerName: string | undefined;
 }
 
 const GroupInfoComponent = ({
   channelCover,
   channelName,
+  organizerName,
 }: GroupInfoComponentProps) => {
   return (
     <View style={styles.infoContainer}>
@@ -20,6 +22,7 @@ const GroupInfoComponent = ({
         style={styles.groupImage}
       />
       <Text content={channelName ?? ''} style={styles.groupName} />
+      <Text content={organizerName ?? ''} style={styles.organizerName} />
     </View>
   );
 };

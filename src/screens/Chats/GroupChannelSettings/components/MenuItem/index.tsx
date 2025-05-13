@@ -28,7 +28,7 @@ const MenuItem = ({
         <View style={styles.rowCenter}>
           <Text
             content={
-              String(totalMembers) + ' ' + t('Labels.chatFeed.members') ?? ''
+              String(totalMembers) + ' ' + t('Labels.gameScreen.players') ?? ''
             }
             style={styles.menuSubTextStyle}
           />

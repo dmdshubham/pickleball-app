@@ -375,6 +375,12 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontFamily: Fonts.workSansMedium,
       fontWeight: FontWeight.medium,
     },
+    semiHeader: {
+      color: theme.colors.text,
+      fontSize: FontSizes.fontSmall4,
+      fontFamily: Fonts.interRegular,
+      fontWeight: FontWeight.medium,
+    },
     header3: {
       fontSize: FontSizes.fontMedium1,
       lineHeight: Spacing.large3,
