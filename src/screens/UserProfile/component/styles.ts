@@ -25,6 +25,12 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.large3,
     marginBottom: Spacing.xxxLarge4,
   },
+  closeIcon: {
+    alignItems: Alignment.flex_end,
+    position: Position.absolute,
+    right: Spacing.xxSmall,
+    padding: Spacing.small2,
+  },
   editSubText: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,

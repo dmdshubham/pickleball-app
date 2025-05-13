@@ -7,10 +7,11 @@ import {
   ownProfileMoreOptionData,
   profileMoreOptionData,
 } from '../../../data/DummyDataList';
-import { Color, ProfileEnum } from '@constants/common';
+import { ProfileEnum } from '@constants/common';
 import { ProfileOptionModalProps } from './types';
 import { useTranslation } from 'react-i18next';
 import { Labels } from '@constants/labels';
+import { CrossIcon } from '@assets/images';
 
 const ProfileOptionOthers = ({
   isSheetVisible,
@@ -79,6 +80,12 @@ const ProfileOptionOthers = ({
           renderItem={renderItem}
           keyExtractor={item => item.id}
         />
+         <TouchableOpacity 
+          style={styles.closeIcon}
+          onPress={() => setSheetVisible(false)}
+        >
+          <CrossIcon />
+        </TouchableOpacity>
       </View>
     </CustomBottomSheet>
   );

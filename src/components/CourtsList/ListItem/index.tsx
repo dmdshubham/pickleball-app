@@ -1,9 +1,8 @@
 /* eslint-disable complexity */
 /* eslint-disable indent */
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { FavouriteSelected, Location_marker } from '@assets/images';
+import { FavouriteSelected, FindFriendIcon, Location_marker } from '@assets/images';
 import CourtIcon from '@assets/images/court/court';
-import Group from '@assets/images/court/group';
 import Member from '@assets/images/court/member';
 import Netline from '@assets/images/court/netline';
 import Card from '@components/Card';
@@ -124,7 +123,11 @@ const ListItem = ({
             />
             <View style={{ gap: Spacing.small3 }}>
               <View style={styles.courtItemContainer}>
-                <Group />
+                <FindFriendIcon 
+                  color={Color.arcticLime} 
+                  height={Height.height16} 
+                  width={Height.height20} 
+                />
                 <Text
                   content={`${item?.count_friends_playing || CountInt.count0} Friends playing`}
                   style={styles.playingText}
@@ -166,7 +169,7 @@ const ListItem = ({
               <Location_marker
                 width={Height.height20}
                 height={Height.height20}
-                color={Color.aquaMarine1}
+                color={Color.white}
               />
               <Text
                 content={[
