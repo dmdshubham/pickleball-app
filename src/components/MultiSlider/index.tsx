@@ -3,13 +3,12 @@ import { View } from 'react-native';
 import debounce from 'lodash.debounce';
 import {
   CountInt,
-  Height,
   Timeout,
   Width,
   windowWidth,
 } from '@constants/common';
 import { createStyles } from './styles';
-import { SliderValues } from '@enums/ENUM';
+import { AgeFilterValue, SliderValues } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import MultiSlider from '@ptomasroos/react-native-multi-slider';
 import Text from '@components/Text';
@@ -35,7 +34,6 @@ const MultiSliderComponent = ({
 }: SliderProps) => {
   const [multiSliderValue, setMultiSliderValue] = useState(defaultValue);
   const trackWidth = windowWidth - CountInt.count10 - Width.width50;
-  const thumbSize = Height.height24;
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
@@ -48,7 +46,7 @@ const MultiSliderComponent = ({
       if (onValueChange) {
         // TODO: just for the testing purpose trigger the paywall
         // time being commenting out and actual functionality will add lateron
-        // if(newValue > 80){
+        // if(newValue > SliderValues.PAYWALL_VALUE){
         //   const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.SEARCH_DISTANCE);
         // }
         onValueChange(newValue);
@@ -56,12 +54,6 @@ const MultiSliderComponent = ({
     }, Timeout.timeoutHalfSec),
     [onValueChange],
   );
-
-  //   useEffect(() => {
-  //     if (sliderValue) {
-  //       setValue(sliderValue);
-  //     }
-  //   }, [sliderValue]);
 
   const filledTrack = () => {
     return ((value - min) / (max - min)) * trackWidth;
@@ -88,7 +80,9 @@ const MultiSliderComponent = ({
           content={
             showDecimal
               ? multiSliderValue[1]?.toFixed(1)?.toString()
-              : multiSliderValue[1]?.toString()
+              : multiSliderValue[1] === AgeFilterValue.MAX
+                ? `${multiSliderValue[1]}+`
+                : multiSliderValue[1]?.toString()
           }
           style={styles.sectionBlockValueText}
         />

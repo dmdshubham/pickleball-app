@@ -6,16 +6,12 @@ import Card from '@components/Card';
 import {
   ArrowRight,
   CHAT_USER_DEFAULT_PIC,
-  DefaultBoyImg,
-  DefaultGirlImg,
 } from '@assets/images';
 import {
   Color,
   CountInt,
-  Dimension,
   Fonts,
   FontSizes,
-  GenderPrefix,
 } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { FriendListProps } from './types';
