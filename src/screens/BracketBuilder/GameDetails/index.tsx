@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Image,
+  RefreshControl,
   ScrollView,
   TouchableOpacity,
   View,
@@ -128,6 +129,7 @@ const GameDetails = () => {
     useState<GameDayStatusInfoProps>();
   const [showPublicInviteAcceptedSheet, setShowPublicInviteAcceptedSheet] =
     useState<boolean>(false);
+  const [refreshing, setRefreshing] = useState<boolean>(false);
 
   useEffect(() => {
     if (gameDayId && gameId) {
@@ -170,7 +172,10 @@ const GameDetails = () => {
             setPickupGameDetailData(gameResp.payload);
           }
         })
-        .finally(() => setGameInfoLoading(false));
+        .finally(() => {
+          setGameInfoLoading(false);
+          setRefreshing(false);
+        });
     },
     [dispatch, pickupGameDetails],
   );
@@ -472,6 +477,11 @@ const GameDetails = () => {
     }
   };
 
+  const onRefresh = () => {
+    setRefreshing(true);
+    _handlePickupGameInfo(gameId, true);
+  };
+
   const deviceTimezone = moment.tz.guess();
 
   const isEditEnabled =
@@ -485,7 +495,7 @@ const GameDetails = () => {
       <Header
         goBack={() => {
           if (routeFrom === BracketFormatEnum.BASIC_INFO) {
-            pop(CountInt.count3)
+            pop(CountInt.count3);
           } else if (routeFrom === Labels.exploreScreen.nearByGames) {
             setTimeout(() => {
               navigate(screens.EXPLORE_FEED, {
@@ -544,6 +554,9 @@ const GameDetails = () => {
             )}
             <ScrollView
               ref={scrollViewRef}
+              refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+              }
               showsVerticalScrollIndicator={false}
               contentContainerStyle={GameInfoStyles.scrollContainerStyle}>
               <>

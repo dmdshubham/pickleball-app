@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, RefreshControl, View } from 'react-native';
 
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useDispatch } from 'react-redux';
@@ -20,6 +20,7 @@ import {
   Fonts,
   FontSizes,
   Spacing,
+  Timeout,
 } from '@constants/common';
 import { useIsFocused } from '@react-navigation/native';
 import CommonAlertModal from '@components/CommonAlertModal';
@@ -71,6 +72,7 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
   const [playerData, setPlayerData] =
     useState<leaderBoardPlayerDataTypeProps>();
   const [columnTitle, setColumnTitle] = useState<string>('');
+  const [refreshing, setRefreshing] = useState<boolean>(false);
 
   useEffect(() => {
     if (gameDayId && isFocused) {
@@ -87,7 +89,10 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
             setFinalStandingsData(res.payload as FinalStandingsDataProps);
           }
         })
-        .finally(() => setLoading(false));
+        .finally(() => {
+          setLoading(false);
+          setRefreshing(false);
+        });
     },
     [dispatch],
   );
@@ -171,6 +176,15 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
     }
   };
 
+  const onRefresh = () => {
+    setRefreshing(true);
+    setTimeout(() => {
+      if (gameDayId) {
+        _handleFinalStandings(gameDayId);
+      }
+    }, Timeout.timeout1Sec);
+  };
+
   return (
     <View style={leaderBoardStyles.container}>
       {loading ? (
@@ -178,6 +192,9 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
       ) : (
         <FlatList
           showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl onRefresh={onRefresh} refreshing={refreshing} />
+          }
           style={styles.leaderBoardContainer}
           contentContainerStyle={styles.leaderBoardView}
           data={[1]}

@@ -24,6 +24,7 @@ import {
   BRACKET_PICKUP_PICKLEBALL,
   EXPLORE_FEED,
   GAME_DETAILS,
+  SCHEDULE,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -219,6 +220,7 @@ const GameFeed = () => {
     if (isGuestLogin) {
       setShowGuestModal(true);
     } else {
+      navigate(SCHEDULE);
     }
   };
 
@@ -469,6 +471,56 @@ const GameFeed = () => {
           />
         </>
       )}
+      {isVisibleGamesFilter ? (
+        <GameFilters
+          sliderValue={sliderValue}
+          setSliderValue={setSliderValue}
+          handleClose={handleClose}
+          selectedGameTypes={selectedGameTypes}
+          setSelectedGameTypes={setSelectedGameTypes}
+          selectedAgeRange={ageRange}
+          setAgeRange={setAgeRange}
+          selectedRatingRange={ratingRange}
+          setRatingRange={setRatingRange}
+          isDuprCountMatches={isDuprCountMatches}
+          setIsDuprCountMatches={setIsDuprCountMatches}
+        />
+      ) : null}
+      {showGuestModal ? (
+        <SignUpModal handleClose={() => setShowGuestModal(false)} />
+      ) : null}
+      {isListView ? (
+        <View style={styles.footerContainer}>
+          <TouchableOpacity onPress={() => changeDate(count - 1)}>
+            <CircleBackButton icon={<LeftArrow />} />
+          </TouchableOpacity>
+          <CalendarDateComponent
+            date={date}
+            onPress={() => setShowDatePicker(true)}
+          />
+          <TouchableOpacity onPress={() => changeDate(count + 1)}>
+            <CircleBackButton icon={<ArrowRight />} />
+          </TouchableOpacity>
+        </View>
+      ) : null}
+      <CalendarDateSelectModal
+        onPressClose={() => setShowDatePicker(false)}
+        isVisible={showDatePicker}
+        initialDate={moment().toString()}
+        onDayPress={(day: DateData) => {
+          setSelectedDate(day);
+          setShowDatePicker(false);
+        }}
+        markedDates={{
+          [selectedDate?.dateString]: {
+            selected: true,
+            disableTouchEvent: true,
+          },
+        }}
+        selectedTime={val =>
+          setDateAndTime(moment(val).format(DateFormat.MMM_DD_YYY_h_MM_A))
+        }
+      />
     </View>
   );
 };

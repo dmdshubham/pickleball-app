@@ -1154,7 +1154,8 @@
       "canNotSendFriendRequest": "You do not have access to send a friend request to this player.",
       "canNotChat": "You do not have access to chat with this player.",
       "friendRequestSentSuccessfully": "Friend request sent successfully!",
-      "enterScoreWarning":"You can only enter scores for matches you’re playing. Only the organiser can update all scores."
+      "enterScoreWarning":"You can only enter scores for matches you’re playing. Only the organiser can update all scores.",
+      "enterScoreNotGivenAccess":"You don’t have access to enter the match score. Only the organiser can update all scores."
     }
   },
 

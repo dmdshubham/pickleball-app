@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableWithoutFeedback,
   Alert,
+  RefreshControl,
 } from 'react-native';
 import {
   ButtonRole,
@@ -161,6 +162,7 @@ const MatchesList = ({
   const matchIdRef = useRef<string>('');
   const [cancelMatchLoading, setCancelMatchLoading] = useState<boolean>(false);
   const [showErrorToast, setShowErrorToast] = useState<boolean>(false);
+  const [refreshing, setRefreshing] = useState<boolean>(false);
 
   useEffect(() => {
     if (
@@ -295,6 +297,11 @@ const MatchesList = ({
       scoreFormat?.filter(
         val => val.score_format_id === item.score_format_uuid,
       );
+
+    const warningMessage = !pickupGameInfo?.pickup_game
+      ?.allow_players_to_enter_score
+      ? 'Labels.toast.enterScoreNotGivenAccess'
+      : 'Labels.toast.enterScoreWarning';
     return (
       <EditableScoreCard
         topLeftText={t('Labels.brackets.match', {
@@ -350,7 +357,7 @@ const MatchesList = ({
             });
           } else {
             ShowGlobalToast(
-              'Labels.toast.enterScoreWarning',
+              warningMessage,
               ToastEnumType.error,
               Timeout.timeout100,
               ToastEnumType.modal,
@@ -523,6 +530,16 @@ const MatchesList = ({
     },
     [dispatch],
   );
+  const onRefresh = () => {
+    setRefreshing(true);
+    setTimeout(() => {
+      _handlePoolTabChange({
+        tabItem: matchesPools?.pools[activeRound],
+        idx: activeRound,
+      });
+      setRefreshing(false);
+    }, Timeout.timeout1Sec);
+  };
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -540,6 +557,12 @@ const MatchesList = ({
           gameDayData?.Status === PickupGameStatusType.GameComplete ? (
             <>
               <ScrollView
+                refreshControl={
+                  <RefreshControl
+                    refreshing={refreshing}
+                    onRefresh={onRefresh}
+                  />
+                }
                 showsVerticalScrollIndicator={false}
                 style={styles.container}>
                 <TouchableWithoutFeedback onPress={handleClickOutside}>

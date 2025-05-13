@@ -688,7 +688,7 @@ const UserProfile = ({}) => {
                     style={styles.adViewContainer}
                     onPress={() =>
                       navigate(DUPR_CONNECTION, {
-                        title: Labels.ratings.DuprLoading,
+                        title: 'Buttons.BACK',
                         rightText: Labels.ratings.Help,
                         onPressRightText: () =>
                           navigate(HELP_SUPPORT, { isForReportUser: false }),

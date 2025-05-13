@@ -58,7 +58,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
 
   useEffect(() => {
     if (route?.params?.fromActionButton) {
-      setTab(Labels.setStatus.playingAt);
+      setTab('Labels.setStatus.OnTheCourts');
     } else {
       setTab(getStatusNameById(status));
     }
