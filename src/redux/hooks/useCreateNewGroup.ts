@@ -82,8 +82,8 @@ const useCreateNewGroup = () => {
     );
   };
 
-  const fetchGroupDetailsApi = () => {
-    dispatch(fetchGroupDetails(groupObj?.id ?? ''));
+  const fetchGroupDetailsApi = (id: string = '') => {
+    dispatch(fetchGroupDetails(id ? id : groupObj?.id));
   };
 
   const deleteGroupApi = (callback = () => {}) => {

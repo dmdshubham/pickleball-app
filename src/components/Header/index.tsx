@@ -33,6 +33,7 @@ interface props {
   otherElement?: ReactNode;
   disableOtherElement?: boolean;
   onPressOtherElement?: () => void;
+  semiTitle?: string;
 }
 
 const Header = ({
@@ -51,6 +52,7 @@ const Header = ({
   isShowLeftArrow = true,
   otherElement,
   disableOtherElement,
+  semiTitle,
   onPressOtherElement,
 }: props) => {
   const { theme } = useTheme();
@@ -70,12 +72,17 @@ const Header = ({
       <TouchableOpacity
         activeOpacity={Opacity.opacity8}
         disabled={title !== Buttons.BACK && title !== 'Buttons.BACK'}
-        style={styles.flex1}
-        onPress={goBack}>
+        style={styles.flex1}>
         <Text
           content={title ?? ''}
           style={[globalStyles.header2, titleStyle]}
         />
+        {semiTitle ? (
+          <Text
+            content={semiTitle ?? ''}
+            style={[globalStyles.semiHeader, titleStyle]}
+          />
+        ) : null}
       </TouchableOpacity>
       <TouchableOpacity
         disabled={disabledHeaderRight}

@@ -247,15 +247,6 @@ const EditChatGroup = () => {
             }
             style={styles.groupName}
           />
-          <TouchableOpacity
-            onPress={() =>
-              navigate(ADD_MEMBER_CHAT_GROUP, {
-                channelUrl: params.channelUrl,
-                oldMembers: channel?.members,
-              })
-            }>
-            <PlusYellowRoundIcon />
-          </TouchableOpacity>
         </View>
         <View style={styles.searchContainer}>
           <SearchBar

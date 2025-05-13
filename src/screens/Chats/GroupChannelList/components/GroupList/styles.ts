@@ -36,9 +36,9 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
   },
   channelLastMessage: {
-    fontSize: FontSizes.fontSmall2,
+    fontSize: FontSizes.fontSmall4,
     color: Color.lightGrey,
-    fontFamily: Fonts.sfProRegular,
+    fontFamily: Fonts.interRegular,
     paddingTop: Spacing.small3,
   },
   unreadBadge: {
@@ -73,6 +73,12 @@ const styles = StyleSheet.create({
   membersText: {
     fontSize: FontSizes.fontSmall4,
     color: Color.lightGrey,
+    fontFamily: Fonts.interRegular,
+    marginTop: Spacing.small1,
+  },
+  organizerText: {
+    fontSize: FontSizes.fontSmall4,
+    color: Color.white,
     fontFamily: Fonts.interRegular,
     marginTop: Spacing.small1,
   },
