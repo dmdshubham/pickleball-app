@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { View } from 'react-native';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
+import { Linking, View } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import ListItem from './ListItem';
@@ -26,6 +26,17 @@ import { Court } from '../SelectCourtsTimeView/Types/types';
 import { FlatList } from 'react-native-gesture-handler';
 import SearchBar from '@components/NewSearchBar';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
+import { useFetchLocation } from '@hooks/useFetchLocation';
+import { isiOS } from '@constants/platform';
+import {
+  OPEN_APP_SETTINGS,
+  OPEN_LOCATION_SETTINGS,
+} from '@constants/settingConstants';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
+import { openSettings } from 'react-native-permissions';
+import LocationDeniedView from '@components/LocationDeniedView';
+import DeviceInfo from 'react-native-device-info';
 
 const AddCourt = ({
   handleClose,
@@ -46,6 +57,33 @@ const AddCourt = ({
   const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
     useFetchCombinedCourts();
   const listData = courtsData?.locations;
+
+  const [location, setLocation] = useState(null);
+
+  const { isLoading: isLocationFetching } = useFetchLocation({
+    setLocation,
+  });
+
+  const handleGoToSetting = async () => {
+    try {
+      const enabled = await DeviceInfo.isLocationEnabled();
+      if (isiOS) {
+        if (enabled) {
+          Linking.openURL(OPEN_APP_SETTINGS);
+        } else {
+          Linking.openURL(OPEN_LOCATION_SETTINGS);
+        }
+      } else {
+        if (enabled) {
+          openSettings();
+        } else {
+          Linking.openSettings().catch(() => {});
+        }
+      }
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
+    }
+  };
 
   const onEndReachedCalledDuringMomentum = useRef(false);
 
@@ -153,6 +191,18 @@ const AddCourt = ({
               handleSearch={handleSearch}
               placeHolder={'Placeholders.SEARCH_COURT'}
             />
+
+            {!location?.latitude && !isLocationFetching && (
+              <View style={styles.accessLocationContainer}>
+                <LocationDeniedView
+                  customStyle={styles.margin0}
+                  handleGoToSetting={handleGoToSetting}
+                  buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+                  title={t('Labels.exploreScreen.NoLocationGameText')}
+                />
+              </View>
+            )}
+
             {!loading &&
               filteredData.length === CountInt.count0 &&
               listData?.length > CountInt.count0 && (

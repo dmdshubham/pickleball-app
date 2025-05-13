@@ -6,7 +6,7 @@ import {
   FontSizes,
   Percentages,
 } from '@constants/common';
-import { View } from 'react-native';
+import { StyleProp, View, ViewStyle } from 'react-native';
 import Text from '../Text';
 import { styles } from './styles';
 
@@ -14,15 +14,17 @@ interface LocationDeniedViewProps {
   handleGoToSetting: () => void;
   buttonLabel?: string;
   title?: string;
+  customStyle?: StyleProp<ViewStyle>;
 }
 
 const LocationDeniedView = ({
   handleGoToSetting,
   buttonLabel = 'Labels.onboarding.Enable_Location_Button',
   title = 'Labels.onboarding.Location_Denied',
+  customStyle,
 }: LocationDeniedViewProps) => {
   return (
-    <View style={styles.accessDeniedTextContainer}>
+    <View style={{ ...styles.accessDeniedTextContainer, ...customStyle }}>
       <Text
         content={title}
         fontFamily={Fonts.sfProRegular}

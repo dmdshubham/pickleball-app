@@ -94,7 +94,6 @@ const SetStatusAvailable = ({
                 selectedTimes={selectedTimes}
               />
               <View style={styles.viewContainer} />
-              {/* )} */}
               {currentStep === CourtAndTimeListType.COURTS && (
                 <AddCourt onSaveCourts={handleSaveCourts} />
               )}
