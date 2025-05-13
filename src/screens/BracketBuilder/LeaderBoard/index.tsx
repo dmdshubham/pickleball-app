@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, RefreshControl, View } from 'react-native';
 
 import Button from '@components/Button';
 import {
@@ -87,8 +87,8 @@ const LeaderBoard = ({
   const { getLeaderBoard, leaderBoardData, loading, clearLeaderBoard } =
     useGetLeaderBoardData();
   const { patchGameCompleteCall, dispatch } = useGameComplete();
-
   const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
+  const [refreshing, setRefreshing] = useState<boolean>(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -226,6 +226,13 @@ const LeaderBoard = ({
       );
     }
   };
+  const onRefresh = () => {
+    setRefreshing(true);
+    setTimeout(() => {
+      getLeaderBoard(gameDayId);
+      setRefreshing(false);
+    }, Timeout.timeout1Sec);
+  };
   return (
     <View style={leaderBoardStyles.container}>
       <ActivityIndicatorComponent visible={loading || isLoading} />
@@ -234,6 +241,9 @@ const LeaderBoard = ({
       ) : (
         <FlatList
           showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl onRefresh={onRefresh} refreshing={refreshing} />
+          }
           style={styles.leaderBoardContainer}
           contentContainerStyle={styles.leaderBoardView}
           data={playerData?.stats}
