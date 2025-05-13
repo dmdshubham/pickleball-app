@@ -17,6 +17,7 @@ const ScoreInput = ({
   editable = true,
   onPressInput,
   isGameCancelled,
+  selectTextOnFocus
 }: ScoreInputTypeProps) => {
   const [scoreValue, setScoreValue] = useState<string>('');
 
@@ -48,6 +49,7 @@ const ScoreInput = ({
       ]}>
       <TextInput
         allowFontScaling={false}
+        selectTextOnFocus={selectTextOnFocus}
         style={[
           editableScoreCardStyles.singleRoundInputStyle,
           isError && editableScoreCardStyles.inCorrectInputScore,
