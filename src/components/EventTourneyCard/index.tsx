@@ -18,7 +18,9 @@ const EventTourneyCard: React.FC<EventTourneyCardProps> = ({
   customStyle = {},
 }) => {
   return (
-    <TouchableOpacity style={[globalStyles.cardBorder, styles.card, customStyle]} onPress={onPress}>
+    <TouchableOpacity
+      style={[globalStyles.cardBorder, styles.card, customStyle]}
+      onPress={onPress}>
       <View style={[styles.imageView, imageViewStyle]}>
         <Image
           source={{ uri: logo }}

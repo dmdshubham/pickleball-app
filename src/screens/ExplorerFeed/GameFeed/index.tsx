@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Linking, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
@@ -385,26 +386,89 @@ const GameFeed = () => {
         setSearchText={setSearchText}
         setIsLocationSelected={setIsLocationSelected}
       />
-      {loading ? (
-        <ActivityIndicatorComponent
-          visible={requestLoadMore ? false : loading}
-          withModal={false}
-        />
+
+      {!location?.latitude && !isLocationFetching ? (
+        <View style={styles.accessLocationContainer}>
+          <LocationDeniedView
+            handleGoToSetting={handleGoToSetting}
+            buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+            title={t('Labels.exploreScreen.NoLocationGameText')}
+          />
+        </View>
       ) : (
         <>
-          <View style={globalStyles.marginTop24} />
-          {isListView ? listViewContent() : mapViewContent()}
-        </>
-      )}
-      {!location?.latitude && !isLocationFetching && (
-        <>
-          <View style={styles.accessLocationContainer}>
-            <LocationDeniedView
-              handleGoToSetting={handleGoToSetting}
-              buttonLabel={t('Labels.exploreScreen.AllowAccess')}
-              title={t('Labels.exploreScreen.NoLocationGameText')}
+          {loading ? (
+            <ActivityIndicatorComponent
+              visible={requestLoadMore ? false : loading}
+              withModal={false}
             />
-          </View>
+          ) : (
+            <>
+              <View style={globalStyles.marginTop24} />
+              {isListView ? listViewContent() : mapViewContent()}
+            </>
+          )}
+
+          {!location?.latitude && !isLocationFetching && (
+            <View style={styles.accessLocationContainer}>
+              <LocationDeniedView
+                handleGoToSetting={handleGoToSetting}
+                buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+                title={t('Labels.exploreScreen.NoLocationGameText')}
+              />
+            </View>
+          )}
+
+          {isVisibleGamesFilter ? (
+            <GameFilters
+              sliderValue={sliderValue}
+              setSliderValue={setSliderValue}
+              handleClose={handleClose}
+              selectedGameTypes={selectedGameTypes}
+              setSelectedGameTypes={setSelectedGameTypes}
+              selectedAgeRange={ageRange}
+              setAgeRange={setAgeRange}
+              selectedRatingRange={ratingRange}
+              setRatingRange={setRatingRange}
+              isDuprCountMatches={isDuprCountMatches}
+              setIsDuprCountMatches={setIsDuprCountMatches}
+            />
+          ) : null}
+          {showGuestModal ? (
+            <SignUpModal handleClose={() => setShowGuestModal(false)} />
+          ) : null}
+          {isListView ? (
+            <View style={styles.footerContainer}>
+              <TouchableOpacity onPress={() => changeDate(count - 1)}>
+                <CircleBackButton icon={<LeftArrow />} />
+              </TouchableOpacity>
+              <CalendarDateComponent
+                date={date}
+                onPress={() => setShowDatePicker(true)}
+              />
+              <TouchableOpacity onPress={() => changeDate(count + 1)}>
+                <CircleBackButton icon={<ArrowRight />} />
+              </TouchableOpacity>
+            </View>
+          ) : null}
+          <CalendarDateSelectModal
+            onPressClose={() => setShowDatePicker(false)}
+            isVisible={showDatePicker}
+            initialDate={moment().toString()}
+            onDayPress={(day: DateData) => {
+              setSelectedDate(day);
+              setShowDatePicker(false);
+            }}
+            markedDates={{
+              [selectedDate?.dateString]: {
+                selected: true,
+                disableTouchEvent: true,
+              },
+            }}
+            selectedTime={val =>
+              setDateAndTime(moment(val).format(DateFormat.MMM_DD_YYY_h_MM_A))
+            }
+          />
         </>
       )}
       {isVisibleGamesFilter ? (

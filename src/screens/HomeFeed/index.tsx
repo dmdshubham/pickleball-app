@@ -107,24 +107,12 @@ const HomeFeed = () => {
     }
   };
 
-  const onPressStatus = () => {
-    if (checkSetStatus()) {
-      // if not logged in
-      setShowGuestModal(true);
-    } else {
-      navigate(SET_STATUS_NAVIGATOR);
-      amplitudeTrackEvent(amplitudeEvents.STATUS, userProps, {
-        screenName: HOME_FEED,
-        status: status,
-      });
-    }
-  };
-
-  const _handleCalendarPress = () => {
+  const _handleBellPress = () => {
     if (checkSetStatus()) {
       setShowGuestModal(true);
     } else {
-      navigate(screen.CALENDAR_FEED);
+      // Todo: Will show nitification list screen here
+      // navigate(screen.CALENDAR_FEED);
       amplitudeTrackEvent(amplitudeEvents.CALENDAR_EVENTS, userProps, {
         screenName: screen.CALENDAR_FEED,
         status: status,
@@ -158,12 +146,10 @@ const HomeFeed = () => {
           <View>
             <TopBar
               title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
-              statusPress={onPressStatus}
-              bellIconPress={_handleCalendarPress}
+              bellIconPress={_handleBellPress}
               availabilityText={userStatus}
               navigateToMyAccount={navigateMyAccount}
               imageUrl={userData?.profile_image}
-              gender={userData?.gender ?? ''}
               handleChatPress={_handleChatPress}
             />
             <ScrollView

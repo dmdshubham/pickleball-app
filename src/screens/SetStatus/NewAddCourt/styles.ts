@@ -75,4 +75,11 @@ export const styles = StyleSheet.create({
   courtListContainerStyle: {
     flexGrow: Flex.flex1,
   },
+  accessLocationContainer: {
+    flex: Dimension.xxxxSmall2,
+    marginTop: Spacing.large2,
+  },
+  margin0:{
+    marginHorizontal:Spacing.xxSmall
+  }
 });

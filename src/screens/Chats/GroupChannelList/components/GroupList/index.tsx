@@ -19,6 +19,7 @@ const GroupList = ({
   openOptionModal,
   channelCoverUrl,
   isPrivet,
+  organizerName,
 }: GroupListProps) => {
   const { STRINGS } = useLocalization();
 
@@ -56,10 +57,13 @@ const GroupList = ({
               style={styles.timetext}
             />
           </View>
+          {!isPrivet && organizerName && (
+            <Text content={organizerName} style={styles.organizerText} />
+          )}
           {!isPrivet && (
             <Text
               content={
-                channel?.members?.length + ' ' + t('Labels.chatFeed.members')
+                channel?.members?.length + ' ' + t('Labels.gameScreen.players')
               }
               style={styles.membersText}
             />
