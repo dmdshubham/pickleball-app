@@ -73,7 +73,9 @@ const LookingToPlay = ({
     } else {
       push(USER_PROFILE_OTHER, {
         userId: item?.uuid,
-        routeFrom: Labels.exploreScreen.LookingToPlay,
+        routeFrom: isFriendsLookingToPlay
+          ? Labels.exploreScreen.FriendsLookingToPlay
+          : Labels.exploreScreen.LookingToPlay,
       });
     }
   };

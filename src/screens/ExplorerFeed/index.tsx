@@ -121,7 +121,7 @@ const ExploreFeed = ({ route }) => {
       [Labels.exploreScreen.CourtAndClub]: {
         label: Labels.exploreScreen.CourtAndClub,
       },
-      [Labels.exploreScreen.Friends]: { label: Labels.exploreScreen.Friends },
+      [Labels.exploreScreen.FriendsLookingToPlay]: { label: Labels.exploreScreen.FriendsLookingToPlay },
       [Labels.exploreScreen.LookingToPlay]: {
         label: Labels.exploreScreen.LookingToPlay,
       },
@@ -198,6 +198,12 @@ const ExploreFeed = ({ route }) => {
         break;
     }
   };
+
+  const onSelectDropdown = (item: DropdownItemProps) => {
+    setSelectedOption(item);
+    navigation.setParams({ tabName: item.label });
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       {isSelectedOptionNotReady ? (
@@ -210,7 +216,7 @@ const ExploreFeed = ({ route }) => {
           <CustomDropdown
             items={exploreCourtDropdownOptions}
             selectedItem={selectedOption}
-            onSelectItem={setSelectedOption}
+            onSelectItem={onSelectDropdown}
             itemContainer={styles.itemContainer}
             headerStyle={styles.headerStyle}
             customCardTitleStyle={styles.cardItemStyle}

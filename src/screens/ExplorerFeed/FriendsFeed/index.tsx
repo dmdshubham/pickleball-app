@@ -91,7 +91,7 @@ const FriendsFeed = () => {
     } else {
       push(USER_PROFILE_OTHER, {
         userId: item?.uuid,
-        routeFrom: Labels.exploreScreen.LookingToPlay,
+        routeFrom: Labels.exploreScreen.FindNewFriends,
       });
     }
   };
