@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import Text from '@components/Text';
 import { Image, View } from 'react-native';
 import { styles } from './styles';
@@ -5,16 +6,12 @@ import Card from '@components/Card';
 import {
   ArrowRight,
   CHAT_USER_DEFAULT_PIC,
-  DefaultBoyImg,
-  DefaultGirlImg,
 } from '@assets/images';
 import {
   Color,
   CountInt,
-  Dimension,
   Fonts,
   FontSizes,
-  GenderPrefix,
 } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { FriendListProps } from './types';
@@ -28,9 +25,10 @@ import WhiteHeart from '@assets/images/whiteHeart';
 const ProfileStatusCard = ({
   item,
   onCardPress,
-  fromFindNewFriend,
+  fromFindNewFriend = false,
   setSelectedItem,
   setIsShowConfirmation,
+  isShowLocations = true,
 }: FriendListProps) => {
   const { t } = useTranslation();
   const getUserStatus = () => {
@@ -62,20 +60,9 @@ const ProfileStatusCard = ({
                 source={{ uri: item.profile_image }}
                 style={styles.image}
               />
-            ) : item.gender === GenderPrefix.Male ? (
-              <DefaultBoyImg
-                height={Dimension.medium1}
-                width={Dimension.medium1}
-              />
-            ) : item.gender === GenderPrefix.Female ? (
-              <DefaultGirlImg
-                height={Dimension.medium1}
-                width={Dimension.medium1}
-              />
             ) : (
               <Image source={CHAT_USER_DEFAULT_PIC} style={styles.image} />
             )}
-
             <View style={styles.ratingContainer}>{getUserStatus()}</View>
           </View>
           <View style={styles.rightContainer}>
@@ -83,24 +70,16 @@ const ProfileStatusCard = ({
               <View style={styles.nameContainer}>
                 <Text
                   content={`${item?.name}`}
-                  fontFamily={
-                    fromFindNewFriend
-                      ? Fonts.interRegular
-                      : Fonts.workSansRegular
-                  }
+                  fontFamily={Fonts.interRegular}
                   fontSize={FontSizes.fontSmall4}
                   color={Color.white}
                 />
                 {item?.address ? (
                   <Text
                     content={item?.address}
-                    fontFamily={
-                      fromFindNewFriend
-                        ? Fonts.interRegular
-                        : Fonts.workSansRegular
-                    }
+                    fontFamily={Fonts.interRegular}
                     fontSize={FontSizes.fontSmall4}
-                    color={fromFindNewFriend ? Color.white : Color.aquaMarine1}
+                    color={Color.white}
                     style={styles.marginTop2}
                   />
                 ) : null}
@@ -123,14 +102,12 @@ const ProfileStatusCard = ({
             <View style={styles.bottomContainer}>
               <Text
                 content={`D: ${item.ratingDoubles ?? item.dupr_doubles}  S: ${item?.ratingSingles ?? item.dupr_singles}  SS: ${item?.ratingSkinnySingles ?? item.dupr_skinny_singles}`}
-                fontFamily={
-                  fromFindNewFriend ? Fonts.interRegular : Fonts.workSansRegular
-                }
+                fontFamily={Fonts.interRegular}
                 fontSize={FontSizes.fontSmall4}
-                color={fromFindNewFriend ? Color.white : Color.aquaMarine1}
+                color={Color.white}
                 style={styles.marginTop4}
               />
-              {!fromFindNewFriend ? (
+              {isShowLocations && !fromFindNewFriend ? (
                 item?.location_count === CountInt.count1 ? (
                   <Text
                     content={`${item?.locations?.court_name ?? ''}`}

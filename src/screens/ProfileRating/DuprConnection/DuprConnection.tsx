@@ -10,7 +10,7 @@ import { Timeout } from '@constants/common';
 
 const DuprConnection = ({ route }) => {
   const {
-    params: { title, rightText, from },
+    params: { title, rightText, from, onPressRightText = () => {} },
   } = route;
 
   const [alertModal, setAlertModal] = useState(false);
@@ -36,6 +36,7 @@ const DuprConnection = ({ route }) => {
           titleStyle={styles.headerTitle}
           containerStyle={styles.headerContainer}
           rightText={rightText}
+          onPressRightText={onPressRightText}
         />
         <View style={styles.duprWebviewContainer}>
           <CommonWebView navigateToDuprSuccess={navigateToDuprSuccess} />

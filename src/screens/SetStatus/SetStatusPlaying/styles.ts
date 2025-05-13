@@ -88,4 +88,11 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.small5,
   },
   width100: { width: Percentages.hundred },
+  accessLocationContainer: {
+    flex: Dimension.xxxxSmall2,
+    marginTop: Spacing.large2,
+  },
+  margin0:{
+    marginHorizontal:Spacing.xxSmall
+  }
 });

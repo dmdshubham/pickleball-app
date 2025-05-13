@@ -14,7 +14,6 @@ import { createStyles } from './styles';
 import { Opacity } from '@constants/common';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { Buttons } from '@constants/labels';
 
 interface props {
   title?: string;

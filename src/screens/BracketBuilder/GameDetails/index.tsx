@@ -485,7 +485,7 @@ const GameDetails = () => {
       <Header
         goBack={() => {
           if (routeFrom === BracketFormatEnum.BASIC_INFO) {
-            navigate(screens.BRACKET_PICKUP_PICKLEBALL);
+            pop(CountInt.count3)
           } else if (routeFrom === Labels.exploreScreen.nearByGames) {
             setTimeout(() => {
               navigate(screens.EXPLORE_FEED, {

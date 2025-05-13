@@ -6,6 +6,7 @@ import { ReactNode } from 'react';
 import OnboardingFooter from '../Footer/Onboarding';
 import { Chat, Map, Singles } from '../../assets/images';
 import ModalView from '@components/ModalView';
+import { Color, Spacing } from '@constants/common';
 
 interface LocationModalProps {
   handleMayBeLater: () => void;
@@ -31,7 +32,12 @@ const LocationModal = ({
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
-        <View style={[globalStyles.modalView, globalStyles.largePadding]}>
+        <View
+          style={[
+            globalStyles.modalView,
+            globalStyles.largePadding,
+            globalStyles.bottomLargePadding,
+          ]}>
           <Text
             content={'Labels.onboarding.Allow_Access_To_Your_Location'}
             style={[globalStyles.primaryText, globalStyles.extraStyle]}
@@ -53,6 +59,7 @@ const LocationModal = ({
           nextTitle={'Buttons.ALLOW'}
           onBackPress={handleMayBeLater}
           onNextPress={handleAllow}
+          style={globalStyles.bgBlack}
         />
       </View>
     </ModalView>

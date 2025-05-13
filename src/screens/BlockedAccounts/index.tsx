@@ -83,7 +83,11 @@ const BlockedList = () => {
         data={blockUserList}
         extraData={blockUserList}
         renderItem={({ item }) => (
-          <RenderUser item={item} handleUnblock={handleUnblock} />
+          <RenderUser
+            item={item}
+            handleUnblock={handleUnblock}
+            style={styles.listItemContainer}
+          />
         )}
         keyExtractor={(item, index) => index?.toString()}
         contentContainerStyle={styles.listContainer}

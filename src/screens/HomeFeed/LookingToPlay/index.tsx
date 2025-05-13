@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, Linking, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 
 import ProfileStatusCard from '@components/ProfileStatusCard';
@@ -11,8 +11,6 @@ import { CountInt, PointValue, Timeout } from '@constants/common';
 import NoDataComponent from '@components/NoDataComponent';
 import { changeFriendObj } from '../../../models/friendsGameModel';
 import PaginationFooter from '@components/PaginationFooter';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '@redux/store';
 import { push } from '@utils/navUtils';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import useLocationPermission from '@hooks/useLocationPermission';
@@ -24,9 +22,21 @@ import SignUpModal from '@components/SignUpModal';
 import FriendsFilter from '@components/Filters/FriendsFilter';
 import { SliderValues } from '@enums/ENUM';
 import { LookingToPlayProps } from './types';
+import { useFocusEffect } from '@react-navigation/native';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useFollowUser from '@redux/hooks/useFollowUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import LocationDeniedView from '@components/LocationDeniedView';
+import { t } from 'i18next';
+import DeviceInfo from 'react-native-device-info';
+import { isiOS } from '@constants/platform';
+import {
+  OPEN_APP_SETTINGS,
+  OPEN_LOCATION_SETTINGS,
+} from '@constants/settingConstants';
+import { openSettings } from 'react-native-permissions';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 const LookingToPlay = ({
   isFriendsLookingToPlay = false,
@@ -37,16 +47,20 @@ const LookingToPlay = ({
   const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
   const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
-  const { friendsLookingToPlayData, getFriendsLookingToPlay, pageNum } =
-    useFriendsPlay();
+  const {
+    friendsLookingToPlayData,
+    getFriendsLookingToPlay,
+    pageNum,
+    loading,
+  } = useFriendsPlay();
   const [selectedGender, setSelectedGender] = useState<string[]>([]);
   const [ageRange, setAgeRange] = useState<number[]>([]);
   const [ratingRange, setRatingRange] = useState<number[]>([]);
-
+  const [searchText, setSearchText] = useState<string>('');
+  const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [sliderValue, setSliderValue] = useState(SliderValues.DEFAULT);
   const hasPermission = useLocationPermission();
-  const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const isGuestLogin = isGuestUser();
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
@@ -64,13 +78,19 @@ const LookingToPlay = ({
     }
   };
 
-  useEffect(() => {}, [location]);
+  useFocusEffect(
+    useCallback(() => {
+      if (location?.latitude && location?.longitude) {
+        getFilteredPlayerLookingToPlay();
+      }
+    }, [location, isFriendsLookingToPlay, searchText]),
+  );
 
   useEffect(() => {
-    if (location?.latitude && location?.longitude) {
+    if (selectedLocation && selectedLocation.latitude) {
       getFilteredPlayerLookingToPlay();
     }
-  }, [location]);
+  }, [selectedLocation]);
 
   const fetchLocation = useCallback(async () => {
     try {
@@ -99,6 +119,9 @@ const LookingToPlay = ({
 
   const getFilterParams = () => {
     let filterParam = `&radius=${sliderValue}`;
+    if (searchText && !isLocationSelected) {
+      filterParam += `&search=${searchText}`;
+    }
     if (selectedGender?.length) {
       filterParam += `&gender=${selectedGender[0]}`;
     }
@@ -121,8 +144,8 @@ const LookingToPlay = ({
   const getFilteredPlayerLookingToPlay = (pageNum = CountInt.count1) => {
     const filterParam = getFilterParams();
     getFriendsLookingToPlay({
-      lat: location?.latitude,
-      long: location?.longitude,
+      lat: selectedLocation ? selectedLocation.latitude : location?.latitude,
+      long: selectedLocation ? selectedLocation.longitude : location?.longitude,
       page: pageNum,
       filterParam,
     });
@@ -131,6 +154,27 @@ const LookingToPlay = ({
   const handleClose = () => {
     getFilteredPlayerLookingToPlay();
     setIsVisiblePlayerFilter(false);
+  };
+
+  const handleGoToSetting = async () => {
+    try {
+      const enabled = await DeviceInfo.isLocationEnabled();
+      if (isiOS) {
+        if (enabled) {
+          Linking.openURL(OPEN_APP_SETTINGS);
+        } else {
+          Linking.openURL(OPEN_LOCATION_SETTINGS);
+        }
+      } else {
+        if (enabled) {
+          openSettings();
+        } else {
+          Linking.openSettings().catch(() => {});
+        }
+      }
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
+    }
   };
 
   const noFriends = () => {
@@ -148,32 +192,56 @@ const LookingToPlay = ({
           setIsComingSoonVisible(true);
         }}
         isListView={isListView}
+        setSearchText={setSearchText}
+        setIsLocationSelected={setIsLocationSelected}
       />
-      <ActivityIndicatorComponent visible={loadingFriendRequest} />
-
-      <FlatList
-        style={globalStyles.marginTop16}
-        data={friendsLookingToPlayData ? friendsLookingToPlayData?.data : []}
-        renderItem={({ item }) => (
-          <ProfileStatusCard
-            item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
-            onCardPress={() => openUserDetails(item)}
-            setIsShowConfirmation={setIsShowConfirmation}
-            setSelectedItem={setSelectedItem}
+      {!location?.latitude && !isLocationFetching ? (
+        <View style={globalStyles.marginTop16}>
+          <LocationDeniedView
+            handleGoToSetting={handleGoToSetting}
+            buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+            title={t('Labels.exploreScreen.NoLocationGameText')}
           />
-        )}
-        ListEmptyComponent={noFriends}
-        ListFooterComponent={() =>
-          isLoadingMore ? (
-            <PaginationFooter />
+        </View>
+      ) : (
+        <>
+          {loading ? (
+            <ActivityIndicatorComponent
+              visible={loading || loadingFriendRequest}
+            />
           ) : (
-            <View style={globalStyles.listBottomLargeView} />
-          )
-        }
-        keyExtractor={({ index }) => index + ''}
-        onEndReached={_handleLoadMore}
-        onEndReachedThreshold={PointValue.point8}
-      />
+            <FlatList
+              style={globalStyles.marginTop16}
+              data={
+                friendsLookingToPlayData ? friendsLookingToPlayData?.data : []
+              }
+              extraData={
+                friendsLookingToPlayData ? friendsLookingToPlayData?.data : []
+              }
+              renderItem={({ item }) => (
+                <ProfileStatusCard
+                  item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
+                  onCardPress={() => openUserDetails(item)}
+                  setIsShowConfirmation={setIsShowConfirmation}
+                  setSelectedItem={setSelectedItem}
+                />
+              )}
+              ListEmptyComponent={noFriends}
+              ListFooterComponent={() =>
+                isLoadingMore ? (
+                  <PaginationFooter />
+                ) : (
+                  <View style={globalStyles.listBottomLargeView} />
+                )
+              }
+              keyExtractor={({ index }) => index + ''}
+              onEndReached={_handleLoadMore}
+              onEndReachedThreshold={PointValue.point8}
+            />
+          )}
+        </>
+      )}
+
       <ComingSoonModal
         visible={isComingSoonVisible}
         onRequestClose={() => setIsComingSoonVisible(false)}

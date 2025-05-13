@@ -214,7 +214,7 @@ const CreateAndPlay = () => {
         ? location?.location_id
         : CountInt.countMinus1,
       set_private: isPrivate,
-      allow_players_to_invite_others: allowEnterScore,
+      allow_players_to_enter_score: allowEnterScore,
       count_in_dupr_ratings: countInDupr,
     };
     if (apiType === BracketBuilderEnum.NEW_GAME) {

@@ -3,6 +3,7 @@ import {
   Alignment,
   BorderRadius,
   Color,
+  Dimension,
   Flex,
   FlexDirection,
   Fonts,
@@ -106,4 +107,11 @@ export const EventTourneyStyles = StyleSheet.create({
   smallMarginLeft: {
     marginLeft: Spacing.small5,
   },
+  accessLocationContainer: {
+    flex: Dimension.xxxxSmall2,
+    marginTop: Spacing.large2,
+  },
+  margin0:{
+    marginHorizontal:Spacing.xxSmall
+  }
 });

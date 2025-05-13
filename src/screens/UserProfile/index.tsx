@@ -61,6 +61,7 @@ import {
   GAME_DETAILS,
   GHOST_MODE,
   MY_GROUPS,
+  HELP_SUPPORT,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -689,6 +690,8 @@ const UserProfile = ({}) => {
                       navigate(DUPR_CONNECTION, {
                         title: Labels.ratings.DuprLoading,
                         rightText: Labels.ratings.Help,
+                        onPressRightText: () =>
+                          navigate(HELP_SUPPORT, { isForReportUser: false }),
                         from: MY_ACCOUNT,
                       })
                     }
