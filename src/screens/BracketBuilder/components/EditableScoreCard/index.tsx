@@ -511,6 +511,7 @@ const EditableScoreCard = React.forwardRef(
                             item.teamOneScore === CountInt.count0) ||
                           isGameCancelled
                         }
+                        selectTextOnFocus
                       />
                     </TouchableOpacity>
 
@@ -553,6 +554,7 @@ const EditableScoreCard = React.forwardRef(
                             item.teamTwoScore === CountInt.count0) ||
                           isGameCancelled
                         }
+                        selectTextOnFocus
                       />
                     </TouchableOpacity>
                   </View>
