@@ -35,14 +35,7 @@ const SetStatusAvailable = ({
   const [currentStep, setCurrentStep] = useState(CourtAndTimeListType.COURTS);
   const [selectedCourts, setSelectedCourts] = useState<Court[]>([]);
   const [selectedTimes, setSelectedTimes] = useState<TimeSlot[]>([]);
-  const [saveDisabled, setSaveDisabled] = useState<boolean>(false);
   const [flatListData, setFlatListData] = useState<number[]>([1]);
-
-  useEffect(() => {
-    if (currentStep === CourtAndTimeListType.COURTS) {
-      setSaveDisabled(selectedCourts.length === 0);
-    }
-  }, [currentStep, selectedCourts, selectedTimes]);
 
   const handleSaveCourts = (courts: Court[]) => {
     setSelectedCourts(courts);
@@ -103,7 +96,6 @@ const SetStatusAvailable = ({
       </KeyboardAvoidView>
       <View style={styles.bottomSpace}>
         <OnboardingFooter
-          isNextDisable={saveDisabled}
           nextTitle={Buttons.SAVE}
           backTitle={
             currentStep === CourtAndTimeListType.COURTS
@@ -112,7 +104,7 @@ const SetStatusAvailable = ({
           }
           onBackPress={() => onBackPress()}
           onNextPress={() => onNextPress()}
-          role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
+          role={ButtonRole.primary}
         />
       </View>
     </>
