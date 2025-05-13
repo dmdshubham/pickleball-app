@@ -71,6 +71,7 @@ import CourtChannelList from '@screens/Chats/CourtChannelList';
 import PrivateChannelList from '@screens/Chats/PrivateChannelList';
 import EditChatGroup from '@screens/Chats/EditChatGroup';
 import AddMemberToGroup from '@screens/Chats/AddMemberToGroup';
+import MyGroupNavigator from './MyGroupNavigator';
 
 const AppStack = createStackNavigator();
 
@@ -284,6 +285,7 @@ const AppNavigator = () => {
         name={screens.ADD_MEMBER_CHAT_GROUP}
         component={AddMemberToGroup}
       />
+      <AppStack.Screen name={screens.MY_GROUPS} component={MyGroupNavigator} />
     </AppStack.Navigator>
   );
 };
