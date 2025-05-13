@@ -145,7 +145,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.space_between,
     },
     text: {
-      color: Color.aquaMarine1,
+      color: Color.white,
       fontSize: FontSizes.fontSmall4,
       marginLeft: Spacing.small5,
       marginRight:Spacing.medium4,
