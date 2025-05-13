@@ -31,8 +31,7 @@ export const styles = StyleSheet.create({
   },
   accessLocationContainer: {
     flex: Dimension.xxxxSmall2,
-    justifyContent: Alignment.flex_end,
-    marginBottom: Spacing.xxLarge3,
+    marginTop: Spacing.large2,
   },
   header: {
     width: Percentages.hundred,
