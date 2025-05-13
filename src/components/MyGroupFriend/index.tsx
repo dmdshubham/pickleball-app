@@ -13,8 +13,8 @@ import { RootState } from '@redux/store';
 import { fixUserDuprRating } from '@utils/commonUtils';
 
 const MyGroupFriend: React.FC<
-  MyGroupFriendProps & { isGroup: boolean }
-> = item => {
+  MyGroupFriendProps & { isGroup: boolean; noRightButton: boolean }
+> = ({ noRightButton, isGroup, ...item }) => {
   const [duprSingles, setDuprSingles] = useState<number | null>(null);
   const [duprDoubles, setDuprDoubles] = useState<number | null>(null);
   const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
@@ -61,6 +61,9 @@ const MyGroupFriend: React.FC<
     }
 
     if (userData?.uuid === item?.uuid) {
+      return null;
+    }
+    if (noRightButton) {
       return null;
     }
     if (

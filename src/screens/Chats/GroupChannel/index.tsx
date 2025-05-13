@@ -136,7 +136,8 @@ const GroupChannel = () => {
       : channel?.coverUrl;
 
   const channelCover = imageUrl ? { uri: imageUrl } : CHAT_USER_DEFAULT_PIC;
-
+  const channelData = channel?.data ? JSON.parse(channel.data) : {};
+  const organizerName = channelData?.organiser_name;
   return (
     <View style={chatChannelStyles(top).container}>
       <Header
@@ -149,6 +150,7 @@ const GroupChannel = () => {
             : channel.name
         }
         rightElement={RightInfoIcon}
+        semiTitle={organizerName}
         activeOpacity={Opacity.opacity6}
         onPressRightText={_handPressInfo}
       />
@@ -165,7 +167,7 @@ const GroupChannel = () => {
           })
         }
         flatListProps={{
-          showsVerticalScrollIndicator: false
+          showsVerticalScrollIndicator: false,
         }}
       />
     </View>

@@ -16,30 +16,30 @@ function ClubsChatIcon(props: SvgProps & { size?: number }) {
         height="17.1667"
         rx="1.25"
         stroke="#D9F518"
-        stroke-width="1.5"
+        strokeWidth="1.5"
         stroke-linejoin="round"
       />
       <Path
         d="M14 5.28922L14 23.9559"
         stroke="#D9F518"
-        stroke-width="1.5"
+        strokeWidth="1.5"
         stroke-linecap="round"
       />
       <Path
         d="M18.6666 6.45587L18.6666 22.7892"
         stroke="#D9F518"
-        stroke-width="1.5"
+        strokeWidth="1.5"
       />
       <Path
         d="M9.33325 6.45587L9.33325 22.7892"
         stroke="#D9F518"
-        stroke-width="1.5"
+        strokeWidth="1.5"
       />
       <Path d="M25.6666 14.6226H18.6666" stroke="#D9F518" stroke-width="1.5" />
       <Path
         d="M9.33325 14.6226L2.33325 14.6226"
         stroke="#D9F518"
-        stroke-width="1.5"
+        strokeWidth="1.5"
       />
     </Svg>
   );
