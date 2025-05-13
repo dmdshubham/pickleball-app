@@ -17,11 +17,11 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     paddingVertical: Spacing.small4,
+    height: Spacing.xxxLarge5,
   },
   plusLogo: {
     position: Position.absolute,
     left: Percentages.percent38,
-    top: Spacing.small3,
     width: Percentages.percent35,
   },
   text: {
