@@ -16,9 +16,9 @@ export const styles = StyleSheet.create({
     elevation: Elevation.elevation5,
   },
   name: {
-    fontSize: FontSizes.fontLarge2,
+    fontSize: FontSizes.fontMedium5,
     fontFamily: Fonts.workSansSemiBold,
-    marginVertical: Spacing.small4,
+    marginVertical: Spacing.small3,
     color: Color.softViolet,
   },
   description: {
