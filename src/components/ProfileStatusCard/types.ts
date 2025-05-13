@@ -20,4 +20,5 @@ export interface FriendListProps {
   fromFindNewFriend?: boolean;
   setSelectedItem?: (arg0: UserDetailsProps) => void;
   setIsShowConfirmation?: (arg0: boolean)=> void;
+  isShowLocations?:boolean
 }

@@ -20,10 +20,9 @@ import { ChatEnum, Color, Fonts, FontSizes } from '@constants/common';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
 import { styles } from '../styles';
 import Header from '@components/Header';
-import { DirectChatIcon } from '@assets/images/directChatIcon';
 import Text from '@components/Text';
 import ToggleSwitch from '@components/ToggleSwitch';
 import SearchBar from '@components/NewSearchBar';
@@ -78,19 +77,13 @@ const PrivateChannelList = () => {
         title={'Buttons.BACK'}
         titleStyle={styles.headerTitle}
         containerStyle={styles.headerContainer}
-        rightElement={
-          <TouchableOpacity>
-            <DirectChatIcon />
-          </TouchableOpacity>
-        }
-        // onPressRightText={handlePlusButton}
       />
 
       <View style={styles.searchContainer}>
         <SearchBar
           searchText={searchText}
           handleSearch={val => setSearchText(val)}
-          placeHolder={'Labels.contacts.SearchByGroup'}
+          placeHolder={'Labels.contacts.searchByFriends'}
           autoFocus={true}
           isNumberAccept={true}
           style={styles.searchBox}

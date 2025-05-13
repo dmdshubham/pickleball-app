@@ -78,12 +78,6 @@ const CourtChannelList = () => {
         title={'Buttons.BACK'}
         titleStyle={styles.headerTitle}
         containerStyle={styles.headerContainer}
-        rightElement={
-          <TouchableOpacity>
-            <DirectChatIcon />
-          </TouchableOpacity>
-        }
-        // onPressRightText={handlePlusButton}
       />
       <View style={styles.toggleContainer}>
         <Text
@@ -118,12 +112,14 @@ const CourtChannelList = () => {
           const unreadMessageCount = useIIFE(() =>
             channel.isEphemeral ? 0 : channel?.unreadMessageCount,
           );
+          const organizerName = channelData?.organiser_name;
           return (
             <Fragment>
               <GroupList
                 channel={channel}
                 channelName={channelName}
                 lastMessage={lastMessage}
+                organizerName={organizerName}
                 unreadMessageCount={unreadMessageCount}
                 pressOnChannel={() =>
                   navigate(GROUP_CHANNEL, { channelUrl: channel?.url })

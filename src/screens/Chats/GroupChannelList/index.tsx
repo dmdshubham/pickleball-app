@@ -72,12 +72,6 @@ const GroupChannelList = () => {
         title={'Buttons.BACK'}
         titleStyle={styles.headerTitle}
         containerStyle={styles.headerContainer}
-        rightElement={
-          <TouchableOpacity>
-            <DirectChatIcon />
-          </TouchableOpacity>
-        }
-        // onPressRightText={handlePlusButton}
       />
       <View style={styles.toggleContainer}>
         <Text
@@ -108,6 +102,7 @@ const GroupChannelList = () => {
             channel.isEphemeral ? 0 : channel?.unreadMessageCount,
           );
           const channelData = channel?.data ? JSON.parse(channel.data) : {};
+          const organizerName = channelData?.organiser_name;
           if (channelData.organiser_id !== userData?.uuid && isMyGroup) {
             return null;
           }
@@ -118,6 +113,7 @@ const GroupChannelList = () => {
                 channelName={channelName}
                 lastMessage={lastMessage}
                 unreadMessageCount={unreadMessageCount}
+                organizerName={organizerName}
                 pressOnChannel={() => {
                   navigate(GROUP_CHANNEL, { channelUrl: channel?.url });
                   amplitudeTrackEvent(

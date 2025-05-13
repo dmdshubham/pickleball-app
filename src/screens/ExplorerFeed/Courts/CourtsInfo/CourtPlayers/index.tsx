@@ -31,6 +31,12 @@ import { createStyles } from './styles';
 import { Player, CourtsInfoRouteParams } from './types';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
+import ProfileStatusCard from '@components/ProfileStatusCard';
+import { changeFriendObj } from '../../../../../models/friendsGameModel';
+import SignUpModal from '@components/SignUpModal';
+import { isGuestUser } from '@utils/authRoles';
+import AlertModal from '@screens/UserProfile/component/AlertModal';
+import useFollowUser from '@redux/hooks/useFollowUser';
 
 const CourtPlayers = () => {
   const { theme } = useTheme();
@@ -40,10 +46,15 @@ const CourtPlayers = () => {
   const { courtId, playerIds } = route.params;
 
   const [isLoading, setIsLoading] = useState(false);
+  const [showGuestModal, setShowGuestModal] = useState(false);
 
   const [playerData, setPlayerData] = useState<Player[]>([]);
   const [filteredData, setFilteredData] = useState<Player[]>([]);
   const [currentSearchText, setCurrentSearchText] = useState('');
+  const isGuestLogin = isGuestUser();
+  const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
+  const [selectedItem, setSelectedItem] = useState<boolean>(null);
+  const { loading: loadingFriendRequest, followUser } = useFollowUser();
 
   const handleBack = () => {
     goBack();
@@ -77,79 +88,18 @@ const CourtPlayers = () => {
     fetchCourtPlayers();
   }, [courtId, playerIds]);
 
-  const renderPlayer = (item: Player) => (
-    <View style={styles.mainView}>
-      <Card>
-        <View style={styles.cardContainer}>
-          <View style={[styles.circle, { borderColor: Color.americanOrange }]}>
-            {item?.profile_image ? (
-              <Image
-                source={{ uri: item.profile_image }}
-                style={styles.imageUser}
-              />
-            ) : item?.gender === GenderPrefix?.Male ? (
-              <DefaultBoyImg
-                height={Dimension.medium1}
-                width={Dimension.medium1}
-              />
-            ) : item?.gender === GenderPrefix?.Female ? (
-              <DefaultGirlImg
-                height={Dimension.medium1}
-                width={Dimension.medium1}
-              />
-            ) : (
-              <Image source={CHAT_USER_DEFAULT_PIC} style={styles.imageUser} />
-            )}
-
-            <View style={styles.ratingContainer}>
-              <LookingToPlay />
-            </View>
-          </View>
-          <View style={styles.rightContainer}>
-            <View style={styles.topContainer}>
-              <View style={styles.nameContainer}>
-                <Text
-                  content={`${item?.first_name} ${item?.last_name}`}
-                  fontFamily={Fonts.workSansRegular}
-                  fontSize={FontSizes.fontSmall4}
-                  color={Color.white}
-                />
-                <Text
-                  content={[
-                    item?.city,
-                    item?.state_title,
-                    item?.country_abbreviation,
-                  ]
-                    .filter(Boolean)
-                    .join(', ')}
-                  fontFamily={Fonts.workSansRegular}
-                  fontSize={FontSizes.fontSmall4}
-                  color={Color.aquaMarine1}
-                  style={styles.marginTop2}
-                />
-              </View>
-              {item.friend_to_user ? (
-                <FavouriteSelected
-                  height={Height.height24}
-                  width={Height.height24}
-                />
-              ) : null}
-            </View>
-            <View style={styles.bottomContainer}>
-              <Text
-                content={`D: ${item?.rating_doubles}  S: ${item?.rating_singles}  SS: ${item?.rating_skinny_singles}`}
-                fontFamily={Fonts.workSansRegular}
-                fontSize={FontSizes.fontSmall4}
-                color={Color.aquaMarine1}
-                style={styles.marginTop4}
-              />
-            </View>
-          </View>
-        </View>
-      </Card>
-    </View>
-  );
-
+  const openUserDetails = item => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+      navigate(screens.USER_PROFILE_OTHER, {
+        userId: item?.uuid,
+      });
+    }
+  };
+  const onFollow = (id: string) => {
+    followUser(id);
+  };
   return (
     <SafeAreaView style={styles.mainContainer}>
       {isLoading && <ActivityIndicatorComponent visible={isLoading} />}
@@ -175,8 +125,29 @@ const CourtPlayers = () => {
       </View>
       <FlatList
         data={filteredData || []}
-        renderItem={({ item }) => renderPlayer(item)}
+        renderItem={({ item }) => (
+          <ProfileStatusCard
+            item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')}
+            onCardPress={() => openUserDetails(item)}
+            setIsShowConfirmation={setIsShowConfirmation}
+            setSelectedItem={setSelectedItem}
+            isShowLocations={false}
+          />
+        )}
         keyExtractor={item => item?.uuid}
+      />
+      {showGuestModal ? (
+        <SignUpModal handleClose={() => setShowGuestModal(false)} />
+      ) : null}
+      <AlertModal
+        isSheetVisible={isShowConfirmation}
+        setSheetVisible={() => setIsShowConfirmation(false)}
+        title={'Labels.exploreScreen.confirmFriendRequestSend'}
+        alertFor={'Buttons.YES'}
+        followUser={() => {
+          setIsShowConfirmation(false);
+          onFollow(selectedItem?.userId);
+        }}
       />
     </SafeAreaView>
   );

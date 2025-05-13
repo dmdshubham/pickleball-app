@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import Text from '@components/Text';
 import { Image, View } from 'react-native';
 import { styles } from './styles';
@@ -5,16 +6,12 @@ import Card from '@components/Card';
 import {
   ArrowRight,
   CHAT_USER_DEFAULT_PIC,
-  DefaultBoyImg,
-  DefaultGirlImg,
 } from '@assets/images';
 import {
   Color,
   CountInt,
-  Dimension,
   Fonts,
   FontSizes,
-  GenderPrefix,
 } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { FriendListProps } from './types';
@@ -31,6 +28,7 @@ const ProfileStatusCard = ({
   fromFindNewFriend = false,
   setSelectedItem,
   setIsShowConfirmation,
+  isShowLocations = true,
 }: FriendListProps) => {
   const { t } = useTranslation();
   const getUserStatus = () => {
@@ -109,7 +107,7 @@ const ProfileStatusCard = ({
                 color={Color.white}
                 style={styles.marginTop4}
               />
-              {!fromFindNewFriend ? (
+              {isShowLocations && !fromFindNewFriend ? (
                 item?.location_count === CountInt.count1 ? (
                   <Text
                     content={`${item?.locations?.court_name ?? ''}`}

@@ -233,6 +233,9 @@ const globalStyles = StyleSheet.create({
   largePadding: {
     padding: Spacing.large3,
   },
+  bottomLargePadding: {
+    paddingBottom: Spacing.xxxxLarge2,
+  },
   fullHeightModal: {
     height: Percentages.percent90,
   },
@@ -278,6 +281,9 @@ const globalStyles = StyleSheet.create({
     overflow: Overflow.HIDDEN,
     padding: BorderWidth.extraSmall03,
   },
+  bgBlack:{
+    backgroundColor: Color.black 
+  }
 });
 
 export default globalStyles;
@@ -367,6 +373,12 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontSize: FontSizes.fontMedium1,
       lineHeight: Spacing.large3,
       fontFamily: Fonts.workSansMedium,
+      fontWeight: FontWeight.medium,
+    },
+    semiHeader: {
+      color: theme.colors.text,
+      fontSize: FontSizes.fontSmall4,
+      fontFamily: Fonts.interRegular,
       fontWeight: FontWeight.medium,
     },
     header3: {

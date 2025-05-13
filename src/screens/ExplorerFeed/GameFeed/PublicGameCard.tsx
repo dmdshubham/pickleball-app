@@ -18,8 +18,7 @@ const PublicGameCard = ({ item, onPressGameCard }) => {
   const { t } = useTranslation();
 
   return (
-    <TouchableOpacity
-      onPress={onPressGameCard}>
+    <TouchableOpacity onPress={onPressGameCard}>
       <Card cardStyle={styles.cardContainer}>
         <View style={styles.titleContainer}>
           <Text
@@ -28,7 +27,7 @@ const PublicGameCard = ({ item, onPressGameCard }) => {
             numberOfLines={Length.length1}
             ellipsizeMode={EllipsizeMode.TAIL}
           />
-          {item?.is_organizer ? (
+          {item?.is_organizer || item?.is_favorite ? (
             <View style={styles.favView}>
               <WhiteHeart />
             </View>

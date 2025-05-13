@@ -33,5 +33,11 @@ const styles = StyleSheet.create({
     color: Color.white,
     marginBottom: Spacing.small4,
   },
+  organizerName: {
+    fontSize: FontSizes.fontSmall4,
+    fontFamily: Fonts.interRegular,
+    color: Color.white,
+    marginTop: Spacing.small5,
+  },
 });
 export default styles;

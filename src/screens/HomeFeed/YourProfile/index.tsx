@@ -597,6 +597,7 @@ const getCallingId = () => {
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.placeholderStyle}
                   dropdownPosition={DROP_DOWN_POSITIONS.TOP}
+                  inverted={false}
                 />
               </View>
 
@@ -611,6 +612,7 @@ const getCallingId = () => {
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.placeholderStyle}
                   dropdownPosition={DROP_DOWN_POSITIONS.TOP}
+                  inverted={false}
                 />
               </View>
 
@@ -625,6 +627,7 @@ const getCallingId = () => {
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.placeholderStyle}
                   dropdownPosition={DROP_DOWN_POSITIONS.TOP}
+                  inverted={false}
                 />
               </View>
             </View>

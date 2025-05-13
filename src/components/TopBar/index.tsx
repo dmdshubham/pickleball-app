@@ -1,21 +1,21 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
-import { DefaultBoyImg, DefaultGirlImg, MessageIcon } from '@assets/images';
+import {
+  CHAT_USER_DEFAULT_PIC,
+  MessageIcon,
+} from '@assets/images';
 import { styles } from './styles';
 import {
   Color,
-  FlexDirection,
   Fonts,
   FontSizes,
-  GenderPrefix,
   PAYWALL_OFFERINGS,
   ResizeMode,
   Spacing,
 } from '@constants/common';
 import { isGuestUser } from '@utils/authRoles';
 import Superwall from '@superwall/react-native-superwall';
-import { SuperwallTypes } from '@enums/ENUM';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
 import ComingSoonModal from '@components/ComingSoonModal';
 import { fixUserDuprRating, getUserStatusColor } from '@utils/commonUtils';
@@ -24,31 +24,23 @@ import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
-import { useGetUserRatings } from '@redux/hooks/useGetRatings';
-import { useLookupRatings } from '@screens/HomeFeed/YourProfile/hooks/useLookupRatings';
 import { usePaywall } from '@hooks/usePaywall';
 
 interface props {
   title: string | undefined;
   availabilityText: string;
-  statusPress?: () => void;
-  bellIconPress?: () => void;
+  bellIconPress: () => void;
   navigateToMyAccount: () => void;
   imageUrl?: string;
-  disabled?: boolean;
-  gender?: string;
   handleChatPress: () => void;
 }
 
 const TopBar = ({
   title,
-  statusPress,
   bellIconPress,
   availabilityText,
   navigateToMyAccount,
   imageUrl,
-  disabled,
-  gender,
   handleChatPress,
 }: props) => {
   const isGuestLogin = isGuestUser();
@@ -99,20 +91,11 @@ const TopBar = ({
                 ? { borderColor: getUserStatusColor(availabilityText) }
                 : null,
             ]}>
-            {imageUrl ? (
-              <Image
-                source={{ uri: imageUrl }}
-                resizeMode={ResizeMode.cover}
-                style={styles.userImageUrl}
-              />
-            ) : gender === GenderPrefix.Female ? (
-              <DefaultGirlImg
-                height={Spacing.xLarge1}
-                width={Spacing.xLarge1}
-              />
-            ) : (
-              <DefaultBoyImg height={Spacing.xLarge1} width={Spacing.xLarge1} />
-            )}
+            <Image
+              source={imageUrl ? { uri: imageUrl } : CHAT_USER_DEFAULT_PIC}
+              resizeMode={ResizeMode.cover}
+              style={styles.userImageUrl}
+            />
           </View>
           <View style={styles.centerView}>
             <View style={styles.directionRow}>
@@ -173,6 +156,7 @@ const TopBar = ({
           style={styles.topBarIcons}
           onPress={() => {
             setIsComingSoonVisible(true);
+            // bellIconPress();
           }}>
           <YellowBellIcon color={Color.white} />
         </TouchableOpacity>

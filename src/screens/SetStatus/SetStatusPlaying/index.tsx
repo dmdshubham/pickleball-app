@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import Text from '@components/Text';
 import {
   Color,
@@ -8,10 +9,10 @@ import {
   Spacing,
   Timeout,
 } from '@constants/common';
-import { FlatList, TouchableOpacity, View } from 'react-native';
+import { FlatList, Linking, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { useDispatch, useSelector } from 'react-redux';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   FavouriteSelected,
   LocBlack,
@@ -35,6 +36,18 @@ import SearchBar from '@components/NewSearchBar';
 import { t } from 'i18next';
 import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
+import { useFetchLocation } from '@hooks/useFetchLocation';
+import LocationDeniedView from '@components/LocationDeniedView';
+import DeviceInfo from 'react-native-device-info';
+import {
+  OPEN_APP_SETTINGS,
+  OPEN_LOCATION_SETTINGS,
+} from '@constants/settingConstants';
+import { openSettings } from 'react-native-permissions';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
+import useLocationPermission from '@hooks/useLocationPermission';
+import { getCurrentPosition } from '@utils/commonUtils';
 
 const SetStatusPlaying = ({
   onCourtSelect,
@@ -51,6 +64,26 @@ const SetStatusPlaying = ({
   const [searchText, setSearchText] = useState('');
   const [filteredData, setfilteredData] = useState([]);
 
+  const [location, setLocation] = useState(null);
+  const hasPermission = useLocationPermission();
+
+  const { isLoading: isLocationFetching } = useFetchLocation({
+    setLocation,
+  });
+
+  const fetchLocation = useCallback(async () => {
+    try {
+      const position = await getCurrentPosition();
+      setLocation(position);
+    } catch (error) {}
+  }, []);
+
+  useEffect(() => {
+    if (hasPermission) {
+      fetchLocation();
+    }
+  }, [hasPermission]);
+
   const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
     useFetchCombinedCourts();
   const listData = courtsData?.locations;
@@ -66,7 +99,7 @@ const SetStatusPlaying = ({
         onCourtSelect && onCourtSelect(courtFromStore);
       }
     }
-  }, [status?.playing_location_id, courtsData?.locations]);
+  }, [status?.playing_location_id, courtsData?.locations, location?.latitude]);
   const onEndReachedInvitedList = useRef(false);
 
   useEffect(() => {
@@ -166,62 +199,96 @@ const SetStatusPlaying = ({
     }
   };
 
+  const handleGoToSetting = async () => {
+    try {
+      const enabled = await DeviceInfo.isLocationEnabled();
+      if (isiOS) {
+        if (enabled) {
+          Linking.openURL(OPEN_APP_SETTINGS);
+        } else {
+          Linking.openURL(OPEN_LOCATION_SETTINGS);
+        }
+      } else {
+        if (enabled) {
+          openSettings();
+        } else {
+          Linking.openSettings().catch(() => {});
+        }
+      }
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
+    }
+  };
+
   return (
     <View style={styles.mainContainer}>
-      <KeyboardAvoidView>
-        {loading && !isLoadMore && (
-          <ActivityIndicatorComponent visible={loading} />
-        )}
-        <View style={styles.locationContainer}>
-          <>
-            {listData.length > CountInt.count0 ? (
-              <SetStatusToggle
-                setVisibility={setVisibility}
-                visibility={visibility}
-              />
-            ) : null}
-
-            <View style={globalStyles.marginTop24} />
-            {listData.length > CountInt.count0 ? (
-              <Text
-                content="Labels.setStatus.Select_Courts"
-                fontFamily={Fonts.workSansSemiBold}
-                fontSize={FontSizes.fontMedium3}
-                color={Color.white}
-                lineHeight={Spacing.large3}
-                style={globalStyles.marginBottom11}
-              />
-            ) : null}
-            {listData.length > CountInt.count0 ? (
-              <SearchBar
-                searchText={searchText}
-                handleSearch={handleSearch}
-                placeHolder={'Placeholders.SEARCH_COURT'}
-              />
-            ) : null}
-            {!loading &&
-              filteredData.length === CountInt.count0 &&
-              listData?.length > CountInt.count0 && (
-                <NoCourtData addCourtPress={addCourtPress} />
-              )}
-            <FlatList
-              data={searchText ? filteredData : listData}
-              keyExtractor={(item, index) => `${item.location_id}_${index}`}
-              renderItem={renderCourtTimeListItem}
-              contentContainerStyle={styles.flatlistStyle}
-              onEndReachedThreshold={PointValue.point5}
-              showsVerticalScrollIndicator={false}
-              scrollEnabled
-              scrollEventThrottle={isiOS ? Timeout.Timeout700 : CountInt.count0}
-              onMomentumScrollBegin={resetMomentumInvited}
-              onEndReached={() => handleLoadMoreInvited()}
-              ListFooterComponent={() =>
-                loadingMore ? <PaginationFooter /> : null
-              }
-            />
-          </>
+      {!location?.latitude && !isLocationFetching ? (
+        <View style={styles.accessLocationContainer}>
+          <LocationDeniedView
+            customStyle={styles.margin0}
+            handleGoToSetting={handleGoToSetting}
+            buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+            title={t('Labels.exploreScreen.NoLocationGameText')}
+          />
         </View>
-      </KeyboardAvoidView>
+      ) : (
+        <KeyboardAvoidView>
+          {loading && !isLoadMore && (
+            <ActivityIndicatorComponent visible={loading} />
+          )}
+          <View style={styles.locationContainer}>
+            <>
+              {listData.length > CountInt.count0 ? (
+                <SetStatusToggle
+                  setVisibility={setVisibility}
+                  visibility={visibility}
+                />
+              ) : null}
+
+              <View style={globalStyles.marginTop24} />
+              {listData.length > CountInt.count0 ? (
+                <Text
+                  content="Labels.setStatus.Select_Courts"
+                  fontFamily={Fonts.workSansSemiBold}
+                  fontSize={FontSizes.fontMedium3}
+                  color={Color.white}
+                  lineHeight={Spacing.large3}
+                  style={globalStyles.marginBottom11}
+                />
+              ) : null}
+              {listData.length > CountInt.count0 ? (
+                <SearchBar
+                  searchText={searchText}
+                  handleSearch={handleSearch}
+                  placeHolder={'Placeholders.SEARCH_COURT'}
+                />
+              ) : null}
+              {!loading &&
+                filteredData.length === CountInt.count0 &&
+                listData?.length > CountInt.count0 && (
+                  <NoCourtData addCourtPress={addCourtPress} />
+                )}
+              <FlatList
+                data={searchText ? filteredData : listData}
+                keyExtractor={(item, index) => `${item.location_id}_${index}`}
+                renderItem={renderCourtTimeListItem}
+                contentContainerStyle={styles.flatlistStyle}
+                onEndReachedThreshold={PointValue.point5}
+                showsVerticalScrollIndicator={false}
+                scrollEnabled
+                scrollEventThrottle={
+                  isiOS ? Timeout.Timeout700 : CountInt.count0
+                }
+                onMomentumScrollBegin={resetMomentumInvited}
+                onEndReached={() => handleLoadMoreInvited()}
+                ListFooterComponent={() =>
+                  loadingMore ? <PaginationFooter /> : null
+                }
+              />
+            </>
+          </View>
+        </KeyboardAvoidView>
+      )}
     </View>
   );
 };

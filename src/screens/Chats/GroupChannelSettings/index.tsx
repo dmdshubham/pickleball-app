@@ -136,6 +136,7 @@ const GroupChannelSettings = () => {
     channel,
     currentUser?.userId,
   );
+  const channelData = channel?.data ? JSON.parse(channel.data) : {};
   const GroupChannelSettingsFragment2 = createGroupChannelSettingsFragment({
     Header: () => (
       <Header
@@ -143,8 +144,6 @@ const GroupChannelSettings = () => {
         title={'Buttons.BACK'}
         titleStyle={styles.title}
         rightTextStyle={styles.editText}
-        rightText={isAccessible() ? 'Buttons.EDIT' : ''}
-        onPressRightText={onPressHeaderRight}
       />
     ),
     Info: () => (
@@ -159,6 +158,7 @@ const GroupChannelSettings = () => {
             ? privateChannelProfile
             : channel?.coverUrl
         }
+        organizerName={channelData?.organiser_name}
       />
     ),
     Menu: () => (
