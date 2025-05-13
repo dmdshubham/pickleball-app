@@ -248,7 +248,11 @@ export const useSetTextData = () => {
     });
 
     if (!isUserCountrySet) {
-      const usaCode = CountryCodeList.find(c => c?.abbreviation === 'USA');
+      const locale = Intl.DateTimeFormat().resolvedOptions().locale;
+      const country = locale.split('-')[1];
+      const usaCode = CountryCodeList.find(
+        c => c?.abbreviation_2_digit === country,
+      );
       if (usaCode) {
         const fallbackLabel = `${usaCode.abbreviation_2_digit} ${usaCode.international_country_calling_code}`;
         setSelectedCountry(fallbackLabel);
