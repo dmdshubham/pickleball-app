@@ -343,10 +343,10 @@ const UserProfileOther = ({}) => {
   };
 
   const handleBack = () => {
-    if (routeFrom === Labels.exploreScreen.LookingToPlay) {
+    if (routeFrom) {
       setTimeout(() => {
         navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.LookingToPlay,
+          tabName: routeFrom,
         });
       }, Timeout.timeout0);
     } else {

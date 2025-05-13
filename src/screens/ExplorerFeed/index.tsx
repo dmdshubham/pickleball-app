@@ -121,7 +121,7 @@ const ExploreFeed = ({ route }) => {
       [Labels.exploreScreen.CourtAndClub]: {
         label: Labels.exploreScreen.CourtAndClub,
       },
-      [Labels.exploreScreen.Friends]: { label: Labels.exploreScreen.Friends },
+      [Labels.exploreScreen.FriendsLookingToPlay]: { label: Labels.exploreScreen.FriendsLookingToPlay },
       [Labels.exploreScreen.LookingToPlay]: {
         label: Labels.exploreScreen.LookingToPlay,
       },
@@ -201,6 +201,8 @@ const ExploreFeed = ({ route }) => {
 
   const onSelectDropdown = (item: DropdownItemProps) => {
     setSelectedOption(item);
+    console.log(">>item.label",item.label);
+    
     navigation.setParams({ tabName: item.label });
   }
 
