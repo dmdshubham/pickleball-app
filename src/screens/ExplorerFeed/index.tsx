@@ -198,6 +198,12 @@ const ExploreFeed = ({ route }) => {
         break;
     }
   };
+
+  const onSelectDropdown = (item: DropdownItemProps) => {
+    setSelectedOption(item);
+    navigation.setParams({ tabName: item.label });
+  }
+
   return (
     <SafeAreaView style={styles.container}>
       {isSelectedOptionNotReady ? (
@@ -210,7 +216,7 @@ const ExploreFeed = ({ route }) => {
           <CustomDropdown
             items={exploreCourtDropdownOptions}
             selectedItem={selectedOption}
-            onSelectItem={setSelectedOption}
+            onSelectItem={onSelectDropdown}
             itemContainer={styles.itemContainer}
             headerStyle={styles.headerStyle}
             customCardTitleStyle={styles.cardItemStyle}
