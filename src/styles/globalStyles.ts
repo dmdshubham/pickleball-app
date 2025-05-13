@@ -233,6 +233,9 @@ const globalStyles = StyleSheet.create({
   largePadding: {
     padding: Spacing.large3,
   },
+  bottomLargePadding: {
+    paddingBottom: Spacing.xxxxLarge2,
+  },
   fullHeightModal: {
     height: Percentages.percent90,
   },
@@ -278,6 +281,9 @@ const globalStyles = StyleSheet.create({
     overflow: Overflow.HIDDEN,
     padding: BorderWidth.extraSmall03,
   },
+  bgBlack:{
+    backgroundColor: Color.black 
+  }
 });
 
 export default globalStyles;
