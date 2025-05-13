@@ -201,8 +201,6 @@ const ExploreFeed = ({ route }) => {
 
   const onSelectDropdown = (item: DropdownItemProps) => {
     setSelectedOption(item);
-    console.log(">>item.label",item.label);
-    
     navigation.setParams({ tabName: item.label });
   }
 
