@@ -134,15 +134,18 @@ const PlayerSearchModal = ({
 
   useEffect(() => {
     if (!isVisible) return;
-
-    _handleSearchPickleBallPlayers(
-      {
-        currentPage: CountInt.count1,
-        searchQuery: debouncedSearchText,
-      },
-      true,
-      false,
-    );
+    if (subPlayerDetails && !debouncedSearchText) {
+      return;
+    } else {
+      _handleSearchPickleBallPlayers(
+        {
+          currentPage: CountInt.count1,
+          searchQuery: debouncedSearchText,
+        },
+        true,
+        false,
+      );
+    }
   }, [debouncedSearchText, isVisible]);
 
   const handleLoadMore = () => {
@@ -280,6 +283,9 @@ const PlayerSearchModal = ({
     setSearchText('');
     onPressArrowLeft();
     setSearchSelectedFriends && setSearchSelectedFriends(selectedFriends);
+    if (subPlayerDetails) {
+      setFilteredList([]);
+    }
   };
 
   let subPlayerName = subPlayerDetails?.name?.split(' ') ?? '';
@@ -325,7 +331,13 @@ const PlayerSearchModal = ({
             />
           </View>
           {searchText?.length > Length.length0 && (
-            <TouchableOpacity onPress={() => setSearchText('')}>
+            <TouchableOpacity
+              onPress={() => {
+                setSearchText('');
+                if (subPlayerDetails) {
+                  setFilteredList([]);
+                }
+              }}>
               <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
             </TouchableOpacity>
           )}
@@ -370,7 +382,11 @@ const PlayerSearchModal = ({
               </View>
             }
             onEndReachedThreshold={PointValue.point9}
-            onEndReached={handleLoadMore}
+            onEndReached={() => {
+              if (filteredList) {
+                handleLoadMore();
+              }
+            }}
             onMomentumScrollBegin={resetMomentumFlag}
             ListFooterComponent={() =>
               isLoadingMore ? <PaginationFooter /> : null
