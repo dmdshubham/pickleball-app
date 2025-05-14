@@ -67,7 +67,10 @@ const FriendsFeed = () => {
     useState<boolean>(false);
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<boolean>(null);
-
+  const { isLoading: isLocationFetching } = useFetchLocation({
+    setLocation,
+  });
+  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const {
     searchData,
     loading,
@@ -130,9 +133,20 @@ const FriendsFeed = () => {
   const resetMomentumFlag = () => {
     onEndReachedCalledDuringMomentum.current = false;
   };
+  const mapLocation = selectedLocation ? selectedLocation : location;
 
   const listViewContent = () => (
     <View style={styles.listView}>
+      <TouchableOpacity onPress={() => setShowComingSoonModal(true)}>
+        <Text
+          content="Labels.exploreScreen.inviteManually"
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontMedium1}
+          lineHeight={CountInt.count24}
+          color={Color.arcticLime}
+          style={styles.marginLeft16}
+        />
+      </TouchableOpacity>
       <FlatList
         style={globalStyles.marginTop16}
         data={searchData?.data ? searchData.data : []}
@@ -194,13 +208,15 @@ const FriendsFeed = () => {
   const mapViewContent = () => {
     return location ? (
       <CustomMap
-        location={location}
+        location={mapLocation}
         radius={sliderValue}
-        courts={[]}
+        courts={searchData?.data}
         showBottomSheet={true}
+        isFullScreenMap
         favCourtIds={[]}
-        isFullScreenMap={true}
         isCurrentLocationMarker={false}
+        setLocation={setLocation}
+        handleLocationSelect={handleLocationSelect}
       />
     ) : (
       <LocationDeniedView
@@ -230,16 +246,6 @@ const FriendsFeed = () => {
         withModal={true}
       />
       <View style={styles.marginTop24}>
-        <TouchableOpacity onPress={() => setShowComingSoonModal(true)}>
-          <Text
-            content="Invite manually"
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-            lineHeight={CountInt.count24}
-            color={Color.arcticLime}
-            style={styles.marginLeft16}
-          />
-        </TouchableOpacity>
         {isListView ? listViewContent() : mapViewContent()}
 
         {showGuestModal ? (

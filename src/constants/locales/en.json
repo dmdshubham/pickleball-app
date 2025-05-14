@@ -367,7 +367,8 @@
       "checkIn": "Check in",
       "checkedIn": "Checked in",
       "editCourtSchedule": "Edit court schedule",
-      "confirmFriendRequestSend": "Are you sure you want to send friend request?"
+      "confirmFriendRequestSend": "Are you sure you want to send friend request?",
+      "inviteManually": "Invite manually"
     },
     "gameScreen": {
       "Game": "Game",
