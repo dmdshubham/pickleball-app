@@ -70,6 +70,7 @@ const FriendsFeed = () => {
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
   });
+  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const {
     searchData,
     loading,
@@ -132,6 +133,7 @@ const FriendsFeed = () => {
   const resetMomentumFlag = () => {
     onEndReachedCalledDuringMomentum.current = false;
   };
+  const mapLocation = selectedLocation ? selectedLocation : location;
 
   const listViewContent = () => (
     <View style={styles.listView}>
@@ -206,13 +208,15 @@ const FriendsFeed = () => {
   const mapViewContent = () => {
     return location ? (
       <CustomMap
-        location={location}
+        location={mapLocation}
         radius={sliderValue}
-        courts={[]}
+        courts={searchData?.data}
         showBottomSheet={true}
+        isFullScreenMap
         favCourtIds={[]}
-        isFullScreenMap={true}
         isCurrentLocationMarker={false}
+        setLocation={setLocation}
+        handleLocationSelect={handleLocationSelect}
       />
     ) : (
       <LocationDeniedView
