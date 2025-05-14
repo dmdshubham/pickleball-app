@@ -92,7 +92,12 @@ export const styles = StyleSheet.create({
     flex: Dimension.xxxxSmall2,
     marginTop: Spacing.large2,
   },
-  margin0:{
-    marginHorizontal:Spacing.xxSmall
-  }
+  margin0: {
+    marginHorizontal: Spacing.xxSmall,
+  },
+  loadingView: {
+    height: Percentages.hundred,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+  },
 });
