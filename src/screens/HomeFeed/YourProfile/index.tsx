@@ -14,7 +14,7 @@ import {
   Steps,
   ToastEnumType,
 } from '@constants/common';
-import { checkValidField } from '@utils/commonUtils';
+import { checkValidField, regex } from '@utils/commonUtils';
 import Header from '@components/Header';
 import Button from '@components/Button';
 import { goBack } from '@utils/navUtils';
@@ -349,8 +349,8 @@ const getCallingId = () => {
             </View>
 
             <InputBox
-  value={emailVal ?? userData?.email ?? ''}
-  onChangeText={value =>
+              value={emailVal ?? userData?.email ?? ''}
+              onChangeText={value =>
                 handleOnChange('Labels.onboarding.email', value)
               }
               placeholder={'Placeholders.ENTER_EMAIL'}
@@ -359,7 +359,7 @@ const getCallingId = () => {
             />
             <View style={globalStyles.marginBottom18} />
             <InputBox
-              value={nameVal}
+              value={nameVal.replace(regex.removeSpaces, '')}
               onChangeText={value =>
                 handleOnChange('Labels.onboarding.firstName', value)
               }
@@ -371,7 +371,7 @@ const getCallingId = () => {
             <View style={globalStyles.marginBottom18} />
 
             <InputBox
-              value={middleName}
+              value={middleName.replace(regex.removeSpaces, '')}
               onChangeText={value =>
                 handleOnChange('Labels.onboarding.middleName', value)
               }
@@ -383,7 +383,7 @@ const getCallingId = () => {
             <View style={globalStyles.marginBottom18} />
 
             <InputBox
-              value={surNameVal}
+              value={surNameVal.replace(regex.removeSpaces, '')}
               onChangeText={value =>
                 handleOnChange('Labels.onboarding.lastName', value)
               }
@@ -396,7 +396,9 @@ const getCallingId = () => {
               content={'Show full last name to public'}
               editProfile={true}
               isChecked={isLastNameShow}
-              setIsChecked={val => openPaywall(val, setIsLastNameShow)}
+              setIsChecked={val =>
+                openPaywall(val, setIsLastNameShow, isLastNameShow)
+              }
               style={{ marginLeft: Spacing.small2 }}
             />
             <View style={globalStyles.marginBottom18} />
@@ -436,9 +438,8 @@ const getCallingId = () => {
               setPhoneNumberVal={setPhoneNumberVal}
               countryCode={countryCode}
               setSelectedCountry={setSelectedCountry}
-              
             />
-         <View style={globalStyles.marginBottom18} />
+            <View style={globalStyles.marginBottom18} />
             <Text
               content={t('Labels.myAccount.gender') + '*'}
               style={styles.label}
