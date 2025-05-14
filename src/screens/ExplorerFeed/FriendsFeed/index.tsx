@@ -67,7 +67,9 @@ const FriendsFeed = () => {
     useState<boolean>(false);
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<boolean>(null);
-
+  const { isLoading: isLocationFetching } = useFetchLocation({
+    setLocation,
+  });
   const {
     searchData,
     loading,
@@ -133,6 +135,16 @@ const FriendsFeed = () => {
 
   const listViewContent = () => (
     <View style={styles.listView}>
+      <TouchableOpacity onPress={() => setShowComingSoonModal(true)}>
+        <Text
+          content="Labels.exploreScreen.inviteManually"
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontMedium1}
+          lineHeight={CountInt.count24}
+          color={Color.arcticLime}
+          style={styles.marginLeft16}
+        />
+      </TouchableOpacity>
       <FlatList
         style={globalStyles.marginTop16}
         data={searchData?.data ? searchData.data : []}
@@ -230,16 +242,6 @@ const FriendsFeed = () => {
         withModal={true}
       />
       <View style={styles.marginTop24}>
-        <TouchableOpacity onPress={() => setShowComingSoonModal(true)}>
-          <Text
-            content="Invite manually"
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-            lineHeight={CountInt.count24}
-            color={Color.arcticLime}
-            style={styles.marginLeft16}
-          />
-        </TouchableOpacity>
         {isListView ? listViewContent() : mapViewContent()}
 
         {showGuestModal ? (

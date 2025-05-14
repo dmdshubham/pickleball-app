@@ -121,7 +121,9 @@ const ExploreFeed = ({ route }) => {
       [Labels.exploreScreen.CourtAndClub]: {
         label: Labels.exploreScreen.CourtAndClub,
       },
-      [Labels.exploreScreen.FriendsLookingToPlay]: { label: Labels.exploreScreen.FriendsLookingToPlay },
+      [Labels.exploreScreen.FriendsLookingToPlay]: {
+        label: Labels.exploreScreen.FriendsLookingToPlay,
+      },
       [Labels.exploreScreen.LookingToPlay]: {
         label: Labels.exploreScreen.LookingToPlay,
       },
@@ -202,7 +204,7 @@ const ExploreFeed = ({ route }) => {
   const onSelectDropdown = (item: DropdownItemProps) => {
     setSelectedOption(item);
     navigation.setParams({ tabName: item.label });
-  }
+  };
 
   return (
     <SafeAreaView style={styles.container}>

@@ -38,6 +38,7 @@ import {
   Height,
   PAYWALL_OFFERINGS,
   Percentages,
+  Spacing,
   Thickness,
   Timeout,
   ToastEnumType,
@@ -720,7 +721,12 @@ const UserProfile = ({}) => {
                   </View>
                 )}
 
-                <AdvertiseView customStyle={styles.adViewContainer} />
+                <AdvertiseView
+                  customStyle={[
+                    styles.adViewContainer,
+                    { height: Spacing.xxxLarge3 },
+                  ]}
+                />
                 <MenuOptionItem
                   label={Labels.myAccount.settings}
                   icon={<SettingIcon />}
