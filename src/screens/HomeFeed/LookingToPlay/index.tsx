@@ -65,7 +65,7 @@ const LookingToPlay = ({
   const isGuestLogin = isGuestUser();
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<boolean>(null);
-  const { loading: loadingFriendRequest, followUser } = useFollowUser();
+  const { followUser } = useFollowUser();
 
   const openUserDetails = item => {
     if (isGuestLogin) {
@@ -208,9 +208,7 @@ const LookingToPlay = ({
       ) : (
         <>
           {loading ? (
-            <ActivityIndicatorComponent
-              visible={loading || loadingFriendRequest}
-            />
+            <ActivityIndicatorComponent visible={loading} />
           ) : (
             <FlatList
               style={globalStyles.marginTop16}
