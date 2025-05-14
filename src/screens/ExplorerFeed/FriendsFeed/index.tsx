@@ -62,7 +62,7 @@ const FriendsFeed = () => {
   const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
   const [sliderValue, setSliderValue] = useState(SliderValues.DEFAULT);
   const onEndReachedCalledDuringMomentum = useRef(false);
-  const { loading: loadingFriendRequest, followUser } = useFollowUser();
+  const { followUser } = useFollowUser();
   const [showComingSoonModal, setShowComingSoonModal] =
     useState<boolean>(false);
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
@@ -241,10 +241,7 @@ const FriendsFeed = () => {
         fromFindNewFriend={true}
       />
 
-      <ActivityIndicatorComponent
-        visible={loading || loadingFriendRequest}
-        withModal={true}
-      />
+      <ActivityIndicatorComponent visible={loading} withModal={true} />
       <View style={styles.marginTop24}>
         {isListView ? listViewContent() : mapViewContent()}
 
