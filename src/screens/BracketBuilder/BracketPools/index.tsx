@@ -9,6 +9,7 @@ import {
   FontSizes,
   Length,
   Spacing,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import Text from '@components/Text';
@@ -52,6 +53,7 @@ import useSavePoolSetting from '@redux/hooks/useSavePoolSetting';
 import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { canRemovePlayer } from '@utils/commonUtils';
+import CommonAlertModal from '@components/CommonAlertModal';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
@@ -81,6 +83,9 @@ const BracketPools = ({
   const [selectedScoreFormat, setSelectedScoreFormat] = useState<
     number | string
   >('');
+  const [showOptOutWarning, setShowOptOutWarning] = useState<boolean>(false);
+  const [optOutPlayerInfo, setOptOutPlayerInfo] =
+    useState<OptOutBodyDataType | null>(null);
 
   // STEP:1 get game status
   const { getGameDayDetails, gameDayData, gameDayLoading } =
@@ -488,35 +493,16 @@ const BracketPools = ({
         }
         hideOptOutOption={
           gameDayData?.Status == PickupGameStatusType.GameComplete ||
-          gameDayData?.Status == PickupGameStatusType.MatchStarted
+          gameDayData?.Status == PickupGameStatusType.MatchStarted ||
+          !canRemovePlayer(gameFormatTypeId, item, userData)
         }
       />
     );
   };
 
   const optOutPress = (item: OptOutBodyDataType) => {
-    if (!canRemovePlayer(gameFormatTypeId, item, userData)) {
-      ShowGlobalToast(
-        t('Labels.brackets.minimumPlayers', {
-          players:
-            gameFormatTypeId === CountInt.count2 ||
-            gameFormatTypeId === CountInt.count6
-              ? CountInt.count2
-              : CountInt.count4,
-        }),
-        ToastEnumType.error,
-        Durations.Intermidiate,
-        ToastEnumType.modal,
-      );
-      return;
-    }
-    const data = {
-      user_id: item.id,
-      pool_id: item.poolId,
-      team_id: item.teamId,
-      game_day_id: gameDayId,
-    };
-    optOutPlayer(data);
+    setShowOptOutWarning(true);
+    setOptOutPlayerInfo(item);
   };
 
   const handleDragEnd = ({ data }: { data: ListItem[] }) => {
@@ -781,6 +767,32 @@ const BracketPools = ({
           )}
         </View>
       )}
+      <CommonAlertModal
+        isSheetVisible={showOptOutWarning}
+        setSheetVisible={setShowOptOutWarning}
+        content="Alert.areYouSureToOptOut"
+        filledButtonTitle="Buttons.CONFIRM"
+        transparentButtonTitle="Buttons.CANCEL"
+        showBlurBackground={true}
+        onPressFilledButton={() => {
+          setShowOptOutWarning(false);
+          setTimeout(() => {
+            if (optOutPlayerInfo && gameDayId) {
+              const data = {
+                user_id: optOutPlayerInfo?.id,
+                pool_id: optOutPlayerInfo?.poolId,
+                team_id: optOutPlayerInfo?.teamId,
+                game_day_id: gameDayId,
+              };
+              optOutPlayer(data);
+            }
+          }, Timeout.timeout150);
+        }}
+        onPressTransparentButton={() => {
+          setShowOptOutWarning(false);
+          setOptOutPlayerInfo(null);
+        }}
+      />
     </CommonSafeAreaView>
   );
 };
