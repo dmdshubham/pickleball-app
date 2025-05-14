@@ -144,21 +144,18 @@ const YourProfile = () => {
     setSkinnyId,
   } = useSetTextData();
 
-  const { triggerPaywall } = usePaywall();
+  const { triggerPaywall, isSubscribed } = usePaywall();
 
   const openPaywall = async (
     val: boolean,
     setValue: React.Dispatch<React.SetStateAction<boolean>>,
   ) => {
-    setValue(val)
-    // const unlocked = await triggerPaywall({
-    //   offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
-    //   onAlreadySubscribed: () => setValue(val),
-    // });
-
-    // if (unlocked) {
-    //   setValue(val);
-    // }
+    
+    if(isSubscribed && !val){
+      setValue(val)
+    }else{
+      triggerPaywall({offeringKey:PAYWALL_OFFERINGS.SHOW_PUBLIC})
+    }
   };
 
   const handleEdit = () => {

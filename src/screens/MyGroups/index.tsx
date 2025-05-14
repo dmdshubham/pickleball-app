@@ -55,16 +55,16 @@ const MyGroups = () => {
   };
 
   const handlePlusButton = () => {
-    // if (myGroupsList?.length > 1) {
-    //   triggerPaywall({
-    //     offeringKey: PAYWALL_OFFERINGS.MORE_PRIVATE_GROUPS,
-    //     onAlreadySubscribed: () => {
-    //       setIsComingSoonVisible(true);
-    //     },
-    //   });
-    // } else {
+    if (myGroupsList?.length > 1) {
+      triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.MORE_PRIVATE_GROUPS,
+        onAlreadySubscribed: () => {
+          setIsComingSoonVisible(true);
+        },
+      });
+    } else {
     navigate(ADD_NEW_GROUP);
-    // }
+    }
   };
 
   return (

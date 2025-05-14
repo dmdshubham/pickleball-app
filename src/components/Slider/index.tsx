@@ -47,24 +47,23 @@ const Slider = ({
   const debouncedUpdate = useCallback(
     debounce((newValue: number) => {
       if (onValueChange) {
-        onValueChange(newValue);
-        // if (newValue > SliderValues.PAYWALL_VALUE) {
-        //   isResetting.current = true;
-        //   triggerPaywall({
-        //     offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
-        //     onAlreadySubscribed: () => {
-        //       onValueChange(newValue);
-        //       isResetting.current = false;
-        //     },
-        //     onClose: () => {
-        //       setValue(SliderValues.PAYWALL_VALUE);
-        //       onValueChange(SliderValues.PAYWALL_VALUE);
-        //       isResetting.current = false;
-        //     },
-        //   });
-        // } else {
-        //   onValueChange(newValue);
-        // }
+        if (newValue > SliderValues.PAYWALL_VALUE) {
+          isResetting.current = true;
+          triggerPaywall({
+            offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
+            onAlreadySubscribed: () => {
+              onValueChange(newValue);
+              isResetting.current = false;
+            },
+            onClose: () => {
+              setValue(SliderValues.PAYWALL_VALUE);
+              onValueChange(SliderValues.PAYWALL_VALUE);
+              isResetting.current = false;
+            },
+          });
+        } else {
+          onValueChange(newValue);
+        }
       }
     }, Timeout.timeout100),
     [onValueChange],
