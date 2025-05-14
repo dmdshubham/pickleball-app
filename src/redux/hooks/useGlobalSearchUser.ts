@@ -6,7 +6,7 @@ import { sentryEvents } from '@analytics/sentryEvents';
 
 const useGlobalSearchUser = () => {
   const [searchData, setSearchData] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [loadingMore, setLoadingMore] = useState(false);
   const [page, setPage] = useState(1);
