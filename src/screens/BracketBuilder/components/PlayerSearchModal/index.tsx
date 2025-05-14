@@ -51,6 +51,7 @@ import { fetchPickleBallPlayers } from '@redux/reducers/bracketsSlice';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { Status } from '@enums/ENUM';
+import { sanitizeText } from '@screens/AddNewCourt/utils';
 
 interface SearchPlayersApiParams {
   currentPage: number;
@@ -124,7 +125,7 @@ const PlayerSearchModal = ({
   useEffect(() => {
     const handler = setTimeout(() => {
       setDebouncedSearchText(searchText);
-    }, Timeout.timeoutHalfSec); // debounce time
+    }, Timeout.timeout1point5Sec); // debounce time
 
     return () => {
       clearTimeout(handler);
@@ -158,7 +159,7 @@ const PlayerSearchModal = ({
   };
 
   const onChangeText = (text: string) => {
-    const q = text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');
+    const q = sanitizeText(text);
     setSearchText(q);
   };
 
@@ -317,7 +318,7 @@ const PlayerSearchModal = ({
               allowFontScaling={false}
               onChangeText={onChangeText}
               value={searchText}
-              placeholder={`${t('Labels.brackets.searchName')}`}
+              placeholder={`${t('Labels.contacts.searchByName')}`}
               placeholderTextColor={Color.aquaMarine1}
               style={playerSearchModalStyles.searchInput}
               autoFocus={true}

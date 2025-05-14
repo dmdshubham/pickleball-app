@@ -926,6 +926,7 @@ export const Timeout = {
   timeout600: 600,
   Timeout700: 700,
   timeout1Sec: 1000,
+  timeout1point5Sec: 1500,
   timeout2Sec: 2000,
   timeout3Sec: 3000,
   timeout4Sec: 4000,

@@ -112,7 +112,7 @@ const InvitePlayers = ({
     }
     debounceTimeout.current = setTimeout(
       updateDebouncedText,
-      Timeout.timeoutHalfSec,
+      Timeout.timeout1point5Sec,
     );
     return () => {
       if (debounceTimeout.current) {
@@ -249,7 +249,7 @@ const InvitePlayers = ({
               allowFontScaling={false}
               onChangeText={onChangeText}
               value={searchText}
-              placeholder={`${t('Labels.brackets.searchName')}`}
+              placeholder={`${t('Labels.contacts.searchByName')}`}
               placeholderTextColor={Color.aquaMarine1}
               style={playerSearchModalStyles.searchInput}
               autoFocus={true}
