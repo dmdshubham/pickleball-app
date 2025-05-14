@@ -9,7 +9,7 @@ import { SliderValues } from '@enums/ENUM';
 import { RootState } from '@redux/store';
 import { CourtFiltersProps } from '@apis/Types';
 import globalStyles from '@styles/globalStyles';
-import { CountInt, Length, TimeInSeconds } from '../../constants/common';
+import { Length, TimeInSeconds } from '../../constants/common';
 import { styles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
@@ -141,7 +141,7 @@ const CourtFilters = ({
                 max={SliderValues.MAX}
                 sliderValue={sliderValue}
                 onValueChange={setSliderValue}
-                step={CountInt.count20}
+                step={SliderValues.STEP}
                 initialValue={SliderValues.DEFAULT}
               />
             </View>

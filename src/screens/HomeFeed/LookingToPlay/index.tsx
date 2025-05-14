@@ -40,6 +40,7 @@ import { sentryEvents } from '@analytics/sentryEvents';
 
 const LookingToPlay = ({
   isFriendsLookingToPlay = false,
+  setSliderValueToDropdown,
 }: LookingToPlayProps) => {
   const [isListView, setIsListView] = useState<boolean>(true);
   const [location, setLocation] = useState(null);
@@ -118,6 +119,12 @@ const LookingToPlay = ({
       }
     }
   };
+
+  const handleSliderValue = (value: number): void => {
+    setSliderValue(value);
+    setSliderValueToDropdown(value);
+  };
+
 
   const getFilterParams = () => {
     let filterParam = `&radius=${sliderValue}`;
@@ -254,7 +261,7 @@ const LookingToPlay = ({
       {isVisiblePlayerFilter ? (
         <FriendsFilter
           sliderValue={sliderValue}
-          setSliderValue={setSliderValue}
+          setSliderValue={handleSliderValue}
           handleClose={handleClose}
           selectedGender={selectedGender}
           setSelectedGender={setSelectedGender}

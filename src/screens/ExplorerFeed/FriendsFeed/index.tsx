@@ -49,8 +49,9 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import Text from '@components/Text';
 import ComingSoonModal from '@components/ComingSoonModal';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
+import { FindNewFriendsProps } from './types';
 
-const FriendsFeed = () => {
+const FriendsFeed = ({setSliderValueToDropdown}: FindNewFriendsProps) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
@@ -185,6 +186,11 @@ const FriendsFeed = () => {
     setIsVisiblePlayerFilter(false);
   };
 
+  const handleSliderValue = (value: number): void => {
+    setSliderValue(value);
+    setSliderValueToDropdown(value);
+  };
+
   const handleGoToSetting = async () => {
     try {
       const enabled = await DeviceInfo.isLocationEnabled();
@@ -254,7 +260,7 @@ const FriendsFeed = () => {
         {isVisiblePlayerFilter ? (
           <FriendsFilter
             sliderValue={sliderValue}
-            setSliderValue={setSliderValue}
+            setSliderValue={handleSliderValue}
             handleClose={handleClose}
             selectedGender={selectedGender}
             setSelectedGender={setSelectedGender}

@@ -24,6 +24,7 @@ import Friends from '@assets/images/friends';
 import LookingToPlayIcon from '@assets/images/lookingToPlayIcon';
 import { isGuestUser } from '@utils/authRoles';
 import { FindFriendIcon } from '@assets/images';
+import { SliderValues } from '@enums/ENUM';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -41,53 +42,61 @@ const ExploreFeed = ({ route }) => {
   const radius = MapRadius;
   const [sliderValue, setSliderValue] = useState<number>(radius);
   const isGuestLogin = isGuestUser();
-
-  const gameTab = {
+  const [exploreCourtDropdownOptions, setExploreCourtDropdownOptions] =
+    useState<DropdownItemProps[]>([]);
+  
+  const gameTab = (sliderValue: number) => ({
     id: '1',
     label: Labels.exploreScreen.Games,
+    subtitle: getWithinMilesText(Labels.exploreScreen.Games, sliderValue),
     icon: <Games />,
-  };
+  });
   const clubAndCourtsTab = (sliderValue: number) => ({
     id: '2',
     label: Labels.exploreScreen.CourtAndClub,
-    subtitle: `Within ${Math.round(sliderValue)} miles radius`,
+    subtitle: getWithinMilesText(
+      Labels.exploreScreen.CourtAndClub,
+      sliderValue,
+    ),
     icon: <ClubAndCourts />,
   });
-
-  const lookingToPlayTab = {
+  const lookingToPlayTab = (sliderValue: number) => ({
     id: '3',
     label: Labels.exploreScreen.LookingToPlay,
+    subtitle: getWithinMilesText(
+      Labels.exploreScreen.LookingToPlay,
+      sliderValue,
+    ),
     icon: <LookingToPlayIcon />,
-  };
-  const friendsTab = {
+  });
+  const friendsTab = (sliderValue: number) => ({
     id: '4',
     label: Labels.exploreScreen.FriendsLookingToPlay,
+    subtitle: getWithinMilesText(
+      Labels.exploreScreen.FriendsLookingToPlay,
+      sliderValue,
+    ),
     icon: <Friends />,
-  };
-  const findFriendsTab = {
+  });
+  const findFriendsTab = (sliderValue: number) => ({
     id: '5',
     label: Labels.exploreScreen.FindNewFriends,
+    subtitle: getWithinMilesText(
+      Labels.exploreScreen.FindNewFriends,
+      sliderValue,
+    ),
     icon: <FindFriendIcon color={Color.arcticLime} />,
-  };
-  const DefaultExploreCourtDropdown: DropdownItemProps[] = [
-    gameTab,
-    clubAndCourtsTab(sliderValue ?? MapRadius),
-    lookingToPlayTab,
-    friendsTab,
-  ];
-
-  const [exploreCourtDropdownOptions, setExploreCourtDropdownOptions] =
-    useState<DropdownItemProps[]>(DefaultExploreCourtDropdown);
+  });
 
   useEffect(() => {
     var exploreCourtDropdown = [
-      gameTab,
+      gameTab(sliderValue ?? MapRadius),
       clubAndCourtsTab(sliderValue ?? MapRadius),
-      lookingToPlayTab,
+      lookingToPlayTab(sliderValue ?? MapRadius),
     ];
     if (!isGuestLogin) {
-      exploreCourtDropdown.push(friendsTab);
-      exploreCourtDropdown.push(findFriendsTab);
+      exploreCourtDropdown.push(friendsTab(sliderValue ?? MapRadius));
+      exploreCourtDropdown.push(findFriendsTab(sliderValue ?? MapRadius));
     }
     setExploreCourtDropdownOptions(exploreCourtDropdown);
   }, [sliderValue, MapRadius]);
@@ -117,29 +126,28 @@ const ExploreFeed = ({ route }) => {
     }
     const tabName = route?.params?.tabName || Labels.exploreScreen.CourtAndClub;
     const tabMapping = {
-      [Labels.exploreScreen.Games]: { label: Labels.exploreScreen.Games },
-      [Labels.exploreScreen.CourtAndClub]: {
-        label: Labels.exploreScreen.CourtAndClub,
-      },
-      [Labels.exploreScreen.FriendsLookingToPlay]: {
-        label: Labels.exploreScreen.FriendsLookingToPlay,
-      },
-      [Labels.exploreScreen.LookingToPlay]: {
-        label: Labels.exploreScreen.LookingToPlay,
-      },
-      [Labels.exploreScreen.FindNewFriends]: {
-        label: Labels.exploreScreen.FindNewFriends,
-      },
+      [Labels.exploreScreen.Games]: exploreCourtDropdownOptions[0],
+      [Labels.exploreScreen.CourtAndClub]: exploreCourtDropdownOptions[1],
+      [Labels.exploreScreen.LookingToPlay]: exploreCourtDropdownOptions[2],
+      [Labels.exploreScreen.FriendsLookingToPlay]:
+        exploreCourtDropdownOptions[3],
+      [Labels.exploreScreen.FindNewFriends]: exploreCourtDropdownOptions[4],
     };
 
     setTimeout(() => {
-      setSelectedOption(
-        tabName === Labels.exploreScreen.CourtAndClub
-          ? exploreCourtDropdownOptions[1]
-          : tabMapping[tabName],
-      );
+      setSelectedOption(tabMapping[tabName]);
     }, Timeout.timeout50);
   }, [route?.params?.tabName, isFocused, exploreCourtDropdownOptions]);
+
+
+  const getWithinMilesText = (screenLable: string, sliderValue: number) => {
+    const tabName = route?.params?.tabName || Labels.exploreScreen.CourtAndClub;
+    let radiusToShow = SliderValues.DEFAULT;
+    if (screenLable === tabName) {
+      radiusToShow = sliderValue ? Math.round(sliderValue) : MapRadius;
+    }
+    return `Within ${radiusToShow} miles radius`;
+  };
 
   const refreshController = newLocation => {
     if (inputText !== '') {
@@ -171,14 +179,7 @@ const ExploreFeed = ({ route }) => {
   const renderTabContent = () => {
     switch (selectedOption?.label) {
       case Labels.exploreScreen.Games:
-        return (
-          <GameFeed
-            searchedLocation={selectedLocation}
-            refreshController={refreshController}
-            locationChange={newLocation => locationChange(newLocation)}
-            searchText={searchText}
-          />
-        );
+        return <GameFeed setSliderValueToDropdown={setSliderValue} />;
       case Labels.exploreScreen.CourtAndClub:
         return (
           <Courts
@@ -191,11 +192,21 @@ const ExploreFeed = ({ route }) => {
           />
         );
       case Labels.exploreScreen.LookingToPlay:
-        return <LookingToPlay isFriendsLookingToPlay={false} />;
+        return (
+          <LookingToPlay
+            isFriendsLookingToPlay={false}
+            setSliderValueToDropdown={setSliderValue}
+          />
+        );
       case Labels.exploreScreen.FriendsLookingToPlay:
-        return <LookingToPlay isFriendsLookingToPlay={true} />;
+        return (
+          <LookingToPlay
+            isFriendsLookingToPlay={true}
+            setSliderValueToDropdown={setSliderValue}
+          />
+        );
       case Labels.exploreScreen.FindNewFriends:
-        return <FriendsFeed />;
+        return <FriendsFeed setSliderValueToDropdown={setSliderValue} />;
       default:
         break;
     }
