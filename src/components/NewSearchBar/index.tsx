@@ -50,7 +50,7 @@ const SearchBar = ({
   };
 
   const onSearchComplete = () => {
-    const trimmedText = searchVal.replace(/^\s+|\s+$/g, '');
+    const trimmedText = searchVal?.replace(/^\s+|\s+$/g, '');
     handleSearch(trimmedText);
   };
   const { theme } = useTheme();
