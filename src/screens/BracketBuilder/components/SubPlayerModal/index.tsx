@@ -23,6 +23,7 @@ import {
   SubPlayerModalProps,
 } from '@screens/BracketBuilder/types';
 import { FlatList } from 'react-native-gesture-handler';
+import { get } from 'lodash';
 
 interface RenderItemProps {
   item: MatchPlayerTypeProps;
@@ -39,6 +40,8 @@ const SubPlayerModal = ({
   const renderGameDayItem = ({ item, index }: RenderItemProps) => {
     const isSelected = item?.uuid === selectedPlayer?.uuid;
     let user_name = item?.name.split(' ');
+    let lastName = get(user_name, [CountInt.count2], '');
+
     return (
       <PlayerStatusBadge
         key={index}
@@ -47,7 +50,7 @@ const SubPlayerModal = ({
         onPressPlayer={() => onPressItem(item)}
         profileUrl={item?.profile}
         title={user_name[CountInt.count0]}
-        subTitle={user_name[CountInt.count1]}
+        subTitle={user_name[CountInt.count1] + '' + lastName}
         backgroundColor={isSelected ? Color.iris : Color.transparent}
         style={[
           subPlayerModalStyles.subPlayerStyle,

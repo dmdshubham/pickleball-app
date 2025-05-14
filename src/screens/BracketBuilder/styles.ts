@@ -1089,6 +1089,7 @@ export const subPlayerModalStyles = StyleSheet.create({
     paddingHorizontal: Spacing.xxSmall,
     backgroundColor: Color.chineseBlack,
     flex: Flex.flex0,
+    flexGrow:Flex.flex0,
     borderTopLeftRadius: BorderRadius.large2,
     borderTopRightRadius: BorderRadius.large2,
   },
