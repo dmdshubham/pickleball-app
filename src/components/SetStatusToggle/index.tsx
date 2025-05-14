@@ -38,15 +38,13 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
 
   const handleMyFriendsCanSeeToggle = () => {
     if (!canMyFriendsCanSee) {
-      setCanMyFriendsCanSee(true);
-      setCanAnyoneCanSee(false);
-      // triggerPaywall({
-      //   offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
-      //   onAlreadySubscribed: () => {
-      //     setCanMyFriendsCanSee(true);
-      //     setCanAnyoneCanSee(false);
-      //   },
-      // });
+      triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
+        onAlreadySubscribed: () => {
+          setCanMyFriendsCanSee(true);
+          setCanAnyoneCanSee(false);
+        },
+      });
     } else {
       setCanMyFriendsCanSee(false);
       setCanAnyoneCanSee(true);

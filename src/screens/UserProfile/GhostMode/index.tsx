@@ -51,14 +51,15 @@ const GhostMode = ({ route }: GhostModeProps) => {
     }
   }, [isFirstRun, isGhostMode]);
 
-  // useEffect(() => {
-  //   if (isGhostMode) {
-  //     triggerPaywall({
-  //       offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
-  //       onAlreadySubscribed: () => setIsGhostMode(true),
-  //     });
-  //   }
-  // }, [isGhostMode]);
+  useEffect(() => {
+    if (isGhostMode) {
+      triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
+        onAlreadySubscribed: () => setIsGhostMode(true),
+        onClose: () => setIsGhostMode(false)
+      });
+    }
+  }, [isGhostMode]);
 
   return (
     <CommonSafeAreaView style={styles.mainContainer}>

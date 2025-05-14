@@ -169,16 +169,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useEditPickupGameDetails();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
   const { duplicatePickupGameCall } = useDuplicatePickupGame();
-  const { triggerPaywall } = usePaywall();
+  const { triggerPaywall, isSubscribed } = usePaywall();
 
   const handlePaywall = (
     offeringKey: string,
-    onAlreadySubscribed: () => void,
+    onAlreadySubscribed?: () => void,
   ) => {
-    // triggerPaywall({
-    //   offeringKey,
-    //   onAlreadySubscribed,
-    // });
+    triggerPaywall({
+      offeringKey,
+      onAlreadySubscribed,
+    });
   };
 
   useEffect(() => {
@@ -557,19 +557,21 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     setIsPlayOff(isEnabled);
   };
   const onPrivetToggle = async (isEnabled: boolean) => {
-    setIsPrivet(isEnabled);
-    // handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES, () => {
-    //   setIsPrivet(isEnabled);
-    // });
+    if (isSubscribed) {
+      setIsPrivet(isEnabled);
+    } else {
+      handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES);
+    }
   };
   const onCountRatingToggle = (isEnabled: boolean) => {
     setCountRating(isEnabled);
   };
   const allowPlayerInviteToggle = async (isEnabled: boolean) => {
-    setAllowInvite(isEnabled);
-    // handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES, () => {
-    //   setAllowInvite(isEnabled);
-    // });
+    if (isSubscribed) {
+      setAllowInvite(isEnabled);
+    } else {
+      handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES);
+    }
   };
 
   const allowPlayerToScoreToggle = (isEnabled: boolean) => {
@@ -626,23 +628,23 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
   const handleRepeatValueChange = async (val: string) => {
     setRepeatValue(val);
-    // if (val !== 'Never') {
-    //   setTimeout(() => {
-    //     triggerPaywall({
-    //       offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
-    //       onAlreadySubscribed: () => {
-    //         setRepeatValue(val);
-    //       },
-    //       onClose: () => {
-    //         setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
-    //       },
-    //     });
-    //   }, Timeout.timeout200);
+    if (val !== 'Never') {
+      setTimeout(() => {
+        triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
+          onAlreadySubscribed: () => {
+            setRepeatValue(val);
+          },
+          onClose: () => {
+            setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
+          },
+        });
+      }, Timeout.timeout200);
 
-    // }
-    // else {
-    //   setRepeatValue(val);
-    // }
+    }
+    else {
+      setRepeatValue(val);
+    }
   };
 
   return (
@@ -846,21 +848,21 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             placeholder={t('Labels.scramble.unlimited')}
             setValue={async val => {
               setMaxPlayer(val);
-              // if (Number(val) > 18) {
-              //   setTimeout(() => {
-              //     triggerPaywall({
-              //       offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-              //       onAlreadySubscribed: () => {
-              //         setMaxPlayer(val);
-              //       },
-              //       onClose: () => {
-              //         setMaxPlayer(18);
-              //       },
-              //     });
-              //   }, Timeout.timeout200);
-              // } else {
-              //   setMaxPlayer(val);
-              // }
+              if (Number(val) > 18) {
+                setTimeout(() => {
+                  triggerPaywall({
+                    offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+                    onAlreadySubscribed: () => {
+                      setMaxPlayer(val);
+                    },
+                    onClose: () => {
+                      setMaxPlayer(18);
+                    },
+                  });
+                }, 1000);
+              } else {
+                setMaxPlayer(val);
+              }
             }}
             dropDownStyle={styles.dropDownStyle}
             placeholderStyle={styles.placeholderStyle}

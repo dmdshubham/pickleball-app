@@ -72,7 +72,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const { country, state, loading } = useSelector(
     (state: RootState) => state?.reducer?.stateAndCountry,
   );
-  const { triggerPaywall } = usePaywall();
+  const { triggerPaywall, isSubscribed } = usePaywall();
 
   useEffect(() => {
     getAllCountries();
@@ -111,26 +111,31 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   }, []);
 
   const openPaywall = (item: Item) => {
-    onDetailsChange({ type: t(item?.id || '') });
-    // triggerPaywall({
-    //   offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
-    //   onAlreadySubscribed: () => {
-    //     onDetailsChange({ type: t(item?.id || '') });
-    //   },
-    // });
+    console.log("openPaywall", item)
+    triggerPaywall({
+      offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
+      onAlreadySubscribed: () => {
+        onDetailsChange({ type: t(item?.id || '') });
+      },
+      onClose: () => {
+        console.log("onClose called")
+        onDetailsChange({ type: 'Public'});
+      },
+    });
   };
 
   const handleCourtType = useCallback(
     async (item: Item) => {
-      if (item.id === Labels.addCourt.Private) {
-        try {
-          openPaywall(item);
-        } catch (error) {
-          console.error('Error presenting paywall:', error);
+        if(isSubscribed){
+          onDetailsChange({ type: t(item?.id || '') });
         }
-      }
+        else {
+          openPaywall(item)
+          onDetailsChange({ type: t('Public') });
+      } 
+      
     },
-    [onDetailsChange, t, openPaywall],
+    [onDetailsChange, t, isSubscribed],
   );
 
   const handleIsCourtOrClub = useCallback(
