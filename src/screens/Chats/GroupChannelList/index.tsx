@@ -139,7 +139,7 @@ const GroupChannelList = () => {
           );
         }}
         channelListQueryParams={{
-          includeEmpty: true,
+          includeEmpty: false,
           includeFrozen: false,
           customTypesFilter: [ChatEnum.group],
         }}
