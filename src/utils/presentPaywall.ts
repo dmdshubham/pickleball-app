@@ -21,8 +21,6 @@ export async function presentPaywall(
 
   let selectedOffering;
 
-console.log('offerings', param, offerings?.all);
-
   switch (param) {
     case PAYWALL_OFFERINGS.ADD_COURT:
       selectedOffering = offerings?.all?.add_court;
