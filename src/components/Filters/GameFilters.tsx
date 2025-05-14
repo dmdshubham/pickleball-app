@@ -76,6 +76,7 @@ const GameFilters = ({
                 sliderValue={sliderValue}
                 onValueChange={setSliderValue}
                 initialValue={SliderValues.DEFAULT}
+                step={SliderValues.STEP}
               />
             </View>
             <MultiSliderComponent

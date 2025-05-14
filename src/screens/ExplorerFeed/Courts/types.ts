@@ -2,11 +2,11 @@ import { ReactNode } from "react";
 
 export interface CourtsProps {
   searchedLocation: CourtLocation;
-  locationChange?: () => void;
+  locationChange?: (arg0: any) => void;
   refreshController?: () => void;
   searchText?: string;
   isUser?:boolean;
-  setSliderValueToDropdown?: () => void ;
+  setSliderValueToDropdown?: React.Dispatch<React.SetStateAction<number>>;
 }
 
 export interface CourtAvailabilitiesProps {

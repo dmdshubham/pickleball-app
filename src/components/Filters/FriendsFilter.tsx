@@ -72,6 +72,7 @@ const FriendsFilters = ({
                 sliderValue={sliderValue}
                 onValueChange={setSliderValue}
                 initialValue={SliderValues.DEFAULT}
+                step={SliderValues.STEP}
               />
             </View>
             <View style={styles.inputContainerStyle}>

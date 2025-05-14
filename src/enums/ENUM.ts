@@ -30,6 +30,7 @@ export const SliderValues = {
   MAX: 200,
   DEFAULT: 40,
   PAYWALL_VALUE: 80,
+  STEP: 20,
 };
 
 export const AgeFilterValue = {
