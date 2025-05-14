@@ -31,6 +31,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
     searchData,
     loadMoreUser,
     loadingMore,
+    loading: loadingSearch,
     hasMoreData,
     setCurrentSearchText,
   } = useGlobalSearchUser();
@@ -125,7 +126,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
             onEndReachedThreshold={0.5}
             onEndReached={handleLoadMore}
             ListEmptyComponent={() =>
-              loadingMore ? null : (
+              loadingSearch || loading || loadingMore ? null : (
                 <NoDataComponent
                   noDataText={'Labels.homeFeed.NoUserForBlock'}
                 />
@@ -149,7 +150,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
               ...StyleSheet.absoluteFillObject,
               backgroundColor: Color.transparentBlack80Percent,
             }}
-            visible={loading}
+            visible={loading || loadingSearch || loadingMore}
             withModal={false}
           />
         </View>

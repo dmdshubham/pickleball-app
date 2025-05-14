@@ -367,7 +367,8 @@
       "checkIn": "Check in",
       "checkedIn": "Checked in",
       "editCourtSchedule": "Edit court schedule",
-      "confirmFriendRequestSend": "Are you sure you want to send friend request?"
+      "confirmFriendRequestSend": "Are you sure you want to send friend request?",
+      "inviteManually": "Invite manually"
     },
     "gameScreen": {
       "Game": "Game",
@@ -1257,6 +1258,7 @@
     "gameDayPassed": "the game day {{date}} was not played. As a result of this game day being over 24 hours past there is no access.",
     "sentRequestSuccess": "Friend requuest sent successfully!",
     "deleteConfirmation": "Are you sure you want to delete this pickup game?",
-    "deleteDescription": "All played games days cannot be deleted. Would you like to delete all future, unplayed, game days and mark this pickup game as deleted so it's not available anymore."
+    "deleteDescription": "All played games days cannot be deleted. Would you like to delete all future, unplayed, game days and mark this pickup game as deleted so it's not available anymore.",
+    "areYouSureToOptOut": "Opting out a player will reset pools settings. To add them back, you'll need to lock out pools and manually add them again. "
   }
 }

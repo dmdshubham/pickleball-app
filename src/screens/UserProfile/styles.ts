@@ -176,7 +176,6 @@ export const styles = StyleSheet.create({
   adViewContainer: {
     marginHorizontal: Spacing.xxSmall,
     marginTop: Spacing.small4,
-    height: Spacing.xxxLarge3,
   },
   adTitle: {
     fontFamily: Fonts.workSansMedium,
