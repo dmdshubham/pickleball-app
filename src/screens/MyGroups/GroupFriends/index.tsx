@@ -13,7 +13,7 @@ import { CountInt, Durations, Timeout, ToastEnumType } from '@constants/common';
 import {
   ADD_GROUP_FRIENDS,
   ADD_NEW_GROUP,
-  GROUP_CHAT,
+  GROUP_CHANNEL,
 } from '@constants/screens';
 import Text from '@components/Text';
 import { ownStyle } from './styles';
@@ -119,7 +119,11 @@ const GroupsFriends = () => {
           rightElement={
             <View style={MyGroupsStyles.topRightHeader}>
               <TouchableOpacity
-                onPress={() => navigate(GROUP_CHAT)}
+                onPress={() =>
+                  navigate(GROUP_CHANNEL, {
+                    channelUrl: groupObj?.channel_url,
+                  })
+                }
                 style={MyGroupsStyles.chatOption}>
                 <ChatIcon />
               </TouchableOpacity>
