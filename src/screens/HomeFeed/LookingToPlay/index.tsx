@@ -214,8 +214,8 @@ const LookingToPlay = ({
         </View>
       ) : (
         <>
-          {loading ? (
-            <ActivityIndicatorComponent visible={loading} />
+          {loading && !isLoadingMore ? (
+            <ActivityIndicatorComponent visible={loading && !isLoadingMore} />
           ) : (
             <FlatList
               style={globalStyles.marginTop16}
