@@ -226,8 +226,8 @@ const SetStatus = ({ route }: SetStatusProps) => {
                 backTitle={Buttons.CANCEL}
                 nextTitle={getNextTitle()}
                 onBackPress={() => goBack()}
-                onNextPress={() => (saveDisabled ? null : handleSave())}
-                role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
+                onNextPress={() => handleSave()}
+                role={ButtonRole.primary}
               />
             </View>
           </View>
