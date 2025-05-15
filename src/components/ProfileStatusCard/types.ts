@@ -1,4 +1,4 @@
-import { TextStyle, ViewStyle } from 'react-native';
+import { StyleProp, TextStyle, ViewStyle } from 'react-native';
 
 export interface UserDetailsProps {
   userId: string;
@@ -21,4 +21,5 @@ export interface FriendListProps {
   setSelectedItem?: (arg0: UserDetailsProps) => void;
   setIsShowConfirmation?: (arg0: boolean)=> void;
   isShowLocations?:boolean
+  containerStyle?: StyleProp<ViewStyle>;
 }

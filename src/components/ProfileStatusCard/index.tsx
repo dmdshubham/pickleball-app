@@ -3,16 +3,8 @@ import Text from '@components/Text';
 import { Image, View } from 'react-native';
 import { styles } from './styles';
 import Card from '@components/Card';
-import {
-  ArrowRight,
-  CHAT_USER_DEFAULT_PIC,
-} from '@assets/images';
-import {
-  Color,
-  CountInt,
-  Fonts,
-  FontSizes,
-} from '@constants/common';
+import { ArrowRight, CHAT_USER_DEFAULT_PIC } from '@assets/images';
+import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { FriendListProps } from './types';
 import { getUserStatusColor } from '@utils/commonUtils';
@@ -29,6 +21,7 @@ const ProfileStatusCard = ({
   setSelectedItem,
   setIsShowConfirmation,
   isShowLocations = true,
+  containerStyle,
 }: FriendListProps) => {
   const { t } = useTranslation();
   const getUserStatus = () => {
@@ -47,7 +40,9 @@ const ProfileStatusCard = ({
   };
 
   return (
-    <TouchableOpacity onPress={onCardPress} style={styles.mainView}>
+    <TouchableOpacity
+      onPress={onCardPress}
+      style={{ ...styles.mainView, ...containerStyle }}>
       <Card>
         <View style={styles.cardContainer}>
           <View
@@ -66,70 +61,66 @@ const ProfileStatusCard = ({
             <View style={styles.ratingContainer}>{getUserStatus()}</View>
           </View>
           <View style={styles.rightContainer}>
-            <View style={styles.topContainer}>
-              <View style={styles.nameContainer}>
-                <Text
-                  content={`${item?.name}`}
-                  fontFamily={Fonts.interRegular}
-                  fontSize={FontSizes.fontSmall4}
-                  color={Color.white}
-                />
-                {item?.address ? (
-                  <Text
-                    content={item?.address}
-                    fontFamily={Fonts.interRegular}
-                    fontSize={FontSizes.fontSmall4}
-                    color={Color.white}
-                    style={styles.marginTop2}
-                  />
-                ) : null}
-              </View>
-              {item.is_friend ? (
-                <View style={[styles.favView, { backgroundColor: Color.pink }]}>
-                  <WhiteHeart />
-                </View>
-              ) : (
-                <TouchableOpacity
-                  onPress={() => {
-                    setSelectedItem && setSelectedItem(item);
-                    setIsShowConfirmation && setIsShowConfirmation(true);
-                  }}
-                  style={styles.favView}>
-                  <WhiteHeart />
-                </TouchableOpacity>
-              )}
-            </View>
-            <View style={styles.bottomContainer}>
+            <Text
+              content={`${item?.name}`}
+              fontFamily={Fonts.interRegular}
+              fontSize={FontSizes.fontSmall4}
+              color={Color.white}
+              numberOfLines={CountInt.count1}
+            />
+            {item?.address ? (
               <Text
-                content={`D: ${item.ratingDoubles ?? item.dupr_doubles}  S: ${item?.ratingSingles ?? item.dupr_singles}  SS: ${item?.ratingSkinnySingles ?? item.dupr_skinny_singles}`}
+                content={item?.address}
                 fontFamily={Fonts.interRegular}
                 fontSize={FontSizes.fontSmall4}
                 color={Color.white}
-                style={styles.marginTop4}
+                style={styles.marginTop2}
               />
-              {isShowLocations && !fromFindNewFriend ? (
-                item?.location_count === CountInt.count1 ? (
+            ) : null}
+
+            <Text
+              content={`D: ${item.ratingDoubles ?? item.dupr_doubles}  S: ${item?.ratingSingles ?? item.dupr_singles}  SS: ${item?.ratingSkinnySingles ?? item.dupr_skinny_singles}`}
+              fontFamily={Fonts.interRegular}
+              fontSize={FontSizes.fontSmall4}
+              color={Color.white}
+            />
+            {isShowLocations && !fromFindNewFriend ? (
+              item?.location_count === CountInt.count1 ? (
+                <Text
+                  content={`${item?.locations?.court_name ?? ''}`}
+                  fontFamily={Fonts.workSansMedium}
+                  fontSize={FontSizes.fontSmall4}
+                  color={Color.white}
+                  numberOfLines={CountInt.count1}
+                />
+              ) : (
+                <View style={styles.locationContainer}>
                   <Text
-                    content={`${item?.locations?.court_name ?? ''}`}
+                    content={`${item?.location_count} ${t('Labels.homeFeed.locations')} `}
                     fontFamily={Fonts.workSansMedium}
                     fontSize={FontSizes.fontSmall4}
                     color={Color.white}
-                    style={styles.marginTop4}
-                    numberOfLines={CountInt.count1}
                   />
-                ) : (
-                  <View style={styles.locationContainer}>
-                    <Text
-                      content={`${item?.location_count} ${t('Labels.homeFeed.locations')} `}
-                      fontFamily={Fonts.workSansMedium}
-                      fontSize={FontSizes.fontSmall4}
-                      color={Color.white}
-                    />
-                    <ArrowRight />
-                  </View>
-                )
-              ) : null}
-            </View>
+                  <ArrowRight />
+                </View>
+              )
+            ) : null}
+          </View>
+          <View>
+            {item.is_friend ? (
+              <View style={[styles.favView, { backgroundColor: Color.pink }]}>
+                <WhiteHeart />
+              </View>
+            ) : (
+              <TouchableOpacity
+                onPress={() => {
+                  setSelectedItem && setSelectedItem(item);
+                  setIsShowConfirmation && setIsShowConfirmation(true);
+                }}
+                style={styles.favView}>
+                <WhiteHeart />
+              </TouchableOpacity>
+            )}
           </View>
         </View>
       </Card>

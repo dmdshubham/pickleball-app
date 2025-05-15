@@ -58,12 +58,14 @@ export const styles = StyleSheet.create({
   },
   rightContainer: {
     flex: Flex.flex1,
+    gap:Spacing.small2,
+    paddingLeft: Spacing.medium2,
+    alignItems: Alignment.flex_start,
   },
   topContainer: {
-    flexDirection: FlexDirection.row,
     paddingLeft: Spacing.medium2,
     flex: Flex.flex1,
-    alignItems: Alignment.center,
+    alignItems: Alignment.flex_start,
   },
   bottomContainer: {
     paddingLeft: Spacing.medium2,
@@ -81,7 +83,6 @@ export const styles = StyleSheet.create({
   locationContainer: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginTop: Spacing.small2,
   },
   favView: {
     height: Spacing.large3,
