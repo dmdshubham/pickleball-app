@@ -23,18 +23,18 @@ import { AddPlayerProps } from '@screens/BracketBuilder/types';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import Button from '@components/Button';
 import CommonAlertModal from '@components/CommonAlertModal';
-import YellowCheckMark from '@assets/images/yellowCheckMark';
 import RedDeclineIcon from '@assets/images/redDeclineIcon';
 import { UnSelectedGrayRadio } from '@assets/images/unSelectedGrayRadio';
 import SelectedYellowRadio from '@assets/images/selectedYellowRadio';
 import { pendingResultScoreCardProps } from '@screens/UserProfile/types';
+import GreenCheckMark from '@assets/images/greenCheckMark';
 
 const checkConfirmation = (status: string) => {
   switch (status) {
     case PlayerConfirmationStatus.UNDEFINED_CONFIRMATION_STATUS:
       return '';
     case PlayerConfirmationStatus.CONFIRMED_CONFIRMATION_STATUS:
-      return <YellowCheckMark />;
+      return <GreenCheckMark />;
     case PlayerConfirmationStatus.DISPUTED_CONFIRMATION_STATUS:
       return <RedDeclineIcon />;
   }

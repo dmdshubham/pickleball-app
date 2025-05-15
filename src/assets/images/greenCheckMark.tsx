@@ -1,7 +1,7 @@
 import * as React from 'react';
 import Svg, { Path, Rect } from 'react-native-svg';
 
-function YellowCheckMark(props) {
+function GreenCheckMark(props) {
   return (
     <Svg
       width="14"
@@ -9,7 +9,7 @@ function YellowCheckMark(props) {
       viewBox="0 0 14 15"
       fill="none"
       xmlns="http://www.w3.org/2000/svg">
-      <Rect y="0.5" width="14" height="14" rx="7" fill="#D9F518" />
+      <Rect y="0.5" width="14" height="14" rx="7" fill="#16B364" />
       <Path
         d="M10.3346 5L5.7513 9.58333L3.66797 7.5"
         stroke="black"
@@ -21,4 +21,4 @@ function YellowCheckMark(props) {
   );
 }
 
-export default YellowCheckMark;
+export default GreenCheckMark;
