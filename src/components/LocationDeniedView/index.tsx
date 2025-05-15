@@ -28,9 +28,9 @@ const LocationDeniedView = ({
       <Text
         content={title}
         fontFamily={Fonts.sfProRegular}
-        fontSize={FontSizes.fontSmall4}
+        fontSize={FontSizes.fontMedium1}
         style={styles.textStyle}
-        color={Color.lightWhite}
+        color={Color.white}
       />
       <View style={styles.enableLocationBtnContainer}>
         <Button
