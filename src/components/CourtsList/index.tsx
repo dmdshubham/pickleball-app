@@ -41,11 +41,17 @@ const CourtsList = ({
   hideDistance,
   loading,
 }: CourtsListProps) => {
+  const handleEndReached = () => {
+    if (filteredData && filteredData.length > 0) {
+      onEndReached();
+    }
+  };
+
   return (
     <FlatList
       data={filteredData ?? []}
       onEndReachedThreshold={onEndReachedThreshold}
-      onEndReached={onEndReached}
+      onEndReached={handleEndReached}
       showsVerticalScrollIndicator={false}
       keyExtractor={(item, index) => `${item?.court_id}-${index}`}
       scrollEnabled={scrollEnabled}

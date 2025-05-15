@@ -72,6 +72,7 @@ const Header = ({
       <TouchableOpacity
         activeOpacity={Opacity.opacity8}
         disabled={title !== Buttons.BACK && title !== 'Buttons.BACK'}
+        onPress={goBack}
         style={styles.flex1}>
         <Text
           content={title ?? ''}
