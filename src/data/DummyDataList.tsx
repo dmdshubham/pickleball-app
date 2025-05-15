@@ -381,11 +381,6 @@ export const groupSettingsMenu = [
     subtitle: Labels.chatFeed.subtitle,
     key: ChatEnum.members,
   },
-  // {
-  //   icon: <LeaveIcon />,
-  //   label: 'Labels.chatFeed.leaveGroup',
-  //   key: ChatEnum.leaveGroup,
-  // },
 ];
 
 export const groupLeaveOption = {
