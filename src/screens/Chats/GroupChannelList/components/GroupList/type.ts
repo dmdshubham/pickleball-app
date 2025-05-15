@@ -10,4 +10,5 @@ export type GroupListProps = {
   channelCoverUrl?: string;
   isPrivet?: boolean;
   organizerName?: string;
+  address?: string;
 };
