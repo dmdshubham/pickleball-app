@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, TextInput } from 'react-native';
 
-import { Color, CountInt, Length } from '@constants/common';
+import { Color, CountInt, Length, Timeout } from '@constants/common';
 import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
 import { ScoreInputTypeProps } from '@screens/BracketBuilder/types';
 import { BracketBuilderEnum, KeyboardType } from '@enums/ENUM';
@@ -17,7 +17,7 @@ const ScoreInput = ({
   editable = true,
   onPressInput,
   isGameCancelled,
-  selectTextOnFocus
+  selectTextOnFocus,
 }: ScoreInputTypeProps) => {
   const [scoreValue, setScoreValue] = useState<string>('');
 
@@ -38,6 +38,22 @@ const ScoreInput = ({
 
   const isError = Number(scoreValue) > Number(maxScore);
   const scoreAchieved = Number(scoreValue) === Number(maxScore);
+  const inputRef = useRef<TextInput>(null);
+  const handleFocus = () => {
+    setTimeout(() => {
+      if (inputRef?.current) {
+        inputRef?.current?.setNativeProps({
+          selection: { start: CountInt.count0, end: scoreValue.length },
+        });
+      }
+    }, Timeout.timeout50);
+  };
+  const handlePress = () => {
+    if (inputRef?.current) {
+      inputRef?.current?.focus();
+      handleFocus();
+    }
+  };
   return (
     <View
       style={[
@@ -48,7 +64,10 @@ const ScoreInput = ({
         isGameCancelled && editableScoreCardStyles.gameCancelledStyle,
       ]}>
       <TextInput
+        ref={inputRef}
         allowFontScaling={false}
+        onTouchStart={handlePress}
+        onFocus={handlePress}
         selectTextOnFocus={selectTextOnFocus}
         style={[
           editableScoreCardStyles.singleRoundInputStyle,
