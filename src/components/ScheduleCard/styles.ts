@@ -90,4 +90,11 @@ export default StyleSheet.create({
     fontFamily: Fonts.interRegular,
     fontSize: FontSizes.fontMedium1,
   },
+  rightAuto: {
+    marginRight: Height.height10,
+  },
+  lockIconView: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
 });

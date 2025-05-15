@@ -20,6 +20,7 @@ const GroupList = ({
   channelCoverUrl,
   isPrivet,
   organizerName,
+  address,
 }: GroupListProps) => {
   const { STRINGS } = useLocalization();
 
@@ -67,6 +68,9 @@ const GroupList = ({
               }
               style={styles.membersText}
             />
+          )}
+          {isPrivet && address && (
+            <Text content={address} style={styles.membersText} />
           )}
           <View style={styles.spaceBetweenView}>
             <Text content={lastMessage} style={styles.channelLastMessage} />

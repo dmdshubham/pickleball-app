@@ -13,15 +13,18 @@ import {
 export const styles = StyleSheet.create({
   container: {
     marginHorizontal: Spacing.medium2,
+    paddingHorizontal: Spacing.medium2,
     backgroundColor: Color.chineseBlack,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     paddingVertical: Spacing.small4,
+    marginVertical: Spacing.medium2,
     height: Spacing.xxxLarge5,
+    borderRadius: Spacing.medium4,
   },
   plusLogo: {
     position: Position.absolute,
-    left: Percentages.percent38,
+    left: Percentages.percent37,
     width: Percentages.percent35,
   },
   text: {

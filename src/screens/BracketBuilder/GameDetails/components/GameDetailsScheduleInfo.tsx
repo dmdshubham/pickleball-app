@@ -17,20 +17,19 @@ import {
   Opacity,
   Spacing,
   ToastEnumType,
-  Width,
 } from '@constants/common';
 import {
   BracketBuilderEnum,
   GameDetailsTabsEnum,
   PickupGameStatusType,
-  ScrollableTabsEnum,
   Status,
 } from '@enums/ENUM';
 import {
   CalendarImg,
   CopyIcon,
-  GameCardIcon,
   Location_marker,
+  RoundRobinIcon,
+  ScrambleIcon,
   UsersIcon,
 } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
@@ -251,6 +250,35 @@ const GameDetailsScheduleInfo = ({
       ? 'Labels.brackets.singleGameDay'
       : 'Labels.brackets.nextGameDay';
 
+  const gameTypeIcon = (formatId?: number) => {
+    switch (formatId) {
+      case CountInt.count1:
+        return (
+          <ScrambleIcon
+            style={styles.locationIconStyle}
+            height={IconSize.large4}
+            width={IconSize.large4}
+          />
+        );
+      case CountInt.count2:
+        return (
+          <RoundRobinIcon
+            style={styles.locationIconStyle}
+            height={IconSize.large4}
+            width={IconSize.large4}
+          />
+        );
+      default:
+        return (
+          <ScrambleIcon
+            style={styles.locationIconStyle}
+            height={IconSize.large4}
+            width={IconSize.large4}
+          />
+        );
+    }
+  };
+
   return (
     <View style={styles.container}>
       <View
@@ -301,14 +329,7 @@ const GameDetailsScheduleInfo = ({
         <>
           <View style={styles.infoTabContainer}>
             <IconWithTextContent
-              leftIconComponent={
-                <GameCardIcon
-                  strokeWidth={Width.width2}
-                  height={IconSize.large4}
-                  width={IconSize.large4}
-                  style={styles.locationIconStyle}
-                />
-              }
+              leftIconComponent={gameTypeIcon(gameDetails?.format_id)}
               content={getPickupGameFormat(gameDetails?.game_format_id)}
             />
             <IconWithTextContent

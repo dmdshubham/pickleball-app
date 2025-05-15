@@ -20,6 +20,7 @@ import { styles } from './styles';
 import ColorPalette from '@styles/theme/Palette';
 import { useEffect, useState } from 'react';
 import { usePaywall } from '@hooks/usePaywall';
+import { EllipsizeMode } from '@enums/ENUM';
 
 const AdvertiseView = ({
   customStyle = {},
@@ -66,8 +67,8 @@ const AdvertiseView = ({
 
   return (
     <Pressable onPress={openPaywall}>
-      <Card
-        cardStyle={[
+      <View
+        style={[
           styles.container,
           { backgroundColor: backgroundColor },
           customStyle,
@@ -78,9 +79,15 @@ const AdvertiseView = ({
         </View>
         <Text
           content="Labels.homeFeed.UnlockExclusiveFeatures"
-          style={[styles.text, { color: fontColor }, titleStyle]}
+          style={[
+            styles.text,
+            { color: fontColor, width: Percentages.percent55 },
+            titleStyle,
+          ]}
+          ellipsizeMode={EllipsizeMode.TAIL}
+          numberOfLines={CountInt.count1}
         />
-      </Card>
+      </View>
     </Pressable>
   );
 };

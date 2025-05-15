@@ -277,6 +277,10 @@ const GamesCreated = ({
               currentGameDay.PickupGameUUID,
               currentGameDay.UUID,
             );
+            _handleSingleGameDayDetails(
+              currentGameDay.UUID,
+              currentGameDay.PickupGameUUID,
+            );
           }
         })
         .finally(() => {

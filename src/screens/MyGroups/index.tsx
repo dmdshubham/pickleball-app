@@ -29,7 +29,6 @@ const MyGroups = () => {
     getMyGroupsList,
   } = useGetMyGroups();
   const [searchText, setSearchText] = useState('');
-  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
   const { triggerPaywall } = usePaywall();
   const isFocused = useIsFocused();
   const { clearGroupInfo } = useCreateNewGroup();
@@ -59,11 +58,11 @@ const MyGroups = () => {
       triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.MORE_PRIVATE_GROUPS,
         onAlreadySubscribed: () => {
-          setIsComingSoonVisible(true);
+          navigate(ADD_NEW_GROUP);
         },
       });
     } else {
-    navigate(ADD_NEW_GROUP);
+      navigate(ADD_NEW_GROUP);
     }
   };
 

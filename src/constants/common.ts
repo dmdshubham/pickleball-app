@@ -519,6 +519,7 @@ export enum Percentages {
   percent20 = '20%',
   percent25 = '25%',
   percent30 = '30%',
+  percent37 = '37%',
   percent15 = '15%',
   percent60 = '60%',
   percent65 = '65%',
@@ -531,6 +532,7 @@ export enum Percentages {
   percent40 = '40%',
   percent10 = '10%',
   percent50 = '50%',
+  percent55 = '55%',
   percent110 = '110%',
   percent18 = '18%',
   percent92 = '92%',
@@ -932,6 +934,7 @@ export const Timeout = {
   timeout3Sec: 3000,
   timeout4Sec: 4000,
   timeout5Sec: 5000,
+  timeout10Sec: 10000,
 };
 
 export const PointValue = {

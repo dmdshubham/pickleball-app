@@ -212,8 +212,8 @@ const LookingToPlay = ({
         </View>
       ) : (
         <>
-          {loading ? (
-            <ActivityIndicatorComponent visible={loading} />
+          {loading && !isLoadingMore ? (
+            <ActivityIndicatorComponent withModal={false} visible={loading && !isLoadingMore} />
           ) : (
             <View style={[globalStyles.flex1, globalStyles.marginTop16]}>
               {isListView ? (
