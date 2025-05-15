@@ -29,7 +29,6 @@ const MyGroups = () => {
     getMyGroupsList,
   } = useGetMyGroups();
   const [searchText, setSearchText] = useState('');
-  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
   const { triggerPaywall } = usePaywall();
   const isFocused = useIsFocused();
   const { clearGroupInfo } = useCreateNewGroup();
@@ -55,16 +54,16 @@ const MyGroups = () => {
   };
 
   const handlePlusButton = () => {
-    // if (myGroupsList?.length > 1) {
-    //   triggerPaywall({
-    //     offeringKey: PAYWALL_OFFERINGS.MORE_PRIVATE_GROUPS,
-    //     onAlreadySubscribed: () => {
-    //       setIsComingSoonVisible(true);
-    //     },
-    //   });
-    // } else {
-    navigate(ADD_NEW_GROUP);
-    // }
+    if (myGroupsList?.length > 1) {
+      triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.MORE_PRIVATE_GROUPS,
+        onAlreadySubscribed: () => {
+          navigate(ADD_NEW_GROUP);
+        },
+      });
+    } else {
+      navigate(ADD_NEW_GROUP);
+    }
   };
 
   return (
