@@ -9,6 +9,7 @@ import type { GroupChannel } from '@sendbird/chat/groupChannel';
 import { goBack, navigate } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
 import {
+  getChannelMetadata,
   getChannelName,
   getChannelProfileUrl,
   leaveFromGroup,
@@ -125,6 +126,10 @@ const PrivateChannelList = () => {
             channel,
             currentUser?.userId,
           );
+          const privateChannelMetaData = getChannelMetadata(
+            channel,
+            currentUser?.userId,
+          );
           const privateChannelCover = getChannelProfileUrl(
             channel,
             currentUser?.userId,
@@ -140,6 +145,14 @@ const PrivateChannelList = () => {
                 channel={channel}
                 isPrivet={channel?._name == ChatEnum.PrivateChat}
                 channelName={privateChannelName}
+                address={
+                  privateChannelMetaData?.country &&
+                  privateChannelMetaData?.city +
+                    ' ' +
+                    privateChannelMetaData?.state +
+                    ', ' +
+                    privateChannelMetaData?.country
+                }
                 channelCoverUrl={privateChannelCover}
                 lastMessage={lastMessage}
                 unreadMessageCount={unreadMessageCount}
