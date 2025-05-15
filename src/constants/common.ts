@@ -932,6 +932,7 @@ export const Timeout = {
   timeout3Sec: 3000,
   timeout4Sec: 4000,
   timeout5Sec: 5000,
+  timeout10Sec: 10000,
 };
 
 export const PointValue = {
