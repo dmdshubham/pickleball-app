@@ -1,7 +1,6 @@
 import { SendbirdUser } from '@sendbird/uikit-utils';
 export interface ChatHeaderProps {
-  onPressFriends: () => void;
-  onPressChat: () => void;
+  goBack: () => void;
 }
 
 export interface ChatUserListProps {

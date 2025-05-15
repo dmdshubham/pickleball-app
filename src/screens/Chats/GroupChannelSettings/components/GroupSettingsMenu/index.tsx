@@ -1,40 +1,36 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, FlatList } from 'react-native';
 import Text from '@components/Text';
 import styles from './styles';
-import YellowBellIcon from '@assets/images/yellow_bellIcon';
-import ToggleSwitch from '@components/ToggleSwitch';
-import { ChatEnum, SliceNames } from '@constants/common';
+import { ChatEnum } from '@constants/common';
 import { groupSettingsMenu } from '../../../../../data/DummyDataList';
 import MenuItem from '../MenuItem';
 import { GroupSettingsMenuItem, GroupSettingsMenuProps } from './types';
 import { Labels } from '@constants/labels';
 import { useTranslation } from 'react-i18next';
+import YellowBellIcon from '@assets/images/yellow_bellIcon';
+import ToggleSwitch from '@components/ToggleSwitch';
 
 const GroupSettingsMenu = ({
-  onChangeToggle,
   onPressMember,
-  onPressLeaveGroup,
-  onPressGame,
-  onPressCourts,
+  onChangeMuteToggle,
   channel,
-  isNotificationToggled,
 }: GroupSettingsMenuProps) => {
   const { t } = useTranslation();
   const [isToggled, setIsToggled] = useState<boolean>(false);
-  const handlePress = (key: string) => {
+
+  useEffect(() => {
+    if (channel?.myPushTriggerOption === ChatEnum.off) {
+      setIsToggled(true);
+    } else {
+      setIsToggled(false);
+    }
+  }, [channel]);
+
+  const handlePress = async (key: string) => {
     switch (key) {
       case ChatEnum.members:
         onPressMember();
-        break;
-      case ChatEnum.games:
-        onPressGame();
-        break;
-      case SliceNames.courts:
-        onPressCourts();
-        break;
-      case ChatEnum.leaveGroup:
-        onPressLeaveGroup();
         break;
       default:
     }
@@ -58,13 +54,6 @@ const GroupSettingsMenu = ({
     .filter(item => {
       if (channel?.customType === String(ChatEnum.PrivateChat)) {
         return t(item.label) === Labels.chatFeed.leaveGroup;
-      } else if (channel?.customType === String(ChatEnum.court)) {
-        return (
-          t(item.label) === Labels.chatFeed.members ||
-          t(item.label) === Labels.chatFeed.leaveGroup
-        );
-      } else if (channel?.customType === String(ChatEnum.game)) {
-        return item.key !== ChatEnum.games && item.key !== SliceNames.courts;
       } else if (channel?.myMemberState === String(ChatEnum.joined)) {
         return item;
       } else {
@@ -86,21 +75,23 @@ const GroupSettingsMenu = ({
 
   return (
     <View style={styles.menuContainer}>
-      {/* Comment this section temporary */}
-      {/* {channel?.joinedAt !== 0 ? (
-        <View style={styles.menuItem}>
-          <View style={styles.rowCenter}>
-            <View style={styles.notificationIconView}>
-              <YellowBellIcon />
-            </View>
-            <Text
-              content={'Labels.chatFeed.notifications'}
-              style={styles.menuTextStyle}
-            />
+      <View style={styles.menuItem}>
+        <View style={styles.rowCenter}>
+          <View style={styles.notificationIconView}>
+            <YellowBellIcon />
           </View>
-          <ToggleSwitch isToggled={isToggled} onChangeToggle={setIsToggled} />
+          <Text
+            content={'Labels.chatFeed.muteChat'}
+            style={styles.menuTextStyle}
+          />
         </View>
-      ) : null} */}
+        <ToggleSwitch
+          isToggled={isToggled}
+          onChangeToggle={() => {
+            onChangeMuteToggle(), setIsToggled(!isToggled);
+          }}
+        />
+      </View>
       <FlatList
         data={filteredMenuItem}
         extraData={filteredMenuItem}
