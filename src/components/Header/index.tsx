@@ -11,7 +11,7 @@ import {
 import Text from '@components/Text';
 import { ArrowLeft } from '@assets/images';
 import { createStyles } from './styles';
-import { Opacity } from '@constants/common';
+import { CountInt, Opacity } from '@constants/common';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { Buttons } from '@constants/labels';
@@ -76,6 +76,7 @@ const Header = ({
         style={styles.flex1}>
         <Text
           content={title ?? ''}
+          numberOfLines={CountInt.count1}
           style={[globalStyles.header2, titleStyle]}
         />
         {semiTitle ? (

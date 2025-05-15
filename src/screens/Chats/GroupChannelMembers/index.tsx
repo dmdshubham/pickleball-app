@@ -16,6 +16,7 @@ import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 import { MyGroupFriendProps } from '@components/MyGroupCard/Types';
 import NoDataComponent from '@components/NoDataComponent';
 import MyGroupFriend from '@components/MyGroupFriend';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const GroupChannelMembers = ({ route: { params } }: any) => {
   const { sdk } = useSendbirdChat();
@@ -69,50 +70,54 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
 
   return (
     <CommonSafeAreaView>
+      <ActivityIndicatorComponent visible={loading} />
       <Header
         goBack={navigateToBack}
         title={'Buttons.BACK'}
         titleStyle={styles.title}
         disabledHeaderRight={true}
       />
+      {!loading ? (
+        <>
+          <View style={styles.userItem}>
+            <Text
+              style={styles.name}
+              content={
+                Labels.exploreScreen.Friends +
+                ` (${groupObj?.members?.length ?? CountInt.count0})`
+              }
+              numberOfLines={CountInt.count2}
+              ellipsizeMode="tail"
+            />
+          </View>
 
-      <View style={styles.userItem}>
-        <Text
-          style={styles.name}
-          content={
-            Labels.exploreScreen.Friends +
-            ` (${groupObj?.members?.length ?? CountInt.count0})`
-          }
-          numberOfLines={CountInt.count2}
-          ellipsizeMode="tail"
-        />
-      </View>
+          {(groupObj?.members?.length ?? CountInt.count0) > CountInt.count0 ? (
+            <View style={styles.searchContainer}>
+              <SearchBar
+                searchText={searchText}
+                handleSearch={val => handleSearch(val)}
+                placeHolder={t('Labels.homeFeed.SearchFriends')}
+                isNumberAccept={true}
+                style={styles.searchBox}
+                titleStyle={styles.searchTitle}
+                isLeftIcon
+              />
+            </View>
+          ) : null}
 
-      {(groupObj?.members?.length ?? CountInt.count0) > CountInt.count0 ? (
-        <View style={styles.searchContainer}>
-          <SearchBar
-            searchText={searchText}
-            handleSearch={val => handleSearch(val)}
-            placeHolder={t('Labels.homeFeed.SearchFriends')}
-            isNumberAccept={true}
-            style={styles.searchBox}
-            titleStyle={styles.searchTitle}
-            isLeftIcon
+          <FlatList
+            style={styles.subView}
+            data={filteredFriends}
+            renderItem={renderItem}
+            ListEmptyComponent={() =>
+              loading || loadingFriends ? null : (
+                <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />
+              )
+            }
+            keyExtractor={item => `${item.uuid}`}
           />
-        </View>
+        </>
       ) : null}
-
-      <FlatList
-        style={styles.subView}
-        data={filteredFriends}
-        renderItem={renderItem}
-        ListEmptyComponent={() =>
-          loading || loadingFriends ? null : (
-            <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />
-          )
-        }
-        keyExtractor={item => `${item.uuid}`}
-      />
     </CommonSafeAreaView>
   );
 };
