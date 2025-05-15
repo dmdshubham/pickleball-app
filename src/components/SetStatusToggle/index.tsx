@@ -28,16 +28,8 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
     setCanMyFriendsCanSee(visibility === CountInt.count1);
   }, [visibility]);
 
-  const handleAnyoneCanSeeToggle = () => {
-    const newState = !canAnyoneCanSee;
-    setCanAnyoneCanSee(newState);
-    if (newState) {
-      setCanMyFriendsCanSee(false);
-    }
-  };
-
-  const handleMyFriendsCanSeeToggle = () => {
-    if (!canMyFriendsCanSee) {
+  const checkSubscrption = () => {
+    if (canAnyoneCanSee === true) {
       triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
         onAlreadySubscribed: () => {
@@ -46,9 +38,16 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
         },
       });
     } else {
-      setCanMyFriendsCanSee(false);
       setCanAnyoneCanSee(true);
+      setCanMyFriendsCanSee(false);
     }
+  };
+
+  const handleAnyoneCanSeeToggle = () => {
+    checkSubscrption();
+  };
+  const handleMyFriendsCanSeeToggle = () => {
+    checkSubscrption();
   };
 
   useEffect(() => {
