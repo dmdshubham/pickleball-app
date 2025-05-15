@@ -7,17 +7,27 @@ import { Game } from '@screens/MySchedule/Types';
 import moment from 'moment';
 import { GAME_DETAILS } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
+import { RootState } from '@redux/store';
+import { isGuestUser } from '@utils/authRoles';
+import { useSelector } from 'react-redux';
+import PrivetGameIcon from '@assets/images/privetGameIcon';
 
 const ScheduleCard: React.FC<Game> = item => {
   const date = moment.utc(item?.start_time).format('D');
   const day = moment.utc(item?.start_time).format('ddd');
   const time = moment.utc(item?.start_time).format('h:mm A');
   const organizer = `${item?.organizer_first_name} ${item?.organizer_last_name}`;
-
+  const isGuestLogin = isGuestUser();
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+  const isUserOrganizer = (organizerUuid: string) => {
+    return !isGuestLogin && userData?.uuid === organizerUuid;
+  };
   const handleGoGameDetails = () => {
     navigate(GAME_DETAILS, {
       gameId: item?.game_id,
-      isOrganizer: false,
+      isOrganizer: isUserOrganizer(item?.organizer_uuid),
       gameDayId: item?.game_day_id,
       categoryId: item?.category_id,
     });
@@ -34,7 +44,14 @@ const ScheduleCard: React.FC<Game> = item => {
           <Text style={styles.gameName}>{item?.game_name}</Text>
           <Text style={styles.location}>{item?.location}</Text>
         </View>
-        <ScheduleIcon />
+        <View style={styles.lockIconView}>
+          {item?.is_private ? (
+            <View style={styles.rightAuto}>
+              <PrivetGameIcon />
+            </View>
+          ) : null}
+          <ScheduleIcon />
+        </View>
       </View>
 
       <View style={styles.detailsRow}>
