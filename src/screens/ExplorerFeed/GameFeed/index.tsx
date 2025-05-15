@@ -39,7 +39,7 @@ import {
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { Affirmatives, SliderValues } from '@enums/ENUM';
+import { Affirmatives, CourtViewType, SliderValues } from '@enums/ENUM';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import LeftArrow from '@assets/images/leftArrow';
@@ -371,10 +371,11 @@ const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
       <CustomMap
         location={location}
         radius={MapRadius}
-        courts={[]}
+        courts={data || []}
         showBottomSheet={true}
         favCourtIds={[]}
         isFullScreenMap={true}
+        type={CourtViewType.GAME}
         isCurrentLocationMarker={false}
       />
     );

@@ -107,6 +107,7 @@ export interface CustomMapProps extends MapViewProps {
   isPlusButton?: boolean;
   setLocation?: () => void;
   handleLocationSelect?: () => void;
+  type?: string;
 }
 
 export interface DropDownListProps {

@@ -55,5 +55,7 @@ export const styles = StyleSheet.create({
   },
   modalColor:{
     backgroundColor:Color.transparent
-  }
+  },
+  resetMargin:{ marginHorizontal: Spacing.xxSmall }
+
 });

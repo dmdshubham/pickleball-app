@@ -7,7 +7,7 @@ import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import CustomSearch from '@components/CustomSearch';
 import ComingSoonModal from '@components/ComingSoonModal';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
-import { CountInt, PointValue, Timeout } from '@constants/common';
+import { CountInt, MapRadius, PointValue, Timeout } from '@constants/common';
 import NoDataComponent from '@components/NoDataComponent';
 import { changeFriendObj } from '../../../models/friendsGameModel';
 import PaginationFooter from '@components/PaginationFooter';
@@ -20,7 +20,7 @@ import { Labels } from '@constants/labels';
 import { isGuestUser } from '@utils/authRoles';
 import SignUpModal from '@components/SignUpModal';
 import FriendsFilter from '@components/Filters/FriendsFilter';
-import { SliderValues } from '@enums/ENUM';
+import { CourtViewType, SliderValues } from '@enums/ENUM';
 import { LookingToPlayProps } from './types';
 import { useFocusEffect } from '@react-navigation/native';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
@@ -37,6 +37,7 @@ import {
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
+import CustomMap from '@components/CustomMap';
 
 const LookingToPlay = ({
   isFriendsLookingToPlay = false,
@@ -46,7 +47,6 @@ const LookingToPlay = ({
   const [location, setLocation] = useState(null);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
-  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
   const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
   const {
     friendsLookingToPlayData,
@@ -125,7 +125,6 @@ const LookingToPlay = ({
     setSliderValueToDropdown(value);
   };
 
-
   const getFilterParams = () => {
     let filterParam = `&radius=${sliderValue}`;
     if (searchText && !isLocationSelected) {
@@ -189,6 +188,7 @@ const LookingToPlay = ({
   const noFriends = () => {
     return <NoDataComponent noDataText={'Labels.homeFeed.NoPlayer'} />;
   };
+
   return (
     <>
       <CustomSearch
@@ -197,9 +197,7 @@ const LookingToPlay = ({
           setIsVisiblePlayerFilter(true);
         }}
         isFilterOpen={isVisiblePlayerFilter}
-        toggleListOrMapView={() => {
-          setIsComingSoonVisible(true);
-        }}
+        toggleListOrMapView={setIsListView}
         isListView={isListView}
         setSearchText={setSearchText}
         setIsLocationSelected={setIsLocationSelected}
@@ -217,42 +215,63 @@ const LookingToPlay = ({
           {loading && !isLoadingMore ? (
             <ActivityIndicatorComponent withModal={false} visible={loading && !isLoadingMore} />
           ) : (
-            <FlatList
-              style={globalStyles.marginTop16}
-              data={
-                friendsLookingToPlayData ? friendsLookingToPlayData?.data : []
-              }
-              extraData={
-                friendsLookingToPlayData ? friendsLookingToPlayData?.data : []
-              }
-              renderItem={({ item }) => (
-                <ProfileStatusCard
-                  item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
-                  onCardPress={() => openUserDetails(item)}
-                  setIsShowConfirmation={setIsShowConfirmation}
-                  setSelectedItem={setSelectedItem}
+            <View style={[globalStyles.flex1, globalStyles.marginTop16]}>
+              {isListView ? (
+                <FlatList
+                  data={
+                    friendsLookingToPlayData
+                      ? friendsLookingToPlayData?.data
+                      : []
+                  }
+                  extraData={
+                    friendsLookingToPlayData
+                      ? friendsLookingToPlayData?.data
+                      : []
+                  }
+                  renderItem={({ item }) => (
+                    <ProfileStatusCard
+                      item={changeFriendObj(
+                        item,
+                        'Labels.setStatus.LookingToPlay',
+                      )} // All user status will be looking to play
+                      onCardPress={() => openUserDetails(item)}
+                      setIsShowConfirmation={setIsShowConfirmation}
+                      setSelectedItem={setSelectedItem}
+                    />
+                  )}
+                  ListEmptyComponent={noFriends}
+                  ListFooterComponent={() =>
+                    isLoadingMore ? (
+                      <PaginationFooter />
+                    ) : (
+                      <View style={globalStyles.marginBottom24} />
+                    )
+                  }
+                  keyExtractor={({ index }) => index + ''}
+                  onEndReached={_handleLoadMore}
+                  onEndReachedThreshold={PointValue.point8}
+                />
+              ) : (
+                <CustomMap
+                  location={location}
+                  radius={MapRadius}
+                  courts={
+                    friendsLookingToPlayData
+                      ? friendsLookingToPlayData?.data
+                      : []
+                  }
+                  showBottomSheet={true}
+                  favCourtIds={[]}
+                  isFullScreenMap={true}
+                  type={CourtViewType.LOOKING_TO_PLAY}
+                  isCurrentLocationMarker={false}
                 />
               )}
-              ListEmptyComponent={noFriends}
-              ListFooterComponent={() =>
-                isLoadingMore ? (
-                  <PaginationFooter />
-                ) : (
-                  <View style={globalStyles.listBottomLargeView} />
-                )
-              }
-              keyExtractor={({ index }) => index + ''}
-              onEndReached={_handleLoadMore}
-              onEndReachedThreshold={PointValue.point8}
-            />
+            </View>
           )}
         </>
       )}
 
-      <ComingSoonModal
-        visible={isComingSoonVisible}
-        onRequestClose={() => setIsComingSoonVisible(false)}
-      />
       {showGuestModal ? (
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
       ) : null}
