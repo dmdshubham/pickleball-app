@@ -1,16 +1,17 @@
-import * as React from "react"
-import Svg, { Path } from "react-native-svg"
+import { Spacing } from '@constants/common';
+import * as React from 'react';
+import Svg, { Path } from 'react-native-svg';
 
 function KingOfCourtIcon(props) {
+  const size = props?.size ?? Spacing.xLarge3;
   return (
     <Svg
-      width={32}
-      height={32}
+      width={size}
+      height={size}
       viewBox="0 0 32 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      {...props}
-    >
+      {...props}>
       <Path
         fillRule="evenodd"
         clipRule="evenodd"
@@ -23,7 +24,7 @@ function KingOfCourtIcon(props) {
         strokeWidth={2}
       />
     </Svg>
-  )
+  );
 }
 
-export default KingOfCourtIcon
+export default KingOfCourtIcon;
