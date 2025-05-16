@@ -45,8 +45,9 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
+      navigate(screens.MESSAGE_FEED);
+      navigate(screens.PRIVATE_CHAT);
       // let channelType = ChatType.GROUP;
-      push(screens.MESSAGE_FEED);
     }
     amplitudeTrackEvent(amplitudeEvents.FRIENDS, userProps, {
       screenName: screens.MESSAGE_FEED,
