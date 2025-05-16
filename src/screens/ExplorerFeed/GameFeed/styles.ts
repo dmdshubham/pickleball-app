@@ -141,7 +141,6 @@ export const styles = StyleSheet.create({
     paddingRight: Spacing.medium4,
     marginTop: Spacing.small4,
   },
-  clubIcon: { marginTop: Spacing.small4 },
   thirdRow: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
