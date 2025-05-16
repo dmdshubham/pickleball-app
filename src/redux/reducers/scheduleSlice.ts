@@ -24,7 +24,7 @@ export const fetchSchedule = createAsyncThunk(
   async (params: ScheduleListParams, { rejectWithValue }) => {
     try {
       const response: ScheduleSection[] = await getScheduleListApi(params);
-      return response;
+      return { response: response, params: params };
     } catch (error) {
       rejectWithValue(error);
       sentryCaptureException(error, sentryEvents.FETCH_MY_SCHEDULE);
@@ -47,7 +47,12 @@ const scheduleSlice = createSlice({
         state.error = null;
       })
       .addCase(fetchSchedule.fulfilled, (state, action) => {
-        state.data = [...state.data, ...(action?.payload ?? [])];
+        if (action?.payload?.params?.direction === 'forward') {
+          state.data = [...state.data, ...(action?.payload?.response ?? [])];
+        } else {
+          state.data = [...(action?.payload?.response ?? []), ...state.data];
+        }
+
         state.loading = false;
       })
       .addCase(fetchSchedule.rejected, (state, action) => {

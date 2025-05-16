@@ -36,31 +36,31 @@ interface GameItemProps {
     state_abbreviation?: string;
     country_abbreviation?: string;
   };
-  upcoming_game_days?: []
-  uuid?: string,
-  is_organizer?: boolean,
-  category_id?: number,
-  past_game_days?: object
+  upcoming_game_days?: [];
+  uuid?: string;
+  is_organizer?: boolean;
+  category_id?: number;
+  past_game_days?: object;
 }
 
 const itemWidth = windowWidth * 0.7;
 
-export const getGameIcon = (gameType: string) => {
+export const getGameIcon = (gameType: string, size?: Number) => {
   switch (gameType) {
     case BracketFormatEnum.SCRAMBLE:
-      return <ScrambleIcon />;
+      return <ScrambleIcon size={size ?? null} />;
     case BracketFormatEnum.ROUND_ROBIN:
-      return <RoundRobinIcon />;
+      return <RoundRobinIcon size={size ?? null} />;
     case BracketFormatEnum.KING_OF_THE_COURT:
-      return <KingOfCourtIcon />;
+      return <KingOfCourtIcon size={size ?? null} />;
     case BracketFormatEnum.DUPR_RATING_SESSION:
-      return <DuprRatingIcon />;
+      return <DuprRatingIcon size={size ?? null} />;
     case BracketFormatEnum.TEAM:
-      return <TeamIcon />;
+      return <TeamIcon size={size ?? null} />;
     case BracketFormatEnum.SINGLE_ELIMINATION:
-      return <SingleElimination />;
+      return <SingleElimination size={size ?? null} />;
     case BracketFormatEnum.DOUBLE_ELIMINATION:
-      return <DoubleElimination />;
+      return <DoubleElimination size={size ?? null} />;
     default:
       return null;
   }
@@ -75,7 +75,7 @@ const GameItem: React.FC<GameItemProps> = ({
   uuid,
   is_organizer,
   category_id,
-  past_game_days
+  past_game_days,
 }) => {
   const city = location_details?.city || '';
   const state_abbreviation = location_details?.state_abbreviation || '';
@@ -86,14 +86,17 @@ const GameItem: React.FC<GameItemProps> = ({
     .join(', ');
 
   return (
-    <Pressable onPress={() => {
-      navigate(GAME_DETAILS, {
-        gameId: uuid,
-        isOrganizer: is_organizer,
-        gameDayId: upcoming_game_days?.[0]?.uuid ? upcoming_game_days?.[0]?.uuid : past_game_days?.[0]?.uuid,
-        categoryId: category_id,
-      });
-    }}>
+    <Pressable
+      onPress={() => {
+        navigate(GAME_DETAILS, {
+          gameId: uuid,
+          isOrganizer: is_organizer,
+          gameDayId: upcoming_game_days?.[0]?.uuid
+            ? upcoming_game_days?.[0]?.uuid
+            : past_game_days?.[0]?.uuid,
+          categoryId: category_id,
+        });
+      }}>
       <View style={[styles.container, { width: ITEM_WIDTH }]}>
         <View style={styles.iconContainer}>
           {getGameIcon(getPickupGameFormat(format_id))}
@@ -103,12 +106,16 @@ const GameItem: React.FC<GameItemProps> = ({
           <Text
             style={styles.name}
             numberOfLines={CountInt.count1}
-            ellipsizeMode={EllipsizeMode.TAIL} content={name} />
-          <Text 
-            style={styles.info} 
-            content={upcoming_game_days?.[0]?.start_time
-              ? getTimeWithCurrentTimeZone(upcoming_game_days[0].start_time)
-              : null} 
+            ellipsizeMode={EllipsizeMode.TAIL}
+            content={name}
+          />
+          <Text
+            style={styles.info}
+            content={
+              upcoming_game_days?.[0]?.start_time
+                ? getTimeWithCurrentTimeZone(upcoming_game_days[0].start_time)
+                : null
+            }
             numberOfLines={CountInt.count1}
             ellipsizeMode={EllipsizeMode.TAIL}
           />
@@ -116,16 +123,18 @@ const GameItem: React.FC<GameItemProps> = ({
             <Text
               style={styles.info}
               numberOfLines={CountInt.count1}
-              ellipsizeMode={EllipsizeMode.TAIL} 
-              content={location_description}>
-            </Text>
+              ellipsizeMode={EllipsizeMode.TAIL}
+              content={location_description}
+            />
           )}
-          {locationString && <Text 
-            style={styles.info} 
-            content={locationString} 
-            numberOfLines={CountInt.count1}
-            ellipsizeMode={EllipsizeMode.TAIL} 
-          />}
+          {locationString && (
+            <Text
+              style={styles.info}
+              content={locationString}
+              numberOfLines={CountInt.count1}
+              ellipsizeMode={EllipsizeMode.TAIL}
+            />
+          )}
         </View>
       </View>
     </Pressable>

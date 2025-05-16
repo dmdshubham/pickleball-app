@@ -260,6 +260,7 @@ export enum KeyboardPersistTapsEnum {
 
 export enum ErrorKey {
   INVALID_INPUT = 'Invalid input',
+  NETWORK_ERROR = 'Network Error'
 }
 
 export enum ClearButtonMode {

@@ -19,3 +19,8 @@ export interface ScheduleSection {
   month_year: string;
   games: Game[] | null;
 }
+
+export interface Section {
+  title: string;
+  data: Game[];
+}

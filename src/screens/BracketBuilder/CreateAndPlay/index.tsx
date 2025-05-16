@@ -2,8 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import moment from 'moment';
-import { DateData } from 'react-native-calendars';
-
+import TimePicker from '@react-native-community/datetimepicker';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
 import {
@@ -19,13 +18,17 @@ import {
   Opacity,
   PAYWALL_OFFERINGS,
   Percentages,
+  PickerDisplayEnum,
+  PickerModeEnum,
   Spacing,
   Timeout,
+  TimePickerButtonEnum,
   ToastEnumType,
 } from '@constants/common';
 import * as screens from '@constants/screens';
 import Input from '@components/TextInput';
 import {
+  CalendarYellow,
   ClockWithBackgroundIcon,
   CrossIcon,
   DeleteTrashIcon,
@@ -37,13 +40,14 @@ import Button from '@components/Button';
 import { goBack, navigate, pop } from '@utils/navUtils';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import AddCourt from '@screens/SetStatus/AddCourt';
-import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
 import CalendarDateSelectModal from '@components/CalendarModal';
 import {
   BracketBuilderEnum,
   BracketFormatEnum,
   CalendarGameType,
+  CalenderMode,
   Times,
+  TypeOfKeyEnum,
 } from '@enums/ENUM';
 
 import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
@@ -63,6 +67,7 @@ import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { usePaywall } from '@hooks/usePaywall';
 import { GameInfoStyles } from '../GameDetails/styles';
+import { isAndroid, isiOS } from '@constants/platform';
 
 type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
 
@@ -74,25 +79,30 @@ const EditableRowWithIcon = ({
 }: EditableRowPropTypes) => {
   return (
     <>
-      <Text
-        fontSize={FontSizes.fontMedium1}
-        fontFamily={Fonts.workSansMedium}
-        content={label}
-        style={createAndPlayStyles.enterTheDetailsText}
-      />
-      <TouchableOpacity
-        onPress={onPress}
-        style={createAndPlayStyles.addLocationWrapper}>
-        {iconComponent}
-        <View style={createAndPlayStyles.valueTextWrapper}>
-          <Text
-            color={Color.lightGrey}
-            fontSize={FontSizes.fontMedium3}
-            content={value}
-          />
-        </View>
-        <View style={createAndPlayStyles.profileEdit}>
-          <ProfileEdit size={IconSize.large4} />
+      {label && (
+        <Text
+          fontSize={FontSizes.fontMedium1}
+          fontFamily={Fonts.workSansMedium}
+          lineHeight={Spacing.large3}
+          content={label}
+          style={createAndPlayStyles.enterTheDetailsText}
+        />
+      )}
+      <TouchableOpacity activeOpacity={Opacity.opacity7} onPress={onPress}>
+        <View style={createAndPlayStyles.addLocationWrapper}>
+          {iconComponent}
+          <View style={createAndPlayStyles.valueTextWrapper}>
+            <Text
+              color={Color.lightGrey}
+              fontSize={FontSizes.fontMedium3}
+              fontFamily={Fonts.workSansMedium}
+              content={value}
+              lineHeight={Spacing.large3}
+            />
+          </View>
+          <View style={createAndPlayStyles.profileEdit}>
+            <ProfileEdit size={IconSize.large4} />
+          </View>
         </View>
       </TouchableOpacity>
     </>
@@ -108,15 +118,12 @@ const CreateAndPlay = () => {
   const [bracketType, setBracketType] = useState<string | number>(
     gameFormatId == CountInt.count1 ? CountInt.count7 : '',
   );
-  const [dateTime, setDateTime] = useState<string>('');
   const [location, setLocation] = useState<BracketCourtTypeProps>();
-  const [playOff, setPlayOff] = useState<boolean>(false);
   const [isPrivate, setIsPrivate] = useState<boolean>(false);
   const [countInDupr, setCountInDupr] = useState<boolean>(false);
   const [allowEnterScore, setAllowEnterScore] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false);
-  const [selectedDate, setSelectedDate] = useState<DateData>();
   const [dateAndTime, setDateAndTime] = useState<string>(
     t('Labels.brackets.now'),
   );
@@ -131,6 +138,10 @@ const CreateAndPlay = () => {
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
   const [openDeleteAlert, setOpenDeleteAlert] = useState<boolean>(false);
   const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
+  const [showTimePicker, setShowTimePicker] = useState<boolean>(false);
+  const [time, setTime] = useState<string | number>('Labels.brackets.now');
+  const [date, setDate] = useState<string | number>('Labels.brackets.now');
+
   const { triggerPaywall } = usePaywall();
 
   useEffect(() => {
@@ -152,6 +163,14 @@ const CreateAndPlay = () => {
 
   useEffect(() => {
     if (pickupGameData?.pickup_game && isEdit) {
+      const utcDateTime = moment(
+        pickupGameData?.pickup_game?.date_time_start,
+      ).utc();
+      const localDateTime = utcDateTime.local();
+
+      setDate(localDateTime.valueOf());
+      setTime(localDateTime.valueOf());
+
       setEventName(pickupGameData?.pickup_game?.name);
       setBracketType(pickupGameData?.pickup_game?.format_id);
       setDateAndTime(pickupGameData?.pickup_game?.date_time_start);
@@ -179,6 +198,8 @@ const CreateAndPlay = () => {
 
   const isDisabled = !eventName || bracketType === '';
 
+  const convertTimeToUtc = (time: string) => moment(time).utc().format();
+
   const _handleContinueButton = async (apiType: string) => {
     if (!isPrivate && !location?.court_name) {
       ShowGlobalToast(
@@ -189,9 +210,28 @@ const CreateAndPlay = () => {
       );
       return;
     }
-    const currentDateTimeWithBuffer = moment()
-      .add(CountInt.count10, Times.MINUTES)
-      .toISOString();
+
+    const currentDate = moment().format(DateFormat.YYYY_MM_DD);
+    const currentTime = moment()
+      .add(CountInt.count10, Times.MINUTE)
+      .format(DateFormat.HH_mm_ss);
+    const newDate = moment(date).format(DateFormat.YYYY_MM_DD);
+    const newTime = moment(time).format(DateFormat.HH_mm_ss);
+
+    const dateAndTime =
+      typeof date === TypeOfKeyEnum.string &&
+      typeof time === TypeOfKeyEnum.string
+        ? convertTimeToUtc(`${currentDate} ${currentTime}`)
+        : typeof date === TypeOfKeyEnum.number &&
+            typeof time === TypeOfKeyEnum.number
+          ? convertTimeToUtc(`${newDate} ${newTime}`)
+          : typeof date === TypeOfKeyEnum.number &&
+              typeof time === TypeOfKeyEnum.string
+            ? convertTimeToUtc(`${newDate} ${currentTime}`)
+            : typeof date === TypeOfKeyEnum.string &&
+                typeof time === TypeOfKeyEnum.number
+              ? convertTimeToUtc(`${currentDate} ${newTime}`)
+              : convertTimeToUtc(`${currentDate} ${currentTime}`);
 
     const data = {
       category_id: CountInt.count2,
@@ -201,10 +241,7 @@ const CreateAndPlay = () => {
       name: eventName,
       gender: BracketBuilderEnum.ANY,
       score_format_id: CountInt.count4,
-      date_time_start:
-        dateAndTime === BracketBuilderEnum.NOW
-          ? currentDateTimeWithBuffer
-          : dateAndTime,
+      date_time_start: dateAndTime,
       repeated: BracketBuilderEnum.REPEAT_NEVER,
       end_repeated: BracketBuilderEnum.REPEAT_NEVER,
       location_description: location?.court_name
@@ -335,15 +372,30 @@ const CreateAndPlay = () => {
             </>
           ) : null}
           <EditableRowWithIcon
-            iconComponent={<ClockWithBackgroundIcon />}
+            iconComponent={
+              <View style={createAndPlayStyles.calendarIconBg}>
+                <CalendarYellow pathFill={Color.black} />
+              </View>
+            }
             value={
-              dateAndTime === BracketBuilderEnum.NOW
-                ? 'Labels.brackets.now'
-                : moment(dateAndTime).format(DateFormat.MMM_DD_YYY_h_MM_A)
+              typeof date === TypeOfKeyEnum.number
+                ? moment(date).format(DateFormat.MMM_DD_YYYY)
+                : date
             }
             label="Labels.brackets.DateAndTime"
             onPress={() => setShowDatePicker(true)}
           />
+          <EditableRowWithIcon
+            iconComponent={<ClockWithBackgroundIcon />}
+            value={
+              typeof time === TypeOfKeyEnum.number
+                ? moment(time).format(DateFormat.HH_MM_A)
+                : time
+            }
+            label=""
+            onPress={() => setShowTimePicker(true)}
+          />
+
           <EditableRowWithIcon
             iconComponent={
               <LocBlack
@@ -439,21 +491,57 @@ const CreateAndPlay = () => {
       <CalendarDateSelectModal
         onPressClose={() => setShowDatePicker(false)}
         isVisible={showDatePicker}
+        initialDate={moment().toString()}
+        isTimeSelect={false}
+        onDayPress={val => {
+          setDate(val.timestamp);
+          setShowDatePicker(false);
+        }}
         minDate={minDate}
         maxDate={maxDate}
-        initialDate={moment().toString()}
-        onDayPress={(day: DateData) => {
-          setSelectedDate(day);
-        }}
-        markedDates={{
-          [selectedDate?.dateString]: {
-            selected: true,
-            disableTouchEvent: true,
-          },
-        }}
-        isTimeSelect
-        selectedTime={val => setDateAndTime(moment(val).toISOString())}
       />
+      {isiOS && (
+        <CalendarDateSelectModal
+          onPressClose={() => setShowTimePicker(false)}
+          isVisible={showTimePicker}
+          initialDate={moment().toString()}
+          isTimeSelect
+          selectedTime={val => {
+            setTime(val);
+          }}
+          mode={CalenderMode.TIME}
+          timeValue={
+            typeof time === TypeOfKeyEnum.number
+              ? moment(time).toDate()
+              : moment().toDate()
+          }
+        />
+      )}
+      {isAndroid && showTimePicker && (
+        <TimePicker
+          mode={PickerModeEnum.time}
+          onChange={val => {
+            if (val?.type === TimePickerButtonEnum.dismissed) {
+              setTimeout(() => {
+                setShowTimePicker(false);
+              }, Timeout.timeout200);
+            }
+            if (val?.type === TimePickerButtonEnum.set) {
+              setTime(val.nativeEvent.timestamp);
+              setShowTimePicker(false);
+            }
+          }}
+          value={
+            typeof time === TypeOfKeyEnum.number
+              ? moment(time).toDate()
+              : moment().toDate()
+          }
+          display={PickerDisplayEnum.clock}
+          positiveButton={{
+            label: t('Buttons.CONFIRM'),
+          }}
+        />
+      )}
 
       <CommonAlertModal
         showBlurBackground

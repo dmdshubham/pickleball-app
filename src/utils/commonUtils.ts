@@ -591,7 +591,7 @@ export const regex = {
     /^(0\.[1-9]|[1-7](\.\d{0,2})?|8(\.0{0,2})?|[1-7](\.[0-9]{1,2})?)$/,
   skillReplace: /[^0-9.]/g,
   onlyNumber: /[^0-9]/g,
-  removeSpaces:/^\s+|\s+$/g
+  removeSpaces: /^\s+|\s+$/g,
 };
 export const isValidUrl = (url: string) => {
   const urlPattern = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;
@@ -1202,19 +1202,41 @@ export function maskPhone(phone: string): string {
   return `*** *** ${lastFour}`;
 }
 
-export const getFutureRange = (
-  lastLoadedMonth: moment.Moment,
-  monthsToAdd = CountInt.count2,
+export type Direction = 'forward' | 'backward';
+
+export const getRange = (
+  referenceMonth: moment.Moment,
+  monthsToAdd = CountInt.count10,
+  direction: Direction = 'forward',
 ): ScheduleListParams => {
-  const from = lastLoadedMonth
-    .clone()
-    .add(1, 'month')
-    .startOf('month')
-    .toISOString();
-  const to = lastLoadedMonth
-    .clone()
-    .add(monthsToAdd, 'month')
-    .endOf('month')
-    .toISOString();
-  return { from, to };
+  let from: string;
+  let to: string;
+
+  if (direction === 'forward') {
+    from = referenceMonth
+      .clone()
+      .add(CountInt.count1, CalendarGameType.MONTH)
+      .startOf(CalendarGameType.MONTH)
+      .toISOString();
+    from = moment.utc(from).startOf(CalendarGameType.MONTH).toISOString();
+    to = referenceMonth
+      .clone()
+      .add(monthsToAdd - CountInt.count1, CalendarGameType.MONTH)
+      .endOf(CalendarGameType.MONTH)
+      .toISOString();
+  } else {
+    from = referenceMonth
+      .clone()
+      .subtract(monthsToAdd - CountInt.count1, CalendarGameType.MONTH)
+      .startOf(CalendarGameType.MONTH)
+      .toISOString();
+    from = moment.utc(from).startOf(CalendarGameType.MONTH).toISOString();
+    to = referenceMonth
+      .clone()
+      .subtract(CountInt.count1, CalendarGameType.MONTH)
+      .endOf(CalendarGameType.MONTH)
+      .toISOString();
+  }
+
+  return { from, to, direction };
 };

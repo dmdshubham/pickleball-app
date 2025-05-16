@@ -46,7 +46,11 @@ import User from '@assets/images/user';
 import PoolsIcon from '@assets/images/poolsIcon';
 import MatchIcon from '@assets/images/matcheIcon';
 import StatsIcon from '@assets/images/statsIcon';
-import { BracketBuilderEnum, BracketFormatEnum, SliderValues } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  BracketFormatEnum,
+  SliderValues,
+} from '@enums/ENUM';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import CourtDetail from '@assets/images/court/courtDetail';
@@ -355,8 +359,19 @@ export const SubscriptionList: RenderSubscriptionListProps[] = [
   { label: 'Monthly', monthly: '$9.99/mo', totalAmt: '' },
 ];
 
-const { note1, note2, note3, note4, note5, note6, note7, note8 } =
-  Labels.myAccount.subscriptionScreen;
+const {
+  note1,
+  note2,
+  note3,
+  note4,
+  note5,
+  note6,
+  note7,
+  note8,
+  note9,
+  note10,
+  note11,
+} = Labels.myAccount.subscriptionScreen;
 export const PlanList = [
   note1,
   note2,
@@ -366,6 +381,9 @@ export const PlanList = [
   note6,
   note7,
   note8,
+  note9,
+  note10,
+  note11,
 ];
 
 export const SubscriptionToggleBtnData = {
@@ -1527,12 +1545,27 @@ export const maxGameNumber = Array.from({ length: Length.length15 }, (_, i) => {
 });
 
 export const paddlesCountData = [
-  { id: '1', count: '13', heading: 'Games', subheading: `${SliderValues.DEFAULT} miles` },
-  { id: '2', count: '23', heading: 'Courts', subheading: `${SliderValues.DEFAULT} miles` },
+  {
+    id: '1',
+    count: '13',
+    heading: 'Games',
+    subheading: `${SliderValues.DEFAULT} miles`,
+  },
+  {
+    id: '2',
+    count: '23',
+    heading: 'Courts',
+    subheading: `${SliderValues.DEFAULT} miles`,
+  },
   { id: '3', count: '32', heading: 'Looking', subheading: 'to play' },
   { id: '4', count: '445', heading: 'Game', subheading: 'invites' },
   { id: '5', count: '', heading: 'Events', subheading: 'near me' },
-  { id: '6', count: '64', heading: 'Clubs', subheading: `${SliderValues.DEFAULT} miles` },
+  {
+    id: '6',
+    count: '64',
+    heading: 'Clubs',
+    subheading: `${SliderValues.DEFAULT} miles`,
+  },
 ];
 
 export const gameData = [
