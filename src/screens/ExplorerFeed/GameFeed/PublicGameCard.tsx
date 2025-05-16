@@ -7,14 +7,17 @@ import WhiteHeart from '@assets/images/whiteHeart';
 import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
 import Players from '@assets/images/players';
-import ClubIcon from '@assets/images/clubIcon';
 import { CalendarWithClock, Location_marker } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import { useTranslation } from 'react-i18next';
-import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
+import {
+  getPickupGameFormat,
+  getTimeWithCurrentTimeZone,
+} from '@utils/commonUtils';
 import { EllipsizeMode } from '@enums/ENUM';
+import { getGameIcon } from '@screens/HomeFeed/UpcomingGames/GameItem/GameItem';
 
-const PublicGameCard = ({ item, onPressGameCard }) => {
+const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
   const { t } = useTranslation();
 
   return (
@@ -66,8 +69,8 @@ const PublicGameCard = ({ item, onPressGameCard }) => {
               style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
             />
           </View>
-          <View style={styles.clubIcon}>
-            <ClubIcon />
+          <View>
+            {getGameIcon(getPickupGameFormat(item?.format_id), Spacing.large3)}
           </View>
         </View>
         <View style={styles.lastRow}>
@@ -87,7 +90,7 @@ const PublicGameCard = ({ item, onPressGameCard }) => {
           />
         </View>
 
-        {item?.location_details?.court_name ? (
+        {!isGameOnMap && item?.location_details?.court_name ? (
           <View style={styles.cardBottom}>
             <View style={styles.footerView}>
               <Location_marker

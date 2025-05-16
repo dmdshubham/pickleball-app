@@ -1,7 +1,19 @@
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
-import { BorderWidth, Color, Fonts, FontSizes } from '@constants/common';
-import { LocationDeltas, MapType, SliderValues, Themes } from '@enums/ENUM';
+import {
+  BorderWidth,
+  Color,
+  Fonts,
+  FontSizes,
+  Spacing,
+} from '@constants/common';
+import {
+  CourtViewType,
+  LocationDeltas,
+  MapType,
+  SliderValues,
+  Themes,
+} from '@enums/ENUM';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import {
   calculateDeltas,
@@ -27,6 +39,16 @@ import {
 import { Court, CustomMapProps, Location } from '../../types/common';
 import { styles } from './styles';
 import ListItem from '@components/CourtsList/ListItem';
+import PublicGameCard from '@screens/ExplorerFeed/GameFeed/PublicGameCard';
+import { GAME_DETAILS, USER_PROFILE_OTHER } from '@constants/screens';
+import { navigate, push } from '@utils/navUtils';
+import { Labels } from '@constants/labels';
+import { changeFriendObj } from '../../models/friendsGameModel';
+import useFollowUser from '@redux/hooks/useFollowUser';
+import ProfileStatusCard from '@components/ProfileStatusCard';
+import { isGuestUser } from '@utils/authRoles';
+import SignUpModal from '@components/SignUpModal';
+import AlertModal from '@screens/UserProfile/component/AlertModal';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
 const milesToLatitudeDelta = (miles: number): number => miles / 69;
@@ -52,6 +74,7 @@ const CustomMap = ({
   isPlusButton = false,
   setLocation,
   handleLocationSelect,
+  type = CourtViewType.COURT,
   ...rest
 }: CustomMapProps) => {
   const { t } = useTranslation();
@@ -62,6 +85,11 @@ const CustomMap = ({
   const [userCurrentLocation, setUserCurrentLocation] = useState<Location>();
   const radiusInMeters = milesToMeters(radius);
   const { userData, getUserDetailAPI } = useGetUserDetails();
+  const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
+  const [selectedItem, setSelectedItem] = useState<boolean>(null);
+  const [showGuestModal, setShowGuestModal] = useState(false);
+  const { followUser } = useFollowUser();
+  const isGuestLogin = isGuestUser();
 
   useEffect(() => {
     const getUserLocation = async () => {
@@ -157,6 +185,76 @@ const CustomMap = ({
     }
   };
 
+  const onPressGameCard = (
+    gameId: string,
+    isOrganizer: boolean,
+    gameDayId: string,
+  ) => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+      navigate(GAME_DETAILS, {
+        gameId: gameId,
+        isOrganizer: isOrganizer,
+        gameDayId: gameDayId,
+        routeFrom: Labels.exploreScreen.nearByGames,
+      });
+    }
+  };
+
+  const openUserDetails = item => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+      push(USER_PROFILE_OTHER, {
+        userId: item?.uuid,
+        routeFrom: Labels.exploreScreen.LookingToPlay,
+      });
+    }
+  };
+
+  const renderBottomSheetView = () => {
+    switch (type) {
+      case CourtViewType.COURT:
+        return (
+          <ListItem
+            item={selectedCourt}
+            handleToggleFavourite={() => {}}
+            favCourtIds={[]}
+          />
+        );
+      case CourtViewType.GAME:
+        return (
+          <PublicGameCard
+            item={selectedCourt}
+            onPressGameCard={() =>
+              onPressGameCard(
+                selectedCourt?.uuid,
+                selectedCourt?.is_organizer,
+                selectedCourt?.next_game_day_id,
+              )
+            }
+            isGameOnMap={true}
+          />
+        );
+      case CourtViewType.LOOKING_TO_PLAY:
+        return (
+          <ProfileStatusCard
+            item={changeFriendObj(
+              selectedCourt,
+              'Labels.setStatus.LookingToPlay',
+            )}
+            onCardPress={() => openUserDetails(selectedCourt)}
+            setIsShowConfirmation={setIsShowConfirmation}
+            setSelectedItem={setSelectedItem}
+            containerStyle={styles.resetMargin}
+          />
+        );
+      default:
+        break;
+    }
+  };
+
   return (
     <View
       style={[
@@ -223,8 +321,9 @@ const CustomMap = ({
             <Marker
               key={court?.latitude + index}
               coordinate={{
-                latitude: court?.latitude,
-                longitude: court?.longitude,
+                latitude: court?.latitude || court?.location_details?.latitude,
+                longitude:
+                  court?.longitude || court?.location_details?.longitude,
               }}
               onPress={() => handleMarkerPress(court)}>
               {checkIfFav(court) ? (
@@ -259,15 +358,24 @@ const CustomMap = ({
           visible={isSheetVisible}
           containerStyle={styles.modalColor}
           onClose={() => setSheetVisible(false)}>
-          <View style={styles.bottomsheetView}>
-            <ListItem
-              item={selectedCourt}
-              handleToggleFavourite={() => {}}
-              favCourtIds={[]}
-            />
-          </View>
+          <View style={styles.bottomsheetView}>{renderBottomSheetView()}</View>
         </CustomBottomSheet>
       ) : null}
+
+      {showGuestModal ? (
+        <SignUpModal handleClose={() => setShowGuestModal(false)} />
+      ) : null}
+
+      <AlertModal
+        isSheetVisible={isShowConfirmation}
+        setSheetVisible={() => setIsShowConfirmation(false)}
+        title={'Labels.exploreScreen.confirmFriendRequestSend'}
+        alertFor={'Buttons.YES'}
+        followUser={() => {
+          setIsShowConfirmation(false);
+          followUser(selectedItem?.userId);
+        }}
+      />
     </View>
   );
 };

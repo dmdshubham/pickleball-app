@@ -513,3 +513,10 @@ export enum PlayerConfirmationPosition {
   TEAM_TWO_PLAYER_ONE = 'team_two_player_one_confirmed_status',
   TEAM_TWO_PLAYER_TWO = 'team_two_player_two_confirmed_status',
 }
+
+export enum CourtViewType {
+  COURT = 'COURT',
+  GAME = 'GAME',
+  LOOKING_TO_PLAY = 'LOOKING_TO_PLAY',
+}
+
