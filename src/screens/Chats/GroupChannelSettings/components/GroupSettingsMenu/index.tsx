@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, FlatList } from 'react-native';
 import Text from '@components/Text';
 import styles from './styles';
-import { ChatEnum } from '@constants/common';
+import { ChatEnum, CountInt } from '@constants/common';
 import { groupSettingsMenu } from '../../../../../data/DummyDataList';
 import MenuItem from '../MenuItem';
 import { GroupSettingsMenuItem, GroupSettingsMenuProps } from './types';
@@ -44,7 +44,7 @@ const GroupSettingsMenu = ({
     index: number;
   }) => (
     <MenuItem
-      totalMembers={channel?.memberCount}
+      totalMembers={channel?.memberCount - CountInt.count1}
       item={item}
       handlePress={() => handlePress(item.key)}
     />

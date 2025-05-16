@@ -6,7 +6,7 @@ import styles from './styles';
 import ChatMuteIcon from '@assets/images/chatMuteIcon';
 import { useLocalization } from '@sendbird/uikit-react-native';
 import globalStyles from '@styles/globalStyles';
-import { ChatEnum, Length, Spacing } from '@constants/common';
+import { ChatEnum, CountInt, Length, Spacing } from '@constants/common';
 import { GroupListProps } from './type';
 import { t } from 'i18next';
 
@@ -64,7 +64,10 @@ const GroupList = ({
           {!isPrivet && (
             <Text
               content={
-                channel?.members?.length + ' ' + t('Labels.gameScreen.players')
+                channel?.members?.length -
+                CountInt.count1 +
+                ' ' +
+                t('Labels.gameScreen.players')
               }
               style={styles.membersText}
             />

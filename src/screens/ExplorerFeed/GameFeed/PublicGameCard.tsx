@@ -14,7 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
 import { EllipsizeMode } from '@enums/ENUM';
 
-const PublicGameCard = ({ item, onPressGameCard }) => {
+const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
   const { t } = useTranslation();
 
   return (
@@ -87,7 +87,7 @@ const PublicGameCard = ({ item, onPressGameCard }) => {
           />
         </View>
 
-        {item?.location_details?.court_name ? (
+        {!isGameOnMap && item?.location_details?.court_name ? (
           <View style={styles.cardBottom}>
             <View style={styles.footerView}>
               <Location_marker
