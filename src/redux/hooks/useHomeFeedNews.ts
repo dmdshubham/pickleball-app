@@ -6,8 +6,8 @@ export const useHomeFeedNews = () => {
   const { loading, error, newsData } = useSelector(
     state => state.reducer.homeNews,
   );
-  const fetchHomeFeedNews = () => {
-    dispatch(homeFeedNews());
+  const fetchHomeFeedNews = (pageNum: number) => {
+    dispatch(homeFeedNews(pageNum));
   };
 
   return { loading, error, newsData, fetchHomeFeedNews };

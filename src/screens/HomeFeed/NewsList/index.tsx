@@ -17,8 +17,9 @@ import { PickleballCom } from '@assets/images';
 import { Links } from '@constants/links';
 import { dealHeader } from '../DealsListing';
 import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { PointValue } from '@constants/common';
 
-const NewsList = ({ newsData }) => {
+const NewsList = ({ newsData, handleLoadMore }) => {
   const [listData, setListData] = useState(newsData);
   const { getAd, advertiseData } = useGetAdvertise();
   const { zonesData } = useGetZones();
@@ -130,6 +131,8 @@ const NewsList = ({ newsData }) => {
       contentContainerStyle={styles.listContainer}
       ListHeaderComponent={newsHeader}
       ListFooterComponent={<View style={styles.bottomHight} />}
+      onEndReached={handleLoadMore}
+      onEndReachedThreshold={PointValue.point8}
     />
   );
 };
