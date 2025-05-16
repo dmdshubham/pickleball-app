@@ -122,14 +122,9 @@ import DuprSkinySinglesIcon from '@assets/images/duprSkinySinglesIcon';
 import moment from 'moment';
 import ComingSoonModal from '@components/ComingSoonModal';
 import ShareLinkModal from './component/ShareLinkModal';
-import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { ScanQrResponseTypes } from '../../types/common';
-import DeviceInfo from 'react-native-device-info';
-import Config from 'react-native-config';
-import { isiOS } from '@constants/platform';
-import { usePaywall } from '@hooks/usePaywall';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -148,13 +143,7 @@ const UserProfile = ({}) => {
   const { handleUnblockUser, unblockUserData } = useUnblockUser();
   const [showIndicator, setShowIndicator] = useState<boolean>(false);
 
-  const {
-    paddleData,
-    loading,
-    userData,
-    getUserProfileDetails,
-    getUserPaddleDetails,
-  } = useGetUserProfile();
+  const { loading, userData, getUserProfileDetails } = useGetUserProfile();
 
   const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
@@ -189,7 +178,6 @@ const UserProfile = ({}) => {
   const [userStatus, setUserStatus] = useState<string>('');
   const [successJoinGameContent, setSuccessJoinGameContent] =
     useState<string>('');
-  const { userRatings, getUserRatings } = useGetUserRatings();
   const [joinedGameResponse, setJoinedGameResponse] = useState();
 
   useEffect(() => {
@@ -209,13 +197,13 @@ const UserProfile = ({}) => {
   }, [status, data]);
   const isFocused = useIsFocused();
   useEffect(() => {
-    if (userRatings) {
-      setDuprId(userRatings?.dupr_id ?? data?.ratings?.dupr_id);
-      setDuprSingles(userRatings?.singles ?? data?.ratings?.singles);
-      setDuprDoubles(userRatings?.doubles ?? data?.ratings?.doubles);
+    if (data) {
+      setDuprId(data?.dupr_id);
+      setDuprSingles(data?.dupr_singles);
+      setDuprDoubles(data?.dupr_doubles);
       setDuprSkinnySinglesRating(data?.skinny_singles_rating);
     }
-  }, [data, userRatings]);
+  }, [data]);
   const { getUserDetailAPI } = useGetUserDetails();
   const { currentOffering } = useRevenueCatHook();
 
@@ -224,11 +212,6 @@ const UserProfile = ({}) => {
       getUserDetailAPI();
     }
   }, [isFocused]);
-  useEffect(() => {
-    if (data?.ratings?.dupr_id) {
-      getUserRatings();
-    }
-  }, [data?.ratings?.dupr_id]);
   useEffect(() => {
     getBlockList();
   }, [blockUserData, unblockUserData]);

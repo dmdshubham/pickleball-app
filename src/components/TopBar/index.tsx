@@ -1,10 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
-import {
-  CHAT_USER_DEFAULT_PIC,
-  MessageIcon,
-} from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC, MessageIcon } from '@assets/images';
 import { styles } from './styles';
 import {
   Color,
@@ -74,7 +71,11 @@ const TopBar = ({
       ),
     );
     setDuprSkinnySinglesRating(
-      fixUserDuprRating(userData?.self_skill_skinny_singles?.title),
+      fixUserDuprRating(
+        userData?.skinny_singles_rating
+          ? userData.skinny_singles_rating
+          : userData?.self_skill_skinny_singles?.title,
+      ),
     );
   }, [userData]);
   const { currentOffering } = useRevenueCatHook();

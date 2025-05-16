@@ -414,6 +414,14 @@ export const createAndPlayStyles = StyleSheet.create({
     justifyContent: Alignment.space_between,
     marginVertical: Spacing.medium4,
   },
+  calendarIconBg: {
+    height: Dimension.xSmall3,
+    width: Dimension.xSmall3,
+    borderRadius: Dimension.xSmall3 / CountInt.count2,
+    backgroundColor: Color.lightGrey,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+  },
 });
 
 export const gameCardStyles = StyleSheet.create({
@@ -795,7 +803,7 @@ export const editableScoreCardStyles = StyleSheet.create({
   },
   scoreFormatText: {
     textAlign: Alignment.center,
-    marginBottom:Spacing.medium2
+    marginBottom: Spacing.medium2,
   },
   textMargins: {
     marginVertical: Spacing.medium2,
@@ -1089,7 +1097,7 @@ export const subPlayerModalStyles = StyleSheet.create({
     paddingHorizontal: Spacing.xxSmall,
     backgroundColor: Color.chineseBlack,
     flex: Flex.flex0,
-    flexGrow:Flex.flex0,
+    flexGrow: Flex.flex0,
     borderTopLeftRadius: BorderRadius.large2,
     borderTopRightRadius: BorderRadius.large2,
   },

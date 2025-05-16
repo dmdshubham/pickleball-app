@@ -1,24 +1,25 @@
-import { AxiosResponse, AxiosError } from 'axios';
+import { AxiosResponse } from 'axios';
 import client from './axiosConfig';
 import API_ENDPOINTS from './apiEndpoints';
-import { Alert } from 'react-native';
+import NetInfo from '@react-native-community/netinfo';
 import { errorMessage } from '@constants/errorMessage';
 import { handleError, requestMethod } from '@apis/Utils/utils';
 import { API_ERROR_RESPONSE, API_RESPONSE } from '@constants/apiResponse';
 import { ErrorKey, RequestMethodsEnum } from '@enums/ENUM';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { CountInt, TimeInSeconds, ToastEnumType } from '@constants/common';
 export type RequestFunction = (
   url: string,
   data?: any,
   config?: any,
 ) => Promise<AxiosResponse>;
+let count = CountInt.count0;
 const handleRequest = async (
   request: RequestFunction,
   url: string,
   data?: any,
   header?: Record<string, string>,
 ): Promise<AxiosResponse> => {
-  let count = 0;
-
   try {
     // Default headers based on URL conditions
     const defaultHeaders: Record<string, string> = {};
@@ -41,23 +42,46 @@ const handleRequest = async (
     } else {
       response = await request(url, data, { headers });
     }
-
+    count = CountInt.count0;
     return response?.data;
   } catch (error: any) {
     const apiError = error?.response?.data?.error;
-    if (apiError === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
-      count += 1;
-      count == 1 ? Alert.alert(errorMessage.INCORRECT_PASSWORD) : null;
-    } else if (apiError) {
-      count += 1;
-      count == 1 ? handleError(error) : null;
-    } else if (error?.error === ErrorKey.INVALID_INPUT) {
-      count += 1;
+    const netState = await NetInfo.fetch();
+    const isOffline = !netState.isConnected;
 
-      count == 1 ? Alert.alert(API_ERROR_RESPONSE.INVALID_INPUT_MESSAGE) : null;
+    if (isOffline) {
+      return { data: null } as AxiosResponse<any, any>;
+    }
+    count += CountInt.count1;
+    if (apiError === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
+      count == CountInt.count1
+        ? ShowGlobalToast(
+            errorMessage.INCORRECT_PASSWORD,
+            ToastEnumType.error,
+            TimeInSeconds.TIME_1000,
+            ToastEnumType.modal,
+          )
+        : null;
+    } else if (apiError) {
+      count == CountInt.count1 ? handleError(error) : null;
+    } else if (error?.error === ErrorKey.INVALID_INPUT) {
+      count == CountInt.count1
+        ? ShowGlobalToast(
+            API_ERROR_RESPONSE.INVALID_INPUT_MESSAGE,
+            ToastEnumType.error,
+            TimeInSeconds.TIME_1000,
+            ToastEnumType.modal,
+          )
+        : null;
     } else {
-      count += 1;
-      count == 1 ? Alert.alert(errorMessage.INTERNAL_SERVER_ERROR) : null;
+      count === CountInt.count1
+        ? ShowGlobalToast(
+            errorMessage.INTERNAL_SERVER_ERROR,
+            ToastEnumType.error,
+            TimeInSeconds.TIME_1000,
+            ToastEnumType.modal,
+          )
+        : null;
     }
     throw error;
   }
