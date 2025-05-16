@@ -14,6 +14,7 @@ import {
   Spacing,
 } from '@constants/common';
 import { rw } from '@utils/commonUtils';
+import globalStyles from '@styles/globalStyles';
 
 export const styles = StyleSheet.create({
   container: {
@@ -28,6 +29,7 @@ export const styles = StyleSheet.create({
   },
   semiContainer: {
     paddingHorizontal: Spacing.large3,
+    flex:Flex.flex1
   },
   userprofileView: {
     marginTop: Spacing.small2,
@@ -238,4 +240,9 @@ export const styles = StyleSheet.create({
     marginVertical: Spacing.small3,
     alignItems: Alignment.center
   },
+  heading:{
+    marginTop:Spacing.medium4,
+    marginBottom:Spacing.large1,
+    textTransform:"capitalize"
+  }
 });

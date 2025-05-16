@@ -29,7 +29,7 @@ const CourtsInfo = () => {
   const styles = createStyles(theme);
   const route =
     useRoute<RouteProp<{ params: CourtsInfoRouteParams }, 'params'>>();
-  const { courtId } = route.params;
+  const { courtId, isBack } = route.params;
 
   const [activeTabId, setActiveTabId] = useState<courtTabId>('details');
   const handleTabPress = (tabId: TabId) => {
@@ -66,7 +66,9 @@ const CourtsInfo = () => {
   };
 
   const handleBack = () => {
-    if (activeTabId === CourtDetailTabsEnum.details) {
+    if (isBack) {
+      goBack();
+    } else if (activeTabId === CourtDetailTabsEnum.details) {
       navigate(screens.GAME_FEED);
       setTimeout(() => {
         navigate(screens.EXPLORE_FEED, {

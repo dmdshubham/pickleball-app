@@ -27,7 +27,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
 import React, { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { FontSizes } from '../../constants/common';
 import { MapLocationEventProps } from '../../types/common';
 import AddCourtAddress from './AddCourtAddress';
@@ -35,6 +35,7 @@ import AddCourtDetails from './AddCourtDetails';
 import { CourtDetails } from './AddCourtDetails/Types';
 import { styles } from './styles';
 import { getCountryStateZip } from './utils';
+import { resetCourtImageData } from '@redux/reducers/courtImageSlice';
 
 const initialCourtDetails: CourtDetails = {
   location_availabilities: [
@@ -83,7 +84,7 @@ const AddNewCourt: React.FC = () => {
   const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(
     null,
   );
-
+  const dispatch = useDispatch();
   const { getAmenitiesData } = useAmenities();
   const { getNetlinesAndSurfaceData, getCourtType, getCourtSurface } =
     useNetlinesAndSurfaces();
@@ -172,6 +173,7 @@ const AddNewCourt: React.FC = () => {
       if (resp) {
         const newLocationId = resp?.location_id;
         setLocationId(newLocationId);
+        dispatch(resetCourtImageData());
         navigate(screens.COURT_INFO, { courtId: newLocationId });
       }
     } else {
@@ -193,6 +195,7 @@ const AddNewCourt: React.FC = () => {
         if (resp) {
           const newLocationId = resp?.data?.location_id;
           setLocationId(newLocationId);
+          dispatch(resetCourtImageData());
           navigate(screens.COURT_INFO, { courtId: newLocationId });
         }
       }

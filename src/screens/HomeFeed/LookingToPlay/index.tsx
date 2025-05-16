@@ -77,6 +77,7 @@ const LookingToPlay = ({
         routeFrom: isFriendsLookingToPlay
           ? Labels.exploreScreen.FriendsLookingToPlay
           : Labels.exploreScreen.LookingToPlay,
+        locationIds: item?.location_ids,
       });
     }
   };
@@ -213,7 +214,10 @@ const LookingToPlay = ({
       ) : (
         <>
           {loading && !isLoadingMore ? (
-            <ActivityIndicatorComponent withModal={false} visible={loading && !isLoadingMore} />
+            <ActivityIndicatorComponent
+              withModal={false}
+              visible={loading && !isLoadingMore}
+            />
           ) : (
             <View style={[globalStyles.flex1, globalStyles.marginTop16]}>
               {isListView ? (

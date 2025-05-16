@@ -1,7 +1,11 @@
 /* eslint-disable complexity */
 /* eslint-disable indent */
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { FavouriteSelected, FindFriendIcon, Location_marker } from '@assets/images';
+import {
+  FavouriteSelected,
+  FindFriendIcon,
+  Location_marker,
+} from '@assets/images';
 import CourtIcon from '@assets/images/court/court';
 import Member from '@assets/images/court/member';
 import Netline from '@assets/images/court/netline';
@@ -35,6 +39,7 @@ interface ListItemProps {
   setSelectedItem?: (id: number | null) => void;
   isBorderSelection?: boolean;
   hideDistance?: boolean;
+  isBack?: boolean;
 }
 const ListItem = ({
   item,
@@ -43,6 +48,7 @@ const ListItem = ({
   selectedItem,
   setSelectedItem,
   isBorderSelection = false,
+  isBack = false,
 }: ListItemProps) => {
   const userProps = useUserTrackingProps();
   const isGuestLogin = isGuestUser();
@@ -71,6 +77,7 @@ const ListItem = ({
         navigate(screens.COURT_INFO, {
           courtId: item.location_id,
           isFavoriteCourt: checkIfFav(item),
+          isBack: isBack,
         });
       }
       if (isGuestLogin) {
@@ -86,6 +93,14 @@ const ListItem = ({
       (item?.number_of_outdoor_courts || 0)
     );
   }, [item?.number_of_indoor_courts, item?.number_of_outdoor_courts]);
+
+  const courtImage = useMemo(() => {
+    return item?.photo_link
+      ? { uri: item?.photo_link }
+      : item?.photos_videos?.[0]?.photo_link
+        ? { uri: item?.photos_videos?.[0]?.photo_link }
+        : require('../../../../src/assets/images/court-img.png');
+  }, [item?.photo_link, item?.photos_videos]);
 
   return (
     <TouchableOpacity onPress={toggleSelectedItem}>
@@ -113,20 +128,13 @@ const ListItem = ({
             )}
           </View>
           <View style={styles.footerView}>
-            <Image
-              source={
-                item?.photo_link
-                  ? { uri: item?.photo_link }
-                  : require('../../../../src/assets/images/court-img.png')
-              }
-              style={styles.courtImage}
-            />
+            <Image source={courtImage} style={styles.courtImage} />
             <View style={{ gap: Spacing.small3 }}>
               <View style={styles.courtItemContainer}>
-                <FindFriendIcon 
-                  color={Color.arcticLime} 
-                  height={Height.height16} 
-                  width={Height.height20} 
+                <FindFriendIcon
+                  color={Color.arcticLime}
+                  height={Height.height16}
+                  width={Height.height20}
                 />
                 <Text
                   content={`${item?.count_friends_playing || CountInt.count0} Friends playing`}
