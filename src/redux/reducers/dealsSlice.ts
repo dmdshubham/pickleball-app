@@ -1,15 +1,15 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { homeFeedDealsApi } from '@apis/Services/homeApiService';
-import { SliceNames } from '@constants/common';
+import { Length, SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 // Async thunk for handling user login
 export const homeFeedDeals = createAsyncThunk(
   `${SliceNames.homeFeedDeals}/fetchDeals`,
-  async (_, { rejectWithValue }) => {
+  async (pageNum, { rejectWithValue }) => {
     try {
-      const response = await homeFeedDealsApi();
+      const response = await homeFeedDealsApi(pageNum);
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_HOME_FEED_DEALS);
@@ -38,7 +38,13 @@ const dealsSlice = createSlice({
       })
       .addCase(homeFeedDeals.fulfilled, (state, action) => {
         state.loading = false;
-        dealsSlice.caseReducers.setDealsData(state, action);
+        if(action.payload.current_page > Length.length1 ){
+          let updatedDeals = [...state?.dealsData?.results, ...action.payload.results]
+          state.dealsData = {...action.payload, results: updatedDeals} 
+        }
+        else{
+          state.dealsData = {...action.payload} 
+        }
       })
       .addCase(homeFeedDeals.rejected, (state, action) => {
         state.loading = false;

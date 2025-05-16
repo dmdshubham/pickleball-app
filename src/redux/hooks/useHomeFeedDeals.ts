@@ -6,8 +6,8 @@ export const useHomeFeedDeals = () => {
   const { loading, error, dealsData } = useSelector(
     state => state.reducer.homeDeals,
   );
-  const fetchHomeFeedDeals = () => {
-    dispatch(homeFeedDeals());
+  const fetchHomeFeedDeals = (pageNum: number) => {
+    dispatch(homeFeedDeals(pageNum));
   };
 
   return { loading, error, dealsData, fetchHomeFeedDeals };

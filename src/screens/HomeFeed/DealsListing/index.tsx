@@ -4,7 +4,7 @@ import { styles } from './styles';
 import PurchaseCard from './PurchaseCard/PurchaseCard';
 import { PickleballCentral } from '@assets/images';
 import Text from '@components/Text';
-import { Fonts, FontSizes } from '@constants/common';
+import { Fonts, FontSizes, PointValue } from '@constants/common';
 import {
   alertBox,
   getImagesArrayFromStr,
@@ -15,7 +15,7 @@ import TouchableOpacity from '@components/Touchable';
 import { Links } from '@constants/links';
 import { EventTourneyStyles } from '@screens/EventsTourney/styles';
 
-const DealsListing = ({ deals }) => {
+const DealsListing = ({ deals, handleLoadMore }) => {
   const [listData, setListData] = useState(deals);
 
   const openOfferDetails = item => {
@@ -65,6 +65,8 @@ const DealsListing = ({ deals }) => {
         })
       }
       keyExtractor={(item, index) => index.toString()}
+      onEndReached={handleLoadMore}
+      onEndReachedThreshold={PointValue.point8}
     />
   );
 };

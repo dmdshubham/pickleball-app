@@ -16,9 +16,10 @@ export const homeFeedNewsApi = async (pageNum: number) => {
   } catch (errror) {}
 };
 
-export const homeFeedDealsApi = async () => {
+export const homeFeedDealsApi = async (pageNum: number) => {
   try {
-    const response = await getData(API_ENDPOINTS.HOME_FEED_DEALS);
+    const url = `${API_ENDPOINTS.HOME_FEED_DEALS}?page=${pageNum}&limit=10`;
+    const response = await getData(url);
     return response;
   } catch (errror) {}
 };
