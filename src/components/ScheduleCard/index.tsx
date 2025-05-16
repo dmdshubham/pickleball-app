@@ -68,4 +68,4 @@ const ScheduleCard: React.FC<Game> = item => {
   );
 };
 
-export default ScheduleCard;
+export default React.memo(ScheduleCard);

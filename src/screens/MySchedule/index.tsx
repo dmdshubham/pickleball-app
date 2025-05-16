@@ -1,5 +1,11 @@
-import React, { useEffect } from 'react';
-import { View, SectionList, ActivityIndicator } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import {
+  View,
+  SectionList,
+  ActivityIndicator,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
+} from 'react-native';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
 import { EventTourneyStyles } from '@screens/EventsTourney/styles';
@@ -9,38 +15,104 @@ import { Labels } from '@constants/labels';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import moment from 'moment';
 import { useSchedule } from '@redux/hooks/useSchedule';
-import { getFutureRange } from '@utils/commonUtils';
-import { CountInt, DateFormat, PointValue } from '@constants/common';
+import { Direction, getRange } from '@utils/commonUtils';
+import {
+  Color,
+  CountInt,
+  DateFormat,
+  LoaderSize,
+  PointValue,
+} from '@constants/common';
 import NoDataComponent from '@components/NoDataComponent';
 import Text from '@components/Text';
+import { Game, Section } from './Types';
+
+const SCROLL_THRESHOLD = CountInt.count100;
+const PAGE_LIMIT = CountInt.count10;
+const SCROLL_EVENT_THROTTLE = CountInt.count16;
+const COUNT_ZERO = CountInt.count0;
+const COUNT_ONE = CountInt.count1;
+const COUNT_MINUS_ONE = CountInt.countMinus1;
 
 const MyScheduleScreen = () => {
   const { data, loading, loadSchedule } = useSchedule();
 
+  const listRef = useRef<SectionList>(null);
+  const scrollOffsetY = useRef(COUNT_ZERO);
+
   useEffect(() => {
     const now = moment();
-    const param = getFutureRange(now, CountInt.count10);
+    const param = getRange(now, PAGE_LIMIT);
     loadSchedule(param);
   }, []);
 
-  const loadMore = () => {
+  const loadMore = (direction: Direction = 'forward') => {
     const months = data
       .map(d => d?.month_year)
-      .sort((a, b) =>
-        moment(a, DateFormat.MMMM_YYYY).isAfter(moment(b, DateFormat.MMMM_YYYY))
-          ? CountInt.count1
-          : CountInt.countMinus1,
-      );
+      .sort((a, b) => {
+        const aDate = moment(a, DateFormat.MMMM_YYYY);
+        const bDate = moment(b, DateFormat.MMMM_YYYY);
+        return aDate.isAfter(bDate) ? COUNT_ONE : COUNT_MINUS_ONE;
+      });
+    let referenceMonth;
+    if (direction === 'forward') {
+      referenceMonth = moment(
+        months[months.length - COUNT_ONE],
+        DateFormat.MMMM_YYYY,
+      ).add(COUNT_ONE, 'month');
+    } else {
+      referenceMonth = moment(months[COUNT_ZERO], DateFormat.MMMM_YYYY);
+    }
 
-    const lastLoadedMonth = moment(
-      months[months.length - CountInt.count1],
-      DateFormat.MMMM_YYYY,
-    ).add(CountInt.count1, 'month');
-
-    const params = getFutureRange(lastLoadedMonth, CountInt.count2);
-
+    const params = getRange(referenceMonth, PAGE_LIMIT, direction);
     loadSchedule(params);
   };
+
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const offsetY = event.nativeEvent.contentOffset.y;
+
+    const direction = offsetY > scrollOffsetY?.current ? 'down' : 'up';
+    if (scrollOffsetY.current) {
+      scrollOffsetY.current = offsetY;
+    }
+
+    if (loading || data.length === CountInt.count0) {
+      return;
+    }
+
+    if (direction === 'up' && offsetY < SCROLL_THRESHOLD) {
+      loadMore('backward');
+    }
+  };
+
+  const showLoaderToLoad = () =>
+    loading ? (
+      <ActivityIndicator size={LoaderSize.Large} color={Color.arcticLime} />
+    ) : null;
+
+  const sections = useMemo(() => {
+    return data?.map(section => ({
+      title: section?.month_year ?? '',
+      data: section?.games ?? [],
+    }));
+  }, [data]);
+
+  function renderScheduleItem({ item }: { item: Game }) {
+    return <ScheduleCard {...item} key={item?.game_id} />;
+  }
+
+  const renderSectionHeader = useCallback(
+    ({ section }: { section: Section }) => (
+      <Header
+        title={section?.title}
+        goBack={goBack}
+        isShowLeftArrow={false}
+        containerStyle={styles.sectionHeader}
+        key={section?.title}
+      />
+    ),
+    [],
+  );
 
   return (
     <View style={EventTourneyStyles.container}>
@@ -51,33 +123,26 @@ const MyScheduleScreen = () => {
           isShowLeftArrow={false}
           titleStyle={styles.headerTitle}
           containerStyle={styles.headerContainer}
+          rightElement={showLoaderToLoad()}
         />
         <SectionList
-          sections={data?.map(section => ({
-            title: section?.month_year ?? '',
-            data: section?.games ?? [],
-          }))}
+          ref={listRef}
+          sections={sections}
+          extraData={data}
           style={EventTourneyStyles.container}
           ItemSeparatorComponent={() => <View style={styles.separatorView} />}
-          keyExtractor={(_, index) => index.toString()}
-          renderItem={({ item, index }) => (
-            <ScheduleCard {...item} key={index} />
-          )}
+          keyExtractor={(item, index) =>
+            `${item?.game_id}-${item?.game_day_id}`
+          }
+          renderItem={renderScheduleItem}
           ListEmptyComponent={() =>
             loading ? null : (
               <NoDataComponent noDataText={'Labels.homeFeed.NoGamesRightNow'} />
             )
           }
-          renderSectionHeader={({ section }) => (
-            <Header
-              title={section?.title}
-              goBack={goBack}
-              isShowLeftArrow={false}
-              containerStyle={styles.sectionHeader}
-            />
-          )}
+          renderSectionHeader={renderSectionHeader}
           renderSectionFooter={({ section }) =>
-            section.data.length === CountInt.count0 ? (
+            section.data.length === COUNT_ZERO ? (
               <View style={styles.emptyStateView}>
                 <Text
                   content={'Labels.homeFeed.NoGamesThisMonth'}
@@ -85,12 +150,17 @@ const MyScheduleScreen = () => {
               </View>
             ) : null
           }
+          onScroll={handleScroll}
           onEndReachedThreshold={PointValue.point2}
           onEndReached={() =>
             !loading && data.length > CountInt.count0 ? loadMore() : null
           }
-          ListFooterComponent={loading ? <ActivityIndicator /> : null}
+          scrollEventThrottle={SCROLL_EVENT_THROTTLE}
           showsVerticalScrollIndicator={false}
+          stickySectionHeadersEnabled={false}
+          initialNumToRender={PAGE_LIMIT}
+          maxToRenderPerBatch={PAGE_LIMIT}
+          windowSize={PAGE_LIMIT}
         />
       </CommonSafeAreaView>
     </View>
