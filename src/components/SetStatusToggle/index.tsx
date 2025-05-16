@@ -29,7 +29,7 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
   }, [visibility]);
 
   const checkSubscrption = () => {
-    if (canAnyoneCanSee === true) {
+    if (canAnyoneCanSee) {
       triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
         onAlreadySubscribed: () => {
