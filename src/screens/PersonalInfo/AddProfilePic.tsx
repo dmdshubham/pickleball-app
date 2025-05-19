@@ -10,6 +10,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { profilePicUtil } from '@utils/commonUtils';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import EditRemoveProfilePic from './EditRemoveProfilePic';
 
 const AddProfilePic = (props: AddProfilePicProps) => {
   const [imageLoading, setImageLoading] = useState(false);
@@ -89,14 +90,18 @@ const AddProfilePic = (props: AddProfilePicProps) => {
           />
         </TouchableOpacity>
       </View>
-      <ImagePickerModal
+      <EditRemoveProfilePic
+        isSheetVisible={modalVisible}
+        setSheetVisible={setModalVisible}
+      />
+      {/* <ImagePickerModal
         modalVisible={modalVisible}
         handleClose={handleClose}
         setProfilePic={setProfilePic}
         profilePic={profilePic}
         setModalVisible={setModalVisible}
         hitUpdateProfileImageApi={hitUpdateProfileImageApi}
-      />
+      /> */}
     </View>
   );
 };

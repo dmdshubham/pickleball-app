@@ -1,27 +1,14 @@
-import KeyboardAvoidView from '@components/KeyboardAvoidingView';
-import { InputProps } from '../types';
 import InputBox from './InputBox';
-import { TouchableOpacity, View } from 'react-native';
-import Text from '@components/Text';
+import { View } from 'react-native';
 import {
-  Color,
-  Dimension,
-  Fonts,
-  FontSizes,
   Length,
-  Opacity,
   Percentages,
-  Spacing,
-  Thickness,
 } from '@constants/common';
-import { ChevronDown, ChevronUp } from '@assets/images';
 import { KeyboardType } from '@enums/ENUM';
 import { styles } from '../styles';
-import { useCallback, useEffect, useState } from 'react';
-import { CountryCodeListProps } from '@types/common';
+import { useCallback } from 'react';
 import {
   countryPhoneLengthArr,
-  defaultCountryObj,
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { isvalidPhone } from '@utils/commonUtils';
@@ -29,7 +16,6 @@ import { isvalidPhone } from '@utils/commonUtils';
 const InputPhone = ({
   phoneNumberVal,
   setPhoneNumberVal,
-  setShowModal,
   countryCode,
   selectedCountry,
   setSelectedCountry,

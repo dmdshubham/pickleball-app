@@ -13,6 +13,7 @@ export const Buttons = {
   BACK: 'Back',
   PHOTO: 'Photo',
   UPLOAD: 'Upload',
+  REMOVE: 'Remove',
   MENS: 'Mens',
   WOMENS: 'Womens',
   SKINNY_SINGLES: 'Skinny Singles',
