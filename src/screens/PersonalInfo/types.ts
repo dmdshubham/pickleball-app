@@ -105,3 +105,12 @@ export interface UpdateUserDetailsApiPropType {
   bio?: string;
   willing_to_travel_miles?: number;
 }
+
+
+export interface EditRemoveProfilePicTypes {
+    modalVisible: boolean;
+    handleClose: () => void;
+    handleOpenGallery: () => void;
+    handleOpenCamera: () => void;
+    removeProfile: () => void;
+}

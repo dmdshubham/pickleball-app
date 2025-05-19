@@ -635,12 +635,12 @@ export const profilePicOPtions = [
     label: 'Buttons.UPLOAD',
     key: Buttons.UPLOAD,
   },
-  {
-    id: '3',
-    icon: <DeleteTrashIcon color={Color.arcticLime} />,
-    label: 'Buttons.REMOVE',
-    key: Buttons.REMOVE,
-  },
+  // {  // TODO : waiting for BE change
+  //   id: '3',
+  //   icon: <DeleteTrashIcon color={Color.arcticLime} />,
+  //   label: 'Buttons.REMOVE',
+  //   key: Buttons.REMOVE,
+  // },
 ];
 
 export const ReportUserReason = [

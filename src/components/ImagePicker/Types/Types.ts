@@ -6,5 +6,7 @@ export interface ImagePickerProps {
     setModalVisible: (visible: boolean) => void;
     setModalVisibleImgSaved?: (visible: boolean) => void;
     hitUpdateProfileImageApi: (path: string) => void;
-    type: string
+    type?: string;
+    canRemovePicture?: boolean;
+    removeProfile?: () => void;
 }

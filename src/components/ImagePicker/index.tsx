@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Modal, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import ImagePicker, { ImageOrVideo } from 'react-native-image-crop-picker';
 import Text from '../Text';
 import Button from '../Button';
@@ -11,15 +11,14 @@ import {
   Percentages,
   Spacing,
 } from '../../constants/common';
-import { Buttons, Labels } from '../../constants/labels';
 import TextWrapper from '../TextWrapper';
 import { createStyles } from './styles';
 import { ImagePickerProps } from './Types/Types';
-import { isiOS } from '@constants/platform';
 import { ADD_NEW_COURT } from '@constants/screens';
 import { useSelector } from 'react-redux';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import ModalView from '@components/ModalView';
+import EditRemoveProfilePic from '@screens/PersonalInfo/EditRemoveProfilePic';
 
 const HeightWidth = {
   profilePic: Spacing.spacing216,
@@ -39,6 +38,8 @@ const ImagePickerModal = ({
   setModalVisibleImgSaved,
   hitUpdateProfileImageApi,
   type,
+  canRemovePicture = false,
+  removeProfile = () => {}
 }: ImagePickerProps) => {
   const { courtPicData } = useSelector(state => state?.reducer?.courtImage);
   const { theme } = useTheme();
@@ -50,7 +51,7 @@ const ImagePickerModal = ({
     setModalVisible(false);
     let pathToSend = image?.path || image?.sourceURL;
     hitUpdateProfileImageApi(pathToSend);
-    setModalVisibleImgSaved(true);
+    setModalVisibleImgSaved && setModalVisibleImgSaved(true);
   };
   const handleOpenCamera = () => {
     ImagePicker.openCamera({
@@ -101,6 +102,8 @@ const ImagePickerModal = ({
   };
 
   return (
+    <>
+    {!canRemovePicture ? (
     <ModalView
       transparent={true}
       animationType="slide"
@@ -152,6 +155,16 @@ const ImagePickerModal = ({
         </View>
       </View>
     </ModalView>
+      ) : (
+      <EditRemoveProfilePic
+        modalVisible={modalVisible}
+        handleClose={handleClose}
+        handleOpenGallery={handleOpenGallery}
+        handleOpenCamera={handleOpenCamera}
+        removeProfile={removeProfile}
+      />
+      )}
+    </>
   );
 };
 
