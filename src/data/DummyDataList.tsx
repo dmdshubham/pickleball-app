@@ -22,6 +22,8 @@ import {
   Chat,
   PlusBlack,
   SkinnySinglesBat,
+  Camera,
+  Upload,
 } from '@assets/images';
 import {
   ChatEnum,
@@ -32,8 +34,9 @@ import {
   Color,
   Length,
   CountInt,
+  Height,
 } from '@constants/common';
-import { Labels } from '@constants/labels';
+import { Buttons, Labels } from '@constants/labels';
 import MemberIcon from '@assets/images/members';
 import ChatGameIcon from '@assets/images/chatGameIcon';
 import ChatCourtsIcon from '@assets/images/chatCourtsIcon';
@@ -377,7 +380,7 @@ export const PlanList = [
   note2,
   note3,
   note4,
-  note5,
+  // note5,  // Hiding for now, once we have playoffs done we'll add back in",
   note6,
   note7,
   note8,
@@ -616,6 +619,33 @@ export const ownProfileMoreOptionData = [
     icon: <BlockIcon />,
     label: Labels.contacts.blockList,
     key: ProfileEnum.blockList,
+  },
+];
+
+export const profilePicOPtions = [
+  {
+    id: '1',
+    icon: <Camera color={Color.arcticLime} />,
+    label: 'Buttons.PHOTO',
+    key: Buttons.PHOTO,
+  },
+  {
+    id: '2',
+    icon: (
+      <Upload
+        color={Color.arcticLime}
+        height={Height.height24}
+        width={Height.height24}
+      />
+    ),
+    label: 'Buttons.UPLOAD',
+    key: Buttons.UPLOAD,
+  },
+  {
+    id: '3',
+    icon: <DeleteTrashIcon color={Color.arcticLime} />,
+    label: 'Buttons.REMOVE',
+    key: Buttons.REMOVE,
   },
 ];
 

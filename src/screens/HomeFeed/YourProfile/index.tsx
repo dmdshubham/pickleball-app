@@ -11,7 +11,6 @@ import {
   GenderPrefix,
   PAYWALL_OFFERINGS,
   Spacing,
-  Steps,
   ToastEnumType,
 } from '@constants/common';
 import { checkValidField, regex } from '@utils/commonUtils';
@@ -23,7 +22,6 @@ import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
-import DropdownList from '@components/DropdownList';
 import AddBirthday from '@screens/PersonalInfo/AddBirthday';
 import CheckBox from './PersonalDetails/checkBox';
 import InputPhone from './PersonalDetails/InputPhone';
@@ -31,12 +29,10 @@ import InputBox from './PersonalDetails/InputBox';
 import CopyYellow from '@assets/images/copyYellow';
 import { SuffixList } from '../../../data/DummyDataList';
 import { useSetTextData } from './hooks/useSetTextData';
-import CountryCodePicker from '@components/CountryCodePicker';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
 import { usePaywall } from '@hooks/usePaywall';
-
 import { includes } from 'lodash';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useIsFocused } from '@react-navigation/native';
@@ -60,7 +56,6 @@ const YourProfile = () => {
     address1Error,
     address2Error,
     cityError,
-    statesError,
     zipError,
     nameError,
     surNameError,
@@ -71,13 +66,11 @@ const YourProfile = () => {
     setIsChecked,
     phoneNumberVal,
     setPhoneNumberVal,
-    setStatesError,
     setStates,
     profilePic,
     setProfilePic,
     modalVisible,
     setModalVisible,
-    location,
     userData,
     getUserDetailAPI,
     updateDetail,
@@ -101,9 +94,6 @@ const YourProfile = () => {
     setDOB,
     setName,
     setSurname,
-    setNickname,
-    showCountryModal,
-    setShowCountryModal,
     countryCode,
     selectedCountry,
     setSelectedCountry,
@@ -318,6 +308,14 @@ const getCallingId = () => {
       });
     }
   };
+
+  const handleRemoveProfilePic = () => {
+    const params = {
+      profile_image: "",
+    };
+    updateUserDetailAPI(params);
+  }
+
   return (
     <CommonSafeAreaView style={{ backgroundColor: Color.jetBlack }}>
       <ActivityIndicatorComponent visible={loading} />
@@ -338,6 +336,7 @@ const getCallingId = () => {
               profileEditStyle={styles.profileEdit}
               imageStyle={styles.imageStyle}
               isFromYourProfile={true}
+              handleRemoveProfilePic={handleRemoveProfilePic}
             />
             <Text content={'ID'} style={globalStyles.header2} />
             <View
@@ -433,7 +432,6 @@ const getCallingId = () => {
             />
             <InputPhone
               selectedCountry={selectedCountry}
-              setShowModal={() => setShowCountryModal(true)}
               phoneNumberVal={phoneNumberVal}
               setPhoneNumberVal={setPhoneNumberVal}
               countryCode={countryCode}

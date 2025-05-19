@@ -23,6 +23,7 @@ export interface AddProfilePicProps {
   profileEditStyle?: Object;
   imageStyle?: Object;
   fromOnboarding?: boolean;
+  handleRemoveProfilePic?: () => void;
 }
 
 export interface AddBirthdayProps {
@@ -104,4 +105,13 @@ export interface UpdateUserDetailsApiPropType {
   gender?: string;
   bio?: string;
   willing_to_travel_miles?: number;
+}
+
+
+export interface EditRemoveProfilePicTypes {
+    modalVisible: boolean;
+    handleClose: () => void;
+    handleOpenGallery: () => void;
+    handleOpenCamera: () => void;
+    removeProfile: () => void;
 }

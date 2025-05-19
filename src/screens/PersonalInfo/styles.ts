@@ -12,6 +12,7 @@ import {
   Position,
   Spacing,
   Thickness,
+  windowHeight,
 } from '@constants/common';
 import { rf, rh, rw } from '@utils/commonUtils';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
@@ -253,4 +254,26 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginBottom: Spacing.small4,
     },
     width30: { width: Percentages.percent30 },
+    bottomsheetView: {
+      height: windowHeight / 5,
+      marginTop: Spacing.large3,
+      marginBottom: Spacing.xxxLarge4,
+    },
+    closeIcon: {
+      alignItems: Alignment.flex_end,
+      position: Position.absolute,
+      right: Spacing.xxSmall,
+      padding: Spacing.small2,
+    },
+    option: {
+      marginHorizontal: Spacing.large3,
+    },
+    optionUpload: {
+      marginHorizontal: Spacing.large2,
+    },
+    editPhotoView: {
+      paddingVertical: Spacing.medium1,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
   });

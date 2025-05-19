@@ -24,6 +24,7 @@ const AddProfilePic = (props: AddProfilePicProps) => {
     imageStyle,
     isFromYourProfile,
     fromOnboarding,
+    handleRemoveProfilePic,
   } = props;
 
   const HeightWidth = {
@@ -44,6 +45,12 @@ const AddProfilePic = (props: AddProfilePicProps) => {
       await updateProfilePic(params, fromOnboarding);
     } catch (error) {}
   };
+
+  const removeProfilePic = () => {
+    handleClose();
+    handleRemoveProfilePic && handleRemoveProfilePic()
+    setProfilePic("");
+  }
 
   return (
     <View style={styles.container}>
@@ -96,6 +103,8 @@ const AddProfilePic = (props: AddProfilePicProps) => {
         profilePic={profilePic}
         setModalVisible={setModalVisible}
         hitUpdateProfileImageApi={hitUpdateProfileImageApi}
+        canRemovePicture={true}
+        removeProfile={removeProfilePic}
       />
     </View>
   );
