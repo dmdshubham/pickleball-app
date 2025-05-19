@@ -550,8 +550,7 @@ export const Labels = {
       note2: 'Hide banners and ads.',
       note3: 'Create multiple private groups.',
       note4: 'Expand search distance to 200 miles. ',
-      note5:
-        "Playoffs for game days <<<<< Hide for now, once we have playoffs done we'll add back in",
+      note5: 'Playoffs for game days',
       note6: 'Enable "Ghost Mode" and stay unsearchable.',
       note7: 'Able to allow only friends to see your availability.',
       note8: 'Add courts and locations.',

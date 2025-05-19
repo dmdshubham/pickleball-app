@@ -380,7 +380,7 @@ export const PlanList = [
   note2,
   note3,
   note4,
-  note5,
+  // note5,  // Hiding for now, once we have playoffs done we'll add back in",
   note6,
   note7,
   note8,
