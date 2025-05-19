@@ -231,11 +231,6 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     }
   };
 
-  // TODO: just for the testing purpose trigger the paywall
-  // time being commenting out and actual functionality will add lateron
-  const openPaywall = async () =>
-    await presentPaywall(currentOffering, PAYWALL_OFFERINGS.BANNER_ADS);
-
   return (
     <View style={styles.container}>
       {loading ? (
@@ -246,9 +241,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           <HorizontalRule style={styles.horizontalRule} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
           {!isSubscribed && (
-            <Pressable onPress={openPaywall}>
               <AdvertiseView />
-            </Pressable>
           )}
 
           <HomeAdBanner />

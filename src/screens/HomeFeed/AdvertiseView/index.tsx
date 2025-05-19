@@ -58,7 +58,7 @@ const AdvertiseView = ({
 
   const openPaywall = () => {
     triggerPaywall({
-      offeringKey: PAYWALL_OFFERINGS.BANNER_ADS,
+      offeringKey: PAYWALL_OFFERINGS.DEFAULT,
       onAlreadySubscribed: () => {
         //TODOITEM
       },
