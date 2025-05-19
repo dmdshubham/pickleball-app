@@ -4,6 +4,7 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  CountInt,
   Dimension,
   Flex,
   FlexDirection,
@@ -296,5 +297,29 @@ export const styles = StyleSheet.create({
   sheetStyle: {
     backgroundColor: Color.chineseBlack,
     paddingTop: Spacing.large3,
+  },
+
+  popupImageContainer: {
+    flex: Flex.flex1,
+    backgroundColor: Color.black,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+  },
+  popupImageWrapper: {
+    width: windowWidth - Spacing.medium1,
+    borderRadius: windowWidth / CountInt.count2,
+    aspectRatio: CountInt.count1,
+    overflow: 'hidden',
+    backgroundColor: Color.chineseSilver,
+  },
+  image: {
+    width: Percentages.hundred,
+    height: Percentages.hundred,
+  },
+  popupImageCloseIcon: {
+    position: Position.absolute,
+    top: Spacing.xxxxLarge2,
+    right: Spacing.large2,
+    zIndex: Spacing.xSmall1,
   },
 });

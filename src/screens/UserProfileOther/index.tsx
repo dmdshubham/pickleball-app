@@ -1,6 +1,13 @@
 /* eslint-disable complexity */
 import React, { useEffect, useState } from 'react';
-import { TouchableOpacity, View, Image, ScrollView } from 'react-native';
+import {
+  TouchableOpacity,
+  View,
+  Image,
+  ScrollView,
+  Pressable,
+  FlatList,
+} from 'react-native';
 import Text from '@components/Text';
 import { styles } from './styles';
 import Header from '@components/Header';
@@ -21,6 +28,7 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Length,
   PAYWALL_OFFERINGS,
   Timeout,
   ToastEnumType,
@@ -78,6 +86,10 @@ import { deletePendingInvite } from '@screens/UserProfile/reducers/deletePending
 import * as screens from '@constants/screens';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { usePaywall } from '@hooks/usePaywall';
+import FullScreenImageModal from '@screens/UserProfile/component/FullScreenImageModal';
+import ListItem from '@components/CourtsList/ListItem';
+import useGetUserLocations from '@redux/hooks/useGetUserLocations';
+import globalStyles from '@styles/globalStyles';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -85,7 +97,7 @@ const UserProfileOther = ({}) => {
   const { sdk, currentUser } = useSendbirdChat();
   const userProps = useUserTrackingProps();
   const route = useRoute();
-  const { userId, routeFrom } = route?.params;
+  const { userId, routeFrom, locationIds } = route?.params;
   const isLoggedinUser = checkIsLoginUser(userId);
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [alertModal, setAlertModal] = useState(false);
@@ -95,8 +107,12 @@ const UserProfileOther = ({}) => {
   const { handleBlockUser } = useBlockUser();
   const { handleUnblockUser } = useUnblockUser();
   const [showIndicator, setShowIndicator] = useState<boolean>(false);
-
   const { loading, getUserProfileDetails } = useGetUserProfile();
+  const {
+    loading: isLocationLoading,
+    getUserLocations,
+    locationData,
+  } = useGetUserLocations();
 
   const { followUser } = useFollowUser();
   const [data, setData] = useState();
@@ -111,6 +127,7 @@ const UserProfileOther = ({}) => {
   const [shareModal, setShareModal] = useState<boolean>(false);
   const [isDuprConnected, setIsDuprConnected] = useState<boolean>(true);
   const { triggerPaywall } = usePaywall();
+  const [isOpenProfilePic, setIsOpenProfilePic] = useState(false);
 
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
@@ -124,6 +141,7 @@ const UserProfileOther = ({}) => {
 
   useEffect(() => {
     fetchUserProfileData();
+    getUserLocations(locationIds);
   }, []);
 
   const fetchUserProfileData = async () => {
@@ -139,7 +157,6 @@ const UserProfileOther = ({}) => {
     setIsBlocked(userDataRes?.is_blocked);
     setShowIndicator(false);
   };
-
   const onPressShare = async () => {
     setSheetVisible(false);
     setTimeout(() => {
@@ -371,12 +388,66 @@ const UserProfileOther = ({}) => {
   const getUserFullName = () => {
     return `${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''} ${data?.name_suffix ?? ''}`;
   };
+  const headerComponent = () => (
+    <>
+      <View
+        style={[
+          styles.adViewContainer,
+          { backgroundColor: Color.transparent },
+        ]}>
+        <DuprMenuItem
+          icon={<DuprDoublesIcon />}
+          count={fixUserDuprRating(
+            isDuprConnected
+              ? data?.dupr_doubles
+              : data?.self_skill_doubles
+                ? data?.self_skill_doubles?.title
+                : 0,
+          )}
+          label={Labels.ratings.Doubles}
+          isSelfRating={!isDuprConnected}
+        />
+        <DuprMenuItem
+          icon={<DuprSinglesIcon />}
+          count={fixUserDuprRating(
+            isDuprConnected
+              ? data?.dupr_singles
+              : data?.self_skill_singles
+                ? data?.self_skill_singles?.title
+                : 0,
+          )}
+          label={Labels.ratings.Singles}
+          isSelfRating={!isDuprConnected}
+        />
+        <DuprMenuItem
+          icon={<DuprSkinySinglesIcon />}
+          count={fixUserDuprRating(
+            data?.self_skill_skinny_singles
+              ? data?.self_skill_skinny_singles?.title
+              : 0,
+          )}
+          label={Labels.ratings.Skinny_Singles}
+          isSelfRating={true}
+        />
+      </View>
+      {locationData?.locations?.length > Length.length0 && (
+        <Text
+          content={'Labels.homeFeed.locations'}
+          fontSize={FontSizes.fontMedium3}
+          fontFamily={Fonts.workSansSemiBold}
+          style={styles.heading}
+        />
+      )}
+    </>
+  );
   return (
     <CommonSafeAreaView style={styles.container}>
-      {!data ||
-        (showIndicator && (
-          <ActivityIndicatorComponent visible={loading || showIndicator} />
-        ))}
+      {
+        <ActivityIndicatorComponent
+          withModal={true}
+          visible={loading || showIndicator || isLocationLoading}
+        />
+      }
       <Header
         goBack={() => handleBack()}
         title={t('Buttons.BACK')}
@@ -386,9 +457,9 @@ const UserProfileOther = ({}) => {
         onPressRightText={() => onPressSetting()}
       />
       {!showIndicator ? (
-        <ScrollView>
-          <View style={styles.semiContainer}>
-            <View style={styles.actionButtons}>
+        <View style={styles.semiContainer}>
+          <View style={styles.actionButtons}>
+            <Pressable onPress={() => setIsOpenProfilePic(true)}>
               <Image
                 source={
                   data?.profile_image
@@ -400,192 +471,161 @@ const UserProfileOther = ({}) => {
                   { borderColor: getUserStatusColor(userStatus) },
                 ]}
               />
+            </Pressable>
 
-              <TouchableOpacity
-                style={[
-                  styles.statusViewContainer,
-                  { backgroundColor: getUserStatusColor(userStatus) },
-                ]}
-                disabled={!isLoggedinUser}
-                onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
-                {getIcon(userStatus, styles.iconPosition)}
-                <Text
-                  content={userStatus}
-                  style={styles.userStatus}
-                  color={
-                    userStatus === 'Labels.setStatus.Resting'
-                      ? Color.white
-                      : Color.black
-                  }
-                />
-              </TouchableOpacity>
-            </View>
-            <View style={styles.addressContainer}>
-              <Text content={getUserFullName()} style={styles.userNameFont} />
+            <TouchableOpacity
+              style={[
+                styles.statusViewContainer,
+                { backgroundColor: getUserStatusColor(userStatus) },
+              ]}
+              disabled={!isLoggedinUser}
+              onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
+              {getIcon(userStatus, styles.iconPosition)}
               <Text
-                content={
-                  data?.dob
-                    ? ' ' + `(${moment().diff(moment(data?.dob), 'years')})`
-                    : ''
+                content={userStatus}
+                style={styles.userStatus}
+                color={
+                  userStatus === 'Labels.setStatus.Resting'
+                    ? Color.white
+                    : Color.black
                 }
-                style={styles.userCountFont}
               />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.addressContainer}>
+            <Text content={getUserFullName()} style={styles.userNameFont} />
+            <Text
+              content={
+                data?.dob
+                  ? ' ' + `(${moment().diff(moment(data?.dob), 'years')})`
+                  : ''
+              }
+              style={styles.userCountFont}
+            />
+          </View>
+          {getAddress() ? (
+            <View style={styles.addressContainer}>
+              <Text content={getAddress()} style={styles.userLocation} />
             </View>
-            {getAddress() ? (
-              <View style={styles.addressContainer}>
-                <Text content={getAddress()} style={styles.userLocation} />
-              </View>
-            ) : null}
-            {userData?.is_friend && userData?.friends_count ? (
-              <View style={styles.friendsCount}>
-                <Text
-                  content={userData?.friends_count ?? 0}
-                  fontFamily={Fonts.workSansMedium}
-                  fontSize={FontSizes.fontMedium1}
-                />
-                <Text
-                  content={` ${t('Labels.exploreScreen.Friends')}`}
-                  fontFamily={Fonts.workSansMedium}
-                  fontSize={FontSizes.fontSmall4}
-                  color={Color.lightGrey}
-                />
-              </View>
-            ) : null}
-            {userData?.is_friend && userData?.friends_since ? (
+          ) : null}
+          {userData?.is_friend && userData?.friends_count ? (
+            <View style={styles.friendsCount}>
               <Text
-                content={`${t('Labels.myAccount.friendSince')} ${formatDate(userData?.friends_since)}`}
-                fontFamily={Fonts.interRegular}
+                content={userData?.friends_count ?? 0}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium1}
+              />
+              <Text
+                content={` ${t('Labels.exploreScreen.Friends')}`}
+                fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontSmall4}
                 color={Color.lightGrey}
               />
-            ) : null}
-            <View style={styles.actionButtons}>
-              {!userData?.friend_request_by_user &&
-              !userData?.friend_request_by_me ? (
-                <TouchableOpacity
-                  onPress={() => handleFollow()}
-                  disabled={userData?.friend_request_by_me}
+            </View>
+          ) : null}
+          {userData?.is_friend && userData?.friends_since ? (
+            <Text
+              content={`${t('Labels.myAccount.friendSince')} ${formatDate(userData?.friends_since)}`}
+              fontFamily={Fonts.interRegular}
+              fontSize={FontSizes.fontSmall4}
+              color={Color.lightGrey}
+            />
+          ) : null}
+          <View style={styles.actionButtons}>
+            {!userData?.friend_request_by_user &&
+            !userData?.friend_request_by_me ? (
+              <TouchableOpacity
+                onPress={() => handleFollow()}
+                disabled={userData?.friend_request_by_me}
+                style={[
+                  userData?.is_friend
+                    ? styles.followButton
+                    : styles.unFollowButton,
+                ]}>
+                <Text
+                  content={
+                    userData?.is_friend
+                      ? t('Buttons.UNFRIEND')
+                      : t('Buttons.FRIEND')
+                  }
                   style={[
                     userData?.is_friend
-                      ? styles.followButton
-                      : styles.unFollowButton,
-                  ]}>
-                  <Text
-                    content={
-                      userData?.is_friend
-                        ? t('Buttons.UNFRIEND')
-                        : t('Buttons.FRIEND')
-                    }
-                    style={[
-                      userData?.is_friend
-                        ? styles.buttonText
-                        : styles.unFollowButtonText,
-                    ]}
-                  />
-                </TouchableOpacity>
-              ) : null}
-              <TouchableOpacity
-                onPress={() => onClickMessage()}
-                style={styles.followButton}>
-                <Text content={t('Buttons.CHAT')} style={styles.buttonText} />
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => setSheetVisible(true)}
-                style={styles.moreButton}>
-                <Text content="•••" />
-              </TouchableOpacity>
-            </View>
-            {userData?.friend_request_by_user ? (
-              <>
-                <Text
-                  content={'Labels.myAccount.receivedRequest'}
-                  style={styles.requestText}
+                      ? styles.buttonText
+                      : styles.unFollowButtonText,
+                  ]}
                 />
-                <View style={styles.actionButtons}>
-                  <Button
-                    title={'Buttons.CONFIRM'}
-                    role={ButtonRole.primary}
-                    onPress={() => confirmFriendRequest(userId)}
-                    titleStyle={[styles.textStyle, { color: Color.black }]}
-                    style={styles.btnStyle}
-                  />
-                  <Button
-                    title={'Buttons.DECLINE'}
-                    role={ButtonRole.transparentContainerYellow}
-                    onPress={() => handleDeclineRequest(userId)}
-                    titleStyle={styles.textStyle}
-                    style={styles.btnStyle}
-                  />
-                </View>
-              </>
+              </TouchableOpacity>
             ) : null}
-            {userData?.friend_request_by_me ? (
-              <>
-                <Text
-                  content={`${t('Labels.myAccount.sentRequestOn')} ${formatDate(userData?.friend_request_date)} `}
-                  style={styles.requestText}
-                />
-                <View style={styles.actionButtons}>
-                  <Button
-                    title={'Buttons.RESEND'}
-                    role={ButtonRole.primary}
-                    onPress={handleResendInvite}
-                    titleStyle={[styles.textStyle, { color: Color.black }]}
-                    style={styles.btnStyle}
-                  />
-                  <Button
-                    title={'Buttons.DELETE'}
-                    role={ButtonRole.transparentContainerYellow}
-                    onPress={() => setShowDeleteModal(true)}
-                    titleStyle={styles.textStyle}
-                    style={styles.btnStyle}
-                  />
-                </View>
-              </>
-            ) : null}
-            <View
-              style={[
-                styles.adViewContainer,
-                { backgroundColor: Color.transparent },
-              ]}>
-              <DuprMenuItem
-                icon={<DuprDoublesIcon />}
-                count={fixUserDuprRating(
-                  isDuprConnected
-                    ? data?.dupr_doubles
-                    : data?.self_skill_doubles
-                      ? data?.self_skill_doubles?.title
-                      : 0,
-                )}
-                label={Labels.ratings.Doubles}
-                isSelfRating={!isDuprConnected}
-              />
-              <DuprMenuItem
-                icon={<DuprSinglesIcon />}
-                count={fixUserDuprRating(
-                  isDuprConnected
-                    ? data?.dupr_singles
-                    : data?.self_skill_singles
-                      ? data?.self_skill_singles?.title
-                      : 0,
-                )}
-                label={Labels.ratings.Singles}
-                isSelfRating={!isDuprConnected}
-              />
-              <DuprMenuItem
-                icon={<DuprSkinySinglesIcon />}
-                count={fixUserDuprRating(
-                  data?.self_skill_skinny_singles
-                    ? data?.self_skill_skinny_singles?.title
-                    : 0,
-                )}
-                label={Labels.ratings.Skinny_Singles}
-                isSelfRating={true}
-              />
-            </View>
+            <TouchableOpacity
+              onPress={() => onClickMessage()}
+              style={styles.followButton}>
+              <Text content={t('Buttons.CHAT')} style={styles.buttonText} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => setSheetVisible(true)}
+              style={styles.moreButton}>
+              <Text content="•••" />
+            </TouchableOpacity>
           </View>
-        </ScrollView>
+          {userData?.friend_request_by_user ? (
+            <>
+              <Text
+                content={'Labels.myAccount.receivedRequest'}
+                style={styles.requestText}
+              />
+              <View style={styles.actionButtons}>
+                <Button
+                  title={'Buttons.CONFIRM'}
+                  role={ButtonRole.primary}
+                  onPress={() => confirmFriendRequest(userId)}
+                  titleStyle={[styles.textStyle, { color: Color.black }]}
+                  style={styles.btnStyle}
+                />
+                <Button
+                  title={'Buttons.DECLINE'}
+                  role={ButtonRole.transparentContainerYellow}
+                  onPress={() => handleDeclineRequest(userId)}
+                  titleStyle={styles.textStyle}
+                  style={styles.btnStyle}
+                />
+              </View>
+            </>
+          ) : null}
+          {userData?.friend_request_by_me ? (
+            <>
+              <Text
+                content={`${t('Labels.myAccount.sentRequestOn')} ${formatDate(userData?.friend_request_date)} `}
+                style={styles.requestText}
+              />
+              <View style={styles.actionButtons}>
+                <Button
+                  title={'Buttons.RESEND'}
+                  role={ButtonRole.primary}
+                  onPress={handleResendInvite}
+                  titleStyle={[styles.textStyle, { color: Color.black }]}
+                  style={styles.btnStyle}
+                />
+                <Button
+                  title={'Buttons.DELETE'}
+                  role={ButtonRole.transparentContainerYellow}
+                  onPress={() => setShowDeleteModal(true)}
+                  titleStyle={styles.textStyle}
+                  style={styles.btnStyle}
+                />
+              </View>
+            </>
+          ) : null}
+          <View style={globalStyles.flex1}>
+            <FlatList
+              ListHeaderComponent={headerComponent}
+              data={locationData?.locations || []}
+              renderItem={({ item }) => <ListItem item={item} isBack={true} />}
+              keyExtractor={court => court.court_id}
+            />
+          </View>
+        </View>
       ) : null}
+
       <AlertModal
         isSheetVisible={alertModal}
         setSheetVisible={setAlertModal}
@@ -595,25 +635,21 @@ const UserProfileOther = ({}) => {
         blockUser={blockUser}
         reportUser={reportUser}
       />
-
       <ReportUserModal
         isSheetVisible={reportModal}
         setSheetVisible={setReportModal}
         reportUser={reportUser}
       />
-
       <ShareLinkModal
         isSheetVisible={shareModal}
         setSheetVisible={setShareModal}
         link={`${UserProfileLink}${userId}`}
         title={Labels.contacts.shareYourProfile}
       />
-
       <ReportSuccessModal
         isSheetVisible={reportSuccessModal}
         setSheetVisible={setReportSuccessModal}
       />
-
       <CommonAlertModal
         setSheetVisible={val => setShowSuccessModal(val)}
         buttonDirection={FlexDirection.column}
@@ -623,7 +659,6 @@ const UserProfileOther = ({}) => {
         onPressFilledButton={() => setShowSuccessModal(false)}
         content="Labels.brackets.youHaveJoinedTheGame"
       />
-
       <CommonAlertModal
         showBlurBackground
         isSheetVisible={showConfirmRequest}
@@ -633,7 +668,6 @@ const UserProfileOther = ({}) => {
         content={'Labels.myAccount.declineRequestMsg'}
         contentStyle={styles.contentStyle}
       />
-
       <CommonAlertModal
         showBlurBackground
         isSheetVisible={showDeleteModal}
@@ -643,12 +677,10 @@ const UserProfileOther = ({}) => {
         content="Labels.myAccount.deleteRequestMsg"
         contentStyle={styles.contentStyle}
       />
-
       <ComingSoonModal
         visible={isComingSoonVisible}
         onRequestClose={() => setIsComingSoonVisible(false)}
       />
-
       <ProfileOptionOthers
         isSheetVisible={isSheetVisible}
         setSheetVisible={setSheetVisible}
@@ -656,6 +688,15 @@ const UserProfileOther = ({}) => {
         onPressShare={onPressShare}
         onPressBlock={onPressBlock}
         isBlocked={isBlocked}
+      />
+      <FullScreenImageModal
+        visible={isOpenProfilePic}
+        onClose={() => setIsOpenProfilePic(false)}
+        imageUri={
+          data?.profile_image
+            ? { uri: data?.profile_image }
+            : CHAT_USER_DEFAULT_PIC
+        }
       />
     </CommonSafeAreaView>
   );

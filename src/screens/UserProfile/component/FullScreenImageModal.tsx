@@ -1,0 +1,33 @@
+import React from 'react';
+import { Modal, View, Image, TouchableOpacity, Pressable } from 'react-native';
+import { CrossIcon } from '@assets/images';
+import { styles } from './styles';
+import { FullImageProps } from './types';
+import { CountInt } from '@constants/common';
+
+const FullScreenImageModal: React.FC<FullImageProps> = ({
+  visible,
+  onClose,
+  imageUri,
+}) => {
+  return (
+    <Modal visible={visible} transparent animationType="fade">
+      <Pressable style={styles.popupImageContainer} onPress={onClose}>
+        <TouchableOpacity
+          style={styles.popupImageCloseIcon}
+          onPress={onClose}
+          hitSlop={CountInt.count10}>
+          <CrossIcon />
+        </TouchableOpacity>
+
+        <View
+          style={styles.popupImageWrapper}
+          onStartShouldSetResponder={() => true}>
+          <Image source={imageUri} style={styles.image} resizeMode="cover" />
+        </View>
+      </Pressable>
+    </Modal>
+  );
+};
+
+export default FullScreenImageModal;

@@ -116,3 +116,8 @@ export const lookupTimezonesAPI = async () => {
   const response = await getData(API_ENDPOINTS.LOOKUP_TIMEZONES);
   return response;
 };
+
+export const getUserLocationsAPI = async (params) => {
+  const response = await getData(`${API_ENDPOINTS.USER_LOCATIONS}?location_ids=${params}`);
+  return response;
+};

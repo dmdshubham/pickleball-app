@@ -77,3 +77,9 @@ export interface FollowingUserType {
   image?: string;
   is_followed?: boolean;
 }
+
+export interface FullImageProps {
+  visible: boolean;
+  onClose: () => void;
+  imageUri: string;
+}
