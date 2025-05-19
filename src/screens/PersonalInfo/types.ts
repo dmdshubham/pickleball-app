@@ -23,6 +23,7 @@ export interface AddProfilePicProps {
   profileEditStyle?: Object;
   imageStyle?: Object;
   fromOnboarding?: boolean;
+  handleRemoveProfilePic?: () => void;
 }
 
 export interface AddBirthdayProps {

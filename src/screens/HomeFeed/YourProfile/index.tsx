@@ -308,6 +308,14 @@ const getCallingId = () => {
       });
     }
   };
+
+  const handleRemoveProfilePic = () => {
+    const params = {
+      profile_image: "",
+    };
+    updateUserDetailAPI(params);
+  }
+
   return (
     <CommonSafeAreaView style={{ backgroundColor: Color.jetBlack }}>
       <ActivityIndicatorComponent visible={loading} />
@@ -328,6 +336,7 @@ const getCallingId = () => {
               profileEditStyle={styles.profileEdit}
               imageStyle={styles.imageStyle}
               isFromYourProfile={true}
+              handleRemoveProfilePic={handleRemoveProfilePic}
             />
             <Text content={'ID'} style={globalStyles.header2} />
             <View

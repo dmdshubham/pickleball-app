@@ -24,6 +24,7 @@ const AddProfilePic = (props: AddProfilePicProps) => {
     imageStyle,
     isFromYourProfile,
     fromOnboarding,
+    handleRemoveProfilePic,
   } = props;
 
   const HeightWidth = {
@@ -47,6 +48,7 @@ const AddProfilePic = (props: AddProfilePicProps) => {
 
   const removeProfilePic = () => {
     handleClose();
+    handleRemoveProfilePic && handleRemoveProfilePic()
     setProfilePic("");
   }
 

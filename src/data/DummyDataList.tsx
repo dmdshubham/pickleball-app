@@ -631,16 +631,22 @@ export const profilePicOPtions = [
   },
   {
     id: '2',
-    icon: <Upload color={Color.arcticLime} height={Height.height24} width={Height.height24} />,
+    icon: (
+      <Upload
+        color={Color.arcticLime}
+        height={Height.height24}
+        width={Height.height24}
+      />
+    ),
     label: 'Buttons.UPLOAD',
     key: Buttons.UPLOAD,
   },
-  // {  // TODO : waiting for BE change
-  //   id: '3',
-  //   icon: <DeleteTrashIcon color={Color.arcticLime} />,
-  //   label: 'Buttons.REMOVE',
-  //   key: Buttons.REMOVE,
-  // },
+  {
+    id: '3',
+    icon: <DeleteTrashIcon color={Color.arcticLime} />,
+    label: 'Buttons.REMOVE',
+    key: Buttons.REMOVE,
+  },
 ];
 
 export const ReportUserReason = [
