@@ -65,14 +65,15 @@ export const updateScoreStyles = StyleSheet.create({
     fontFamily: Fonts.workSansSemiBold,
     fontSize: FontSizes.fontMedium3,
     lineHeight: Spacing.large3,
-    marginBottom:Spacing.large3,
+    marginBottom: Spacing.large3,
   },
   transparentButtonStyle: {
     paddingHorizontal: Spacing.large2,
     paddingVertical: Spacing.small3,
     minHeight: Dimension.xLarge3,
+    marginTop: Spacing.small4,
   },
-  transparentButtonTitleStyle:{
-    textAlign:Alignment.center
-  }
+  transparentButtonTitleStyle: {
+    textAlign: Alignment.center,
+  },
 });

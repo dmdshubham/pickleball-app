@@ -879,6 +879,7 @@ export const playerSearchModalStyles = StyleSheet.create({
   userItemContainer: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
     paddingVertical: Spacing.medium2,
   },
   avatar: {

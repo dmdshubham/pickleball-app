@@ -74,5 +74,6 @@ export const styles = StyleSheet.create({
   },
   transparentButtonTitleStyle: {
     textAlign: Alignment.center,
+    marginTop: Spacing.small4,
   },
 });
