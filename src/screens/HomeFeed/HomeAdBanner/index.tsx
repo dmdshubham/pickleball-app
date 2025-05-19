@@ -5,18 +5,9 @@ import { styles } from './styles';
 import { usePaywall } from '@hooks/usePaywall';
 
 const HomeAdBanner = () => {
-  const { triggerPaywall } = usePaywall();
-  const openPaywall = () => {
-    triggerPaywall({
-      offeringKey: PAYWALL_OFFERINGS.BANNER_ADS,
-      onAlreadySubscribed: () => {
-        //TODOITEM
-      },
-    });
-  };
   return (
     <Pressable 
-      onPress={openPaywall}
+      //onPress={openAdButlerAd} //TODO: redirect this one to adbuteler add
     >
     <Image
       style={styles.adImg}
