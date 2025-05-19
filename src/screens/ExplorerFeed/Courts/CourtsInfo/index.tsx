@@ -20,9 +20,10 @@ import * as screens from '@constants/screens';
 import { CourtsInfoRouteParams } from '../types';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import CourtEdit from '@assets/images/courtEdit';
-import { Height, Timeout, Width } from '@constants/common';
+import { Height, PAYWALL_OFFERINGS, Timeout, Width } from '@constants/common';
 import { Labels } from '@constants/labels';
 import ShareIconNew from '@assets/images/shareIconNew';
+import { usePaywall } from '@hooks/usePaywall';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
@@ -30,10 +31,34 @@ const CourtsInfo = () => {
   const route =
     useRoute<RouteProp<{ params: CourtsInfoRouteParams }, 'params'>>();
   const { courtId, isBack } = route.params;
+  const { triggerPaywall, isSubscribed } = usePaywall();
+  const [chatId, setChatId] = useState('');
+
+  const openPaywall = () => {
+    triggerPaywall({
+      offeringKey: PAYWALL_OFFERINGS.CHAT,
+      onAlreadySubscribed: () => {
+        navigate(screens.GROUP_CHANNEL, {
+          channelUrl: chatId,
+        });
+      },
+      onClose: () => {},
+    });
+  };
 
   const [activeTabId, setActiveTabId] = useState<courtTabId>('details');
   const handleTabPress = (tabId: TabId) => {
-    setActiveTabId(tabId);
+    if (tabId == 'chat') {
+      if (isSubscribed) {
+        navigate(screens.GROUP_CHANNEL, {
+          channelUrl: chatId,
+        });
+      } else {
+        openPaywall(tabId);
+      }
+    } else {
+      setActiveTabId(tabId);
+    }
   };
 
   const [isEditEnable, setIsEditEnable] = useState(false);
@@ -45,6 +70,7 @@ const CourtsInfo = () => {
         return (
           <CourtDetail
             activeTabId={activeTabId}
+            setChatId={setChatId}
             setIsEditEnable={setIsEditEnable}
             setIsShareEnable={setIsShareEnable}
           />
