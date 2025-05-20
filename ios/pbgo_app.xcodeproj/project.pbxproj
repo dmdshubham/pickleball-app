@@ -924,11 +924,9 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "pbgo_app-DevDebug.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
+				DEVELOPMENT_TEAM = 35RFFTDM8L;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Dev-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "PickleballGo Dev";
@@ -945,7 +943,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Love Behl Dev PickleballDev";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -960,11 +957,9 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "pbgo_app-Dev.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
+				DEVELOPMENT_TEAM = A7FZ282VS8;
 				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Dev-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "PickleballGo Dev";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -980,7 +975,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Love Behl Dev PickleballDev";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};

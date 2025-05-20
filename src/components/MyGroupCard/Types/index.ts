@@ -40,6 +40,12 @@ export interface MyGroupFriendProps {
   self_skill_skinny_singles: string;
 }
 
+export interface MyGroupFriendListProps {
+  item: MyGroupFriendProps;
+  noRightButton?: boolean;
+  isGroup: boolean;
+}
+
 export interface MyGroupCardProps extends MyGroupItemProps {
   imageViewStyle?: ViewStyle;
   logoStyle?: ImageStyle;
