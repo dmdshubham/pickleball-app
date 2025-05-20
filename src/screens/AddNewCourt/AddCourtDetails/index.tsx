@@ -111,14 +111,13 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   }, []);
 
   const openPaywall = (item: Item) => {
-    console.log('openPaywall', item);
     triggerPaywall({
       offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
       onAlreadySubscribed: () => {
         onDetailsChange({ type: t(item?.id || '') });
       },
       onClose: () => {
-        onDetailsChange({ type: 'Public' });
+        onDetailsChange({ type: t('Public') });
       },
     });
   };
