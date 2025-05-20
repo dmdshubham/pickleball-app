@@ -123,7 +123,7 @@ const PickupCreatedGames = () => {
       } catch (error) {
         console.error('Polling error:', error);
       }
-    }, Timeout.timeout10Sec);
+    }, Timeout.timeout5Sec);
 
     return () => clearInterval(interval);
   }, [
