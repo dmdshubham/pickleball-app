@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import {
   Camera,
@@ -41,6 +41,7 @@ const ScanQRCodeComponent = ({
   const [hasScanned, setHasScanned] = useState<boolean>(false);
   const [isPermissionRequested, setIsPermissionRequested] =
     useState<boolean>(false);
+  const [canRenderCamera, setCanRenderCamera] = useState<boolean>(false);
 
   const device = useCameraDevice(CameraTypeEnum.back);
 
@@ -58,6 +59,16 @@ const ScanQRCodeComponent = ({
       return () => clearTimeout(timer);
     }
   }, [isVisible, hasScanned]);
+
+  useEffect(() => {
+    let timeout: ReturnType<typeof setTimeout>;
+    if (isVisible) {
+      timeout = setTimeout(() => setCanRenderCamera(true), Timeout.timeout200);
+    } else {
+      setCanRenderCamera(false);
+    }
+    return () => clearTimeout(timeout);
+  }, [isVisible]);
 
   const codeScanner = useCodeScanner({
     codeTypes: ['qr', 'ean-13'],
@@ -99,7 +110,7 @@ const ScanQRCodeComponent = ({
             />
           </TouchableOpacity>
         </View>
-        {device == null ? null : (
+        {device == null || !hasPermission || !canRenderCamera ? null : (
           <>
             <View style={scanQRStyles.scannerContainer}>
               <View>
