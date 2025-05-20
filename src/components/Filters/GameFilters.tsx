@@ -15,6 +15,9 @@ import { filterGameTypeOptions } from '../../data/DummyDataList';
 import MultiSliderComponent from '@components/MultiSlider';
 import ToggleOptions from '@screens/BracketBuilder/components/ToggleOption';
 import FilterHeader from './FilterHeader';
+import { usePaywall } from '@hooks/usePaywall';
+import { PAYWALL_OFFERINGS } from '@constants/common';
+
 const GameFilters = ({
   handleClose,
   sliderValue,
@@ -29,6 +32,7 @@ const GameFilters = ({
   setIsDuprCountMatches,
 }: GameFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
+  const { triggerPaywall } = usePaywall();
 
   useEffect(() => {
     const timer = setTimeout(
@@ -49,6 +53,19 @@ const GameFilters = ({
   const handleSelectedGameTypes = useCallback(gameId => {
     setSelectedGameTypes(gameId);
   }, []);
+
+  const handleSliderChange = async (value: number) => {
+    if (value > SliderValues.PAYWALL_VALUE) {
+      triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
+        onAlreadySubscribed: () => {
+          setSliderValue(value);
+        },
+      });
+    } else {
+      setSliderValue(value);
+    }
+  };
 
   return (
     <ModalView onRequestClose={handleClose}>
@@ -74,7 +91,7 @@ const GameFilters = ({
                 min={SliderValues.MIN}
                 max={SliderValues.MAX}
                 sliderValue={sliderValue}
-                onValueChange={setSliderValue}
+                onValueChange={handleSliderChange}
                 initialValue={SliderValues.DEFAULT}
                 step={SliderValues.STEP}
               />
