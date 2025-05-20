@@ -70,7 +70,12 @@ const getRandomSVG = () => {
   return randomSVG[randomIndex];
 };
 
-const CourtDetail = ({ setIsEditEnable, activeTabId, setIsShareEnable }) => {
+const CourtDetail = ({
+  setIsEditEnable,
+  activeTabId,
+  setIsShareEnable,
+  setChatId,
+}) => {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<any>>();
   const { updateStatus, getStatus, loading } = useUserStatus();
@@ -134,6 +139,7 @@ const CourtDetail = ({ setIsEditEnable, activeTabId, setIsShareEnable }) => {
       try {
         const data = await getLocationByID(courtId);
         const locationData = data?.location?.[0];
+        setChatId(locationData?.channel_url);
         setCourtDetails(locationData);
         setCourtLocation({
           latitude: locationData?.latitude,
