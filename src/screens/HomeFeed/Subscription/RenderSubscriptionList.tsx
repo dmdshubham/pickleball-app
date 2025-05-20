@@ -24,6 +24,8 @@ import { useTranslation } from 'react-i18next';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { useSubscriptionInfo } from '@hooks/useSubscriptionInfo';
 import { useFocusEffect } from '@react-navigation/native';
+import { isAndroid } from '@constants/platform';
+import { Links } from '@constants/links';
 
 const RenderSubscriptionList = ({
   label,
@@ -131,7 +133,11 @@ const RenderSubscriptionList = ({
 
   const handleCancelSubscription = async () => {
     try {
-      const result = await Purchases.showManageSubscriptions();
+      if (isAndroid) {
+        await Linking.openURL(Links.PLAY_STORE_SUBSCRIPTION);
+      } else {
+        await Purchases.showManageSubscriptions();
+      }
     } catch (error: any) {
       sentryCaptureException(error?.message, sentryEvents.CANCEL_SUBSCRIPTION);
     }
