@@ -261,14 +261,7 @@ const Friends = () => {
           />
           <Text
             style={styles.details}
-            content={getLocationAndTime(
-              item?.city,
-              item?.state,
-              item?.time_ago_hours,
-              item?.state_abbreviation,
-              item?.country,
-              item?.country_abbreviation
-            )}
+            content={getLocationAndTime(item)}
           />
         </TouchableOpacity>
         <TouchableOpacity

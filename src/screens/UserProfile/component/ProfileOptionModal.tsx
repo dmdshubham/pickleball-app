@@ -4,13 +4,13 @@ import { FlatList, View, TouchableOpacity, Image } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { FriendOption } from '../../../data/DummyDataList';
-import { Alignment, Color, ProfileEnum } from '@constants/common';
+import { Alignment, ProfileEnum } from '@constants/common';
 import { ProfileOptionModalProps } from './types';
 import { useTranslation } from 'react-i18next';
 import { CrossIcon, DefaultUserImg } from '@assets/images';
 import Palette from '@screens/Chats/theme/Palette';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
-import { timeAgoShort } from '@utils/commonUtils';
+import { getUserAddress, timeAgoShort } from '@utils/commonUtils';
 
 const ProfileOptionModal = ({
   isSheetVisible,
@@ -76,34 +76,15 @@ const ProfileOptionModal = ({
   };
 
   const getAddress = () => {
-    const getFormattedAddress = (
-      city?: string,
-      state?: string,
-      country?: string,
-    ) => {
-      const parts = [];
-      if (city) {
-        parts.push(city);
-      }
-      if (state) {
-        parts.push(state);
-      }
-      if (country) {
-        parts.push(country);
-      }
-      const address = parts.join(', ');
-
+    const getFormattedAddress = (userInfo: any) => {
+      const address = getUserAddress(userInfo)
       const time = selectedItem?.time_ago_hours
         ? timeAgoShort(selectedItem?.time_ago_hours)
         : 'now';
 
       return address ? `${address} • ${time}` : time;
     };
-    return getFormattedAddress(
-      selectedItem?.city ? selectedItem?.city : '',
-      selectedItem?.state ? selectedItem?.state_abbreviation : '',
-      selectedItem?.country ? selectedItem?.country_abbreviation : '',
-    );
+    return getFormattedAddress(selectedItem)
   };
 
   return (

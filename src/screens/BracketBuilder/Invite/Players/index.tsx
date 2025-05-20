@@ -7,7 +7,6 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-
 import { CHAT_USER_DEFAULT_PIC, CrossIcon, Search } from '@assets/images';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
@@ -21,7 +20,6 @@ import {
   PointValue,
   Timeout,
 } from '@constants/common';
-
 import PaginationFooter from '@components/PaginationFooter';
 import { Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
@@ -32,13 +30,13 @@ import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { t } from 'i18next';
 import { FontWeight } from '../../../../constants/common';
-import { FriendsGameInviteProps } from '../types';
 import { friendListStyles } from './styles';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
 import { useDispatch } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { getUserAddress } from '@utils/commonUtils';
 
 const InvitePlayers = ({
   route,
@@ -198,13 +196,7 @@ const InvitePlayers = ({
           />
           <Text content={item?.phone} fontSize={FontSizes.fontSmall4} />
           <Text
-            content={
-              item?.city +
-              (item?.city ? ', ' : '') +
-              item?.state_abbreviation +
-              (item?.state_abbreviation ? ', ' : '') +
-              item?.country_abbreviation
-            }
+            content={getUserAddress(item)}
             style={playerSearchModalStyles.cityDetail}
           />
           <Text

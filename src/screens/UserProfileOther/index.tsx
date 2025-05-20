@@ -47,6 +47,7 @@ import {
   fixUserDuprRating,
   formatDate,
   getStatusNameById,
+  getUserAddress,
   getUserStatusColor,
 } from '@utils/commonUtils';
 import {
@@ -307,30 +308,6 @@ const UserProfileOther = ({}) => {
       return <OnTheCourt extraStyle={extraStyle} />;
     }
   };
-  const getAddress = () => {
-    var completeAddress = '';
-    if (data) {
-      const {
-        city = '',
-        state_abbreviation = '',
-        country_abbreviation = '',
-      } = data;
-      if (city) {
-        completeAddress += city;
-      }
-      if (state_abbreviation) {
-        completeAddress += completeAddress
-          ? `, ${state_abbreviation}`
-          : state_abbreviation;
-      }
-      if (country_abbreviation) {
-        completeAddress += completeAddress
-          ? `, ${country_abbreviation}`
-          : country_abbreviation;
-      }
-    }
-    return completeAddress;
-  };
 
   const confirmFriendRequest = (id?: string) => {
     const params = {
@@ -503,9 +480,9 @@ const UserProfileOther = ({}) => {
               style={styles.userCountFont}
             />
           </View>
-          {getAddress() ? (
+          {getUserAddress(data) ? (
             <View style={styles.addressContainer}>
-              <Text content={getAddress()} style={styles.userLocation} />
+              <Text content={getUserAddress(data)} style={styles.userLocation} />
             </View>
           ) : null}
           {userData?.is_friend && userData?.friends_count ? (

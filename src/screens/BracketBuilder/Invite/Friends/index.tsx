@@ -38,8 +38,8 @@ import { FontWeight } from '../../../../constants/common';
 import { friendListStyles } from '../Players/styles';
 import { useDispatch } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
-import { rf } from '@utils/commonUtils';
-import { checkChar, sanitizeText } from '@screens/AddNewCourt/utils';
+import { getUserAddress, rf } from '@utils/commonUtils';
+import { sanitizeText } from '@screens/AddNewCourt/utils';
 
 const InviteFriends = ({
   route,
@@ -210,13 +210,7 @@ const InviteFriends = ({
             <Text content={item?.phone} fontSize={FontSizes.fontSmall4} />
           )}
           <Text
-            content={
-              item?.city +
-              (item?.city ? ', ' : '') +
-              item?.state_abbreviation +
-              (item?.state_abbreviation ? ', ' : '') +
-              item?.country_abbreviation
-            }
+            content={getUserAddress(item)}
             style={playerSearchModalStyles.cityDetail}
           />
           <Text
