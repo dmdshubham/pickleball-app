@@ -25,6 +25,7 @@ import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { useSubscriptionInfo } from '@hooks/useSubscriptionInfo';
 import { useFocusEffect } from '@react-navigation/native';
 import { isAndroid } from '@constants/platform';
+import { Links } from '@constants/links';
 
 const RenderSubscriptionList = ({
   label,
@@ -133,7 +134,7 @@ const RenderSubscriptionList = ({
   const handleCancelSubscription = async () => {
     try {
       if (isAndroid) {
-        await Linking.openURL('https://play.google.com/store/account/subscriptions');
+        await Linking.openURL(Links.PLAY_STORE_SUBSCRIPTION);
       } else {
         await Purchases.showManageSubscriptions();
       }
