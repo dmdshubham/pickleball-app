@@ -15,7 +15,9 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
     flex: Dimension.xxxxSmall2,
   },
-  listView: {},
+  listView: {
+    height: Percentages.hundred
+  },
   hrFlex: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,

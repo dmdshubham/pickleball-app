@@ -35,7 +35,6 @@ const CustomSearch = ({
   searchData,
   setIsLocationSelected,
   placeholder = 'Placeholders.SEARCH_LOOKING_TO_PLAY',
-  fromFindNewFriend
 }: LocationFilterProps) => {
   const googlePlacesRef = useRef(null);
   const [inputText, setInputText] = useState('');
@@ -149,17 +148,7 @@ const CustomSearch = ({
       <View style={styles.headerContainer}>
         <View style={{ width: Percentages.percent85 }}>
           <View style={styles.suggestionsContainer}>
-            {fromFindNewFriend ? 
-            <SearchBar
-              searchText={searchData}
-              handleSearch={setSearchText}
-              placeHolder={`${t('Labels.contacts.searchByName')}`}
-              autoFocus={true}
-              isNumberAccept={true}
-              style={styles.searchBox}
-              titleStyle={styles.searchTitle}
-            />: 
-           googlePlacesAutocomplete }
+            {googlePlacesAutocomplete}
           </View>
         </View>
         <View style={styles.viewIconContainer}>
