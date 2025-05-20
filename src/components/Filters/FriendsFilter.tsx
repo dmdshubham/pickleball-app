@@ -14,6 +14,8 @@ import { GenderOptions } from '../../data/DummyDataList';
 import MultiSliderComponent from '@components/MultiSlider';
 import { FriendsFiltersProps } from './types';
 import FilterHeader from './FilterHeader';
+import { usePaywall } from '@hooks/usePaywall';
+import { PAYWALL_OFFERINGS } from '@constants/common';
 
 const FriendsFilters = ({
   handleClose,
@@ -27,6 +29,7 @@ const FriendsFilters = ({
   setRatingRange,
 }: FriendsFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
+  const { triggerPaywall } = usePaywall();
 
   useEffect(() => {
     const timer = setTimeout(
@@ -45,6 +48,19 @@ const FriendsFilters = ({
   const handleSelectedGender = useCallback(item => {
     setSelectedGender(item);
   }, []);
+
+  const handleSliderChange = async (value: number) => {
+      if (value > SliderValues.PAYWALL_VALUE) {
+        triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
+          onAlreadySubscribed: () => {
+            setSliderValue(value);
+          },
+        });
+      } else {
+        setSliderValue(value);
+      }
+    };
 
   return (
     <ModalView onRequestClose={handleClose}>
@@ -70,7 +86,7 @@ const FriendsFilters = ({
                 min={SliderValues.MIN}
                 max={SliderValues.MAX}
                 sliderValue={sliderValue}
-                onValueChange={setSliderValue}
+                onValueChange={handleSliderChange}
                 initialValue={SliderValues.DEFAULT}
                 step={SliderValues.STEP}
               />

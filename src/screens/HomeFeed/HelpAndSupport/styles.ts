@@ -10,6 +10,7 @@ import {
   FontSizes,
   Height,
   Percentages,
+  Position,
   POSITION,
   Spacing,
 } from '@constants/common';
@@ -37,10 +38,11 @@ export const styles = StyleSheet.create({
     paddingBottom: Spacing.medium4,
   },
   saveStyle: {
-    width: Percentages.hundred,
     alignSelf: Alignment.center,
-    backgroundColor: Color.black,
-    marginTop: Spacing.xxxLarge2,
+    position: Position.absolute,
+    bottom: Spacing.medium4,
+    right: Spacing.medium4,
+    left: Spacing.medium4,
   },
   bottomLabel: {
     fontFamily: Fonts.interRegular,

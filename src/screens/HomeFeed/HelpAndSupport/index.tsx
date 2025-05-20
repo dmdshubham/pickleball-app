@@ -123,18 +123,6 @@ const HelpAndSupport = () => {
                   : Labels.myAccount.supportHandle
               }
             />
-            <View style={styles.saveStyle}>
-              <Button
-                title={'Buttons.SUBMIT'}
-                role={ButtonRole.primary}
-                color={Color.white}
-                onPress={() =>
-                  supportVal?.trim()?.length > CountInt.count1
-                    ? handleSubmit()
-                    : setSupportError(t('Labels.myAccount.supportError'))
-                }
-              />
-            </View>
             <AlertModal
               isSheetVisible={alertModal}
               setSheetVisible={setAlertModal}
@@ -153,6 +141,18 @@ const HelpAndSupport = () => {
           </View>
         </ScrollView>
       </TouchableWithoutFeedback>
+      <View style={styles.saveStyle}>
+        <Button
+          title={'Buttons.SUBMIT'}
+          role={ButtonRole.primary}
+          color={Color.white}
+          onPress={() =>
+            supportVal?.trim()?.length > CountInt.count1
+              ? handleSubmit()
+              : setSupportError(t('Labels.myAccount.supportError'))
+          }
+        />
+      </View>
       <ActivityIndicatorComponent
         style={{
           ...StyleSheet.absoluteFillObject,

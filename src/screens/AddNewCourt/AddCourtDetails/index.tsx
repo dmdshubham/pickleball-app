@@ -111,29 +111,25 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   }, []);
 
   const openPaywall = (item: Item) => {
-    console.log("openPaywall", item)
     triggerPaywall({
       offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
       onAlreadySubscribed: () => {
         onDetailsChange({ type: t(item?.id || '') });
       },
       onClose: () => {
-        console.log("onClose called")
-        onDetailsChange({ type: 'Public'});
+        onDetailsChange({ type: t('Public') });
       },
     });
   };
 
   const handleCourtType = useCallback(
     async (item: Item) => {
-        if(isSubscribed){
-          onDetailsChange({ type: t(item?.id || '') });
-        }
-        else {
-          openPaywall(item)
-          onDetailsChange({ type: t('Public') });
-      } 
-      
+      if (isSubscribed) {
+        onDetailsChange({ type: t(item?.id || '') });
+      } else {
+        openPaywall(item);
+        onDetailsChange({ type: t('Public') });
+      }
     },
     [onDetailsChange, t, isSubscribed],
   );
