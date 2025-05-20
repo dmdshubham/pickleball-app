@@ -196,12 +196,27 @@ const UserProfile = ({}) => {
     }
   }, [status, data]);
   const isFocused = useIsFocused();
+
   useEffect(() => {
     if (data) {
       setDuprId(data?.dupr_id);
-      setDuprSingles(data?.dupr_singles);
-      setDuprDoubles(data?.dupr_doubles);
-      setDuprSkinnySinglesRating(data?.skinny_singles_rating);
+      setDuprSingles(
+        fixUserDuprRating(
+          data?.dupr_id ? data?.dupr_singles : data?.self_skill_singles?.title,
+        ),
+      );
+      setDuprDoubles(
+        fixUserDuprRating(
+          data?.dupr_id ? data?.dupr_doubles : data?.self_skill_doubles?.title,
+        ),
+      );
+      setDuprSkinnySinglesRating(
+        fixUserDuprRating(
+          data?.skinny_singles_rating
+            ? data?.skinny_singles_rating
+            : data?.self_skill_skinny_singles?.title,
+        ),
+      );
     }
   }, [data]);
   const { getUserDetailAPI } = useGetUserDetails();
