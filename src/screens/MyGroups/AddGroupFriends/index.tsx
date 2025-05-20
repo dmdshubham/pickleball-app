@@ -79,7 +79,7 @@ const AddGroupsFriends = () => {
   }: {
     item: MyGroupFriendProps;
     index: number;
-  }) => <MyGroupFriend {...item} key={index} isGroup={false} />;
+  }) => <MyGroupFriend item={item} key={index} isGroup={false} />;
 
   return (
     <View style={MyGroupsStyles.container}>
