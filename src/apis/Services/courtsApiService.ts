@@ -131,3 +131,8 @@ export const getCourtPlayers = async (playerIds: string) => {
   );
   return response;
 };
+
+export const getOwnedCourtCount = async () => {
+  const response = await getData(`${API_ENDPOINTS.OWNED_COURT_COUNT}`);
+  return response;
+};
