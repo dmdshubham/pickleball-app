@@ -65,7 +65,12 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
     item: MyGroupFriendProps;
     index: number;
   }) => (
-    <MyGroupFriend {...item} key={index} isGroup={false} noRightButton={true} />
+    <MyGroupFriend
+      item={item}
+      key={index}
+      isGroup={false}
+      noRightButton={true}
+    />
   );
 
   return (
