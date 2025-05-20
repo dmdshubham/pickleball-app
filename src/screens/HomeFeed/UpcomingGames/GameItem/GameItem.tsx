@@ -15,6 +15,7 @@ import { CountInt, windowWidth } from '@constants/common';
 import {
   getPickupGameFormat,
   getTimeWithCurrentTimeZone,
+  getUserAddress,
 } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { GAME_DETAILS } from '@constants/screens';
@@ -77,14 +78,8 @@ const GameItem: React.FC<GameItemProps> = ({
   category_id,
   past_game_days,
 }) => {
-  const city = location_details?.city || '';
-  const state_abbreviation = location_details?.state_abbreviation || '';
-  const country_abbreviation = location_details?.country_abbreviation || '';
 
-  const locationString = [city, state_abbreviation, country_abbreviation]
-    .filter(Boolean)
-    .join(', ');
-
+  const locationString = getUserAddress(location_details);
   return (
     <Pressable
       onPress={() => {
