@@ -140,12 +140,7 @@ const YourProfile = () => {
     val: boolean,
     setValue: React.Dispatch<React.SetStateAction<boolean>>,
   ) => {
-    
-    if(isSubscribed && !val){
       setValue(val)
-    }else{
-      triggerPaywall({offeringKey:PAYWALL_OFFERINGS.SHOW_PUBLIC})
-    }
   };
 
   const handleEdit = () => {
