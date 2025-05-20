@@ -10,7 +10,7 @@ import { styles } from './styles';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
-import { fixUserDuprRating } from '@utils/commonUtils';
+import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
 
 const MyGroupFriend: React.FC<
   MyGroupFriendProps & { isGroup: boolean; noRightButton: boolean }
@@ -117,15 +117,9 @@ const MyGroupFriend: React.FC<
             style={styles.name}
             content={`${item.first_name} ${item.last_name}`}
           />
-          {item?.state || item?.country_abbreviation ? (
+          {getUserAddress(item) ? (
             <Text
-              content={
-                item?.state && item?.country_abbreviation
-                  ? `${item?.state}, ${item?.country_abbreviation}`
-                  : item?.state
-                    ? item?.state
-                    : ''
-              }
+              content={getUserAddress(item)}
               style={styles.details}
               numberOfLines={CountInt.count1}
             />
