@@ -47,19 +47,17 @@ export const getFollowersList = async (id: string, currentPage: number) => {
 export const getSearchUserList = async (
   search: string,
   page = 1,
-  limit = 15,
+  filterParams: string,
 ) => {
+  let url = `${API_ENDPOINTS.GET_SEARCH_LIST}?page=${page}&limit=15`;
   if (search) {
-    const response = await getData(
-      `${API_ENDPOINTS.GET_SEARCH_LIST}?query=${search}&page=${page}&limit=${limit}`,
-    );
-    return response;
-  } else {
-    const response = await getData(
-      `${API_ENDPOINTS.GET_SEARCH_LIST}?page=${page}&limit=${limit}`,
-    );
-    return response;
+    url += `&query=${search}`;
   }
+  if (filterParams) {
+    url += filterParams;
+  }
+  const response = await getData(url);
+  return response;
 };
 
 interface SearchParams {

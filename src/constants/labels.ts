@@ -601,7 +601,7 @@ export const Labels = {
     noLimit: 'No limit',
   },
   gameInvite: {
-    SearchName: 'Search name',
+    SearchName: 'Search by name',
     SearchContact: 'Search my contacts',
     Friends: 'Friends',
     InviteLink: 'Invite link',
@@ -803,7 +803,7 @@ export const Labels = {
     playersNumber: '17 Players',
     optOut: 'Opt Out',
     sendInvites: 'Send Invites',
-    searchName: 'Search Name',
+    searchName: 'Search by name',
     playingText:
       'No players currently marked as playing. Click "Invite players" above to add players.',
     notPlayingText: 'No players currently marked as Not Playing.',

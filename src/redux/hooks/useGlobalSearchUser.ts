@@ -12,10 +12,11 @@ const useGlobalSearchUser = () => {
   const [page, setPage] = useState(1);
   const [hasMoreData, setHasMoreData] = useState(false);
   const [currentSearchText, setCurrentSearchText] = useState('');
+  const [filterParams, setFilterParams] = useState('');
 
-  const fetchUserData = async (searchText: string, currentPage: number) => {
+  const fetchUserData = async (searchText: string, currentPage: number, filterParams: string) => {
     try {
-      const response = await getSearchUserList(searchText, currentPage);
+      const response = await getSearchUserList(searchText, currentPage, filterParams);
       const isFirstPage = currentPage === 1;
 
       setSearchData(prevData => ({
@@ -46,14 +47,20 @@ const useGlobalSearchUser = () => {
     const delayDebounce = setTimeout(() => {
       setLoading(true);
       setPage(1);
-      fetchUserData(currentSearchText, 1);
+      fetchUserData(currentSearchText, 1, filterParams);
     }, 700);
     return () => clearTimeout(delayDebounce);
   }, [currentSearchText]);
 
   useEffect(() => {
+    if(filterParams)
+      setLoading(true);
+      fetchUserData(currentSearchText, 1, filterParams);
+  }, [filterParams]);
+
+  useEffect(() => {
     if (page > 1) {
-      fetchUserData(currentSearchText, page);
+      fetchUserData(currentSearchText, page, filterParams);
     }
   }, [page]);
 
@@ -66,6 +73,7 @@ const useGlobalSearchUser = () => {
     hasMoreData,
     setCurrentSearchText,
     fetchUserData,
+    setFilterParams,
   };
 };
 

@@ -51,7 +51,7 @@ import ComingSoonModal from '@components/ComingSoonModal';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import { FindNewFriendsProps } from './types';
 
-const FriendsFeed = ({setSliderValueToDropdown}: FindNewFriendsProps) => {
+const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
@@ -68,6 +68,8 @@ const FriendsFeed = ({setSliderValueToDropdown}: FindNewFriendsProps) => {
     useState<boolean>(false);
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<boolean>(null);
+  const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
+  const [searchText, setSearchText] = useState<string>('');
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
   });
@@ -78,6 +80,7 @@ const FriendsFeed = ({setSliderValueToDropdown}: FindNewFriendsProps) => {
     loadMoreUser,
     loadingMore,
     hasMoreData,
+    setFilterParams,
     setCurrentSearchText,
   } = useGlobalSearchUser();
 
@@ -100,29 +103,32 @@ const FriendsFeed = ({setSliderValueToDropdown}: FindNewFriendsProps) => {
     }
   };
   // TODO this code will requred in next sprint
-  // const getFilterParams = () => {
-  //   let filterParam = '';
-  //   if (selectedGender?.length) {
-  //     filterParam += `&gender=${selectedGender[0]}`;
-  //   }
-  //   if (ageRange?.length) {
-  //     filterParam += `&age_from=${ageRange[0]}&age_to=${ageRange[1]}`;
-  //   }
-  //   if (ratingRange?.length) {
-  //     filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
-  //   }
-  //   return filterParam;
-  // };
+  const getFilterParams = () => {
+    let filterParam = `&radius=${sliderValue}`;
+    if (searchText && !isLocationSelected) {
+      filterParam += `&query=${searchText}`;
+    }
+    if (selectedGender?.length) {
+      filterParam += `&gender=${selectedGender[0]}`;
+    }
+    if (ageRange?.length) {
+      filterParam += `&age_from=${ageRange[0]}&age_to=${ageRange[1]}`;
+    }
+    if (ratingRange?.length) {
+      filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
+    }
+    return filterParam;
+  };
 
-  // const getFilteredPlayerLookingToPlay = (pageNum = CountInt.count1) => {
-  //   const filterParam = getFilterParams();
-  //   getFriendsLookingToPlay({
-  //     lat: location?.latitude,
-  //     long: location?.longitude,
-  //     page: pageNum,
-  //     filterParam,
-  //   });
-  // };
+  const handleSearchText = (text: string) => {
+    if(isLocationSelected){
+      setCurrentSearchText("")
+    }
+    else{
+      setSearchText(text)
+      setCurrentSearchText(text)
+    }
+  }
 
   const handleLoadMore = () => {
     if (hasMoreData && !loadingMore) {
@@ -136,6 +142,15 @@ const FriendsFeed = ({setSliderValueToDropdown}: FindNewFriendsProps) => {
   };
   const mapLocation = selectedLocation ? selectedLocation : location;
 
+  useEffect(()=>{
+    if(mapLocation){
+      const latitude = mapLocation?.latitude;
+      const longitude = mapLocation?.longitude;
+      const locationFilter = `&lat=${latitude}&long=${longitude}`
+      setFilterParams(locationFilter)
+    }
+  },[selectedLocation, mapLocation])
+
   const listViewContent = () => (
     <View style={styles.listView}>
       <TouchableOpacity onPress={() => setShowComingSoonModal(true)}>
@@ -148,6 +163,9 @@ const FriendsFeed = ({setSliderValueToDropdown}: FindNewFriendsProps) => {
           style={styles.marginLeft16}
         />
       </TouchableOpacity>
+      {loading ? (
+        <ActivityIndicatorComponent visible={loading} withModal={false} />
+      ) : (
       <FlatList
         style={globalStyles.marginTop16}
         data={searchData?.data ? searchData.data : []}
@@ -179,11 +197,14 @@ const FriendsFeed = ({setSliderValueToDropdown}: FindNewFriendsProps) => {
         onEndReached={handleLoadMore}
         onEndReachedThreshold={PointValue.point8}
       />
+    )}
     </View>
   );
 
   const handleClose = () => {
     setIsVisiblePlayerFilter(false);
+    const filterParam = getFilterParams();
+    setFilterParams(filterParam);
   };
 
   const handleSliderValue = (value: number): void => {
@@ -235,19 +256,17 @@ const FriendsFeed = ({setSliderValueToDropdown}: FindNewFriendsProps) => {
   return (
     <View style={styles.container}>
       <CustomSearch
+        handleLocationSelect={handleLocationSelect}
         toggleFilter={() => {
           setIsVisiblePlayerFilter(true);
         }}
         isFilterOpen={isVisiblePlayerFilter}
         toggleListOrMapView={setIsListView}
         isListView={isListView}
-        setSearchText={setCurrentSearchText}
-        searchText={searchData}
+        setSearchText={handleSearchText}
+        setIsLocationSelected={setIsLocationSelected}
         placeholder={'Labels.exploreScreen.SearchFriends'}
-        fromFindNewFriend={true}
       />
-
-      <ActivityIndicatorComponent visible={loading} withModal={true} />
       <View style={styles.marginTop24}>
         {isListView ? listViewContent() : mapViewContent()}
 
