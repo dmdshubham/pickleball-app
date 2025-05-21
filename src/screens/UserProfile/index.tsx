@@ -34,6 +34,7 @@ import {
   ChatEnum,
   Color,
   CountInt,
+  Durations,
   FlexDirection,
   Height,
   PAYWALL_OFFERINGS,
@@ -411,6 +412,8 @@ const UserProfile = ({}) => {
               ShowGlobalToast(
                 response?.payload?.response?.message,
                 ToastEnumType.success,
+                Durations.High,
+                ToastEnumType.modal,
               );
             }
           })
@@ -424,6 +427,8 @@ const UserProfile = ({}) => {
               ShowGlobalToast(
                 'Alert.groupJoinedMessage',
                 ToastEnumType.success,
+                Durations.High,
+                ToastEnumType.modal,
               );
             }
           })
@@ -434,7 +439,12 @@ const UserProfile = ({}) => {
         dispatch(joinCourtById(courtJoinCode))
           .then(response => {
             if (response?.meta?.requestStatus === Status.FULLFILLED) {
-              ShowGlobalToast(response.payload?.message, ToastEnumType.success);
+              ShowGlobalToast(
+                response.payload?.message,
+                ToastEnumType.success,
+                Durations.High,
+                ToastEnumType.modal,
+              );
             }
           })
           .finally(() => setShowIndicator(false));

@@ -507,6 +507,7 @@ export enum Durations {
   Low = 500,
   Intermidiate = 1000,
   High = 1500,
+  VeryHigh = 2000,
 }
 
 export enum Percentages {

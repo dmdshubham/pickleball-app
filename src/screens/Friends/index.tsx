@@ -61,7 +61,7 @@ const Friends = () => {
   const [shareModal, setShareModal] = useState<boolean>(false);
   const [profileImages, setProfileImages] = useState([]);
   const [inviteProfileImages, setInviteProfileImages] = useState([]);
-  
+
   const onEndReachedFriendsList = useRef(false);
 
   const { state, loading: removeFriendLoading } = useSelector(
@@ -70,15 +70,9 @@ const Friends = () => {
   const { friendsCountData } = useSelector(
     (state: RootState) => state.reducer.getFriendsCountSlice,
   );
-   const {
-      requestList,
-      fetchrequest,
-    } = useGetRequest();
+  const { requestList, fetchrequest } = useGetRequest();
 
-  const {
-    invitedList,
-    fetchPendingInvite,
-  } = usePendingInvite();
+  const { invitedList, fetchPendingInvite } = usePendingInvite();
 
   const {
     friendsList,
@@ -96,8 +90,7 @@ const Friends = () => {
   useEffect(() => {
     fetchrequest(CountInt.count1, CountInt.count10);
     fetchPendingInvite(CountInt.count1, CountInt.count10);
-   
-}, [isFocused]);
+  }, [isFocused]);
 
   useEffect(() => {
     if (isFocused || state?.success) {
@@ -114,34 +107,35 @@ const Friends = () => {
         'Labels.myAccount.accountBlockedMsg',
         ToastEnumType.success,
         Timeout.timeout3Sec,
+        ToastEnumType.modal,
       );
     } else if (unblockUserData?.success) {
       ShowGlobalToast(
         'Labels.myAccount.accountUnblockedMsg',
         ToastEnumType.success,
         Timeout.timeout3Sec,
+        ToastEnumType.modal,
       );
     }
     fetchFriends(CountInt.count1, CountInt.count10);
     return () => {
       setProfileImages([]);
-      setInviteProfileImages([])
+      setInviteProfileImages([]);
       dispatch(clearBlockUserState());
       dispatch(clearUnblockUserState());
-      
     };
   }, [unblockUserData, blockUserData]);
 
   useEffect(() => {
     if (requestList) {
       let images = [];
-      if(requestList?.data[0]) {
+      if (requestList?.data[0]) {
         images[0] = requestList?.data[0]?.profile_image;
       }
-      if(requestList?.data[1]){
+      if (requestList?.data[1]) {
         images[1] = requestList?.data[1]?.profile_image;
       }
-       if(requestList?.data[2]?.profile_image) {
+      if (requestList?.data[2]?.profile_image) {
         images[2] = requestList?.data[2]?.profile_image;
       }
       setProfileImages(images);
@@ -149,19 +143,19 @@ const Friends = () => {
   }, [isFocused, requestList?.data]);
   useEffect(() => {
     if (invitedList) {
-      let images =[];
-      if(invitedList?.data[0]) {
+      let images = [];
+      if (invitedList?.data[0]) {
         images[0] = invitedList?.data[0]?.profile_image;
       }
-      if(invitedList?.data[1]){
+      if (invitedList?.data[1]) {
         images[1] = invitedList?.data[1]?.profile_image;
       }
-       if(invitedList?.data[2]?.profile_image) {
+      if (invitedList?.data[2]?.profile_image) {
         images[2] = invitedList?.data[2]?.profile_image;
       }
       setInviteProfileImages(images);
     }
-  }, [isFocused,invitedList?.data]);
+  }, [isFocused, invitedList?.data]);
 
   useEffect(() => {
     if (friendsList) {
@@ -267,7 +261,7 @@ const Friends = () => {
               item?.time_ago_hours,
               item?.state_abbreviation,
               item?.country,
-              item?.country_abbreviation
+              item?.country_abbreviation,
             )}
           />
         </TouchableOpacity>
@@ -323,22 +317,23 @@ const Friends = () => {
             <RightArrow color={Color.white} />
           </TouchableOpacity>
         ) : null}
-        {friendsCountData?.pending_invites_count ? 
-        <TouchableOpacity
-          onPress={() => navigate(PENDING_INVITE)}
-          style={styles.notificationItem}>
-          <View style={styles.flexDirectionRow}>
-            <OverlappingProfileCircles
-              images={inviteProfileImages}
-              imageDimension={Dimension.xSmall3}
-            />
-            <Text
-              style={[styles.notificationText, { marginLeft: 16 }]}
-              content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.pending_invites_count ?? CountInt.count0} ${t('Labels.myAccount.pendingInvites')}`}
-            />
-          </View>
-          <RightArrow color={Color.white} />
-        </TouchableOpacity> : null}
+        {friendsCountData?.pending_invites_count ? (
+          <TouchableOpacity
+            onPress={() => navigate(PENDING_INVITE)}
+            style={styles.notificationItem}>
+            <View style={styles.flexDirectionRow}>
+              <OverlappingProfileCircles
+                images={inviteProfileImages}
+                imageDimension={Dimension.xSmall3}
+              />
+              <Text
+                style={[styles.notificationText, { marginLeft: 16 }]}
+                content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.pending_invites_count ?? CountInt.count0} ${t('Labels.myAccount.pendingInvites')}`}
+              />
+            </View>
+            <RightArrow color={Color.white} />
+          </TouchableOpacity>
+        ) : null}
       </View>
 
       <FlatList

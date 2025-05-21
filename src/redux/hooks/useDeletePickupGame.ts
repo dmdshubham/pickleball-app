@@ -4,7 +4,7 @@ import { deletePickupGame } from '@apis/Services/bracketApiService';
 import { useState } from 'react';
 import { DeletePickupGameSuccessTypes } from '@types/common';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { ToastEnumType } from '@constants/common';
+import { Durations, Timeout, ToastEnumType } from '@constants/common';
 
 const useDeletePickupGame = () => {
   const [data, setData] = useState<DeletePickupGameSuccessTypes>();
@@ -15,7 +15,14 @@ const useDeletePickupGame = () => {
     setLoading(true);
     try {
       const response = await deletePickupGame(gameId);
-      ShowGlobalToast(response?.message, ToastEnumType.success);
+      setTimeout(() => {
+        ShowGlobalToast(
+          response?.message,
+          ToastEnumType.success,
+          Durations.VeryHigh,
+          ToastEnumType.modal,
+        );
+      }, Timeout.Timeout700);
       setData(response);
       return response;
     } catch (err) {

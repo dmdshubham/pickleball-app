@@ -114,6 +114,8 @@ const RenderSubscriptionList = ({
       ShowGlobalToast(
         'Labels.myAccount.subscriptionScreen.subscriptionSuccess',
         ToastEnumType.success,
+        Durations.High,
+        ToastEnumType.modal,
       );
 
       if (onSubscribeSuccess) onSubscribeSuccess();

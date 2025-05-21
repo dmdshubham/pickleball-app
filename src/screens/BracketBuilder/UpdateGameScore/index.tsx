@@ -145,7 +145,12 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             let successMessage = res?.payload.message as string;
-            ShowGlobalToast(successMessage, ToastEnumType.success);
+            ShowGlobalToast(
+              successMessage,
+              ToastEnumType.success,
+              Durations.Intermidiate,
+              ToastEnumType.modal,
+            );
             dispatch(setActiveMatchPoolIndex(currentTabIndex));
             goBack();
           }

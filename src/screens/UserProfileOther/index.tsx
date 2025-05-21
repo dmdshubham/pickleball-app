@@ -178,6 +178,8 @@ const UserProfileOther = ({}) => {
     ShowGlobalToast(
       isBlocked ? 'Labels.toast.unblockSuccess' : 'Labels.toast.blockSuccess',
       ToastEnumType.success,
+      Durations.High,
+      ToastEnumType.modal,
     );
     const updatedUserData = {
       ...userData,
@@ -271,7 +273,12 @@ const UserProfileOther = ({}) => {
           friend_request_date: new Date(),
         };
         setUserData(updatedUserData);
-        ShowGlobalToast('Labels.toast.sendRequest', ToastEnumType.success);
+        ShowGlobalToast(
+          'Labels.toast.sendRequest',
+          ToastEnumType.success,
+          Durations.High,
+          ToastEnumType.modal,
+        );
       }
     } else {
       openUnfriendConfirmation();
@@ -291,7 +298,12 @@ const UserProfileOther = ({}) => {
     };
     setUserData(updatedUserData);
     dispatch(removeFriend(userId));
-    ShowGlobalToast('Labels.toast.unfriendUser', ToastEnumType.success);
+    ShowGlobalToast(
+      'Labels.toast.unfriendUser',
+      ToastEnumType.success,
+      Durations.High,
+      ToastEnumType.modal,
+    );
   };
 
   const onPressSetting = () => {
@@ -356,7 +368,12 @@ const UserProfileOther = ({}) => {
 
   const handleResendInvite = () => {
     dispatch(resendInvite({ friend_user_id: userId }));
-    ShowGlobalToast('Labels.toast.resendRequest', ToastEnumType.success);
+    ShowGlobalToast(
+      'Labels.toast.resendRequest',
+      ToastEnumType.success,
+      Durations.High,
+      ToastEnumType.modal,
+    );
   };
 
   const confirmDeleteInvite = () => {
@@ -369,7 +386,12 @@ const UserProfileOther = ({}) => {
         friend_request_by_me: false,
       };
       setUserData(updatedUserData);
-      ShowGlobalToast('Labels.toast.deleteRequest', ToastEnumType.success);
+      ShowGlobalToast(
+        'Labels.toast.deleteRequest',
+        ToastEnumType.success,
+        Durations.High,
+        ToastEnumType.modal,
+      );
     }, Durations.Low);
   };
 
