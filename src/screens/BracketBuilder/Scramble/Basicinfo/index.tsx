@@ -85,6 +85,8 @@ import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 import { usePaywall } from '@hooks/usePaywall';
 import { GameInfoStyles } from '@screens/BracketBuilder/GameDetails/styles';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -172,6 +174,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
   const { duplicatePickupGameCall } = useDuplicatePickupGame();
   const { triggerPaywall, isSubscribed } = usePaywall();
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer?.getUserDetails,
+  );
 
   const handlePaywall = (
     offeringKey: string,
@@ -648,6 +653,44 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     }
   };
 
+  const selectPlayerFun = (val: number) => {
+    setMaxPlayer(val);
+    if (isSubscribed) {
+      return;
+    }
+    // Admins can go up to 24
+    if (userData?.role_permissions?.PBGO_ADMIN) {
+      if (val > CountInt.count24) {
+        setTimeout(() => {
+          triggerPaywall({
+            offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+            onAlreadySubscribed: () => {
+              setMaxPlayer(val);
+            },
+            onClose: () => {
+              setMaxPlayer(CountInt.count24);
+            },
+          });
+        }, Timeout.Timeout700);
+      }
+      return;
+    }
+    // Regular non-subscribed users can only go up to 6
+    if (val > CountInt.count6) {
+      setTimeout(() => {
+        triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+          onAlreadySubscribed: () => {
+            setMaxPlayer(val);
+          },
+          onClose: () => {
+            setMaxPlayer(CountInt.count6);
+          },
+        });
+      }, Timeout.Timeout700);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ActivityIndicatorComponent visible={loading} />
@@ -851,24 +894,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             }
             value={maxPlayer}
             placeholder={t('Labels.scramble.unlimited')}
-            setValue={async val => {
-              setMaxPlayer(val);
-              if (Number(val) > 18) {
-                setTimeout(() => {
-                  triggerPaywall({
-                    offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-                    onAlreadySubscribed: () => {
-                      setMaxPlayer(val);
-                    },
-                    onClose: () => {
-                      setMaxPlayer(18);
-                    },
-                  });
-                }, 1000);
-              } else {
-                setMaxPlayer(val);
-              }
-            }}
+            setValue={val => selectPlayerFun(val)}
             dropDownStyle={styles.dropDownStyle}
             placeholderStyle={styles.placeholderStyle}
             selectedTextStyle={styles.placeholderStyle}
