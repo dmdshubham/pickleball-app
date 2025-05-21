@@ -28,21 +28,13 @@ const FriendsFilters = ({
   selectedRatingRange,
   setRatingRange,
 }: FriendsFiltersProps) => {
-  const [resetRating, setResetRating] = useState<number | undefined>();
   const { triggerPaywall } = usePaywall();
-
-  useEffect(() => {
-    const timer = setTimeout(
-      () => setResetRating(undefined),
-      TimeInSeconds.TIME_1000,
-    );
-    return () => clearTimeout(timer);
-  }, [resetRating]);
 
   const clearSelections = () => {
     setSelectedGender([]);
     setAgeRange([])
     setRatingRange([])
+    setSliderValue(SliderValues.DEFAULT);
   };
 
   const handleSelectedGender = useCallback(item => {
