@@ -43,10 +43,9 @@ import {
   PlayerSearchModalProps,
 } from '@screens/BracketBuilder/types';
 import globalStyles from '@styles/globalStyles';
-import { rf } from '@utils/commonUtils';
+import { getUserAddress, rf } from '@utils/commonUtils';
 import { t } from 'i18next';
 import PlayerStatusBadge from '../PlayerStatusBadge';
-import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
 import { fetchPickleBallPlayers } from '@redux/reducers/bracketsSlice';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
@@ -212,13 +211,7 @@ const PlayerSearchModal = ({
             />
           )}
           <Text
-            content={
-              item?.city +
-              (item?.city ? ', ' : '') +
-              item?.state_abbreviation +
-              (item?.state_abbreviation ? ', ' : '') +
-              item?.country_abbreviation
-            }
+            content={getUserAddress(item)}
             style={playerSearchModalStyles.cityDetail}
           />
           <View style={playerSearchModalStyles.rattingView}>

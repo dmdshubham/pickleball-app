@@ -53,6 +53,7 @@ import { RootState } from '@redux/store';
 import { RecordGameAddPlayerParams } from '../BracketPools/types';
 import { get } from 'lodash';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { getUserAddress } from '@utils/commonUtils';
 
 type RecordYourGameRouteProps = RouteProp<RootStackParamList, 'RecordYourGame'>;
 
@@ -611,15 +612,7 @@ const RecordYourGames = () => {
           profileUrl={newPlayerDetails?.profile_image ?? ''}
           disabledTextButton={true}
           title={newPlayerName ?? 'Labels.brackets.unnamedSubstitution'}
-          subTitle={
-            newPlayerDetails?.city +
-            (newPlayerDetails?.city ? ', ' : '') +
-            newPlayerDetails?.state_abbreviation +
-            (newPlayerDetails?.state_abbreviation ? ', ' : '') +
-            newPlayerDetails?.country_abbreviation +
-            ',' +
-            newPlayerDetails?.phone
-          }
+          subTitle={`${getUserAddress(newPlayerDetails)}, ${newPlayerDetails?.phone}`}
           buttonTitle="Labels.brackets.in"
           backgroundColor={Color.dimGray}
           isBlankSubstitution={!newPlayerDetails}

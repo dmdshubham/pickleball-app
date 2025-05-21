@@ -73,6 +73,7 @@ import {
   finalVersion,
   fixUserDuprRating,
   getStatusNameById,
+  getUserAddress,
   getUserStatusColor,
 } from '@utils/commonUtils';
 import {
@@ -496,39 +497,6 @@ const UserProfile = ({}) => {
       return <OnTheCourt extraStyle={extraStyle} />;
     }
   };
-  const getAddress = () => {
-    const getFormattedAddress = (
-      city?: string,
-      state?: string,
-      country?: string,
-    ) => {
-      const parts = [];
-      if (city) {
-        parts.push(city);
-      }
-      if (state) {
-        parts.push(state);
-      }
-      if (country) {
-        parts.push(country);
-      }
-      return parts.join(', ');
-    };
-
-    if (!isLoggedinUser) {
-      return getFormattedAddress(
-        data?.show_city_to_public ? data?.city : '',
-        data?.show_state_to_public ? data?.state_abbreviation : '',
-        data?.country ? data?.country_abbreviation : '',
-      );
-    }
-
-    return getFormattedAddress(
-      data?.city ? data?.city : '',
-      data?.state ? data?.state_abbreviation : '',
-      data?.country ? data?.country_abbreviation : '',
-    );
-  };
 
   const handleClose = () => {
     navigate(GAME_DETAILS, {
@@ -618,7 +586,7 @@ const UserProfile = ({}) => {
               ) : null}
             </View>
             <View style={styles.addressContainer}>
-              <Text content={getAddress()} style={styles.userLocation} />
+              <Text content={getUserAddress(data)} style={styles.userLocation} />
             </View>
             {isLoggedinUser ? (
               <React.Fragment>

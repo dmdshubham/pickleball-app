@@ -30,6 +30,7 @@ import { createStyles } from '../../../screens/ProfileFavCourts/styles';
 import { Court } from '../../../types/common';
 import TouchableOpacity from '@components/Touchable';
 import * as screens from '@constants/screens';
+import { getUserAddress } from '@utils/commonUtils';
 
 interface ListItemProps {
   item: Court;
@@ -169,9 +170,7 @@ const ListItem = ({
             </View>
           </View>
         </View>
-        {(item?.city ||
-          item?.state_abbreviation ||
-          item?.country_abbreviation) && (
+        {getUserAddress(item) && (
           <View style={styles.cardBottom}>
             <View style={styles.footerView}>
               <Location_marker
@@ -180,13 +179,7 @@ const ListItem = ({
                 color={Color.white}
               />
               <Text
-                content={[
-                  item?.city,
-                  item?.state_abbreviation,
-                  item?.country_abbreviation,
-                ]
-                  .filter(Boolean)
-                  .join(', ')}
+                content={getUserAddress(item)}
                 style={styles.text}
                 numberOfLines={CountInt.count1}
               />

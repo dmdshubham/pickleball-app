@@ -109,17 +109,11 @@ const RenderUser = ({
                 numberOfLines={1}
               />
             ) : null}
-
-            {item?.city ||
-            item?.state_abbreviation ||
-            item?.country_abbreviation ||
-            item?.time_ago ? (
               <Text
                 content={extractAddress(item)}
                 style={styles.headerDesc}
                 numberOfLines={1}
               />
-            ) : null}
           </View>
         </TouchableOpacity>
         {renderButton()}

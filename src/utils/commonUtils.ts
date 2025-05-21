@@ -591,7 +591,7 @@ export const regex = {
     /^(0\.[1-9]|[1-7](\.\d{0,2})?|8(\.0{0,2})?|[1-7](\.[0-9]{1,2})?)$/,
   skillReplace: /[^0-9.]/g,
   onlyNumber: /[^0-9]/g,
-  removeSpaces: /^\s+|\s+$/g,
+  removeSpaces: /\s+/g,
 };
 export const isValidUrl = (url: string) => {
   const urlPattern = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;
@@ -1021,37 +1021,36 @@ export function decodeJWTPayload(
 export const fixUserDuprRating = (rating: number) => {
   return !rating ? Labels.myAccount.noRatingInShort : String(rating);
 };
-const getAddress = (
-  city,
-  state,
-  timeAgoHours,
-  stateAbbreviation,
-  country,
-  countryAbbreviation,
-) => {
-  const cityVal = city;
-  const stateVal = state ? stateAbbreviation : '';
-  const countryVal = country ? countryAbbreviation : '';
 
-  return [cityVal, stateVal, countryVal].filter(Boolean).join(', ');
+// Return address - city, state_abb country_abb
+export const getUserAddress = (userData: any) => {
+  var completeAddress = '';
+  if (userData) {
+    const {
+      city = '',
+      state_abbreviation = '',
+      country_abbreviation = '',
+    } = userData;
+    if (city) {
+      completeAddress += city;
+    }
+    if (state_abbreviation) {
+      completeAddress += completeAddress
+        ? `, ${state_abbreviation}`
+        : state_abbreviation;
+    }
+    if (country_abbreviation) {
+      completeAddress += completeAddress
+        ? ` ${country_abbreviation}`
+        : country_abbreviation;
+    }
+  }
+  return completeAddress;
 };
 
-export const getLocationAndTime = (
-  city?: string,
-  state?: string,
-  timeAgoHours?: string,
-  stateAbbreviation,
-  country,
-  countryAbbreviation,
-): string => {
-  const location = getAddress(
-    city,
-    state,
-    timeAgoHours,
-    stateAbbreviation,
-    country,
-    countryAbbreviation,
-  );
+export const getLocationAndTime = (userData: any) => {
+  const {timeAgoHours} = userData;
+  const location = getUserAddress(userData);
   const time = timeAgoHours ? timeAgoShort(timeAgoHours) : 'now';
 
   return location ? `${location} • ${time}` : time;
@@ -1172,27 +1171,12 @@ export const formatTimeWithZone = (time24h: string) => {
 };
 
 export const extractAddress = (item: object) => {
-  let locationString = '';
-
-  if (item?.city && item?.state_abbreviation && item?.country_abbreviation) {
-    locationString =
-      typeof item?.time_ago === 'number'
-        ? `${item.city}, ${item.state_abbreviation}, ${item.country_abbreviation} · ${timeAgoShort(item.time_ago)}`
-        : `${item.city}, ${item.state_abbreviation}, ${item.country_abbreviation}`;
-  } else if (item?.state_abbreviation && item?.country_abbreviation) {
-    locationString =
-      typeof item?.time_ago === 'number'
-        ? `${item.state_abbreviation}, ${item.country_abbreviation} · ${timeAgoShort(item.time_ago)}`
-        : `${item.state_abbreviation}, ${item.country_abbreviation}`;
-  } else if (item?.country_abbreviation) {
-    locationString =
-      typeof item?.time_ago === 'number'
-        ? `${item.country_abbreviation} · ${timeAgoShort(item.time_ago)}`
-        : `${item.country_abbreviation}`;
-  } else if (typeof item?.time_ago === 'number') {
-    locationString = timeAgoShort(item.time_ago);
-  } else {
-    locationString = '';
+  let locationString = getUserAddress(item);
+  if(item?.time_ago && typeof item?.time_ago === 'number'){
+    if(locationString){
+      locationString += " • "
+    }
+    locationString += `${timeAgoShort(item.time_ago)}`
   }
   return locationString;
 };

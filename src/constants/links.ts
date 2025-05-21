@@ -16,4 +16,5 @@ export const Links = {
   SEARCH_LEAGUE_URL: 'https://pickleballleagues.com/',
   SEARCH_TEAM_LEAGUE_URL: 'https://pickleballteamleagues.com/',
   PICKLEBALL_CENTRAL: 'https://pickleballcentral.com/',
+  PLAY_STORE_SUBSCRIPTION: 'https://play.google.com/store/account/subscriptions'
 };

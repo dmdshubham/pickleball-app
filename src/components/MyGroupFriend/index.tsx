@@ -2,7 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
 import Text from '@components/Text';
 import { DefaultUserImg } from '@assets/images';
-import { MyGroupFriendProps } from '@components/MyGroupCard/Types';
+import {
+  MyGroupFriendListProps,
+  MyGroupFriendProps,
+} from '@components/MyGroupCard/Types';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { CountInt } from '@constants/common';
@@ -10,11 +13,13 @@ import { styles } from './styles';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
-import { fixUserDuprRating } from '@utils/commonUtils';
+import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
 
-const MyGroupFriend: React.FC<
-  MyGroupFriendProps & { isGroup: boolean; noRightButton: boolean }
-> = ({ noRightButton, isGroup, ...item }) => {
+const MyGroupFriend: React.FC<MyGroupFriendListProps> = ({
+  item,
+  noRightButton,
+  isGroup,
+}) => {
   const [duprSingles, setDuprSingles] = useState<number | null>(null);
   const [duprDoubles, setDuprDoubles] = useState<number | null>(null);
   const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
@@ -68,7 +73,7 @@ const MyGroupFriend: React.FC<
     }
     if (
       groupObj?.members?.map(member => member?.uuid)?.includes(item?.uuid) &&
-      !item?.isGroup
+      !isGroup
     ) {
       return (
         <View style={[styles.followButtonNew, styles.btnColor]}>
@@ -77,7 +82,7 @@ const MyGroupFriend: React.FC<
       );
     }
 
-    if (item?.isGroup) {
+    if (isGroup) {
       return (
         <TouchableOpacity
           style={[styles.followButtonNew, styles.btnColor]}
@@ -117,15 +122,9 @@ const MyGroupFriend: React.FC<
             style={styles.name}
             content={`${item.first_name} ${item.last_name}`}
           />
-          {item?.state || item?.country_abbreviation ? (
+          {getUserAddress(item) ? (
             <Text
-              content={
-                item?.state && item?.country_abbreviation
-                  ? `${item?.state}, ${item?.country_abbreviation}`
-                  : item?.state
-                    ? item?.state
-                    : ''
-              }
+              content={getUserAddress(item)}
               style={styles.details}
               numberOfLines={CountInt.count1}
             />

@@ -4,6 +4,7 @@ import {
   fixUserDuprRating,
   formatDate,
   getStatusNameById,
+  getUserAddress,
 } from '@utils/commonUtils';
 import { getGameType } from './gameModel';
 import { UserDetailsProps } from '@components/ProfileStatusCard/types';
@@ -130,18 +131,4 @@ export const changeFriendObj = (
     playerObj.is_friend = apiFriendObj.is_friend;
   }
   return playerObj;
-};
-
-const getUserAddress = (userDetails: any) => {
-  let userFullAddress = '';
-  if (userDetails.city) {
-    userFullAddress += `${userDetails.city}, `;
-  }
-  if (userDetails.state_title) {
-    userFullAddress += `${userDetails.state_title}, `;
-  }
-  if (userDetails.country_abbreviation) {
-    userFullAddress += `${userDetails.country_abbreviation}`;
-  }
-  return userFullAddress;
 };
