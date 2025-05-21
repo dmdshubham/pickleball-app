@@ -35,7 +35,10 @@ export const SliderValues = {
 
 export const AgeFilterValue = {
   MIN: 10,
+  MIN_TO_SHOW: 17,
   MAX: 90,
+  MAX_TO_SHOW: '90+',
+  STEP: 10,
 };
 
 export const RatingsFilterValue = {
@@ -260,7 +263,7 @@ export enum KeyboardPersistTapsEnum {
 
 export enum ErrorKey {
   INVALID_INPUT = 'Invalid input',
-  NETWORK_ERROR = 'Network Error'
+  NETWORK_ERROR = 'Network Error',
 }
 
 export enum ClearButtonMode {
@@ -520,4 +523,3 @@ export enum CourtViewType {
   GAME = 'GAME',
   LOOKING_TO_PLAY = 'LOOKING_TO_PLAY',
 }
-

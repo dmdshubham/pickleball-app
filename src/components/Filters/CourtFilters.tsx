@@ -181,6 +181,7 @@ const CourtFilters = ({
                 items={filterClubOrCourtData}
                 initialCheckedItems={selectedCourtOrClub}
                 selectedValues={handleSelectedClubOrCourt}
+                isAlwaysExpanded={true}
               />
             </View>
             <View style={styles.inputContainerStyle}>
@@ -190,6 +191,7 @@ const CourtFilters = ({
                 initialCheckedItems={selectedAccess}
                 selectedValues={handleSelectedAccess}
                 isMultiSelect={true}
+                isAlwaysExpanded={true}
               />
             </View>
             <View style={styles.divider} />
@@ -199,6 +201,7 @@ const CourtFilters = ({
                 items={courtType?.data}
                 initialCheckedItems={selectedCourtType}
                 selectedValues={handleSelectedCourtType}
+                isAlwaysExpanded={true}
               />
             )}
             <View style={styles.divider} />
@@ -208,6 +211,7 @@ const CourtFilters = ({
                 items={amenities?.data}
                 initialCheckedItems={selectedAmenities}
                 selectedValues={handleSelectedAmenity}
+                isAlwaysExpanded={true}
               />
             )}
             <View style={styles.divider} />
@@ -217,6 +221,7 @@ const CourtFilters = ({
                 items={courtSurface?.data}
                 initialCheckedItems={selectedSurfaceFeatures}
                 selectedValues={handleSelectedSurface}
+                isAlwaysExpanded={true}
               />
             )}
           </ScrollView>

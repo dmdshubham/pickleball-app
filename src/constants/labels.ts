@@ -586,7 +586,7 @@ export const Labels = {
   },
   exploreCourtScreen: {
     Filters: 'Filters',
-    ClearFilters: 'Clear filters',
+    ClearFilters: 'Reset filters',
     About_This_Court: 'About this court',
     Business_Hrs: 'Business hours',
     Amenities: 'Amenities',

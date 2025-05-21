@@ -28,21 +28,13 @@ const FriendsFilters = ({
   selectedRatingRange,
   setRatingRange,
 }: FriendsFiltersProps) => {
-  const [resetRating, setResetRating] = useState<number | undefined>();
   const { triggerPaywall } = usePaywall();
-
-  useEffect(() => {
-    const timer = setTimeout(
-      () => setResetRating(undefined),
-      TimeInSeconds.TIME_1000,
-    );
-    return () => clearTimeout(timer);
-  }, [resetRating]);
 
   const clearSelections = () => {
     setSelectedGender([]);
     setAgeRange([])
     setRatingRange([])
+    setSliderValue(SliderValues.DEFAULT);
   };
 
   const handleSelectedGender = useCallback(item => {
@@ -105,6 +97,7 @@ const FriendsFilters = ({
               multisliderTitle={'Labels.onboarding.Age'}
               min={AgeFilterValue.MIN}
               max={AgeFilterValue.MAX}
+              stepValue={AgeFilterValue.STEP}
               onValueChange={setAgeRange}
               defaultValue={selectedAgeRange?.length ? selectedAgeRange : [AgeFilterValue.MIN, AgeFilterValue.MAX]}
             />
