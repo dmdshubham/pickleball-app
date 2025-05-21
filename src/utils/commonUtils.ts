@@ -75,7 +75,6 @@ import {
   PoolPlayerType,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { isEmailValid } from './authUtils';
-import { ScheduleListParams } from '@apis/Types';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -1049,7 +1048,7 @@ export const getUserAddress = (userData: any) => {
 };
 
 export const getLocationAndTime = (userData: any) => {
-  const {timeAgoHours} = userData;
+  const { timeAgoHours } = userData;
   const location = getUserAddress(userData);
   const time = timeAgoHours ? timeAgoShort(timeAgoHours) : 'now';
 
@@ -1172,11 +1171,11 @@ export const formatTimeWithZone = (time24h: string) => {
 
 export const extractAddress = (item: object) => {
   let locationString = getUserAddress(item);
-  if(item?.time_ago && typeof item?.time_ago === 'number'){
-    if(locationString){
-      locationString += " • "
+  if (item?.time_ago && typeof item?.time_ago === 'number') {
+    if (locationString) {
+      locationString += ' • ';
     }
-    locationString += `${timeAgoShort(item.time_ago)}`
+    locationString += `${timeAgoShort(item.time_ago)}`;
   }
   return locationString;
 };
@@ -1185,42 +1184,3 @@ export function maskPhone(phone: string): string {
   const lastFour = phone.slice(-4);
   return `*** *** ${lastFour}`;
 }
-
-export type Direction = 'forward' | 'backward';
-
-export const getRange = (
-  referenceMonth: moment.Moment,
-  monthsToAdd = CountInt.count10,
-  direction: Direction = 'forward',
-): ScheduleListParams => {
-  let from: string;
-  let to: string;
-
-  if (direction === 'forward') {
-    from = referenceMonth
-      .clone()
-      .add(CountInt.count1, CalendarGameType.MONTH)
-      .startOf(CalendarGameType.MONTH)
-      .toISOString();
-    from = moment.utc(from).startOf(CalendarGameType.MONTH).toISOString();
-    to = referenceMonth
-      .clone()
-      .add(monthsToAdd - CountInt.count1, CalendarGameType.MONTH)
-      .endOf(CalendarGameType.MONTH)
-      .toISOString();
-  } else {
-    from = referenceMonth
-      .clone()
-      .subtract(monthsToAdd - CountInt.count1, CalendarGameType.MONTH)
-      .startOf(CalendarGameType.MONTH)
-      .toISOString();
-    from = moment.utc(from).startOf(CalendarGameType.MONTH).toISOString();
-    to = referenceMonth
-      .clone()
-      .subtract(CountInt.count1, CalendarGameType.MONTH)
-      .endOf(CalendarGameType.MONTH)
-      .toISOString();
-  }
-
-  return { from, to, direction };
-};
