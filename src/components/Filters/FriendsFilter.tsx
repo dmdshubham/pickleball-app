@@ -105,6 +105,7 @@ const FriendsFilters = ({
               multisliderTitle={'Labels.onboarding.Age'}
               min={AgeFilterValue.MIN}
               max={AgeFilterValue.MAX}
+              stepValue={AgeFilterValue.STEP}
               onValueChange={setAgeRange}
               defaultValue={selectedAgeRange?.length ? selectedAgeRange : [AgeFilterValue.MIN, AgeFilterValue.MAX]}
             />
