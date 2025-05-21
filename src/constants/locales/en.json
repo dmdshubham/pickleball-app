@@ -629,6 +629,7 @@
       "receivedRequest": "You’ve received a friend request",
       "friendSince": "Friends since",
       "blockedAccountDesc": "Anywhere you can search for a player in PBGO blocked accounts will not be able to search for you. In addition their accounts will not show when you search.",
+      "managedCourt": "Managed Clubs & Courts",
       "subscriptionScreen": {
         "YourSubscription": "Your subscription",
         "subscriptions": "Subscriptions",
@@ -736,7 +737,8 @@
       "scheduleTitle": "There is no scheduled setup for this location",
       "scheduleSubTitle": "You can start creating your court availability",
       "websiteError": "Please enter valid website url",
-      "viewWebsiteError": "The website URL is not valid."
+      "viewWebsiteError": "The website URL is not valid.",
+      "search": "Search"
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
@@ -810,7 +812,7 @@
       "groupChats": "Group Chats",
       "showFavorites": "Show Favorites",
       "showMyGroups": "Show My Groups",
-      "muteChat":"Mute Chat"
+      "muteChat": "Mute Chat"
     },
     "resetPassword": {
       "Reset_Password_Header": "Great. You’ve got a couple of options.",
