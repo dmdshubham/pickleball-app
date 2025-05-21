@@ -33,8 +33,10 @@ import ToggleSwitch from '@components/ToggleSwitch';
 import {
   maxPlayerData,
   roundRobinBracketTypeDummyData,
+  roundRobinMaxPlayerData,
   scrambleEndRepeatDummyData,
   scrambleGenderDummyData,
+  scrambleMaxPlayerData,
   scramblePlayOffFormatData,
   scrambleRepeatDummyData,
   scrambleStopAutomationPriorData,
@@ -339,6 +341,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         setSelectedScoreFormat(defaultFormat.score_format_id);
         setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
         setGender(scrambleGenderDummyData[0].value);
+        setMaxPlayer(CountInt.count4);
       }
     }
   }, [scoreFormat]);
@@ -640,9 +643,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           },
         });
       }, Timeout.timeout200);
-
-    }
-    else {
+    } else {
       setRepeatValue(val);
     }
   };
@@ -843,7 +844,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           />
 
           <CustomeDropDown
-            data={maxPlayerData}
+            data={
+              pickupGameFormatId == CountInt.count2
+                ? roundRobinMaxPlayerData
+                : scrambleMaxPlayerData
+            }
             value={maxPlayer}
             placeholder={t('Labels.scramble.unlimited')}
             setValue={async val => {

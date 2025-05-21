@@ -802,10 +802,22 @@ export const scrambleRepeatDummyData = [
   { label: 'Never', value: 'Never' },
 ];
 
-export const maxPlayerData = Array.from({ length: Length.length31 }, (_, i) => {
-  const maxPlayer = i + CountInt.count4;
-  return { label: `${maxPlayer}`, value: maxPlayer };
-});
+export const scrambleMaxPlayerData = Array.from(
+  { length: Length.length31 },
+  (_, i) => {
+    const maxPlayer = i + CountInt.count4;
+    return { label: `${maxPlayer}`, value: maxPlayer };
+  },
+);
+
+export const roundRobinMaxPlayerData = Array.from(
+  { length: Length.length31 },
+  (_, i) => {
+    const maxPlayer = i + CountInt.count2;
+    return { label: `${maxPlayer}`, value: maxPlayer };
+  },
+);
+
 export const scrambleStopAutomationPriorData = [
   { label: '30 minutes', value: '30 minutes' },
   { label: '1 Hour', value: '1 Hour' },

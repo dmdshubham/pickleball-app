@@ -1,4 +1,4 @@
-import { SliceNames, ToastEnumType } from '@constants/common';
+import { Durations, SliceNames, ToastEnumType } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
@@ -62,7 +62,12 @@ const editPickupGameDetailsSlice = createSlice({
       .addCase(editPickupGameDetails.fulfilled, (state, action) => {
         state.loading = false;
         state.editGameResponse = action.payload;
-        ShowGlobalToast(state.editGameResponse.message, ToastEnumType.success);
+        ShowGlobalToast(
+          state.editGameResponse.message,
+          ToastEnumType.success,
+          Durations.Intermidiate,
+          ToastEnumType.modal,
+        );
       })
       .addCase(editPickupGameDetails.rejected, (state, action) => {
         state.loading = false;

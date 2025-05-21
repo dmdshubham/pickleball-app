@@ -12,6 +12,7 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  Durations,
   FlexDirection,
   FontSizes,
   Fonts,
@@ -207,7 +208,8 @@ const MatchesList = ({
         ShowGlobalToast(
           successMessage as string,
           ToastEnumType.success,
-          Timeout.timeout2Sec,
+          Durations.VeryHigh,
+          ToastEnumType.modal,
         );
         matchesPools &&
           _handlePoolTabChange({
@@ -229,7 +231,8 @@ const MatchesList = ({
             ShowGlobalToast(
               successMessage,
               ToastEnumType.success,
-              Timeout.timeout2Sec,
+              Durations.VeryHigh,
+              ToastEnumType.modal,
             );
             matchIdRef.current = '';
             matchesPools &&
@@ -254,7 +257,8 @@ const MatchesList = ({
             ShowGlobalToast(
               successMessage,
               ToastEnumType.success,
-              Timeout.timeout2Sec,
+              Durations.VeryHigh,
+              ToastEnumType.modal,
             );
             matchIdRef.current = '';
             matchesPools &&
@@ -497,7 +501,8 @@ const MatchesList = ({
             ShowGlobalToast(
               successMessage,
               ToastEnumType.success,
-              Timeout.timeout2Sec,
+              Durations.VeryHigh,
+              ToastEnumType.modal,
             );
             if (matchesPools) {
               _handlePoolTabChange({
