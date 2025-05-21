@@ -37,6 +37,8 @@ import SignUpModal from '@components/SignUpModal';
 import { isGuestUser } from '@utils/authRoles';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useFollowUser from '@redux/hooks/useFollowUser';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const CourtPlayers = () => {
   const { theme } = useTheme();
@@ -55,6 +57,9 @@ const CourtPlayers = () => {
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<boolean>(null);
   const { loading: loadingFriendRequest, followUser } = useFollowUser();
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
   const handleBack = () => {
     goBack();
@@ -92,9 +97,15 @@ const CourtPlayers = () => {
     if (isGuestLogin) {
       setShowGuestModal(true);
     } else {
-      navigate(screens.USER_PROFILE_OTHER, {
-        userId: item?.uuid,
-      });
+      if (userData?.uuid === item?.uuid) {
+        navigate(screens.USER_PROFILE, {
+          userId: item?.uuid,
+        });
+      } else {
+        navigate(screens.USER_PROFILE_OTHER, {
+          userId: item?.uuid,
+        });
+      }
     }
   };
   const onFollow = (id: string) => {

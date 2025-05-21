@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Court } from '../../types/common';
-import { getCourtAPI } from '@apis/Services/courtsApiService';
+import { getCourtAPI, getOwnedCourtCount } from '@apis/Services/courtsApiService';
 import { SearchLocationFilter, SliderValues } from '@enums/ENUM';
 import { CountInt } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
@@ -24,6 +24,7 @@ export const useFetchCourts = (
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [isCourtCountChecking, setIsCourtCountChecking] = useState(false);
 
   const { userData } = useGetUserDetails();
 
@@ -110,6 +111,21 @@ export const useFetchCourts = (
     setCurrentPage(newPage);
   };
 
+  const checkAlreadyCreatedCourt = useCallback(async () => {
+    try {
+      setIsCourtCountChecking(true);
+      const count = await getOwnedCourtCount();
+      return count;
+    } catch (err) {
+      setError(err);
+      return {
+        "owned_courts_count": 0
+      };
+    } finally {
+      setIsCourtCountChecking(false)
+    }
+  }, []);
+
   return {
     courtsData,
     loading,
@@ -118,5 +134,7 @@ export const useFetchCourts = (
     loadMoreData,
     isApiCalling,
     fetchCourts,
+    isCourtCountChecking,
+    checkAlreadyCreatedCourt
   };
 };
