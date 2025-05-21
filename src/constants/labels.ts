@@ -504,6 +504,7 @@ export const Labels = {
     myGames: 'My Games',
     pendingResults: 'Pending results',
     clubsNCourts: 'Clubs & Courts',
+    managedCourt: 'Managed Clubs & Courts',
     ghostMode: 'Ghost mode',
     showQRCode: 'Show QR Code',
     scanQRCode: 'Scan QR Code',
