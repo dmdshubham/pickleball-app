@@ -6,9 +6,16 @@ import styles from './styles';
 import ChatMuteIcon from '@assets/images/chatMuteIcon';
 import { useLocalization } from '@sendbird/uikit-react-native';
 import globalStyles from '@styles/globalStyles';
-import { ChatEnum, CountInt, Length, Spacing } from '@constants/common';
+import {
+  ChatEnum,
+  CountInt,
+  DateFormat,
+  Length,
+  Spacing,
+} from '@constants/common';
 import { GroupListProps } from './type';
 import { t } from 'i18next';
+import moment from 'moment';
 
 const GroupList = ({
   channel,
@@ -51,11 +58,22 @@ const GroupList = ({
                 </View>
               ) : null}
             </View>
-            <Text
+            {/* Temporary commented */}
+            {/* <Text
               content={STRINGS.GROUP_CHANNEL_LIST.CHANNEL_PREVIEW_TITLE_CAPTION(
                 channel,
               )}
-              style={styles.timetext}
+              style={styles.timeText}
+            /> */}
+            <Text
+              content={
+                channel?.lastMessage?.createdAt
+                  ? moment(channel.lastMessage.createdAt).format(
+                      DateFormat.DD_MMM_YYYY,
+                    )
+                  : ''
+              }
+              style={styles.timeText}
             />
           </View>
           {!isPrivet && organizerName && (

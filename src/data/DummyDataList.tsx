@@ -865,13 +865,6 @@ export const pickupPickleball = [
     CardIcon: MapBottomImg,
   },
   {
-    id: 2,
-    title: BracketBuilderEnum.RECORD_A_GAME,
-    description:
-      "Enter games you've already played without a schedule or invites",
-    CardIcon: Trophy,
-  },
-  {
     id: 3,
     title: BracketBuilderEnum.CREATE_AND_PLAY,
     description: 'Ready to play now. Pick the\nbracket type, players, and play',
@@ -883,6 +876,13 @@ export const pickupPickleball = [
     description:
       'Plan single or recuring games.\nPrivate or open it up to the\npublic and meet new people',
     CardIcon: SinglesBat,
+  },
+  {
+    id: 2,
+    title: BracketBuilderEnum.RECORD_A_GAME,
+    description:
+      "Enter games you've already played without a schedule or invites",
+    CardIcon: Trophy,
   },
   {
     id: 6,
