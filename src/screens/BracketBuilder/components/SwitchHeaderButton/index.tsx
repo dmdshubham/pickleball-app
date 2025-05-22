@@ -10,6 +10,7 @@ export const SwitchHeaderButton = ({
   count,
   onPress,
   style,
+  containerStyle,
 }: SwitchHeaderButtonProps) => {
   return (
     <TouchableOpacity
@@ -18,6 +19,7 @@ export const SwitchHeaderButton = ({
       style={[
         bracketBuilderStyles.tabSize,
         selected && bracketBuilderStyles.selectedTab,
+        containerStyle,
       ]}>
       <View style={[bracketBuilderStyles.switchButtonStyle, style]}>
         <Text

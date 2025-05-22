@@ -521,3 +521,11 @@ export enum CourtViewType {
   LOOKING_TO_PLAY = 'LOOKING_TO_PLAY',
 }
 
+export enum NotificationsType {
+  CURRENT = 'current',
+  SAVED = 'saved',
+  TODAY = 'Today',
+  UNREAD = 'Unread',
+  PAST = 'Past',
+  INVITE = 'Invite'
+}
