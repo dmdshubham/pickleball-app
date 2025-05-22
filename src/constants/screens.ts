@@ -139,4 +139,6 @@ export const GHOST_MODE = 'GhostMode';
 export const COURT_PLAYERS = 'CourtPlayers';
 export const EDIT_CHAT_GROUP = 'EditChatGroup';
 export const ADD_MEMBER_CHAT_GROUP = 'AddMemberChatGroup';
+export const NOTIFICATIONS = 'Notifications';
+export const NOTIFICATIONS_SETTINGS = 'NotificationsSettings';
 export const MANAGE_COURT = 'ManageCourt';

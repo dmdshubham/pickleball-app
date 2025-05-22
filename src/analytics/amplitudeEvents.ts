@@ -96,5 +96,6 @@ export const amplitudeEvents = {
   CHANNEL_NAME_CHANGE: 'Channel Name Change Clicked',
   USER_PROFILE: 'USER_PROFILE',
   CALENDAR_EVENTS:'CALENDER_EVENTS',
-  JOIN_GAME:'JOIN_GAME'
+  JOIN_GAME:'JOIN_GAME',
+  NOTIFICATIONS_CLICK:'Notification clicked',
 };

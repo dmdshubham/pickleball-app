@@ -39,6 +39,7 @@ export interface SwitchHeaderButtonProps {
   count?: number;
   onPress: () => void;
   style?: ViewStyle;
+  containerStyle?: ViewProps['style']
 }
 export interface GameCardItemProps {
   gameTitle: string;
