@@ -127,15 +127,15 @@ const ListItem = ({
               </View>
             ) : (
               <>
-                (checkIfFav(item) || item?.is_favorite) && (
-                <View style={styles.iconContainer}>
-                  <FavouriteSelected
-                    width={Height.height24}
-                    height={Height.height24}
-                    color={theme.colors.text}
-                  />
-                </View>
-                )
+                {(checkIfFav(item) || item?.is_favorite) && (
+                  <View style={styles.iconContainer}>
+                    <FavouriteSelected
+                      width={Height.height24}
+                      height={Height.height24}
+                      color={theme.colors.text}
+                    />
+                  </View>
+                )}
               </>
             )}
           </View>
