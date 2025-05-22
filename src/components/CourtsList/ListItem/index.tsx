@@ -31,6 +31,7 @@ import { Court } from '../../../types/common';
 import TouchableOpacity from '@components/Touchable';
 import * as screens from '@constants/screens';
 import { getUserAddress } from '@utils/commonUtils';
+import CourtEdit from '@assets/images/courtEdit';
 
 interface ListItemProps {
   item: Court;
@@ -41,6 +42,7 @@ interface ListItemProps {
   isBorderSelection?: boolean;
   hideDistance?: boolean;
   isBack?: boolean;
+  isEditIcon?: boolean;
 }
 const ListItem = ({
   item,
@@ -50,6 +52,7 @@ const ListItem = ({
   setSelectedItem,
   isBorderSelection = false,
   isBack = false,
+  isEditIcon = false,
 }: ListItemProps) => {
   const userProps = useUserTrackingProps();
   const isGuestLogin = isGuestUser();
@@ -118,14 +121,22 @@ const ListItem = ({
                 numberOfLines={Length.length1}
               />
             </View>
-            {(checkIfFav(item) || item?.is_favorite) && (
+            {isEditIcon ? (
               <View style={styles.iconContainer}>
-                <FavouriteSelected
-                  width={Height.height24}
-                  height={Height.height24}
-                  color={theme.colors.text}
-                />
+                <CourtEdit />
               </View>
+            ) : (
+              <>
+                {(checkIfFav(item) || item?.is_favorite) && (
+                  <View style={styles.iconContainer}>
+                    <FavouriteSelected
+                      width={Height.height24}
+                      height={Height.height24}
+                      color={theme.colors.text}
+                    />
+                  </View>
+                )}
+              </>
             )}
           </View>
           <View style={styles.footerView}>

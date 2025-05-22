@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
@@ -34,6 +35,7 @@ import {
   ChatEnum,
   Color,
   CountInt,
+  Durations,
   FlexDirection,
   Height,
   PAYWALL_OFFERINGS,
@@ -126,6 +128,7 @@ import ShareLinkModal from './component/ShareLinkModal';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { ScanQrResponseTypes } from '../../types/common';
+import * as screens from '@constants/screens';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -412,6 +415,8 @@ const UserProfile = ({}) => {
               ShowGlobalToast(
                 response?.payload?.response?.message,
                 ToastEnumType.success,
+                Durations.High,
+                ToastEnumType.modal,
               );
             }
           })
@@ -425,6 +430,8 @@ const UserProfile = ({}) => {
               ShowGlobalToast(
                 'Alert.groupJoinedMessage',
                 ToastEnumType.success,
+                Durations.High,
+                ToastEnumType.modal,
               );
             }
           })
@@ -435,7 +442,12 @@ const UserProfile = ({}) => {
         dispatch(joinCourtById(courtJoinCode))
           .then(response => {
             if (response?.meta?.requestStatus === Status.FULLFILLED) {
-              ShowGlobalToast(response.payload?.message, ToastEnumType.success);
+              ShowGlobalToast(
+                response.payload?.message,
+                ToastEnumType.success,
+                Durations.High,
+                ToastEnumType.modal,
+              );
             }
           })
           .finally(() => setShowIndicator(false));
@@ -576,7 +588,10 @@ const UserProfile = ({}) => {
               ) : null}
             </View>
             <View style={styles.addressContainer}>
-              <Text content={getUserAddress(data)} style={styles.userLocation} />
+              <Text
+                content={getUserAddress(data)}
+                style={styles.userLocation}
+              />
             </View>
             {isLoggedinUser ? (
               <React.Fragment>
@@ -627,6 +642,14 @@ const UserProfile = ({}) => {
                     navigate(GAME_FEED, {
                       screen: EXPLORE_FEED,
                       params: { isUser: true },
+                    });
+                  }}
+                />
+                <MenuItem
+                  label={Labels.myAccount.managedCourt}
+                  onPress={() => {
+                    navigate(screens.ADD_COURT_NAVIGATOR, {
+                      screen: screens.MANAGE_COURT,
                     });
                   }}
                   style={styles.topOptionsView}

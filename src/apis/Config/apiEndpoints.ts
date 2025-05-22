@@ -170,7 +170,8 @@ const API_ENDPOINTS = {
   GET_LEADER_BOARD_DATA: `${PICKUP_GAME_ENDPOINT}/standings?game_day_id=`,
   GAME_COMPLETE: `${PICKUP_GAME_ENDPOINT}/matches/pickup_game_days/<game_day_id>/complete`,
   MY_GROUPS: '/v1/groups/user',
-  USER_LOCATIONS:'/v1/locations/fetch-locations-csv'
+  USER_LOCATIONS: '/v1/locations/fetch-locations-csv',
+  OWNED_COURT_COUNT: '/v1/locations/owned-courts/count',
 };
 
 export const getEventsTourneyEndpoint = ({
@@ -191,7 +192,7 @@ export const addRemoveFriendIntoGroup = (params: GroupFriendParams) => {
 };
 
 export const getScheduleList = (params: ScheduleListParams) => {
-  return `${PICKUP_GAME_ENDPOINT}/schedule?from_date=${params.from}&to_date=${params.to}`;
+  return `${PICKUP_GAME_ENDPOINT}/schedule?page=${params?.page}&limit=${params?.limit}&view=${params?.view}`;
 };
 
 export default API_ENDPOINTS;

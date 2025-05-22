@@ -10,7 +10,7 @@ import {
   GameRequestEndpointParams,
   PickupGameInvitationParams,
 } from '@apis/Types';
-import { SliceNames, ToastEnumType } from '@constants/common';
+import { Durations, SliceNames, ToastEnumType } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
@@ -160,7 +160,12 @@ const gameRequestSlice = createSlice({
         gameRequestSlice.caseReducers.removeGameRequest(state, {
           payload: action.payload.gameId,
         });
-        ShowGlobalToast('Alert.gameRequestAccpeted', ToastEnumType.success);
+        ShowGlobalToast(
+          'Alert.gameRequestAccpeted',
+          ToastEnumType.success,
+          Durations.High,
+          ToastEnumType.modal,
+        );
       })
       .addCase(gameRequestAccept.rejected, (state, action) => {
         state.loading = false;
@@ -177,7 +182,12 @@ const gameRequestSlice = createSlice({
         state.loading = false;
         state.actionGameId = action.payload.gameId;
         gameRequestSlice.caseReducers.removeGameRequest(state, action);
-        ShowGlobalToast('Alert.gameRequestRejected', ToastEnumType.success);
+        ShowGlobalToast(
+          'Alert.gameRequestRejected',
+          ToastEnumType.success,
+          Durations.High,
+          ToastEnumType.modal,
+        );
         state.requestActionSuccess = true;
       })
       .addCase(gameRequestReject.rejected, (state, action) => {
@@ -209,7 +219,12 @@ const gameRequestSlice = createSlice({
       .addCase(pickupGameRequestAccept.fulfilled, (state, action) => {
         state.loading = false;
         state.requestActionSuccess = true;
-        ShowGlobalToast('Alert.gameRequestAccpeted', ToastEnumType.success);
+        ShowGlobalToast(
+          'Alert.gameRequestAccpeted',
+          ToastEnumType.success,
+          Durations.High,
+          ToastEnumType.modal,
+        );
       })
       .addCase(pickupGameRequestAccept.rejected, (state, action) => {
         state.loading = false;
@@ -225,7 +240,12 @@ const gameRequestSlice = createSlice({
       .addCase(pickupGameRequestReject.fulfilled, (state, action) => {
         state.loading = false;
         state.requestActionSuccess = true;
-        ShowGlobalToast('Alert.gameRequestRejected', ToastEnumType.success);
+        ShowGlobalToast(
+          'Alert.gameRequestRejected',
+          ToastEnumType.success,
+          Durations.High,
+          ToastEnumType.modal,
+        );
       })
       .addCase(pickupGameRequestReject.rejected, (state, action) => {
         state.loading = false;
@@ -234,6 +254,9 @@ const gameRequestSlice = createSlice({
       });
   },
 });
-export const { resetActionStatus, resetGameInvitationsData, setGameInvitationsData } =
-  gameRequestSlice.actions;
+export const {
+  resetActionStatus,
+  resetGameInvitationsData,
+  setGameInvitationsData,
+} = gameRequestSlice.actions;
 export default gameRequestSlice.reducer;

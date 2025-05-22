@@ -95,7 +95,12 @@ const GroupsFriends = () => {
   const deleteUser = () => {
     setDeleteVisible(false);
     deleteGroupApi(() => {
-      ShowGlobalToast(Labels.newGroup.groupDeleted, ToastEnumType.success);
+      ShowGlobalToast(
+        Labels.newGroup.groupDeleted,
+        ToastEnumType.success,
+        Durations.High,
+        ToastEnumType.modal,
+      );
       setTimeout(() => popToTop(), Timeout.timeout200);
     });
   };

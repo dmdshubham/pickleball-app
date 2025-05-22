@@ -54,6 +54,8 @@ import { Court, Location } from '../../../types/common';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import RNCheckBox from '@components/Checkbox';
+import { usePaywall } from '@hooks/usePaywall';
+import * as screen from '@constants/screens';
 
 const Courts = ({
   refreshController,
@@ -102,13 +104,30 @@ const Courts = ({
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   const [isFavoriteChecked, setIsFavoriteChecked] = useState(false);
-  const { courtsData, loading, refetch } = useFetchCourts(
+  const {
+    courtsData,
+    loading,
+    refetch,
+    checkAlreadyCreatedCourt,
+    isCourtCountChecking,
+  } = useFetchCourts(
     radius,
     selectedLocation?.latitude,
     selectedLocation?.longitude,
     favCourtIds,
     isUser,
   );
+
+  const { triggerPaywall, isSubscribed } = usePaywall();
+  const openPaywall = () => {
+    triggerPaywall({
+      offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
+      onAlreadySubscribed: () => {
+        navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+      },
+      onClose: () => {},
+    });
+  };
 
   useEffect(() => {
     if (isUser) {
@@ -201,7 +220,14 @@ const Courts = ({
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
-      navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+      const courtCount = await checkAlreadyCreatedCourt();
+      if (courtCount?.owned_courts_count >= CountInt.count1 && !isSubscribed) {
+        setTimeout(() => {
+          openPaywall();
+        }, Timeout.timeout100);
+      } else {
+        navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+      }
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
       screenName: EXPLORE_FEED,
@@ -332,7 +358,10 @@ const Courts = ({
         setIsLocationSelected={setIsLocationSelected}
       />
       <View style={styles.contentContainer}>
-        <ActivityIndicatorComponent visible={loading} withModal={true} />
+        <ActivityIndicatorComponent
+          visible={loading || isCourtCountChecking}
+          withModal={true}
+        />
 
         {isListView && (
           <View style={styles.TextRowWrapper}>

@@ -14,6 +14,7 @@ import {
   Color,
   CountInt,
   DateFormat,
+  Durations,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -325,6 +326,8 @@ const GamesCreated = ({
               ShowGlobalToast(
                 'Labels.toast.invitationRevoked',
                 ToastEnumType.success,
+                Durations.High,
+                ToastEnumType.modal,
               );
               setPlayerUid('');
             }

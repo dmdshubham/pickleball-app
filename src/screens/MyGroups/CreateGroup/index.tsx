@@ -5,6 +5,7 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  Durations,
   Timeout,
   ToastEnumType,
 } from '@constants/common';
@@ -50,13 +51,23 @@ const CreateGroup = () => {
           group_image: imageLink ?? profilePic,
         },
         () => {
-          ShowGlobalToast(Labels.newGroup.groupUpdated, ToastEnumType.success);
+          ShowGlobalToast(
+            Labels.newGroup.groupUpdated,
+            ToastEnumType.success,
+            Durations.High,
+            ToastEnumType.modal,
+          );
           setTimeout(() => goBack(), Timeout.timeout200);
         },
       );
     } else {
       createGroupApi({ group_name: groupVal, group_image: imageLink }, () => {
-        ShowGlobalToast(Labels.newGroup.groupCreated, ToastEnumType.success);
+        ShowGlobalToast(
+          Labels.newGroup.groupCreated,
+          ToastEnumType.success,
+          Durations.High,
+          ToastEnumType.modal,
+        );
         setTimeout(() => replace(GROUP_FRIENDS), Timeout.timeout200);
       });
     }

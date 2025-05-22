@@ -1,14 +1,9 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View } from 'react-native';
 import debounce from 'lodash.debounce';
-import {
-  CountInt,
-  Timeout,
-  Width,
-  windowWidth,
-} from '@constants/common';
+import { CountInt, Timeout, Width, windowWidth } from '@constants/common';
 import { createStyles } from './styles';
-import { AgeFilterValue, SliderValues } from '@enums/ENUM';
+import { AgeFilterValue } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import MultiSlider from '@ptomasroos/react-native-multi-slider';
 import Text from '@components/Text';
@@ -44,11 +39,6 @@ const MultiSliderComponent = ({
   const debouncedUpdate = useCallback(
     debounce(async newValue => {
       if (onValueChange) {
-        // TODO: just for the testing purpose trigger the paywall
-        // time being commenting out and actual functionality will add lateron
-        // if(newValue > SliderValues.PAYWALL_VALUE){
-        //   const success = await presentPaywall(currentOffering, PAYWALL_OFFERINGS.SEARCH_DISTANCE);
-        // }
         onValueChange(newValue);
       }
     }, Timeout.timeoutHalfSec),
@@ -72,7 +62,9 @@ const MultiSliderComponent = ({
           content={
             showDecimal
               ? multiSliderValue[0]?.toFixed(1)?.toString()
-              : multiSliderValue[0]?.toString()
+              : multiSliderValue[0] === AgeFilterValue.MIN
+                ? AgeFilterValue.MIN_TO_SHOW
+                : multiSliderValue[0]?.toString()
           }
           style={styles.sectionBlockValueText}
         />
@@ -81,7 +73,7 @@ const MultiSliderComponent = ({
             showDecimal
               ? multiSliderValue[1]?.toFixed(1)?.toString()
               : multiSliderValue[1] === AgeFilterValue.MAX
-                ? `${multiSliderValue[1]}+`
+                ? AgeFilterValue.MAX_TO_SHOW
                 : multiSliderValue[1]?.toString()
           }
           style={styles.sectionBlockValueText}

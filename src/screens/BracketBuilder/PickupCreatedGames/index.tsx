@@ -6,6 +6,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import TabWithIconAndCalendar from '@components/BracketBuilder/UI/Game/TabWithIconAndCalendar';
 import {
   RouteProp,
+  useNavigation,
   useNavigationState,
   useRoute,
 } from '@react-navigation/native';
@@ -60,6 +61,7 @@ import Header from '@components/Header';
 import { styles } from './styles';
 
 const PickupCreatedGames = () => {
+  const navigation = useNavigation();
   const route =
     useRoute<RouteProp<{ params: PickupCreatedGamesParams }, 'params'>>();
   const {
@@ -98,6 +100,14 @@ const PickupCreatedGames = () => {
     const route = state.routes[state.index];
     return route.name;
   });
+
+  useEffect(() => {
+    if (activeTabId === BracketBuilderEnum.POOLS) {
+      navigation.setParams({ gestureEnabled: false });
+    } else {
+      navigation.setParams({ gestureEnabled: true });
+    }
+  }, [activeTabId]);
 
   useEffect(() => {
     if (currentRouteName === BRACKET_INVITE_PLAYERS) return;

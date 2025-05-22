@@ -42,6 +42,7 @@ import {
 import Button from '@components/Button';
 import { BlurView } from '@react-native-community/blur';
 import { BlurTypeEnum } from '@enums/ENUM';
+import { SuccessImageIcon } from '@assets/images/SuccessImageIcon';
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 type ToastRenderType = 'toast' | 'modal';
@@ -241,10 +242,18 @@ export const ToastModal: React.FC<{
         />
         <View style={toastStyles.modalContainer}>
           <View style={toastStyles.errorImageWrapper}>
-            <ErrorImageIcon />
+            {message?.type === ToastEnumType.success ? (
+              <SuccessImageIcon />
+            ) : (
+              <ErrorImageIcon />
+            )}
           </View>
           <Text
-            content={'Labels.toast.exclamationError'}
+            content={
+              message?.type === ToastEnumType.success
+                ? 'Labels.toast.exclamationSuccess'
+                : 'Labels.toast.exclamationError'
+            }
             fontSize={FontSizes.fontMedium3}
             fontFamily={Fonts.workSansSemiBold}
             color={Color.white}

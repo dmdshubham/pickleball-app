@@ -152,9 +152,9 @@ export interface GroupFriendParams {
 }
 
 export interface ScheduleListParams {
-  from: string;
-  to: string;
-  direction?: 'forward' | 'backward';
+  page: number;
+  limit: number;
+  view?: number;
 }
 export interface NearByGameParams {
   page: Number;

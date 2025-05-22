@@ -131,3 +131,12 @@ export const getCourtPlayers = async (playerIds: string) => {
   );
   return response;
 };
+
+export const getOwnedCourtCount = async () => {
+  const response = await getData(`${API_ENDPOINTS.OWNED_COURT_COUNT}`);
+  return response;
+};
+export const getMyCourt = async (currentPage:number) => {
+  const response = await getData(`${API_ENDPOINTS.COURT_LOCATION_SEARCH}?is_user_flag=true&page=${currentPage}`);
+  return response;
+};

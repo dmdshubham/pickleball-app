@@ -19,10 +19,10 @@ const CheckboxItem: React.FC<CheckboxItemProps> = ({
   inactiveIconColor = Color.lightGrey,
 }) => {
   return (
-    <View style={styles.checkboxContainer}>
-      <TouchableOpacity onPress={() => onToggle(item.id)}>
+    <TouchableOpacity onPress={() => onToggle(item.id)} style={styles.checkboxContainer}>
+      <View>
         <Text style={styles.checkboxLabel}>{item?.name}</Text>
-      </TouchableOpacity>
+      </View>
       {isMultiSelect ? (
         <RNCheckBox callBack={() => onToggle(item.id)} value={isChecked} />
       ) : (
@@ -47,7 +47,7 @@ const CheckboxItem: React.FC<CheckboxItemProps> = ({
           )}
         </TouchableOpacity>
       )}
-    </View>
+    </TouchableOpacity>
   );
 };
 

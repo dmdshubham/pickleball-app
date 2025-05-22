@@ -242,6 +242,9 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.PICKUP_CREATED_GAMES}
         component={PickupCreatedGames}
+        options={({ route }) => ({
+          gestureEnabled: route?.params?.gestureEnabled !== false,
+        })}
       />
       <AppStack.Screen
         name={screens.UPDATE_GAME_SCORE}

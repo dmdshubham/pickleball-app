@@ -631,6 +631,7 @@
       "receivedRequest": "You’ve received a friend request",
       "friendSince": "Friends since",
       "blockedAccountDesc": "Anywhere you can search for a player in PBGO blocked accounts will not be able to search for you. In addition their accounts will not show when you search.",
+      "managedCourt": "Managed Clubs & Courts",
       "subscriptionScreen": {
         "YourSubscription": "Your subscription",
         "subscriptions": "Subscriptions",
@@ -738,11 +739,12 @@
       "scheduleTitle": "There is no scheduled setup for this location",
       "scheduleSubTitle": "You can start creating your court availability",
       "websiteError": "Please enter valid website url",
-      "viewWebsiteError": "The website URL is not valid."
+      "viewWebsiteError": "The website URL is not valid.",
+      "search": "Search"
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
-      "ClearFilters": "Clear filters",
+      "ClearFilters": "Reset filters",
       "About_This_Court": "About this court",
       "Business_Hrs": "Business hours",
       "Amenities": "Amenities",
@@ -1028,7 +1030,7 @@
       "completeStartNewRound": "Complete & start a new round",
       "completeGameDay": "Complete the game day",
       "startNewRoundAlertMessage": "All unplayed matches will be marked as cancelled. This will start a new round.",
-      "completeGameDayAlertMessage": "Are you sure you want to complete game day.\nAll unplayed matches will be marked as cancelled. This will complete the game day.",
+      "completeGameDayAlertMessage": "Are you sure you want to complete game day?\n\nAll unplayed matches will be marked as cancelled. This will complete the game day.",
       "subPlayer": "Substitute a player",
       "sub": "Sub",
       "unnamedSubstitution": "Unnamed Substitution",
@@ -1159,6 +1161,7 @@
       "createPlayNowLocationRequire": "Public Create & Play Now game require a location",
       "scheduledPickupGamesLocationRequire": "Public Scheduled Pickup Games require a location",
       "exclamationError": "Error!",
+      "exclamationSuccess": "Success!",
       "addPlayerToEnterScore": "Scores can not be entered untill all players are added.",
       "canNotSendFriendRequest": "You do not have access to send a friend request to this player.",
       "canNotChat": "You do not have access to chat with this player.",

@@ -362,6 +362,7 @@ export enum DateFormat {
   dddd_MMMM_DD = 'dddd MMMM DD',
   HH_mm_ss = 'HH:mm:ss',
   YYYY_MM_DD_HH_mm = 'YYYY-MM-DD HH:mm',
+  DD_MMM_YYYY = 'DD MMM YYYY',
 }
 
 export enum Alignment {
@@ -511,6 +512,7 @@ export enum Durations {
   Low = 500,
   Intermidiate = 1000,
   High = 1500,
+  VeryHigh = 2000,
 }
 
 export enum Percentages {
