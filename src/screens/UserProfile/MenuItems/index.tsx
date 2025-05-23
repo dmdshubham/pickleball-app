@@ -16,7 +16,7 @@ export const MenuItem: React.FC<MenuItemProps> = ({
 }) => {
   return (
     <Pressable style={[styles.settingItem, style]} onPress={onPress}>
-      <Text style={styles.count} content={`${count}`} />
+      {!!count && <Text style={styles.count} content={`${count}`} />}
       <Text style={[styles.label, labelStyle]} content={label} />
       <RightChevron color={Color.arcticLime} size={Height.height20} />
     </Pressable>
@@ -68,7 +68,10 @@ export const DuprMenuItem: React.FC<SettingItemProps> = ({
       <View style={styles.ghostIconContainer}>{icon}</View>
       <Text style={styles.label} content={label} />
       {isSelfRating && count != Labels.myAccount.noRatingInShort ? (
-        <Text style={styles.selfRating} content={`(${Labels.myAccount.self})`} />
+        <Text
+          style={styles.selfRating}
+          content={`(${Labels.myAccount.self})`}
+        />
       ) : null}
       <Text style={styles.duprCount} content={`${count}`} />
     </Pressable>

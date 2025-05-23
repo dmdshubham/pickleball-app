@@ -1,7 +1,8 @@
 import React from 'react';
-import { View, Text, Image } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 import { IconSize } from '@constants/common';
+import Text from '@components/Text';
 
 interface GameCardProps {
   icon: string;
@@ -13,8 +14,8 @@ const GameCard: React.FC<GameCardProps> = ({ icon: Icon, name, description }) =>
   return (
     <View style={styles.card}>
       <Icon width={IconSize.iconSize40} height={IconSize.iconSize40} />
-      <Text style={styles.name}>{name}</Text>
-      <Text style={styles.description}>{description}</Text>
+      <Text content={name} style={styles.name} />
+      <Text content={description}style={styles.description}/>
     </View>
   );
 };

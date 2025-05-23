@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
@@ -127,6 +128,7 @@ import ShareLinkModal from './component/ShareLinkModal';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { ScanQrResponseTypes } from '../../types/common';
+import * as screens from '@constants/screens';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -586,7 +588,10 @@ const UserProfile = ({}) => {
               ) : null}
             </View>
             <View style={styles.addressContainer}>
-              <Text content={getUserAddress(data)} style={styles.userLocation} />
+              <Text
+                content={getUserAddress(data)}
+                style={styles.userLocation}
+              />
             </View>
             {isLoggedinUser ? (
               <React.Fragment>
@@ -637,6 +642,14 @@ const UserProfile = ({}) => {
                     navigate(GAME_FEED, {
                       screen: EXPLORE_FEED,
                       params: { isUser: true },
+                    });
+                  }}
+                />
+                <MenuItem
+                  label={Labels.myAccount.managedCourt}
+                  onPress={() => {
+                    navigate(screens.ADD_COURT_NAVIGATOR, {
+                      screen: screens.MANAGE_COURT,
                     });
                   }}
                   style={styles.topOptionsView}

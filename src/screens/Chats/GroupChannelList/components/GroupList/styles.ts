@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     width: Percentages.hundred,
     marginLeft: Percentages.percent20,
   },
-  timetext: {
+  timeText: {
     fontSize: FontSizes.fontSmall2,
     color: Color.lightWhite,
     fontFamily: Fonts.sfProRegular,

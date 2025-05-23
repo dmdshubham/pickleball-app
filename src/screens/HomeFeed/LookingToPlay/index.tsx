@@ -82,12 +82,21 @@ const LookingToPlay = ({
     }
   };
 
+  // Reset filter on screen change.
+  useEffect(() => {
+    setSelectedGender([]);
+    setAgeRange([])
+    setRatingRange([])
+    setSliderValue(SliderValues.DEFAULT);
+    getFilteredPlayerLookingToPlay(CountInt.count1, true);
+  }, [isFriendsLookingToPlay]);
+
   useFocusEffect(
     useCallback(() => {
       if (location?.latitude && location?.longitude) {
         getFilteredPlayerLookingToPlay();
       }
-    }, [location, isFriendsLookingToPlay, searchText]),
+    }, [location, searchText]),
   );
 
   useEffect(() => {
@@ -150,8 +159,11 @@ const LookingToPlay = ({
     followUser(id);
   };
 
-  const getFilteredPlayerLookingToPlay = (pageNum = CountInt.count1) => {
-    const filterParam = getFilterParams();
+  const getFilteredPlayerLookingToPlay = (pageNum = CountInt.count1, resetFilter = false) => {
+    let filterParam = getFilterParams();
+    if(resetFilter){
+      filterParam =  `&radius=${sliderValue}&is_friend=${isFriendsLookingToPlay}`;
+    }
     getFriendsLookingToPlay({
       lat: selectedLocation ? selectedLocation.latitude : location?.latitude,
       long: selectedLocation ? selectedLocation.longitude : location?.longitude,

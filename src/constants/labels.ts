@@ -504,6 +504,7 @@ export const Labels = {
     myGames: 'My Games',
     pendingResults: 'Pending results',
     clubsNCourts: 'Clubs & Courts',
+    managedCourt: 'Managed Clubs & Courts',
     ghostMode: 'Ghost mode',
     showQRCode: 'Show QR Code',
     scanQRCode: 'Scan QR Code',
@@ -586,7 +587,7 @@ export const Labels = {
   },
   exploreCourtScreen: {
     Filters: 'Filters',
-    ClearFilters: 'Clear filters',
+    ClearFilters: 'Reset filters',
     About_This_Court: 'About this court',
     Business_Hrs: 'Business hours',
     Amenities: 'Amenities',
