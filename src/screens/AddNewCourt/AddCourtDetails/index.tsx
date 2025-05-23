@@ -12,6 +12,7 @@ import {
   PAYWALL_OFFERINGS,
   Spacing,
   Thickness,
+  ToastEnumType,
 } from '@constants/common';
 import { useAuth } from '@redux/hooks/useAuth';
 import { RootState } from '@redux/store';
@@ -72,7 +73,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const { country, state, loading } = useSelector(
     (state: RootState) => state?.reducer?.stateAndCountry,
   );
-  const { triggerPaywall, isSubscribed } = usePaywall();
+  const { isSubscribed, triggerPaywall, isPaywallReady } = usePaywall();
 
   useEffect(() => {
     getAllCountries();
@@ -110,28 +111,27 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
     fetchCountryCodeList();
   }, []);
 
-  const openPaywall = (item: Item) => {
-    triggerPaywall({
-      offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
-      onAlreadySubscribed: () => {
-        onDetailsChange({ type: t(item?.id || '') });
-      },
-      onClose: () => {
-        onDetailsChange({ type: t('Public') });
-      },
-    });
-  };
-
   const handleCourtType = useCallback(
     async (item: Item) => {
       if (isSubscribed) {
         onDetailsChange({ type: t(item?.id || '') });
       } else {
-        openPaywall(item);
-        onDetailsChange({ type: t('Public') });
+        if (!isPaywallReady) {
+          return;
+        }
+        const result = await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
+          onClose: () => {
+            onDetailsChange({ type: t('Public') });
+          },
+        });
+
+        if (!result) {
+          onDetailsChange({ type: t('Public') });
+        }
       }
     },
-    [onDetailsChange, t, isSubscribed],
+    [onDetailsChange, t, isSubscribed, isPaywallReady],
   );
 
   const handleIsCourtOrClub = useCallback(
@@ -340,6 +340,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
             data={courtPublicPrivateData}
             selected={{ type: courtDetails?.type }}
             onSelectionChange={handleCourtType}
+            disabled={!isPaywallReady}
           />
         </View>
         <View style={styles.divider} />
