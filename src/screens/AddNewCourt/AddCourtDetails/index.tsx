@@ -52,11 +52,15 @@ interface Item {
 interface AddCourtDetailsProps {
   onDetailsChange: (details: Partial<CourtDetails>) => void;
   courtDetails: CourtDetails;
+  selectedCountry: string;
+  setSelectedCountry?: React.Dispatch<React.SetStateAction<string>>;
 }
 
 const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   onDetailsChange,
   courtDetails,
+  selectedCountry,
+  setSelectedCountry,
 }) => {
   const { amenities } = useSelector(
     (state: RootState) => state?.reducer?.amenities,
@@ -85,8 +89,6 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   }, [courtDetails?.country]);
 
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
-  const [selectedCountry, setSelectedCountry] =
-    useState<CountryCodeListProps>(defaultCountryObj);
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
   const _handleToggleModal = () => {
     setShowCountryModal(false);

@@ -27,7 +27,6 @@ const InviteGroups = ({
 }: {
   route: { params: { userId: number; gameId: string; gameDayId: string } };
 }) => {
-  const isFocus = useIsFocused();
   const { gameId, gameDayId } = route.params;
 
   const dispatch = useDispatch();
@@ -40,7 +39,7 @@ const InviteGroups = ({
 
   useEffect(() => {
     getUserGroups();
-  }, [isFocus]);
+  }, []);
 
   useEffect(() => {
     setGroupData(userGroupData);
