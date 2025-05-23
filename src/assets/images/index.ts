@@ -136,6 +136,7 @@ import TabSecondIcon from './tabIconSec';
 import TabThirdIconGreen from './tabIconThirdGreen';
 import TabFourthIcon from './tabIconFourth';
 import TabFifthIcon from './tabFifthIcon';
+import TabFifthIconNew from './tabFifthIconNew';
 import TabThirdIconWhite from './tabIconThirdWhite';
 import { GameDayWaitingIcon } from './gameDayWaitingIcon';
 import { GameDayPlayingIcon } from './playingIcon';
@@ -293,6 +294,7 @@ export {
   TabThirdIconGreen,
   TabFourthIcon,
   TabFifthIcon,
+  TabFifthIconNew,
   TabThirdIconWhite,
   GameDayPlayingIcon,
   GameDayWaitingIcon,
