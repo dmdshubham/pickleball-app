@@ -109,7 +109,9 @@
     "SAVE_AND_COMPLETE": "Save and complete the match",
     "SAVE_AND_NOT_COMPLETE": "Save the score but do not complete the match",
     "ADD": "Add",
-    "ADDED": "Added"
+    "ADDED": "Added",
+    "CURRENT": "Current",
+    "SAVED": "Saved"
   },
 
   "Placeholders": {
@@ -1166,6 +1168,16 @@
       "friendRequestSentSuccessfully": "Friend request sent successfully!",
       "enterScoreWarning": "You can only enter scores for matches you’re playing. Only the organiser can update all scores.",
       "enterScoreNotGivenAccess": "You don’t have access to enter the match score. Only the organiser can update all scores."
+    },
+    "notification": {
+      "notificationSettings": "Notification settings",
+      "Chats": "Chats",
+      "friendRequests": "Friend requests",
+      "gameDayInvite": "Game day invites",
+      "gameDayReminders": "Game day reminders",
+      "gameDayUpdates": "Game day updates",
+      "pendingScores": "Pending scores",
+      "scoreEntries": "Score entries"
     }
   },
 

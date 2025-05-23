@@ -92,6 +92,9 @@ export enum Color {
   orangeLogo = '#FF6600',
   lightOrangeLogo = '#FF692E',
   redLogo = '#F63D68',
+  notificationUnreadBg = 'rgba(217, 245, 24, 0.10)',
+  swipeGreen = '#087443',
+  swipeRed = '#BC1B06'
 }
 
 export enum POSITION {
@@ -359,6 +362,7 @@ export enum DateFormat {
   dddd_MMMM_DD = 'dddd MMMM DD',
   HH_mm_ss = 'HH:mm:ss',
   YYYY_MM_DD_HH_mm = 'YYYY-MM-DD HH:mm',
+  DD_MMM_YYYY = 'DD MMM YYYY',
 }
 
 export enum Alignment {
@@ -484,6 +488,7 @@ export enum Width {
   width50 = 50,
   width60 = 60,
   width76 = 76,
+  width87 = 87,
   width120 = 120,
   width180 = 180,
 }

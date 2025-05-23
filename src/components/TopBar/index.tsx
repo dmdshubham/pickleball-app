@@ -156,8 +156,8 @@ const TopBar = ({
         <TouchableOpacity
           style={styles.topBarIcons}
           onPress={() => {
+            // bellIconPress(); TODO: UNCOMMENT AFTER THE API IS PROVIDED BY THE BE TEAM
             setIsComingSoonVisible(true);
-            // bellIconPress();
           }}>
           <YellowBellIcon color={Color.white} />
         </TouchableOpacity>

@@ -87,10 +87,10 @@ const Account = () => {
       icon: <LockYellow color={theme.colors.primary} />,
       itemName: 'Labels.myAccount.changePassword',
     },
-    {
-      icon: <LanguageIcon />,
-      itemName: 'Labels.myAccount.language',
-    },
+    // {
+    //   icon: <LanguageIcon />, //TODO: should be for phase 2
+    //   itemName: 'Labels.myAccount.language',
+    // },
     {
       icon: <DeleteAccount color={theme.colors.primary} />,
       itemName: 'Labels.myAccount.deleteMyAccount',
