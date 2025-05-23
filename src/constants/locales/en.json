@@ -631,6 +631,7 @@
       "receivedRequest": "You’ve received a friend request",
       "friendSince": "Friends since",
       "blockedAccountDesc": "Anywhere you can search for a player in PBGO blocked accounts will not be able to search for you. In addition their accounts will not show when you search.",
+      "userWillUnfriended": "Blocking will also remove them from your friends list",
       "managedCourt": "Managed Clubs & Courts",
       "subscriptionScreen": {
         "YourSubscription": "Your subscription",

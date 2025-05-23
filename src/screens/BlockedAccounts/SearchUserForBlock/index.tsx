@@ -24,6 +24,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
   const { getSuggestedFollowList } = useSuggestedFollow();
   const [alertFor, setAlertFor] = useState('');
   const [alertModal, setAlertModal] = useState(false);
+  const [isFriend, setIsFriend] = useState<boolean>(false);
   const [blockUserId, setBlockUserId] = useState<string | null>(null);
 
   const { handleBlockUser, loading } = useBlockUser();
@@ -49,13 +50,14 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
     getSuggestedFollowList();
   }, []);
 
-  const onPressBlock = () => {
+  const onPressBlock = (is_friend: boolean) => {
+    setIsFriend(is_friend)
     setAlertFor(t('Labels.contacts.block'));
     setAlertModal(true);
   };
   const handleBlock = (item: ItemProps) => {
     if (item?.uuid) {
-      onPressBlock();
+      onPressBlock(item?.is_friend);
       setBlockUserId(item?.uuid);
     }
   };
@@ -144,6 +146,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
             alertFor={alertFor}
             blockUser={blockUser}
             titleStyle={styles.alertText}
+            subTitle={(alertFor === t('Labels.contacts.block') && isFriend) ? t('Labels.myAccount.userWillUnfriended') : ''}
           />
           <ActivityIndicatorComponent
             style={{

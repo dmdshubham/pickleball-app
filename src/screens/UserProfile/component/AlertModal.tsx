@@ -16,7 +16,6 @@ const AlertModal = ({
   alertFor,
   unfollowUser,
   blockUser,
-  reportUser,
   followUser,
   title = '',
   subTitle = '',
@@ -34,9 +33,7 @@ const AlertModal = ({
       : alertFor === t('Labels.contacts.block') ||
           alertFor === t('Labels.contacts.unBlock')
         ? blockUser()
-        : alertFor === t('Labels.contacts.report')
-          ? reportUser && reportUser()
-          : unfollowUser();
+        : unfollowUser && unfollowUser();
   };
   return (
     <ModalView
@@ -65,7 +62,7 @@ const AlertModal = ({
                 {subTitle ? (
                   <Text
                     content={subTitle}
-                    style={[styles.alertText, subTitleStyle]}
+                    style={[styles.alertSubText, subTitleStyle]}
                   />
                 ) : null}
 

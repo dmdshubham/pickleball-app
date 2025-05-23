@@ -14,7 +14,6 @@ import Header from '@components/Header';
 import { goBack, navigate } from '@utils/navUtils';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import AlertModal from '../UserProfile/component/AlertModal';
-import ReportUserModal from '../UserProfile/component/ReportUserModal';
 import { UserProfileLink } from '../../data/DummyDataList';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from '../UserProfile/component/ReportSuccessModal';
@@ -61,7 +60,6 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useBlockUser from '../UserProfile/hooks/useBlockUser';
 import useUnblockUser from '../UserProfile/hooks/useUnblockUser';
 import { useDispatch } from 'react-redux';
-import useReportUser from '../UserProfile/hooks/useReportUser';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { AppDispatch } from '@redux/store';
 import { Labels } from '@constants/labels';
@@ -102,7 +100,6 @@ const UserProfileOther = ({}) => {
   const isLoggedinUser = checkIsLoginUser(userId);
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [alertModal, setAlertModal] = useState(false);
-  const [reportModal, setReportModal] = useState(false);
   const [reportSuccessModal, setReportSuccessModal] = useState(false);
   const [alertFor, setAlertFor] = useState('');
   const { handleBlockUser } = useBlockUser();
@@ -120,7 +117,6 @@ const UserProfileOther = ({}) => {
   const [userData, setUserData] = useState();
 
   const [isBlocked, setIsBlocked] = useState(false);
-  const { handleReportUser } = useReportUser();
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [showConfirmRequest, setShowConfirmRequest] = useState<boolean>(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -190,15 +186,6 @@ const UserProfileOther = ({}) => {
     };
     setUserData(updatedUserData);
     setIsBlocked(prevBlockState => !prevBlockState);
-  };
-
-  const reportUser = (groupDescription?: string) => {
-    const params = {
-      user_id: userId,
-      reason: groupDescription ?? '',
-    };
-    handleReportUser(params);
-    setAlertModal(false);
   };
 
   const onPressBlock = () => {
@@ -630,14 +617,8 @@ const UserProfileOther = ({}) => {
         setSheetVisible={setAlertModal}
         alertFor={alertFor}
         unfollowUser={unfollowUser}
-        isBlocked={isBlocked}
         blockUser={blockUser}
-        reportUser={reportUser}
-      />
-      <ReportUserModal
-        isSheetVisible={reportModal}
-        setSheetVisible={setReportModal}
-        reportUser={reportUser}
+        subTitle={(alertFor === t('Labels.contacts.block') && userData?.is_friend) ? t('Labels.myAccount.userWillUnfriended') : ''}
       />
       <ShareLinkModal
         isSheetVisible={shareModal}
