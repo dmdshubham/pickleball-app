@@ -13,4 +13,5 @@ export interface SearchUserForBlockProps {
 }
 export interface ItemProps {
   uuid?: string;
+  is_friend?: boolean
 }

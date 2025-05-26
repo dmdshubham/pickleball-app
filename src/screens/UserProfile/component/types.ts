@@ -5,17 +5,16 @@ export interface AlertModalProps {
   isSheetVisible: boolean;
   setSheetVisible: (visible: boolean) => void;
   alertFor: string;
-  unfollowUser: () => void;
+  unfollowUser?: () => void;
   blockUser: () => void;
-  reportUser?: () => void;
-  title: string;
-  subTitle: string;
+  title?: string;
+  subTitle?: string;
   titleStyle?: TextStyle;
   subTitleStyle?: TextStyle;
   isCancel?: boolean;
-  btnTitle: string;
+  btnTitle?: string;
   btnStyle?: ViewStyle;
-  onPressBtn: () => void;
+  onPressBtn?: () => void;
 }
 
 export interface ShareModalProps {

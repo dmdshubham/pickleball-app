@@ -1,5 +1,5 @@
 /* eslint-disable complexity */
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   TouchableOpacity,
   View,
@@ -12,20 +12,16 @@ import { styles } from './styles';
 import Header from '@components/Header';
 import { goBack, navigate, push, replace } from '@utils/navUtils';
 import { CHAT_USER_DEFAULT_PIC, QrScanIcon } from '@assets/images';
-import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import AlertModal from './component/AlertModal';
-import ReportUserModal from './component/ReportUserModal';
 import {
   GameInviteLink,
   GroupInviteLink,
   UserProfileLink,
   CourtInviteLink,
 } from '../../data/DummyDataList';
-import { DeepLinkType, Status, UserProfileEnum } from '@enums/ENUM';
+import { DeepLinkType, Status } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
-import ReportSuccessModal from './component/ReportSuccessModal';
 import {
-  useFocusEffect,
   useIsFocused,
   useRoute,
 } from '@react-navigation/native';
@@ -38,7 +34,6 @@ import {
   Durations,
   FlexDirection,
   Height,
-  PAYWALL_OFFERINGS,
   Percentages,
   Spacing,
   Thickness,
@@ -47,7 +42,6 @@ import {
 } from '@constants/common';
 import {
   COURT_INFO,
-  GROUP_CHANNEL,
   MY_ACCOUNT,
   USER_PROFILE,
   USER_PROFILE_FOLLOWER_LIST,
@@ -77,12 +71,7 @@ import {
   getUserAddress,
   getUserStatusColor,
 } from '@utils/commonUtils';
-import {
-  SendbirdGroupChannel,
-  SendbirdGroupChannelCreateParams,
-} from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
-import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useFollowUser from '@redux/hooks/useFollowUser';
 import { UserPaddleDataProps } from './types';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -133,23 +122,14 @@ import * as screens from '@constants/screens';
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
   const { t } = useTranslation();
-  const { sdk, currentUser } = useSendbirdChat();
-  const userProps = useUserTrackingProps();
   const route = useRoute();
   const userId = route?.params?.userId || userData?.uuid;
   const isLoggedinUser = checkIsLoginUser(route?.params?.userId);
-  const [isSheetVisible, setSheetVisible] = useState(false);
-  const [alertModal, setAlertModal] = useState(false);
-  const [reportModal, setReportModal] = useState(false);
-  const [reportSuccessModal, setReportSuccessModal] = useState(false);
-  const [alertFor, setAlertFor] = useState('');
-  const { handleBlockUser, blockUserData } = useBlockUser();
-  const { handleUnblockUser, unblockUserData } = useUnblockUser();
+  const { blockUserData } = useBlockUser();
+  const { unblockUserData } = useUnblockUser();
   const [showIndicator, setShowIndicator] = useState<boolean>(false);
 
   const { loading, userData, getUserProfileDetails } = useGetUserProfile();
-
-  const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
   const { getBlockList } = useBlockedAccounts();
   const { blockUserList } = useSelector(
@@ -159,12 +139,7 @@ const UserProfile = ({}) => {
     (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
   );
   const [isBlocked, setIsBlocked] = useState(false);
-  const {
-    handleReportUser,
-    reportUserData,
-    clearReportUserStateData,
-    reportUserLoading,
-  } = useReportUser();
+ 
   const [showMyQRCode, setShowMyQRCode] = useState<boolean>(false);
   const [showScanQRCode, setShowScanQRCode] = useState<boolean>(false);
   const [QrScannedValue, setQrScannedValue] = useState<string>('');
@@ -224,7 +199,6 @@ const UserProfile = ({}) => {
     }
   }, [data]);
   const { getUserDetailAPI } = useGetUserDetails();
-  const { currentOffering } = useRevenueCatHook();
 
   useEffect(() => {
     if (isFocused) {
@@ -254,126 +228,16 @@ const UserProfile = ({}) => {
     id && getUserProfileDetails(id);
   }, [isFocused, userId]);
 
-  useEffect(() => {
-    if (reportUserData?.success) {
-      setReportSuccessModal(true);
-    }
-    clearReportUserStateData();
-  }, [reportUserData]);
-
   const onPressShare = async () => {
     setShareModal(true);
   };
 
-  const unfollowUser = () => {
-    setAlertModal(false);
-    handleFollow();
-  };
-  const blockUser = () => {
-    if (isBlocked) {
-      handleUnblockUser(userId);
-    } else {
-      handleBlockUser(userId);
-    }
-    setAlertModal(false);
-  };
-
-  const reportUser = (groupDescription: string) => {
-    const params = {
-      user_id: userId,
-      reason: groupDescription,
-    };
-    handleReportUser(params);
-    setReportModal(false);
-  };
-
-  const onPressUnfollow = () => {
-    setSheetVisible(false);
-    if (data?.is_followed) {
-      setAlertFor(t('Labels.contacts.unfollow'));
-      setAlertModal(true);
-    } else {
-      handleFollow();
-    }
-  };
-
-  const onPressBlock = () => {
-    setSheetVisible(false);
-    setAlertFor(
-      isBlocked ? t('Labels.contacts.unBlock') : t('Labels.contacts.block'),
-    );
-    setAlertModal(true);
-  };
-
-  const onPressReport = () => {
-    setSheetVisible(false);
-    setReportModal(true);
-  };
-
   const onPressBlockedAccount = () => {
-    setSheetVisible(false);
     navigate(BLOCKED_LIST);
-  };
-
-  const renderLocationCard = ({ item }: any) => {
-    return (
-      <LocationCard
-        item={item}
-        // onCardPress={() => {onSelectLocation(gameLists)}}
-      />
-    );
-  };
-
-  const openCourtInfo = (location_id: number) => {
-    navigate(COURT_INFO, { courtId: location_id });
-  };
-
-  const onClickMessage = async () => {
-    const params: SendbirdGroupChannelCreateParams = {
-      invitedUserIds: [currentUser?.userId, userId],
-      name: ChatEnum.PrivateChat,
-      isDistinct: true,
-      isDiscoverable: false,
-      isPublic: false,
-      isStrict: true,
-      operatorUserIds: [userId],
-      customType: ChatEnum.PrivateChat,
-    };
-    const channel = await sdk.groupChannel.createChannel(params);
-    replaceToGroupChannelScreen(channel);
-    amplitudeTrackEvent(amplitudeEvents.PRIVATE_GROUP, userProps, {
-      screenName: USER_PROFILE,
-      channel: channel,
-    });
-  };
-
-  const replaceToGroupChannelScreen = (channel: SendbirdGroupChannel) => {
-    navigate(GROUP_CHANNEL, { channelUrl: channel.url });
-  };
-
-  const handleFollow = () => {
-    const updatedUserData = {
-      ...data,
-      is_followed: !data.is_followed,
-    };
-    if (updatedUserData.is_followed) {
-      followUser(userId);
-    } else {
-      unFollowUser(userId);
-    }
-    setData(updatedUserData);
-    getUserProfileDetails(userId);
   };
 
   const onPressSetting = () => {
     navigate(MY_ACCOUNT);
-  };
-
-  const onPressPaddle = (item: UserPaddleDataProps) => {
-    openCourtInfo(item?.location_id);
-    amplitudeTrackEvent(`${item.name} clicked`, userProps, {
-      screenName: USER_PROFILE,
-    });
   };
 
   const handleEditPofile = () => {
@@ -593,7 +457,6 @@ const UserProfile = ({}) => {
                 style={styles.userLocation}
               />
             </View>
-            {isLoggedinUser ? (
               <React.Fragment>
                 <View style={styles.topRow}>
                   <MenuItem
@@ -751,36 +614,6 @@ const UserProfile = ({}) => {
                   onPress={() => setIsComingSoonVisible(true)}
                 />
               </React.Fragment>
-            ) : (
-              <View style={styles.actionButtons}>
-                <TouchableOpacity
-                  onPress={() => handleFollow()}
-                  style={[
-                    data?.is_followed
-                      ? styles.followButton
-                      : styles.unFollowButton,
-                  ]}>
-                  <Text
-                    content={
-                      data?.is_followed
-                        ? t('Labels.contacts.following')
-                        : t('Labels.contacts.follow')
-                    }
-                    style={[
-                      data?.is_followed
-                        ? styles.buttonText
-                        : styles.unFollowButtonText,
-                    ]}
-                  />
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  onPress={() => setSheetVisible(true)}
-                  style={styles.moreButton}>
-                  <Text content="•••" />
-                </TouchableOpacity>
-              </View>
-            )}
             <View style={styles.versionContainer}>
               <Text content={finalVersion} style={styles.versionText} />
             </View>
@@ -803,31 +636,12 @@ const UserProfile = ({}) => {
           />
         </View>
       ) : null}
-      <AlertModal
-        isSheetVisible={alertModal}
-        setSheetVisible={setAlertModal}
-        alertFor={alertFor}
-        unfollowUser={unfollowUser}
-        isBlocked={isBlocked}
-        blockUser={blockUser}
-      />
-
-      <ReportUserModal
-        isSheetVisible={reportModal}
-        setSheetVisible={setReportModal}
-        reportUser={reportUser}
-      />
 
       <ShareLinkModal
         isSheetVisible={shareModal}
         setSheetVisible={setShareModal}
         link={`${UserProfileLink}${userId}`}
         title={Labels.contacts.shareYourProfile}
-      />
-
-      <ReportSuccessModal
-        isSheetVisible={reportSuccessModal}
-        setSheetVisible={setReportSuccessModal}
       />
       {userData?.uuid && (
         <ShareQRCode
