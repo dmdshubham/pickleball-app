@@ -552,12 +552,12 @@ const UserProfile = ({}) => {
                   ]}>
                   <DuprMenuItem
                     icon={<DuprDoublesIcon />}
-                    count={fixUserDuprRating(duprSingles)}
+                    count={fixUserDuprRating(duprDoubles)}
                     label={Labels.ratings.Doubles}
                   />
                   <DuprMenuItem
                     icon={<DuprSinglesIcon />}
-                    count={fixUserDuprRating(duprDoubles)}
+                    count={fixUserDuprRating(duprSingles)}
                     label={Labels.ratings.Singles}
                   />
                   <DuprMenuItem

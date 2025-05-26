@@ -83,6 +83,7 @@ import lookupTimezonesSlice from '@screens/HomeFeed/YourProfile/reducers/lookupT
 import lookupRatingsSlice from '@screens/HomeFeed/YourProfile/reducers/lookupRatingsSlice';
 import ghostModeFriendsRequestSlice from '@screens/UserProfile/GhostMode/reducers/friendRequestSlice';
 import connectByFriendsRequestSlice from './connectByFriendRequestSlice';
+import manualInviteSlice from '../../screens/UserProfile/reducers/manualInviteSlice';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -167,6 +168,7 @@ const appReducer = combineReducers({
   lookupRatingsSlice: lookupRatingsSlice,
   ghostModeFriendsRequestSlice: ghostModeFriendsRequestSlice,
   connectByFriendsRequestSlice: connectByFriendsRequestSlice,
+  manualInviteSlice: manualInviteSlice,
 });
 
 const rootReducer = (state, action) => {

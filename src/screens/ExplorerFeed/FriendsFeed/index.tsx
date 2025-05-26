@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FlatList, View, Linking, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import CustomMap from '@components/CustomMap';
@@ -7,20 +7,17 @@ import SignUpModal from '@components/SignUpModal';
 import { openSettings } from 'react-native-permissions';
 import { useTranslation } from 'react-i18next';
 import globalStyles from '@styles/globalStyles';
-import useLocationPermission from '@hooks/useLocationPermission';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { isiOS } from '@constants/platform';
-import { getCurrentPosition, getStatusNameById } from '@utils/commonUtils';
+import { getStatusNameById } from '@utils/commonUtils';
 import { isGuestUser } from '@utils/authRoles';
 import {
   OPEN_APP_SETTINGS,
   OPEN_LOCATION_SETTINGS,
 } from '@constants/settingConstants';
-import NoLocationFriends from '@assets/images/noLocationFriends';
 import DeviceInfo from 'react-native-device-info';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import useFriendsPlaying from '@screens/HomeFeed/NearbyTab/hooks/useFriendsPlaying';
 import ProfileStatusCard from '@components/ProfileStatusCard';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
@@ -30,14 +27,13 @@ import PaginationFooter from '@components/PaginationFooter';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { push } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
-import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import {
   Color,
   CountInt,
   Fonts,
   FontSizes,
   PointValue,
-  Timeout,
+  TimeInSeconds,
   ToastEnumType,
 } from '@constants/common';
 import FriendsFilter from '@components/Filters/FriendsFilter';
@@ -45,11 +41,14 @@ import { SliderValues } from '@enums/ENUM';
 import useGlobalSearchUser from '@redux/hooks/useGlobalSearchUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useFollowUser from '@redux/hooks/useFollowUser';
-import { ShowGlobalToast } from '@utils/toastProvider';
 import Text from '@components/Text';
 import ComingSoonModal from '@components/ComingSoonModal';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import { FindNewFriendsProps } from './types';
+import InviteManuallyModal from '@screens/UserProfile/component/InviteManuallyModal';
+import useManualInvite from '@screens/UserProfile/hooks/useManualInvite';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { errorMessage } from '@constants/errorMessage';
 
 const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -66,7 +65,9 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
   const { followUser } = useFollowUser();
   const [showComingSoonModal, setShowComingSoonModal] =
     useState<boolean>(false);
-  const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
+    const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
+    const [isSheetVisible, setSheetVisible] = useState<boolean>(false);
+  
   const [selectedItem, setSelectedItem] = useState<boolean>(null);
   const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   const [searchText, setSearchText] = useState<string>('');
@@ -83,10 +84,24 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
     setFilterParams,
     setCurrentSearchText,
   } = useGlobalSearchUser();
-
+  const { handleManualInvite, manualInviteData, clearManualInviteStateData } =
+    useManualInvite();
   const noFriends = () => {
     return <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />;
   };
+
+  useEffect(() => {
+    if (manualInviteData?.success) {
+      ShowGlobalToast(
+        'Labels.exploreScreen.inviteSent',
+        ToastEnumType.success,
+        TimeInSeconds.TIME_1000,
+        ToastEnumType.modal,
+      )
+    }
+
+    clearManualInviteStateData();
+  }, [manualInviteData]);
 
   const onFollow = (id: string) => {
     followUser(id);
@@ -152,7 +167,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
 
   const listViewContent = () => (
     <View style={styles.listView}>
-      <TouchableOpacity onPress={() => setShowComingSoonModal(true)}>
+      <TouchableOpacity onPress={() => setSheetVisible(true)}>
         <Text
           content="Labels.exploreScreen.inviteManually"
           fontFamily={Fonts.workSansMedium}
@@ -210,6 +225,13 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
     setSliderValue(value);
     setSliderValueToDropdown(value);
   };
+
+  const manualInvite = (email: string) => {
+    const params = {
+      email: email,
+    };
+    handleManualInvite(params);
+  }
 
   const handleGoToSetting = async () => {
     try {
@@ -291,6 +313,11 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
       <ComingSoonModal
         visible={showComingSoonModal}
         onRequestClose={() => setShowComingSoonModal(false)}
+      />
+      <InviteManuallyModal 
+        isSheetVisible={isSheetVisible}
+        setSheetVisible={setSheetVisible}
+        manualInvite={manualInvite}
       />
       <AlertModal
         isSheetVisible={isShowConfirmation}

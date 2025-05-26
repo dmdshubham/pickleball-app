@@ -93,6 +93,7 @@
     "NOT_PLAYING": "Not playing",
     "WAITING_LIST": "Waiting list",
     "ACTIVE": "Active",
+    "SEND": "Send",
     "RESEND": "Resend",
     "OPT_OUT": "Opt out",
     "OPT_IN": "Opt in",
@@ -370,7 +371,10 @@
       "checkedIn": "Checked in",
       "editCourtSchedule": "Edit court schedule",
       "confirmFriendRequestSend": "Are you sure you want to send friend request?",
-      "inviteManually": "Invite manually"
+      "inviteManually": "Invite manually",
+      "invitebyMail": "Invite someone by entering in their email.",
+      "inviteSent": "Invitation has been sent!"
+      
     },
     "gameScreen": {
       "Game": "Game",
