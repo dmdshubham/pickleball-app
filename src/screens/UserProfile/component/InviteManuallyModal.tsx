@@ -6,16 +6,35 @@ import { ButtonRole, Color, Percentages } from '@constants/common';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import { useTranslation } from 'react-i18next';
-import { ReportUserModalProps } from './types';
-import Input from '@components/TextInput';
+import { ManualInviteModalProps } from './types';
+import InputBox from '@screens/HomeFeed/YourProfile/PersonalDetails/InputBox';
+import { isEmailValid } from '@utils/authUtils';
 
-const ReportUserModal = ({
+const InviteManuallyModal = ({
   isSheetVisible,
   setSheetVisible,
-  reportUser,
-}: ReportUserModalProps) => {
+  manualInvite,
+}: ManualInviteModalProps) => {
   const { t } = useTranslation();
-  const [groupDescription, setGroupDescription] = useState('');
+  const [email, setEmail] = useState('');
+  const [emailError, setemailError] = useState('');
+
+  const checkEmailValidation = () => {
+    setemailError('invalid email');
+  };
+
+  const handleEmailInput = (mail: string) => {
+    setEmail(mail);
+    if (!isEmailValid(mail)) {
+      setemailError(t('InputFieldError.VALID_EMAIL'));
+    } else {
+      setemailError('');
+    }
+  };
+
+  const enableButton = () => {
+
+  }
 
   return (
     <Modal
@@ -28,21 +47,21 @@ const ReportUserModal = ({
           <TouchableWithoutFeedback>
             <View style={styles.bottomSheet}>
               <Text
-                content={t('Labels.contacts.reportHeaderText')}
+                content={t('Labels.exploreScreen.inviteManually')}
                 style={styles.alertText}
               />
               <Text
-                content={t('Labels.contacts.reportMainText')}
+                content={t('Labels.exploreScreen.invitebyMail')}
                 style={styles.reportDescriptionText}
               />
-              <Input
-                value={groupDescription}
-                onChangeText={value => setGroupDescription(value)}
-                label={'Labels.contacts.reason'}
-                placeholder={'Labels.contacts.enterReason'}
-                containerStyle={styles.innerInputStyle}
-                parentStyle={styles.parentInputStyle}
+              <InputBox
+                value={email}
+                onChangeText={handleEmailInput}
+                placeholder={'Placeholders.ENTER_EMAIL'}
+                label={'Labels.common.Email'}
+                error={emailError}
               />
+
               <View style={styles.btnLogin}>
                 <Button
                   onPress={() => setSheetVisible(false)}
@@ -53,16 +72,12 @@ const ReportUserModal = ({
                 />
                 <TextWrapper style={styles.spacing16} />
                 <Button
-                  onPress={() => reportUser(groupDescription)}
+                  onPress={() => checkEmailValidation()}
                   width={Percentages.percent45}
                   color={Color.chineseBlack}
-                  title={'Buttons.SUBMIT'}
-                  disabled={groupDescription === ''}
-                  role={
-                    groupDescription === ''
-                      ? ButtonRole.default
-                      : ButtonRole.primary
-                  }
+                  title={'Buttons.SEND'}
+                  disabled={email === '' || !isEmailValid(email)}
+                  role={email === '' ? ButtonRole.default : ButtonRole.primary}
                 />
               </View>
             </View>
@@ -73,4 +88,4 @@ const ReportUserModal = ({
   );
 };
 
-export default ReportUserModal;
+export default InviteManuallyModal;

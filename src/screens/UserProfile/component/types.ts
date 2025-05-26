@@ -43,6 +43,12 @@ export interface ReportUserModalProps {
   reportUser?: (groupDescription: string) => void;
 }
 
+export interface ManualInviteModalProps {
+  isSheetVisible: boolean;
+  setSheetVisible: (visible: boolean) => void;
+  manualInvite?: (email: string) => void;
+}
+
 export interface FollowCountsViewProps {
   data: UserDataProps;
   onClickDetail: (val: string) => void;
