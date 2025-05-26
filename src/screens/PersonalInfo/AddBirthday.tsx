@@ -12,6 +12,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { days, months, years } from '../../data/DummyDataList';
 import moment from 'moment';
+import InfoCircle from '@assets/images/info-circle';
 
 const AddBirthday = ({
   age,
@@ -26,6 +27,7 @@ const AddBirthday = ({
   isChecked,
   editProfile,
   setIsChecked,
+  error,
 }: AddBirthdayProps) => {
   const handleAgeChange = (calculatedAge: React.SetStateAction<null>) => {
     setAge(calculatedAge);
@@ -82,6 +84,13 @@ const AddBirthday = ({
           />
         </View>
       </View>
+
+      {error && (
+        <View style={styles.errorBoxView}>
+          <InfoCircle />
+          <Text content={t(error)} style={styles.errorText} />
+        </View>
+      )}
 
       <View style={styles.checkBoxView}>
         <TouchableOpacity

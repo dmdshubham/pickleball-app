@@ -276,4 +276,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
     },
+    errorBoxView: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      marginLeft: Spacing.small2,
+      marginVertical: Spacing.medium4,
+    },
   });

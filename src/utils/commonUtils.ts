@@ -267,66 +267,94 @@ export const calculateDistance = (
 };
 
 export const checkValidField = ({
-  nameVal,
-  surNameVal,
-  setNameError,
-  setSurnameError,
-  city,
-  zip,
-  setCityError,
-  setZipError,
-  updateUserDetails,
-  middleName,
-  setMiddleNameError,
-  nicknameVal,
-  setNicknameError,
-  address1,
-  setAddress1Error,
-  address2,
-  setAddress2Error,
   emailVal,
-  setemailError,
+  setEmailError,
+  firstNameVal,
+  setFirstNameError,
+  lastNameVal,
+  setLastNameError,
+  phoneVal,
+  setPhoneError,
+  genderVal,
+  setGenderError,
+  birthdateVal,
+  setBirthdateError,
+  timezoneVal,
+  setTimezoneError,
+  countyVal,
+  setCountyError,
+  stateVal,
+  setStateError,
+  zipVal,
+  setZipError,
+  selfRatingVal,
+  setselfRatingError,
+  updateUserDetails,
 }: ValidationProps) => {
+  const completeAllFields = () => {
+    alertBox({
+      title: Labels.toast.error,
+      message: Labels.InputFieldError.ENTER_ALL_REQUIRED_FIELDS,
+      cancel: false,
+      onOkClick: () => {},
+    });
+  };
   switch (true) {
-    case nameVal === '':
-      setNameError('InputFieldError.EMPTY_NAME');
-      break;
-    case nameVal.length < 3:
-      setNameError('InputFieldError.VALID_FIRST_NAME');
-      break;
-    case surNameVal === '':
-      setSurnameError('InputFieldError.EMPTY_SURNAME');
-      break;
-    case surNameVal.length < CountInt.count3:
-      setSurnameError('InputFieldError.VALID_LAST_NAME');
-      break;
-    case city === '':
-      setCityError('InputFieldError.EMPTY_CITY_ERROR');
-      break;
-    case city.length < CountInt.count3:
-      setCityError('InputFieldError.VALID_CITY');
-      break;
-    case zip === '':
-      setZipError('InputFieldError.EMPTY_ZIP_ERROR');
-      break;
-    case middleName && middleName.length < CountInt.count3:
-      setMiddleNameError('InputFieldError.VALID_MIDDLE_NAME');
-      break;
-
-    case nicknameVal && nicknameVal.length < CountInt.count3:
-      setNicknameError('InputFieldError.VALID_NICK_NAME');
-      break;
-    case address1 && address1.length < CountInt.count3:
-      setAddress1Error('InputFieldError.VALID_ADDRESS1');
-      break;
-    case address2 && address2.length < CountInt.count3:
-      setAddress2Error('InputFieldError.VALID_ADDRESS2');
-      break;
-    case emailVal === '':
-      setemailError('InputFieldError.EMPTY_EMAIL_ERROR');
+    case emailVal?.trim() === '':
+      setEmailError('InputFieldError.EMPTY_EMAIL_ERROR');
+      completeAllFields();
       break;
     case !isEmailValid(emailVal):
-      setemailError('InputFieldError.VALID_EMAIL');
+      setEmailError('InputFieldError.VALID_EMAIL');
+      completeAllFields();
+      break;
+    case firstNameVal?.trim() === '':
+      setFirstNameError('InputFieldError.EMPTY_NAME');
+      completeAllFields();
+      break;
+    case firstNameVal?.length < CountInt.count3:
+      setFirstNameError('InputFieldError.VALID_FIRST_NAME');
+      completeAllFields();
+      break;
+    case lastNameVal?.trim() === '':
+      setLastNameError('InputFieldError.EMPTY_SURNAME');
+      completeAllFields();
+      break;
+    case lastNameVal?.length < CountInt.count3:
+      setLastNameError('InputFieldError.VALID_LAST_NAME');
+      completeAllFields();
+      break;
+    case phoneVal?.trim() === '':
+      setPhoneError('InputFieldError.EMPTY_PHONE_ERROR');
+      completeAllFields();
+      break;
+    case genderVal?.trim() === '':
+      setGenderError('InputFieldError.EMPTY_GENDER_ERROR');
+      completeAllFields();
+      break;
+    case birthdateVal?.trim() === '':
+      setBirthdateError('InputFieldError.EMPTY_BIRTHDAY_ERROR');
+      completeAllFields();
+      break;
+    case timezoneVal?.trim() === '':
+      setTimezoneError('InputFieldError.EMPTY_TIMEZONE_ERROR');
+      completeAllFields();
+      break;
+    case countyVal?.trim() === '':
+      setCountyError('InputFieldError.EMPTY_COUNTRY_ERROR');
+      completeAllFields();
+      break;
+    case stateVal?.trim() === '':
+      setStateError('InputFieldError.EMPTY_STATE_ERROR');
+      completeAllFields();
+      break;
+    case zipVal?.trim() === '':
+      setZipError('InputFieldError.EMPTY_ZIP_ERROR');
+      completeAllFields();
+      break;
+    case selfRatingVal?.trim() === '':
+      setselfRatingError('InputFieldError.EMPTY_SELF_RATING');
+      completeAllFields();
       break;
     default:
       updateUserDetails();

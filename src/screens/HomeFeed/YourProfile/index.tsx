@@ -37,6 +37,7 @@ import { includes } from 'lodash';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useIsFocused } from '@react-navigation/native';
 import { DROP_DOWN_POSITIONS } from '@constants/enum';
+import InfoCircle from '@assets/images/info-circle';
 const YourProfile = () => {
   const isFocused = useIsFocused();
   const {
@@ -100,11 +101,20 @@ const YourProfile = () => {
     setemailError,
     setNameError,
     setSurnameError,
-    setNicknameError,
-    setMiddleNameError,
-    setAddress1Error,
-    setAddress2Error,
-    setCityError,
+    phoneNumberError,
+    setPhoneNumberError,
+    genderError,
+    setGenderError,
+    birthdateError,
+    setBirthdateError,
+    timezoneError,
+    setTimezoneError,
+    countyError,
+    setCountyError,
+    stateError,
+    setStateError,
+    selfRatingError,
+    setSelfRatingError,
     setZipError,
     nameSuffix,
     setNameSuffix,
@@ -140,7 +150,7 @@ const YourProfile = () => {
     val: boolean,
     setValue: React.Dispatch<React.SetStateAction<boolean>>,
   ) => {
-      setValue(val)
+    setValue(val);
   };
 
   const handleEdit = () => {
@@ -174,24 +184,23 @@ const YourProfile = () => {
       setTimezone,
       setNameSuffix,
       setCountry,
-      setPhoneNumberVal
+      setPhoneNumberVal,
     });
   }, [userData]);
 
-const getCallingCode = () => {
- return  selectedCountry?.split(' ')[1]
-}
+  const getCallingCode = () => {
+    return selectedCountry?.split(' ')[1];
+  };
 
-const getCallingId = () => {
-  const matchedCode = countryCode?.find(code => selectedCountry === code?.value);
+  const getCallingId = () => {
+    const matchedCode = countryCode?.find(
+      code => selectedCountry === code?.value,
+    );
 
-
-  return matchedCode?.id;
-
-}
+    return matchedCode?.id;
+  };
 
   const updateUserDetails = () => {
-
     const params = {
       first_name: nameVal,
       last_name: surNameVal,
@@ -240,25 +249,29 @@ const getCallingId = () => {
 
   const handleOnSave = () => {
     checkValidField({
-      nameVal,
-      surNameVal,
-      setNameError,
-      setSurnameError,
-      city,
-      zip,
-      setCityError,
-      setZipError,
+      emailVal: emailVal,
+      setEmailError: setemailError,
+      firstNameVal: nameVal,
+      setFirstNameError: setNameError,
+      lastNameVal: surNameVal,
+      setLastNameError: setSurnameError,
+      phoneVal: phoneNumberVal,
+      setPhoneError: setPhoneNumberError,
+      genderVal: gender,
+      setGenderError: setGenderError,
+      birthdateVal: `${date} + ${month} + ${year}`,
+      setBirthdateError: setBirthdateError,
+      timezoneVal: timezone ?? '',
+      setTimezoneError: setTimezoneError,
+      countyVal: country,
+      setCountyError: setCountyError,
+      stateVal: states,
+      setStateError: setStateError,
+      zipVal: zip,
+      setZipError: setZipError,
+      selfRatingVal: `${doubles} + ${singles} + ${skinny}`,
+      setselfRatingError: setSelfRatingError,
       updateUserDetails,
-      middleName,
-      setMiddleNameError,
-      nicknameVal,
-      setNicknameError,
-      address1,
-      setAddress1Error,
-      address2,
-      setAddress2Error,
-      emailVal,
-      setemailError,
     });
   };
 
@@ -306,15 +319,23 @@ const getCallingId = () => {
 
   const handleRemoveProfilePic = () => {
     const params = {
-      profile_image: "",
+      profile_image: '',
     };
     updateUserDetailAPI(params);
-  }
+  };
 
   return (
     <CommonSafeAreaView style={{ backgroundColor: Color.jetBlack }}>
       <ActivityIndicatorComponent visible={loading} />
-      <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
+      <Header
+        title={'Labels.myAccount.yourProfile'}
+        goBack={goBack}
+        onPressOtherElement={goBack}
+        titleStyle={styles.headerTitle}
+        containerStyle={styles.headerContainer}
+        enableTitleClick
+      />
+
       <KeyboardAvoidView keyboardVerticalOffset100={Spacing.spacing100}>
         <ScrollView
           nestedScrollEnabled
@@ -422,15 +443,19 @@ const getCallingId = () => {
             <View style={globalStyles.marginBottom18} />
 
             <Text
-              content={'Labels.onboarding.phone'}
+              content={t('Labels.onboarding.phone') + '*'}
               style={globalStyles.header2}
             />
             <InputPhone
               selectedCountry={selectedCountry}
               phoneNumberVal={phoneNumberVal}
-              setPhoneNumberVal={setPhoneNumberVal}
+              setPhoneNumberVal={phone => {
+                setPhoneNumberError('');
+                setPhoneNumberVal(phone);
+              }}
               countryCode={countryCode}
               setSelectedCountry={setSelectedCountry}
+              error={phoneNumberError}
             />
             <View style={globalStyles.marginBottom18} />
             <Text
@@ -441,15 +466,20 @@ const getCallingId = () => {
               data={GenderList}
               value={gender}
               setValue={setGender}
+              setValue={gender => {
+                setGenderError('');
+                setGender(gender);
+              }}
               placeholder={t('Labels.scramble.select')}
               dropDownStyle={styles.dropDownStyle}
               placeholderStyle={styles.placeholderStyle}
               selectedTextStyle={styles.placeholderStyle}
+              error={genderError}
             />
             <View style={globalStyles.marginBottom18} />
 
             <Text
-              content={'Labels.myAccount.birthdate'}
+              content={t('Labels.myAccount.birthdate') + '*'}
               style={[globalStyles.header2, globalStyles.marginTop16]}
             />
             <AddBirthday
@@ -460,23 +490,40 @@ const getCallingId = () => {
               date={date}
               month={month}
               year={year}
-              setDate={setDate}
-              setMonth={setMonth}
-              setYear={setYear}
+              setDate={date => {
+                setBirthdateError('');
+                setDate(date);
+              }}
+              setMonth={month => {
+                setBirthdateError('');
+                setMonth(month);
+              }}
+              setYear={year => {
+                setBirthdateError('');
+                setYear(year);
+              }}
               isChecked={isChecked}
               setIsChecked={val => openPaywall(val, setIsChecked)}
               editProfile={true}
+              error={birthdateError}
             />
             <View style={globalStyles.marginBottom18} />
-            <Text content={'Labels.onboarding.timezone'} style={styles.label} />
+            <Text
+              content={t('Labels.onboarding.timezone') + '*'}
+              style={styles.label}
+            />
             <CustomeDropDown
               data={allTimeZones}
               value={timezone}
-              setValue={handleTimeZone}
+              setValue={val => {
+                setTimezoneError('');
+                handleTimeZone(val);
+              }}
               placeholder={t('Labels.scramble.select')}
               dropDownStyle={styles.dropDownStyle}
               placeholderStyle={styles.placeholderStyle}
               selectedTextStyle={styles.placeholderStyle}
+              error={timezoneError}
             />
             <View style={globalStyles.marginBottom18} />
 
@@ -510,7 +557,7 @@ const getCallingId = () => {
                 handleOnChange('Labels.onboarding.city', value)
               }
               placeholder={'Placeholders.ENTER_CITY'}
-              label={t('Labels.onboarding.city') + '*'}
+              label={'Labels.onboarding.city'}
               error={cityError}
             />
 
@@ -521,32 +568,43 @@ const getCallingId = () => {
             />
             <View style={globalStyles.marginBottom18} />
 
-            <Text content={'Labels.onboarding.country'} style={styles.label} />
+            <Text
+              content={t('Labels.onboarding.country') + '*'}
+              style={styles.label}
+            />
             <CustomeDropDown
               data={allCountries}
               value={country}
-              setValue={setCountry}
+              setValue={val => {
+                setCountyError('');
+                setCountry(`${val}`);
+              }}
               placeholder={t('Labels.scramble.select')}
               dropDownStyle={styles.dropDownStyle}
               placeholderStyle={styles.placeholderStyle}
               selectedTextStyle={styles.placeholderStyle}
+              error={countyError}
             />
 
             <View style={globalStyles.marginBottom18} />
             {allStatesData ? (
               <>
                 <Text
-                  content={'Labels.onboarding.state'}
+                  content={t('Labels.onboarding.state') + '*'}
                   style={styles.label}
                 />
                 <CustomeDropDown
                   data={allStatesData}
                   value={states}
-                  setValue={setStates}
+                  setValue={val => {
+                    setStateError('');
+                    setStates(`${val}`);
+                  }}
                   placeholder={t('Labels.scramble.select')}
                   dropDownStyle={styles.dropDownStyle}
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.placeholderStyle}
+                  error={stateError}
                 />
               </>
             ) : null}
@@ -573,7 +631,7 @@ const getCallingId = () => {
             <View style={globalStyles.marginBottom18} />
 
             <Text
-              content={'Labels.onboarding.selfRating'}
+              content={t('Labels.onboarding.selfRating') + '*'}
               style={[globalStyles.header2, globalStyles.marginBottom16]}
             />
             <View style={styles.alignRowWise}>
@@ -582,7 +640,10 @@ const getCallingId = () => {
                 <CustomeDropDown
                   data={allRating}
                   value={doubles}
-                  setValue={handleDoubles}
+                  setValue={val => {
+                    setSelfRatingError('');
+                    handleDoubles(`${val}`);
+                  }}
                   placeholder={t('Labels.scramble.select')}
                   dropDownStyle={styles.dropDownStyle}
                   placeholderStyle={styles.placeholderStyle}
@@ -597,7 +658,10 @@ const getCallingId = () => {
                 <CustomeDropDown
                   data={allRating}
                   value={singles}
-                  setValue={handleSingles}
+                  setValue={val => {
+                    setSelfRatingError('');
+                    handleSingles(`${val}`);
+                  }}
                   placeholder={t('Labels.scramble.select')}
                   dropDownStyle={styles.dropDownStyle}
                   placeholderStyle={styles.placeholderStyle}
@@ -612,7 +676,10 @@ const getCallingId = () => {
                 <CustomeDropDown
                   data={allRating}
                   value={skinny}
-                  setValue={handleSkinny}
+                  setValue={val => {
+                    setSelfRatingError('');
+                    handleSkinny(`${val}`);
+                  }}
                   placeholder={t('Labels.scramble.select')}
                   dropDownStyle={styles.dropDownStyle}
                   placeholderStyle={styles.placeholderStyle}
@@ -622,6 +689,12 @@ const getCallingId = () => {
                 />
               </View>
             </View>
+            {selfRatingError && (
+              <View style={[styles.errorViewStyle, styles.marginTop16]}>
+                <InfoCircle />
+                <Text content={t(selfRatingError)} style={styles.errorText} />
+              </View>
+            )}
             <View style={styles.marginTop24} />
           </View>
           <View style={styles.marginBottom90} />

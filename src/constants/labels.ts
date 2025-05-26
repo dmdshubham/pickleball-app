@@ -122,6 +122,12 @@ export const Labels = {
     goodAfternoon: 'Good afternoon',
     goodEvening: 'Good evening',
   },
+  toast: {
+    error: 'Error',
+  },
+  InputFieldError: {
+    ENTER_ALL_REQUIRED_FIELDS: 'Please enter all required fields',
+  },
   authentication: {
     Get_Started: 'Let’s get started',
     Signup_Email_Note:
