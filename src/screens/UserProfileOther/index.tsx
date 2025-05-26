@@ -408,6 +408,7 @@ const UserProfileOther = ({}) => {
         <DuprMenuItem
           icon={<DuprSkinySinglesIcon />}
           count={fixUserDuprRating(
+            data?.skinny_singles_rating ? data?.skinny_singles_rating :
             data?.self_skill_skinny_singles
               ? data?.self_skill_skinny_singles?.title
               : 0,
