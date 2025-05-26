@@ -46,7 +46,7 @@ export interface ReportUserModalProps {
 export interface ManualInviteModalProps {
   isSheetVisible: boolean;
   setSheetVisible: (visible: boolean) => void;
-  manualInvite?: (email: string) => void;
+  manualInvite: (email: string) => void;
 }
 
 export interface FollowCountsViewProps {

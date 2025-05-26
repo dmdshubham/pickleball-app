@@ -33,6 +33,8 @@ import {
   Fonts,
   FontSizes,
   PointValue,
+  TimeInSeconds,
+  ToastEnumType,
 } from '@constants/common';
 import FriendsFilter from '@components/Filters/FriendsFilter';
 import { SliderValues } from '@enums/ENUM';
@@ -44,6 +46,9 @@ import ComingSoonModal from '@components/ComingSoonModal';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import { FindNewFriendsProps } from './types';
 import InviteManuallyModal from '@screens/UserProfile/component/InviteManuallyModal';
+import useManualInvite from '@screens/UserProfile/hooks/useManualInvite';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { errorMessage } from '@constants/errorMessage';
 
 const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -79,10 +84,24 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
     setFilterParams,
     setCurrentSearchText,
   } = useGlobalSearchUser();
-
+  const { handleManualInvite, manualInviteData, clearManualInviteStateData } =
+    useManualInvite();
   const noFriends = () => {
     return <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />;
   };
+
+  useEffect(() => {
+    if (manualInviteData?.success) {
+      ShowGlobalToast(
+        'Labels.exploreScreen.inviteSent',
+        ToastEnumType.success,
+        TimeInSeconds.TIME_1000,
+        ToastEnumType.modal,
+      )
+    }
+
+    clearManualInviteStateData();
+  }, [manualInviteData]);
 
   const onFollow = (id: string) => {
     followUser(id);
@@ -207,6 +226,13 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
     setSliderValueToDropdown(value);
   };
 
+  const manualInvite = (email: string) => {
+    const params = {
+      email: email,
+    };
+    handleManualInvite(params);
+  }
+
   const handleGoToSetting = async () => {
     try {
       const enabled = await DeviceInfo.isLocationEnabled();
@@ -289,8 +315,9 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
         onRequestClose={() => setShowComingSoonModal(false)}
       />
       <InviteManuallyModal 
-      isSheetVisible={isSheetVisible}
-      setSheetVisible={setSheetVisible}
+        isSheetVisible={isSheetVisible}
+        setSheetVisible={setSheetVisible}
+        manualInvite={manualInvite}
       />
       <AlertModal
         isSheetVisible={isShowConfirmation}

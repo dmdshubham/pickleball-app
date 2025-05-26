@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Modal, View, TouchableWithoutFeedback } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
@@ -19,9 +19,11 @@ const InviteManuallyModal = ({
   const [email, setEmail] = useState('');
   const [emailError, setemailError] = useState('');
 
-  const checkEmailValidation = () => {
-    setemailError('invalid email');
-  };
+  const handleSubmit = () => {
+    setEmail('');
+    setSheetVisible(false);
+    manualInvite(email);
+  }
 
   const handleEmailInput = (mail: string) => {
     setEmail(mail);
@@ -32,8 +34,8 @@ const InviteManuallyModal = ({
     }
   };
 
-  const enableButton = () => {
-
+  const isEmailValidAndNotBlank = () => {
+    return email !== '' && isEmailValid(email)
   }
 
   return (
@@ -72,12 +74,12 @@ const InviteManuallyModal = ({
                 />
                 <TextWrapper style={styles.spacing16} />
                 <Button
-                  onPress={() => checkEmailValidation()}
+                  onPress={handleSubmit}
                   width={Percentages.percent45}
                   color={Color.chineseBlack}
                   title={'Buttons.SEND'}
-                  disabled={email === '' || !isEmailValid(email)}
-                  role={email === '' ? ButtonRole.default : ButtonRole.primary}
+                  disabled={!isEmailValidAndNotBlank()}
+                  role={!isEmailValidAndNotBlank() ? ButtonRole.default : ButtonRole.primary}
                 />
               </View>
             </View>
