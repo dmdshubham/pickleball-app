@@ -5,27 +5,29 @@ export interface YourProfileProps {
 }
 
 export interface ValidationProps {
-  nameVal: string;
-  surNameVal: string;
-  studentEmailVal: string;
-  setNameError: (val: string) => void;
-  setSurnameError: (val: string) => void;
-  setStudentEmailError: (val: string) => void;
-  updateUserDetails: () => void;
-  middleName: string;
-  setMiddleNameError: (val: string) => void;
-  nicknameVal: string;
-  address1: string;
-  address2: string;
-  city: string;
-  zip: string;
   emailVal: string;
-  setemailError: (val: string) => void;
-  setNicknameError: (val: string) => void;
-  setAddress1Error: (val: string) => void;
-  setAddress2Error: (val: string) => void;
-  setCityError: (val: string) => void;
+  setEmailError: (val: string) => void;
+  firstNameVal: string;
+  setFirstNameError: (val: string) => void;
+  lastNameVal: string;
+  setLastNameError: (val: string) => void;
+  phoneVal: string;
+  setPhoneError: (val: string) => void;
+  genderVal: string;
+  setGenderError: (val: string) => void;
+  birthdateVal: string;
+  setBirthdateError: (val: string) => void;
+  timezoneVal: string;
+  setTimezoneError: (val: string) => void;
+  countyVal: string;
+  setCountyError: (val: string) => void;
+  stateVal: string;
+  setStateError: (val: string) => void;
+  zipVal: string;
   setZipError: (val: string) => void;
+  selfRatingVal: string;
+  setselfRatingError: (val: string) => void;
+  updateUserDetails: () => void;
 }
 export interface PersonalDetailsProps {
   personalDetailsParams: PersonalDetailsParams;

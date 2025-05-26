@@ -51,4 +51,14 @@ export const styles = StyleSheet.create({
     width: Width.width20,
     height: Height.height20,
   },
+  errorText: {
+    color: Color.lightSalmonPink,
+    fontSize: FontSizes.fontSmall2,
+    fontFamily: Fonts.sfProRegular,
+    marginLeft: Spacing.small3,
+  },
+  errorViewStyle: {
+    flexDirection: FlexDirection.row,
+    marginTop: Spacing.medium4,
+  },
 });

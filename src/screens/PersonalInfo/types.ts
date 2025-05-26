@@ -36,6 +36,7 @@ export interface AddBirthdayProps {
   year: string;
   isChecked: boolean;
   setIsChecked: (val: boolean) => void;
+  error?: string;
 }
 
 export interface UpdateDetailProps {
@@ -107,11 +108,10 @@ export interface UpdateUserDetailsApiPropType {
   willing_to_travel_miles?: number;
 }
 
-
 export interface EditRemoveProfilePicTypes {
-    modalVisible: boolean;
-    handleClose: () => void;
-    handleOpenGallery: () => void;
-    handleOpenCamera: () => void;
-    removeProfile: () => void;
+  modalVisible: boolean;
+  handleClose: () => void;
+  handleOpenGallery: () => void;
+  handleOpenCamera: () => void;
+  removeProfile: () => void;
 }
