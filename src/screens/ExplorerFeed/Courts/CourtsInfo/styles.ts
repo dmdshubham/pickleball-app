@@ -35,6 +35,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     image: {
       height: windowHeight * 0.25,
       justifyContent: Alignment.flex_start,
+      marginBottom:Spacing.large3
     },
     favoriteIcon: {
       position: Position.absolute,
