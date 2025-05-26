@@ -20,7 +20,6 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { SubscriptionType, Timeout } from '@constants/common';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-
 const Subscription = () => {
   const [subscriptionList, setSubscriptionList] = useState<SubscriptionItem[]>([]);
   const [activeSubscriptionData, setActiveSubscriptionData] = useState<SubscriptionItem | null>(null);
@@ -42,7 +41,7 @@ const Subscription = () => {
       );
 
       let currentActive: SubscriptionItem | null = null;
-     
+
       if (activePkg) {
         const label = activePkg.packageType === SubscriptionType.ANNUAL ? SubscriptionType.YEARLY : SubscriptionType.MONTHLY_SMALL;
 
@@ -99,7 +98,7 @@ const Subscription = () => {
     fetchSubscriptions();
 
     const listener = async () => {
-      await fetchSubscriptions();
+      await fetchSubscriptions(); // Fetch subscriptions when there is a customer info update
     };
 
     Purchases.addCustomerInfoUpdateListener(listener);
@@ -111,7 +110,7 @@ const Subscription = () => {
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') {
-        fetchSubscriptions();
+        fetchSubscriptions(); // Re-fetch subscriptions when the app comes to the foreground
       }
     });
 
@@ -124,7 +123,7 @@ const Subscription = () => {
 
     try {
       await new Promise(res => setTimeout(res, Timeout.timeout2Sec));
-      await fetchSubscriptions();
+      await fetchSubscriptions(); // Refresh subscriptions after a successful purchase
       setToastVisible(true);
     } catch (e) {
       sentryCaptureException(e, sentryEvents.GET_CUSTOMER_INFO_FAILED);

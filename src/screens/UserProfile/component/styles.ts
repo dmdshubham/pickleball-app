@@ -47,9 +47,15 @@ export const styles = StyleSheet.create({
   },
   alertText: {
     color: Color.white,
-    fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontLarge2,
-    lineHeight: Spacing.xLarge3,
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Spacing.large3,
+  },
+  alertSubText: {
+    color: Color.white,
+    fontFamily: Fonts.workSansRegular,
+    fontSize: FontSizes.fontMedium1,
+    lineHeight: Spacing.large3,
   },
   overlay: {
     flex: Dimension.xxxxSmall2,

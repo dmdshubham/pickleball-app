@@ -357,6 +357,7 @@ const Friends = () => {
         setSheetVisible={setAlertModal}
         alertFor={alertFor}
         blockUser={blockUser}
+        subTitle={alertFor === t('Labels.contacts.block') ? t('Labels.myAccount.userWillUnfriended') : ''}
       />
 
       <ShareLinkModal

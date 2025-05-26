@@ -29,8 +29,8 @@ const usePickleballSearchPlayer = () => {
 
   ) => {
     try {
-      setLoading(true);
       const isFirstPage = currentPage === CountInt.count1;
+      if(isFirstPage){ setLoading(true)}
       const response = await getPickleBallSearchPlayerList(searchQuery,currentPage,params);
       setPickleballPlayerData(prevData =>
         isFirstPage ? response?.results?.users : [...prevData, ...response?.results.users],

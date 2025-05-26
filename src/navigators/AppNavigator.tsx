@@ -72,6 +72,8 @@ import PrivateChannelList from '@screens/Chats/PrivateChannelList';
 import EditChatGroup from '@screens/Chats/EditChatGroup';
 import AddMemberToGroup from '@screens/Chats/AddMemberToGroup';
 import MyGroupNavigator from './MyGroupNavigator';
+import Notifications from '@screens/Notifications';
+import NotificationsSettings from '@screens/Notifications/NotificationSettings';
 
 const AppStack = createStackNavigator();
 
@@ -289,6 +291,11 @@ const AppNavigator = () => {
         component={AddMemberToGroup}
       />
       <AppStack.Screen name={screens.MY_GROUPS} component={MyGroupNavigator} />
+      <AppStack.Screen name={screens.NOTIFICATIONS} component={Notifications} />
+      <AppStack.Screen
+        name={screens.NOTIFICATIONS_SETTINGS}
+        component={NotificationsSettings}
+      />
     </AppStack.Navigator>
   );
 };

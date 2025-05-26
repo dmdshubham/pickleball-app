@@ -22,7 +22,6 @@ import { sentryEvents } from '@analytics/sentryEvents';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useTranslation } from 'react-i18next';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
-import { useSubscriptionInfo } from '@hooks/useSubscriptionInfo';
 import { useFocusEffect } from '@react-navigation/native';
 import { isAndroid } from '@constants/platform';
 import { Links } from '@constants/links';
@@ -43,8 +42,10 @@ const RenderSubscriptionList = ({
   const [hasExpired, setHasExpired] = useState(false);
   const listenerRef = useRef(null);
   const { customerInfo } = useRevenueCatHook();
+  const [isCheckingExpiry, setIsCheckingExpiry] = useState(false);
 
   const fetchCustomerInfo = async () => {
+    setIsCheckingExpiry(true);
     try {
       await Purchases.syncPurchases();
       const customerInfo = await Purchases.getCustomerInfo();
@@ -63,6 +64,8 @@ const RenderSubscriptionList = ({
       }
     } catch (e) {
       sentryCaptureException(e, sentryEvents.PURCHASE_FAILED);
+    } finally {
+      setTimeout(() => setIsCheckingExpiry(false), 2000);
     }
   };
 
@@ -170,7 +173,7 @@ const RenderSubscriptionList = ({
           </View>
         )}
       </View>
-
+      
       <Button
         title={
           isSubscribed && !hasExpired
@@ -188,7 +191,7 @@ const RenderSubscriptionList = ({
         }
       />
 
-      {purchasing && (
+      {(purchasing || isCheckingExpiry) && (
         <View style={styles.loader}>
           <ActivityIndicatorComponent visible={true} />
         </View>

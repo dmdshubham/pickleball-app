@@ -513,6 +513,7 @@ export const Labels = {
     unblock: 'Unblock',
     blockedAccountDesc:
       'Anywhere you can search for a player in PBGO blocked accounts will not be able to search for you. In addition their accounts will not show when you search.',
+    userWillUnfriended: 'Blocking will also remove them from your friends list',
     tellUsAboutYourSelf: 'Tell us more about yourself...',
     gender: 'Gender',
     distanceWilling: 'Distance willing to travel',

@@ -27,7 +27,6 @@ import {
 import PaginationFooter from '@components/PaginationFooter';
 import { Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import { useFocusEffect } from '@react-navigation/native';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import usePickleballSearchUser from '@redux/hooks/usePickleballSearchUser';
@@ -70,14 +69,12 @@ const InviteFriends = ({
     setRerenderFlag(prev => !prev);
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      if (gameInviteData === Status.SUCCESS && invitedFriendData?.uuid) {
-        updateInvitationStatus(invitedFriendData as FriendsDataPropType);
-        dispatch(resetGameInviteData());
-      }
-    }, [gameInviteData, invitedFriendData?.uuid]),
-  );
+  useEffect(() => {
+    if (gameInviteData === Status.SUCCESS && invitedFriendData?.uuid) {
+      updateInvitationStatus(invitedFriendData as FriendsDataPropType);
+      dispatch(resetGameInviteData());
+    }
+  }, [gameInviteData, invitedFriendData?.uuid]);
 
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
@@ -127,11 +124,9 @@ const InviteFriends = ({
     setSearchText(q);
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      getPickleballUserList(page, debouncedSearchText, searchParams);
-    }, [page]),
-  );
+  useEffect(() => {
+    getPickleballUserList(page, debouncedSearchText, searchParams);
+  }, [page]);
 
   const [location, setLocation] = useState(null);
   useFetchLocation({ setLocation });

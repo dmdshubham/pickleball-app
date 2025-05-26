@@ -3,11 +3,11 @@ import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 
-type TriggerPaywallOptions = {
+interface TriggerPaywallOptions {
   offeringKey?: string;
   onAlreadySubscribed?: () => void;
   onClose?: () => void;
-};
+}
 
 export const usePaywall = () => {
   const { currentOffering, customerInfo } = useRevenueCatHook();
@@ -21,12 +21,17 @@ export const usePaywall = () => {
 
   const isSubscribed =
     (customerInfo?.activeSubscriptions || []).length > 0 || hasUnlimitedAccess;
+  const isPaywallReady = !!currentOffering;
 
   const triggerPaywall = async ({
     offeringKey,
     onAlreadySubscribed,
     onClose,
   }: TriggerPaywallOptions): Promise<boolean> => {
+    if (!isPaywallReady) {
+      return false;
+    }
+
     if (isSubscribed) {
       onAlreadySubscribed?.();
       return false;
@@ -41,5 +46,5 @@ export const usePaywall = () => {
     return didSubscribe;
   };
 
-  return { isSubscribed, triggerPaywall };
+  return { isSubscribed, triggerPaywall, isPaywallReady };
 };

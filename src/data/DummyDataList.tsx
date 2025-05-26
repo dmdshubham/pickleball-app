@@ -2154,3 +2154,128 @@ export const years = [
   { label: '1926', value: 1926 },
   { label: '1925', value: 1925 },
 ];
+
+export const notificationsData = [
+  {
+    date: new Date().toISOString(),
+    title:
+      'Jason Santerre invited you to play on Sat Jan 21 at 9:00AM EST at [Venue Title].',
+    userImage: 'https://randomuser.me/api/portraits/men/1.jpg',
+    type: 'like',
+    isOpened: false,
+  },
+  {
+    date: new Date().toISOString(),
+    title: 'You have a new Friend request from Jason Santerre ',
+    userImage: 'https://randomuser.me/api/portraits/women/2.jpg',
+    type: 'Invite',
+    isOpened: false,
+  },
+  {
+    date: new Date().toISOString(),
+    title:
+      'You have a new message from Jason Santerre: “Are you playing tomorrow?”',
+    userImage: 'https://randomuser.me/api/portraits/men/3.jpg',
+    type: 'follow',
+    isOpened: false,
+  },
+  {
+    date: new Date().toISOString(),
+    title: 'Pending: Confirm scores from Sat Jan 21 at 9:00AM EST.',
+    userImage: 'https://randomuser.me/api/portraits/women/4.jpg',
+    type: 'share',
+    isOpened: true,
+  },
+  {
+    date: new Date().toISOString(),
+    title: `Reminder: You're scheduled to play on Sat Jan 21 at 9:00AM EST at Sunset Courts.`,
+    userImage: 'https://randomuser.me/api/portraits/men/5.jpg',
+    type: 'tag',
+    isOpened: true,
+  },
+  {
+    date: new Date().toISOString(),
+    title: '[Game Day Title] on Sat Jan 21 at 9:00AM EST has been canceled.',
+    userImage: 'https://randomuser.me/api/portraits/women/6.jpg',
+    type: 'mention',
+    isOpened: true,
+  },
+  {
+    date: '2025-05-20T10:15:00.000Z',
+    title:
+      'Game time changed: [Game Day Title] now starts at 11:00 AM instead of 10:00 AM.',
+    userImage: 'https://randomuser.me/api/portraits/men/7.jpg',
+    type: 'like',
+    isOpened: true,
+  },
+  {
+    date: '2025-05-19T14:25:00.000Z',
+    title:
+      'Updated location: [Game Day Title] will take place at [Venue Title].',
+    userImage: 'https://randomuser.me/api/portraits/women/8.jpg',
+    type: 'request',
+    isOpened: true,
+  },
+  {
+    date: '2025-05-18T09:45:00.000Z',
+    title:
+      "Reminder: You're scheduled to play on Sat Jan 21 at 9:00AM EST at Sunset Courts.",
+    userImage: 'https://randomuser.me/api/portraits/men/9.jpg',
+    type: 'comment',
+    isOpened: true,
+  },
+  {
+    date: '2025-05-17T11:00:00.000Z',
+    title:
+      'Updated location: [Game Day Title] will take place at [Venue Title].',
+    userImage: 'https://randomuser.me/api/portraits/women/10.jpg',
+    type: 'mention',
+    isOpened: true,
+  },
+  {
+    date: '2025-05-16T16:20:00.000Z',
+    title: `You're now on the Playing list for [Game Day Title] on Jan 21 at 9:00 AM EST at [Venue Title]!`,
+    userImage: 'https://randomuser.me/api/portraits/men/11.jpg',
+    type: 'reaction',
+    isOpened: true,
+  },
+];
+export const notificationSettingsListData = [
+  { id: 1, key: 'chats', title: 'Labels.notification.Chats', isToggled: false },
+  {
+    id: 2,
+    key: 'friendRequests',
+    title: 'Labels.notification.friendRequests',
+    isToggled: false,
+  },
+  {
+    id: 3,
+    key: 'gameDayInvite',
+    title: 'Labels.notification.gameDayInvite',
+    isToggled: false,
+  },
+  {
+    id: 4,
+    key: 'gameDayReminders',
+    title: 'Labels.notification.gameDayReminders',
+    isToggled: false,
+  },
+  {
+    id: 5,
+    key: 'gameDayUpdates',
+    title: 'Labels.notification.gameDayUpdates',
+    isToggled: false,
+  },
+  {
+    id: 6,
+    key: 'pendingScores',
+    title: 'Labels.notification.pendingScores',
+    isToggled: false,
+  },
+  {
+    id: 7,
+    key: 'scoreEntries',
+    title: 'Labels.notification.scoreEntries',
+    isToggled: false,
+  },
+];

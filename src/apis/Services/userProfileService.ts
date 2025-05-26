@@ -105,7 +105,7 @@ export const getPickleBallSearchPlayerList = async (
   search: string = '',
   page: number = 1,
   params: SearchParams = {},
-  limit: number = 15,
+  limit: number = 25,
 ): Promise<any> => {
   const { lat, long, game_id, game_day_id } = params;
 

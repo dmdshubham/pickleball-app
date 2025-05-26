@@ -115,10 +115,9 @@ const HomeFeed = () => {
     if (checkSetStatus()) {
       setShowGuestModal(true);
     } else {
-      // Todo: Will show nitification list screen here
-      // navigate(screen.CALENDAR_FEED);
-      amplitudeTrackEvent(amplitudeEvents.CALENDAR_EVENTS, userProps, {
-        screenName: screen.CALENDAR_FEED,
+      navigate(screen.NOTIFICATIONS);
+      amplitudeTrackEvent(amplitudeEvents.NOTIFICATIONS_CLICK, userProps, {
+        screenName: screen.NOTIFICATIONS,
         status: status,
       });
     }

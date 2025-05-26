@@ -39,6 +39,7 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import CustomMap from '@components/CustomMap';
 
+// eslint-disable-next-line complexity
 const LookingToPlay = ({
   isFriendsLookingToPlay = false,
   setSliderValueToDropdown,
@@ -85,11 +86,13 @@ const LookingToPlay = ({
   // Reset filter on screen change.
   useEffect(() => {
     setSelectedGender([]);
-    setAgeRange([])
-    setRatingRange([])
+    setAgeRange([]);
+    setRatingRange([]);
     setSliderValue(SliderValues.DEFAULT);
-    getFilteredPlayerLookingToPlay(CountInt.count1, true);
-  }, [isFriendsLookingToPlay]);
+    if (!isLocationFetching) {
+      getFilteredPlayerLookingToPlay(CountInt.count1, true);
+    }
+  }, [isFriendsLookingToPlay, isLocationFetching]);
 
   useFocusEffect(
     useCallback(() => {
@@ -159,14 +162,21 @@ const LookingToPlay = ({
     followUser(id);
   };
 
-  const getFilteredPlayerLookingToPlay = (pageNum = CountInt.count1, resetFilter = false) => {
+  const getFilteredPlayerLookingToPlay = (
+    pageNum = CountInt.count1,
+    resetFilter = false,
+  ) => {
     let filterParam = getFilterParams();
-    if(resetFilter){
-      filterParam =  `&radius=${sliderValue}&is_friend=${isFriendsLookingToPlay}`;
+    if (resetFilter) {
+      filterParam = `&radius=${sliderValue}&is_friend=${isFriendsLookingToPlay}`;
     }
     getFriendsLookingToPlay({
-      lat: selectedLocation ? selectedLocation.latitude : location?.latitude,
-      long: selectedLocation ? selectedLocation.longitude : location?.longitude,
+      lat: selectedLocation
+        ? selectedLocation?.latitude
+        : location?.latitude || 0,
+      long: selectedLocation
+        ? selectedLocation?.longitude
+        : location?.longitude || 0,
       page: pageNum,
       filterParam,
     });
@@ -263,7 +273,7 @@ const LookingToPlay = ({
                       <View style={globalStyles.marginBottom24} />
                     )
                   }
-                  keyExtractor={({ index }) => index + ''}
+                  keyExtractor={(item, index) => `${item?.uuid}-${index}`}
                   onEndReached={_handleLoadMore}
                   onEndReachedThreshold={PointValue.point8}
                 />

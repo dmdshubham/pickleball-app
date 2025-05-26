@@ -53,8 +53,8 @@ export async function presentPaywall(
       selectedOffering = offerings.all?.private_groups;
       break;
     case PAYWALL_OFFERINGS.DEFAULT:
-        selectedOffering = offerings.all?.default;
-        break;
+      selectedOffering = offerings.all?.default;
+      break;
     default:
       selectedOffering = offerings.current;
       break;

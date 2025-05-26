@@ -30,6 +30,7 @@ import {
   TabFourthIcon,
   TabFifthIcon,
   TabThirdIconWhite,
+  TabFifthIconNew,
 } from '../assets/images';
 import HomeStackNavigator from './HomeStackNavigator';
 import { isiOS } from '@constants/platform';
@@ -196,7 +197,7 @@ const TabNavigator = () => {
           options={{
             tabBarButton: _handleTabBarButton,
             tabBarIcon: ({ focused }) => (
-              <CenterFeedIcon focused={focused} TabIcon={TabFifthIcon} />
+              <CenterFeedIcon focused={focused} TabIcon={TabFifthIconNew} />
             ),
             tabBarLabel: '',
             unmountOnBlur: true,

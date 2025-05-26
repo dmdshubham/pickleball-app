@@ -121,14 +121,13 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
   };
 
   const handleSearchText = (text: string) => {
-    if(isLocationSelected){
-      setCurrentSearchText("")
+    if (isLocationSelected) {
+      setCurrentSearchText('');
+    } else {
+      setSearchText(text);
+      setCurrentSearchText(text);
     }
-    else{
-      setSearchText(text)
-      setCurrentSearchText(text)
-    }
-  }
+  };
 
   const handleLoadMore = () => {
     if (hasMoreData && !loadingMore) {
@@ -142,14 +141,14 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
   };
   const mapLocation = selectedLocation ? selectedLocation : location;
 
-  useEffect(()=>{
-    if(mapLocation){
+  useEffect(() => {
+    if (mapLocation) {
       const latitude = mapLocation?.latitude;
       const longitude = mapLocation?.longitude;
-      const locationFilter = `&lat=${latitude}&long=${longitude}`
-      setFilterParams(locationFilter)
+      const locationFilter = `&lat=${latitude}&long=${longitude}`;
+      setFilterParams(locationFilter);
     }
-  },[selectedLocation, mapLocation])
+  }, [selectedLocation, mapLocation]);
 
   const listViewContent = () => (
     <View style={styles.listView}>
@@ -166,38 +165,38 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
       {loading ? (
         <ActivityIndicatorComponent visible={loading} withModal={false} />
       ) : (
-      <FlatList
-        style={globalStyles.marginTop16}
-        data={searchData?.data ? searchData.data : []}
-        renderItem={({ item }) => (
-          <ProfileStatusCard
-            item={changeFriendObj(
-              item,
-              getStatusNameById(item.playing_status),
-              true,
-            )}
-            onCardPress={() => openUserDetails(item)}
-            fromFindNewFriend={true}
-            setIsShowConfirmation={setIsShowConfirmation}
-            setSelectedItem={setSelectedItem}
-          />
-        )}
-        ListEmptyComponent={
-          searchData?.data?.length > CountInt.count0 ? null : noFriends
-        }
-        onMomentumScrollBegin={resetMomentumFlag}
-        ListFooterComponent={() =>
-          loadingMore ? (
-            <PaginationFooter />
-          ) : (
-            <View style={globalStyles.listBottomLargeView} />
-          )
-        }
-        keyExtractor={(_, index) => index?.toString()}
-        onEndReached={handleLoadMore}
-        onEndReachedThreshold={PointValue.point8}
-      />
-    )}
+        <FlatList
+          style={globalStyles.marginTop16}
+          data={searchData?.data ? searchData.data : []}
+          renderItem={({ item }) => (
+            <ProfileStatusCard
+              item={changeFriendObj(
+                item,
+                getStatusNameById(item.playing_status),
+                true,
+              )}
+              onCardPress={() => openUserDetails(item)}
+              fromFindNewFriend={true}
+              setIsShowConfirmation={setIsShowConfirmation}
+              setSelectedItem={setSelectedItem}
+            />
+          )}
+          ListEmptyComponent={
+            searchData?.data?.length > CountInt.count0 ? null : noFriends
+          }
+          onMomentumScrollBegin={resetMomentumFlag}
+          ListFooterComponent={() =>
+            loadingMore ? (
+              <PaginationFooter />
+            ) : (
+              <View style={globalStyles.listBottomLargeView} />
+            )
+          }
+          keyExtractor={(_, index) => index?.toString()}
+          onEndReached={handleLoadMore}
+          onEndReachedThreshold={PointValue.point8}
+        />
+      )}
     </View>
   );
 
@@ -266,7 +265,9 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
         setSearchText={handleSearchText}
         setIsLocationSelected={setIsLocationSelected}
         placeholder={'Labels.exploreScreen.SearchFriends'}
+        isShowToggle={false}
       />
+
       <View style={styles.marginTop24}>
         {isListView ? listViewContent() : mapViewContent()}
 
