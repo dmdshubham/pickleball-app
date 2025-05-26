@@ -34,6 +34,7 @@ const CustomSearch = ({
   setSearchText,
   searchData,
   setIsLocationSelected,
+  isShowToggle = true,
   placeholder = 'Placeholders.SEARCH_LOOKING_TO_PLAY',
 }: LocationFilterProps) => {
   const googlePlacesRef = useRef(null);
@@ -104,7 +105,7 @@ const CustomSearch = ({
           value: inputText,
           onChangeText: text => {
             setInputText(text);
-            debouncedSearchUpdate(text)
+            debouncedSearchUpdate(text);
           },
           clearButtonMode: ClearButtonMode.never,
         }}
@@ -146,30 +147,36 @@ const CustomSearch = ({
 
     return (
       <View style={styles.headerContainer}>
-        <View style={{ width: Percentages.percent85 }}>
+        <View
+          style={{
+            width: isShowToggle ? Percentages.percent85 : Percentages.hundred,
+            height: Height.height45,
+          }}>
           <View style={styles.suggestionsContainer}>
             {googlePlacesAutocomplete}
           </View>
         </View>
-        <View style={styles.viewIconContainer}>
-          <TouchableOpacity
-            onPress={toggleView}
-            style={styles.toggleBtnContainer}>
-            {isListView ? (
-              <MapBottomImg
-                color={Color.white}
-                width={Height.height24}
-                height={Height.height24}
-              />
-            ) : (
-              <ListViewIcon
-                color={Color.white}
-                width={Height.height24}
-                height={Height.height24}
-              />
-            )}
-          </TouchableOpacity>
-        </View>
+        {isShowToggle && (
+          <View style={styles.viewIconContainer}>
+            <TouchableOpacity
+              onPress={toggleView}
+              style={styles.toggleBtnContainer}>
+              {isListView ? (
+                <MapBottomImg
+                  color={Color.white}
+                  width={Height.height24}
+                  height={Height.height24}
+                />
+              ) : (
+                <ListViewIcon
+                  color={Color.white}
+                  width={Height.height24}
+                  height={Height.height24}
+                />
+              )}
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
     );
   };

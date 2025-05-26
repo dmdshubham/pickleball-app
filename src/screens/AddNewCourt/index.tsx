@@ -29,13 +29,17 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { FontSizes } from '../../constants/common';
-import { MapLocationEventProps } from '../../types/common';
+import {
+  CountryCodeListProps,
+  MapLocationEventProps,
+} from '../../types/common';
 import AddCourtAddress from './AddCourtAddress';
 import AddCourtDetails from './AddCourtDetails';
 import { CourtDetails } from './AddCourtDetails/Types';
 import { styles } from './styles';
 import { getCountryStateZip } from './utils';
 import { resetCourtImageData } from '@redux/reducers/courtImageSlice';
+import { defaultCountryObj } from '../../data/DummyDataList';
 
 const initialCourtDetails: CourtDetails = {
   location_availabilities: [
@@ -100,6 +104,9 @@ const AddNewCourt: React.FC = () => {
   const [mapLocation, setMapLocation] = useState<any | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
+  const [selectedCountry, setSelectedCountry] =
+    useState<CountryCodeListProps>(defaultCountryObj);
+
   const [courtDetails, setCourtDetails] =
     useState<CourtDetails>(initialCourtDetails);
   const [locationId, setLocationId] = useState(0);
@@ -110,6 +117,11 @@ const AddNewCourt: React.FC = () => {
         const data = await getLocationByID(courtId);
         const locationData = data?.location?.[0];
 
+        const rawPhone = locationData?.phone || '';
+        const cleanedPhone = rawPhone.includes(' ')
+          ? rawPhone.split(' ')[1]
+          : rawPhone;
+
         setCourtDetails({
           ...locationData,
           surface_feature_ids:
@@ -118,6 +130,7 @@ const AddNewCourt: React.FC = () => {
             locationData?.amenities?.map(amenity => amenity.ID) || [],
           court_type_ids:
             locationData?.court_types?.map(courtType => courtType.id) || [],
+          phone: cleanedPhone,
         });
       } catch {
       } finally {
@@ -136,7 +149,7 @@ const AddNewCourt: React.FC = () => {
         ...prevDetails,
         photos_videos: [
           {
-            ...prevDetails.photos_videos[0],
+            ...prevDetails?.photos_videos?.[0],
             photo_link: courtPicData.url,
             isPhotoUploaded: true,
           },
@@ -168,8 +181,11 @@ const AddNewCourt: React.FC = () => {
           return;
         }
       }
-
-      const resp = await updateCourtDetails(courtDetails);
+      const modifiedObj = {
+        ...courtDetails,
+        phone: `${selectedCountry?.international_country_calling_code} ${courtDetails.phone}`,
+      };
+      const resp = await updateCourtDetails(modifiedObj);
       if (resp) {
         const newLocationId = resp?.location_id;
         setLocationId(newLocationId);
@@ -190,8 +206,14 @@ const AddNewCourt: React.FC = () => {
             return;
           }
         }
-
-        const resp = await sendCourtDetails(courtDetails);
+        let modifiedObj;
+        if (courtDetails?.phone) {
+          modifiedObj = {
+            ...courtDetails,
+            phone: `${selectedCountry?.international_country_calling_code} ${courtDetails.phone}`,
+          };
+        }
+        const resp = await sendCourtDetails(modifiedObj);
         if (resp) {
           const newLocationId = resp?.data?.location_id;
           setLocationId(newLocationId);
@@ -335,6 +357,8 @@ const AddNewCourt: React.FC = () => {
               onDetailsChange={handleCourtDetailsChange}
               changeLocation={() => setShowMap(true)}
               courtDetails={courtDetails}
+              selectedCountry={selectedCountry}
+              setSelectedCountry={setSelectedCountry}
             />
           )}
           <OnboardingFooter

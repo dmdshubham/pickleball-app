@@ -23,7 +23,6 @@ import {
 import PaginationFooter from '@components/PaginationFooter';
 import { Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import { useFocusEffect } from '@react-navigation/native';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
@@ -36,7 +35,7 @@ import { useDispatch } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { getUserAddress } from '@utils/commonUtils';
+import { getCurrentPosition, getUserAddress } from '@utils/commonUtils';
 
 const InvitePlayers = ({
   route,
@@ -50,6 +49,7 @@ const InvitePlayers = ({
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
   const [invitedFriendData, setInvitedFriendData] = useState({});
 
+  const [isNoApiCall, setIsNoApiCall] = useState(false);
   const [rerenderFlag, setRerenderFlag] = useState(false);
 
   useEffect(() => {
@@ -69,14 +69,12 @@ const InvitePlayers = ({
     setRerenderFlag(prev => !prev);
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      if (gameInviteData === Status.SUCCESS && invitedFriendData?.uuid) {
-        updateInvitationStatus(invitedFriendData as FriendsDataPropType);
-        dispatch(resetGameInviteData());
-      }
-    }, [gameInviteData, invitedFriendData]),
-  );
+  useEffect(() => {
+    if (gameInviteData === Status.SUCCESS && invitedFriendData?.uuid) {
+      updateInvitationStatus(invitedFriendData as FriendsDataPropType);
+      dispatch(resetGameInviteData());
+    }
+  }, [gameInviteData, invitedFriendData]);
 
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
@@ -94,6 +92,25 @@ const InvitePlayers = ({
     loading,
   } = usePickleballSearchPlayer();
 
+  const [location, setLocation] = useState(null);
+  const { isLoading: isLocationFetching } = useFetchLocation({
+    setLocation,
+  });
+  const [searchParams, setSearchParam] = useState({
+    lat: location?.latitude,
+    long: location?.longitude,
+    game_id: gameId,
+    game_day_id: gameDayId,
+  });
+  useEffect(() => {
+    setSearchParam({
+      lat: location?.latitude,
+      long: location?.longitude,
+      game_id: gameId,
+      game_day_id: gameDayId,
+    });
+  }, [location?.latitude, location?.longitude]);
+
   useEffect(() => {
     setFilteredList(pickleballPlayerData);
   }, [pickleballPlayerData]);
@@ -101,7 +118,9 @@ const InvitePlayers = ({
   const debounceTimeout = useRef<NodeJS.Timeout | null>(null);
 
   const updateDebouncedText = useCallback(() => {
-    setDebouncedSearchText(searchText);
+    if (!isNoApiCall) {
+      setDebouncedSearchText(searchText);
+    }
   }, [searchText]);
 
   useEffect(() => {
@@ -124,28 +143,31 @@ const InvitePlayers = ({
   }, []);
   const onChangeText = (text: string) => {
     const q = sanitizeText(text);
+    setIsNoApiCall(false);
     setSearchText(q);
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      getPickleballPlayerList(page, debouncedSearchText, searchParams);
-    }, [page]),
-  );
-
-  const [location, setLocation] = useState(null);
-  useFetchLocation({ setLocation });
-
-  const searchParams = {
-    lat: location?.latitude,
-    long: location?.longitude,
-    game_id: gameId,
-    game_day_id: gameDayId,
-  };
   useEffect(() => {
-    setPage(CountInt.count1);
-    getPickleballPlayerList(CountInt.count1, debouncedSearchText, searchParams);
-  }, [debouncedSearchText]);
+    if (!isLocationFetching) {
+      getPickleballPlayerList(page, debouncedSearchText, searchParams);
+    }
+  }, [page, isLocationFetching]);
+
+  useEffect(() => {
+    if (!isLocationFetching) {
+      setPage(CountInt.count1);
+      getPickleballPlayerList(
+        CountInt.count1,
+        debouncedSearchText,
+        searchParams,
+      );
+    }
+  }, [
+    debouncedSearchText,
+    location?.latitude,
+    location?.longitude,
+    isLocationFetching,
+  ]);
 
   const resetMomentumFlag = () => {
     onEndReachedCalledDuringMomentum.current = false;
@@ -231,6 +253,10 @@ const InvitePlayers = ({
       </TouchableOpacity>
     );
   };
+  const handleClear = () => {
+    setIsNoApiCall(true);
+    setSearchText('');
+  };
   return (
     <CommonSafeAreaView style={friendListStyles.safeAreaContainer}>
       <ActivityIndicatorComponent visible={loading} />
@@ -248,7 +274,7 @@ const InvitePlayers = ({
             />
           </View>
           {searchText?.length > Length.length0 ? (
-            <TouchableOpacity onPress={() => setSearchText('')}>
+            <TouchableOpacity onPress={() => handleClear()}>
               <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
             </TouchableOpacity>
           ) : (
@@ -274,7 +300,7 @@ const InvitePlayers = ({
                 /> */}
               </View>
             }
-            onEndReachedThreshold={PointValue.point5}
+            onEndReachedThreshold={CountInt.count2}
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}
             ListFooterComponent={() =>

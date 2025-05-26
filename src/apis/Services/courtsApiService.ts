@@ -136,7 +136,8 @@ export const getOwnedCourtCount = async () => {
   const response = await getData(`${API_ENDPOINTS.OWNED_COURT_COUNT}`);
   return response;
 };
+//this api have the requirement to send lat long as 0 and pass radius a large number to get complete location data confirmed by Tanima.
 export const getMyCourt = async (currentPage:number) => {
-  const response = await getData(`${API_ENDPOINTS.COURT_LOCATION_SEARCH}?is_user_flag=true&page=${currentPage}`);
+  const response = await getData(`${API_ENDPOINTS.COURT_LOCATION_SEARCH}?centre_at_lat=0&centre_at_long=0&radius_in_meters=50000000&page=1&limit=1000000&is_user_flag=true&page=${currentPage}`);
   return response;
 };

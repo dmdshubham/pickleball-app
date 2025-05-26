@@ -7,4 +7,5 @@ export interface LocationFilterProps {
   placeholder?:string
   setSearchText?: React.Dispatch<React.SetStateAction<string>>;
   setIsLocationSelected: React.Dispatch<React.SetStateAction<boolean>>;
+  isShowToggle?:boolean
 }

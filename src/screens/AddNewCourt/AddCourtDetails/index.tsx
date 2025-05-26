@@ -12,6 +12,7 @@ import {
   PAYWALL_OFFERINGS,
   Spacing,
   Thickness,
+  ToastEnumType,
 } from '@constants/common';
 import { useAuth } from '@redux/hooks/useAuth';
 import { RootState } from '@redux/store';
@@ -52,11 +53,15 @@ interface Item {
 interface AddCourtDetailsProps {
   onDetailsChange: (details: Partial<CourtDetails>) => void;
   courtDetails: CourtDetails;
+  selectedCountry: string;
+  setSelectedCountry?: React.Dispatch<React.SetStateAction<string>>;
 }
 
 const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   onDetailsChange,
   courtDetails,
+  selectedCountry,
+  setSelectedCountry,
 }) => {
   const { amenities } = useSelector(
     (state: RootState) => state?.reducer?.amenities,
@@ -72,7 +77,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const { country, state, loading } = useSelector(
     (state: RootState) => state?.reducer?.stateAndCountry,
   );
-  const { triggerPaywall, isSubscribed } = usePaywall();
+  const { isSubscribed, triggerPaywall, isPaywallReady } = usePaywall();
 
   useEffect(() => {
     getAllCountries();
@@ -85,8 +90,6 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   }, [courtDetails?.country]);
 
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
-  const [selectedCountry, setSelectedCountry] =
-    useState<CountryCodeListProps>(defaultCountryObj);
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
   const _handleToggleModal = () => {
     setShowCountryModal(false);
@@ -110,28 +113,27 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
     fetchCountryCodeList();
   }, []);
 
-  const openPaywall = (item: Item) => {
-    triggerPaywall({
-      offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
-      onAlreadySubscribed: () => {
-        onDetailsChange({ type: t(item?.id || '') });
-      },
-      onClose: () => {
-        onDetailsChange({ type: t('Public') });
-      },
-    });
-  };
-
   const handleCourtType = useCallback(
     async (item: Item) => {
       if (isSubscribed) {
         onDetailsChange({ type: t(item?.id || '') });
       } else {
-        openPaywall(item);
-        onDetailsChange({ type: t('Public') });
+        if (!isPaywallReady) {
+          return;
+        }
+        const result = await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
+          onClose: () => {
+            onDetailsChange({ type: t('Public') });
+          },
+        });
+
+        if (!result) {
+          onDetailsChange({ type: t('Public') });
+        }
       }
     },
-    [onDetailsChange, t, isSubscribed],
+    [onDetailsChange, t, isSubscribed, isPaywallReady],
   );
 
   const handleIsCourtOrClub = useCallback(
@@ -340,6 +342,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
             data={courtPublicPrivateData}
             selected={{ type: courtDetails?.type }}
             onSelectionChange={handleCourtType}
+            disabled={!isPaywallReady}
           />
         </View>
         <View style={styles.divider} />

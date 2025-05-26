@@ -326,18 +326,13 @@ const CourtDetail = ({
   return (
     <SafeAreaView style={styles.mainContainer}>
       <ScrollView style={styles.container}>
-        {courtDetails?.photos_videos?.[0]?.photo_link ? (
+        {courtDetails?.photos_videos?.[0]?.photo_link && (
           <ImageBackground
             source={{ uri: courtDetails.photos_videos[0].photo_link }}
             style={styles.image}></ImageBackground>
-        ) : (
-          <View style={styles.dummyImageStyle}>
-            <RandomSVG />
-          </View>
         )}
-
         <View style={styles.courtContainer}>
-          <View style={[styles.btnContainer, styles.marginTop24]}>
+          <View style={styles.btnContainer}>
             <Button
               width={Percentages.percent48}
               title={Labels.exploreScreen.favorite}
