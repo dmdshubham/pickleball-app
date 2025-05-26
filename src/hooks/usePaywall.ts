@@ -1,5 +1,7 @@
-import { presentPaywall  } from '@utils/presentPaywall';
+import { presentPaywall } from '@utils/presentPaywall';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 type TriggerPaywallOptions = {
   offeringKey?: string;
@@ -9,8 +11,16 @@ type TriggerPaywallOptions = {
 
 export const usePaywall = () => {
   const { currentOffering, customerInfo } = useRevenueCatHook();
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer?.getUserDetails,
+  );
 
-  const isSubscribed = (customerInfo?.activeSubscriptions || []).length > 0;
+  const hasUnlimitedAccess =
+    !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.PBGO_ADMIN;
+
+  const isSubscribed =
+    (customerInfo?.activeSubscriptions || []).length > 0 || hasUnlimitedAccess;
 
   const triggerPaywall = async ({
     offeringKey,

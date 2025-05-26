@@ -291,7 +291,7 @@ const MyGames = () => {
         routeFrom: MY_GAMES,
         recordGameId: gameId,
         recordGameType: format_id === CountInt.count1 ? 'Doubles' : 'Singles',
-        isOrganizer: isOrganizer
+        isOrganizer: isOrganizer,
       });
     } else {
       navigate(GAME_DETAILS, {
@@ -506,7 +506,9 @@ const MyGames = () => {
             renderItem={({ item }) => (
               <GameCard
                 gameTitle={item?.name}
-                isOrganizer={item?.is_organizer}
+                isOrganizer={
+                  item?.is_organizer || userData?.role_permissions?.PBGO_ADMIN
+                }
                 organizerName={
                   item?.organizer_first_name
                     ? item?.organizer_first_name +
