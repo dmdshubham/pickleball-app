@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import styles from './styles';
 import { Labels } from '@constants/labels';
 import ScheduleIcon from '@assets/images/ScheduleIcon';
@@ -11,6 +11,7 @@ import { RootState } from '@redux/store';
 import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import PrivetGameIcon from '@assets/images/privetGameIcon';
+import Text from '@components/Text';
 
 const ScheduleCard: React.FC<Game> = item => {
   const date = moment.utc(item?.start_time).format('D');
@@ -37,20 +38,12 @@ const ScheduleCard: React.FC<Game> = item => {
     <TouchableOpacity style={styles.card} onPress={handleGoGameDetails}>
       <View style={styles.rowBetween}>
         <View style={styles.leftColumn}>
-          <Text style={styles.day} allowFontScaling={false}>
-            {day}
-          </Text>
-          <Text style={styles.date} allowFontScaling={false}>
-            {date}
-          </Text>
+          <Text style={styles.day} content={day} />
+          <Text style={styles.date} content={date} />
         </View>
         <View style={styles.middleColumn}>
-          <Text style={styles.gameName} allowFontScaling={false}>
-            {item?.game_name}
-          </Text>
-          <Text style={styles.location} allowFontScaling={false}>
-            {item?.location}
-          </Text>
+          <Text content={item?.game_name} style={styles.gameName} />
+          <Text content={item?.location} style={styles.location} />
         </View>
         <View style={styles.lockIconView}>
           {item?.is_private ? (
@@ -64,21 +57,13 @@ const ScheduleCard: React.FC<Game> = item => {
 
       <View style={styles.detailsRow}>
         <View style={styles.timeColumn}>
-          <Text style={styles.time} allowFontScaling={false}>
-            {time}
-          </Text>
+          <Text content={time} style={styles.time} />
         </View>
         <View style={styles.organizerColumn}>
-          <Text style={styles.organizer} allowFontScaling={false}>
-            {organizer}
-          </Text>
-          <Text style={styles.label} allowFontScaling={false}>
-            {Labels.myAccount.organizer}
-          </Text>
+          <Text content={organizer} style={styles.organizer} />
+          <Text content={Labels.myAccount.organizer} style={styles.label} />
         </View>
-        <Text style={styles.status} allowFontScaling={false}>
-          {item?.status}
-        </Text>
+        <Text content={item?.status} style={styles.status} />
       </View>
     </TouchableOpacity>
   );
