@@ -73,6 +73,7 @@ export const styles = StyleSheet.create({
   },
   courtListContainerStyle: {
     flexGrow: Flex.flex1,
+    paddingBottom: Spacing.xxxxLarge2,
   },
   noLocationContainer: {
     marginBottom: Spacing.xxLarge3,
