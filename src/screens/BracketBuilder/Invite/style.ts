@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontMedium3,
+    fontSize: FontSizes.fontMedium1,
     color: Color.white,
   },
   tabWrapper: {

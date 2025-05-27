@@ -88,7 +88,7 @@ const InviteFriendsGroupContact = () => {
         <View style={styles.container}>
           <Header
             goBack={() => goBack()}
-            title={t('Labels.gameInvite.Invite')}
+            title={t('Buttons.BACK')}
             titleStyle={styles.headerTitle}
             disabledHeaderRight={false}
             rightElement={<ScanQRIcon />}
