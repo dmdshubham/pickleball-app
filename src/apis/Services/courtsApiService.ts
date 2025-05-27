@@ -43,7 +43,7 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
     params?.court_count_ranges
       ? `court_count_ranges=${params.court_count_ranges}`
       : '',
-    params?.court_type_ids
+    params?.court_type_ids?.length
       ? `court_type_ids=${params.court_type_ids}`
       : '',
     favs?.length ? `fav=${favs.join(',')}` : '',
