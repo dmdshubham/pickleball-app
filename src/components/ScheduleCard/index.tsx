@@ -37,12 +37,20 @@ const ScheduleCard: React.FC<Game> = item => {
     <TouchableOpacity style={styles.card} onPress={handleGoGameDetails}>
       <View style={styles.rowBetween}>
         <View style={styles.leftColumn}>
-          <Text style={styles.day}>{day}</Text>
-          <Text style={styles.date}>{date}</Text>
+          <Text style={styles.day} allowFontScaling={false}>
+            {day}
+          </Text>
+          <Text style={styles.date} allowFontScaling={false}>
+            {date}
+          </Text>
         </View>
         <View style={styles.middleColumn}>
-          <Text style={styles.gameName}>{item?.game_name}</Text>
-          <Text style={styles.location}>{item?.location}</Text>
+          <Text style={styles.gameName} allowFontScaling={false}>
+            {item?.game_name}
+          </Text>
+          <Text style={styles.location} allowFontScaling={false}>
+            {item?.location}
+          </Text>
         </View>
         <View style={styles.lockIconView}>
           {item?.is_private ? (
@@ -56,13 +64,21 @@ const ScheduleCard: React.FC<Game> = item => {
 
       <View style={styles.detailsRow}>
         <View style={styles.timeColumn}>
-          <Text style={styles.time}>{time}</Text>
+          <Text style={styles.time} allowFontScaling={false}>
+            {time}
+          </Text>
         </View>
         <View style={styles.organizerColumn}>
-          <Text style={styles.organizer}>{organizer}</Text>
-          <Text style={styles.label}>{Labels.myAccount.organizer}</Text>
+          <Text style={styles.organizer} allowFontScaling={false}>
+            {organizer}
+          </Text>
+          <Text style={styles.label} allowFontScaling={false}>
+            {Labels.myAccount.organizer}
+          </Text>
         </View>
-        <Text style={styles.status}>{item?.status}</Text>
+        <Text style={styles.status} allowFontScaling={false}>
+          {item?.status}
+        </Text>
       </View>
     </TouchableOpacity>
   );
