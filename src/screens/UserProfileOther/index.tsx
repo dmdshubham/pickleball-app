@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useEffect, useState } from 'react';
 import {
   TouchableOpacity,
@@ -408,13 +407,18 @@ const UserProfileOther = ({}) => {
         <DuprMenuItem
           icon={<DuprSkinySinglesIcon />}
           count={fixUserDuprRating(
-            data?.skinny_singles_rating ? data?.skinny_singles_rating :
-            data?.self_skill_skinny_singles
-              ? data?.self_skill_skinny_singles?.title
-              : 0,
+            data?.skinny_singles_rating
+              ? data?.skinny_singles_rating
+              : data?.self_skill_skinny_singles
+                ? data?.self_skill_skinny_singles?.title
+                : 0,
           )}
           label={Labels.ratings.Skinny_Singles}
-          isSelfRating={true}
+          isSelfRating={
+            !data?.skinny_singles_rating && data?.self_skill_skinny_singles
+              ? true
+              : false
+          }
         />
       </View>
       {locationData?.locations?.length > Length.length0 && (
@@ -492,7 +496,10 @@ const UserProfileOther = ({}) => {
           </View>
           {getUserAddress(data) ? (
             <View style={styles.addressContainer}>
-              <Text content={getUserAddress(data)} style={styles.userLocation} />
+              <Text
+                content={getUserAddress(data)}
+                style={styles.userLocation}
+              />
             </View>
           ) : null}
           {userData?.is_friend && userData?.friends_count ? (
@@ -619,7 +626,11 @@ const UserProfileOther = ({}) => {
         alertFor={alertFor}
         unfollowUser={unfollowUser}
         blockUser={blockUser}
-        subTitle={(alertFor === t('Labels.contacts.block') && userData?.is_friend) ? t('Labels.myAccount.userWillUnfriended') : ''}
+        subTitle={
+          alertFor === t('Labels.contacts.block') && userData?.is_friend
+            ? t('Labels.myAccount.userWillUnfriended')
+            : ''
+        }
       />
       <ShareLinkModal
         isSheetVisible={shareModal}
