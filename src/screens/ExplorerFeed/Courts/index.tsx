@@ -118,14 +118,17 @@ const Courts = ({
     isUser,
   );
 
-  const { triggerPaywall, isSubscribed } = usePaywall();
-  const openPaywall = () => {
-    triggerPaywall({
+  const { triggerPaywall, isSubscribed, isPaywallReady } = usePaywall();
+  const openPaywall = async () => {
+    if (!isPaywallReady) {
+      return;
+    }
+    await triggerPaywall({
       offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
       onAlreadySubscribed: () => {
         navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
       },
-      onClose: () => {},
+      onClose: () => { },
     });
   };
 
@@ -262,7 +265,7 @@ const Courts = ({
     try {
       const position = await getCurrentPosition();
       setLocation(position);
-    } catch (error) {}
+    } catch (error) { }
   }, []);
 
   useEffect(() => {
