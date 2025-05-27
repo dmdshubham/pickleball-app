@@ -19,6 +19,7 @@ import {
   Fonts,
   FontSizes,
   Length,
+  Opacity,
   PointValue,
   Spacing,
   Timeout,
@@ -39,6 +40,8 @@ import { useDispatch } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { getUserAddress, rf } from '@utils/commonUtils';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
+import { USER_PROFILE } from '@constants/screens';
+import { navigate } from '@utils/navUtils';
 
 const InviteFriends = ({
   route,
@@ -186,8 +189,12 @@ const InviteFriends = ({
 
     return (
       <TouchableOpacity
+        activeOpacity={Opacity.opacity7}
         onPress={() => {
           Keyboard.dismiss();
+          navigate(USER_PROFILE, {
+            userId: item.uuid,
+          });
         }}
         style={playerSearchModalStyles.userItemContainer}>
         <View>
