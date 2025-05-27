@@ -191,5 +191,5 @@ export const styles = StyleSheet.create({
   marginTop16: {
     marginTop: Spacing.medium4,
   },
-  marginBottom40: { marginBottom: Spacing.xxLarge3 },
+  marginBottom40: { marginBottom: Spacing.xLarge2 },
 });
