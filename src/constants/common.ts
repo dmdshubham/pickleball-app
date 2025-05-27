@@ -94,7 +94,7 @@ export enum Color {
   redLogo = '#F63D68',
   notificationUnreadBg = 'rgba(217, 245, 24, 0.10)',
   swipeGreen = '#087443',
-  swipeRed = '#BC1B06'
+  swipeRed = '#BC1B06',
 }
 
 export enum POSITION {
@@ -896,6 +896,7 @@ export const CountInt = {
   count5: 5,
   count6: 6,
   count7: 7,
+  count8: 8,
   count9: 9,
   count10: 10,
   count11: 11,
