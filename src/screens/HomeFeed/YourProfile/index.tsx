@@ -328,7 +328,7 @@ const YourProfile = () => {
     <CommonSafeAreaView style={{ backgroundColor: Color.jetBlack }}>
       <ActivityIndicatorComponent visible={loading} />
       <Header
-        title={'Labels.myAccount.yourProfile'}
+        title={t('Buttons.BACK')}
         goBack={goBack}
         onPressOtherElement={goBack}
         titleStyle={styles.headerTitle}
