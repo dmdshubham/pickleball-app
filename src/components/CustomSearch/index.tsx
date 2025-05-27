@@ -36,6 +36,7 @@ const CustomSearch = ({
   setIsLocationSelected,
   isShowToggle = true,
   placeholder = 'Placeholders.SEARCH_LOOKING_TO_PLAY',
+  onClearSearch,
 }: LocationFilterProps) => {
   const googlePlacesRef = useRef(null);
   const [inputText, setInputText] = useState('');
@@ -73,6 +74,7 @@ const CustomSearch = ({
       },
     };
     handleLocationSelect(currentLocation);
+    onClearSearch && onClearSearch()
   };
 
   const renderHeaderSearch = () => {
