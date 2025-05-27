@@ -401,14 +401,15 @@ const GamesCreated = ({
             ? 'Buttons.WAIT_LIST'
             : 'Buttons.OPT_IN';
 
-    const isLoggedInUser = userDetails.userId === userData?.uuid;
+    const isLoggedInUser =
+      userDetails.userId?.toLowerCase() === userData?.uuid?.toLowerCase();
     if (isLoggedInUser) {
       userDetails.userName = t('Labels.setStatus.You');
     }
     const showStatusButtons = isOrganizer
       ? true
       : !isOrganizer &&
-          item?.uuid === userData?.uuid &&
+          item?.uuid?.toLowerCase() === userData?.uuid?.toLowerCase() &&
           item?.status !== BracketBuilderEnum.PENDING
         ? true
         : false;

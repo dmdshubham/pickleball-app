@@ -28,7 +28,7 @@ import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { t } from 'i18next';
-import { FontWeight } from '../../../../constants/common';
+import { FontWeight } from '@constants/common';
 import { friendListStyles } from './styles';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
 import { useDispatch } from 'react-redux';
@@ -36,6 +36,8 @@ import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { getCurrentPosition, getUserAddress } from '@utils/commonUtils';
+import { navigate } from '@utils/navUtils';
+import { USER_PROFILE } from '@constants/screens';
 
 const InvitePlayers = ({
   route,
@@ -201,6 +203,9 @@ const InvitePlayers = ({
       <TouchableOpacity
         onPress={() => {
           Keyboard.dismiss();
+          navigate(USER_PROFILE, {
+            userId: item.uuid?.toLowerCase(),
+          });
         }}
         style={playerSearchModalStyles.userItemContainer}>
         <View>

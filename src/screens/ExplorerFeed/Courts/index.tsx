@@ -126,9 +126,12 @@ const Courts = ({
     !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
     !!userData?.role_permissions?.PBGO_ADMIN;
 
-  const { triggerPaywall, isSubscribed } = usePaywall();
-  const openPaywall = () => {
-    triggerPaywall({
+  const { triggerPaywall, isSubscribed, isPaywallReady } = usePaywall();
+  const openPaywall = async () => {
+    if (!isPaywallReady) {
+      return;
+    }
+    await triggerPaywall({
       offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
       onAlreadySubscribed: () => {
         navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
