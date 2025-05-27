@@ -650,6 +650,7 @@ const YourProfile = () => {
                   selectedTextStyle={styles.placeholderStyle}
                   dropdownPosition={DROP_DOWN_POSITIONS.TOP}
                   inverted={false}
+                  containerStyle={styles.marginBottom40}
                 />
               </View>
 
@@ -668,6 +669,7 @@ const YourProfile = () => {
                   selectedTextStyle={styles.placeholderStyle}
                   dropdownPosition={DROP_DOWN_POSITIONS.TOP}
                   inverted={false}
+                  containerStyle={styles.marginBottom40}
                 />
               </View>
 
@@ -686,6 +688,7 @@ const YourProfile = () => {
                   selectedTextStyle={styles.placeholderStyle}
                   dropdownPosition={DROP_DOWN_POSITIONS.TOP}
                   inverted={false}
+                  containerStyle={styles.marginBottom40}
                 />
               </View>
             </View>

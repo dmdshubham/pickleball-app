@@ -14,7 +14,6 @@ import { requestPermission, storeData } from '@utils/authUtils';
 import {
   CountInt,
   Keys,
-  PAYWALL_OFFERINGS,
   pickupGameViewType,
   Timeout,
 } from '@constants/common';
@@ -42,7 +41,6 @@ import ComingSoonModal from '@components/ComingSoonModal';
 import HomeAdBanner from '../HomeAdBanner';
 import { isGuestUser } from '@utils/authRoles';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
-import { presentPaywall } from '@utils/presentPaywall';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -240,9 +238,9 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           <GameList />
           <HorizontalRule style={styles.horizontalRule} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
-          {!isSubscribed && (
+          {!isSubscribed && !isGuestLogin ? (
               <AdvertiseView />
-          )}
+          ) : null}
 
           <HomeAdBanner />
           <GameCarousel />
