@@ -34,7 +34,7 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
 
     amenities?.length ? `amenities=${amenities.join(',')}` : '',
     surfaceFeatures?.length
-      ? `surfaceFeatures=${surfaceFeatures.join(',')}`
+      ? `surface_features=${surfaceFeatures.join(',')}`
       : '',
     params?.club_or_court?.length
       ? `club_or_court=${params.club_or_court}`
