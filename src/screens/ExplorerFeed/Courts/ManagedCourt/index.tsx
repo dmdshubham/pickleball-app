@@ -33,6 +33,8 @@ import { t } from 'i18next';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { createStyles } from './styles';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const ManageCourt = () => {
   const { theme } = useTheme();
@@ -46,6 +48,14 @@ const ManageCourt = () => {
   const userProps = useUserTrackingProps();
 
   const { checkAlreadyCreatedCourt, isCourtCountChecking } = useFetchCourts();
+
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer?.getUserDetails,
+  );
+
+  const hasUnlimitedAccess =
+    !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.PBGO_ADMIN;
 
   const onEndReachedCalledDuringMomentum = useRef(false);
 
@@ -81,12 +91,21 @@ const ManageCourt = () => {
 
   const addCourtPress = async () => {
     const courtCount = await checkAlreadyCreatedCourt();
-    if (courtCount?.owned_courts_count >= CountInt.count1 && !isSubscribed) {
+    if (hasUnlimitedAccess) {
+      navigate(screens.ADD_COURT_NAVIGATOR, {
+        screen: screens.ADD_NEW_COURT,
+      });
+    } else if (
+      courtCount?.owned_courts_count >= CountInt.count1 &&
+      !isSubscribed
+    ) {
       setTimeout(() => {
         openPaywall();
       }, Timeout.timeout100);
     } else {
-      navigate(screens.ADD_COURT_NAVIGATOR, { screen: screens.ADD_NEW_COURT });
+      navigate(screens.ADD_COURT_NAVIGATOR, {
+        screen: screens.ADD_NEW_COURT,
+      });
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
       screenName: screens.EXPLORE_FEED,
