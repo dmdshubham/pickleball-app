@@ -1,6 +1,6 @@
 /* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
@@ -24,7 +24,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { getCourts, setCourts } from '@redux/reducers/courtsSlice';
-import { AppDispatch } from '@redux/store';
+import { AppDispatch, RootState } from '@redux/store';
 import globalStyles from '@styles/globalStyles';
 import { isGuestUser } from '@utils/authRoles';
 import { getCurrentPosition, handleGoToSetting } from '@utils/commonUtils';
@@ -118,6 +118,14 @@ const Courts = ({
     isUser,
   );
 
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer?.getUserDetails,
+  );
+
+  const hasUnlimitedAccess =
+    !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.PBGO_ADMIN;
+
   const { triggerPaywall, isSubscribed, isPaywallReady } = usePaywall();
   const openPaywall = async () => {
     if (!isPaywallReady) {
@@ -128,7 +136,7 @@ const Courts = ({
       onAlreadySubscribed: () => {
         navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
       },
-      onClose: () => { },
+      onClose: () => {},
     });
   };
 
@@ -222,6 +230,8 @@ const Courts = ({
   const addCourtPress = async () => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
+    } else if (hasUnlimitedAccess) {
+      navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
     } else {
       const courtCount = await checkAlreadyCreatedCourt();
       if (courtCount?.owned_courts_count >= CountInt.count1 && !isSubscribed) {
@@ -265,7 +275,7 @@ const Courts = ({
     try {
       const position = await getCurrentPosition();
       setLocation(position);
-    } catch (error) { }
+    } catch (error) {}
   }, []);
 
   useEffect(() => {
