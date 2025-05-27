@@ -19,12 +19,14 @@ const CheckboxItem: React.FC<CheckboxItemProps> = ({
   inactiveIconColor = Color.lightGrey,
 }) => {
   return (
-    <TouchableOpacity onPress={() => onToggle(item.id)} style={styles.checkboxContainer}>
+    <TouchableOpacity
+      onPress={() => onToggle(item.id)}
+      style={styles.checkboxContainer}>
       <View>
         <Text style={styles.checkboxLabel}>{item?.name}</Text>
       </View>
       {isMultiSelect ? (
-        <RNCheckBox callBack={() => onToggle(item.id)} value={isChecked} />
+        <RNCheckBox callBack={() => {}} value={isChecked} />
       ) : (
         <TouchableOpacity
           onPress={() => onToggle(item.id)}
@@ -69,16 +71,13 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
   );
 
   useEffect(() => {
-    const newCheckedItems = items?.reduce((acc, item) => {
-      acc[item.id] = initialCheckedItems?.includes(item.id);
+    const newCheckedItems = (items ?? []).reduce((acc, item) => {
+      acc[item.id] = initialCheckedItems?.includes(item.id) ?? false;
       return acc;
     }, {} as CheckedItemsState);
-
     let hasChanged = false;
-
     const currentKeys = Object?.keys(checkedItems);
     const newKeys = Object?.keys(newCheckedItems);
-
     if (currentKeys?.length !== newKeys?.length) {
       hasChanged = true;
     } else {
@@ -141,30 +140,29 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
 
   return (
     <View>
-      <TouchableOpacity 
-        style={styles.header} 
+      <TouchableOpacity
+        style={styles.header}
         onPress={toggleExpand}
-        disabled={isAlwaysExpanded}
-      >
+        disabled={isAlwaysExpanded}>
         <Text style={styles.headerText}>{title}</Text>
         {!isAlwaysExpanded ? (
-        <Text style={styles.headerText}>
-          {expanded ? (
-            <ChevronUp
-              pathStroke={Color.textLight}
-              strokeWidth={Thickness.medium1}
-              height={Dimension.xSmall1}
-              width={Dimension.xSmall1}
-            />
-          ) : (
-            <ChevronDown
-              pathStroke={Color.textLight}
-              strokeWidth={Thickness.medium1}
-              height={Dimension.xSmall1}
-              width={Dimension.xSmall1}
-            />
-          )}
-        </Text>
+          <Text style={styles.headerText}>
+            {expanded ? (
+              <ChevronUp
+                pathStroke={Color.textLight}
+                strokeWidth={Thickness.medium1}
+                height={Dimension.xSmall1}
+                width={Dimension.xSmall1}
+              />
+            ) : (
+              <ChevronDown
+                pathStroke={Color.textLight}
+                strokeWidth={Thickness.medium1}
+                height={Dimension.xSmall1}
+                width={Dimension.xSmall1}
+              />
+            )}
+          </Text>
         ) : null}
       </TouchableOpacity>
 
