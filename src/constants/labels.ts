@@ -122,12 +122,6 @@ export const Labels = {
     goodAfternoon: 'Good afternoon',
     goodEvening: 'Good evening',
   },
-  toast: {
-    error: 'Error',
-  },
-  InputFieldError: {
-    ENTER_ALL_REQUIRED_FIELDS: 'Please enter all required fields',
-  },
   authentication: {
     Get_Started: 'Let’s get started',
     Signup_Email_Note:
@@ -509,7 +503,7 @@ export const Labels = {
     friends: 'Friends',
     myGames: 'My Games',
     pendingResults: 'Pending results',
-    clubsNCourts: 'Clubs & Courts',
+    clubsNCourts: 'My Favorite Clubs & Courts',
     managedCourt: 'Managed Clubs & Courts',
     ghostMode: 'Ghost mode',
     showQRCode: 'Show QR Code',

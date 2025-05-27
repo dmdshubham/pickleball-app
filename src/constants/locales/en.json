@@ -374,7 +374,6 @@
       "inviteManually": "Invite manually",
       "invitebyMail": "Invite someone by entering in their email.",
       "inviteSent": "Invitation has been sent!"
-      
     },
     "gameScreen": {
       "Game": "Game",
@@ -745,7 +744,8 @@
       "scheduleSubTitle": "You can start creating your court availability",
       "websiteError": "Please enter valid website url",
       "viewWebsiteError": "The website URL is not valid.",
-      "search": "Search"
+      "search": "Search",
+      "noChatAccess": "You can't access the chat, please check-in to the court."
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
