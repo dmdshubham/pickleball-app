@@ -695,6 +695,7 @@ export enum SliceNames {
   ghostModeFriendsRequest = 'ghostModeFriendsRequest',
   connectByFriendsRequest = 'connectByFriendsRequest',
   manualInvite = 'manualInvite',
+  tinyUrl = 'tinyUrl',
 }
 
 export enum GameType {

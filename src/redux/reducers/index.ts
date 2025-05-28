@@ -84,6 +84,7 @@ import lookupRatingsSlice from '@screens/HomeFeed/YourProfile/reducers/lookupRat
 import ghostModeFriendsRequestSlice from '@screens/UserProfile/GhostMode/reducers/friendRequestSlice';
 import connectByFriendsRequestSlice from './connectByFriendRequestSlice';
 import manualInviteSlice from '../../screens/UserProfile/reducers/manualInviteSlice';
+import tinyUrlSlice from './tinyUrlSlice';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -169,6 +170,7 @@ const appReducer = combineReducers({
   ghostModeFriendsRequestSlice: ghostModeFriendsRequestSlice,
   connectByFriendsRequestSlice: connectByFriendsRequestSlice,
   manualInviteSlice: manualInviteSlice,
+  tinyUrl: tinyUrlSlice,
 });
 
 const rootReducer = (state, action) => {

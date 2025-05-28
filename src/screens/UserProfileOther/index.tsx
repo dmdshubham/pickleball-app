@@ -3,7 +3,6 @@ import {
   TouchableOpacity,
   View,
   Image,
-  ScrollView,
   Pressable,
   FlatList,
 } from 'react-native';
@@ -88,6 +87,7 @@ import FullScreenImageModal from '@screens/UserProfile/component/FullScreenImage
 import ListItem from '@components/CourtsList/ListItem';
 import useGetUserLocations from '@redux/hooks/useGetUserLocations';
 import globalStyles from '@styles/globalStyles';
+import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -128,7 +128,7 @@ const UserProfileOther = ({}) => {
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
-
+  const { generateTinyUrl, shareUrl } = useTinyUrl()
   useEffect(() => {
     if (userData && userData?.user_status) {
       setUserStatus(getStatusNameById(userData?.user_status.status));
@@ -139,6 +139,12 @@ const UserProfileOther = ({}) => {
     fetchUserProfileData();
     getUserLocations(locationIds);
   }, []);
+
+  useEffect(() => {
+    if(shareUrl){
+      setShareModal(true);
+    }
+  }, [shareUrl]);
 
   const fetchUserProfileData = async () => {
     setShowIndicator(true);
@@ -155,9 +161,7 @@ const UserProfileOther = ({}) => {
   };
   const onPressShare = async () => {
     setSheetVisible(false);
-    setTimeout(() => {
-      setShareModal(true);
-    }, Timeout.timeout200);
+    generateTinyUrl({url: `${UserProfileLink}${userId}`})
   };
 
   const unfollowUser = () => {
@@ -635,7 +639,7 @@ const UserProfileOther = ({}) => {
       <ShareLinkModal
         isSheetVisible={shareModal}
         setSheetVisible={setShareModal}
-        link={`${UserProfileLink}${userId}`}
+        link={shareUrl}
         title={Labels.contacts.shareYourProfile}
       />
       <ReportSuccessModal
