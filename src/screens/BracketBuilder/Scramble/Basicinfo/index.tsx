@@ -1173,7 +1173,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           }, Timeout.timeout200);
         }}
         filledButtonTitle={'Buttons.NO'}
-        transparentButtonTitle="Buttons.DELETE"
+        transparentButtonTitle="Buttons.YES"
         buttonDirection={FlexDirection.row}
         content="Alert.deleteConfirmation"
         contentStyle={GameInfoStyles.contentTextStyle}

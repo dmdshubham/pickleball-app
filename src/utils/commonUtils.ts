@@ -767,7 +767,7 @@ export const checkIsLoginUser = (id: string) => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
-  if (userData?.uuid.toLocaleLowerCase() === id.toLocaleLowerCase()) {
+  if (userData?.uuid.toLowerCase() === id.toLowerCase()) {
     return true;
   } else {
     return false;
