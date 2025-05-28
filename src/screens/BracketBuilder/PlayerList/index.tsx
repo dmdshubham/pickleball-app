@@ -238,7 +238,8 @@ const PlayerList = () => {
           />
           {item.status !== BracketBuilderEnum.PENDING &&
             !hideStatusButton &&
-            (userData?.uuid === item?.uuid || isOrganizer) && (
+            (userData?.uuid.toLowerCase() === item?.uuid?.toLowerCase() ||
+              isOrganizer) && (
               <Button
                 role={ButtonRole.transparentContainerActiveGreen}
                 width={Percentages.percent30}
