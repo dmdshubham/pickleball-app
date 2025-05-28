@@ -128,7 +128,7 @@ const UserProfileOther = ({}) => {
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
-  const { generateTinyUrl, shareUrl } = useTinyUrl()
+  const { generateTinyUrl, shareUrl } = useTinyUrl();
   useEffect(() => {
     if (userData && userData?.user_status) {
       setUserStatus(getStatusNameById(userData?.user_status.status));
@@ -141,7 +141,7 @@ const UserProfileOther = ({}) => {
   }, []);
 
   useEffect(() => {
-    if(shareUrl){
+    if (shareUrl) {
       setShareModal(true);
     }
   }, [shareUrl]);
@@ -161,7 +161,7 @@ const UserProfileOther = ({}) => {
   };
   const onPressShare = async () => {
     setSheetVisible(false);
-    generateTinyUrl({url: `${UserProfileLink}${userId}`})
+    generateTinyUrl({ url: `${UserProfileLink}${userId}` });
   };
 
   const unfollowUser = () => {
