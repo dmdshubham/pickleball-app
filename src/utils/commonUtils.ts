@@ -42,6 +42,7 @@ import {
   CountString,
   ToastEnumType,
   Durations,
+  TimeInSeconds,
 } from '@constants/common';
 import {
   AlertBoxProps,
@@ -292,12 +293,12 @@ export const checkValidField = ({
   updateUserDetails,
 }: ValidationProps) => {
   const completeAllFields = () => {
-    alertBox({
-      title: Labels.toast.error,
-      message: Labels.InputFieldError.ENTER_ALL_REQUIRED_FIELDS,
-      cancel: false,
-      onOkClick: () => {},
-    });
+    ShowGlobalToast(
+      'InputFieldError.ENTER_ALL_REQUIRED_FIELDS',
+      ToastEnumType.error,
+      TimeInSeconds.TIME_1000,
+      ToastEnumType.modal,
+    );
   };
   switch (true) {
     case emailVal?.trim() === '':
@@ -766,7 +767,7 @@ export const checkIsLoginUser = (id: string) => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
-  if (userData?.uuid === id) {
+  if (userData?.uuid.toLocaleLowerCase() === id.toLocaleLowerCase()) {
     return true;
   } else {
     return false;

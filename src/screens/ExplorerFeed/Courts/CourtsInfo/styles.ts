@@ -179,5 +179,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     paddingLeft4:{
       paddingLeft:Spacing.small2
-    }
+    },
+    contentContainer: {
+      paddingHorizontal: Spacing.large3,
+      alignItems: Alignment.center,
+    },
   });

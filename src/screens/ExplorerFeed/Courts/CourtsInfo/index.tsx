@@ -20,10 +20,22 @@ import * as screens from '@constants/screens';
 import { CourtsInfoRouteParams } from '../types';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import CourtEdit from '@assets/images/courtEdit';
-import { Height, PAYWALL_OFFERINGS, Timeout, Width } from '@constants/common';
+import {
+  Fonts,
+  FontSizes,
+  FontWeight,
+  Height,
+  PAYWALL_OFFERINGS,
+  Spacing,
+  Timeout,
+  Width,
+} from '@constants/common';
 import { Labels } from '@constants/labels';
 import ShareIconNew from '@assets/images/shareIconNew';
 import { usePaywall } from '@hooks/usePaywall';
+import NoCourtIcon from '@assets/images/court/noCourt';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
@@ -33,6 +45,15 @@ const CourtsInfo = () => {
   const { courtId, isBack } = route.params;
   const { triggerPaywall, isSubscribed } = usePaywall();
   const [chatId, setChatId] = useState('');
+  const [isUserCheckedIn, setIsUserCheckedIn] = useState('');
+
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer?.getUserDetails,
+  );
+
+  const hasUnlimitedAccess =
+    !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.PBGO_ADMIN;
 
   const openPaywall = () => {
     triggerPaywall({
@@ -48,7 +69,7 @@ const CourtsInfo = () => {
 
   const [activeTabId, setActiveTabId] = useState<courtTabId>('details');
   const handleTabPress = (tabId: TabId) => {
-    if (tabId == 'chat') {
+    if (tabId == 'chat' && isUserCheckedIn) {
       if (isSubscribed) {
         navigate(screens.GROUP_CHANNEL, {
           channelUrl: chatId,
@@ -73,6 +94,7 @@ const CourtsInfo = () => {
             setChatId={setChatId}
             setIsEditEnable={setIsEditEnable}
             setIsShareEnable={setIsShareEnable}
+            setIsUserCheckedIn={setIsUserCheckedIn}
           />
         );
       case CourtDetailTabsEnum.schedule:
@@ -85,7 +107,19 @@ const CourtsInfo = () => {
           />
         );
       case CourtDetailTabsEnum.chat:
-        return <ComingUp />;
+        return (
+          <View style={styles.contentContainer}>
+            <Text
+              fontSize={FontSizes.fontLarge2}
+              lineHeight={Spacing.xLarge3}
+              fontFamily={Fonts.workSansMedium}
+              fontWeight={FontWeight.semiBold}
+              // content={`t(Labels.addCourt.noChatAccess)`}
+              content="Labels.addCourt.noChatAccess"
+            />
+            <NoCourtIcon />
+          </View>
+        );
       default:
         return null;
     }
@@ -139,7 +173,7 @@ const CourtsInfo = () => {
         }
         onPressRightText={handleShare}
         otherElement={
-          isEditEnable && (
+          (isEditEnable || hasUnlimitedAccess) && (
             <View style={styles.editCourtIcon}>
               <CourtEdit />
             </View>

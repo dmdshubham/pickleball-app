@@ -156,6 +156,10 @@ const UserProfile = ({}) => {
     useState<string>('');
   const [joinedGameResponse, setJoinedGameResponse] = useState();
 
+  const { customerInfo } = useRevenueCatHook();
+  const activeSubscriptions = customerInfo?.activeSubscriptions || [];
+  const isSubscribed = activeSubscriptions.length > 0;
+
   useEffect(() => {
     if (userId && !isLoggedinUser) {
       replace(USER_PROFILE_OTHER, {
@@ -567,14 +571,15 @@ const UserProfile = ({}) => {
                   />
                 </View>
               )}
-
-              <AdvertiseView
-                customStyle={[
-                  styles.adViewContainer,
-                  { height: Spacing.xxxLarge3 },
-                ]}
-                titleStyle={styles.adTitle}
-              />
+              {!isSubscribed ? (
+                <AdvertiseView
+                  customStyle={[
+                    styles.adViewContainer,
+                    { height: Spacing.xxxLarge3 },
+                  ]}
+                  titleStyle={styles.adTitle}
+                />
+              ) : null}
               <MenuOptionItem
                 label={Labels.myAccount.settings}
                 icon={<SettingIcon />}

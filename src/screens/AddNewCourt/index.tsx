@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import { getLocationByID } from '@apis/Services/courtsApiService';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -181,10 +182,13 @@ const AddNewCourt: React.FC = () => {
           return;
         }
       }
-      const modifiedObj = {
-        ...courtDetails,
-        phone: `${selectedCountry?.international_country_calling_code} ${courtDetails.phone}`,
-      };
+      let modifiedObj = courtDetails;
+      if (courtDetails?.phone) {
+        modifiedObj = {
+          ...courtDetails,
+          phone: `${selectedCountry?.international_country_calling_code} ${courtDetails.phone}`,
+        };
+      }
       const resp = await updateCourtDetails(modifiedObj);
       if (resp) {
         const newLocationId = resp?.location_id;
@@ -206,7 +210,7 @@ const AddNewCourt: React.FC = () => {
             return;
           }
         }
-        let modifiedObj;
+        let modifiedObj = courtDetails;
         if (courtDetails?.phone) {
           modifiedObj = {
             ...courtDetails,
