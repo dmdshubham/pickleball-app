@@ -100,9 +100,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
   };
 
   useEffect(() => {
-    const searchParams = {
-      
-    }
+    const searchParams = {};
     if (!isLocationFetching) {
       getPickleballPlayerList(page, debouncedSearchText, searchParams);
     }
@@ -140,6 +138,24 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
         routeFrom: Labels.exploreScreen.FindNewFriends,
       });
     }
+  };
+
+  // TODO this code will requred in next sprint
+  const getFilterParams = () => {
+    let filterParam = `&radius=${sliderValue}`;
+    if (searchText && !isLocationSelected) {
+      filterParam += `&query=${searchText}`;
+    }
+    if (selectedGender?.length) {
+      filterParam += `&gender=${selectedGender[0]}`;
+    }
+    if (ageRange?.length) {
+      filterParam += `&age_from=${ageRange[0]}&age_to=${ageRange[1]}`;
+    }
+    if (ratingRange?.length) {
+      filterParam += `&rating_from=${ratingRange[0]}&rating_to=${ratingRange[1]}`;
+    }
+    return filterParam;
   };
 
   const handleClear = () => {
@@ -196,7 +212,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
       ) : (
         <FlatList
           style={globalStyles.marginTop16}
-          data={searchData?.data ? searchData.data : []}
+          data={pickleballPlayerData ?? []}
           renderItem={({ item }) => (
             <ProfileStatusCard
               item={changeFriendObj(
@@ -211,7 +227,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
             />
           )}
           ListEmptyComponent={
-            searchData?.data?.length > CountInt.count0 ? null : noFriends
+            pickleballPlayerData?.length > CountInt.count0 ? null : noFriends
           }
           onMomentumScrollBegin={resetMomentumFlag}
           ListFooterComponent={() =>
@@ -228,6 +244,12 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
       )}
     </View>
   );
+
+  const handleClose = () => {
+    setIsVisiblePlayerFilter(false);
+    const filterParam = getFilterParams();
+    setFilterParams(filterParam);
+  };
 
   const handleSliderValue = (value: number): void => {
     setSliderValue(value);
@@ -287,6 +309,19 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
 
         {showGuestModal ? (
           <SignUpModal handleClose={() => setShowGuestModal(false)} />
+        ) : null}
+        {isVisiblePlayerFilter ? (
+          <FriendsFilter
+            sliderValue={sliderValue}
+            setSliderValue={handleSliderValue}
+            handleClose={handleClose}
+            selectedGender={selectedGender}
+            setSelectedGender={setSelectedGender}
+            selectedAgeRange={ageRange}
+            setAgeRange={setAgeRange}
+            selectedRatingRange={ratingRange}
+            setRatingRange={setRatingRange}
+          />
         ) : null}
       </View>
       <ComingSoonModal
