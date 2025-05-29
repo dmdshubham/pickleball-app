@@ -535,11 +535,14 @@ const PickupCreatedGames = () => {
               bracketBuilderStyles.headerContainerStyle
             }
             onPressDate={onPressDate}
-            tabs={
-              gameFormatId == CountInt.count2 || gameFormatId == CountInt.count1
-                ? filterRoundRobinTabs
-                : tabsWithKingOfCourt
-            }
+            // Temporary commented
+            // tabs={
+            //   gameFormatId == CountInt.count2 || gameFormatId == CountInt.count1
+            //     ? filterRoundRobinTabs
+            //     : tabsWithKingOfCourt
+            // }
+            tabs={filterRoundRobinTabs}
+            gameFormatId={gameFormatId}
             onTabPress={handleTabPress}
             activeTabId={activeTabId}
             disabled={

@@ -27,6 +27,8 @@ import {
 import {
   CalendarImg,
   CopyIcon,
+  DuprRatingIcon,
+  KingOfCourtIcon,
   Location_marker,
   RoundRobinIcon,
   ScrambleIcon,
@@ -268,6 +270,22 @@ const GameDetailsScheduleInfo = ({
             width={IconSize.large4}
           />
         );
+      case CountInt.count3:
+        return (
+          <KingOfCourtIcon
+            style={styles.locationIconStyle}
+            height={IconSize.large4}
+            width={IconSize.large4}
+          />
+        );
+      case CountInt.count4:
+        return (
+          <DuprRatingIcon
+            style={styles.locationIconStyle}
+            height={IconSize.large4}
+            width={IconSize.large4}
+          />
+        );
       default:
         return (
           <ScrambleIcon
@@ -329,7 +347,7 @@ const GameDetailsScheduleInfo = ({
         <>
           <View style={styles.infoTabContainer}>
             <IconWithTextContent
-              leftIconComponent={gameTypeIcon(gameDetails?.format_id)}
+              leftIconComponent={gameTypeIcon(gameDetails?.game_format_id)}
               content={getPickupGameFormat(gameDetails?.game_format_id)}
             />
             <IconWithTextContent

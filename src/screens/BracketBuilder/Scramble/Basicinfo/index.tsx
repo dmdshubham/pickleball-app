@@ -124,7 +124,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [isWaitingList, setIsWaitingList] = useState(false);
   const [isPlayOff, setIsPlayOff] = useState(false);
   const [isPrivet, setIsPrivet] = useState(false);
-  const [countRating, setCountRating] = useState(false);
+  const [countRating, setCountRating] = useState(
+    gameFormatId === CountInt.count4,
+  );
   const [fromValue, setFromValue] = useState<number | string>('');
   const [toValue, setToValue] = useState<number | string>('');
   const [repeatValue, setRepeatValue] = useState<string | number>('');
@@ -537,7 +539,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     setIsWaitingList(false);
     setIsPlayOff(false);
     setIsPrivet(false);
-    setCountRating(false);
+    setCountRating(gameFormatId === CountInt.count4);
     setFromValue('');
     setToValue('');
     setRepeatValue('');
@@ -733,10 +735,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             content={
               pickupGameFormatId == CountInt.count1
                 ? 'Labels.scramble.scrambleTitle'
-                : pickupGameFormatId === 3
-                  ? 'King of the court'
-                  : pickupGameFormatId === 4
-                    ? 'DUPR Ratting Session'
+                : pickupGameFormatId === CountInt.count3
+                  ? 'Labels.brackets.kingOfTheCourt'
+                  : pickupGameFormatId === CountInt.count4
+                    ? 'Labels.brackets.DUPRRattingSession'
                     : 'Labels.scramble.roundRobin'
             }
             fontFamily={Fonts.workSansSemiBold}
@@ -1142,16 +1144,18 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               onChangeToggle={allowPlayerToScoreToggle}
             />
           </View>
-          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
-            <Text
-              style={styles.normalText}
-              content={'Labels.scramble.countDuprRating'}
-            />
-            <ToggleSwitch
-              isToggled={countRating}
-              onChangeToggle={onCountRatingToggle}
-            />
-          </View>
+          {pickupGameFormatId !== CountInt.count4 ? (
+            <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+              <Text
+                style={styles.normalText}
+                content={'Labels.scramble.countDuprRating'}
+              />
+              <ToggleSwitch
+                isToggled={countRating}
+                onChangeToggle={onCountRatingToggle}
+              />
+            </View>
+          ) : null}
         </ScrollView>
         <View style={styles.footerBg}>
           <OnboardingFooter
