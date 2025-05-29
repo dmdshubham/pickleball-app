@@ -488,7 +488,8 @@ const GameDetails = () => {
     isOrganizer &&
     !isGameDayCompleted &&
     !isGameDayStarted &&
-    !isGameOptInOrCreated;
+    !isGameOptInOrCreated &&
+    !is24HoursPassed;
 
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>

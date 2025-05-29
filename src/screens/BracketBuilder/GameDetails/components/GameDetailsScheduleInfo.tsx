@@ -16,6 +16,7 @@ import {
   IconSize,
   Opacity,
   Spacing,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import {
@@ -243,7 +244,12 @@ const GameDetailsScheduleInfo = ({
   const copyToClipboard = () => {
     if (gameDetails?.location_description) {
       Clipboard.setString(gameDetails?.location_description);
-      ShowGlobalToast(`Copied!`, ToastEnumType.success);
+      ShowGlobalToast(
+        'Alert.copiedToClipboard',
+        ToastEnumType.success,
+        Timeout.timeout0,
+        ToastEnumType.modal,
+      );
     }
   };
   const deviceTimezone = moment.tz.guess();
