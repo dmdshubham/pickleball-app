@@ -78,6 +78,8 @@ const initialCourtDetails: CourtDetails = {
   is_club: true,
   court_type_ids: [],
   accepts_reservations: false,
+  state_id: '',
+  country_id: '',
 };
 
 // eslint-disable-next-line complexity
@@ -210,7 +212,14 @@ const AddNewCourt: React.FC = () => {
             return;
           }
         }
-        let modifiedObj = courtDetails;
+        let modifiedObj = { ...courtDetails };
+
+        if (!courtDetails?.state_id) {
+          delete modifiedObj.state_id;
+        }
+        if (!courtDetails?.country_id) {
+          delete modifiedObj.country_id;
+        }
         if (courtDetails?.phone) {
           modifiedObj = {
             ...courtDetails,
