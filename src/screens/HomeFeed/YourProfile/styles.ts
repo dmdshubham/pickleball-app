@@ -170,4 +170,26 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
   },
   width30: { width: Percentages.percent30 },
+  headerContainer: {
+    backgroundColor: Color.chineseBlack,
+  },
+  headerTitle: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    marginLeft: Spacing.large2,
+  },
+  errorText: {
+    color: Color.lightSalmonPink,
+    fontSize: FontSizes.fontSmall2,
+    fontFamily: Fonts.sfProRegular,
+    marginLeft: Spacing.small3,
+  },
+  errorViewStyle: {
+    flexDirection: FlexDirection.row,
+  },
+  marginTop16: {
+    marginTop: Spacing.medium4,
+  },
+  marginBottom40: { marginBottom: Spacing.xLarge2 },
 });

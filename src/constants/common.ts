@@ -694,6 +694,8 @@ export enum SliceNames {
   lookupTimezones = 'lookupTimezones',
   ghostModeFriendsRequest = 'ghostModeFriendsRequest',
   connectByFriendsRequest = 'connectByFriendsRequest',
+  manualInvite = 'manualInvite',
+  tinyUrl = 'tinyUrl',
 }
 
 export enum GameType {

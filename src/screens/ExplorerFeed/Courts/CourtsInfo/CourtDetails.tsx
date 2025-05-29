@@ -75,6 +75,7 @@ const CourtDetail = ({
   activeTabId,
   setIsShareEnable,
   setChatId,
+  setIsUserCheckedIn,
 }) => {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<any>>();
@@ -140,6 +141,7 @@ const CourtDetail = ({
         const data = await getLocationByID(courtId);
         const locationData = data?.location?.[0];
         setChatId(locationData?.channel_url);
+        setIsUserCheckedIn(locationData?.user_checked_in);
         setCourtDetails(locationData);
         setCourtLocation({
           latitude: locationData?.latitude,
@@ -224,6 +226,7 @@ const CourtDetail = ({
       ],
     };
     setCourtDetails(updatedDetail);
+    setIsUserCheckedIn(true);
   };
 
   const handleUnCheck = async () => {
@@ -245,6 +248,7 @@ const CourtDetail = ({
       ),
     };
     setCourtDetails(updatedDetail);
+    setIsUserCheckedIn(false);
   };
 
   const handleCheckedInPlayers = () => {

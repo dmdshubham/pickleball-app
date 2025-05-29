@@ -34,6 +34,10 @@ export interface ReportUserProps {
   email: string;
 }
 
+export interface ManualInviteApiProps {
+  email: string;
+}
+
 export interface User {
   uuid: string;
   first_name: string;

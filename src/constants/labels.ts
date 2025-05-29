@@ -503,7 +503,7 @@ export const Labels = {
     friends: 'Friends',
     myGames: 'My Games',
     pendingResults: 'Pending results',
-    clubsNCourts: 'Clubs & Courts',
+    clubsNCourts: 'My Favorite Clubs & Courts',
     managedCourt: 'Managed Clubs & Courts',
     ghostMode: 'Ghost mode',
     showQRCode: 'Show QR Code',

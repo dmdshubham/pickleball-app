@@ -516,7 +516,9 @@ const MyGames = () => {
             renderItem={({ item }) => (
               <GameCard
                 gameTitle={item?.name}
-                isOrganizer={item?.is_organizer}
+                isOrganizer={
+                  item?.is_organizer || userData?.role_permissions?.PBGO_ADMIN
+                }
                 organizerName={
                   item?.organizer_first_name
                     ? item?.organizer_first_name +
@@ -665,7 +667,7 @@ const MyGames = () => {
             }, Timeout.timeout200);
           }}
           filledButtonTitle={'Buttons.NO'}
-          transparentButtonTitle="Buttons.DELETE"
+          transparentButtonTitle="Buttons.YES"
           buttonDirection={FlexDirection.row}
           content="Alert.deleteConfirmation"
           contentStyle={GameInfoStyles.contentTextStyle}

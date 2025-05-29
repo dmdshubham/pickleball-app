@@ -33,6 +33,7 @@ interface props {
   otherElement?: ReactNode;
   disableOtherElement?: boolean;
   onPressOtherElement?: () => void;
+  enableTitleClick?: boolean;
   semiTitle?: string;
 }
 
@@ -54,6 +55,7 @@ const Header = ({
   disableOtherElement,
   semiTitle,
   onPressOtherElement,
+  enableTitleClick = false,
 }: props) => {
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
@@ -71,7 +73,11 @@ const Header = ({
       {isLeftImage ? <Image style={styles.leftImage} source={imgUri} /> : null}
       <TouchableOpacity
         activeOpacity={Opacity.opacity8}
-        disabled={title !== Buttons.BACK && title !== 'Buttons.BACK'}
+        disabled={
+          !enableTitleClick
+            ? title !== Buttons.BACK && title !== 'Buttons.BACK'
+            : false
+        }
         onPress={goBack}
         style={styles.flex1}>
         <Text

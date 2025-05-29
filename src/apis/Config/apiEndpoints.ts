@@ -6,6 +6,7 @@ export const USER_ENDPOINT = 'v1/users';
 export const DATA_ENDPOINT = '/v2/data';
 export const PICKUP_GAME_ENDPOINT = 'v1/pickup-games';
 export const USER_FEEDS_ENDPOINT = 'v1/users/feeds';
+export const USERS_FRIENDS_ENDPOINT = 'v1/users/friends';
 
 import {
   EventsTourneyEndpointParams,
@@ -56,17 +57,19 @@ const API_ENDPOINTS = {
   GET_STATES: `${LOCATION_ENDPOINT}/states`,
   GET_ALL_COURT_SURFACE: `${LOCATION_ENDPOINT}/all-surface-features`,
   GET_ALL_COURT_TYPE: `${LOCATION_ENDPOINT}/court-types`,
-  FRIENDS: '/v1/users/friends',
-  PENDING_INVITES: '/v1/users/friends/pending-invites',
-  PENDING_REQUEST: 'v1/users/friends/pending-request',
-  REMOVE_FRIEND: '/v1/users/friends/respond-request',
-  RESEND_INVITE: '/v1/users/friends/resend-invite',
+  FRIENDS: `${USERS_FRIENDS_ENDPOINT}`,
+  PENDING_INVITES: `${USERS_FRIENDS_ENDPOINT}/pending-invites`,
+  PENDING_REQUEST: `${USERS_FRIENDS_ENDPOINT}/pending-request`,
+  REMOVE_FRIEND: `${USERS_FRIENDS_ENDPOINT}/respond-request`,
+  RESEND_INVITE: `${USERS_FRIENDS_ENDPOINT}/resend-request`,
   LOOKUP_RATINGS: '/v1/data/lookup/ratings',
   LOOKUP_TIMEZONES: '/v1/data/lookup/timezones',
   CONTACT_SUPPORT: '/v1/users/support',
   GHOST_MODE_FRIEND_REQUEST: '/v1/users/friend-request-token',
-  GET_FRIEND_NAME: '/v1/users/friends/names',
+  GET_FRIEND_NAME: `${USERS_FRIENDS_ENDPOINT}/names`,
   CONNECT_BY_FRIEND_REQUEST: '/v1/users/join-friend-by-token/',
+  MANUAL_INVITE: `${USERS_FRIENDS_ENDPOINT}/invite`,
+  TINY_URL: 'v1/tiny-url',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,

@@ -11,7 +11,6 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   contactRow: {
     flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
   },
   contactContent: {
     marginLeft: Spacing.medium1,

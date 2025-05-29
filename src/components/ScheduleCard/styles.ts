@@ -36,6 +36,8 @@ export default StyleSheet.create({
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
+    textAlign: Alignment.center,
+    width: Width.width40,
   },
   date: {
     color: Color.white,
@@ -43,7 +45,8 @@ export default StyleSheet.create({
     fontSize: FontSizes.fontMedium3,
     lineHeight: Height.height24,
     alignSelf: Alignment.center,
-    marginRight: Spacing.medium1,
+    textAlign: Alignment.center,
+    width: Width.width40,
   },
   gameName: {
     color: Color.softViolet,

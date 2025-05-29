@@ -93,6 +93,7 @@
     "NOT_PLAYING": "Not playing",
     "WAITING_LIST": "Waiting list",
     "ACTIVE": "Active",
+    "SEND": "Send",
     "RESEND": "Resend",
     "OPT_OUT": "Opt out",
     "OPT_IN": "Opt in",
@@ -370,7 +371,9 @@
       "checkedIn": "Checked in",
       "editCourtSchedule": "Edit court schedule",
       "confirmFriendRequestSend": "Are you sure you want to send friend request?",
-      "inviteManually": "Invite manually"
+      "inviteManually": "Invite manually",
+      "invitebyMail": "Invite someone by entering in their email.",
+      "inviteSent": "Invitation has been sent!"
     },
     "gameScreen": {
       "Game": "Game",
@@ -741,7 +744,8 @@
       "scheduleSubTitle": "You can start creating your court availability",
       "websiteError": "Please enter valid website url",
       "viewWebsiteError": "The website URL is not valid.",
-      "search": "Search"
+      "search": "Search",
+      "noChatAccess": "You can't access the chat, please check-in to the court."
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
@@ -1203,7 +1207,15 @@
     "EMPTY_ADDRESS1_ERROR": "Please enter address1 ",
     "EMPTY_ADDRESS2_ERROR": "Please enter address2 ",
     "EMPTY_CITY_ERROR": "Please enter city ",
+    "EMPTY_PHONE_ERROR": "Please enter phone number ",
+    "EMPTY_GENDER_ERROR": "Please select gender ",
+    "EMPTY_BIRTHDAY_ERROR": "Please select birthdate ",
+    "EMPTY_TIMEZONE_ERROR": "Please select timezone ",
+    "EMPTY_COUNTRY_ERROR": "Please select country ",
+    "EMPTY_STATE_ERROR": "Please select state ",
     "EMPTY_ZIP_ERROR": "Please enter zip ",
+    "EMPTY_SELF_RATING": "Please select self rating ",
+    "ENTER_ALL_REQUIRED_FIELDS": "Please enter all required fields",
     "VALID_NICK_NAME": "Nick name must be greater than 2 characters and should not contain any numbers",
     "VALID_MIDDLE_NAME": "Middle name must be greater than 2 characters and should not contain any numbers",
     "VALID_ADDRESS1": "Address 1 must be greater than 2 characters",
