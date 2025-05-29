@@ -44,6 +44,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import {
   GameInvitationsTypeProps,
   GetPickupGameTypes,
+  GroupLocation,
 } from '../../../../types/common';
 import { styles } from './styles';
 import { ScheduleGameDayPicker } from './ScheduleGameComponent';
@@ -77,6 +78,7 @@ interface GameDetailsScheduleInfoProps {
     is_waiting: boolean;
   };
   isPastGameDay?: boolean;
+  locationDescription?: GroupLocation;
 }
 interface IconWithTextContentProps {
   content: string;
@@ -170,6 +172,7 @@ const GameDetailsScheduleInfo = ({
   scrollViewRef,
   isFocused,
   isPastGameDay,
+  locationDescription,
 }: GameDetailsScheduleInfoProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const [selectedTab, setSelectedTab] = useState<string>(
@@ -350,7 +353,7 @@ const GameDetailsScheduleInfo = ({
                 .tz(deviceTimezone)
                 .format(DateFormat.MMM_DD_h_mm_A_z)}`}
             />
-            {gameDetails?.location_description && (
+            {locationDescription && (
               <IconWithTextContent
                 leftIconComponent={
                   <Location_marker
@@ -359,9 +362,10 @@ const GameDetailsScheduleInfo = ({
                     style={styles.locationIconStyle}
                   />
                 }
-                content={gameDetails?.location_description}
+                content={locationDescription?.full_address}
                 rightIconComponent={<CopyIcon />}
                 onPressRightIcon={copyToClipboard}
+                numberOfLines={CountInt.count2}
               />
             )}
             <IconWithTextContent

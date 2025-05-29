@@ -708,6 +708,7 @@ const GameDetails = () => {
                   isPastGameDay={isPastGameDay}
                   scrollViewRef={scrollViewRef}
                   nextGameDay={pickupGameData?.upcoming_game_days[0]}
+                  locationDescription={pickupGameData?.location_details}
                 />
               </>
             </ScrollView>
