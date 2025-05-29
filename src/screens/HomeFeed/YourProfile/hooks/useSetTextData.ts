@@ -72,6 +72,13 @@ export const useSetTextData = () => {
   const [cityError, setCityError] = useState<string>('');
   const [statesError, setStatesError] = useState<string>('');
   const [zipError, setZipError] = useState<string>('');
+  const [phoneNumberError, setPhoneNumberError] = useState<string>('');
+  const [genderError, setGenderError] = useState<string>('');
+  const [birthdateError, setBirthdateError] = useState<string>('');
+  const [timezoneError, setTimezoneError] = useState<string>('');
+  const [countyError, setCountyError] = useState<string>('');
+  const [stateError, setStateError] = useState<string>('');
+  const [selfRatingError, setSelfRatingError] = useState<string>('');
   const [doubles, setDoubles] = useState<string>('');
   const [singles, setSingles] = useState<string>('');
   const [skinny, setSkinny] = useState<string>('');
@@ -404,5 +411,19 @@ export const useSetTextData = () => {
     setSinglesId,
     skinnyId,
     setSkinnyId,
+    phoneNumberError,
+    setPhoneNumberError,
+    genderError,
+    setGenderError,
+    birthdateError,
+    setBirthdateError,
+    timezoneError,
+    setTimezoneError,
+    countyError,
+    setCountyError,
+    stateError,
+    setStateError,
+    selfRatingError,
+    setSelfRatingError,
   };
 };

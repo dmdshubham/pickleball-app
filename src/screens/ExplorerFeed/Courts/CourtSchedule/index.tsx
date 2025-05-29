@@ -42,6 +42,9 @@ const CourtSchedule: FC<CourtScheduleProps> = ({
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
+  const hasUnlimitedAccess =
+    !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.PBGO_ADMIN;
 
   useFocusEffect(
     useCallback(() => {
@@ -148,7 +151,8 @@ const CourtSchedule: FC<CourtScheduleProps> = ({
                 renderItem={renderSchedule}
                 contentContainerStyle={styles.gap12}
               />
-              {userData?.uuid === locationData?.owner_uuid && (
+              {(userData?.uuid === locationData?.owner_uuid ||
+                hasUnlimitedAccess) && (
                 <View style={styles.editButtonAlign}>
                   <Button
                     title={'Labels.exploreScreen.editCourtSchedule'}
@@ -179,7 +183,8 @@ const CourtSchedule: FC<CourtScheduleProps> = ({
 
                 <NoCourtIcon />
               </View>
-              {userData?.uuid === locationData?.owner_uuid && (
+              {(userData?.uuid === locationData?.owner_uuid ||
+                hasUnlimitedAccess) && (
                 <View style={styles.editButtonAlign}>
                   <Button
                     title={'Labels.exploreScreen.createSchedule'}

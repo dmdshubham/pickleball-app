@@ -21,10 +21,7 @@ import {
 } from '../../data/DummyDataList';
 import { DeepLinkType, Status } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
-import {
-  useIsFocused,
-  useRoute,
-} from '@react-navigation/native';
+import { useIsFocused, useRoute } from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
 import {
   ButtonRole,
@@ -118,6 +115,7 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { ScanQrResponseTypes } from '../../types/common';
 import * as screens from '@constants/screens';
+import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -139,7 +137,7 @@ const UserProfile = ({}) => {
     (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
   );
   const [isBlocked, setIsBlocked] = useState(false);
- 
+
   const [showMyQRCode, setShowMyQRCode] = useState<boolean>(false);
   const [showScanQRCode, setShowScanQRCode] = useState<boolean>(false);
   const [QrScannedValue, setQrScannedValue] = useState<string>('');
@@ -151,13 +149,16 @@ const UserProfile = ({}) => {
   const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
     number | null
   >(null);
-
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
   const [successJoinGameContent, setSuccessJoinGameContent] =
     useState<string>('');
   const [joinedGameResponse, setJoinedGameResponse] = useState();
+  const { generateTinyUrl, shareUrl } = useTinyUrl();
+  const { customerInfo } = useRevenueCatHook();
+  const activeSubscriptions = customerInfo?.activeSubscriptions || [];
+  const isSubscribed = activeSubscriptions.length > 0;
 
   useEffect(() => {
     if (userId && !isLoggedinUser) {
@@ -228,8 +229,14 @@ const UserProfile = ({}) => {
     id && getUserProfileDetails(id);
   }, [isFocused, userId]);
 
+  useEffect(() => {
+    if (shareUrl) {
+      setShareModal(true);
+    }
+  }, [shareUrl]);
+
   const onPressShare = async () => {
-    setShareModal(true);
+    generateTinyUrl({ url: `${UserProfileLink}${userId}` });
   };
 
   const onPressBlockedAccount = () => {
@@ -457,163 +464,163 @@ const UserProfile = ({}) => {
                 style={styles.userLocation}
               />
             </View>
-              <React.Fragment>
-                <View style={styles.topRow}>
-                  <MenuItem
-                    count={
-                      data?.user_profile_counts?.num_of_groups ??
-                      CountInt.count0
-                    }
-                    label={Labels.myAccount.myGroups}
-                    onPress={() => navigate(MY_GROUPS)}
-                    style={styles.topOptionsView}
-                    labelStyle={styles.topOptionLabelStyle}
-                  />
-                  <MenuItem
-                    count={
-                      data?.user_profile_counts?.num_of_friends ??
-                      CountInt.count0
-                    }
-                    label={Labels.myAccount.friends}
-                    onPress={() => navigate(FRIENDS)}
-                    style={styles.topOptionsView}
-                    labelStyle={styles.topOptionLabelStyle}
-                  />
-                </View>
+            <React.Fragment>
+              <View style={styles.topRow}>
                 <MenuItem
                   count={
-                    data?.user_profile_counts?.num_of_games ?? CountInt.count0
+                    data?.user_profile_counts?.num_of_groups ?? CountInt.count0
                   }
-                  label={Labels.myAccount.myGames}
-                  onPress={() => navigate(MY_GAMES)}
-                />
-                <MenuItem
-                  count={
-                    data?.user_profile_counts?.num_of_pending_results ??
-                    CountInt.count0
-                  }
-                  label={Labels.myAccount.pendingResults}
-                  onPress={() => navigate(PENDING_RESULTS)}
-                />
-                <MenuItem
-                  count={
-                    data?.user_profile_counts?.num_of_courts_clubs ??
-                    CountInt.count0
-                  }
-                  label={Labels.myAccount.clubsNCourts}
-                  onPress={() => {
-                    navigate(GAME_FEED, {
-                      screen: EXPLORE_FEED,
-                      params: { isUser: true },
-                    });
-                  }}
-                />
-                <MenuItem
-                  label={Labels.myAccount.managedCourt}
-                  onPress={() => {
-                    navigate(screens.ADD_COURT_NAVIGATOR, {
-                      screen: screens.MANAGE_COURT,
-                    });
-                  }}
+                  label={Labels.myAccount.myGroups}
+                  onPress={() => navigate(MY_GROUPS)}
                   style={styles.topOptionsView}
+                  labelStyle={styles.topOptionLabelStyle}
                 />
-                <SettingItem
-                  label={Labels.myAccount.ghostMode}
-                  value={userData?.ghost_mode}
-                  onPress={async () => {
-                    navigate(GHOST_MODE, { ghostMode: userData?.ghost_mode });
-                  }}
+                <MenuItem
+                  count={
+                    data?.user_profile_counts?.num_of_friends ?? CountInt.count0
+                  }
+                  label={Labels.myAccount.friends}
+                  onPress={() => navigate(FRIENDS)}
+                  style={styles.topOptionsView}
+                  labelStyle={styles.topOptionLabelStyle}
                 />
-                <View style={styles.duprHeraderRow}>
-                  <DuprLogoNew />
-                  <Text
-                    content={duprId ? duprId : Labels.myAccount.notConnected}
-                    style={[styles.connectDuprText, styles.marginLeft]}
+              </View>
+              <MenuItem
+                count={
+                  data?.user_profile_counts?.num_of_games ?? CountInt.count0
+                }
+                label={Labels.myAccount.myGames}
+                onPress={() => navigate(MY_GAMES)}
+              />
+              <MenuItem
+                count={
+                  data?.user_profile_counts?.num_of_pending_results ??
+                  CountInt.count0
+                }
+                label={Labels.myAccount.pendingResults}
+                onPress={() => navigate(PENDING_RESULTS)}
+              />
+              <MenuItem
+                count={
+                  data?.user_profile_counts?.num_of_courts_clubs ??
+                  CountInt.count0
+                }
+                label={Labels.myAccount.clubsNCourts}
+                onPress={() => {
+                  navigate(GAME_FEED, {
+                    screen: EXPLORE_FEED,
+                    params: { isUser: true },
+                  });
+                }}
+              />
+              <MenuItem
+                label={Labels.myAccount.managedCourt}
+                onPress={() => {
+                  navigate(screens.ADD_COURT_NAVIGATOR, {
+                    screen: screens.MANAGE_COURT,
+                  });
+                }}
+                style={styles.topOptionsView}
+              />
+              <SettingItem
+                label={Labels.myAccount.ghostMode}
+                value={userData?.ghost_mode}
+                onPress={async () => {
+                  navigate(GHOST_MODE, { ghostMode: userData?.ghost_mode });
+                }}
+              />
+              <View style={styles.duprHeraderRow}>
+                <DuprLogoNew />
+                <Text
+                  content={duprId ? duprId : Labels.myAccount.notConnected}
+                  style={[styles.connectDuprText, styles.marginLeft]}
+                />
+              </View>
+              {!duprId ? (
+                <Button
+                  width={Percentages.hundred}
+                  color={Color.chineseBlack}
+                  title={Labels.myAccount.connectDupr}
+                  role={ButtonRole.duprConnectButton}
+                  titleStyle={styles.connectDuprText}
+                  style={styles.adViewContainer}
+                  onPress={() =>
+                    navigate(DUPR_CONNECTION, {
+                      title: 'Buttons.BACK',
+                      rightText: Labels.ratings.Help,
+                      onPressRightText: () =>
+                        navigate(HELP_SUPPORT, { isForReportUser: false }),
+                      from: MY_ACCOUNT,
+                    })
+                  }
+                />
+              ) : (
+                <View
+                  style={[
+                    styles.adViewContainer,
+                    { backgroundColor: Color.transparent },
+                  ]}>
+                  <DuprMenuItem
+                    icon={<DuprDoublesIcon />}
+                    count={fixUserDuprRating(duprDoubles)}
+                    label={Labels.ratings.Doubles}
+                  />
+                  <DuprMenuItem
+                    icon={<DuprSinglesIcon />}
+                    count={fixUserDuprRating(duprSingles)}
+                    label={Labels.ratings.Singles}
+                  />
+                  <DuprMenuItem
+                    icon={<DuprSkinySinglesIcon />}
+                    count={fixUserDuprRating(duprSkinnySinglesRating)}
+                    label={Labels.ratings.Skinny_Singles}
                   />
                 </View>
-                {!duprId ? (
-                  <Button
-                    width={Percentages.hundred}
-                    color={Color.chineseBlack}
-                    title={Labels.myAccount.connectDupr}
-                    role={ButtonRole.duprConnectButton}
-                    titleStyle={styles.connectDuprText}
-                    style={styles.adViewContainer}
-                    onPress={() =>
-                      navigate(DUPR_CONNECTION, {
-                        title: 'Buttons.BACK',
-                        rightText: Labels.ratings.Help,
-                        onPressRightText: () =>
-                          navigate(HELP_SUPPORT, { isForReportUser: false }),
-                        from: MY_ACCOUNT,
-                      })
-                    }
-                  />
-                ) : (
-                  <View
-                    style={[
-                      styles.adViewContainer,
-                      { backgroundColor: Color.transparent },
-                    ]}>
-                    <DuprMenuItem
-                      icon={<DuprDoublesIcon />}
-                      count={fixUserDuprRating(duprSingles)}
-                      label={Labels.ratings.Doubles}
-                    />
-                    <DuprMenuItem
-                      icon={<DuprSinglesIcon />}
-                      count={fixUserDuprRating(duprDoubles)}
-                      label={Labels.ratings.Singles}
-                    />
-                    <DuprMenuItem
-                      icon={<DuprSkinySinglesIcon />}
-                      count={fixUserDuprRating(duprSkinnySinglesRating)}
-                      label={Labels.ratings.Skinny_Singles}
-                    />
-                  </View>
-                )}
-
+              )}
+              {!isSubscribed ? (
                 <AdvertiseView
                   customStyle={[
                     styles.adViewContainer,
                     { height: Spacing.xxxLarge3 },
                   ]}
+                  titleStyle={styles.adTitle}
                 />
-                <MenuOptionItem
-                  label={Labels.myAccount.settings}
-                  icon={<SettingIcon />}
-                  onPress={handleEditPofile}
-                />
-                <MenuOptionItem
-                  label={Labels.myAccount.showQRCode}
-                  icon={<ShowQRIcon />}
-                  onPress={handleQRCode}
-                />
-                <MenuOptionItem
-                  label={Labels.myAccount.scanQRCode}
-                  icon={<ScanQRIcon />}
-                  onPress={handleScanQRCode}
-                />
-                <MenuOptionItem
-                  label={Labels.myAccount.blockedAccounts}
-                  icon={<BlockedAccountIcon />}
-                  onPress={onPressBlockedAccount}
-                />
-                <MenuOptionItem
-                  label={Labels.contacts.share}
-                  icon={<ShareIconNew />}
-                  onPress={onPressShare}
-                />
-                <Button
-                  width={Percentages.hundred}
-                  color={Color.chineseBlack}
-                  title={Labels.myAccount.startImportingContacts}
-                  role={ButtonRole.duprConnectButton}
-                  titleStyle={styles.connectDuprText}
-                  style={[styles.adViewContainer, styles.marginBottom]}
-                  onPress={() => setIsComingSoonVisible(true)}
-                />
-              </React.Fragment>
+              ) : null}
+              <MenuOptionItem
+                label={Labels.myAccount.settings}
+                icon={<SettingIcon />}
+                onPress={handleEditPofile}
+              />
+              <MenuOptionItem
+                label={Labels.myAccount.showQRCode}
+                icon={<ShowQRIcon />}
+                onPress={handleQRCode}
+              />
+              <MenuOptionItem
+                label={Labels.myAccount.scanQRCode}
+                icon={<ScanQRIcon />}
+                onPress={handleScanQRCode}
+              />
+              <MenuOptionItem
+                label={Labels.myAccount.blockedAccounts}
+                icon={<BlockedAccountIcon />}
+                onPress={onPressBlockedAccount}
+              />
+              <MenuOptionItem
+                label={Labels.contacts.share}
+                icon={<ShareIconNew />}
+                onPress={onPressShare}
+              />
+              <Button
+                width={Percentages.hundred}
+                color={Color.chineseBlack}
+                title={Labels.myAccount.startImportingContacts}
+                role={ButtonRole.duprConnectButton}
+                titleStyle={styles.connectDuprText}
+                style={[styles.adViewContainer, styles.marginBottom]}
+                onPress={() => setIsComingSoonVisible(true)}
+              />
+            </React.Fragment>
             <View style={styles.versionContainer}>
               <Text content={finalVersion} style={styles.versionText} />
             </View>
@@ -640,7 +647,7 @@ const UserProfile = ({}) => {
       <ShareLinkModal
         isSheetVisible={shareModal}
         setSheetVisible={setShareModal}
-        link={`${UserProfileLink}${userId}`}
+        link={shareUrl}
         title={Labels.contacts.shareYourProfile}
       />
       {userData?.uuid && (

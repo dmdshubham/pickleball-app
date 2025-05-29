@@ -7,12 +7,10 @@ import {
   Color,
   Fonts,
   FontSizes,
-  PAYWALL_OFFERINGS,
   ResizeMode,
   Spacing,
 } from '@constants/common';
 import { isGuestUser } from '@utils/authRoles';
-import Superwall from '@superwall/react-native-superwall';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
 import ComingSoonModal from '@components/ComingSoonModal';
 import { fixUserDuprRating, getUserStatusColor } from '@utils/commonUtils';
@@ -20,8 +18,6 @@ import { useSelector } from 'react-redux';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
-import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
-import { usePaywall } from '@hooks/usePaywall';
 
 interface props {
   title: string | undefined;
@@ -53,7 +49,6 @@ const TopBar = ({
 
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
-  const { triggerPaywall } = usePaywall();
 
   useEffect(() => {
     setDuprSingles(
@@ -78,7 +73,6 @@ const TopBar = ({
       ),
     );
   }, [userData]);
-  const { currentOffering } = useRevenueCatHook();
   return (
     <View>
       <View style={styles.container}>
@@ -143,12 +137,6 @@ const TopBar = ({
         <TouchableOpacity
           style={styles.topBarIcons}
           onPress={async () => {
-            // triggerPaywall({
-            //   offeringKey: PAYWALL_OFFERINGS.CHAT,
-            //   onAlreadySubscribed: () => {
-            //     handleChatPress();
-            //   },
-            // });
             handleChatPress();
           }}>
           <MessageIcon color={Color.white} />

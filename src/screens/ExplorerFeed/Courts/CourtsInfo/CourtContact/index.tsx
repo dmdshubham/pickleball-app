@@ -3,7 +3,12 @@ import Text from '@components/Text';
 import TouchableOpacity from '@components/Touchable';
 import { Color, Dimension, Durations, ToastEnumType } from '@constants/common';
 import { Labels } from '@constants/labels';
-import { alertBox, isValidUrl, openDialer } from '@utils/commonUtils';
+import {
+  alertBox,
+  getUserAddress,
+  isValidUrl,
+  openDialer,
+} from '@utils/commonUtils';
 import React from 'react';
 import { Linking, Pressable, View } from 'react-native';
 import { styles } from './styles';
@@ -49,10 +54,18 @@ const CourtContact = ({ courtInfo }) => {
             width={Dimension.xSmall1}
             height={Dimension.xSmall1}
           />
-          <Text
-            content={courtInfo.full_address}
-            style={styles.contactContent}
-          />
+          <View>
+            <Text
+              content={courtInfo.street_address}
+              style={styles.contactContent}
+              numberOfLines={1}
+            />
+            <Text
+              content={getUserAddress(courtInfo)}
+              style={styles.contactContent}
+            />
+            <Text content={courtInfo?.zipcode} style={styles.contactContent} />
+          </View>
         </View>
       )}
     </View>

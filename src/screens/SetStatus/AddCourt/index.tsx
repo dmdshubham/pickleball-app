@@ -22,6 +22,7 @@ import { useFetchLocation } from '@hooks/useFetchLocation';
 import NoLocationCourt from '@assets/images/noLocationCourt';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { handleGoToSetting } from '@utils/commonUtils';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const AddCourt = ({
   handleClose,
@@ -139,61 +140,67 @@ const AddCourt = ({
 
   return (
     <>
-      <View style={styles.centeredView}>
-        <View style={styles.modalView}>
-          <View style={styles.textView}>
-            <SearchBar
-              searchText={searchText}
-              handleSearch={handleSearch}
-              placeHolder={'Placeholders.SEARCH_COURT'}
-            />
-            <Text
-              content={t('Labels.onboarding.Cant_Find_Court')}
-              links={[
-                {
-                  text: t('Labels.onboarding.Add_Court'),
-                  onPress: addCourtPress,
-                  style: { color: Color.arcticLime },
-                },
-              ]}
-              style={styles.textBottomSpace}
-            />
-            <FlatList
-              data={filteredData}
-              contentContainerStyle={styles.courtListContainerStyle}
-              showsVerticalScrollIndicator={false}
-              keyExtractor={(item, index) =>
-                item?.court_id?.toString() || index.toString()
-              }
-              renderItem={({ item }) => (
-                <ListItem
-                  item={item}
-                  handleSelectCourt={() => handleSelectCourt(item)}
-                  selectedCourts={selectedCourts}
+      {loading ? (
+        <ActivityIndicatorComponent withModal={false} visible={loading} />
+      ) : (
+        <>
+          <View style={styles.centeredView}>
+            <View style={styles.modalView}>
+              <View style={styles.textView}>
+                <SearchBar
+                  searchText={searchText}
+                  handleSearch={handleSearch}
+                  placeHolder={'Placeholders.SEARCH_COURT'}
                 />
+                <Text
+                  content={t('Labels.onboarding.Cant_Find_Court')}
+                  links={[
+                    {
+                      text: t('Labels.onboarding.Add_Court'),
+                      onPress: addCourtPress,
+                      style: { color: Color.arcticLime },
+                    },
+                  ]}
+                  style={styles.textBottomSpace}
+                />
+                <FlatList
+                  data={filteredData}
+                  contentContainerStyle={styles.courtListContainerStyle}
+                  showsVerticalScrollIndicator={false}
+                  keyExtractor={(item, index) =>
+                    item?.court_id?.toString() || index.toString()
+                  }
+                  renderItem={({ item }) => (
+                    <ListItem
+                      item={item}
+                      handleSelectCourt={() => handleSelectCourt(item)}
+                      selectedCourts={selectedCourts}
+                    />
+                  )}
+                  onEndReachedThreshold={PointValue.point5}
+                  onEndReached={handleLoadMore}
+                  onMomentumScrollBegin={resetMomentumFlag}
+                  ListFooterComponent={() =>
+                    loadingMore ? <PaginationFooter /> : null
+                  }
+                />
+              </View>
+              {!location?.latitude && !isLocationFetching && (
+                <View style={styles.noLocationContainer}>
+                  <NoLocationCourt />
+                  <LocationDeniedView
+                    handleGoToSetting={() => {
+                      handleGoToSetting(), handleClose();
+                    }}
+                    buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+                    title={t('Labels.exploreScreen.NoLocationCourtText')}
+                  />
+                </View>
               )}
-              onEndReachedThreshold={PointValue.point5}
-              onEndReached={handleLoadMore}
-              onMomentumScrollBegin={resetMomentumFlag}
-              ListFooterComponent={() =>
-                loadingMore ? <PaginationFooter /> : null
-              }
-            />
-          </View>
-          {!location?.latitude && !isLocationFetching && (
-            <View style={styles.noLocationContainer}>
-              <NoLocationCourt />
-              <LocationDeniedView
-                handleGoToSetting={() => {
-                  handleGoToSetting(), handleClose();
-                }}
-                buttonLabel={t('Labels.exploreScreen.AllowAccess')}
-                title={t('Labels.exploreScreen.NoLocationCourtText')}
-              />
             </View>
-          )}
-        </View>
-      </View>
+          </View>
+        </>
+      )}
     </>
   );
 };

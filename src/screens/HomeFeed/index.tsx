@@ -5,7 +5,7 @@ import { styles } from './styles';
 import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
-import { HOME_FEED, SET_STATUS_NAVIGATOR } from '@constants/screens';
+import { HOME_FEED } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
@@ -124,7 +124,11 @@ const HomeFeed = () => {
   };
 
   const _handleChatPress = () => {
-    navigate(screen.MESSAGE_FEED);
+    if (checkSetStatus()) {
+      setShowGuestModal(true);
+    } else {
+      navigate(screen.MESSAGE_FEED);
+    }
   };
 
   const shouldContentScroll = () => {

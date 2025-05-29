@@ -79,10 +79,11 @@ export const styles = StyleSheet.create({
   },
   reportDescriptionText: {
     color: Color.white,
-    fontFamily: Fonts.sfProRegular,
-    fontSize: FontSizes.fontMedium1,
-    lineHeight: Spacing.large3,
-    marginTop: Spacing.large2,
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontSmall4,
+    lineHeight: Spacing.large2,
+    marginTop: Spacing.medium2,
+    marginBottom: Spacing.large3,
   },
   reasonContainer: {
     backgroundColor: Color.greyDark,

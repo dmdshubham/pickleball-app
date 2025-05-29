@@ -41,7 +41,7 @@ export const MyGroupsStyles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
-    marginLeft: Spacing.large2,
+   
   },
   headerContainer: {
     backgroundColor: Color.greyDark,

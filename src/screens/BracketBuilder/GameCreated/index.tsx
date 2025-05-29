@@ -401,14 +401,15 @@ const GamesCreated = ({
             ? 'Buttons.WAIT_LIST'
             : 'Buttons.OPT_IN';
 
-    const isLoggedInUser = userDetails.userId === userData?.uuid;
+    const isLoggedInUser =
+      userDetails.userId?.toLowerCase() === userData?.uuid?.toLowerCase();
     if (isLoggedInUser) {
       userDetails.userName = t('Labels.setStatus.You');
     }
     const showStatusButtons = isOrganizer
       ? true
       : !isOrganizer &&
-          item?.uuid === userData?.uuid &&
+          isLoggedInUser &&
           item?.status !== BracketBuilderEnum.PENDING
         ? true
         : false;
@@ -420,14 +421,11 @@ const GamesCreated = ({
         showAcceptDeclineOption={
           !hideStatusChangeOption &&
           item?.status === BracketBuilderEnum.PENDING &&
-          item?.uuid === userData?.uuid
+          isLoggedInUser
         }
         buttonTitle={buttonTitle}
         onPressButton={() => {
-          if (
-            item?.status === BracketBuilderEnum.PENDING &&
-            item?.uuid !== userData?.uuid
-          ) {
+          if (item?.status === BracketBuilderEnum.PENDING && isLoggedInUser) {
             handleDeletePlayer(item?.uuid);
           } else {
             handleStatusButton(item.status, item?.uuid);
