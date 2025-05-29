@@ -23,7 +23,7 @@ import {
 } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import { CHAT_USER_DEFAULT_PIC, CrossIcon } from '@assets/images';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import moment from 'moment-timezone';
 import Button from '@components/Button';
 import { useSelector } from 'react-redux';
@@ -43,6 +43,7 @@ import { GameInvitationsTypeProps } from '../../../types/common';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import { USER_PROFILE } from '@constants/screens';
 
 type PlayerListRouteProp = RouteProp<RootStackParamList, 'PlayerList'>;
 
@@ -55,6 +56,7 @@ interface RenderItemPropsTypes {
     profile_image: string;
     status: string;
     uuid: string;
+    viewable: boolean;
   };
   index: number;
 }
@@ -221,40 +223,50 @@ const PlayerList = () => {
       : CHAT_USER_DEFAULT_PIC;
 
     return (
-      <View style={playerListStyles.renderItemWrapper}>
-        <View style={playerListStyles.playerImageWrapper}>
-          <Image
-            style={playerListStyles.profileImageStyle}
-            source={profileImage}
-          />
+      <TouchableOpacity
+        onPress={() => {
+          if (item?.viewable) {
+            navigate(USER_PROFILE, {
+              userId: item.uuid,
+            });
+          }
+        }}
+        activeOpacity={Opacity.opacity8}>
+        <View style={playerListStyles.renderItemWrapper}>
+          <View style={playerListStyles.playerImageWrapper}>
+            <Image
+              style={playerListStyles.profileImageStyle}
+              source={profileImage}
+            />
+          </View>
+          <View style={playerListStyles.playerNameTextWrapper}>
+            <Text
+              content={item?.first_name + ' ' + item?.last_name}
+              fontSize={FontSizes.fontMedium1}
+              fontFamily={Fonts.workSansMedium}
+              lineHeight={Spacing.large3}
+              style={playerListStyles.playerNameTextStyle}
+            />
+            {item.status !== BracketBuilderEnum.PENDING &&
+              !hideStatusButton &&
+              (userData?.uuid.toLowerCase() === item?.uuid?.toLowerCase() ||
+                isOrganizer) && (
+                <Button
+                  role={ButtonRole.transparentContainerActiveGreen}
+                  width={Percentages.percent30}
+                  title="Buttons.UPDATE"
+                  onPress={() => {
+                    _handleOnPressUpdate(item?.status, item?.uuid);
+                  }}
+                  color={Color.white}
+                  titleStyle={playerListStyles.updateButtonTitleStyle}
+                  style={playerListStyles.updateButtonStyle}
+                  activeOpacity={Opacity.opacity9}
+                />
+              )}
+          </View>
         </View>
-        <View style={playerListStyles.playerNameTextWrapper}>
-          <Text
-            content={item?.first_name + ' ' + item?.last_name}
-            fontSize={FontSizes.fontMedium1}
-            fontFamily={Fonts.workSansMedium}
-            lineHeight={Spacing.large3}
-            style={playerListStyles.playerNameTextStyle}
-          />
-          {item.status !== BracketBuilderEnum.PENDING &&
-            !hideStatusButton &&
-            (userData?.uuid.toLowerCase() === item?.uuid?.toLowerCase() ||
-              isOrganizer) && (
-              <Button
-                role={ButtonRole.transparentContainerActiveGreen}
-                width={Percentages.percent30}
-                title="Buttons.UPDATE"
-                onPress={() => {
-                  _handleOnPressUpdate(item?.status, item?.uuid);
-                }}
-                color={Color.white}
-                titleStyle={playerListStyles.updateButtonTitleStyle}
-                style={playerListStyles.updateButtonStyle}
-                activeOpacity={Opacity.opacity9}
-              />
-            )}
-        </View>
-      </View>
+      </TouchableOpacity>
     );
   };
 
