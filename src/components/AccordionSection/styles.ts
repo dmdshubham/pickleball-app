@@ -1,4 +1,4 @@
-import { Alignment, BorderRadius, BorderWidth, Color, FlexDirection, FontSizes, FontWeight, Height, Spacing, Width } from '@constants/common';
+import { Alignment, BorderRadius, BorderWidth, Color, FlexDirection, Fonts, FontSizes, FontWeight, Height, Spacing, Width } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -47,4 +47,11 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.small3,
     backgroundColor: Color.arcticLime,
   },
+   sectionBlockTitleText: {
+      color: Color.white,
+      fontWeight: FontWeight.medium,
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+      lineHeight: Spacing.large3,
+    },
 })
