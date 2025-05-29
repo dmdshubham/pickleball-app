@@ -94,7 +94,7 @@ export enum Color {
   redLogo = '#F63D68',
   notificationUnreadBg = 'rgba(217, 245, 24, 0.10)',
   swipeGreen = '#087443',
-  swipeRed = '#BC1B06'
+  swipeRed = '#BC1B06',
 }
 
 export enum POSITION {
@@ -377,6 +377,12 @@ export enum Alignment {
   space_evenly = 'space-evenly',
   baseline = 'baseline',
   auto = 'auto',
+}
+
+export enum textDecorationLine {
+  underline = 'underline',
+  lineThrough = 'line-through',
+  none = 'none',
 }
 
 export enum Orientation {

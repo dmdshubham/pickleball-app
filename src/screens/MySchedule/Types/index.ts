@@ -13,6 +13,7 @@ export interface Game {
   status: string;
   organizer_uuid: string;
   is_private: boolean;
+  format_id?: number;
 }
 
 export interface ScheduleSection {
