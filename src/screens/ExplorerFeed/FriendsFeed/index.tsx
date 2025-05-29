@@ -65,9 +65,8 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
   const { followUser } = useFollowUser();
   const [showComingSoonModal, setShowComingSoonModal] =
     useState<boolean>(false);
-    const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
-    const [isSheetVisible, setSheetVisible] = useState<boolean>(false);
-  
+  const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
+  const [isSheetVisible, setSheetVisible] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<boolean>(null);
   const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   const [searchText, setSearchText] = useState<string>('');
@@ -183,6 +182,8 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
         <FlatList
           style={globalStyles.marginTop16}
           data={searchData?.data ? searchData.data : []}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={globalStyles.paddingBottom64}
           renderItem={({ item }) => (
             <ProfileStatusCard
               item={changeFriendObj(
@@ -201,11 +202,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
           }
           onMomentumScrollBegin={resetMomentumFlag}
           ListFooterComponent={() =>
-            loadingMore ? (
-              <PaginationFooter />
-            ) : (
-              <View style={globalStyles.listBottomLargeView} />
-            )
+            loadingMore ? <PaginationFooter /> : null
           }
           keyExtractor={(_, index) => index?.toString()}
           onEndReached={handleLoadMore}

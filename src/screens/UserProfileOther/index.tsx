@@ -213,7 +213,12 @@ const UserProfileOther = ({}) => {
 
   const onClickMessage = async () => {
     if (isBlocked) {
-      ShowGlobalToast('Labels.toast.canNotChat', ToastEnumType.error);
+      ShowGlobalToast(
+        'Labels.toast.canNotChat', 
+        ToastEnumType.error,
+        Durations.High,
+        ToastEnumType.modal,
+    );
     } else if (userData?.is_friend) {
       createChatRoom();
     } else {
@@ -255,6 +260,8 @@ const UserProfileOther = ({}) => {
         ShowGlobalToast(
           'Labels.toast.canNotSendFriendRequest',
           ToastEnumType.error,
+          Durations.High,
+          ToastEnumType.modal,
         );
       } else {
         followUser(userId); // Send Friend Request
@@ -264,17 +271,10 @@ const UserProfileOther = ({}) => {
           friend_request_date: new Date(),
         };
         setUserData(updatedUserData);
-        ShowGlobalToast(
-          'Labels.toast.sendRequest',
-          ToastEnumType.success,
-          Durations.High,
-          ToastEnumType.modal,
-        );
       }
     } else {
       openUnfriendConfirmation();
     }
-    getUserProfileDetails(userId);
   };
 
   const openUnfriendConfirmation = () => {

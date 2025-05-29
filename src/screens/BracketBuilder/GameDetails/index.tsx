@@ -488,7 +488,8 @@ const GameDetails = () => {
     isOrganizer &&
     !isGameDayCompleted &&
     !isGameDayStarted &&
-    !isGameOptInOrCreated;
+    !isGameOptInOrCreated &&
+    !is24HoursPassed;
 
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
@@ -708,6 +709,7 @@ const GameDetails = () => {
                   isPastGameDay={isPastGameDay}
                   scrollViewRef={scrollViewRef}
                   nextGameDay={pickupGameData?.upcoming_game_days[0]}
+                  locationDescription={pickupGameData?.location_details}
                 />
               </>
             </ScrollView>

@@ -9,6 +9,7 @@ import {
   CheckboxItemProps,
   CheckedItemsState,
 } from './type';
+import RNText from '@components/Text'
 
 const CheckboxItem: React.FC<CheckboxItemProps> = ({
   item,
@@ -23,7 +24,7 @@ const CheckboxItem: React.FC<CheckboxItemProps> = ({
       onPress={() => onToggle(item.id)}
       style={styles.checkboxContainer}>
       <View>
-        <Text style={styles.checkboxLabel}>{item?.name}</Text>
+        <RNText content={item?.name} style={styles.checkboxLabel} />
       </View>
       {isMultiSelect ? (
         <RNCheckBox callBack={() => {}} value={isChecked} />
@@ -144,7 +145,7 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
         style={styles.header}
         onPress={toggleExpand}
         disabled={isAlwaysExpanded}>
-        <Text style={styles.headerText}>{title}</Text>
+        <RNText content={title} style={styles.sectionBlockTitleText} />
         {!isAlwaysExpanded ? (
           <Text style={styles.headerText}>
             {expanded ? (
