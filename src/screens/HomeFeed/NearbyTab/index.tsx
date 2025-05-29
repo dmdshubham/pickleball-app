@@ -41,6 +41,10 @@ import ComingSoonModal from '@components/ComingSoonModal';
 import HomeAdBanner from '../HomeAdBanner';
 import { isGuestUser } from '@utils/authRoles';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
+import { useGetZones } from '@redux/hooks/useGetZones';
+import { useDispatch } from 'react-redux';
+import { removeadvertiseData } from '@redux/reducers/getAdvertiseSlice';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -65,9 +69,26 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     limit: CountInt.count10,
     view: pickupGameViewType.upcomingGames,
   };
-  const { customerInfo, currentOffering } = useRevenueCatHook();
+  const { customerInfo } = useRevenueCatHook();
   const activeSubscriptions = customerInfo?.activeSubscriptions || [];
   const isSubscribed = activeSubscriptions.length > 0;
+
+  const { getAd } = useGetAdvertise();
+  const { zonesData } = useGetZones();
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    if (zonesData?.length > 0) {
+      dispatch(removeadvertiseData());
+      getMultipleAds();
+    }
+  }, [zonesData]);
+
+  const getMultipleAds = () => {
+    zonesData.forEach(zone => {
+      getAd(zone.id);
+    });
+  };
 
   useFocusEffect(
     useCallback(() => {
