@@ -5,6 +5,7 @@ import { styles } from './styles';
 import {
   ButtonRole,
   Color,
+  CountInt,
   Durations,
   SubscriptionType,
   TimeInSeconds,
@@ -15,7 +16,7 @@ import {
 import Button from '@components/Button';
 import { RenderSubscriptionListProps } from './types';
 import Purchases from 'react-native-purchases';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
@@ -36,7 +37,7 @@ const RenderSubscriptionList = ({
   onSubscribeSuccess,
   packageData,
   activeProductId,
-}: RenderSubscriptionListProps & { onSubscribeSuccess?: () => void }) => {
+}: RenderSubscriptionListProps) => {
   const [purchasing, setPurchasing] = useState(false);
   const { t } = useTranslation();
   const [hasExpired, setHasExpired] = useState(false);
@@ -141,13 +142,58 @@ const RenderSubscriptionList = ({
       if (isAndroid) {
         await Linking.openURL(Links.PLAY_STORE_SUBSCRIPTION);
       } else {
-        await Purchases.showManageSubscriptions();
+        const customerInfo = await Purchases.getCustomerInfo();
+        const activeEntitlements = Object.values(customerInfo?.entitlements?.active || {});
+        const entitlement = activeEntitlements?.[0];
+        const isSandbox = entitlement?.isSandbox;
+  
+        if (isSandbox) {
+          await Purchases.showManageSubscriptions();
+  
+          // Start polling after modal is closed
+          setTimeout(() => {
+            checkSubscriptionChange(); // start checking
+          }, Timeout.timeout2Sec);
+        } else {
+          const url = Links.APPLE_STORE_SUBSCRIPTION;
+          await Linking.openURL(url);
+        }
       }
     } catch (error: any) {
       sentryCaptureException(error?.message, sentryEvents.CANCEL_SUBSCRIPTION);
     }
   };
 
+  const checkSubscriptionChange = async () => {
+    let attempts = CountInt.count0;
+    const maxAttempts = CountInt.count10;
+  
+    const interval = setInterval(async () => {
+      attempts += CountInt.count1;
+  
+      try {
+        await Purchases.syncPurchases();
+        const customerInfo = await Purchases.getCustomerInfo();
+        const activeEntitlements = Object.values(customerInfo?.entitlements?.active || {});
+        const entitlement = activeEntitlements?.[0];
+  
+        const willRenew = entitlement?.willRenew;
+        const isActive = entitlement?.isActive;
+    
+        if (willRenew === false || !isActive) {
+          setHasExpired(true);
+          clearInterval(interval);
+        }
+  
+        if (attempts >= maxAttempts) {
+          clearInterval(interval);
+        }
+      } catch (e) {
+        clearInterval(interval);
+      }
+    }, Timeout.timeout4Sec); // check every 4 seconds
+  };
+  
   return (
     <View style={[styles.container, globalStyles.marginBottom24]}>
       <View style={styles.priceContainer}>
@@ -173,7 +219,7 @@ const RenderSubscriptionList = ({
           </View>
         )}
       </View>
-      
+      {hasExpired && isSubscribed ? null :
       <Button
         title={
           isSubscribed && !hasExpired
@@ -190,6 +236,7 @@ const RenderSubscriptionList = ({
             : handleSubscribe(packageData, activeProductId)
         }
       />
+    }
 
       {(purchasing || isCheckingExpiry) && (
         <View style={styles.loader}>
@@ -206,4 +253,4 @@ const RenderSubscriptionList = ({
   );
 };
 
-export default RenderSubscriptionList;
+export default React.memo(RenderSubscriptionList);
