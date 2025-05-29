@@ -1,4 +1,4 @@
-import { ActivityIndicator, AppState, ScrollView, View } from 'react-native';
+import { AppState, ScrollView, View } from 'react-native';
 import Header from '@components/Header';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
@@ -27,7 +27,6 @@ const Subscription = () => {
   const [activePackageType, setActivePackageType] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [purchaseInProgress, setPurchaseInProgress] = useState<boolean>(false);
-  const [toastVisible, setToastVisible] = useState<boolean>(false);
   const [subscriptionActive, setSubscriptionActive] = useState(false);
 
   const fetchSubscriptions = useCallback(async () => {
@@ -36,7 +35,7 @@ const Subscription = () => {
       const activeProductIds = await getActiveEntitlements();
       const packages = await getAvailablePackages();
 
-      const activePkg = packages.find((pkg) =>
+      const activePkg = packages.find(pkg =>
         activeProductIds.includes(pkg.product.identifier)
       );
 
@@ -66,7 +65,7 @@ const Subscription = () => {
 
       const mapped = packages
         .filter(pkg => pkg.product.identifier !== activePkg?.product.identifier)
-        .map((pkg) => {
+        .map(pkg => {
           const label = pkg.packageType === SubscriptionType.ANNUAL ? SubscriptionType.YEARLY : SubscriptionType.MONTHLY_SMALL;
           const { priceString, introPrice } = pkg.product;
 
@@ -90,7 +89,6 @@ const Subscription = () => {
       sentryCaptureException(error, sentryEvents.PURCHASE_FAILED);
     } finally {
       setLoading(false);
-      setPurchaseInProgress(false);
     }
   }, []);
 
@@ -118,18 +116,21 @@ const Subscription = () => {
       subscription.remove();
     };
   }, [fetchSubscriptions]);
-  const handleSubscribeSuccess = async () => {
+
+  const handleSubscribeSuccess = useCallback(async () => {
     setPurchaseInProgress(true);
 
     try {
       await new Promise(res => setTimeout(res, Timeout.timeout2Sec));
       await fetchSubscriptions(); // Refresh subscriptions after a successful purchase
-      setToastVisible(true);
     } catch (e) {
-      sentryCaptureException(e, sentryEvents.GET_CUSTOMER_INFO_FAILED);
+      sentryCaptureException(e, sentryEvents.PURCHASE_FAILED);
+    } finally {
+      setPurchaseInProgress(false);
     }
+  }, [fetchSubscriptions]);
+  
 
-  };
   if (loading || purchaseInProgress) {
     return (
       <CommonSafeAreaView>
