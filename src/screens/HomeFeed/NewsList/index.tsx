@@ -21,24 +21,8 @@ import { PointValue } from '@constants/common';
 
 const NewsList = ({ newsData, handleLoadMore }) => {
   const [listData, setListData] = useState(newsData);
-  const { getAd, advertiseData } = useGetAdvertise();
-  const { zonesData } = useGetZones();
+  const { newsFeedAds } = useGetAdvertise();
   const userProps = useUserTrackingProps();
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    if (zonesData?.length > 0) {
-      dispatch(removeadvertiseData());
-      getMultipleAds();
-    }
-  }, [zonesData]);
-
-  const getMultipleAds = () => {
-    zonesData.forEach(zone => {
-      getAd(zone.id);
-    });
-  };
-
   const openNewsDetails = item => {
     const link = item.detailsUrl;
     if (!link || !isValidUrl(link)) {
@@ -56,18 +40,18 @@ const NewsList = ({ newsData, handleLoadMore }) => {
 
   // Repeat ad in list
   const lesserAdCheck = (index: number) => {
-    if (listData.length > advertiseData.length) {
-      return (listData.length % advertiseData.length) - 1;
+    if(index < newsFeedAds.length){
+      return index
     }
-    return index;
+      return index % newsFeedAds.length
   };
 
   const renderAdView = (index: number) => {
     const lessAdIndex = lesserAdCheck(index);
     return (
       <AdView
-        url={advertiseData[lessAdIndex]?.redirect_url}
-        imageUrl={advertiseData[lessAdIndex]?.image_url}
+        url={newsFeedAds[lessAdIndex]?.redirect_url}
+        imageUrl={newsFeedAds[lessAdIndex]?.image_url}
         imageStyle={styles.adImg}
       />
     );
@@ -92,7 +76,8 @@ const NewsList = ({ newsData, handleLoadMore }) => {
           isLargeView={isLargeView(index)}
           onNewsPress={() => openNewsDetails(item)}
         />
-        {/* {advertiseData && advertiseData?.length && (index+1) % 2 === 0 ? renderAdView(index) : null} */}
+        {newsFeedAds && newsFeedAds?.length  ? renderAdView(index) : null}
+        {/* && (index+1) % 2 === 0  Condition needs to check with Jason */}
         {/* <NewsVideoView
           item={{
             title: item.title,

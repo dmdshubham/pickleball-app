@@ -1213,3 +1213,22 @@ export function maskPhone(phone: string): string {
   const lastFour = phone.slice(-4);
   return `*** *** ${lastFour}`;
 }
+
+export const isHomeFeedAd = (adDetails: any) => {
+  const dimensionRatio = adDetails.width / adDetails.height;
+  const homeFeedMinRatio = 1
+  const homeFeedMaxRatio = 1.5
+  if(dimensionRatio >= homeFeedMinRatio && dimensionRatio < homeFeedMaxRatio){
+    return true;
+  }
+  return false;
+}
+
+export const isNewsFeedAd = (adDetails: any) => {
+  const dimensionRatio = adDetails.width / adDetails.height;
+  const newsFeedMinRatio = 5
+  if(dimensionRatio >= newsFeedMinRatio){
+    return true;
+  }
+  return false;
+}

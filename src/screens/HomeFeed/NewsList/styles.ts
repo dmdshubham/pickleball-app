@@ -27,10 +27,6 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.large2,
     borderRadius: BorderRadius.small4,
   },
-  adMargin: {
-    marginBottom: Spacing.medium4,
-    marginHorizontal: Spacing.medium4,
-  },
   bottomHight: {
     height: Height.height120
   },
