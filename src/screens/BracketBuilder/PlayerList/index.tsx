@@ -14,12 +14,14 @@ import {
   ButtonRole,
   Color,
   DateFormat,
+  Durations,
   Fonts,
   FontSizes,
   LoaderSize,
   Opacity,
   Percentages,
   Spacing,
+  ToastEnumType,
 } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import { CHAT_USER_DEFAULT_PIC, CrossIcon } from '@assets/images';
@@ -44,6 +46,7 @@ import { useGameRequest } from '@redux/hooks/useGameRequest';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { USER_PROFILE } from '@constants/screens';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 type PlayerListRouteProp = RouteProp<RootStackParamList, 'PlayerList'>;
 
@@ -229,6 +232,13 @@ const PlayerList = () => {
             navigate(USER_PROFILE, {
               userId: item.uuid,
             });
+          } else {
+            ShowGlobalToast(
+              'Alert.profileAccessDenied',
+              ToastEnumType.error,
+              Durations.Low,
+              ToastEnumType.modal,
+            );
           }
         }}
         activeOpacity={Opacity.opacity8}>
