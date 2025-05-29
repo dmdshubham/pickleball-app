@@ -9,6 +9,7 @@ import {
   Fonts,
   FontSizes,
   Position,
+  Height,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -57,9 +58,10 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.medium4,
     marginVertical: Spacing.medium4,
     position: Position.absolute,
-    bottom: Spacing.large2,
+    bottom: Height.height70,
     paddingTop: Spacing.large2,
     backgroundColor: Color.black,
+    alignSelf:Alignment.center
   },
   subHeadingText: {
     fontFamily: Fonts.workSansSemiBold,
@@ -155,4 +157,7 @@ export const styles = StyleSheet.create({
     flex: Dimension.xxxxSmall2,
     flexGrow: Dimension.xxxxSmall2,
   },
+  gameListStyle:{
+    paddingBottom:Spacing.xxxxLarge2
+  }
 });

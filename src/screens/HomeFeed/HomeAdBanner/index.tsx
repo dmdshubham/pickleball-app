@@ -4,7 +4,7 @@ import AdView from '@components/AdView';
 
 const HomeAdBanner = () => {
   const { homeFeedAds } = useGetAdvertise();
-  if(!homeFeedAds.length){
+  if(!homeFeedAds?.length){
     return null
   }
   const { redirect_url, image_url } = homeFeedAds[0];

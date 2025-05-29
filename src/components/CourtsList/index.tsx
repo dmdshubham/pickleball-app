@@ -4,6 +4,7 @@ import { Court } from '../../types/common';
 import EmptyCourt from '@components/EmptyCourt';
 import { t } from 'i18next';
 import { CountInt } from '@constants/common';
+import globalStyles from '@styles/globalStyles';
 
 interface CourtsListProps {
   filteredData: Court[] | null;
@@ -51,6 +52,7 @@ const CourtsList = ({
     <FlatList
       data={filteredData ?? []}
       onEndReachedThreshold={onEndReachedThreshold}
+      contentContainerStyle={globalStyles.paddingBottom64}
       onEndReached={handleEndReached}
       showsVerticalScrollIndicator={false}
       keyExtractor={(item, index) => `${item?.court_id}-${index}`}

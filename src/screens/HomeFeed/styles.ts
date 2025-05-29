@@ -65,4 +65,7 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.center,
     backgroundColor: Color.black,
   },
+  scrollContainerStyle:{
+    paddingBottom:Spacing.xxxLarge4
+  }
 });
