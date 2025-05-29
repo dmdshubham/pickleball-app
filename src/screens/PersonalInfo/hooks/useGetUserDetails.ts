@@ -36,6 +36,9 @@ export const useGetUserDetails = () => {
     setAboutYourSelf,
     setStates,
     setIsLastNameShow,
+    setIsTermAndConditionShow,
+    setPromotionEmail,
+    setPartnerEmail,
     setIsCityShow,
     setIsStateShow,
     setId,
@@ -77,6 +80,12 @@ export const useGetUserDetails = () => {
       setIsLastNameShow(
         userData?.show_only_first_initial_of_last_name_to_public,
       );
+    setIsTermAndConditionShow &&
+      setIsTermAndConditionShow(userData?.is_term_and_condition_check);
+
+    setPromotionEmail && setPromotionEmail(userData?.promotion_email);
+    setPartnerEmail && setPartnerEmail(userData?.partner_email);
+
     setIsCityShow && setIsCityShow(userData?.show_city_to_public);
     setIsStateShow && setIsStateShow(userData?.show_state_to_public);
     setId && setId(userData?.timezone?.id);

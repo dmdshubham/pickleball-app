@@ -27,6 +27,7 @@ const API_ERROR_RESPONSE = {
   ADD_MEMBER_TO_CHAT_GROUP: 'Add Member To Chat Group',
   REMOVE_USER_TO_CHAT_GROUP: 'Remove User To Chat Group',
   SCHEDULE_ERROR: 'Error fetching schedule',
+  ERROR_OPEN_URL: "Don't know how to open this URL: ",
 };
 
 const API_RESPONSE = {

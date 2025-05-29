@@ -30,7 +30,7 @@ import CopyYellow from '@assets/images/copyYellow';
 import { SuffixList } from '../../../data/DummyDataList';
 import { useSetTextData } from './hooks/useSetTextData';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
-import { ShowGlobalToast } from '@utils/toastProvider';
+import { getCustomizeTxt, ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
 import { usePaywall } from '@hooks/usePaywall';
 import { includes } from 'lodash';
@@ -38,6 +38,9 @@ import CustomeDropDown from '@components/CustomeDropDown';
 import { useIsFocused } from '@react-navigation/native';
 import { DROP_DOWN_POSITIONS } from '@constants/enum';
 import InfoCircle from '@assets/images/info-circle';
+import { Labels } from '@constants/labels';
+import ToggleSwitch from '@components/ToggleSwitch';
+
 const YourProfile = () => {
   const isFocused = useIsFocused();
   const {
@@ -79,6 +82,12 @@ const YourProfile = () => {
     updateUserDetailAPI,
     isLastNameShow,
     setIsLastNameShow,
+    isTermAndConditionShow,
+    setIsTermAndConditionShow,
+    promotionEmail,
+    setPromotionEmail,
+    partnerEmail,
+    setPartnerEmail,
     isCityShow,
     setIsCityShow,
     isStateShow,
@@ -162,6 +171,10 @@ const YourProfile = () => {
   }, [isFocused]);
 
   useEffect(() => {
+    console.log('Selected Country:', country);
+  }, [country]);
+
+  useEffect(() => {
     updateDetail({
       setName,
       setSurname,
@@ -178,6 +191,9 @@ const YourProfile = () => {
       setSingles,
       setSkinny,
       setIsLastNameShow,
+      setIsTermAndConditionShow,
+      setPromotionEmail,
+      setPartnerEmail,
       setIsCityShow,
       setIsStateShow,
       setId,
@@ -213,6 +229,9 @@ const YourProfile = () => {
       show_city_to_public: isCityShow,
       show_state_to_public: isStateShow,
       show_only_first_initial_of_last_name_to_public: isLastNameShow,
+      is_term_and_condition_check: isTermAndConditionShow,
+      promotion_email: promotionEmail,
+      partner_email: partnerEmail,
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
       name_suffix: nameSuffix,
       nickname: nicknameVal,
@@ -457,6 +476,27 @@ const YourProfile = () => {
               setSelectedCountry={setSelectedCountry}
               error={phoneNumberError}
             />
+            <Text
+              content={t('Labels.common.textAlerts')}
+              style={styles.textAlertStyle}
+            />
+            <CheckBox
+              content={getCustomizeTxt(
+                Labels.common.termsAndCondition,
+                styles.termsTxt,
+                styles.linkTxt,
+              )}
+              editProfile={true}
+              isChecked={isTermAndConditionShow}
+              setIsChecked={val =>
+                openPaywall(
+                  val,
+                  setIsTermAndConditionShow,
+                  isTermAndConditionShow,
+                )
+              }
+              checkboxStyle={styles.checkboxStyle}
+            />
             <View style={globalStyles.marginBottom18} />
             <Text
               content={t('Labels.myAccount.gender') + '*'}
@@ -590,7 +630,11 @@ const YourProfile = () => {
             {allStatesData ? (
               <>
                 <Text
-                  content={t('Labels.onboarding.state') + '*'}
+                  content={
+                    country?.toLowerCase() === 'canada'
+                      ? t('Labels.onboarding.province') + '*'
+                      : t('Labels.onboarding.state') + '*'
+                  }
                   style={styles.label}
                 />
                 <CustomeDropDown
@@ -623,7 +667,11 @@ const YourProfile = () => {
                 handleOnChange('Labels.onboarding.zip', value)
               }
               placeholder={'Placeholders.ENTER_ZIP'}
-              label={t('Labels.onboarding.zip') + '*'}
+              label={
+                country?.toLowerCase() === 'canada'
+                  ? t('Labels.onboarding.postal') + '*'
+                  : t('Labels.onboarding.zip') + '*'
+              }
               hasLink={true}
               error={zipError}
               maxLength={CountInt.count20}
@@ -698,6 +746,31 @@ const YourProfile = () => {
                 <Text content={t(selfRatingError)} style={styles.errorText} />
               </View>
             )}
+            <View style={styles.marginTop24} />
+            <Text
+              content={t('Labels.myAccount.communicationPreferences')}
+              style={styles.textAlertStyle}
+            />
+            <View style={styles.toggleContainer}>
+              <Text
+                content={'Labels.myAccount.promotionEmail'}
+                style={styles.toggleTxt}
+              />
+              <ToggleSwitch
+                isToggled={promotionEmail}
+                onChangeToggle={setPromotionEmail}
+              />
+            </View>
+            <View style={styles.toggleContainer}>
+              <Text
+                content={'Labels.myAccount.partnerEmail'}
+                style={styles.toggleTxt}
+              />
+              <ToggleSwitch
+                isToggled={partnerEmail}
+                onChangeToggle={setPartnerEmail}
+              />
+            </View>
             <View style={styles.marginTop24} />
           </View>
           <View style={styles.marginBottom90} />

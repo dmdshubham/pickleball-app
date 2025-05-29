@@ -4,6 +4,7 @@ import {
   BorderWidth,
   Color,
   Dimension,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -11,6 +12,7 @@ import {
   Percentages,
   Position,
   Spacing,
+  textDecorationLine,
   Thickness,
   windowHeight,
 } from '@constants/common';
@@ -192,4 +194,43 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.medium4,
   },
   marginBottom40: { marginBottom: Spacing.xLarge2 },
+  termsTxt: {
+    flex: Flex.flex1,
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontSmall4,
+    marginTop: Spacing.medium4,
+    backgroundColor: Color.transparent,
+    color: Color.white,
+    lineHeight: Height.height20,
+    textAlign: Alignment.left,
+  },
+  boldTxt: {
+    fontFamily: Fonts.workSansSemiBold,
+  },
+  linkTxt: {
+    color: Color.arcticLime,
+    textDecorationLine: textDecorationLine.underline,
+  },
+  textAlertStyle: {
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Height.height24,
+  },
+  checkboxStyle: {
+    alignSelf: Alignment.flex_start,
+    marginTop: Spacing.large2,
+    marginLeft: Spacing.medium4,
+  },
+  toggleContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
+    marginTop: Spacing.large2,
+    marginLeft: Spacing.medium4,
+  },
+  toggleTxt: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+  },
 });
