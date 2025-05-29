@@ -589,6 +589,7 @@ export interface GetPickupGameResponseTypes {
     user_status: string;
     is_waiting: boolean;
   }[];
+  location_details:GroupLocation
 }
 
 export interface EditPickupGameSuccessTypes {
