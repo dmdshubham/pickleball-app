@@ -25,18 +25,28 @@ const SelectFormat = () => {
       case BracketFormatEnum.SCRAMBLE:
         navigate(screens.CREATE_AND_PLAY, {
           gameFormatId: id,
+          bracket_format_id: CountInt.count4,
         });
         break;
       case BracketFormatEnum.ROUND_ROBIN:
         navigate(screens.CREATE_AND_PLAY, {
           gameFormatId: id,
+          bracket_format_id: CountInt.count4,
         });
         break;
       case BracketFormatEnum.KING_OF_THE_COURT:
-        setShowComingSoonModal(true);
+        // setShowComingSoonModal(true);
+        navigate(screens.CREATE_AND_PLAY, {
+          gameFormatId: id,
+          bracket_format_id: CountInt.count8,
+        });
         break;
       case BracketFormatEnum.DUPR_RATING_SESSION:
-        setShowComingSoonModal(true);
+        // setShowComingSoonModal(true);
+        navigate(screens.CREATE_AND_PLAY, {
+          gameFormatId: id,
+          bracket_format_id: CountInt.count9,
+        });
         break;
       case BracketFormatEnum.TEAM:
         setShowComingSoonModal(true);
