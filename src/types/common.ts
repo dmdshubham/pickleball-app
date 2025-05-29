@@ -108,6 +108,7 @@ export interface CustomMapProps extends MapViewProps {
   setLocation?: () => void;
   handleLocationSelect?: () => void;
   type?: string;
+  mapStyle?: MapViewProps['style']
 }
 
 export interface DropDownListProps {

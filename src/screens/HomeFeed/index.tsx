@@ -161,6 +161,7 @@ const HomeFeed = () => {
             />
             <ScrollView
               style={globalStyles.flexGrow}
+              contentContainerStyle={styles.scrollContainerStyle}
               showsVerticalScrollIndicator={false}
               stickyHeaderIndices={[0]}
               refreshControl={
