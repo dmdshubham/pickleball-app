@@ -100,11 +100,6 @@ export const trackPartnerEvent = () => {
   // Adjust.trackEvent(adjustEvent);
 };
 
-//ex: handleDeepLink
-const handleDeepLink = (e: object) => {
-  // Adjust.processDeeplink(new AdjustDeeplink(e?.url));
-};
-
 export const unregisterAdjust = () => {
   // Adjust.componentWillUnmount();
 };

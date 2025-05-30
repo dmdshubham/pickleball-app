@@ -32,9 +32,9 @@ const ProfileStatusCard = ({
           <LookingToPlay />
         ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
           <OnTheCourt />
-        ) : (
+        ) : availabilityText === 'Labels.setStatus.Resting' ? (
           <Resting />
-        )}
+        ) : null}
       </>
     );
   };

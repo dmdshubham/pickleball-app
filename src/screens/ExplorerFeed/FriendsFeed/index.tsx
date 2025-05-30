@@ -218,7 +218,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
             <ProfileStatusCard
               item={changeFriendObj(
                 item,
-                getStatusNameById(2),
+                getStatusNameById(0),  // No Status
                 true,
               )}
               onCardPress={() => openUserDetails(item)}
