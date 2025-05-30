@@ -397,12 +397,15 @@ export const getGameBgColor = (gameType: string) => {
 };
 
 export const getUserStatusColor = (availabilityText: string | undefined) => {
-  if (availabilityText === 'Labels.setStatus.LookingToPlay') {
-    return Color.americanOrange;
-  } else if (availabilityText === 'Labels.setStatus.OnTheCourts') {
-    return Color.arcticLime;
-  } else {
+  switch (availabilityText) {
+    case 'Labels.setStatus.LookingToPlay':
+      return Color.americanOrange;
+    case 'Labels.setStatus.OnTheCourts':
+      return Color.arcticLime;
+      case  'Labels.setStatus.Resting':
     return Color.statusRed;
+    default:
+      return Color.white;
   }
 };
 
@@ -412,8 +415,10 @@ export const getStatusNameById = (playingStatusId: number) => {
       return 'Labels.setStatus.OnTheCourts';
     case UserPlayingStatus.WANT_TO_PLAY:
       return 'Labels.setStatus.LookingToPlay';
-    default:
+    case UserPlayingStatus.RESTING:
       return 'Labels.setStatus.Resting';
+    default:
+      return null;
   }
 };
 

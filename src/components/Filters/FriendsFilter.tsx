@@ -10,7 +10,7 @@ import { TimeInSeconds } from '../../constants/common';
 import { styles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
-import { GenderOptions } from '../../data/DummyDataList';
+import { defaultGender, GenderOptions } from '../../data/DummyDataList';
 import MultiSliderComponent from '@components/MultiSlider';
 import { FriendsFiltersProps } from './types';
 import FilterHeader from './FilterHeader';
@@ -31,7 +31,7 @@ const FriendsFilters = ({
   const { triggerPaywall } = usePaywall();
 
   const clearSelections = () => {
-    setSelectedGender([]);
+    setSelectedGender([defaultGender]);
     setAgeRange([])
     setRatingRange([])
     setSliderValue(SliderValues.DEFAULT);

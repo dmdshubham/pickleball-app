@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, View, Linking, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import CustomMap from '@components/CustomMap';
@@ -48,15 +48,16 @@ import { FindNewFriendsProps } from './types';
 import InviteManuallyModal from '@screens/UserProfile/component/InviteManuallyModal';
 import useManualInvite from '@screens/UserProfile/hooks/useManualInvite';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { errorMessage } from '@constants/errorMessage';
-
+import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
+import { sanitizeText } from '@screens/AddNewCourt/utils';
+import { defaultGender } from '../../../data/DummyDataList';
 const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const isGuestLogin = isGuestUser();
   const { t } = useTranslation();
-  const [selectedGender, setSelectedGender] = useState<string[]>([]);
+  const [selectedGender, setSelectedGender] = useState<string[]>([defaultGender]);
   const [ageRange, setAgeRange] = useState<number[]>([]);
   const [ratingRange, setRatingRange] = useState<number[]>([]);
   const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
@@ -67,27 +68,42 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
     useState<boolean>(false);
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
   const [isSheetVisible, setSheetVisible] = useState<boolean>(false);
+
   const [selectedItem, setSelectedItem] = useState<boolean>(null);
   const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   const [searchText, setSearchText] = useState<string>('');
+  const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
+  const [isNoApiCall, setIsNoApiCall] = useState(false);
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
   });
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
+  const { searchData, setFilterParams, setCurrentSearchText } =
+    useGlobalSearchUser();
+
   const {
-    searchData,
+    pickleballPlayerData,
     loading,
     loadMoreUser,
     loadingMore,
     hasMoreData,
-    setFilterParams,
-    setCurrentSearchText,
-  } = useGlobalSearchUser();
+    getPickleballPlayerList,
+    page,
+    setPage,
+  } = usePickleballSearchPlayer();
+
   const { handleManualInvite, manualInviteData, clearManualInviteStateData } =
     useManualInvite();
   const noFriends = () => {
     return <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />;
   };
+
+  useEffect(() => {
+    const searchParams = {};
+    if (!isLocationFetching) {
+      getPickleballPlayerList(page, debouncedSearchText, searchParams);
+    }
+  }, [page, isLocationFetching]);
 
   useEffect(() => {
     if (manualInviteData?.success) {
@@ -96,11 +112,17 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
         ToastEnumType.success,
         TimeInSeconds.TIME_1000,
         ToastEnumType.modal,
-      )
+      );
     }
 
     clearManualInviteStateData();
   }, [manualInviteData]);
+
+  const updateDebouncedText = useCallback(() => {
+    if (!isNoApiCall) {
+      setDebouncedSearchText(searchText);
+    }
+  }, [searchText]);
 
   const onFollow = (id: string) => {
     followUser(id);
@@ -116,6 +138,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
       });
     }
   };
+
   // TODO this code will requred in next sprint
   const getFilterParams = () => {
     let filterParam = `&radius=${sliderValue}`;
@@ -134,11 +157,18 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
     return filterParam;
   };
 
-  const handleSearchText = (text: string) => {
+  const handleClear = () => {
+    setIsNoApiCall(true);
+    setSearchText('');
+  };
+
+  const onChangeText = (text: string) => {
     if (isLocationSelected) {
       setCurrentSearchText('');
     } else {
-      setSearchText(text);
+      const q = sanitizeText(text);
+      setIsNoApiCall(false);
+      setSearchText(q);
       setCurrentSearchText(text);
     }
   };
@@ -181,14 +211,14 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
       ) : (
         <FlatList
           style={globalStyles.marginTop16}
-          data={searchData?.data ? searchData.data : []}
+          data={pickleballPlayerData ?? []}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={globalStyles.paddingBottom64}
           renderItem={({ item }) => (
             <ProfileStatusCard
               item={changeFriendObj(
                 item,
-                getStatusNameById(item.playing_status),
+                getStatusNameById(0),  // No Status
                 true,
               )}
               onCardPress={() => openUserDetails(item)}
@@ -198,7 +228,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
             />
           )}
           ListEmptyComponent={
-            searchData?.data?.length > CountInt.count0 ? null : noFriends
+            pickleballPlayerData?.length > CountInt.count0 ? null : noFriends
           }
           onMomentumScrollBegin={resetMomentumFlag}
           ListFooterComponent={() =>
@@ -228,7 +258,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
       email: email,
     };
     handleManualInvite(params);
-  }
+  };
 
   const handleGoToSetting = async () => {
     try {
@@ -250,26 +280,6 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
       sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
     }
   };
-  const mapViewContent = () => {
-    return location ? (
-      <CustomMap
-        location={mapLocation}
-        radius={sliderValue}
-        courts={searchData?.data}
-        showBottomSheet={true}
-        isFullScreenMap
-        favCourtIds={[]}
-        isCurrentLocationMarker={false}
-        setLocation={setLocation}
-        handleLocationSelect={handleLocationSelect}
-      />
-    ) : (
-      <LocationDeniedView
-        handleGoToSetting={handleGoToSetting}
-        buttonLabel={'Labels.exploreScreen.AllowAccess'}
-      />
-    );
-  };
 
   return (
     <View style={styles.container}>
@@ -281,14 +291,15 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
         isFilterOpen={isVisiblePlayerFilter}
         toggleListOrMapView={setIsListView}
         isListView={isListView}
-        setSearchText={handleSearchText}
+        setSearchText={onChangeText}
         setIsLocationSelected={setIsLocationSelected}
         placeholder={'Labels.exploreScreen.SearchFriends'}
         isShowToggle={false}
+        onClearSearch={handleClear}
       />
 
       <View style={styles.marginTop24}>
-        {isListView ? listViewContent() : mapViewContent()}
+        {listViewContent()}
 
         {showGuestModal ? (
           <SignUpModal handleClose={() => setShowGuestModal(false)} />
@@ -311,7 +322,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
         visible={showComingSoonModal}
         onRequestClose={() => setShowComingSoonModal(false)}
       />
-      <InviteManuallyModal 
+      <InviteManuallyModal
         isSheetVisible={isSheetVisible}
         setSheetVisible={setSheetVisible}
         manualInvite={manualInvite}

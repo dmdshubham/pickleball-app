@@ -86,7 +86,7 @@ export const validateGameRequestData = (GameReqestRes: any) => {
 
 export const changeFriendObj = (
   apiFriendObj: any,
-  userStatus?: string,
+  userStatus?: string | null,
   isFromFriendsFeed?: boolean,
 ) => {
   let playerObj: UserDetailsProps = {

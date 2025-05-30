@@ -5,7 +5,6 @@ import globalStyles from '@styles/globalStyles';
 import ProfileStatusCard from '@components/ProfileStatusCard';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import CustomSearch from '@components/CustomSearch';
-import ComingSoonModal from '@components/ComingSoonModal';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import { CountInt, MapRadius, PointValue, Timeout } from '@constants/common';
 import NoDataComponent from '@components/NoDataComponent';
@@ -38,6 +37,7 @@ import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import CustomMap from '@components/CustomMap';
+import { defaultGender } from '../../../data/DummyDataList';
 
 // eslint-disable-next-line complexity
 const LookingToPlay = ({
@@ -55,7 +55,7 @@ const LookingToPlay = ({
     pageNum,
     loading,
   } = useFriendsPlay();
-  const [selectedGender, setSelectedGender] = useState<string[]>([]);
+  const [selectedGender, setSelectedGender] = useState<string[]>([defaultGender]);
   const [ageRange, setAgeRange] = useState<number[]>([]);
   const [ratingRange, setRatingRange] = useState<number[]>([]);
   const [searchText, setSearchText] = useState<string>('');
@@ -85,7 +85,7 @@ const LookingToPlay = ({
 
   // Reset filter on screen change.
   useEffect(() => {
-    setSelectedGender([]);
+    setSelectedGender([defaultGender]);
     setAgeRange([]);
     setRatingRange([]);
     setSliderValue(SliderValues.DEFAULT);

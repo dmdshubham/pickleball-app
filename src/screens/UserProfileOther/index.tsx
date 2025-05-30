@@ -214,11 +214,11 @@ const UserProfileOther = ({}) => {
   const onClickMessage = async () => {
     if (isBlocked) {
       ShowGlobalToast(
-        'Labels.toast.canNotChat', 
+        'Labels.toast.canNotChat',
         ToastEnumType.error,
         Durations.High,
         ToastEnumType.modal,
-    );
+      );
     } else if (userData?.is_friend) {
       createChatRoom();
     } else {
