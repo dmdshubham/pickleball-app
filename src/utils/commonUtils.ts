@@ -999,6 +999,10 @@ export const getPickupGameFormat = (formatId?: number) => {
       return BracketFormatEnum.SCRAMBLE;
     case 2:
       return BracketFormatEnum.ROUND_ROBIN;
+    case 3:
+      return BracketFormatEnum.KING_OF_THE_COURT;
+    case 4:
+      return BracketFormatEnum.DUPR_RATING_SESSION;
     default:
       return BracketFormatEnum.SCRAMBLE;
   }

@@ -905,6 +905,7 @@ export const CountInt = {
   count5: 5,
   count6: 6,
   count7: 7,
+  count8: 8,
   count9: 9,
   count10: 10,
   count11: 11,

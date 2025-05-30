@@ -520,6 +520,7 @@ const GameDetails = () => {
               isEdit: true,
               gameId: gameId,
               routeFrom: routeFrom,
+              bracket_format_id: pickupGameInfo?.bracket_format_id,
             });
           } else {
             navigate(screens.CREATE_AND_PLAY, {

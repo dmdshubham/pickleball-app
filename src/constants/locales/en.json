@@ -1128,7 +1128,9 @@
       "recordDoubles": "Compete with 4 players in a match making up 2 teams.",
       "recordGameEmptyMessage": "No record results matche available. Unplayed matches are automatically deleted once the game is completed.",
       "changeYourResponse": "Change your response",
-      "waitingOthers": "Waiting for others to confirm..."
+      "waitingOthers": "Waiting for others to confirm...",
+      "kingOfTheCourt":"King of the court",
+      "DUPRRattingSession":"DUPR Ratting Session"
     },
     "toast": {
       "success": "Success",

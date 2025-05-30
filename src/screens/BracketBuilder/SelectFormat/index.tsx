@@ -10,6 +10,7 @@ import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { selectFormatStyles } from './styles';
 import ComingSoonModal from '@components/ComingSoonModal';
+import { CountInt } from '@constants/common';
 
 type SelectFormatRoutProps = RouteProp<RootStackParamList, 'SelectFormat'>;
 
@@ -24,18 +25,26 @@ const SelectFormat = () => {
       case BracketFormatEnum.SCRAMBLE:
         navigate(screens.CREATE_AND_PLAY, {
           gameFormatId: id,
+          bracket_format_id: CountInt.count4,
         });
         break;
       case BracketFormatEnum.ROUND_ROBIN:
         navigate(screens.CREATE_AND_PLAY, {
           gameFormatId: id,
+          bracket_format_id: CountInt.count4,
         });
         break;
       case BracketFormatEnum.KING_OF_THE_COURT:
-        setShowComingSoonModal(true);
+        navigate(screens.CREATE_AND_PLAY, {
+          gameFormatId: id,
+          bracket_format_id: CountInt.count8,
+        });
         break;
       case BracketFormatEnum.DUPR_RATING_SESSION:
-        setShowComingSoonModal(true);
+        navigate(screens.CREATE_AND_PLAY, {
+          gameFormatId: id,
+          bracket_format_id: CountInt.count9,
+        });
         break;
       case BracketFormatEnum.TEAM:
         setShowComingSoonModal(true);
@@ -64,6 +73,7 @@ const SelectFormat = () => {
           isEdit: false,
           gameFormatId: id,
           routeFrom: screens.BRACKET_BUILDER,
+          bracket_format_id: CountInt.count4,
         });
         break;
       case BracketFormatEnum.ROUND_ROBIN:
@@ -71,13 +81,24 @@ const SelectFormat = () => {
           isEdit: false,
           gameFormatId: id,
           routeFrom: screens.BRACKET_BUILDER,
+          bracket_format_id: CountInt.count4,
         });
         break;
       case BracketFormatEnum.KING_OF_THE_COURT:
-        setShowComingSoonModal(true);
+        navigate(screens.SCRAMBLE_BASIC_INFO, {
+          isEdit: false,
+          gameFormatId: id,
+          routeFrom: screens.BRACKET_BUILDER,
+          bracket_format_id: CountInt.count8,
+        });
         break;
       case BracketFormatEnum.DUPR_RATING_SESSION:
-        setShowComingSoonModal(true);
+        navigate(screens.SCRAMBLE_BASIC_INFO, {
+          isEdit: false,
+          gameFormatId: id,
+          routeFrom: screens.BRACKET_BUILDER,
+          bracket_format_id: CountInt.count9,
+        });
         break;
       case BracketFormatEnum.TEAM:
         setShowComingSoonModal(true);

@@ -93,6 +93,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   gameId: propGameId,
   gameFormatId: propGameFormatId,
   routeFrom: propRouteFrom,
+  bracket_format_id: propBracketFormatId,
 }) => {
   const { t } = useTranslation();
 
@@ -104,11 +105,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     gameId: routeGameId,
     gameFormatId: routeGameFormatId,
     routeFrom: routeRouteFrom,
+    bracket_format_id: routeBracketFormatId,
   } = route.params || {};
   const isEdit = propIsEdit ? propIsEdit : routeIsEdit;
   const gameId = propGameId ? propGameId : routeGameId;
   const gameFormatId = propGameFormatId ? propGameFormatId : routeGameFormatId;
   const routeFromName = propRouteFrom ? propRouteFrom : routeRouteFrom;
+  const bracketFormatId = propBracketFormatId
+    ? propBracketFormatId
+    : routeBracketFormatId;
+
   const [eventName, setEventName] = useState('');
   const [bracketType, setBracketType] = useState<string | number>(
     gameFormatId == CountInt.count1 ? CountInt.count7 : '',
@@ -118,7 +124,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [isWaitingList, setIsWaitingList] = useState(false);
   const [isPlayOff, setIsPlayOff] = useState(false);
   const [isPrivet, setIsPrivet] = useState(false);
-  const [countRating, setCountRating] = useState(false);
+  const [countRating, setCountRating] = useState(
+    gameFormatId === CountInt.count4,
+  );
   const [fromValue, setFromValue] = useState<number | string>('');
   const [toValue, setToValue] = useState<number | string>('');
   const [repeatValue, setRepeatValue] = useState<string | number>('');
@@ -445,7 +453,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     }
 
     const data = {
-      bracket_format_id: CountInt.count4, // TODO : It is static "4" for Scramble and Round robin
+      bracket_format_id: bracketFormatId, // TODO : It is static "4" for Scramble and Round robin
       format_id: bracketType,
       name: eventName,
       gender: gender,
@@ -491,7 +499,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     } else {
       const notChangedDateData = {
         category_id: CountInt.count1,
-        bracket_format_id: CountInt.count4, // TODO : It is static "4" for Scramble and Round robin
+        bracket_format_id: bracketFormatId, // TODO : It is static "4" for Scramble and Round robin
         format_id: bracketType,
         name: eventName,
         gender: gender,
@@ -531,7 +539,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     setIsWaitingList(false);
     setIsPlayOff(false);
     setIsPrivet(false);
-    setCountRating(false);
+    setCountRating(gameFormatId === CountInt.count4);
     setFromValue('');
     setToValue('');
     setRepeatValue('');
@@ -727,7 +735,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             content={
               pickupGameFormatId == CountInt.count1
                 ? 'Labels.scramble.scrambleTitle'
-                : 'Labels.scramble.roundRobin'
+                : pickupGameFormatId === CountInt.count3
+                  ? 'Labels.brackets.kingOfTheCourt'
+                  : pickupGameFormatId === CountInt.count4
+                    ? 'Labels.brackets.DUPRRattingSession'
+                    : 'Labels.scramble.roundRobin'
             }
             fontFamily={Fonts.workSansSemiBold}
             fontSize={FontSizes.fontLarge2}
@@ -750,7 +762,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               inputStyle={styles.inputStyle}
             />
           </View>
-          {pickupGameFormatId == CountInt.count2 ? (
+          {pickupGameFormatId != CountInt.count1 ? (
             <>
               <Text
                 content={'Labels.scramble.bracketType'}
@@ -888,7 +900,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
           <CustomeDropDown
             data={
-              pickupGameFormatId == CountInt.count2
+              pickupGameFormatId != CountInt.count2
                 ? roundRobinMaxPlayerData
                 : scrambleMaxPlayerData
             }
@@ -1132,16 +1144,18 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               onChangeToggle={allowPlayerToScoreToggle}
             />
           </View>
-          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
-            <Text
-              style={styles.normalText}
-              content={'Labels.scramble.countDuprRating'}
-            />
-            <ToggleSwitch
-              isToggled={countRating}
-              onChangeToggle={onCountRatingToggle}
-            />
-          </View>
+          {pickupGameFormatId !== CountInt.count4 ? (
+            <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+              <Text
+                style={styles.normalText}
+                content={'Labels.scramble.countDuprRating'}
+              />
+              <ToggleSwitch
+                isToggled={countRating}
+                onChangeToggle={onCountRatingToggle}
+              />
+            </View>
+          ) : null}
         </ScrollView>
         <View style={styles.footerBg}>
           <OnboardingFooter

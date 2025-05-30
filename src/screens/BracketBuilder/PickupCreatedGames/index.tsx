@@ -252,17 +252,30 @@ const PickupCreatedGames = () => {
           />
         );
       case BracketBuilderEnum.POOLS:
-        return (
-          <BracketPools
-            gameFormatId={gameFormatId}
-            gameId={gameId}
-            gameDayId={activeGameDayData?.UUID}
-            setGameDayData={setActiveGameDayData}
-            gameFormatTypeId={pickupGameData?.pickup_game?.format_id}
-          />
-        );
-      case BracketBuilderEnum.COURTS:
-        return <BracketCourtList />;
+        if (
+          gameFormatId === CountInt.count2 ||
+          gameFormatId === CountInt.count1
+        ) {
+          return (
+            <BracketPools
+              gameFormatId={gameFormatId}
+              gameId={gameId}
+              gameDayId={activeGameDayData?.UUID}
+              setGameDayData={setActiveGameDayData}
+              gameFormatTypeId={pickupGameData?.pickup_game?.format_id}
+            />
+          );
+        } else {
+          return (
+            <BracketCourtList
+              gameFormatId={gameFormatId}
+              gameId={gameId}
+              gameDayId={activeGameDayData?.UUID}
+              setGameDayData={setActiveGameDayData}
+              gameFormatTypeId={pickupGameData?.pickup_game?.format_id}
+            />
+          );
+        }
       case BracketBuilderEnum.MATCHES:
         return (
           <MatchesList
@@ -535,11 +548,14 @@ const PickupCreatedGames = () => {
               bracketBuilderStyles.headerContainerStyle
             }
             onPressDate={onPressDate}
-            tabs={
-              gameFormatId == CountInt.count2 || gameFormatId == CountInt.count1
-                ? filterRoundRobinTabs
-                : tabsWithKingOfCourt
-            }
+            // Temporary commented
+            // tabs={
+            //   gameFormatId == CountInt.count2 || gameFormatId == CountInt.count1
+            //     ? filterRoundRobinTabs
+            //     : tabsWithKingOfCourt
+            // }
+            tabs={filterRoundRobinTabs}
+            gameFormatId={gameFormatId}
             onTabPress={handleTabPress}
             activeTabId={activeTabId}
             disabled={
