@@ -81,8 +81,6 @@
     "react": "18.2.0",
     "react-i18next": "^15.0.2",
     "react-native": "0.74.2",
-    "react-native-adjust": "^5.0.2",
-    "react-native-adjust-oaid": "^5.0.2",
     "react-native-app-auth": "^8.0.2",
     "react-native-audio-recorder-player": "^3.6.10",
     "react-native-background-fetch": "^4.2.5",
@@ -128,6 +126,7 @@
     "react-native-webview": "^13.10.5",
     "react-redux": "^9.1.2",
     "redux-persist": "^6.0.0",
+    "rn-wave-bottom-bar": "^2.2.36",
     "tz-lookup": "^6.1.25"
   },
   "devDependencies": {
