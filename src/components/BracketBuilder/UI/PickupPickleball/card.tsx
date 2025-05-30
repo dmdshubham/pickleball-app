@@ -13,7 +13,7 @@ const Card: React.FC<CardProps> = ({ data, handlePress, style }) => {
   return (
     <TouchableOpacity
       onPress={handlePress}
-      style={[styles.cardBorder, styles.cardContainer, style]}>
+      style={[globalStyles.cardBorder, styles.cardContainer, style]}>
       {CardIcon ? (
         <CardIcon
           color={Color.arcticLime}
