@@ -48,17 +48,16 @@ import { FindNewFriendsProps } from './types';
 import InviteManuallyModal from '@screens/UserProfile/component/InviteManuallyModal';
 import useManualInvite from '@screens/UserProfile/hooks/useManualInvite';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { errorMessage } from '@constants/errorMessage';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
-
+import { defaultGender } from '../../../data/DummyDataList';
 const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const isGuestLogin = isGuestUser();
   const { t } = useTranslation();
-  const [selectedGender, setSelectedGender] = useState<string[]>([]);
+  const [selectedGender, setSelectedGender] = useState<string[]>([defaultGender]);
   const [ageRange, setAgeRange] = useState<number[]>([]);
   const [ratingRange, setRatingRange] = useState<number[]>([]);
   const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
@@ -213,11 +212,13 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
         <FlatList
           style={globalStyles.marginTop16}
           data={pickleballPlayerData ?? []}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={globalStyles.paddingBottom64}
           renderItem={({ item }) => (
             <ProfileStatusCard
               item={changeFriendObj(
                 item,
-                getStatusNameById(item.playing_status),
+                getStatusNameById(2),
                 true,
               )}
               onCardPress={() => openUserDetails(item)}
@@ -231,11 +232,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
           }
           onMomentumScrollBegin={resetMomentumFlag}
           ListFooterComponent={() =>
-            loadingMore ? (
-              <PaginationFooter />
-            ) : (
-              <View style={globalStyles.listBottomLargeView} />
-            )
+            loadingMore ? <PaginationFooter /> : null
           }
           keyExtractor={(_, index) => index?.toString()}
           onEndReached={handleLoadMore}
@@ -283,9 +280,6 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
       sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
     }
   };
-  const mapViewContent = () => {
-    return null;
-  };
 
   return (
     <View style={styles.container}>
@@ -305,7 +299,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
       />
 
       <View style={styles.marginTop24}>
-        {isListView ? listViewContent() : mapViewContent()}
+        {listViewContent()}
 
         {showGuestModal ? (
           <SignUpModal handleClose={() => setShowGuestModal(false)} />

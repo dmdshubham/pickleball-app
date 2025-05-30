@@ -38,6 +38,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { getCurrentPosition, getUserAddress } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
+import { useIsFocused } from '@react-navigation/native';
 
 const InvitePlayers = ({
   route,
@@ -45,7 +46,7 @@ const InvitePlayers = ({
   route: { params: { userId: number; gameId: string; gameDayId: string } };
 }) => {
   const { gameId, gameDayId } = route.params;
-
+  const isFocused = useIsFocused();
   const { getPickupGameData } = useGetPickupGameDetails();
   const dispatch = useDispatch();
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
@@ -264,7 +265,9 @@ const InvitePlayers = ({
   };
   return (
     <CommonSafeAreaView style={friendListStyles.safeAreaContainer}>
-      <ActivityIndicatorComponent visible={loading} />
+      {loading && isFocused && (
+        <ActivityIndicatorComponent visible={loading && isFocused} />
+      )}
       <View style={playerSearchModalStyles.safeAreaStyles}>
         <View style={friendListStyles.searchContainer}>
           <View style={playerSearchModalStyles.inputContainer}>

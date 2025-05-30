@@ -179,7 +179,8 @@
       "grabPaddle": "Better grab a paddle and fix that! ",
       "youAreFree": "Looks like you're free...",
       "comingSoon": "Coming Soon",
-      "comingSoonDesc": "Exciting updates are on the way! Stay tuned for something new."
+      "comingSoonDesc": "Exciting updates are on the way! Stay tuned for something new.",
+      "textAlerts": "Text Alerts"
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -286,7 +287,9 @@
       "showCityToPublic": "Show city to public",
       "country": "Country",
       "state": "State",
+      "province": "Province",
       "zip": "Zip",
+      "postal": "Postal",
       "selfRating": "Self Rating"
     },
     "ratings": {
@@ -691,6 +694,9 @@
       "self": "Self",
       "noRatingInShort": "NR",
       "ghostMode": "Ghost Mode",
+      "promotionEmail": "Promotion Email",
+      "partnerEmail": "Pickleball.com Partner Emails",
+      "communicationPreferences": "Communication Preferences",
       "ghostModeMsg": "Stay hidden from searches. Connect via invite link. Visible only to friends and on game days.",
       "ghostModeOnMsg": "Copy the link below and paste it in a text or email to send as a friend request. This is the only way to invite friends while in ghost mode. ",
       "expireLink": "This link expires after 48 hours.",
@@ -1122,7 +1128,9 @@
       "recordDoubles": "Compete with 4 players in a match making up 2 teams.",
       "recordGameEmptyMessage": "No record results matche available. Unplayed matches are automatically deleted once the game is completed.",
       "changeYourResponse": "Change your response",
-      "waitingOthers": "Waiting for others to confirm..."
+      "waitingOthers": "Waiting for others to confirm...",
+      "kingOfTheCourt":"King of the court",
+      "DUPRRattingSession":"DUPR Ratting Session"
     },
     "toast": {
       "success": "Success",
@@ -1291,6 +1299,8 @@
     "sentRequestSuccess": "Friend requuest sent successfully!",
     "deleteConfirmation": "Are you sure you want to delete this pickup game?",
     "deleteDescription": "All played games days cannot be deleted. Would you like to delete all future, unplayed, game days and mark this pickup game as deleted so it's not available anymore.",
-    "areYouSureToOptOut": "Opting out a player will reset pools settings. To add them back, you'll need to lock out pools and manually add them again. "
+    "areYouSureToOptOut": "Opting out a player will reset pools settings. To add them back, you'll need to lock out pools and manually add them again.",
+    "profileAccessDenied":"You cannot access the user profile because they are in ghost mode.",
+    "copiedToClipboard":"Copied to clipboard"
   }
 }

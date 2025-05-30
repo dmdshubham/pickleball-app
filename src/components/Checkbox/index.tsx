@@ -1,5 +1,5 @@
 import React from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View, ViewStyle } from 'react-native';
 import CheckBox from '@react-native-community/checkbox';
 import {
   Alignment,
@@ -14,13 +14,14 @@ import {
 import Text from '../Text';
 
 export interface CheckBoxProp {
-  title: string;
+  title: string | JSX.Element;
   color?: Color;
   size?: FontSizes;
   intialState: boolean;
   testID?: string;
   value: boolean;
   callBack: (title: string, state: boolean) => void;
+  checkboxStyle?: ViewStyle;
 }
 
 const RNCheckBox = (checkBox: CheckBoxProp) => (
@@ -29,14 +30,16 @@ const RNCheckBox = (checkBox: CheckBoxProp) => (
       value={checkBox?.value}
       boxType="square"
       onValueChange={(selected: boolean) => {
-        checkBox.callBack(checkBox.title, selected);
+        if (typeof checkBox.title === 'string') {
+          checkBox.callBack(checkBox.title, selected);
+        }
       }}
-      style={styles.checkbox}
+      style={[styles.checkbox, checkBox.checkboxStyle]}
       tintColors={{ true: Color.arcticLime, false: Color.lightGrey }}
       onCheckColor={Color.arcticLime}
       onTintColor={Color.arcticLime}
     />
-    {checkBox?.title && (
+    {typeof checkBox?.title === 'string' ? (
       <View style={styles.label}>
         <Text
           content={checkBox?.title}
@@ -44,6 +47,8 @@ const RNCheckBox = (checkBox: CheckBoxProp) => (
           fontSize={FontSizes.fontSmall2}
         />
       </View>
+    ) : (
+      checkBox?.title
     )}
   </View>
 );

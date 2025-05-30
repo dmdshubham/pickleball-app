@@ -39,6 +39,7 @@ import BracketsNavigator from './BracketsNavigator';
 import ComingSoonModal from '@components/ComingSoonModal';
 import MyScheduleScreen from '@screens/MySchedule';
 import MyGroupNavigator from './MyGroupNavigator';
+import { BottomFabBar } from 'rn-wave-bottom-bar';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -136,10 +137,21 @@ const TabNavigator = () => {
         initialRouteName="Home"
         screenOptions={({ route }) => ({
           headerShown: false,
-          tabBarActiveBackgroundColor: Color.transparent,
+          tabBarActiveBackgroundColor: Color.tabBlack,
           tabBarStyle: styles.mainTabbarStyle,
           tabBarHideOnKeyboard: true,
-        })}>
+        })}
+        tabBar={props => (
+          <BottomFabBar
+            mode={'default'}
+            bottomBarContainerStyle={styles.bottomWaveBar}
+            springConfig={styles.springConfig}
+            focusedButtonStyle={{
+              backgroundColor: Color.arcticLime,
+            }}
+            {...props}
+          />
+        )}>
         <Tab.Screen
           name={HOME_FEED}
           component={HomeStackNavigator}

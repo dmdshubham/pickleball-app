@@ -446,6 +446,7 @@ const Courts = ({
                     isCurrentLocationMarker={false}
                     setLocation={setLocation}
                     handleLocationSelect={handleLocationSelect}
+                    mapStyle={globalStyles.marginBottom64}
                   />
                 </View>
               </View>

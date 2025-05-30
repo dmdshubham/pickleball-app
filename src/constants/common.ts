@@ -94,7 +94,7 @@ export enum Color {
   redLogo = '#F63D68',
   notificationUnreadBg = 'rgba(217, 245, 24, 0.10)',
   swipeGreen = '#087443',
-  swipeRed = '#BC1B06'
+  swipeRed = '#BC1B06',
 }
 
 export enum POSITION {
@@ -379,6 +379,12 @@ export enum Alignment {
   auto = 'auto',
 }
 
+export enum textDecorationLine {
+  underline = 'underline',
+  lineThrough = 'line-through',
+  none = 'none',
+}
+
 export enum Orientation {
   horizontal = 'horizontal',
   vertical = 'vertical',
@@ -457,6 +463,7 @@ export enum Height {
   height64 = 64,
   height70 = 70,
   height80 = 80,
+  height85 = 85,
   height95 = 95,
   height100 = 100,
   height120 = 120,
@@ -695,6 +702,7 @@ export enum SliceNames {
   ghostModeFriendsRequest = 'ghostModeFriendsRequest',
   connectByFriendsRequest = 'connectByFriendsRequest',
   manualInvite = 'manualInvite',
+  tinyUrl = 'tinyUrl',
 }
 
 export enum GameType {
@@ -759,7 +767,7 @@ export const SkillLevelRange = [
   },
 ];
 
-export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone API.
+export const ZoneLimit = 20; // Zone limit, zones we need to fetch from getZone API.
 
 export const MapRadius = SliderValues.DEFAULT;
 export const METERS_TO_KILOMETERS = 0.001; // 1 km = 1000 m
@@ -897,6 +905,7 @@ export const CountInt = {
   count5: 5,
   count6: 6,
   count7: 7,
+  count8: 8,
   count9: 9,
   count10: 10,
   count11: 11,

@@ -5,13 +5,14 @@ import { Labels } from '@constants/labels';
 import ScheduleIcon from '@assets/images/ScheduleIcon';
 import { Game } from '@screens/MySchedule/Types';
 import moment from 'moment';
-import { GAME_DETAILS } from '@constants/screens';
+import { GAME_DETAILS, RECORD_YOUR_GAMES, SCHEDULE } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { RootState } from '@redux/store';
 import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import PrivetGameIcon from '@assets/images/privetGameIcon';
 import Text from '@components/Text';
+import { CountInt } from '@constants/common';
 
 const ScheduleCard: React.FC<Game> = item => {
   const date = moment.utc(item?.start_time).format('D');
@@ -26,12 +27,22 @@ const ScheduleCard: React.FC<Game> = item => {
     return !isGuestLogin && userData?.uuid === organizerUuid;
   };
   const handleGoGameDetails = () => {
-    navigate(GAME_DETAILS, {
-      gameId: item?.game_id,
-      isOrganizer: isUserOrganizer(item?.organizer_uuid),
-      gameDayId: item?.game_day_id,
-      categoryId: item?.category_id,
-    });
+    if (item?.category_id === CountInt.count3) {
+      navigate(RECORD_YOUR_GAMES, {
+        routeFrom: SCHEDULE,
+        recordGameId: item?.game_id,
+        recordGameType:
+          item?.format_id === CountInt.count1 ? 'Doubles' : 'Singles',
+        isOrganizer: isUserOrganizer(item?.organizer_uuid),
+      });
+    } else {
+      navigate(GAME_DETAILS, {
+        gameId: item?.game_id,
+        isOrganizer: isUserOrganizer(item?.organizer_uuid),
+        gameDayId: item?.game_day_id,
+        categoryId: item?.category_id,
+      });
+    }
   };
 
   return (

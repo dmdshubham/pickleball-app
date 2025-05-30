@@ -77,7 +77,6 @@ const AdvertiseView = ({
             titleStyle,
           ]}
           ellipsizeMode={EllipsizeMode.TAIL}
-          allowFontScaling={false}
           numberOfLines={CountInt.count1}
         />
       </View>

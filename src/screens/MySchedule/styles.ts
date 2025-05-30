@@ -39,4 +39,7 @@ export default StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
+  contentContainerStyle: {
+    paddingBottom: Spacing.xxxxLarge3,
+  },
 });

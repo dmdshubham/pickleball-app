@@ -1,6 +1,4 @@
-import { TouchableOpacity, View } from 'react-native';
-import { InputProps } from '../types';
-import InputBox from './InputBox';
+import { TouchableOpacity, View, ViewStyle } from 'react-native';
 import { styles } from '../styles';
 import { Color } from '@constants/common';
 import CheckYello from '@assets/images/checkYellow';
@@ -13,8 +11,13 @@ const CheckBox = ({
   editProfile,
   content,
   style,
+  checkboxStyle,
 }: {
+  editProfile?: boolean;
+  content?: string | JSX.Element;
+  style?: ViewStyle;
   isChecked: boolean;
+  checkboxStyle?: ViewStyle;
   setIsChecked: (isChecked: boolean) => void;
 }) => {
   return (
@@ -25,6 +28,7 @@ const CheckBox = ({
         style={[
           [
             styles.check,
+            checkboxStyle,
             editProfile ? { height: 16, width: 16, borderRadius: 5 } : null,
           ],
           {
@@ -33,10 +37,14 @@ const CheckBox = ({
         ]}>
         {isChecked ? <CheckYello editProfile color={Color.arcticLime} /> : null}
       </TouchableOpacity>
-      <Text
-        content={content ?? 'Labels.onboarding.showCityToPublic'}
-        style={globalStyles.secondaryText}
-      />
+      {typeof content === 'string' ? (
+        <Text
+          content={content ?? 'Labels.onboarding.showCityToPublic'}
+          style={globalStyles.secondaryText}
+        />
+      ) : (
+        content
+      )}
     </View>
   );
 };

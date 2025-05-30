@@ -350,7 +350,7 @@ const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
         </TouchableOpacity>
       </View>
       <FlatList
-        contentContainerStyle={globalStyles.marginTop16}
+        contentContainerStyle={[globalStyles.marginTop16, styles.gameListStyle]}
         style={styles.marginBottom200}
         data={data ?? []}
         renderItem={renderGame}
@@ -368,16 +368,19 @@ const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
 
   const mapViewContent = () => {
     return (
-      <CustomMap
-        location={location}
-        radius={MapRadius}
-        courts={data || []}
-        showBottomSheet={true}
-        favCourtIds={[]}
-        isFullScreenMap={true}
-        type={CourtViewType.GAME}
-        isCurrentLocationMarker={false}
-      />
+      <View style={globalStyles.flex1}>
+        <CustomMap
+          location={location}
+          radius={MapRadius}
+          courts={data || []}
+          showBottomSheet={true}
+          favCourtIds={[]}
+          isFullScreenMap={true}
+          type={CourtViewType.GAME}
+          isCurrentLocationMarker={false}
+          mapStyle={globalStyles.marginBottom64}
+        />
+      </View>
     );
   };
 

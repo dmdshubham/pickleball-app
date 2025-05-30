@@ -233,6 +233,7 @@ export const bracketBuilderStyles = StyleSheet.create({
   cardContainerStyle: {
     paddingTop: Spacing.medium1,
     paddingVertical: Spacing.large2,
+    paddingBottom:Spacing.xxxxLarge3
   },
   width90Percentage: {
     width: Percentages.percent90,

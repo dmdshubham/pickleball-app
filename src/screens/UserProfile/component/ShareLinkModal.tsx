@@ -4,6 +4,9 @@ import { styles } from './styles';
 import { ShareModalProps } from './types';
 import InviteLink from '@components/InviteLink';
 import ModalView from '@components/ModalView';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@redux/store';
+import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 
 const ShareLinkModal = ({
   isSheetVisible,
@@ -11,13 +14,18 @@ const ShareLinkModal = ({
   title,
   link,
 }: ShareModalProps) => {
+  const dispatch = useDispatch<AppDispatch>();
+  const onClosePopup = () => {
+    dispatch(clearShareUrl());
+    setSheetVisible(false)
+  }
   return (
     <ModalView
       visible={isSheetVisible}
-      onRequestClose={() => setSheetVisible(false)}
+      onRequestClose={onClosePopup}
       showBlurBackground={true}
       animation="fade">
-      <TouchableWithoutFeedback onPress={() => setSheetVisible(false)}>
+      <TouchableWithoutFeedback onPress={onClosePopup}>
         <View style={styles.overlay}>
           <View style={styles.shareContainer}>
             <InviteLink

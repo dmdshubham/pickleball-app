@@ -795,6 +795,8 @@ export const GenderOptions = [
   { name: 'Womens', id: 'F' },
 ];
 
+export const defaultGender = 'Any';
+
 export const scrambleRepeatDummyData = [
   { label: 'Everyday', value: 'Everyday' },
   { label: 'Every Week', value: 'Every week' },

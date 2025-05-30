@@ -4,8 +4,6 @@ import { InviteLinkProps } from './types';
 import Text from '@components/Text';
 import { styles } from './styles';
 import {
-  Alignment,
-  Color,
   Fonts,
   FontSizes,
   FontWeight,
