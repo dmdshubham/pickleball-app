@@ -81,7 +81,7 @@ const InviteFriendsGroupContact = () => {
   return (
     <SafeAreaView style={styles.safeAreaContianer}>
       {inviteLoading && (
-        <ActivityIndicatorComponent withModal={false} visible={inviteLoading} />
+        <ActivityIndicatorComponent withModal={true} visible={inviteLoading} />
       )}
       <KeyboardAvoidingView
         style={globalStyles.flex1}
