@@ -276,6 +276,7 @@ const CustomMap = ({
           clusterColor={Color.green}
           animationEnabled>
           <Marker
+            cluster={false}
             coordinate={{
               latitude: userCurrentLocation?.latitude ?? 0,
               longitude: userCurrentLocation?.longitude ?? 0,
