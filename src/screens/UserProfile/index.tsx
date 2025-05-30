@@ -115,6 +115,7 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { ScanQrResponseTypes } from '../../types/common';
 import * as screens from '@constants/screens';
+import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -148,13 +149,16 @@ const UserProfile = ({}) => {
   const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
     number | null
   >(null);
-
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
   const [successJoinGameContent, setSuccessJoinGameContent] =
     useState<string>('');
   const [joinedGameResponse, setJoinedGameResponse] = useState();
+  const { generateTinyUrl, shareUrl } = useTinyUrl();
+  const { customerInfo } = useRevenueCatHook();
+  const activeSubscriptions = customerInfo?.activeSubscriptions || [];
+  const isSubscribed = activeSubscriptions.length > 0;
 
   useEffect(() => {
     if (userId && !isLoggedinUser) {
@@ -225,8 +229,14 @@ const UserProfile = ({}) => {
     id && getUserProfileDetails(id);
   }, [isFocused, userId]);
 
+  useEffect(() => {
+    if (shareUrl) {
+      setShareModal(true);
+    }
+  }, [shareUrl]);
+
   const onPressShare = async () => {
-    setShareModal(true);
+    generateTinyUrl({ url: `${UserProfileLink}${userId}` });
   };
 
   const onPressBlockedAccount = () => {
@@ -567,14 +577,15 @@ const UserProfile = ({}) => {
                   />
                 </View>
               )}
-
-              <AdvertiseView
-                customStyle={[
-                  styles.adViewContainer,
-                  { height: Spacing.xxxLarge3 },
-                ]}
-                titleStyle={styles.adTitle}
-              />
+              {!isSubscribed ? (
+                <AdvertiseView
+                  customStyle={[
+                    styles.adViewContainer,
+                    { height: Spacing.xxxLarge3 },
+                  ]}
+                  titleStyle={styles.adTitle}
+                />
+              ) : null}
               <MenuOptionItem
                 label={Labels.myAccount.settings}
                 icon={<SettingIcon />}
@@ -636,7 +647,7 @@ const UserProfile = ({}) => {
       <ShareLinkModal
         isSheetVisible={shareModal}
         setSheetVisible={setShareModal}
-        link={`${UserProfileLink}${userId}`}
+        link={shareUrl}
         title={Labels.contacts.shareYourProfile}
       />
       {userData?.uuid && (

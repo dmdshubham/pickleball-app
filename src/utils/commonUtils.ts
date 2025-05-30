@@ -42,6 +42,7 @@ import {
   CountString,
   ToastEnumType,
   Durations,
+  TimeInSeconds,
 } from '@constants/common';
 import {
   AlertBoxProps,
@@ -292,12 +293,12 @@ export const checkValidField = ({
   updateUserDetails,
 }: ValidationProps) => {
   const completeAllFields = () => {
-    alertBox({
-      title: Labels.toast.error,
-      message: Labels.InputFieldError.ENTER_ALL_REQUIRED_FIELDS,
-      cancel: false,
-      onOkClick: () => {},
-    });
+    ShowGlobalToast(
+      'InputFieldError.ENTER_ALL_REQUIRED_FIELDS',
+      ToastEnumType.error,
+      TimeInSeconds.TIME_1000,
+      ToastEnumType.modal,
+    );
   };
   switch (true) {
     case emailVal?.trim() === '':
@@ -766,7 +767,7 @@ export const checkIsLoginUser = (id: string) => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
-  if (userData?.uuid === id) {
+  if (userData?.uuid.toLowerCase() === id.toLowerCase()) {
     return true;
   } else {
     return false;
@@ -998,6 +999,10 @@ export const getPickupGameFormat = (formatId?: number) => {
       return BracketFormatEnum.SCRAMBLE;
     case 2:
       return BracketFormatEnum.ROUND_ROBIN;
+    case 3:
+      return BracketFormatEnum.KING_OF_THE_COURT;
+    case 4:
+      return BracketFormatEnum.DUPR_RATING_SESSION;
     default:
       return BracketFormatEnum.SCRAMBLE;
   }
@@ -1211,4 +1216,23 @@ export const extractAddress = (item: object) => {
 export function maskPhone(phone: string): string {
   const lastFour = phone.slice(-4);
   return `*** *** ${lastFour}`;
+}
+
+export const isHomeFeedAd = (adDetails: any) => {
+  const dimensionRatio = adDetails.width / adDetails.height;
+  const homeFeedMinRatio = 1
+  const homeFeedMaxRatio = 1.5
+  if(dimensionRatio >= homeFeedMinRatio && dimensionRatio < homeFeedMaxRatio){
+    return true;
+  }
+  return false;
+}
+
+export const isNewsFeedAd = (adDetails: any) => {
+  const dimensionRatio = adDetails.width / adDetails.height;
+  const newsFeedMinRatio = 5
+  if(dimensionRatio >= newsFeedMinRatio){
+    return true;
+  }
+  return false;
 }

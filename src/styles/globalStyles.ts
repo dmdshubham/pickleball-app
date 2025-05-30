@@ -283,7 +283,13 @@ const globalStyles = StyleSheet.create({
   },
   bgBlack:{
     backgroundColor: Color.black 
-  }
+  },
+  paddingBottom64:{
+    paddingBottom:Height.height64
+  },
+    marginBottom64: {
+    marginBottom: Height.height64
+  },
 });
 
 export default globalStyles;

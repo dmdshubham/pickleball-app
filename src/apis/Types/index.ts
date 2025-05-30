@@ -172,3 +172,8 @@ export interface FriendsApiParam {
   limit?: number;
   filterParam?: string;
 }
+
+export interface TinyUrlApiParams {
+  url: string;
+  expire?: number  // expire parameter is seconds after that url should expire.
+}

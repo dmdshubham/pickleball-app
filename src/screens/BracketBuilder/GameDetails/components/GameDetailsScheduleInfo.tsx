@@ -16,6 +16,7 @@ import {
   IconSize,
   Opacity,
   Spacing,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import {
@@ -27,6 +28,8 @@ import {
 import {
   CalendarImg,
   CopyIcon,
+  DuprRatingIcon,
+  KingOfCourtIcon,
   Location_marker,
   RoundRobinIcon,
   ScrambleIcon,
@@ -44,6 +47,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import {
   GameInvitationsTypeProps,
   GetPickupGameTypes,
+  GroupLocation,
 } from '../../../../types/common';
 import { styles } from './styles';
 import { ScheduleGameDayPicker } from './ScheduleGameComponent';
@@ -77,6 +81,7 @@ interface GameDetailsScheduleInfoProps {
     is_waiting: boolean;
   };
   isPastGameDay?: boolean;
+  locationDescription?: GroupLocation;
 }
 interface IconWithTextContentProps {
   content: string;
@@ -170,6 +175,7 @@ const GameDetailsScheduleInfo = ({
   scrollViewRef,
   isFocused,
   isPastGameDay,
+  locationDescription,
 }: GameDetailsScheduleInfoProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const [selectedTab, setSelectedTab] = useState<string>(
@@ -240,7 +246,12 @@ const GameDetailsScheduleInfo = ({
   const copyToClipboard = () => {
     if (gameDetails?.location_description) {
       Clipboard.setString(gameDetails?.location_description);
-      ShowGlobalToast(`Copied!`, ToastEnumType.success);
+      ShowGlobalToast(
+        'Alert.copiedToClipboard',
+        ToastEnumType.success,
+        Timeout.timeout0,
+        ToastEnumType.modal,
+      );
     }
   };
   const deviceTimezone = moment.tz.guess();
@@ -263,6 +274,22 @@ const GameDetailsScheduleInfo = ({
       case CountInt.count2:
         return (
           <RoundRobinIcon
+            style={styles.locationIconStyle}
+            height={IconSize.large4}
+            width={IconSize.large4}
+          />
+        );
+      case CountInt.count3:
+        return (
+          <KingOfCourtIcon
+            style={styles.locationIconStyle}
+            height={IconSize.large4}
+            width={IconSize.large4}
+          />
+        );
+      case CountInt.count4:
+        return (
+          <DuprRatingIcon
             style={styles.locationIconStyle}
             height={IconSize.large4}
             width={IconSize.large4}
@@ -329,7 +356,7 @@ const GameDetailsScheduleInfo = ({
         <>
           <View style={styles.infoTabContainer}>
             <IconWithTextContent
-              leftIconComponent={gameTypeIcon(gameDetails?.format_id)}
+              leftIconComponent={gameTypeIcon(gameDetails?.game_format_id)}
               content={getPickupGameFormat(gameDetails?.game_format_id)}
             />
             <IconWithTextContent
@@ -350,7 +377,7 @@ const GameDetailsScheduleInfo = ({
                 .tz(deviceTimezone)
                 .format(DateFormat.MMM_DD_h_mm_A_z)}`}
             />
-            {gameDetails?.location_description && (
+            {locationDescription && (
               <IconWithTextContent
                 leftIconComponent={
                   <Location_marker
@@ -359,9 +386,10 @@ const GameDetailsScheduleInfo = ({
                     style={styles.locationIconStyle}
                   />
                 }
-                content={gameDetails?.location_description}
+                content={locationDescription?.full_address}
                 rightIconComponent={<CopyIcon />}
                 onPressRightIcon={copyToClipboard}
+                numberOfLines={CountInt.count2}
               />
             )}
             <IconWithTextContent

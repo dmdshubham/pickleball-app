@@ -1,20 +1,15 @@
-import { Home_Ad } from '@assets/images';
-import { PAYWALL_OFFERINGS, ResizeMode, ToastEnumType } from '@constants/common';
-import { Image, Pressable } from 'react-native';
 import { styles } from './styles';
-import { usePaywall } from '@hooks/usePaywall';
+import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
+import AdView from '@components/AdView';
 
 const HomeAdBanner = () => {
+  const { homeFeedAds } = useGetAdvertise();
+  if (!homeFeedAds?.length) {
+    return null;
+  }
+  const { redirect_url, image_url } = homeFeedAds[0];
   return (
-    <Pressable 
-      //onPress={openAdButlerAd} //TODO: redirect this one to adbuteler add
-    >
-    <Image
-      style={styles.adImg}
-      source={Home_Ad}
-      resizeMode={ResizeMode.stretch}
-    />
-    </Pressable >
+    <AdView url={redirect_url} imageUrl={image_url} imageStyle={styles.adImg} />
   );
 };
 

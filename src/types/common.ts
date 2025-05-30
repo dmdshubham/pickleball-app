@@ -108,6 +108,7 @@ export interface CustomMapProps extends MapViewProps {
   setLocation?: () => void;
   handleLocationSelect?: () => void;
   type?: string;
+  mapStyle?: MapViewProps['style']
 }
 
 export interface DropDownListProps {
@@ -588,6 +589,7 @@ export interface GetPickupGameResponseTypes {
     user_status: string;
     is_waiting: boolean;
   }[];
+  location_details:GroupLocation
 }
 
 export interface EditPickupGameSuccessTypes {

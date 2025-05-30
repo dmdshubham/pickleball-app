@@ -320,6 +320,8 @@ export enum BracketBuilderEnum {
   ANY = 'Any',
   FINAL = 'final',
   INVITE = 'invite',
+  POOLS_TAB = 'Pools',
+  COURTS_TAB = 'Courts',
 }
 
 export enum BracketFormatEnum {
@@ -530,5 +532,5 @@ export enum NotificationsType {
   TODAY = 'Today',
   UNREAD = 'Unread',
   PAST = 'Past',
-  INVITE = 'Invite'
+  INVITE = 'Invite',
 }

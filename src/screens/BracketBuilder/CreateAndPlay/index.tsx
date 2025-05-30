@@ -111,7 +111,8 @@ const EditableRowWithIcon = ({
 
 const CreateAndPlay = () => {
   const route = useRoute<CreateAndPlayRouteProps>();
-  const { gameFormatId, isEdit, gameId, routeFromName } = route?.params;
+  const { gameFormatId, isEdit, gameId, routeFromName, bracket_format_id } =
+    route?.params;
   const [eventName, setEventName] = useState<string>(
     moment().format(DateFormat.MMM_DD_YYYY),
   );
@@ -120,7 +121,9 @@ const CreateAndPlay = () => {
   );
   const [location, setLocation] = useState<BracketCourtTypeProps>();
   const [isPrivate, setIsPrivate] = useState<boolean>(false);
-  const [countInDupr, setCountInDupr] = useState<boolean>(false);
+  const [countInDupr, setCountInDupr] = useState<boolean>(
+    gameFormatId === CountInt.count4,
+  );
   const [allowEnterScore, setAllowEnterScore] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false);
@@ -235,7 +238,7 @@ const CreateAndPlay = () => {
 
     const data = {
       category_id: CountInt.count2,
-      bracket_format_id: CountInt.count4, // TODO : It is static "4" for Scramble and Round robin
+      bracket_format_id: bracket_format_id, // TODO : It is static "4" for Scramble and Round robin
       game_format_id: pickupGameFormatId,
       format_id: bracketType,
       name: eventName,
@@ -334,7 +337,11 @@ const CreateAndPlay = () => {
             content={
               pickupGameFormatId == CountInt.count1
                 ? 'Labels.scramble.scrambleTitle'
-                : 'Labels.scramble.roundRobin'
+                : pickupGameFormatId === CountInt.count3
+                  ? 'Labels.brackets.kingOfTheCourt'
+                  : pickupGameFormatId === CountInt.count4
+                    ? 'Labels.brackets.DUPRRattingSession'
+                    : 'Labels.scramble.roundRobin'
             }
           />
           <Text
@@ -354,7 +361,7 @@ const CreateAndPlay = () => {
               parentStyle={{ marginBottom: Spacing.xxSmall }}
             />
           </View>
-          {pickupGameFormatId == CountInt.count2 ? (
+          {pickupGameFormatId != CountInt.count1 ? (
             <>
               <Text
                 content="Labels.scramble.bracketType"
@@ -429,11 +436,13 @@ const CreateAndPlay = () => {
               isToggled={allowEnterScore}
               onChangeToggle={setAllowEnterScore}
             />
-            <ToggleOptions
-              title="Labels.scramble.countDuprRating"
-              isToggled={countInDupr}
-              onChangeToggle={setCountInDupr}
-            />
+            {pickupGameFormatId !== CountInt.count4 ? (
+              <ToggleOptions
+                title="Labels.scramble.countDuprRating"
+                isToggled={countInDupr}
+                onChangeToggle={setCountInDupr}
+              />
+            ) : null}
           </View>
         </View>
       </ScrollView>

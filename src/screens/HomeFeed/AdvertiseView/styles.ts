@@ -9,6 +9,7 @@ import {
   Position,
   Spacing,
 } from '@constants/common';
+import { isiOS } from '@constants/platform';
 
 export const styles = StyleSheet.create({
   container: {
@@ -30,7 +31,7 @@ export const styles = StyleSheet.create({
   text: {
     marginLeft: Percentages.percent10,
     fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontSmall3,
+    fontSize: isiOS ? FontSizes.fontSmall5 : FontSizes.fontSmall3,
     lineHeight: Spacing.large3,
   },
 });

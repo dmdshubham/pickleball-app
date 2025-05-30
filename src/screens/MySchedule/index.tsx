@@ -114,6 +114,7 @@ const MyScheduleScreen = () => {
           sections={sections}
           extraData={data}
           style={EventTourneyStyles.container}
+          contentContainerStyle={styles.contentContainerStyle}
           ItemSeparatorComponent={() => <View style={styles.separatorView} />}
           keyExtractor={(item, index) =>
             `${item?.game_id}-${item?.game_day_id}`

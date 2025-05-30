@@ -2,8 +2,7 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { followService, unFollowService } from '@apis/Services/followService';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
-import { ToastEnumType } from '@constants/common';
-import { Status } from '@enums/ENUM';
+import { Durations, ToastEnumType } from '@constants/common';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { AxiosResponse } from 'axios';
 import { useState } from 'react';
@@ -21,6 +20,8 @@ const useFollowUser = () => {
       ShowGlobalToast(
         'Labels.toast.friendRequestSentSuccessfully',
         ToastEnumType.success,
+        Durations.High,
+        ToastEnumType.modal,
       );
       setLoading(false);
       return response;

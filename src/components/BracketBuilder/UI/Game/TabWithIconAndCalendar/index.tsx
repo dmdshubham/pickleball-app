@@ -29,6 +29,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   disabledLeftArrow,
   disabledRightArrow,
   onPressInvite,
+  gameFormatId,
 }) => {
   const isIncludeInvite = tabs.some(
     val => val.id === BracketBuilderEnum.INVITE,
@@ -130,7 +131,14 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
               </View>
             )}
             <Text
-              content={tab.label}
+              content={
+                tab.label == BracketBuilderEnum.POOLS_TAB
+                  ? gameFormatId == CountInt.count2 ||
+                    gameFormatId == CountInt.count1
+                    ? tab.label
+                    : BracketBuilderEnum.COURTS_TAB
+                  : tab.label
+              }
               style={[
                 styles.tabLabel,
                 activeTabId === tab.id && styles.activeTabLabel,

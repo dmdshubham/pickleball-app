@@ -244,6 +244,7 @@ const LookingToPlay = ({
             <View style={[globalStyles.flex1, globalStyles.marginTop16]}>
               {isListView ? (
                 <FlatList
+                  contentContainerStyle={globalStyles.paddingBottom64}
                   data={
                     friendsLookingToPlayData
                       ? friendsLookingToPlayData?.data
@@ -254,6 +255,7 @@ const LookingToPlay = ({
                       ? friendsLookingToPlayData?.data
                       : []
                   }
+                  showsVerticalScrollIndicator={false}
                   renderItem={({ item }) => (
                     <ProfileStatusCard
                       item={changeFriendObj(
@@ -291,6 +293,7 @@ const LookingToPlay = ({
                   isFullScreenMap={true}
                   type={CourtViewType.LOOKING_TO_PLAY}
                   isCurrentLocationMarker={false}
+                  mapStyle={globalStyles.marginBottom64}
                 />
               )}
             </View>
