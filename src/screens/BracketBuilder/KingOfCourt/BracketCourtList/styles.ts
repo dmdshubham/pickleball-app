@@ -68,6 +68,22 @@ export const styles = StyleSheet.create({
     width: Dimension.dimension200,
     paddingVertical: Spacing.small2,
   },
+  bestOfPickerButton: {
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.arcticLime,
+    borderRadius: BorderRadius.medium4,
+    height: null,
+    paddingHorizontal: rw(Spacing.large2),
+    paddingVertical: rw(Spacing.small2),
+    marginVertical: rw(Spacing.small1),
+    width: Percentages.percent60,
+    alignSelf: Alignment.center,
+    borderBottomColor: Color.arcticLime,
+  },
+  poolPlayerSelectionButonView: {
+    alignSelf: Alignment.flex_end,
+    marginBottom: Spacing.medium3,
+  },
   marginTopMedium4: {
     marginTop: Spacing.medium4,
   },
@@ -80,20 +96,33 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.space_between,
     marginTop: Spacing.medium3,
   },
+  rowSpaceBetween: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+  },
   buttonContainer: {
     marginBottom: Spacing.large2,
     marginTop: Spacing.medium1,
   },
-  bestOfPickerButton: {
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.arcticLime,
-    borderRadius: BorderRadius.medium4,
-    height: null,
-    paddingHorizontal: rw(Spacing.large2),
-    paddingVertical: rw(Spacing.small2),
-    marginVertical: rw(Spacing.small1),
-    width: Percentages.percent60,
-    alignSelf: Alignment.center,
-    borderBottomColor: Color.arcticLime,
+  totalPlayersText: {
+    color: Color.white,
+    fontSize: FontSizes.fontSmall2,
+    fontFamily: Fonts.workSansMedium,
+    marginTop: Spacing.medium2,
+    marginBottom: Spacing.medium3,
+  },
+  borderView: {
+    height: Spacing.xSmall1,
+    backgroundColor: Color.aquaMarine1,
+    marginBottom: Spacing.medium1,
+  },
+  scoreFormatLabel: {
+    alignSelf: Alignment.flex_end,
+    marginBottom: Spacing.large2,
+  },
+  poolSizeTextMargin: {
+    marginBottom: Spacing.medium4,
+    marginTop: Spacing.small4,
   },
 });
