@@ -69,7 +69,7 @@ const RequestList = () => {
     }
   }, [searchText]);
 
-  const confirmFriendRequest = (id: string) => {
+  const confirmFriendRequest = (id?: string) => {
     const params = {
       friend_user_id: id ?? declineFriendId,
       approve: id ? true : false,
