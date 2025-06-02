@@ -86,46 +86,48 @@ const PendingInvite = () => {
         containerStyle={globalStyles.headerContainer}
         title="Buttons.BACK"
       />
-      <Text
-        content="Labels.myAccount.pendingInvitesHeading"
-        style={styles.headerStyle}
-      />
-      <FlatList
-        data={invitedList?.data || []}
-        keyExtractor={item => item?.uuid}
-        style={styles.marginBottom100}
-        onMomentumScrollBegin={resetMomentumInvited}
-        renderItem={({ item }) => (
-          <ListComponent
-            item={item}
-            button1Title="Buttons.RESEND"
-            button2Title="Buttons.DELETE"
-            onPressButton1={() => handleResendInvite(item.uuid)}
-            onPressButton2={() => {
-              setSelectedUserId(item.uuid);
-              setShowDeleteModal(true);
-            }}
-          />
-        )}
-        ListEmptyComponent={
-          inviteLoading || loadingResend || loadingDelete ? null : (
-            <NoDataComponent noDataText="Labels.myAccount.noInviteFound" />
-          )
-        }
-        onEndReached={() => handleLoadMoreInvited()}
-        ListFooterComponent={() =>
-          inviteLoadMore ? <PaginationFooter /> : null
-        }
-      />
+      <View style={globalStyles.backgroundColorJetBlack}>
+        <Text
+          content="Labels.myAccount.pendingInvitesHeading"
+          style={styles.headerStyle}
+        />
+        <FlatList
+          data={invitedList?.data || []}
+          keyExtractor={item => item?.uuid}
+          style={styles.marginBottom100}
+          onMomentumScrollBegin={resetMomentumInvited}
+          renderItem={({ item }) => (
+            <ListComponent
+              item={item}
+              button1Title="Buttons.RESEND"
+              button2Title="Buttons.DELETE"
+              onPressButton1={() => handleResendInvite(item.uuid)}
+              onPressButton2={() => {
+                setSelectedUserId(item.uuid);
+                setShowDeleteModal(true);
+              }}
+            />
+          )}
+          ListEmptyComponent={
+            inviteLoading || loadingResend || loadingDelete ? null : (
+              <NoDataComponent noDataText="Labels.myAccount.noInviteFound" />
+            )
+          }
+          onEndReached={() => handleLoadMoreInvited()}
+          ListFooterComponent={() =>
+            inviteLoadMore ? <PaginationFooter /> : null
+          }
+        />
 
-      <CommonAlertModal
-        showBlurBackground
-        isSheetVisible={showDeleteModal}
-        onPressFilledButton={confirmDeleteInvite}
-        onPressTransparentButton={() => setShowDeleteModal(false)}
-        content="Labels.myAccount.deleteRequestMsg"
-        contentStyle={styles.contentStyle}
-      />
+        <CommonAlertModal
+          showBlurBackground
+          isSheetVisible={showDeleteModal}
+          onPressFilledButton={confirmDeleteInvite}
+          onPressTransparentButton={() => setShowDeleteModal(false)}
+          content="Labels.myAccount.deleteRequestMsg"
+          contentStyle={styles.contentStyle}
+        />
+      </View>
     </SafeAreaView>
   );
 };

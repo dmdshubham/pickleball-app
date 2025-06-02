@@ -17,14 +17,19 @@ import {
 import Purchases from 'react-native-purchases';
 import { SubscriptionItem } from './types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { SubscriptionType, Timeout } from '@constants/common';
+import { Color, SubscriptionType, Timeout } from '@constants/common';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 const Subscription = () => {
-  const [subscriptionList, setSubscriptionList] = useState<SubscriptionItem[]>([]);
-  const [activeSubscriptionData, setActiveSubscriptionData] = useState<SubscriptionItem | null>(null);
+  const [subscriptionList, setSubscriptionList] = useState<SubscriptionItem[]>(
+    [],
+  );
+  const [activeSubscriptionData, setActiveSubscriptionData] =
+    useState<SubscriptionItem | null>(null);
   const [activeProductId, setActiveProductId] = useState<string | null>(null);
-  const [activePackageType, setActivePackageType] = useState<string | null>(null);
+  const [activePackageType, setActivePackageType] = useState<string | null>(
+    null,
+  );
   const [loading, setLoading] = useState<boolean>(true);
   const [purchaseInProgress, setPurchaseInProgress] = useState<boolean>(false);
   const [subscriptionActive, setSubscriptionActive] = useState(false);
@@ -36,24 +41,30 @@ const Subscription = () => {
       const packages = await getAvailablePackages();
 
       const activePkg = packages.find(pkg =>
-        activeProductIds.includes(pkg.product.identifier)
+        activeProductIds.includes(pkg.product.identifier),
       );
 
       let currentActive: SubscriptionItem | null = null;
 
       if (activePkg) {
-        const label = activePkg.packageType === SubscriptionType.ANNUAL ? SubscriptionType.YEARLY : SubscriptionType.MONTHLY_SMALL;
+        const label =
+          activePkg.packageType === SubscriptionType.ANNUAL
+            ? SubscriptionType.YEARLY
+            : SubscriptionType.MONTHLY_SMALL;
 
         setActiveProductId(activePkg.product.identifier);
         setActivePackageType(activePkg.packageType);
         currentActive = {
           label: label,
-          monthly: activePkg.packageType === SubscriptionType.ANNUAL
-            ? `${activePkg.product.pricePerMonthString} per month`
-            : '',
+          monthly:
+            activePkg.packageType === SubscriptionType.ANNUAL
+              ? `${activePkg.product.pricePerMonthString} per month`
+              : '',
           totalAmt: activePkg?.product?.priceString,
           isSubscribed: true,
-          introPrice: activePkg.packageType === SubscriptionType.ANNUAL && activePkg.product.introPrice?.priceString,
+          introPrice:
+            activePkg.packageType === SubscriptionType.ANNUAL &&
+            activePkg.product.introPrice?.priceString,
         };
 
         setActiveSubscriptionData(currentActive);
@@ -66,20 +77,29 @@ const Subscription = () => {
       const mapped = packages
         .filter(pkg => pkg.product.identifier !== activePkg?.product.identifier)
         .map(pkg => {
-          const label = pkg.packageType === SubscriptionType.ANNUAL ? SubscriptionType.YEARLY : SubscriptionType.MONTHLY_SMALL;
+          const label =
+            pkg.packageType === SubscriptionType.ANNUAL
+              ? SubscriptionType.YEARLY
+              : SubscriptionType.MONTHLY_SMALL;
           const { priceString, introPrice } = pkg.product;
 
           return {
             label,
-            monthly: pkg.packageType === SubscriptionType.ANNUAL
-              ? `₹ ${((pkg.product.pricePerYear || 0) / 12).toFixed(2)}/month`
-              : '',
-            totalAmt: pkg.packageType === SubscriptionType.ANNUAL
-              ? `${priceString}/year`
-              : `${priceString}/mo`,
+            monthly:
+              pkg.packageType === SubscriptionType.ANNUAL
+                ? `₹ ${((pkg.product.pricePerYear || 0) / 12).toFixed(2)}/month`
+                : '',
+            totalAmt:
+              pkg.packageType === SubscriptionType.ANNUAL
+                ? `${priceString}/year`
+                : `${priceString}/mo`,
             isSubscribed: false,
-            isUpgrade: activePkg?.packageType === SubscriptionType.MONTHLY && pkg.packageType === SubscriptionType.ANNUAL,
-            introPrice: pkg.packageType === SubscriptionType.ANNUAL && introPrice?.priceString,
+            isUpgrade:
+              activePkg?.packageType === SubscriptionType.MONTHLY &&
+              pkg.packageType === SubscriptionType.ANNUAL,
+            introPrice:
+              pkg.packageType === SubscriptionType.ANNUAL &&
+              introPrice?.priceString,
             packageData: pkg,
           };
         });
@@ -106,7 +126,7 @@ const Subscription = () => {
   }, [fetchSubscriptions]);
 
   useEffect(() => {
-    const subscription = AppState.addEventListener('change', (state) => {
+    const subscription = AppState.addEventListener('change', state => {
       if (state === 'active') {
         fetchSubscriptions(); // Re-fetch subscriptions when the app comes to the foreground
       }
@@ -129,11 +149,10 @@ const Subscription = () => {
       setPurchaseInProgress(false);
     }
   }, [fetchSubscriptions]);
-  
 
   if (loading || purchaseInProgress) {
     return (
-      <CommonSafeAreaView>
+      <CommonSafeAreaView style={globalStyles.backgroundColorChineseBlack}>
         <Header title={'Buttons.BACK'} goBack={goBack} />
         <View style={styles.loader}>
           <ActivityIndicatorComponent visible={true} />
@@ -143,58 +162,60 @@ const Subscription = () => {
   }
 
   return (
-    <CommonSafeAreaView>
+    <CommonSafeAreaView style={{ backgroundColor: Color.greyDark }}>
       <Header title={'Buttons.BACK'} goBack={goBack} />
-      <ScrollView nestedScrollEnabled style={styles.subContainer}>
-        {activeSubscriptionData && (
-          <>
-            <Text
-              content={'Labels.myAccount.subscriptionScreen.YourSubscription'}
-              style={[styles.primaryText, globalStyles.marginBottom24]}
-            />
-            <RenderSubscriptionList
-              key={`active-${activeSubscriptionData.label}`}
-              {...activeSubscriptionData}
-              isSubscribed
-              activeProductId={activeProductId}
-              onSubscribeSuccess={handleSubscribeSuccess}
-            />
-          </>
-        )}
+      <View style={globalStyles.backgroundColorJetBlack}>
+        <ScrollView nestedScrollEnabled style={styles.subContainer}>
+          {activeSubscriptionData && (
+            <>
+              <Text
+                content={'Labels.myAccount.subscriptionScreen.YourSubscription'}
+                style={[styles.primaryText, globalStyles.marginBottom24]}
+              />
+              <RenderSubscriptionList
+                key={`active-${activeSubscriptionData.label}`}
+                {...activeSubscriptionData}
+                isSubscribed
+                activeProductId={activeProductId}
+                onSubscribeSuccess={handleSubscribeSuccess}
+              />
+            </>
+          )}
 
-        {subscriptionList.length > 0 && (
-          <>
-            <Text
-              content={'Labels.myAccount.subscriptionScreen.subscriptions'}
-              style={[styles.primaryText, globalStyles.marginBottom24]}
-            />
-            <FlatList
-              data={subscriptionList}
-              renderItem={({ item }) => (
-                <RenderSubscriptionList
-                  key={`sub-${item.label}`}
-                  {...item}
-                  activeProductId={activeProductId}
-                  onSubscribeSuccess={handleSubscribeSuccess}
-                />
-              )}
-              keyExtractor={(item, index) => `${item.label}-${index}`}
-              scrollEnabled={false}
-            />
-          </>
-        )}
+          {subscriptionList.length > 0 && (
+            <>
+              <Text
+                content={'Labels.myAccount.subscriptionScreen.subscriptions'}
+                style={[styles.primaryText, globalStyles.marginBottom24]}
+              />
+              <FlatList
+                data={subscriptionList}
+                renderItem={({ item }) => (
+                  <RenderSubscriptionList
+                    key={`sub-${item.label}`}
+                    {...item}
+                    activeProductId={activeProductId}
+                    onSubscribeSuccess={handleSubscribeSuccess}
+                  />
+                )}
+                keyExtractor={(item, index) => `${item.label}-${index}`}
+                scrollEnabled={false}
+              />
+            </>
+          )}
 
-        <Text
-          content={'Labels.myAccount.subscriptionScreen.allPlansInclude'}
-          style={[styles.header2, globalStyles.marginBottom8]}
-        />
-        <FlatList
-          data={PlanList}
-          renderItem={({ item }) => RenderPlanList({ item })}
-          keyExtractor={(item, index) => index.toString()}
-          scrollEnabled={false}
-        />
-      </ScrollView>
+          <Text
+            content={'Labels.myAccount.subscriptionScreen.allPlansInclude'}
+            style={[styles.header2, globalStyles.marginBottom8]}
+          />
+          <FlatList
+            data={PlanList}
+            renderItem={({ item }) => RenderPlanList({ item })}
+            keyExtractor={(item, index) => index.toString()}
+            scrollEnabled={false}
+          />
+        </ScrollView>
+      </View>
     </CommonSafeAreaView>
   );
 };

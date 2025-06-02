@@ -1,6 +1,6 @@
 import React, { ReactNode } from 'react';
 import { SafeAreaView, ViewStyle } from 'react-native';
-import globalStyles, { commonStyles } from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 interface CommonSafeAreaViewProps {
   children: ReactNode;

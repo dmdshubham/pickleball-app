@@ -281,15 +281,17 @@ const globalStyles = StyleSheet.create({
     overflow: Overflow.HIDDEN,
     padding: BorderWidth.extraSmall03,
   },
-  bgBlack:{
-    backgroundColor: Color.black 
+  bgBlack: {
+    backgroundColor: Color.black,
   },
-  paddingBottom64:{
-    paddingBottom:Height.height64
+  paddingBottom64: {
+    paddingBottom: Height.height64,
   },
-    marginBottom64: {
-    marginBottom: Height.height64
+  marginBottom64: {
+    marginBottom: Height.height64,
   },
+  backgroundColorJetBlack: { backgroundColor: Color.jetBlack },
+  backgroundColorChineseBlack: { backgroundColor: Color.chineseBlack },
 });
 
 export default globalStyles;

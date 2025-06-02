@@ -344,7 +344,7 @@ const YourProfile = () => {
   };
 
   return (
-    <CommonSafeAreaView style={{ backgroundColor: Color.jetBlack }}>
+    <CommonSafeAreaView style={globalStyles.backgroundColorChineseBlack}>
       <ActivityIndicatorComponent visible={loading} />
       <Header
         title={t('Buttons.BACK')}
@@ -354,435 +354,448 @@ const YourProfile = () => {
         containerStyle={styles.headerContainer}
         enableTitleClick
       />
+      <View style={globalStyles.backgroundColorJetBlack}>
+        <KeyboardAvoidView keyboardVerticalOffset100={Spacing.spacing100}>
+          <ScrollView
+            nestedScrollEnabled
+            showsHorizontalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled">
+            <View style={styles.container}>
+              <AddProfilePic
+                modalVisible={modalVisible}
+                profilePic={profilePic}
+                setProfilePic={handleSetProfilePic}
+                setModalVisible={setModalVisible}
+                handleEdit={handleEdit}
+                profileViewStyle={styles.profileView}
+                profileEditStyle={styles.profileEdit}
+                imageStyle={styles.imageStyle}
+                isFromYourProfile={true}
+                handleRemoveProfilePic={handleRemoveProfilePic}
+              />
+              <Text content={'ID'} style={globalStyles.header2} />
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                }}>
+                <Text content={userData?.uuid} style={styles.textStyle} />
+                <TouchableOpacity onPress={copyCode}>
+                  <CopyYellow />
+                </TouchableOpacity>
+              </View>
 
-      <KeyboardAvoidView keyboardVerticalOffset100={Spacing.spacing100}>
-        <ScrollView
-          nestedScrollEnabled
-          showsHorizontalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled">
-          <View style={styles.container}>
-            <AddProfilePic
-              modalVisible={modalVisible}
-              profilePic={profilePic}
-              setProfilePic={handleSetProfilePic}
-              setModalVisible={setModalVisible}
-              handleEdit={handleEdit}
-              profileViewStyle={styles.profileView}
-              profileEditStyle={styles.profileEdit}
-              imageStyle={styles.imageStyle}
-              isFromYourProfile={true}
-              handleRemoveProfilePic={handleRemoveProfilePic}
-            />
-            <Text content={'ID'} style={globalStyles.header2} />
-            <View
-              style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Text content={userData?.uuid} style={styles.textStyle} />
-              <TouchableOpacity onPress={copyCode}>
-                <CopyYellow />
-              </TouchableOpacity>
-            </View>
+              <InputBox
+                value={emailVal ?? userData?.email ?? ''}
+                onChangeText={value =>
+                  handleOnChange('Labels.onboarding.email', value)
+                }
+                placeholder={'Placeholders.ENTER_EMAIL'}
+                label={t('Labels.onboarding.email') + '*'}
+                error={emailError}
+              />
+              <View style={globalStyles.marginBottom18} />
+              <InputBox
+                value={nameVal.replace(regex.removeSpaces, '')}
+                onChangeText={value =>
+                  handleOnChange('Labels.onboarding.firstName', value)
+                }
+                placeholder={'Placeholders.ENTER_FIRST_NAME'}
+                label={t('Labels.onboarding.firstName') + '*'}
+                error={nameError}
+                maxLength={CountInt.count20}
+              />
+              <View style={globalStyles.marginBottom18} />
 
-            <InputBox
-              value={emailVal ?? userData?.email ?? ''}
-              onChangeText={value =>
-                handleOnChange('Labels.onboarding.email', value)
-              }
-              placeholder={'Placeholders.ENTER_EMAIL'}
-              label={t('Labels.onboarding.email') + '*'}
-              error={emailError}
-            />
-            <View style={globalStyles.marginBottom18} />
-            <InputBox
-              value={nameVal.replace(regex.removeSpaces, '')}
-              onChangeText={value =>
-                handleOnChange('Labels.onboarding.firstName', value)
-              }
-              placeholder={'Placeholders.ENTER_FIRST_NAME'}
-              label={t('Labels.onboarding.firstName') + '*'}
-              error={nameError}
-              maxLength={CountInt.count20}
-            />
-            <View style={globalStyles.marginBottom18} />
+              <InputBox
+                value={middleName.replace(regex.removeSpaces, '')}
+                onChangeText={value =>
+                  handleOnChange('Labels.onboarding.middleName', value)
+                }
+                placeholder={'Placeholders.ENTER_MIDDLE_NAME'}
+                label={'Labels.onboarding.middleName'}
+                error={middleNameError}
+                maxLength={CountInt.count20}
+              />
+              <View style={globalStyles.marginBottom18} />
 
-            <InputBox
-              value={middleName.replace(regex.removeSpaces, '')}
-              onChangeText={value =>
-                handleOnChange('Labels.onboarding.middleName', value)
-              }
-              placeholder={'Placeholders.ENTER_MIDDLE_NAME'}
-              label={'Labels.onboarding.middleName'}
-              error={middleNameError}
-              maxLength={CountInt.count20}
-            />
-            <View style={globalStyles.marginBottom18} />
+              <InputBox
+                value={surNameVal.replace(regex.removeSpaces, '')}
+                onChangeText={value =>
+                  handleOnChange('Labels.onboarding.lastName', value)
+                }
+                placeholder={'Placeholders.ENTER_LAST_NAME'}
+                label={t('Labels.onboarding.lastName') + '*'}
+                error={surNameError}
+                maxLength={CountInt.count20}
+              />
+              <CheckBox
+                content={'Show full last name to public'}
+                editProfile={true}
+                isChecked={isLastNameShow}
+                setIsChecked={val =>
+                  openPaywall(val, setIsLastNameShow, isLastNameShow)
+                }
+                style={{ marginLeft: Spacing.small2 }}
+              />
+              <View style={globalStyles.marginBottom18} />
+              <Text content={'Labels.onboarding.suffix'} style={styles.label} />
+              <CustomeDropDown
+                data={SuffixList}
+                value={nameSuffix}
+                setValue={setNameSuffix}
+                placeholder={t('Labels.scramble.select')}
+                dropDownStyle={styles.dropDownStyle}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.placeholderStyle}
+              />
 
-            <InputBox
-              value={surNameVal.replace(regex.removeSpaces, '')}
-              onChangeText={value =>
-                handleOnChange('Labels.onboarding.lastName', value)
-              }
-              placeholder={'Placeholders.ENTER_LAST_NAME'}
-              label={t('Labels.onboarding.lastName') + '*'}
-              error={surNameError}
-              maxLength={CountInt.count20}
-            />
-            <CheckBox
-              content={'Show full last name to public'}
-              editProfile={true}
-              isChecked={isLastNameShow}
-              setIsChecked={val =>
-                openPaywall(val, setIsLastNameShow, isLastNameShow)
-              }
-              style={{ marginLeft: Spacing.small2 }}
-            />
-            <View style={globalStyles.marginBottom18} />
-            <Text content={'Labels.onboarding.suffix'} style={styles.label} />
-            <CustomeDropDown
-              data={SuffixList}
-              value={nameSuffix}
-              setValue={setNameSuffix}
-              placeholder={t('Labels.scramble.select')}
-              dropDownStyle={styles.dropDownStyle}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.placeholderStyle}
-            />
+              <View style={globalStyles.marginBottom18} />
 
-            <View style={globalStyles.marginBottom18} />
+              <InputBox
+                value={nicknameVal}
+                onChangeText={value =>
+                  handleOnChange('Labels.onboarding.Nick_Name', value)
+                }
+                placeholder={'Placeholders.ENTER_NICK_NAME'}
+                label={'Labels.onboarding.Nick_Name'}
+                error={nicknameError}
+                maxLength={CountInt.count20}
+              />
+              <View style={globalStyles.marginBottom18} />
 
-            <InputBox
-              value={nicknameVal}
-              onChangeText={value =>
-                handleOnChange('Labels.onboarding.Nick_Name', value)
-              }
-              placeholder={'Placeholders.ENTER_NICK_NAME'}
-              label={'Labels.onboarding.Nick_Name'}
-              error={nicknameError}
-              maxLength={CountInt.count20}
-            />
-            <View style={globalStyles.marginBottom18} />
+              <Text
+                content={t('Labels.onboarding.phone') + '*'}
+                style={globalStyles.header2}
+              />
+              <InputPhone
+                selectedCountry={selectedCountry}
+                phoneNumberVal={phoneNumberVal}
+                setPhoneNumberVal={phone => {
+                  setPhoneNumberError('');
+                  setPhoneNumberVal(phone);
+                }}
+                countryCode={countryCode}
+                setSelectedCountry={setSelectedCountry}
+                error={phoneNumberError}
+              />
+              <Text
+                content={t('Labels.common.textAlerts')}
+                style={styles.textAlertStyle}
+              />
+              <CheckBox
+                content={getCustomizeTxt(
+                  Labels.common.termsAndCondition,
+                  styles.termsTxt,
+                  styles.linkTxt,
+                )}
+                editProfile={true}
+                isChecked={isTermAndConditionShow}
+                setIsChecked={val =>
+                  openPaywall(
+                    val,
+                    setIsTermAndConditionShow,
+                    isTermAndConditionShow,
+                  )
+                }
+                checkboxStyle={styles.checkboxStyle}
+              />
+              <View style={globalStyles.marginBottom18} />
+              <Text
+                content={t('Labels.myAccount.gender') + '*'}
+                style={styles.label}
+              />
+              <CustomeDropDown
+                data={GenderList}
+                value={gender}
+                setValue={setGender}
+                setValue={gender => {
+                  setGenderError('');
+                  setGender(gender);
+                }}
+                placeholder={t('Labels.scramble.select')}
+                dropDownStyle={styles.dropDownStyle}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.placeholderStyle}
+                error={genderError}
+              />
+              <View style={globalStyles.marginBottom18} />
 
-            <Text
-              content={t('Labels.onboarding.phone') + '*'}
-              style={globalStyles.header2}
-            />
-            <InputPhone
-              selectedCountry={selectedCountry}
-              phoneNumberVal={phoneNumberVal}
-              setPhoneNumberVal={phone => {
-                setPhoneNumberError('');
-                setPhoneNumberVal(phone);
-              }}
-              countryCode={countryCode}
-              setSelectedCountry={setSelectedCountry}
-              error={phoneNumberError}
-            />
-            <Text
-              content={t('Labels.common.textAlerts')}
-              style={styles.textAlertStyle}
-            />
-            <CheckBox
-              content={getCustomizeTxt(
-                Labels.common.termsAndCondition,
-                styles.termsTxt,
-                styles.linkTxt,
+              <Text
+                content={t('Labels.myAccount.birthdate') + '*'}
+                style={[globalStyles.header2, globalStyles.marginTop16]}
+              />
+              <AddBirthday
+                fromYourProfile={true}
+                age={age}
+                setAge={setAge}
+                setDOB={setDOB}
+                date={date}
+                month={month}
+                year={year}
+                setDate={date => {
+                  setBirthdateError('');
+                  setDate(date);
+                }}
+                setMonth={month => {
+                  setBirthdateError('');
+                  setMonth(month);
+                }}
+                setYear={year => {
+                  setBirthdateError('');
+                  setYear(year);
+                }}
+                isChecked={isChecked}
+                setIsChecked={val => openPaywall(val, setIsChecked)}
+                editProfile={true}
+                error={birthdateError}
+              />
+              <View style={globalStyles.marginBottom18} />
+              <Text
+                content={t('Labels.onboarding.timezone') + '*'}
+                style={styles.label}
+              />
+              <CustomeDropDown
+                data={allTimeZones}
+                value={timezone}
+                setValue={val => {
+                  setTimezoneError('');
+                  handleTimeZone(val);
+                }}
+                placeholder={t('Labels.scramble.select')}
+                dropDownStyle={styles.dropDownStyle}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.placeholderStyle}
+                error={timezoneError}
+              />
+              <View style={globalStyles.marginBottom18} />
+
+              <InputBox
+                value={address1}
+                onChangeText={value =>
+                  handleOnChange('Labels.onboarding.address1', value)
+                }
+                placeholder={'Placeholders.ENTER_ADDRESS1'}
+                label={'Labels.onboarding.address1'}
+                error={address1Error}
+                maxLength={CountInt.count20}
+              />
+              <View style={globalStyles.marginBottom18} />
+
+              <InputBox
+                value={address2}
+                onChangeText={value =>
+                  handleOnChange('Labels.onboarding.address2', value)
+                }
+                placeholder={'Placeholders.ENTER_ADDRESS2'}
+                label={'Labels.onboarding.address2'}
+                error={address2Error}
+                maxLength={CountInt.count20}
+              />
+              <View style={globalStyles.marginBottom18} />
+
+              <InputBox
+                value={city}
+                onChangeText={value =>
+                  handleOnChange('Labels.onboarding.city', value)
+                }
+                placeholder={'Placeholders.ENTER_CITY'}
+                label={'Labels.onboarding.city'}
+                error={cityError}
+              />
+
+              <CheckBox
+                editProfile={true}
+                isChecked={isCityShow}
+                setIsChecked={val => openPaywall(val, setIsCityShow)}
+              />
+              <View style={globalStyles.marginBottom18} />
+
+              <Text
+                content={t('Labels.onboarding.country') + '*'}
+                style={styles.label}
+              />
+              <CustomeDropDown
+                data={allCountries}
+                value={country}
+                setValue={val => {
+                  setCountyError('');
+                  setCountry(`${val}`);
+                }}
+                placeholder={t('Labels.scramble.select')}
+                dropDownStyle={styles.dropDownStyle}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.placeholderStyle}
+                error={countyError}
+              />
+
+              <View style={globalStyles.marginBottom18} />
+              {allStatesData ? (
+                <>
+                  <Text
+                    content={
+                      country?.toLowerCase() === 'canada'
+                        ? t('Labels.onboarding.province') + '*'
+                        : t('Labels.onboarding.state') + '*'
+                    }
+                    style={styles.label}
+                  />
+                  <CustomeDropDown
+                    data={allStatesData}
+                    value={states}
+                    setValue={val => {
+                      setStateError('');
+                      setStates(`${val}`);
+                    }}
+                    placeholder={t('Labels.scramble.select')}
+                    dropDownStyle={styles.dropDownStyle}
+                    placeholderStyle={styles.placeholderStyle}
+                    selectedTextStyle={styles.placeholderStyle}
+                    error={stateError}
+                  />
+                </>
+              ) : null}
+              <View style={globalStyles.marginBottom8} />
+              <CheckBox
+                content={'Show state to public'}
+                editProfile={true}
+                isChecked={isStateShow}
+                setIsChecked={val => openPaywall(val, setIsStateShow)}
+              />
+              <View style={globalStyles.marginBottom18} />
+
+              <InputBox
+                value={zip}
+                onChangeText={value =>
+                  handleOnChange('Labels.onboarding.zip', value)
+                }
+                placeholder={'Placeholders.ENTER_ZIP'}
+                label={
+                  country?.toLowerCase() === 'canada'
+                    ? t('Labels.onboarding.postal') + '*'
+                    : t('Labels.onboarding.zip') + '*'
+                }
+                hasLink={true}
+                error={zipError}
+                maxLength={CountInt.count20}
+              />
+              <View style={globalStyles.marginBottom18} />
+
+              <Text
+                content={t('Labels.onboarding.selfRating') + '*'}
+                style={[globalStyles.header2, globalStyles.marginBottom16]}
+              />
+              <View style={styles.alignRowWise}>
+                <View style={styles.width30}>
+                  <Text
+                    content={'Labels.ratings.Doubles'}
+                    style={styles.label}
+                  />
+                  <CustomeDropDown
+                    data={allRating}
+                    value={doubles}
+                    setValue={val => {
+                      setSelfRatingError('');
+                      handleDoubles(`${val}`);
+                    }}
+                    placeholder={t('Labels.scramble.select')}
+                    dropDownStyle={styles.dropDownStyle}
+                    placeholderStyle={styles.placeholderStyle}
+                    selectedTextStyle={styles.placeholderStyle}
+                    dropdownPosition={DROP_DOWN_POSITIONS.TOP}
+                    inverted={false}
+                    containerStyle={styles.marginBottom40}
+                  />
+                </View>
+
+                <View style={styles.width30}>
+                  <Text
+                    content={'Labels.ratings.Singles'}
+                    style={styles.label}
+                  />
+                  <CustomeDropDown
+                    data={allRating}
+                    value={singles}
+                    setValue={val => {
+                      setSelfRatingError('');
+                      handleSingles(`${val}`);
+                    }}
+                    placeholder={t('Labels.scramble.select')}
+                    dropDownStyle={styles.dropDownStyle}
+                    placeholderStyle={styles.placeholderStyle}
+                    selectedTextStyle={styles.placeholderStyle}
+                    dropdownPosition={DROP_DOWN_POSITIONS.TOP}
+                    inverted={false}
+                    containerStyle={styles.marginBottom40}
+                  />
+                </View>
+
+                <View style={styles.width30}>
+                  <Text
+                    content={'Labels.ratings.Skinny'}
+                    style={styles.label}
+                  />
+                  <CustomeDropDown
+                    data={allRating}
+                    value={skinny}
+                    setValue={val => {
+                      setSelfRatingError('');
+                      handleSkinny(`${val}`);
+                    }}
+                    placeholder={t('Labels.scramble.select')}
+                    dropDownStyle={styles.dropDownStyle}
+                    placeholderStyle={styles.placeholderStyle}
+                    selectedTextStyle={styles.placeholderStyle}
+                    dropdownPosition={DROP_DOWN_POSITIONS.TOP}
+                    inverted={false}
+                    containerStyle={styles.marginBottom40}
+                  />
+                </View>
+              </View>
+              {selfRatingError && (
+                <View style={[styles.errorViewStyle, styles.marginTop16]}>
+                  <InfoCircle />
+                  <Text content={t(selfRatingError)} style={styles.errorText} />
+                </View>
               )}
-              editProfile={true}
-              isChecked={isTermAndConditionShow}
-              setIsChecked={val =>
-                openPaywall(
-                  val,
-                  setIsTermAndConditionShow,
-                  isTermAndConditionShow,
-                )
-              }
-              checkboxStyle={styles.checkboxStyle}
-            />
-            <View style={globalStyles.marginBottom18} />
-            <Text
-              content={t('Labels.myAccount.gender') + '*'}
-              style={styles.label}
-            />
-            <CustomeDropDown
-              data={GenderList}
-              value={gender}
-              setValue={setGender}
-              setValue={gender => {
-                setGenderError('');
-                setGender(gender);
-              }}
-              placeholder={t('Labels.scramble.select')}
-              dropDownStyle={styles.dropDownStyle}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.placeholderStyle}
-              error={genderError}
-            />
-            <View style={globalStyles.marginBottom18} />
-
-            <Text
-              content={t('Labels.myAccount.birthdate') + '*'}
-              style={[globalStyles.header2, globalStyles.marginTop16]}
-            />
-            <AddBirthday
-              fromYourProfile={true}
-              age={age}
-              setAge={setAge}
-              setDOB={setDOB}
-              date={date}
-              month={month}
-              year={year}
-              setDate={date => {
-                setBirthdateError('');
-                setDate(date);
-              }}
-              setMonth={month => {
-                setBirthdateError('');
-                setMonth(month);
-              }}
-              setYear={year => {
-                setBirthdateError('');
-                setYear(year);
-              }}
-              isChecked={isChecked}
-              setIsChecked={val => openPaywall(val, setIsChecked)}
-              editProfile={true}
-              error={birthdateError}
-            />
-            <View style={globalStyles.marginBottom18} />
-            <Text
-              content={t('Labels.onboarding.timezone') + '*'}
-              style={styles.label}
-            />
-            <CustomeDropDown
-              data={allTimeZones}
-              value={timezone}
-              setValue={val => {
-                setTimezoneError('');
-                handleTimeZone(val);
-              }}
-              placeholder={t('Labels.scramble.select')}
-              dropDownStyle={styles.dropDownStyle}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.placeholderStyle}
-              error={timezoneError}
-            />
-            <View style={globalStyles.marginBottom18} />
-
-            <InputBox
-              value={address1}
-              onChangeText={value =>
-                handleOnChange('Labels.onboarding.address1', value)
-              }
-              placeholder={'Placeholders.ENTER_ADDRESS1'}
-              label={'Labels.onboarding.address1'}
-              error={address1Error}
-              maxLength={CountInt.count20}
-            />
-            <View style={globalStyles.marginBottom18} />
-
-            <InputBox
-              value={address2}
-              onChangeText={value =>
-                handleOnChange('Labels.onboarding.address2', value)
-              }
-              placeholder={'Placeholders.ENTER_ADDRESS2'}
-              label={'Labels.onboarding.address2'}
-              error={address2Error}
-              maxLength={CountInt.count20}
-            />
-            <View style={globalStyles.marginBottom18} />
-
-            <InputBox
-              value={city}
-              onChangeText={value =>
-                handleOnChange('Labels.onboarding.city', value)
-              }
-              placeholder={'Placeholders.ENTER_CITY'}
-              label={'Labels.onboarding.city'}
-              error={cityError}
-            />
-
-            <CheckBox
-              editProfile={true}
-              isChecked={isCityShow}
-              setIsChecked={val => openPaywall(val, setIsCityShow)}
-            />
-            <View style={globalStyles.marginBottom18} />
-
-            <Text
-              content={t('Labels.onboarding.country') + '*'}
-              style={styles.label}
-            />
-            <CustomeDropDown
-              data={allCountries}
-              value={country}
-              setValue={val => {
-                setCountyError('');
-                setCountry(`${val}`);
-              }}
-              placeholder={t('Labels.scramble.select')}
-              dropDownStyle={styles.dropDownStyle}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.placeholderStyle}
-              error={countyError}
-            />
-
-            <View style={globalStyles.marginBottom18} />
-            {allStatesData ? (
-              <>
+              <View style={styles.marginTop24} />
+              <Text
+                content={t('Labels.myAccount.communicationPreferences')}
+                style={styles.textAlertStyle}
+              />
+              <View style={styles.toggleContainer}>
                 <Text
-                  content={
-                    country?.toLowerCase() === 'canada'
-                      ? t('Labels.onboarding.province') + '*'
-                      : t('Labels.onboarding.state') + '*'
-                  }
-                  style={styles.label}
+                  content={'Labels.myAccount.promotionEmail'}
+                  style={styles.toggleTxt}
                 />
-                <CustomeDropDown
-                  data={allStatesData}
-                  value={states}
-                  setValue={val => {
-                    setStateError('');
-                    setStates(`${val}`);
-                  }}
-                  placeholder={t('Labels.scramble.select')}
-                  dropDownStyle={styles.dropDownStyle}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.placeholderStyle}
-                  error={stateError}
-                />
-              </>
-            ) : null}
-            <View style={globalStyles.marginBottom8} />
-            <CheckBox
-              content={'Show state to public'}
-              editProfile={true}
-              isChecked={isStateShow}
-              setIsChecked={val => openPaywall(val, setIsStateShow)}
-            />
-            <View style={globalStyles.marginBottom18} />
-
-            <InputBox
-              value={zip}
-              onChangeText={value =>
-                handleOnChange('Labels.onboarding.zip', value)
-              }
-              placeholder={'Placeholders.ENTER_ZIP'}
-              label={
-                country?.toLowerCase() === 'canada'
-                  ? t('Labels.onboarding.postal') + '*'
-                  : t('Labels.onboarding.zip') + '*'
-              }
-              hasLink={true}
-              error={zipError}
-              maxLength={CountInt.count20}
-            />
-            <View style={globalStyles.marginBottom18} />
-
-            <Text
-              content={t('Labels.onboarding.selfRating') + '*'}
-              style={[globalStyles.header2, globalStyles.marginBottom16]}
-            />
-            <View style={styles.alignRowWise}>
-              <View style={styles.width30}>
-                <Text content={'Labels.ratings.Doubles'} style={styles.label} />
-                <CustomeDropDown
-                  data={allRating}
-                  value={doubles}
-                  setValue={val => {
-                    setSelfRatingError('');
-                    handleDoubles(`${val}`);
-                  }}
-                  placeholder={t('Labels.scramble.select')}
-                  dropDownStyle={styles.dropDownStyle}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.placeholderStyle}
-                  dropdownPosition={DROP_DOWN_POSITIONS.TOP}
-                  inverted={false}
-                  containerStyle={styles.marginBottom40}
+                <ToggleSwitch
+                  isToggled={promotionEmail}
+                  onChangeToggle={setPromotionEmail}
                 />
               </View>
-
-              <View style={styles.width30}>
-                <Text content={'Labels.ratings.Singles'} style={styles.label} />
-                <CustomeDropDown
-                  data={allRating}
-                  value={singles}
-                  setValue={val => {
-                    setSelfRatingError('');
-                    handleSingles(`${val}`);
-                  }}
-                  placeholder={t('Labels.scramble.select')}
-                  dropDownStyle={styles.dropDownStyle}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.placeholderStyle}
-                  dropdownPosition={DROP_DOWN_POSITIONS.TOP}
-                  inverted={false}
-                  containerStyle={styles.marginBottom40}
+              <View style={styles.toggleContainer}>
+                <Text
+                  content={'Labels.myAccount.partnerEmail'}
+                  style={styles.toggleTxt}
+                />
+                <ToggleSwitch
+                  isToggled={partnerEmail}
+                  onChangeToggle={setPartnerEmail}
                 />
               </View>
-
-              <View style={styles.width30}>
-                <Text content={'Labels.ratings.Skinny'} style={styles.label} />
-                <CustomeDropDown
-                  data={allRating}
-                  value={skinny}
-                  setValue={val => {
-                    setSelfRatingError('');
-                    handleSkinny(`${val}`);
-                  }}
-                  placeholder={t('Labels.scramble.select')}
-                  dropDownStyle={styles.dropDownStyle}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.placeholderStyle}
-                  dropdownPosition={DROP_DOWN_POSITIONS.TOP}
-                  inverted={false}
-                  containerStyle={styles.marginBottom40}
-                />
-              </View>
+              <View style={styles.marginTop24} />
             </View>
-            {selfRatingError && (
-              <View style={[styles.errorViewStyle, styles.marginTop16]}>
-                <InfoCircle />
-                <Text content={t(selfRatingError)} style={styles.errorText} />
-              </View>
-            )}
-            <View style={styles.marginTop24} />
-            <Text
-              content={t('Labels.myAccount.communicationPreferences')}
-              style={styles.textAlertStyle}
-            />
-            <View style={styles.toggleContainer}>
-              <Text
-                content={'Labels.myAccount.promotionEmail'}
-                style={styles.toggleTxt}
-              />
-              <ToggleSwitch
-                isToggled={promotionEmail}
-                onChangeToggle={setPromotionEmail}
-              />
-            </View>
-            <View style={styles.toggleContainer}>
-              <Text
-                content={'Labels.myAccount.partnerEmail'}
-                style={styles.toggleTxt}
-              />
-              <ToggleSwitch
-                isToggled={partnerEmail}
-                onChangeToggle={setPartnerEmail}
-              />
-            </View>
-            <View style={styles.marginTop24} />
-          </View>
-          <View style={styles.marginBottom90} />
-        </ScrollView>
-      </KeyboardAvoidView>
-      <View style={styles.saveStyle}>
-        <Button
-          title={'Buttons.SAVE'}
-          role={ButtonRole.primary}
-          color={Color.black}
-          onPress={handleOnSave}
-        />
+            <View style={styles.marginBottom90} />
+          </ScrollView>
+        </KeyboardAvoidView>
+        <View style={styles.saveStyle}>
+          <Button
+            title={'Buttons.SAVE'}
+            role={ButtonRole.primary}
+            color={Color.black}
+            onPress={handleOnSave}
+          />
+        </View>
       </View>
     </CommonSafeAreaView>
   );
