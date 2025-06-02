@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import API_ENDPOINTS, { LOCATION_ENDPOINT } from '@apis/Config/apiEndpoints';
 import { getData, postData, putData } from '@apis/Config/commonRequests';
 import { SearchLocationParamsProps } from '@apis/Types';
@@ -41,6 +42,9 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
     params?.access_types ? `access_types=${params.access_types}` : '',
     params?.court_count_ranges
       ? `court_count_ranges=${params.court_count_ranges}`
+      : '',
+    params?.court_type_ids?.length
+      ? `court_type_ids=${params.court_type_ids}`
       : '',
     favs?.length ? `fav=${favs.join(',')}` : '',
   ]
@@ -138,6 +142,6 @@ export const getOwnedCourtCount = async () => {
 };
 //this api have the requirement to send lat long as 0 and pass radius a large number to get complete location data confirmed by Tanima.
 export const getMyCourt = async (currentPage:number) => {
-  const response = await getData(`${API_ENDPOINTS.COURT_LOCATION_SEARCH}?centre_at_lat=0&centre_at_long=0&radius_in_meters=50000000&page=1&limit=1000000&is_user_flag=true&page=${currentPage}`);
+  const response = await getData(`${API_ENDPOINTS.COURT_LOCATION_SEARCH}?centre_at_lat=0&centre_at_long=0&radius_in_meters=50000000&limit=25&is_user_flag=true&page=${currentPage}`);
   return response;
 };

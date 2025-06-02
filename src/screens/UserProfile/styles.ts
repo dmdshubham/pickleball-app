@@ -14,6 +14,7 @@ import {
   Spacing,
 } from '@constants/common';
 import { rw } from '@utils/commonUtils';
+import { isiOS } from '@constants/platform';
 
 export const styles = StyleSheet.create({
   container: {
@@ -24,6 +25,7 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
+    marginLeft: Spacing.large2,
   },
   semiContainer: {
     paddingHorizontal: Spacing.large3,
@@ -178,7 +180,7 @@ export const styles = StyleSheet.create({
   },
   adTitle: {
     fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontSmall2,
+    fontSize: isiOS ? FontSizes.fontSmall4 : FontSizes.fontSmall2,
     lineHeight: Height.height16,
   },
   topRow: {

@@ -1,3 +1,5 @@
+import { Links } from './links';
+
 export const Buttons = {
   CONTINUE: 'Continue',
   LOGIN_WITH_PASSWORD: 'Login with password',
@@ -121,12 +123,19 @@ export const Labels = {
     goodMorning: 'Good morning',
     goodAfternoon: 'Good afternoon',
     goodEvening: 'Good evening',
-  },
-  toast: {
-    error: 'Error',
-  },
-  InputFieldError: {
-    ENTER_ALL_REQUIRED_FIELDS: 'Please enter all required fields',
+    termsAndCondition: [
+      'By checking this box, you agree to receive text messages for notifications, alerts, and general communication purposes including promotions from Pickleball Inc products. By checking this box you also agree to our ',
+      {
+        title: 'Terms of Use',
+        url: Links.Term_Condition_Url,
+      },
+      ' and ',
+      {
+        title: 'Privacy Policy.',
+        url: Links.Privacy_Policy_Url,
+      },
+      ' Consent is not a condition for using any of Pickleball Inc products. Msg frequency varies. Msg and data rates may apply. You can reply type HELP for help and STOP to cancel.',
+    ],
   },
   authentication: {
     Get_Started: 'Let’s get started',
@@ -509,7 +518,7 @@ export const Labels = {
     friends: 'Friends',
     myGames: 'My Games',
     pendingResults: 'Pending results',
-    clubsNCourts: 'Clubs & Courts',
+    clubsNCourts: 'My Favorite Clubs & Courts',
     managedCourt: 'Managed Clubs & Courts',
     ghostMode: 'Ghost mode',
     showQRCode: 'Show QR Code',

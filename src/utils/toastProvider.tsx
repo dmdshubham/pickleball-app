@@ -6,9 +6,17 @@ import React, {
   useEffect,
   useRef,
 } from 'react';
-import { Animated, Easing, Modal, View } from 'react-native';
+import {
+  Animated,
+  Easing,
+  Linking,
+  Modal,
+  TextStyle,
+  View,
+  Text as TextWrapper,
+} from 'react-native';
 
-import Text from '@components/Text';
+// Removed duplicate import of Text
 import {
   ButtonRole,
   Color,
@@ -43,6 +51,8 @@ import Button from '@components/Button';
 import { BlurView } from '@react-native-community/blur';
 import { BlurTypeEnum } from '@enums/ENUM';
 import { SuccessImageIcon } from '@assets/images/SuccessImageIcon';
+import Text from '@components/Text';
+import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 type ToastRenderType = 'toast' | 'modal';
@@ -149,6 +159,48 @@ export const ShowGlobalToast = (
     toastRef(message, type, duration, renderAs);
   }
 };
+
+export interface CustomiseStringProps {
+  title?: string;
+  url?: string;
+}
+
+export async function handleURLPress(url: string) {
+  const supported = await Linking.canOpenURL(url);
+
+  if (supported) {
+    await Linking.openURL(url);
+  } else {
+    ShowGlobalToast(
+      `${API_ERROR_RESPONSE.ERROR_OPEN_URL} ${url}`,
+      ToastEnumType.error,
+      Timeout.timeout3Sec,
+    );
+  }
+}
+
+export function getCustomizeTxt(
+  str: Array<string | CustomiseStringProps>,
+  style: TextStyle = {},
+  customStyle: TextStyle = {},
+) {
+  return (
+    <TextWrapper style={style} allowFontScaling={false}>
+      {str.map((item, index) =>
+        typeof item === 'object' ? (
+          <Text
+            content={item?.title ?? ''}
+            key={index}
+            style={customStyle}
+            onPress={() => handleURLPress(item?.url ?? '')}
+          />
+        ) : (
+          <Text content={item} key={index} />
+        ),
+      )}
+    </TextWrapper>
+  );
+}
 
 export const Toast: React.FC<{
   message: ToastMessage | null;

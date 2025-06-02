@@ -147,7 +147,7 @@ const CourtFilters = ({
             </View>
             <View style={styles.inputContainerStyle}>
               <Text
-                style={styles.headerText}
+                style={styles.sectionBlockTitleText}
                 content={'Labels.addCourt.CourtNumber'}
               />
               <View style={styles.numberContainer}>

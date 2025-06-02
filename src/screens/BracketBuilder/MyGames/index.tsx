@@ -25,7 +25,12 @@ import {
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { getTimeWithCurrentTimeZone, rf } from '@utils/commonUtils';
 import Button from '@components/Button';
-import { RoundRobinIcon, ScrambleIcon } from '@assets/images';
+import {
+  DuprRatingIcon,
+  KingOfCourtIcon,
+  RoundRobinIcon,
+  ScrambleIcon,
+} from '@assets/images';
 import {
   CellRendererProps,
   PickupGamesDataType,
@@ -238,6 +243,7 @@ const MyGames = () => {
             isEdit: true,
             gameId: gameId,
             routeFrom: MY_GAMES,
+            bracket_format_id: data?.bracket_format_id,
           });
         } else {
           navigate(CREATE_AND_PLAY, {
@@ -413,6 +419,10 @@ const MyGames = () => {
         return <ScrambleIcon />;
       case CountInt.count2:
         return <RoundRobinIcon />;
+      case CountInt.count3:
+        return <KingOfCourtIcon />;
+      case CountInt.count4:
+        return <DuprRatingIcon />;
       default:
         return <ScrambleIcon />;
     }

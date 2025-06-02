@@ -224,11 +224,14 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
           <Text content={t('Labels.addCourt.Country')} style={styles.label} />
           <CustomeDropDown
             data={country?.map(item => ({
-              label: item,
-              value: item,
+              label: item.title,
+              value: item.title,
+              id: item.id,
             }))}
             value={courtDetails?.country}
-            setValue={value => onDetailsChange({ country: value })}
+            onChange={item =>
+              onDetailsChange({ country: item.label, country_id: item.id })
+            }
             placeholder={t('Labels.scramble.select')}
             dropDownStyle={styles.dropDownStyle}
             placeholderStyle={styles.placeholderStyle}
@@ -245,13 +248,16 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
             data={
               state?.states?.length > Length.length0
                 ? state?.states?.map(item => ({
-                    label: item,
-                    value: item,
+                    label: item.title,
+                    value: item.title,
+                    id: item.id,
                   }))
                 : []
             }
             value={courtDetails?.state}
-            setValue={value => onDetailsChange({ state: value })}
+            onChange={item =>
+              onDetailsChange({ state: item.label, state_id: item.id })
+            }
             placeholder={t('Labels.addCourt.StatePlaceholder')}
             dropDownStyle={styles.dropDownStyle}
             placeholderStyle={styles.placeholderStyle}

@@ -300,7 +300,8 @@ const Courts = ({
         access_types: selectedAccess,
         club_or_court: selectedCourtOrClub,
         court_count_ranges: selectedNumber,
-        surfaceFeatures: selectedSurfaceFeatures,
+        court_type_ids: selectedCourtType,
+        surface_features: selectedSurfaceFeatures,
         page: CountInt.count1,
         radius: sliderValue,
       };
@@ -445,6 +446,7 @@ const Courts = ({
                     isCurrentLocationMarker={false}
                     setLocation={setLocation}
                     handleLocationSelect={handleLocationSelect}
+                    mapStyle={globalStyles.marginBottom64}
                   />
                 </View>
               </View>

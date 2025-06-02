@@ -42,6 +42,7 @@ import { getUserAddress, rf } from '@utils/commonUtils';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { USER_PROFILE } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const InviteFriends = ({
   route,
@@ -61,7 +62,7 @@ const InviteFriends = ({
     }
   }, [gameId]);
 
-  const { gameInviteData, loading, pickupGameInviteFriends } = useGameInvite();
+  const { gameInviteData, pickupGameInviteFriends } = useGameInvite();
 
   const updateInvitationStatus = newData => {
     setFilteredList(prevList =>
@@ -92,6 +93,7 @@ const InviteFriends = ({
     loadMoreUser,
     page,
     setPage,
+    loading,
   } = usePickleballSearchUser();
 
   useEffect(() => {
@@ -251,6 +253,7 @@ const InviteFriends = ({
   };
   return (
     <CommonSafeAreaView style={friendListStyles.safeAreaContainer}>
+      {loading && <ActivityIndicatorComponent visible={loading} />}
       <View style={playerSearchModalStyles.safeAreaStyles}>
         <View style={friendListStyles.searchContainer}>
           <View style={playerSearchModalStyles.inputContainer}>

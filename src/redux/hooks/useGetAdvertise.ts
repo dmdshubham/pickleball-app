@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 export const useGetAdvertise = () => {
   const dispatch = useDispatch();
-  const { advertiseData, loading, error } = useSelector(
+  const { advertiseData, homeFeedAds, newsFeedAds, loading, error } = useSelector(
     state => state.reducer.getAdvertise,
   );
 
@@ -11,5 +11,5 @@ export const useGetAdvertise = () => {
     dispatch(getAdvertise(zoneId));
     
   };
-  return { getAd, advertiseData, loading };
+  return { getAd, advertiseData, homeFeedAds, newsFeedAds, loading };
 };

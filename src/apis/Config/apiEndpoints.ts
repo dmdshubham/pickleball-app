@@ -69,6 +69,7 @@ const API_ENDPOINTS = {
   GET_FRIEND_NAME: `${USERS_FRIENDS_ENDPOINT}/names`,
   CONNECT_BY_FRIEND_REQUEST: '/v1/users/join-friend-by-token/',
   MANUAL_INVITE: `${USERS_FRIENDS_ENDPOINT}/invite`,
+  TINY_URL: 'v1/tiny-url',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,

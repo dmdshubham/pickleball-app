@@ -5,9 +5,9 @@ import { styles } from './styles';
 import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
-import { HOME_FEED, SET_STATUS_NAVIGATOR } from '@constants/screens';
+import { HOME_FEED } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
 import { Color } from '@constants/common';
@@ -26,6 +26,7 @@ import globalStyles from '@styles/globalStyles';
 import HomeHeader from '@components/HomeHeader';
 import { getStatusNameById } from '@utils/commonUtils';
 import { useSchedule } from '@redux/hooks/useSchedule';
+import { useGetZones } from '@redux/hooks/useGetZones';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.Nearby');
@@ -49,12 +50,14 @@ const HomeFeed = () => {
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
   const userProps = useUserTrackingProps();
+  const { fetchZones } = useGetZones();
 
   useEffect(() => {
     clearScheduleData();
     if (!isGuestLogin) {
       getStatus();
       getData(); // get availability
+      fetchZones();
     }
   }, []);
 
@@ -68,7 +71,6 @@ const HomeFeed = () => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
 
-  const dispatch = useDispatch();
 
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
@@ -124,7 +126,11 @@ const HomeFeed = () => {
   };
 
   const _handleChatPress = () => {
-    navigate(screen.MESSAGE_FEED);
+    if (checkSetStatus()) {
+      setShowGuestModal(true);
+    } else {
+      navigate(screen.MESSAGE_FEED);
+    }
   };
 
   const shouldContentScroll = () => {
@@ -157,6 +163,7 @@ const HomeFeed = () => {
             />
             <ScrollView
               style={globalStyles.flexGrow}
+              contentContainerStyle={styles.scrollContainerStyle}
               showsVerticalScrollIndicator={false}
               stickyHeaderIndices={[0]}
               refreshControl={

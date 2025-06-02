@@ -3,6 +3,7 @@ import { sentryEvents } from '@analytics/sentryEvents';
 import { getAdvertiseApi } from '@apis/Services/homeApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { isHomeFeedAd, isNewsFeedAd } from '@utils/commonUtils';
 
 // Async thunk for handling user login
 export const getAdvertise = createAsyncThunk(
@@ -22,14 +23,26 @@ const getAdvertiseSlice = createSlice({
   name: SliceNames.advertise,
   initialState: {
     advertiseData: [],
+    homeFeedAds: [],
+    newsFeedAds: [],
     loading: false,
     error: null,
   },
   reducers: {
-    setadvertiseData: (state, action) => {
-      state.advertiseData = action;
-    },
     removeadvertiseData: state => {
+      state.advertiseData = [];
+      state.homeFeedAds = [];
+      state.newsFeedAds = [];
+    },
+    filterAdWithDimension: (state, action) => {
+      const adDetails = action?.payload?.placements?.placement_1
+      if(adDetails){
+        if(isHomeFeedAd(adDetails)){
+          state.homeFeedAds = [ ...state.homeFeedAds,  adDetails]
+        } else if(isNewsFeedAd(adDetails)){
+          state.newsFeedAds = [ ...state.newsFeedAds,  adDetails]
+        }
+      }
       state.advertiseData = [];
     },
   },
@@ -41,8 +54,11 @@ const getAdvertiseSlice = createSlice({
       })
       .addCase(getAdvertise.fulfilled, (state, action) => {
         state.loading = false;
-        if(action?.payload?.placements?.placement_1){
-          state.advertiseData = [... state.advertiseData, action?.payload?.placements?.placement_1]
+      const adDetails = action?.payload?.placements?.placement_1
+      if(adDetails){
+          state.advertiseData = [... state.advertiseData, adDetails]
+          getAdvertiseSlice.caseReducers.filterAdWithDimension(state, action);
+
         }
       })
       .addCase(getAdvertise.rejected, (state, action) => {
@@ -52,6 +68,5 @@ const getAdvertiseSlice = createSlice({
       });
   },
 });
-export const { setadvertiseData, removeadvertiseData } =
-  getAdvertiseSlice.actions;
+export const { removeadvertiseData } = getAdvertiseSlice.actions;
 export default getAdvertiseSlice.reducer;

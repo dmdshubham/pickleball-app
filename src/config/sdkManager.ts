@@ -1,9 +1,6 @@
 import { sentryCaptureEvent } from '@analytics/sentryAnalytics';
 import { isAndroid, isiOS } from '@constants/platform';
-import { Environments } from '@enums/ENUM';
 import Superwall from '@superwall/react-native-superwall';
-import { Adjust, AdjustConfig } from 'react-native-adjust';
-import { AdjustOaid } from 'react-native-adjust-oaid';
 import Config from 'react-native-config';
 import * as amplitude from '@amplitude/analytics-react-native';
 import Purchases from 'react-native-purchases';
@@ -20,18 +17,6 @@ export const initializeSDKs = (userData: { uuid: string; }) => {
     apiKey: isAndroid ? APIKeys.google : APIKeys.apple,
     appUserID: userData?.uuid,
   });
-
-  /** Adjust.com SDK initialisation */
-  const env =
-    Config.ENV === Environments.DEV || Config.ENV === Environments.STAGE
-      ? AdjustConfig.EnvironmentSandbox
-      : AdjustConfig.EnvironmentProduction;
-  const adjustConfig = new AdjustConfig(`${Config.ADJUST_COM_APP_TOKEN}`, env);
-  adjustConfig.setLogLevel(AdjustConfig.LogLevelDebug);
-  if (isAndroid) {
-    AdjustOaid.readOaid();
-  }
-  Adjust.initSdk(adjustConfig);
 
   //Superwall
   const apiKey = isiOS

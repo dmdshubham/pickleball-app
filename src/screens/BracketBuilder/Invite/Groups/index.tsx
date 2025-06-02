@@ -126,7 +126,9 @@ const InviteGroups = ({
   };
   return (
     <View style={styles.friendsContainer}>
-      {loading ? <ActivityIndicatorComponent visible={loading} /> : null}
+      {loading && isFocused ? (
+        <ActivityIndicatorComponent visible={loading && isFocused} />
+      ) : null}
       <FlatList
         data={groupData}
         extraData={rerenderFlag}

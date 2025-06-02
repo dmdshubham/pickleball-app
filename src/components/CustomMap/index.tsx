@@ -75,6 +75,7 @@ const CustomMap = ({
   setLocation,
   handleLocationSelect,
   type = CourtViewType.COURT,
+  mapStyle,
   ...rest
 }: CustomMapProps) => {
   const { t } = useTranslation();
@@ -266,7 +267,7 @@ const CustomMap = ({
         <MapView
           {...rest}
           ref={mapRef}
-          style={styles.mapView}
+          style={[styles.mapView, mapStyle]}
           region={region}
           onRegionChangeComplete={handleRegionChangeComplete}
           userInterfaceStyle={Themes.DARK}
@@ -276,6 +277,7 @@ const CustomMap = ({
           clusterColor={Color.green}
           animationEnabled>
           <Marker
+            cluster={false}
             coordinate={{
               latitude: userCurrentLocation?.latitude ?? 0,
               longitude: userCurrentLocation?.longitude ?? 0,

@@ -1,6 +1,5 @@
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useLocationPermission from '@hooks/useLocationPermission';
-import { useGetZones } from '@redux/hooks/useGetZones';
 import { useHomeFeedNews } from '@redux/hooks/useHomeFeedNews';
 import globalStyles from '@styles/globalStyles';
 import React, { useEffect, useState } from 'react';
@@ -14,12 +13,10 @@ const NewsTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const [pageNum, setPageNum] = useState<number>(1);
-  const { fetchZones } = useGetZones();
   const hasPermission = useLocationPermission();
 
   useEffect(() => {
     fetchHomeFeedNews(CountInt.count1);
-    fetchZones();
     setPageNum(CountInt.count1);
   }, [hasPermission]);
 

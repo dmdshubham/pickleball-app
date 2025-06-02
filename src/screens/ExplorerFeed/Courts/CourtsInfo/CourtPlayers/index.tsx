@@ -138,7 +138,7 @@ const CourtPlayers = () => {
         data={filteredData || []}
         renderItem={({ item }) => (
           <ProfileStatusCard
-            item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')}
+            item={changeFriendObj(item, 'Labels.setStatus.OnTheCourts')}
             onCardPress={() => openUserDetails(item)}
             setIsShowConfirmation={setIsShowConfirmation}
             setSelectedItem={setSelectedItem}

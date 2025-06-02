@@ -118,6 +118,15 @@ export const useSetTextData = () => {
   const [isLastNameShow, setIsLastNameShow] = useState<boolean>(
     userData?.show_only_first_initial_of_last_name_to_public ?? false,
   );
+  const [isTermAndConditionShow, setIsTermAndConditionShow] = useState<boolean>(
+    userData?.is_term_and_condition_check ?? false,
+  );
+  const [promotionEmail, setPromotionEmail] = useState<boolean>(
+    userData?.promotion_email ?? false,
+  );
+  const [partnerEmail, setPartnerEmail] = useState<boolean>(
+    userData?.partner_email ?? false,
+  );
   const [isCityShow, setIsCityShow] = useState<boolean>(
     userData?.show_city_to_public ?? false,
   );
@@ -354,6 +363,12 @@ export const useSetTextData = () => {
     updateUserDetailAPI,
     isLastNameShow,
     setIsLastNameShow,
+    isTermAndConditionShow,
+    setIsTermAndConditionShow,
+    promotionEmail,
+    setPromotionEmail,
+    partnerEmail,
+    setPartnerEmail,
     isCityShow,
     setIsCityShow,
     isStateShow,

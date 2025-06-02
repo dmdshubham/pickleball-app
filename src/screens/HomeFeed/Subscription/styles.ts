@@ -8,6 +8,7 @@ import {
   Percentages,
   Position,
   Spacing,
+  textDecorationLine,
 } from '@constants/common';
 import { Overflow } from '@enums/ENUM';
 import { StyleSheet } from 'react-native';
@@ -77,20 +78,20 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansSemiBold,
   },
   introPriceText: {
-   color: Color.aquaMarine1,
-   textDecorationLine: 'line-through'
+    color: Color.aquaMarine1,
+    textDecorationLine: textDecorationLine.lineThrough,
   },
   priceContainer: {
     width: Percentages.percent60,
     marginVertical: Spacing.small4,
   },
-  loader: { 
-    flex: 1, 
-    justifyContent: Alignment.center, 
-    alignItems: Alignment.center
+  loader: {
+    flex: 1,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
   },
-  cancelSub:{ 
-    color: Color.red, 
-    fontSize: FontSizes.fontSmall2 
-  }
+  cancelSub: {
+    color: Color.red,
+    fontSize: FontSizes.fontSmall2,
+  },
 });
