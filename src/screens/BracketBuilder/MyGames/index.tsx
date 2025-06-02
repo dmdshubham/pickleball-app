@@ -575,6 +575,7 @@ const MyGames = () => {
                 is_Delete_enabled={item?.is_Delete_enabled}
                 isShowOptions={item?.category_id === CountInt.count3}
                 isPrivet={item.set_private}
+                selectedGameTab={selectedGameTab}
               />
             )}
             ListFooterComponent={() =>
