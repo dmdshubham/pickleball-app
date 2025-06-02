@@ -171,10 +171,6 @@ const YourProfile = () => {
   }, [isFocused]);
 
   useEffect(() => {
-    console.log('Selected Country:', country);
-  }, [country]);
-
-  useEffect(() => {
     updateDetail({
       setName,
       setSurname,
@@ -229,9 +225,9 @@ const YourProfile = () => {
       show_city_to_public: isCityShow,
       show_state_to_public: isStateShow,
       show_only_first_initial_of_last_name_to_public: isLastNameShow,
-      is_term_and_condition_check: isTermAndConditionShow,
-      promotion_email: promotionEmail,
-      partner_email: partnerEmail,
+      send_text_alerts: isTermAndConditionShow,
+      unsubscribe_emarketing_pickleball: !promotionEmail,
+      unsubscribe_emarketing_3rdParty: !partnerEmail,
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
       name_suffix: nameSuffix,
       nickname: nicknameVal,
