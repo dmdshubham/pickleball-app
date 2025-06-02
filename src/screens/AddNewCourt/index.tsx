@@ -86,7 +86,7 @@ const initialCourtDetails: CourtDetails = {
 const AddNewCourt: React.FC = () => {
   const navigation = useNavigation<NavigationProp<any>>();
   const route = useRoute();
-  const { isEdit = false, courtId = null } = route.params || {};
+  const { isEdit = false, courtId = null, routeFrom } = route.params || {};
   const [showMap, setShowMap] = useState(isEdit ? false : true);
   const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(
     null,
@@ -196,7 +196,10 @@ const AddNewCourt: React.FC = () => {
         const newLocationId = resp?.location_id;
         setLocationId(newLocationId);
         dispatch(resetCourtImageData());
-        navigate(screens.COURT_INFO, { courtId: newLocationId });
+        navigate(screens.COURT_INFO, {
+          courtId: newLocationId,
+          routeFrom: routeFrom,
+        });
       }
     } else {
       if (showMap) {
@@ -231,7 +234,10 @@ const AddNewCourt: React.FC = () => {
           const newLocationId = resp?.data?.location_id;
           setLocationId(newLocationId);
           dispatch(resetCourtImageData());
-          navigate(screens.COURT_INFO, { courtId: newLocationId });
+          navigate(screens.COURT_INFO, {
+            courtId: newLocationId,
+            routeFrom: routeFrom,
+          });
         }
       }
     }
