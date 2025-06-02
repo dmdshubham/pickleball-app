@@ -50,6 +50,9 @@ const CustomeDropDown = ({
         search={isSearchEnable}
         placeholder={placeholder}
         autoScroll={false}
+        selectedTextProps={{
+          allowFontScaling: false,
+        }}
         value={value}
         onChange={item => {
           if (value !== item?.value) {
