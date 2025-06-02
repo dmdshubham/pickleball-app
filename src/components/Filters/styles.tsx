@@ -44,8 +44,12 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
   },
   closeImgStyle: {
-    width: Dimension.medium1,
-    alignItems: Alignment.flex_end,
+    width: Dimension.xSmall2,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    backgroundColor: Color.arcticLime,
+    height: Dimension.xSmall2,
+    borderRadius: Dimension.xxxSmall4,
   },
   countStyle: {
     color: Color.arcticLime,
