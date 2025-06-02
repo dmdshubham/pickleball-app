@@ -59,6 +59,8 @@ import MatchesList from '../KingOfCourt/MatchesList';
 import FinalStandings from '../FinalStandings';
 import Header from '@components/Header';
 import { styles } from './styles';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const PickupCreatedGames = () => {
   const navigation = useNavigation();
@@ -100,6 +102,9 @@ const PickupCreatedGames = () => {
     const route = state.routes[state.index];
     return route.name;
   });
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
   useEffect(() => {
     if (activeTabId === BracketBuilderEnum.POOLS) {
@@ -240,7 +245,7 @@ const PickupCreatedGames = () => {
               activeGameDayData?.user_status == UserStatus.ACCEPTED &&
               pickupGameData?.pickup_game?.allow_players_to_invite_others
             }
-            isOrganizer={isOrganiser}
+            isOrganizer={isOrganiser || userData?.role_permissions?.PBGO_ADMIN}
             gameDayData={activeGameDayData}
             isPrivateGame={pickupGameData?.pickup_game.set_private}
             isRepeated={
@@ -280,7 +285,7 @@ const PickupCreatedGames = () => {
         return (
           <MatchesList
             pickupGameInfo={pickupGameData}
-            isOrganizer={isOrganiser}
+            isOrganizer={isOrganiser || userData?.role_permissions?.PBGO_ADMIN}
             gameDayId={activeGameDayData?.UUID}
             gameId={gameId}
             setActiveTabId={setActiveTabId}
@@ -291,7 +296,7 @@ const PickupCreatedGames = () => {
         return (
           <LeaderBoard
             gameDayId={activeGameDayData?.UUID}
-            isOrganizer={isOrganiser}
+            isOrganizer={isOrganiser || userData?.role_permissions?.PBGO_ADMIN}
             gameId={gameId}
             setActiveTabId={setActiveTabId}
           />
@@ -307,7 +312,7 @@ const PickupCreatedGames = () => {
     push(GAME_DAY_DETAILS, {
       gameName: pickupGameData?.pickup_game.name,
       gameId: gameId,
-      isOrganizer: isOrganiser,
+      isOrganizer: isOrganiser || userData?.role_permissions?.PBGO_ADMIN,
       gameFormatId: gameFormatId,
       routeFrom: PICKUP_CREATED_GAMES,
     });
@@ -321,7 +326,7 @@ const PickupCreatedGames = () => {
 
   const getFilteredTabs = (activeGameDayData?: GameDayTypeProps) => {
     if (!activeGameDayData?.Status) return;
-    if (isOrganiser) {
+    if (isOrganiser || userData?.role_permissions?.PBGO_ADMIN) {
       let filteredTabs = [...tabsWithRoundRobin];
       if (activeGameDayData?.Status === PickupGameStatusType.GameDefault) {
         filteredTabs = filteredTabs.filter(
@@ -458,7 +463,7 @@ const PickupCreatedGames = () => {
 
   const renderHeaderIcon = () => {
     if (
-      isOrganiser &&
+      (isOrganiser || userData?.role_permissions?.PBGO_ADMIN) &&
       isShowEditIcon &&
       !isGameDayCompleted &&
       !isGameDayStarted &&
@@ -473,12 +478,12 @@ const PickupCreatedGames = () => {
       navigate(GAME_DETAILS, {
         gameDayId: activeGameDayData?.UUID,
         gameId: activeGameDayData?.PickupGameUUID,
-        isOrganizer: isOrganiser,
+        isOrganizer: isOrganiser || userData?.role_permissions?.PBGO_ADMIN,
         routeFrom: routeFrom,
       });
     } else {
       if (
-        isOrganiser &&
+        (isOrganiser || userData?.role_permissions?.PBGO_ADMIN) &&
         isShowEditIcon &&
         !isGameDayCompleted &&
         !isGameDayStarted &&
@@ -494,7 +499,7 @@ const PickupCreatedGames = () => {
         navigate(GAME_DETAILS, {
           gameDayId: activeGameDayData?.UUID,
           gameId: activeGameDayData?.PickupGameUUID,
-          isOrganizer: isOrganiser,
+          isOrganizer: isOrganiser || userData?.role_permissions?.PBGO_ADMIN,
           routeFrom: routeFrom,
         });
       }
