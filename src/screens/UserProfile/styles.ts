@@ -18,7 +18,7 @@ import { isiOS } from '@constants/platform';
 
 export const styles = StyleSheet.create({
   container: {
-    backgroundColor: Color.jetBlack,
+    backgroundColor: Color.chineseBlack,
     flex: Spacing.xSmall1,
   },
   headerTitle: {

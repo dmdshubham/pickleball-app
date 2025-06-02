@@ -16,8 +16,7 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   container: {
     flex: Flex.flex1,
-    backgroundColor: Color.black,
-    padding: Spacing.medium4,
+    backgroundColor: Color.chineseBlack,
   },
   backButton: { marginBottom: Spacing.medium2 },
   notificationItem: {
@@ -104,4 +103,12 @@ export const styles = StyleSheet.create({
   },
   flexDirectionRow: { flexDirection: FlexDirection.row },
   marginLeft16: { marginLeft: Spacing.medium4 },
+  headerStyle: {
+    fontSize: FontSizes.fontMedium3,
+    fontFamily: Fonts.workSansSemiBold,
+    color: Color.white,
+    lineHeight: Spacing.large3,
+    marginTop: Spacing.medium4,
+    marginLeft: Spacing.medium4,
+  },
 });

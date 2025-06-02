@@ -10,7 +10,7 @@ import {
 
 export const styles = StyleSheet.create({
   safeAreaStyle: {
-    backgroundColor: Color.black,
+    backgroundColor: Color.chineseBlack,
     flexGrow: Flex.flex1,
   },
   contentStyle: {

@@ -707,7 +707,8 @@
       "ghostModeOnMsg": "Copy the link below and paste it in a text or email to send as a friend request. This is the only way to invite friends while in ghost mode. ",
       "expireLink": "This link expires after 48 hours.",
       "maskLink": "http://pkl.fan/********",
-      "copy": "Copy"
+      "copy": "Copy",
+      "friends": "Friends"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -1135,8 +1136,8 @@
       "recordGameEmptyMessage": "No record results matche available. Unplayed matches are automatically deleted once the game is completed.",
       "changeYourResponse": "Change your response",
       "waitingOthers": "Waiting for others to confirm...",
-      "kingOfTheCourt":"King of the court",
-      "DUPRRattingSession":"DUPR Ratting Session"
+      "kingOfTheCourt": "King of the court",
+      "DUPRRattingSession": "DUPR Ratting Session"
     },
     "toast": {
       "success": "Success",
@@ -1307,7 +1308,7 @@
     "deleteConfirmation": "Are you sure you want to delete this pickup game?",
     "deleteDescription": "All played games days cannot be deleted. Would you like to delete all future, unplayed, game days and mark this pickup game as deleted so it's not available anymore.",
     "areYouSureToOptOut": "Opting out a player will reset pools settings. To add them back, you'll need to lock out pools and manually add them again.",
-    "profileAccessDenied":"You cannot access the user profile because they are in ghost mode.",
-    "copiedToClipboard":"Copied to clipboard"
+    "profileAccessDenied": "You cannot access the user profile because they are in ghost mode.",
+    "copiedToClipboard": "Copied to clipboard"
   }
 }

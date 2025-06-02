@@ -1,4 +1,10 @@
-import { FlatList, Image, TouchableOpacity, View } from 'react-native';
+import {
+  FlatList,
+  Image,
+  SafeAreaView,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { DefaultUserImg, RightArrow, ThreeDots } from '@assets/images';
@@ -268,10 +274,11 @@ const Friends = () => {
   );
 
   return (
-    <CommonSafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <ActivityIndicatorComponent
         visible={friendsLoading || removeFriendLoading}
       />
+      <SafeAreaView />
       <Header
         goBack={() => goBack()}
         title={t('Buttons.BACK')}
@@ -279,94 +286,101 @@ const Friends = () => {
         containerStyle={globalStyles.headerContainer}
         disabledHeaderRight={false}
       />
-      <View style={styles.subContainer}>
-        {friendsList?.data?.length > CountInt.count0 && (
-          <SearchBar
-            searchText={currentSearchText}
-            handleSearch={setCurrentSearchText}
-            placeHolder={t('Labels.myAccount.searchByUser')}
-            autoFocus={false}
-            isNumberAccept={true}
-          />
-        )}
+      <View style={[globalStyles.backgroundColorJetBlack, { flex: 1 }]}>
+        <Text content="Labels.myAccount.friends" style={styles.headerStyle} />
+        <View style={styles.subContainer}>
+          {friendsList?.data?.length > CountInt.count0 && (
+            <SearchBar
+              searchText={currentSearchText}
+              handleSearch={setCurrentSearchText}
+              placeHolder={t('Labels.myAccount.searchByUser')}
+              autoFocus={false}
+              isNumberAccept={true}
+            />
+          )}
 
-        {friendsCountData?.friend_request_count ? (
-          <TouchableOpacity
-            onPress={() => navigate(REQUEST_LIST)}
-            style={styles.notificationItem}>
-            <View style={styles.flexDirectionRow}>
-              <OverlappingProfileCircles
-                images={profileImages}
-                imageDimension={Dimension.xSmall3}
-              />
-              <Text
-                style={[styles.notificationText, styles.marginLeft16]}
-                content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.friend_request_count ?? CountInt.count0} ${t('Labels.myAccount.friendRequests')}`}
-              />
-            </View>
-            <RightArrow color={Color.white} />
-          </TouchableOpacity>
-        ) : null}
-        {friendsCountData?.pending_invites_count ? (
-          <TouchableOpacity
-            onPress={() => navigate(PENDING_INVITE)}
-            style={styles.notificationItem}>
-            <View style={styles.flexDirectionRow}>
-              <OverlappingProfileCircles
-                images={inviteProfileImages}
-                imageDimension={Dimension.xSmall3}
-              />
-              <Text
-                style={[styles.notificationText, { marginLeft: 16 }]}
-                content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.pending_invites_count ?? CountInt.count0} ${t('Labels.myAccount.pendingInvites')}`}
-              />
-            </View>
-            <RightArrow color={Color.white} />
-          </TouchableOpacity>
-        ) : null}
+          {friendsCountData?.friend_request_count ? (
+            <TouchableOpacity
+              onPress={() => navigate(REQUEST_LIST)}
+              style={styles.notificationItem}>
+              <View style={styles.flexDirectionRow}>
+                <OverlappingProfileCircles
+                  images={profileImages}
+                  imageDimension={Dimension.xSmall3}
+                />
+                <Text
+                  style={[styles.notificationText, styles.marginLeft16]}
+                  content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.friend_request_count ?? CountInt.count0} ${t('Labels.myAccount.friendRequests')}`}
+                />
+              </View>
+              <RightArrow color={Color.white} />
+            </TouchableOpacity>
+          ) : null}
+          {friendsCountData?.pending_invites_count ? (
+            <TouchableOpacity
+              onPress={() => navigate(PENDING_INVITE)}
+              style={styles.notificationItem}>
+              <View style={styles.flexDirectionRow}>
+                <OverlappingProfileCircles
+                  images={inviteProfileImages}
+                  imageDimension={Dimension.xSmall3}
+                />
+                <Text
+                  style={[styles.notificationText, { marginLeft: 16 }]}
+                  content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.pending_invites_count ?? CountInt.count0} ${t('Labels.myAccount.pendingInvites')}`}
+                />
+              </View>
+              <RightArrow color={Color.white} />
+            </TouchableOpacity>
+          ) : null}
+        </View>
+
+        <FlatList
+          style={styles.listView}
+          data={filteredData}
+          renderItem={renderItem}
+          keyExtractor={item => item.name}
+          onMomentumScrollBegin={resetMomentumFriends}
+          ListEmptyComponent={() => (
+            <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />
+          )}
+          onEndReached={() => handleLoadMoreFriends()}
+          ListFooterComponent={() => {
+            friendsLoadMore ? <PaginationFooter /> : null;
+          }}
+        />
+
+        <ProfileOptionModal
+          isSheetVisible={sheetVisible}
+          blockUserId={blockUserId}
+          setSheetVisible={setSheetVisible}
+          selectedItem={selectedItem}
+          onPressShare={onPressShare}
+          onPressUnFriend={onPressUnFriend}
+          onPressBlock={isBlocked => handleBlock(selectedItem, isBlocked)}
+          onPressManageNotifications={() => {}}
+        />
+
+        <AlertModal
+          isSheetVisible={alertModal}
+          setSheetVisible={setAlertModal}
+          alertFor={alertFor}
+          blockUser={blockUser}
+          subTitle={
+            alertFor === t('Labels.contacts.block')
+              ? t('Labels.myAccount.userWillUnfriended')
+              : ''
+          }
+        />
+
+        <ShareLinkModal
+          isSheetVisible={shareModal}
+          setSheetVisible={setShareModal}
+          link={`${UserProfileLink}${selectedItem?.uuid}`}
+          title={Labels.contacts.shareYourProfile}
+        />
       </View>
-
-      <FlatList
-        style={styles.listView}
-        data={filteredData}
-        renderItem={renderItem}
-        keyExtractor={item => item.name}
-        onMomentumScrollBegin={resetMomentumFriends}
-        ListEmptyComponent={() => (
-          <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />
-        )}
-        onEndReached={() => handleLoadMoreFriends()}
-        ListFooterComponent={() => {
-          friendsLoadMore ? <PaginationFooter /> : null;
-        }}
-      />
-
-      <ProfileOptionModal
-        isSheetVisible={sheetVisible}
-        blockUserId={blockUserId}
-        setSheetVisible={setSheetVisible}
-        selectedItem={selectedItem}
-        onPressShare={onPressShare}
-        onPressUnFriend={onPressUnFriend}
-        onPressBlock={isBlocked => handleBlock(selectedItem, isBlocked)}
-        onPressManageNotifications={() => {}}
-      />
-
-      <AlertModal
-        isSheetVisible={alertModal}
-        setSheetVisible={setAlertModal}
-        alertFor={alertFor}
-        blockUser={blockUser}
-        subTitle={alertFor === t('Labels.contacts.block') ? t('Labels.myAccount.userWillUnfriended') : ''}
-      />
-
-      <ShareLinkModal
-        isSheetVisible={shareModal}
-        setSheetVisible={setShareModal}
-        link={`${UserProfileLink}${selectedItem?.uuid}`}
-        title={Labels.contacts.shareYourProfile}
-      />
-    </CommonSafeAreaView>
+    </View>
   );
 };
 

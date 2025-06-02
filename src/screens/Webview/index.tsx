@@ -6,6 +6,7 @@ import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Color, Timeout } from '@constants/common';
+import globalStyles from '@styles/globalStyles';
 
 // const injectedDarkModeCSS = `
 //   const style = document.createElement('style');
@@ -38,7 +39,11 @@ const WebViewScreen = ({ route }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Header title={route?.params?.title} goBack={() => goBack()} />
+      <Header
+        containerStyle={globalStyles.backgroundColorChineseBlack}
+        title={route?.params?.title}
+        goBack={() => goBack()}
+      />
       <WebView
         source={{ uri: route?.params?.url }}
         style={styles.webview}

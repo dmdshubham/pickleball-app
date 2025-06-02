@@ -23,6 +23,7 @@ import { useContactSupport } from '@redux/hooks/useContactSupport';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useRoute } from '@react-navigation/native';
 import useReportUser from '@screens/UserProfile/hooks/useReportUser';
+import globalStyles from '@styles/globalStyles';
 
 const HelpAndSupport = () => {
   const [supportVal, setSupportVal] = useState<string>('');
@@ -84,10 +85,14 @@ const HelpAndSupport = () => {
   };
 
   return (
-    <CommonSafeAreaView>
-      <Header title={'Buttons.BACK'} goBack={goBack} />
+    <CommonSafeAreaView style={globalStyles.backgroundColorChineseBlack}>
+      <Header
+        containerStyle={globalStyles.backgroundColorChineseBlack}
+        title={'Buttons.BACK'}
+        goBack={goBack}
+      />
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <ScrollView>
+        <ScrollView style={globalStyles.backgroundColorJetBlack}>
           <View style={styles.mainContainer}>
             {isForReportUser ? (
               <Text
