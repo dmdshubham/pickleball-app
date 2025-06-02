@@ -485,7 +485,7 @@ const GameDetails = () => {
   const deviceTimezone = moment.tz.guess();
 
   const isEditEnabled =
-    isOrganizer &&
+    (isOrganizer || userData?.role_permissions?.PBGO_ADMIN) &&
     !isGameDayCompleted &&
     !isGameDayStarted &&
     !isGameOptInOrCreated &&
@@ -532,7 +532,8 @@ const GameDetails = () => {
           }
         }}
         otherElement={
-          isOrganizer && pickupGameData?.is_Delete_enabled ? (
+          (isOrganizer || userData?.role_permissions?.PBGO_ADMIN) &&
+          pickupGameData?.is_Delete_enabled ? (
             <View style={GameInfoStyles.trashIconBg}>
               <DeleteTrashIcon pathFill={Color.black} />
             </View>
