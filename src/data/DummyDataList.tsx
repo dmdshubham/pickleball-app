@@ -241,7 +241,9 @@ export const CourtInviteLink = `https://${envDomen}.go.link/joinCourt/joiningcod
 export const UserProfileLink = `https://${envDomen}.go.link/userProfile/id=`;
 export const PickupGameLink = `https://${envDomen}.go.link?adj_t=1mty2kjf&adj_label=joinPickupGame/gameId=`;
 export const CourtDetailLink = `https://${envDomen}.go.link/courtDetail/id=`;
-export const CourtInfo = {
+export const FriendRequestLink = `https://${envDomen}.go.link/friendRequest/id={userid}&isAccepted=true`;
+
+export const CourtInfo = { 
   location_id: 12057,
   court_name: 'Walter Reed Park',
   surface_features: [],
