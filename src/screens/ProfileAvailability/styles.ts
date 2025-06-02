@@ -1,10 +1,14 @@
 import { StyleSheet } from 'react-native';
 import {
   Alignment,
+  BorderRadius,
   Color,
   Dimension,
+  Flex,
   FlexDirection,
   Fonts,
+  FontSizes,
+  Height,
   Percentages,
   Position,
   Spacing,
@@ -17,8 +21,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     container: {
       flex: Spacing.xSmall1,
-      paddingHorizontal: Spacing.large3,
-      backgroundColor: theme.colors.background,
+      backgroundColor: Color.black,
     },
     topView: {
       flexDirection: FlexDirection.row,
@@ -32,6 +35,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     scrollViewContent: {
       flexGrow: Spacing.xSmall1,
       paddingBottom: Dimension.xxxxLarge2,
+      paddingHorizontal: Spacing.medium4,
     },
     subcontainer: {
       flexGrow: Spacing.xSmall1,
@@ -62,7 +66,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: Color.dimGray,
       opacity: 0.95,
       alignItems: Alignment.center,
-      flex: 1,
+      flex: Flex.flex1,
       justifyContent: Alignment.center,
     },
     selectView: {
@@ -70,18 +74,19 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       padding: Spacing.large3,
       width: Percentages.percent90,
       borderRadius: Spacing.medium4,
+      textAlign: Alignment.center,
     },
     selectSubContainer: {
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
     },
     selectSubView: {
-      borderBottomWidth: 1,
+      borderBottomWidth: Spacing.xSmall1,
       borderColor: theme.colors.defalutButtonBackground,
     },
     textStyle: {
       color: theme.colors.text,
-      paddingBottom: isiOS ? 5 : 0,
+      paddingBottom: isiOS ? 5 : Spacing.xxSmall,
       fontFamily: Fonts.workSansMedium,
       fontSize: Spacing.large2,
     },
@@ -108,7 +113,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       position: Position.absolute,
     },
     footerBg: {
-      height: 80,
+      height: Height.height80,
       width: Percentages.hundred,
       backgroundColor: theme.colors.background,
     },
@@ -119,4 +124,56 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       position: Position.absolute,
       zIndex: Spacing.xSmall1,
     },
+    container1: {
+      width: Percentages.hundred,
+      backgroundColor: Color.chineseBlack,
+      borderRadius: BorderRadius.medium1,
+      paddingVertical: Spacing.medium2,
+    },
+    row1: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    column: {
+      flex: Flex.flex1,
+      marginRight: Spacing.small4,
+    },
+    label: {
+      color: Color.white,
+      fontFamily: Fonts.workSansMedium,
+      marginBottom: Spacing.small3,
+      fontSize: FontSizes.fontSmall4,
+    },
+    selectBox: {
+      borderWidth: Spacing.xSmall1,
+      borderColor: Color.dimGray,
+      borderRadius: Spacing.small4,
+      paddingVertical: Spacing.medium1,
+      paddingHorizontal: Spacing.medium2,
+      backgroundColor: Color.chineseBlack,
+      justifyContent: Alignment.center,
+    },
+    selectText: {
+      color: Color.dimGray,
+      fontFamily: Fonts.interRegular,
+      fontSize: FontSizes.fontMedium1,
+    },
+    deleteButton: {
+      justifyContent: Alignment.flex_end,
+      alignItems: Alignment.center,
+      marginTop: Spacing.large2,
+      padding: Spacing.small4,
+    },
+    container2: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+    },
+    selectTimeStyle: {
+      width: Percentages.hundred,
+      height: Spacing.xSmall1,
+      backgroundColor: Color.dimGray,
+      alignSelf: Alignment.center,
+    },
+    titleStyle: { fontSize: FontSizes.fontSmall4, textAlign: Alignment.right },
   });
