@@ -250,7 +250,7 @@ const BracketCourtList = ({
 
       setPoolsCourtList(transformedCourts);
       if (pickupOptimalGroupData?.courts.length === CountInt.count1) {
-        setSelectedCourtPoolsValue(val);
+        setSelectedCourtPoolsValue(pickupOptimalGroupData?.courts[0]);
       }
     }
   }, [pickupOptimalGroupData]);
