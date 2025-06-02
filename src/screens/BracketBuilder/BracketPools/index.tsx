@@ -605,7 +605,7 @@ const BracketPools = ({
       switch_player_list: findPoolSwitches(defaultUserData, userData),
     };
 
-    savePoolSetting(data);
+    savePoolSetting(data, BracketBuilderEnum.POOLS);
 
     const cleanedUserData = userData.map(({ number, ...rest }) => rest);
     setUserData(cleanedUserData);

@@ -112,7 +112,8 @@
     "ADD": "Add",
     "ADDED": "Added",
     "CURRENT": "Current",
-    "SAVED": "Saved"
+    "SAVED": "Saved",
+    "SAVE_COURT_SETTING": "Save court settings"
   },
 
   "Placeholders": {
@@ -545,7 +546,12 @@
       "any": "Any",
       "ICanPlayAnytime": "I can play anytime",
       "AnyoneCanSeeThis": "Anyone can see this",
-      "OnlyMyFriendsCanSeeThis": "Only my friends can see this"
+      "OnlyMyFriendsCanSeeThis": "Only my friends can see this",
+      "StartTime": "Start time",
+      "EndTime": "End time",
+      "Select": "Select",
+      "SelectStartTime": "Select start time",
+      "SelectEndTime": "Select end time"
     },
     "savedGames": {
       "winnerNote": "Congrats, you won your game!",
@@ -1163,6 +1169,7 @@
       "maxAndWinDifferenceValidation": "Each game must have at least {{max_score}} points, and the winning team must lead by at least {{win_difference}} points.",
       "pickupGameJoinedStatus": "You have successfully joined pickup game.",
       "poolSettingSaved": "Pool setting saved successfully",
+      "courtSettingSaved": "Court setting saved successfully",
       "invitationRevoked": "Player invitation successfully removed.",
       "unableToOpenURL": "Unable to open URL.",
       "resendRequest": "Friend request resent successfully.",

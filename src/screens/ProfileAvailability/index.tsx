@@ -38,6 +38,9 @@ const ProfileAvailability = ({
   const [availableDay, setAvailableDay] = useState('');
   const [selectTimeVisible, setSelectTimeVisible] = useState(false);
   const [days, setDays] = useState(Days);
+  const [isStartTime, setIsStartTime] = useState(Days);
+  const [isEndTime, setIsEndTime] = useState(Days);
+  const [timeDuration, setTimeDuration] = useState(null);
   const { saveAvailability, data } = useSaveAvailableTime();
   const { deleteAvailability, deleteData } = useDeleteAvailableTime();
   const { availableData, getData, loading } = useGetAvailableTime();
@@ -47,6 +50,10 @@ const ProfileAvailability = ({
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
   const timeZoneList = TimeZoneList;
+
+  const [startTimeValue, setStartTimeValue] = useState(null);
+  const [endTimeValue, setEndTimeValue] = useState(null);
+
   useEffect(() => {
     getData();
   }, [data, deleteData]);
@@ -74,16 +81,8 @@ const ProfileAvailability = ({
     }
   }, [availableData]);
 
-  const saveAvailabileTime = (timeDuration: string) => {
-    const timeFrom = `${timeDuration.split('-')[0].trim()}:00`;
-    const timeTo = `${timeDuration.split('-')[1].trim()}:00`;
-
-    const params = {
-      dow: availableDay,
-      time_from: timeFrom,
-      time_to: timeTo,
-    };
-    saveAvailability(params);
+  const saveAvailabileTime = (timeDurationn: string) => {
+    setTimeDuration(timeDurationn);
   };
   const saveAvailableTime = (timeDuration: string, selectedDay: string) => {
     const timeFrom = `${timeDuration.split('-')[0].trim()}:00`;
@@ -142,7 +141,6 @@ const ProfileAvailability = ({
 
   const handleAvailability = (availableDay: string) => {
     setAvailableDay(availableDay);
-    setSelectTimeVisible(true);
   };
 
   const handleRemove = (id: string) => {
@@ -153,7 +151,15 @@ const ProfileAvailability = ({
   };
 
   const _handleNextPress = () => {
-    navigate(FINAL_SUCCESS);
+    const timeFrom = `${timeDuration.split('-')[0].trim()}:00`;
+    const timeTo = `${timeDuration.split('-')[1].trim()}:00`;
+
+    const params = {
+      dow: availableDay,
+      time_from: timeFrom,
+      time_to: timeTo,
+    };
+    saveAvailability(params);
   };
 
   return (
@@ -166,9 +172,6 @@ const ProfileAvailability = ({
         />
       )}
       <View style={styles.container}>
-        {!fromAddAvailability ? (
-          <ProgressView step={Steps.Step7} totalSteps={Steps.Step7} />
-        ) : null}
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollViewContent}>
@@ -176,6 +179,12 @@ const ProfileAvailability = ({
             <RenderSelectTime
               handleBackPress={handleBackPress}
               saveAvailableTime={saveAvailableTime}
+              isStartTime={isStartTime}
+              isEndTime={isEndTime}
+              startTimeValue={startTimeValue}
+              endTimeValue={endTimeValue}
+              setStartTimeValue={setStartTimeValue}
+              setEndTimeValue={setEndTimeValue}
             />
           ) : null}
           <StepHeader
@@ -205,7 +214,19 @@ const ProfileAvailability = ({
             />
           ) : null} */}
           {days.map((item, index) =>
-            RenderAvailability(item, handleAvailability, handleRemove, index),
+            RenderAvailability(
+              item,
+              handleAvailability,
+              handleRemove,
+              index,
+              availableDay,
+              setSelectTimeVisible,
+              setIsStartTime,
+              setIsEndTime,
+              startTimeValue,
+              endTimeValue,
+              setAvailableDay,
+            ),
           )}
         </ScrollView>
         <View style={[globalStyles.footer, styles.footerBg]}>
@@ -223,14 +244,10 @@ const ProfileAvailability = ({
                     screenName: PROFILE_AVAILABILITY,
                   },
                 );
-                fromAddAvailability
-                  ? handleClose && handleClose()
-                  : _handleNextPress();
+                _handleNextPress();
               }}
-              backTitle={
-                fromAddAvailability ? 'Buttons.CANCEL' : 'Buttons.BACK'
-              }
-              nextTitle={fromAddAvailability ? 'Buttons.SAVE' : 'Buttons.NEXT'}
+              backTitle={'Buttons.CANCEL'}
+              nextTitle={'Buttons.SAVE'}
             />
           )}
         </View>

@@ -32,7 +32,11 @@ import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
 import Players from '@assets/images/players';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { BracketFormatEnum, PickupGameStatusType } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  BracketFormatEnum,
+  PickupGameStatusType,
+} from '@enums/ENUM';
 import PrivetGameIcon from '@assets/images/privetGameIcon';
 
 const GameCard = ({
@@ -52,6 +56,7 @@ const GameCard = ({
   isShowOptions,
   gameStatus,
   isPrivet,
+  selectedGameTab,
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
 
@@ -96,7 +101,9 @@ const GameCard = ({
             content={gameTitle}
             style={bracketBuilderStyles.width90Percentage}
           />
-          {isShowOptions || (isNeverRepeated && !isOrganizer) ? null : (
+          {isShowOptions ||
+          selectedGameTab === BracketBuilderEnum.PAST ||
+          (isNeverRepeated && !isOrganizer) ? null : (
             <TouchableOpacity
               style={gameCardStyles.verticalDotsWrapper}
               onPress={() => setShowOptions(!showOptions)}

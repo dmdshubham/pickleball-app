@@ -8,17 +8,21 @@ import AddAvailability from '../AddTimeAvailability';
 import { useSelector } from 'react-redux';
 import { CourtAndTimeListType } from '@enums/ENUM';
 import { SetStatusCallbackProps } from '../SelectCourtsTimeView/Types/types';
+import { navigate } from '@utils/navUtils';
+import { ADD_AVAILABILITY } from '@constants/screens';
 
-const SelectTimeView = ({onTimeSelect}: SetStatusCallbackProps) => {
+const SelectTimeView = ({ onTimeSelect }: SetStatusCallbackProps) => {
   const [showTimeList, setShowTimeList] = useState(false);
   const [showAvailability, setShowAvailability] = useState(false);
   const handleClose = () => {
     setShowAvailability(false);
   };
-  const { availableData } = useSelector(state => state?.reducer?.getAvailableTime);
+  const { availableData } = useSelector(
+    state => state?.reducer?.getAvailableTime,
+  );
 
-  const handleEditTime = () =>{
-    setShowTimeList(false);  
+  const handleEditTime = () => {
+    setShowTimeList(false);
     setShowAvailability(true);
   };
 
@@ -27,14 +31,14 @@ const SelectTimeView = ({onTimeSelect}: SetStatusCallbackProps) => {
       <SelectCourtsTimeView
         heading={Labels.setStatus.Select_Time}
         listData={availableData}
-        plusButtonClick={() => setShowAvailability(true)}
-        toggleButtonClick={() => { }}
+        plusButtonClick={() => navigate(ADD_AVAILABILITY)}
+        toggleButtonClick={() => {}}
         viewButtonClick={() => setShowTimeList(true)}
-        radioButtonClick={() => { }}
+        radioButtonClick={() => {}}
         onTimeSelect={onTimeSelect}
         type={CourtAndTimeListType.TIMES}
       />
-      {showTimeList ?
+      {showTimeList ? (
         <ModalForCourtAndTimeList
           listData={availableData}
           heading={Labels.setStatus.Available_Times}
@@ -42,8 +46,7 @@ const SelectTimeView = ({onTimeSelect}: SetStatusCallbackProps) => {
           handleEdit={() => handleEditTime()}
           type={CourtAndTimeListType.TIMES}
         />
-        : null}
-      {showAvailability ? <AddAvailability fromAddAvailability={true} handleClose={handleClose} /> : null}
+      ) : null}
     </View>
   );
 };

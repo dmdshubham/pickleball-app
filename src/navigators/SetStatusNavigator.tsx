@@ -6,6 +6,7 @@ import AvailabilitySet from '@screens/SetStatus/AvailabilitySet';
 import GameResults from '@screens/SetStatus/GameResults';
 import SavedGames from '@screens/SetStatus/SavedGames';
 import { RootStackParamList } from '@types/common';
+import AddAvailability from '@screens/SetStatus/AddTimeAvailability';
 
 const SetStatusStack = createStackNavigator();
 
@@ -34,6 +35,10 @@ const SetStatusNavigator = ({
       <SetStatusStack.Screen
         name={screens.SAVED_GAMES}
         component={SavedGames}
+      />
+      <SetStatusStack.Screen
+        name={screens.ADD_AVAILABILITY}
+        component={AddAvailability}
       />
     </SetStatusStack.Navigator>
   );

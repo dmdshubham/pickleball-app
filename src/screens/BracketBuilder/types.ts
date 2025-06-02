@@ -39,7 +39,7 @@ export interface SwitchHeaderButtonProps {
   count?: number;
   onPress: () => void;
   style?: ViewStyle;
-  containerStyle?: ViewProps['style']
+  containerStyle?: ViewProps['style'];
 }
 export interface GameCardItemProps {
   gameTitle: string;
@@ -58,6 +58,7 @@ export interface GameCardItemProps {
   isShowOptions?: boolean;
   gameStatus?: string;
   isPrivet?: boolean;
+  selectedGameTab?: string;
 }
 
 export interface InviteGameCardProps {
@@ -232,7 +233,7 @@ export interface ScoreInputTypeProps {
   editable?: boolean;
   onPressInput?: () => void;
   isGameCancelled?: boolean;
-  selectTextOnFocus?: boolean
+  selectTextOnFocus?: boolean;
 }
 
 export interface AlertModalDataTypes {

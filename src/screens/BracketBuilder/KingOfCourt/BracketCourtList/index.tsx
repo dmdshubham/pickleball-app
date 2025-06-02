@@ -283,7 +283,7 @@ const BracketCourtList = ({
   }, [allPoolGameDayData]);
 
   useEffect(() => {
-    if (gameDayData?.PoolMaxCourt) {
+    if (gameDayData?.PoolMaxCourt > CountInt.count0) {
       setSelectedCourtPoolsValue(gameDayData?.PoolMaxCourt);
     }
   }, [gameDayData?.PoolMaxCourt]);
@@ -511,13 +511,11 @@ const BracketCourtList = ({
       switch_player_list: findPoolSwitches(defaultUserData, userData),
     };
 
-    savePoolSetting(data);
+    savePoolSetting(data, BracketBuilderEnum.COURTS);
 
     const cleanedUserData = userData.map(({ number, ...rest }) => rest);
     setUserData(cleanedUserData);
   };
-
-  console.log(selectedCourtPoolsValue, '==selectedCourtPoolsValue==');
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -633,7 +631,7 @@ const BracketCourtList = ({
                         <Button
                           onPress={() => saveSettings()}
                           color={Color.chineseBlack}
-                          title={'Buttons.SAVE_POOL_SETTING'}
+                          title={'Buttons.SAVE_COURT_SETTING'}
                           role={ButtonRole.primary}
                           style={styles.buttonContainer}
                         />

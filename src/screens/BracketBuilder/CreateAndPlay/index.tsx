@@ -33,6 +33,7 @@ import {
   CrossIcon,
   DeleteTrashIcon,
   DuplicateIcon,
+  LimeGreenCrossIcon,
   LocBlack,
   ProfileEdit,
 } from '@assets/images';
@@ -359,6 +360,12 @@ const CreateAndPlay = () => {
               containerStyle={createAndPlayStyles.innerInputStyle}
               inputStyle={createAndPlayStyles.inputStyle}
               parentStyle={{ marginBottom: Spacing.xxSmall }}
+              rightImageComponent={
+                eventName.length > CountInt.count0 ? (
+                  <LimeGreenCrossIcon />
+                ) : null
+              }
+              handleOnPress={() => setEventName('')}
             />
           </View>
           {pickupGameFormatId != CountInt.count1 ? (
