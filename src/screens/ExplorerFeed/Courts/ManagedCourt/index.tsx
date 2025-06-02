@@ -66,6 +66,9 @@ const ManageCourt = () => {
       onAlreadySubscribed: () => {
         navigate(screens.ADD_COURT_NAVIGATOR, {
           screen: screens.ADD_NEW_COURT,
+          params: {
+            routeFrom: screens.MANAGE_COURT,
+          },
         });
       },
       onClose: () => {},
@@ -94,6 +97,9 @@ const ManageCourt = () => {
     if (hasUnlimitedAccess) {
       navigate(screens.ADD_COURT_NAVIGATOR, {
         screen: screens.ADD_NEW_COURT,
+        params: {
+          routeFrom: screens.MANAGE_COURT,
+        },
       });
     } else if (
       courtCount?.owned_courts_count >= CountInt.count1 &&
@@ -105,6 +111,9 @@ const ManageCourt = () => {
     } else {
       navigate(screens.ADD_COURT_NAVIGATOR, {
         screen: screens.ADD_NEW_COURT,
+        params: {
+          routeFrom: screens.MANAGE_COURT,
+        },
       });
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
@@ -178,7 +187,12 @@ const ManageCourt = () => {
             </View>
           }
           renderItem={({ item }) => (
-            <ListItem item={item} isBack={true} isEditIcon={true} />
+            <ListItem
+              item={item}
+              routeFrom={screens.MANAGE_COURT}
+              isBack={false}
+              isEditIcon={true}
+            />
           )}
           ListFooterComponent={loadingMore ? <PaginationFooter /> : null}
         />

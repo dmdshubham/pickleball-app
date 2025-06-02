@@ -43,6 +43,7 @@ interface ListItemProps {
   hideDistance?: boolean;
   isBack?: boolean;
   isEditIcon?: boolean;
+  routeFrom?: string;
 }
 const ListItem = ({
   item,
@@ -53,6 +54,7 @@ const ListItem = ({
   isBorderSelection = false,
   isBack = false,
   isEditIcon = false,
+  routeFrom,
 }: ListItemProps) => {
   const userProps = useUserTrackingProps();
   const isGuestLogin = isGuestUser();
@@ -82,6 +84,7 @@ const ListItem = ({
           courtId: item.location_id,
           isFavoriteCourt: checkIfFav(item),
           isBack: isBack,
+          routeFrom: routeFrom,
         });
       }
       if (isGuestLogin) {
