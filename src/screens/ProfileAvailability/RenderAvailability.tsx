@@ -4,64 +4,174 @@ import Text from '@components/Text';
 import {
   ButtonRole,
   Color,
+  CountInt,
+  DateFormat,
   Fonts,
   FontSizes,
   Percentages,
+  Spacing,
 } from '@constants/common';
-import { Labels } from '@constants/labels';
-import globalStyles, { commonStyles } from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { TouchableOpacity, View } from 'react-native';
 import { createStyles, styles } from './styles';
 import { ItemProps, RenderAvailabilityItemProps } from './types';
-import { convertTo12HourFormat } from '@utils/commonUtils';
+import { convertSingleTimeTo12HourFormat } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import TrashIcon from '@assets/images/trashIcon';
+import moment from 'moment';
+import Card from '@components/Card';
 
 const RenderAvailability = (
   item: ItemProps,
   handleAvailability: RenderAvailabilityItemProps['handleAvailability'],
   handleRemove: HandleRemoveProps['handleRemove'],
   index: string,
+  availableDay,
+  setSelectTimeVisible,
+  setIsStartTime,
+  setIsEndTime,
+  startTimeValue,
+  endTimeValue,
+  setAvailableDay,
 ) => {
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
+
   return (
-    <View key={index} style={globalStyles.marginTop16}>
-      <Text
-        content={item?.day}
-        fontFamily={Fonts.workSansMedium}
-        fontSize={FontSizes.fontMedium5}
-        style={globalStyles.marginBottom8}
-        color={theme.colors.text}
-      />
-      {item.availableTimes.length > 0
-        ? item.availableTimes.map(
-            (time: { time: string }, innderIndex: string) => (
-              <View key={innderIndex} style={styles.availabileTimeView}>
+    <View key={index} style={[globalStyles.marginTop16]}>
+      <Card
+        cardStyle={{
+          width: Percentages.hundred,
+          borderColor: Color.raisinCharcoal,
+          borderRadius: Spacing.medium2,
+          borderWidth: Spacing.xSmall1,
+          paddingHorizontal: Spacing.medium2,
+          backgroundColor: Color.chineseBlack,
+        }}>
+        <View style={styles.container2}>
+          <Text
+            content={item?.day}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            color={theme.colors.text}
+          />
+
+          <Button
+            title={'Labels.availability.Add_Availability'}
+            role={ButtonRole.transparentContainerYellow}
+            color={theme.colors.text}
+            sideImageComponent={<PlusYellow />}
+            onPress={() => handleAvailability(item?.day)}
+            style={{ borderWidth: CountInt.count0 }}
+            titleStyle={styles.titleStyle}
+          />
+        </View>
+        {item?.availableTimes?.length > 0 && (
+          <View style={styles.selectTimeStyle} />
+        )}
+        {item?.availableTimes?.length > CountInt.count0
+          ? item.availableTimes.map((time: { time: string }) => (
+              <View style={styles.container1}>
+                <View style={styles.row1}>
+                  <View style={styles.column}>
+                    <Text
+                      style={styles.label}
+                      content={'Labels.setStatus.StartTime'}
+                    />
+                    <TouchableOpacity style={styles.selectBox}>
+                      <Text
+                        style={styles.selectText}
+                        content={convertSingleTimeTo12HourFormat(
+                          time?.time_from,
+                        )}
+                      />
+                    </TouchableOpacity>
+                  </View>
+
+                  <View style={styles.column}>
+                    <Text
+                      style={styles.label}
+                      content={'Labels.setStatus.EndTime'}
+                    />
+                    <TouchableOpacity style={styles.selectBox}>
+                      <Text
+                        style={styles.selectText}
+                        content={convertSingleTimeTo12HourFormat(time?.time_to)}
+                      />
+                    </TouchableOpacity>
+                  </View>
+
+                  <TouchableOpacity
+                    onPress={() => handleRemove(time?.id)}
+                    style={styles.deleteButton}>
+                    <TrashIcon />
+                  </TouchableOpacity>
+                </View>
+              </View>
+            ))
+          : null}
+
+        {availableDay === item?.day ? (
+          <View style={styles.container1}>
+            <View style={styles.row1}>
+              <View style={styles.column}>
                 <Text
-                  content={convertTo12HourFormat(
-                    `${time.time_from} - ${time.time_to}`,
-                  )}
-                  style={globalStyles.header2}
+                  style={styles.label}
+                  content={'Labels.setStatus.StartTime'}
                 />
                 <TouchableOpacity
-                  key={innderIndex}
-                  style={styles.crossIcon}
-                  onPress={() => handleRemove(time.id)}>
-                  <CrossIcon color={theme.colors.text} />
+                  onPress={() => {
+                    setSelectTimeVisible(true);
+                    setIsStartTime(true);
+                    setIsEndTime(false);
+                  }}
+                  style={styles.selectBox}>
+                  <Text
+                    style={styles.selectText}
+                    content={
+                      startTimeValue
+                        ? moment(startTimeValue).format(DateFormat.HH_MM_A)
+                        : 'Labels.setStatus.Select'
+                    }
+                  />
                 </TouchableOpacity>
               </View>
-            ),
-          )
-        : null}
-      <Button
-        width={Percentages.hundred}
-        title={'Labels.availability.Add_Availability'}
-        role={ButtonRole.transparentContainerYellow}
-        color={theme.colors.text}
-        sideImageComponent={<PlusYellow />}
-        onPress={() => handleAvailability(item?.day)}
-      />
+
+              <View style={styles.column}>
+                <Text
+                  style={styles.label}
+                  content={'Labels.setStatus.EndTime'}
+                />
+                <TouchableOpacity
+                  onPress={() => {
+                    setSelectTimeVisible(true);
+                    setIsStartTime(false);
+                    setIsEndTime(true);
+                  }}
+                  style={styles.selectBox}>
+                  <Text
+                    style={styles.selectText}
+                    content={
+                      endTimeValue
+                        ? moment(endTimeValue).format(DateFormat.HH_MM_A)
+                        : 'Labels.setStatus.Select'
+                    }
+                  />
+                </TouchableOpacity>
+              </View>
+
+              <TouchableOpacity
+                onPress={() => {
+                  setAvailableDay('');
+                }}
+                style={styles.deleteButton}>
+                <TrashIcon />
+              </TouchableOpacity>
+            </View>
+          </View>
+        ) : null}
+      </Card>
     </View>
   );
 };

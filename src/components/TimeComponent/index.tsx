@@ -8,15 +8,19 @@ import {
   Fonts,
   FontSizes,
   Opacity,
+  PickerDisplayEnum,
+  PickerModeEnum,
 } from '@constants/common';
 import { ArrowDown } from '@assets/images';
 import { createStyles, styles } from './styles';
 import TimePickerModal from 'react-native-modal-datetime-picker';
 import moment, { Moment } from 'moment';
 import { getTimeDifferenceFromUTC, rf } from '@utils/commonUtils';
-import { SignEnum, Times } from '@enums/ENUM';
+import { SignEnum, Themes, Times } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
+import TimePicker from '@react-native-community/datetimepicker';
+
 interface TimeComponentProps {
   selectedTime: string | null;
   setSelectedTime: (val: Moment) => void;
@@ -26,7 +30,11 @@ const TimeComponent = ({
   selectedTime,
   setSelectedTime,
   label,
+  fromAvailability,
+  selectedDate,
+setTime
 }: TimeComponentProps) => {
+  
   const { hours, minutes, sign } = getTimeDifferenceFromUTC();
   const [isDatePickerVisible, setDatePickerVisibility] =
     useState<boolean>(false);
@@ -68,7 +76,7 @@ const TimeComponent = ({
   return (
     <View style={styles.monthSubContainer}>
       <View style={styles.rowCenter}>
-        <TouchableOpacity
+        {!fromAvailability ?<TouchableOpacity
           activeOpacity={Opacity.opacity7}
           onPress={showDatePicker}>
           <View style={[styles.dateTextContainer]}>
@@ -84,16 +92,24 @@ const TimeComponent = ({
             />
             <ArrowDown height={Dimension.xSmall1} width={Dimension.xSmall1} />
           </View>
-        </TouchableOpacity>
+        </TouchableOpacity>: null}
       </View>
-      <TimePickerModal
+      {fromAvailability ?<TimePicker
+        mode={PickerModeEnum.time}
+        onChange={val => {setTime(val.nativeEvent.timestamp)
+        }}
+        value={selectedDate}
+        display={PickerDisplayEnum.spinner}
+        themeVariant={Themes.DARK}
+      />:
+       <TimePickerModal
         isVisible={isDatePickerVisible}
         mode="time"
         date={updatedTime ? moment(updatedTime).toDate() : moment().toDate()}
         onConfirm={handleConfirm}
         onCancel={hideDatePicker}
         is24Hour={false}
-      />
+      /> }
     </View>
   );
 };
