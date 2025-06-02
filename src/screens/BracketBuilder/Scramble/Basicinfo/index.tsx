@@ -54,6 +54,7 @@ import {
   CrossIcon,
   DeleteTrashIcon,
   FavouriteSelected,
+  LimeGreenCrossIcon,
   LocBlack,
   ProfileEdit,
 } from '@assets/images';
@@ -760,6 +761,12 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               label={'Labels.scramble.eventName'}
               containerStyle={styles.innerInputStyle}
               inputStyle={styles.inputStyle}
+              rightImageComponent={
+                eventName.length > CountInt.count0 ? (
+                  <LimeGreenCrossIcon />
+                ) : null
+              }
+              handleOnPress={() => setEventName('')}
             />
           </View>
           {pickupGameFormatId != CountInt.count1 ? (

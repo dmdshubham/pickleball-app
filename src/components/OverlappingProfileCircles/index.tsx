@@ -4,7 +4,7 @@ import { styles } from './styles';
 import { OverlappingProfileCirclesProps } from './type';
 import { Dimension } from '@constants/common';
 import { ProfileImages } from '../../data/DummyDataList';
-import { CHAT_USER_DEFAULT_PIC, DefaultUserImg } from '@assets/images';
+import { DefaultUserImg, ProfilePic } from '@assets/images';
 
 const OverlappingProfileCircles = ({
   images = ProfileImages,
@@ -32,14 +32,18 @@ const OverlappingProfileCircles = ({
               zIndex: 3 - index,
             },
           ]}>
-          <Image
-            source={image ? { uri: image } : CHAT_USER_DEFAULT_PIC}
-            style={{
-              height: imageDimension,
-              width: imageDimension,
-              borderRadius: imageDimension / 2,
-            }}
-          />
+          {image ? (
+            <Image
+              source={{ uri: image }}
+              style={{
+                height: imageDimension,
+                width: imageDimension,
+                borderRadius: imageDimension / 2,
+              }}
+            />
+          ) : (
+            <ProfilePic height={imageDimension} width={imageDimension} />
+          )}
         </View>
       ))}
       {displayImages.length === 0 ? (
