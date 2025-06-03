@@ -286,6 +286,8 @@
       "address2": "Address 2",
       "city": "City",
       "showCityToPublic": "Show city to public",
+      "showStateToPublic": "Show state to public",
+      "showFullLastNameToPublic": "Show full last name to public",
       "country": "Country",
       "state": "State",
       "province": "Province",

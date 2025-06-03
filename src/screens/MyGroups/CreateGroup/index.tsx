@@ -48,7 +48,7 @@ const CreateGroup = () => {
         {
           id: `${groupObj?.id}`,
           group_name: groupVal,
-          group_image: imageLink ?? profilePic,
+          group_image: imageLink ? imageLink : profilePic,
         },
         () => {
           ShowGlobalToast(
@@ -57,7 +57,7 @@ const CreateGroup = () => {
             Durations.High,
             ToastEnumType.modal,
           );
-          setTimeout(() => goBack(), Timeout.timeout200);
+          setTimeout(() => goBack(), Timeout.timeout1Sec);
         },
       );
     } else {
@@ -68,7 +68,7 @@ const CreateGroup = () => {
           Durations.High,
           ToastEnumType.modal,
         );
-        setTimeout(() => replace(GROUP_FRIENDS), Timeout.timeout200);
+        setTimeout(() => replace(GROUP_FRIENDS), Timeout.timeout1Sec);
       });
     }
   };

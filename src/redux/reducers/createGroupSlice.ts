@@ -231,7 +231,6 @@ const createNewGroupSlice = createSlice({
       })
       .addCase(updateExistingGroup.fulfilled, (state, action) => {
         state.loading = false;
-        state.groupObj = action?.payload ?? {};
       })
       .addCase(updateExistingGroup.rejected, state => {
         state.loading = false;
