@@ -605,7 +605,6 @@ const YourProfile = () => {
                 editProfile={true}
                 isChecked={isCityShow}
                 setIsChecked={val => openPaywall(val, setIsCityShow)}
-                content={'Labels.onboarding.showCityToPublic'}
               />
               <View style={globalStyles.marginBottom18} />
 
