@@ -8,13 +8,12 @@ export const HeightWidth = {
 const styles = StyleSheet.create({
   safeAreaStyle: {
     flex: Dimension.xxxxSmall2,
-    backgroundColor: Color.jetBlack,
+    backgroundColor: Color.chineseBlack,
   },
   title: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium3,
     color: Color.white,
-    marginLeft: Spacing.large2,
   },
   editText: {
     fontFamily: Fonts.workSansMedium,

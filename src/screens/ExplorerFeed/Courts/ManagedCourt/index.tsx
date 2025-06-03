@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -125,63 +124,69 @@ const ManageCourt = () => {
   return (
     <CommonSafeAreaView style={styles.mainContainer}>
       <ActivityIndicatorComponent visible={loading || isCourtCountChecking} />
-      <Header goBack={handleBack} title={'Buttons.BACK'} />
-      <View style={styles.subContainer}>
-        <SearchBar
-          searchText={currentSearchText}
-          handleSearch={setCurrentSearchText}
-          placeHolder={t('Labels.addCourt.search')}
-          autoFocus={false}
-          isNumberAccept={true}
-          style={{ height: Height.height48 }}
-        />
-      </View>
-      <View style={styles.TextRowWrapper}>
-        <Text
-          content={t('Labels.myAccount.managedCourt')}
-          color={theme.colors.text}
-          fontSize={FontSizes.fontMedium3}
-          fontFamily={Fonts.workSansSemiBold}
-        />
-        <Text
-          content={t('Labels.exploreScreen.AddCourt')}
-          links={[
-            {
-              text: t('Labels.exploreScreen.AddCourt'),
-              onPress: addCourtPress,
-              style: {
-                color: Color.arcticLime,
+      <Header
+        goBack={handleBack}
+        title={'Buttons.BACK'}
+        containerStyle={globalStyles.backgroundColorChineseBlack}
+      />
+      <View style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
+        <View style={styles.subContainer}>
+          <SearchBar
+            searchText={currentSearchText}
+            handleSearch={setCurrentSearchText}
+            placeHolder={t('Labels.addCourt.search')}
+            autoFocus={false}
+            isNumberAccept={true}
+            style={{ height: Height.height48 }}
+          />
+        </View>
+        <View style={styles.TextRowWrapper}>
+          <Text
+            content={t('Labels.myAccount.managedCourt')}
+            color={theme.colors.text}
+            fontSize={FontSizes.fontMedium3}
+            fontFamily={Fonts.workSansSemiBold}
+          />
+          <Text
+            content={t('Labels.exploreScreen.AddCourt')}
+            links={[
+              {
+                text: t('Labels.exploreScreen.AddCourt'),
+                onPress: addCourtPress,
+                style: {
+                  color: Color.arcticLime,
+                },
               },
-            },
-          ]}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontMedium1}
-          style={globalStyles.header3}
-        />
-      </View>
-      <View style={styles.listView}>
-        <FlatList
-          data={filteredData ?? []}
-          onEndReachedThreshold={PointValue.point5}
-          onEndReached={handleLoadMore}
-          showsVerticalScrollIndicator={false}
-          keyExtractor={(item, index) => `${item?.court_id}-${index}`}
-          scrollEnabled
-          nestedScrollEnabled
-          scrollEventThrottle={isiOS ? Timeout.Timeout700 : CountInt.count0}
-          onMomentumScrollBegin={resetMomentumFlag}
-          ListEmptyComponent={
-            <View>
-              {!loading && (
-                <EmptyCourt title={t('Labels.exploreScreen.EmptyCourt')} />
-              )}
-            </View>
-          }
-          renderItem={({ item }) => (
-            <ListItem item={item} isBack={true} isEditIcon={true} />
-          )}
-          ListFooterComponent={loadingMore ? <PaginationFooter /> : null}
-        />
+            ]}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            style={globalStyles.header3}
+          />
+        </View>
+        <View style={styles.listView}>
+          <FlatList
+            data={filteredData ?? []}
+            onEndReachedThreshold={PointValue.point5}
+            onEndReached={handleLoadMore}
+            showsVerticalScrollIndicator={false}
+            keyExtractor={(item, index) => `${item?.court_id}-${index}`}
+            scrollEnabled
+            nestedScrollEnabled
+            scrollEventThrottle={isiOS ? Timeout.Timeout700 : CountInt.count0}
+            onMomentumScrollBegin={resetMomentumFlag}
+            ListEmptyComponent={
+              <View>
+                {!loading && (
+                  <EmptyCourt title={t('Labels.exploreScreen.EmptyCourt')} />
+                )}
+              </View>
+            }
+            renderItem={({ item }) => (
+              <ListItem item={item} isBack={true} isEditIcon={true} />
+            )}
+            ListFooterComponent={loadingMore ? <PaginationFooter /> : null}
+          />
+        </View>
       </View>
     </CommonSafeAreaView>
   );

@@ -7,6 +7,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { styles } from '../styles';
 import DuprSuccessPopup from '../DuprSuccessPopup';
 import { Timeout } from '@constants/common';
+import globalStyles from '@styles/globalStyles';
 
 const DuprConnection = ({ route }) => {
   const {
@@ -28,22 +29,22 @@ const DuprConnection = ({ route }) => {
   };
 
   return (
-    <View style={styles.container}>
-      <CommonSafeAreaView style={styles.container}>
-        <Header
-          title={title}
-          goBack={goBack}
-          titleStyle={styles.headerTitle}
-          containerStyle={styles.headerContainer}
-          rightText={rightText}
-          onPressRightText={onPressRightText}
-        />
+    <CommonSafeAreaView style={styles.container}>
+      <Header
+        title={title}
+        goBack={goBack}
+        titleStyle={styles.headerTitle}
+        containerStyle={styles.headerContainer}
+        rightText={rightText}
+        onPressRightText={onPressRightText}
+      />
+      <View style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
         <View style={styles.duprWebviewContainer}>
           <CommonWebView navigateToDuprSuccess={navigateToDuprSuccess} />
         </View>
         {alertModal ? <DuprSuccessPopup /> : null}
-      </CommonSafeAreaView>
-    </View>
+      </View>
+    </CommonSafeAreaView>
   );
 };
 

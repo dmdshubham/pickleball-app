@@ -18,7 +18,6 @@ export default StyleSheet.create({
     fontSize: FontSizes.fontLarge2,
     lineHeight: Height.height32,
     color: Color.white,
-    marginLeft: Spacing.small4,
   },
   sectionHeader: {
     height: Height.height48,

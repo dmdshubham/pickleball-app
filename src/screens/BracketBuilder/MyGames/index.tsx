@@ -15,6 +15,7 @@ import {
   Color,
   CountInt,
   DateFormat,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -75,6 +76,7 @@ import {
   PublicInviteAcceptedSheet,
 } from '../components/InviteAcceptedSheet';
 import { Invite } from '@screens/HomeFeed/NewsList/Types/types';
+import globalStyles from '@styles/globalStyles';
 
 interface GameDayItemProps {
   uuid: string;
@@ -436,360 +438,364 @@ const MyGames = () => {
         titleStyle={bracketBuilderStyles.myGamesTitle}
         goBack={goBack}
         title={'Buttons.BACK'}
+        containerStyle={globalStyles.backgroundColorChineseBlack}
       />
-      {isFocused && (
-        <ActivityIndicatorComponent visible={loading || isLoading} />
-      )}
-      <View style={bracketBuilderStyles.myGameContainer}>
-        <View style={bracketBuilderStyles.switchHeaderTab}>
-          <SwitchHeaderButton
-            selected={selectedTab === BracketBuilderEnum.MY_GAMES}
-            title={BracketBuilderEnum.MY_GAMES}
-            count={myPickupGames?.total_count}
-            onPress={() => setSelectedTab(BracketBuilderEnum.MY_GAMES)}
-          />
-          <SwitchHeaderButton
-            selected={selectedTab === BracketBuilderEnum.INVITES}
-            title={BracketBuilderEnum.INVITES}
-            count={invitedList?.total_count}
-            onPress={() => setSelectedTab(BracketBuilderEnum.INVITES)}
-          />
-        </View>
-        {selectedTab === BracketBuilderEnum.MY_GAMES ? (
-          <View style={bracketBuilderStyles.topButtonRowContainer}>
-            <Button
-              onPress={() => setSelectedGameTab(BracketBuilderEnum.ACTIVE)}
-              title="Buttons.ACTIVE"
-              role={
-                selectedGameTab == BracketBuilderEnum.ACTIVE
-                  ? ButtonRole.primary
-                  : ButtonRole.transparentContainerYellow
-              }
-              color={
-                selectedGameTab == BracketBuilderEnum.ACTIVE
-                  ? Color.black
-                  : Color.white
-              }
-              width={Percentages.percent48}
+      <View
+        style={[globalStyles.backgroundColorJetBlack, { flex: Flex.flex1 }]}>
+        {isFocused && (
+          <ActivityIndicatorComponent visible={loading || isLoading} />
+        )}
+        <View style={bracketBuilderStyles.myGameContainer}>
+          <View style={bracketBuilderStyles.switchHeaderTab}>
+            <SwitchHeaderButton
+              selected={selectedTab === BracketBuilderEnum.MY_GAMES}
+              title={BracketBuilderEnum.MY_GAMES}
+              count={myPickupGames?.total_count}
+              onPress={() => setSelectedTab(BracketBuilderEnum.MY_GAMES)}
             />
-            <Button
-              title={'Buttons.PAST'}
-              onPress={() => setSelectedGameTab(BracketBuilderEnum.PAST)}
-              color={
-                selectedGameTab == BracketBuilderEnum.PAST
-                  ? Color.black
-                  : Color.white
-              }
-              role={
-                selectedGameTab == BracketBuilderEnum.PAST
-                  ? ButtonRole.primary
-                  : ButtonRole.transparentContainerYellow
-              }
-              width={Percentages.percent48}
-              titleStyle={bracketBuilderStyles.pickDateButtonTextStyle}
+            <SwitchHeaderButton
+              selected={selectedTab === BracketBuilderEnum.INVITES}
+              title={BracketBuilderEnum.INVITES}
+              count={invitedList?.total_count}
+              onPress={() => setSelectedTab(BracketBuilderEnum.INVITES)}
             />
           </View>
-        ) : null}
-        {selectedTab === BracketBuilderEnum.MY_GAMES ? (
-          <FlatList
-            ref={flatListRef}
-            data={myPickupGames?.data}
-            extraData={myPickupGames?.data}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={onRefresh}
-                tintColor={Color.white}
-                colors={[Color.white]}
+          {selectedTab === BracketBuilderEnum.MY_GAMES ? (
+            <View style={bracketBuilderStyles.topButtonRowContainer}>
+              <Button
+                onPress={() => setSelectedGameTab(BracketBuilderEnum.ACTIVE)}
+                title="Buttons.ACTIVE"
+                role={
+                  selectedGameTab == BracketBuilderEnum.ACTIVE
+                    ? ButtonRole.primary
+                    : ButtonRole.transparentContainerYellow
+                }
+                color={
+                  selectedGameTab == BracketBuilderEnum.ACTIVE
+                    ? Color.black
+                    : Color.white
+                }
+                width={Percentages.percent48}
               />
-            }
-            showsVerticalScrollIndicator={false}
-            onEndReachedThreshold={PointValue.point5}
-            onEndReached={handleLoadMore}
-            onMomentumScrollBegin={resetMomentumFlag}
-            windowSize={1} // This is for not render again
-            ListEmptyComponent={() => {
-              return loading || isLoading ? null : gameEmptyList();
+              <Button
+                title={'Buttons.PAST'}
+                onPress={() => setSelectedGameTab(BracketBuilderEnum.PAST)}
+                color={
+                  selectedGameTab == BracketBuilderEnum.PAST
+                    ? Color.black
+                    : Color.white
+                }
+                role={
+                  selectedGameTab == BracketBuilderEnum.PAST
+                    ? ButtonRole.primary
+                    : ButtonRole.transparentContainerYellow
+                }
+                width={Percentages.percent48}
+                titleStyle={bracketBuilderStyles.pickDateButtonTextStyle}
+              />
+            </View>
+          ) : null}
+          {selectedTab === BracketBuilderEnum.MY_GAMES ? (
+            <FlatList
+              ref={flatListRef}
+              data={myPickupGames?.data}
+              extraData={myPickupGames?.data}
+              refreshControl={
+                <RefreshControl
+                  refreshing={refreshing}
+                  onRefresh={onRefresh}
+                  tintColor={Color.white}
+                  colors={[Color.white]}
+                />
+              }
+              showsVerticalScrollIndicator={false}
+              onEndReachedThreshold={PointValue.point5}
+              onEndReached={handleLoadMore}
+              onMomentumScrollBegin={resetMomentumFlag}
+              windowSize={1} // This is for not render again
+              ListEmptyComponent={() => {
+                return loading || isLoading ? null : gameEmptyList();
+              }}
+              CellRendererComponent={gameCardCellRenderer}
+              contentContainerStyle={bracketBuilderStyles.paddingBottomLarge2}
+              renderItem={({ item }) => (
+                <GameCard
+                  gameTitle={item?.name}
+                  isOrganizer={
+                    item?.is_organizer || userData?.role_permissions?.PBGO_ADMIN
+                  }
+                  organizerName={
+                    item?.organizer_first_name
+                      ? item?.organizer_first_name +
+                        ' ' +
+                        item.organizer_last_name
+                      : ''
+                  }
+                  gameLevel={
+                    item?.rating_range_from === CountInt.countMinus1 ||
+                    item?.rating_range_to === CountInt.countMinus1
+                      ? t('Labels.scramble.any')
+                      : item?.rating_range_from + ' - ' + item?.rating_range_to
+                  }
+                  players={item?.players_count}
+                  age={
+                    item?.age_range_from === CountInt.countMinus1
+                      ? t('Labels.scramble.any')
+                      : item?.age_range_from + ' - ' + item?.age_range_to
+                  }
+                  formatIcon={checkIcon(item?.game_format_id)}
+                  date={getTimeWithCurrentTimeZone(
+                    item?.upcoming_game_days?.[0]?.start_time
+                      ? item?.upcoming_game_days?.[0]?.start_time
+                      : item?.past_game_days?.[0]?.start_time,
+                  )}
+                  gameStatus={
+                    item?.upcoming_game_days?.[CountInt.count0]?.status
+                      ? item?.upcoming_game_days?.[CountInt.count0]?.status
+                      : item?.past_game_days?.[CountInt.count0]?.status
+                  }
+                  location={item?.location_details?.court_name}
+                  onPressOptions={val =>
+                    _handleOptionSelect(
+                      val,
+                      item?.uuid,
+                      item?.game_format_id,
+                      item,
+                    )
+                  }
+                  onPressGame={() =>
+                    onPressGameCard(
+                      item?.uuid,
+                      item?.is_organizer,
+                      item?.upcoming_game_days?.[0]?.uuid
+                        ? item?.upcoming_game_days?.[0]?.uuid
+                        : item?.past_game_days?.[0]?.uuid,
+                      item?.category_id,
+                      item?.format_id,
+                    )
+                  }
+                  isNeverRepeated={
+                    item.repeated === BracketBuilderEnum.REPEAT_NEVER
+                  }
+                  is_Delete_enabled={item?.is_Delete_enabled}
+                  isShowOptions={item?.category_id === CountInt.count3}
+                  isPrivet={item.set_private}
+                />
+              )}
+              ListFooterComponent={() =>
+                loadingMore ? <PaginationFooter /> : null
+              }
+            />
+          ) : (
+            <FlatList
+              data={invitedList?.data}
+              extraData={invitedList?.data}
+              showsVerticalScrollIndicator={false}
+              onEndReached={handleLoadMoreInvited}
+              onMomentumScrollBegin={resetMomentumInvited}
+              ListEmptyComponent={() => {
+                return loading || isLoading ? null : gameEmptyList();
+              }}
+              refreshControl={
+                <RefreshControl
+                  refreshing={refreshing}
+                  onRefresh={onRefresh}
+                  tintColor={Color.white}
+                  colors={[Color.white]}
+                />
+              }
+              renderItem={({ item }) => (
+                <BracketsInviteCard
+                  inviterUserImg={item?.organizer?.organizer_profile_image}
+                  inviterName={
+                    item?.organizer?.organizer_first_name +
+                    ' ' +
+                    item?.organizer?.organizer_last_name
+                  }
+                  ratingRange={
+                    item?.rating_range_from === CountInt.countMinus1 ||
+                    item?.rating_range_to === CountInt.countMinus1
+                      ? t('Labels.scramble.any')
+                      : item?.rating_range_from + ' - ' + item?.rating_range_to
+                  }
+                  age={
+                    item?.age_range_from == CountInt.countMinus1
+                      ? t('Labels.scramble.any')
+                      : item?.age_range_from + ' - ' + item?.age_range_to
+                  }
+                  tournamentName={item?.name}
+                  players={item?.players_count}
+                  formatIcon={checkIcon(item?.game_format_id)}
+                  date={moment(item.game_day_start_time).format(
+                    DateFormat.ddd_MMM_DD_h_MM_A,
+                  )}
+                  invitedDate={moment(item.invited_on).format(
+                    DateFormat.MMM_DD_h_MM_A,
+                  )}
+                  location={item.location_description}
+                  acceptInvitedGame={() => {
+                    _handleUpdateRequestStatus(
+                      GameRequestStatus.accepted,
+                      item?.uuid,
+                      item,
+                    );
+                  }}
+                  declineInvitedGame={() => {
+                    setDeclineInvitedGameId(item?.uuid),
+                      setShowDeclineModal(true);
+                  }}
+                  onPressInviteCard={() =>
+                    onPressInviteCard(
+                      item?.uuid,
+                      item?.organizer?.organizer_uuid,
+                      item?.game_day_id,
+                    )
+                  }
+                  isPrivet={item.set_private}
+                />
+              )}
+              ListFooterComponent={() =>
+                inviteLoadMore ? <PaginationFooter /> : null
+              }
+            />
+          )}
+
+          <CommonAlertModal
+            showBlurBackground
+            isSheetVisible={openDeleteAlert}
+            setSheetVisible={setOpenDeleteAlert}
+            onPressFilledButton={() => setOpenDeleteAlert(false)}
+            onPressTransparentButton={() => {
+              setOpenDeleteAlert(false);
+              setTimeout(() => {
+                deleteGameCall();
+              }, Timeout.timeout200);
             }}
-            CellRendererComponent={gameCardCellRenderer}
-            contentContainerStyle={bracketBuilderStyles.paddingBottomLarge2}
-            renderItem={({ item }) => (
-              <GameCard
-                gameTitle={item?.name}
-                isOrganizer={
-                  item?.is_organizer || userData?.role_permissions?.PBGO_ADMIN
-                }
-                organizerName={
-                  item?.organizer_first_name
-                    ? item?.organizer_first_name +
-                      ' ' +
-                      item.organizer_last_name
-                    : ''
-                }
-                gameLevel={
-                  item?.rating_range_from === CountInt.countMinus1 ||
-                  item?.rating_range_to === CountInt.countMinus1
-                    ? t('Labels.scramble.any')
-                    : item?.rating_range_from + ' - ' + item?.rating_range_to
-                }
-                players={item?.players_count}
-                age={
-                  item?.age_range_from === CountInt.countMinus1
-                    ? t('Labels.scramble.any')
-                    : item?.age_range_from + ' - ' + item?.age_range_to
-                }
-                formatIcon={checkIcon(item?.game_format_id)}
-                date={getTimeWithCurrentTimeZone(
-                  item?.upcoming_game_days?.[0]?.start_time
-                    ? item?.upcoming_game_days?.[0]?.start_time
-                    : item?.past_game_days?.[0]?.start_time,
-                )}
-                gameStatus={
-                  item?.upcoming_game_days?.[CountInt.count0]?.status
-                    ? item?.upcoming_game_days?.[CountInt.count0]?.status
-                    : item?.past_game_days?.[CountInt.count0]?.status
-                }
-                location={item?.location_details?.court_name}
-                onPressOptions={val =>
-                  _handleOptionSelect(
-                    val,
-                    item?.uuid,
-                    item?.game_format_id,
-                    item,
-                  )
-                }
-                onPressGame={() =>
-                  onPressGameCard(
-                    item?.uuid,
-                    item?.is_organizer,
-                    item?.upcoming_game_days?.[0]?.uuid
-                      ? item?.upcoming_game_days?.[0]?.uuid
-                      : item?.past_game_days?.[0]?.uuid,
-                    item?.category_id,
-                    item?.format_id,
-                  )
-                }
-                isNeverRepeated={
-                  item.repeated === BracketBuilderEnum.REPEAT_NEVER
-                }
-                is_Delete_enabled={item?.is_Delete_enabled}
-                isShowOptions={item?.category_id === CountInt.count3}
-                isPrivet={item.set_private}
-              />
-            )}
-            ListFooterComponent={() =>
-              loadingMore ? <PaginationFooter /> : null
-            }
+            filledButtonTitle={'Buttons.NO'}
+            transparentButtonTitle="Buttons.YES"
+            buttonDirection={FlexDirection.row}
+            content="Alert.deleteConfirmation"
+            contentStyle={GameInfoStyles.contentTextStyle}
+            modalContainerStyle={GameInfoStyles.alertBoxContainer}
+            buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
+            <Text
+              fontSize={FontSizes.fontSmall4}
+              fontFamily={Fonts.interRegular}
+              content="Alert.deleteDescription"
+            />
+          </CommonAlertModal>
+
+          <CommonAlertModal
+            isSheetVisible={openDuplicateAlert}
+            setSheetVisible={setOpenDuplicateAlert}
+            content={'Labels.scramble.duplicateGameText'}
+            onPressFilledButton={() => duplicateGameCall()}
+            onPressTransparentButton={() => setOpenDuplicateAlert(false)}
+            filledButtonTitle={'Buttons.YES'}
+            showBlurBackground={true}
           />
-        ) : (
-          <FlatList
-            data={invitedList?.data}
-            extraData={invitedList?.data}
-            showsVerticalScrollIndicator={false}
-            onEndReached={handleLoadMoreInvited}
-            onMomentumScrollBegin={resetMomentumInvited}
-            ListEmptyComponent={() => {
-              return loading || isLoading ? null : gameEmptyList();
+
+          <InviteAcceptedSheet
+            onClose={() => {
+              setShowInviteAcceptedSheet(false);
+              setUpdateStatus('');
             }}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={onRefresh}
-                tintColor={Color.white}
-                colors={[Color.white]}
-              />
+            visible={showInviteAcceptedSheet}
+            onPressClose={() => {
+              setShowInviteAcceptedSheet(false);
+              setUpdateStatus('');
+            }}
+            onPressCancelButton={() => {
+              setShowInviteAcceptedSheet(false);
+              setUpdateStatus('');
+            }}
+            onPressSaveButton={() => _handleUpdateGameDayStatus()}
+            isLoading={isLoading}
+            currentGameDay={currentGameDay}
+            nextGameDay={moment(acceptReqInfo?.next_game_day?.StartTime)
+              .tz(deviceTimezone)
+              .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
+            updateStatus={updateStatus}
+            onPressNotPlaying={() => {
+              setUpdateStatus(updateStatusApiEnum.not_paying);
+            }}
+            onPressPlaying={() => {
+              if (currentGameDay?.is_waiting) {
+                setUpdateStatus(updateStatusApiEnum.waitlisted);
+              } else {
+                setUpdateStatus(updateStatusApiEnum.playing);
+              }
+            }}
+            isRepeated={
+              acceptReqInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER
+                ? false
+                : true
             }
-            renderItem={({ item }) => (
-              <BracketsInviteCard
-                inviterUserImg={item?.organizer?.organizer_profile_image}
-                inviterName={
-                  item?.organizer?.organizer_first_name +
-                  ' ' +
-                  item?.organizer?.organizer_last_name
-                }
-                ratingRange={
-                  item?.rating_range_from === CountInt.countMinus1 ||
-                  item?.rating_range_to === CountInt.countMinus1
-                    ? t('Labels.scramble.any')
-                    : item?.rating_range_from + ' - ' + item?.rating_range_to
-                }
-                age={
-                  item?.age_range_from == CountInt.countMinus1
-                    ? t('Labels.scramble.any')
-                    : item?.age_range_from + ' - ' + item?.age_range_to
-                }
-                tournamentName={item?.name}
-                players={item?.players_count}
-                formatIcon={checkIcon(item?.game_format_id)}
-                date={moment(item.game_day_start_time).format(
-                  DateFormat.ddd_MMM_DD_h_MM_A,
-                )}
-                invitedDate={moment(item.invited_on).format(
-                  DateFormat.MMM_DD_h_MM_A,
-                )}
-                location={item.location_description}
-                acceptInvitedGame={() => {
-                  _handleUpdateRequestStatus(
-                    GameRequestStatus.accepted,
-                    item?.uuid,
-                    item,
-                  );
-                }}
-                declineInvitedGame={() => {
-                  setDeclineInvitedGameId(item?.uuid),
-                    setShowDeclineModal(true);
-                }}
-                onPressInviteCard={() =>
-                  onPressInviteCard(
-                    item?.uuid,
-                    item?.organizer?.organizer_uuid,
-                    item?.game_day_id,
-                  )
-                }
-                isPrivet={item.set_private}
-              />
-            )}
-            ListFooterComponent={() =>
-              inviteLoadMore ? <PaginationFooter /> : null
-            }
+            gameDayInfo={gameDayStatusInfo}
           />
-        )}
-
-        <CommonAlertModal
-          showBlurBackground
-          isSheetVisible={openDeleteAlert}
-          setSheetVisible={setOpenDeleteAlert}
-          onPressFilledButton={() => setOpenDeleteAlert(false)}
-          onPressTransparentButton={() => {
-            setOpenDeleteAlert(false);
-            setTimeout(() => {
-              deleteGameCall();
-            }, Timeout.timeout200);
-          }}
-          filledButtonTitle={'Buttons.NO'}
-          transparentButtonTitle="Buttons.YES"
-          buttonDirection={FlexDirection.row}
-          content="Alert.deleteConfirmation"
-          contentStyle={GameInfoStyles.contentTextStyle}
-          modalContainerStyle={GameInfoStyles.alertBoxContainer}
-          buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
-          <Text
-            fontSize={FontSizes.fontSmall4}
-            fontFamily={Fonts.interRegular}
-            content="Alert.deleteDescription"
-          />
-        </CommonAlertModal>
-
-        <CommonAlertModal
-          isSheetVisible={openDuplicateAlert}
-          setSheetVisible={setOpenDuplicateAlert}
-          content={'Labels.scramble.duplicateGameText'}
-          onPressFilledButton={() => duplicateGameCall()}
-          onPressTransparentButton={() => setOpenDuplicateAlert(false)}
-          filledButtonTitle={'Buttons.YES'}
-          showBlurBackground={true}
-        />
-
-        <InviteAcceptedSheet
-          onClose={() => {
-            setShowInviteAcceptedSheet(false);
-            setUpdateStatus('');
-          }}
-          visible={showInviteAcceptedSheet}
-          onPressClose={() => {
-            setShowInviteAcceptedSheet(false);
-            setUpdateStatus('');
-          }}
-          onPressCancelButton={() => {
-            setShowInviteAcceptedSheet(false);
-            setUpdateStatus('');
-          }}
-          onPressSaveButton={() => _handleUpdateGameDayStatus()}
-          isLoading={isLoading}
-          currentGameDay={currentGameDay}
-          nextGameDay={moment(acceptReqInfo?.next_game_day?.StartTime)
-            .tz(deviceTimezone)
-            .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
-          updateStatus={updateStatus}
-          onPressNotPlaying={() => {
-            setUpdateStatus(updateStatusApiEnum.not_paying);
-          }}
-          onPressPlaying={() => {
-            if (currentGameDay?.is_waiting) {
-              setUpdateStatus(updateStatusApiEnum.waitlisted);
-            } else {
-              setUpdateStatus(updateStatusApiEnum.playing);
+          <PublicInviteAcceptedSheet
+            onClose={() => {
+              setShowPublicInviteAcceptedSheet(false);
+              setUpdateStatus('');
+            }}
+            visible={showPublicInviteAcceptedSheet}
+            onPressClose={() => {
+              setShowPublicInviteAcceptedSheet(false);
+              setUpdateStatus('');
+            }}
+            onPressCancelButton={() => {
+              setShowPublicInviteAcceptedSheet(false);
+              setUpdateStatus('');
+            }}
+            onPressSaveButton={() => _handleUpdateGameDayStatus()}
+            isLoading={isLoading}
+            currentGameDay={currentGameDay}
+            nextGameDay={moment(gameDayStatusInfo?.gameDayStartDate)
+              .tz(deviceTimezone)
+              .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
+            updateStatus={updateStatus}
+            onPressPlaying={() => {
+              if (gameDayStatusInfo?.isWaiting) {
+                setUpdateStatus(updateStatusApiEnum.waitlisted);
+              } else {
+                setUpdateStatus(updateStatusApiEnum.playing);
+              }
+            }}
+            isRepeated={
+              acceptReqInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER
+                ? false
+                : true
             }
-          }}
-          isRepeated={
-            acceptReqInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER
-              ? false
-              : true
-          }
-          gameDayInfo={gameDayStatusInfo}
-        />
-        <PublicInviteAcceptedSheet
-          onClose={() => {
-            setShowPublicInviteAcceptedSheet(false);
-            setUpdateStatus('');
-          }}
-          visible={showPublicInviteAcceptedSheet}
-          onPressClose={() => {
-            setShowPublicInviteAcceptedSheet(false);
-            setUpdateStatus('');
-          }}
-          onPressCancelButton={() => {
-            setShowPublicInviteAcceptedSheet(false);
-            setUpdateStatus('');
-          }}
-          onPressSaveButton={() => _handleUpdateGameDayStatus()}
-          isLoading={isLoading}
-          currentGameDay={currentGameDay}
-          nextGameDay={moment(gameDayStatusInfo?.gameDayStartDate)
-            .tz(deviceTimezone)
-            .format(DateFormat.ddd_MMM_DD_h_MM_A_z)}
-          updateStatus={updateStatus}
-          onPressPlaying={() => {
-            if (gameDayStatusInfo?.isWaiting) {
-              setUpdateStatus(updateStatusApiEnum.waitlisted);
-            } else {
-              setUpdateStatus(updateStatusApiEnum.playing);
-            }
-          }}
-          isRepeated={
-            acceptReqInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER
-              ? false
-              : true
-          }
-          gameDayInfo={gameDayStatusInfo}
-        />
-        <CommonAlertModal
-          showBlurBackground
-          isSheetVisible={showDeclineModal}
-          setSheetVisible={setShowDeclineModal}
-          onPressFilledButton={() => setShowDeclineModal(false)}
-          onPressTransparentButton={() => {
-            setShowDeclineModal(false);
-            setTimeout(() => {
-              _handleUpdateRequestStatus(
-                GameRequestStatus.deleted,
-                declineInvitedGameId,
-              );
-            }, Timeout.timeout200);
-          }}
-          filledButtonTitle={'Buttons.CANCEL'}
-          transparentButtonTitle="Buttons.YES"
-          buttonDirection={FlexDirection.row}
-          content="Alert.decliningTheInvitation"
-          contentStyle={GameInfoStyles.contentTextStyle}
-          modalContainerStyle={GameInfoStyles.alertBoxContainer}
-          buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
-          <Text
-            fontSize={FontSizes.fontSmall4}
-            fontFamily={Fonts.workSansMedium}
-            content="Alert.areYouSureWantToDeclineInvitation"
+            gameDayInfo={gameDayStatusInfo}
           />
-        </CommonAlertModal>
+          <CommonAlertModal
+            showBlurBackground
+            isSheetVisible={showDeclineModal}
+            setSheetVisible={setShowDeclineModal}
+            onPressFilledButton={() => setShowDeclineModal(false)}
+            onPressTransparentButton={() => {
+              setShowDeclineModal(false);
+              setTimeout(() => {
+                _handleUpdateRequestStatus(
+                  GameRequestStatus.deleted,
+                  declineInvitedGameId,
+                );
+              }, Timeout.timeout200);
+            }}
+            filledButtonTitle={'Buttons.CANCEL'}
+            transparentButtonTitle="Buttons.YES"
+            buttonDirection={FlexDirection.row}
+            content="Alert.decliningTheInvitation"
+            contentStyle={GameInfoStyles.contentTextStyle}
+            modalContainerStyle={GameInfoStyles.alertBoxContainer}
+            buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
+            <Text
+              fontSize={FontSizes.fontSmall4}
+              fontFamily={Fonts.workSansMedium}
+              content="Alert.areYouSureWantToDeclineInvitation"
+            />
+          </CommonAlertModal>
+        </View>
       </View>
     </CommonSafeAreaView>
   );

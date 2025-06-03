@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import TabWithIconAndCalendar from '@components/BracketBuilder/UI/Game/TabWithIconAndCalendar';
 import Header from '@components/Header';
 import { courtTabId, TabId } from '@screens/BracketBuilder/types';
@@ -36,6 +35,7 @@ import { usePaywall } from '@hooks/usePaywall';
 import NoCourtIcon from '@assets/images/court/noCourt';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import globalStyles from '@styles/globalStyles';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
@@ -185,6 +185,7 @@ const CourtsInfo = () => {
             params: { isEdit: true, courtId: courtId },
           });
         }}
+        containerStyle={globalStyles.backgroundColorChineseBlack}
       />
 
       <View style={styles.tabContainer}>

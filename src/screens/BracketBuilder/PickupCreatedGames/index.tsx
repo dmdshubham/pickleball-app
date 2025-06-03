@@ -24,6 +24,7 @@ import {
   DateFormat,
   Opacity,
   pickupGameTabs,
+  Spacing,
   Timeout,
 } from '@constants/common';
 import { DetailsIcon, PencilCircleIcon } from '@assets/images';
@@ -59,6 +60,7 @@ import MatchesList from '../KingOfCourt/MatchesList';
 import FinalStandings from '../FinalStandings';
 import Header from '@components/Header';
 import { styles } from './styles';
+import globalStyles from '@styles/globalStyles';
 
 const PickupCreatedGames = () => {
   const navigation = useNavigation();
@@ -110,9 +112,15 @@ const PickupCreatedGames = () => {
   }, [activeTabId]);
 
   useEffect(() => {
-    if (currentRouteName === BRACKET_INVITE_PLAYERS) return;
-    if (activeGameDayData?.Status === PickupGameStatusType.GameComplete) return;
-    if (!activeGameDayData?.UUID || !activeGameDayData?.PickupGameUUID) return;
+    if (currentRouteName === BRACKET_INVITE_PLAYERS) {
+      return;
+    }
+    if (activeGameDayData?.Status === PickupGameStatusType.GameComplete) {
+      return;
+    }
+    if (!activeGameDayData?.UUID || !activeGameDayData?.PickupGameUUID) {
+      return;
+    }
     const interval = setInterval(async () => {
       try {
         const res = await dispatch(
@@ -204,12 +212,18 @@ const PickupCreatedGames = () => {
   const switchGameDay = (
     direction: DirectionEnum.PREV | DirectionEnum.NEXT,
   ) => {
-    if (!activeGameDayData) return;
-    if (!pickupGameInfo) return;
+    if (!activeGameDayData) {
+      return;
+    }
+    if (!pickupGameInfo) {
+      return;
+    }
     const currentIndex = allGameDays.findIndex(
       day => day.uuid === activeGameDayData?.UUID,
     );
-    if (currentIndex === -CountInt.count1) return;
+    if (currentIndex === -CountInt.count1) {
+      return;
+    }
     let newIndex =
       direction === DirectionEnum.NEXT
         ? currentIndex + CountInt.count1
@@ -320,7 +334,9 @@ const PickupCreatedGames = () => {
   }, [activeGameDayData]);
 
   const getFilteredTabs = (activeGameDayData?: GameDayTypeProps) => {
-    if (!activeGameDayData?.Status) return;
+    if (!activeGameDayData?.Status) {
+      return;
+    }
     if (isOrganiser) {
       let filteredTabs = [...tabsWithRoundRobin];
       if (activeGameDayData?.Status === PickupGameStatusType.GameDefault) {
@@ -465,7 +481,9 @@ const PickupCreatedGames = () => {
       !isGameOptInOrCreated
     ) {
       return <PencilCircleIcon />;
-    } else return <DetailsIcon />;
+    } else {
+      return <DetailsIcon />;
+    }
   };
 
   const _handleHeaderRightIcon = useCallback(() => {
@@ -532,47 +550,54 @@ const PickupCreatedGames = () => {
             activeOpacity={Opacity.opacity8}
             onPressRightText={_handleHeaderRightIcon}
           />
-          <TabWithIconAndCalendar
-            onPressInvite={() =>
-              push(BRACKET_INVITE_PLAYERS, {
-                initialTab: INVITE_FRIENDS_TAB,
-                gameId: gameId,
-                gameDayId: gameDayId,
-              })
-            }
-            datetime={moment(activeGameDayData?.StartTime).format(
-              DateFormat.ddd_MMM_DD_h_MM_A,
-            )}
-            containerStyle={
-              activeTabId === BracketBuilderEnum.STATS &&
-              bracketBuilderStyles.headerContainerStyle
-            }
-            onPressDate={onPressDate}
-            // Temporary commented
-            // tabs={
-            //   gameFormatId == CountInt.count2 || gameFormatId == CountInt.count1
-            //     ? filterRoundRobinTabs
-            //     : tabsWithKingOfCourt
-            // }
-            tabs={filterRoundRobinTabs}
-            gameFormatId={gameFormatId}
-            onTabPress={handleTabPress}
-            activeTabId={activeTabId}
-            disabled={
-              pickupGameData?.pickup_game?.repeated ===
-              BracketBuilderEnum.REPEAT_NEVER
-            }
-            onPressLeftArrow={() => switchGameDay(DirectionEnum.PREV)}
-            onPressRightArrow={() => switchGameDay(DirectionEnum.NEXT)}
-            disabledLeftArrow={
-              activeGameDayData?.UUID === allGameDays[CountInt.count0]?.uuid
-            }
-            disabledRightArrow={
-              activeGameDayData?.UUID ===
-              allGameDays[allGameDays.length - CountInt.count1]?.uuid
-            }
-          />
-          {renderTabContent()}
+          <View
+            style={[
+              globalStyles.backgroundColorJetBlack,
+              { paddingHorizontal: Spacing.medium4, paddingTop:Spacing.medium4 },
+              
+            ]}>
+            <TabWithIconAndCalendar
+              onPressInvite={() =>
+                push(BRACKET_INVITE_PLAYERS, {
+                  initialTab: INVITE_FRIENDS_TAB,
+                  gameId: gameId,
+                  gameDayId: gameDayId,
+                })
+              }
+              datetime={moment(activeGameDayData?.StartTime).format(
+                DateFormat.ddd_MMM_DD_h_MM_A,
+              )}
+              containerStyle={
+                activeTabId === BracketBuilderEnum.STATS &&
+                bracketBuilderStyles.headerContainerStyle
+              }
+              onPressDate={onPressDate}
+              // Temporary commented
+              // tabs={
+              //   gameFormatId == CountInt.count2 || gameFormatId == CountInt.count1
+              //     ? filterRoundRobinTabs
+              //     : tabsWithKingOfCourt
+              // }
+              tabs={filterRoundRobinTabs}
+              gameFormatId={gameFormatId}
+              onTabPress={handleTabPress}
+              activeTabId={activeTabId}
+              disabled={
+                pickupGameData?.pickup_game?.repeated ===
+                BracketBuilderEnum.REPEAT_NEVER
+              }
+              onPressLeftArrow={() => switchGameDay(DirectionEnum.PREV)}
+              onPressRightArrow={() => switchGameDay(DirectionEnum.NEXT)}
+              disabledLeftArrow={
+                activeGameDayData?.UUID === allGameDays[CountInt.count0]?.uuid
+              }
+              disabledRightArrow={
+                activeGameDayData?.UUID ===
+                allGameDays[allGameDays.length - CountInt.count1]?.uuid
+              }
+            />
+            {renderTabContent()}
+          </View>
         </View>
       )}
     </CommonSafeAreaView>

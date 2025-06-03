@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     paddingTop: Spacing.xxSmall,
   },
   topHeaderContainer: {
-    backgroundColor: Color.black,
-    paddingHorizontal: Spacing.small1,
+    backgroundColor: Color.chineseBlack,
+    paddingHorizontal: Spacing.medium3,
   },
 });

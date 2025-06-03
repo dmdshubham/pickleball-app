@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import {
   useFocusEffect,
   useNavigation,
@@ -19,6 +18,7 @@ import { useForceUpdate } from '@sendbird/uikit-utils';
 import { ChatEnum } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { getChannelName, getChannelProfileUrl } from '@utils/commonUtils';
+import globalStyles from '@styles/globalStyles';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -51,6 +51,7 @@ const GroupChannelSettings = () => {
         title={'Buttons.BACK'}
         titleStyle={styles.title}
         rightTextStyle={styles.editText}
+        containerStyle={globalStyles.backgroundColorChineseBlack}
       />
     ),
     Info: () => (

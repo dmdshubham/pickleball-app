@@ -41,10 +41,9 @@ export const MyGroupsStyles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
-   
   },
   headerContainer: {
-    backgroundColor: Color.greyDark,
+    backgroundColor: Color.chineseBlack,
   },
   headerRightView: {
     alignItems: Alignment.center,

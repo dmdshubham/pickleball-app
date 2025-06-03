@@ -25,7 +25,6 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
-    marginLeft: Spacing.large2,
   },
   semiContainer: {
     paddingHorizontal: Spacing.large3,
@@ -219,5 +218,9 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium3,
     lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansMedium,
+  },
+  mainView: {
+    backgroundColor: Color.jetBlack,
+    paddingBottom: Spacing.xxxLarge4,
   },
 });

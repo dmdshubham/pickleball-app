@@ -2,7 +2,12 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
 import Text from '@components/Text';
 import ToggleSwitch from '@components/ToggleSwitch';
-import { Color, PAYWALL_OFFERINGS, Spacing, ToastEnumType } from '@constants/common';
+import {
+  Color,
+  PAYWALL_OFFERINGS,
+  Spacing,
+  ToastEnumType,
+} from '@constants/common';
 import { goBack } from '@utils/navUtils';
 import { t } from 'i18next';
 import { StatusBar, TouchableOpacity, View } from 'react-native';
@@ -56,15 +61,13 @@ const GhostMode = ({ route }: GhostModeProps) => {
       triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
         onAlreadySubscribed: () => setIsGhostMode(true),
-        onClose: () => setIsGhostMode(false)
+        onClose: () => setIsGhostMode(false),
       });
     }
   }, [isGhostMode]);
 
   return (
     <CommonSafeAreaView style={styles.mainContainer}>
-      <StatusBar backgroundColor={Color.chineseBlack} />
-
       <Header
         goBack={goBack}
         title={t('Buttons.BACK')}

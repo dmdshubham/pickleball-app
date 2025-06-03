@@ -381,7 +381,7 @@ const UserProfile = ({}) => {
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
-      <View style={{ backgroundColor: Color.jetBlack }}>
+      <View style={styles.mainView}>
         {isLoggedinUser ? (
           <ScrollView>
             <View style={styles.semiContainer}>
@@ -464,7 +464,7 @@ const UserProfile = ({}) => {
                       data?.user_profile_counts?.num_of_groups ??
                       CountInt.count0
                     }
-                    label={Labels.myAccount.myGroups}
+                    label={'Labels.myAccount.myGroups'}
                     onPress={() => navigate(MY_GROUPS)}
                     style={styles.topOptionsView}
                     labelStyle={styles.topOptionLabelStyle}
