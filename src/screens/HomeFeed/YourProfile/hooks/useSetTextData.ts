@@ -90,7 +90,10 @@ export const useSetTextData = () => {
   const [states, setStates] = useState<string>(
     userData?.state ??
       (Array.isArray(allState?.states) && allState.states.length > 0
-        ? { label: allState.states[0], value: allState.states[0] }
+        ? {
+            label: allState?.states[0]?.title ?? allState?.states[0],
+            value: allState?.states[0]?.title ?? allState?.states[0],
+          }
         : ''),
   );
   const [middleName, setMiddleName] = useState<string>(
@@ -116,16 +119,16 @@ export const useSetTextData = () => {
     userData?.country ?? countries[0],
   );
   const [isLastNameShow, setIsLastNameShow] = useState<boolean>(
-    userData?.show_only_first_initial_of_last_name_to_public ?? false,
+    !(userData?.show_only_first_initial_of_last_name_to_public ?? true),
   );
   const [isTermAndConditionShow, setIsTermAndConditionShow] = useState<boolean>(
-    userData?.is_term_and_condition_check ?? false,
+    userData?.send_text_alerts ?? false,
   );
   const [promotionEmail, setPromotionEmail] = useState<boolean>(
-    userData?.promotion_email ?? false,
+    !(userData?.unsubscribe_emarketing_pickleball ?? true),
   );
   const [partnerEmail, setPartnerEmail] = useState<boolean>(
-    userData?.partner_email ?? false,
+    !(userData?.unsubscribe_emarketing_3rdParty ?? true),
   );
   const [isCityShow, setIsCityShow] = useState<boolean>(
     userData?.show_city_to_public ?? false,
@@ -178,8 +181,8 @@ export const useSetTextData = () => {
       const AllCountry = countries?.flatMap(
         item =>
           ({
-            label: item,
-            value: item,
+            label: item?.title ?? item,
+            value: item?.title ?? item,
           }) || [],
       );
       setAllcountries(AllCountry);
@@ -223,15 +226,18 @@ export const useSetTextData = () => {
   useEffect(() => {
     setStates(
       allState?.states
-        ? { label: allState.states[0], value: allState.states[0] }
+        ? {
+            label: allState?.states[0]?.title ?? allState?.states[0],
+            value: allState?.states[0]?.title ?? allState?.states[0],
+          }
         : '',
     );
     const setAllState = () => {
       const AllState = allState.states?.flatMap(
         item =>
           ({
-            label: item,
-            value: item,
+            label: item?.title ?? item,
+            value: item?.title ?? item,
           }) || [],
       );
 

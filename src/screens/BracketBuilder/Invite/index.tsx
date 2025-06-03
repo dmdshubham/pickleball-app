@@ -22,21 +22,29 @@ import globalStyles from '@styles/globalStyles';
 import { rf } from '@utils/commonUtils';
 import { goBack, navigate } from '@utils/navUtils';
 import moment from 'moment';
-import { UserProfileLink } from '../../../data/DummyDataList';
+import { PickupGameLink, UserProfileLink } from '../../../data/DummyDataList';
 import InviteTopTab from './inviteTopTab';
 import { friendListStyles } from './Players/styles';
 import QrCodeModal from './QrCodeModal';
 import { styles } from './style';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
+import { useTinyUrl } from '@redux/hooks/useTinyUrl';
+import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 
 const InviteFriendsGroupContact = () => {
   const { t } = useTranslation();
   const route = useRoute();
 
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+  const dispatch = useDispatch();
   const { initialTab, gameId, gameDayId } = route.params;
 
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
-
+  const { generateTinyUrl, shareUrl } = useTinyUrl();
   const {
     joinGameStatus,
     loading: inviteLoading,
@@ -78,6 +86,23 @@ const InviteFriendsGroupContact = () => {
     setShowSuccessModal(false);
     goBack();
   };
+
+  useEffect(() => {
+    if (shareUrl) {
+      setIsQrModalOpen(true);
+    }
+  }, [shareUrl]);
+
+  const onPressShare = async () => {
+    generateTinyUrl({
+      url: `${PickupGameLink}${gameId}&gameDayId=${gameDayId}&invited_by=${userData?.uuid}`,
+    });
+  };
+  const handleCloseModal = () => {
+    setIsQrModalOpen(false);
+    dispatch(clearShareUrl());
+  };
+
   return (
     <SafeAreaView style={styles.safeAreaContianer}>
       {inviteLoading && (
@@ -94,7 +119,7 @@ const InviteFriendsGroupContact = () => {
             titleStyle={styles.headerTitle}
             disabledHeaderRight={false}
             rightElement={<ScanQRIcon />}
-            onPressRightText={() => setIsQrModalOpen(true)}
+            onPressRightText={() => onPressShare()}
           />
           <InviteTopTab
             initialTab={initialTab}
@@ -104,9 +129,10 @@ const InviteFriendsGroupContact = () => {
         </View>
         <QrCodeModal
           modalVisible={isQrModalOpen}
-          handleClose={() => setIsQrModalOpen(false)}
+          handleClose={() => handleCloseModal()}
           gameId={gameId}
           gameDayId={gameDayId}
+          shareUrl={shareUrl}
           onScanQRCode={_handleQRCodeScan}
         />
         <CommonAlertModal

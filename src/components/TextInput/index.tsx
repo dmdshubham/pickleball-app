@@ -8,7 +8,7 @@ import {
   ViewStyle,
   InputAccessoryView,
   Keyboard,
-  Platform
+  Platform,
 } from 'react-native';
 import {
   Alignment,
@@ -159,9 +159,11 @@ const Input = forwardRef<TextInput, InputProps>(
               />
             )}
           </TouchableOpacity>
-          <View style={styles.iconContainer}>
+          <TouchableOpacity
+            onPress={handleOnPress}
+            style={styles.iconContainer}>
             {rightImageComponent ? rightImageComponent : null}
-          </View>
+          </TouchableOpacity>
         </View>
         {error && (
           <View style={styles.errorViewStyle}>

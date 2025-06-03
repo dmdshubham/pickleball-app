@@ -25,6 +25,7 @@ import { SIGNUP_EMAIL } from '@constants/screens';
 import { joinCourtById } from '@redux/reducers/courtsSlice';
 import useJoinGameViaLink from './useJoinGameViaLink';
 import { connectByFriendsRequest } from '@redux/reducers/connectByFriendRequestSlice';
+import { clearhandleRequestState, handleRequest } from '@screens/UserProfile/reducers/handleRequestSlice';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -191,9 +192,28 @@ export const useDeepLinkHandler = () => {
           );
         }
       });
+    } else if (url.includes(DeepLinkType.friendRequest)) {
+      const playerIdMatch = url.match(/id=([^&]+)/);
+      const isAcceptedMatch = url.match(/isAccepted=([^&]+)/);
+      const playerId = playerIdMatch?.[CountInt.count1];
+      const isAccepted = isAcceptedMatch?.[CountInt.count1];
+      if (playerId && isAccepted) {
+        const params = {
+          friend_user_id: playerId,
+          approve: isAccepted === 'true' ? true : false,
+        };
+        dispatch(clearhandleRequestState());
+        setTimeout(() => {
+          dispatch(handleRequest(params)).then(response => {
+            if (response?.meta?.requestStatus === Status.FULLFILLED) {
+              navigate(screens.USER_PROFILE_OTHER, {
+                userId: playerId,
+              });
+            }
+        })
+        }, Durations.Low);
+      }
     }
-    
-    
   };
 
   useEffect(() => {

@@ -33,6 +33,7 @@ import {
   CrossIcon,
   DeleteTrashIcon,
   DuplicateIcon,
+  LimeGreenCrossIcon,
   LocBlack,
   ProfileEdit,
 } from '@assets/images';
@@ -187,7 +188,7 @@ const CreateAndPlay = () => {
       );
       setIsPrivate(pickupGameData?.pickup_game?.set_private);
       setAllowEnterScore(
-        pickupGameData?.pickup_game?.allow_players_to_invite_others,
+        pickupGameData?.pickup_game?.allow_players_to_enter_score,
       );
       setCountInDupr(pickupGameData?.pickup_game?.count_in_dupr_ratings);
       setPickupGameFormatId(pickupGameData?.pickup_game?.game_format_id);
@@ -359,6 +360,12 @@ const CreateAndPlay = () => {
               containerStyle={createAndPlayStyles.innerInputStyle}
               inputStyle={createAndPlayStyles.inputStyle}
               parentStyle={{ marginBottom: Spacing.xxSmall }}
+              rightImageComponent={
+                eventName.length > CountInt.count0 ? (
+                  <LimeGreenCrossIcon />
+                ) : null
+              }
+              handleOnPress={() => setEventName('')}
             />
           </View>
           {pickupGameFormatId != CountInt.count1 ? (

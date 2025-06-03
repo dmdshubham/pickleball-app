@@ -380,7 +380,11 @@ const Courts = ({
         {isListView && (
           <View style={styles.TextRowWrapper}>
             <View style={styles.checkItemContainer}>
-              <RNCheckBox callBack={handleCheckBox} value={isFavoriteChecked} />
+              <RNCheckBox
+                title=""
+                callBack={handleCheckBox}
+                value={isFavoriteChecked}
+              />
               <Pressable onPress={handleCheckBox}>
                 <Text
                   content={t('Labels.exploreScreen.ShowOnlyFavorites')}

@@ -54,6 +54,7 @@ import {
   CrossIcon,
   DeleteTrashIcon,
   FavouriteSelected,
+  LimeGreenCrossIcon,
   LocBlack,
   ProfileEdit,
 } from '@assets/images';
@@ -204,7 +205,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
   useEffect(() => {
     getScoreFormatsList();
-  }, []);
+  }, [isEdit]);
 
   useEffect(() => {
     if (deleteGameResponse || editGameResponse) {
@@ -760,6 +761,12 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               label={'Labels.scramble.eventName'}
               containerStyle={styles.innerInputStyle}
               inputStyle={styles.inputStyle}
+              rightImageComponent={
+                eventName.length > CountInt.count0 ? (
+                  <LimeGreenCrossIcon />
+                ) : null
+              }
+              handleOnPress={() => setEventName('')}
             />
           </View>
           {pickupGameFormatId != CountInt.count1 ? (
@@ -814,6 +821,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 defaultValue={String(fromValue)}
                 onChangeText={val => setFromValue(val)}
                 maxLength={Length.length2}
+                allowFontScaling={false}
               />
             </View>
             <View style={{ width: Percentages.percent48 }}>
@@ -829,6 +837,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 defaultValue={String(toValue)}
                 onChangeText={val => setToValue(val)}
                 maxLength={Length.length2}
+                allowFontScaling={false}
               />
             </View>
           </View>
@@ -853,6 +862,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 onChangeText={val => handleRatingInput(val, setRatingFrom)}
                 onBlur={() => onBlurFunction(ratingFrom, setRatingFrom)}
                 maxLength={Length.length5}
+                allowFontScaling={false}
               />
             </View>
             <View style={{ width: Percentages.percent48 }}>
@@ -869,6 +879,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 onChangeText={val => handleRatingInput(val, setRatingTo)}
                 onBlur={() => onBlurFunction(ratingTo, setRatingTo)}
                 maxLength={Length.length5}
+                allowFontScaling={false}
               />
             </View>
           </View>

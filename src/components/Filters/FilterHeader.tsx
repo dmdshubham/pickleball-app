@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import Text from '../../components/Text';
-import { CloseYellow } from '@assets/images';
-import { FontSizes, Fonts, HitSlop } from '../../constants/common';
+import { CrossIcon } from '@assets/images';
+import { Color, FontSizes, Fonts, HitSlop } from '../../constants/common';
 import { styles } from './styles';
 import { FilterHeaderProps } from './types';
 
@@ -33,7 +33,7 @@ const FilterHeader = ({ handleClose, clearSelections }: FilterHeaderProps) => {
               right: HitSlop.hitSlop50,
             }}
             style={styles.closeImgStyle}>
-            <CloseYellow />
+            <CrossIcon color={Color.greyDark} />
           </TouchableOpacity>
         </View>
       </View>

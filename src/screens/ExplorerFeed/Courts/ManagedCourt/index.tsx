@@ -65,6 +65,9 @@ const ManageCourt = () => {
       onAlreadySubscribed: () => {
         navigate(screens.ADD_COURT_NAVIGATOR, {
           screen: screens.ADD_NEW_COURT,
+          params: {
+            routeFrom: screens.MANAGE_COURT,
+          },
         });
       },
       onClose: () => {},
@@ -93,6 +96,9 @@ const ManageCourt = () => {
     if (hasUnlimitedAccess) {
       navigate(screens.ADD_COURT_NAVIGATOR, {
         screen: screens.ADD_NEW_COURT,
+        params: {
+          routeFrom: screens.MANAGE_COURT,
+        },
       });
     } else if (
       courtCount?.owned_courts_count >= CountInt.count1 &&
@@ -104,6 +110,9 @@ const ManageCourt = () => {
     } else {
       navigate(screens.ADD_COURT_NAVIGATOR, {
         screen: screens.ADD_NEW_COURT,
+        params: {
+          routeFrom: screens.MANAGE_COURT,
+        },
       });
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
@@ -155,38 +164,43 @@ const ManageCourt = () => {
                 onPress: addCourtPress,
                 style: {
                   color: Color.arcticLime,
-                },
-              },
-            ]}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-            style={globalStyles.header3}
-          />
-        </View>
-        <View style={styles.listView}>
-          <FlatList
-            data={filteredData ?? []}
-            onEndReachedThreshold={PointValue.point5}
-            onEndReached={handleLoadMore}
-            showsVerticalScrollIndicator={false}
-            keyExtractor={(item, index) => `${item?.court_id}-${index}`}
-            scrollEnabled
-            nestedScrollEnabled
-            scrollEventThrottle={isiOS ? Timeout.Timeout700 : CountInt.count0}
-            onMomentumScrollBegin={resetMomentumFlag}
-            ListEmptyComponent={
-              <View>
-                {!loading && (
-                  <EmptyCourt title={t('Labels.exploreScreen.EmptyCourt')} />
-                )}
-              </View>
-            }
-            renderItem={({ item }) => (
-              <ListItem item={item} isBack={true} isEditIcon={true} />
-            )}
-            ListFooterComponent={loadingMore ? <PaginationFooter /> : null}
-          />
-        </View>
+                }}
+            
+          ]}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontMedium1}
+          style={globalStyles.header3}
+        />
+      </View>
+      <View style={styles.listView}>
+        <FlatList
+          data={filteredData ?? []}
+          onEndReachedThreshold={PointValue.point5}
+          onEndReached={handleLoadMore}
+          showsVerticalScrollIndicator={false}
+          keyExtractor={(item, index) => `${item?.court_id}-${index}`}
+          scrollEnabled
+          nestedScrollEnabled
+          scrollEventThrottle={isiOS ? Timeout.Timeout700 : CountInt.count0}
+          onMomentumScrollBegin={resetMomentumFlag}
+          ListEmptyComponent={
+            <View>
+              {!loading && (
+                <EmptyCourt title={t('Labels.exploreScreen.EmptyCourt')} />
+              )}
+            </View>
+          }
+          renderItem={({ item }) => (
+            <ListItem
+              item={item}
+              routeFrom={screens.MANAGE_COURT}
+              isBack={false}
+              isEditIcon={true}
+            />
+          )}
+          ListFooterComponent={loadingMore ? <PaginationFooter /> : null}
+        />
+      </View>
       </View>
     </CommonSafeAreaView>
   );

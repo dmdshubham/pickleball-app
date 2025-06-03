@@ -33,19 +33,24 @@ import { Labels } from '@constants/labels';
 import ShareIconNew from '@assets/images/shareIconNew';
 import { usePaywall } from '@hooks/usePaywall';
 import NoCourtIcon from '@assets/images/court/noCourt';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import globalStyles from '@styles/globalStyles';
+import { useTinyUrl } from '@redux/hooks/useTinyUrl';
+import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const route =
     useRoute<RouteProp<{ params: CourtsInfoRouteParams }, 'params'>>();
-  const { courtId, isBack } = route.params;
+  const { courtId, isBack, routeFrom } = route.params;
   const { triggerPaywall, isSubscribed } = usePaywall();
   const [chatId, setChatId] = useState('');
   const [isUserCheckedIn, setIsUserCheckedIn] = useState('');
+
+  const dispatch = useDispatch();
+  const { generateTinyUrl, shareUrl } = useTinyUrl();
 
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
@@ -126,26 +131,44 @@ const CourtsInfo = () => {
   };
 
   const handleBack = () => {
-    if (isBack) {
+    if (isBack && activeTabId === CourtDetailTabsEnum.details) {
       goBack();
     } else if (activeTabId === CourtDetailTabsEnum.details) {
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.CourtAndClub,
+      if (routeFrom === screens.MANAGE_COURT) {
+        navigate(screens.ADD_COURT_NAVIGATOR, {
+          screen: screens.MANAGE_COURT,
         });
-      }, Timeout.timeout0);
+      } else {
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
+      }
     } else {
       setActiveTabId(CourtDetailTabsEnum.details);
     }
   };
 
   const handleShare = async () => {
-    const link = `${CourtDetailLink}${courtId}`;
-    const result = await Share.share({
-      message: link,
-    });
+    generateTinyUrl({ url: `${CourtDetailLink}${courtId}` });
   };
+
+  useEffect(() => {
+    const shareLink = async () => {
+      if (shareUrl) {
+        try {
+          const result = await Share.share({
+            message: shareUrl,
+          });
+          dispatch(clearShareUrl());
+        } catch {}
+      }
+    };
+
+    shareLink();
+  }, [shareUrl]);
 
   useEffect(() => {
     const onBackPress = () => {
@@ -182,7 +205,7 @@ const CourtsInfo = () => {
         onPressOtherElement={() => {
           navigate(screens.ADD_COURT_NAVIGATOR, {
             screen: screens.ADD_NEW_COURT,
-            params: { isEdit: true, courtId: courtId },
+            params: { isEdit: true, courtId: courtId, routeFrom: routeFrom },
           });
         }}
         containerStyle={globalStyles.backgroundColorChineseBlack}

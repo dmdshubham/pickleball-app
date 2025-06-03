@@ -78,13 +78,15 @@ export const useGetUserDetails = () => {
     }
     setIsLastNameShow &&
       setIsLastNameShow(
-        userData?.show_only_first_initial_of_last_name_to_public,
+        !userData?.show_only_first_initial_of_last_name_to_public,
       );
     setIsTermAndConditionShow &&
-      setIsTermAndConditionShow(userData?.is_term_and_condition_check);
+      setIsTermAndConditionShow(userData?.send_text_alerts);
 
-    setPromotionEmail && setPromotionEmail(userData?.promotion_email);
-    setPartnerEmail && setPartnerEmail(userData?.partner_email);
+    setPromotionEmail &&
+      setPromotionEmail(!userData?.unsubscribe_emarketing_pickleball);
+    setPartnerEmail &&
+      setPartnerEmail(!userData?.unsubscribe_emarketing_3rdParty);
 
     setIsCityShow && setIsCityShow(userData?.show_city_to_public);
     setIsStateShow && setIsStateShow(userData?.show_state_to_public);
