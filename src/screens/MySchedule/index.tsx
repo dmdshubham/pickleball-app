@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import React, { useCallback, useMemo, useRef } from 'react';
 import {
   View,
   SectionList,
@@ -18,6 +18,7 @@ import { Color, CountInt, LoaderSize, PointValue } from '@constants/common';
 import NoDataComponent from '@components/NoDataComponent';
 import Text from '@components/Text';
 import { Game, Section } from './Types';
+import { useFocusEffect } from '@react-navigation/native';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
@@ -35,14 +36,18 @@ const MyScheduleScreen = () => {
     onEndReachedTop,
     loading,
     loadSchedule,
+    clearScheduleData,
   } = useSchedule();
 
   const listRef = useRef<SectionList>(null);
   const scrollOffsetY = useRef(COUNT_ZERO);
 
-  useEffect(() => {
-    loadMore();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      loadMore();
+      return () => clearScheduleData();
+    }, []),
+  );
 
   const loadMore = (view: number = COUNT_TWO) => {
     loadSchedule({
@@ -60,7 +65,7 @@ const MyScheduleScreen = () => {
       scrollOffsetY.current = offsetY;
     }
 
-    if (loading || onEndReachedTop) {
+    if (loading || onEndReachedTop || data?.length === COUNT_ZERO) {
       return;
     }
 
@@ -138,7 +143,9 @@ const MyScheduleScreen = () => {
           onScroll={handleScroll}
           onEndReachedThreshold={PointValue.point2}
           onEndReached={() =>
-            !loading && !onEndReachedEnd ? loadMore() : null
+            !loading && !onEndReachedEnd && data?.length > COUNT_ZERO
+              ? loadMore()
+              : null
           }
           scrollEventThrottle={SCROLL_EVENT_THROTTLE}
           showsVerticalScrollIndicator={false}

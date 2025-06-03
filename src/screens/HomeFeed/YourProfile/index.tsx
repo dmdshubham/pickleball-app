@@ -224,7 +224,7 @@ const YourProfile = () => {
       display_age_consent: isChecked,
       show_city_to_public: isCityShow,
       show_state_to_public: isStateShow,
-      show_only_first_initial_of_last_name_to_public: isLastNameShow,
+      show_only_first_initial_of_last_name_to_public: !isLastNameShow,
       send_text_alerts: isTermAndConditionShow,
       unsubscribe_emarketing_pickleball: !promotionEmail,
       unsubscribe_emarketing_3rdParty: !partnerEmail,
@@ -426,7 +426,7 @@ const YourProfile = () => {
                 maxLength={CountInt.count20}
               />
               <CheckBox
-                content={'Show full last name to public'}
+                content={'Labels.onboarding.showFullLastNameToPublic'}
                 editProfile={true}
                 isChecked={isLastNameShow}
                 setIsChecked={val =>
@@ -601,6 +601,7 @@ const YourProfile = () => {
               />
 
               <CheckBox
+                content={'Labels.onboarding.showCityToPublic'}
                 editProfile={true}
                 isChecked={isCityShow}
                 setIsChecked={val => openPaywall(val, setIsCityShow)}
@@ -654,7 +655,7 @@ const YourProfile = () => {
               ) : null}
               <View style={globalStyles.marginBottom8} />
               <CheckBox
-                content={'Show state to public'}
+                content={'Labels.onboarding.showStateToPublic'}
                 editProfile={true}
                 isChecked={isStateShow}
                 setIsChecked={val => openPaywall(val, setIsStateShow)}

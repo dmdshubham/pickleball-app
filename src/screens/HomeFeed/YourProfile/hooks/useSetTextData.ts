@@ -119,7 +119,7 @@ export const useSetTextData = () => {
     userData?.country ?? countries[0],
   );
   const [isLastNameShow, setIsLastNameShow] = useState<boolean>(
-    userData?.show_only_first_initial_of_last_name_to_public ?? false,
+    !(userData?.show_only_first_initial_of_last_name_to_public ?? true),
   );
   const [isTermAndConditionShow, setIsTermAndConditionShow] = useState<boolean>(
     userData?.send_text_alerts ?? false,
