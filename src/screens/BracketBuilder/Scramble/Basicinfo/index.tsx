@@ -205,7 +205,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
   useEffect(() => {
     getScoreFormatsList();
-  }, []);
+  }, [isEdit]);
 
   useEffect(() => {
     if (deleteGameResponse || editGameResponse) {
