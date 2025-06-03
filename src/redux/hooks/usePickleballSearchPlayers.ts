@@ -1,7 +1,8 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import {
-    getPickleBallSearchPlayerList
+    getPickleBallSearchPlayerList,
+    SearchPlayerParams
 } from '@apis/Services/userProfileService';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { CountInt } from '@constants/common';
@@ -20,13 +21,7 @@ const usePickleballSearchPlayer = () => {
   const getPickleballPlayerList = async (
     currentPage: number,
     searchQuery?: string,
-    params?:{
-      lat?: number;
-      long?: number;
-      game_id?: number | string;
-      game_day_id?: number | string;
-    },
-
+    params?:SearchPlayerParams,
   ) => {
     try {
       const isFirstPage = currentPage === CountInt.count1;
