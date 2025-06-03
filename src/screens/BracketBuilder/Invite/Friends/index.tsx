@@ -38,7 +38,7 @@ import { FontWeight } from '../../../../constants/common';
 import { friendListStyles } from '../Players/styles';
 import { useDispatch } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
-import { getUserAddress, rf } from '@utils/commonUtils';
+import { fixUserDuprRating, getUserAddress, rf } from '@utils/commonUtils';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { USER_PROFILE } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
@@ -218,7 +218,7 @@ const InviteFriends = ({
             style={playerSearchModalStyles.cityDetail}
           />
           <Text
-            content={`D: ${item?.rating_doubles}  S: ${item?.rating_singles}  SS: ${item?.rating_skinny_singles}`}
+            content={`D: ${fixUserDuprRating(item?.rating_doubles)}  S: ${fixUserDuprRating(item?.rating_singles)}  SS: ${fixUserDuprRating(item?.rating_skinny_singles)}`}
             fontFamily={Fonts.workSansRegular}
             fontSize={FontSizes.fontSmall4}
             color={Color.aquaMarine1}
