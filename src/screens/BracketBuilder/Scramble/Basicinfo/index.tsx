@@ -821,6 +821,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 defaultValue={String(fromValue)}
                 onChangeText={val => setFromValue(val)}
                 maxLength={Length.length2}
+                allowFontScaling={false}
               />
             </View>
             <View style={{ width: Percentages.percent48 }}>
@@ -836,6 +837,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 defaultValue={String(toValue)}
                 onChangeText={val => setToValue(val)}
                 maxLength={Length.length2}
+                allowFontScaling={false}
               />
             </View>
           </View>
@@ -860,6 +862,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 onChangeText={val => handleRatingInput(val, setRatingFrom)}
                 onBlur={() => onBlurFunction(ratingFrom, setRatingFrom)}
                 maxLength={Length.length5}
+                allowFontScaling={false}
               />
             </View>
             <View style={{ width: Percentages.percent48 }}>
@@ -876,6 +879,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 onChangeText={val => handleRatingInput(val, setRatingTo)}
                 onBlur={() => onBlurFunction(ratingTo, setRatingTo)}
                 maxLength={Length.length5}
+                allowFontScaling={false}
               />
             </View>
           </View>
