@@ -18,7 +18,7 @@ import {
 } from '../reducers/handleRequestSlice';
 import NoDataComponent from '@components/NoDataComponent';
 import { useIsFocused } from '@react-navigation/native';
-import { CountInt, Durations } from '@constants/common';
+import { CountInt, Durations, Flex } from '@constants/common';
 import { useGetRequest } from '@screens/Friends/hooks/useGetRequest';
 import PaginationFooter from '@components/PaginationFooter';
 import Text from '@components/Text';
@@ -105,48 +105,51 @@ const RequestList = () => {
         titleStyle={globalStyles.headerTitle}
         containerStyle={globalStyles.headerContainer}
       />
-      <Text
-        content="Labels.myAccount.friendRequestsHeading"
-        style={styles.headerStyle}
-      />
-      <View style={styles.searchView}>
-        {requestList?.data.length > CountInt.count0 ? (
-          <SearchBar
-            searchText={searchText}
-            handleSearch={handleSearch}
-            placeHolder={'Labels.myAccount.searchRequest'}
-          />
-        ) : null}
+      <View
+        style={[globalStyles.backgroundColorJetBlack, { flex: Flex.flex1 }]}>
+        <Text
+          content="Labels.myAccount.friendRequestsHeading"
+          style={styles.headerStyle}
+        />
+        <View style={styles.searchView}>
+          {requestList?.data.length > CountInt.count0 ? (
+            <SearchBar
+              searchText={searchText}
+              handleSearch={handleSearch}
+              placeHolder={'Labels.myAccount.searchRequest'}
+            />
+          ) : null}
+        </View>
+        <FlatList
+          data={filteredData}
+          style={styles.marginBottom200}
+          renderItem={({ item }) => (
+            <ListComponent
+              item={item}
+              button1Title={'Buttons.CONFIRM'}
+              button2Title={'Buttons.DECLINE'}
+              onPressButton1={() => confirmFriendRequest(item?.uuid)}
+              onPressButton2={() => handleDeclineRequest(item?.uuid)}
+            />
+          )}
+          ListEmptyComponent={() => (
+            <NoDataComponent noDataText={'Labels.myAccount.noRequest'} />
+          )}
+          onMomentumScrollBegin={resetMomentumInvited}
+          onEndReached={() => handleLoadMoreInvited()}
+          ListFooterComponent={() =>
+            requestLoadMore ? <PaginationFooter /> : null
+          }
+        />
+        <CommonAlertModal
+          showBlurBackground
+          isSheetVisible={isVisible}
+          onPressFilledButton={() => confirmFriendRequest()} // call start over api here with pool ids
+          onPressTransparentButton={() => setIsVisible(false)}
+          content={'Labels.myAccount.declineRequestMsg'}
+          contentStyle={styles.contentStyle}
+        />
       </View>
-      <FlatList
-        data={filteredData}
-        style={styles.marginBottom200}
-        renderItem={({ item }) => (
-          <ListComponent
-            item={item}
-            button1Title={'Buttons.CONFIRM'}
-            button2Title={'Buttons.DECLINE'}
-            onPressButton1={() => confirmFriendRequest(item?.uuid)}
-            onPressButton2={() => handleDeclineRequest(item?.uuid)}
-          />
-        )}
-        ListEmptyComponent={() => (
-          <NoDataComponent noDataText={'Labels.myAccount.noRequest'} />
-        )}
-        onMomentumScrollBegin={resetMomentumInvited}
-        onEndReached={() => handleLoadMoreInvited()}
-        ListFooterComponent={() =>
-          requestLoadMore ? <PaginationFooter /> : null
-        }
-      />
-      <CommonAlertModal
-        showBlurBackground
-        isSheetVisible={isVisible}
-        onPressFilledButton={() => confirmFriendRequest()} // call start over api here with pool ids
-        onPressTransparentButton={() => setIsVisible(false)}
-        content={'Labels.myAccount.declineRequestMsg'}
-        contentStyle={styles.contentStyle}
-      />
     </SafeAreaView>
   );
 };

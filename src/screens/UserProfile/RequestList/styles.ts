@@ -10,14 +10,14 @@ import {
 
 export const styles = StyleSheet.create({
   safeAreaStyle: {
-    backgroundColor: Color.black,
+    backgroundColor: Color.chineseBlack,
     flexGrow: Flex.flex1,
   },
   searchView: {
     marginHorizontal: Spacing.medium4,
     marginTop: Spacing.medium4,
   },
-  marginBottom200: { marginBottom: Spacing.spacing198 },
+  marginBottom200: { marginBottom: Spacing.xxSmall },
   contentStyle: {
     fontFamily: Fonts.workSansSemiBold,
     fontSize: FontSizes.fontMedium3,

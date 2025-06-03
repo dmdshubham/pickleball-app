@@ -18,7 +18,7 @@ import globalStyles from '@styles/globalStyles';
 
 export const styles = StyleSheet.create({
   container: {
-    backgroundColor: Color.jetBlack,
+    backgroundColor: Color.chineseBlack,
     flex: Spacing.xSmall1,
   },
   headerTitle: {
@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
   },
   semiContainer: {
     paddingHorizontal: Spacing.large3,
-    flex:Flex.flex1
+    flex: Flex.flex1,
   },
   userprofileView: {
     marginTop: Spacing.small2,
@@ -96,7 +96,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.small3,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
-    paddingVertical: Spacing.small3
+    paddingVertical: Spacing.small3,
   },
   unFollowButton: {
     flex: Spacing.xSmall1,
@@ -107,7 +107,7 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
     backgroundColor: Color.arcticLime,
-    paddingVertical: Spacing.small3
+    paddingVertical: Spacing.small3,
   },
   unFollowButtonText: {
     fontFamily: Fonts.workSansMedium,
@@ -219,8 +219,8 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.small4,
   },
   btnStyle: {
-      height: Spacing.xxLarge1,
-      width: Percentages.percent48,
+    height: Spacing.xxLarge1,
+    width: Percentages.percent48,
   },
   textStyle: {
     color: Color.white,
@@ -237,11 +237,11 @@ export const styles = StyleSheet.create({
   friendsCount: {
     flexDirection: FlexDirection.row,
     marginVertical: Spacing.small3,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
-  heading:{
-    marginTop:Spacing.medium4,
-    marginBottom:Spacing.large1,
-    textTransform:"capitalize"
-  }
+  heading: {
+    marginTop: Spacing.medium4,
+    marginBottom: Spacing.large1,
+    textTransform: 'capitalize',
+  },
 });
