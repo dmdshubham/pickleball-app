@@ -2,7 +2,12 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
 import Text from '@components/Text';
 import ToggleSwitch from '@components/ToggleSwitch';
-import { Color, PAYWALL_OFFERINGS, Spacing, ToastEnumType } from '@constants/common';
+import {
+  Color,
+  PAYWALL_OFFERINGS,
+  Spacing,
+  ToastEnumType,
+} from '@constants/common';
 import { goBack } from '@utils/navUtils';
 import { t } from 'i18next';
 import { StatusBar, TouchableOpacity, View } from 'react-native';
@@ -22,6 +27,9 @@ interface GhostModeProps {
 }
 const GhostMode = ({ route }: GhostModeProps) => {
   const [isGhostMode, setIsGhostMode] = useState<boolean>(
+    route?.params?.ghostMode,
+  );
+  const [toggleState, setToggleState] = useState<boolean>(
     route?.params?.ghostMode,
   );
   const { updateUserDetailAPI, loading } = useUpdateUserDetails();
@@ -52,14 +60,19 @@ const GhostMode = ({ route }: GhostModeProps) => {
   }, [isFirstRun, isGhostMode]);
 
   useEffect(() => {
-    if (isGhostMode) {
+    if (toggleState) {
       triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
         onAlreadySubscribed: () => setIsGhostMode(true),
-        onClose: () => setIsGhostMode(false)
+        onClose: () => {
+          setIsGhostMode(false);
+          setToggleState(false);
+        },
       });
+    } else {
+      setIsGhostMode(false);
     }
-  }, [isGhostMode]);
+  }, [toggleState]);
 
   return (
     <CommonSafeAreaView style={styles.mainContainer}>
@@ -78,8 +91,8 @@ const GhostMode = ({ route }: GhostModeProps) => {
             style={styles.toggleTxt}
           />
           <ToggleSwitch
-            isToggled={isGhostMode}
-            onChangeToggle={setIsGhostMode}
+            isToggled={toggleState}
+            onChangeToggle={setToggleState}
           />
         </View>
 

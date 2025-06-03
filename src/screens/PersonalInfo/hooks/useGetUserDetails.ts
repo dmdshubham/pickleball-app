@@ -78,7 +78,7 @@ export const useGetUserDetails = () => {
     }
     setIsLastNameShow &&
       setIsLastNameShow(
-        userData?.show_only_first_initial_of_last_name_to_public,
+        !userData?.show_only_first_initial_of_last_name_to_public,
       );
     setIsTermAndConditionShow &&
       setIsTermAndConditionShow(userData?.send_text_alerts);
