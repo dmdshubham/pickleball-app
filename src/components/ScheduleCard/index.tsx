@@ -63,7 +63,10 @@ const ScheduleCard: React.FC<Game> = item => {
               <PrivetGameIcon />
             </View>
           ) : null}
-          {getGameIcon(getPickupGameFormat(item?.format_id), Spacing.large3)}
+          {getGameIcon(
+            getPickupGameFormat(item?.game_format_id),
+            Spacing.large3,
+          )}
         </View>
       </View>
 
