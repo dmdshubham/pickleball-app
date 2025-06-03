@@ -2,7 +2,6 @@ import React from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import styles from './styles';
 import { Labels } from '@constants/labels';
-import ScheduleIcon from '@assets/images/ScheduleIcon';
 import { Game } from '@screens/MySchedule/Types';
 import moment from 'moment';
 import { GAME_DETAILS, RECORD_YOUR_GAMES, SCHEDULE } from '@constants/screens';
@@ -12,7 +11,9 @@ import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import PrivetGameIcon from '@assets/images/privetGameIcon';
 import Text from '@components/Text';
-import { CountInt } from '@constants/common';
+import { CountInt, Spacing } from '@constants/common';
+import { getGameIcon } from '@screens/HomeFeed/UpcomingGames/GameItem/GameItem';
+import { getPickupGameFormat } from '@utils/commonUtils';
 
 const ScheduleCard: React.FC<Game> = item => {
   const date = moment.utc(item?.start_time).format('D');
@@ -62,7 +63,7 @@ const ScheduleCard: React.FC<Game> = item => {
               <PrivetGameIcon />
             </View>
           ) : null}
-          <ScheduleIcon />
+          {getGameIcon(getPickupGameFormat(item?.format_id), Spacing.large3)}
         </View>
       </View>
 
