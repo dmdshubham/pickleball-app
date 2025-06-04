@@ -50,6 +50,7 @@ export const styles = StyleSheet.create({
     color: Color.white,
     lineHeight: Height.height20,
     alignSelf: Alignment.center,
+    marginBottom: Spacing.spacing100,
   },
   abuseTitle: {
     fontFamily: Fonts.workSansSemiBold,

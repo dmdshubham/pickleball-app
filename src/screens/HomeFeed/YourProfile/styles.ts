@@ -16,6 +16,7 @@ import {
   Thickness,
   windowHeight,
 } from '@constants/common';
+import { isiOS } from '@constants/platform';
 import { autosuggestStyle } from '@screens/AddNewCourt/AddCourtAddress/styles';
 import { StyleSheet } from 'react-native';
 
@@ -64,7 +65,7 @@ export const styles = StyleSheet.create({
   marginTop24: { marginTop: Spacing.large3 },
   saveStyle: {
     position: Position.absolute,
-    bottom: Dimension.medium2,
+    bottom: isiOS ? Dimension.medium2 : Dimension.xLarge2,
     width: Percentages.percent90,
     alignSelf: Alignment.center,
   },
