@@ -24,8 +24,8 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     paddingVertical: Spacing.medium2,
     marginRight: Spacing.small4,
-    flex:Flex.flex1,
-    justifyContent:Alignment.center
+    flex: Flex.flex1,
+    justifyContent: Alignment.center,
   },
   activeTab: {
     backgroundColor: Color.transparent,
@@ -62,5 +62,6 @@ export const styles = StyleSheet.create({
   },
   container: {
     marginTop: Spacing.large1,
+    backgroundColor: Color.jetBlack,
   },
 });

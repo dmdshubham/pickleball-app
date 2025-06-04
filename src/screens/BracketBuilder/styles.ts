@@ -896,7 +896,7 @@ export const playerSearchModalStyles = StyleSheet.create({
   },
   safeAreaStyles: {
     flex: Flex.flex1,
-    backgroundColor: Color.chineseBlack,
+    backgroundColor: Color.jetBlack,
   },
   subsPlayerStyle: {
     paddingRight: rw(Spacing.medium4),
