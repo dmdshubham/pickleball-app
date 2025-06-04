@@ -77,6 +77,7 @@ export interface Court {
   state_abbreviation: string;
   country_abbreviation: string;
   is_favorite: boolean;
+  is_club?: boolean;
 }
 
 export interface Location {

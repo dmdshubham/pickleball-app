@@ -535,3 +535,8 @@ export enum NotificationsType {
   PAST = 'Past',
   INVITE = 'Invite',
 }
+
+export enum CourtType {
+  PUBLIC = 'Public',
+  PRIVATE = 'Private',
+}

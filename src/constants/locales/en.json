@@ -1315,7 +1315,7 @@
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a PickleballGo invitation to",
-    "sharePrivateCourt": "his private court/club",
+    "sharePrivateCourt": "his private ",
     "ghostLinkShare": "{{userName}} is sending you a PickleballGo friend invitation. Link expires in 48 hours."
   }
 }
