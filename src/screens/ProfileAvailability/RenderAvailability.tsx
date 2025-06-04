@@ -47,6 +47,7 @@ const RenderAvailability = (
           borderRadius: Spacing.medium2,
           borderWidth: Spacing.xSmall1,
           paddingHorizontal: Spacing.medium2,
+          paddingVertical: Spacing.xxSmall,
           backgroundColor: Color.chineseBlack,
         }}>
         <View style={styles.container2}>
