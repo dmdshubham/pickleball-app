@@ -12,7 +12,7 @@ import {
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  mainContainer: { flex: Flex.flex1, backgroundColor: Color.black },
+  mainContainer: { flex: Flex.flex1, backgroundColor: Color.chineseBlack },
   container: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
@@ -71,5 +71,9 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
-  subView: { marginHorizontal: Spacing.medium4 },
+  subView: {
+    paddingHorizontal: Spacing.medium4,
+    backgroundColor: Color.jetBlack,
+    flex: Flex.flex1,
+  },
 });

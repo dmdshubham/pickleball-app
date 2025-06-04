@@ -77,6 +77,7 @@ import {
   PublicInviteAcceptedSheet,
 } from '../components/InviteAcceptedSheet';
 import moment from 'moment-timezone';
+import globalStyles from '@styles/globalStyles';
 
 interface RenderProfileProps {
   item: {
@@ -90,7 +91,6 @@ interface RenderProfileProps {
   };
 }
 
-// eslint-disable-next-line complexity
 const GamesCreated = ({
   isGameAccepted,
   isOrganizer,
@@ -507,7 +507,8 @@ const GamesCreated = ({
           withModal={false}
         />
       ) : (
-        <>
+        <View
+          style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
           {!isShowTabs ? <ListEmptyComponent /> : null}
           <Fragment>
             {isShowTabs && updatedGameInvitations?.response && (
@@ -538,7 +539,7 @@ const GamesCreated = ({
               />
             ) : null}
           </Fragment>
-        </>
+        </View>
       )}
       {/* TODO: AS PER THE NEW UI I HAVE COMMENTED THIS BUTTONS */}
       {/* {!isInviteAccepted && (

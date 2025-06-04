@@ -17,8 +17,8 @@ import { rh, rw } from '@utils/commonUtils';
 
 export const friendListStyles = StyleSheet.create({
   safeAreaContainer: {
-    backgroundColor: Color.chineseBlack,
-    paddingTop:Spacing.xxSmall
+    backgroundColor: Color.jetBlack,
+    paddingTop: Spacing.xxSmall,
   },
   headerTitle: {
     fontFamily: Fonts.workSansMedium,
@@ -92,7 +92,7 @@ export const friendListStyles = StyleSheet.create({
     marginLeft: rw(Spacing.small3),
   },
   searchContainer: {
-    backgroundColor: Color.chineseBlack,
+    backgroundColor: Color.jetBlack,
     paddingHorizontal: Spacing.medium4,
     borderRadius: Spacing.medium2,
     marginHorizontal: Spacing.medium3,

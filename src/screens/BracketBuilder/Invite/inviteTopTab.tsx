@@ -108,7 +108,7 @@ const InviteTopTab = ({
   gameDayId,
 }: UserTopTabProps) => {
   return (
-    <View style={globalStyles.flex1}>
+    <View style={[globalStyles.flex1, globalStyles.backgroundColorJetBlack]}>
       <Tab.Navigator
         backBehavior="none"
         initialRouteName={initialTab}

@@ -223,4 +223,8 @@ export const styles = StyleSheet.create({
     lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansMedium,
   },
+  mainView: {
+    backgroundColor: Color.jetBlack,
+    paddingBottom: Spacing.xxxLarge4,
+  },
 });

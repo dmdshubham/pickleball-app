@@ -23,6 +23,7 @@ import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 import { GROUP_FRIENDS } from '@constants/screens';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { Labels } from '@constants/labels';
+import globalStyles from '@styles/globalStyles';
 
 const CreateGroup = () => {
   const [groupVal, setGroupVal] = useState('');
@@ -86,7 +87,11 @@ const CreateGroup = () => {
 
   return (
     <CommonSafeAreaView style={styles.container}>
-      <Header title={'Buttons.BACK'} goBack={goBack} />
+      <Header
+        title={'Buttons.BACK'}
+        goBack={goBack}
+        containerStyle={globalStyles.backgroundColorChineseBlack}
+      />
       <View style={styles.subView}>
         <KeyboardAvoidView>
           <Text

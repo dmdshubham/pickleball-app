@@ -10,7 +10,7 @@ import {
 
 export const styles = StyleSheet.create({
   safeAreaStyle: {
-    backgroundColor: Color.black,
+    backgroundColor: Color.chineseBlack,
     flexGrow: Flex.flex1,
   },
   contentStyle: {
@@ -37,6 +37,7 @@ export const styles = StyleSheet.create({
   listContainer: {
     flex: Spacing.xSmall1,
     paddingHorizontal: Spacing.large2,
-    marginTop: Spacing.large2,
+    paddingTop: Spacing.large2,
+    backgroundColor: Color.jetBlack,
   },
 });

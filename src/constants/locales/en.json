@@ -293,7 +293,9 @@
       "province": "Province",
       "zip": "Zip",
       "postal": "Postal",
-      "selfRating": "Self Rating"
+      "selfRating": "Self Rating",
+      "ShowLastNamePublic": "Show full last name to public",
+      "ID": "ID"
     },
     "ratings": {
       "Rating_Header": "Connect \nPickleballGo to \nDUPR",
@@ -710,7 +712,9 @@
       "expireLink": "This link expires after 48 hours.",
       "maskLink": "http://pkl.fan/********",
       "copy": "Copy",
-      "friends": "Friends"
+      "friends": "Friends",
+      "searchFriends": "Search Friends",
+      "myGroups": "My Groups"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",

@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
   marginTop24: { marginTop: Spacing.large3 },
   saveStyle: {
     position: Position.absolute,
-    bottom: Dimension.xxSmall3,
+    bottom: Dimension.medium2,
     width: Percentages.percent90,
     alignSelf: Alignment.center,
   },
@@ -179,7 +179,6 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
-    marginLeft: Spacing.large2,
   },
   errorText: {
     color: Color.lightSalmonPink,
@@ -232,5 +231,9 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
+  },
+  uuidView: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
   },
 });

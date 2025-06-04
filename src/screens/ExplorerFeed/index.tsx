@@ -25,6 +25,7 @@ import LookingToPlayIcon from '@assets/images/lookingToPlayIcon';
 import { isGuestUser } from '@utils/authRoles';
 import { FindFriendIcon } from '@assets/images';
 import { SliderValues } from '@enums/ENUM';
+import globalStyles from '@styles/globalStyles';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -44,7 +45,7 @@ const ExploreFeed = ({ route }) => {
   const isGuestLogin = isGuestUser();
   const [exploreCourtDropdownOptions, setExploreCourtDropdownOptions] =
     useState<DropdownItemProps[]>([]);
-  
+
   const gameTab = (sliderValue: number) => ({
     id: '1',
     label: Labels.exploreScreen.Games,
@@ -139,7 +140,6 @@ const ExploreFeed = ({ route }) => {
     }, Timeout.timeout50);
   }, [route?.params?.tabName, isFocused, exploreCourtDropdownOptions]);
 
-
   const getWithinMilesText = (screenLable: string, sliderValue: number) => {
     const tabName = route?.params?.tabName || Labels.exploreScreen.CourtAndClub;
     let radiusToShow = SliderValues.DEFAULT;
@@ -225,7 +225,7 @@ const ExploreFeed = ({ route }) => {
           withModal={false}
         />
       ) : (
-        <View style={styles.container}>
+        <View style={[styles.container, globalStyles.backgroundColorJetBlack]}>
           <CustomDropdown
             items={exploreCourtDropdownOptions}
             selectedItem={selectedOption}

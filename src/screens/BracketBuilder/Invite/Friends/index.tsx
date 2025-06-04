@@ -234,7 +234,8 @@ const InviteFriends = ({
                 content={'Labels.brackets.invite'}
                 fontSize={FontSizes.fontMedium1}
                 style={{ fontWeight: FontWeight.medium }}
-                color={Color.black}></Text>
+                color={Color.black}
+              />
             </TouchableOpacity>
           ) : (
             <Pressable
@@ -244,7 +245,8 @@ const InviteFriends = ({
                 content={'Labels.brackets.friendInvited'}
                 fontSize={FontSizes.fontMedium1}
                 style={{ fontWeight: FontWeight.medium }}
-                color={Color.white}></Text>
+                color={Color.white}
+              />
             </Pressable>
           )}
         </View>
