@@ -53,7 +53,7 @@ import { RootState } from '@redux/store';
 import { RecordGameAddPlayerParams } from '../BracketPools/types';
 import { get } from 'lodash';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { getUserAddress } from '@utils/commonUtils';
+import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
 
 type RecordYourGameRouteProps = RouteProp<RootStackParamList, 'RecordYourGame'>;
 
@@ -616,7 +616,7 @@ const RecordYourGames = () => {
           buttonTitle="Labels.brackets.in"
           backgroundColor={Color.dimGray}
           isBlankSubstitution={!newPlayerDetails}
-          ratings={`D: ${newPlayerDetails?.rating_doubles?.toFixed(CountInt.count3)} S: ${newPlayerDetails?.rating_singles?.toFixed(CountInt.count3)} SS: ${newPlayerDetails?.rating_skinny_singles?.toFixed(CountInt.count3)}`}
+          ratings={`D: ${fixUserDuprRating(newPlayerDetails?.rating_doubles?.toFixed(CountInt.count3))} S: ${fixUserDuprRating(newPlayerDetails?.rating_singles?.toFixed(CountInt.count3))} SS: ${fixUserDuprRating(newPlayerDetails?.rating_skinny_singles?.toFixed(CountInt.count3))}`}
         />
       </View>
     );

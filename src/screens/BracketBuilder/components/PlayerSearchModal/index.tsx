@@ -43,7 +43,7 @@ import {
   PlayerSearchModalProps,
 } from '@screens/BracketBuilder/types';
 import globalStyles from '@styles/globalStyles';
-import { getUserAddress, rf } from '@utils/commonUtils';
+import { fixUserDuprRating, getUserAddress, rf } from '@utils/commonUtils';
 import { t } from 'i18next';
 import PlayerStatusBadge from '../PlayerStatusBadge';
 import { fetchPickleBallPlayers } from '@redux/reducers/bracketsSlice';
@@ -216,15 +216,15 @@ const PlayerSearchModal = ({
           />
           <View style={playerSearchModalStyles.rattingView}>
             <Text
-              content={`D: ${item?.rating_doubles?.toFixed(CountInt.count3)}`}
+              content={`D: ${fixUserDuprRating(item?.rating_doubles)}`}
               style={playerSearchModalStyles.rattingText}
             />
             <Text
-              content={`S: ${item?.rating_singles?.toFixed(CountInt.count3)}`}
+              content={`S: ${fixUserDuprRating(item?.rating_singles)}`}
               style={playerSearchModalStyles.rattingText}
             />
             <Text
-              content={`SS: ${item?.rating_skinny_singles?.toFixed(CountInt.count3)}`}
+              content={`SS: ${fixUserDuprRating(item?.rating_skinny_singles)}`}
               style={playerSearchModalStyles.rattingText}
             />
           </View>

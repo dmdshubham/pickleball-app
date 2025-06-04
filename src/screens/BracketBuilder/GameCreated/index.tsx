@@ -39,7 +39,7 @@ import {
   UpdatedGameInvitations,
 } from '../types';
 import { styles } from './style';
-import { rf } from '@utils/commonUtils';
+import { fixUserDuprRating, rf } from '@utils/commonUtils';
 import {
   NavigationProp,
   useFocusEffect,
@@ -387,7 +387,7 @@ const GamesCreated = ({
         item?.first_name + ' ' + item?.last_name + ' ' + item?.name_suffix,
       userId: item?.uuid,
       profileImage: item?.profile_image,
-      ratings: `D: ${item?.rating_doubles}  S: ${item?.rating_singles}  SS: ${item?.rating_skinny_singles}`,
+      ratings: `D: ${fixUserDuprRating(item?.rating_doubles)}  S: ${fixUserDuprRating(item?.rating_singles)}  SS: ${fixUserDuprRating(item?.rating_skinny_singles)}`,
     };
 
     const buttonTitle =

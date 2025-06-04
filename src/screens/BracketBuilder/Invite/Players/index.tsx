@@ -35,7 +35,11 @@ import { useDispatch } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { getCurrentPosition, getUserAddress } from '@utils/commonUtils';
+import {
+  fixUserDuprRating,
+  getCurrentPosition,
+  getUserAddress,
+} from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
 import { useIsFocused } from '@react-navigation/native';
@@ -228,7 +232,7 @@ const InvitePlayers = ({
             style={playerSearchModalStyles.cityDetail}
           />
           <Text
-            content={`D: ${item?.rating_doubles}  S: ${item?.rating_singles}  SS: ${item?.rating_skinny_singles}`}
+            content={`D: ${fixUserDuprRating(item?.rating_doubles)}  S: ${fixUserDuprRating(item?.rating_singles)}  SS: ${fixUserDuprRating(item?.rating_skinny_singles)}`}
             fontFamily={Fonts.workSansRegular}
             fontSize={FontSizes.fontSmall4}
             color={Color.aquaMarine1}
