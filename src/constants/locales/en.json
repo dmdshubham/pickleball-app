@@ -1316,5 +1316,10 @@
     "areYouSureToOptOut": "Opting out a player will reset pools settings. To add them back, you'll need to lock out pools and manually add them again.",
     "profileAccessDenied": "You cannot access the user profile because they are in ghost mode.",
     "copiedToClipboard": "Copied to clipboard"
+  },
+  "ShareTexts": {
+    "shareCourt": "{{userName}} is sending you a PickleballGo invitation to",
+    "sharePrivateCourt": "his private court/club",
+    "ghostLinkShare": "{{userName}} is sending you a PickleballGo friend invitation. Link expires in 48 hours."
   }
 }

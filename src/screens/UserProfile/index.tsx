@@ -381,7 +381,7 @@ const UserProfile = ({}) => {
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
-      <View style={styles.mainView}>
+      <View style={styles.subContainer}>
         {isLoggedinUser ? (
           <ScrollView>
             <View style={styles.semiContainer}>
@@ -608,7 +608,8 @@ const UserProfile = ({}) => {
                   icon={<ShareIconNew />}
                   onPress={onPressShare}
                 />
-                <Button
+                {/* Commenting for phase 1 */}
+                {/* <Button
                   width={Percentages.hundred}
                   color={Color.chineseBlack}
                   title={Labels.myAccount.startImportingContacts}
@@ -616,7 +617,7 @@ const UserProfile = ({}) => {
                   titleStyle={styles.connectDuprText}
                   style={[styles.adViewContainer, styles.marginBottom]}
                   onPress={() => setIsComingSoonVisible(true)}
-                />
+                /> */}
               </React.Fragment>
               <View style={styles.versionContainer}>
                 <Text content={finalVersion} style={styles.versionText} />
