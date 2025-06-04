@@ -259,7 +259,7 @@ const YourProfile = () => {
 
   const copyCode = () => {
     Clipboard.setString(userData?.uuid);
-    ShowGlobalToast('Copied!', ToastEnumType.success);
+    ShowGlobalToast('Alert.copiedToClipboard', ToastEnumType.success);
   };
 
   const handleOnSave = () => {
