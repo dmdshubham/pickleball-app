@@ -60,20 +60,26 @@ export const getSearchUserList = async (
   return response;
 };
 
-interface SearchParams {
+export interface SearchPlayerParams {
   lat?: number;
   long?: number;
   game_id?: number | string;
   game_day_id?: number | string;
+  age_from?: number;
+  age_to?: number;
+  radius?: number;
+  rating_from?: number;
+  rating_to?: number;
+  gender?: string;
 }
 
 export const getPickleBallSearchUserList = async (
   search: string = '',
   page: number = 1,
-  params: SearchParams = {},
+  params: SearchPlayerParams = {},
   limit: number = 15,
 ): Promise<any> => {
-  const { lat, long, game_id, game_day_id } = params;
+  const { lat, long, game_id, game_day_id} = params;
 
   const queryParams = new URLSearchParams({
     query: search,
@@ -93,6 +99,7 @@ export const getPickleBallSearchUserList = async (
   if (game_day_id !== undefined) {
     queryParams.append('game_day_id', game_day_id.toString());
   }
+ 
 
   const response = await getData(
     `${API_ENDPOINTS.PICKUP_SEARCH_USER}?${queryParams.toString()}`,
@@ -104,11 +111,10 @@ export const getPickleBallSearchUserList = async (
 export const getPickleBallSearchPlayerList = async (
   search: string = '',
   page: number = 1,
-  params: SearchParams = {},
+  params: SearchPlayerParams = {},
   limit: number = 25,
 ): Promise<any> => {
-  const { lat, long, game_id, game_day_id } = params;
-
+  const { lat, long, game_id, game_day_id, age_from, age_to, radius, rating_from, rating_to, gender } = params;
   const queryParams = new URLSearchParams({
     query: search,
     page: page.toString(),
@@ -126,6 +132,20 @@ export const getPickleBallSearchPlayerList = async (
   }
   if (game_day_id !== undefined) {
     queryParams.append('game_day_id', game_day_id.toString());
+  }
+  if (age_from && age_to) {
+    queryParams.append('age_from', age_from.toString());
+    queryParams.append('age_to', age_to.toString());
+  }
+  if (rating_from && rating_to) {
+    queryParams.append('rating_from', rating_from.toString());
+    queryParams.append('rating_to', rating_to.toString());
+  }
+  if (gender) {
+    queryParams.append('gender', gender);
+  }
+  if (radius) {
+    queryParams.append('radius', radius.toString());
   }
 
   const response = await getData(

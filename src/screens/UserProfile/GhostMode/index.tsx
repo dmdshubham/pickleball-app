@@ -38,14 +38,19 @@ const GhostMode = ({ route }: GhostModeProps) => {
   const { ghostModeData } = useSelector(
     (state: RootState) => state?.reducer?.ghostModeFriendsRequestSlice,
   );
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer?.getUserDetails,
+  );
+  const userName = `${userData?.first_name} ${userData?.last_name}`
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(ghostModeFriendsRequest());
   }, []);
 
   const copyLink = () => {
-    Clipboard.setString(ghostModeData?.url);
-    ShowGlobalToast('Copied!', ToastEnumType.success);
+    const copyString = `${t('ShareTexts.ghostLinkShare', {userName: userName})} ${ghostModeData?.url}`
+    Clipboard.setString(copyString);
+    ShowGlobalToast('Alert.copiedToClipboard', ToastEnumType.success);
   };
   useEffect(() => {
     if (isFirstRun.current) {
