@@ -11,7 +11,6 @@ import {
 import { Status } from '@enums/ENUM';
 import { useIsFocused } from '@react-navigation/native';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
-import { useGetUserGroups } from '@redux/hooks/useGetUserGroups';
 import { resetPickupGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { GroupProps } from '@screens/GameInvite/types';
@@ -21,6 +20,7 @@ import { useDispatch } from 'react-redux';
 import { GroupsState } from '../types';
 import { styles } from './style';
 import { rf } from '@utils/commonUtils';
+import useGetMyGroups from '@redux/hooks/useGetMyGroups';
 
 const InviteGroups = ({
   route,
@@ -31,19 +31,20 @@ const InviteGroups = ({
 
   const dispatch = useDispatch();
   const [groupData, setGroupData] = useState<GroupsState>({ groups: [] });
-  const { userGroupData, getUserGroups, loading } = useGetUserGroups();
   const { pickupGameInviteGroups, pickupGameInviteData } = useGameInvite();
   const [invitedGroupData, setInvitedGroupData] = useState({});
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
 
+  const { myGroupsList, loading, getMyGroupsList } = useGetMyGroups();
+
   useEffect(() => {
-    getUserGroups();
+    getMyGroupsList();
   }, []);
 
   useEffect(() => {
-    setGroupData(userGroupData);
-  }, [userGroupData]);
+    setGroupData(myGroupsList);
+  }, [myGroupsList]);
 
   const handleSendInvite = item => {
     setInvitedGroupData(item);
@@ -84,6 +85,12 @@ const InviteGroups = ({
             fontFamily={Fonts.workSansMedium}
             style={styles.groupName}
             numberOfLines={1}
+          />
+          <Text
+            content={'(' + item?.member_images?.length + ')'}
+            fontSize={FontSizes.fontMedium1}
+            fontFamily={Fonts.workSansMedium}
+            style={styles.groupName}
           />
         </View>
         <View style={{ width: Percentages.percent25 }}>
