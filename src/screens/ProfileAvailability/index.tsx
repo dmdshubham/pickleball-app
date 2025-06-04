@@ -79,6 +79,7 @@ const ProfileAvailability = ({
       });
       setDays(updatedDays);
     }
+    setAvailableDay('');
   }, [availableData]);
 
   const saveAvailabileTime = (timeDurationn: string) => {
@@ -96,6 +97,8 @@ const ProfileAvailability = ({
         Durations.High,
         ToastEnumType.modal,
       );
+      setStartTimeValue(null);
+      setEndTimeValue(null);
       return;
     }
 
@@ -129,6 +132,8 @@ const ProfileAvailability = ({
             title: Labels.availability.Alert_Select_Another_Time_Title,
             message: Labels.availability.Alert_Select_Another_Time,
           });
+          setStartTimeValue(null);
+          setEndTimeValue(null);
         }
       });
     }
@@ -140,6 +145,8 @@ const ProfileAvailability = ({
   };
 
   const handleAvailability = (availableDay: string) => {
+    setStartTimeValue(null);
+    setEndTimeValue(null);
     setAvailableDay(availableDay);
   };
 
@@ -151,15 +158,19 @@ const ProfileAvailability = ({
   };
 
   const _handleNextPress = () => {
-    const timeFrom = `${timeDuration.split('-')[0].trim()}:00`;
-    const timeTo = `${timeDuration.split('-')[1].trim()}:00`;
+    if (timeDuration) {
+      const timeFrom = `${timeDuration?.split('-')[0].trim()}:00`;
+      const timeTo = `${timeDuration?.split('-')[1].trim()}:00`;
 
-    const params = {
-      dow: availableDay,
-      time_from: timeFrom,
-      time_to: timeTo,
-    };
-    saveAvailability(params);
+      const params = {
+        dow: availableDay,
+        time_from: timeFrom,
+        time_to: timeTo,
+      };
+      saveAvailability(params);
+    } else {
+      goBack();
+    }
   };
 
   return (
