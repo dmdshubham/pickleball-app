@@ -273,7 +273,6 @@ const globalStyles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
-    marginLeft: Spacing.large2,
   },
   cardBorder: {
     borderWidth: BorderWidth.extraSmall03,
@@ -292,6 +291,13 @@ const globalStyles = StyleSheet.create({
   },
   backgroundColorJetBlack: { backgroundColor: Color.jetBlack },
   backgroundColorChineseBlack: { backgroundColor: Color.chineseBlack },
+  headingStyle: {
+    fontSize: FontSizes.fontMedium3,
+    fontFamily: Fonts.workSansSemiBold,
+    color: Color.white,
+    lineHeight: Spacing.large3,
+    marginBottom: Spacing.medium4,
+  },
 });
 
 export default globalStyles;

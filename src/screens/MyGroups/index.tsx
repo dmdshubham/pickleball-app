@@ -17,6 +17,8 @@ import { ADD_NEW_GROUP } from '@constants/screens';
 import { useIsFocused } from '@react-navigation/native';
 import { MyGroupItemProps } from '@components/MyGroupCard/Types';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
+import Text from '@components/Text';
+import globalStyles from '@styles/globalStyles';
 
 const MyGroups = () => {
   const { t } = useTranslation();
@@ -81,7 +83,12 @@ const MyGroups = () => {
           }
           onPressRightText={handlePlusButton}
         />
+
         <View style={MyGroupsStyles.searchContainer}>
+          <Text
+            content="Labels.myAccount.myGroups"
+            style={globalStyles.headingStyle}
+          />
           <SearchBar
             searchText={searchText}
             handleSearch={val => handleSearch(val)}

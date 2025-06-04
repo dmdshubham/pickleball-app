@@ -81,8 +81,6 @@ const GhostMode = ({ route }: GhostModeProps) => {
 
   return (
     <CommonSafeAreaView style={styles.mainContainer}>
-      <StatusBar backgroundColor={Color.chineseBlack} />
-
       <Header
         goBack={goBack}
         title={t('Buttons.BACK')}

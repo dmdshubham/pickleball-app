@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -134,34 +133,39 @@ const ManageCourt = () => {
   return (
     <CommonSafeAreaView style={styles.mainContainer}>
       <ActivityIndicatorComponent visible={loading || isCourtCountChecking} />
-      <Header goBack={handleBack} title={'Buttons.BACK'} />
-      <View style={styles.subContainer}>
-        <SearchBar
-          searchText={currentSearchText}
-          handleSearch={setCurrentSearchText}
-          placeHolder={t('Labels.addCourt.search')}
-          autoFocus={false}
-          isNumberAccept={true}
-          style={{ height: Height.height48 }}
-        />
-      </View>
-      <View style={styles.TextRowWrapper}>
-        <Text
-          content={t('Labels.myAccount.managedCourt')}
-          color={theme.colors.text}
-          fontSize={FontSizes.fontMedium3}
-          fontFamily={Fonts.workSansSemiBold}
-        />
-        <Text
-          content={t('Labels.exploreScreen.AddCourt')}
-          links={[
-            {
-              text: t('Labels.exploreScreen.AddCourt'),
-              onPress: addCourtPress,
-              style: {
-                color: Color.arcticLime,
-              },
-            },
+      <Header
+        goBack={handleBack}
+        title={'Buttons.BACK'}
+        containerStyle={globalStyles.backgroundColorChineseBlack}
+      />
+      <View style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
+        <View style={styles.subContainer}>
+          <SearchBar
+            searchText={currentSearchText}
+            handleSearch={setCurrentSearchText}
+            placeHolder={t('Labels.addCourt.search')}
+            autoFocus={false}
+            isNumberAccept={true}
+            style={{ height: Height.height48 }}
+          />
+        </View>
+        <View style={styles.TextRowWrapper}>
+          <Text
+            content={t('Labels.myAccount.managedCourt')}
+            color={theme.colors.text}
+            fontSize={FontSizes.fontMedium3}
+            fontFamily={Fonts.workSansSemiBold}
+          />
+          <Text
+            content={t('Labels.exploreScreen.AddCourt')}
+            links={[
+              {
+                text: t('Labels.exploreScreen.AddCourt'),
+                onPress: addCourtPress,
+                style: {
+                  color: Color.arcticLime,
+                }}
+            
           ]}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
@@ -196,6 +200,7 @@ const ManageCourt = () => {
           )}
           ListFooterComponent={loadingMore ? <PaginationFooter /> : null}
         />
+      </View>
       </View>
     </CommonSafeAreaView>
   );

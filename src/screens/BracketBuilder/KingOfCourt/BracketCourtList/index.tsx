@@ -250,7 +250,7 @@ const BracketCourtList = ({
 
       setPoolsCourtList(transformedCourts);
       if (pickupOptimalGroupData?.courts.length === CountInt.count1) {
-        setSelectedCourtPoolsValue(pickupOptimalGroupData?.courts[0]);
+        setSelectedCourtPoolsValue(parseInt(pickupOptimalGroupData?.courts[0]));
       }
     }
   }, [pickupOptimalGroupData]);
@@ -558,7 +558,7 @@ const BracketCourtList = ({
                   lineHeight={Spacing.large1}
                   fontFamily={Fonts.sfProRegular}
                   fontSize={FontSizes.fontMedium1}
-                  content={t('Labels.brackets.minimumPlayersAdd', {
+                  content={t('Labels.brackets.minimumPlayersAddCourt', {
                     minimumPlayers:
                       gameFormatTypeId === CountInt.count2 ||
                       gameFormatTypeId === CountInt.count6
@@ -573,7 +573,7 @@ const BracketCourtList = ({
                   lineHeight={Spacing.large1}
                   fontFamily={Fonts.sfProRegular}
                   fontSize={FontSizes.fontMedium1}
-                  content={'Labels.brackets.lockOptPoolsText'}
+                  content={'Labels.brackets.lockOptCourtsText'}
                 />
               )}
             </View>

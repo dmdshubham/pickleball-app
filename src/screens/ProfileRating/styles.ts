@@ -15,7 +15,7 @@ import { Overflow } from '@enums/ENUM';
 export const styles = StyleSheet.create({
   container: {
     flexGrow: Spacing.xSmall1,
-    backgroundColor: Color.jetBlack,
+    backgroundColor: Color.chineseBlack,
   },
   rateYourSelfHeader: {
     fontFamily: Fonts.workSansMedium,

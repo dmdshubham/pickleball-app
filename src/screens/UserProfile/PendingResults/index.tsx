@@ -80,13 +80,14 @@ const PendingResults = () => {
 
   return (
     <SafeAreaView style={styles.safeAreaStyle}>
-      <ActivityIndicatorComponent visible={pendingResultLoading} />
       <Header
         goBack={goBack}
         titleStyle={globalStyles.headerTitle}
         containerStyle={globalStyles.headerContainer}
         title="Buttons.BACK"
       />
+      <ActivityIndicatorComponent visible={pendingResultLoading} />
+
       <View style={styles.listContainer}>
         <FlatList
           data={updateMatchesData}

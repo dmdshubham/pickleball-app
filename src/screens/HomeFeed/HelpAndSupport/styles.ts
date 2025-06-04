@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
   saveStyle: {
     alignSelf: Alignment.center,
     position: Position.absolute,
-    bottom: Spacing.large2,
+    bottom: Spacing.xLarge1,
     right: Spacing.medium4,
     left: Spacing.medium4,
   },
@@ -50,6 +50,7 @@ export const styles = StyleSheet.create({
     color: Color.white,
     lineHeight: Height.height20,
     alignSelf: Alignment.center,
+    marginBottom: Spacing.spacing100,
   },
   abuseTitle: {
     fontFamily: Fonts.workSansSemiBold,

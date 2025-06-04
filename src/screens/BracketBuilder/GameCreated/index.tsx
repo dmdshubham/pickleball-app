@@ -39,7 +39,7 @@ import {
   UpdatedGameInvitations,
 } from '../types';
 import { styles } from './style';
-import { rf } from '@utils/commonUtils';
+import { fixUserDuprRating, rf } from '@utils/commonUtils';
 import {
   NavigationProp,
   useFocusEffect,
@@ -77,6 +77,7 @@ import {
   PublicInviteAcceptedSheet,
 } from '../components/InviteAcceptedSheet';
 import moment from 'moment-timezone';
+import globalStyles from '@styles/globalStyles';
 
 interface RenderProfileProps {
   item: {
@@ -90,7 +91,6 @@ interface RenderProfileProps {
   };
 }
 
-// eslint-disable-next-line complexity
 const GamesCreated = ({
   isGameAccepted,
   isOrganizer,
@@ -387,7 +387,7 @@ const GamesCreated = ({
         item?.first_name + ' ' + item?.last_name + ' ' + item?.name_suffix,
       userId: item?.uuid,
       profileImage: item?.profile_image,
-      ratings: `D: ${item?.rating_doubles}  S: ${item?.rating_singles}  SS: ${item?.rating_skinny_singles}`,
+      ratings: `D: ${fixUserDuprRating(item?.rating_doubles)}  S: ${fixUserDuprRating(item?.rating_singles)}  SS: ${fixUserDuprRating(item?.rating_skinny_singles)}`,
     };
 
     const buttonTitle =
@@ -507,7 +507,8 @@ const GamesCreated = ({
           withModal={false}
         />
       ) : (
-        <>
+        <View
+          style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
           {!isShowTabs ? <ListEmptyComponent /> : null}
           <Fragment>
             {isShowTabs && updatedGameInvitations?.response && (
@@ -538,7 +539,7 @@ const GamesCreated = ({
               />
             ) : null}
           </Fragment>
-        </>
+        </View>
       )}
       {/* TODO: AS PER THE NEW UI I HAVE COMMENTED THIS BUTTONS */}
       {/* {!isInviteAccepted && (

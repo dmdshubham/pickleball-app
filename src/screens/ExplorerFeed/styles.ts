@@ -16,7 +16,7 @@ import {
 
 export const styles = StyleSheet.create({
   container: {
-    backgroundColor: Color.black,
+    backgroundColor: Color.chineseBlack,
     flexGrow: 1,
   },
   headerContainer: {
@@ -68,7 +68,8 @@ export const styles = StyleSheet.create({
   headerStyle: {
     height: 'auto',
     padding: Spacing.medium4,
-    maxHeight:Height.height80
+    maxHeight: Height.height80,
+    backgroundColor: Color.chineseBlack,
   },
   toggleBtnContainer: {
     borderWidth: BorderWidth.small1,
