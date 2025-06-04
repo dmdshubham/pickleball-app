@@ -14,7 +14,6 @@ import { createStyles } from './styles';
 import CourtSchedule from '../CourtSchedule';
 import { CourtDetailTabsEnum } from '@enums/ENUM';
 import Text from '@components/Text';
-import ComingUp from '@components/ComingUp';
 import * as screens from '@constants/screens';
 import { CourtsInfoRouteParams } from '../types';
 import { RouteProp, useRoute } from '@react-navigation/native';

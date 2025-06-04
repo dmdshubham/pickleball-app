@@ -39,7 +39,6 @@ import { SliderValues } from '@enums/ENUM';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useFollowUser from '@redux/hooks/useFollowUser';
 import Text from '@components/Text';
-import ComingSoonModal from '@components/ComingSoonModal';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import { FindNewFriendsProps } from './types';
 import InviteManuallyModal from '@screens/UserProfile/component/InviteManuallyModal';
@@ -62,8 +61,6 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
   const [sliderValue, setSliderValue] = useState(SliderValues.DEFAULT);
   const onEndReachedCalledDuringMomentum = useRef(false);
   const { followUser } = useFollowUser();
-  const [showComingSoonModal, setShowComingSoonModal] =
-    useState<boolean>(false);
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
   const [isSheetVisible, setSheetVisible] = useState<boolean>(false);
 
@@ -312,10 +309,6 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
           />
         ) : null}
       </View>
-      <ComingSoonModal
-        visible={showComingSoonModal}
-        onRequestClose={() => setShowComingSoonModal(false)}
-      />
       <InviteManuallyModal
         isSheetVisible={isSheetVisible}
         setSheetVisible={setSheetVisible}

@@ -36,7 +36,6 @@ import HomeStackNavigator from './HomeStackNavigator';
 import { isiOS } from '@constants/platform';
 import { KeyboardShowEnum } from '@enums/ENUM';
 import BracketsNavigator from './BracketsNavigator';
-import ComingSoonModal from '@components/ComingSoonModal';
 import MyScheduleScreen from '@screens/MySchedule';
 import MyGroupNavigator from './MyGroupNavigator';
 import { BottomFabBar } from 'rn-wave-bottom-bar';
@@ -50,9 +49,6 @@ const TabNavigator = () => {
   const [showBottonSheet, setShowBottomSheet] = useState<boolean>(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
   const [rotation, setRotation] = useState(new Animated.Value(0));
-  const [showComingSoonModal, setShowComingSoonModal] =
-    useState<boolean>(false);
-
   const [isKeyboardVisible, setKeyboardVisible] = useState(false);
 
   useEffect(() => {
@@ -239,10 +235,6 @@ const TabNavigator = () => {
       {showSignUpModal ? (
         <SignUpModal handleClose={() => setShowSignUpModal(false)} />
       ) : null}
-      <ComingSoonModal
-        visible={showComingSoonModal}
-        onRequestClose={() => setShowComingSoonModal(false)}
-      />
     </>
   );
 };
