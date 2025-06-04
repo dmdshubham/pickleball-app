@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
     marginVertical: Spacing.small2,
   },
   marginTopLarge: {
-    marginTop: Spacing.xLarge2,
+    marginTop: Spacing.medium2,
   },
   normalText: {
     color: Color.white,

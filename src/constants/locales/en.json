@@ -1139,7 +1139,9 @@
       "changeYourResponse": "Change your response",
       "waitingOthers": "Waiting for others to confirm...",
       "kingOfTheCourt": "King of the court",
-      "DUPRRattingSession": "DUPR Ratting Session"
+      "DUPRRattingSession": "DUPR Ratting Session",
+      "goToMatches":"Go to matches",
+      "startPlaySetting": "Start play by setting [{{pools}}]"
     },
     "toast": {
       "success": "Success",

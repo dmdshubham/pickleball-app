@@ -576,6 +576,12 @@ const PickupCreatedGames = () => {
               activeGameDayData?.UUID ===
               allGameDays[allGameDays.length - CountInt.count1]?.uuid
             }
+            isOptIn={
+              activeGameDayData?.Status == PickupGameStatusType.GameDefault
+            }
+            poolsCreated={
+              activeGameDayData?.Status == PickupGameStatusType.PoolsCreated
+            }
           />
           {renderTabContent()}
         </View>

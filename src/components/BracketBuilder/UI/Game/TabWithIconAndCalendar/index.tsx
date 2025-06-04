@@ -15,6 +15,8 @@ import { HeaderProps } from '../type';
 import { styles } from './style';
 import { TabId } from '@screens/BracketBuilder/types';
 import { BracketBuilderEnum } from '@enums/ENUM';
+import ArrowRightIcon from '@assets/images/ArrowRightIcon';
+import { t } from 'i18next';
 
 const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   datetime,
@@ -30,6 +32,8 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   disabledRightArrow,
   onPressInvite,
   gameFormatId,
+  isOptIn,
+  poolsCreated,
 }) => {
   const isIncludeInvite = tabs.some(
     val => val.id === BracketBuilderEnum.INVITE,
@@ -148,6 +152,34 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
           </TouchableOpacity>
         ))}
       </View>
+      {activeTabId === BracketBuilderEnum.PLAYERS && isOptIn && (
+        <TouchableOpacity
+          style={styles.rowFlex}
+          onPress={() => onTabPress(BracketBuilderEnum.POOLS)}>
+          <Text
+            content={t('Labels.brackets.startPlaySetting', {
+              pools:
+                gameFormatId === CountInt.count2 ||
+                gameFormatId === CountInt.count1
+                  ? BracketBuilderEnum.POOLS
+                  : BracketBuilderEnum.COURTS,
+            })}
+            style={styles.playSettingLabel}
+          />
+          <ArrowRightIcon />
+        </TouchableOpacity>
+      )}
+      {activeTabId === BracketBuilderEnum.POOLS && poolsCreated && (
+        <TouchableOpacity
+          style={styles.rowFlex}
+          onPress={() => onTabPress(BracketBuilderEnum.MATCHES)}>
+          <Text
+            content={'Labels.brackets.goToMatches'}
+            style={styles.playSettingLabel}
+          />
+          <ArrowRightIcon />
+        </TouchableOpacity>
+      )}
     </View>
   );
 };
