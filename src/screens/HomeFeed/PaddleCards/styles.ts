@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
   count: {
     color: Color.white,
     fontFamily: Fonts.workSansSemiBold,
-    fontSize: FontSizes.fontLarge2,
+    fontSize: FontSizes.fontLarge4,
   },
   heading: {
     color: Color.white,
