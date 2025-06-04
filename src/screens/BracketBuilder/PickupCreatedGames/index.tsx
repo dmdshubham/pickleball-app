@@ -557,8 +557,10 @@ const PickupCreatedGames = () => {
             style={[
               globalStyles.backgroundColorJetBlack,
               globalStyles.flex1,
-              { paddingHorizontal: Spacing.medium4, paddingTop:Spacing.medium4 },
-              
+              {
+                paddingHorizontal: Spacing.medium4,
+                paddingTop: Spacing.medium4,
+              },
             ]}>
             <TabWithIconAndCalendar
               onPressInvite={() =>
@@ -598,6 +600,12 @@ const PickupCreatedGames = () => {
               disabledRightArrow={
                 activeGameDayData?.UUID ===
                 allGameDays[allGameDays.length - CountInt.count1]?.uuid
+              }
+              isOptIn={
+                activeGameDayData?.Status == PickupGameStatusType.GameDefault
+              }
+              poolsCreated={
+                activeGameDayData?.Status == PickupGameStatusType.PoolsCreated
               }
             />
             {renderTabContent()}
