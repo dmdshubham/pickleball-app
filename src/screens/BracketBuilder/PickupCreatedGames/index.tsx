@@ -556,6 +556,7 @@ const PickupCreatedGames = () => {
           <View
             style={[
               globalStyles.backgroundColorJetBlack,
+              globalStyles.flex1,
               { paddingHorizontal: Spacing.medium4, paddingTop:Spacing.medium4 },
               
             ]}>
