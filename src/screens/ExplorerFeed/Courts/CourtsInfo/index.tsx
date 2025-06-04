@@ -14,7 +14,6 @@ import { createStyles } from './styles';
 import CourtSchedule from '../CourtSchedule';
 import { CourtDetailTabsEnum } from '@enums/ENUM';
 import Text from '@components/Text';
-import ComingUp from '@components/ComingUp';
 import * as screens from '@constants/screens';
 import { CourtsInfoRouteParams } from '../types';
 import { RouteProp, useRoute } from '@react-navigation/native';
@@ -38,13 +37,14 @@ import { RootState } from '@redux/store';
 import globalStyles from '@styles/globalStyles';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
+import { t } from 'i18next';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const route =
     useRoute<RouteProp<{ params: CourtsInfoRouteParams }, 'params'>>();
-  const { courtId, isBack, routeFrom } = route.params;
+  const { courtId, isBack, routeFrom, courtName, isCourtPublic, isClub } = route.params;
   const { triggerPaywall, isSubscribed } = usePaywall();
   const [chatId, setChatId] = useState('');
   const [isUserCheckedIn, setIsUserCheckedIn] = useState('');
@@ -59,6 +59,7 @@ const CourtsInfo = () => {
   const hasUnlimitedAccess =
     !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
     !!userData?.role_permissions?.PBGO_ADMIN;
+  const userName = `${userData?.first_name} ${userData?.last_name}`
 
   const openPaywall = () => {
     triggerPaywall({
@@ -154,13 +155,15 @@ const CourtsInfo = () => {
   const handleShare = async () => {
     generateTinyUrl({ url: `${CourtDetailLink}${courtId}` });
   };
-
   useEffect(() => {
     const shareLink = async () => {
       if (shareUrl) {
+        const clubOrCourt = `${isClub ? "club" : "court"}`;
+        const shareMessage = `${t('ShareTexts.shareCourt', {userName: userName})} ${isCourtPublic ? courtName : t('ShareTexts.sharePrivateCourt') + clubOrCourt}`
         try {
           const result = await Share.share({
-            message: shareUrl,
+            message: shareMessage,
+            url: shareUrl,
           });
           dispatch(clearShareUrl());
         } catch {}

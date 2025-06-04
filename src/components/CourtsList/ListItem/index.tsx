@@ -32,6 +32,7 @@ import TouchableOpacity from '@components/Touchable';
 import * as screens from '@constants/screens';
 import { getUserAddress } from '@utils/commonUtils';
 import CourtEdit from '@assets/images/courtEdit';
+import { CourtType } from '@enums/ENUM';
 
 interface ListItemProps {
   item: Court;
@@ -85,6 +86,9 @@ const ListItem = ({
           isFavoriteCourt: checkIfFav(item),
           isBack: isBack,
           routeFrom: routeFrom,
+          courtName: item.court_name,
+          isClub: item.is_club,
+          isCourtPublic: item.type === CourtType.PUBLIC,
         });
       }
       if (isGuestLogin) {

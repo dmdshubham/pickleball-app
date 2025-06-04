@@ -37,7 +37,6 @@ import * as screens from '@constants/screens';
 import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
 import { Labels } from '@constants/labels';
-import ComingSoonModal from '@components/ComingSoonModal';
 import HomeAdBanner from '../HomeAdBanner';
 import { isGuestUser } from '@utils/authRoles';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
@@ -61,8 +60,6 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
   const { getPickupUpcomingGameData, loading } = useUpcomingGame();
-
-  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
 
   const pickupParams = {
     page: CountInt.count1,
@@ -281,11 +278,6 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       {showPermissionGranted && (
         <LocationGrantedPopup handleContinue={closeGrantedPopUp} />
       )}
-      {/* Coming Soon Modal */}
-      <ComingSoonModal
-        visible={isComingSoonVisible}
-        onRequestClose={() => setIsComingSoonVisible(false)}
-      />
     </View>
   );
 };

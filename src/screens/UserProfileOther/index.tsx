@@ -69,7 +69,6 @@ import DuprDoublesIcon from '@assets/images/duprDoublesIcon';
 import DuprSinglesIcon from '@assets/images/duprSinglesIcon';
 import DuprSkinySinglesIcon from '@assets/images/duprSkinySinglesIcon';
 import moment from 'moment';
-import ComingSoonModal from '@components/ComingSoonModal';
 import ShareLinkModal from '../UserProfile/component/ShareLinkModal';
 import ProfileOptionOthers from '@screens/UserProfile/component/ProfileOptionOthers';
 import { removeFriend } from '@screens/Friends/reducers/removeFirendSlice';
@@ -124,9 +123,6 @@ const UserProfileOther = ({}) => {
   const [isDuprConnected, setIsDuprConnected] = useState<boolean>(true);
   const { triggerPaywall } = usePaywall();
   const [isOpenProfilePic, setIsOpenProfilePic] = useState(false);
-
-  const [isComingSoonVisible, setIsComingSoonVisible] =
-    useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
   const { generateTinyUrl, shareUrl } = useTinyUrl();
   useEffect(() => {
@@ -675,10 +671,6 @@ const UserProfileOther = ({}) => {
           onPressTransparentButton={() => setShowDeleteModal(false)}
           content="Labels.myAccount.deleteRequestMsg"
           contentStyle={styles.contentStyle}
-        />
-        <ComingSoonModal
-          visible={isComingSoonVisible}
-          onRequestClose={() => setIsComingSoonVisible(false)}
         />
         <ProfileOptionOthers
           isSheetVisible={isSheetVisible}
