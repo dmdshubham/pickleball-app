@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   },
   safeAreaContianer: {
     flex: Dimension.xxxxSmall2,
-    backgroundColor: Color.jetBlack,
+    backgroundColor: Color.chineseBlack,
   },
   chatTypeView: {
     flexDirection: FlexDirection.row,
@@ -51,7 +51,7 @@ export const styles = StyleSheet.create({
     color: Color.white,
   },
   headerContainer: {
-    backgroundColor: Color.greyDark,
+    backgroundColor: Color.chineseBlack,
   },
   toggleContainer: {
     flexDirection: FlexDirection.row,
@@ -59,6 +59,7 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.space_between,
     paddingVertical: Spacing.large3,
     paddingHorizontal: Spacing.medium4,
+    backgroundColor: Color.jetBlack,
   },
   searchContainer: {
     padding: Spacing.medium4,

@@ -38,6 +38,6 @@ export const DarkTheme = {
     contactListText: Color.lightSilver,
     searchInputBackground: Color.greyDark,
     arrowColor: Color.white,
-    headerBackground: Color.greyDark,
+    headerBackground: Color.chineseBlack,
   },
 };

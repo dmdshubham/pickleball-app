@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     lineHeight: Height.height24,
     color: Color.white,
   },
-  marginBottom100: { marginBottom: Spacing.spacing100 },
+  marginBottom100: { marginBottom: Spacing.xxSmall },
   headerStyle: {
     fontSize: FontSizes.fontMedium3,
     fontFamily: Fonts.workSansSemiBold,

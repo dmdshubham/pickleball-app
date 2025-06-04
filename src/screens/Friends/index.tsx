@@ -293,7 +293,7 @@ const Friends = () => {
             <SearchBar
               searchText={currentSearchText}
               handleSearch={setCurrentSearchText}
-              placeHolder={t('Labels.myAccount.searchByUser')}
+              placeHolder={t('Labels.myAccount.searchFriends')}
               autoFocus={false}
               isNumberAccept={true}
             />

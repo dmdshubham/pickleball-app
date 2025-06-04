@@ -17,7 +17,7 @@ import { getPendingInviteList } from '@screens/Friends/reducers/pendingInviteSli
 import { resendInvite } from '../reducers/handlePendingInviteSlice';
 import { deletePendingInvite } from '../reducers/deletePendingInviteSlice';
 
-import { CountInt, Durations } from '@constants/common';
+import { CountInt, Durations, Flex } from '@constants/common';
 import { RootState } from '@redux/store';
 import PaginationFooter from '@components/PaginationFooter';
 import { usePendingInvite } from '@screens/Friends/hooks/usePendingInvite';
@@ -86,7 +86,8 @@ const PendingInvite = () => {
         containerStyle={globalStyles.headerContainer}
         title="Buttons.BACK"
       />
-      <View style={globalStyles.backgroundColorJetBlack}>
+      <View
+        style={[globalStyles.backgroundColorJetBlack, { flex: Flex.flex1 }]}>
         <Text
           content="Labels.myAccount.pendingInvitesHeading"
           style={styles.headerStyle}

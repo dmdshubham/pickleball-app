@@ -26,7 +26,7 @@ import { StyleSheet } from 'react-native';
 
 export const bracketBuilderStyles = StyleSheet.create({
   safeArea: {
-    backgroundColor: Color.black,
+    backgroundColor: Color.chineseBlack,
     paddingTop: Spacing.xxSmall,
   },
   wrapper: {
@@ -63,7 +63,6 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   myGameContainer: {
     flex: Spacing.xSmall1,
-    paddingHorizontal: Spacing.medium4,
   },
   flex1: {
     flex: Flex.flex1,
@@ -233,7 +232,7 @@ export const bracketBuilderStyles = StyleSheet.create({
   cardContainerStyle: {
     paddingTop: Spacing.medium1,
     paddingVertical: Spacing.large2,
-    paddingBottom:Spacing.xxxxLarge3
+    paddingBottom: Spacing.xxxxLarge3,
   },
   width90Percentage: {
     width: Percentages.percent90,
@@ -897,7 +896,7 @@ export const playerSearchModalStyles = StyleSheet.create({
   },
   safeAreaStyles: {
     flex: Flex.flex1,
-    backgroundColor: Color.chineseBlack,
+    backgroundColor: Color.jetBlack,
   },
   subsPlayerStyle: {
     paddingRight: rw(Spacing.medium4),

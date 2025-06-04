@@ -36,6 +36,7 @@ import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
 import { discoverGroupJoinRequest } from '@redux/reducers/sendbirdChatSlice';
 import { Status } from '@enums/ENUM';
 import { isiOS } from '@constants/platform';
+import globalStyles from '@styles/globalStyles';
 
 const GroupChannel = () => {
   const { params } = useRoute<any>();
@@ -52,7 +53,9 @@ const GroupChannel = () => {
     channel?.refresh();
   }, [isFocused]);
 
-  if (!channel) return <View style={chatChannelStyles().container} />;
+  if (!channel) {
+    return <View style={chatChannelStyles().container} />;
+  }
 
   const GroupChannelFragment = createGroupChannelFragment({
     Header: () => null,
@@ -153,6 +156,7 @@ const GroupChannel = () => {
         semiTitle={organizerName}
         activeOpacity={Opacity.opacity6}
         onPressRightText={_handPressInfo}
+        containerStyle={globalStyles.backgroundColorChineseBlack}
       />
       <GroupChannelFragment
         channel={channel}

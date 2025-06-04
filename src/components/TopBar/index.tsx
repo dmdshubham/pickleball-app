@@ -130,7 +130,7 @@ const TopBar = ({
                   ? `D: ${duprDoubles}  S: ${duprSingles}  SS: ${duprSkinnySinglesRating}`
                   : 'Labels.homeFeed.Login_Discover'
               }
-              color={Color.tabUnselected}
+              color={Color.white}
             />
           </View>
         </TouchableOpacity>

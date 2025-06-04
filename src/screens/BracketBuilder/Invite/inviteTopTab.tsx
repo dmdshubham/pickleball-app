@@ -108,11 +108,15 @@ const InviteTopTab = ({
   gameDayId,
 }: UserTopTabProps) => {
   return (
-    <View style={globalStyles.flex1}>
+    <View style={[globalStyles.flex1, globalStyles.backgroundColorJetBlack]}>
       <Tab.Navigator
         backBehavior="none"
         initialRouteName={initialTab}
-        screenOptions={{ tabBarScrollEnabled: true, animationEnabled: false }}
+        screenOptions={{
+          tabBarScrollEnabled: true,
+          animationEnabled: false,
+          lazy: true,
+        }}
         tabBar={props => <MyTabBar {...props} />}>
         <Tab.Screen
           name={INVITE_FRIENDS_TAB}

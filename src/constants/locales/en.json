@@ -293,7 +293,9 @@
       "province": "Province",
       "zip": "Zip",
       "postal": "Postal",
-      "selfRating": "Self Rating"
+      "selfRating": "Self Rating",
+      "ShowLastNamePublic": "Show full last name to public",
+      "ID": "ID"
     },
     "ratings": {
       "Rating_Header": "Connect \nPickleballGo to \nDUPR",
@@ -710,7 +712,9 @@
       "expireLink": "This link expires after 48 hours.",
       "maskLink": "http://pkl.fan/********",
       "copy": "Copy",
-      "friends": "Friends"
+      "friends": "Friends",
+      "searchFriends": "Search Friends",
+      "myGroups": "My Groups"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -1014,8 +1018,8 @@
       "selectFormat": "Select a format",
       "deleteAllMatchesRound": "Are you sure you want to delete all matches from Round 3 and unlock Round 2?",
       "selectLocation": "Select location",
-      "lockOtp": "Lock Opt in/Out",
-      "lockOptText": "Click on Opt in/Out to create and edit courts and start the matches.",
+      "lockOtp": "Lock Opt In/Out",
+      "lockOptText": "Click on Opt In/Out to create and edit courts and start the matches.",
       "playersNumber": "17 Players",
       "optOut": "Opt Out",
       "gameDay": "Game Day",
@@ -1035,7 +1039,8 @@
       "willBeReplacedBy": "Will be substituted by",
       "in": "In",
       "out": "Out",
-      "lockOptPoolsText": "Click on Opt in/Out to create and edit pools and start the matches.",
+      "lockOptPoolsText": "Click the Opt In/Out toggle to setup pools and start the matches",
+      "lockOptCourtsText": "Click the Opt In/Out toggle to setup courts and start the matches",
       "today": "Today",
       "scanQr": "Scan QR",
       "shareQR": "Share QR",
@@ -1131,6 +1136,7 @@
       "addedToPlayingList": "Congratulations! You’ve been added to the “Playing” list.",
       "selectStatusBelowAndClickSave": "Select {{status}} below and click save to change.",
       "minimumPlayersAdd": "A minimum number of {{minimumPlayers}} players is required to create pools. There is currently {{currentPlayerCount}} player in the Playing list",
+      "minimumPlayersAddCourt": "A minimum number of {{minimumPlayers}} players is required to create court. There is currently {{currentPlayerCount}} player in the Playing list",
       "recordGameCompletedAlertText": "All unplayed matches will be marked as deleted. This will complete the game day.",
       "recordSingles": "Two players compete against each using the full court.",
       "recordSkinnySingles": "Two players compete against each other although they only use half of the court rather than the full court.",
@@ -1158,7 +1164,6 @@
       "willBeReplacedBy": "Will be replaced by",
       "in": "In",
       "out": "Out",
-      "lockOptPoolsText": "Click on Opt in/Out to create and edit pools and start the matches.",
       "today": "Today",
       "scanQr": "Scan QR",
       "shareQR": "Share QR",
@@ -1314,5 +1319,10 @@
     "areYouSureToOptOut": "Opting out a player will reset pools settings. To add them back, you'll need to lock out pools and manually add them again.",
     "profileAccessDenied": "You cannot access the user profile because they are in ghost mode.",
     "copiedToClipboard": "Copied to clipboard"
+  },
+  "ShareTexts": {
+    "shareCourt": "{{userName}} is sending you a PickleballGo invitation to",
+    "sharePrivateCourt": "his private court/club",
+    "ghostLinkShare": "{{userName}} is sending you a PickleballGo friend invitation. Link expires in 48 hours."
   }
 }

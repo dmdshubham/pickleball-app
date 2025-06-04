@@ -22,7 +22,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     mainContainer: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: Color.jetBlack,
+      backgroundColor: Color.chineseBlack,
     },
     container: {
       flex: Dimension.xxxxSmall2,
@@ -30,12 +30,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     courtContainer: {
       paddingHorizontal: Spacing.medium4,
-      marginBottom: Spacing.xxxLarge4
+      marginBottom: Spacing.xxxLarge4,
     },
     image: {
       height: windowHeight * 0.25,
       justifyContent: Alignment.flex_start,
-      marginBottom:Spacing.large3
+      marginBottom: Spacing.large3,
     },
     favoriteIcon: {
       position: Position.absolute,
@@ -123,35 +123,36 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     playerCheckedInTitle: {
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
-      color:Color.arcticLime
+      color: Color.arcticLime,
     },
-    marginTop12:{
-      marginTop:Spacing.medium2
+    marginTop12: {
+      marginTop: Spacing.medium2,
     },
-    wheatherContainer:{
-      marginTop:Spacing.large3,
+    wheatherContainer: {
+      marginTop: Spacing.large3,
       flexDirection: FlexDirection.row,
       backgroundColor: Color.chineseBlack,
       width: Percentages.hundred,
       padding: Spacing.medium2,
       borderRadius: BorderRadius.medium4,
     },
-    iconDegree:{
+    iconDegree: {
       flexDirection: FlexDirection.row,
       borderRightWidth: BorderWidth.small1,
       borderRightColor: Color.white,
       alignItems: Alignment.center,
     },
-    degreeTitle:{
+    degreeTitle: {
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
-      paddingHorizontal: Spacing.medium2 
+      paddingHorizontal: Spacing.medium2,
     },
     marginTop24: {
       marginTop: Spacing.large3,
     },
-    btnContainer:{
-      flexDirection: FlexDirection.row, justifyContent: Alignment.space_between
+    btnContainer: {
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
     },
     divider: {
       width: Percentages.hundred,
@@ -159,29 +160,34 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginVertical: Spacing.medium4,
       backgroundColor: Color.tabUnselected,
     },
-    dummyImageStyle:{
-      height: windowHeight * 0.25, overflow: 'hidden' 
+    dummyImageStyle: {
+      height: windowHeight * 0.25,
+      overflow: 'hidden',
     },
-    padding12:{
-      paddingHorizontal: Spacing.medium2
+    padding12: {
+      paddingHorizontal: Spacing.medium2,
     },
-    tabContainer:{
-      marginVertical: Spacing.large3, marginHorizontal: Spacing.medium4 
+    tabContainer: {
+      paddingVertical: Spacing.large3,
+      paddingHorizontal: Spacing.medium4,
+      backgroundColor: Color.jetBlack,
     },
-    editCourtIcon:{
+    editCourtIcon: {
       flex: Flex.flex1,
       paddingLeft: Spacing.medium4,
       alignItems: Alignment.center,
       justifyContent: Alignment.center,
     },
-    paddingLeft8:{
-      paddingLeft:Spacing.small4
+    paddingLeft8: {
+      paddingLeft: Spacing.small4,
     },
-    paddingLeft4:{
-      paddingLeft:Spacing.small2
+    paddingLeft4: {
+      paddingLeft: Spacing.small2,
     },
     contentContainer: {
       paddingHorizontal: Spacing.large3,
       alignItems: Alignment.center,
+      backgroundColor: Color.jetBlack,
+      flex: Flex.flex1,
     },
   });

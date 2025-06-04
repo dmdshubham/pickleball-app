@@ -121,37 +121,40 @@ const InviteFriendsGroupContact = () => {
             rightElement={<ScanQRIcon />}
             onPressRightText={() => onPressShare()}
           />
-          <InviteTopTab
-            initialTab={initialTab}
+          <View
+            style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
+            <InviteTopTab
+              initialTab={initialTab}
+              gameId={gameId}
+              gameDayId={gameDayId}
+            />
+          </View>
+          <QrCodeModal
+            modalVisible={isQrModalOpen}
+            handleClose={() => handleCloseModal()}
             gameId={gameId}
             gameDayId={gameDayId}
+            shareUrl={shareUrl}
+            onScanQRCode={_handleQRCodeScan}
           />
+          <CommonAlertModal
+            setSheetVisible={val => setShowSuccessModal(val)}
+            buttonDirection={FlexDirection.column}
+            hideTransparentButton
+            showBlurBackground
+            isSheetVisible={showSuccessModal}
+            onPressFilledButton={handleJoinFriendSuccess}
+            content={t('Labels.brackets.addedUserToGame', {
+              userName: `${scanQrResponse?.first_name} ${scanQrResponse?.last_name}`,
+            })}>
+            <Text
+              fontFamily={Fonts.sfProRegular}
+              fontSize={rf(FontSizes.fontMedium1)}
+              style={friendListStyles.joinedGameNameText}
+              content={gameStartDate + ' ' + pickupGameData?.pickup_game.name}
+            />
+          </CommonAlertModal>
         </View>
-        <QrCodeModal
-          modalVisible={isQrModalOpen}
-          handleClose={() => handleCloseModal()}
-          gameId={gameId}
-          gameDayId={gameDayId}
-          shareUrl={shareUrl}
-          onScanQRCode={_handleQRCodeScan}
-        />
-        <CommonAlertModal
-          setSheetVisible={val => setShowSuccessModal(val)}
-          buttonDirection={FlexDirection.column}
-          hideTransparentButton
-          showBlurBackground
-          isSheetVisible={showSuccessModal}
-          onPressFilledButton={handleJoinFriendSuccess}
-          content={t('Labels.brackets.addedUserToGame', {
-            userName: `${scanQrResponse?.first_name} ${scanQrResponse?.last_name}`,
-          })}>
-          <Text
-            fontFamily={Fonts.sfProRegular}
-            fontSize={rf(FontSizes.fontMedium1)}
-            style={friendListStyles.joinedGameNameText}
-            content={gameStartDate + ' ' + pickupGameData?.pickup_game.name}
-          />
-        </CommonAlertModal>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

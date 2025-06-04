@@ -27,7 +27,6 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium3,
     color: Color.white,
-    marginLeft: Spacing.large2,
   },
   tabWrapper: {
     paddingVertical: Dimension.xxSmall2,

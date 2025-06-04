@@ -21,6 +21,10 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.chineseBlack,
     flex: Spacing.xSmall1,
   },
+  subContainer: {
+    backgroundColor: Color.jetBlack,
+    flex: Spacing.xSmall1,
+  },
   headerTitle: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
@@ -218,5 +222,9 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium3,
     lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansMedium,
+  },
+  mainView: {
+    backgroundColor: Color.jetBlack,
+    paddingBottom: Spacing.xxxLarge4,
   },
 });

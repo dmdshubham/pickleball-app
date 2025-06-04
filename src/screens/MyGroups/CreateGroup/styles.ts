@@ -17,7 +17,7 @@ const HeightWidth = {
 };
 
 export const styles = StyleSheet.create({
-  container: { backgroundColor: Color.jetBlack },
+  container: { backgroundColor: Color.chineseBlack },
   subView: {
     flexGrow: Spacing.xSmall1,
     padding: Spacing.medium4,
