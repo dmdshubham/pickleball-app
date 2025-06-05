@@ -29,6 +29,8 @@ const CenterActionButtons = ({
 }: ActionButtonSheetProps) => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
+  const isGuestLogin = isGuestUser();
+
   const checkIn = () => {
     hideCenterActionButtons();
     if (isGuestLogin) {
@@ -43,22 +45,12 @@ const CenterActionButtons = ({
       showSignupModal();
     } else {
       navigate(screens.MESSAGE_FEED);
-      navigate(screens.PRIVATE_CHAT);
-      // let channelType = ChatType.GROUP;
     }
     amplitudeTrackEvent(amplitudeEvents.FRIENDS, userProps, {
       screenName: screens.MESSAGE_FEED,
     });
   };
 
-  const exploreFreinds = () => {
-    hideCenterActionButtons();
-    if (isGuestLogin) {
-      showSignupModal();
-    } else {
-      navigate(screens.SEARCH_FOLLOWERS);
-    }
-  };
   const findGame = () => {
     hideCenterActionButtons();
     navigate(screens.GAME_FEED);
@@ -76,15 +68,18 @@ const CenterActionButtons = ({
       navigate(screens.MY_GROUPS);
     }
   };
-  const isGuestLogin = isGuestUser();
   const findFriend = () => {
     hideCenterActionButtons();
-    navigate(screens.GAME_FEED);
-    setTimeout(() => {
-      navigate(screens.EXPLORE_FEED, {
-        tabName: Labels.exploreScreen.FindNewFriends,
-      });
-    }, Timeout.timeout0);
+    if (isGuestLogin) {
+      showSignupModal();
+    } else {
+      navigate(screens.GAME_FEED);
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.FindNewFriends,
+        });
+      }, Timeout.timeout0);
+    }
   };
   const createGame = () => {
     hideCenterActionButtons();
