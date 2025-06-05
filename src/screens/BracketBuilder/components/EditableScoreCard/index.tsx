@@ -508,7 +508,8 @@ const EditableScoreCard = React.forwardRef(
                         editable={scoreEditable}
                         isGameCancelled={
                           (isGameComplete &&
-                            item.teamOneScore === CountInt.count0) ||
+                            item.teamOneScore === CountInt.count0 &&
+                            item.teamTwoScore === CountInt.count0) ||
                           isGameCancelled
                         }
                         selectTextOnFocus
@@ -551,7 +552,8 @@ const EditableScoreCard = React.forwardRef(
                         editable={scoreEditable}
                         isGameCancelled={
                           (isGameComplete &&
-                            item.teamTwoScore === CountInt.count0) ||
+                            item.teamTwoScore === CountInt.count0 &&
+                            item.teamOneScore === CountInt.count0) ||
                           isGameCancelled
                         }
                         selectTextOnFocus
