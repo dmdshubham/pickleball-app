@@ -10,10 +10,11 @@ import {
 } from '@constants/common';
 import { CrossIcon, LinkIcon, ShareIcon } from '@assets/images';
 
-const InviteLink = ({ link, title, style, handleClose }: InviteLinkProps) => {
+const InviteLink = ({ link, title, style, handleClose, shareMessage }: InviteLinkProps) => {
   const shareLink = async () => {
     const result = await Share.share({
-      message: link,
+      message: shareMessage ?? "",
+      url: link,
     });
   };
 
