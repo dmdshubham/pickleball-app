@@ -20,6 +20,7 @@ const AvailabilitySet = () => {
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute();
   const { selectedCourts, selectedTimes } = route.params;
+  console.log('selectedCourts', selectedCourts);
 
   return (
     <ImageBackground startShadow={Opacity.opacity1} image={AVAILABILITY_IMAGE}>
@@ -29,21 +30,29 @@ const AvailabilitySet = () => {
             content={'Labels.setStatus.Your_Availability_Header'}
             style={globalStyles.primaryText}
           />
-
-          <Text content={'Labels.setStatus.Courts'} style={styles.courtTxt} />
-          <FlatList
-            data={selectedCourts}
-            style={globalStyles.marginTop8}
-            renderItem={({ item }) => <RenderCourtList court={item} />}
-            keyExtractor={item => item.court_id}
-          />
-
+          {selectedCourts?.length > 0 ? (
+            <View>
+              <Text
+                content={'Labels.setStatus.Courts'}
+                style={styles.courtTxt}
+              />
+              <FlatList
+                data={selectedCourts}
+                style={globalStyles.marginTop8}
+                renderItem={({ item }) => <RenderCourtList court={item} />}
+                keyExtractor={item => item.court_id}
+              />
+            </View>
+          ) : null}
           <Text
             content={'Labels.setStatus.Days_Times'}
             style={styles.courtTxt}
           />
           {selectedTimes.length === CountInt.count0 ? (
-            <Text content={'Labels.setStatus.Anytime'} style={styles.margin10} />
+            <Text
+              content={'Labels.setStatus.Anytime'}
+              style={styles.margin10}
+            />
           ) : (
             <FlatList
               data={selectedTimes}
