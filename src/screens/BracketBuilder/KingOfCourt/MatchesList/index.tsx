@@ -550,11 +550,12 @@ const MatchesList = ({
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       {loading || isLoading || gameDayLoading ? (
         <ActivityIndicatorComponent
+          style={styles.indicatorBackground}
           withModal={false}
           visible={loading || isLoading || gameDayLoading}
         />
       ) : (
-        <>
+        <View style={styles.parentContainer}>
           <ActivityIndicatorComponent
             visible={poolMatchLoading || cancelMatchLoading}
           />
@@ -711,7 +712,7 @@ const MatchesList = ({
                 width={Percentages.percent90}
               />
             )}
-        </>
+        </View>
       )}
       <CommonAlertModal
         showBlurBackground

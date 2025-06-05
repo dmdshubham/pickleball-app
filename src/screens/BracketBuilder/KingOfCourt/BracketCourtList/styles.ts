@@ -17,6 +17,7 @@ export const styles = StyleSheet.create({
   container: {
     flex: Spacing.xSmall1,
     marginTop: rh(Spacing.small2),
+    backgroundColor:Color.jetBlack
   },
   toggleContainer: {
     flexDirection: FlexDirection.row,

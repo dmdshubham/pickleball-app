@@ -98,4 +98,11 @@ export const styles = StyleSheet.create({
   matchesListContentContainer: {
     paddingBottom: rh(Spacing.large2),
   },
+  indicatorBackground:{
+    backgroundColor:Color.jetBlack
+  },
+  parentContainer:{
+    flex:Flex.flex1,
+    backgroundColor:Color.jetBlack
+  }
 });
