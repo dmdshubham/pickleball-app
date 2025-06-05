@@ -573,10 +573,6 @@ const PickupCreatedGames = () => {
               datetime={moment(activeGameDayData?.StartTime).format(
                 DateFormat.ddd_MMM_DD_h_MM_A,
               )}
-              containerStyle={
-                activeTabId === BracketBuilderEnum.STATS &&
-                bracketBuilderStyles.headerContainerStyle
-              }
               onPressDate={onPressDate}
               // Temporary commented
               // tabs={
