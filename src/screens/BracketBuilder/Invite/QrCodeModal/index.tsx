@@ -38,6 +38,7 @@ export interface ImagePickerProps {
   gameDayId?: string;
   onScanQRCode?: (val: string) => void;
   shareUrl?: string;
+  shareMessage?: string;
 }
 
 const QrCodeModal = ({
@@ -47,6 +48,7 @@ const QrCodeModal = ({
   gameDayId,
   onScanQRCode,
   shareUrl,
+  shareMessage,
 }: ImagePickerProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -81,7 +83,11 @@ const QrCodeModal = ({
           <View style={styles.modalView}>
             <View style={styles.uploadImages}></View>
             <View style={friendListStyles.bottomShareContainer}>
-              <InviteLink handleClose={handleClose} link={shareUrl} />
+              <InviteLink 
+                handleClose={handleClose} 
+                link={shareUrl ?? ''} 
+                shareMessage={shareMessage}
+              />
               <View style={friendListStyles.qrButtonRowContainer}>
                 <Button
                   width={Percentages.percent48}

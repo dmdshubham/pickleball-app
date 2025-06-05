@@ -22,6 +22,7 @@ import {
   ChatEnum,
   Color,
   Durations,
+  ExpireLinkInTwoDays,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -57,9 +58,9 @@ import useFollowUser from '@redux/hooks/useFollowUser';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useBlockUser from '../UserProfile/hooks/useBlockUser';
 import useUnblockUser from '../UserProfile/hooks/useUnblockUser';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CommonAlertModal from '@components/CommonAlertModal';
-import { AppDispatch } from '@redux/store';
+import { AppDispatch, RootState } from '@redux/store';
 import { Labels } from '@constants/labels';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
@@ -87,6 +88,7 @@ import ListItem from '@components/CourtsList/ListItem';
 import useGetUserLocations from '@redux/hooks/useGetUserLocations';
 import globalStyles from '@styles/globalStyles';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
+import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -125,6 +127,12 @@ const UserProfileOther = ({}) => {
   const [isOpenProfilePic, setIsOpenProfilePic] = useState(false);
   const [userStatus, setUserStatus] = useState<string>('');
   const { generateTinyUrl, shareUrl } = useTinyUrl();
+
+  const loggedinUserData = useSelector(
+    (state: RootState) => state.reducer?.getUserDetails,
+  );
+  const userName = `${loggedinUserData.userData?.first_name} ${loggedinUserData.userData?.last_name}`
+
   useEffect(() => {
     if (userData && userData?.user_status) {
       setUserStatus(getStatusNameById(userData?.user_status.status));
@@ -157,8 +165,12 @@ const UserProfileOther = ({}) => {
   };
   const onPressShare = async () => {
     setSheetVisible(false);
-    generateTinyUrl({ url: `${UserProfileLink}${userId}` });
+    generateTinyUrl({ url: `${UserProfileLink}${userId}`, expire: ExpireLinkInTwoDays });
   };
+
+  const onCloseShare = () => {
+    dispatch(clearShareUrl());
+  }
 
   const unfollowUser = () => {
     setAlertModal(false);
@@ -639,7 +651,9 @@ const UserProfileOther = ({}) => {
           isSheetVisible={shareModal}
           setSheetVisible={setShareModal}
           link={shareUrl}
+          shareMessage={`${t('ShareTexts.otherUserProfileShare', {userName: userName, profileName: getUserFullName()})}`}
           title={Labels.contacts.shareYourProfile}
+          onCloseShare={onCloseShare}
         />
         <ReportSuccessModal
           isSheetVisible={reportSuccessModal}
