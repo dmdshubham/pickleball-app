@@ -141,6 +141,7 @@ const PickupCreatedGames = () => {
 
           if (prevStatusRef.current !== newStatus) {
             prevStatusRef.current = newStatus;
+            getFilteredTabs(response);
             setActiveGameDayData(response); // update state only if status changed
           }
         }
@@ -193,6 +194,7 @@ const PickupCreatedGames = () => {
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             let response = res.payload as GameDayTypeProps;
+            getFilteredTabs(response);
             setActiveGameDayData(response);
           }
         })
@@ -332,12 +334,6 @@ const PickupCreatedGames = () => {
       routeFrom: PICKUP_CREATED_GAMES,
     });
   };
-
-  useEffect(() => {
-    if (activeGameDayData) {
-      getFilteredTabs(activeGameDayData);
-    }
-  }, [activeGameDayData]);
 
   const getFilteredTabs = (activeGameDayData?: GameDayTypeProps) => {
     if (!activeGameDayData?.Status) return;
