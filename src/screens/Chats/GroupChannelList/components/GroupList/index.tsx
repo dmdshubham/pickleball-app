@@ -69,7 +69,7 @@ const GroupList = ({
               content={
                 channel?.lastMessage?.createdAt
                   ? moment(channel.lastMessage.createdAt).format(
-                      DateFormat.DD_MMM_YYYY,
+                      DateFormat.MMM_DD_YYYY,
                     )
                   : ''
               }
