@@ -607,6 +607,7 @@ const PickupCreatedGames = () => {
               poolsCreated={
                 activeGameDayData?.Status == PickupGameStatusType.PoolsCreated
               }
+              isOrganiser={isOrganiser}
             />
             {renderTabContent()}
           </View>

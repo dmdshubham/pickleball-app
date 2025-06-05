@@ -1147,7 +1147,7 @@
       "kingOfTheCourt": "King of the court",
       "DUPRRattingSession": "DUPR Ratting Session",
       "goToMatches":"Go to matches",
-      "startPlaySetting": "Start play by setting [{{pools}}]"
+      "startPlaySetting": "Start play by setting {{pools}}"
     },
     "toast": {
       "success": "Success",

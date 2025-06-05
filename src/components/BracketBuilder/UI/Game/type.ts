@@ -52,4 +52,5 @@ export interface HeaderProps {
   gameFormatId?: number;
   isOptIn?: boolean;
   poolsCreated?: boolean;
+  isOrganiser?: boolean;
 }
