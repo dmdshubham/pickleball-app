@@ -74,7 +74,7 @@ const CustomSearch = ({
       },
     };
     handleLocationSelect(currentLocation);
-    onClearSearch && onClearSearch()
+    onClearSearch && onClearSearch();
   };
 
   const renderHeaderSearch = () => {
@@ -104,6 +104,7 @@ const CustomSearch = ({
         disableScroll={true}
         textInputProps={{
           placeholderTextColor: Color.dimGray,
+          allowFontScaling: false,
           value: inputText,
           onChangeText: text => {
             setInputText(text);
