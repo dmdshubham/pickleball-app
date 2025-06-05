@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView } from 'react-native';
+import { View, ScrollView, TouchableOpacity } from 'react-native';
 import {
   ButtonRole,
   Durations,
@@ -192,9 +192,9 @@ const ProfileAvailability = ({
           style={styles.absoluteModalContainer}
         />
       )}
-      <View style={styles.crossIconStyle}>
+      <TouchableOpacity onPress={goBack} style={styles.crossIconStyle}>
         <CrossIcon />
-      </View>
+      </TouchableOpacity>
       <View style={styles.container}>
         <ScrollView
           showsVerticalScrollIndicator={false}
