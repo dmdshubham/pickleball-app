@@ -444,7 +444,7 @@ export interface CalendarDateSelectTypeProps {
   mode?: string;
   timeValue?: Date;
 }
-export type ToastType = 'success' | 'error' | 'info' | 'warning';
+export type ToastType = 'success' | 'error' | 'info' | 'warning' | 'notice';
 export interface ToastMessage {
   message: string;
   type?: ToastType;

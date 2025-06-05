@@ -398,7 +398,7 @@
       "maxPlayersDesc": "Choose unlimited for any number of players or select a specific number.",
       "requireDuprAccount": "Require connected DUPR account",
       "allPlayersDuprGame": "Require all players agree to submit results to DUPR prior to game start",
-      "youAreOrganiser": "You’re the organiser",
+      "youAreOrganiser": "You’re the organizer",
       "GamePermission": "Game Permissions",
       "GameOptions": "Game Options",
       "allowPlayerTo": "Allow players to",
@@ -1153,6 +1153,7 @@
       "success": "Success",
       "error": "Error",
       "warning": "Warning",
+      "notice": "Notice!",
       "info": "Informational",
       "now": "Now",
       "sendInvites": "Send Invites",
@@ -1196,8 +1197,8 @@
       "canNotSendFriendRequest": "You do not have access to send a friend request to this player.",
       "canNotChat": "You do not have access to chat with this player.",
       "friendRequestSentSuccessfully": "Friend request sent successfully!",
-      "enterScoreWarning": "You can only enter scores for matches you’re playing. Only the organiser can update all scores.",
-      "enterScoreNotGivenAccess": "You don’t have access to enter the match score. Only the organiser can update all scores."
+      "enterScoreWarning": "You can only enter scores for matches you’re playing. Only the organizer can update all scores.",
+      "enterScoreNotGivenAccess": "The organizer turned off the ability for players to enter their own scores."
     },
     "notification": {
       "notificationSettings": "Notification settings",

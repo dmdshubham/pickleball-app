@@ -1109,7 +1109,7 @@ export const subPlayerModalStyles = StyleSheet.create({
 
 export const leaderBoardStyles = StyleSheet.create({
   container: {
-    height: Percentages.hundred,
+    flex: Flex.flex1,
   },
   headerRow: {
     flexDirection: FlexDirection.row,
@@ -1215,5 +1215,8 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   doublesHeight: {
     height: Spacing.spacing88,
+  },
+  leaderBoardTable: {
+    height: Percentages.hundred,
   },
 });

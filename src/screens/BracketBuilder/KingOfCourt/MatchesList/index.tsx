@@ -362,7 +362,7 @@ const MatchesList = ({
           } else {
             ShowGlobalToast(
               warningMessage,
-              ToastEnumType.error,
+              ToastEnumType.notice,
               Timeout.timeout100,
               ToastEnumType.modal,
             );
