@@ -1,11 +1,5 @@
 import { StyleSheet } from 'react-native';
-import {
-  Spacing,
-  Color,
-  Alignment,
-  Dimension,
-  Position,
-} from '@constants/common';
+import { Spacing, Color, Alignment, Dimension } from '@constants/common';
 
 export const styles = StyleSheet.create({
   youNotLooking: {
@@ -16,5 +10,5 @@ export const styles = StyleSheet.create({
     flex: Dimension.xxxxSmall2,
     alignItems: Alignment.center,
   },
-  addBanner: { position: Position.absolute, bottom: Spacing.xxxxLarge4 },
+  addBanner: { marginTop: Spacing.large3, marginBottom: Spacing.spacing120 },
 });
