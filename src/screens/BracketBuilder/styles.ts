@@ -26,7 +26,6 @@ import { StyleSheet } from 'react-native';
 
 export const bracketBuilderStyles = StyleSheet.create({
   safeArea: {
-    backgroundColor: Color.chineseBlack,
     paddingTop: Spacing.xxSmall,
   },
   wrapper: {
@@ -63,6 +62,7 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   myGameContainer: {
     flex: Spacing.xSmall1,
+    paddingHorizontal: Spacing.medium4,
   },
   flex1: {
     flex: Flex.flex1,

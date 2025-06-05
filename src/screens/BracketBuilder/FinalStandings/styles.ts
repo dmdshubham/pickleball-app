@@ -25,6 +25,6 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.medium4,
   },
   buttonMargins:{
-    marginTop: Spacing.xxSmall
+    marginTop: Spacing.medium4
   }
 });

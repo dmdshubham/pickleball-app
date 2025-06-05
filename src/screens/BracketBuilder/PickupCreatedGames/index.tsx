@@ -20,6 +20,7 @@ import {
 } from '@enums/ENUM';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import {
+  Color,
   CountInt,
   DateFormat,
   Opacity,
@@ -537,15 +538,15 @@ const PickupCreatedGames = () => {
           visible={isLoading || !filterRoundRobinTabs}
         />
       ) : (
-        <View
-          style={[
-            bracketBuilderStyles.myGameContainer,
-            activeTabId === BracketBuilderEnum.STATS &&
-              bracketBuilderStyles.leaderBoardContainer,
-          ]}>
+        <View style={styles.parentContainer}>
           <Header
             goBack={goBack}
-            containerStyle={styles.topHeaderContainer}
+            containerStyle={[
+              styles.headerStyle,
+              (activeTabId === BracketBuilderEnum.STATS ||
+                activeTabId === BracketBuilderEnum.FINAL) &&
+                styles.topHeaderContainer,
+            ]}
             titleStyle={GameInfoStyles.backTitleStyle}
             title="Buttons.BACK"
             rightElement={renderHeaderIcon()}
@@ -555,12 +556,10 @@ const PickupCreatedGames = () => {
           />
           <View
             style={[
-              globalStyles.backgroundColorJetBlack,
-              globalStyles.flex1,
-              {
-                paddingHorizontal: Spacing.medium4,
-                paddingTop: Spacing.medium4,
-              },
+              bracketBuilderStyles.myGameContainer,
+              (activeTabId === BracketBuilderEnum.STATS ||
+                activeTabId === BracketBuilderEnum.FINAL) &&
+                bracketBuilderStyles.leaderBoardContainer,
             ]}>
             <TabWithIconAndCalendar
               onPressInvite={() =>
@@ -570,13 +569,14 @@ const PickupCreatedGames = () => {
                   gameDayId: gameDayId,
                 })
               }
+              containerStyle={
+                (activeTabId === BracketBuilderEnum.STATS ||
+                  activeTabId === BracketBuilderEnum.FINAL) &&
+                bracketBuilderStyles.headerContainerStyle
+              }
               datetime={moment(activeGameDayData?.StartTime).format(
                 DateFormat.ddd_MMM_DD_h_MM_A,
               )}
-              containerStyle={
-                activeTabId === BracketBuilderEnum.STATS &&
-                bracketBuilderStyles.headerContainerStyle
-              }
               onPressDate={onPressDate}
               // Temporary commented
               // tabs={

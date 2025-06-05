@@ -162,9 +162,9 @@ const Subscription = () => {
   }
 
   return (
-    <CommonSafeAreaView style={{ backgroundColor: Color.greyDark }}>
+    <CommonSafeAreaView style={{ backgroundColor: Color.chineseBlack }}>
       <Header title={'Buttons.BACK'} goBack={goBack} />
-      <View style={globalStyles.backgroundColorJetBlack}>
+      <View style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
         <ScrollView nestedScrollEnabled style={styles.subContainer}>
           {activeSubscriptionData && (
             <>

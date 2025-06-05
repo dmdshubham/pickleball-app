@@ -386,10 +386,11 @@ const GameDetailsScheduleInfo = ({
                     style={styles.locationIconStyle}
                   />
                 }
-                content={locationDescription?.full_address}
+                content={`${locationDescription?.court_name}\n${locationDescription.full_address}`}
                 rightIconComponent={<CopyIcon />}
                 onPressRightIcon={copyToClipboard}
                 numberOfLines={CountInt.count2}
+                rowTextStyle={styles.locationTextStyle}
               />
             )}
             <IconWithTextContent

@@ -113,7 +113,10 @@ export const styles = StyleSheet.create({
   wantToPlayButton: {
     marginTop: Spacing.medium2,
   },
-  gameDayTextStyle:{
-    width:Percentages.percent80
-  }
+  gameDayTextStyle: {
+    width: Percentages.percent80,
+  },
+  locationTextStyle: {
+    width: Percentages.percent95,
+  },
 });
