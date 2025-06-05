@@ -34,6 +34,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   gameFormatId,
   isOptIn,
   poolsCreated,
+  isOrganiser,
 }) => {
   const isIncludeInvite = tabs.some(
     val => val.id === BracketBuilderEnum.INVITE,
@@ -152,7 +153,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
           </TouchableOpacity>
         ))}
       </View>
-      {activeTabId === BracketBuilderEnum.PLAYERS && isOptIn && (
+      {activeTabId === BracketBuilderEnum.PLAYERS && isOptIn && isOrganiser && (
         <TouchableOpacity
           style={styles.rowFlex}
           onPress={() => onTabPress(BracketBuilderEnum.POOLS)}>

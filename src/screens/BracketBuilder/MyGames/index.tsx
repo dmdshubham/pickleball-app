@@ -27,10 +27,13 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { getTimeWithCurrentTimeZone, rf } from '@utils/commonUtils';
 import Button from '@components/Button';
 import {
+  DoublesBat,
   DuprRatingIcon,
   KingOfCourtIcon,
   RoundRobinIcon,
   ScrambleIcon,
+  SinglesBat,
+  SkinnySinglesBat,
 } from '@assets/images';
 import {
   CellRendererProps,
@@ -415,18 +418,38 @@ const MyGames = () => {
     setDuplicateGameId('');
   };
 
-  const checkIcon = formatId => {
-    switch (formatId) {
-      case CountInt.count1:
-        return <ScrambleIcon />;
-      case CountInt.count2:
-        return <RoundRobinIcon />;
-      case CountInt.count3:
-        return <KingOfCourtIcon />;
-      case CountInt.count4:
-        return <DuprRatingIcon />;
-      default:
-        return <ScrambleIcon />;
+  const checkIcon = (
+    gameFormatId: number,
+    category_id: number,
+    formatId: number,
+  ) => {
+    // category_id 1 for schedule pickup
+    // category_id 2 for create & play now
+    // category_id 3 for record a game
+    if (category_id === CountInt.count3) {
+      switch (formatId) {
+        case CountInt.count1:
+          return <DoublesBat color={Color.arcticLime} />;
+        case CountInt.count2:
+          return <SinglesBat color={Color.arcticLime} />;
+        case CountInt.count6:
+          return <SkinnySinglesBat color={Color.arcticLime} />;
+        default:
+          return <ScrambleIcon />;
+      }
+    } else {
+      switch (gameFormatId) {
+        case CountInt.count1:
+          return <ScrambleIcon />;
+        case CountInt.count2:
+          return <RoundRobinIcon />;
+        case CountInt.count3:
+          return <KingOfCourtIcon />;
+        case CountInt.count4:
+          return <DuprRatingIcon />;
+        default:
+          return <ScrambleIcon />;
+      }
     }
   };
 
@@ -543,7 +566,11 @@ const MyGames = () => {
                       ? t('Labels.scramble.any')
                       : item?.age_range_from + ' - ' + item?.age_range_to
                   }
-                  formatIcon={checkIcon(item?.game_format_id)}
+                  formatIcon={checkIcon(
+                    item?.game_format_id,
+                    item?.category_id,
+                    item?.format_id,
+                  )}
                   date={getTimeWithCurrentTimeZone(
                     item?.upcoming_game_days?.[0]?.start_time
                       ? item?.upcoming_game_days?.[0]?.start_time
@@ -626,7 +653,11 @@ const MyGames = () => {
                   }
                   tournamentName={item?.name}
                   players={item?.players_count}
-                  formatIcon={checkIcon(item?.game_format_id)}
+                  formatIcon={checkIcon(
+                    item?.game_format_id,
+                    item?.category_id,
+                    item?.format_id,
+                  )}
                   date={moment(item.game_day_start_time).format(
                     DateFormat.ddd_MMM_DD_h_MM_A,
                   )}
