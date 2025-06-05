@@ -1,3 +1,4 @@
+import Text from '@components/Text';
 import {
   Alignment,
   BorderRadius,
@@ -11,13 +12,7 @@ import {
   Width,
 } from '@constants/common';
 import React, { useEffect, useState } from 'react';
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  ViewStyle,
-} from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ViewStyle } from 'react-native';
 
 interface RadioButtonData {
   id: number | string;
@@ -88,7 +83,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
         <View key={item.id}>
           <View style={styles.rowRadioButtonContainer}>
             <View style={styles.rowLabelContainer}>
-              <Text style={styles.label}>{item.label}</Text>
+              <Text style={styles.label} content={item.label} />
             </View>
             <TouchableOpacity
               onPress={() => handleSelection(item)}
@@ -115,7 +110,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
           </View>
 
           {item.description && (
-            <Text style={styles.description}>{item.description}</Text>
+            <Text style={styles.description} content={item.description}></Text>
           )}
         </View>
       ))}

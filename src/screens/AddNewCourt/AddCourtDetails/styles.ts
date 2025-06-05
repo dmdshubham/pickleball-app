@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { PixelRatio, StyleSheet } from 'react-native';
 import {
   Alignment,
   BorderRadius,
@@ -16,6 +16,7 @@ import {
   Width,
   windowWidth,
 } from '@constants/common';
+import { isiOS } from '@constants/platform';
 
 export const styles = StyleSheet.create({
   container: {
@@ -133,6 +134,8 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
   },
   countrySearchStyle:{
+    fontSize: PixelRatio.roundToNearestPixel(isiOS ? FontSizes.fontMedium1:FontSizes.fontSize10),
+    includeFontPadding: false, 
     borderRadius: BorderRadius.medium1,
     color: Color.white,
   },
