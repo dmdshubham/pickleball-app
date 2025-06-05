@@ -66,7 +66,8 @@ export default StyleSheet.create({
   },
   timeColumn: {
     width: Width.width50,
-    alignItems: Alignment.flex_start,
+    alignItems: Alignment.center,
+    paddingRight: Spacing.medium1,
   },
   organizerColumn: {
     flex: Flex.flex1,

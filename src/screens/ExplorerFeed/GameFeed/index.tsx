@@ -152,13 +152,13 @@ const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
   }, [hasPermission]);
 
   useEffect(() => {
-    if (location && !isLocationSelected) {
+    if (location && !isLocationSelected && location?.latitude) {
       getFilteredGames(location);
     }
   }, [date, location, searchText]);
 
   useEffect(() => {
-    if (selectedLocation && selectedLocation.latitude) {
+    if (selectedLocation && selectedLocation?.latitude) {
       getFilteredGames(selectedLocation);
     }
   }, [selectedLocation]);
@@ -252,7 +252,9 @@ const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
 
   const handleClose = () => {
     setIsVisibleGamesFilter(false);
-    getFilteredGames(location);
+    if (location && location?.latitude) {
+      getFilteredGames(location);
+    }
   };
 
   const { t } = useTranslation();
@@ -281,8 +283,14 @@ const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
   };
 
   const handleLoadMore = () => {
-    if (!isLoadingMore && hasMore) {
-      getFilteredGames(location, page + CountInt.count1);
+    let newLocation = null;
+    if (selectedLocation && selectedLocation?.latitude) {
+      newLocation = selectedLocation;
+    } else if (location && !isLocationSelected && location?.latitude) {
+      newLocation = location;
+    }
+    if (!isLoadingMore && hasMore && newLocation && newLocation?.latitude) {
+      getFilteredGames(newLocation, page + CountInt.count1);
     }
   };
 
