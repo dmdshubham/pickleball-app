@@ -1030,6 +1030,7 @@ export enum ToastEnumType {
   info = 'info',
   warning = 'warning',
   modal = 'modal',
+  notice = 'notice'
 }
 
 export const HitSlop = {

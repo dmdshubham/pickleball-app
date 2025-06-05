@@ -11,6 +11,7 @@ export const styles = StyleSheet.create({
   leaderBoardItem: {
     flex: Flex.flex1,
     marginVertical: Spacing.medium4,
+    paddingHorizontal: Spacing.medium4,
   },
   emptyView: { marginTop: Spacing.large3, marginHorizontal: Spacing.medium4 },
   whatWouldYouTextStyle: {

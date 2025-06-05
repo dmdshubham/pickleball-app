@@ -301,11 +301,7 @@ export const ToastModal: React.FC<{
             )}
           </View>
           <Text
-            content={
-              message?.type === ToastEnumType.success
-                ? 'Labels.toast.exclamationSuccess'
-                : 'Labels.toast.exclamationError'
-            }
+            content={getToastTitle(message.type || ToastEnumType.info)}
             fontSize={FontSizes.fontMedium3}
             fontFamily={Fonts.workSansSemiBold}
             color={Color.white}
@@ -351,13 +347,15 @@ const getToastIcon = (type: ToastType) => {
 const getToastTitle = (type: ToastType): string => {
   switch (type) {
     case ToastEnumType.success:
-      return 'Labels.toast.success';
+      return 'Labels.toast.exclamationSuccess';
     case ToastEnumType.error:
-      return 'Labels.toast.error';
+      return 'Labels.toast.exclamationError';
     case ToastEnumType.info:
       return 'Labels.toast.info';
     case ToastEnumType.warning:
       return 'Labels.toast.warning';
+    case ToastEnumType.notice:
+      return 'Labels.toast.notice';
     default:
       return 'Labels.toast.info';
   }
