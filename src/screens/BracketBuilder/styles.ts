@@ -26,7 +26,6 @@ import { StyleSheet } from 'react-native';
 
 export const bracketBuilderStyles = StyleSheet.create({
   safeArea: {
-    backgroundColor: Color.chineseBlack,
     paddingTop: Spacing.xxSmall,
   },
   wrapper: {
@@ -210,6 +209,9 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   leaderBoardContainer: {
     paddingHorizontal: Spacing.xxSmall,
+  },
+  headerContainerStyle: {
+    paddingHorizontal: Spacing.medium4,
   },
   absoluteIconWrapper: {
     flex: Flex.flexPoint2,
