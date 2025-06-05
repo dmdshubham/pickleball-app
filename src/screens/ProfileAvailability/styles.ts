@@ -176,4 +176,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignSelf: Alignment.center,
     },
     titleStyle: { fontSize: FontSizes.fontSmall4, textAlign: Alignment.right },
+    crossIconStyle: {
+      paddingRight: Spacing.medium4,
+      paddingBottom: Spacing.medium4,
+      alignItems: Alignment.flex_end,
+    },
   });

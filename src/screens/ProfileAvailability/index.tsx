@@ -1,6 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView } from 'react-native';
-import { ButtonRole, Durations, Steps, ToastEnumType } from '@constants/common';
+import { View, ScrollView, TouchableOpacity } from 'react-native';
+import {
+  ButtonRole,
+  Durations,
+  Fonts,
+  FontSizes,
+  Spacing,
+  Steps,
+  ToastEnumType,
+} from '@constants/common';
 import globalStyles, { commonStyles } from '@styles/globalStyles';
 // TODO: time being disabling, if required in future will enable
 // import Text from '@components/Text';
@@ -29,6 +37,8 @@ import { goBack, navigate } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import Text from '@components/Text';
+import { CrossIcon } from '@assets/images';
 
 const ProfileAvailability = ({
   fromAddAvailability,
@@ -38,8 +48,8 @@ const ProfileAvailability = ({
   const [availableDay, setAvailableDay] = useState('');
   const [selectTimeVisible, setSelectTimeVisible] = useState(false);
   const [days, setDays] = useState(Days);
-  const [isStartTime, setIsStartTime] = useState(Days);
-  const [isEndTime, setIsEndTime] = useState(Days);
+  const [isStartTime, setIsStartTime] = useState(false);
+  const [isEndTime, setIsEndTime] = useState(false);
   const [timeDuration, setTimeDuration] = useState(null);
   const { saveAvailability, data } = useSaveAvailableTime();
   const { deleteAvailability, deleteData } = useDeleteAvailableTime();
@@ -182,6 +192,9 @@ const ProfileAvailability = ({
           style={styles.absoluteModalContainer}
         />
       )}
+      <TouchableOpacity onPress={goBack} style={styles.crossIconStyle}>
+        <CrossIcon />
+      </TouchableOpacity>
       <View style={styles.container}>
         <ScrollView
           showsVerticalScrollIndicator={false}
@@ -198,17 +211,19 @@ const ProfileAvailability = ({
               setEndTimeValue={setEndTimeValue}
             />
           ) : null}
-          <StepHeader
-            heading={
-              fromAddAvailability
-                ? 'Labels.setStatus.Select_Days_Times'
-                : 'Labels.availability.Availability_Header'
-            }
-            subHeading={
-              !availableData
-                ? 'Labels.availability.Availability_Description'
-                : 'Labels.availability.Availability_Select_Description'
-            }
+
+          <Text
+            content="Labels.setStatus.Select_Days_Times"
+            fontFamily={Fonts.workSansSemiBold}
+            fontSize={FontSizes.fontLarge2}
+            lineHeight={Spacing.xLarge3}
+            style={globalStyles.marginTop16}
+          />
+          <Text
+            content="Select the days and times avaliable"
+            fontFamily={Fonts.interRegular}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={Spacing.large3}
           />
           {/* TODO: time being disabling, if required in future will enable
           {!fromAddAvailability ? (
