@@ -12,7 +12,7 @@ import { Labels } from '@constants/labels';
 import { leaveFromGroup } from '@utils/commonUtils';
 import GroupList from './components/GroupList';
 import GroupOptionModal from './components/GroupOptionModal';
-import { ChatEnum, Color, Fonts, FontSizes } from '@constants/common';
+import { ChatEnum, Color, Fonts, FontSizes, Spacing } from '@constants/common';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -24,6 +24,7 @@ import ToggleSwitch from '@components/ToggleSwitch';
 import Text from '@components/Text';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import globalStyles from '@styles/globalStyles';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -73,14 +74,27 @@ const GroupChannelList = () => {
         titleStyle={styles.headerTitle}
         containerStyle={styles.headerContainer}
       />
-      <View style={styles.toggleContainer}>
+      <View style={globalStyles.backgroundColorJetBlack}>
         <Text
-          content={'Labels.chatFeed.showMyGroups'}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontMedium1}
-          color={Color.white}
+          content="Labels.chatFeed.groupChats"
+          style={[
+            globalStyles.headingStyle,
+            globalStyles.marginTop16,
+            { paddingLeft: Spacing.medium4 },
+          ]}
         />
-        <ToggleSwitch isToggled={isMyGroup} onChangeToggle={onChangeMyGroup} />
+        <View style={styles.toggleContainer}>
+          <Text
+            content={'Labels.chatFeed.showMyGroups'}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            color={Color.white}
+          />
+          <ToggleSwitch
+            isToggled={isMyGroup}
+            onChangeToggle={onChangeMyGroup}
+          />
+        </View>
       </View>
       <GroupChannelListFragment
         onPressCreateChannel={() => {
