@@ -204,7 +204,7 @@ const GameCard = ({
               <Text
                 fontSize={rf(FontSizes.fontSmall4)}
                 fontFamily={Fonts.interRegular}
-                content={location}
+                content={location?.trim()}
                 style={{ marginLeft: Spacing.small3 }}
               />
             </View>

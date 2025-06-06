@@ -377,7 +377,7 @@ const GameDetailsScheduleInfo = ({
                 .tz(deviceTimezone)
                 .format(DateFormat.MMM_DD_h_mm_A_z)}`}
             />
-            {locationDescription && (
+            {locationDescription?.court_name && (
               <IconWithTextContent
                 leftIconComponent={
                   <Location_marker

@@ -79,6 +79,7 @@ export const GameInfoStyles = StyleSheet.create({
   },
   inviterNameText: {
     marginBottom: Spacing.small2,
+    width: Percentages.percent90,
   },
   goToGameDayButton: {
     marginTop: Spacing.large3,
@@ -118,7 +119,7 @@ export const GameInfoStyles = StyleSheet.create({
     fontSize: FontSizes.fontMedium3,
     fontFamily: Fonts.workSansSemiBold,
     lineHeight: Spacing.large3,
-    marginBottom: Spacing.small2
+    marginBottom: Spacing.small2,
   },
   alertBoxContainer: {
     width: Percentages.percent85,
