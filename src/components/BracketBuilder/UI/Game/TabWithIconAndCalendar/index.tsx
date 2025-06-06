@@ -36,14 +36,14 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   poolsCreated,
   isOrganiser,
 }) => {
-  const isIncludeInvite = tabs.some(
+  const isIncludeInvite = tabs?.some(
     val => val.id === BracketBuilderEnum.INVITE,
   );
 
   const tabsLength =
-    isIncludeInvite && tabs.length > CountInt.count2
-      ? tabs.length + CountInt.count1Point3
-      : isIncludeInvite && tabs.length === CountInt.count2
+    isIncludeInvite && tabs?.length > CountInt.count2
+      ? tabs?.length + CountInt.count1Point3
+      : isIncludeInvite && tabs?.length === CountInt.count2
         ? tabs?.length + PointValue.point1
         : tabs?.length;
 
@@ -98,7 +98,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
           styles.tabsContainer,
           tabs?.length === CountInt.count1 && styles.singleTabContainer,
         ]}>
-        {tabs.map(tab => (
+        {tabs?.map(tab => (
           <TouchableOpacity
             activeOpacity={Opacity.opacity8}
             key={tab.id}
