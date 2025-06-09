@@ -1,25 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import {
-  TouchableOpacity,
   View,
   SafeAreaView,
   PermissionsAndroid,
   Platform,
+  FlatList,
 } from 'react-native';
-import { ButtonRole, Color } from '@constants/common';
 import Text from '@components/Text';
 import { commonStyles } from '@styles/globalStyles';
 import { createStyles } from './styles';
-import Button from '@components/Button';
-import TextWrapper from '@components/TextWrapper';
 import { useTranslation } from 'react-i18next';
-import { navigate, push } from '@utils/navUtils';
-import { CONTACT_FRIENDS, PERSONAL_INFO } from '@constants/screens';
 import Contacts from 'react-native-contacts';
 import { ContactListType } from './types';
 import useUpdateContacts from '@redux/hooks/useUpdateContacts';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { DefaultUserImg } from '@assets/images';
 
 const FindContacts = ({}) => {
   const { t } = useTranslation();
@@ -32,12 +28,6 @@ const FindContacts = ({}) => {
   useEffect(() => {
     requestPermission();
   }, []);
-
-  useEffect(() => {
-    if (contacts?.length > 0) {
-      updateContactDetails();
-    }
-  }, [contacts]);
 
   const requestPermission = async () => {
     try {
@@ -84,64 +74,43 @@ const FindContacts = ({}) => {
       });
   };
 
-  const openPrivecyPolicy = () => {};
-  const updateContactDetails = () => {
-    sendContactsDetails(contacts);
-  };
-
-  const onContinue = () => {
-    if (data?.length > 0) {
-      push(CONTACT_FRIENDS, {
-        contactData: data,
-      });
-    } else {
-      navigate(PERSONAL_INFO);
-    }
-  };
-
-  const onClickSkip = () => {
-    navigate(PERSONAL_INFO);
-  };
-
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.mainContainer]}>
       <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
-        <TouchableOpacity
-          onPress={() => onClickSkip()}
-          style={styles.skipButton}>
-          <Text content={t('Labels.contacts.skip')} style={styles.skipHeader} />
-        </TouchableOpacity>
-        <Text
-          content={t('Labels.contacts.findFriends')}
-          style={styles.titleText}
+        <FlatList
+          data={contacts}
+          keyExtractor={(item, index) =>
+            `${item.contact_phone ?? 'no-phone'}-${item.first_name ?? 'no-first'}-${index}`
+          }
+          renderItem={({ item }) => (
+            <View style={styles.contactView}>
+              <View style={[styles.imageWrapper, styles.defaultImage]}>
+                <DefaultUserImg />
+              </View>
+              <View style={styles.marginLeftMedium3}>
+                <Text
+                  content={item?.first_name + ' ' + item?.last_name}
+                  style={styles.nameText}
+                />
+                <Text
+                  content={'Mobile :'}
+                  additionalText={
+                    item?.contact_phone ? item?.contact_phone : '-'
+                  }
+                  style={styles.mobileText}
+                />
+                <Text
+                  content={'Email : '}
+                  additionalText={
+                    item?.contact_email ? item?.contact_email : '-'
+                  }
+                  style={styles.mobileText}
+                />
+              </View>
+            </View>
+          )}
         />
-        <Text
-          content={t('Labels.contacts.syncContactsDesc')}
-          style={styles.semiTitleText}
-        />
-        <View style={styles.semiContainer}>
-          <TextWrapper>
-            <Text
-              style={styles.descriptionText}
-              content={t('Labels.contacts.contactsUploadedToServer')}
-              links={[
-                {
-                  text: t('Labels.myAccount.privacyPolicy'),
-                  onPress: openPrivecyPolicy,
-                  style: { color: theme.colors.linkColor },
-                },
-              ]}
-            />
-          </TextWrapper>
-          <Button
-            onPress={() => onContinue()}
-            color={theme.colors.textActive}
-            title={'Buttons.CONTINUE'}
-            role={ButtonRole.primary}
-            style={styles.buttonContainer}
-          />
-        </View>
       </View>
     </SafeAreaView>
   );
