@@ -24,8 +24,9 @@ import Friends from '@assets/images/friends';
 import LookingToPlayIcon from '@assets/images/lookingToPlayIcon';
 import { isGuestUser } from '@utils/authRoles';
 import { FindFriendIcon } from '@assets/images';
-import { SliderValues } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
+import { useGameFilters } from '@redux/hooks/useGameFilters';
+import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -42,6 +43,8 @@ const ExploreFeed = ({ route }) => {
 
   const radius = MapRadius;
   const [sliderValue, setSliderValue] = useState<number>(radius);
+  const { sliderValue: gameSliderValue } = useGameFilters();
+  const { sliderValue: courtSliderValue } = useCourtsFilters();
   const isGuestLogin = isGuestUser();
   const [exploreCourtDropdownOptions, setExploreCourtDropdownOptions] =
     useState<DropdownItemProps[]>([]);
@@ -91,8 +94,8 @@ const ExploreFeed = ({ route }) => {
 
   useEffect(() => {
     var exploreCourtDropdown = [
-      gameTab(sliderValue ?? MapRadius),
-      clubAndCourtsTab(sliderValue ?? MapRadius),
+      gameTab(gameSliderValue ?? MapRadius),
+      clubAndCourtsTab(courtSliderValue ?? MapRadius),
       lookingToPlayTab(sliderValue ?? MapRadius),
     ];
     if (!isGuestLogin) {
@@ -100,7 +103,7 @@ const ExploreFeed = ({ route }) => {
       exploreCourtDropdown.push(findFriendsTab(sliderValue ?? MapRadius));
     }
     setExploreCourtDropdownOptions(exploreCourtDropdown);
-  }, [sliderValue, MapRadius]);
+  }, [sliderValue, MapRadius, gameSliderValue, courtSliderValue]);
 
   const navigation = useNavigation();
 
@@ -141,12 +144,7 @@ const ExploreFeed = ({ route }) => {
   }, [route?.params?.tabName, isFocused, exploreCourtDropdownOptions]);
 
   const getWithinMilesText = (screenLable: string, sliderValue: number) => {
-    const tabName = route?.params?.tabName || Labels.exploreScreen.CourtAndClub;
-    let radiusToShow = SliderValues.DEFAULT;
-    if (screenLable === tabName) {
-      radiusToShow = sliderValue ? Math.round(sliderValue) : MapRadius;
-    }
-    return `Within ${radiusToShow} miles radius`;
+    return `Within ${Math.round(sliderValue)} miles radius`;
   };
 
   const refreshController = newLocation => {
@@ -179,7 +177,7 @@ const ExploreFeed = ({ route }) => {
   const renderTabContent = () => {
     switch (selectedOption?.label) {
       case Labels.exploreScreen.Games:
-        return <GameFeed setSliderValueToDropdown={setSliderValue} />;
+        return <GameFeed />;
       case Labels.exploreScreen.CourtAndClub:
         return (
           <Courts
@@ -188,7 +186,6 @@ const ExploreFeed = ({ route }) => {
             locationChange={newLocation => locationChange(newLocation)}
             searchText={searchText}
             isUser={route?.params?.isUser}
-            setSliderValueToDropdown={setSliderValue}
           />
         );
       case Labels.exploreScreen.LookingToPlay:

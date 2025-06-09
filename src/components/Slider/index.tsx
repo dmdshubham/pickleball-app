@@ -32,7 +32,7 @@ const Slider = ({
   sliderValue,
   step = 1,
 }: SliderProps) => {
-  const [value, setValue] = useState(initialValue);
+  const [value, setValue] = useState(sliderValue ? sliderValue : initialValue);
   const [trackWidth, setTrackWidth] = useState(windowWidth - Width.width50);
   const thumbSize = Dimension.xxSmall4;
   const { theme } = useTheme();

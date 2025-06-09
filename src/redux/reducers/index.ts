@@ -85,6 +85,8 @@ import ghostModeFriendsRequestSlice from '@screens/UserProfile/GhostMode/reducer
 import connectByFriendsRequestSlice from './connectByFriendRequestSlice';
 import manualInviteSlice from '../../screens/UserProfile/reducers/manualInviteSlice';
 import tinyUrlSlice from './tinyUrlSlice';
+import gameFiltersSlice from './gameFilters';
+import courtsFiltersSlice from './courtsFilters';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -171,6 +173,8 @@ const appReducer = combineReducers({
   connectByFriendsRequestSlice: connectByFriendsRequestSlice,
   manualInviteSlice: manualInviteSlice,
   tinyUrl: tinyUrlSlice,
+  gameFilters: gameFiltersSlice,
+  courtsFilters: courtsFiltersSlice,
 });
 
 const rootReducer = (state, action) => {
