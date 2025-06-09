@@ -131,7 +131,7 @@ const UserProfileOther = ({}) => {
   const loggedinUserData = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
-  const userName = `${loggedinUserData.userData?.first_name} ${loggedinUserData.userData?.last_name}`
+  const userName = `${loggedinUserData.userData?.first_name} ${loggedinUserData.userData?.last_name}`;
 
   useEffect(() => {
     if (userData && userData?.user_status) {
@@ -165,12 +165,15 @@ const UserProfileOther = ({}) => {
   };
   const onPressShare = async () => {
     setSheetVisible(false);
-    generateTinyUrl({ url: `${UserProfileLink}${userId}`, expire: ExpireLinkInTwoDays });
+    generateTinyUrl({
+      url: `${UserProfileLink}${userId}`,
+      expire: ExpireLinkInTwoDays,
+    });
   };
 
   const onCloseShare = () => {
     dispatch(clearShareUrl());
-  }
+  };
 
   const unfollowUser = () => {
     setAlertModal(false);
@@ -582,7 +585,7 @@ const UserProfileOther = ({}) => {
                 />
                 <View style={styles.actionButtons}>
                   <Button
-                    title={'Buttons.CONFIRM'}
+                    title={'Buttons.ACCEPT'}
                     role={ButtonRole.primary}
                     onPress={() => confirmFriendRequest(userId)}
                     titleStyle={[styles.textStyle, { color: Color.black }]}
@@ -651,7 +654,7 @@ const UserProfileOther = ({}) => {
           isSheetVisible={shareModal}
           setSheetVisible={setShareModal}
           link={shareUrl}
-          shareMessage={`${t('ShareTexts.otherUserProfileShare', {userName: userName, profileName: getUserFullName()})}`}
+          shareMessage={`${t('ShareTexts.otherUserProfileShare', { userName: userName, profileName: getUserFullName() })}`}
           title={Labels.contacts.shareYourProfile}
           onCloseShare={onCloseShare}
         />
