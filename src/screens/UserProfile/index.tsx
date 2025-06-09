@@ -230,12 +230,15 @@ const UserProfile = ({}) => {
   }, [shareUrl]);
 
   const onPressShare = async () => {
-    generateTinyUrl({ url: `${UserProfileLink}${userId}`, expire: ExpireLinkInTwoDays });
+    generateTinyUrl({
+      url: `${UserProfileLink}${userId}`,
+      expire: ExpireLinkInTwoDays,
+    });
   };
 
   const onCloseShare = () => {
     dispatch(clearShareUrl());
-  }
+  };
 
   const onPressBlockedAccount = () => {
     navigate(BLOCKED_LIST);
@@ -430,10 +433,7 @@ const UserProfile = ({}) => {
                 </TouchableOpacity>
               </View>
               <View style={styles.addressContainer}>
-                <Text
-                  content={getUserFullName()}
-                  style={styles.userNameFont}
-                />
+                <Text content={getUserFullName()} style={styles.userNameFont} />
                 {isLoggedinUser || data?.display_age_consent ? (
                   <Text
                     content={
@@ -603,15 +603,15 @@ const UserProfile = ({}) => {
                   onPress={onPressShare}
                 />
                 {/* Commenting for phase 1 */}
-                {/* <Button
+                <Button
                   width={Percentages.hundred}
                   color={Color.chineseBlack}
                   title={Labels.myAccount.startImportingContacts}
                   role={ButtonRole.duprConnectButton}
                   titleStyle={styles.connectDuprText}
                   style={[styles.adViewContainer, styles.marginBottom]}
-                  onPress={() => setIsComingSoonVisible(true)}
-                /> */}
+                  onPress={() => navigate(screens.FIND_CONTACTS)}
+                />
               </React.Fragment>
               <View style={styles.versionContainer}>
                 <Text content={finalVersion} style={styles.versionText} />
@@ -640,7 +640,7 @@ const UserProfile = ({}) => {
           isSheetVisible={shareModal}
           setSheetVisible={setShareModal}
           link={shareUrl}
-          shareMessage={`${t('ShareTexts.myProfileShare', {userName: data?.first_name + ' ' + data?.last_name})}`}
+          shareMessage={`${t('ShareTexts.myProfileShare', { userName: data?.first_name + ' ' + data?.last_name })}`}
           title={Labels.contacts.shareYourProfile}
           onCloseShare={onCloseShare}
         />
