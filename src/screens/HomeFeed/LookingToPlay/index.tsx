@@ -187,6 +187,14 @@ const LookingToPlay = ({
     setIsVisiblePlayerFilter(false);
   };
 
+  const checkGuestLogin = (val : boolean) => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+      setIsShowConfirmation(val)
+    }
+  }
+
   const handleGoToSetting = async () => {
     try {
       const enabled = await DeviceInfo.isLocationEnabled();
@@ -263,7 +271,7 @@ const LookingToPlay = ({
                         'Labels.setStatus.LookingToPlay',
                       )} // All user status will be looking to play
                       onCardPress={() => openUserDetails(item)}
-                      setIsShowConfirmation={setIsShowConfirmation}
+                      setIsShowConfirmation={checkGuestLogin}
                       setSelectedItem={setSelectedItem}
                     />
                   )}
