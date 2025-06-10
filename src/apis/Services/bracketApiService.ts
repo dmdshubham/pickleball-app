@@ -366,3 +366,22 @@ export const pendingResultStatusApi = async (resultId, data) => {
   const response = await patchData(url, data);
   return response;
 };
+export const startKotcDuprMatch = async (game_day_id: string) => {
+  const url = `${API_ENDPOINTS.START_KOTC_DUPR_MATCHES}${game_day_id}`;
+  const response = await getData(url);
+  return response;
+};
+export const startNextKotcRound = async (game_id: string) => {
+  const response = await postData(
+    `${API_ENDPOINTS.NEXT_KOTC_ROUND}/${game_id}`,
+    {},
+  );
+  return response;
+};
+export const deleteLastKotcRound = async (game_id: string) => {
+  const response = await deleteData(
+    `${API_ENDPOINTS.LAST_KOTC_DELETE}/${game_id}`,
+    {},
+  );
+  return response;
+};

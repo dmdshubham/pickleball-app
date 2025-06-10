@@ -7,12 +7,18 @@ import {
   fetchMatchesFromPoolId,
   CancelMatch,
   UnCancelMatch,
+  startAnotherKotcRound,
+  deletePreviousKotcRound,
+  getKotcDuprMatchList,
 } from '@redux/reducers/bracketsSlice';
 import {
+  KotcAndDuprMatchesResponseProps,
   MatchesPoolsIdPropsType,
   PoolMatchesPropTypes,
+  KotcDuprMatchListProps,
 } from '../../types/common';
 import { Status } from '@enums/ENUM';
+import { CountInt } from '@constants/common';
 
 export const usePickupGames = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -20,6 +26,12 @@ export const usePickupGames = () => {
   const [poolMatchLoading, setPoolMatchLoading] = useState<boolean>(false);
   const [matchesPools, setMatchesPools] = useState<MatchesPoolsIdPropsType>();
   const [poolMatches, setPoolMatches] = useState<PoolMatchesPropTypes>();
+  const [kotcDuprMatches, setKotcDuprMatches] =
+    useState<KotcAndDuprMatchesResponseProps>();
+  const [kotcDuprLoading, setKotcDuprLoading] = useState<boolean>(false);
+  const [currentRoundIndex, setCurrentRoundIndex] = useState<number>(
+    CountInt.count0,
+  );
 
   const fetchPoolIdAndSize = async (game_id: string) => {
     setLoading(true);
@@ -55,6 +67,24 @@ export const usePickupGames = () => {
       setPoolMatchLoading(false);
     }
   };
+  const fetchKotcDuprMatches = async (
+    game_day_id: string,
+    isShowIndicator: boolean,
+  ) => {
+    setKotcDuprLoading(isShowIndicator);
+    await dispatch(getKotcDuprMatchList(game_day_id))
+      .then(res => {
+        if (res?.meta.requestStatus === Status.FULLFILLED) {
+          const data = res.payload as KotcAndDuprMatchesResponseProps;
+          setKotcDuprMatches(data);
+          setCurrentRoundIndex(
+            Object.keys(data.results.round_matches).length - CountInt.count1,
+          );
+        }
+      })
+      .catch()
+      .finally(() => setKotcDuprLoading(false));
+  };
 
   return {
     loading,
@@ -66,5 +96,12 @@ export const usePickupGames = () => {
     CancelMatch,
     UnCancelMatch,
     poolMatchLoading,
+    startAnotherKotcRound,
+    deletePreviousKotcRound,
+    fetchKotcDuprMatches,
+    kotcDuprMatches,
+    kotcDuprLoading,
+    setCurrentRoundIndex,
+    currentRoundIndex,
   };
 };
