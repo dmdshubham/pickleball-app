@@ -55,38 +55,11 @@ export interface SearchLocationParamsProps {
 }
 
 export interface CourtFiltersProps {
-  sliderValue: number;
-  setSliderValue: React.Dispatch<React.SetStateAction<number>>;
-  selectedAmenities: number[];
-  selectedNetlines: number[];
-  selectedSurfaceFeatures: number[];
-  setSelectedAmenities: React.Dispatch<React.SetStateAction<number[]>>;
-  setSelectedNetlines: React.Dispatch<React.SetStateAction<number[]>>;
-  setSelectedSurfaceFeatures: React.Dispatch<React.SetStateAction<number[]>>;
-  selectedCourtType: number[];
-  setSelectedCourtType: React.Dispatch<React.SetStateAction<number[]>>;
   handleClose: () => void;
-  selectedNumber: number;
-  setSelectedNumber: React.Dispatch<React.SetStateAction<number>>;
-  selectedCourtOrClub: string[];
-  setSelectedCourtOrClub: React.Dispatch<React.SetStateAction<string>>;
-
-  selectedAccess: string;
-  setSelectedAccess: React.Dispatch<React.SetStateAction<string>>;
 }
 
 export interface GameFiltersProps {
-  sliderValue: number;
-  setSliderValue: React.Dispatch<React.SetStateAction<number>>;
   handleClose: () => void;
-  selectedAgeRange: number[];
-  setAgeRange: React.Dispatch<React.SetStateAction<number[]>>;
-  selectedRatingRange: number[];
-  setRatingRange: React.Dispatch<React.SetStateAction<number[]>>;
-  selectedGameTypes: number[];
-  setSelectedGameTypes: React.Dispatch<React.SetStateAction<number[]>>;
-  isDuprCountMatches: boolean;
-  setIsDuprCountMatches: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export interface GameRequestEndpointParams {
@@ -175,5 +148,5 @@ export interface FriendsApiParam {
 
 export interface TinyUrlApiParams {
   url: string;
-  expire?: number  // expire parameter is seconds after that url should expire.
+  expire?: number; // expire parameter is seconds after that url should expire.
 }
