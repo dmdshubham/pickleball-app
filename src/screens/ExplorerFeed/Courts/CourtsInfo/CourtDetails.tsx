@@ -23,7 +23,7 @@ import {
   ToastEnumType,
   Width,
 } from '@constants/common';
-import { CourtDetailTabsEnum, LocationDeltas } from '@enums/ENUM';
+import { CourtDetailTabsEnum, CourtType, LocationDeltas } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import Clipboard from '@react-native-clipboard/clipboard';
 import {
@@ -76,6 +76,7 @@ const CourtDetail = ({
   setIsShareEnable,
   setChatId,
   setIsUserCheckedIn,
+  markFavorite = false,
 }) => {
   const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp<any>>();
@@ -189,6 +190,11 @@ const CourtDetail = ({
       return updatedFavCourtIds;
     });
   };
+  useEffect(() => {
+    if (markFavorite && courtDetails?.type == CourtType.PRIVATE) {
+      handleToggleFavourite(Number(courtId));
+    }
+  }, [markFavorite, courtId, courtDetails]);
 
   const courtAvailabilityMessage = useMemo(
     () => courtDetails && getCourtAvailabilityMessage(courtDetails),

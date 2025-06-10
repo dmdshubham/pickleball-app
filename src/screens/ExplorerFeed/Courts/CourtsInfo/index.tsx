@@ -44,7 +44,15 @@ const CourtsInfo = () => {
   const styles = createStyles(theme);
   const route =
     useRoute<RouteProp<{ params: CourtsInfoRouteParams }, 'params'>>();
-  const { courtId, isBack, routeFrom, courtName, isCourtPublic, isClub } = route.params;
+  const {
+    courtId,
+    isBack,
+    routeFrom,
+    courtName,
+    isCourtPublic,
+    isClub,
+    isFavorite = false,
+  } = route.params;
   const { triggerPaywall, isSubscribed } = usePaywall();
   const [chatId, setChatId] = useState('');
   const [isUserCheckedIn, setIsUserCheckedIn] = useState('');
@@ -59,7 +67,7 @@ const CourtsInfo = () => {
   const hasUnlimitedAccess =
     !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
     !!userData?.role_permissions?.PBGO_ADMIN;
-  const userName = `${userData?.first_name} ${userData?.last_name}`
+  const userName = `${userData?.first_name} ${userData?.last_name}`;
 
   const openPaywall = () => {
     triggerPaywall({
@@ -101,6 +109,7 @@ const CourtsInfo = () => {
             setIsEditEnable={setIsEditEnable}
             setIsShareEnable={setIsShareEnable}
             setIsUserCheckedIn={setIsUserCheckedIn}
+            markFavorite={isFavorite}
           />
         );
       case CourtDetailTabsEnum.schedule:
@@ -158,8 +167,8 @@ const CourtsInfo = () => {
   useEffect(() => {
     const shareLink = async () => {
       if (shareUrl) {
-        const clubOrCourt = `${isClub ? "club" : "court"}`;
-        const shareMessage = `${t('ShareTexts.shareCourt', {userName: userName})} ${isCourtPublic ? courtName : t('ShareTexts.sharePrivateCourt') + clubOrCourt}`
+        const clubOrCourt = `${isClub ? 'club' : 'court'}`;
+        const shareMessage = `${t('ShareTexts.shareCourt', { userName: userName })} ${isCourtPublic ? courtName : t('ShareTexts.sharePrivateCourt') + clubOrCourt}`;
         try {
           const result = await Share.share({
             message: shareMessage,

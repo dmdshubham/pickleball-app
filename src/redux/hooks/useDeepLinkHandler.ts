@@ -131,7 +131,7 @@ export const useDeepLinkHandler = () => {
     } else if (url.includes(DeepLinkType.courtDetail)) {
       const idMatch = url.match(/id=([^&]+)/);
       if (idMatch && idMatch[CountInt.count1]) {
-        navigate(screens.COURT_INFO, { courtId: idMatch[CountInt.count1] });
+        navigate(screens.COURT_INFO, { courtId: idMatch[CountInt.count1], isFavorite:true });
       }
     } else if (url.includes(DeepLinkType.userProfile)) {
       const idMatch = url.match(/id=([^&]+)/);
