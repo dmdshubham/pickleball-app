@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, memo } from 'react';
+import React, { useCallback, memo } from 'react';
 import { View } from 'react-native';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
@@ -6,53 +6,52 @@ import Text from '../../components/Text';
 import { Labels } from '@constants/labels';
 import { AgeFilterValue, RatingsFilterValue, SliderValues } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
-import { TimeInSeconds } from '../../constants/common';
 import { styles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
-import { defaultGender, GenderOptions } from '../../data/DummyDataList';
+import { GenderOptions } from '../../data/DummyDataList';
 import MultiSliderComponent from '@components/MultiSlider';
 import { FriendsFiltersProps } from './types';
 import FilterHeader from './FilterHeader';
 import { usePaywall } from '@hooks/usePaywall';
 import { PAYWALL_OFFERINGS } from '@constants/common';
+import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 
-const FriendsFilters = ({
-  handleClose,
-  sliderValue,
-  setSliderValue,
-  selectedGender,
-  setSelectedGender,
-  selectedAgeRange,
-  setAgeRange,
-  selectedRatingRange,
-  setRatingRange,
-}: FriendsFiltersProps) => {
+const FriendsFilters = ({ handleClose }: FriendsFiltersProps) => {
   const { triggerPaywall } = usePaywall();
 
+  const {
+    sliderValue,
+    updateSliderValue,
+    selectedGender,
+    updateSelectedGender,
+    ageRange,
+    updateAgeRange,
+    ratingRange,
+    updateRatingRange,
+    clearAllFilters,
+  } = useFriendsFilters();
+
   const clearSelections = () => {
-    setSelectedGender([defaultGender]);
-    setAgeRange([])
-    setRatingRange([])
-    setSliderValue(SliderValues.DEFAULT);
+    clearAllFilters();
   };
 
   const handleSelectedGender = useCallback(item => {
-    setSelectedGender(item);
+    updateSelectedGender(item);
   }, []);
 
   const handleSliderChange = async (value: number) => {
-      if (value > SliderValues.PAYWALL_VALUE) {
-        triggerPaywall({
-          offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
-          onAlreadySubscribed: () => {
-            setSliderValue(value);
-          },
-        });
-      } else {
-        setSliderValue(value);
-      }
-    };
+    if (value > SliderValues.PAYWALL_VALUE) {
+      triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
+        onAlreadySubscribed: () => {
+          updateSliderValue(value);
+        },
+      });
+    } else {
+      updateSliderValue(value);
+    }
+  };
 
   return (
     <ModalView onRequestClose={handleClose}>
@@ -98,17 +97,25 @@ const FriendsFilters = ({
               min={AgeFilterValue.MIN}
               max={AgeFilterValue.MAX}
               stepValue={AgeFilterValue.STEP}
-              onValueChange={setAgeRange}
-              defaultValue={selectedAgeRange?.length ? selectedAgeRange : [AgeFilterValue.MIN, AgeFilterValue.MAX]}
+              onValueChange={updateAgeRange}
+              defaultValue={
+                ageRange?.length
+                  ? ageRange
+                  : [AgeFilterValue.MIN, AgeFilterValue.MAX]
+              }
             />
             <MultiSliderComponent
               multisliderTitle={'Labels.setStatus.RatingLevel'}
               min={RatingsFilterValue.MIN}
               max={RatingsFilterValue.MAX}
               stepValue={RatingsFilterValue.STEP}
-              onValueChange={setRatingRange}
+              onValueChange={updateRatingRange}
               showDecimal={true}
-              defaultValue={selectedRatingRange?.length ? selectedRatingRange : [RatingsFilterValue.MIN, RatingsFilterValue.MAX]}
+              defaultValue={
+                ratingRange?.length
+                  ? ratingRange
+                  : [RatingsFilterValue.MIN, RatingsFilterValue.MAX]
+              }
             />
           </ScrollView>
         </View>

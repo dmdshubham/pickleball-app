@@ -4,7 +4,6 @@ import { styles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import SignUpModal from '@components/SignUpModal';
 import { openSettings } from 'react-native-permissions';
-import { useTranslation } from 'react-i18next';
 import globalStyles from '@styles/globalStyles';
 import { isiOS } from '@constants/platform';
 import { getStatusNameById } from '@utils/commonUtils';
@@ -34,31 +33,25 @@ import {
   TimeInSeconds,
   ToastEnumType,
 } from '@constants/common';
-import FriendsFilter from '@components/Filters/FriendsFilter';
-import { SliderValues } from '@enums/ENUM';
+import FindFriendsFilter from '@components/Filters/FindFriendsFilter';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useFollowUser from '@redux/hooks/useFollowUser';
 import Text from '@components/Text';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
-import { FindNewFriendsProps } from './types';
 import InviteManuallyModal from '@screens/UserProfile/component/InviteManuallyModal';
 import useManualInvite from '@screens/UserProfile/hooks/useManualInvite';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
-import { defaultGender } from '../../../data/DummyDataList';
 import { SearchPlayerParams } from '@apis/Services/userProfileService';
-const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
+import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
+const FriendsFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const isGuestLogin = isGuestUser();
-  const { t } = useTranslation();
-  const [selectedGender, setSelectedGender] = useState<string[]>([defaultGender]);
-  const [ageRange, setAgeRange] = useState<number[]>([]);
-  const [ratingRange, setRatingRange] = useState<number[]>([]);
+
   const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
-  const [sliderValue, setSliderValue] = useState(SliderValues.DEFAULT);
   const onEndReachedCalledDuringMomentum = useRef(false);
   const { followUser } = useFollowUser();
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
@@ -73,6 +66,8 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
   });
+  const { sliderValue, ageRange, ratingRange, selectedGender } =
+    useFindFriendsFilters();
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
 
   const {
@@ -108,18 +103,22 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
 
   useEffect(() => {
     if (mapLocation) {
-      const latitude = selectedLocation ? selectedLocation?.latitude : mapLocation?.latitude;
-      const longitude = selectedLocation ? selectedLocation?.longitude : mapLocation?.longitude;
+      const latitude = selectedLocation
+        ? selectedLocation?.latitude
+        : mapLocation?.latitude;
+      const longitude = selectedLocation
+        ? selectedLocation?.longitude
+        : mapLocation?.longitude;
       const locationFilter = {
         lat: latitude,
-        long: longitude
-      }
+        long: longitude,
+      };
       setFilterParams(locationFilter);
     }
   }, [selectedLocation, mapLocation]);
 
   useEffect(() => {
-    if(filterParams && filterParams.lat){
+    if (filterParams && filterParams.lat) {
       getPickleballPlayerList(page, debouncedSearchText, filterParams);
     }
   }, [filterParams, debouncedSearchText]);
@@ -140,8 +139,8 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
   };
 
   const getFilterParams = () => {
-    let filterParam: SearchPlayerParams = {radius: sliderValue};
-   
+    let filterParam: SearchPlayerParams = { radius: sliderValue };
+
     if (selectedGender?.length) {
       filterParam['gender'] = selectedGender[0];
     }
@@ -168,7 +167,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
       const q = sanitizeText(text);
       setIsNoApiCall(false);
       setSearchText(q);
-      setDebouncedSearchText(q)
+      setDebouncedSearchText(q);
     }
   };
 
@@ -207,7 +206,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
             <ProfileStatusCard
               item={changeFriendObj(
                 item,
-                getStatusNameById(0),  // No Status
+                getStatusNameById(0), // No Status
                 true,
               )}
               onCardPress={() => openUserDetails(item)}
@@ -235,13 +234,8 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
     setIsVisiblePlayerFilter(false);
     const filterParam = getFilterParams();
     setFilterParams(prev => {
-      return {...prev, ...filterParam}
-    })
-  };
-
-  const handleSliderValue = (value: number): void => {
-    setSliderValue(value);
-    setSliderValueToDropdown(value);
+      return { ...prev, ...filterParam };
+    });
   };
 
   const manualInvite = (email: string) => {
@@ -296,17 +290,7 @@ const FriendsFeed = ({ setSliderValueToDropdown }: FindNewFriendsProps) => {
           <SignUpModal handleClose={() => setShowGuestModal(false)} />
         ) : null}
         {isVisiblePlayerFilter ? (
-          <FriendsFilter
-            sliderValue={sliderValue}
-            setSliderValue={handleSliderValue}
-            handleClose={handleClose}
-            selectedGender={selectedGender}
-            setSelectedGender={setSelectedGender}
-            selectedAgeRange={ageRange}
-            setAgeRange={setAgeRange}
-            selectedRatingRange={ratingRange}
-            setRatingRange={setRatingRange}
-          />
+          <FindFriendsFilter handleClose={handleClose} />
         ) : null}
       </View>
       <InviteManuallyModal

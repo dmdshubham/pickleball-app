@@ -705,6 +705,9 @@ export enum SliceNames {
   tinyUrl = 'tinyUrl',
   gameFilters = 'gameFilters',
   courtsFilters = 'courtsFilters',
+  friendsFilters = 'friendsFilters',
+  friendsLookingFilters = 'friendsLookingFilters',
+  findFriendsFilters = 'findFriendsFilters',
 }
 
 export enum GameType {
