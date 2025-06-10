@@ -1,6 +1,7 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { optOutPlayerCall } from '@apis/Services/bracketApiService';
+import { postOptOutMatchBenchPlayer } from '@redux/reducers/bracketsSlice';
 import { OptOutBodyTypes } from '@screens/BracketBuilder/BracketPools/types';
 import { useState } from 'react';
 
@@ -22,7 +23,13 @@ const useOptOutPlayerPool = () => {
     return null;
   };
 
-  return { optOutResponse, setOptOutResponse, loading, optOutPlayer };
+  return {
+    optOutResponse,
+    setOptOutResponse,
+    loading,
+    optOutPlayer,
+    postOptOutMatchBenchPlayer,
+  };
 };
 
 export default useOptOutPlayerPool;
