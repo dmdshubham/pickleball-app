@@ -80,15 +80,6 @@ const handleRequest = async (
             ToastEnumType.modal,
           )
         : null;
-    } else if (error?.error === ErrorKey.INVALID_INPUT) {
-      count == CountInt.count1
-        ? ShowGlobalToast(
-            API_ERROR_RESPONSE.INVALID_INPUT_MESSAGE,
-            ToastEnumType.error,
-            TimeInSeconds.TIME_1000,
-            ToastEnumType.modal,
-          )
-        : null;
     } else {
       count === CountInt.count1 ? handleError(error) : null;
     }
