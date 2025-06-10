@@ -33,7 +33,7 @@ import {
   TimeInSeconds,
   ToastEnumType,
 } from '@constants/common';
-import FindFriendsFilter from '@components/Filters/FindFriendsFilter';
+import FriendsFilter from '@components/Filters/FriendsFilter';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useFollowUser from '@redux/hooks/useFollowUser';
 import Text from '@components/Text';
@@ -290,7 +290,7 @@ const FriendsFeed = () => {
           <SignUpModal handleClose={() => setShowGuestModal(false)} />
         ) : null}
         {isVisiblePlayerFilter ? (
-          <FindFriendsFilter handleClose={handleClose} />
+          <FriendsFilter handleClose={handleClose} type={'findFriends'} />
         ) : null}
       </View>
       <InviteManuallyModal
