@@ -37,7 +37,6 @@ import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import CustomMap from '@components/CustomMap';
-import FriendsLookingFilter from '@components/Filters/FriendsLookingFilter';
 import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters';
 
@@ -332,11 +331,10 @@ const LookingToPlay = ({
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
       ) : null}
       {isVisiblePlayerFilter ? (
-        !isFriendsLookingToPlay ? (
-          <FriendsFilter handleClose={handleClose} />
-        ) : (
-          <FriendsLookingFilter handleClose={handleClose} />
-        )
+        <FriendsFilter
+          handleClose={handleClose}
+          type={!isFriendsLookingToPlay ? 'friends' : 'lookingToPlay'}
+        />
       ) : null}
       <AlertModal
         isSheetVisible={isShowConfirmation}

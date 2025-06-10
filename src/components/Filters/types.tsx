@@ -50,6 +50,7 @@ export interface SkillRatingProps {
 
 export interface FriendsFiltersProps {
   handleClose: () => void;
+  type: 'friends' | 'lookingToPlay' | 'findFriends';
 }
 
 export interface FilterHeaderProps {
