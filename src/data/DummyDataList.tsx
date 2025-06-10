@@ -1496,36 +1496,38 @@ export const leaderBoardTitles = [
   },
 ];
 
-export const finalStandingsColumnTitles = [
-  {
-    id: 1,
-    title: 'Labels.scramble.Pool',
-  },
-  {
-    id: 2,
-    title: 'Labels.scramble.W%',
-  },
-  {
-    id: 3,
-    title: 'Labels.scramble.WL',
-  },
-  {
-    id: 4,
-    title: 'Labels.scramble.H2H',
-  },
-  {
-    id: 5,
-    title: 'Labels.scramble.PD%',
-  },
-  {
-    id: 6,
-    title: 'Labels.scramble.H2H%',
-  },
-  {
-    id: 7,
-    title: 'Labels.scramble.EA',
-  },
-];
+export const getFinalStandingsColumnTitles = (isKotcDupr: boolean) => {
+  return [
+    {
+      id: 1,
+      title: !isKotcDupr ? 'Labels.scramble.CPts' : 'Labels.scramble.Pool',
+    },
+    {
+      id: 2,
+      title: 'Labels.scramble.W%',
+    },
+    {
+      id: 3,
+      title: 'Labels.scramble.WL',
+    },
+    {
+      id: 4,
+      title: 'Labels.scramble.H2H',
+    },
+    {
+      id: 5,
+      title: 'Labels.scramble.PD%',
+    },
+    {
+      id: 6,
+      title: 'Labels.scramble.H2H%',
+    },
+    {
+      id: 7,
+      title: 'Labels.scramble.EA',
+    },
+  ];
+}
 
 export const finalStandingTableDataArray = [
   {

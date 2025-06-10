@@ -28,6 +28,9 @@ import {
   postAddRecordGamePlayer,
   postCompleteRecordGameDay,
   postUpdateRecordGameMatchScore,
+  startNextKotcRound,
+  deleteLastKotcRound,
+  startKotcDuprMatch,
 } from '@apis/Services/bracketApiService';
 import {
   UpdateScoreForMatesApiParams,
@@ -481,7 +484,42 @@ export const fetchPickleBallPlayers = createAsyncThunk(
     }
   },
 );
-
+export const startAnotherKotcRound = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/startAnotherKotcRound`,
+  async (game_day_id: string, { rejectWithValue }) => {
+    try {
+      const response = await startNextKotcRound(game_day_id);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.NEXT_KOTC_ROUND);
+      return rejectWithValue(error);
+    }
+  },
+);
+export const deletePreviousKotcRound = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/deletePreviousKotcRound`,
+  async (game_day_id: string, { rejectWithValue }) => {
+    try {
+      const response = await deleteLastKotcRound(game_day_id);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.DELETE_LAST_KOTC_ROUND);
+      return rejectWithValue(error);
+    }
+  },
+);
+export const getKotcDuprMatchList = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/deletePreviousKotcRound`,
+  async (game_day_id: string, { rejectWithValue }) => {
+    try {
+      const response = await startKotcDuprMatch(game_day_id);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_KOTC_DUPR_MATCHES);
+      return rejectWithValue(error);
+    }
+  },
+);
 const bracketsSlice = createSlice({
   name: SliceNames.editPickupGameDetails,
   initialState: bracketInitialState,

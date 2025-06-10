@@ -352,6 +352,7 @@ const EditableScoreCard = React.forwardRef(
                   content={topLeftText}
                   fontFamily={Fonts.workSansMedium}
                   fontSize={FontSizes.fontSmall4}
+                  lineHeight={Spacing.large2}
                   style={editableScoreCardStyles.topLeftTextStyle}
                   color={Color.white}
                 />

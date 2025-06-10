@@ -11,13 +11,12 @@ import { leaderBoardStyles } from '@screens/BracketBuilder/styles';
 import { LeaderBoardTableEnums, SignEnum } from '@enums/ENUM';
 import { RenderLeaderBoardItemProps } from '@screens/BracketBuilder/types';
 import {
-  finalStandingsColumnTitles,
+  getFinalStandingsColumnTitles,
   finalStandingTableDataArray,
 } from '../../../../data/DummyDataList';
 import { LeaderBoardPlayer } from '../LeaderBoardPlayer';
 import { CellTextComponent } from '../LeaderBoardCellText';
 import { styles } from './styles';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 interface FinalStandingTableProps {
   data?: {
@@ -33,11 +32,13 @@ interface FinalStandingTableProps {
     stat7?: number;
   }[];
   onPressColumnTitle: (val: string) => void;
+  isKotcDupr?: boolean;
 }
 
 const FinalStandingTable: React.FC<FinalStandingTableProps> = ({
   data,
   onPressColumnTitle,
+  isKotcDupr,
 }) => {
   const maxWidthsRef = useRef<{ [key: string]: number }>({});
   const [maxWidths, setMaxWidths] = useState<{ [key: string]: number }>({});
@@ -59,6 +60,8 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({
     const offsetX = event.nativeEvent.contentOffset.x;
     setHideProfile(offsetX > CountInt.count10); // Hide profile when scrolled left
   };
+
+  const finalStandingsColumnTitles = getFinalStandingsColumnTitles(isKotcDupr);
 
   const pointsListHeaderComponent = () => {
     return (
