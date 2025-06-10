@@ -774,7 +774,6 @@ export const editableScoreCardStyles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
-    marginVertical: Spacing.medium4,
     zIndex: zIndex.zIndex1000,
   },
   contentAlignment: {
@@ -1197,7 +1196,7 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   completeButtonStyle: {
     position: Position.absolute,
-    bottom: rh(Spacing.spacing88),
+    bottom: Spacing.small5,
     alignSelf: Alignment.center,
   },
   pointsListStyle: {

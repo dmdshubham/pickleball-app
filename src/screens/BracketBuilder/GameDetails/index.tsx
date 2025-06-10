@@ -471,7 +471,9 @@ const GameDetails = () => {
           onPressUpdate={() => {
             _handleOnPressUpdate(false);
           }}
-          isShowUpdateButton={!isGameDayStarted && !isGameOptInOrCreated}
+          isShowUpdateButton={
+            !isGameDayStarted && !isGameOptInOrCreated && !isGameDayCompleted
+          }
         />
       );
     }

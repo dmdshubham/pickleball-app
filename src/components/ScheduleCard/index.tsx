@@ -11,9 +11,8 @@ import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import PrivetGameIcon from '@assets/images/privetGameIcon';
 import Text from '@components/Text';
-import { CountInt, Spacing } from '@constants/common';
-import { getGameIcon } from '@screens/HomeFeed/UpcomingGames/GameItem/GameItem';
-import { getPickupGameFormat } from '@utils/commonUtils';
+import { CountInt } from '@constants/common';
+import { checkIcon } from '@screens/BracketBuilder/MyGames/common';
 
 const ScheduleCard: React.FC<Game> = item => {
   const date = moment.utc(item?.start_time).format('D');
@@ -63,9 +62,10 @@ const ScheduleCard: React.FC<Game> = item => {
               <PrivetGameIcon />
             </View>
           ) : null}
-          {getGameIcon(
-            getPickupGameFormat(item?.game_format_id),
-            Spacing.large3,
+          {checkIcon(
+            item?.game_format_id,
+            item?.category_id,
+            item?.format_id ?? 0,
           )}
         </View>
       </View>

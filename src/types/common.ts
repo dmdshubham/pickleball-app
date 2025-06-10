@@ -109,7 +109,7 @@ export interface CustomMapProps extends MapViewProps {
   setLocation?: () => void;
   handleLocationSelect?: () => void;
   type?: string;
-  mapStyle?: MapViewProps['style']
+  mapStyle?: MapViewProps['style'];
 }
 
 export interface DropDownListProps {
@@ -590,7 +590,7 @@ export interface GetPickupGameResponseTypes {
     user_status: string;
     is_waiting: boolean;
   }[];
-  location_details:GroupLocation
+  location_details: GroupLocation;
 }
 
 export interface EditPickupGameSuccessTypes {
@@ -672,6 +672,7 @@ export interface MatchesPoolsIdPropsType {
     pool_id: string;
     team_size: number;
     title: string;
+    is_bench?: boolean;
   }[];
 }
 export interface PoolMatchesPropTypes {
@@ -1166,4 +1167,138 @@ export interface PendingResultMatchModalItem {
   scores: number[][];
   team1: TeamPlayer[];
   team2: TeamPlayer[];
+}
+
+export interface KotcAndDuprMatchesResponseProps {
+  total_records: number;
+  remaining_matches: number;
+  current_page: number;
+  page_size: number;
+  next_page: string;
+  prev_page: string;
+  results: {
+    round_matches: {
+      string: KotcDuprMatchListProps[];
+    };
+    round_bench: KotcDuprBenchPlayerProps;
+  };
+}
+
+export interface KotcDuprMatchListProps {
+  match_uuid: string;
+  server: number;
+  match_status: number;
+  match_completed_type: number;
+  winner: number;
+  current_game: number;
+  team_one_game_one_score: number;
+  team_one_game_two_score: number;
+  team_one_game_three_score: number;
+  team_one_game_four_score: number;
+  team_one_game_five_score: number;
+  team_two_game_one_score: number;
+  team_two_game_two_score: number;
+  team_two_game_three_score: number;
+  team_two_game_four_score: number;
+  team_two_game_five_score: number;
+  bracket_format_title: string;
+  match_number: number;
+  round_number: number;
+  format_title: string;
+  team_one_player_one_uuid: string;
+  team_one_player_two_uuid: string;
+  team_two_player_one_uuid: string;
+  team_two_player_two_uuid: string;
+  game_one_status: number;
+  game_two_status: number;
+  game_three_status: number;
+  game_four_status: number;
+  game_five_status: number;
+  game_one_end_date: null | string;
+  game_two_end_date: null | string;
+  game_three_end_date: null | string;
+  game_four_end_date: null | string;
+  game_five_end_date: null | string;
+  score_format_uuid: string;
+  team_one_player_one_country: string;
+  team_one_player_two_country: string;
+  team_two_player_one_country: string;
+  team_two_player_two_country: string;
+  team_one_player_one_first_name: string;
+  team_one_player_two_first_name: string;
+  team_two_player_one_first_name: string;
+  team_two_player_two_first_name: string;
+  team_one_player_one_last_name: string;
+  team_one_player_two_last_name: string;
+  team_two_player_one_last_name: string;
+  team_two_player_two_last_name: string;
+  team_one_player_one_picture: string;
+  team_one_player_two_picture: string;
+  team_two_player_one_picture: string;
+  team_two_player_two_picture: string;
+  team_one_uuid: string;
+  team_two_uuid: string;
+  team_one_b_uuid: string;
+  team_two_b_uuid: string;
+}
+export interface KotcDuprPoolItemProps {
+  uuid: string;
+  title: string;
+  format_id: number;
+  score_format_id: number;
+  bracket_format_id: number;
+  bracket_level_id: number;
+  player_group_id: number;
+  pickup_games_game_day_uuid: string;
+  event_uuid: string;
+  league_session_uuid: string;
+  team_league_season_division_uuid: string;
+  pool_weight: number;
+  num_players_moving_forward: number;
+  num_consolidation_teams: null;
+  est_min_per_match: null;
+  timeouts_per_match: null;
+  timeout_length_in_min: null;
+  rotate_after_points_score: false;
+  is_bench: true;
+  is_playoff: false;
+  is_consolidation: false;
+  is_rally_scoring: false;
+  player_count: number;
+  seq_no: number;
+  system_teams: {
+    system_teams: KotcDuprBenchPlayerProps[];
+  };
+}
+export interface KotcDuprBenchPlayerProps {
+  uuid: string;
+  player_one_uuid: string;
+  player_two_uuid: string;
+  ranking: string;
+  rating: number;
+  seed: number;
+  player_one_rank: number;
+  player_one_rating: number;
+  player_two_rank: number;
+  player_two_rating: number;
+  event_uuid: string;
+  tournament_uuid: string;
+  platform_id: string;
+  player_one_number_of_played_games: number;
+  player_two_number_of_played_games: number;
+  rating_games_played: number;
+  attendee_event_id_1: string;
+  attendee_event_id_2: string;
+  override_display_seed_number: number;
+  league_session_uuid: string;
+  pickup_games_game_day_uuid: string;
+  team_league_team_uuid: string;
+  player_one_profile_image: string;
+  player_one_first_name: string;
+  player_one_last_name: string;
+  player_one_handle: string;
+  player_two_profile_image: string;
+  player_two_first_name: string;
+  player_two_last_name: string;
+  player_two_handle: string;
 }

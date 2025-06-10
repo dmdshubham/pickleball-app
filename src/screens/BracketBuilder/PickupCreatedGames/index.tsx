@@ -47,10 +47,7 @@ import {
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { GameInfoStyles } from '../GameDetails/styles';
 import { GetPickupGameTypes } from '../../../types/common';
-import {
-  tabsWithRoundRobin,
-  tabsWithKingOfCourt,
-} from '../../../data/DummyDataList';
+import { tabsWithRoundRobin } from '../../../data/DummyDataList';
 import { bracketBuilderStyles } from '../styles';
 import { GameDayTypeProps, PickupCreatedGamesParams, TabId } from '../types';
 import BracketPools from '../BracketPools';
@@ -61,9 +58,9 @@ import MatchesList from '../KingOfCourt/MatchesList';
 import FinalStandings from '../FinalStandings';
 import Header from '@components/Header';
 import { styles } from './styles';
-import globalStyles from '@styles/globalStyles';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import KotcDuprMatches from '../KotcDuprMatches';
 
 const PickupCreatedGames = () => {
   const navigation = useNavigation();
@@ -140,7 +137,6 @@ const PickupCreatedGames = () => {
           const response = res.payload as GameDayTypeProps;
           const newStatus = response.Status;
           const newPlayerCount = response.player_count;
-
           if (
             prevStatusRef.current !== newStatus ||
             prevPlayerCountRef.current !== newPlayerCount
@@ -148,7 +144,7 @@ const PickupCreatedGames = () => {
             prevStatusRef.current = newStatus;
             prevPlayerCountRef.current = newPlayerCount;
             getFilteredTabs(response);
-            setActiveGameDayData(response); // update state only if status changed
+            setActiveGameDayData(response);
           }
         }
       } catch (error) {
@@ -200,8 +196,8 @@ const PickupCreatedGames = () => {
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             let response = res.payload as GameDayTypeProps;
-            getFilteredTabs(response);
             setActiveGameDayData(response);
+            getFilteredTabs(response);
           }
         })
         .finally(() => setIsLoading(false));
@@ -256,6 +252,9 @@ const PickupCreatedGames = () => {
     dispatch(setActiveMatchPoolIndex(CountInt.count0));
   };
 
+  const isKotcDuprMatch =
+    gameFormatId === CountInt.count2 || gameFormatId === CountInt.count1;
+
   const renderTabContent = () => {
     switch (activeTabId) {
       case BracketBuilderEnum.PLAYERS:
@@ -305,16 +304,36 @@ const PickupCreatedGames = () => {
           );
         }
       case BracketBuilderEnum.MATCHES:
-        return (
-          <MatchesList
-            pickupGameInfo={pickupGameData}
-            isOrganizer={isOrganiser || userData?.role_permissions?.PBGO_ADMIN}
-            gameDayId={activeGameDayData?.UUID}
-            gameId={gameId}
-            setActiveTabId={setActiveTabId}
-            setGameDayData={setActiveGameDayData}
-          />
-        );
+        if (
+          gameFormatId === CountInt.count2 ||
+          gameFormatId === CountInt.count1
+        ) {
+          return (
+            <MatchesList
+              pickupGameInfo={pickupGameData}
+              isOrganizer={
+                isOrganiser || userData?.role_permissions?.PBGO_ADMIN
+              }
+              gameDayId={activeGameDayData?.UUID}
+              gameId={gameId}
+              setActiveTabId={setActiveTabId}
+              setGameDayData={setActiveGameDayData}
+            />
+          );
+        } else {
+          return (
+            <KotcDuprMatches
+              pickupGameInfo={pickupGameData}
+              isOrganizer={
+                isOrganiser || userData?.role_permissions?.PBGO_ADMIN
+              }
+              gameDayId={activeGameDayData?.UUID}
+              gameId={gameId}
+              setActiveTabId={setActiveTabId}
+              setGameDayData={setActiveGameDayData}
+            />
+          );
+        }
       case BracketBuilderEnum.STATS:
         return (
           <LeaderBoard
@@ -325,7 +344,15 @@ const PickupCreatedGames = () => {
           />
         );
       case BracketBuilderEnum.FINAL:
-        return <FinalStandings gameDayId={activeGameDayData?.UUID} />;
+        return (
+          <FinalStandings
+            isOrganizer={isOrganiser || userData?.role_permissions?.PBGO_ADMIN}
+            gameDayId={activeGameDayData?.UUID}
+            gameId={gameId}
+            isKotcDuprMatch={isKotcDuprMatch}
+            setActiveTabId={setActiveTabId}
+          />
+        );
       default:
         return null;
     }
@@ -369,25 +396,55 @@ const PickupCreatedGames = () => {
         );
       }
       if (activeGameDayData?.Status === PickupGameStatusType.MatchStarted) {
-        filteredTabs = filteredTabs.filter(
-          tab =>
-            ![
-              pickupGameTabs.invite,
-              pickupGameTabs.players,
-              pickupGameTabs.pools,
-              pickupGameTabs.final,
-            ].includes(tab.id),
-        );
+        filteredTabs = !isKotcDuprMatch
+          ? filteredTabs
+              .filter(
+                tab =>
+                  ![
+                    pickupGameTabs.invite,
+                    pickupGameTabs.players,
+                    pickupGameTabs.pools,
+                    pickupGameTabs.stats,
+                  ].includes(tab.id),
+              )
+              .map(tab => {
+                if (tab.id === pickupGameTabs.final) {
+                  return {
+                    ...tab,
+                    label: 'Labels.brackets.leaderBoard',
+                  };
+                }
+                return tab;
+              })
+          : filteredTabs.filter(
+              tab =>
+                ![
+                  pickupGameTabs.invite,
+                  pickupGameTabs.players,
+                  pickupGameTabs.pools,
+                  pickupGameTabs.final,
+                ].includes(tab.id),
+            );
       }
       if (activeGameDayData?.Status === PickupGameStatusType.GameComplete) {
-        filteredTabs = filteredTabs.filter(
-          tab =>
-            ![
-              pickupGameTabs.invite,
-              pickupGameTabs.pools,
-              pickupGameTabs.players,
-            ].includes(tab.id),
-        );
+        filteredTabs = !isKotcDuprMatch
+          ? filteredTabs.filter(
+              tab =>
+                ![
+                  pickupGameTabs.invite,
+                  pickupGameTabs.pools,
+                  pickupGameTabs.players,
+                  pickupGameTabs.stats,
+                ].includes(tab.id),
+            )
+          : filteredTabs.filter(
+              tab =>
+                ![
+                  pickupGameTabs.invite,
+                  pickupGameTabs.pools,
+                  pickupGameTabs.players,
+                ].includes(tab.id),
+            );
       }
       setFilteredRoundRobinTabs(filteredTabs);
     } else {
@@ -442,26 +499,56 @@ const PickupCreatedGames = () => {
         setFilteredRoundRobinTabs(filteredTabs);
       }
       if (activeGameDayData?.Status === PickupGameStatusType.MatchStarted) {
-        filteredTabs = filteredTabs.filter(
-          tab =>
-            ![
-              pickupGameTabs.players,
-              pickupGameTabs.pools,
-              pickupGameTabs.invite,
-              pickupGameTabs.final,
-            ].includes(tab.id),
-        );
+        filteredTabs = !isKotcDuprMatch
+          ? filteredTabs
+              .filter(
+                tab =>
+                  ![
+                    pickupGameTabs.players,
+                    pickupGameTabs.pools,
+                    pickupGameTabs.invite,
+                    pickupGameTabs.stats,
+                  ].includes(tab.id),
+              )
+              .map(tab => {
+                if (tab.id === pickupGameTabs.final) {
+                  return {
+                    ...tab,
+                    label: 'Labels.brackets.leaderBoard',
+                  };
+                }
+                return tab;
+              })
+          : filteredTabs.filter(
+              tab =>
+                ![
+                  pickupGameTabs.players,
+                  pickupGameTabs.pools,
+                  pickupGameTabs.invite,
+                  pickupGameTabs.final,
+                ].includes(tab.id),
+            );
         setFilteredRoundRobinTabs(filteredTabs);
       }
       if (activeGameDayData?.Status === PickupGameStatusType.GameComplete) {
-        filteredTabs = filteredTabs.filter(
-          tab =>
-            ![
-              pickupGameTabs.invite,
-              pickupGameTabs.pools,
-              pickupGameTabs.players,
-            ].includes(tab.id),
-        );
+        filteredTabs = !isKotcDuprMatch
+          ? filteredTabs.filter(
+              tab =>
+                ![
+                  pickupGameTabs.invite,
+                  pickupGameTabs.pools,
+                  pickupGameTabs.players,
+                  pickupGameTabs.stats,
+                ].includes(tab.id),
+            )
+          : filteredTabs.filter(
+              tab =>
+                ![
+                  pickupGameTabs.invite,
+                  pickupGameTabs.pools,
+                  pickupGameTabs.players,
+                ].includes(tab.id),
+            );
         setFilteredRoundRobinTabs(filteredTabs);
       }
     }

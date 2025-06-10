@@ -404,9 +404,10 @@ const BracketCourtList = ({
           gameDayData?.Status == PickupGameStatusType.GameComplete
         }
         hideOptOutOption={
-          gameDayData?.Status == PickupGameStatusType.GameComplete ||
-          gameDayData?.Status == PickupGameStatusType.MatchStarted ||
-          !canRemovePlayer(gameFormatTypeId, item, userData)
+          item?.pool !== BracketBuilderEnum.BENCH &&
+          (gameDayData?.Status == PickupGameStatusType.GameComplete ||
+            gameDayData?.Status == PickupGameStatusType.MatchStarted ||
+            !canRemovePlayer(gameFormatTypeId, item, userData))
         }
       />
     );
