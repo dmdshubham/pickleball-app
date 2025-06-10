@@ -27,6 +27,9 @@ import { FindFriendIcon } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
+import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
+import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters';
+import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -41,10 +44,11 @@ const ExploreFeed = ({ route }) => {
   const isFocused = useIsFocused();
   useFetchLocation({ setLocation });
 
-  const radius = MapRadius;
-  const [sliderValue, setSliderValue] = useState<number>(radius);
   const { sliderValue: gameSliderValue } = useGameFilters();
   const { sliderValue: courtSliderValue } = useCourtsFilters();
+  const { sliderValue: friendsSliderValue } = useFriendsFilters();
+  const { sliderValue: friendsLookingSliderValue } = useFriendsLookingFilters();
+  const { sliderValue: findFriendsSliderValue } = useFindFriendsFilters();
   const isGuestLogin = isGuestUser();
   const [exploreCourtDropdownOptions, setExploreCourtDropdownOptions] =
     useState<DropdownItemProps[]>([]);
@@ -96,14 +100,25 @@ const ExploreFeed = ({ route }) => {
     var exploreCourtDropdown = [
       gameTab(gameSliderValue ?? MapRadius),
       clubAndCourtsTab(courtSliderValue ?? MapRadius),
-      lookingToPlayTab(sliderValue ?? MapRadius),
+      lookingToPlayTab(friendsSliderValue ?? MapRadius),
     ];
     if (!isGuestLogin) {
-      exploreCourtDropdown.push(friendsTab(sliderValue ?? MapRadius));
-      exploreCourtDropdown.push(findFriendsTab(sliderValue ?? MapRadius));
+      exploreCourtDropdown.push(
+        friendsTab(friendsLookingSliderValue ?? MapRadius),
+      );
+      exploreCourtDropdown.push(
+        findFriendsTab(findFriendsSliderValue ?? MapRadius),
+      );
     }
     setExploreCourtDropdownOptions(exploreCourtDropdown);
-  }, [sliderValue, MapRadius, gameSliderValue, courtSliderValue]);
+  }, [
+    MapRadius,
+    gameSliderValue,
+    courtSliderValue,
+    friendsSliderValue,
+    friendsLookingSliderValue,
+    findFriendsSliderValue,
+  ]);
 
   const navigation = useNavigation();
 
@@ -116,7 +131,6 @@ const ExploreFeed = ({ route }) => {
       fetchLocation();
       return () => {
         setSelectedOption(null);
-        setSliderValue(null);
         setIsSelectedOptionSet(true);
         navigation.setParams({ tabName: undefined });
         navigation.setParams({ isUser: undefined });
@@ -189,21 +203,11 @@ const ExploreFeed = ({ route }) => {
           />
         );
       case Labels.exploreScreen.LookingToPlay:
-        return (
-          <LookingToPlay
-            isFriendsLookingToPlay={false}
-            setSliderValueToDropdown={setSliderValue}
-          />
-        );
+        return <LookingToPlay isFriendsLookingToPlay={false} />;
       case Labels.exploreScreen.FriendsLookingToPlay:
-        return (
-          <LookingToPlay
-            isFriendsLookingToPlay={true}
-            setSliderValueToDropdown={setSliderValue}
-          />
-        );
+        return <LookingToPlay isFriendsLookingToPlay={true} />;
       case Labels.exploreScreen.FindNewFriends:
-        return <FriendsFeed setSliderValueToDropdown={setSliderValue} />;
+        return <FriendsFeed />;
       default:
         break;
     }

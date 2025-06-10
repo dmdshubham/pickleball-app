@@ -19,7 +19,7 @@ import { Labels } from '@constants/labels';
 import { isGuestUser } from '@utils/authRoles';
 import SignUpModal from '@components/SignUpModal';
 import FriendsFilter from '@components/Filters/FriendsFilter';
-import { CourtViewType, SliderValues } from '@enums/ENUM';
+import { CourtViewType } from '@enums/ENUM';
 import { LookingToPlayProps } from './types';
 import { useFocusEffect } from '@react-navigation/native';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
@@ -37,12 +37,13 @@ import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import CustomMap from '@components/CustomMap';
-import { defaultGender } from '../../../data/DummyDataList';
+import FriendsLookingFilter from '@components/Filters/FriendsLookingFilter';
+import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
+import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters';
 
 // eslint-disable-next-line complexity
 const LookingToPlay = ({
   isFriendsLookingToPlay = false,
-  setSliderValueToDropdown,
 }: LookingToPlayProps) => {
   const [isListView, setIsListView] = useState<boolean>(true);
   const [location, setLocation] = useState(null);
@@ -55,19 +56,46 @@ const LookingToPlay = ({
     pageNum,
     loading,
   } = useFriendsPlay();
-  const [selectedGender, setSelectedGender] = useState<string[]>([defaultGender]);
-  const [ageRange, setAgeRange] = useState<number[]>([]);
-  const [ratingRange, setRatingRange] = useState<number[]>([]);
   const [searchText, setSearchText] = useState<string>('');
   const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
-  const [sliderValue, setSliderValue] = useState(SliderValues.DEFAULT);
+
   const hasPermission = useLocationPermission();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const isGuestLogin = isGuestUser();
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<boolean>(null);
   const { followUser } = useFollowUser();
+
+  const {
+    sliderValue: friendsSliderValue,
+    selectedGender: friendsSelectedGender,
+    ageRange: friendsAgeRange,
+    ratingRange: friendsRatingRange,
+  } = useFriendsFilters();
+
+  const {
+    sliderValue: friendsLookingSliderValue,
+    selectedGender: friendsLookingSelectedGender,
+    ageRange: friendsLookingAgeRange,
+    ratingRange: friendsLookingRatingRange,
+  } = useFriendsLookingFilters();
+
+  const sliderValue = !isFriendsLookingToPlay
+    ? friendsSliderValue
+    : friendsLookingSliderValue;
+
+  const selectedGender = !isFriendsLookingToPlay
+    ? friendsSelectedGender
+    : friendsLookingSelectedGender;
+
+  const ageRange = !isFriendsLookingToPlay
+    ? friendsAgeRange
+    : friendsLookingAgeRange;
+
+  const ratingRange = !isFriendsLookingToPlay
+    ? friendsRatingRange
+    : friendsLookingRatingRange;
 
   const openUserDetails = item => {
     if (isGuestLogin) {
@@ -85,10 +113,6 @@ const LookingToPlay = ({
 
   // Reset filter on screen change.
   useEffect(() => {
-    setSelectedGender([defaultGender]);
-    setAgeRange([]);
-    setRatingRange([]);
-    setSliderValue(SliderValues.DEFAULT);
     if (!isLocationFetching) {
       getFilteredPlayerLookingToPlay(CountInt.count1, true);
     }
@@ -131,11 +155,6 @@ const LookingToPlay = ({
         }, Timeout.Timeout700);
       }
     }
-  };
-
-  const handleSliderValue = (value: number): void => {
-    setSliderValue(value);
-    setSliderValueToDropdown(value);
   };
 
   const getFilterParams = () => {
@@ -187,13 +206,13 @@ const LookingToPlay = ({
     setIsVisiblePlayerFilter(false);
   };
 
-  const checkGuestLogin = (val : boolean) => {
+  const checkGuestLogin = (val: boolean) => {
     if (isGuestLogin) {
       setShowGuestModal(true);
     } else {
-      setIsShowConfirmation(val)
+      setIsShowConfirmation(val);
     }
-  }
+  };
 
   const handleGoToSetting = async () => {
     try {
@@ -313,17 +332,11 @@ const LookingToPlay = ({
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
       ) : null}
       {isVisiblePlayerFilter ? (
-        <FriendsFilter
-          sliderValue={sliderValue}
-          setSliderValue={handleSliderValue}
-          handleClose={handleClose}
-          selectedGender={selectedGender}
-          setSelectedGender={setSelectedGender}
-          selectedAgeRange={ageRange}
-          setAgeRange={setAgeRange}
-          selectedRatingRange={ratingRange}
-          setRatingRange={setRatingRange}
-        />
+        !isFriendsLookingToPlay ? (
+          <FriendsFilter handleClose={handleClose} />
+        ) : (
+          <FriendsLookingFilter handleClose={handleClose} />
+        )
       ) : null}
       <AlertModal
         isSheetVisible={isShowConfirmation}

@@ -87,6 +87,9 @@ import manualInviteSlice from '../../screens/UserProfile/reducers/manualInviteSl
 import tinyUrlSlice from './tinyUrlSlice';
 import gameFiltersSlice from './gameFilters';
 import courtsFiltersSlice from './courtsFilters';
+import friendsFiltersSlice from './friendsFilters';
+import friendsLookingFiltersSlice from './friendsLookingFilters';
+import findFriendsFiltersSlice from './findFriendsFilters';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -175,6 +178,9 @@ const appReducer = combineReducers({
   tinyUrl: tinyUrlSlice,
   gameFilters: gameFiltersSlice,
   courtsFilters: courtsFiltersSlice,
+  friendsFilters: friendsFiltersSlice,
+  friendsLookingFilters: friendsLookingFiltersSlice,
+  findFriendsFilters: findFriendsFiltersSlice,
 });
 
 const rootReducer = (state, action) => {
