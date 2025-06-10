@@ -1052,6 +1052,7 @@ export enum Flex {
   flex1 = 1,
   flex2 = 2,
   flex3 = 3,
+  flex10=10
 }
 
 export const DAYS_OF_WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
