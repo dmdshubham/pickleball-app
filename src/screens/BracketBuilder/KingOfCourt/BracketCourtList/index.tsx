@@ -356,7 +356,7 @@ const BracketCourtList = ({
           gameDayData?.Status == PickupGameStatusType.GameComplete ? (
             <View style={styles.borderView} />
           ) : null}
-          {item?.scoreFormatId ? (
+          {item?.scoreFormatId && item.pool != BracketBuilderEnum.BENCH ? (
             <>
               {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
               gameDayData?.Status == PickupGameStatusType.GameComplete ? (
@@ -462,7 +462,7 @@ const BracketCourtList = ({
     // Logic for : Check how many players in each pools is required.
     const poolPlayerCounts: Record<string, number> = {};
     userData.forEach(player => {
-      if (player.poolId) {
+      if (player.pool !== BracketBuilderEnum.BENCH && player.poolId) {
         poolPlayerCounts[player.poolId] =
           (poolPlayerCounts[player.poolId] || 0) + 1;
       }

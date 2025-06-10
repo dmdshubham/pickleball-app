@@ -101,6 +101,7 @@ const PickupCreatedGames = () => {
   >();
 
   const prevStatusRef = useRef<string | null>(null);
+  const prevPlayerCountRef = useRef<number | null>(null);
   const currentRouteName = useNavigationState(state => {
     const route = state.routes[state.index];
     return route.name;
@@ -138,9 +139,14 @@ const PickupCreatedGames = () => {
         if (res.meta.requestStatus === Status.FULLFILLED) {
           const response = res.payload as GameDayTypeProps;
           const newStatus = response.Status;
+          const newPlayerCount = response.player_count;
 
-          if (prevStatusRef.current !== newStatus) {
+          if (
+            prevStatusRef.current !== newStatus ||
+            prevPlayerCountRef.current !== newPlayerCount
+          ) {
             prevStatusRef.current = newStatus;
+            prevPlayerCountRef.current = newPlayerCount;
             getFilteredTabs(response);
             setActiveGameDayData(response); // update state only if status changed
           }
@@ -604,6 +610,7 @@ const PickupCreatedGames = () => {
                 activeGameDayData?.Status == PickupGameStatusType.PoolsCreated
               }
               isOrganiser={isOrganiser}
+              playerCount={activeGameDayData?.player_count}
             />
             {renderTabContent()}
           </View>

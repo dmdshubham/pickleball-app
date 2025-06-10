@@ -6,8 +6,12 @@ import {
   Alignment,
   Fonts,
   Height,
+  BorderWidth,
+  Dimension,
+  FlexDirection,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
+import { Overflow } from '@enums/ENUM';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -68,5 +72,36 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     buttonContainer: {
       marginBottom: Spacing.large2,
+    },
+    nameText: {
+      color: theme.colors.text,
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+    },
+    mobileText: {
+      color: Color.gray,
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+    },
+    imageWrapper: {
+      borderWidth: BorderWidth.extraSmall1,
+      borderColor: Color.white,
+      overflow: Overflow.HIDDEN,
+    },
+    defaultImage: {
+      alignItems: Alignment.center,
+      justifyContent: Alignment.center,
+      borderRadius: Dimension.xSmall3 / 2,
+      height: Dimension.xSmall3,
+      width: Dimension.xSmall3,
+      backgroundColor: Color.lightGrey,
+    },
+    contactView: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      marginTop: Spacing.large2,
+    },
+    marginLeftMedium3: {
+      marginLeft: Spacing.medium3,
     },
   });

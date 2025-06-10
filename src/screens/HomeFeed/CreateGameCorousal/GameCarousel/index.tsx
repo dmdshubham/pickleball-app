@@ -42,7 +42,8 @@ const GameCarousel = () => {
       {/* Progress Indicator */}
       <ProgressIndicator
         itemCount={schedulePickupGames.length}
-        activeIndex={activeIndex}
+        scrollX={scrollX}
+        snapInterval={SNAP_INTERVAL}
       />
 
       {/* Carousel */}

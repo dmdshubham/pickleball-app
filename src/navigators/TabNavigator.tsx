@@ -37,7 +37,6 @@ import { isiOS } from '@constants/platform';
 import { KeyboardShowEnum } from '@enums/ENUM';
 import BracketsNavigator from './BracketsNavigator';
 import MyScheduleScreen from '@screens/MySchedule';
-import MyGroupNavigator from './MyGroupNavigator';
 import { BottomFabBar } from 'rn-wave-bottom-bar';
 
 const Tab = createBottomTabNavigator();
@@ -198,6 +197,16 @@ const TabNavigator = () => {
             ),
             tabBarLabel: '',
           }}
+          listeners={({ navigation }) => ({
+            tabPress: e => {
+              e.preventDefault();
+              if (!userData) {
+                setShowSignUpModal(true)
+              } else {
+              navigation.navigate(SCHEDULE);
+              }
+            },
+          })}
         />
         <Tab.Screen
           name={BRACKET_PICKUP_PICKLEBALL}
