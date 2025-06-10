@@ -62,8 +62,24 @@ const handleRequest = async (
             ToastEnumType.modal,
           )
         : null;
+      } else if (error?.error === ErrorKey.INVALID_INPUT) {
+        count == CountInt.count1
+          ? ShowGlobalToast(
+              API_ERROR_RESPONSE.INVALID_INPUT_MESSAGE,
+              ToastEnumType.error,
+              TimeInSeconds.TIME_1000,
+              ToastEnumType.modal,
+            )
+          : null;
     } else if (apiError) {
-      count == CountInt.count1 ? handleError(error) : null;
+      count == CountInt.count1
+        ? ShowGlobalToast(
+            apiError,
+            ToastEnumType.error,
+            TimeInSeconds.TIME_1000,
+            ToastEnumType.modal,
+          )
+        : null;
     } else if (error?.error === ErrorKey.INVALID_INPUT) {
       count == CountInt.count1
         ? ShowGlobalToast(
@@ -74,14 +90,7 @@ const handleRequest = async (
           )
         : null;
     } else {
-      count === CountInt.count1
-        ? ShowGlobalToast(
-            errorMessage.INTERNAL_SERVER_ERROR,
-            ToastEnumType.error,
-            TimeInSeconds.TIME_1000,
-            ToastEnumType.modal,
-          )
-        : null;
+      count === CountInt.count1 ? handleError(error) : null;
     }
     throw error;
   }
