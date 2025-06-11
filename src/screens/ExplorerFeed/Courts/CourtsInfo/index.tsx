@@ -64,9 +64,7 @@ const CourtsInfo = () => {
     (state: RootState) => state.reducer?.getUserDetails,
   );
 
-  const hasUnlimitedAccess =
-    !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
-    !!userData?.role_permissions?.PBGO_ADMIN;
+  const hasUnlimitedAccess = !!userData?.role_permissions?.PBGO_ADMIN;
   const userName = `${userData?.first_name} ${userData?.last_name}`;
 
   const openPaywall = () => {
