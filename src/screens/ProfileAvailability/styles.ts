@@ -154,7 +154,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.center,
     },
     selectText: {
-      color: Color.dimGray,
+      color: Color.white,
       fontFamily: Fonts.interRegular,
       fontSize: FontSizes.fontMedium1,
     },

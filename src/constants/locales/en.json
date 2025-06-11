@@ -1152,7 +1152,8 @@
       "goToMatches": "Go to matches",
       "startPlaySetting": "Start play by setting {{pools}}",
       "bench": "Bench",
-      "leaderBoard": "Leaderboard"
+      "leaderBoard": "Leaderboard",
+      "twoPlayerRequired": "Each court must have 2 players for this game."
     },
     "toast": {
       "success": "Success",
