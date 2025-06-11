@@ -232,16 +232,10 @@ const EditableScoreCard = React.forwardRef(
       let teamBWins = CountInt.count0;
 
       updatedScores.forEach(score => {
-        if (
-          score.teamA >= Number(maxScore) ||
-          score.teamB >= Number(maxScore)
-        ) {
-          if (score.teamA > score.teamB && score.teamA >= Number(maxScore)) {
+        if (score.teamA > CountInt.count0 || score.teamB > CountInt.count0) {
+          if (score.teamA > score.teamB) {
             teamAWins++;
-          } else if (
-            score.teamB > score.teamA &&
-            score.teamB >= Number(maxScore)
-          ) {
+          } else if (score.teamB > score.teamA) {
             teamBWins++;
           }
         }
