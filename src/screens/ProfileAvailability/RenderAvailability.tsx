@@ -33,6 +33,8 @@ const RenderAvailability = (
   startTimeValue,
   endTimeValue,
   setAvailableDay,
+  setStartTimeValue,
+  setEndTimeValue,
 ) => {
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
@@ -80,14 +82,14 @@ const RenderAvailability = (
                       style={styles.label}
                       content={'Labels.setStatus.StartTime'}
                     />
-                    <TouchableOpacity style={styles.selectBox}>
+                    <View style={styles.selectBox}>
                       <Text
                         style={styles.selectText}
                         content={convertSingleTimeTo12HourFormat(
                           time?.time_from,
                         )}
                       />
-                    </TouchableOpacity>
+                    </View>
                   </View>
 
                   <View style={styles.column}>
@@ -95,12 +97,12 @@ const RenderAvailability = (
                       style={styles.label}
                       content={'Labels.setStatus.EndTime'}
                     />
-                    <TouchableOpacity style={styles.selectBox}>
+                    <View style={styles.selectBox}>
                       <Text
                         style={styles.selectText}
                         content={convertSingleTimeTo12HourFormat(time?.time_to)}
                       />
-                    </TouchableOpacity>
+                    </View>
                   </View>
 
                   <TouchableOpacity
@@ -165,6 +167,8 @@ const RenderAvailability = (
               <TouchableOpacity
                 onPress={() => {
                   setAvailableDay('');
+                  setStartTimeValue(null);
+                  setEndTimeValue(null);
                 }}
                 style={styles.deleteButton}>
                 <TrashIcon />

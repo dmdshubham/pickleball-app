@@ -5,7 +5,7 @@ import Text from '@components/Text';
 import TextWrapper from '@components/TextWrapper';
 import { commonStyles } from '@styles/globalStyles';
 import { ButtonRole, Percentages } from '@constants/common';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createStyles } from './styles';
 import { RenderSelectTimeProps } from '@types/common';
 import TimeComponent from '@components/TimeComponent';
@@ -44,14 +44,14 @@ const RenderSelectTime = ({
     }
     handleBackPress();
   };
+  useEffect(() => {
+    if (!isiOS && endTimeValue) {
+      handleSaveTime();
+    }
+  }, [endTimeValue]);
 
-  const handleConfirm = (
-    time: number,
-    setTimeVal: (time: number) => void,
-    isEnd?: boolean,
-  ) => {
+  const handleConfirm = (time: number, setTimeVal: (time: number) => void) => {
     setTimeVal(time);
-    isEnd ? handleSaveTime() : handleBackPress();
   };
   if (isiOS) {
     return (
@@ -129,7 +129,7 @@ const RenderSelectTime = ({
             <DateTimePickerModal
               isVisible={true}
               mode="time"
-              onConfirm={time => handleConfirm(time, setEndTimeValue, true)}
+              onConfirm={time => handleConfirm(time, setEndTimeValue)}
               onCancel={handleBackPress}
             />
           </View>
