@@ -444,7 +444,7 @@ const GameDetails = () => {
 
   const renderStatusComponent = () => {
     if (
-      routeFrom === BracketBuilderEnum.InviteCard &&
+      routeFrom === BracketBuilderEnum.InviteCard ||
       currentGameDay?.user_status === BracketBuilderEnum.PENDING
     ) {
       return (

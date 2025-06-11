@@ -1,21 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
+import { useSelector } from 'react-redux';
+import RNPusherPushNotifications from 'react-native-pusher-push-notifications';
+import Config from 'react-native-config';
+
 import AuthNavigator from './AuthNavigator';
 import AppNavigator from './AppNavigator';
+import GuestNavigator from './GuestNavigator';
+import NoInternet from '@screens/NoInternet';
+
 import { useConnection } from '@sendbird/uikit-react-native';
 import { navigationRef } from '../utils/navUtils';
 import { APP, AUTH, GUEST } from '@constants/screens';
-import { useSelector } from 'react-redux';
 import { AuthRoles } from '@enums/ENUM';
 import { getUserRole } from '@utils/authRoles';
-import GuestNavigator from './GuestNavigator';
 import { RootState } from '@redux/store';
 import { sentrySetUser } from '@analytics/sentryAnalytics';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import NoInternet from '@screens/NoInternet';
+import useAppState from '@hooks/useAppState';
+import { subscribeToInterest } from '@utils/pushNotificationUtils';
 import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
+import { handleNotification } from '@utils/notificationHandler';
+import { NotificationEvents } from '@constants/common';
 
 const RootStack = createStackNavigator();
 
@@ -27,6 +35,7 @@ const RootNavigator = () => {
   const { connect } = useConnection();
   // TODO: connect to sendbird User and fetch the data from API
   const userProps = useUserTrackingProps();
+  const appState = useAppState();
 
   useEffect(() => {
     const connectSendbird = () => {
@@ -43,8 +52,32 @@ const RootNavigator = () => {
     connectSendbird();
   }, [userData?.uuid, userData?.first_name, userData?.last_name]);
 
-  sentrySetUser(userData);
+  useEffect(() => {
+    sentrySetUser(userData);
+  }, [userData]);
+
   useDeepLinkHandler(); // NOTE : ADD DEEP LINKS INSIDE THIS HOOK ONLY DO NOT CREATE NEW HOOK AND CALL IT HERE.
+
+  useEffect(() => {
+    if (!userData?.uuid) return;
+  
+    RNPusherPushNotifications.setInstanceId(Config.BEAM_INSTANCE_ID);
+    RNPusherPushNotifications.on(NotificationEvents.REGISTERED, () => {
+      subscribeToInterest(userData.uuid);
+    });
+  
+    RNPusherPushNotifications.on(NotificationEvents.NOTIFICATION, (notification) =>
+      handleNotification(notification, appState)
+    );
+  
+    RNPusherPushNotifications.setOnSubscriptionsChangedListener((interests) => {
+      subscribeToInterest(interests);
+    });
+  
+    return () => {
+      RNPusherPushNotifications.setOnSubscriptionsChangedListener(null);
+    };
+  }, [userData?.uuid, appState]);
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {
@@ -76,4 +109,5 @@ const RootNavigator = () => {
     </NavigationContainer>
   );
 };
+
 export default RootNavigator;

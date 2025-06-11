@@ -1101,3 +1101,10 @@ export const SubscriptionType = {
   YEARLY: 'Yearly',
   MONTHLY_SMALL: 'Monthly',
 };
+
+export const NotificationEvents = {
+  REGISTERED: 'register',
+  NOTIFICATION: 'notification',
+  UNSUBSCRIBE: 'Unsubscribe',
+  SUBSCRIBE: 'Subscribe',
+};
