@@ -1108,3 +1108,5 @@ export const SubscriptionType = {
   YEARLY: 'Yearly',
   MONTHLY_SMALL: 'Monthly',
 };
+
+export const ErrorProfileAccess = 'This profile you are trying to view has requested to not be seen'
