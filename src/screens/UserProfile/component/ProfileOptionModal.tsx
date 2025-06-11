@@ -10,7 +10,11 @@ import { useTranslation } from 'react-i18next';
 import { CrossIcon, DefaultUserImg } from '@assets/images';
 import Palette from '@screens/Chats/theme/Palette';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
-import { getUserAddress, timeAgoShort } from '@utils/commonUtils';
+import {
+  extractAddress,
+  getUserAddress,
+  timeAgoShort,
+} from '@utils/commonUtils';
 
 const ProfileOptionModal = ({
   isSheetVisible,
@@ -75,18 +79,6 @@ const ProfileOptionModal = ({
     );
   };
 
-  const getAddress = () => {
-    const getFormattedAddress = (userInfo: any) => {
-      const address = getUserAddress(userInfo)
-      const time = selectedItem?.time_ago_hours
-        ? timeAgoShort(selectedItem?.time_ago_hours)
-        : 'now';
-
-      return address ? `${address} • ${time}` : time;
-    };
-    return getFormattedAddress(selectedItem)
-  };
-
   return (
     <CustomBottomSheet
       visible={isSheetVisible}
@@ -111,7 +103,7 @@ const ProfileOptionModal = ({
               style={styles.name}
               content={`${selectedItem?.first_name} ${selectedItem?.last_name}`}
             />
-            <Text content={getAddress()} />
+            <Text content={extractAddress(selectedItem)} />
           </View>
         </View>
         <TouchableOpacity onPress={() => setSheetVisible(false)}>
