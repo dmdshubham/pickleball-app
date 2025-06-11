@@ -49,12 +49,28 @@ const ScheduleCard: React.FC<Game> = item => {
     <TouchableOpacity style={styles.card} onPress={handleGoGameDetails}>
       <View style={styles.rowBetween}>
         <View style={styles.leftColumn}>
-          <Text style={styles.day} content={day} />
-          <Text style={styles.date} content={date} />
+          <Text
+            style={styles.day}
+            content={day}
+            numberOfLines={CountInt.count1}
+          />
+          <Text
+            style={styles.date}
+            content={date}
+            numberOfLines={CountInt.count1}
+          />
         </View>
         <View style={styles.middleColumn}>
-          <Text content={item?.game_name} style={styles.gameName} />
-          <Text content={item?.location} style={styles.location} />
+          <Text
+            content={item?.game_name}
+            style={styles.gameName}
+            numberOfLines={CountInt.count1}
+          />
+          <Text
+            content={item?.location}
+            style={styles.location}
+            numberOfLines={CountInt.count1}
+          />
         </View>
         <View style={styles.lockIconView}>
           {item?.is_private ? (
@@ -65,20 +81,36 @@ const ScheduleCard: React.FC<Game> = item => {
           {checkIcon(
             item?.game_format_id,
             item?.category_id,
-            item?.format_id ?? 0,
+            item?.format_id ?? CountInt.count0,
           )}
         </View>
       </View>
 
       <View style={styles.detailsRow}>
         <View style={styles.timeColumn}>
-          <Text content={time} style={styles.time} />
+          <Text
+            content={time}
+            style={styles.time}
+            numberOfLines={CountInt.count2}
+          />
         </View>
         <View style={styles.organizerColumn}>
-          <Text content={organizer} style={styles.organizer} />
-          <Text content={Labels.myAccount.organizer} style={styles.label} />
+          <Text
+            content={organizer}
+            style={styles.organizer}
+            numberOfLines={CountInt.count1}
+          />
+          <Text
+            content={Labels.myAccount.organizer}
+            style={styles.label}
+            numberOfLines={CountInt.count1}
+          />
         </View>
-        <Text content={item?.status} style={styles.status} />
+        <Text
+          content={item?.status}
+          style={styles.status}
+          numberOfLines={CountInt.count1}
+        />
       </View>
     </TouchableOpacity>
   );

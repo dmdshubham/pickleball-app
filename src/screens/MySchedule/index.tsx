@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import {
   View,
   SectionList,
@@ -14,7 +14,13 @@ import styles from './styles';
 import { Labels } from '@constants/labels';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useSchedule } from '@redux/hooks/useSchedule';
-import { Color, CountInt, LoaderSize, PointValue } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  LoaderSize,
+  PointValue,
+  Timeout,
+} from '@constants/common';
 import NoDataComponent from '@components/NoDataComponent';
 import Text from '@components/Text';
 import { Game, Section } from './Types';
@@ -22,10 +28,15 @@ import { useFocusEffect } from '@react-navigation/native';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
+const SCROLL_LIMIT = CountInt.count20;
+const MAX_SCROLL_LIMIT = CountInt.count20;
+const WINDOW_SIZE = CountInt.count24;
 const SCROLL_EVENT_THROTTLE = CountInt.count16;
 const COUNT_ZERO = CountInt.count0;
 const COUNT_ONE = CountInt.count1;
 const COUNT_TWO = CountInt.count2;
+const ITEM_HEIGHT = CountInt.count145;
+const MINUS_ONE = CountInt.countMinus1;
 
 const MyScheduleScreen = () => {
   const {
@@ -42,10 +53,16 @@ const MyScheduleScreen = () => {
   const listRef = useRef<SectionList>(null);
   const scrollOffsetY = useRef(COUNT_ZERO);
 
+  const hasScrolled = useRef(false);
+  const today = new Date();
+
   useFocusEffect(
     useCallback(() => {
       loadMore();
-      return () => clearScheduleData();
+      return () => {
+        clearScheduleData();
+        hasScrolled.current = false;
+      };
     }, []),
   );
 
@@ -103,6 +120,34 @@ const MyScheduleScreen = () => {
     [],
   );
 
+  useEffect(() => {
+    scrollToCurrentDate();
+  }, [data]);
+
+  const scrollToCurrentDate = () => {
+    if (data?.length > COUNT_ZERO && !hasScrolled.current && listRef.current) {
+      const firstSection = data[COUNT_ZERO];
+      const todayStr = today.toISOString().split('T')[COUNT_ZERO];
+
+      const index = firstSection?.games?.findIndex(game =>
+        game?.start_time?.startsWith(todayStr),
+      );
+
+      if (index !== MINUS_ONE && listRef?.current) {
+        setTimeout(() => {
+          listRef?.current?.scrollToLocation({
+            sectionIndex: COUNT_ZERO,
+            itemIndex: index ?? COUNT_ZERO,
+            animated: true,
+            viewOffset: ITEM_HEIGHT,
+            viewPosition: COUNT_ZERO,
+          });
+          hasScrolled.current = true;
+        }, Timeout.timeoutHalfSec);
+      }
+    }
+  };
+
   return (
     <View style={EventTourneyStyles.container}>
       <CommonSafeAreaView style={EventTourneyStyles.container}>
@@ -122,7 +167,7 @@ const MyScheduleScreen = () => {
           contentContainerStyle={styles.contentContainerStyle}
           ItemSeparatorComponent={() => <View style={styles.separatorView} />}
           keyExtractor={(item, index) =>
-            `${item?.game_id}-${item?.game_day_id}`
+            `${item?.game_id}-${item?.game_day_id}-${item.format_id}-${index}`
           }
           renderItem={renderScheduleItem}
           ListEmptyComponent={() =>
@@ -149,10 +194,18 @@ const MyScheduleScreen = () => {
           }
           scrollEventThrottle={SCROLL_EVENT_THROTTLE}
           showsVerticalScrollIndicator={false}
-          stickySectionHeadersEnabled={false}
-          initialNumToRender={PAGE_LIMIT}
-          maxToRenderPerBatch={PAGE_LIMIT}
-          windowSize={PAGE_LIMIT}
+          stickySectionHeadersEnabled={true}
+          onScrollToIndexFailed={() => {
+            scrollToCurrentDate();
+          }}
+          getItemLayout={(data, index) => ({
+            length: ITEM_HEIGHT,
+            offset: ITEM_HEIGHT * index,
+            index,
+          })}
+          initialNumToRender={SCROLL_LIMIT}
+          maxToRenderPerBatch={MAX_SCROLL_LIMIT}
+          windowSize={WINDOW_SIZE}
         />
       </CommonSafeAreaView>
     </View>

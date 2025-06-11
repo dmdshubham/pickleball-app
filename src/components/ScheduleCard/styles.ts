@@ -15,6 +15,7 @@ export default StyleSheet.create({
   card: {
     backgroundColor: Color.jetBlack,
     padding: Spacing.medium4,
+    height: Height.height132,
   },
   rowBetween: {
     flexDirection: FlexDirection.row,
