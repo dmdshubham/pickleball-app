@@ -66,6 +66,8 @@ const ProfileAvailability = ({
 
   useEffect(() => {
     getData();
+    setStartTimeValue(null);
+    setEndTimeValue(null);
   }, [data, deleteData]);
 
   const handleBackPress = () => setSelectTimeVisible(false);
@@ -252,13 +254,19 @@ const ProfileAvailability = ({
               startTimeValue,
               endTimeValue,
               setAvailableDay,
+              setStartTimeValue,
+              setEndTimeValue,
             ),
           )}
         </ScrollView>
         <View style={[globalStyles.footer, styles.footerBg]}>
           {route?.params?.fromMyAccount ? null : (
             <OnboardingFooter
-              role={ButtonRole.primary}
+              role={
+                startTimeValue && endTimeValue
+                  ? ButtonRole.primary
+                  : ButtonRole.default
+              }
               onBackPress={() => {
                 fromAddAvailability ? handleClose && handleClose() : goBack();
               }}
@@ -272,6 +280,7 @@ const ProfileAvailability = ({
                 );
                 _handleNextPress();
               }}
+              isNextDisable={startTimeValue && endTimeValue ? false : true}
               backTitle={'Buttons.CANCEL'}
               nextTitle={'Buttons.SAVE'}
             />
