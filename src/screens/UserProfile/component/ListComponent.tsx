@@ -10,7 +10,7 @@ import { Image, View } from 'react-native';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import Text from '@components/Text';
 import Button from '@components/Button';
-import { getLocationAndTime } from '@utils/commonUtils';
+import { extractAddress } from '@utils/commonUtils';
 import TouchableOpacity from '@components/Touchable';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { push } from '@utils/navUtils';
@@ -57,10 +57,7 @@ const ListComponent = ({
           style={styles.textStyle}
           content={`${item.first_name} ${item.last_name}`}
         />
-        <Text
-          style={styles.locStyle}
-          content={getLocationAndTime(item)}
-        />
+        <Text style={styles.locStyle} content={extractAddress(item)} />
         <View style={[styles.btnContainer, { marginTop: Spacing.small2 }]}>
           <Button
             title={button1Title}

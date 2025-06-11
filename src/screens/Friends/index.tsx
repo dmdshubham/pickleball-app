@@ -39,7 +39,7 @@ import {
 import NoDataComponent from '@components/NoDataComponent';
 import { useIsFocused } from '@react-navigation/native';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
-import { getLocationAndTime } from '@utils/commonUtils';
+import { extractAddress } from '@utils/commonUtils';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 import { getFriendsCount } from './reducers/getFriendsCountSlice';
@@ -259,7 +259,7 @@ const Friends = () => {
             style={styles.name}
             content={`${item.first_name} ${item.last_name}`}
           />
-          <Text style={styles.details} content={getLocationAndTime(item)} />
+          <Text style={styles.details} content={extractAddress(item)} />
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => {
