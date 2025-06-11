@@ -14,10 +14,10 @@ import {
   Color,
   CountInt,
   Dimension,
+  ExpireLinkInTwoDays,
   Fonts,
   FontSizes,
   Length,
-  PointValue,
   Timeout,
 } from '@constants/common';
 import PaginationFooter from '@components/PaginationFooter';
@@ -37,19 +37,20 @@ import { sanitizeText } from '@screens/AddNewCourt/utils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import {
   fixUserDuprRating,
-  getCurrentPosition,
   getUserAddress,
 } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
 import { useIsFocused } from '@react-navigation/native';
+import { useTinyUrl } from '@redux/hooks/useTinyUrl';
+import { PickupGameLink } from '../../../../data/DummyDataList';
 
 const InvitePlayers = ({
   route,
 }: {
   route: { params: { userId: number; gameId: string; gameDayId: string } };
 }) => {
-  const { gameId, gameDayId } = route.params;
+  const { gameId, gameDayId, userId } = route.params;
   const isFocused = useIsFocused();
   const { getPickupGameData } = useGetPickupGameDetails();
   const dispatch = useDispatch();
@@ -109,6 +110,8 @@ const InvitePlayers = ({
     game_id: gameId,
     game_day_id: gameDayId,
   });
+  const { generateTinyUrl } = useTinyUrl();
+
   useEffect(() => {
     setSearchParam({
       lat: location?.latitude,
@@ -196,6 +199,13 @@ const InvitePlayers = ({
     });
   };
 
+  const onPressShare = async () => {
+    generateTinyUrl({
+      url: `${PickupGameLink}${gameId}&gameDayId=${gameDayId}&invited_by=${userId}`,
+      expire: ExpireLinkInTwoDays,
+    });
+  };
+
   const renderFriends = ({ item }: { item: FriendsDataPropType }) => {
     let profileUrl = item?.profile_image
       ? {
@@ -272,6 +282,16 @@ const InvitePlayers = ({
       {loading && isFocused && (
         <ActivityIndicatorComponent visible={loading && isFocused} />
       )}
+      <TouchableOpacity onPress={onPressShare}>
+        <Text
+          content="Labels.exploreScreen.inviteManually"
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontMedium1}
+          lineHeight={CountInt.count24}
+          color={Color.arcticLime}
+          style={friendListStyles.manualInvite}
+        />
+      </TouchableOpacity>
       <View style={playerSearchModalStyles.safeAreaStyles}>
         <View style={friendListStyles.searchContainer}>
           <View style={playerSearchModalStyles.inputContainer}>
