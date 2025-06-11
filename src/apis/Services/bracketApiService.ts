@@ -385,3 +385,8 @@ export const deleteLastKotcRound = async (game_id: string) => {
   );
   return response;
 };
+
+export const optOutMatchBenchPlayer = async (apiParams: OptOutBodyTypes) => {
+  const response = await postData(API_ENDPOINTS.OPT_OUT_FROM_MATCH, apiParams);
+  return response;
+};

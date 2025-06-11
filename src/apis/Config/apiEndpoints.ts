@@ -160,6 +160,7 @@ const API_ENDPOINTS = {
   START_KOTC_DUPR_MATCHES:`${PICKUP_GAME_ENDPOINT}/matches/get-matchesKOTC?gameday_id=`,
   NEXT_KOTC_ROUND: `${PICKUP_GAME_ENDPOINT}/matches/next-round-KOTC`,
   LAST_KOTC_DELETE: `${PICKUP_GAME_ENDPOINT}/matches/last-round-KOTC`,
+  OPT_OUT_FROM_MATCH:`${PICKUP_GAME_ENDPOINT}/pool/opt-out-player`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

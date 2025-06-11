@@ -31,6 +31,7 @@ import {
   startNextKotcRound,
   deleteLastKotcRound,
   startKotcDuprMatch,
+  optOutMatchBenchPlayer,
 } from '@apis/Services/bracketApiService';
 import {
   UpdateScoreForMatesApiParams,
@@ -41,6 +42,7 @@ import {
   RecordGameAddPlayerParams,
   RecordGameChangePlayerParams,
   RecordGameUpdateMatchScoreParams,
+  OptOutBodyTypes,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { SubstituteMatchPlayerParams } from '@apis/Types';
 import { RecordResultMatchListPropsTypes } from '../../types/common';
@@ -513,6 +515,18 @@ export const getKotcDuprMatchList = createAsyncThunk(
   async (game_day_id: string, { rejectWithValue }) => {
     try {
       const response = await startKotcDuprMatch(game_day_id);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_KOTC_DUPR_MATCHES);
+      return rejectWithValue(error);
+    }
+  },
+);
+export const postOptOutMatchBenchPlayer = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/postOptOutMatchBenchPlayer`,
+  async (apiParams: OptOutBodyTypes, { rejectWithValue }) => {
+    try {
+      const response = await optOutMatchBenchPlayer(apiParams);
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_KOTC_DUPR_MATCHES);
