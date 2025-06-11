@@ -423,8 +423,6 @@ const GameDetails = () => {
     ' ' +
     get(organizerInfo, 'organizer_last_name', '');
 
-  const hidePlayerStatusInfo = isGameDayCompleted || isPastGameDay;
-
   const _handleDeleteGame = () => {
     if (currentGameDay?.PickupGameUUID) {
       setIsLoading(true);
@@ -472,7 +470,10 @@ const GameDetails = () => {
             _handleOnPressUpdate(false);
           }}
           isShowUpdateButton={
-            !isGameDayStarted && !isGameOptInOrCreated && !isGameDayCompleted
+            !isGameDayStarted &&
+            !isGameOptInOrCreated &&
+            !isGameDayCompleted &&
+            !isPastGameDay
           }
         />
       );
@@ -684,13 +685,9 @@ const GameDetails = () => {
                   activeOpacity={Opacity.opacity8}
                   titleStyle={GameInfoStyles.goToGameDayTextStyle}
                 />
-                {!hidePlayerStatusInfo ? (
-                  <>
-                    {separatorLine()}
-                    {renderStatusComponent()}
-                    {separatorLine()}
-                  </>
-                ) : null}
+                {separatorLine()}
+                {renderStatusComponent()}
+                {separatorLine()}
                 <GameDetailsScheduleInfo
                   isFocused={isFocused}
                   scheduleGameDays={pickupGameData?.upcoming_game_days}
