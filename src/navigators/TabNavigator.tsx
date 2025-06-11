@@ -111,7 +111,8 @@ const TabNavigator = () => {
   const CenterFeedIcon = ({ focused, TabIcon }: BottomTabBarIconProps) => (
     <View
       style={[
-        focused && styles.centerTabStyle,
+        focused && styles.selectedTabColor,
+        styles.centerTabStyle,
         isKeyboardVisible && styles.displayNone,
       ]}>
       <View style={styles.dotViewStyle}>
