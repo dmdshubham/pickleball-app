@@ -1094,14 +1094,6 @@ export const getUserAddress = (userData: any) => {
   return completeAddress;
 };
 
-export const getLocationAndTime = (userData: any) => {
-  const { time_ago_hours } = userData;
-  const location = getUserAddress(userData);
-  const time = time_ago_hours ? timeAgoShort(time_ago_hours) : 'now';
-
-  return location ? `${location} • ${time}` : time;
-};
-
 export const getTimeWithCurrentTimeZone = (timeUtc: string) => {
   return moment(timeUtc)
     .tz(moment.tz.guess())
