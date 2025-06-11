@@ -133,4 +133,8 @@ export const friendListStyles = StyleSheet.create({
     padding: rw(Spacing.medium4),
     borderRadius: BorderRadius.medium4,
   },
+  manualInvite: {
+    marginLeft: Spacing.medium4,
+    marginBottom: Spacing.small4,
+  },
 });
