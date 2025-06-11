@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedScrollHandler,
@@ -8,10 +8,10 @@ import ProgressIndicator from '@components/ProgressIndicator';
 import FreeGameView from './FreeGameView';
 import GameItem from './GameItem/GameItem';
 import globalStyles from '@styles/globalStyles';
-import { Alignment, CountInt, Spacing, windowWidth, Width, Color, Percentages, FlexDirection } from '@constants/common';
+import { CountInt, Spacing, windowWidth } from '@constants/common';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
-import { styles } from './styles'
+import { styles } from './styles';
 
 // 70% of window width for the GameItem, remaining is for padding and vertical line
 export const ITEM_WIDTH = windowWidth * 0.7;
@@ -37,13 +37,17 @@ const GameList: React.FC = () => {
 
   return (
     <View style={globalStyles.flex1}>
-      <ProgressIndicator
-        itemCount={pickupUpcomingGameData?.data?.length}
-        activeIndex={activeIndex}
-      />
+      {pickupUpcomingGameData?.data?.length > CountInt.count1 && (
+        <ProgressIndicator
+          itemCount={pickupUpcomingGameData?.data?.length}
+          scrollX={scrollX}
+          snapInterval={CARD_WIDTH}
+        />
+      )}
       <Animated.FlatList
         data={pickupUpcomingGameData?.data ?? []}
         horizontal
+        scrollEnabled={pickupUpcomingGameData?.data?.length > CountInt.count1}
         showsHorizontalScrollIndicator={false}
         pagingEnabled
         bounces={false}
@@ -82,4 +86,3 @@ const GameList: React.FC = () => {
 };
 
 export default GameList;
-

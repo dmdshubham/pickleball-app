@@ -135,7 +135,7 @@ const GameDetails = () => {
     if (gameDayId && gameId) {
       _handleSingleGameDayDetails(gameDayId, gameId);
     }
-  }, [gameDayId, gameId]);
+  }, [gameDayId, gameId, isFocused]);
 
   useEffect(() => {
     if (gameId) {
@@ -471,7 +471,9 @@ const GameDetails = () => {
           onPressUpdate={() => {
             _handleOnPressUpdate(false);
           }}
-          isShowUpdateButton={!isGameDayStarted}
+          isShowUpdateButton={
+            !isGameDayStarted && !isGameOptInOrCreated && !isGameDayCompleted
+          }
         />
       );
     }

@@ -7,7 +7,6 @@ import Animated, {
 import { styles } from './styles';
 import GameCard from '../GameCard';
 import ProgressIndicator from '@components/ProgressIndicator';
-import ComingSoonModal from '@components/ComingSoonModal';
 import { schedulePickupGames } from '../../../../data/DummyDataList';
 import { navigate } from '@utils/navUtils';
 import * as screens from '../../../../constants/screens';
@@ -25,8 +24,6 @@ const SNAP_INTERVAL = CARD_WIDTH + CARD_MARGIN * 2;
 const GameCarousel = () => {
   const scrollX = useSharedValue(0);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
-
   const handleScroll = useAnimatedScrollHandler({
     onScroll: event => {
       scrollX.value = event.contentOffset.x;
@@ -45,7 +42,8 @@ const GameCarousel = () => {
       {/* Progress Indicator */}
       <ProgressIndicator
         itemCount={schedulePickupGames.length}
-        activeIndex={activeIndex}
+        scrollX={scrollX}
+        snapInterval={SNAP_INTERVAL}
       />
 
       {/* Carousel */}
@@ -82,10 +80,6 @@ const GameCarousel = () => {
               />
           </TouchableOpacity>
         )}
-      />
-      <ComingSoonModal
-        visible={isComingSoonVisible}
-        onRequestClose={() => setIsComingSoonVisible(false)}
       />
     </View>
   );

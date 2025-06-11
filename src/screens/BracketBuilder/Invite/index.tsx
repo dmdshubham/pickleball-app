@@ -12,7 +12,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import CommonAlertModal from '@components/CommonAlertModal';
 import Header from '@components/Header';
 import Text from '@components/Text';
-import { DateFormat, FlexDirection, Fonts, FontSizes } from '@constants/common';
+import { DateFormat, ExpireLinkInTwoDays, FlexDirection, Fonts, FontSizes } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import { BehaviourType, Status } from '@enums/ENUM';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
@@ -39,6 +39,8 @@ const InviteFriendsGroupContact = () => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
+  const userName = `${userData?.first_name} ${userData?.last_name}`
+
   const dispatch = useDispatch();
   const { initialTab, gameId, gameDayId } = route.params;
 
@@ -96,6 +98,7 @@ const InviteFriendsGroupContact = () => {
   const onPressShare = async () => {
     generateTinyUrl({
       url: `${PickupGameLink}${gameId}&gameDayId=${gameDayId}&invited_by=${userData?.uuid}`,
+      expire: ExpireLinkInTwoDays,
     });
   };
   const handleCloseModal = () => {
@@ -136,6 +139,7 @@ const InviteFriendsGroupContact = () => {
             gameDayId={gameDayId}
             shareUrl={shareUrl}
             onScanQRCode={_handleQRCodeScan}
+            shareMessage={`${t('ShareTexts.gameInviteShare', {userName: userName})}`}
           />
           <CommonAlertModal
             setSheetVisible={val => setShowSuccessModal(val)}

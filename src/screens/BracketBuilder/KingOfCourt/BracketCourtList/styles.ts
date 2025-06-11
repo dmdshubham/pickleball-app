@@ -16,7 +16,8 @@ import { rh, rw } from '@utils/commonUtils';
 export const styles = StyleSheet.create({
   container: {
     flex: Spacing.xSmall1,
-    marginTop: rh(Spacing.small2),
+    paddingTop: rh(Spacing.small2),
+    backgroundColor: Color.jetBlack,
   },
   toggleContainer: {
     flexDirection: FlexDirection.row,
@@ -25,7 +26,7 @@ export const styles = StyleSheet.create({
     marginVertical: Spacing.small2,
   },
   marginTopLarge: {
-    marginTop: Spacing.xLarge2,
+    marginTop: Spacing.medium2,
   },
   normalText: {
     color: Color.white,

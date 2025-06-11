@@ -78,6 +78,7 @@ const BracketCourtList = ({
     number | string
   >('');
   const [showOptOutWarning, setShowOptOutWarning] = useState<boolean>(false);
+  const [isCreateNewCourt, setIsCreateNewCourt] = useState<boolean>(false);
   const [optOutPlayerInfo, setOptOutPlayerInfo] =
     useState<OptOutBodyDataType | null>(null);
 
@@ -187,7 +188,7 @@ const BracketCourtList = ({
 
   // STEP:3
   useEffect(() => {
-    if (selectedCourtPoolsValue) {
+    if (selectedCourtPoolsValue && isCreateNewCourt) {
       const data = {
         game_day_id: gameDayId,
         pool_max_court: selectedCourtPoolsValue,
@@ -250,7 +251,7 @@ const BracketCourtList = ({
 
       setPoolsCourtList(transformedCourts);
       if (pickupOptimalGroupData?.courts.length === CountInt.count1) {
-        setSelectedCourtPoolsValue(parseInt(pickupOptimalGroupData?.courts[0]));
+        changeCourtValue(parseInt(pickupOptimalGroupData?.courts[0]), true);
       }
     }
   }, [pickupOptimalGroupData]);
@@ -284,9 +285,14 @@ const BracketCourtList = ({
 
   useEffect(() => {
     if (gameDayData?.PoolMaxCourt > CountInt.count0) {
-      setSelectedCourtPoolsValue(gameDayData?.PoolMaxCourt);
+      changeCourtValue(gameDayData?.PoolMaxCourt, false);
     }
   }, [gameDayData?.PoolMaxCourt]);
+
+  const changeCourtValue = (courtValue: number, isDefault: boolean) => {
+    setSelectedCourtPoolsValue(courtValue);
+    setIsCreateNewCourt(isDefault);
+  };
 
   // MODIFIED: Use playerNumbers from state rather than calculating numbers on the fly
   const prepareDataWithHeaders = (): ListItem[] => {
@@ -356,7 +362,7 @@ const BracketCourtList = ({
           gameDayData?.Status == PickupGameStatusType.GameComplete ? (
             <View style={styles.borderView} />
           ) : null}
-          {item?.scoreFormatId ? (
+          {item?.scoreFormatId && item.pool != BracketBuilderEnum.BENCH ? (
             <>
               {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
               gameDayData?.Status == PickupGameStatusType.GameComplete ? (
@@ -398,9 +404,10 @@ const BracketCourtList = ({
           gameDayData?.Status == PickupGameStatusType.GameComplete
         }
         hideOptOutOption={
-          gameDayData?.Status == PickupGameStatusType.GameComplete ||
-          gameDayData?.Status == PickupGameStatusType.MatchStarted ||
-          !canRemovePlayer(gameFormatTypeId, item, userData)
+          item?.pool !== BracketBuilderEnum.BENCH &&
+          (gameDayData?.Status == PickupGameStatusType.GameComplete ||
+            gameDayData?.Status == PickupGameStatusType.MatchStarted ||
+            !canRemovePlayer(gameFormatTypeId, item, userData))
         }
       />
     );
@@ -462,7 +469,7 @@ const BracketCourtList = ({
     // Logic for : Check how many players in each pools is required.
     const poolPlayerCounts: Record<string, number> = {};
     userData.forEach(player => {
-      if (player.poolId) {
+      if (player.pool !== BracketBuilderEnum.BENCH && player.poolId) {
         poolPlayerCounts[player.poolId] =
           (poolPlayerCounts[player.poolId] || 0) + 1;
       }
@@ -595,7 +602,7 @@ const BracketCourtList = ({
                   ) : (
                     <CustomeDropDown
                       value={selectedCourtPoolsValue}
-                      setValue={val => setSelectedCourtPoolsValue(val)}
+                      setValue={val => changeCourtValue(val, true)}
                       data={poolsCourtList}
                       dropDownStyle={styles.bestOfPickerButton}
                       placeholder={t('Labels.brackets.selectCourt')}

@@ -703,6 +703,11 @@ export enum SliceNames {
   connectByFriendsRequest = 'connectByFriendsRequest',
   manualInvite = 'manualInvite',
   tinyUrl = 'tinyUrl',
+  gameFilters = 'gameFilters',
+  courtsFilters = 'courtsFilters',
+  friendsFilters = 'friendsFilters',
+  friendsLookingFilters = 'friendsLookingFilters',
+  findFriendsFilters = 'findFriendsFilters',
 }
 
 export enum GameType {
@@ -768,7 +773,7 @@ export const SkillLevelRange = [
 ];
 
 export const ZoneLimit = 20; // Zone limit, zones we need to fetch from getZone API.
-
+export const ExpireLinkInTwoDays = 48 * 60 * 60; // 48 hours in sec
 export const MapRadius = SliderValues.DEFAULT;
 export const METERS_TO_KILOMETERS = 0.001; // 1 km = 1000 m
 export const METERS_TO_MILES = 0.000621371; // 1 mile = 1609.34 m
@@ -1030,6 +1035,7 @@ export enum ToastEnumType {
   info = 'info',
   warning = 'warning',
   modal = 'modal',
+  notice = 'notice',
 }
 
 export const HitSlop = {
@@ -1051,6 +1057,7 @@ export enum Flex {
   flex1 = 1,
   flex2 = 2,
   flex3 = 3,
+  flex10=10
 }
 
 export const DAYS_OF_WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -1108,3 +1115,5 @@ export const NotificationEvents = {
   UNSUBSCRIBE: 'Unsubscribe',
   SUBSCRIBE: 'Subscribe',
 };
+
+export const ErrorProfileAccess = 'This profile you are trying to view has requested to not be seen'

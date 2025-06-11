@@ -106,7 +106,7 @@ export const styles = StyleSheet.create({
   headerStyle: {
     fontSize: FontSizes.fontMedium3,
     fontFamily: Fonts.workSansSemiBold,
-    color: Color.white,
+    color: Color.arcticLime,
     lineHeight: Spacing.large3,
     marginTop: Spacing.medium4,
     marginLeft: Spacing.medium4,

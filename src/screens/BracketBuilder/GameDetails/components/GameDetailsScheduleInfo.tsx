@@ -306,6 +306,19 @@ const GameDetailsScheduleInfo = ({
     }
   };
 
+  const getBracketType = () => {
+    switch (gameDetails?.format_id) {
+      case CountInt.count2:
+        return t('Labels.ratings.Singles');
+      case CountInt.count6:
+        return t('Labels.ratings.Skinny_Singles');
+      case CountInt.count7:
+        return t('Labels.ratings.Doubles');
+      default:
+        return t('Labels.ratings.Doubles');
+    }
+  };
+
   return (
     <View style={styles.container}>
       <View
@@ -377,7 +390,7 @@ const GameDetailsScheduleInfo = ({
                 .tz(deviceTimezone)
                 .format(DateFormat.MMM_DD_h_mm_A_z)}`}
             />
-            {locationDescription && (
+            {locationDescription?.court_name && (
               <IconWithTextContent
                 leftIconComponent={
                   <Location_marker
@@ -386,10 +399,11 @@ const GameDetailsScheduleInfo = ({
                     style={styles.locationIconStyle}
                   />
                 }
-                content={locationDescription?.full_address}
+                content={`${locationDescription?.court_name}\n${locationDescription.full_address}`}
                 rightIconComponent={<CopyIcon />}
                 onPressRightIcon={copyToClipboard}
                 numberOfLines={CountInt.count2}
+                rowTextStyle={styles.locationTextStyle}
               />
             )}
             <IconWithTextContent
@@ -397,13 +411,22 @@ const GameDetailsScheduleInfo = ({
               content={
                 gameDetails?.max_players === -CountInt.count1
                   ? 'Labels.scramble.unlimited'
-                  : String(gameDetails?.max_players)
+                  : t('Labels.scramble.maxOf') +
+                    ' ' +
+                    String(gameDetails?.max_players)
               }
               additionalText={
                 gameDetails?.max_players === -CountInt.count1
                   ? ''
                   : t('Labels.brackets.players')
               }
+            />
+            <Text
+              fontSize={FontSizes.fontMedium1}
+              fontFamily={Fonts.interRegular}
+              lineHeight={Spacing.large3}
+              content="Bracket type:"
+              additionalText={getBracketType()}
             />
             <Text
               fontSize={FontSizes.fontMedium1}

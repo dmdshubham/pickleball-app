@@ -154,7 +154,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.center,
     },
     selectText: {
-      color: Color.dimGray,
+      color: Color.white,
       fontFamily: Fonts.interRegular,
       fontSize: FontSizes.fontMedium1,
     },
@@ -176,4 +176,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignSelf: Alignment.center,
     },
     titleStyle: { fontSize: FontSizes.fontSmall4, textAlign: Alignment.right },
+    crossIconStyle: {
+      paddingRight: Spacing.medium4,
+      paddingBottom: Spacing.medium4,
+      alignItems: Alignment.flex_end,
+    },
   });

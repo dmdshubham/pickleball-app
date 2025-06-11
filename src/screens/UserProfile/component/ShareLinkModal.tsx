@@ -13,11 +13,14 @@ const ShareLinkModal = ({
   setSheetVisible,
   title,
   link,
+  shareMessage,
+  onCloseShare,
 }: ShareModalProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const onClosePopup = () => {
     dispatch(clearShareUrl());
     setSheetVisible(false)
+    onCloseShare && onCloseShare()
   }
   return (
     <ModalView
@@ -31,6 +34,7 @@ const ShareLinkModal = ({
             <InviteLink
               title={title}
               link={`${link}`}
+              shareMessage={shareMessage ?? ""}
               style={styles.shareInnerView}
             />
           </View>

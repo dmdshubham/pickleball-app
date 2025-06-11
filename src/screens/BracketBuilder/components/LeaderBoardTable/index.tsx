@@ -199,7 +199,7 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
   };
 
   return (
-    <View style={leaderBoardStyles.container}>
+    <View style={leaderBoardStyles.leaderBoardTable}>
       <View style={leaderBoardStyles.tableRowContainer}>
         <FlatList
           data={data}

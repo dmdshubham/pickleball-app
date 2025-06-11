@@ -15,6 +15,8 @@ import { HeaderProps } from '../type';
 import { styles } from './style';
 import { TabId } from '@screens/BracketBuilder/types';
 import { BracketBuilderEnum } from '@enums/ENUM';
+import ArrowRightIcon from '@assets/images/ArrowRightIcon';
+import { t } from 'i18next';
 
 const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   datetime,
@@ -30,15 +32,19 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   disabledRightArrow,
   onPressInvite,
   gameFormatId,
+  isOptIn,
+  poolsCreated,
+  isOrganiser,
+  playerCount,
 }) => {
-  const isIncludeInvite = tabs.some(
+  const isIncludeInvite = tabs?.some(
     val => val.id === BracketBuilderEnum.INVITE,
   );
 
   const tabsLength =
-    isIncludeInvite && tabs.length > CountInt.count2
-      ? tabs.length + CountInt.count1Point3
-      : isIncludeInvite && tabs.length === CountInt.count2
+    isIncludeInvite && tabs?.length > CountInt.count2
+      ? tabs?.length + CountInt.count1Point3
+      : isIncludeInvite && tabs?.length === CountInt.count2
         ? tabs?.length + PointValue.point1
         : tabs?.length;
 
@@ -93,7 +99,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
           styles.tabsContainer,
           tabs?.length === CountInt.count1 && styles.singleTabContainer,
         ]}>
-        {tabs.map(tab => (
+        {tabs?.map(tab => (
           <TouchableOpacity
             activeOpacity={Opacity.opacity8}
             key={tab.id}
@@ -148,6 +154,42 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
           </TouchableOpacity>
         ))}
       </View>
+      {activeTabId === BracketBuilderEnum.PLAYERS && isOptIn && isOrganiser && (
+        <>
+          {gameFormatId === CountInt.count2 ||
+          gameFormatId === CountInt.count6 ? (
+            playerCount < CountInt.count2
+          ) : playerCount < CountInt.count4 ? null : (
+            <TouchableOpacity
+              key={playerCount}
+              style={styles.rowFlex}
+              onPress={() => onTabPress(BracketBuilderEnum.POOLS)}>
+              <Text
+                content={t('Labels.brackets.startPlaySetting', {
+                  pools:
+                    gameFormatId === CountInt.count2 ||
+                    gameFormatId === CountInt.count1
+                      ? BracketBuilderEnum.POOLS
+                      : BracketBuilderEnum.COURTS,
+                })}
+                style={styles.playSettingLabel}
+              />
+              <ArrowRightIcon />
+            </TouchableOpacity>
+          )}
+        </>
+      )}
+      {activeTabId === BracketBuilderEnum.POOLS && poolsCreated && (
+        <TouchableOpacity
+          style={styles.rowFlex}
+          onPress={() => onTabPress(BracketBuilderEnum.MATCHES)}>
+          <Text
+            content={'Labels.brackets.goToMatches'}
+            style={styles.playSettingLabel}
+          />
+          <ArrowRightIcon />
+        </TouchableOpacity>
+      )}
     </View>
   );
 };

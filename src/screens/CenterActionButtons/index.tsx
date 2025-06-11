@@ -22,7 +22,6 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { SET_STATUS_NAVIGATOR } from '../../constants/screens';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { ChatType } from '@enums/ENUM';
-import ComingSoonModal from '@components/ComingSoonModal';
 
 const CenterActionButtons = ({
   hideCenterActionButtons,
@@ -30,8 +29,8 @@ const CenterActionButtons = ({
 }: ActionButtonSheetProps) => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
-  const [showComingSoonModal, setShowComingSoonModal] =
-    useState<boolean>(false);
+  const isGuestLogin = isGuestUser();
+
   const checkIn = () => {
     hideCenterActionButtons();
     if (isGuestLogin) {
@@ -46,22 +45,12 @@ const CenterActionButtons = ({
       showSignupModal();
     } else {
       navigate(screens.MESSAGE_FEED);
-      navigate(screens.PRIVATE_CHAT);
-      // let channelType = ChatType.GROUP;
     }
     amplitudeTrackEvent(amplitudeEvents.FRIENDS, userProps, {
       screenName: screens.MESSAGE_FEED,
     });
   };
 
-  const exploreFreinds = () => {
-    hideCenterActionButtons();
-    if (isGuestLogin) {
-      showSignupModal();
-    } else {
-      navigate(screens.SEARCH_FOLLOWERS);
-    }
-  };
   const findGame = () => {
     hideCenterActionButtons();
     navigate(screens.GAME_FEED);
@@ -79,15 +68,18 @@ const CenterActionButtons = ({
       navigate(screens.MY_GROUPS);
     }
   };
-  const isGuestLogin = isGuestUser();
   const findFriend = () => {
     hideCenterActionButtons();
-    navigate(screens.GAME_FEED);
-    setTimeout(() => {
-      navigate(screens.EXPLORE_FEED, {
-        tabName: Labels.exploreScreen.FindNewFriends,
-      });
-    }, Timeout.timeout0);
+    if (isGuestLogin) {
+      showSignupModal();
+    } else {
+      navigate(screens.GAME_FEED);
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.FindNewFriends,
+        });
+      }, Timeout.timeout0);
+    }
   };
   const createGame = () => {
     hideCenterActionButtons();
@@ -149,7 +141,6 @@ const CenterActionButtons = ({
         buttonText={'ActionBottons.SEND_MESSAGE'}
         buttonIcon={<MessageImg style={styles.messageIcon} />}
         onButtonPress={() => {
-          // setShowComingSoonModal(true);
           sendMessage();
           amplitudeTrackEvent(
             `${t('ActionBottons.SEND_MESSAGE')} clicked`,
@@ -161,7 +152,6 @@ const CenterActionButtons = ({
         buttonText={'ActionBottons.CREATE_GAROUP'}
         buttonIcon={<CreateGroup style={{ color: Color.chineseBlack }} />}
         onButtonPress={() => {
-          // setShowComingSoonModal(true)
           createGroup();
           amplitudeTrackEvent(
             `${t('ActionBottons.CREATE_GAROUP')} clicked`,
@@ -179,10 +169,6 @@ const CenterActionButtons = ({
             userProps,
           );
         }}
-      />
-      <ComingSoonModal
-        visible={showComingSoonModal}
-        onRequestClose={() => setShowComingSoonModal(false)}
       />
     </View>
   );

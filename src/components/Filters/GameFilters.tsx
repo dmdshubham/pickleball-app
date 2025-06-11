@@ -17,22 +17,25 @@ import ToggleOptions from '@screens/BracketBuilder/components/ToggleOption';
 import FilterHeader from './FilterHeader';
 import { usePaywall } from '@hooks/usePaywall';
 import { PAYWALL_OFFERINGS } from '@constants/common';
+import { useGameFilters } from '@redux/hooks/useGameFilters';
 
-const GameFilters = ({
-  handleClose,
-  sliderValue,
-  setSliderValue,
-  selectedGameTypes,
-  setSelectedGameTypes,
-  selectedAgeRange,
-  setAgeRange,
-  selectedRatingRange,
-  setRatingRange,
-  isDuprCountMatches,
-  setIsDuprCountMatches,
-}: GameFiltersProps) => {
+const GameFilters = ({ handleClose }: GameFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
   const { triggerPaywall } = usePaywall();
+
+  const {
+    selectedGameTypes,
+    updateSelectedGameTypes,
+    ageRange,
+    updateAgeRange,
+    ratingRange,
+    updateRatingRange,
+    isDuprCountMatches,
+    updateIsDuprCountMatches,
+    sliderValue,
+    updateSliderValue,
+    clearAllFilters,
+  } = useGameFilters();
 
   useEffect(() => {
     const timer = setTimeout(
@@ -43,15 +46,11 @@ const GameFilters = ({
   }, [resetRating]);
 
   const clearSelections = () => {
-    setSelectedGameTypes([]);
-    setIsDuprCountMatches(false);
-    setAgeRange([]);
-    setRatingRange([]);
-    setSliderValue(SliderValues.DEFAULT);
+    clearAllFilters();
   };
 
   const handleSelectedGameTypes = useCallback(gameId => {
-    setSelectedGameTypes(gameId);
+    updateSelectedGameTypes(gameId);
   }, []);
 
   const handleSliderChange = async (value: number) => {
@@ -59,11 +58,11 @@ const GameFilters = ({
       triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
         onAlreadySubscribed: () => {
-          setSliderValue(value);
+          updateSliderValue(value);
         },
       });
     } else {
-      setSliderValue(value);
+      updateSliderValue(value);
     }
   };
 
@@ -92,7 +91,7 @@ const GameFilters = ({
                 max={SliderValues.MAX}
                 sliderValue={sliderValue}
                 onValueChange={handleSliderChange}
-                initialValue={SliderValues.DEFAULT}
+                initialValue={sliderValue}
                 step={SliderValues.STEP}
               />
             </View>
@@ -100,10 +99,10 @@ const GameFilters = ({
               multisliderTitle={'Labels.onboarding.Age'}
               min={AgeFilterValue.MIN}
               max={AgeFilterValue.MAX}
-              onValueChange={setAgeRange}
+              onValueChange={updateAgeRange}
               defaultValue={
-                selectedAgeRange?.length
-                  ? selectedAgeRange
+                ageRange?.length
+                  ? ageRange
                   : [AgeFilterValue.MIN, AgeFilterValue.MAX]
               }
             />
@@ -112,11 +111,11 @@ const GameFilters = ({
               min={RatingsFilterValue.MIN}
               max={RatingsFilterValue.MAX}
               stepValue={RatingsFilterValue.STEP}
-              onValueChange={setRatingRange}
+              onValueChange={updateRatingRange}
               showDecimal={true}
               defaultValue={
-                selectedRatingRange?.length
-                  ? selectedRatingRange
+                ratingRange?.length
+                  ? ratingRange
                   : [RatingsFilterValue.MIN, RatingsFilterValue.MAX]
               }
             />
@@ -133,7 +132,7 @@ const GameFilters = ({
             <ToggleOptions
               title="Labels.scramble.duprCountMatch"
               isToggled={isDuprCountMatches}
-              onChangeToggle={setIsDuprCountMatches}
+              onChangeToggle={updateIsDuprCountMatches}
             />
           </ScrollView>
         </View>

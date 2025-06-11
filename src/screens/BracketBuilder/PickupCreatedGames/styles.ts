@@ -1,6 +1,7 @@
 import {
   Alignment,
   Color,
+  Flex,
   FontWeight,
   Position,
   Spacing,
@@ -28,6 +29,15 @@ export const styles = StyleSheet.create({
   },
   topHeaderContainer: {
     backgroundColor: Color.chineseBlack,
-    paddingHorizontal: Spacing.medium3,
+    paddingHorizontal: Spacing.medium4,
+  },
+  headerStyle: {
+    backgroundColor: Color.chineseBlack,
+    marginBottom: Spacing.large3,
+    paddingHorizontal: Spacing.medium4,
+  },
+  parentContainer: {
+    backgroundColor: Color.jetBlack,
+    flex: Flex.flex1,
   },
 });

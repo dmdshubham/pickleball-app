@@ -12,7 +12,14 @@ import { leaveFromGroup } from '@utils/commonUtils';
 import { COURT_CHAT, GROUP_CHANNEL } from '@constants/screens';
 import GroupOptionModal from '../GroupChannelList/components/GroupOptionModal';
 import GroupList from '../GroupChannelList/components/GroupList';
-import { ChatEnum, Color, Fonts, FontSizes, Length } from '@constants/common';
+import {
+  ChatEnum,
+  Color,
+  Fonts,
+  FontSizes,
+  Length,
+  Spacing,
+} from '@constants/common';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -23,6 +30,7 @@ import { DirectChatIcon } from '@assets/images/directChatIcon';
 import Text from '@components/Text';
 import ToggleSwitch from '@components/ToggleSwitch';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
+import globalStyles from '@styles/globalStyles';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -79,14 +87,27 @@ const CourtChannelList = () => {
         titleStyle={styles.headerTitle}
         containerStyle={styles.headerContainer}
       />
-      <View style={styles.toggleContainer}>
+      <View style={globalStyles.backgroundColorJetBlack}>
         <Text
-          content={'Labels.chatFeed.showFavorites'}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontMedium1}
-          color={Color.white}
+          content="Labels.chatFeed.clubsCourtsChats"
+          style={[
+            globalStyles.headingStyle,
+            globalStyles.marginTop16,
+            { paddingLeft: Spacing.medium4 },
+          ]}
         />
-        <ToggleSwitch isToggled={isMyGroup} onChangeToggle={onChangeMyGroup} />
+        <View style={styles.toggleContainer}>
+          <Text
+            content={'Labels.chatFeed.showFavorites'}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            color={Color.white}
+          />
+          <ToggleSwitch
+            isToggled={isMyGroup}
+            onChangeToggle={onChangeMyGroup}
+          />
+        </View>
       </View>
       <GroupChannelListFragment
         onPressCreateChannel={() => {
@@ -100,9 +121,9 @@ const CourtChannelList = () => {
           });
         }}
         renderGroupChannelPreview={({ channel }) => {
-          const channelData = channel?.data ? JSON.parse(channel.data) : {};
-          const channelLocationId = channelData.location_id;
-          if (isMyGroup && !favLocationId.includes(channelLocationId)) {
+          const channelData = channel?.data ? JSON.parse(channel?.data) : {};
+          const channelLocationId = channelData?.location_id;
+          if (isMyGroup && !favLocationId?.includes(channelLocationId)) {
             return null;
           }
 

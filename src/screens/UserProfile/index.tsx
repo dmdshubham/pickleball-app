@@ -27,6 +27,7 @@ import {
   Color,
   CountInt,
   Durations,
+  ExpireLinkInTwoDays,
   FlexDirection,
   Height,
   Percentages,
@@ -108,6 +109,7 @@ import { ScanQrResponseTypes } from '../../types/common';
 import * as screens from '@constants/screens';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import globalStyles from '@styles/globalStyles';
+import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -228,7 +230,14 @@ const UserProfile = ({}) => {
   }, [shareUrl]);
 
   const onPressShare = async () => {
-    generateTinyUrl({ url: `${UserProfileLink}${userId}` });
+    generateTinyUrl({
+      url: `${UserProfileLink}${userId}`,
+      expire: ExpireLinkInTwoDays,
+    });
+  };
+
+  const onCloseShare = () => {
+    dispatch(clearShareUrl());
   };
 
   const onPressBlockedAccount = () => {
@@ -250,14 +259,6 @@ const UserProfile = ({}) => {
   const handleScanQRCode = () => {
     setShowMyQRCode(false);
     setShowScanQRCode(true);
-  };
-
-  const onClickDetail = (tabName: string) => {
-    push(USER_PROFILE_FOLLOWER_LIST, {
-      userId: userId,
-      initialTab: tabName,
-      userName: data?.first_name + ' ' + data?.last_name,
-    });
   };
 
   const _handleQrValue = (val?: string) => {
@@ -363,6 +364,10 @@ const UserProfile = ({}) => {
     }
   };
 
+  const getUserFullName = () => {
+    return `${data?.first_name ?? ''}${data?.middle_name ? ' ' + data?.middle_name : ''} ${data?.last_name ?? ''} ${data?.name_suffix ?? ''}`;
+  };
+
   const handleClose = () => {
     navigate(GAME_DETAILS, {
       gameId: joinedGameResponse?.next_game_day?.PickupGameUUID,
@@ -428,18 +433,7 @@ const UserProfile = ({}) => {
                 </TouchableOpacity>
               </View>
               <View style={styles.addressContainer}>
-                <Text
-                  content={
-                    data?.first_name
-                      ? data?.first_name +
-                        ' ' +
-                        data?.last_name +
-                        ' ' +
-                        data?.name_suffix
-                      : null
-                  }
-                  style={styles.userNameFont}
-                />
+                <Text content={getUserFullName()} style={styles.userNameFont} />
                 {isLoggedinUser || data?.display_age_consent ? (
                   <Text
                     content={
@@ -609,15 +603,15 @@ const UserProfile = ({}) => {
                   onPress={onPressShare}
                 />
                 {/* Commenting for phase 1 */}
-                {/* <Button
+                <Button
                   width={Percentages.hundred}
                   color={Color.chineseBlack}
                   title={Labels.myAccount.startImportingContacts}
                   role={ButtonRole.duprConnectButton}
                   titleStyle={styles.connectDuprText}
                   style={[styles.adViewContainer, styles.marginBottom]}
-                  onPress={() => setIsComingSoonVisible(true)}
-                /> */}
+                  onPress={() => navigate(screens.FIND_CONTACTS)}
+                />
               </React.Fragment>
               <View style={styles.versionContainer}>
                 <Text content={finalVersion} style={styles.versionText} />
@@ -646,7 +640,9 @@ const UserProfile = ({}) => {
           isSheetVisible={shareModal}
           setSheetVisible={setShareModal}
           link={shareUrl}
+          shareMessage={`${t('ShareTexts.myProfileShare', { userName: data?.first_name + ' ' + data?.last_name })}`}
           title={Labels.contacts.shareYourProfile}
+          onCloseShare={onCloseShare}
         />
         {userData?.uuid && (
           <ShareQRCode

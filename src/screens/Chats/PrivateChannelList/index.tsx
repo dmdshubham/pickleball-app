@@ -17,7 +17,7 @@ import {
 import { GROUP_CHANNEL, PRIVATE_CHAT } from '@constants/screens';
 import GroupOptionModal from '../GroupChannelList/components/GroupOptionModal';
 import GroupList from '../GroupChannelList/components/GroupList';
-import { ChatEnum, Color, Fonts, FontSizes } from '@constants/common';
+import { ChatEnum, Color, Fonts, FontSizes, Spacing } from '@constants/common';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -28,6 +28,7 @@ import Text from '@components/Text';
 import ToggleSwitch from '@components/ToggleSwitch';
 import SearchBar from '@components/NewSearchBar';
 import useGetMyFriendsName from '@redux/hooks/useGetMyFriendsName';
+import globalStyles from '@styles/globalStyles';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -79,20 +80,29 @@ const PrivateChannelList = () => {
         titleStyle={styles.headerTitle}
         containerStyle={styles.headerContainer}
       />
-
-      <View style={styles.searchContainer}>
-        <SearchBar
-          searchText={searchText}
-          handleSearch={val => setSearchText(val)}
-          placeHolder={'Labels.contacts.searchByFriends'}
-          autoFocus={true}
-          isNumberAccept={true}
-          style={styles.searchBox}
-          titleStyle={styles.searchTitle}
-          isLeftIcon
+      <View style={globalStyles.backgroundColorJetBlack}>
+        <Text
+          content="Labels.chatFeed.directChats"
+          style={[
+            globalStyles.headingStyle,
+            globalStyles.marginTop16,
+            { paddingLeft: Spacing.medium4 },
+          ]}
         />
-      </View>
 
+        <View style={styles.searchContainer}>
+          <SearchBar
+            searchText={searchText}
+            handleSearch={val => setSearchText(val)}
+            placeHolder={'Labels.contacts.searchByFriends'}
+            autoFocus={true}
+            isNumberAccept={true}
+            style={styles.searchBox}
+            titleStyle={styles.searchTitle}
+            isLeftIcon
+          />
+        </View>
+      </View>
       <View style={[styles.toggleContainer, styles.paddingTop]}>
         <Text
           content={'Labels.chatFeed.showOnlyFriends'}

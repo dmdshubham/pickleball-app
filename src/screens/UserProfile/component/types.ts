@@ -22,6 +22,8 @@ export interface ShareModalProps {
   setSheetVisible: (visible: boolean) => void;
   title: string;
   link: string;
+  shareMessage?: string;
+  onCloseShare?: () => void;
 }
 
 export interface ProfileOptionModalProps {

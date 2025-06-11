@@ -56,6 +56,7 @@ export const styles = StyleSheet.create({
   },
   noLocationContainer: {
     marginBottom: Spacing.xxLarge3,
+    flex: Flex.flex10,
     justifyContent: Alignment.center,
   },
   fullFlex: {

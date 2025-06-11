@@ -398,7 +398,7 @@
       "maxPlayersDesc": "Choose unlimited for any number of players or select a specific number.",
       "requireDuprAccount": "Require connected DUPR account",
       "allPlayersDuprGame": "Require all players agree to submit results to DUPR prior to game start",
-      "youAreOrganiser": "You’re the organiser",
+      "youAreOrganiser": "You’re the organizer",
       "GamePermission": "Game Permissions",
       "GameOptions": "Game Options",
       "allowPlayerTo": "Allow players to",
@@ -956,6 +956,7 @@
       "maxPlayers": "Max players",
       "maxTeams": "Max Teams",
       "unlimited": "Unlimited",
+      "maxOf": "Max of",
       "dateTime": "Date & time *",
       "repeatGame": "Repeat Game",
       "repeat": "Repeat",
@@ -994,7 +995,8 @@
       "W%": "W%",
       "P%": "P%",
       "WL": "W-L",
-      "EA": "E-A"
+      "EA": "E-A",
+      "CPts":"C-Pts"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1008,7 +1010,7 @@
       "delete": "Delete",
       "startOver": "Start over",
       "cancelGame": "Cancel Game",
-      "backRound": "Back to Round 2",
+      "backRound": "Back to Round {{previousRound}}",
       "deleteAllRoundsDescription": "Are you sure you want to delete all rounds and matches and start the game day over?",
       "cancelGameDesc": "Are you sure you wan to cancel this game?\n\nCanceled games are not used for statistics or ratings.",
       "playNow": "Play now",
@@ -1016,7 +1018,7 @@
       "DateAndTime": "Date & time",
       "location": "Location",
       "selectFormat": "Select a format",
-      "deleteAllMatchesRound": "Are you sure you want to delete all matches from Round 3 and unlock Round 2?",
+      "deleteAllMatchesRound": "Are you sure you want to delete all matches from Round {{roundFrom}} and unlock Round {{roundTo}}?",
       "selectLocation": "Select location",
       "lockOtp": "Lock Opt In/Out",
       "lockOptText": "Click on Opt In/Out to create and edit courts and start the matches.",
@@ -1073,6 +1075,7 @@
       "matchesRemaining": "{{totalMatches}} matches remaining",
       "pool": "Pool {{number}}",
       "match": "Match: {{number}}",
+      "courtNumber": "Court: {{number}}",
       "unnamed": "Unnamed",
       "poolMatchDescription": "Pool {{pool}}: {{player}} players, {{matches}} matches remaining",
       "matchesNotStarted": "Pools have not been created yet.",
@@ -1112,7 +1115,7 @@
       "invitePLayers": "Invite players",
       "poolDescription": "This is the pool the player participated in",
       "winPercentInfo": "The percentage of wins based on all games played",
-      "winPercentage": "(Win Percentag)",
+      "winPercentage": "(Win Percentage)",
       "winsAndLoses": "(Wins and Losses)",
       "winLoseInfo": "Total wins and losses based on all games played",
       "headToHead": "(Head to Head)",
@@ -1145,12 +1148,17 @@
       "changeYourResponse": "Change your response",
       "waitingOthers": "Waiting for others to confirm...",
       "kingOfTheCourt": "King of the court",
-      "DUPRRattingSession": "DUPR Ratting Session"
+      "DUPRRattingSession": "DUPR Ratting Session",
+      "goToMatches": "Go to matches",
+      "startPlaySetting": "Start play by setting {{pools}}",
+      "bench": "Bench",
+      "leaderBoard": "Leaderboard"
     },
     "toast": {
       "success": "Success",
       "error": "Error",
       "warning": "Warning",
+      "notice": "Notice!",
       "info": "Informational",
       "now": "Now",
       "sendInvites": "Send Invites",
@@ -1194,8 +1202,8 @@
       "canNotSendFriendRequest": "You do not have access to send a friend request to this player.",
       "canNotChat": "You do not have access to chat with this player.",
       "friendRequestSentSuccessfully": "Friend request sent successfully!",
-      "enterScoreWarning": "You can only enter scores for matches you’re playing. Only the organiser can update all scores.",
-      "enterScoreNotGivenAccess": "You don’t have access to enter the match score. Only the organiser can update all scores."
+      "enterScoreWarning": "You can only enter scores for matches you’re playing. Only the organizer can update all scores.",
+      "enterScoreNotGivenAccess": "The organizer turned off the ability for players to enter their own scores."
     },
     "notification": {
       "notificationSettings": "Notification settings",
@@ -1316,11 +1324,15 @@
     "deleteDescription": "All played games days cannot be deleted. Would you like to delete all future, unplayed, game days and mark this pickup game as deleted so it's not available anymore.",
     "areYouSureToOptOut": "Opting out a player will reset pools settings. To add them back, you'll need to lock out pools and manually add them again.",
     "profileAccessDenied": "You cannot access the user profile because they are in ghost mode.",
-    "copiedToClipboard": "Copied to clipboard"
+    "copiedToClipboard": "Copied to clipboard",
+    "optOutFrommatches": "Once you opt out this player, they will be removed from the bench and will not be available for any upcoming rounds."
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a PickleballGo invitation to",
-    "sharePrivateCourt": "his private court/club",
-    "ghostLinkShare": "{{userName}} is sending you a PickleballGo friend invitation. Link expires in 48 hours."
+    "sharePrivateCourt": "his private",
+    "ghostLinkShare": "{{userName}} is sending you a PickleballGo friend invitation. Link expires in 48 hours.",
+    "otherUserProfileShare": "{{userName}} is sending you a PickleballGo link to {{profileName}}'s profile.",
+    "myProfileShare": "{{userName}} is sending you a PickleballGo friend invitation. Link expires in 48 hours.",
+    "gameInviteShare": "{{userName}} is sending you a PickleballGo invitation to a pickup game. Link expires in 48 hours."
   }
 }

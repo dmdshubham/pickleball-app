@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, memo } from 'react';
+import React, { useCallback, memo } from 'react';
 import { View } from 'react-native';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
@@ -6,53 +6,151 @@ import Text from '../../components/Text';
 import { Labels } from '@constants/labels';
 import { AgeFilterValue, RatingsFilterValue, SliderValues } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
-import { TimeInSeconds } from '../../constants/common';
 import { styles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
-import { defaultGender, GenderOptions } from '../../data/DummyDataList';
+import { GenderOptions } from '../../data/DummyDataList';
 import MultiSliderComponent from '@components/MultiSlider';
 import { FriendsFiltersProps } from './types';
 import FilterHeader from './FilterHeader';
 import { usePaywall } from '@hooks/usePaywall';
 import { PAYWALL_OFFERINGS } from '@constants/common';
+import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
+import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
+import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters';
 
 const FriendsFilters = ({
   handleClose,
-  sliderValue,
-  setSliderValue,
-  selectedGender,
-  setSelectedGender,
-  selectedAgeRange,
-  setAgeRange,
-  selectedRatingRange,
-  setRatingRange,
+  type = 'friends',
 }: FriendsFiltersProps) => {
   const { triggerPaywall } = usePaywall();
 
+  const {
+    sliderValue: friendsSliderValue,
+    updateSliderValue: friendsUpdateSliderValue,
+    selectedGender: friendsSelectedGender,
+    updateSelectedGender: friendsUpdateSelectedGender,
+    ageRange: friendsAgeRange,
+    updateAgeRange: friendsUpdateAgeRange,
+    ratingRange: friendsRatingRange,
+    updateRatingRange: friendsUpdateRatingRange,
+    clearAllFilters: friendsClearAllFilters,
+  } = useFriendsFilters();
+
+  const {
+    sliderValue: findFriendsSliderValue,
+    updateSliderValue: findFriendsUpdateSliderValue,
+    selectedGender: findFriendsSelectedGender,
+    updateSelectedGender: findFriendsUpdateSelectedGender,
+    ageRange: findFriendsAgeRange,
+    updateAgeRange: findFriendsUpdateAgeRange,
+    ratingRange: findFriendsRatingRange,
+    updateRatingRange: findFriendsUpdateRatingRange,
+    clearAllFilters: findFriendsClearAllFilters,
+  } = useFindFriendsFilters();
+
+  const {
+    sliderValue: lookingFriendsSliderValue,
+    updateSliderValue: lookingFriendsUpdateSliderValue,
+    selectedGender: lookingFriendsSelectedGender,
+    updateSelectedGender: lookingFriendsUpdateSelectedGender,
+    ageRange: lookingFriendsAgeRange,
+    updateAgeRange: lookingFriendsUpdateAgeRange,
+    ratingRange: lookingFriendsRatingRange,
+    updateRatingRange: lookingFriendsUpdateRatingRange,
+    clearAllFilters: lookingFriendsClearAllFilters,
+  } = useFriendsLookingFilters();
+
+  const sliderValue =
+    type === 'lookingToPlay'
+      ? lookingFriendsSliderValue
+      : type === 'findFriends'
+        ? findFriendsSliderValue
+        : friendsSliderValue;
+
+  const selectedGender =
+    type === 'lookingToPlay'
+      ? lookingFriendsSelectedGender
+      : type === 'findFriends'
+        ? findFriendsSelectedGender
+        : friendsSelectedGender;
+
+  const ageRange =
+    type === 'lookingToPlay'
+      ? lookingFriendsAgeRange
+      : type === 'findFriends'
+        ? findFriendsAgeRange
+        : friendsAgeRange;
+
+  const ratingRange =
+    type === 'lookingToPlay'
+      ? lookingFriendsRatingRange
+      : type === 'findFriends'
+        ? findFriendsRatingRange
+        : friendsRatingRange;
+
   const clearSelections = () => {
-    setSelectedGender([defaultGender]);
-    setAgeRange([])
-    setRatingRange([])
-    setSliderValue(SliderValues.DEFAULT);
+    if (type === 'friends') {
+      friendsClearAllFilters();
+    } else if (type === 'findFriends') {
+      findFriendsClearAllFilters();
+    } else if (type === 'lookingToPlay') {
+      lookingFriendsClearAllFilters();
+    }
   };
 
-  const handleSelectedGender = useCallback(item => {
-    setSelectedGender(item);
+  const handleSelectedGender = useCallback((item: string[]) => {
+    if (type === 'friends') {
+      friendsUpdateSelectedGender(item);
+    } else if (type === 'findFriends') {
+      findFriendsUpdateSelectedGender(item);
+    } else if (type === 'lookingToPlay') {
+      lookingFriendsUpdateSelectedGender(item);
+    }
   }, []);
 
+  const handleSliderValue = value => {
+    if (type === 'friends') {
+      friendsUpdateSliderValue(value);
+    } else if (type === 'findFriends') {
+      findFriendsUpdateSliderValue(value);
+    } else if (type === 'lookingToPlay') {
+      lookingFriendsUpdateSliderValue(value);
+    }
+  };
+
+  const handleAgeRange = value => {
+    if (type === 'friends') {
+      friendsUpdateAgeRange(value);
+    } else if (type === 'findFriends') {
+      findFriendsUpdateAgeRange(value);
+    } else if (type === 'lookingToPlay') {
+      lookingFriendsUpdateAgeRange(value);
+    }
+  };
+
+  const handleRatingRange = value => {
+    if (type === 'friends') {
+      friendsUpdateRatingRange(value);
+    } else if (type === 'findFriends') {
+      findFriendsUpdateRatingRange(value);
+    } else if (type === 'lookingToPlay') {
+      lookingFriendsUpdateRatingRange(value);
+    }
+  };
+
   const handleSliderChange = async (value: number) => {
-      if (value > SliderValues.PAYWALL_VALUE) {
-        triggerPaywall({
-          offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
-          onAlreadySubscribed: () => {
-            setSliderValue(value);
-          },
-        });
-      } else {
-        setSliderValue(value);
-      }
-    };
+    if (value > SliderValues.PAYWALL_VALUE) {
+      triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
+        onAlreadySubscribed: () => {
+          handleSliderValue(value);
+        },
+      });
+    } else {
+      handleSliderValue(value);
+    }
+  };
 
   return (
     <ModalView onRequestClose={handleClose}>
@@ -98,17 +196,25 @@ const FriendsFilters = ({
               min={AgeFilterValue.MIN}
               max={AgeFilterValue.MAX}
               stepValue={AgeFilterValue.STEP}
-              onValueChange={setAgeRange}
-              defaultValue={selectedAgeRange?.length ? selectedAgeRange : [AgeFilterValue.MIN, AgeFilterValue.MAX]}
+              onValueChange={handleAgeRange}
+              defaultValue={
+                ageRange?.length
+                  ? ageRange
+                  : [AgeFilterValue.MIN, AgeFilterValue.MAX]
+              }
             />
             <MultiSliderComponent
               multisliderTitle={'Labels.setStatus.RatingLevel'}
               min={RatingsFilterValue.MIN}
               max={RatingsFilterValue.MAX}
               stepValue={RatingsFilterValue.STEP}
-              onValueChange={setRatingRange}
+              onValueChange={handleRatingRange}
               showDecimal={true}
-              defaultValue={selectedRatingRange?.length ? selectedRatingRange : [RatingsFilterValue.MIN, RatingsFilterValue.MAX]}
+              defaultValue={
+                ratingRange?.length
+                  ? ratingRange
+                  : [RatingsFilterValue.MIN, RatingsFilterValue.MAX]
+              }
             />
           </ScrollView>
         </View>

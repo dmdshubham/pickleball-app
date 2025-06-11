@@ -27,12 +27,6 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { getTimeWithCurrentTimeZone, rf } from '@utils/commonUtils';
 import Button from '@components/Button';
 import {
-  DuprRatingIcon,
-  KingOfCourtIcon,
-  RoundRobinIcon,
-  ScrambleIcon,
-} from '@assets/images';
-import {
   CellRendererProps,
   PickupGamesDataType,
   InviteAcceptResponseTypes,
@@ -77,6 +71,7 @@ import {
 } from '../components/InviteAcceptedSheet';
 import { Invite } from '@screens/HomeFeed/NewsList/Types/types';
 import globalStyles from '@styles/globalStyles';
+import { checkIcon } from './common';
 
 interface GameDayItemProps {
   uuid: string;
@@ -415,21 +410,6 @@ const MyGames = () => {
     setDuplicateGameId('');
   };
 
-  const checkIcon = formatId => {
-    switch (formatId) {
-      case CountInt.count1:
-        return <ScrambleIcon />;
-      case CountInt.count2:
-        return <RoundRobinIcon />;
-      case CountInt.count3:
-        return <KingOfCourtIcon />;
-      case CountInt.count4:
-        return <DuprRatingIcon />;
-      default:
-        return <ScrambleIcon />;
-    }
-  };
-
   const deviceTimezone = moment.tz.guess();
 
   return (
@@ -543,7 +523,11 @@ const MyGames = () => {
                       ? t('Labels.scramble.any')
                       : item?.age_range_from + ' - ' + item?.age_range_to
                   }
-                  formatIcon={checkIcon(item?.game_format_id)}
+                  formatIcon={checkIcon(
+                    item?.game_format_id,
+                    item?.category_id,
+                    item?.format_id,
+                  )}
                   date={getTimeWithCurrentTimeZone(
                     item?.upcoming_game_days?.[0]?.start_time
                       ? item?.upcoming_game_days?.[0]?.start_time
@@ -580,6 +564,7 @@ const MyGames = () => {
                   is_Delete_enabled={item?.is_Delete_enabled}
                   isShowOptions={item?.category_id === CountInt.count3}
                   isPrivet={item.set_private}
+                  selectedGameTab={selectedGameTab}
                 />
               )}
               ListFooterComponent={() =>
@@ -625,7 +610,11 @@ const MyGames = () => {
                   }
                   tournamentName={item?.name}
                   players={item?.players_count}
-                  formatIcon={checkIcon(item?.game_format_id)}
+                  formatIcon={checkIcon(
+                    item?.game_format_id,
+                    item?.category_id,
+                    item?.format_id,
+                  )}
                   date={moment(item.game_day_start_time).format(
                     DateFormat.ddd_MMM_DD_h_MM_A,
                   )}
@@ -671,76 +660,28 @@ const MyGames = () => {
                 deleteGameCall();
               }, Timeout.timeout200);
             }}
-            CellRendererComponent={gameCardCellRenderer}
-            contentContainerStyle={bracketBuilderStyles.paddingBottomLarge2}
-            renderItem={({ item }) => (
-              <GameCard
-                gameTitle={item?.name}
-                isOrganizer={
-                  item?.is_organizer || userData?.role_permissions?.PBGO_ADMIN
-                }
-                organizerName={
-                  item?.organizer_first_name
-                    ? item?.organizer_first_name +
-                      ' ' +
-                      item.organizer_last_name
-                    : ''
-                }
-                gameLevel={
-                  item?.rating_range_from === CountInt.countMinus1 ||
-                  item?.rating_range_to === CountInt.countMinus1
-                    ? t('Labels.scramble.any')
-                    : item?.rating_range_from + ' - ' + item?.rating_range_to
-                }
-                players={item?.players_count}
-                age={
-                  item?.age_range_from === CountInt.countMinus1
-                    ? t('Labels.scramble.any')
-                    : item?.age_range_from + ' - ' + item?.age_range_to
-                }
-                formatIcon={checkIcon(item?.game_format_id)}
-                date={getTimeWithCurrentTimeZone(
-                  item?.upcoming_game_days?.[0]?.start_time
-                    ? item?.upcoming_game_days?.[0]?.start_time
-                    : item?.past_game_days?.[0]?.start_time,
-                )}
-                gameStatus={
-                  item?.upcoming_game_days?.[CountInt.count0]?.status
-                    ? item?.upcoming_game_days?.[CountInt.count0]?.status
-                    : item?.past_game_days?.[CountInt.count0]?.status
-                }
-                location={item?.location_details?.court_name}
-                onPressOptions={val =>
-                  _handleOptionSelect(
-                    val,
-                    item?.uuid,
-                    item?.game_format_id,
-                    item,
-                  )
-                }
-                onPressGame={() =>
-                  onPressGameCard(
-                    item?.uuid,
-                    item?.is_organizer,
-                    item?.upcoming_game_days?.[0]?.uuid
-                      ? item?.upcoming_game_days?.[0]?.uuid
-                      : item?.past_game_days?.[0]?.uuid,
-                    item?.category_id,
-                    item?.format_id,
-                  )
-                }
-                isNeverRepeated={
-                  item.repeated === BracketBuilderEnum.REPEAT_NEVER
-                }
-                is_Delete_enabled={item?.is_Delete_enabled}
-                isShowOptions={item?.category_id === CountInt.count3}
-                isPrivet={item.set_private}
-                selectedGameTab={selectedGameTab}
-              />
-            )}
-            ListFooterComponent={() =>
-              loadingMore ? <PaginationFooter /> : null
-            }
+            filledButtonTitle={'Buttons.NO'}
+            transparentButtonTitle="Buttons.YES"
+            buttonDirection={FlexDirection.row}
+            content="Alert.deleteConfirmation"
+            contentStyle={GameInfoStyles.contentTextStyle}
+            modalContainerStyle={GameInfoStyles.alertBoxContainer}
+            buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
+            <Text
+              fontSize={FontSizes.fontSmall4}
+              fontFamily={Fonts.interRegular}
+              content="Alert.deleteDescription"
+            />
+          </CommonAlertModal>
+
+          <CommonAlertModal
+            isSheetVisible={openDuplicateAlert}
+            setSheetVisible={setOpenDuplicateAlert}
+            content={'Labels.scramble.duplicateGameText'}
+            onPressFilledButton={() => duplicateGameCall()}
+            onPressTransparentButton={() => setOpenDuplicateAlert(false)}
+            filledButtonTitle={'Buttons.YES'}
+            showBlurBackground={true}
           />
 
           <InviteAcceptedSheet

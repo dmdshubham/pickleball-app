@@ -56,13 +56,9 @@ import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import RNCheckBox from '@components/Checkbox';
 import { usePaywall } from '@hooks/usePaywall';
 import * as screen from '@constants/screens';
+import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 
-const Courts = ({
-  refreshController,
-  locationChange,
-  isUser,
-  setSliderValueToDropdown,
-}: CourtsProps) => {
+const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const [searchText, setSearchText] = useState<string>('');
   const isGuestLogin = isGuestUser();
@@ -79,26 +75,22 @@ const Courts = ({
     setLocation,
     isRefreshing,
   });
+  const {
+    sliderValue,
+    selectedAmenities,
+    selectedNetlines,
+    selectedCourtType,
+    selectedSurfaceFeatures,
+    selectedNumber,
+    selectedCourtOrClub,
+    selectedAccess,
+  } = useCourtsFilters();
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
   const [viewHeight, setViewHeight] = useState<number>(windowHeight);
   const radius = SliderValues.DEFAULT;
-  const [sliderValue, setSliderValue] = useState<number>(radius);
   const hasPermission = useLocationPermission();
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
-  const [selectedAmenities, setSelectedAmenities] = useState<number[]>([]);
-  const [selectedNetlines, setSelectedNetlines] = useState<number[]>([]);
-  const [selectedCourtType, setSelectedCourtType] = useState<number[]>([]);
-  const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState<
-    number[]
-  >([]);
-  const [selectedNumber, setSelectedNumber] = useState<number>();
-  const [selectedCourtOrClub, setSelectedCourtOrClub] = useState<string[]>([
-    'club',
-    'court',
-  ]);
-  const [selectedAccess, setSelectedAccess] = useState<string>('');
-
   const [totalCourts, setTotalCourts] = useState<number>(0);
   const [hideDistance, setHideDistance] = useState<boolean>(false);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
@@ -354,11 +346,6 @@ const Courts = ({
     setIsFavoriteChecked(prev => !prev);
   }, []);
 
-  const handleSliderValue = (value: number): void => {
-    setSliderValue(value);
-    setSliderValueToDropdown(value);
-  };
-
   return (
     <View style={styles.container}>
       <CustomSearch
@@ -469,25 +456,7 @@ const Courts = ({
           </View>
         )}
         {isVisibleGamesNear ? (
-          <CourtFilters
-            handleClose={handleCloseFilter}
-            sliderValue={sliderValue}
-            setSliderValue={handleSliderValue}
-            selectedAmenities={selectedAmenities}
-            setSelectedAmenities={setSelectedAmenities}
-            selectedNetlines={selectedNetlines}
-            setSelectedNetlines={setSelectedNetlines}
-            selectedSurfaceFeatures={selectedSurfaceFeatures}
-            selectedCourtType={selectedCourtType}
-            setSelectedCourtType={setSelectedCourtType}
-            setSelectedSurfaceFeatures={setSelectedSurfaceFeatures}
-            selectedNumber={selectedNumber}
-            setSelectedNumber={setSelectedNumber}
-            selectedCourtOrClub={selectedCourtOrClub}
-            setSelectedCourtOrClub={setSelectedCourtOrClub}
-            selectedAccess={selectedAccess}
-            setSelectedAccess={setSelectedAccess}
-          />
+          <CourtFilters handleClose={handleCloseFilter} />
         ) : null}
         {showSignUpModal ? (
           <SignUpModal handleClose={() => setShowSignUpModal(false)} />

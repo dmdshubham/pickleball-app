@@ -108,7 +108,6 @@ const MatchesList = ({
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const [activeRound, setActiveRound] = useState(CountInt.count0);
   const [openCompletedModal, setOpenCompletedModal] = useState<boolean>(false);
-  const [openNewRoundModal, setOpenNewRoundModal] = useState<boolean>(false);
   const [openCompleteGameModal, setOpenCompleteGameModal] =
     useState<boolean>(false);
   const [startOverModal, setStartOverModal] = useState<boolean>(false);
@@ -116,7 +115,6 @@ const MatchesList = ({
     useState<boolean>(false);
   const [showUnCancelGameModal, setShowUnCancelGameModal] =
     useState<boolean>(false);
-  const [backToRoundModal, setBackToRoundModal] = useState<boolean>(false);
   const [showSubPlayerModal, setShowSubPlayerModal] = useState<boolean>(false);
   const [showSearchPlayerModal, setShowSearchPlayerModal] =
     useState<boolean>(false);
@@ -362,7 +360,7 @@ const MatchesList = ({
           } else {
             ShowGlobalToast(
               warningMessage,
-              ToastEnumType.error,
+              ToastEnumType.notice,
               Timeout.timeout100,
               ToastEnumType.modal,
             );
@@ -379,6 +377,7 @@ const MatchesList = ({
           setShowUnCancelGameModal(true);
           matchIdRef.current = item?.match_uuid;
         }}
+        showScoreFormat
       />
     );
   };
@@ -550,11 +549,12 @@ const MatchesList = ({
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       {loading || isLoading || gameDayLoading ? (
         <ActivityIndicatorComponent
+          style={styles.indicatorBackground}
           withModal={false}
           visible={loading || isLoading || gameDayLoading}
         />
       ) : (
-        <>
+        <View style={styles.parentContainer}>
           <ActivityIndicatorComponent
             visible={poolMatchLoading || cancelMatchLoading}
           />
@@ -576,15 +576,6 @@ const MatchesList = ({
                       gameDayData?.Status !==
                         PickupGameStatusType.GameComplete && (
                         <View style={styles.startMatchContainer}>
-                          {/* Data is not coming from so comments as of now */}
-                          {/* <Text
-                          content={t('Labels.brackets.matchesRemaining', {
-                            totalMatches: 11,
-                          })}
-                          fontFamily={Fonts.workSansMedium}
-                          fontSize={FontSizes.fontMedium1}
-                          style={styles.remainMatch}
-                        /> */}
                           <TouchableOpacity
                             onPress={() => setStartOverModal(true)}
                             style={styles.startOverContainer}>
@@ -600,52 +591,40 @@ const MatchesList = ({
                           </TouchableOpacity>
                         </View>
                       )}
-
-                    {/* {isOrganizer && (
-                      <TouchableOpacity
-                        onPress={() => setBackToRoundModal(true)}
-                        style={[styles.startOverContainer, styles.backRoundButton]}>
-                        <Text
-                          content={'Labels.brackets.backRound'}
-                          fontFamily={Fonts.workSansMedium}
-                          fontSize={FontSizes.fontMedium1}
-                          style={styles.remainMatch}
-                        />
-                      </TouchableOpacity>
-                    )} */}
-
                     {matchesPools && (
-                      <ScrollView
-                        showsHorizontalScrollIndicator={false}
-                        horizontal
-                        style={styles.roundsRow}>
-                        {matchesPools?.pools.map((round, index) => (
-                          <TouchableOpacity
-                            key={index}
-                            style={styles.roundsView}
-                            onPress={() =>
-                              _handlePoolTabChange({
-                                tabItem: round,
-                                idx: index,
-                              })
-                            }>
-                            <Text
-                              content={round?.title}
-                              fontFamily={Fonts.workSansMedium}
-                              fontSize={FontSizes.fontMedium1}
+                      <View style={styles.poolHeaderStyles}>
+                        <ScrollView
+                          showsHorizontalScrollIndicator={false}
+                          horizontal
+                          style={styles.roundsRow}>
+                          {matchesPools?.pools.map((round, index) => (
+                            <TouchableOpacity
+                              key={index}
                               style={[
-                                styles.roundText,
-                                index === activeRound
-                                  ? styles.roundActive
-                                  : styles.roundInactive,
+                                styles.roundsView,
+                                index === activeRound && styles.bottomBorder,
                               ]}
-                            />
-                            {index === activeRound ? (
-                              <View style={styles.bottomBorder} />
-                            ) : null}
-                          </TouchableOpacity>
-                        ))}
-                      </ScrollView>
+                              onPress={() =>
+                                _handlePoolTabChange({
+                                  tabItem: round,
+                                  idx: index,
+                                })
+                              }>
+                              <Text
+                                content={round?.title}
+                                fontFamily={Fonts.workSansMedium}
+                                fontSize={FontSizes.fontMedium1}
+                                style={[
+                                  styles.roundText,
+                                  index === activeRound
+                                    ? styles.roundActive
+                                    : styles.roundInactive,
+                                ]}
+                              />
+                            </TouchableOpacity>
+                          ))}
+                        </ScrollView>
+                      </View>
                     )}
                     <Text
                       fontFamily={Fonts.sfProRegular}
@@ -711,7 +690,7 @@ const MatchesList = ({
                 width={Percentages.percent90}
               />
             )}
-        </>
+        </View>
       )}
       <CommonAlertModal
         showBlurBackground
@@ -749,14 +728,6 @@ const MatchesList = ({
       />
       <CommonAlertModal
         showBlurBackground
-        isSheetVisible={backToRoundModal}
-        setSheetVisible={setBackToRoundModal}
-        content={'Labels.brackets.deleteAllMatchesRound'}
-        onPressFilledButton={() => setBackToRoundModal(false)}
-        onPressTransparentButton={() => setBackToRoundModal(false)}
-      />
-      <CommonAlertModal
-        showBlurBackground
         isSheetVisible={openCompletedModal}
         setSheetVisible={setOpenCompletedModal}
         content={'Labels.brackets.whatWouldYouLike'}
@@ -770,14 +741,6 @@ const MatchesList = ({
         blurBackgroundColor={Color.transparentGrey90Per}
         contentStyle={styles.whatWouldYouTextStyle}
         filledButtonStyle={styles.completeAndPlayOffBtn}
-      />
-      <CommonAlertModal
-        showBlurBackground
-        isSheetVisible={openNewRoundModal}
-        setSheetVisible={setOpenNewRoundModal}
-        content={'Labels.brackets.startNewRoundAlertMessage'}
-        onPressFilledButton={() => setOpenNewRoundModal(false)}
-        onPressTransparentButton={() => setOpenNewRoundModal(false)}
       />
       <CommonAlertModal
         showBlurBackground

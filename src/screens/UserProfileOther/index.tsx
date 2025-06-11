@@ -22,6 +22,7 @@ import {
   ChatEnum,
   Color,
   Durations,
+  ExpireLinkInTwoDays,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -57,9 +58,9 @@ import useFollowUser from '@redux/hooks/useFollowUser';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useBlockUser from '../UserProfile/hooks/useBlockUser';
 import useUnblockUser from '../UserProfile/hooks/useUnblockUser';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import CommonAlertModal from '@components/CommonAlertModal';
-import { AppDispatch } from '@redux/store';
+import { AppDispatch, RootState } from '@redux/store';
 import { Labels } from '@constants/labels';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
@@ -69,7 +70,6 @@ import DuprDoublesIcon from '@assets/images/duprDoublesIcon';
 import DuprSinglesIcon from '@assets/images/duprSinglesIcon';
 import DuprSkinySinglesIcon from '@assets/images/duprSkinySinglesIcon';
 import moment from 'moment';
-import ComingSoonModal from '@components/ComingSoonModal';
 import ShareLinkModal from '../UserProfile/component/ShareLinkModal';
 import ProfileOptionOthers from '@screens/UserProfile/component/ProfileOptionOthers';
 import { removeFriend } from '@screens/Friends/reducers/removeFirendSlice';
@@ -88,6 +88,7 @@ import ListItem from '@components/CourtsList/ListItem';
 import useGetUserLocations from '@redux/hooks/useGetUserLocations';
 import globalStyles from '@styles/globalStyles';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
+import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -124,11 +125,14 @@ const UserProfileOther = ({}) => {
   const [isDuprConnected, setIsDuprConnected] = useState<boolean>(true);
   const { triggerPaywall } = usePaywall();
   const [isOpenProfilePic, setIsOpenProfilePic] = useState(false);
-
-  const [isComingSoonVisible, setIsComingSoonVisible] =
-    useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
   const { generateTinyUrl, shareUrl } = useTinyUrl();
+
+  const loggedinUserData = useSelector(
+    (state: RootState) => state.reducer?.getUserDetails,
+  );
+  const userName = `${loggedinUserData.userData?.first_name} ${loggedinUserData.userData?.last_name}`;
+
   useEffect(() => {
     if (userData && userData?.user_status) {
       setUserStatus(getStatusNameById(userData?.user_status.status));
@@ -161,7 +165,14 @@ const UserProfileOther = ({}) => {
   };
   const onPressShare = async () => {
     setSheetVisible(false);
-    generateTinyUrl({ url: `${UserProfileLink}${userId}` });
+    generateTinyUrl({
+      url: `${UserProfileLink}${userId}`,
+      expire: ExpireLinkInTwoDays,
+    });
+  };
+
+  const onCloseShare = () => {
+    dispatch(clearShareUrl());
   };
 
   const unfollowUser = () => {
@@ -574,7 +585,7 @@ const UserProfileOther = ({}) => {
                 />
                 <View style={styles.actionButtons}>
                   <Button
-                    title={'Buttons.CONFIRM'}
+                    title={'Buttons.ACCEPT'}
                     role={ButtonRole.primary}
                     onPress={() => confirmFriendRequest(userId)}
                     titleStyle={[styles.textStyle, { color: Color.black }]}
@@ -643,7 +654,9 @@ const UserProfileOther = ({}) => {
           isSheetVisible={shareModal}
           setSheetVisible={setShareModal}
           link={shareUrl}
+          shareMessage={`${t('ShareTexts.otherUserProfileShare', { userName: userName, profileName: getUserFullName() })}`}
           title={Labels.contacts.shareYourProfile}
+          onCloseShare={onCloseShare}
         />
         <ReportSuccessModal
           isSheetVisible={reportSuccessModal}
@@ -675,10 +688,6 @@ const UserProfileOther = ({}) => {
           onPressTransparentButton={() => setShowDeleteModal(false)}
           content="Labels.myAccount.deleteRequestMsg"
           contentStyle={styles.contentStyle}
-        />
-        <ComingSoonModal
-          visible={isComingSoonVisible}
-          onRequestClose={() => setIsComingSoonVisible(false)}
         />
         <ProfileOptionOthers
           isSheetVisible={isSheetVisible}

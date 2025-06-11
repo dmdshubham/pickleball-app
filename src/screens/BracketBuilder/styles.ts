@@ -26,7 +26,6 @@ import { StyleSheet } from 'react-native';
 
 export const bracketBuilderStyles = StyleSheet.create({
   safeArea: {
-    backgroundColor: Color.chineseBlack,
     paddingTop: Spacing.xxSmall,
   },
   wrapper: {
@@ -63,6 +62,7 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   myGameContainer: {
     flex: Spacing.xSmall1,
+    paddingHorizontal: Spacing.medium4,
   },
   flex1: {
     flex: Flex.flex1,
@@ -774,7 +774,6 @@ export const editableScoreCardStyles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
-    marginVertical: Spacing.medium4,
     zIndex: zIndex.zIndex1000,
   },
   contentAlignment: {
@@ -1109,7 +1108,7 @@ export const subPlayerModalStyles = StyleSheet.create({
 
 export const leaderBoardStyles = StyleSheet.create({
   container: {
-    height: Percentages.hundred,
+    flex: Flex.flex1,
   },
   headerRow: {
     flexDirection: FlexDirection.row,
@@ -1197,7 +1196,7 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   completeButtonStyle: {
     position: Position.absolute,
-    bottom: rh(Spacing.spacing88),
+    bottom: Spacing.small5,
     alignSelf: Alignment.center,
   },
   pointsListStyle: {
@@ -1215,5 +1214,8 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   doublesHeight: {
     height: Spacing.spacing88,
+  },
+  leaderBoardTable: {
+    height: Percentages.hundred,
   },
 });

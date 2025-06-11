@@ -352,6 +352,7 @@ const EditableScoreCard = React.forwardRef(
                   content={topLeftText}
                   fontFamily={Fonts.workSansMedium}
                   fontSize={FontSizes.fontSmall4}
+                  lineHeight={Spacing.large2}
                   style={editableScoreCardStyles.topLeftTextStyle}
                   color={Color.white}
                 />
@@ -508,7 +509,8 @@ const EditableScoreCard = React.forwardRef(
                         editable={scoreEditable}
                         isGameCancelled={
                           (isGameComplete &&
-                            item.teamOneScore === CountInt.count0) ||
+                            item.teamOneScore === CountInt.count0 &&
+                            item.teamTwoScore === CountInt.count0) ||
                           isGameCancelled
                         }
                         selectTextOnFocus
@@ -551,7 +553,8 @@ const EditableScoreCard = React.forwardRef(
                         editable={scoreEditable}
                         isGameCancelled={
                           (isGameComplete &&
-                            item.teamTwoScore === CountInt.count0) ||
+                            item.teamTwoScore === CountInt.count0 &&
+                            item.teamOneScore === CountInt.count0) ||
                           isGameCancelled
                         }
                         selectTextOnFocus

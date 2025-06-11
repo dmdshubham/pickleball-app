@@ -104,4 +104,15 @@ export const styles = StyleSheet.create({
   singleTabContainer: {
     justifyContent: Alignment.center,
   },
+  playSettingLabel: {
+    color: Color.arcticLime,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSansSemiBold,
+    marginRight: Spacing.small4,
+  },
+  rowFlex: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginTop: Spacing.large2,
+  },
 });

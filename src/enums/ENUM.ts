@@ -322,6 +322,7 @@ export enum BracketBuilderEnum {
   INVITE = 'invite',
   POOLS_TAB = 'Pools',
   COURTS_TAB = 'Courts',
+  BENCH = 'Bench',
 }
 
 export enum BracketFormatEnum {
@@ -413,7 +414,7 @@ export enum DeepLinkType {
   pickupGame = 'joinPickupGame',
   connectFriendByToken = 'connect-friend-by-token',
   courtDetail = 'courtDetail',
-  friendRequest = 'friendRequest',  // For manual invite
+  friendRequest = 'friendRequest', // For manual invite
 }
 
 export enum PickupGameStatusType {
@@ -534,4 +535,9 @@ export enum NotificationsType {
   UNREAD = 'Unread',
   PAST = 'Past',
   INVITE = 'Invite',
+}
+
+export enum CourtType {
+  PUBLIC = 'Public',
+  PRIVATE = 'Private',
 }

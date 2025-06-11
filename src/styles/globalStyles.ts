@@ -294,7 +294,7 @@ const globalStyles = StyleSheet.create({
   headingStyle: {
     fontSize: FontSizes.fontMedium3,
     fontFamily: Fonts.workSansSemiBold,
-    color: Color.white,
+    color: Color.arcticLime,
     lineHeight: Spacing.large3,
     marginBottom: Spacing.medium4,
   },

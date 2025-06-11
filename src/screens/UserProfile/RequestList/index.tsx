@@ -126,7 +126,7 @@ const RequestList = () => {
           renderItem={({ item }) => (
             <ListComponent
               item={item}
-              button1Title={'Buttons.CONFIRM'}
+              button1Title={'Buttons.ACCEPT'}
               button2Title={'Buttons.DECLINE'}
               onPressButton1={() => confirmFriendRequest(item?.uuid)}
               onPressButton2={() => handleDeclineRequest(item?.uuid)}

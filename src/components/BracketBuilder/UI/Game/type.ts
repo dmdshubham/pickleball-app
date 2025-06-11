@@ -50,4 +50,8 @@ export interface HeaderProps {
   onPressRightArrow?: () => void;
   onPressInvite?: () => void;
   gameFormatId?: number;
+  isOptIn?: boolean;
+  poolsCreated?: boolean;
+  isOrganiser?: boolean;
+  playerCount?: number;
 }

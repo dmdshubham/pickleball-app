@@ -22,8 +22,8 @@ export interface closeButtonProps {
   isMultiSelection?: boolean;
   sliderValue?: number;
   setSliderValue?: void;
-  skillLevel?: skillLevelProp
-  setSkillLevel?: (skillLevelProp:skillLevelProp) => void;
+  skillLevel?: skillLevelProp;
+  setSkillLevel?: (skillLevelProp: skillLevelProp) => void;
   clearFilter?: () => void;
 }
 export interface CustomInputProps {
@@ -32,7 +32,7 @@ export interface CustomInputProps {
 }
 
 export interface skillLevelProp {
-  min?: string; 
+  min?: string;
   max?: string;
 }
 
@@ -49,15 +49,8 @@ export interface SkillRatingProps {
 }
 
 export interface FriendsFiltersProps {
-  sliderValue: number;
-  setSliderValue: React.Dispatch<React.SetStateAction<number>>;
   handleClose: () => void;
-  selectedAgeRange: number[];
-  setAgeRange: React.Dispatch<React.SetStateAction<number[]>>;
-  selectedRatingRange: number[];
-  setRatingRange: React.Dispatch<React.SetStateAction<number[]>>;
-  selectedGender: string[];
-  setSelectedGender: React.Dispatch<React.SetStateAction<string[]>>;
+  type: 'friends' | 'lookingToPlay' | 'findFriends';
 }
 
 export interface FilterHeaderProps {

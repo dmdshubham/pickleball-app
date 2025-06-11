@@ -24,8 +24,12 @@ import Friends from '@assets/images/friends';
 import LookingToPlayIcon from '@assets/images/lookingToPlayIcon';
 import { isGuestUser } from '@utils/authRoles';
 import { FindFriendIcon } from '@assets/images';
-import { SliderValues } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
+import { useGameFilters } from '@redux/hooks/useGameFilters';
+import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
+import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
+import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters';
+import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -40,8 +44,11 @@ const ExploreFeed = ({ route }) => {
   const isFocused = useIsFocused();
   useFetchLocation({ setLocation });
 
-  const radius = MapRadius;
-  const [sliderValue, setSliderValue] = useState<number>(radius);
+  const { sliderValue: gameSliderValue } = useGameFilters();
+  const { sliderValue: courtSliderValue } = useCourtsFilters();
+  const { sliderValue: friendsSliderValue } = useFriendsFilters();
+  const { sliderValue: friendsLookingSliderValue } = useFriendsLookingFilters();
+  const { sliderValue: findFriendsSliderValue } = useFindFriendsFilters();
   const isGuestLogin = isGuestUser();
   const [exploreCourtDropdownOptions, setExploreCourtDropdownOptions] =
     useState<DropdownItemProps[]>([]);
@@ -91,16 +98,27 @@ const ExploreFeed = ({ route }) => {
 
   useEffect(() => {
     var exploreCourtDropdown = [
-      gameTab(sliderValue ?? MapRadius),
-      clubAndCourtsTab(sliderValue ?? MapRadius),
-      lookingToPlayTab(sliderValue ?? MapRadius),
+      gameTab(gameSliderValue ?? MapRadius),
+      clubAndCourtsTab(courtSliderValue ?? MapRadius),
+      lookingToPlayTab(friendsSliderValue ?? MapRadius),
     ];
     if (!isGuestLogin) {
-      exploreCourtDropdown.push(friendsTab(sliderValue ?? MapRadius));
-      exploreCourtDropdown.push(findFriendsTab(sliderValue ?? MapRadius));
+      exploreCourtDropdown.push(
+        friendsTab(friendsLookingSliderValue ?? MapRadius),
+      );
+      exploreCourtDropdown.push(
+        findFriendsTab(findFriendsSliderValue ?? MapRadius),
+      );
     }
     setExploreCourtDropdownOptions(exploreCourtDropdown);
-  }, [sliderValue, MapRadius]);
+  }, [
+    MapRadius,
+    gameSliderValue,
+    courtSliderValue,
+    friendsSliderValue,
+    friendsLookingSliderValue,
+    findFriendsSliderValue,
+  ]);
 
   const navigation = useNavigation();
 
@@ -113,7 +131,6 @@ const ExploreFeed = ({ route }) => {
       fetchLocation();
       return () => {
         setSelectedOption(null);
-        setSliderValue(null);
         setIsSelectedOptionSet(true);
         navigation.setParams({ tabName: undefined });
         navigation.setParams({ isUser: undefined });
@@ -141,12 +158,7 @@ const ExploreFeed = ({ route }) => {
   }, [route?.params?.tabName, isFocused, exploreCourtDropdownOptions]);
 
   const getWithinMilesText = (screenLable: string, sliderValue: number) => {
-    const tabName = route?.params?.tabName || Labels.exploreScreen.CourtAndClub;
-    let radiusToShow = SliderValues.DEFAULT;
-    if (screenLable === tabName) {
-      radiusToShow = sliderValue ? Math.round(sliderValue) : MapRadius;
-    }
-    return `Within ${radiusToShow} miles radius`;
+    return `Within ${Math.round(sliderValue)} miles radius`;
   };
 
   const refreshController = newLocation => {
@@ -179,7 +191,7 @@ const ExploreFeed = ({ route }) => {
   const renderTabContent = () => {
     switch (selectedOption?.label) {
       case Labels.exploreScreen.Games:
-        return <GameFeed setSliderValueToDropdown={setSliderValue} />;
+        return <GameFeed />;
       case Labels.exploreScreen.CourtAndClub:
         return (
           <Courts
@@ -188,25 +200,14 @@ const ExploreFeed = ({ route }) => {
             locationChange={newLocation => locationChange(newLocation)}
             searchText={searchText}
             isUser={route?.params?.isUser}
-            setSliderValueToDropdown={setSliderValue}
           />
         );
       case Labels.exploreScreen.LookingToPlay:
-        return (
-          <LookingToPlay
-            isFriendsLookingToPlay={false}
-            setSliderValueToDropdown={setSliderValue}
-          />
-        );
+        return <LookingToPlay isFriendsLookingToPlay={false} />;
       case Labels.exploreScreen.FriendsLookingToPlay:
-        return (
-          <LookingToPlay
-            isFriendsLookingToPlay={true}
-            setSliderValueToDropdown={setSliderValue}
-          />
-        );
+        return <LookingToPlay isFriendsLookingToPlay={true} />;
       case Labels.exploreScreen.FindNewFriends:
-        return <FriendsFeed setSliderValueToDropdown={setSliderValue} />;
+        return <FriendsFeed />;
       default:
         break;
     }

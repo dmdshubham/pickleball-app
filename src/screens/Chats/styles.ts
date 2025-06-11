@@ -57,15 +57,14 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
-    paddingVertical: Spacing.large3,
+    paddingBottom: Spacing.large3,
     paddingHorizontal: Spacing.medium4,
     backgroundColor: Color.jetBlack,
   },
   searchContainer: {
-    padding: Spacing.medium4,
+    paddingHorizontal: Spacing.medium4,
     paddingBottom: Spacing.xxSmall,
     backgroundColor: Color.jetBlack,
-    paddingTop: Spacing.large4,
   },
   searchBox: {
     height: Height.height48,

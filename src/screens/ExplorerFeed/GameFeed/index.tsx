@@ -39,7 +39,7 @@ import {
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { Affirmatives, CourtViewType, SliderValues } from '@enums/ENUM';
+import { Affirmatives, CourtViewType } from '@enums/ENUM';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import LeftArrow from '@assets/images/leftArrow';
@@ -57,9 +57,9 @@ import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { requestPermission } from '@utils/authUtils';
 import GameFilters from '@components/Filters/GameFilters';
-import { NearByGameProps } from './types';
+import { useGameFilters } from '@redux/hooks/useGameFilters';
 
-const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
+const GameFeed = () => {
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
@@ -73,17 +73,11 @@ const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
   const [showPermissionGranted, setShowPermissionGranted] = useState(false);
   const [isLocationAccessPopupOpened, setIsLocationAccessPopupOpened] =
     useState(false);
-  const [selectedGameTypes, setSelectedGameTypes] = useState<number[]>([]);
-  const [ageRange, setAgeRange] = useState<number[]>([]);
-  const [ratingRange, setRatingRange] = useState<number[]>([]);
-  const [isDuprCountMatches, setIsDuprCountMatches] = useState(false);
   const [searchText, setSearchText] = useState<string>('');
   const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   useFetchLocation({ setLocation });
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const userProps = useUserTrackingProps();
-
-  const [sliderValue, setSliderValue] = useState(SliderValues.DEFAULT);
   const isGuestLogin = isGuestUser();
 
   const [count, setCount] = useState(0);
@@ -101,6 +95,14 @@ const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
     page,
     hasMore,
   } = useNearByGame();
+
+  const {
+    selectedGameTypes,
+    ageRange,
+    ratingRange,
+    isDuprCountMatches,
+    sliderValue,
+  } = useGameFilters();
 
   const hasPermission = useLocationPermission();
 
@@ -152,13 +154,13 @@ const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
   }, [hasPermission]);
 
   useEffect(() => {
-    if (location && !isLocationSelected) {
+    if (location && !isLocationSelected && location?.latitude) {
       getFilteredGames(location);
     }
   }, [date, location, searchText]);
 
   useEffect(() => {
-    if (selectedLocation && selectedLocation.latitude) {
+    if (selectedLocation && selectedLocation?.latitude) {
       getFilteredGames(selectedLocation);
     }
   }, [selectedLocation]);
@@ -252,7 +254,9 @@ const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
 
   const handleClose = () => {
     setIsVisibleGamesFilter(false);
-    getFilteredGames(location);
+    if (location && location?.latitude) {
+      getFilteredGames(location);
+    }
   };
 
   const { t } = useTranslation();
@@ -281,8 +285,14 @@ const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
   };
 
   const handleLoadMore = () => {
-    if (!isLoadingMore && hasMore) {
-      getFilteredGames(location, page + CountInt.count1);
+    let newLocation = null;
+    if (selectedLocation && selectedLocation?.latitude) {
+      newLocation = selectedLocation;
+    } else if (location && !isLocationSelected && location?.latitude) {
+      newLocation = location;
+    }
+    if (!isLoadingMore && hasMore && newLocation && newLocation?.latitude) {
+      getFilteredGames(newLocation, page + CountInt.count1);
     }
   };
 
@@ -310,11 +320,6 @@ const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
         routeFrom: Labels.exploreScreen.nearByGames,
       });
     }
-  };
-
-  const handleSliderValue = (value: number): void => {
-    setSliderValue(value);
-    setSliderValueToDropdown(value);
   };
 
   const renderGame = ({ item }) => {
@@ -430,21 +435,7 @@ const GameFeed = ({ setSliderValueToDropdown }: NearByGameProps) => {
           )}
         </>
       )}
-      {isVisibleGamesFilter ? (
-        <GameFilters
-          sliderValue={sliderValue}
-          setSliderValue={handleSliderValue}
-          handleClose={handleClose}
-          selectedGameTypes={selectedGameTypes}
-          setSelectedGameTypes={setSelectedGameTypes}
-          selectedAgeRange={ageRange}
-          setAgeRange={setAgeRange}
-          selectedRatingRange={ratingRange}
-          setRatingRange={setRatingRange}
-          isDuprCountMatches={isDuprCountMatches}
-          setIsDuprCountMatches={setIsDuprCountMatches}
-        />
-      ) : null}
+      {isVisibleGamesFilter ? <GameFilters handleClose={handleClose} /> : null}
       {showGuestModal ? (
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
       ) : null}

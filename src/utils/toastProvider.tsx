@@ -23,6 +23,7 @@ import {
   CountInt,
   Dimension,
   Durations,
+  ErrorProfileAccess,
   Fonts,
   FontSizes,
   Length,
@@ -53,6 +54,7 @@ import { BlurTypeEnum } from '@enums/ENUM';
 import { SuccessImageIcon } from '@assets/images/SuccessImageIcon';
 import Text from '@components/Text';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
+import { goBack } from './navUtils';
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 type ToastRenderType = 'toast' | 'modal';
@@ -283,6 +285,15 @@ export const ToastModal: React.FC<{
     }).start();
   }, []);
 
+  const checkIfPageAccessible = () => {
+    if(message.message === ErrorProfileAccess){  // For Ghost user profile
+      onHide();
+      goBack();
+    }
+    else{
+      onHide();
+    }
+  }
   return (
     <Modal animationType="none" transparent visible>
       <Animated.View style={[toastStyles.modalBackdrop, { opacity: fadeAnim }]}>
@@ -301,11 +312,7 @@ export const ToastModal: React.FC<{
             )}
           </View>
           <Text
-            content={
-              message?.type === ToastEnumType.success
-                ? 'Labels.toast.exclamationSuccess'
-                : 'Labels.toast.exclamationError'
-            }
+            content={getToastTitle(message.type || ToastEnumType.info)}
             fontSize={FontSizes.fontMedium3}
             fontFamily={Fonts.workSansSemiBold}
             color={Color.white}
@@ -323,7 +330,7 @@ export const ToastModal: React.FC<{
           <Button
             color={Color.white}
             role={ButtonRole.primary}
-            onPress={onHide}
+            onPress={checkIfPageAccessible}
             title="Buttons.CLOSE"
           />
         </View>
@@ -351,13 +358,15 @@ const getToastIcon = (type: ToastType) => {
 const getToastTitle = (type: ToastType): string => {
   switch (type) {
     case ToastEnumType.success:
-      return 'Labels.toast.success';
+      return 'Labels.toast.exclamationSuccess';
     case ToastEnumType.error:
-      return 'Labels.toast.error';
+      return 'Labels.toast.exclamationError';
     case ToastEnumType.info:
       return 'Labels.toast.info';
     case ToastEnumType.warning:
       return 'Labels.toast.warning';
+    case ToastEnumType.notice:
+      return 'Labels.toast.notice';
     default:
       return 'Labels.toast.info';
   }

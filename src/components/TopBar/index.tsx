@@ -12,7 +12,6 @@ import {
 } from '@constants/common';
 import { isGuestUser } from '@utils/authRoles';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
-import ComingSoonModal from '@components/ComingSoonModal';
 import { fixUserDuprRating, getUserStatusColor } from '@utils/commonUtils';
 import { useSelector } from 'react-redux';
 import Resting from '@components/Resting';
@@ -46,9 +45,6 @@ const TopBar = ({
   const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
   );
-
-  const [isComingSoonVisible, setIsComingSoonVisible] =
-    useState<boolean>(false);
 
   useEffect(() => {
     setDuprSingles(
@@ -145,16 +141,11 @@ const TopBar = ({
           style={styles.topBarIcons}
           onPress={() => {
             bellIconPress();
-            // setIsComingSoonVisible(true);
           }}>
           <YellowBellIcon color={Color.white} />
         </TouchableOpacity>
       </View>
       <View style={styles.horizontalLine} />
-      <ComingSoonModal
-        visible={isComingSoonVisible}
-        onRequestClose={() => setIsComingSoonVisible(false)}
-      />
     </View>
   );
 };
