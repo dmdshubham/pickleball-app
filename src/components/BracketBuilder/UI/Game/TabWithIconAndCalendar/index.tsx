@@ -156,10 +156,14 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
       </View>
       {activeTabId === BracketBuilderEnum.PLAYERS && isOptIn && isOrganiser && (
         <>
-          {gameFormatId === CountInt.count2 ||
-          gameFormatId === CountInt.count6 ? (
-            playerCount < CountInt.count2
-          ) : playerCount < CountInt.count4 ? null : (
+          {(
+            gameFormatId === CountInt.count2 ||
+            gameFormatId === CountInt.count3 ||
+            gameFormatId === CountInt.count4 ||
+            gameFormatId === CountInt.count6
+              ? playerCount < CountInt.count2
+              : playerCount < CountInt.count4
+          ) ? null : (
             <TouchableOpacity
               key={playerCount}
               style={styles.rowFlex}

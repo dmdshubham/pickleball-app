@@ -480,11 +480,11 @@ const BracketCourtList = ({
       gameFormatTypeId === CountInt.count6
     ) {
       const invalidPools = Object.entries(poolPlayerCounts).filter(
-        ([_, count]) => count < CountInt.count2,
+        ([_, count]) => count != CountInt.count2,
       );
       if (invalidPools.length > Length.length0) {
         ShowGlobalToast(
-          t('Labels.brackets.minimumTwoPlayerRequired'),
+          t('Labels.brackets.twoPlayerRequired'),
           ToastEnumType.error,
           Durations.Intermidiate,
           ToastEnumType.modal,
