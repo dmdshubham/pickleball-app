@@ -411,8 +411,8 @@ export const getUserStatusColor = (availabilityText: string | undefined) => {
       return Color.americanOrange;
     case 'Labels.setStatus.OnTheCourts':
       return Color.arcticLime;
-      case  'Labels.setStatus.Resting':
-    return Color.statusRed;
+    case 'Labels.setStatus.Resting':
+      return Color.statusRed;
     default:
       return Color.white;
   }
@@ -1095,9 +1095,9 @@ export const getUserAddress = (userData: any) => {
 };
 
 export const getLocationAndTime = (userData: any) => {
-  const { timeAgoHours } = userData;
+  const { time_ago_hours } = userData;
   const location = getUserAddress(userData);
-  const time = timeAgoHours ? timeAgoShort(timeAgoHours) : 'now';
+  const time = time_ago_hours ? timeAgoShort(time_ago_hours) : 'now';
 
   return location ? `${location} • ${time}` : time;
 };
@@ -1234,19 +1234,19 @@ export function maskPhone(phone: string): string {
 
 export const isHomeFeedAd = (adDetails: any) => {
   const dimensionRatio = adDetails.width / adDetails.height;
-  const homeFeedMinRatio = 1
-  const homeFeedMaxRatio = 1.5
-  if(dimensionRatio >= homeFeedMinRatio && dimensionRatio < homeFeedMaxRatio){
+  const homeFeedMinRatio = 1;
+  const homeFeedMaxRatio = 1.5;
+  if (dimensionRatio >= homeFeedMinRatio && dimensionRatio < homeFeedMaxRatio) {
     return true;
   }
   return false;
-}
+};
 
 export const isNewsFeedAd = (adDetails: any) => {
   const dimensionRatio = adDetails.width / adDetails.height;
-  const newsFeedMinRatio = 5
-  if(dimensionRatio >= newsFeedMinRatio){
+  const newsFeedMinRatio = 5;
+  if (dimensionRatio >= newsFeedMinRatio) {
     return true;
   }
   return false;
-}
+};
