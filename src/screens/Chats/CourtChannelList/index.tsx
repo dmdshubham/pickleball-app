@@ -121,9 +121,9 @@ const CourtChannelList = () => {
           });
         }}
         renderGroupChannelPreview={({ channel }) => {
-          const channelData = channel?.data ? JSON.parse(channel.data) : {};
-          const channelLocationId = channelData.location_id;
-          if (isMyGroup && !favLocationId.includes(channelLocationId)) {
+          const channelData = channel?.data ? JSON.parse(channel?.data) : {};
+          const channelLocationId = channelData?.location_id;
+          if (isMyGroup && !favLocationId?.includes(channelLocationId)) {
             return null;
           }
 
