@@ -112,7 +112,9 @@ const LeaderBoard = ({
   useEffect(() => {
     const arrangePlayerData = async () => {
       const transformedData = {
-        stats: leaderBoardData.stats.map(pool => ({
+        stats: leaderBoardData.stats
+        .filter(val => val.standing !== null)
+        .map(pool => ({
           title: pool.title,
           standing: pool.standing.map(player => ({
             id: player.rank.toString(),

@@ -38,6 +38,7 @@ import globalStyles from '@styles/globalStyles';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 import { t } from 'i18next';
+import { isAndroid } from '@constants/platform';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
@@ -166,10 +167,15 @@ const CourtsInfo = () => {
     const shareLink = async () => {
       if (shareUrl) {
         const clubOrCourt = `${isClub ? 'club' : 'court'}`;
-        const shareMessage = `${t('ShareTexts.shareCourt', { userName: userName })} ${isCourtPublic ? courtName : t('ShareTexts.sharePrivateCourt') + clubOrCourt}`;
+        const baseMessage =  `${t('ShareTexts.shareCourt', { userName: userName })}`
+        const courtSpecificMessage = isCourtPublic ? courtName : `${t('ShareTexts.sharePrivateCourt')} ${clubOrCourt}`
+        let shareMessageWithLink = `${baseMessage} ${courtSpecificMessage}\n`;
+        if(isAndroid) {
+          shareMessageWithLink += shareUrl;
+        }
         try {
           const result = await Share.share({
-            message: shareMessage,
+            message: shareMessageWithLink,
             url: shareUrl,
           });
           dispatch(clearShareUrl());

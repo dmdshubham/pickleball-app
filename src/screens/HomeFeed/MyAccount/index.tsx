@@ -149,6 +149,7 @@ const MyAccount = () => {
           isSheetVisible={logoutModalVisible}
           content={'Labels.myAccount.logoutMessage'}
           onPressFilledButton={handleLogOut}
+          disableOutsideClick={true}
           onPressTransparentButton={() => setLogoutModalVisible(false)}
         />
       </View>

@@ -46,7 +46,9 @@ export const styles = StyleSheet.create({
     paddingBottom: rh(Spacing.large2),
   },
   roundsView: {
-    marginRight: Spacing.large2,
+    marginRight: Spacing.small3,
+    paddingHorizontal: Spacing.small4,
+    paddingBottom: Spacing.medium2,
   },
   roundsRow: {
     flexDirection: FlexDirection.row,
@@ -63,9 +65,8 @@ export const styles = StyleSheet.create({
     color: Color.white,
   },
   bottomBorder: {
-    borderWidth: BorderWidth.extraSmall2,
-    borderColor: Color.aquaMarine1,
-    marginTop: Spacing.medium1,
+    borderBottomWidth: BorderWidth.extraSmall3,
+    borderBottomColor: Color.white,
   },
   backRoundButton: {
     alignSelf: Alignment.flex_end,
@@ -98,11 +99,15 @@ export const styles = StyleSheet.create({
   matchesListContentContainer: {
     paddingBottom: rh(Spacing.large2),
   },
-  indicatorBackground:{
-    backgroundColor:Color.jetBlack
+  indicatorBackground: {
+    backgroundColor: Color.jetBlack,
   },
-  parentContainer:{
-    flex:Flex.flex1,
-    backgroundColor:Color.jetBlack
-  }
+  parentContainer: {
+    flex: Flex.flex1,
+    backgroundColor: Color.jetBlack,
+  },
+  poolHeaderStyles: {
+    borderBottomWidth: BorderWidth.small1,
+    borderBottomColor: Color.aquaMarine1,
+  },
 });

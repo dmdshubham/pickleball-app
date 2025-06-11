@@ -9,9 +9,14 @@ import {
   FontWeight,
 } from '@constants/common';
 import { CrossIcon, LinkIcon, ShareIcon } from '@assets/images';
+import { isAndroid } from '@constants/platform';
 
 const InviteLink = ({ link, title, style, handleClose, shareMessage }: InviteLinkProps) => {
   const shareLink = async () => {
+    let shareMessageWithLink = `${shareMessage}\n`
+    if(isAndroid) {
+      shareMessageWithLink += link;
+    }
     const result = await Share.share({
       message: shareMessage ?? "",
       url: link,

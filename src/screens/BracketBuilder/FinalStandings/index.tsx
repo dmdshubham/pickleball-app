@@ -5,7 +5,12 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { fetchFinalStandings } from '@redux/reducers/bracketsSlice';
-import { LeaderBoardTableEnums, Status } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  LeaderBoardTableEnums,
+  PickupGameStatusType,
+  Status,
+} from '@enums/ENUM';
 import {
   FinalStandingsDataProps,
   leaderBoardPlayerDataTypeProps,
@@ -14,21 +19,32 @@ import { styles } from './styles';
 import { leaderBoardStyles } from '../styles';
 import FinalStandingTable from '../components/FinalStandingTable';
 import {
+  ButtonRole,
   Color,
   CountInt,
   FlexDirection,
   Fonts,
   FontSizes,
+  Opacity,
+  Percentages,
   Spacing,
   Timeout,
 } from '@constants/common';
-import { useIsFocused } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { t } from 'i18next';
 import Text from '@components/Text';
+import Button from '@components/Button';
+import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
+import { usePickupGames } from '@redux/hooks/usePickupGames';
+import { useGameComplete } from '../LeaderBoard/hooks/useGameComplete';
 
 interface FinalStandingsPropTypes {
   gameDayId?: string;
+  isKotcDuprMatch?: boolean;
+  isOrganizer?: boolean;
+  gameId?: string;
+  setActiveTabId: React.Dispatch<React.SetStateAction<TabId>>;
 }
 interface TitleInfoComponentProps {
   titleFullForm?: string;
@@ -61,8 +77,17 @@ const TitleInfoComponent = ({
   );
 };
 
-const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
+const FinalStandings = ({
+  gameDayId,
+  isKotcDuprMatch,
+  isOrganizer,
+  gameId,
+  setActiveTabId,
+}: FinalStandingsPropTypes) => {
   const dispatch = useDispatch<AppDispatch>();
+  const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
+  const { startAnotherKotcRound, fetchKotcDuprMatches } = usePickupGames();
+  const { patchGameCompleteCall } = useGameComplete();
   const isFocused = useIsFocused();
   const [finalStandingsData, setFinalStandingsData] =
     useState<FinalStandingsDataProps>();
@@ -73,12 +98,24 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
     useState<leaderBoardPlayerDataTypeProps>();
   const [columnTitle, setColumnTitle] = useState<string>('');
   const [refreshing, setRefreshing] = useState<boolean>(false);
+  const [openCompletedModal, setOpenCompletedModal] = useState<boolean>(false);
+  const [openNewRoundModal, setOpenNewRoundModal] = useState<boolean>(false);
+  const [openCompleteGameModal, setOpenCompleteGameModal] =
+    useState<boolean>(false);
 
   useEffect(() => {
     if (gameDayId && isFocused) {
       _handleFinalStandings(gameDayId);
     }
   }, [gameDayId && isFocused]);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!isKotcDuprMatch && gameId && gameDayId) {
+        getGameDayDetails(gameId, gameDayId);
+      }
+    }, [gameId, gameDayId, isKotcDuprMatch]),
+  );
 
   const _handleFinalStandings = useCallback(
     (game_day_id: string) => {
@@ -101,21 +138,34 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
     const arrangePlayerData = async () => {
       const transformedData = {
         standing: finalStandingsData?.results?.system_standings_final.map(
-          player => ({
-            id: player?.id,
-            playerName: player?.player_one_name,
-            playerProfile: player?.player_one_pic,
-            stat1: player?.pool_name,
-            stat2: player?.w_percent.toFixed(CountInt.count2),
-            stat3: `${player.wins} - ${player.losses}\n${player.wl}`,
-            stat4: player.head_to_head_wins,
-            stat5: player.points_differential,
-            stat6: player.head_to_head_points_differential,
-            stat7: `${player.points_earned} - ${player.points_against}\n${player.ea}`,
-          }),
+          player =>
+            !isKotcDuprMatch
+              ? {
+                  id: player?.id,
+                  playerName: player?.player_one_name,
+                  playerProfile: player?.player_one_pic,
+                  stat1: player?.points,
+                  stat2: player?.w_percent.toFixed(CountInt.count2),
+                  stat3: `${player.wins} - ${player.losses}\n${player.wl}`,
+                  stat4: player.head_to_head_wins,
+                  stat5: player.points_differential,
+                  stat6: player.head_to_head_points_differential,
+                  stat7: `${player.points_earned} - ${player.points_against}\n${player.ea}`,
+                }
+              : {
+                  id: player?.id,
+                  playerName: player?.player_one_name,
+                  playerProfile: player?.player_one_pic,
+                  stat1: player?.pool_name,
+                  stat2: player?.w_percent.toFixed(CountInt.count2),
+                  stat3: `${player.wins} - ${player.losses}\n${player.wl}`,
+                  stat4: player.head_to_head_wins,
+                  stat5: player.points_differential,
+                  stat6: player.head_to_head_points_differential,
+                  stat7: `${player.points_earned} - ${player.points_against}\n${player.ea}`,
+                },
         ),
       };
-
       setPlayerData(transformedData);
     };
     arrangePlayerData();
@@ -184,6 +234,39 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
       }
     }, Timeout.timeout1Sec);
   };
+  const _handleStartNewRound = useCallback(
+    (game_day_id: string) => {
+      setLoading(true);
+      dispatch(startAnotherKotcRound(game_day_id))
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            if (gameId) {
+              getGameDayDetails(gameId, game_day_id);
+            }
+            fetchKotcDuprMatches(game_day_id, false);
+            setActiveTabId(BracketBuilderEnum.MATCHES);
+          }
+        })
+        .finally(() => setLoading(false));
+    },
+    [dispatch],
+  );
+  const _handleGameDayComplete = useCallback(
+    (game_day_id: string) => {
+      setLoading(true);
+      dispatch(patchGameCompleteCall(game_day_id))
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            if (gameId) {
+              getGameDayDetails(gameId, game_day_id);
+            }
+            setActiveTabId(BracketBuilderEnum.FINAL);
+          }
+        })
+        .finally(() => setLoading(false));
+    },
+    [dispatch],
+  );
 
   return (
     <View style={leaderBoardStyles.container}>
@@ -207,11 +290,24 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
                   setColumnTitle(val);
                   setShowTitleDescription(true);
                 }}
+                isKotcDupr={isKotcDuprMatch}
               />
             </View>
           )}
         />
       )}
+      {!isKotcDuprMatch &&
+        isOrganizer &&
+        gameDayData?.Status === PickupGameStatusType.MatchStarted && (
+          <Button
+            style={leaderBoardStyles.completeButtonStyle}
+            activeOpacity={Opacity.opacity7}
+            onPress={() => setOpenCompletedModal(true)}
+            width={Percentages.percent90}
+            role={ButtonRole.primary}
+            title="Buttons.COMPLETE"
+          />
+        )}
       <CommonAlertModal
         hideFilledButton
         transparentButtonTitle="Buttons.CLOSE"
@@ -229,6 +325,53 @@ const FinalStandings = ({ gameDayId }: FinalStandingsPropTypes) => {
         content={columnTitle}>
         {renderTitleDescription()}
       </CommonAlertModal>
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={openCompletedModal}
+        setSheetVisible={setOpenCompletedModal}
+        content={'Labels.brackets.whatWouldYouLike'}
+        onPressFilledButton={() => {
+          setOpenCompletedModal(false);
+          setOpenNewRoundModal(true);
+        }}
+        onPressTransparentButton={() => {
+          setOpenCompletedModal(false);
+          setOpenCompleteGameModal(true);
+        }}
+        filledButtonTitle={'Labels.brackets.completeStartNewRound'}
+        transparentButtonTitle={'Labels.brackets.completeGameDay'}
+        buttonDirection={FlexDirection.column}
+        blurBackgroundColor={Color.transparentGrey90Per}
+        contentStyle={styles.whatWouldYouTextStyle}
+      />
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={openNewRoundModal}
+        setSheetVisible={setOpenNewRoundModal}
+        content={'Labels.brackets.startNewRoundAlertMessage'}
+        onPressFilledButton={() => {
+          setOpenNewRoundModal(false);
+          setTimeout(() => {
+            _handleStartNewRound(gameDayData?.UUID);
+          }, Timeout.timeout150);
+        }}
+        onPressTransparentButton={() => setOpenNewRoundModal(false)}
+      />
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={openCompleteGameModal}
+        setSheetVisible={setOpenCompleteGameModal}
+        content={'Labels.brackets.completeGameDayAlertMessage'}
+        onPressFilledButton={() => {
+          setOpenCompleteGameModal(false);
+          setTimeout(() => {
+            _handleGameDayComplete(gameDayId);
+          }, Timeout.timeout100);
+        }}
+        contentStyle={styles.whatWouldYouTextStyle}
+        onPressTransparentButton={() => setOpenCompleteGameModal(false)}
+        blurBackgroundColor={Color.transparentGrey90Per}
+      />
     </View>
   );
 };

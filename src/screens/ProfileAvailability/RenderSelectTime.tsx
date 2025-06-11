@@ -3,24 +3,17 @@ import Button from '@components/Button';
 import ModalView from '@components/ModalView';
 import Text from '@components/Text';
 import TextWrapper from '@components/TextWrapper';
-import globalStyles, { commonStyles } from '@styles/globalStyles';
-import {
-  ButtonRole,
-  Color,
-  Percentages,
-  Timeout,
-  ToastEnumType,
-} from '@constants/common';
+import { commonStyles } from '@styles/globalStyles';
+import { ButtonRole, Percentages } from '@constants/common';
 import { useState } from 'react';
-import { createStyles, styles } from './styles';
+import { createStyles } from './styles';
 import { RenderSelectTimeProps } from '@types/common';
 import TimeComponent from '@components/TimeComponent';
-import { formatTimeInHHMM, isTimeSame } from '@utils/commonUtils';
+import { formatTimeInHHMM } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { ShowGlobalToast } from '@utils/toastProvider';
-import TimePicker from '@screens/AddNewCourt/TimePicker';
 import moment from 'moment';
 import { isiOS } from '@constants/platform';
+import DateTimePickerModal from 'react-native-modal-datetime-picker';
 
 const RenderSelectTime = ({
   handleBackPress,
@@ -33,8 +26,6 @@ const RenderSelectTime = ({
   setEndTimeValue,
 }: RenderSelectTimeProps) => {
   const [selectedDate, setSelectedDate] = useState<Date>(moment().toDate());
-
-  const [time, setTime] = useState<number>(moment().valueOf());
 
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
@@ -52,6 +43,15 @@ const RenderSelectTime = ({
       saveAvailableTime(`${formattedStartTime} - ${formattedEndTime}`);
     }
     handleBackPress();
+  };
+
+  const handleConfirm = (
+    time: number,
+    setTimeVal: (time: number) => void,
+    isEnd?: boolean,
+  ) => {
+    setTimeVal(time);
+    isEnd ? handleSaveTime() : handleBackPress();
   };
   if (isiOS) {
     return (
@@ -116,26 +116,21 @@ const RenderSelectTime = ({
       <View style={styles.selectSubContainer}>
         {isStartTime ? (
           <View>
-            <TimeComponent
-              selectedTime={startTimeValue}
-              setSelectedTime={(val) => {setStartTimeValue(val)
-                handleSaveTime()}
-              }
-              fromAvailability={true}
-              selectedDate={selectedDate}
-              setTime={setStartTimeValue}
-              
+            <DateTimePickerModal
+              isVisible={true}
+              mode="time"
+              onConfirm={time => handleConfirm(time, setStartTimeValue)}
+              onCancel={handleBackPress}
             />
           </View>
         ) : null}
         {isEndTime ? (
           <View>
-            <TimeComponent
-              selectedTime={endTimeValue}
-              setSelectedTime={setEndTimeValue}
-              fromAvailability={true}
-              selectedDate={selectedDate}
-              setTime={setEndTimeValue}
+            <DateTimePickerModal
+              isVisible={true}
+              mode="time"
+              onConfirm={time => handleConfirm(time, setEndTimeValue, true)}
+              onCancel={handleBackPress}
             />
           </View>
         ) : null}

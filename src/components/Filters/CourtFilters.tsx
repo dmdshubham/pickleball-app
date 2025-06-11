@@ -22,26 +22,31 @@ import {
 import { useAmenities } from '@redux/hooks/useAmenities';
 import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
 import FilterHeader from './FilterHeader';
+import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 
-const CourtFilters = ({
-  handleClose,
-  sliderValue,
-  setSliderValue,
-  selectedAmenities,
-  selectedSurfaceFeatures,
-  setSelectedAmenities,
-  setSelectedSurfaceFeatures,
-  selectedNumber,
-  setSelectedNumber,
-  selectedCourtOrClub,
-  setSelectedCourtOrClub,
-  selectedAccess,
-  setSelectedAccess,
-  selectedCourtType,
-  setSelectedCourtType,
-}: CourtFiltersProps) => {
+const CourtFilters = ({ handleClose }: CourtFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
   const [courtFilters, setCourtFilters] = useState(filterCourtNumber);
+
+  const {
+    sliderValue,
+    updateSliderValue,
+    selectedAmenities,
+    updateSelectedAmenities,
+    selectedSurfaceFeatures,
+    updateSelectedSurfaceFeatures,
+    selectedNumber,
+    updateSelectedNumber,
+    selectedCourtOrClub,
+    updateSelectedCourtOrClub,
+    selectedAccess,
+    updateSelectedAccess,
+    selectedCourtType,
+    updateSelectedCourtType,
+    selectedNetlines,
+    updateSelectedNetlines,
+    clearAllFilters,
+  } = useCourtsFilters();
 
   const { getAmenitiesData } = useAmenities();
   const { getCourtType, getCourtSurface } = useNetlinesAndSurfaces();
@@ -60,14 +65,8 @@ const CourtFilters = ({
   }, [resetRating]);
 
   const clearSelections = () => {
-    setSliderValue(SliderValues.DEFAULT);
-    setSelectedAmenities([]);
-    setSelectedCourtType([]);
-    setSelectedSurfaceFeatures([]);
-    setSelectedAccess('');
+    clearAllFilters();
     setCourtFilters(filterCourtNumber);
-    setSelectedNumber('');
-    setSelectedCourtOrClub([]);
   };
 
   const { amenities } = useSelector(
@@ -77,26 +76,26 @@ const CourtFilters = ({
     (state: RootState) => state?.reducer?.netlines,
   );
   const handleSelectedAmenity = useCallback((item: any) => {
-    setSelectedAmenities(item);
+    updateSelectedAmenities(item);
   }, []);
 
   const handleSelectedCourtType = useCallback((item: any) => {
-    setSelectedCourtType(item);
+    updateSelectedCourtType(item);
   }, []);
 
   const handleSelectedSurface = useCallback((item: any) => {
-    setSelectedSurfaceFeatures(item);
+    updateSelectedSurfaceFeatures(item);
   }, []);
 
   const handleSelectedAccess = useCallback((item: Item) => {
-    setSelectedAccess(item?.toString?.() || '');
+    updateSelectedAccess(item?.toString?.() || '');
   }, []);
   const handleSelectedClubOrCourt = useCallback((item: Item) => {
-    setSelectedCourtOrClub(item);
+    updateSelectedCourtOrClub(item);
   }, []);
 
   const handleToggleItem = (id: number) => {
-    setSelectedNumber(id);
+    updateSelectedNumber(id);
     setCourtFilters(prevFilters =>
       prevFilters.map(item => ({
         ...item,
@@ -140,9 +139,9 @@ const CourtFilters = ({
                 min={SliderValues.MIN}
                 max={SliderValues.MAX}
                 sliderValue={sliderValue}
-                onValueChange={setSliderValue}
+                onValueChange={updateSliderValue}
                 step={SliderValues.STEP}
-                initialValue={SliderValues.DEFAULT}
+                initialValue={sliderValue}
               />
             </View>
             <View style={styles.inputContainerStyle}>
