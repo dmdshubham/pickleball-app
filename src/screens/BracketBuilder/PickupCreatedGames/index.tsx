@@ -678,8 +678,10 @@ const PickupCreatedGames = () => {
               onTabPress={handleTabPress}
               activeTabId={activeTabId}
               disabled={
-                pickupGameData?.pickup_game?.repeated ===
-                BracketBuilderEnum.REPEAT_NEVER
+                pickupGameData
+                  ? pickupGameData?.pickup_game?.repeated ===
+                    BracketBuilderEnum.REPEAT_NEVER
+                  : true
               }
               onPressLeftArrow={() => switchGameDay(DirectionEnum.PREV)}
               onPressRightArrow={() => switchGameDay(DirectionEnum.NEXT)}
