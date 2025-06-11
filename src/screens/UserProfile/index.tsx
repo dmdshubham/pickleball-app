@@ -224,7 +224,7 @@ const UserProfile = ({}) => {
   }, [isFocused, userId]);
 
   useEffect(() => {
-    if (shareUrl) {
+    if (shareUrl && isFocused) {
       setShareModal(true);
     }
   }, [shareUrl]);
