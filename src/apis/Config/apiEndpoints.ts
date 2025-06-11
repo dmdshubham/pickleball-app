@@ -61,7 +61,7 @@ const API_ENDPOINTS = {
   PENDING_INVITES: `${USERS_FRIENDS_ENDPOINT}/pending-invites`,
   PENDING_REQUEST: `${USERS_FRIENDS_ENDPOINT}/pending-request`,
   REMOVE_FRIEND: `${USERS_FRIENDS_ENDPOINT}/respond-request`,
-  RESEND_INVITE: `${USERS_FRIENDS_ENDPOINT}/resend-request`,
+  RESEND_INVITE: `${USERS_FRIENDS_ENDPOINT}/resend-invite'`,
   LOOKUP_RATINGS: '/v1/data/lookup/ratings',
   LOOKUP_TIMEZONES: '/v1/data/lookup/timezones',
   CONTACT_SUPPORT: '/v1/users/support',
