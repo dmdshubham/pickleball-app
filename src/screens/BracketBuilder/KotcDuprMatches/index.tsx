@@ -89,7 +89,7 @@ import DraggableFlatList, {
   ScaleDecorator,
 } from 'react-native-draggable-flatlist';
 import PlayerDragIcon from '@assets/images/playerDragIcon';
-import { OptOutBodyDataType } from '../BracketPools/types';
+import { OptOutBodyDataType, OptOutBodyTypes } from '../BracketPools/types';
 import useOptOutPlayerPool from '@redux/hooks/useOptOutPlayerPool';
 
 export interface GameCardItemProps {
@@ -132,8 +132,7 @@ const KotcDuprMatches = ({
   const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
   );
-  const { optOutResponse, setOptOutResponse, optOutPlayer } =
-    useOptOutPlayerPool();
+  const { postOptOutMatchBenchPlayer } = useOptOutPlayerPool();
 
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const [activeRound, setActiveRound] = useState(CountInt.count0);
@@ -252,13 +251,6 @@ const KotcDuprMatches = ({
   useEffect(() => {
     setBenchPlayerData(currentRoundBench);
   }, [currentRoundBench]);
-
-  useEffect(() => {
-    if (optOutResponse) {
-      fetchKotcDuprMatches(gameDayId, true);
-      setOptOutResponse(false);
-    }
-  }, [optOutResponse]);
 
   const handleClickOutside = () => {
     cardRefs.current?.hide();
@@ -694,8 +686,7 @@ const KotcDuprMatches = ({
               }
               style={styles.userNameStyle}
             />
-            {/* TODO: NEED TO CHANGE API FOR THIS OPT-OUT SO ONCE API IS DEPLOYED BY BE THE UNCOMMENT THIS */}
-            {/* <TouchableOpacity
+            <TouchableOpacity
               activeOpacity={Opacity.opacity7}
               onPress={() => {
                 setShowOptOutWarning(true);
@@ -713,7 +704,7 @@ const KotcDuprMatches = ({
                 content={'Buttons.OPT_OUT'}
                 color={Color.arcticLime}
               />
-            </TouchableOpacity> */}
+            </TouchableOpacity>
           </View>
         </TouchableOpacity>
       </ScaleDecorator>
@@ -740,6 +731,20 @@ const KotcDuprMatches = ({
       />
     ) : null;
   };
+
+  const _handleOptOutBenchPlayer = useCallback(
+    (params: OptOutBodyTypes) => {
+      setCancelMatchLoading(true);
+      dispatch(postOptOutMatchBenchPlayer(params))
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            fetchKotcDuprMatches(gameDayId, false);
+          }
+        })
+        .finally(() => setCancelMatchLoading(false));
+    },
+    [dispatch],
+  );
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -1080,7 +1085,7 @@ const KotcDuprMatches = ({
                 team_id: optOutPlayerInfo?.teamId,
                 game_day_id: gameDayId,
               };
-              optOutPlayer(data);
+              _handleOptOutBenchPlayer(data);
             }
           }, Timeout.timeout150);
         }}

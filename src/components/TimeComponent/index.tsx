@@ -25,6 +25,9 @@ interface TimeComponentProps {
   selectedTime: string | null;
   setSelectedTime: (val: Moment) => void;
   label: string;
+  fromAvailability?: boolean;
+  selectedDate?: string;
+  setTime?: (time: string) => void;
 }
 const TimeComponent = ({
   selectedTime,
@@ -32,9 +35,8 @@ const TimeComponent = ({
   label,
   fromAvailability,
   selectedDate,
-setTime
+  setTime,
 }: TimeComponentProps) => {
-  
   const { hours, minutes, sign } = getTimeDifferenceFromUTC();
   const [isDatePickerVisible, setDatePickerVisibility] =
     useState<boolean>(false);
@@ -76,40 +78,48 @@ setTime
   return (
     <View style={styles.monthSubContainer}>
       <View style={styles.rowCenter}>
-        {!fromAvailability ?<TouchableOpacity
-          activeOpacity={Opacity.opacity7}
-          onPress={showDatePicker}>
-          <View style={[styles.dateTextContainer]}>
-            <Text
-              content={
-                updatedTime
-                  ? moment(updatedTime).format(DateFormat.HH_MM_A)
-                  : label
-              }
-              fontFamily={Fonts.workSansMedium}
-              fontSize={rf(FontSizes.fontLarge1)}
-              color={selectedTime ? theme.colors.text : Color.dimGray}
-            />
-            <ArrowDown height={Dimension.xSmall1} width={Dimension.xSmall1} />
-          </View>
-        </TouchableOpacity>: null}
+        {!fromAvailability ? (
+          <TouchableOpacity
+            activeOpacity={Opacity.opacity7}
+            onPress={showDatePicker}>
+            <View style={[styles.dateTextContainer]}>
+              <Text
+                content={
+                  updatedTime
+                    ? moment(updatedTime).format(DateFormat.HH_MM_A)
+                    : label
+                }
+                fontFamily={Fonts.workSansMedium}
+                fontSize={rf(FontSizes.fontLarge1)}
+                color={selectedTime ? theme.colors.text : Color.dimGray}
+              />
+              <ArrowDown height={Dimension.xSmall1} width={Dimension.xSmall1} />
+            </View>
+          </TouchableOpacity>
+        ) : null}
       </View>
-      {fromAvailability ?<TimePicker
-        mode={PickerModeEnum.time}
-        onChange={val => {setTime(val.nativeEvent.timestamp)
-        }}
-        value={selectedDate}
-        display={PickerDisplayEnum.spinner}
-        themeVariant={Themes.DARK}
-      />:
-       <TimePickerModal
-        isVisible={isDatePickerVisible}
-        mode="time"
-        date={updatedTime ? moment(updatedTime).toDate() : moment().toDate()}
-        onConfirm={handleConfirm}
-        onCancel={hideDatePicker}
-        is24Hour={false}
-      /> }
+      {fromAvailability ? (
+        <TimePicker
+          mode={PickerModeEnum.time}
+          onChange={val => {
+            setTime(val.nativeEvent.timestamp);
+            handleConfirm(val.nativeEvent.timestamp);
+            hideDatePicker();
+          }}
+          value={selectedDate}
+          display={PickerDisplayEnum.spinner}
+          themeVariant={Themes.DARK}
+        />
+      ) : (
+        <TimePickerModal
+          isVisible={isDatePickerVisible}
+          mode="time"
+          date={updatedTime ? moment(updatedTime).toDate() : moment().toDate()}
+          onConfirm={handleConfirm}
+          onCancel={hideDatePicker}
+          is24Hour={false}
+        />
+      )}
     </View>
   );
 };
