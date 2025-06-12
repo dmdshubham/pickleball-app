@@ -50,9 +50,11 @@ export const styles = StyleSheet.create({
     width: Spacing.xxxLarge5,
     height: Spacing.xxxLarge5,
     borderRadius: Spacing.xxxLarge5 / CountInt.count2,
-    backgroundColor: Color.arcticLime,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
+  },
+  selectedTabColor: {
+    backgroundColor: Color.arcticLime,
   },
   focusedTab: {
     color: Color.white,
