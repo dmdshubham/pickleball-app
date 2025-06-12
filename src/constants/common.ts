@@ -1112,7 +1112,7 @@ export const SubscriptionType = {
 };
 
 export const NotificationEvents = {
-  REGISTERED: 'register',
+  REGISTERED: 'registered',
   NOTIFICATION: 'notification',
   UNSUBSCRIBE: 'Unsubscribe',
   SUBSCRIBE: 'Subscribe',
