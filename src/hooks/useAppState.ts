@@ -1,12 +1,14 @@
-import { AppStateEnum } from '@enums/ENUM';
 import { useEffect, useState } from 'react';
-import { AppState } from 'react-native';
+import { AppState, AppStateStatus } from 'react-native';
+import { AppStateEnum } from '@enums/ENUM';
 
-const useAppState = () => {
-  const [appState, setAppState] = useState(AppStateEnum.ACTIVE);
+export type AppStateType = `${AppStateEnum}`;
+
+const useAppState = (): AppStateType => {
+  const [appState, setAppState] = useState<AppStateType>(AppState.currentState as AppStateType);
 
   useEffect(() => {
-    const handleAppStateChange = (nextAppState: string) => {
+    const handleAppStateChange = (nextAppState: AppStateStatus | string) => {
       if (nextAppState === AppStateEnum.ACTIVE) {
         setAppState(AppStateEnum.ACTIVE);
       } else if (nextAppState === AppStateEnum.BACKGROUND) {

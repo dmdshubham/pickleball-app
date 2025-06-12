@@ -1111,5 +1111,12 @@ export const SubscriptionType = {
   MONTHLY_SMALL: 'Monthly',
 };
 
+export const NotificationEvents = {
+  REGISTERED: 'register',
+  NOTIFICATION: 'notification',
+  UNSUBSCRIBE: 'Unsubscribe',
+  SUBSCRIBE: 'Subscribe',
+};
+
 export const ErrorProfileAccess =
   'This profile you are trying to view has requested to not be seen';

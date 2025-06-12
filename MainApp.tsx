@@ -18,8 +18,6 @@ import { ChatEnum } from './src/constants/common';
 import { navigate } from './src/utils/navUtils';
 import * as screens from './src/constants/screens';
 import { ToastProvider } from './src/utils/toastProvider';
-import RNPusherPushNotifications from 'react-native-pusher-push-notifications';
-import { isiOS } from './src/constants/platform';
 
 const MainApp = () => {
     // can't use this useSelector hook in the App.tsx since it is was getting called before the provider
@@ -30,67 +28,13 @@ const MainApp = () => {
 
     useEffect(() => {
         console.log("userData?.uuid", userData?.uuid)
-        firebase.initializeApp(firebaseConfig);
-    
-        RNPusherPushNotifications.setInstanceId(`${Config.BEAM_INSTANCE_ID}`);
-    
-        RNPusherPushNotifications.on('registered', () => {
-            // Subscribe to the current user's UUID as an interest
-            if (userData?.uuid) {
-                subscribe(userData.uuid);
-            }
-        });
-    
-        RNPusherPushNotifications.on('notification', handleNotification);
-        RNPusherPushNotifications.setOnSubscriptionsChangedListener(onSubscriptionsChanged);
+        firebase.initializeApp(firebaseConfig);    
         initializeSDKs(userData);
     
         return () => {
             unregisterAdjust();
         };
     }, []);
-
-    /** TODO: need to replace consoles here, timebeing added those for debugging */
-    const subscribe = (interest: string): void => {
-        RNPusherPushNotifications.subscribe(
-            interest,
-            (statusCode, response) => {
-                console.error(statusCode, response);
-            },
-            () => {
-                console.log(`CALLBACK: Subscribed to ${interest}`);
-            }
-        );
-    };
-
-    /** TODO: need to replace consoles here, timebeing added those for debugging */
-    const onSubscriptionsChanged = (interests: string[]): void => {
-        console.log(interests);
-    }
-
-    // Handle notifications received
-    const handleNotification = notification => {
-        console.log(notification);
-
-        // iOS app specific handling
-        if (isiOS) {
-            switch (notification.appState) {
-                case 'inactive':
-                // inactive: App came in foreground by clicking on notification.
-                //           Use notification.userInfo for redirecting to specific view controller
-                case 'background':
-                // background: App is in background and notification is received.
-                //             You can fetch required data here don't do anything with UI
-                case 'active':
-                // App is foreground and notification is received. Show a alert or something.
-                default:
-                    break;
-            }
-        } else {
-            // console.log("android handled notification...");
-        }
-    }
-
 
     const mmkv = new MMKV();
 

@@ -58,11 +58,18 @@ xmlns:tools="http://schemas.android.com/tools">
                 <data android:scheme="https" android:host="pickleball.go.link" />
             </intent-filter>
       </activity>
+      <service
+        android:name="com.pusher.pushnotifications.fcm.MessagingService"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+        </intent-filter>
+    </service>
       <meta-data
         android:name="com.google.android.maps.v2.API_KEY"
         android:value="AIzaSyBW8mseeEiVYWZWS0_y56IgWYOZuDDBOhA"/>
     </application>
     <meta-data
         android:name="io.branch.sdk.BranchKey"
-        android:value="key_test_greO6GwV9e6ku70fCbUQCbloDzaNVfe7" />
+        android:value="key_test_greO6GwV9e6ku70fCbUQCbloDzaNVfe7" />  
 </manifest>
