@@ -51,6 +51,7 @@ import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { Status } from '@enums/ENUM';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
+import { useFetchLocation } from '@hooks/useFetchLocation';
 
 interface SearchPlayersApiParams {
   currentPage: number;
@@ -61,6 +62,14 @@ interface SearchPlayersApiParams {
     game_id?: number | string;
     game_day_id?: number | string;
   };
+}
+
+interface LocationTypeProps {
+  latitude: number;
+  latitudeDelta: number;
+  longitude: number;
+  longitudeDelta: number;
+  timeZone: string;
 }
 
 const PlayerSearchModal = ({
@@ -81,6 +90,10 @@ const PlayerSearchModal = ({
 }: PlayerSearchModalProps) => {
   const isFocused = useIsFocused();
   const dispatch = useDispatch<AppDispatch>();
+  const [location, setLocation] = useState<LocationTypeProps | null>(null);
+  useFetchLocation({
+    setLocation,
+  });
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
@@ -132,7 +145,7 @@ const PlayerSearchModal = ({
   }, [searchText]);
 
   useEffect(() => {
-    if (!isVisible) return;
+    if (!isVisible || !location) return;
     if (subPlayerDetails && !debouncedSearchText) {
       return;
     } else {
@@ -140,12 +153,16 @@ const PlayerSearchModal = ({
         {
           currentPage: CountInt.count1,
           searchQuery: debouncedSearchText,
+          params: {
+            lat: location?.latitude,
+            long: location?.longitude,
+          },
         },
         true,
         false,
       );
     }
-  }, [debouncedSearchText, isVisible]);
+  }, [debouncedSearchText, isVisible, location]);
 
   const handleLoadMore = () => {
     if (page < Math.ceil(totalRecords / CountInt.count15)) {
@@ -153,6 +170,10 @@ const PlayerSearchModal = ({
         {
           currentPage: page + CountInt.count1,
           searchQuery: searchText,
+          params: {
+            lat: location?.latitude,
+            long: location?.longitude,
+          },
         },
         false,
         true,
