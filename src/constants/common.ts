@@ -467,6 +467,7 @@ export enum Height {
   height95 = 95,
   height100 = 100,
   height120 = 120,
+  height132 = 132,
   height150 = 150,
   height170 = 170,
   height192 = 192,
@@ -922,6 +923,7 @@ export const CountInt = {
   count60: 60,
   count91: 91,
   count100: 100,
+  count145: 145,
   count999: 999,
   count20: 20,
 };
@@ -1057,7 +1059,7 @@ export enum Flex {
   flex1 = 1,
   flex2 = 2,
   flex3 = 3,
-  flex10=10
+  flex10 = 10,
 }
 
 export const DAYS_OF_WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -1116,4 +1118,5 @@ export const NotificationEvents = {
   SUBSCRIBE: 'Subscribe',
 };
 
-export const ErrorProfileAccess = 'This profile you are trying to view has requested to not be seen'
+export const ErrorProfileAccess =
+  'This profile you are trying to view has requested to not be seen';

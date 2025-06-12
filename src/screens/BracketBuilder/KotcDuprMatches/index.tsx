@@ -194,6 +194,9 @@ const KotcDuprMatches = ({
   const [showOptOutWarning, setShowOptOutWarning] = useState<boolean>(false);
   const [optOutPlayerInfo, setOptOutPlayerInfo] =
     useState<OptOutBodyDataType | null>(null);
+  const [benchPlayerArray, setBenchPlayerArray] = useState<
+    KotcDuprBenchPlayerProps[]
+  >([]);
 
   useEffect(() => {
     if (
@@ -250,6 +253,9 @@ const KotcDuprMatches = ({
 
   useEffect(() => {
     setBenchPlayerData(currentRoundBench);
+    if (currentRoundBench?.system_teams) {
+      setBenchPlayerArray(currentRoundBench?.system_teams?.system_teams);
+    }
   }, [currentRoundBench]);
 
   const handleClickOutside = () => {
@@ -723,8 +729,8 @@ const KotcDuprMatches = ({
             style={styles.benchTextStyle}
           />
         )}
-        data={benchPlayerData?.system_teams?.system_teams || []}
-        onDragEnd={({ data }) => setBenchPlayerData(data)}
+        data={benchPlayerArray}
+        onDragEnd={({ data }) => setBenchPlayerArray(data)}
         keyExtractor={item => item.uuid}
         renderItem={benchRenderItem}
         scrollEnabled={false}
