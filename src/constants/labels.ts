@@ -75,6 +75,7 @@ export const Buttons = {
   UNFRIEND: 'Unfriend',
   CHAT: 'Chat',
   PENDING: 'Pending',
+  COPY_INVITE: 'Copy Invite',
 };
 
 export const Placeholders = {
