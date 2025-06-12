@@ -92,3 +92,10 @@ export interface Group {
 export interface GroupsState {
   groups: Group[];
 }
+
+
+export interface ManualInviteGameModalProps {
+  isSheetVisible: boolean;
+  onCloseSheet: () => void;
+  shareUrl: string;
+}

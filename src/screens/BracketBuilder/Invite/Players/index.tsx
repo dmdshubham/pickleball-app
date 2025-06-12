@@ -35,15 +35,14 @@ import { useDispatch } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import {
-  fixUserDuprRating,
-  getUserAddress,
-} from '@utils/commonUtils';
+import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
 import { useIsFocused } from '@react-navigation/native';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { PickupGameLink } from '../../../../data/DummyDataList';
+import ManualInviteGameModal from '../ManualInviteGameModal';
+import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 
 const InvitePlayers = ({
   route,
@@ -56,6 +55,7 @@ const InvitePlayers = ({
   const dispatch = useDispatch();
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
   const [invitedFriendData, setInvitedFriendData] = useState({});
+  const [isSheetVisible, setSheetVisible] = useState<boolean>(false);
 
   const [isNoApiCall, setIsNoApiCall] = useState(false);
   const [rerenderFlag, setRerenderFlag] = useState(false);
@@ -110,7 +110,9 @@ const InvitePlayers = ({
     game_id: gameId,
     game_day_id: gameDayId,
   });
-  const { generateTinyUrl } = useTinyUrl();
+
+  const [isManualInvite, setIsManualInvite] = useState(false);
+  const { generateTinyUrl, shareUrl } = useTinyUrl();
 
   useEffect(() => {
     setSearchParam({
@@ -199,11 +201,23 @@ const InvitePlayers = ({
     });
   };
 
-  const onPressShare = async () => {
+  const onPressInvite = async () => {
+    setIsManualInvite(true);
     generateTinyUrl({
       url: `${PickupGameLink}${gameId}&gameDayId=${gameDayId}&invited_by=${userId}`,
       expire: ExpireLinkInTwoDays,
     });
+  };
+
+  useEffect(() => {
+      if (isManualInvite && shareUrl) {
+      setSheetVisible(true)
+    }
+  }, [shareUrl]);
+
+  const onCloseSheet = () => {
+    setIsManualInvite(false);
+    dispatch(clearShareUrl());
   };
 
   const renderFriends = ({ item }: { item: FriendsDataPropType }) => {
@@ -273,6 +287,28 @@ const InvitePlayers = ({
       </TouchableOpacity>
     );
   };
+
+  const manualInvite = () => {
+    return (
+      <>
+        <TouchableOpacity onPress={onPressInvite}>
+          <Text
+            content="Labels.exploreScreen.inviteManually"
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={CountInt.count24}
+            color={Color.arcticLime}
+            style={friendListStyles.manualInvite}
+          />
+        </TouchableOpacity>
+        {shareUrl && <ManualInviteGameModal
+          isSheetVisible={isSheetVisible}
+          onCloseSheet={onCloseSheet}
+          shareUrl={shareUrl}
+        />}
+      </>
+    );
+  };
   const handleClear = () => {
     setIsNoApiCall(true);
     setSearchText('');
@@ -282,16 +318,6 @@ const InvitePlayers = ({
       {loading && isFocused && (
         <ActivityIndicatorComponent visible={loading && isFocused} />
       )}
-      <TouchableOpacity onPress={onPressShare}>
-        <Text
-          content="Labels.exploreScreen.inviteManually"
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontMedium1}
-          lineHeight={CountInt.count24}
-          color={Color.arcticLime}
-          style={friendListStyles.manualInvite}
-        />
-      </TouchableOpacity>
       <View style={playerSearchModalStyles.safeAreaStyles}>
         <View style={friendListStyles.searchContainer}>
           <View style={playerSearchModalStyles.inputContainer}>
@@ -323,6 +349,7 @@ const InvitePlayers = ({
             scrollEnabled={true}
             renderItem={renderFriends}
             contentContainerStyle={{ marginBottom: 10 }}
+            ListHeaderComponent={manualInvite}
             ListEmptyComponent={
               <View style={playerSearchModalStyles.emptyListContainer}>
                 {/* TODO we will uncomment later after json comment */}

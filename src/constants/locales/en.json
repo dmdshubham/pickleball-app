@@ -113,7 +113,8 @@
     "ADDED": "Added",
     "CURRENT": "Current",
     "SAVED": "Saved",
-    "SAVE_COURT_SETTING": "Save court settings"
+    "SAVE_COURT_SETTING": "Save court settings",
+    "COPY_INVITE": "Copy Invite"
   },
 
   "Placeholders": {
@@ -1179,7 +1180,6 @@
       "myQrCode": "My QR Code",
       "scanPlayerQR": "Scan player’s profile QR code to invite",
       "alignTheCodeToFrame": "Align the code within the frame",
-      "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
       "emptyFriendText": "Search friends with your following list",
       "teamMustWinTotalGames": "A team must win exactly {{game_best}} games to complete the match.",

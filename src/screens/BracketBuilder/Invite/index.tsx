@@ -45,6 +45,7 @@ const InviteFriendsGroupContact = () => {
   const { initialTab, gameId, gameDayId } = route.params;
 
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
+  const [isQrInvite, setIsQrInvite] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const { generateTinyUrl, shareUrl } = useTinyUrl();
   const {
@@ -90,12 +91,13 @@ const InviteFriendsGroupContact = () => {
   };
 
   useEffect(() => {
-    if (shareUrl) {
+    if (shareUrl && isQrInvite) {
       setIsQrModalOpen(true);
     }
-  }, [shareUrl]);
+  }, [shareUrl, isQrInvite]);
 
   const onPressShare = async () => {
+    setIsQrInvite(true)
     generateTinyUrl({
       url: `${PickupGameLink}${gameId}&gameDayId=${gameDayId}&invited_by=${userData?.uuid}`,
       expire: ExpireLinkInTwoDays,
@@ -103,6 +105,7 @@ const InviteFriendsGroupContact = () => {
   };
   const handleCloseModal = () => {
     setIsQrModalOpen(false);
+    setIsQrInvite(false);
     dispatch(clearShareUrl());
   };
 

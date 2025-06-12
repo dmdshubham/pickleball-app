@@ -134,7 +134,6 @@ export const friendListStyles = StyleSheet.create({
     borderRadius: BorderRadius.medium4,
   },
   manualInvite: {
-    marginLeft: Spacing.medium4,
-    marginBottom: Spacing.small4,
+    marginTop: Spacing.medium4,
   },
 });
