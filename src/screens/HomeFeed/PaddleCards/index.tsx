@@ -7,14 +7,16 @@ import {
   EVENT_IMAGE,
 } from '@assets/images';
 import React from 'react';
-import { View, ImageBackground, FlatList, Dimensions } from 'react-native';
+import { View, ImageBackground, FlatList } from 'react-native';
 import { styles } from './styles';
-import { PaddleCards } from '@enums/ENUM';
+import { PaddleCards, SliderValues } from '@enums/ENUM';
 import { paddlesCountData } from '../../../data/DummyDataList';
 import { CardGridProps, CardItemProps, PaddleItem, StatsData } from './types';
-import { Opacity, windowWidth } from '@constants/common';
+import { Opacity } from '@constants/common';
 import Text from '@components/Text';
 import TouchableOpacity from '@components/Touchable';
+import { useGameFilters } from '@redux/hooks/useGameFilters';
+import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 
 const imageMap: Record<string, any> = {
   [PaddleCards.GAMES]: GAME_IMAGE,
@@ -51,6 +53,24 @@ const getCountForHeading = (
   }
 };
 
+const getCountForSubHeading = (
+  heading: string,
+  subHeading: string,
+  gameSliderValue: number,
+  courtSliderValue: number,
+): number | string => {
+  switch (heading) {
+    case PaddleCards.GAMES:
+      return `${gameSliderValue ? Math.round(gameSliderValue) : SliderValues.DEFAULT} miles`;
+    case PaddleCards.COURTS:
+      return `${courtSliderValue ? Math.round(courtSliderValue) : SliderValues.DEFAULT} miles`;
+    case PaddleCards.CLUBS:
+      return `${courtSliderValue ? Math.round(courtSliderValue) : SliderValues.DEFAULT} miles`;
+    default:
+      return subHeading || '';
+  }
+};
+
 const CardItem: React.FC<CardItemProps> = ({ item, handleOnPress }) => (
   <TouchableOpacity
     // style={styles.margin}
@@ -70,9 +90,17 @@ const CardItem: React.FC<CardItemProps> = ({ item, handleOnPress }) => (
 );
 
 const CardGrid: React.FC<CardGridProps> = ({ handleOnPress, statsData }) => {
+  const { sliderValue: gameSliderValue } = useGameFilters();
+  const { sliderValue: courtSliderValue } = useCourtsFilters();
   const updatedPaddlesCountData: PaddleItem[] = paddlesCountData.map(item => ({
     ...item,
     count: getCountForHeading(item.heading, statsData),
+    subheading: getCountForSubHeading(
+      item.heading,
+      item.subheading,
+      Math.round(gameSliderValue),
+      Math.round(courtSliderValue),
+    ),
   }));
 
   return (
