@@ -3,7 +3,7 @@ import {
   setSelectedGameTypes,
   setAgeRange,
   setRatingRange,
-  setIsDuprCountMatches,
+  setDuprCountMatchesValue,
   setSliderValue,
   clearFilters,
 } from '../reducers/gameFilters';
@@ -16,7 +16,7 @@ export const useGameFilters = () => {
     ageRange,
     ratingRange,
     sliderValue,
-    isDuprCountMatches,
+    duprCountMatchesValue,
   } = useSelector((state: RootState) => state.reducer.gameFilters);
 
   const clearAllFilters = () => {
@@ -35,8 +35,8 @@ export const useGameFilters = () => {
     dispatch(setRatingRange(value));
   };
 
-  const updateIsDuprCountMatches = (value: boolean) => {
-    dispatch(setIsDuprCountMatches(value));
+  const updateDuprCountMatchesValue = (value: string) => {
+    dispatch(setDuprCountMatchesValue(value));
   };
 
   const updateSliderValue = (value: number) => {
@@ -48,13 +48,13 @@ export const useGameFilters = () => {
     ageRange,
     ratingRange,
     sliderValue,
-    isDuprCountMatches,
+    duprCountMatchesValue,
     dispatch,
     clearAllFilters,
     updateSelectedGameTypes,
     updateAgeRange,
     updateRatingRange,
-    updateIsDuprCountMatches,
+    updateDuprCountMatchesValue,
     updateSliderValue,
   };
 };
