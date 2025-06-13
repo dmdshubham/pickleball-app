@@ -7,7 +7,7 @@ interface GameState {
   ageRange: number[];
   ratingRange: number[];
   sliderValue: number;
-  isDuprCountMatches: boolean;
+  duprCountMatchesValue: string;
 }
 
 const initialState: GameState = {
@@ -15,7 +15,7 @@ const initialState: GameState = {
   ageRange: [],
   ratingRange: [],
   sliderValue: SliderValues.DEFAULT,
-  isDuprCountMatches: false,
+  duprCountMatchesValue: "all",
 };
 
 const gameFiltersSlice = createSlice({
@@ -27,7 +27,7 @@ const gameFiltersSlice = createSlice({
       state.ageRange = [];
       state.ratingRange = [];
       state.sliderValue = SliderValues.DEFAULT;
-      state.isDuprCountMatches = false;
+      state.duprCountMatchesValue = 'all';
     },
     // Reducers to update the state
     setSelectedGameTypes: (state, action) => {
@@ -39,8 +39,8 @@ const gameFiltersSlice = createSlice({
     setRatingRange: (state, action) => {
       state.ratingRange = action?.payload;
     },
-    setIsDuprCountMatches: (state, action) => {
-      state.isDuprCountMatches = action?.payload;
+    setDuprCountMatchesValue: (state, action) => {
+      state.duprCountMatchesValue = action?.payload;
     },
     setSliderValue: (state, action) => {
       state.sliderValue = action?.payload;
@@ -52,7 +52,7 @@ export const {
   setSelectedGameTypes,
   setAgeRange,
   setRatingRange,
-  setIsDuprCountMatches,
+  setDuprCountMatchesValue,
   setSliderValue,
   clearFilters,
 } = gameFiltersSlice.actions;

@@ -150,3 +150,12 @@ export interface TinyUrlApiParams {
   url: string;
   expire?: number; // expire parameter is seconds after that url should expire.
 }
+
+export interface NotificationPreferenceProps {
+  chats?: boolean;
+  friend_request?: boolean;
+  game_day_reminders?: boolean;
+  game_day_updates?: boolean;
+  pending_scores?: boolean;
+  score_entries?: boolean;
+}

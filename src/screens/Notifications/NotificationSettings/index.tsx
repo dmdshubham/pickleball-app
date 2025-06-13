@@ -8,31 +8,52 @@ import Text from '@components/Text';
 import NotificationToggle from '../components/NotificationToggle';
 import { notificationSettingsListData } from '../../../data/DummyDataList';
 import { notificationSettingStyles } from '../styles';
+import useNotificationPreference from '@redux/hooks/useNotificationPreference';
 
-interface NotificationSettingListProps {
+export interface NotificationPreferencePayload {
+  chats: boolean;
+  game_requests: boolean;
+  game_day_invites: boolean;
+  game_day_reminders: boolean;
+  game_day_updates: boolean;
+  pending_scores: boolean;
+  score_entries: boolean;
+}
+
+export type NotificationPreferenceKey = keyof NotificationPreferencePayload;
+
+export interface NotificationSettingListProps {
   id: number;
   title: string;
   isToggled: boolean;
-  key: string;
+  key: NotificationPreferenceKey;
 }
 
 const NotificationsSettings = () => {
-  const [settingsListData, setSettingsListData] = useState<
-    NotificationSettingListProps[]
-  >(notificationSettingsListData);
+  const [settingsListData, setSettingsListData] = useState<NotificationSettingListProps[]>(
+    notificationSettingsListData
+  );
+
+  const { handleUpdateNotificationPreference } = useNotificationPreference();
 
   const handleToggle = (id: number) => {
-    setSettingsListData(prev =>
-      prev.map(item => {
-        if (item.id === id) {
-          const updated = { ...item, isToggled: !item.isToggled };
-          //TODO: TRIGGER API CALL HERE
-          return updated;
-        }
-        return item;
-      }),
+    const updatedList = settingsListData.map(item =>
+      item.id === id ? { ...item, isToggled: !item.isToggled } : item
     );
+
+    setSettingsListData(updatedList);
+
+    const updatedPreferences: NotificationPreferencePayload = updatedList.reduce(
+      (acc, item) => {
+        acc[item.key] = item.isToggled;
+        return acc;
+      },
+      {} as NotificationPreferencePayload
+    );
+
+    handleUpdateNotificationPreference(updatedPreferences);
   };
+
   return (
     <CommonSafeAreaView style={notificationSettingStyles.safeArea}>
       <Header
@@ -52,8 +73,8 @@ const NotificationsSettings = () => {
         <FlatList
           data={settingsListData}
           showsVerticalScrollIndicator={false}
-          keyExtractor={(_, index) => index?.toString()}
-          renderItem={({ item, index }) => (
+          keyExtractor={item => item.id.toString()}
+          renderItem={({ item }) => (
             <NotificationToggle
               title={item.title}
               onChangeToggle={() => handleToggle(item.id)}
