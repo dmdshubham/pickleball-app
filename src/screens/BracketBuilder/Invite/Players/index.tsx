@@ -210,8 +210,8 @@ const InvitePlayers = ({
   };
 
   useEffect(() => {
-      if (isManualInvite && shareUrl) {
-      setSheetVisible(true)
+    if (isManualInvite && shareUrl) {
+      setSheetVisible(true);
     }
   }, [shareUrl]);
 
@@ -301,11 +301,13 @@ const InvitePlayers = ({
             style={friendListStyles.manualInvite}
           />
         </TouchableOpacity>
-        {shareUrl && <ManualInviteGameModal
-          isSheetVisible={isSheetVisible}
-          onCloseSheet={onCloseSheet}
-          shareUrl={shareUrl}
-        />}
+        {shareUrl && (
+          <ManualInviteGameModal
+            isSheetVisible={isSheetVisible}
+            onCloseSheet={onCloseSheet}
+            shareUrl={shareUrl}
+          />
+        )}
       </>
     );
   };

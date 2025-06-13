@@ -43,6 +43,7 @@ import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { USER_PROFILE } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useFocusEffect } from '@react-navigation/native';
 
 const InviteFriends = ({
   route,
@@ -73,12 +74,14 @@ const InviteFriends = ({
     setRerenderFlag(prev => !prev);
   };
 
-  useEffect(() => {
-    if (gameInviteData === Status.SUCCESS && invitedFriendData?.uuid) {
-      updateInvitationStatus(invitedFriendData as FriendsDataPropType);
-      dispatch(resetGameInviteData());
-    }
-  }, [gameInviteData, invitedFriendData?.uuid]);
+  useFocusEffect(
+    useCallback(() => {
+      if (gameInviteData === Status.SUCCESS && invitedFriendData?.uuid) {
+        updateInvitationStatus(invitedFriendData as FriendsDataPropType);
+        dispatch(resetGameInviteData());
+      }
+    }, [gameInviteData, invitedFriendData?.uuid]),
+  );
 
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
@@ -238,9 +241,7 @@ const InviteFriends = ({
               />
             </TouchableOpacity>
           ) : (
-            <Pressable
-              onPress={() => handleInvite(item)}
-              style={playerSearchModalStyles.invitedContainer}>
+            <Pressable style={playerSearchModalStyles.invitedContainer}>
               <Text
                 content={'Labels.brackets.friendInvited'}
                 fontSize={FontSizes.fontMedium1}

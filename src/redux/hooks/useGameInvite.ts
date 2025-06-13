@@ -4,7 +4,6 @@ import { AppDispatch, RootState } from '@redux/store';
 import {
   inviteFriendsToGame,
   inviteGroupsToGame,
-  resetGameInviteData,
   inviteFriendsToPickupGame,
   invitePickupGroupsToGame,
   setFriendsToInviteInfo,
