@@ -243,7 +243,7 @@ export const PickupGameLink = `https://${envDomen}.go.link?adj_t=1mty2kjf&adj_la
 export const CourtDetailLink = `https://${envDomen}.go.link/courtDetail/id=`;
 export const FriendRequestLink = `https://${envDomen}.go.link/friendRequest/id={userid}&isAccepted=true`;
 
-export const CourtInfo = { 
+export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',
   surface_features: [],
@@ -977,6 +977,27 @@ export const filterGameTypeOptions = [
   { id: 4, name: BracketFormatEnum.DUPR_RATING_SESSION },
 ];
 
+export const filterGameDuprOptions = [
+  {
+    id: 'all',
+    label: 'All',
+    isSelected: true,
+    description: '',
+  },
+  {
+    id: 'yes',
+    label: 'Yes',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'no',
+    label: 'No',
+    isSelected: false,
+    description: '',
+  },
+];
+
 export const iconMapForPickupGame: Record<string, React.FC> = {
   Scramble: ScrambleIcon,
   'Round robin': RoundRobinIcon,
@@ -1527,7 +1548,7 @@ export const getFinalStandingsColumnTitles = (isKotcDupr: boolean) => {
       title: 'Labels.scramble.EA',
     },
   ];
-}
+};
 
 export const finalStandingTableDataArray = [
   {

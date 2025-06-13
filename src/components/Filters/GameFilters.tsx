@@ -11,13 +11,16 @@ import { TimeInSeconds } from '../../constants/common';
 import { styles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
-import { filterGameTypeOptions } from '../../data/DummyDataList';
+import {
+  filterGameDuprOptions,
+  filterGameTypeOptions,
+} from '../../data/DummyDataList';
 import MultiSliderComponent from '@components/MultiSlider';
-import ToggleOptions from '@screens/BracketBuilder/components/ToggleOption';
 import FilterHeader from './FilterHeader';
 import { usePaywall } from '@hooks/usePaywall';
 import { PAYWALL_OFFERINGS } from '@constants/common';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
+import DynamicRadioButton from '@components/RadioButton';
 
 const GameFilters = ({ handleClose }: GameFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
@@ -30,8 +33,8 @@ const GameFilters = ({ handleClose }: GameFiltersProps) => {
     updateAgeRange,
     ratingRange,
     updateRatingRange,
-    isDuprCountMatches,
-    updateIsDuprCountMatches,
+    duprCountMatchesValue,
+    updateDuprCountMatchesValue,
     sliderValue,
     updateSliderValue,
     clearAllFilters,
@@ -129,11 +132,19 @@ const GameFilters = ({ handleClose }: GameFiltersProps) => {
                 isMultiSelect={true}
               />
             </View>
-            <ToggleOptions
-              title="Labels.scramble.duprCountMatch"
-              isToggled={isDuprCountMatches}
-              onChangeToggle={updateIsDuprCountMatches}
-            />
+            <View style={styles.inputContainerStyle}>
+              <Text
+                content={'Labels.scramble.duprCountMatch'}
+                style={styles.sectionBlockTitleText}
+              />
+              <DynamicRadioButton
+                isRow={true}
+                data={filterGameDuprOptions}
+                selected={{ type: duprCountMatchesValue }}
+                onSelectionChange={item => updateDuprCountMatchesValue(item.id)}
+                style={styles.skillContainer}
+              />
+            </View>
           </ScrollView>
         </View>
       </View>
