@@ -119,6 +119,14 @@ export interface EventsTourneyEndpointParams {
   limit?: number;
 }
 
+export interface HomeStateParams {
+  lat: number;
+  long: number;
+  radius_game: number;
+  radius_looking_to_play: number;
+  radius_court: number;
+}
+
 export interface GroupFriendParams {
   groupId: number | string;
   friend: MyGroupFriendProps;

@@ -1,20 +1,21 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { homeFeedStatsApi } from '@apis/Services/homeApiService';
+import { HomeStateParams } from '@apis/Types';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const homeFeedStats = createAsyncThunk(
   `${SliceNames.homeFeedStats}/fetchStats`,
-  async ({ lat, long }, { rejectWithValue }) => {
+  async (params: HomeStateParams, { rejectWithValue }) => {
     try {
-      const response = await homeFeedStatsApi({ lat, long });
+      const response = await homeFeedStatsApi(params);
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_HOME_FEED_STATS);
       return rejectWithValue(error);
     }
-  }
+  },
 );
 
 const statsSlice = createSlice({
