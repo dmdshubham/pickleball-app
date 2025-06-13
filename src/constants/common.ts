@@ -709,6 +709,7 @@ export enum SliceNames {
   friendsFilters = 'friendsFilters',
   friendsLookingFilters = 'friendsLookingFilters',
   findFriendsFilters = 'findFriendsFilters',
+  notificationPreference = 'notificationPreference',
 }
 
 export enum GameType {

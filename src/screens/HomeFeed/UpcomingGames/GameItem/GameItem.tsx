@@ -42,6 +42,7 @@ interface GameItemProps {
   is_organizer?: boolean;
   category_id?: number;
   past_game_days?: object;
+  game_format_id: number
 }
 
 const itemWidth = windowWidth * 0.7;
@@ -77,8 +78,8 @@ const GameItem: React.FC<GameItemProps> = ({
   is_organizer,
   category_id,
   past_game_days,
+  game_format_id,
 }) => {
-
   const locationString = getUserAddress(location_details);
   return (
     <Pressable
@@ -94,7 +95,7 @@ const GameItem: React.FC<GameItemProps> = ({
       }}>
       <View style={[styles.container, { width: ITEM_WIDTH }]}>
         <View style={styles.iconContainer}>
-          {getGameIcon(getPickupGameFormat(format_id))}
+          {getGameIcon(getPickupGameFormat(game_format_id))}
         </View>
 
         <View style={styles.content}>
