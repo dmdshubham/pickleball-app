@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback, memo } from 'react';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
@@ -96,12 +96,6 @@ const CourtFilters = ({ handleClose }: CourtFiltersProps) => {
 
   const handleToggleItem = (id: number) => {
     updateSelectedNumber(id);
-    setCourtFilters(prevFilters =>
-      prevFilters.map(item => ({
-        ...item,
-        isChecked: item.id === id,
-      })),
-    );
   };
 
   useEffect(() => {
@@ -110,6 +104,13 @@ const CourtFilters = ({ handleClose }: CourtFiltersProps) => {
         prevFilters.map(item => ({
           ...item,
           isChecked: item.id === selectedNumber,
+        })),
+      );
+    } else {
+      setCourtFilters(prevFilters =>
+        prevFilters.map(item => ({
+          ...item,
+          isChecked: false,
         })),
       );
     }
@@ -155,21 +156,19 @@ const CourtFilters = ({ handleClose }: CourtFiltersProps) => {
                   const isEnd = (index + 1) % 3 === 0;
 
                   return (
-                    <View
+                    <TouchableOpacity
                       key={item.id}
                       style={[
                         styles.item,
                         isStart && styles.itemStart,
                         isEnd && styles.itemEnd,
-                      ]}>
+                      ]}
+                      onPress={() =>
+                        handleToggleItem(item.isChecked ? null : item.id)
+                      }>
                       <Text style={styles.text} content={item.name} />
-                      <RNCheckBox
-                        callBack={() =>
-                          handleToggleItem(item.isChecked ? null : item.id)
-                        }
-                        value={item.isChecked}
-                      />
-                    </View>
+                      <RNCheckBox value={item.isChecked} />
+                    </TouchableOpacity>
                   );
                 })}
               </View>
