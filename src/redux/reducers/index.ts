@@ -90,6 +90,8 @@ import courtsFiltersSlice from './courtsFilters';
 import friendsFiltersSlice from './friendsFilters';
 import friendsLookingFiltersSlice from './friendsLookingFilters';
 import findFriendsFiltersSlice from './findFriendsFilters';
+import notificationPreferenceSlice from './notificationPreferenceSlice';
+
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -181,6 +183,7 @@ const appReducer = combineReducers({
   friendsFilters: friendsFiltersSlice,
   friendsLookingFilters: friendsLookingFiltersSlice,
   findFriendsFilters: findFriendsFiltersSlice,
+  notificationPreferences: notificationPreferenceSlice,
 });
 
 const rootReducer = (state, action) => {
