@@ -654,7 +654,7 @@ const BracketCourtList = ({
       <CommonAlertModal
         isSheetVisible={showOptOutWarning}
         setSheetVisible={setShowOptOutWarning}
-        content="Alert.areYouSureToOptOut"
+        content="Alert.areYouSureToOptOutCourt"
         filledButtonTitle="Buttons.CONFIRM"
         transparentButtonTitle="Buttons.CANCEL"
         showBlurBackground={true}

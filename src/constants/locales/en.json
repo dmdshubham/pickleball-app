@@ -1325,6 +1325,7 @@
     "deleteConfirmation": "Are you sure you want to delete this pickup game?",
     "deleteDescription": "All played games days cannot be deleted. Would you like to delete all future, unplayed, game days and mark this pickup game as deleted so it's not available anymore.",
     "areYouSureToOptOut": "Opting out a player will reset pools settings. To add them back, you'll need to lock out pools and manually add them again.",
+    "areYouSureToOptOutCourt": "Opting out a player will reset courts settings. To add them back, you'll need to lock out courts and manually add them again.",
     "profileAccessDenied": "You cannot access the user profile because they are in ghost mode.",
     "copiedToClipboard": "Copied to clipboard",
     "optOutFrommatches": "Once you opt out this player, they will be removed from the bench and will not be available for any upcoming rounds."
