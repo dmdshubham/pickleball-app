@@ -63,6 +63,7 @@ import DeviceInfo from 'react-native-device-info';
 import {
   OPEN_APP_SETTINGS,
   OPEN_LOCATION_SETTINGS,
+  OPEN_LOCATION_SETTINGS_ANDROID,
 } from '@constants/settingConstants';
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
@@ -843,21 +844,30 @@ export const openDialer = async (phoneNumber: string) => {
   }
 };
 
+export const openGpsSettings = async () => {
+  if (isiOS) {
+    await Linking.openURL(OPEN_LOCATION_SETTINGS);
+  } else {
+    await Linking.sendIntent(OPEN_LOCATION_SETTINGS_ANDROID);
+  }
+};
+
+export const openAppPermissionSettings = async () => {
+  if (isiOS) {
+    await Linking.openURL(OPEN_APP_SETTINGS);
+  } else {
+    await openSettings();
+  }
+};
+
 export const handleGoToSetting = async () => {
   try {
     const enabled = await DeviceInfo.isLocationEnabled();
-    if (isiOS) {
-      if (enabled) {
-        Linking.openURL(OPEN_APP_SETTINGS);
-      } else {
-        Linking.openURL(OPEN_LOCATION_SETTINGS);
-      }
+
+    if (enabled) {
+      openAppPermissionSettings();
     } else {
-      if (enabled) {
-        openSettings();
-      } else {
-        Linking.openSettings().catch(() => {});
-      }
+      openGpsSettings();
     }
   } catch (error) {
     sentryCaptureException(error, sentryEvents.GPS_ON_OFF);

@@ -1,13 +1,18 @@
 import { useState, useEffect } from 'react';
 import { getCurrentPosition } from '@utils/commonUtils';
+import useLocationPermission from './useLocationPermission';
 
 interface UseFetchLocationProps {
   setLocation?: (position: any) => void; // Optional
   isRefreshing?: boolean; // Optional
 }
 
-export const useFetchLocation = ({ setLocation, isRefreshing = false }: UseFetchLocationProps = {}) => {
+export const useFetchLocation = ({
+  setLocation,
+  isRefreshing = false,
+}: UseFetchLocationProps = {}) => {
   const [isLoading, setIsLoading] = useState(true);
+  const hasPermission = useLocationPermission();
   useEffect(() => {
     const fetchLocation = async () => {
       try {
@@ -21,8 +26,9 @@ export const useFetchLocation = ({ setLocation, isRefreshing = false }: UseFetch
         setIsLoading(false);
       }
     };
-
-    fetchLocation();
+    if (hasPermission) {
+      fetchLocation();
+    }
   }, [isRefreshing, setLocation]);
 
   return { isLoading };

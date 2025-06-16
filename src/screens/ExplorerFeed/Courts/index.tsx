@@ -445,7 +445,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
           </View>
         </View>
 
-        {!location?.latitude && !isLocationFetching && (
+        {!location?.latitude || !isLocationFetching || !hasPermission ? (
           <View style={styles.noLocationContainer}>
             <NoLocationCourt />
             <LocationDeniedView
@@ -454,7 +454,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
               title={t('Labels.exploreScreen.NoLocationCourtText')}
             />
           </View>
-        )}
+        ) : null}
         {isVisibleGamesNear ? (
           <CourtFilters handleClose={handleCloseFilter} />
         ) : null}

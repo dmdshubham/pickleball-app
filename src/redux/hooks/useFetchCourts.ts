@@ -1,10 +1,14 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Court } from '../../types/common';
-import { getCourtAPI, getOwnedCourtCount } from '@apis/Services/courtsApiService';
+import {
+  getCourtAPI,
+  getOwnedCourtCount,
+} from '@apis/Services/courtsApiService';
 import { SearchLocationFilter, SliderValues } from '@enums/ENUM';
 import { CountInt } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
+import useLocationPermission from '@hooks/useLocationPermission';
 
 interface CourtsDataTypeProps {
   Data: Court[];
@@ -22,7 +26,7 @@ export const useFetchCourts = (
     Data: [],
     Total: CountInt.count0,
   });
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [isCourtCountChecking, setIsCourtCountChecking] = useState(false);
 
@@ -36,6 +40,7 @@ export const useFetchCourts = (
   const [city, setCity] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(CountInt.count1);
   const [isApiCalling, setIsApiCalling] = useState<boolean>(true);
+  const hasPermission = useLocationPermission();
 
   const fetchLocationDetails = useCallback(async () => {
     try {
@@ -87,8 +92,10 @@ export const useFetchCourts = (
   );
 
   useEffect(() => {
-    fetchLocationDetails();
-  }, [fetchLocationDetails]);
+    if (hasPermission) {
+      fetchLocationDetails();
+    }
+  }, [hasPermission]);
 
   useEffect(() => {
     if (currentLat && currentLong) {
@@ -119,10 +126,10 @@ export const useFetchCourts = (
     } catch (err) {
       setError(err);
       return {
-        "owned_courts_count": 0
+        owned_courts_count: 0,
       };
     } finally {
-      setIsCourtCountChecking(false)
+      setIsCourtCountChecking(false);
     }
   }, []);
 
@@ -135,6 +142,6 @@ export const useFetchCourts = (
     isApiCalling,
     fetchCourts,
     isCourtCountChecking,
-    checkAlreadyCreatedCourt
+    checkAlreadyCreatedCourt,
   };
 };
