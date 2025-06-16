@@ -150,3 +150,8 @@ export interface TinyUrlApiParams {
   url: string;
   expire?: number; // expire parameter is seconds after that url should expire.
 }
+
+export interface GetNotificationListProps {
+  page: Number;
+  limit: Number;
+}

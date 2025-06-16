@@ -243,7 +243,7 @@ export const PickupGameLink = `https://${envDomen}.go.link?adj_t=1mty2kjf&adj_la
 export const CourtDetailLink = `https://${envDomen}.go.link/courtDetail/id=`;
 export const FriendRequestLink = `https://${envDomen}.go.link/friendRequest/id={userid}&isAccepted=true`;
 
-export const CourtInfo = { 
+export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',
   surface_features: [],
@@ -1527,7 +1527,7 @@ export const getFinalStandingsColumnTitles = (isKotcDupr: boolean) => {
       title: 'Labels.scramble.EA',
     },
   ];
-}
+};
 
 export const finalStandingTableDataArray = [
   {
@@ -2160,7 +2160,6 @@ export const years = [
   { label: '1926', value: 1926 },
   { label: '1925', value: 1925 },
 ];
-
 export const notificationsData = [
   {
     date: new Date().toISOString(),
@@ -2194,7 +2193,8 @@ export const notificationsData = [
   },
   {
     date: new Date().toISOString(),
-    title: `Reminder: You're scheduled to play on Sat Jan 21 at 9:00AM EST at Sunset Courts.`,
+    title:
+      "Reminder: You're scheduled to play on Sat Jan 21 at 9:00AM EST at Sunset Courts.",
     userImage: 'https://randomuser.me/api/portraits/men/5.jpg',
     type: 'tag',
     isOpened: true,
@@ -2240,7 +2240,8 @@ export const notificationsData = [
   },
   {
     date: '2025-05-16T16:20:00.000Z',
-    title: `You're now on the Playing list for [Game Day Title] on Jan 21 at 9:00 AM EST at [Venue Title]!`,
+    title:
+      "You're now on the Playing list for [Game Day Title] on Jan 21 at 9:00 AM EST at [Venue Title]!",
     userImage: 'https://randomuser.me/api/portraits/men/11.jpg',
     type: 'reaction',
     isOpened: true,
