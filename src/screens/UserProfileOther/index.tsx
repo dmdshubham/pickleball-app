@@ -346,12 +346,6 @@ const UserProfileOther = ({}) => {
 
   const handleResendInvite = () => {
     dispatch(resendInvite({ friend_user_id: userId }));
-    ShowGlobalToast(
-      'Labels.toast.resendRequest',
-      ToastEnumType.success,
-      Durations.High,
-      ToastEnumType.modal,
-    );
   };
 
   const confirmDeleteInvite = () => {
