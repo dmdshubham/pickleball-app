@@ -181,7 +181,7 @@ const API_ENDPOINTS = {
   OWNED_COURT_COUNT: '/v1/locations/owned-courts/count',
 
   // notifications
-  POST_NOTIFICATION_PREFERENCE: '/v1/notifications/preferences',
+  NOTIFICATION_PREFERENCE: '/v1/notifications/preferences',  
 };
 
 export const getEventsTourneyEndpoint = ({
