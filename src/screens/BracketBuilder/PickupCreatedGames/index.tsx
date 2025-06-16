@@ -199,7 +199,8 @@ const PickupCreatedGames = () => {
     } else if (
       (activeGameDayData?.Status === PickupGameStatusType.OptIn ||
         activeGameDayData?.Status === PickupGameStatusType.PoolsCreated) &&
-      !isOrganiser
+      !isOrganiser &&
+      !userData?.role_permissions?.PBGO_ADMIN
     ) {
       setActiveTabId(BracketBuilderEnum.PLAYERS);
     } else if (activeGameDayData?.Status === PickupGameStatusType.GameDefault) {
@@ -652,7 +653,9 @@ const PickupCreatedGames = () => {
               poolsCreated={
                 activeGameDayData?.Status == PickupGameStatusType.PoolsCreated
               }
-              isOrganiser={isOrganiser}
+              isOrganiser={
+                isOrganiser || userData?.role_permissions?.PBGO_ADMIN
+              }
               playerCount={activeGameDayData?.player_count}
             />
             {renderTabContent()}
