@@ -984,6 +984,7 @@ export const Elevation = {
   elevation4: 4,
   elevation5: 5,
   elevation6: 6,
+  elevation8: 8,
 };
 
 export const Radius = {
