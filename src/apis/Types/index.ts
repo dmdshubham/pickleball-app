@@ -159,6 +159,10 @@ export interface TinyUrlApiParams {
   expire?: number; // expire parameter is seconds after that url should expire.
 }
 
+export interface GetNotificationListProps {
+  page: Number;
+  limit: Number;
+}
 export interface NotificationPreferenceProps {
   chats?: boolean;
   friend_request?: boolean;
