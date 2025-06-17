@@ -412,6 +412,8 @@ export enum ButtonSubType {
 export enum Position {
   relative = 'relative',
   absolute = 'absolute',
+  left = 'LEFT',
+  right = 'RIGHT'
 }
 export enum ResizeMode {
   cover = 'cover',

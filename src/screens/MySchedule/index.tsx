@@ -25,6 +25,13 @@ import NoDataComponent from '@components/NoDataComponent';
 import Text from '@components/Text';
 import { Game, Section } from './Types';
 import { useFocusEffect } from '@react-navigation/native';
+import CenterActionButtons from '@screens/CenterActionButtons';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@redux/store';
+import {
+  setShowActionSheet,
+  setShowSignupModal,
+} from '@redux/reducers/bottomTabActionSlice';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
@@ -52,6 +59,10 @@ const MyScheduleScreen = () => {
 
   const listRef = useRef<SectionList>(null);
   const scrollOffsetY = useRef(COUNT_ZERO);
+  const dispatch = useDispatch<AppDispatch>();
+  const { showActionSheet } = useSelector(
+    (state: RootState) => state.reducer.bottomTabActions,
+  );
 
   const hasScrolled = useRef(false);
   const today = new Date();
@@ -208,6 +219,12 @@ const MyScheduleScreen = () => {
           windowSize={WINDOW_SIZE}
         />
       </CommonSafeAreaView>
+      {showActionSheet && (
+        <CenterActionButtons
+          hideCenterActionButtons={() => dispatch(setShowActionSheet(false))}
+          showSignupModal={() => dispatch(setShowSignupModal(true))}
+        />
+      )}
     </View>
   );
 };
