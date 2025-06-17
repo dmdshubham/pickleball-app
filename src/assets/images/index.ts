@@ -155,6 +155,7 @@ import FindFriendIcon from './findFriendIcon';
 import LoginRequireImg from './loginRequireImg';
 import { SkinnySinglesBat } from './skinnySinglesBat';
 import { ErrorImageIcon } from './error';
+import { ActionCloseIcon } from './actionClose';
 export {
   ProfileEdit,
   Camera,
@@ -312,7 +313,8 @@ export {
   FindFriendIcon,
   LoginRequireImg,
   SkinnySinglesBat,
-  ErrorImageIcon
+  ErrorImageIcon,
+  ActionCloseIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

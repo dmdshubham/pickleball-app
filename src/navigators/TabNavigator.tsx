@@ -9,7 +9,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import SignUpModal from '@components/SignUpModal';
-import { Color, IconSize, Position, Width } from '../constants/common';
+import { Color, Position } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
 import ExploreFeedNavigator from './ExploreFeedNavigator';
 import {
@@ -18,7 +18,7 @@ import {
   TabFourthIcon,
   TabThirdIconWhite,
   TabFifthIconNew,
-  CrossIcon,
+  ActionCloseIcon,
 } from '../assets/images';
 import HomeStackNavigator from './HomeStackNavigator';
 import BracketsNavigator from './BracketsNavigator';
@@ -114,12 +114,7 @@ const TabNavigator = () => {
               style={styles.renderCircleStyle}
               onPress={() => dispatch(setShowActionSheet(!showActionSheet))}>
               {showActionSheet ? (
-                <CrossIcon
-                  height={IconSize.xlarge1}
-                  width={IconSize.xlarge1}
-                  color={Color.black}
-                  strokeWidth={Width.width3}
-                />
+                <ActionCloseIcon />
               ) : (
                 <TabThirdIconWhite color={Color.black} />
               )}
