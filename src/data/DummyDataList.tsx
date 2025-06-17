@@ -62,6 +62,7 @@ import CourtSchedule from '@assets/images/court/courtSchedule';
 import ReportIcon from '@assets/images/reportIcon';
 import { RenderSubscriptionListProps } from '@screens/HomeFeed/Subscription/types';
 import { NotificationSettingListProps } from '@screens/Notifications/NotificationSettings';
+import YellowBellIcon from '@assets/images/yellow_bellIcon';
 
 export const DUMMY_EVENT_LOGO =
   'https://s3-alpha-sig.figma.com/img/ea67/3cac/645a9f48d585221c3285807619575342?Expires=1742774400&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=rL3485b5O8uunjbzOsh3HtdSh0B5O4JSwO0qhmuMWGWKy0oIYzF5gcQy~ZagQlYJPdVe77pKS4ZgqGd8KOhnrFEgx1EGYR~m2dsvjiKjm1g2VRgCimRkOnAF4j6qr4Z-6fN917ZFfrIggnDrhkCBKwmAF9DPgmvF1jl6-JIDVHfP2ipRWWr4AYTopRBtgseA2xOG-fG3wk4H1t1gwWIv3SlYnSYoWAEqiQqFQjvKtiXtDPGr8~Kx5K7OyK1EXlTQshDn0Dwe2wskrb~CNGrxEL9vwR5dangpWyAmuki0Zkmjl0f7NmIiCSL9QqJeBW8pGuze3IAvPVF2MZA6qTpB6A__';
@@ -638,6 +639,12 @@ export const profileMoreOptionData = [
     icon: <ShareYellowIcon />,
     label: Labels.contacts.share,
     key: ProfileEnum.share,
+  },
+  {
+    id: '4',
+    icon: <YellowBellIcon />,
+    label: Labels.chatFeed.Mute,
+    key: ChatEnum.mute,
   },
 ];
 

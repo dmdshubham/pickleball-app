@@ -34,6 +34,7 @@ export interface ProfileOptionModalProps {
   onPressBlock?: () => void;
   onPressReport?: () => void;
   onPressBlockedAccount?: () => void;
+  onPressMute?: () => void;
   is_followed?: boolean;
   isMyAccount?: boolean;
   isBlocked?: boolean;
