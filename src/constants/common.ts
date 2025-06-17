@@ -711,6 +711,7 @@ export enum SliceNames {
   friendsFilters = 'friendsFilters',
   friendsLookingFilters = 'friendsLookingFilters',
   findFriendsFilters = 'findFriendsFilters',
+  getNotification = 'getNotification',
   notificationPreference = 'notificationPreference',
 }
 

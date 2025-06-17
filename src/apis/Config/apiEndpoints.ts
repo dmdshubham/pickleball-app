@@ -61,7 +61,7 @@ const API_ENDPOINTS = {
   PENDING_INVITES: `${USERS_FRIENDS_ENDPOINT}/pending-invites`,
   PENDING_REQUEST: `${USERS_FRIENDS_ENDPOINT}/pending-request`,
   REMOVE_FRIEND: `${USERS_FRIENDS_ENDPOINT}/respond-request`,
-  RESEND_INVITE: `${USERS_FRIENDS_ENDPOINT}/resend-invite'`,
+  RESEND_INVITE: `${USERS_FRIENDS_ENDPOINT}/resend-invite`,
   LOOKUP_RATINGS: '/v1/data/lookup/ratings',
   LOOKUP_TIMEZONES: '/v1/data/lookup/timezones',
   CONTACT_SUPPORT: '/v1/users/support',
@@ -70,6 +70,7 @@ const API_ENDPOINTS = {
   CONNECT_BY_FRIEND_REQUEST: '/v1/users/join-friend-by-token/',
   MANUAL_INVITE: `${USERS_FRIENDS_ENDPOINT}/invite`,
   TINY_URL: 'v1/tiny-url',
+  NOTIFICATIONS_LIST: '/v1/notifications',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -157,10 +158,10 @@ const API_ENDPOINTS = {
   GET_PENDING_RESULTS: `${PICKUP_GAME_ENDPOINT}/recording-games/pending-results`,
   PENDING_RESULTS_CONFIRM_STATUS: `${PICKUP_GAME_ENDPOINT}/recording-games/pending-results`,
   COURT_CHECK_IN_PLAYERS: '/v1/users/checkedin-details',
-  START_KOTC_DUPR_MATCHES:`${PICKUP_GAME_ENDPOINT}/matches/get-matchesKOTC?gameday_id=`,
+  START_KOTC_DUPR_MATCHES: `${PICKUP_GAME_ENDPOINT}/matches/get-matchesKOTC?gameday_id=`,
   NEXT_KOTC_ROUND: `${PICKUP_GAME_ENDPOINT}/matches/next-round-KOTC`,
   LAST_KOTC_DELETE: `${PICKUP_GAME_ENDPOINT}/matches/last-round-KOTC`,
-  OPT_OUT_FROM_MATCH:`${PICKUP_GAME_ENDPOINT}/pool/opt-out-player`,
+  OPT_OUT_FROM_MATCH: `${PICKUP_GAME_ENDPOINT}/pool/opt-out-player`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
@@ -181,7 +182,7 @@ const API_ENDPOINTS = {
   OWNED_COURT_COUNT: '/v1/locations/owned-courts/count',
 
   // notifications
-  POST_NOTIFICATION_PREFERENCE: '/v1/notifications/preferences',
+  NOTIFICATION_PREFERENCE: '/v1/notifications/preferences',  
 };
 
 export const getEventsTourneyEndpoint = ({

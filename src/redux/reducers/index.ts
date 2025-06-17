@@ -90,6 +90,7 @@ import courtsFiltersSlice from './courtsFilters';
 import friendsFiltersSlice from './friendsFilters';
 import friendsLookingFiltersSlice from './friendsLookingFilters';
 import findFriendsFiltersSlice from './findFriendsFilters';
+import getNotificationSlice from '../../screens/Notifications/reducers/getNotificationSlice';
 import notificationPreferenceSlice from './notificationPreferenceSlice';
 
 const appReducer = combineReducers({
@@ -183,6 +184,7 @@ const appReducer = combineReducers({
   friendsFilters: friendsFiltersSlice,
   friendsLookingFilters: friendsLookingFiltersSlice,
   findFriendsFilters: findFriendsFiltersSlice,
+  getNotificationSlice: getNotificationSlice,
   notificationPreferences: notificationPreferenceSlice,
 });
 

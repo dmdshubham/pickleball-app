@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View, FlatList } from 'react-native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
@@ -34,7 +34,11 @@ const NotificationsSettings = () => {
     notificationSettingsListData
   );
 
-  const { handleUpdateNotificationPreference } = useNotificationPreference();
+  const {
+    handleUpdateNotificationPreference,
+    handleFetchNotificationPreference,
+    notificationPrefData,
+  } = useNotificationPreference();
 
   const handleToggle = (id: number) => {
     const updatedList = settingsListData.map(item =>
@@ -53,6 +57,20 @@ const NotificationsSettings = () => {
 
     handleUpdateNotificationPreference(updatedPreferences);
   };
+
+  useEffect(() => {
+    handleFetchNotificationPreference();
+  }, []);
+
+  useEffect(() => {
+    if (notificationPrefData) {
+      const updatedList = notificationSettingsListData.map(item => ({
+        ...item,
+        isToggled: notificationPrefData[item.key] ?? false,
+      }));
+      setSettingsListData(updatedList);
+    }
+  }, [notificationPrefData]);
 
   return (
     <CommonSafeAreaView style={notificationSettingStyles.safeArea}>
