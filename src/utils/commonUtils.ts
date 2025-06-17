@@ -743,6 +743,16 @@ export const getChannelName = (
   return members && members?.length > 0 ? members[0]?.nickname : 'Private Chat';
 };
 
+export const getPrivetChatUserId = (
+  channel: GroupChannel | undefined,
+  currentUserId?: string,
+) => {
+  const members = channel?.members.filter(
+    member => member?.userId !== currentUserId,
+  );
+  return members && members?.length > 0 ? members[0]?.userId : 'Private Chat';
+};
+
 export const getChannelMetadata = (
   channel: GroupChannel | undefined,
   currentUserId?: string,

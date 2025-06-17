@@ -125,6 +125,9 @@ const UserProfileOther = ({}) => {
   const [isDuprConnected, setIsDuprConnected] = useState<boolean>(true);
   const { triggerPaywall } = usePaywall();
   const [isOpenProfilePic, setIsOpenProfilePic] = useState(false);
+  const [openAlreadyMuteModal, setOpenAlreadyMuteModal] = useState(false);
+  const [openMuteModal, setOpenMuteModal] = useState(false);
+  const [myChatChannel, setMyChatChannel] = useState(null);
   const [userStatus, setUserStatus] = useState<string>('');
   const { generateTinyUrl, shareUrl } = useTinyUrl();
 
@@ -259,6 +262,37 @@ const UserProfileOther = ({}) => {
       screenName: USER_PROFILE,
       channel: channel,
     });
+  };
+
+  const onPressMute = async () => {
+    setSheetVisible(false);
+    const params: SendbirdGroupChannelCreateParams = {
+      invitedUserIds: [currentUser?.userId, userId],
+      name: ChatEnum.PrivateChat,
+      isDistinct: true,
+      isDiscoverable: false,
+      isPublic: false,
+      isStrict: true,
+      operatorUserIds: [userId],
+      customType: ChatEnum.PrivateChat,
+    };
+    const channel = await sdk.groupChannel.createChannel(params);
+    setMyChatChannel(channel);
+    if (channel?.myPushTriggerOption === ChatEnum.off) {
+      setOpenAlreadyMuteModal(true);
+    } else {
+      setOpenMuteModal(true);
+    }
+  };
+
+  const confirmUnmute = async () => {
+    await myChatChannel.setMyPushTriggerOption(ChatEnum.default);
+    setOpenAlreadyMuteModal(false);
+  };
+
+  const confirmMute = async () => {
+    await myChatChannel.setMyPushTriggerOption(ChatEnum.off);
+    setOpenMuteModal(false);
   };
 
   const replaceToGroupChannelScreen = (channel: SendbirdGroupChannel) => {
@@ -683,6 +717,24 @@ const UserProfileOther = ({}) => {
           content="Labels.myAccount.deleteRequestMsg"
           contentStyle={styles.contentStyle}
         />
+        <CommonAlertModal
+          showBlurBackground
+          isSheetVisible={openAlreadyMuteModal}
+          setSheetVisible={val => setOpenAlreadyMuteModal(val)}
+          onPressFilledButton={confirmUnmute}
+          onPressTransparentButton={() => setOpenAlreadyMuteModal(false)}
+          content="Labels.myAccount.alreadyMuteUser"
+          contentStyle={styles.contentStyle}
+        />
+        <CommonAlertModal
+          showBlurBackground
+          isSheetVisible={openMuteModal}
+          setSheetVisible={val => setOpenMuteModal(val)}
+          onPressFilledButton={confirmMute}
+          onPressTransparentButton={() => setOpenMuteModal(false)}
+          content="Labels.myAccount.muteUser"
+          contentStyle={styles.contentStyle}
+        />
         <ProfileOptionOthers
           isSheetVisible={isSheetVisible}
           setSheetVisible={setSheetVisible}
@@ -690,6 +742,7 @@ const UserProfileOther = ({}) => {
           onPressShare={onPressShare}
           onPressBlock={onPressBlock}
           isBlocked={isBlocked}
+          onPressMute={onPressMute}
         />
         <FullScreenImageModal
           visible={isOpenProfilePic}
