@@ -5,6 +5,7 @@ export const updatePoolsMatches = (data: SystemMatchesInfoProps[]) => {
     ? data.map(item => {
         return {
           match_uuid: item?.match_uuid,
+          pool_id:item?.pool_uuid,
           server: item.server,
           match_status: item.match_status,
           match_completed_type: item.match_completed_type,
