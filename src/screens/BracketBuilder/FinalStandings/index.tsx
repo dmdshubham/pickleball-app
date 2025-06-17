@@ -271,7 +271,7 @@ const FinalStandings = ({
   return (
     <View style={leaderBoardStyles.container}>
       {loading ? (
-        <ActivityIndicatorComponent visible={loading} />
+        <ActivityIndicatorComponent withModal={false} visible={loading} />
       ) : (
         <FlatList
           showsVerticalScrollIndicator={false}

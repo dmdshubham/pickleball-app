@@ -70,6 +70,10 @@ const UpdateRecordGameScore = () => {
   const [showMultiGameWarning, setShowMultiGameWarning] =
     useState<boolean>(false);
 
+  const isButtonDisabled = matchScores?.some(
+    ({ teamA, teamB }) => teamA === 0 && teamB === 0,
+  );
+
   const _handleUpdateScore = () => {
     if (matchScores) {
       const scoreUpdateParams: RecordGameMatchUpdateScoreParams = {
@@ -126,6 +130,20 @@ const UpdateRecordGameScore = () => {
       max_games > CountInt.count1
         ? setShowMultiGameWarning(true)
         : setShowWarning(true);
+      return;
+    }
+    const isScoreEqual = matchScores.some(
+      ({ teamA, teamB }) =>
+        teamA > CountInt.count0 && teamB > CountInt.count0 && teamA === teamB,
+    );
+
+    if (isScoreEqual) {
+      ShowGlobalToast(
+        'Labels.toast.tiedMatchWarning',
+        ToastEnumType.notice,
+        Timeout.timeout0,
+        ToastEnumType.modal,
+      );
       return;
     }
     const hasInvalidWinDiff = matchScores.some(({ teamA, teamB }) => {
@@ -201,9 +219,10 @@ const UpdateRecordGameScore = () => {
                   title="Buttons.CANCEL"
                 />
                 <Button
+                  disabled={isButtonDisabled}
                   onPress={_handleSaveButton}
                   activeOpacity={Opacity.opacity7}
-                  role={ButtonRole.primary}
+                  role={isButtonDisabled ? ButtonRole.default : ButtonRole.primary}
                   width={Percentages.percent48}
                   color={Color.black}
                   title="Buttons.SAVE"

@@ -61,6 +61,7 @@ import CourtChat from '@assets/images/court/courtChat';
 import CourtSchedule from '@assets/images/court/courtSchedule';
 import ReportIcon from '@assets/images/reportIcon';
 import { RenderSubscriptionListProps } from '@screens/HomeFeed/Subscription/types';
+import { NotificationSettingListProps } from '@screens/Notifications/NotificationSettings';
 
 export const DUMMY_EVENT_LOGO =
   'https://s3-alpha-sig.figma.com/img/ea67/3cac/645a9f48d585221c3285807619575342?Expires=1742774400&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=rL3485b5O8uunjbzOsh3HtdSh0B5O4JSwO0qhmuMWGWKy0oIYzF5gcQy~ZagQlYJPdVe77pKS4ZgqGd8KOhnrFEgx1EGYR~m2dsvjiKjm1g2VRgCimRkOnAF4j6qr4Z-6fN917ZFfrIggnDrhkCBKwmAF9DPgmvF1jl6-JIDVHfP2ipRWWr4AYTopRBtgseA2xOG-fG3wk4H1t1gwWIv3SlYnSYoWAEqiQqFQjvKtiXtDPGr8~Kx5K7OyK1EXlTQshDn0Dwe2wskrb~CNGrxEL9vwR5dangpWyAmuki0Zkmjl0f7NmIiCSL9QqJeBW8pGuze3IAvPVF2MZA6qTpB6A__';
@@ -975,6 +976,27 @@ export const filterGameTypeOptions = [
   { id: 2, name: BracketFormatEnum.ROUND_ROBIN },
   { id: 3, name: BracketFormatEnum.KING_OF_THE_COURT },
   { id: 4, name: BracketFormatEnum.DUPR_RATING_SESSION },
+];
+
+export const filterGameDuprOptions = [
+  {
+    id: 'all',
+    label: 'All',
+    isSelected: true,
+    description: '',
+  },
+  {
+    id: 'yes',
+    label: 'Yes',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'no',
+    label: 'No',
+    isSelected: false,
+    description: '',
+  },
 ];
 
 export const iconMapForPickupGame: Record<string, React.FC> = {
@@ -2247,42 +2269,43 @@ export const notificationsData = [
     isOpened: true,
   },
 ];
-export const notificationSettingsListData = [
+
+export const notificationSettingsListData: NotificationSettingListProps[] = [
   { id: 1, key: 'chats', title: 'Labels.notification.Chats', isToggled: false },
   {
     id: 2,
-    key: 'friendRequests',
+    key: 'game_requests',
     title: 'Labels.notification.friendRequests',
-    isToggled: false,
+    isToggled: false
   },
   {
     id: 3,
-    key: 'gameDayInvite',
+    key: 'game_day_invites',
     title: 'Labels.notification.gameDayInvite',
-    isToggled: false,
+    isToggled: false
   },
   {
     id: 4,
-    key: 'gameDayReminders',
+    key: 'game_day_reminders',
     title: 'Labels.notification.gameDayReminders',
-    isToggled: false,
+    isToggled: false
   },
   {
     id: 5,
-    key: 'gameDayUpdates',
+    key: 'game_day_updates',
     title: 'Labels.notification.gameDayUpdates',
-    isToggled: false,
+    isToggled: false
   },
   {
     id: 6,
-    key: 'pendingScores',
+    key: 'pending_scores',
     title: 'Labels.notification.pendingScores',
-    isToggled: false,
+    isToggled: false
   },
   {
     id: 7,
-    key: 'scoreEntries',
+    key: 'score_entries',
     title: 'Labels.notification.scoreEntries',
-    isToggled: false,
+    isToggled: false
   },
 ];

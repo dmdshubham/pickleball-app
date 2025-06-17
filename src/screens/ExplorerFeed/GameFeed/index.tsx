@@ -100,7 +100,7 @@ const GameFeed = () => {
     selectedGameTypes,
     ageRange,
     ratingRange,
-    isDuprCountMatches,
+    duprCountMatchesValue,
     sliderValue,
   } = useGameFilters();
 
@@ -246,8 +246,8 @@ const GameFeed = () => {
         filterParam += `&format_ids=${gameType}`;
       });
     }
-    if (isDuprCountMatches) {
-      filterParam += `&is_dupr=${isDuprCountMatches}`;
+    if (duprCountMatchesValue) {
+      filterParam += `&dupr=${duprCountMatchesValue}`;
     }
     return filterParam;
   };

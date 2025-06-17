@@ -6,7 +6,9 @@ import {
   pickupUpcomingGameParams,
   UpcomingGameParams,
 } from '@screens/HomeFeed/NewsTab/hooks/useUpcomingGame';
-import { EventsTourneyEndpointParams } from '@apis/Types';
+import { EventsTourneyEndpointParams, HomeStateParams } from '@apis/Types';
+import { SliderValues } from '@enums/ENUM';
+import { CountInt } from '@constants/common';
 
 export const homeFeedNewsApi = async (pageNum: number) => {
   try {
@@ -84,9 +86,15 @@ export const getPickupUpcomingGameApi = async (
   } catch (errror) {}
 };
 
-export const homeFeedStatsApi = async ({ lat, long }) => {
+export const homeFeedStatsApi = async ({
+  lat = CountInt.count0,
+  long = CountInt.count0,
+  radius_game = SliderValues.DEFAULT,
+  radius_looking_to_play = SliderValues.DEFAULT,
+  radius_court = SliderValues.DEFAULT,
+}: HomeStateParams) => {
   const response = await getData(
-    `${API_ENDPOINTS.HOME_FEED_STATS}?lat=${lat}&long=${long}`,
+    `${API_ENDPOINTS.HOME_FEED_STATS}?lat=${lat}&long=${long}&radius_game=${radius_game}&radius_looking_to_play=${radius_looking_to_play}&radius_court=${radius_court}`,
   );
   return response;
 };

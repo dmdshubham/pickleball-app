@@ -4,19 +4,14 @@ import { styles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useLocationPermission from '@hooks/useLocationPermission';
-import { getCurrentPosition } from '@utils/commonUtils';
+import { calculateRadiusInMeter, getCurrentPosition } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
 import { EVENTS_TOURNEY } from '@constants/screens';
 import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, BracketBuilderEnum, PaddleCards } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import {
-  CountInt,
-  Keys,
-  pickupGameViewType,
-  Timeout,
-} from '@constants/common';
+import { CountInt, Keys, pickupGameViewType, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -44,10 +39,16 @@ import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
 import { useGetZones } from '@redux/hooks/useGetZones';
 import { useDispatch } from 'react-redux';
 import { removeadvertiseData } from '@redux/reducers/getAdvertiseSlice';
+import { useGameFilters } from '@redux/hooks/useGameFilters';
+import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
+import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
-  const [location, setLocation] = useState();
+  const [location, setLocation] = useState<{
+    latitude: number;
+    longitude: number;
+  } | null>(null);
   const isFocused = useIsFocused();
 
   const [askLocationPermission, setAskLocationPermission] = useState(false);
@@ -60,6 +61,10 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
   const { getPickupUpcomingGameData, loading } = useUpcomingGame();
+
+  const { sliderValue: gameSliderValue } = useGameFilters();
+  const { sliderValue: courtSliderValue } = useCourtsFilters();
+  const { sliderValue: friendsLookingSliderValue } = useFriendsFilters();
 
   const pickupParams = {
     page: CountInt.count1,
@@ -92,10 +97,21 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       if (!isGuestLogin) {
         getPickupUpcomingGameData(pickupParams);
       }
-      if (location?.latitude && location?.longitude) {
-        fetchHomeFeedStats(location.latitude, location.longitude);
+      if (location) {
+        fetchHomeFeedStats({
+          lat: location?.latitude,
+          long: location?.longitude,
+          radius_game: Math.round(gameSliderValue),
+          radius_court: calculateRadiusInMeter(courtSliderValue),
+          radius_looking_to_play: Math.round(friendsLookingSliderValue),
+        });
       }
-    }, [location]),
+    }, [
+      location,
+      gameSliderValue,
+      courtSliderValue,
+      friendsLookingSliderValue,
+    ]),
   );
 
   const hasPermission = useLocationPermission();
@@ -125,10 +141,22 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   useEffect(() => {
     if (isRefreshing) {
       if (location?.latitude && location?.longitude) {
-        fetchHomeFeedStats(location.latitude, location.longitude);
+        fetchHomeFeedStats({
+          lat: location?.latitude,
+          long: location?.longitude,
+          radius_game: Math.round(gameSliderValue),
+          radius_court: calculateRadiusInMeter(courtSliderValue),
+          radius_looking_to_play: Math.round(friendsLookingSliderValue),
+        });
       }
     }
-  }, [isRefreshing, location]);
+  }, [
+    isRefreshing,
+    location,
+    gameSliderValue,
+    courtSliderValue,
+    friendsLookingSliderValue,
+  ]);
 
   const checkLocationPermission = async () => {
     const isLocationPermission = await requestPermission();
@@ -256,9 +284,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           <GameList />
           <HorizontalRule style={styles.horizontalRule} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
-          {!isSubscribed && !isGuestLogin ? (
-              <AdvertiseView />
-          ) : null}
+          {!isSubscribed && !isGuestLogin ? <AdvertiseView /> : null}
 
           <HomeAdBanner />
           <GameCarousel />

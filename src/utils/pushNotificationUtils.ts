@@ -5,7 +5,13 @@ import RNPusherPushNotifications from 'react-native-pusher-push-notifications';
 export const subscribeToInterest = (interest: string) => {
   RNPusherPushNotifications.subscribe(
     interest,
-    (statusCode, response) => sentryCaptureException(`${statusCode} ${response}`, sentryEvents.NOTIFICATION_SUBSCRIPTION_ERROR),
+    (statusCode, response) => {
+      sentryCaptureException(
+        `${statusCode} ${response}`,
+        sentryEvents.NOTIFICATION_SUBSCRIPTION_ERROR
+      );
+    },
+    () => {}
   );
 };
 

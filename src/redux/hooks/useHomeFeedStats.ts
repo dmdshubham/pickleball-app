@@ -1,13 +1,17 @@
+import { HomeStateParams } from '@apis/Types';
 import { homeFeedStats } from '@redux/reducers/homeFeedStats';
+import { AppDispatch } from '@redux/store';
 import { useDispatch, useSelector } from 'react-redux';
 
 export const useHomeFeedStats = () => {
-  const dispatch = useDispatch();
-  const { loading, error, statsData } = useSelector(state => state.reducer.statsData);
+  const dispatch = useDispatch<AppDispatch>();
+  const { loading, error, statsData } = useSelector(
+    state => state.reducer.statsData,
+  );
 
-  const fetchHomeFeedStats = (lat, long) => {
-    if (lat && long) {
-      dispatch(homeFeedStats({ lat, long }));
+  const fetchHomeFeedStats = (params: HomeStateParams) => {
+    if (params?.lat && params?.long) {
+      dispatch(homeFeedStats(params));
     }
   };
 

@@ -99,6 +99,10 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
         ? matchInfo.team_two_uuid
         : matchInfo.team_one_uuid;
 
+  const isButtonDisabled = matchScores?.some(
+    ({ teamA, teamB }) => teamA === 0 && teamB === 0,
+  );
+
   const _handleUpdateScore = (completeFullMatch?: string) => {
     if (matchScores) {
       const scoreUpdateParams: UpdateScoreForMatesApiParams = {
@@ -180,6 +184,20 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
         : setShowWarning(true);
       return;
     }
+    const isScoreEqual = matchScores.some(
+      ({ teamA, teamB }) =>
+        teamA > CountInt.count0 && teamB > CountInt.count0 && teamA === teamB,
+    );
+
+    if (isScoreEqual) {
+      ShowGlobalToast(
+        'Labels.toast.tiedMatchWarning',
+        ToastEnumType.notice,
+        Timeout.timeout0,
+        ToastEnumType.modal,
+      );
+      return;
+    }
     const hasInvalidWinDiff = matchScores.some(({ teamA, teamB }) => {
       const bothTeamsScored =
         teamA > CountInt.count0 && teamB > CountInt.count0;
@@ -256,9 +274,12 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                   title="Buttons.CANCEL"
                 />
                 <Button
+                  disabled={isButtonDisabled}
                   onPress={_handleSaveButton}
                   activeOpacity={Opacity.opacity7}
-                  role={ButtonRole.primary}
+                  role={
+                    isButtonDisabled ? ButtonRole.default : ButtonRole.primary
+                  }
                   width={Percentages.percent48}
                   color={Color.black}
                   title="Buttons.SAVE"

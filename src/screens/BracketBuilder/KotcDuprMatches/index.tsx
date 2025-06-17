@@ -133,7 +133,7 @@ const KotcDuprMatches = ({
     (state: RootState) => state.reducer.getUserDetails,
   );
   const { postOptOutMatchBenchPlayer } = useOptOutPlayerPool();
-
+  const tabScrollRef = useRef<ScrollView>(null);
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const [activeRound, setActiveRound] = useState(CountInt.count0);
   const [openCompletedModal, setOpenCompletedModal] = useState<boolean>(false);
@@ -159,25 +159,6 @@ const KotcDuprMatches = ({
   >(undefined);
   const { getGameDayDetails, gameDayData, gameDayLoading } =
     usePickupGameDayDetail();
-
-  useFocusEffect(
-    useCallback(() => {
-      if (gameId && gameDayId) {
-        getGameDayDetails(gameId, gameDayId);
-      }
-    }, [gameId, gameDayId]),
-  );
-
-  useEffect(() => {
-    getScoreFormatsList();
-  }, []);
-
-  useEffect(() => {
-    if (gameDayData?.Status === PickupGameStatusType.MatchStarted) {
-      setGameDayData && setGameDayData(gameDayData);
-    }
-  }, [gameDayData?.Status]);
-
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const cardRefs = useRef<{ show: () => void; hide: () => void } | null>(null);
   const [allGamePlayers, setAllGamePlayers] = useState<{
@@ -197,6 +178,34 @@ const KotcDuprMatches = ({
   const [benchPlayerArray, setBenchPlayerArray] = useState<
     KotcDuprBenchPlayerProps[]
   >([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (gameId && gameDayId) {
+        getGameDayDetails(gameId, gameDayId);
+      }
+    }, [gameId, gameDayId]),
+  );
+
+  useFocusEffect(
+    React.useCallback(() => {
+      if (!loading && !isLoading && !gameDayLoading && !kotcDuprLoading) {
+        setTimeout(() => {
+          tabScrollRef.current?.scrollToEnd({ animated: true });
+        }, Timeout.timeoutHalfSec);
+      }
+    }, [loading, isLoading, gameDayLoading, kotcDuprLoading]),
+  );
+
+  useEffect(() => {
+    getScoreFormatsList();
+  }, []);
+
+  useEffect(() => {
+    if (gameDayData?.Status === PickupGameStatusType.MatchStarted) {
+      setGameDayData && setGameDayData(gameDayData);
+    }
+  }, [gameDayData?.Status]);
 
   useEffect(() => {
     if (
@@ -827,6 +836,7 @@ const KotcDuprMatches = ({
                     {matchesTabs && (
                       <View style={styles.roundHeaderContainer}>
                         <ScrollView
+                          ref={tabScrollRef}
                           showsHorizontalScrollIndicator={false}
                           horizontal
                           style={styles.roundsRow}>
