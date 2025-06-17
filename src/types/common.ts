@@ -689,6 +689,7 @@ export interface PoolMatchesPropTypes {
 
 export interface SystemMatchesInfoProps {
   match_uuid: string;
+  pool_uuid:string
   server: number;
   match_status: number;
   match_completed_type: number;
@@ -745,6 +746,7 @@ export interface SystemMatchesInfoProps {
 export interface UpdatedMatchesType {
   match_uuid: string;
   server: string;
+  pool_id:string
   match_status: string;
   match_completed_type: string;
   winner: string;

@@ -164,6 +164,7 @@ const KotcDuprMatches = ({
   const [allGamePlayers, setAllGamePlayers] = useState<{
     match_uuid: string;
     playersList: MatchPlayerTypeProps[];
+    pool_id: string;
   }>();
   const { patchGameCompleteCall } = useGameComplete();
   const matchIdRef = useRef<string>('');
@@ -402,6 +403,7 @@ const KotcDuprMatches = ({
           setAllGamePlayers({
             match_uuid: item?.match_uuid,
             playersList: subPlayerList,
+            pool_id: item?.pool_id,
           });
         }}
         firstPlayerInfo={item?.player_one_info}
@@ -568,9 +570,9 @@ const KotcDuprMatches = ({
     if (inPlayerDetails?.uuid !== outPlayerDetails?.uuid) {
       let subPlayerParams = {
         match_uuid: allGamePlayers?.match_uuid,
-        uuid_in: inPlayerDetails?.uuid ?? '',
-        uuid_out: outPlayerDetails?.uuid,
-        pool_id: matchesPools?.pools[activeRound].pool_id,
+        uuid_in: inPlayerDetails?.uuid?.toLowerCase() ?? '',
+        uuid_out: outPlayerDetails?.uuid?.toLowerCase(),
+        pool_id: allGamePlayers?.pool_id,
       };
       setShowSubstituteAlert(false);
       setCancelMatchLoading(true);
