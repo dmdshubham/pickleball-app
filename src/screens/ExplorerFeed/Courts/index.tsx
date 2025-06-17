@@ -19,7 +19,6 @@ import {
 } from '@constants/screens';
 import { SliderValues, Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import useLocationPermission from '@hooks/useLocationPermission';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
@@ -58,7 +57,12 @@ import { usePaywall } from '@hooks/usePaywall';
 import * as screen from '@constants/screens';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 
-const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
+const Courts = ({
+  refreshController,
+  locationChange,
+  isUser,
+  hasPermission,
+}: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const [searchText, setSearchText] = useState<string>('');
   const isGuestLogin = isGuestUser();
@@ -89,7 +93,6 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   const userProps = useUserTrackingProps();
   const [viewHeight, setViewHeight] = useState<number>(windowHeight);
   const radius = SliderValues.DEFAULT;
-  const hasPermission = useLocationPermission();
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
   const [totalCourts, setTotalCourts] = useState<number>(0);
   const [hideDistance, setHideDistance] = useState<boolean>(false);
@@ -445,7 +448,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
           </View>
         </View>
 
-        {!location?.latitude && !isLocationFetching && (
+        {!location?.latitude && !isLocationFetching && !hasPermission ? (
           <View style={styles.noLocationContainer}>
             <NoLocationCourt />
             <LocationDeniedView
@@ -454,7 +457,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
               title={t('Labels.exploreScreen.NoLocationCourtText')}
             />
           </View>
-        )}
+        ) : null}
         {isVisibleGamesNear ? (
           <CourtFilters handleClose={handleCloseFilter} />
         ) : null}

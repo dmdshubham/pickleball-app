@@ -1,12 +1,13 @@
-import { ReactNode } from "react";
+import { ReactNode } from 'react';
 
 export interface CourtsProps {
   searchedLocation: CourtLocation;
   locationChange?: (arg0: any) => void;
   refreshController?: () => void;
   searchText?: string;
-  isUser?:boolean;
+  isUser?: boolean;
   setSliderValueToDropdown?: React.Dispatch<React.SetStateAction<number>>;
+  hasPermission?: boolean | null;
 }
 
 export interface CourtAvailabilitiesProps {
@@ -22,37 +23,37 @@ export interface AmenitiesListProps {
 }
 
 export interface SurfaceAndFeatureProps {
-  ID?:number,
-  court_type?:string,
-  TypeOfSurface?:string,
-  Status?:string,
-  Description?:string,
-  icon?:string,
+  ID?: number;
+  court_type?: string;
+  TypeOfSurface?: string;
+  Status?: string;
+  Description?: string;
+  icon?: string;
 }
 
 export interface NetLinesProps {
-  id?:number,
-  name?:string,
-  net_type?:string,
-  game_type?:string,
-  brand?:string,
-  status?:string,
-  icon_url?:string,
+  id?: number;
+  name?: string;
+  net_type?: string;
+  game_type?: string;
+  brand?: string;
+  status?: string;
+  icon_url?: string;
 }
 
-export interface CourtsInfoRouteParams  {
+export interface CourtsInfoRouteParams {
   courtId?: number;
-  isFavoriteCourt?:boolean;
+  isFavoriteCourt?: boolean;
 }
 
-export interface CourtLocation  {
+export interface CourtLocation {
   latitude?: number;
   longitude?: number;
   latitudeDelta?: number;
   longitudeDelta?: number;
 }
 
-export interface CourtDetails  {
+export interface CourtDetails {
   court_name?: string;
   badges?: string;
   photos_videos?: { photo_link: string }[];
