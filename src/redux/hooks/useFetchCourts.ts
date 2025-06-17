@@ -8,7 +8,7 @@ import { SearchLocationFilter, SliderValues } from '@enums/ENUM';
 import { CountInt } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
-import useLocationPermission from '@hooks/useLocationPermission';
+import { useCourtsFilters } from './useCourtsFilters';
 
 interface CourtsDataTypeProps {
   Data: Court[];
@@ -21,12 +21,13 @@ export const useFetchCourts = (
   longitude?: number,
   favCourtIds?: number[],
   isUser?: boolean,
+  hasPermission?: boolean | null,
 ) => {
   const [courtsData, setCourtsData] = useState<CourtsDataTypeProps>({
     Data: [],
     Total: CountInt.count0,
   });
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [isCourtCountChecking, setIsCourtCountChecking] = useState(false);
 
@@ -40,7 +41,17 @@ export const useFetchCourts = (
   const [city, setCity] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(CountInt.count1);
   const [isApiCalling, setIsApiCalling] = useState<boolean>(true);
-  const hasPermission = useLocationPermission();
+
+  const {
+    sliderValue,
+    selectedAmenities,
+    selectedNetlines,
+    selectedCourtType,
+    selectedSurfaceFeatures,
+    selectedNumber,
+    selectedCourtOrClub,
+    selectedAccess,
+  } = useCourtsFilters();
 
   const fetchLocationDetails = useCallback(async () => {
     try {
@@ -73,9 +84,15 @@ export const useFetchCourts = (
             lat: latToUse,
             long: longToUse,
             filter_by: SearchLocationFilter.CITY,
-            radius: radiusToUse,
+            radius: sliderValue || radiusToUse,
             page: currentPage,
             fav: favCourtIds,
+            amenities: selectedAmenities,
+            access_types: selectedAccess,
+            club_or_court: selectedCourtOrClub,
+            court_count_ranges: selectedNumber,
+            court_type_ids: selectedCourtType,
+            surface_features: selectedSurfaceFeatures,
           };
 
           const courtsData = await getCourtAPI(params);
@@ -94,6 +111,8 @@ export const useFetchCourts = (
   useEffect(() => {
     if (hasPermission) {
       fetchLocationDetails();
+    } else {
+      setLoading(false);
     }
   }, [hasPermission]);
 
