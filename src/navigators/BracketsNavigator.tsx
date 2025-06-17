@@ -6,21 +6,38 @@ const Stack = createStackNavigator();
 import {
   BRACKET_GAME_CREATED,
   BRACKET_PICKUP_PICKLEBALL,
-  PICKUP_CREATED_GAMES,
 } from '@constants/screens';
-import PickupCreatedGames from '@screens/BracketBuilder/PickupCreatedGames';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@redux/store';
+import CenterActionButtons from '@screens/CenterActionButtons';
+import {
+  setShowActionSheet,
+  setShowSignupModal,
+} from '@redux/reducers/bottomTabActionSlice';
 
 const BracketsNavigator = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { showActionSheet } = useSelector(
+    (state: RootState) => state.reducer.bottomTabActions,
+  );
   return (
-    <Stack.Navigator
-      initialRouteName={BRACKET_PICKUP_PICKLEBALL}
-      screenOptions={{ headerShown: false }}>
-      <Stack.Screen
-        name={BRACKET_PICKUP_PICKLEBALL}
-        component={BracketBuilder}
-      />
-      <Stack.Screen name={BRACKET_GAME_CREATED} component={GamesCreated} />
-    </Stack.Navigator>
+    <>
+      {showActionSheet && (
+        <CenterActionButtons
+          hideCenterActionButtons={() => dispatch(setShowActionSheet(false))}
+          showSignupModal={() => dispatch(setShowSignupModal(true))}
+        />
+      )}
+      <Stack.Navigator
+        initialRouteName={BRACKET_PICKUP_PICKLEBALL}
+        screenOptions={{ headerShown: false }}>
+        <Stack.Screen
+          name={BRACKET_PICKUP_PICKLEBALL}
+          component={BracketBuilder}
+        />
+        <Stack.Screen name={BRACKET_GAME_CREATED} component={GamesCreated} />
+      </Stack.Navigator>
+    </>
   );
 };
 

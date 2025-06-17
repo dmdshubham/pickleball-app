@@ -9,6 +9,11 @@ import {
   Flex,
   Timeout,
   Position,
+  Dimension,
+  Width,
+  PointValue,
+  Opacity,
+  Radius,
 } from '../constants/common';
 import { isiOS } from '@constants/platform';
 
@@ -18,8 +23,9 @@ export const styles = StyleSheet.create({
     flexGrow: Flex.flex1,
   },
   mainTabbarStyle: {
-    backgroundColor: Color.transparent,
-    height: Height.height64,
+    backgroundColor: Color.tabBlack,
+    height: isiOS ? Height.height80 : Height.height64,
+    paddingBottom: Spacing.medium1,
   },
   tabIconContainer: {
     flex: Flex.flex1,
@@ -41,10 +47,6 @@ export const styles = StyleSheet.create({
   },
   selectedIconPosition: {
     marginTop: Spacing.small1,
-  },
-  dotViewStyle: {
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
   },
   centerTabStyle: {
     width: Spacing.xxxLarge5,
@@ -74,5 +76,41 @@ export const styles = StyleSheet.create({
     bottom: Spacing.xxSmall,
     left: Spacing.xxSmall,
     right: Spacing.xxSmall,
+  },
+  centerTabIcon: {
+    width: Dimension.xLarge2,
+    height: Dimension.xLarge2,
+    borderRadius: Dimension.xLarge2 / CountInt.count2,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    backgroundColor: Color.arcticLime,
+    bottom: Spacing.large1,
+    shadowColor: Color.black,
+    shadowOffset: {
+      width: Width.width0,
+      height: Height.height1,
+    },
+    shadowOpacity: PointValue.point2,
+    shadowRadius: Spacing.small1,
+    elevation: Spacing.xSmall1,
+    zIndex:100
+  },
+  renderCircleStyle: {
+    flex: Flex.flex1,
+    justifyContent: Alignment.center,
+  },
+  shadowStyle: {
+    shadowColor: Color.tabBlack,
+    shadowOffset: {
+      width: Width.width0,
+      height: Spacing.xxSmall,
+    },
+    shadowOpacity: Opacity.opacity1,
+    shadowRadius: Radius.radius5,
+  },
+  renderTabBarStyle: {
+    flex: Flex.flex1,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
   },
 });
