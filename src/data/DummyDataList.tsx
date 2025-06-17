@@ -2347,3 +2347,12 @@ export const notificationSettingsListData: NotificationSettingListProps[] = [
     isToggled: false,
   },
 ];
+
+const chipData = [
+  { label: 'News', route: 'NewsScreen' },
+  { label: 'Deals', route: 'DealsScreen' },
+  { label: 'Events', route: 'EventsScreen' },
+  { label: 'My Games', route: 'MyGamesScreen' },
+  { label: 'My Invites', route: 'MyInvitesScreen' },
+  { label: 'My Schedule', route: 'MyScheduleScreen' },
+];
