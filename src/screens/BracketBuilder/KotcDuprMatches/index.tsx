@@ -570,8 +570,8 @@ const KotcDuprMatches = ({
     if (inPlayerDetails?.uuid !== outPlayerDetails?.uuid) {
       let subPlayerParams = {
         match_uuid: allGamePlayers?.match_uuid,
-        uuid_in: inPlayerDetails?.uuid?.toLowerCase() ?? '',
-        uuid_out: outPlayerDetails?.uuid?.toLowerCase(),
+        uuid_in: inPlayerDetails?.uuid ?? '',
+        uuid_out: outPlayerDetails?.uuid,
         pool_id: allGamePlayers?.pool_id,
       };
       setShowSubstituteAlert(false);
