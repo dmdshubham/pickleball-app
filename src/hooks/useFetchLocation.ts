@@ -28,6 +28,8 @@ export const useFetchLocation = ({
     };
     if (hasPermission) {
       fetchLocation();
+    } else {
+      setIsLoading(false);
     }
   }, [isRefreshing, setLocation]);
 
