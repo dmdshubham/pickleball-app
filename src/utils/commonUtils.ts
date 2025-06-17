@@ -1211,7 +1211,7 @@ export const formatTimeWithZone = (time24h: string) => {
 export const extractAddress = (item: object) => {
   let locationString = getUserAddress(item);
   if (
-    (item?.time_ago || item?.time_ago == 0) &&
+    (item?.time_ago || item?.time_ago === CountInt.count0) &&
     typeof item?.time_ago === 'number'
   ) {
     if (locationString) {

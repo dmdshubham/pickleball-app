@@ -147,6 +147,37 @@ export const DUMMY_EVENT_LEAGUE_DATA: EventLeagueItemProps[] = [
     address2: 'Sugar Land, TX, USA',
   },
 ];
+//Data will removed once coming from API
+export const data = {
+  data: [
+    {
+      id: 3,
+      user_id: '8dbb89b9-c117-47e9-a98a-914b3b7cba21',
+      notification_type: 4,
+      metadata: {
+        user_id: '',
+        user_name: 'test user',
+      },
+      is_viewed: false,
+      is_saved: false,
+      created_at: '2025-06-06T18:00:36Z',
+    },
+    {
+      id: 2,
+      user_id: '8dbb89b9-c117-47e9-a98a-914b3b7cba21',
+      notification_type: 4,
+      metadata: {
+        user_id: '',
+        user_name: 'test user',
+      },
+      is_viewed: false,
+      is_saved: false,
+      created_at: '2025-06-06T18:00:16Z',
+    },
+  ],
+  total_count: 2,
+  total_pages: 1,
+};
 
 export const FilterDummyList = [
   { title: 'All', isSelected: false },
@@ -2276,36 +2307,36 @@ export const notificationSettingsListData: NotificationSettingListProps[] = [
     id: 2,
     key: 'game_requests',
     title: 'Labels.notification.friendRequests',
-    isToggled: false
+    isToggled: false,
   },
   {
     id: 3,
     key: 'game_day_invites',
     title: 'Labels.notification.gameDayInvite',
-    isToggled: false
+    isToggled: false,
   },
   {
     id: 4,
     key: 'game_day_reminders',
     title: 'Labels.notification.gameDayReminders',
-    isToggled: false
+    isToggled: false,
   },
   {
     id: 5,
     key: 'game_day_updates',
     title: 'Labels.notification.gameDayUpdates',
-    isToggled: false
+    isToggled: false,
   },
   {
     id: 6,
     key: 'pending_scores',
     title: 'Labels.notification.pendingScores',
-    isToggled: false
+    isToggled: false,
   },
   {
     id: 7,
     key: 'score_entries',
     title: 'Labels.notification.scoreEntries',
-    isToggled: false
+    isToggled: false,
   },
 ];
