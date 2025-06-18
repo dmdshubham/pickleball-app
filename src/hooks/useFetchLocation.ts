@@ -8,18 +8,17 @@ interface UseFetchLocationProps {
 }
 
 export const useFetchLocation = ({
-  setLocation,
+  setLocation = () => {},
   isRefreshing = false,
 }: UseFetchLocationProps = {}) => {
   const [isLoading, setIsLoading] = useState(true);
   const hasPermission = useLocationPermission();
   useEffect(() => {
     const fetchLocation = async () => {
+      setIsLoading(true);
       try {
         const position = await getCurrentPosition();
-        if (setLocation) {
-          setLocation(position); // Call only if setLocation is defined
-        }
+        setLocation(position); // Call only if setLocation is defined
       } catch (error) {
         console.warn(error);
       } finally {
@@ -31,7 +30,7 @@ export const useFetchLocation = ({
     } else {
       setIsLoading(false);
     }
-  }, [isRefreshing, setLocation]);
+  }, [isRefreshing, setLocation, hasPermission]);
 
   return { isLoading };
 };
