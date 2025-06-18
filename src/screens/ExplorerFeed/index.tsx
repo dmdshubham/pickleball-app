@@ -193,7 +193,7 @@ const ExploreFeed = ({ route }) => {
   const renderTabContent = () => {
     switch (selectedOption?.label) {
       case Labels.exploreScreen.Games:
-        return <GameFeed />;
+        return <GameFeed hasPermission={hasPermission} />;
       case Labels.exploreScreen.CourtAndClub:
         return (
           <Courts
@@ -206,9 +206,19 @@ const ExploreFeed = ({ route }) => {
           />
         );
       case Labels.exploreScreen.LookingToPlay:
-        return <LookingToPlay isFriendsLookingToPlay={false} />;
+        return (
+          <LookingToPlay
+            isFriendsLookingToPlay={false}
+            hasPermission={hasPermission}
+          />
+        );
       case Labels.exploreScreen.FriendsLookingToPlay:
-        return <LookingToPlay isFriendsLookingToPlay={true} />;
+        return (
+          <LookingToPlay
+            isFriendsLookingToPlay={true}
+            hasPermission={hasPermission}
+          />
+        );
       case Labels.exploreScreen.FindNewFriends:
         return <FriendsFeed />;
       default:

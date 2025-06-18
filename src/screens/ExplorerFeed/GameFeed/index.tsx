@@ -53,13 +53,16 @@ import CalendarDateSelectModal from '@components/CalendarModal';
 import { DateData } from 'react-native-calendars';
 import PaginationFooter from '@components/PaginationFooter';
 import { Labels } from '@constants/labels';
-import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { requestPermission } from '@utils/authUtils';
 import GameFilters from '@components/Filters/GameFilters';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
 
-const GameFeed = () => {
+const GameFeed = ({
+  hasPermission = false,
+}: {
+  hasPermission?: boolean | null;
+}) => {
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
@@ -103,8 +106,6 @@ const GameFeed = () => {
     duprCountMatchesValue,
     sliderValue,
   } = useGameFilters();
-
-  const hasPermission = useLocationPermission();
 
   const fetchLocation = useCallback(async () => {
     try {
