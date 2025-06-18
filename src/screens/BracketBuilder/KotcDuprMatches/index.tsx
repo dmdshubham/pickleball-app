@@ -135,7 +135,6 @@ const KotcDuprMatches = ({
   const { postOptOutMatchBenchPlayer } = useOptOutPlayerPool();
   const tabScrollRef = useRef<ScrollView>(null);
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
-  const [activeRound, setActiveRound] = useState(CountInt.count0);
   const [openCompletedModal, setOpenCompletedModal] = useState<boolean>(false);
   const [openNewRoundModal, setOpenNewRoundModal] = useState<boolean>(false);
   const [openCompleteGameModal, setOpenCompleteGameModal] =
@@ -424,7 +423,7 @@ const KotcDuprMatches = ({
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
               pickupGameDetails: pickupGameInfo,
-              currentTabIndex: activeRound,
+              currentTabIndex: currentRoundIndex,
               isSingleRound:
                 filterScoreFormat?.[CountInt.count0]?.max_games ===
                 CountInt.count1,
@@ -434,7 +433,7 @@ const KotcDuprMatches = ({
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
               pickupGameDetails: pickupGameInfo,
-              currentTabIndex: activeRound,
+              currentTabIndex: currentRoundIndex,
               isSingleRound:
                 filterScoreFormat?.[CountInt.count0]?.max_games ===
                 CountInt.count1,
@@ -703,25 +702,28 @@ const KotcDuprMatches = ({
               }
               style={styles.userNameStyle}
             />
-            <TouchableOpacity
-              activeOpacity={Opacity.opacity7}
-              onPress={() => {
-                setShowOptOutWarning(true);
-                setOptOutPlayerInfo({
-                  id: item.player_one_uuid,
-                  teamId: item.uuid,
-                  poolId: benchPlayerData?.uuid,
-                });
-              }}
-              style={styles.optOutButton}>
-              <Text
-                lineHeight={Spacing.large2}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontSmall4}
-                content={'Buttons.OPT_OUT'}
-                color={Color.arcticLime}
-              />
-            </TouchableOpacity>
+            {gameDayData?.Status !== PickupGameStatusType.GameComplete &&
+              matchesTabs?.length - CountInt.count1 === currentRoundIndex && (
+                <TouchableOpacity
+                  activeOpacity={Opacity.opacity7}
+                  onPress={() => {
+                    setShowOptOutWarning(true);
+                    setOptOutPlayerInfo({
+                      id: item.player_one_uuid,
+                      teamId: item.uuid,
+                      poolId: benchPlayerData?.uuid,
+                    });
+                  }}
+                  style={styles.optOutButton}>
+                  <Text
+                    lineHeight={Spacing.large2}
+                    fontFamily={Fonts.workSansMedium}
+                    fontSize={FontSizes.fontSmall4}
+                    content={'Buttons.OPT_OUT'}
+                    color={Color.arcticLime}
+                  />
+                </TouchableOpacity>
+              )}
           </View>
         </TouchableOpacity>
       </ScaleDecorator>
