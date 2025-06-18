@@ -162,7 +162,7 @@ const PlayerSearchModal = ({
         false,
       );
     }
-  }, [debouncedSearchText, isVisible, location]);
+  }, [debouncedSearchText, isVisible, location, subPlayerDetails]);
 
   const handleLoadMore = () => {
     if (page < Math.ceil(totalRecords / CountInt.count15)) {
