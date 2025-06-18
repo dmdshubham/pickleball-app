@@ -11,8 +11,9 @@ import {
   GROUP_CHANNEL_SETTINGS,
   FILE_VIEWER_SCREEN,
   GROUP_CHANNEL,
+  USER_PROFILE_OTHER,
 } from '@constants/screens';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, navigate, push } from '@utils/navUtils';
 import Header from '@components/Header';
 import {
   ButtonRole,
@@ -28,7 +29,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { getChannelName, getChannelProfileUrl, rh } from '@utils/commonUtils';
+import {
+  getChannelName,
+  getChannelProfileUrl,
+  getPrivetChatUserId,
+  rh,
+} from '@utils/commonUtils';
 import Button from '@components/Button';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
@@ -114,10 +120,17 @@ const GroupChannel = () => {
   const RightInfoIcon = <InfoCircleFilled />;
 
   const _handPressInfo = () => {
-    navigate(GROUP_CHANNEL_SETTINGS, {
-      channelUrl: params.channelUrl,
-      groupId: params?.groupId,
-    });
+    if (channel?.customType === ChatEnum.PrivateChat) {
+      const friendUserId = getPrivetChatUserId(channel, currentUser?.userId);
+      push(USER_PROFILE_OTHER, {
+        userId: friendUserId,
+      });
+    } else {
+      navigate(GROUP_CHANNEL_SETTINGS, {
+        channelUrl: params.channelUrl,
+        groupId: params?.groupId,
+      });
+    }
     amplitudeTrackEvent(amplitudeEvents.INFO_CLICK, userProps, {
       screenName: GROUP_CHANNEL,
     });

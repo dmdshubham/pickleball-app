@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { check, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import useAppState from './useAppState';
+import DeviceInfo from 'react-native-device-info';
 
 const useLocationPermission = () => {
   const [hasPermission, setHasPermission] = useState(false);
@@ -10,6 +11,13 @@ const useLocationPermission = () => {
   const appState = useAppState();
 
   const checkLocationPermission = async () => {
+    const gpsEnabled = await DeviceInfo.isLocationEnabled();
+
+    if (!gpsEnabled) {
+      setHasPermission(false);
+      setIsPermissionChecked(true); // Mark that permission has been checked
+      return;
+    }
     const permission = Platform.select({
       ios: PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
       android: PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,

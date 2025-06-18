@@ -5,6 +5,7 @@ import {
   Durations,
   Fonts,
   FontSizes,
+  Length,
   Spacing,
   Steps,
   ToastEnumType,
@@ -180,6 +181,7 @@ const ProfileAvailability = ({
         time_to: timeTo,
       };
       saveAvailability(params);
+      goBack();
     } else {
       goBack();
     }
@@ -263,7 +265,7 @@ const ProfileAvailability = ({
           {route?.params?.fromMyAccount ? null : (
             <OnboardingFooter
               role={
-                startTimeValue && endTimeValue
+                availableData?.length > Length.length0 || timeDuration
                   ? ButtonRole.primary
                   : ButtonRole.default
               }
@@ -280,7 +282,11 @@ const ProfileAvailability = ({
                 );
                 _handleNextPress();
               }}
-              isNextDisable={startTimeValue && endTimeValue ? false : true}
+              isNextDisable={
+                availableData?.length > Length.length0 || timeDuration
+                  ? false
+                  : true
+              }
               backTitle={'Buttons.CANCEL'}
               nextTitle={'Buttons.SAVE'}
             />

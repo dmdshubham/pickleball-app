@@ -1,8 +1,9 @@
-import { SliceNames } from '@constants/common';
+import { Durations, SliceNames, ToastEnumType } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { resendInviteAPI } from '@apis/Services/userProfileService';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 export const resendInvite = createAsyncThunk(
   `${SliceNames.resendInvite}/resendInvite`,
@@ -38,6 +39,12 @@ const resendInvitesSlice = createSlice({
       .addCase(resendInvite.fulfilled, (state, action) => {
         state.loading = false;
         state.state = { success: true };
+        ShowGlobalToast(
+          'Labels.toast.resendRequest',
+          ToastEnumType.success,
+          Durations.High,
+          ToastEnumType.modal,
+        );
       })
       .addCase(resendInvite.rejected, (state, action) => {
         state.loading = false;

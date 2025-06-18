@@ -63,6 +63,7 @@ import DeviceInfo from 'react-native-device-info';
 import {
   OPEN_APP_SETTINGS,
   OPEN_LOCATION_SETTINGS,
+  OPEN_LOCATION_SETTINGS_ANDROID,
 } from '@constants/settingConstants';
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
@@ -743,6 +744,16 @@ export const getChannelName = (
   return members && members?.length > 0 ? members[0]?.nickname : 'Private Chat';
 };
 
+export const getPrivetChatUserId = (
+  channel: GroupChannel | undefined,
+  currentUserId?: string,
+) => {
+  const members = channel?.members.filter(
+    member => member?.userId !== currentUserId,
+  );
+  return members && members?.length > 0 ? members[0]?.userId : 'Private Chat';
+};
+
 export const getChannelMetadata = (
   channel: GroupChannel | undefined,
   currentUserId?: string,
@@ -843,21 +854,30 @@ export const openDialer = async (phoneNumber: string) => {
   }
 };
 
+export const openGpsSettings = async () => {
+  if (isiOS) {
+    await Linking.openURL(OPEN_LOCATION_SETTINGS);
+  } else {
+    await Linking.sendIntent(OPEN_LOCATION_SETTINGS_ANDROID);
+  }
+};
+
+export const openAppPermissionSettings = async () => {
+  if (isiOS) {
+    await Linking.openURL(OPEN_APP_SETTINGS);
+  } else {
+    await openSettings();
+  }
+};
+
 export const handleGoToSetting = async () => {
   try {
     const enabled = await DeviceInfo.isLocationEnabled();
-    if (isiOS) {
-      if (enabled) {
-        Linking.openURL(OPEN_APP_SETTINGS);
-      } else {
-        Linking.openURL(OPEN_LOCATION_SETTINGS);
-      }
+
+    if (enabled) {
+      openAppPermissionSettings();
     } else {
-      if (enabled) {
-        openSettings();
-      } else {
-        Linking.openSettings().catch(() => {});
-      }
+      openGpsSettings();
     }
   } catch (error) {
     sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
@@ -1210,7 +1230,10 @@ export const formatTimeWithZone = (time24h: string) => {
 
 export const extractAddress = (item: object) => {
   let locationString = getUserAddress(item);
-  if (item?.time_ago && typeof item?.time_ago === 'number') {
+  if (
+    (item?.time_ago || item?.time_ago === CountInt.count0) &&
+    typeof item?.time_ago === 'number'
+  ) {
     if (locationString) {
       locationString += ' • ';
     }

@@ -9,7 +9,6 @@ import {
   View,
   FlatList,
   TouchableOpacity,
-  ScrollView,
   TouchableWithoutFeedback,
   RefreshControl,
   Image,
@@ -91,6 +90,7 @@ import DraggableFlatList, {
 import PlayerDragIcon from '@assets/images/playerDragIcon';
 import { OptOutBodyDataType, OptOutBodyTypes } from '../BracketPools/types';
 import useOptOutPlayerPool from '@redux/hooks/useOptOutPlayerPool';
+import { ScrollView } from 'react-native-gesture-handler';
 
 export interface GameCardItemProps {
   item: UpdatedMatchesType;
@@ -133,9 +133,8 @@ const KotcDuprMatches = ({
     (state: RootState) => state.reducer.getUserDetails,
   );
   const { postOptOutMatchBenchPlayer } = useOptOutPlayerPool();
-
+  const tabScrollRef = useRef<ScrollView>(null);
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
-  const [activeRound, setActiveRound] = useState(CountInt.count0);
   const [openCompletedModal, setOpenCompletedModal] = useState<boolean>(false);
   const [openNewRoundModal, setOpenNewRoundModal] = useState<boolean>(false);
   const [openCompleteGameModal, setOpenCompleteGameModal] =
@@ -159,30 +158,12 @@ const KotcDuprMatches = ({
   >(undefined);
   const { getGameDayDetails, gameDayData, gameDayLoading } =
     usePickupGameDayDetail();
-
-  useFocusEffect(
-    useCallback(() => {
-      if (gameId && gameDayId) {
-        getGameDayDetails(gameId, gameDayId);
-      }
-    }, [gameId, gameDayId]),
-  );
-
-  useEffect(() => {
-    getScoreFormatsList();
-  }, []);
-
-  useEffect(() => {
-    if (gameDayData?.Status === PickupGameStatusType.MatchStarted) {
-      setGameDayData && setGameDayData(gameDayData);
-    }
-  }, [gameDayData?.Status]);
-
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const cardRefs = useRef<{ show: () => void; hide: () => void } | null>(null);
   const [allGamePlayers, setAllGamePlayers] = useState<{
     match_uuid: string;
     playersList: MatchPlayerTypeProps[];
+    pool_id: string;
   }>();
   const { patchGameCompleteCall } = useGameComplete();
   const matchIdRef = useRef<string>('');
@@ -197,6 +178,34 @@ const KotcDuprMatches = ({
   const [benchPlayerArray, setBenchPlayerArray] = useState<
     KotcDuprBenchPlayerProps[]
   >([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (gameId && gameDayId) {
+        getGameDayDetails(gameId, gameDayId);
+      }
+    }, [gameId, gameDayId]),
+  );
+
+  useFocusEffect(
+    React.useCallback(() => {
+      if (!loading && !isLoading && !gameDayLoading && !kotcDuprLoading) {
+        setTimeout(() => {
+          tabScrollRef.current?.scrollToEnd({ animated: true });
+        }, Timeout.timeoutHalfSec);
+      }
+    }, [loading, isLoading, gameDayLoading, kotcDuprLoading]),
+  );
+
+  useEffect(() => {
+    getScoreFormatsList();
+  }, []);
+
+  useEffect(() => {
+    if (gameDayData?.Status === PickupGameStatusType.MatchStarted) {
+      setGameDayData && setGameDayData(gameDayData);
+    }
+  }, [gameDayData?.Status]);
 
   useEffect(() => {
     if (
@@ -393,6 +402,7 @@ const KotcDuprMatches = ({
           setAllGamePlayers({
             match_uuid: item?.match_uuid,
             playersList: subPlayerList,
+            pool_id: item?.pool_id,
           });
         }}
         firstPlayerInfo={item?.player_one_info}
@@ -413,7 +423,7 @@ const KotcDuprMatches = ({
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
               pickupGameDetails: pickupGameInfo,
-              currentTabIndex: activeRound,
+              currentTabIndex: currentRoundIndex,
               isSingleRound:
                 filterScoreFormat?.[CountInt.count0]?.max_games ===
                 CountInt.count1,
@@ -423,7 +433,7 @@ const KotcDuprMatches = ({
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
               pickupGameDetails: pickupGameInfo,
-              currentTabIndex: activeRound,
+              currentTabIndex: currentRoundIndex,
               isSingleRound:
                 filterScoreFormat?.[CountInt.count0]?.max_games ===
                 CountInt.count1,
@@ -561,7 +571,7 @@ const KotcDuprMatches = ({
         match_uuid: allGamePlayers?.match_uuid,
         uuid_in: inPlayerDetails?.uuid ?? '',
         uuid_out: outPlayerDetails?.uuid,
-        pool_id: matchesPools?.pools[activeRound].pool_id,
+        pool_id: allGamePlayers?.pool_id,
       };
       setShowSubstituteAlert(false);
       setCancelMatchLoading(true);
@@ -692,25 +702,28 @@ const KotcDuprMatches = ({
               }
               style={styles.userNameStyle}
             />
-            <TouchableOpacity
-              activeOpacity={Opacity.opacity7}
-              onPress={() => {
-                setShowOptOutWarning(true);
-                setOptOutPlayerInfo({
-                  id: item.player_one_uuid,
-                  teamId: item.uuid,
-                  poolId: benchPlayerData?.uuid,
-                });
-              }}
-              style={styles.optOutButton}>
-              <Text
-                lineHeight={Spacing.large2}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontSmall4}
-                content={'Buttons.OPT_OUT'}
-                color={Color.arcticLime}
-              />
-            </TouchableOpacity>
+            {gameDayData?.Status !== PickupGameStatusType.GameComplete &&
+              matchesTabs?.length - CountInt.count1 === currentRoundIndex && (
+                <TouchableOpacity
+                  activeOpacity={Opacity.opacity7}
+                  onPress={() => {
+                    setShowOptOutWarning(true);
+                    setOptOutPlayerInfo({
+                      id: item.player_one_uuid,
+                      teamId: item.uuid,
+                      poolId: benchPlayerData?.uuid,
+                    });
+                  }}
+                  style={styles.optOutButton}>
+                  <Text
+                    lineHeight={Spacing.large2}
+                    fontFamily={Fonts.workSansMedium}
+                    fontSize={FontSizes.fontSmall4}
+                    content={'Buttons.OPT_OUT'}
+                    color={Color.arcticLime}
+                  />
+                </TouchableOpacity>
+              )}
           </View>
         </TouchableOpacity>
       </ScaleDecorator>
@@ -827,6 +840,7 @@ const KotcDuprMatches = ({
                     {matchesTabs && (
                       <View style={styles.roundHeaderContainer}>
                         <ScrollView
+                          ref={tabScrollRef}
                           showsHorizontalScrollIndicator={false}
                           horizontal
                           style={styles.roundsRow}>

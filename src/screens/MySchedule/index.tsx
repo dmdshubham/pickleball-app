@@ -17,6 +17,7 @@ import { useSchedule } from '@redux/hooks/useSchedule';
 import {
   Color,
   CountInt,
+  DateFormat,
   LoaderSize,
   PointValue,
   Timeout,
@@ -25,6 +26,14 @@ import NoDataComponent from '@components/NoDataComponent';
 import Text from '@components/Text';
 import { Game, Section } from './Types';
 import { useFocusEffect } from '@react-navigation/native';
+import CenterActionButtons from '@screens/CenterActionButtons';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@redux/store';
+import {
+  setShowActionSheet,
+  setShowSignupModal,
+} from '@redux/reducers/bottomTabActionSlice';
+import moment from 'moment';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
@@ -47,20 +56,27 @@ const MyScheduleScreen = () => {
     onEndReachedTop,
     loading,
     loadSchedule,
-    clearScheduleData,
   } = useSchedule();
 
   const listRef = useRef<SectionList>(null);
   const scrollOffsetY = useRef(COUNT_ZERO);
+  const dispatch = useDispatch<AppDispatch>();
+  const { showActionSheet } = useSelector(
+    (state: RootState) => state.reducer.bottomTabActions,
+  );
 
   const hasScrolled = useRef(false);
   const today = new Date();
 
   useFocusEffect(
     useCallback(() => {
-      loadMore();
+      scrollToCurrentDate();
+    }, [data]),
+  );
+
+  useFocusEffect(
+    useCallback(() => {
       return () => {
-        clearScheduleData();
         hasScrolled.current = false;
       };
     }, []),
@@ -121,29 +137,37 @@ const MyScheduleScreen = () => {
   );
 
   useEffect(() => {
-    scrollToCurrentDate();
-  }, [data]);
+    loadMore();
+  }, []);
 
   const scrollToCurrentDate = () => {
     if (data?.length > COUNT_ZERO && !hasScrolled.current && listRef.current) {
-      const firstSection = data[COUNT_ZERO];
-      const todayStr = today.toISOString().split('T')[COUNT_ZERO];
-
-      const index = firstSection?.games?.findIndex(game =>
-        game?.start_time?.startsWith(todayStr),
+      const sectionStr = moment(today)
+        .format(DateFormat.MMMM_YYYY)
+        .toLowerCase();
+      const sectionIndex = data?.findIndex(section =>
+        section?.month_year?.toLowerCase()?.startsWith(sectionStr),
       );
+      if (sectionIndex !== MINUS_ONE) {
+        const firstSection = data[sectionIndex];
+        const todayStr = today.toISOString().split('T')[COUNT_ZERO];
 
-      if (index !== MINUS_ONE && listRef?.current) {
-        setTimeout(() => {
-          listRef?.current?.scrollToLocation({
-            sectionIndex: COUNT_ZERO,
-            itemIndex: index ?? COUNT_ZERO,
-            animated: true,
-            viewOffset: ITEM_HEIGHT,
-            viewPosition: COUNT_ZERO,
-          });
-          hasScrolled.current = true;
-        }, Timeout.timeoutHalfSec);
+        const index = firstSection?.games?.findIndex(game =>
+          game?.start_time?.startsWith(todayStr),
+        );
+
+        if (index !== MINUS_ONE && listRef?.current) {
+          setTimeout(() => {
+            listRef?.current?.scrollToLocation({
+              sectionIndex: sectionIndex ?? COUNT_ZERO,
+              itemIndex: index ?? COUNT_ZERO,
+              animated: true,
+              viewOffset: ITEM_HEIGHT,
+              viewPosition: COUNT_ZERO,
+            });
+            hasScrolled.current = true;
+          }, Timeout.timeoutHalfSec);
+        }
       }
     }
   };
@@ -208,6 +232,12 @@ const MyScheduleScreen = () => {
           windowSize={WINDOW_SIZE}
         />
       </CommonSafeAreaView>
+      {showActionSheet && (
+        <CenterActionButtons
+          hideCenterActionButtons={() => dispatch(setShowActionSheet(false))}
+          showSignupModal={() => dispatch(setShowSignupModal(true))}
+        />
+      )}
     </View>
   );
 };

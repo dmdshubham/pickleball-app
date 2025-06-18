@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View, SectionList, TouchableOpacity } from 'react-native';
 import moment from 'moment';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -14,7 +14,7 @@ import Header from '@components/Header';
 import { goBack, navigate } from '@utils/navUtils';
 import { NotificationsType } from '@enums/ENUM';
 import { SwitchHeaderButton } from '@screens/BracketBuilder/components/SwitchHeaderButton';
-import { notificationsData } from '../../data/DummyDataList';
+import { data } from '../../data/DummyDataList';
 import NotificationTile from './components/NotificationTile';
 import {
   Color,
@@ -30,6 +30,9 @@ import {
 import Text from '@components/Text';
 import SettingIcon from '@assets/images/settingIcon';
 import { NOTIFICATIONS_SETTINGS } from '@constants/screens';
+import { useDispatch, useSelector } from 'react-redux';
+import { getNotification } from './reducers/getNotificationSlice';
+import { RootState } from '@redux/store';
 
 interface NotificationType {
   date: string;
@@ -40,6 +43,7 @@ interface NotificationType {
 }
 
 const Notifications = () => {
+  const dispatch = useDispatch();
   const [selectedTab, setSelectedTab] = useState<string>(
     NotificationsType.CURRENT,
   );
@@ -49,7 +53,7 @@ const Notifications = () => {
     const today: NotificationType[] = [];
     const past: NotificationType[] = [];
     data?.forEach(item => {
-      const itemDate = moment(item.date);
+      const itemDate = moment(item.created_at);
       const isToday = itemDate.isSame(moment(), DateFormat.day);
       if (!item.isOpened) {
         unread.push(item);
@@ -71,8 +75,21 @@ const Notifications = () => {
     }
     return sections;
   };
-  const sectionNotificationData =
-    groupNotificationsForSectionList(notificationsData);
+  const { notificationData } = useSelector(
+    (state: RootState) => state?.reducer?.getNotificationSlice,
+  );
+
+  useEffect(() => {
+    const params = {
+      limit: CountInt.count10,
+      page: CountInt.count1,
+    };
+    dispatch(getNotification(params));
+  }, []);
+
+  useEffect(() => {}, [notificationData]);
+
+  const sectionNotificationData = groupNotificationsForSectionList(data.data);
 
   // Render right actions (Delete)
   const RightAction = (
@@ -159,36 +176,38 @@ const Notifications = () => {
               showsVerticalScrollIndicator={false}
               ItemSeparatorComponent={itemSeparatorComponent}
               stickySectionHeadersEnabled={false}
-              renderSectionHeader={({ section: { title } }) => (
+              renderSectionHeader={({ section: { metadata } }) => (
                 <View style={styles.sectionHeaderStyle}>
                   <Text
-                    content={title}
+                    content={metadata?.user_name}
                     lineHeight={Spacing.large3}
                     fontFamily={Fonts.workSansMedium}
                     fontSize={FontSizes.fontMedium1}
                   />
                 </View>
               )}
-              renderItem={({ item, index }) => (
-                <GestureHandlerRootView>
-                  <ReanimatedSwipeable
-                    friction={CountInt.count2}
-                    enableTrackpadTwoFingerGesture
-                    rightThreshold={40}
-                    leftThreshold={40}
-                    renderLeftActions={LeftAction}
-                    renderRightActions={RightAction}>
-                    <NotificationTile
-                      userImage={item.userImage}
-                      title={item.title}
-                      date={item.date}
-                      type={item.type}
-                      isOpened={item.isOpened}
-                      onPressNotification={() => {}}
-                    />
-                  </ReanimatedSwipeable>
-                </GestureHandlerRootView>
-              )}
+              renderItem={({ item, index }) => {
+                return (
+                  <GestureHandlerRootView>
+                    <ReanimatedSwipeable
+                      friction={CountInt.count2}
+                      enableTrackpadTwoFingerGesture
+                      rightThreshold={40}
+                      leftThreshold={40}
+                      renderLeftActions={LeftAction}
+                      renderRightActions={RightAction}>
+                      <NotificationTile
+                        userImage={item.userImage}
+                        title={item.metadata.user_name}
+                        date={item.created_at}
+                        type={item.notification_type}
+                        isOpened={item.isOpened}
+                        onPressNotification={() => {}}
+                      />
+                    </ReanimatedSwipeable>
+                  </GestureHandlerRootView>
+                );
+              }}
             />
           </>
         )}

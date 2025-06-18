@@ -44,7 +44,8 @@ const GroupList = ({
     <>
       <Pressable
         delayLongPress={350}
-        onLongPress={() => openOptionModal()}
+        // Temporary comment long press option
+        // onLongPress={() => openOptionModal()}
         style={styles.channelContainer}
         onPress={() => pressOnChannel()}>
         <Image source={channelUrl} style={styles.channelAvatar} />

@@ -28,6 +28,7 @@ import {
   CalendarYellow,
   ClockWithBackgroundIcon,
   CrossIcon,
+  LimeGreenCrossIcon,
   LocBlack,
   ProfileEdit,
 } from '@assets/images';
@@ -149,7 +150,7 @@ const RecordGame = () => {
       count_in_dupr_ratings: countInDupr,
       format_id: gameFormatId,
       score_format_id: CountInt.count2,
-      location_description: courtName
+      location_description: courtName,
     };
     try {
       setLoading(true);
@@ -197,6 +198,10 @@ const RecordGame = () => {
             numberOfLines={CountInt.count2}
             inputStyle={styles.eventNameInputStyle}
             multiline
+            rightImageComponent={
+              eventName.length > CountInt.count0 ? <LimeGreenCrossIcon /> : null
+            }
+            handleOnPress={() => setEventName('')}
           />
           <EditableRowWithIcon
             iconComponent={

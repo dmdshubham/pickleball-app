@@ -412,6 +412,8 @@ export enum ButtonSubType {
 export enum Position {
   relative = 'relative',
   absolute = 'absolute',
+  left = 'LEFT',
+  right = 'RIGHT'
 }
 export enum ResizeMode {
   cover = 'cover',
@@ -709,6 +711,7 @@ export enum SliceNames {
   friendsFilters = 'friendsFilters',
   friendsLookingFilters = 'friendsLookingFilters',
   findFriendsFilters = 'findFriendsFilters',
+  getNotification = 'getNotification',
   notificationPreference = 'notificationPreference',
 }
 
@@ -984,6 +987,7 @@ export const Elevation = {
   elevation4: 4,
   elevation5: 5,
   elevation6: 6,
+  elevation8: 8,
 };
 
 export const Radius = {

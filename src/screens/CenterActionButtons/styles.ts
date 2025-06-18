@@ -6,13 +6,20 @@ import {
   Dimension,
   Alignment,
   FlexDirection,
-  Height
+  Height,
+  Position,
+  Percentages,
+  CountInt,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
-    flex: Dimension.xxxxSmall2,
     justifyContent: Alignment.flex_end,
+    position: Position.absolute,
+    width: Percentages.hundred,
+    height: Percentages.hundred,
+    paddingBottom: Spacing.spacing90,
+    zIndex: CountInt.count1,
   },
   buttonContainer: {
     flexDirection: FlexDirection.row,
@@ -28,7 +35,15 @@ export const styles = StyleSheet.create({
     marginLeft: Spacing.medium4,
   },
   messageIcon: {
-    color: Color.chineseBlack, 
-    marginRight: Dimension.xxxSmall2
+    color: Color.chineseBlack,
+    marginRight: Dimension.xxxSmall2,
   },
-})
+  blurViewStyle: {
+    position: Position.absolute,
+    top: Spacing.xxSmall,
+    left: Spacing.xxSmall,
+    bottom: Spacing.xxSmall,
+    right: Spacing.xxSmall,
+    backgroundColor: Color.rgbaBlack,
+  },
+});

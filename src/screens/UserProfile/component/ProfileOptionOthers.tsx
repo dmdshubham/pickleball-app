@@ -7,7 +7,7 @@ import {
   ownProfileMoreOptionData,
   profileMoreOptionData,
 } from '../../../data/DummyDataList';
-import { ProfileEnum } from '@constants/common';
+import { ChatEnum, ProfileEnum } from '@constants/common';
 import { ProfileOptionModalProps } from './types';
 import { useTranslation } from 'react-i18next';
 import { Labels } from '@constants/labels';
@@ -24,6 +24,7 @@ const ProfileOptionOthers = ({
   onPressBlockedAccount,
   isMyAccount,
   isBlocked,
+  onPressMute,
 }: ProfileOptionModalProps) => {
   const { t } = useTranslation();
 
@@ -43,6 +44,9 @@ const ProfileOptionOthers = ({
         break;
       case ProfileEnum.blockList:
         onPressBlockedAccount && onPressBlockedAccount();
+        break;
+      case ChatEnum.mute:
+        onPressMute && onPressMute();
         break;
       default:
     }
@@ -80,10 +84,9 @@ const ProfileOptionOthers = ({
           renderItem={renderItem}
           keyExtractor={item => item.id}
         />
-         <TouchableOpacity 
+        <TouchableOpacity
           style={styles.closeIcon}
-          onPress={() => setSheetVisible(false)}
-        >
+          onPress={() => setSheetVisible(false)}>
           <CrossIcon />
         </TouchableOpacity>
       </View>

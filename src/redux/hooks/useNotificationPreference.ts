@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
 import {
   UpdateNotificationPreference,
+  fetchNotificationPreferences,
   clearNotificationPreferenceState,
 } from '../reducers/notificationPreferenceSlice';
 import { NotificationPreferenceProps } from '@apis/Types';
@@ -17,15 +18,20 @@ const useNotificationPreference = () => {
     dispatch(UpdateNotificationPreference(params));
   };
 
+  const handleFetchNotificationPreference = () => {
+    dispatch(fetchNotificationPreferences());
+  };
+
   const clearNotificationPreferenceStateData = () => {
     dispatch(clearNotificationPreferenceState());
   };
 
   return {
     handleUpdateNotificationPreference,
+    handleFetchNotificationPreference,
+    clearNotificationPreferenceStateData,
     notificationPrefData,
     notificationPrefLoading,
-    clearNotificationPreferenceStateData,
   };
 };
 
