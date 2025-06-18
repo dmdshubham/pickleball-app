@@ -111,6 +111,7 @@ const Courts = ({
     selectedLocation?.longitude,
     favCourtIds,
     isUser,
+    hasPermission,
   );
 
   const { userData } = useSelector(
