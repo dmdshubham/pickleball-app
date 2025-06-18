@@ -9,7 +9,6 @@ import {
   View,
   FlatList,
   TouchableOpacity,
-  ScrollView,
   TouchableWithoutFeedback,
   RefreshControl,
   Image,
@@ -91,6 +90,7 @@ import DraggableFlatList, {
 import PlayerDragIcon from '@assets/images/playerDragIcon';
 import { OptOutBodyDataType, OptOutBodyTypes } from '../BracketPools/types';
 import useOptOutPlayerPool from '@redux/hooks/useOptOutPlayerPool';
+import { ScrollView } from 'react-native-gesture-handler';
 
 export interface GameCardItemProps {
   item: UpdatedMatchesType;
