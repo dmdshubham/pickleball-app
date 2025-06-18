@@ -44,8 +44,9 @@ const SCROLL_EVENT_THROTTLE = CountInt.count16;
 const COUNT_ZERO = CountInt.count0;
 const COUNT_ONE = CountInt.count1;
 const COUNT_TWO = CountInt.count2;
-const ITEM_HEIGHT = CountInt.count145;
+const ITEM_HEIGHT = CountInt.count133;
 const MINUS_ONE = CountInt.countMinus1;
+const SECTION_HEADER_HEIGHT = CountInt.count48;
 
 const MyScheduleScreen = () => {
   const {
@@ -119,8 +120,12 @@ const MyScheduleScreen = () => {
     }));
   }, [data]);
 
+  const onPressItem = () => {
+    hasScrolled.current = true;
+  };
+
   function renderScheduleItem({ item }: { item: Game }) {
-    return <ScheduleCard {...item} key={item?.game_id} />;
+    return <ScheduleCard {...item} key={item?.game_id} onPress={onPressItem} />;
   }
 
   const renderSectionHeader = useCallback(
@@ -162,7 +167,7 @@ const MyScheduleScreen = () => {
               sectionIndex: sectionIndex ?? COUNT_ZERO,
               itemIndex: index ?? COUNT_ZERO,
               animated: true,
-              viewOffset: ITEM_HEIGHT,
+              viewOffset: ITEM_HEIGHT - SECTION_HEADER_HEIGHT,
               viewPosition: COUNT_ZERO,
             });
             hasScrolled.current = true;
@@ -224,7 +229,8 @@ const MyScheduleScreen = () => {
           }}
           getItemLayout={(data, index) => ({
             length: ITEM_HEIGHT,
-            offset: ITEM_HEIGHT * index,
+            offset:
+              ITEM_HEIGHT * index + sections.length * SECTION_HEADER_HEIGHT,
             index,
           })}
           initialNumToRender={SCROLL_LIMIT}

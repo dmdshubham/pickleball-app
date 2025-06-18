@@ -413,7 +413,7 @@ export enum Position {
   relative = 'relative',
   absolute = 'absolute',
   left = 'LEFT',
-  right = 'RIGHT'
+  right = 'RIGHT',
 }
 export enum ResizeMode {
   cover = 'cover',
@@ -924,9 +924,11 @@ export const CountInt = {
   count24: 24,
   count25: 25,
   count28: 28,
+  count48: 48,
   count60: 60,
   count91: 91,
   count100: 100,
+  count133: 133,
   count145: 145,
   count999: 999,
   count20: 20,
