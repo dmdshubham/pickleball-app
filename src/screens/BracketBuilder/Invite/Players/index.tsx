@@ -104,6 +104,7 @@ const InvitePlayers = ({
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
   });
+
   const [searchParams, setSearchParam] = useState({
     lat: location?.latitude,
     long: location?.longitude,
@@ -160,13 +161,13 @@ const InvitePlayers = ({
   };
 
   useEffect(() => {
-    if (!isLocationFetching) {
+    if (!isLocationFetching && location?.latitude) {
       getPickleballPlayerList(page, debouncedSearchText, searchParams);
     }
-  }, [page, isLocationFetching]);
+  }, [page, isLocationFetching, location]);
 
   useEffect(() => {
-    if (!isLocationFetching) {
+    if (!isLocationFetching && location?.latitude) {
       setPage(CountInt.count1);
       getPickleballPlayerList(
         CountInt.count1,

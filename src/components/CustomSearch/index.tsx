@@ -113,7 +113,7 @@ const CustomSearch = ({
           clearButtonMode: ClearButtonMode.never,
         }}
         renderLeftButton={() => (
-          <Pressable style={styles.marginRight10}>
+          <Pressable style={styles.marginRight10} onPress={handleClear}>
             <LimeCurrentLocation
               height={rw(IconSize.large4)}
               width={rw(IconSize.large4)}
