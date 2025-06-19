@@ -824,6 +824,12 @@ export const roundRobinBracketTypeDummyData = [
   { label: 'Skinny Singles', value: 6 },
 ];
 
+export const kotcDuprBracketTypeData = [
+  { label: 'Singles', value: 2 },
+  { label: 'Skinny Singles', value: 6 },
+  { label: 'Doubles', value: 7 },
+];
+
 export const scrambleGenderDummyData = [
   { label: 'Any', value: 'Any' },
   { label: 'Womens', value: 'Womens' },

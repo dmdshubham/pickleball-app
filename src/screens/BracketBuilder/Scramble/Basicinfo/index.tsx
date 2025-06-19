@@ -31,6 +31,7 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import { goBack, navigate, pop } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
+  kotcDuprBracketTypeData,
   maxPlayerData,
   roundRobinBracketTypeDummyData,
   roundRobinMaxPlayerData,
@@ -776,7 +777,12 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 style={styles.label}
               />
               <CustomeDropDown
-                data={roundRobinBracketTypeDummyData}
+                data={
+                  pickupGameFormatId == CountInt.count4 ||
+                  pickupGameFormatId == CountInt.count3
+                    ? kotcDuprBracketTypeData
+                    : roundRobinBracketTypeDummyData
+                }
                 value={bracketType}
                 setValue={setBracketType}
                 placeholder={t('Labels.scramble.select')}

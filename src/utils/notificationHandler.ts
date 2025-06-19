@@ -3,6 +3,7 @@ import { FRIENDS, GAME_DETAILS, NOTIFICATIONS, REQUEST_LIST } from '@constants/s
 import { AppStateEnum } from '@enums/ENUM';
 import { AppStateType } from '@hooks/useAppState';
 import { isiOS } from '@constants/platform';
+import * as screen from '@constants/screens';
 
 export const handleNotification = (notification, appState: AppStateType) => {
   const notificationData = isiOS
@@ -11,16 +12,10 @@ export const handleNotification = (notification, appState: AppStateType) => {
 
   if (!notificationData) return;
 
-  console.log('notificationData', notificationData);
-
-  const isTypeGame = notificationData?.type === '4001' || notificationData?.type === 4001;
-  const gameId = notificationData?.game_id;
-
-  if (!isTypeGame || !gameId) return;
 
   const goToGameDetails = () => {
     navigate(GAME_DETAILS, {
-      gameId,
+      gameId: notificationData?.game_id,
       isOrganizer:
         notificationData?.is_organizer === 'true' || notificationData?.is_organizer === true,
       gameDayId: notificationData?.game_day_id || '',
@@ -29,19 +24,27 @@ export const handleNotification = (notification, appState: AppStateType) => {
   };
 
   const goToNotificationsListing = () => navigate(NOTIFICATIONS);
-  const goToFriendsRequest = () => navigate(REQUEST_LIST);
-  const goToFriendsListing = () => navigate(FRIENDS);
+
+  const goToFriendsRequest = () => navigate(screen.USER_PROFILE_NAVIGATOR, {
+    screen: screen.REQUEST_LIST,
+  });
+
+  const goToFriendsListing = () => navigate(screen.USER_PROFILE_NAVIGATOR, {
+    screen: screen.FRIENDS,
+  });
 
   // Case 1: Tapped from background/inactive notification tray → go to screen directly
   if (appState === AppStateEnum.BACKGROUND || appState === AppStateEnum.INACTIVE) {
-    const allowedEventTypes = ['1', '2', '3', '6', '7', '9'];
-    const eventType = notificationData?.event_type;
+    const eventType = Number(notificationData?.event_type);
+    const type = Number(notificationData?.type);
+    const gameId = notificationData?.game_id;
+    const allowedGameEventTypes = [1, 2, 3, 6, 7, 9];
 
-    if (allowedEventTypes.includes(eventType)) {
+    if (allowedGameEventTypes.includes(eventType) && gameId) {
       goToGameDetails();
-    } else if (eventType === '4') {
+    } else if (eventType === 4) {
       goToFriendsRequest();
-    } else if (eventType === '5') {
+    } else if (eventType === 5) {
       goToFriendsListing();
     } else {
       goToNotificationsListing();
@@ -66,3 +69,4 @@ export const handleNotification = (notification, appState: AppStateType) => {
   //     ]);
   //   }
 };
+
