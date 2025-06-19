@@ -30,7 +30,6 @@ import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters';
 import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
-import useLocationPermission from '@hooks/useLocationPermission';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -41,7 +40,6 @@ const ExploreFeed = ({ route }) => {
   const [searchText, setSearchText] = useState<string>('');
   const [isSelectedOptionNotReady, setIsSelectedOptionSet] =
     useState<boolean>(true);
-  const hasPermission = useLocationPermission();
   const [selectedOption, setSelectedOption] = useState<DropdownItemProps>();
   const isFocused = useIsFocused();
   useFetchLocation({ setLocation });
@@ -193,7 +191,7 @@ const ExploreFeed = ({ route }) => {
   const renderTabContent = () => {
     switch (selectedOption?.label) {
       case Labels.exploreScreen.Games:
-        return <GameFeed hasPermission={hasPermission} />;
+        return <GameFeed />;
       case Labels.exploreScreen.CourtAndClub:
         return (
           <Courts
@@ -202,23 +200,12 @@ const ExploreFeed = ({ route }) => {
             locationChange={newLocation => locationChange(newLocation)}
             searchText={searchText}
             isUser={route?.params?.isUser}
-            hasPermission={hasPermission}
           />
         );
       case Labels.exploreScreen.LookingToPlay:
-        return (
-          <LookingToPlay
-            isFriendsLookingToPlay={false}
-            hasPermission={hasPermission}
-          />
-        );
+        return <LookingToPlay isFriendsLookingToPlay={false} />;
       case Labels.exploreScreen.FriendsLookingToPlay:
-        return (
-          <LookingToPlay
-            isFriendsLookingToPlay={true}
-            hasPermission={hasPermission}
-          />
-        );
+        return <LookingToPlay isFriendsLookingToPlay={true} />;
       case Labels.exploreScreen.FindNewFriends:
         return <FriendsFeed />;
       default:

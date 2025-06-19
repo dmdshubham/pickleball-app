@@ -13,7 +13,7 @@ import NoInternet from '@screens/NoInternet';
 import { useConnection } from '@sendbird/uikit-react-native';
 import { navigationRef } from '../utils/navUtils';
 import { APP, AUTH, GUEST } from '@constants/screens';
-import { AuthRoles } from '@enums/ENUM';
+import { AppStateEnum, AuthRoles } from '@enums/ENUM';
 import { getUserRole } from '@utils/authRoles';
 import { RootState } from '@redux/store';
 import { sentrySetUser } from '@analytics/sentryAnalytics';
@@ -24,6 +24,10 @@ import { subscribeToInterest } from '@utils/pushNotificationUtils';
 import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 import { handleNotification } from '@utils/notificationHandler';
 import { NotificationEvents } from '@constants/common';
+import DeviceInfo from 'react-native-device-info';
+import { Platform } from 'react-native';
+import { check, PERMISSIONS, RESULTS } from 'react-native-permissions';
+import useLocationPermission from '@hooks/useLocationPermission';
 
 const RootStack = createStackNavigator();
 
@@ -36,6 +40,7 @@ const RootNavigator = () => {
   // TODO: connect to sendbird User and fetch the data from API
   const userProps = useUserTrackingProps();
   const appState = useAppState();
+  const { updateLocationPermission } = useLocationPermission();
 
   useEffect(() => {
     const connectSendbird = () => {
@@ -60,20 +65,49 @@ const RootNavigator = () => {
 
   useEffect(() => {
     if (!userData?.uuid) return;
-  
+
     RNPusherPushNotifications.setInstanceId(Config.BEAM_INSTANCE_ID);
     RNPusherPushNotifications.on(NotificationEvents.REGISTERED, () => {
       subscribeToInterest(userData.uuid);
     });
-  
-    RNPusherPushNotifications.on(NotificationEvents.NOTIFICATION, (notification) =>
-      handleNotification(notification, appState)
+
+    RNPusherPushNotifications.on(
+      NotificationEvents.NOTIFICATION,
+      notification => handleNotification(notification, appState),
     );
-  
-    RNPusherPushNotifications.setOnSubscriptionsChangedListener((interests) => {
+
+    RNPusherPushNotifications.setOnSubscriptionsChangedListener(interests => {
       subscribeToInterest(interests);
     });
-  
+
+    const checkLocationPermission = async () => {
+      const gpsEnabled = await DeviceInfo.isLocationEnabled();
+
+      if (!gpsEnabled) {
+        updateLocationPermission(false);
+        return;
+      }
+      const permission = Platform.select({
+        ios: PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
+        android: PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
+      });
+
+      const result = await check(permission);
+
+      if (result === RESULTS.GRANTED) {
+        updateLocationPermission(true);
+      } else if (result === RESULTS.DENIED || result === RESULTS.BLOCKED) {
+        updateLocationPermission(false);
+      } else {
+        updateLocationPermission(false);
+      }
+    };
+
+    if (appState === AppStateEnum.ACTIVE) {
+      // Just recheck location permission when the app is active
+      checkLocationPermission();
+    }
+
     return () => {
       RNPusherPushNotifications.setOnSubscriptionsChangedListener(null);
     };

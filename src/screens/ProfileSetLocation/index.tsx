@@ -57,7 +57,7 @@ const ProfileSetLocation = () => {
   const styles = createStyles(theme);
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
 
-  const hasPermission = useLocationPermission();
+  const { hasPermission } = useLocationPermission();
   const userProps = useUserTrackingProps();
 
   const fetchLocation = useCallback(async () => {

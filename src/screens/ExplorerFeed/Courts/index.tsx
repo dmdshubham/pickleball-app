@@ -56,13 +56,9 @@ import RNCheckBox from '@components/Checkbox';
 import { usePaywall } from '@hooks/usePaywall';
 import * as screen from '@constants/screens';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
+import useLocationPermission from '@hooks/useLocationPermission';
 
-const Courts = ({
-  refreshController,
-  locationChange,
-  isUser,
-  hasPermission,
-}: CourtsProps) => {
+const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const [searchText, setSearchText] = useState<string>('');
   const isGuestLogin = isGuestUser();
@@ -91,6 +87,7 @@ const Courts = ({
   } = useCourtsFilters();
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
+  const { hasPermission } = useLocationPermission();
   const [viewHeight, setViewHeight] = useState<number>(windowHeight);
   const radius = SliderValues.DEFAULT;
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
@@ -111,7 +108,6 @@ const Courts = ({
     selectedLocation?.longitude,
     favCourtIds,
     isUser,
-    hasPermission,
   );
 
   const { userData } = useSelector(

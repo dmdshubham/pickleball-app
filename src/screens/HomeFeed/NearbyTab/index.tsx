@@ -114,7 +114,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     ]),
   );
 
-  const hasPermission = useLocationPermission();
+  const { hasPermission } = useLocationPermission();
 
   const fetchLocation = useCallback(async () => {
     try {
