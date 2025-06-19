@@ -423,20 +423,22 @@ export enum ResizeMode {
 export enum Fonts {
   sfProLight = 'SF-Pro-Display-Light', // 300
   sfProRegular = 'SF-Pro-Display-Regular', // 400
-  sfProBold = 'SF-Pro-Display-Bold', // 700
-  sfProSemibold = 'SF-Pro-Display-Semibold', // 600
   sfProMedium = 'SF-Pro-Display-Medium', // 500
+  sfProSemibold = 'SF-Pro-Display-Semibold', // 600
+  sfProBold = 'SF-Pro-Display-Bold', // 700
   sfProBlack = 'SF-Pro-Display-Black', // 900
+
+  workSansLight = 'WorkSans-Light', // 300
   workSansRegular = 'WorkSans-Regular', // 400
   workSansMedium = 'WorkSans-Medium', // 500
-  workSansLight = 'WorkSans-Light', // 300
   workSansSemiBold = 'WorkSans-SemiBold', // 600
   workSansBold = 'WorkSans-Bold', // 700
   workSansExtraBold = 'WorkSans-ExtraBold', // 800
   workSansBlack = 'WorkSans-Black', // 900
+
+  interLight = 'Inter-Light', // 300
   interRegular = 'Inter-Regular', // 400
   interMedium = 'Inter-Medium', // 500
-  interLight = 'Inter-Light', // 300
   interSemiBold = 'Inter-SemiBold', // 600
   interBold = 'Inter-Bold', // 700
   interExtraBold = 'Inter-ExtraBold', // 800

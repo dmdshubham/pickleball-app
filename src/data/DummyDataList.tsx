@@ -2354,7 +2354,7 @@ export const notificationSettingsListData: NotificationSettingListProps[] = [
   },
 ];
 
-const chipData = [
+export const homeFeedTabs = [
   { label: 'News', route: 'NewsScreen' },
   { label: 'Deals', route: 'DealsScreen' },
   { label: 'Events', route: 'EventsScreen' },

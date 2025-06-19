@@ -392,6 +392,10 @@ export const Labels = {
     newsError: 'Invalid Url',
     Advertise: 'Advertise',
     CreateGameNow: 'Create a Game Now',
+    ThreeDaySchedule: '3 Day Schedule',
+    MyHostedGames: 'My Hosted Games',
+    MyPendingInvites: 'My Pending Invites',
+    ShowAll: 'Show All',
   },
   availability: {
     Availability_Header: 'When do you play?',

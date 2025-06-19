@@ -24,6 +24,7 @@ import LockYellow from '@assets/images/lockYellow';
 import { EventTourneyStyles } from '@screens/EventsTourney/styles';
 import { View } from 'react-native';
 import LanguageIcon from '@assets/images/languageIcon';
+import SettingIcon from '@assets/images/settingIcon';
 
 const Account = () => {
   const [deleteAccountAlertVisible, setDeleteAccountAlertVisible] =
@@ -94,6 +95,10 @@ const Account = () => {
     {
       icon: <DeleteAccount color={theme.colors.primary} />,
       itemName: 'Labels.myAccount.deleteMyAccount',
+    },
+    {
+      icon: <SettingIcon pathFill={theme.colors.primary} />,
+      itemName: 'Labels.myAccount.appSettings',
     },
   ];
 
