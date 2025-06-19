@@ -113,8 +113,7 @@
     "ADDED": "Added",
     "CURRENT": "Current",
     "SAVED": "Saved",
-    "SAVE_COURT_SETTING": "Save court settings",
-    "COPY_INVITE": "Copy Invite"
+    "SAVE_COURT_SETTING": "Save court settings"
   },
 
   "Placeholders": {
@@ -528,6 +527,7 @@
       "Recent_Courts": "Recent Courts",
       "All_Nearby_Courts": "All Nearby Courts",
       "Select_Days_Times": "Select days & times",
+      "Select_Days_Times_Avaliable": "Select the days and times avaliable",
       "Game_Timer": "Game Timer",
       "Location": "Location",
       "Based_On_Location": "Based on your location you’re playing at:",
@@ -715,9 +715,7 @@
       "copy": "Copy",
       "friends": "Friends",
       "searchFriends": "Search Friends",
-      "myGroups": "My Groups",
-      "alreadyMuteUser":"This user is already mute do you want to unmute?",
-      "muteUser":"Are you sure you want to mute this user?"
+      "myGroups": "My Groups"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -959,7 +957,6 @@
       "maxPlayers": "Max players",
       "maxTeams": "Max Teams",
       "unlimited": "Unlimited",
-      "maxOf": "Max of",
       "dateTime": "Date & time *",
       "repeatGame": "Repeat Game",
       "repeat": "Repeat",
@@ -998,8 +995,7 @@
       "W%": "W%",
       "P%": "P%",
       "WL": "W-L",
-      "EA": "E-A",
-      "CPts":"C-Pts"
+      "EA": "E-A"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1013,7 +1009,7 @@
       "delete": "Delete",
       "startOver": "Start over",
       "cancelGame": "Cancel Game",
-      "backRound": "Back to Round {{previousRound}}",
+      "backRound": "Back to Round 2",
       "deleteAllRoundsDescription": "Are you sure you want to delete all rounds and matches and start the game day over?",
       "cancelGameDesc": "Are you sure you wan to cancel this game?\n\nCanceled games are not used for statistics or ratings.",
       "playNow": "Play now",
@@ -1021,7 +1017,7 @@
       "DateAndTime": "Date & time",
       "location": "Location",
       "selectFormat": "Select a format",
-      "deleteAllMatchesRound": "Are you sure you want to delete all matches from Round {{roundFrom}} and unlock Round {{roundTo}}?",
+      "deleteAllMatchesRound": "Are you sure you want to delete all matches from Round 3 and unlock Round 2?",
       "selectLocation": "Select location",
       "lockOtp": "Lock Opt In/Out",
       "lockOptText": "Click on Opt In/Out to create and edit courts and start the matches.",
@@ -1078,7 +1074,6 @@
       "matchesRemaining": "{{totalMatches}} matches remaining",
       "pool": "Pool {{number}}",
       "match": "Match: {{number}}",
-      "courtNumber": "Court: {{number}}",
       "unnamed": "Unnamed",
       "poolMatchDescription": "Pool {{pool}}: {{player}} players, {{matches}} matches remaining",
       "matchesNotStarted": "Pools have not been created yet.",
@@ -1153,10 +1148,7 @@
       "kingOfTheCourt": "King of the court",
       "DUPRRattingSession": "DUPR Ratting Session",
       "goToMatches": "Go to matches",
-      "startPlaySetting": "Start play by setting {{pools}}",
-      "bench": "Bench",
-      "leaderBoard": "Leaderboard",
-      "twoPlayerRequired": "Each court must have 2 players for this game."
+      "startPlaySetting": "Start play by setting {{pools}}"
     },
     "toast": {
       "success": "Success",
@@ -1182,6 +1174,7 @@
       "myQrCode": "My QR Code",
       "scanPlayerQR": "Scan player’s profile QR code to invite",
       "alignTheCodeToFrame": "Align the code within the frame",
+      "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
       "emptyFriendText": "Search friends with your following list",
       "teamMustWinTotalGames": "A team must win exactly {{game_best}} games to complete the match.",
@@ -1206,8 +1199,7 @@
       "canNotChat": "You do not have access to chat with this player.",
       "friendRequestSentSuccessfully": "Friend request sent successfully!",
       "enterScoreWarning": "You can only enter scores for matches you’re playing. Only the organizer can update all scores.",
-      "enterScoreNotGivenAccess": "The organizer turned off the ability for players to enter their own scores.",
-      "tiedMatchWarning": "Tied matches cannot be saved. Please enter a valid score that includes a winner."
+      "enterScoreNotGivenAccess": "The organizer turned off the ability for players to enter their own scores."
     },
     "notification": {
       "notificationSettings": "Notification settings",
@@ -1327,14 +1319,12 @@
     "deleteConfirmation": "Are you sure you want to delete this pickup game?",
     "deleteDescription": "All played games days cannot be deleted. Would you like to delete all future, unplayed, game days and mark this pickup game as deleted so it's not available anymore.",
     "areYouSureToOptOut": "Opting out a player will reset pools settings. To add them back, you'll need to lock out pools and manually add them again.",
-    "areYouSureToOptOutCourt": "Opting out a player will reset courts settings. To add them back, you'll need to lock out courts and manually add them again.",
     "profileAccessDenied": "You cannot access the user profile because they are in ghost mode.",
-    "copiedToClipboard": "Copied to clipboard",
-    "optOutFrommatches": "Once you opt out this player, they will be removed from the bench and will not be available for any upcoming rounds."
+    "copiedToClipboard": "Copied to clipboard"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a PickleballGo invitation to",
-    "sharePrivateCourt": "his private",
+    "sharePrivateCourt": "his private ",
     "ghostLinkShare": "{{userName}} is sending you a PickleballGo friend invitation. Link expires in 48 hours.",
     "otherUserProfileShare": "{{userName}} is sending you a PickleballGo link to {{profileName}}'s profile.",
     "myProfileShare": "{{userName}} is sending you a PickleballGo friend invitation. Link expires in 48 hours.",

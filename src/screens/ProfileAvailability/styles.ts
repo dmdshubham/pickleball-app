@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 import {
   Alignment,
   BorderRadius,
+  BorderWidth,
   Color,
   Dimension,
   Flex,
@@ -180,5 +181,52 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingRight: Spacing.medium4,
       paddingBottom: Spacing.medium4,
       alignItems: Alignment.flex_end,
+    },
+    // ----------------
+    dayTxt: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+      color: Color.white,
+      lineHeight: Height.height24,
+    },
+    addTimeTxt: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontSmall4,
+      color: Color.white,
+      lineHeight: Height.height20,
+    },
+    selectTimeHeading: {
+      marginTop: Spacing.large3,
+      marginLeft: Spacing.large3,
+      fontFamily: Fonts.workSansSemiBold,
+      fontSize: FontSizes.fontLarge2,
+      color: Color.white,
+      lineHeight: Height.height32,
+    },
+    selectTimeSubHeading: {
+      marginLeft: Spacing.large3,
+      fontFamily: Fonts.interRegular,
+      fontSize: FontSizes.fontMedium1,
+      color: Color.white,
+      lineHeight: Height.height24,
+      marginBottom: Spacing.large3,
+    },
+    cardStyle: {
+      marginHorizontal: Spacing.large3,
+      paddingVertical: Spacing.medium2,
+      paddingHorizontal: Spacing.medium4,
+      backgroundColor: Color.chineseBlack,
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.raisinCharcoal,
+    },
+    cardView: {
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+    },
+    divider: {
+      height: Height.height1,
+      backgroundColor: Color.dimGray,
+      width: Percentages.hundred,
+      marginTop: Spacing.medium2,
     },
   });

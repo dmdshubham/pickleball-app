@@ -1,78 +1,55 @@
-import React, { useEffect, useState } from 'react';
-import { View, ScrollView, TouchableOpacity } from 'react-native';
-import {
-  ButtonRole,
-  Durations,
-  Fonts,
-  FontSizes,
-  Length,
-  Spacing,
-  Steps,
-  ToastEnumType,
-} from '@constants/common';
-import globalStyles, { commonStyles } from '@styles/globalStyles';
-// TODO: time being disabling, if required in future will enable
-// import Text from '@components/Text';
-// import DropdownList from '../../components/DropdownList';
-import StepHeader from '@components/StepHeader';
-import ProgressView from '@components/ProgressView';
-import { FINAL_SUCCESS, PROFILE_AVAILABILITY } from '@constants/screens';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { alertBox } from '@utils/commonUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import RenderSelectTime from './RenderSelectTime';
-import RenderAvailability from './RenderAvailability';
-import { AvailabilityProps } from '../../types/common';
+import { AvailabilityProps } from '@types/common';
 import { useSaveAvailableTime } from './hooks/useSaveAvailableTime';
 import { useGetAvailableTime } from './hooks/useGetAvailableTime';
 import { useDeleteAvailableTime } from './hooks/useDeleteAvailableTime';
-import OnboardingFooter from '../../components/Footer/Onboarding';
-import { Labels } from '../../constants/labels';
+import { useEffect, useState } from 'react';
 import { Days } from '../../data/days';
-import TimeZoneList from '../../data/timezoneList.json';
-import { createStyles, styles } from './styles';
-import { goBack, navigate } from '@utils/navUtils';
-import { useTranslation } from 'react-i18next';
-import { ShowGlobalToast } from '@utils/toastProvider';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { createStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import Text from '@components/Text';
+import { goBack } from '@utils/navUtils';
+import { FlatList, TouchableOpacity, View } from 'react-native';
 import { CrossIcon } from '@assets/images';
+import Card from '@components/Card';
+import Text from '@components/Text';
+import { t } from 'i18next';
+import globalStyles from '@styles/globalStyles';
+import { ButtonRole, Color, Timeout, ToastEnumType } from '@constants/common';
+import TrashIcon from '@assets/images/trashIcon';
+import TimeComponent from '@components/TimeComponent';
+import TimePicker from '@screens/AddNewCourt/TimePicker';
+import OnboardingFooter from '@components/Footer/Onboarding';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { PROFILE_AVAILABILITY } from '@constants/screens';
+import {
+  convert12HourFormat,
+  convertSingleTimeTo12HourFormat,
+  convertTo24HourFormat,
+} from '@utils/commonUtils';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const ProfileAvailability = ({
   fromAddAvailability,
   handleClose,
   route,
 }: AvailabilityProps) => {
-  const [availableDay, setAvailableDay] = useState('');
-  const [selectTimeVisible, setSelectTimeVisible] = useState(false);
-  const [days, setDays] = useState(Days);
-  const [isStartTime, setIsStartTime] = useState(false);
-  const [isEndTime, setIsEndTime] = useState(false);
-  const [timeDuration, setTimeDuration] = useState(null);
   const { saveAvailability, data } = useSaveAvailableTime();
   const { deleteAvailability, deleteData } = useDeleteAvailableTime();
   const { availableData, getData, loading } = useGetAvailableTime();
+  const [isFormValid, setIsFormValid] = useState<boolean>(false);
+
   const userProps = useUserTrackingProps();
-  const { t } = useTranslation();
+
+  const [days, setDays] = useState(Days);
   const { theme } = useTheme();
+
   const styles = createStyles(theme);
-  const globalStyles = commonStyles(theme);
-  const timeZoneList = TimeZoneList;
-
-  const [startTimeValue, setStartTimeValue] = useState(null);
-  const [endTimeValue, setEndTimeValue] = useState(null);
-
   useEffect(() => {
     getData();
-    setStartTimeValue(null);
-    setEndTimeValue(null);
-  }, [data, deleteData]);
-
-  const handleBackPress = () => setSelectTimeVisible(false);
-
+  }, []);
   useEffect(() => {
     if (availableData) {
       const updatedDays = days.map(dayItem => {
@@ -80,8 +57,8 @@ const ProfileAvailability = ({
           .filter(data => data.dow === dayItem.day)
           .map(data => ({
             id: data.id,
-            time_from: data.time_from,
-            time_to: data.time_to,
+            time_from: convert12HourFormat(data.time_from),
+            time_to: convert12HourFormat(data.time_to),
             uuid: data.uuid,
           }));
 
@@ -92,99 +69,214 @@ const ProfileAvailability = ({
       });
       setDays(updatedDays);
     }
-    setAvailableDay('');
   }, [availableData]);
+  const updateTimeSlot = (
+    day: string,
+    index: number,
+    field: 'startTime' | 'endTime',
+    value: string,
+  ) => {
+    const updatedDays = days.map(dayItem => {
+      if (dayItem.day === day) {
+        const updatedAvailableTimes = [...dayItem.availableTimes];
 
-  const saveAvailabileTime = (timeDurationn: string) => {
-    setTimeDuration(timeDurationn);
-  };
-  const saveAvailableTime = (timeDuration: string, selectedDay: string) => {
-    const timeFrom = `${timeDuration.split('-')[0].trim()}:00`;
-    const timeTo = `${timeDuration.split('-')[1].trim()}:00`;
+        // If time slot exists, update its field
+        if (updatedAvailableTimes[index]) {
+          updatedAvailableTimes[index] = {
+            ...updatedAvailableTimes[index],
+            time_from:
+              field === 'startTime'
+                ? value
+                : (updatedAvailableTimes[index].time_from ?? ''),
+            time_to:
+              field === 'endTime'
+                ? value
+                : (updatedAvailableTimes[index].time_to ?? ''),
+          };
+        } else {
+          // If not exists, create new slot with partial info
+          updatedAvailableTimes[index] = {
+            time_from: field === 'startTime' ? value : '',
+            time_to: field === 'endTime' ? value : '',
+          };
+        }
 
-    // Ensure that timeFrom is not equal to timeTo
-    if (timeFrom === timeTo) {
-      ShowGlobalToast(
-        'Labels.availability.Alert_Select_Valid_Time',
-        ToastEnumType.error,
-        Durations.High,
-        ToastEnumType.modal,
-      );
-      setStartTimeValue(null);
-      setEndTimeValue(null);
-      return;
-    }
-
-    let duplicate = false;
-
-    // Find the selected day data
-    const selectedDayData = days.find(item => {
-      return item.day === availableDay;
+        return {
+          ...dayItem,
+          availableTimes: updatedAvailableTimes,
+        };
+      }
+      return dayItem;
     });
 
-    // Check if there is an overlap or duplicate time slot on the selected day
-    if (selectedDayData) {
-      selectedDayData.availableTimes.forEach(i => {
-        const existingTimeFrom = i.time_from;
-        const existingTimeTo = i.time_to;
-        // Convert time strings to comparable Date objects for overlap detection
-        const newTimeFrom = new Date(`1970-01-01T${timeFrom}`);
-        const newTimeTo = new Date(`1970-01-01T${timeTo}`);
-        const existingFrom = new Date(`1970-01-01T${existingTimeFrom}`);
-        const existingTo = new Date(`1970-01-01T${existingTimeTo}`);
+    setDays(updatedDays);
+  };
 
-        // Check if the new time overlaps with any existing time slot
-        const isOverlap =
-          (newTimeFrom >= existingFrom && newTimeFrom < existingTo) || // Start time overlaps
-          (newTimeTo > existingFrom && newTimeTo <= existingTo) || // End time overlaps
-          (newTimeFrom <= existingFrom && newTimeTo >= existingTo); // Completely overlaps
+  const isValidTime = (time: string | null): boolean => {
+    return time !== null && time !== '';
+  };
 
-        if (isOverlap) {
-          duplicate = true;
-          alertBox({
-            title: Labels.availability.Alert_Select_Another_Time_Title,
-            message: Labels.availability.Alert_Select_Another_Time,
+  const isTimeGreater = (time1: string, time2: string): boolean => {
+    const t1 = convertTo24HourFormat(time1);
+    const t2 = convertTo24HourFormat(time2);
+    return t1 > t2;
+  };
+
+  useEffect(() => {
+    validateForm();
+  }, [days]);
+
+  const validateForm = () => {
+    let hasValidTimeSlot = false;
+    let isValid = true;
+
+    days.forEach(day => {
+      const timeSlots = day.availableTimes;
+
+      for (let i = 0; i < timeSlots.length; i++) {
+        const currentSlot = timeSlots[i];
+        const time_from = currentSlot?.time_from || null;
+        const time_to = currentSlot?.time_to || null;
+
+        if (isValidTime(time_from) && isValidTime(time_to)) {
+          hasValidTimeSlot = true;
+
+          if (!isTimeGreater(time_to, time_from)) {
+            isValid = false;
+          }
+
+          for (let j = i + 1; j < timeSlots.length; j++) {
+            const compareSlot = timeSlots[j];
+            if (compareSlot) {
+              const isDuplicate =
+                time_from === compareSlot.time_from &&
+                time_to === compareSlot.time_to;
+
+              const isOverlap =
+                time_from < compareSlot.time_to &&
+                time_to > compareSlot.time_from;
+
+              if (isDuplicate || isOverlap) {
+                isValid = false;
+              }
+            }
+          }
+        }
+      }
+    });
+    setIsFormValid(hasValidTimeSlot && isValid);
+
+    return hasValidTimeSlot && isValid;
+  };
+
+  const addTimeSlot = (day: string, index: number) => {
+    const updatedDays = days.map((item, i) => {
+      if (i === index && item.day === day) {
+        return {
+          ...item,
+          availableTimes: [
+            ...item.availableTimes,
+            { time_from: null, time_to: null },
+          ],
+        };
+      }
+      return item;
+    });
+    setDays(updatedDays);
+  };
+
+  const removeTimeSlot = (day: string, slotIndex: number, time) => {
+    const updatedDays = days.map(item => {
+      if (item.day === day) {
+        return {
+          ...item,
+          availableTimes: item.availableTimes.filter(
+            (_, index) => index !== slotIndex,
+          ),
+        };
+      }
+      return item;
+    });
+    const params = {
+      id: time?.id,
+    };
+    deleteAvailability(params);
+    setDays(updatedDays);
+  };
+  const handleNextPress = () => {
+    if (!isFormValid) {
+      ShowGlobalToast(
+        'Labels.addCourt.warningFormSubmit',
+        ToastEnumType.warning,
+        Timeout.timeout3Sec,
+      );
+      return;
+    } else {
+      days.map(item => {
+        if (item.availableTimes.length > 0) {
+          item.availableTimes.map(time => {
+            const params = {
+              dow: item.day,
+              time_from: `${convertTo24HourFormat(time.time_from)}:00`,
+              time_to: `${convertTo24HourFormat(time.time_to)}:00`,
+            };
+            saveAvailability(params);
           });
-          setStartTimeValue(null);
-          setEndTimeValue(null);
         }
       });
     }
-
-    if (!duplicate) {
-      saveAvailabileTime(timeDuration, selectedDay);
-      setSelectTimeVisible(false);
-    }
   };
 
-  const handleAvailability = (availableDay: string) => {
-    setStartTimeValue(null);
-    setEndTimeValue(null);
-    setAvailableDay(availableDay);
-  };
+  const RenderDays = ({ item, index }) => {
+    return (
+      <Card cardStyle={styles.cardStyle}>
+        <View style={styles.cardView}>
+          <Text style={styles.dayTxt} content={item?.day} />
+          <Text
+            onPress={() => addTimeSlot(item?.day, index)}
+            style={styles.addTimeTxt}
+            content={'+ ' + t('Labels.availability.Add_Availability')}
+          />
+        </View>
 
-  const handleRemove = (id: string) => {
-    const params = {
-      id: id,
-    };
-    deleteAvailability(params);
-  };
-
-  const _handleNextPress = () => {
-    if (timeDuration) {
-      const timeFrom = `${timeDuration?.split('-')[0].trim()}:00`;
-      const timeTo = `${timeDuration?.split('-')[1].trim()}:00`;
-
-      const params = {
-        dow: availableDay,
-        time_from: timeFrom,
-        time_to: timeTo,
-      };
-      saveAvailability(params);
-      goBack();
-    } else {
-      goBack();
-    }
+        {item.availableTimes.map(time => (
+          <View>
+            <View style={styles.divider} />
+            <View style={styles.cardView}>
+              <View style={{ width: '40%', marginTop: 12 }}>
+                <Text
+                  style={[styles.dayTxt, globalStyles.marginBottom8]}
+                  content="Labels.availability.Start_Time"
+                />
+                <TimePicker
+                  setSelectedTime={value =>
+                    updateTimeSlot(item.day, index, 'startTime', value)
+                  }
+                  selectedTime={time?.time_from}
+                />
+              </View>
+              <View style={{ width: '40%', marginTop: 12 }}>
+                <Text
+                  style={[styles.dayTxt, globalStyles.marginBottom8]}
+                  content="Labels.availability.End_Time"
+                />
+                <TimePicker
+                  setSelectedTime={value =>
+                    updateTimeSlot(item.day, index, 'endTime', value)
+                  }
+                  selectedTime={time?.time_to}
+                />
+              </View>
+              <TouchableOpacity
+                onPress={() => removeTimeSlot(item?.day, index, time)}
+                style={{ alignSelf: 'center', top: 15 }}>
+                <TrashIcon />
+              </TouchableOpacity>
+            </View>
+          </View>
+        ))}
+      </Card>
+    );
   };
 
   return (
@@ -196,105 +288,48 @@ const ProfileAvailability = ({
           style={styles.absoluteModalContainer}
         />
       )}
+
       <TouchableOpacity onPress={goBack} style={styles.crossIconStyle}>
         <CrossIcon />
       </TouchableOpacity>
-      <View style={styles.container}>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.scrollViewContent}>
-          {selectTimeVisible ? (
-            <RenderSelectTime
-              handleBackPress={handleBackPress}
-              saveAvailableTime={saveAvailableTime}
-              isStartTime={isStartTime}
-              isEndTime={isEndTime}
-              startTimeValue={startTimeValue}
-              endTimeValue={endTimeValue}
-              setStartTimeValue={setStartTimeValue}
-              setEndTimeValue={setEndTimeValue}
-            />
-          ) : null}
+      <View style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
+        <Text
+          style={styles.selectTimeHeading}
+          content={'Labels.setStatus.Select_Days_Times'}
+        />
 
-          <Text
-            content="Labels.setStatus.Select_Days_Times"
-            fontFamily={Fonts.workSansSemiBold}
-            fontSize={FontSizes.fontLarge2}
-            lineHeight={Spacing.xLarge3}
-            style={globalStyles.marginTop16}
-          />
-          <Text
-            content="Select the days and times avaliable"
-            fontFamily={Fonts.interRegular}
-            fontSize={FontSizes.fontMedium1}
-            lineHeight={Spacing.large3}
-          />
-          {/* TODO: time being disabling, if required in future will enable
-          {!fromAddAvailability ? (
-            <Text
-              content={'Labels.availability.Time_Zone'}
-              style={[globalStyles.header2, styles.marginTop24]}
-            />
-          ) : null}
+        <Text
+          style={styles.selectTimeSubHeading}
+          content={'Labels.setStatus.Select_Days_Times_Avaliable'}
+        />
 
-          {!fromAddAvailability ? (
-            <DropdownList
-              dataList={timeZoneList}
-              firstItem={timeZoneList[3].label}
-            />
-          ) : null} */}
-          {days.map((item, index) =>
-            RenderAvailability(
-              item,
-              handleAvailability,
-              handleRemove,
-              index,
-              availableDay,
-              setSelectTimeVisible,
-              setIsStartTime,
-              setIsEndTime,
-              startTimeValue,
-              endTimeValue,
-              setAvailableDay,
-              setStartTimeValue,
-              setEndTimeValue,
-            ),
+        <FlatList
+          data={days}
+          renderItem={({ item, index }) => (
+            <RenderDays item={item} index={index} />
           )}
-        </ScrollView>
-        <View style={[globalStyles.footer, styles.footerBg]}>
-          {route?.params?.fromMyAccount ? null : (
-            <OnboardingFooter
-              role={
-                availableData?.length > Length.length0 || timeDuration
-                  ? ButtonRole.primary
-                  : ButtonRole.default
-              }
-              onBackPress={() => {
-                fromAddAvailability ? handleClose && handleClose() : goBack();
-              }}
-              onNextPress={() => {
-                amplitudeTrackEvent(
-                  amplitudeEvents.PROFILE_AVAILIBILITY,
-                  userProps,
-                  {
-                    screenName: PROFILE_AVAILABILITY,
-                  },
-                );
-                _handleNextPress();
-              }}
-              isNextDisable={
-                availableData?.length > Length.length0 || timeDuration
-                  ? false
-                  : true
-              }
-              backTitle={'Buttons.CANCEL'}
-              nextTitle={'Buttons.SAVE'}
-            />
-          )}
-        </View>
+        />
+        <OnboardingFooter
+          role={isFormValid ? ButtonRole.primary : ButtonRole.default}
+          onBackPress={() => {
+            fromAddAvailability ? handleClose && handleClose() : goBack();
+          }}
+          onNextPress={() => {
+            amplitudeTrackEvent(
+              amplitudeEvents.PROFILE_AVAILIBILITY,
+              userProps,
+              {
+                screenName: PROFILE_AVAILABILITY,
+              },
+            );
+            handleNextPress();
+          }}
+          isNextDisable={!isFormValid}
+          backTitle={'Buttons.CANCEL'}
+          nextTitle={'Buttons.SAVE'}
+        />
       </View>
     </CommonSafeAreaView>
   );
 };
-
 export default ProfileAvailability;
