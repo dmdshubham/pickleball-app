@@ -8,17 +8,20 @@ import {
   Position,
   Spacing,
 } from '@constants/common';
+import { LightTheme, DarkTheme } from '@styles/theme/theme';
 
-export const styles = StyleSheet.create({
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
   container: {
     flex: Spacing.xSmall1,
-    backgroundColor: Color.black,
+    backgroundColor: theme.colors.background,
   },
   headerStyle: {
     alignItems: Alignment.center,
     backgroundColor: Color.chineseBlack,
     borderBottomWidth: Spacing.xSmall1,
     borderBottomColor: Color.aquaMarine1,
+    // paddingVertical: Spacing.medium4,
   },
   stepCountView: {
     flexDirection: FlexDirection.row,
@@ -42,7 +45,7 @@ export const styles = StyleSheet.create({
     borderRadius: Spacing.large1,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    backgroundColor: Color.arcticLime,
+    backgroundColor: theme.colors.linkColor,
   },
   cardView: {
     paddingHorizontal: Spacing.medium4,

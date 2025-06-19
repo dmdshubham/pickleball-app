@@ -475,7 +475,11 @@
       "MySchedule": "My Schedule",
       "locations": "locations",
       "CreateGameNow": "Create a Game Now",
-      "NoGamesThisMonth": "No games this month"
+      "NoGamesThisMonth": "No games this month",
+      "ShowAll": "Show All",
+      "ThreeDaySchedule": "3 Day Schedule",
+      "MyHostedGames": "My Hosted Games",
+      "MyPendingInvites": "My Pending Invites"
     },
     "availability": {
       "Availability_Header": "When do you play?",
