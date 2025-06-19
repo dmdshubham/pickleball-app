@@ -146,4 +146,12 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     padding: Spacing.small1,
   },
+  indicatorStyle: {
+    position: Position.absolute,
+    height: Percentages.hundred,
+    width: Percentages.hundred,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    zIndex:CountInt.count1
+  },
 });

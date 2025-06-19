@@ -775,7 +775,11 @@ const KotcDuprMatches = ({
         />
       ) : (
         <View style={styles.parentContainer}>
-          <ActivityIndicatorComponent visible={cancelMatchLoading} />
+          <ActivityIndicatorComponent
+            withModal={false}
+            style={styles.indicatorStyle}
+            visible={cancelMatchLoading}
+          />
           {gameDayData?.Status === PickupGameStatusType.MatchStarted ||
           gameDayData?.Status === PickupGameStatusType.GameComplete ? (
             <>
