@@ -27,6 +27,7 @@ const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
     return !isGuestLogin && userData?.uuid === organizerUuid;
   };
   const handleGoGameDetails = () => {
+    item?.onPress?.();
     if (item?.category_id === CountInt.count3) {
       navigate(RECORD_YOUR_GAMES, {
         routeFrom: SCHEDULE,
@@ -43,9 +44,6 @@ const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
         categoryId: item?.category_id,
       });
     }
-    setTimeout(() => {
-      item?.onPress?.();
-    }, Timeout.timeoutHalfSec);
   };
 
   return (
