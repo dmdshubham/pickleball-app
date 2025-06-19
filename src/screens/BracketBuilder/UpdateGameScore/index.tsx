@@ -19,6 +19,7 @@ import {
 } from '@constants/common';
 import {
   BracketBuilderEnum,
+  BracketFormatEnum,
   MatchCompletedEnum,
   MatchStatusEnum,
   Status,
@@ -237,9 +238,10 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                 <EditableScoreCard
                   scoreListContentContainer={[
                     updateScoreStyles.scoreListContainerStyle,
-                    (isSingleRound ||
-                      filterScoreFormat?.[CountInt.count0]?.max_games ===
-                        CountInt.count2) &&
+                    gameType === BracketFormatEnum.DOUBLES &&
+                      (isSingleRound ||
+                        filterScoreFormat?.[CountInt.count0]?.max_games ===
+                          CountInt.count2) &&
                       globalStyles.flex1,
                   ]}
                   listStyle={updateScoreStyles.scoreListStyle}
