@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import { CHAT_USER_DEFAULT_PIC, MessageIcon } from '@assets/images';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
 import {
   Color,
   Fonts,
@@ -17,6 +17,7 @@ import { useSelector } from 'react-redux';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface props {
   title: string | undefined;
@@ -41,7 +42,8 @@ const TopBar = ({
   const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
     number | null
   >(null);
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
   );
@@ -114,7 +116,7 @@ const TopBar = ({
                 fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontSmall4}
                 content={title ?? ''}
-                color={Color.white}
+                color={theme.colors.text}
                 lineHeight={Spacing.medium4}
               />
             </View>
@@ -126,7 +128,7 @@ const TopBar = ({
                   ? `D: ${duprDoubles}  S: ${duprSingles}  SS: ${duprSkinnySinglesRating}`
                   : 'Labels.homeFeed.Login_Discover'
               }
-              color={Color.white}
+              color={theme.colors.subHeading}
             />
           </View>
         </TouchableOpacity>
@@ -135,14 +137,14 @@ const TopBar = ({
           onPress={async () => {
             handleChatPress();
           }}>
-          <MessageIcon color={Color.white} />
+          <MessageIcon color={theme.colors.iconColor} />
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.topBarIcons}
           onPress={() => {
             bellIconPress();
           }}>
-          <YellowBellIcon color={Color.white} />
+          <YellowBellIcon color={theme.colors.iconColor} />
         </TouchableOpacity>
       </View>
       <View style={styles.horizontalLine} />

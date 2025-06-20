@@ -23,6 +23,8 @@ export const LightTheme = {
     headerBackground: Color.lightGrayHeader,
     title: Color.black,
     subTitle: Color.greyDim,
+    subHeading: Color.aquaMarine1,
+    iconColor: Color.chineseBlack,
   },
 };
 
@@ -43,5 +45,7 @@ export const DarkTheme = {
     headerBackground: Color.chineseBlack,
     title: Color.white,
     subTitle: Color.lightWhite,
+    subHeading: Color.black,
+    iconColor: Color.white,
   },
 };
