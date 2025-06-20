@@ -45,7 +45,7 @@ export const DarkTheme = {
     headerBackground: Color.chineseBlack,
     title: Color.white,
     subTitle: Color.lightWhite,
-    subHeading: Color.black,
+    subHeading: Color.white,
     iconColor: Color.white,
   },
 };
