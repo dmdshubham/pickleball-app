@@ -20,13 +20,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     title: {
       fontSize: FontSizes.fontMedium3,
       fontFamily: Fonts.workSansSemiBold,
-      // color: theme.colors.text,
-      color: Color.black,
+      color: theme.colors.text,
     },
     showAll: {
       fontSize: FontSizes.fontSmall4,
       fontFamily: Fonts.workSansMedium,
-      color: Color.iris,
-      // color: theme.colors.linkColor,
+      color: theme.colors.linkColor,
     },
   });

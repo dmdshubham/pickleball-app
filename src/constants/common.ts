@@ -344,6 +344,7 @@ export enum DateFormat {
   HH_mm = 'HH:mm',
   ddd_MMM_DD = 'ddd MMM DD',
   hh_mm_a = 'hh:mm a',
+  hh_mm_A = 'hh:mmA',
   days = 'days',
   ddd = 'ddd',
   day = 'day',

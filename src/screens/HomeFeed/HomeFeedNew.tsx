@@ -35,6 +35,7 @@ import GameCarousel from './CreateGameCorousal/GameCarousel';
 import AdvertiseView from './AdvertiseView';
 import TitleWithShowAll from './NearbyTab/components/TitleWithShowAll';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import GamePendingInvites from './GamePendingInvites';
 
 const HomeFeedNew = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.Nearby');
@@ -175,6 +176,7 @@ const HomeFeedNew = () => {
               <AdvertiseView />
              
               <TitleWithShowAll title={'Labels.homeFeed.MyPendingInvites'} />
+              <GamePendingInvites />
               </View>
             </ScrollView>
           </View>
