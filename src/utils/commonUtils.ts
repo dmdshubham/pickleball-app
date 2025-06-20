@@ -441,6 +441,14 @@ export const formatDate = (
   return dateString;
 };
 
+export const getDayFromDate = (
+  dateObj: string | number,
+) => {
+  const dayNum = moment.utc(dateObj).day();
+  const dayString = moment.weekdaysShort()[dayNum];
+  return dayString;
+};
+
 export const timeAgo = (dateString: string) => {
   const givenDate = new Date(dateString);
   const now = new Date();
