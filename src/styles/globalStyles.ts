@@ -12,6 +12,7 @@ import {
   FontSizes,
   FontWeight,
   Fonts,
+  HOME_CARD_WIDTH,
   Height,
   Opacity,
   Percentages,
@@ -273,6 +274,11 @@ const globalStyles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
+  },
+  cardStyle: {
+    backgroundColor: Color.chineseBlack,
+    borderRadius: BorderRadius.medium2,
+    padding: Spacing.medium4,
   },
   cardBorder: {
     borderWidth: BorderWidth.extraSmall03,
@@ -589,5 +595,43 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       left: Spacing.xxSmall,
       bottom: Spacing.xxSmall,
       right: Spacing.xxSmall,
+    },
+    headerContainer: {
+      backgroundColor: Color.chineseBlack,
+    },
+    headerTitle: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+      color: Color.white,
+    },
+    cardStyle: {
+      backgroundColor: theme.colors.card,
+      borderRadius: BorderRadius.medium2,
+      padding: Spacing.medium4,
+      width: HOME_CARD_WIDTH,
+    },
+    cardBorder: {
+      borderWidth: BorderWidth.extraSmall03,
+      borderColor: Color.aquaMarine1,
+      overflow: Overflow.HIDDEN,
+      padding: BorderWidth.extraSmall03,
+    },
+    bgBlack: {
+      backgroundColor: Color.black,
+    },
+    paddingBottom64: {
+      paddingBottom: Height.height64,
+    },
+    marginBottom64: {
+      marginBottom: Height.height64,
+    },
+    backgroundColorJetBlack: { backgroundColor: Color.jetBlack },
+    backgroundColorChineseBlack: { backgroundColor: Color.chineseBlack },
+    headingStyle: {
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansSemiBold,
+      color: Color.arcticLime,
+      lineHeight: Spacing.large3,
+      marginBottom: Spacing.medium4,
     },
   });
