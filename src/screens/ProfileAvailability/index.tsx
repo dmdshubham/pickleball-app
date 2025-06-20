@@ -49,7 +49,7 @@ const ProfileAvailability = ({
   const styles = createStyles(theme);
   useEffect(() => {
     getData();
-  }, []);
+  }, [deleteData]);
   useEffect(() => {
     if (availableData) {
       const updatedDays = days.map(dayItem => {
