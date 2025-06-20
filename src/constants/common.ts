@@ -354,7 +354,7 @@ export enum DateFormat {
   dddd_MMM_DD = 'dddd MMM DD',
   D_MMMMM = 'D MMMM',
   H_MM_A_Z = 'h:mm A z',
-  ddd_MM_D_h_mmA_z = 'ddd, MMM D | h:mm A z',
+  ddd_MM_D_h_mmA_z = 'ddd MMM D | h:mm A z',
   dddd_D = 'dddd D',
   mmA_z_ddd_MM_D_h = 'h:mm A z | ddd, MMM D',
   MMM_DD_h_MM_A_z = 'MMM DD, h:mm A z',
@@ -1044,6 +1044,8 @@ export enum TimePickerButtonEnum {
 
 export const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 export const MILLISECONDS_PER_Minute = 60 * 1000;
+
+export const HOME_CARD_WIDTH = windowWidth * 0.7;
 
 export enum ToastEnumType {
   success = 'success',

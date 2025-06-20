@@ -1,14 +1,13 @@
 import React from 'react';
 import { View, Image } from 'react-native';
-import { format } from 'date-fns';
 import { GamePendingInvitesCardProps } from './types';
 import { createStyles } from './styles';
-import { formatDate, getDayFromDate } from '@utils/commonUtils';
-import { Color, DateFormat, Spacing } from '@constants/common';
+import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
+import { Spacing } from '@constants/common';
 import { Location_marker } from '@assets/images';
 import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 
 const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
   name,
@@ -23,17 +22,14 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
   const { themeMode, setThemeMode, theme } = useTheme();
 
   const styles = createStyles(theme);
-  const formattedDay = getDayFromDate(dateTimeStart);
-  const formattedDate = formatDate(dateTimeStart, DateFormat.MMM_D);
-  const formattedTime = formatDate(dateTimeStart, DateFormat.hh_mm_A);
-
+  const globalStyles = commonStyles(theme);
   return (
-    <View style={[globalStyles.cardBorder, styles.card]}>
+    <View style={[globalStyles.cardBorder, globalStyles.cardStyle]}>
       <Text style={styles.title} content={name} numberOfLines={1} />
       <View style={styles.divider} />
       <Text
         style={styles.dateTime}
-        content={`${formattedDay} ${formattedDate} | ${formattedTime} EST`}
+        content={getTimeWithCurrentTimeZone(dateTimeStart)}
       />
       {(ratingRangeFrom > -1 || ratingRangeTo > -1) && (
         <Text
