@@ -5,7 +5,7 @@ import Animated, {
   useAnimatedScrollHandler,
 } from 'react-native-reanimated';
 import ProgressIndicator from '@components/ProgressIndicator';
-import FreeGameView from './FreeGameView';
+import FreeGameView from './CreateNewGameView';
 import GameItem from './GameItem/GameItem';
 import globalStyles from '@styles/globalStyles';
 import { CountInt, Spacing, windowWidth } from '@constants/common';
