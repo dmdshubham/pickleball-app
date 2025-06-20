@@ -38,11 +38,11 @@ import { sentryEvents } from '@analytics/sentryEvents';
 import CustomMap from '@components/CustomMap';
 import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters';
+import useLocationPermission from '@hooks/useLocationPermission';
 
 // eslint-disable-next-line complexity
 const LookingToPlay = ({
   isFriendsLookingToPlay = false,
-  hasPermission = false,
 }: LookingToPlayProps) => {
   const [isListView, setIsListView] = useState<boolean>(true);
   const [location, setLocation] = useState(null);
@@ -58,7 +58,7 @@ const LookingToPlay = ({
   const [searchText, setSearchText] = useState<string>('');
   const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
-
+  const { hasPermission } = useLocationPermission();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const isGuestLogin = isGuestUser();
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);

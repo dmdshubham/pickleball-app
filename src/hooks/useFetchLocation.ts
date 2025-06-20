@@ -12,7 +12,7 @@ export const useFetchLocation = ({
   isRefreshing = false,
 }: UseFetchLocationProps = {}) => {
   const [isLoading, setIsLoading] = useState(true);
-  const hasPermission = useLocationPermission();
+  const { hasPermission } = useLocationPermission();
   useEffect(() => {
     const fetchLocation = async () => {
       setIsLoading(true);

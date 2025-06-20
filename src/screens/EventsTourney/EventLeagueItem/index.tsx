@@ -43,7 +43,7 @@ export const EventLeagueList = ({
   } = useGetEventsTourney();
 
   const [location, setLocation] = useState(null);
-  const hasPermission = useLocationPermission();
+  const { hasPermission } = useLocationPermission();
 
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,

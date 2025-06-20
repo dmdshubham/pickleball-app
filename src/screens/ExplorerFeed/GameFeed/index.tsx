@@ -57,12 +57,9 @@ import { getCurrentPosition } from '@utils/commonUtils';
 import { requestPermission } from '@utils/authUtils';
 import GameFilters from '@components/Filters/GameFilters';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
+import useLocationPermission from '@hooks/useLocationPermission';
 
-const GameFeed = ({
-  hasPermission = false,
-}: {
-  hasPermission?: boolean | null;
-}) => {
+const GameFeed = () => {
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
@@ -82,6 +79,7 @@ const GameFeed = ({
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const userProps = useUserTrackingProps();
   const isGuestLogin = isGuestUser();
+  const { hasPermission } = useLocationPermission();
 
   const [count, setCount] = useState(0);
   const [date, setDate] = useState(moment().format(DateFormat.ddd_MMM_DD));
