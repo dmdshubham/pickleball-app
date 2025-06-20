@@ -92,6 +92,7 @@ import friendsLookingFiltersSlice from './friendsLookingFilters';
 import findFriendsFiltersSlice from './findFriendsFilters';
 import getNotificationSlice from '../../screens/Notifications/reducers/getNotificationSlice';
 import notificationPreferenceSlice from './notificationPreferenceSlice';
+import locationServiceSlice from './locationService';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -186,6 +187,7 @@ const appReducer = combineReducers({
   findFriendsFilters: findFriendsFiltersSlice,
   getNotificationSlice: getNotificationSlice,
   notificationPreferences: notificationPreferenceSlice,
+  locationService: locationServiceSlice,
 });
 
 const rootReducer = (state, action) => {

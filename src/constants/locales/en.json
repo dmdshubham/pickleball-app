@@ -182,7 +182,9 @@
       "youAreFree": "Looks like you're free...",
       "comingSoon": "Coming Soon",
       "comingSoonDesc": "Exciting updates are on the way! Stay tuned for something new.",
-      "textAlerts": "Text Alerts"
+      "textAlerts": "Text Alerts",
+      "createNewGame": "Create a new game",
+      "getReadyForMatch": "Get ready for a pickleball match 🎉"
     },
     "authentication": {
       "Get_Started": "Let’s get started",

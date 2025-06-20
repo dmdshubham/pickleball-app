@@ -50,7 +50,7 @@ const AddCourtAddress = ({
   const { t } = useTranslation();
   const [markerPosition, setMarkerPosition] = useState(null);
 
-  const hasPermission = useLocationPermission();
+  const { hasPermission } = useLocationPermission();
 
   useFetchLocation({ setLocation });
 

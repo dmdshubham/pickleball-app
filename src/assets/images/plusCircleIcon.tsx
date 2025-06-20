@@ -4,8 +4,8 @@ import Svg, { Circle, Path } from 'react-native-svg';
 function PluCircleIcon(props) {
   return (
     <Svg
-      width="48"
-      height="48"
+      width={props?.width ?? 48}
+      height={props?.height ?? 48}
       viewBox="0 0 48 48"
       fill="none"
       {...props}
@@ -14,7 +14,7 @@ function PluCircleIcon(props) {
         cx="24"
         cy="24"
         r="22.8"
-        fill="black"
+        fill={props?.color ?? "black"}
         stroke="#D9F518"
         stroke-width="2.4"
       />
