@@ -81,7 +81,7 @@ const TopBar = ({
             style={[
               styles.userImgView,
               !isGuestLogin
-                ? { borderColor: getUserStatusColor(availabilityText) }
+                ? { borderColor: getUserStatusColor(availabilityText, theme) }
                 : null,
             ]}>
             <Image

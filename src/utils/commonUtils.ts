@@ -77,6 +77,9 @@ import {
   PoolPlayerType,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { isEmailValid } from './authUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { DarkTheme } from '@react-navigation/native';
+import { LightTheme } from '@styles/theme/theme';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -406,12 +409,15 @@ export const getGameBgColor = (gameType: string) => {
   }
 };
 
-export const getUserStatusColor = (availabilityText: string | undefined) => {
+export const getUserStatusColor = (
+  availabilityText: string | undefined,
+  theme?: typeof DarkTheme | typeof LightTheme,
+) => {
   switch (availabilityText) {
     case 'Labels.setStatus.LookingToPlay':
       return Color.americanOrange;
     case 'Labels.setStatus.OnTheCourts':
-      return Color.arcticLime;
+      return theme ? theme.colors.primary : Color.arcticLime;
     case 'Labels.setStatus.Resting':
       return Color.statusRed;
     default:
