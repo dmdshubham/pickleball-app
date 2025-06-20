@@ -95,6 +95,7 @@ export enum Color {
   notificationUnreadBg = 'rgba(217, 245, 24, 0.10)',
   swipeGreen = '#087443',
   swipeRed = '#BC1B06',
+  greyDim = '#414651',
 }
 
 export enum POSITION {
@@ -455,6 +456,7 @@ export enum Height {
   height20 = 20,
   height24 = 24,
   height26 = 26,
+  height28 = 28,
   height30 = 30,
   height32 = 32,
   height33 = 33,
@@ -494,6 +496,7 @@ export enum Width {
   width20 = 20,
   width24 = 24,
   width26 = 26,
+  width28 = 28,
   width30 = 30,
   width35 = 35,
   width40 = 40,

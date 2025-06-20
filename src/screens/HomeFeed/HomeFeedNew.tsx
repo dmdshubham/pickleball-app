@@ -29,7 +29,7 @@ import { useSchedule } from '@redux/hooks/useSchedule';
 import { useGetZones } from '@redux/hooks/useGetZones';
 import Chips from '@components/Chips';
 import { homeFeedTabs } from '../../data/DummyDataList';
-import FreeGameView from './UpcomingGames/FreeGameView';
+import FreeGameView from './UpcomingGames/CreateNewGameView';
 import HomeAdBanner from './HomeAdBanner';
 import GameCarousel from './CreateGameCorousal/GameCarousel';
 import AdvertiseView from './AdvertiseView';
