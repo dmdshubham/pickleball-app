@@ -31,6 +31,7 @@ export const LightTheme = {
     advertiseColor3: Color.skyBlue,
     tabIconColor: Color.lightGray,
     deviderLine: Color.textLight,
+    chineseText: Color.lightBlack,
   },
 };
 
@@ -59,5 +60,6 @@ export const DarkTheme = {
     advertiseColor3: Color.white,
     tabIconColor: Color.white,
     deviderLine: Color.textLight,
+    chineseText: Color.white,
   },
 };
