@@ -18,10 +18,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   },
   headerStyle: {
     alignItems: Alignment.center,
-    backgroundColor: Color.chineseBlack,
     borderBottomWidth: Spacing.xSmall1,
-    borderBottomColor: Color.aquaMarine1,
-    // paddingVertical: Spacing.medium4,
+    borderBottomColor: theme.colors.deviderLine,
+    paddingVertical: Spacing.medium4,
   },
   stepCountView: {
     flexDirection: FlexDirection.row,
