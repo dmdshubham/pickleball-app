@@ -77,7 +77,7 @@ const GameItem: React.FC<GameItemProps> = ({
           content={name}
         />
         <Text
-          style={styles.info}
+          style={[styles.info, styles.dateContainer]}
           content={
             upcoming_game_days?.[0]?.start_time
               ? getTimeWithCurrentTimeZone(upcoming_game_days[0].start_time)

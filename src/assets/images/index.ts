@@ -156,6 +156,8 @@ import LoginRequireImg from './loginRequireImg';
 import { SkinnySinglesBat } from './skinnySinglesBat';
 import { ErrorImageIcon } from './error';
 import { ActionCloseIcon } from './actionClose';
+import CrownHostIcon from './crownHostIcon';
+
 export {
   ProfileEdit,
   Camera,
@@ -314,7 +316,9 @@ export {
   LoginRequireImg,
   SkinnySinglesBat,
   ErrorImageIcon,
-  ActionCloseIcon
+  ActionCloseIcon,
+  CrownHostIcon
+
 };
 
 export const BG_IMAGE = require('./bgimg.png');

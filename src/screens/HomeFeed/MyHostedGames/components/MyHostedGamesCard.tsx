@@ -1,10 +1,9 @@
 import React from 'react';
-import { View, Image } from 'react-native';
+import { View } from 'react-native';
 import { MyHostedGamesCardProps } from './types';
 import { createStyles } from './styles';
 import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
-import { CountInt, Spacing } from '@constants/common';
-import { Location_marker } from '@assets/images';
+import { CrownHostIcon, PlusWhite } from '@assets/images';
 import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
@@ -50,20 +49,17 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
         {playerCountView(8, 'Labels.setStatus.noReply')}
       </View>
       <View style={globalStyles.divider} />
-      {locationDescription ? (
-        <View style={styles.locationRow}>
-          <Location_marker
-            color={theme.colors.text}
-            height={Spacing.large3}
-            width={Spacing.large3}
-          />
-          <Text
-            style={styles.location}
-            content={locationDescription}
-            numberOfLines={CountInt.count1}
-          />
+      <View style={styles.buttonsContainer}>
+        <View style={styles.hostView}>
+          <CrownHostIcon color={theme.colors.primary} />
+          <Text content={'Labels.homeFeed.Host'} style={styles.host} />
         </View>
-      ) : null}
+        <View style={styles.addPlayerView}>
+          <PlusWhite color={theme.colors.textInActive} />
+          <Text content={'Labels.brackets.addPlayer'} style={styles.addPlayer} />
+        </View>
+      </View>
+      
     </View>
   );
 };
