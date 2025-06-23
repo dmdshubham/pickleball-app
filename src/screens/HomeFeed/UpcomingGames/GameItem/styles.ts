@@ -23,6 +23,9 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.interRegular,
     marginTop: Spacing.small2,
   },
+  dateContainer: {
+    marginTop: Spacing.small3,
+  },
   verticalLine: {
     width: Width.width1,
     height: Percentages.hundred,

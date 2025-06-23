@@ -26,6 +26,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontSize: FontSizes.fontSmall4,
       fontFamily: Fonts.workSansRegular,
       color: theme.colors.text,
+      marginTop: Spacing.small3,
     },
     rating: {
       fontSize: FontSizes.fontSmall4,

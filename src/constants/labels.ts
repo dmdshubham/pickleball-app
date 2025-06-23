@@ -395,6 +395,7 @@ export const Labels = {
     ThreeDaySchedule: '3 Day Schedule',
     MyHostedGames: 'My Hosted Games',
     MyPendingInvites: 'My Pending Invites',
+    Host: 'Host',
     ShowAll: 'Show All',
   },
   availability: {

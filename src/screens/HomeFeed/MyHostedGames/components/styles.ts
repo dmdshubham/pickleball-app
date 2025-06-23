@@ -26,6 +26,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontSize: FontSizes.fontSmall4,
       fontFamily: Fonts.workSansRegular,
       color: theme.colors.text,
+      marginTop: Spacing.small3,
     },
     rating: {
       fontSize: FontSizes.fontSmall4,
@@ -64,6 +65,41 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     smallMarginTop: {
       marginTop: Spacing.small2,
+    },
+    buttonsContainer: {
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+    },
+    hostView: {
+      flexDirection: FlexDirection.row,
+      borderWidth: Height.height1,
+      borderColor: Color.textLight,
+      paddingHorizontal: Spacing.medium2,
+      paddingVertical: Spacing.small4,
+      borderRadius: BorderRadius.small4,
+      marginRight: Spacing.small4,
+    },
+    host: {
+      fontSize: FontSizes.fontSmall4,
+      fontFamily: Fonts.workSansMedium,
+      color: theme.colors.contactListText,
+      marginLeft: Spacing.small2,
+    },
+    addPlayerView: {
+      flexDirection: FlexDirection.row,
+      paddingHorizontal: Spacing.medium2,
+      paddingVertical: Spacing.small4,
+      borderRadius: BorderRadius.large5,
+      backgroundColor: theme.colors.primary,
+      flex: Spacing.xSmall1,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.center,
+    },
+    addPlayer: {
+      fontSize: FontSizes.fontSmall4,
+      fontFamily: Fonts.workSansMedium,
+      color: theme.colors.textInActive,
+      marginLeft: Spacing.small3,
     },
   });
   
