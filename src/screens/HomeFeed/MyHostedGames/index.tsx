@@ -1,22 +1,24 @@
 import React, { useEffect } from 'react';
 import { FlatList, View } from 'react-native';
 import MyHostedGamesCard from './components/MyHostedGamesCard';
-import { usePickupInvites } from '@redux/hooks/usePickupInvites';
+import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import { CountInt } from '@constants/common';
 import {styles} from './styles';
+import { BracketBuilderEnum } from '@enums/ENUM';
 
 const MyHostedGames = () => {
   const {
-    invitedList,
-    inviteLoading,
-    loadMoreInvitedList,
-    inviteLoadMore,
-    inviteHasMoreData,
-    fetchPickupInvitations,
-  } = usePickupInvites();
+    myPickupGames,
+    loading,
+    loadMoreUser,
+    loadingMore,
+    hasMoreData,
+    page,
+    fetchMyGames,
+  } = useGetMyPickupGames();
 
   useEffect(() => {
-    fetchPickupInvitations(CountInt.count1, CountInt.count10);
+    fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE);
   }, []);
 
   const renderItem = ({ item }) => (
@@ -36,7 +38,7 @@ const MyHostedGames = () => {
   return (
     <View style={styles.container}>
       <FlatList
-        data={invitedList?.data ?? []}
+        data={myPickupGames?.data ?? []}
         horizontal={true}
         renderItem={renderItem}
         keyExtractor={item => item.id}
