@@ -2,8 +2,8 @@ import React from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import { TitleWithShowAllProps } from './types';
 import { createStyles } from './styles';
-import { useTheme } from '@react-navigation/native';
 import Text from '@components/Text';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const TitleWithShowAll: React.FC<TitleWithShowAllProps> = ({
   title,

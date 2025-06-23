@@ -1,16 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { RefreshControl, ScrollView, View } from 'react-native';
-import NearbyTab from './NearbyTab';
+import { ScrollView, View } from 'react-native';
 import { createStyles } from './styles';
-import NewsTab from './NewsTab';
-import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
 import { HOME_FEED } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
-import { Color } from '@constants/common';
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
@@ -23,7 +19,6 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import * as screen from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
-import HomeHeader from '@components/HomeHeader';
 import { getStatusNameById } from '@utils/commonUtils';
 import { useSchedule } from '@redux/hooks/useSchedule';
 import { useGetZones } from '@redux/hooks/useGetZones';
@@ -31,10 +26,12 @@ import Chips from '@components/Chips';
 import { homeFeedTabs } from '../../data/DummyDataList';
 import FreeGameView from './UpcomingGames/CreateNewGameView';
 import HomeAdBanner from './HomeAdBanner';
-import GameCarousel from './CreateGameCorousal/GameCarousel';
 import AdvertiseView from './AdvertiseView';
 import TitleWithShowAll from './NearbyTab/components/TitleWithShowAll';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import GamePendingInvites from './GamePendingInvites';
+import GameList from './UpcomingGames';
+import MyHostedGames from './MyHostedGames';
 
 const HomeFeedNew = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.Nearby');
@@ -46,6 +43,7 @@ const HomeFeedNew = () => {
   const [userStatus, setUserStatus] = useState<string>('');
   const { getData } = useGetAvailableTime();
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [activeTabIndex, setActiveTabIndex] = useState(0);
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -107,6 +105,10 @@ const HomeFeedNew = () => {
     });
   };
 
+  const onTabChanges = () => {
+    setActiveTabIndex(1);
+  };
+
   const checkSetStatus = () => {
     return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
   };
@@ -163,18 +165,26 @@ const HomeFeedNew = () => {
               style={globalStyles.flexGrow}
               contentContainerStyle={styles.scrollContainerStyle}
               showsVerticalScrollIndicator={false}
-              stickyHeaderIndices={[0]}>
+              // stickyHeaderIndices={[0]} // TODO: will enable if required
+            >
               <View style={styles.headerStyle}>
-                <Chips data={homeFeedTabs} />
+                <Chips
+                  data={homeFeedTabs}
+                  handleClick={onTabChanges}
+                  activeTab={activeTabIndex}
+                />
               </View>
-              <View >
-              <FreeGameView />
-              <TitleWithShowAll title={'Labels.homeFeed.ThreeDaySchedule'} />
-              <TitleWithShowAll title={'Labels.homeFeed.MyHostedGames'} />
-              <HomeAdBanner />
-              <AdvertiseView />
-             
-              <TitleWithShowAll title={'Labels.homeFeed.MyPendingInvites'} />
+              <View style={styles.homeContainer}>
+                <FreeGameView />
+                <TitleWithShowAll title={'Labels.homeFeed.ThreeDaySchedule'} />
+                <GameList />
+                <TitleWithShowAll title={'Labels.homeFeed.MyHostedGames'} />
+                <MyHostedGames />
+                <HomeAdBanner />
+                <AdvertiseView />
+                <TitleWithShowAll title={'Labels.homeFeed.MyPendingInvites'} />
+                <GamePendingInvites />
+                <View style={styles.bottomView} />
               </View>
             </ScrollView>
           </View>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Image } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import Text from '@components/Text';
 import { CountInt, Fonts, FontSizes, ResizeMode } from '@constants/common';
 import { ListItemProps } from '../Types/types';
@@ -8,14 +8,19 @@ import globalStyles from '@styles/globalStyles';
 import { timeAgo, getAssetsFullUrl } from '@utils/commonUtils';
 import { ClockTime } from '@assets/images';
 import TouchableOpacity from '@components/Touchable';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ListItem = ({ item, onNewsPress, isLargeView }: ListItemProps) => {
+  const { theme } = useTheme();
+
+  const styles = createStyles(theme);
   return (
     <TouchableOpacity
       onPress={onNewsPress}
       style={[
         globalStyles.cardBorder,
-        isLargeView ? styles.largMainView : styles.listMainView]}>
+        isLargeView ? styles.largMainView : styles.listMainView,
+      ]}>
       <View style={isLargeView ? styles.largeImgView : styles.listImgView}>
         <Image
           style={isLargeView ? styles.largeImgView : styles.listImgView}
@@ -41,18 +46,15 @@ const ListItem = ({ item, onNewsPress, isLargeView }: ListItemProps) => {
           />
         ) : null}
         <View style={styles.dateTimeContainer}>
-          <ClockTime />
+          <ClockTime color={styles.timeIcon.color} />
           <Text
             content={timeAgo(item.date)}
-            fontFamily={Fonts.sfProRegular}
-            fontSize={FontSizes.fontSmall2}
-            style={styles.dateTime}
+            style={[styles.dateTime, styles.statusText]}
           />
           <View style={globalStyles.dotSeperator} />
           <Text
             content={item.author ?? ''}
-            fontFamily={Fonts.sfProRegular}
-            fontSize={FontSizes.fontSmall2}
+            style={styles.statusText}
             numberOfLines={1}
           />
         </View>

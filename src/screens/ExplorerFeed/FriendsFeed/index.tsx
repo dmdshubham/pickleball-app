@@ -52,6 +52,7 @@ const FriendsFeed = () => {
   const isGuestLogin = isGuestUser();
 
   const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
+  const [isFilteredApplied, setIsFilteredApplied] = useState(false);
   const onEndReachedCalledDuringMomentum = useRef(false);
   const { followUser } = useFollowUser();
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
@@ -119,7 +120,15 @@ const FriendsFeed = () => {
 
   useEffect(() => {
     if (filterParams && filterParams.lat) {
-      getPickleballPlayerList(page, debouncedSearchText, filterParams);
+      if (isFilteredApplied) {
+        getPickleballPlayerList(page, debouncedSearchText, filterParams);
+      } else {
+        const filterParam = getFilterParams();
+        getPickleballPlayerList(page, debouncedSearchText, {
+          ...filterParams,
+          ...filterParam,
+        });
+      }
     }
   }, [filterParams, debouncedSearchText]);
 
@@ -232,6 +241,7 @@ const FriendsFeed = () => {
 
   const handleClose = () => {
     setIsVisiblePlayerFilter(false);
+    setIsFilteredApplied(true);
     const filterParam = getFilterParams();
     setFilterParams(prev => {
       return { ...prev, ...filterParam };

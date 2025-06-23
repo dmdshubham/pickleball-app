@@ -14,19 +14,17 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     marginRight: Spacing.small3,
   },
-  content: {
-    flex: Dimension.xxxxSmall2,
-  },
   name: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
-    marginBottom: Spacing.small2,
-    color: Color.white,
   },
   info: {
     fontSize: FontSizes.fontSmall4,
-    color: Color.white,
     fontFamily: Fonts.interRegular,
+    marginTop: Spacing.small2,
+  },
+  dateContainer: {
+    marginTop: Spacing.small3,
   },
   verticalLine: {
     width: Width.width1,

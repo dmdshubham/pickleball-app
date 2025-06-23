@@ -4,6 +4,7 @@ import {
   Color,
   Dimension,
   FlexDirection,
+  Height,
   Percentages,
   Position,
   Spacing,
@@ -18,10 +19,15 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   },
   headerStyle: {
     alignItems: Alignment.center,
-    backgroundColor: Color.chineseBlack,
     borderBottomWidth: Spacing.xSmall1,
-    borderBottomColor: Color.aquaMarine1,
-    // paddingVertical: Spacing.medium4,
+    borderBottomColor: theme.colors.deviderLine,
+    paddingVertical: Spacing.medium4,
+  },
+  homeContainer: {
+    backgroundColor: theme.colors.homeBackground,
+  },
+  bottomView: {
+    height:  Height.height80
   },
   stepCountView: {
     flexDirection: FlexDirection.row,

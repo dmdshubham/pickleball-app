@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import DealsListing from '../DealsListing';
 import FilterTags from '../FilterTags';
 import { useHomeFeedDeals } from '@redux/hooks/useHomeFeedDeals';
@@ -9,11 +9,15 @@ import globalStyles from '@styles/globalStyles';
 import NoDataComponent from '@components/NoDataComponent';
 import { NoDealsIcon } from '@assets/images';
 import { CountInt, Timeout } from '@constants/common';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const DealsTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const { dealsData, loading, fetchHomeFeedDeals } = useHomeFeedDeals();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const [pageNum, setPageNum] = useState<number>(1);
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   useEffect(() => {
     fetchHomeFeedDeals(CountInt.count1);
