@@ -98,6 +98,7 @@ export enum Color {
   greyDim = '#414651',
   lavenderBlue = '#D3CCF0',
   purpleLight = '#E9D7FE',
+  lightBlack = '#1A1A1A',
 }
 
 export enum POSITION {
