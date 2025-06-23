@@ -7,7 +7,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import Text from '@components/Text';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
 import Header from '@components/Header';
 import { goBack, navigate, push, replace } from '@utils/navUtils';
 import { CHAT_USER_DEFAULT_PIC, QrScanIcon } from '@assets/images';
@@ -22,6 +22,7 @@ import { useTranslation } from 'react-i18next';
 import { useIsFocused, useRoute } from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
 import {
+  BorderWidth,
   ButtonRole,
   ChatEnum,
   Color,
@@ -110,6 +111,7 @@ import * as screens from '@constants/screens';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import globalStyles from '@styles/globalStyles';
 import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -153,7 +155,8 @@ const UserProfile = ({}) => {
   const { customerInfo } = useRevenueCatHook();
   const activeSubscriptions = customerInfo?.activeSubscriptions || [];
   const isSubscribed = activeSubscriptions.length > 0;
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   useEffect(() => {
     if (userId && !isLoggedinUser) {
       replace(USER_PROFILE_OTHER, {
@@ -382,7 +385,15 @@ const UserProfile = ({}) => {
         goBack={() => goBack()}
         title={t('Buttons.BACK')}
         titleStyle={styles.headerTitle}
-        containerStyle={styles.headerContainer}
+        containerStyle={[
+          styles.headerContainer,
+          !theme?.dark
+            ? {
+                borderBottomWidth: BorderWidth.small1,
+                borderColor: Color.textLight,
+              }
+            : null,
+        ]}
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
@@ -550,17 +561,19 @@ const UserProfile = ({}) => {
                       { backgroundColor: Color.transparent },
                     ]}>
                     <DuprMenuItem
-                      icon={<DuprDoublesIcon />}
+                      icon={<DuprDoublesIcon color={theme.colors.primary} />}
                       count={fixUserDuprRating(duprDoubles)}
                       label={Labels.ratings.Doubles}
                     />
                     <DuprMenuItem
-                      icon={<DuprSinglesIcon />}
+                      icon={<DuprSinglesIcon color={theme.colors.primary} />}
                       count={fixUserDuprRating(duprSingles)}
                       label={Labels.ratings.Singles}
                     />
                     <DuprMenuItem
-                      icon={<DuprSkinySinglesIcon />}
+                      icon={
+                        <DuprSkinySinglesIcon color={theme.colors.primary} />
+                      }
                       count={fixUserDuprRating(duprSkinnySinglesRating)}
                       label={Labels.ratings.Skinny_Singles}
                     />
@@ -579,27 +592,27 @@ const UserProfile = ({}) => {
                 )}
                 <MenuOptionItem
                   label={Labels.myAccount.settings}
-                  icon={<SettingIcon />}
+                  icon={<SettingIcon color={theme.colors.primary} />}
                   onPress={handleEditPofile}
                 />
                 <MenuOptionItem
                   label={Labels.myAccount.showQRCode}
-                  icon={<ShowQRIcon />}
+                  icon={<ShowQRIcon color={theme.colors.primary} />}
                   onPress={handleQRCode}
                 />
                 <MenuOptionItem
                   label={Labels.myAccount.scanQRCode}
-                  icon={<ScanQRIcon />}
+                  icon={<ScanQRIcon color={theme.colors.primary} />}
                   onPress={handleScanQRCode}
                 />
                 <MenuOptionItem
                   label={Labels.myAccount.blockedAccounts}
-                  icon={<BlockedAccountIcon />}
+                  icon={<BlockedAccountIcon color={theme.colors.primary} />}
                   onPress={onPressBlockedAccount}
                 />
                 <MenuOptionItem
                   label={Labels.contacts.share}
-                  icon={<ShareIconNew />}
+                  icon={<ShareIconNew color={theme.colors.primary} />}
                   onPress={onPressShare}
                 />
                 {/* Commenting for phase 1 */}

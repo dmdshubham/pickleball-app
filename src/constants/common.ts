@@ -95,6 +95,8 @@ export enum Color {
   swipeGreen = '#087443',
   swipeRed = '#BC1B06',
   greyDim = '#414651',
+  lightThemeBorder = '#DEE0E2',
+  lightThemeDivider = '#DADCDF',
   lavenderBlue = '#D3CCF0',
   purpleLight = '#E9D7FE',
   homeBackground = '#F2F4F7',
