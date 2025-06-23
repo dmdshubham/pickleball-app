@@ -1,3 +1,4 @@
+/* eslint-disable indent */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   FlatList,
@@ -11,6 +12,7 @@ import { CHAT_USER_DEFAULT_PIC, CrossIcon, Search } from '@assets/images';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
 import {
+  ButtonRole,
   Color,
   CountInt,
   Dimension,
@@ -18,6 +20,7 @@ import {
   Fonts,
   FontSizes,
   Length,
+  Percentages,
   Timeout,
 } from '@constants/common';
 import PaginationFooter from '@components/PaginationFooter';
@@ -29,7 +32,7 @@ import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { t } from 'i18next';
 import { FontWeight } from '@constants/common';
-import { friendListStyles } from './styles';
+import { createStyles } from './styles';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
 import { useDispatch } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
@@ -43,13 +46,18 @@ import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { PickupGameLink } from '../../../../data/DummyDataList';
 import ManualInviteGameModal from '../ManualInviteGameModal';
 import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
+import { InviteProps } from '../types';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import RNCheckBox from '@components/Checkbox';
+import PickleballUser from '../components/PickleballUser';
+import Button from '@components/Button';
+import { Buttons } from '@constants/labels';
 
-const InvitePlayers = ({
-  route,
-}: {
-  route: { params: { userId: number; gameId: string; gameDayId: string } };
+const InvitePlayers: React.FC<InviteProps> = ({
+  userId,
+  gameId,
+  gameDayId,
 }) => {
-  const { gameId, gameDayId, userId } = route.params;
   const isFocused = useIsFocused();
   const { getPickupGameData } = useGetPickupGameDetails();
   const dispatch = useDispatch();
@@ -59,6 +67,12 @@ const InvitePlayers = ({
 
   const [isNoApiCall, setIsNoApiCall] = useState(false);
   const [rerenderFlag, setRerenderFlag] = useState(false);
+  const [selectedFriends, setSelectedFriends] = useState<string[]>([]);
+
+  const { theme } = useTheme();
+  const styles = playerSearchModalStyles(theme);
+  const friendListStyles = createStyles(theme);
+  const [selectedPlayers, setSelectedPlayers] = useState<string[]>([]);
 
   useEffect(() => {
     if (gameId) {
@@ -221,71 +235,39 @@ const InvitePlayers = ({
     dispatch(clearShareUrl());
   };
 
+  const handleCheckBoxToggle = (uuid: string) => {
+    setSelectedPlayers(
+      prev =>
+        prev.includes(uuid)
+          ? prev.filter(id => id !== uuid) // deselect if already selected
+          : [...prev, uuid], // select if not selected
+    );
+  };
+
   const renderFriends = ({ item }: { item: FriendsDataPropType }) => {
-    let profileUrl = item?.profile_image
+    const profileUrl = item?.profile_image
       ? {
           uri: item?.profile_image,
         }
       : CHAT_USER_DEFAULT_PIC;
-    let formattedRating = item?.rating_doubles?.toFixed(CountInt.count3);
-
+    const isChecked = selectedFriends.includes(item?.uuid);
     return (
-      <TouchableOpacity
+      <PickleballUser
+        profileUrl={profileUrl}
+        name={item?.first_name + ' ' + item?.last_name}
+        phone={item?.phone}
+        city={getUserAddress(item)}
+        ratingDoubles={fixUserDuprRating(item?.rating_doubles)}
+        ratingSingles={fixUserDuprRating(item?.rating_singles)}
+        ratingSkinnySingles={fixUserDuprRating(item?.rating_skinny_singles)}
+        checked={isChecked}
+        disabled={!!item?.is_invited}
+        onToggle={() => handleCheckBoxToggle(item.uuid)}
         onPress={() => {
           Keyboard.dismiss();
-          navigate(USER_PROFILE, {
-            userId: item.uuid?.toLowerCase(),
-          });
+          navigate(USER_PROFILE, { userId: item.uuid });
         }}
-        style={playerSearchModalStyles.userItemContainer}>
-        <View>
-          <Image
-            source={profileUrl}
-            style={playerSearchModalStyles.searchAvatar}
-          />
-        </View>
-        <View style={playerSearchModalStyles.userInfoContainer}>
-          <Text
-            content={
-              item?.first_name + ' ' + item?.last_name + ' ' + item?.name_suffix
-            }
-            style={playerSearchModalStyles.searchUsername}
-          />
-          <Text content={item?.phone} fontSize={FontSizes.fontSmall4} />
-          <Text
-            content={getUserAddress(item)}
-            style={playerSearchModalStyles.cityDetail}
-          />
-          <Text
-            content={`D: ${fixUserDuprRating(item?.rating_doubles)}  S: ${fixUserDuprRating(item?.rating_singles)}  SS: ${fixUserDuprRating(item?.rating_skinny_singles)}`}
-            fontFamily={Fonts.workSansRegular}
-            fontSize={FontSizes.fontSmall4}
-            color={Color.aquaMarine1}
-            style={playerSearchModalStyles.rattingText}
-          />
-        </View>
-        <View>
-          {!item?.is_invited ? (
-            <TouchableOpacity
-              style={playerSearchModalStyles.inviteContainer}
-              onPress={() => handleInvite(item)}>
-              <Text
-                content={'Labels.brackets.invite'}
-                fontSize={FontSizes.fontMedium1}
-                style={{ fontWeight: FontWeight.medium }}
-                color={Color.black}></Text>
-            </TouchableOpacity>
-          ) : (
-            <View style={playerSearchModalStyles.invitedContainer}>
-              <Text
-                content={'Labels.brackets.friendInvited'}
-                fontSize={FontSizes.fontMedium1}
-                style={{ fontWeight: FontWeight.medium }}
-                color={Color.white}></Text>
-            </View>
-          )}
-        </View>
-      </TouchableOpacity>
+      />
     );
   };
 
@@ -321,16 +303,16 @@ const InvitePlayers = ({
       {loading && isFocused && (
         <ActivityIndicatorComponent visible={loading && isFocused} />
       )}
-      <View style={playerSearchModalStyles.safeAreaStyles}>
+      <View style={styles.safeAreaStyles}>
         <View style={friendListStyles.searchContainer}>
-          <View style={playerSearchModalStyles.inputContainer}>
+          <View style={styles.inputContainer}>
             <TextInput
               allowFontScaling={false}
               onChangeText={onChangeText}
               value={searchText}
               placeholder={`${t('Labels.contacts.searchByName')}`}
               placeholderTextColor={Color.aquaMarine1}
-              style={playerSearchModalStyles.searchInput}
+              style={styles.searchInput}
               autoFocus={true}
             />
           </View>
@@ -342,7 +324,7 @@ const InvitePlayers = ({
             <Search />
           )}
         </View>
-        <View style={playerSearchModalStyles.friendsContainer}>
+        <View style={styles.friendsContainer}>
           <FlatList
             data={filteredList}
             extraData={rerenderFlag}
@@ -352,13 +334,12 @@ const InvitePlayers = ({
             scrollEnabled={true}
             renderItem={renderFriends}
             contentContainerStyle={{ marginBottom: 10 }}
-            ListHeaderComponent={manualInvite}
             ListEmptyComponent={
-              <View style={playerSearchModalStyles.emptyListContainer}>
+              <View style={styles.emptyListContainer}>
                 {/* TODO we will uncomment later after json comment */}
                 {/* <Text
                   content={`${t('Labels.brackets.emptyFriendText')}`}
-                  style={playerSearchModalStyles.emptyListText}
+                  style={styles.emptyListText}
                 /> */}
               </View>
             }
@@ -370,6 +351,15 @@ const InvitePlayers = ({
             }
           />
         </View>
+      </View>
+      <View style={friendListStyles.enableBtnContainer}>
+        <Button
+          width={Percentages.hundred}
+          title={Buttons.SAVE}
+          role={ButtonRole.primary}
+          onPress={() => {}}
+          titleStyle={{ color: Color.white }}
+        />
       </View>
     </CommonSafeAreaView>
   );

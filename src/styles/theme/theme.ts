@@ -30,6 +30,10 @@ export const LightTheme = {
     advertiseColor3: Color.skyBlue,
     tabIconColor: Color.lightGray,
     deviderLine: Color.textLight,
+    dimGray:Color.dimGray,
+    transparentBlack80Percent:Color.transparentBlack80Percent,
+    arcticLime:Color.arcticLime
+
   },
 };
 
@@ -57,5 +61,8 @@ export const DarkTheme = {
     advertiseColor3: Color.white,
     tabIconColor: Color.white,
     deviderLine: Color.textLight,
+    dimGray:Color.dimGray,
+    transparentBlack80Percent:Color.transparentBlack80Percent,
+    arcticLime:Color.arcticLime
   },
 };

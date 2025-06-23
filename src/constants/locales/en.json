@@ -722,8 +722,8 @@
       "friends": "Friends",
       "searchFriends": "Search Friends",
       "myGroups": "My Groups",
-      "alreadyMuteUser":"This user is already mute do you want to unmute?",
-      "muteUser":"Are you sure you want to mute this user?"
+      "alreadyMuteUser": "This user is already mute do you want to unmute?",
+      "muteUser": "Are you sure you want to mute this user?"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -1005,7 +1005,7 @@
       "P%": "P%",
       "WL": "W-L",
       "EA": "E-A",
-      "CPts":"C-Pts"
+      "CPts": "C-Pts"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1138,8 +1138,9 @@
       "minimumPlayers": "Each pool must have at least {{players}} players",
       "minimumTwoPlayerRequired": "Each pool must have at least 2 players for this game.",
       "minimumFourPlayerRequired": "Each pool must have at least 4 players for this game.",
-      "noGroupToShowYet": "No group to show yet",
-      "noFriendsToShowYet": "No friends to show yet",
+      "noGroupToShowYet": "No private groups available yet",
+      "noSelectedToShowYet": "There is no selected players",
+      "noFriendsToShowYet": "No friends here just yet",
       "invite": "Invite",
       "friendInvited": "Invited",
       "wantToPlayPublicGame": "This is a public pickup game. Do you want to play?",

@@ -14,7 +14,7 @@ import {
 import Text from '../Text';
 
 export interface CheckBoxProp {
-  title: string | JSX.Element;
+  title?: string | JSX.Element;
   color?: Color;
   size?: FontSizes;
   intialState: boolean;
@@ -35,9 +35,9 @@ const RNCheckBox = (checkBox: CheckBoxProp) => (
         }
       }}
       style={[styles.checkbox, checkBox.checkboxStyle]}
-      tintColors={{ true: Color.arcticLime, false: Color.lightGrey }}
-      onCheckColor={Color.arcticLime}
-      onTintColor={Color.arcticLime}
+      tintColors={{ true: Color.iris, false: Color.lightGrey }}
+      onCheckColor={Color.iris}
+      onTintColor={Color.iris}
     />
     {typeof checkBox?.title === 'string' ? (
       <View style={styles.label}>

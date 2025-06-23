@@ -9,44 +9,76 @@ import {
 
 import ScanQRIcon from '@assets/images/scanQRIcon';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import Chips from '@components/Chips';
 import CommonAlertModal from '@components/CommonAlertModal';
 import Header from '@components/Header';
 import Text from '@components/Text';
-import { DateFormat, ExpireLinkInTwoDays, FlexDirection, Fonts, FontSizes } from '@constants/common';
+import {
+  DateFormat,
+  ExpireLinkInTwoDays,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+} from '@constants/common';
 import { isiOS } from '@constants/platform';
 import { BehaviourType, Status } from '@enums/ENUM';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
-import globalStyles from '@styles/globalStyles';
-import { rf } from '@utils/commonUtils';
-import { goBack, navigate } from '@utils/navUtils';
-import moment from 'moment';
-import { PickupGameLink, UserProfileLink } from '../../../data/DummyDataList';
-import InviteTopTab from './inviteTopTab';
-import { friendListStyles } from './Players/styles';
-import QrCodeModal from './QrCodeModal';
-import { styles } from './style';
-import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
+import { RootState } from '@redux/store';
+import { commonStyles } from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { rf } from '@utils/commonUtils';
+import { goBack } from '@utils/navUtils';
+import moment from 'moment';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  gameInviteTabs,
+  PickupGameLink,
+  UserProfileLink,
+} from '../../../data/DummyDataList';
+import InviteTabSwitcher from './InviteTabSwitcher';
+import { createStyles } from './style';
+import QrCodeModal from './QrCodeModal';
+import CrossIcon from '@assets/images/cross';
+import TouchableOpacity from '@components/Touchable';
+import { Buttons, Labels } from '@constants/labels';
+import Button from '@components/Button';
 
 const InviteFriendsGroupContact = () => {
   const { t } = useTranslation();
   const route = useRoute();
 
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
+
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
-  const userName = `${userData?.first_name} ${userData?.last_name}`
+  const userName = `${userData?.first_name} ${userData?.last_name}`;
 
   const dispatch = useDispatch();
-  const { initialTab, gameId, gameDayId } = route.params;
+  const {
+    initialTab,
+    gameId,
+    gameDayId,
+    ScreenTitle = Buttons.INVITE_PLAYERS,
+    heading = Labels.common.tier1,
+  } = route.params as {
+    initialTab: string;
+    gameId: string;
+    gameDayId: string;
+    ScreenTitle: string;
+    heading: string;
+  };
 
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
   const [isQrInvite, setIsQrInvite] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+  const [selectedTab, setSelectedTab] = useState(1);
   const { generateTinyUrl, shareUrl } = useTinyUrl();
   const {
     joinGameStatus,
@@ -97,7 +129,7 @@ const InviteFriendsGroupContact = () => {
   }, [shareUrl, isQrInvite]);
 
   const onPressShare = async () => {
-    setIsQrInvite(true)
+    setIsQrInvite(true);
     generateTinyUrl({
       url: `${PickupGameLink}${gameId}&gameDayId=${gameDayId}&invited_by=${userData?.uuid}`,
       expire: ExpireLinkInTwoDays,
@@ -109,6 +141,9 @@ const InviteFriendsGroupContact = () => {
     dispatch(clearShareUrl());
   };
 
+  const handleClickTab = item => {
+    setSelectedTab(item?.id);
+  };
   return (
     <SafeAreaView style={styles.safeAreaContianer}>
       {inviteLoading && (
@@ -119,22 +154,43 @@ const InviteFriendsGroupContact = () => {
         behavior={isiOS ? BehaviourType.PADDING : BehaviourType.HEIGHT}>
         <StatusBar />
         <View style={styles.container}>
-          <Header
-            goBack={() => goBack()}
-            title={t('Buttons.BACK')}
-            titleStyle={styles.headerTitle}
-            disabledHeaderRight={false}
-            rightElement={<ScanQRIcon />}
-            onPressRightText={() => onPressShare()}
+          <View style={styles.headerContainer}>
+            <Text
+              style={styles.headerTitle}
+              numberOfLines={1}
+              content={ScreenTitle}
+            />
+            <TouchableOpacity onPress={() => goBack()}>
+              <CrossIcon color={theme.colors.text} />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.headingContainer}>
+            <Text style={styles.headerTitle} content={heading} />
+          </View>
+
+          <View style={styles.headerStyle}>
+            <Chips
+              activeTab={selectedTab}
+              handleClick={handleClickTab}
+              data={gameInviteTabs}
+            />
+          </View>
+
+          <InviteTabSwitcher
+            selectedTab={selectedTab}
+            userId={'1'}
+            gameId={gameId}
+            gameDayId={gameDayId}
           />
-          <View
-            style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
+
+          {/* <View style={[globalStyles.flex1]}>
             <InviteTopTab
               initialTab={initialTab}
               gameId={gameId}
               gameDayId={gameDayId}
             />
-          </View>
+          </View> */}
+
           <QrCodeModal
             modalVisible={isQrModalOpen}
             handleClose={() => handleCloseModal()}
@@ -142,7 +198,7 @@ const InviteFriendsGroupContact = () => {
             gameDayId={gameDayId}
             shareUrl={shareUrl}
             onScanQRCode={_handleQRCodeScan}
-            shareMessage={`${t('ShareTexts.gameInviteShare', {userName: userName})}`}
+            shareMessage={`${t('ShareTexts.gameInviteShare', { userName: userName })}`}
           />
           <CommonAlertModal
             setSheetVisible={val => setShowSuccessModal(val)}
@@ -157,7 +213,7 @@ const InviteFriendsGroupContact = () => {
             <Text
               fontFamily={Fonts.sfProRegular}
               fontSize={rf(FontSizes.fontMedium1)}
-              style={friendListStyles.joinedGameNameText}
+              // style={friendListStyles.joinedGameNameText}
               content={gameStartDate + ' ' + pickupGameData?.pickup_game.name}
             />
           </CommonAlertModal>
