@@ -79,7 +79,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingVertical: Spacing.small2,
     },
     horizontalLine: {
-      backgroundColor: Color.greyDark,
+      backgroundColor: theme.colors.deviderLine,
       height: Dimension.xxxxSmall2,
     },
     userImageUrl: {

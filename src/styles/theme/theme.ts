@@ -26,6 +26,7 @@ export const LightTheme = {
     subHeading: Color.aquaMarine1,
     iconColor: Color.chineseBlack,
     tabIconColor: Color.lightGray,
+    deviderLine: Color.textLight,
   },
 };
 
@@ -49,5 +50,6 @@ export const DarkTheme = {
     subHeading: Color.white,
     iconColor: Color.white,
     tabIconColor: Color.white,
+    deviderLine: Color.textLight,
   },
 };

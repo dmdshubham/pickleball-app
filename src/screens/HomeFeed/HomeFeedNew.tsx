@@ -159,7 +159,8 @@ const HomeFeedNew = () => {
               style={globalStyles.flexGrow}
               contentContainerStyle={styles.scrollContainerStyle}
               showsVerticalScrollIndicator={false}
-              stickyHeaderIndices={[0]}>
+              // stickyHeaderIndices={[0]} // TODO: will enable if required
+              >
               <View style={styles.headerStyle}>
                 <Chips data={homeFeedTabs} />
               </View>
