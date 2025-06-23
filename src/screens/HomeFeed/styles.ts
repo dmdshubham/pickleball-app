@@ -4,6 +4,7 @@ import {
   Color,
   Dimension,
   FlexDirection,
+  Height,
   Percentages,
   Position,
   Spacing,
@@ -21,6 +22,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     borderBottomWidth: Spacing.xSmall1,
     borderBottomColor: theme.colors.deviderLine,
     paddingVertical: Spacing.medium4,
+  },
+  homeContainer: {
+    backgroundColor: theme.colors.homeBackground,
+  },
+  bottomView: {
+    height:  Height.height80
   },
   stepCountView: {
     flexDirection: FlexDirection.row,

@@ -11,7 +11,7 @@ import {
 } from '@assets/images';
 import { styles } from './styles';
 import { BracketFormatEnum } from '@enums/ENUM';
-import { CountInt } from '@constants/common';
+import { CountInt, Fonts, FontSizes } from '@constants/common';
 import { getTimeWithCurrentTimeZone, getUserAddress } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { GAME_DETAILS } from '@constants/screens';
@@ -70,39 +70,37 @@ const GameItem: React.FC<GameItemProps> = ({
           categoryId: category_id,
         });
       }}>
-        <View
-          style={[
-            globalStyles.cardBorder,
-            globalStyles.cardStyle,
-          ]}>
+      <View style={[globalStyles.cardBorder, globalStyles.cardStyle]}>
+        <Text
+          style={styles.name}
+          numberOfLines={CountInt.count1}
+          content={name}
+        />
+        <Text
+          style={styles.info}
+          content={
+            upcoming_game_days?.[0]?.start_time
+              ? getTimeWithCurrentTimeZone(upcoming_game_days[0].start_time)
+              : null
+          }
+          numberOfLines={CountInt.count1}
+        />
+        <View style={globalStyles.divider} />
+        {location_description && (
           <Text
-            style={styles.name}
             numberOfLines={CountInt.count1}
-            content={name}
+            content={location_description}
+            fontSize={FontSizes.fontSmall4}
+            fontFamily={Fonts.interRegular}
           />
+        )}
+        {locationString && (
           <Text
             style={styles.info}
-            content={
-              upcoming_game_days?.[0]?.start_time
-                ? getTimeWithCurrentTimeZone(upcoming_game_days[0].start_time)
-                : null
-            }
+            content={locationString}
             numberOfLines={CountInt.count1}
           />
-          {location_description && (
-            <Text
-              style={styles.info}
-              numberOfLines={CountInt.count1}
-              content={location_description}
-            />
-          )}
-          {locationString && (
-            <Text
-              style={styles.info}
-              content={locationString}
-              numberOfLines={CountInt.count1}
-            />
-          )}
+        )}
       </View>
     </Pressable>
   );

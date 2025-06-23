@@ -26,11 +26,11 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
   return (
     <View style={[globalStyles.cardBorder, globalStyles.cardStyle]}>
       <Text style={styles.title} content={name} numberOfLines={1} />
-      <View style={styles.divider} />
       <Text
         style={styles.dateTime}
         content={getTimeWithCurrentTimeZone(dateTimeStart)}
       />
+      <View style={globalStyles.divider} />
       {(ratingRangeFrom > -1 || ratingRangeTo > -1) && (
         <Text
           style={styles.rating}
@@ -53,7 +53,7 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
           />
         </View>
       )}
-      <View style={styles.divider} />
+      <View style={globalStyles.divider} />
       {locationDescription ? (
         <View style={styles.locationRow}>
           <Location_marker

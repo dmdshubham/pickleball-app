@@ -61,7 +61,6 @@ export enum Color {
   skyBlue = '#89CFF0',
   pink = '#FF4B95',
   lightGrey = '#C6C5C8',
-  lightBlack = '#00000000',
   darkBlue = '#133584',
   lightBlue = '#275bc0',
   dimBlue = '#3b5fae',
@@ -98,6 +97,7 @@ export enum Color {
   greyDim = '#414651',
   lavenderBlue = '#D3CCF0',
   purpleLight = '#E9D7FE',
+  homeBackground = '#F2F4F7',
   lightBlack = '#1A1A1A',
 }
 

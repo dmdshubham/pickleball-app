@@ -304,6 +304,11 @@ const globalStyles = StyleSheet.create({
     lineHeight: Spacing.large3,
     marginBottom: Spacing.medium4,
   },
+  divider: {
+    height: Spacing.xSmall1,
+    backgroundColor: Color.textLight,
+    marginVertical: Spacing.small4,
+  },
 });
 
 export default globalStyles;
@@ -633,5 +638,10 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: Color.arcticLime,
       lineHeight: Spacing.large3,
       marginBottom: Spacing.medium4,
+    },
+    divider: {
+      height: Spacing.xSmall1,
+      backgroundColor: Color.textLight,
+      marginVertical: Spacing.small4,
     },
   });

@@ -17,7 +17,6 @@ export const styles = StyleSheet.create({
   name: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
-    marginBottom: Spacing.small3,
   },
   info: {
     fontSize: FontSizes.fontSmall4,
