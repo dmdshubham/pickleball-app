@@ -31,6 +31,7 @@ import TitleWithShowAll from './NearbyTab/components/TitleWithShowAll';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import GamePendingInvites from './GamePendingInvites';
 import GameList from './UpcomingGames';
+import MyHostedGames from './MyHostedGames';
 
 const HomeFeedNew = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.Nearby');
@@ -42,6 +43,7 @@ const HomeFeedNew = () => {
   const [userStatus, setUserStatus] = useState<string>('');
   const { getData } = useGetAvailableTime();
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [activeTabIndex, setActiveTabIndex] = useState(0);
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -103,6 +105,10 @@ const HomeFeedNew = () => {
     });
   };
 
+  const onTabChanges = () => {
+    setActiveTabIndex(1);
+  };
+
   const checkSetStatus = () => {
     return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
   };
@@ -160,20 +166,25 @@ const HomeFeedNew = () => {
               contentContainerStyle={styles.scrollContainerStyle}
               showsVerticalScrollIndicator={false}
               // stickyHeaderIndices={[0]} // TODO: will enable if required
-              >
+            >
               <View style={styles.headerStyle}>
-                <Chips data={homeFeedTabs} />
+                <Chips
+                  data={homeFeedTabs}
+                  handleClick={onTabChanges}
+                  activeTab={activeTabIndex}
+                />
               </View>
-              <View >
-              <FreeGameView />
-              <TitleWithShowAll title={'Labels.homeFeed.ThreeDaySchedule'} />
-              <GameList />
-              <TitleWithShowAll title={'Labels.homeFeed.MyHostedGames'} />
-              <HomeAdBanner />
-              <AdvertiseView />
-             
-              <TitleWithShowAll title={'Labels.homeFeed.MyPendingInvites'} />
-              <GamePendingInvites />
+              <View style={styles.homeContainer}>
+                <FreeGameView />
+                <TitleWithShowAll title={'Labels.homeFeed.ThreeDaySchedule'} />
+                <GameList />
+                <TitleWithShowAll title={'Labels.homeFeed.MyHostedGames'} />
+                <MyHostedGames />
+                <HomeAdBanner />
+                <AdvertiseView />
+                <TitleWithShowAll title={'Labels.homeFeed.MyPendingInvites'} />
+                <GamePendingInvites />
+                <View style={styles.bottomView} />
               </View>
             </ScrollView>
           </View>

@@ -11,6 +11,7 @@ export const LightTheme = {
   colors: {
     ...NavigationDefaultTheme.colors,
     background: Color.white,
+    homeBackground: Color.homeBackground,
     text: Color.black,
     primary: Color.iris,
     linkColor: Color.iris,
@@ -38,6 +39,7 @@ export const DarkTheme = {
   colors: {
     ...NavigationDarkTheme.colors,
     background: Color.chineseBlack,
+    homeBackground: Color.chineseBlack,
     text: Color.white,
     primary: Color.arcticLime,
     linkColor: Color.arcticLime,

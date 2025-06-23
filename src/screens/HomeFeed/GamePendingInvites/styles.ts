@@ -4,6 +4,7 @@ import { StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
     container: {
       flex: Spacing.xSmall1,
-      padding: Spacing.medium4,
+      paddingHorizontal: Spacing.medium4,
+      paddingBottom: Spacing.small4
     },
   });
