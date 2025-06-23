@@ -12,6 +12,7 @@ import {
   Spacing,
 } from '../../constants/common';
 import Text from '../Text';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 export interface CheckBoxProp {
   title?: string | JSX.Element;
@@ -24,34 +25,37 @@ export interface CheckBoxProp {
   checkboxStyle?: ViewStyle;
 }
 
-const RNCheckBox = (checkBox: CheckBoxProp) => (
-  <View style={styles.checkboxContainer}>
-    <CheckBox
-      value={checkBox?.value}
-      boxType="square"
-      onValueChange={(selected: boolean) => {
-        if (typeof checkBox.title === 'string') {
-          checkBox.callBack(checkBox.title, selected);
-        }
-      }}
-      style={[styles.checkbox, checkBox.checkboxStyle]}
-      tintColors={{ true: Color.iris, false: Color.lightGrey }}
-      onCheckColor={Color.iris}
-      onTintColor={Color.iris}
-    />
-    {typeof checkBox?.title === 'string' ? (
-      <View style={styles.label}>
-        <Text
-          content={checkBox?.title}
-          fontFamily={Fonts.sfProRegular}
-          fontSize={FontSizes.fontSmall2}
-        />
-      </View>
-    ) : (
-      checkBox?.title
-    )}
-  </View>
-);
+const RNCheckBox = (checkBox: CheckBoxProp) => {
+  const { theme } = useTheme();
+  return (
+    <View style={styles.checkboxContainer}>
+      <CheckBox
+        value={checkBox?.value}
+        boxType="square"
+        onValueChange={(selected: boolean) => {
+          if (typeof checkBox.title === 'string') {
+            checkBox.callBack(checkBox.title, selected);
+          }
+        }}
+        style={[styles.checkbox, checkBox.checkboxStyle]}
+        tintColors={{ true: theme.colors.primary, false: Color.lightGrey }}
+        onCheckColor={theme.colors.primary}
+        onTintColor={theme.colors.primary}
+      />
+      {typeof checkBox?.title === 'string' ? (
+        <View style={styles.label}>
+          <Text
+            content={checkBox?.title}
+            fontFamily={Fonts.sfProRegular}
+            fontSize={FontSizes.fontSmall2}
+          />
+        </View>
+      ) : (
+        checkBox?.title
+      )}
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
   checkboxContainer: {
