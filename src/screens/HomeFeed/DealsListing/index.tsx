@@ -1,6 +1,6 @@
 import React, { ReactNode, useState } from 'react';
 import { FlatList, Linking, TextStyle, ViewStyle } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import PurchaseCard from './PurchaseCard/PurchaseCard';
 import { PickleballCentral } from '@assets/images';
 import Text from '@components/Text';
@@ -14,9 +14,13 @@ import { Labels } from '@constants/labels';
 import TouchableOpacity from '@components/Touchable';
 import { Links } from '@constants/links';
 import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const DealsListing = ({ deals, handleLoadMore }) => {
   const [listData, setListData] = useState(deals);
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const openOfferDetails = item => {
     const link = item['Product URL'];
@@ -85,6 +89,8 @@ export const dealHeader = ({
   style?: ViewStyle;
   titleStyle?: TextStyle;
 }) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   if (!listData.length) {
     return null;
   }
