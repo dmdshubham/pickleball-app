@@ -31,27 +31,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontSize: FontSizes.fontSmall4,
       marginTop: Spacing.small2,
     },
-    organizerRow: {
-      flexDirection: FlexDirection.row,
-      alignItems: Alignment.center,
-      marginTop: Spacing.small2,
-    },
-    avatar: {
-      width: Height.height24,
-      height: Height.height24,
-      borderRadius: BorderRadius.medium2,
-      marginRight: Spacing.small4,
-    },
-    avatarPlaceholder: {
-      width: Height.height24,
-      height: Height.height24,
-      borderRadius: BorderRadius.medium2,
-      backgroundColor: Color.silverSand,
-      marginRight: Spacing.small4,
-    },
-    organizerName: {
-      fontSize: FontSizes.fontSmall4,
-    },
+
     locationRow: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
@@ -62,6 +42,28 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     location: {
       fontSize: FontSizes.fontSmall4,
+    },
+    playerCountContainer: {
+      flexDirection: FlexDirection.row,
+      flex: Spacing.xSmall1,
+      alignItems: Alignment.center,
+    },
+    playerCount: {
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+      color: theme.colors.primary,
+      marginRight: Spacing.small2,
+    },
+    playingStatus: {
+      fontSize: FontSizes.fontSmall4,
+      fontFamily: Fonts.interRegular,
+      color: theme.colors.text,
+    },
+    rowContainer: {
+      flexDirection: FlexDirection.row,
+    },
+    smallMarginTop: {
+      marginTop: Spacing.small2,
     },
   });
   

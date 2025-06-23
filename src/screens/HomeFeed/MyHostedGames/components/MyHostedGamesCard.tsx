@@ -23,6 +23,15 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
 
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
+
+  const playerCountView = (playerCount: any, playingStatus: string) => {
+    return (
+      <View style={styles.playerCountContainer}>
+        <Text content={playerCount} style={styles.playerCount} />
+        <Text content={playingStatus} style={styles.playingStatus} />
+      </View>
+    );
+  };
   return (
     <View style={[globalStyles.cardBorder, globalStyles.cardStyle]}>
       <Text style={styles.title} content={name} numberOfLines={1} />
@@ -31,28 +40,15 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
         content={getTimeWithCurrentTimeZone(dateTimeStart)}
       />
       <View style={globalStyles.divider} />
-      {(ratingRangeFrom > -1 || ratingRangeTo > -1) && (
-        <Text
-          style={styles.rating}
-          content={`${ratingRangeFrom > -1 ? ratingRangeFrom.toFixed(3) : '—'} - ${ratingRangeTo > -1 ? ratingRangeTo.toFixed(3) : '—'}`}
-        />
-      )}
-      {(organizerFirstName || organizerLastName) && (
-        <View style={styles.organizerRow}>
-          {organizerProfileImage ? (
-            <Image
-              source={{ uri: organizerProfileImage }}
-              style={styles.avatar}
-            />
-          ) : (
-            <View style={styles.avatarPlaceholder} />
-          )}
-          <Text
-            style={styles.organizerName}
-            content={`${organizerFirstName} ${organizerLastName}`}
-          />
-        </View>
-      )}
+      <View style={styles.rowContainer}>
+        {/* Using dummy value for now */}
+        {playerCountView(2, 'Labels.setStatus.playing')}
+        {playerCountView(4, 'Labels.setStatus.Not_Playing')}
+      </View>
+      <View style={[styles.rowContainer, styles.smallMarginTop]}>
+        {playerCountView(6, 'Labels.setStatus.waitList')}
+        {playerCountView(8, 'Labels.setStatus.noReply')}
+      </View>
       <View style={globalStyles.divider} />
       {locationDescription ? (
         <View style={styles.locationRow}>
