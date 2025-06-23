@@ -23,6 +23,10 @@ export const LightTheme = {
     headerBackground: Color.lightGrayHeader,
     title: Color.black,
     subTitle: Color.greyDim,
+    safeAreaViewBackground: Color.white,
+    userProfileLocationTxt: Color.greyDim,
+    duprRatingBackground: Color.lotion,
+    locationBorderColor: Color.lightThemeDivider,
   },
 };
 
@@ -43,5 +47,9 @@ export const DarkTheme = {
     headerBackground: Color.chineseBlack,
     title: Color.white,
     subTitle: Color.lightWhite,
+    safeAreaViewBackground: Color.jetBlack,
+    userProfileLocationTxt: Color.lightGrey,
+    duprRatingBackground: Color.shadedGray,
+    locationBorderColor: Color.dimGray,
   },
 };
