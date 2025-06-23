@@ -55,7 +55,7 @@ export const DarkTheme = {
     subHeading: Color.white,
     iconColor: Color.white,
     advertiseColor: Color.chineseBlack,
-    advertiseColor2: Color.iris,
+    advertiseColor2: Color.americanOrange,
     advertiseColor3: Color.white,
     tabIconColor: Color.white,
     deviderLine: Color.textLight,
