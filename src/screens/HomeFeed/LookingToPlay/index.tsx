@@ -112,7 +112,7 @@ const LookingToPlay = ({
   // Reset filter on screen change.
   useEffect(() => {
     if (!isLocationFetching) {
-      getFilteredPlayerLookingToPlay(CountInt.count1, true);
+      getFilteredPlayerLookingToPlay(CountInt.count1, false);
     }
   }, [isFriendsLookingToPlay, isLocationFetching]);
 

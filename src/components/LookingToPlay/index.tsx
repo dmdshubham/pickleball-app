@@ -2,8 +2,10 @@ import BlackBatIcon from '@assets/images/blackBatIcon';
 import { Color } from '@constants/common';
 import { View } from 'react-native';
 import { styles } from './styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const LookingToPlay = ({ extraStyle }: { extraStyle?: object }) => {
+  const { theme } = useTheme();
   return (
     <View
       style={[
@@ -11,7 +13,7 @@ const LookingToPlay = ({ extraStyle }: { extraStyle?: object }) => {
         { backgroundColor: Color.americanOrange },
         extraStyle,
       ]}>
-      <BlackBatIcon />
+      <BlackBatIcon color={theme.colors.background} />
     </View>
   );
 };

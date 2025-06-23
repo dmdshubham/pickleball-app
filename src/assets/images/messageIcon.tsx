@@ -14,7 +14,7 @@ function MessageIcon(props) {
         fillRule="evenodd"
         clipRule="evenodd"
         d="M13.984 14.186a4 4 0 004-4v-5.83a4 4 0 00-4-4H4.016a4 4 0 00-4 4v5.83a4 4 0 003.935 4v3.457l3.385-3.457h6.648z"
-        fill="#fff"
+        fill={props?.color ?? '#fff'}
       />
     </Svg>
   );
