@@ -2355,15 +2355,18 @@ export const notificationSettingsListData: NotificationSettingListProps[] = [
 ];
 
 export const homeFeedTabs = [
-  { label: 'News', route: 'NewsScreen' },
-  { label: 'Deals', route: 'DealsScreen' },
-  { label: 'Events', route: 'EventsScreen' },
-  { label: 'My Games', route: 'MyGamesScreen' },
-  { label: 'My Invites', route: 'MyInvitesScreen' },
-  { label: 'My Schedule', route: 'MyScheduleScreen' },
-  { label: 'All Games', route: 'AllGames' },
-  { label: 'All Courts & Clubs ', route: 'ClubsNCourts' },
-  { label: 'Looking To Play', route: 'LookingToPlay' },
-  { label: 'Find Friends', route: 'FinFriendds' },
+  { id: 1, label: 'News', route: 'NewsScreen' },
+  { id: 2, label: 'Deals', route: 'DealsScreen' },
+  { id: 3, label: 'Events', route: 'EventsScreen' },
+  { id: 4, label: 'My Games', route: 'MyGamesScreen' },
+  { id: 5, label: 'My Invites', route: 'MyInvitesScreen' },
+  { id: 6, label: 'My Schedule', route: 'MyScheduleScreen' },
+];
 
+export const gameInviteTabs = [
+  { id: 1, label: 'Selected', route: 'Selected' },
+  { id: 2, label: 'Pickleball.com', route: 'Pickleball.com' },
+  { id: 3, label: 'Phone', route: 'Phone' },
+  { id: 4, label: 'Friends', route: 'Friends' },
+  { id: 5, label: 'Private Groups', route: 'Private Groups' },
 ];
