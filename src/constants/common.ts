@@ -96,6 +96,7 @@ export enum Color {
   swipeGreen = '#087443',
   swipeRed = '#BC1B06',
   greyDim = '#414651',
+  purpleLight = '#E9D7FE',
 }
 
 export enum POSITION {
