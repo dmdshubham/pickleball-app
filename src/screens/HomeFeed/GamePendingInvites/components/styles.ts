@@ -22,11 +22,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.workSansMedium
     },
-    divider: {
-      height: Spacing.xSmall1,
-      backgroundColor: Color.textLight,
-      marginVertical: Spacing.small4,
-    },
     dateTime: {
       fontSize: FontSizes.fontSmall4,
       fontFamily: Fonts.workSansRegular,
@@ -39,7 +34,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     organizerRow: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
-      marginTop: Spacing.small4,
+      marginTop: Spacing.small2,
     },
     avatar: {
       width: Height.height24,
