@@ -25,6 +25,9 @@ export const LightTheme = {
     subTitle: Color.greyDim,
     subHeading: Color.aquaMarine1,
     iconColor: Color.chineseBlack,
+    advertiseColor: Color.lavenderBlue,
+    advertiseColor2: Color.lightSalmonPink,
+    advertiseColor3: Color.skyBlue,
   },
 };
 
@@ -47,5 +50,8 @@ export const DarkTheme = {
     subTitle: Color.lightWhite,
     subHeading: Color.white,
     iconColor: Color.white,
+    advertiseColor: Color.chineseBlack,
+    advertiseColor2: Color.iris,
+    advertiseColor3: Color.white,
   },
 };

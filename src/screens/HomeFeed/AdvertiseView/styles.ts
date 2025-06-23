@@ -17,6 +17,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.medium2,
     backgroundColor: Color.chineseBlack,
     flexDirection: FlexDirection.row,
+    justifyContent: Alignment.center,
     alignItems: Alignment.center,
     paddingVertical: Spacing.small4,
     marginVertical: Spacing.medium2,
@@ -29,7 +30,7 @@ export const styles = StyleSheet.create({
     width: Percentages.percent35,
   },
   text: {
-    marginLeft: Percentages.percent10,
+    marginLeft: Spacing.medium2,
     fontFamily: Fonts.workSansMedium,
     fontSize: isiOS ? FontSizes.fontSmall5 : FontSizes.fontSmall3,
     lineHeight: Spacing.large3,
