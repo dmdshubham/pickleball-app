@@ -515,7 +515,7 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     yelloCircle: {
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
-      backgroundColor: Color.arcticLime,
+      backgroundColor: theme.colors.primary,
       width: Dimension.xSmall3,
       height: Dimension.xSmall3,
       borderRadius: Dimension.medium1 / 2,
