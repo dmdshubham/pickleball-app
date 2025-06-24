@@ -37,8 +37,11 @@ export const LightTheme = {
     tabIconColor: Color.lightGray,
     deviderLine: Color.textLight,
     chineseText: Color.lightBlack,
+    loaderColor: Color.white,
+    emptyListBackground: ColorPalette.primaryL100,
+    buttonTitle: Color.white,
     cardBackground: Color.lotion,
-    buttonText: Color.white
+    buttonText: Color.white,
   },
 };
 
@@ -73,7 +76,10 @@ export const DarkTheme = {
     tabIconColor: Color.white,
     deviderLine: Color.textLight,
     chineseText: Color.white,
+    loaderColor: Color.white,
+    emptyListBackground: Color.chineseBlack2,
+    buttonTitle: Color.black,
     cardBackground: Color.greyDark,
-    buttonText: Color.black
+    buttonText: Color.black,
   },
 };

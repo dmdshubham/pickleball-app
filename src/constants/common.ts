@@ -205,6 +205,7 @@ export enum Spacing {
   spacing156 = 156,
   spacing198 = 198,
   spacing235 = 235,
+  spacing350 = 350,
   spacing550 = 550,
   spacingPoint2 = 0.2,
   spacingPoint4 = 0.4,

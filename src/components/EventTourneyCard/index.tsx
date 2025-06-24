@@ -1,10 +1,12 @@
 import React from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
-import styles from './styles';
+import { createStyles } from './styles';
 import { EventTourneyCardProps } from './Types';
 import Text from '@components/Text';
 import { Length, ResizeMode } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
 
 const EventTourneyCard: React.FC<EventTourneyCardProps> = ({
   logo,
@@ -17,14 +19,27 @@ const EventTourneyCard: React.FC<EventTourneyCardProps> = ({
   onPress = () => {},
   customStyle = {},
 }) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const EventTourneyStyles = createStylesEvent(theme);
   return (
     <TouchableOpacity
-      style={[globalStyles.cardBorder, styles.card, customStyle]}
+      style={[
+        globalStyles.cardBorder,
+        styles.card,
+        EventTourneyStyles.listItemStyle,
+        customStyle,
+      ]}
       onPress={onPress}>
-      <View style={[styles.imageView, imageViewStyle]}>
+      <View
+        style={[
+          styles.imageView,
+          EventTourneyStyles.imageViewStyle,
+          imageViewStyle,
+        ]}>
         <Image
           source={{ uri: logo }}
-          style={[styles.logo, logoStyle]}
+          style={[styles.logo, EventTourneyStyles.itemBannerStyle, logoStyle]}
           resizeMode={ResizeMode.contain}
         />
       </View>
