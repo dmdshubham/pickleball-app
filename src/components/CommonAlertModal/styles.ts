@@ -18,7 +18,7 @@ import { DarkTheme, LightTheme } from '@styles/theme/theme';
 export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
   StyleSheet.create({
     alertText: {
-      color: Color.white,
+      color: theme.colors.textActive,
       fontFamily: Fonts.workSansSemiBold,
       fontSize: FontSizes.fontMedium3,
       lineHeight: Spacing.large3,
