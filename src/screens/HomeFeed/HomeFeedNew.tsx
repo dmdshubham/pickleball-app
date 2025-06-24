@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { RefreshControl, ScrollView, View } from 'react-native';
 import { createStyles } from './styles';
 import TopBar from '@components/TopBar';
-import { HOME_FEED } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
@@ -22,7 +21,7 @@ import globalStyles from '@styles/globalStyles';
 import { getStatusNameById } from '@utils/commonUtils';
 import { useSchedule } from '@redux/hooks/useSchedule';
 import { useGetZones } from '@redux/hooks/useGetZones';
-import Chips from '@components/Chips';
+import Chips, { CardItem } from '@components/Chips';
 import { homeFeedTabs } from '../../data/DummyDataList';
 import FreeGameView from './UpcomingGames/CreateNewGameView';
 import HomeAdBanner from './HomeAdBanner';
@@ -32,24 +31,30 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import GamePendingInvites from './GamePendingInvites';
 import GameList from './UpcomingGames';
 import MyHostedGames from './MyHostedGames';
+import NewsTab from './NewsTab';
+import DealsTab from './DealsTab';
+import { Timeout } from '@constants/common';
+import Header from '@components/Header';
+import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
 
 const HomeFeedNew = () => {
-  const [tabName, setTab] = useState('Labels.homeFeed.Nearby');
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
   const status = useSelector(
     (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
   );
   const { getStatus } = useUserStatus();
   const [userStatus, setUserStatus] = useState<string>('');
-  const { getData } = useGetAvailableTime();
+  const [selectedTab, setSelectedTab] = useState<number>(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [activeTabIndex, setActiveTabIndex] = useState(0);
+  const { getData } = useGetAvailableTime();
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
-  const { themeMode, setThemeMode, theme } = useTheme();
+  const { theme } = useTheme();
+
+  const EventTourneyStyles = createStylesEvent(theme);
 
   const styles = createStyles(theme);
 
@@ -81,13 +86,6 @@ const HomeFeedNew = () => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
 
-  const tabItemPress = (itemName: string) => {
-    setTab(itemName);
-    amplitudeTrackEvent(`${itemName} clicked`, userProps, {
-      screenName: HOME_FEED,
-    });
-  };
-
   const navigateMyAccount = () => {
     if (checkSetStatus()) {
       setShowGuestModal(true);
@@ -103,10 +101,6 @@ const HomeFeedNew = () => {
     amplitudeTrackEvent(amplitudeEvents.USER_PROFILE, userProps, {
       screenName: screen.USER_PROFILE,
     });
-  };
-
-  const onTabChanges = () => {
-    setActiveTabIndex(1);
   };
 
   const checkSetStatus = () => {
@@ -133,6 +127,13 @@ const HomeFeedNew = () => {
     }
   };
 
+  const handleClick = (item: CardItem) => {
+    setSelectedTab(item.id);
+    amplitudeTrackEvent(`${item.label} clicked`, userProps, {
+      screenName: screen.HOME_FEED,
+    });
+  };
+
   const shouldContentScroll = () => {
     return true;
   };
@@ -142,7 +143,35 @@ const HomeFeedNew = () => {
       setIsRefreshing(true);
       setTimeout(() => {
         setIsRefreshing(false);
-      }, 1000);
+      }, Timeout.timeout1Sec);
+    }
+  };
+
+  const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
+    return (
+      <View style={styles.homeContainer}>
+        <FreeGameView />
+        <TitleWithShowAll title={'Labels.homeFeed.ThreeDaySchedule'} />
+        <GameList />
+        <TitleWithShowAll title={'Labels.homeFeed.MyHostedGames'} />
+        <MyHostedGames />
+        <HomeAdBanner />
+        <AdvertiseView />
+        <TitleWithShowAll title={'Labels.homeFeed.MyPendingInvites'} />
+        <GamePendingInvites />
+        <View style={styles.bottomView} />
+      </View>
+    );
+  };
+
+  const renderHomeFeedTabs = () => {
+    switch (selectedTab) {
+      case 1:
+        return <NewsTab isRefreshing={isRefreshing} />;
+      case 2:
+        return <DealsTab isRefreshing={isRefreshing} />;
+      default:
+        return <HomeTab isRefreshing={isRefreshing} />;
     }
   };
 
@@ -166,26 +195,33 @@ const HomeFeedNew = () => {
               contentContainerStyle={styles.scrollContainerStyle}
               showsVerticalScrollIndicator={false}
               // stickyHeaderIndices={[0]} // TODO: will enable if required
-            >
-              <View style={styles.headerStyle}>
-                <Chips
-                  data={homeFeedTabs}
-                  handleClick={onTabChanges}
-                  activeTab={activeTabIndex}
+              refreshControl={
+                shouldContentScroll() ? (
+                  <RefreshControl
+                    refreshing={isRefreshing}
+                    onRefresh={onRefresh}
+                    tintColor={theme.colors.loaderColor}
+                    colors={[theme.colors.loaderColor]}
+                  />
+                ) : null
+              }>
+              {selectedTab !== 1 && selectedTab !== 2 ? (
+                <View style={styles.headerStyle}>
+                  <Chips
+                    data={homeFeedTabs}
+                    handleClick={handleClick}
+                    activeTab={selectedTab}
+                  />
+                </View>
+              ) : (
+                <Header
+                  goBack={() => setSelectedTab(0)}
+                  title={'Buttons.BACK'}
+                  titleStyle={EventTourneyStyles.headerTitle}
+                  containerStyle={EventTourneyStyles.headerContainer}
                 />
-              </View>
-              <View style={styles.homeContainer}>
-                <FreeGameView />
-                <TitleWithShowAll title={'Labels.homeFeed.ThreeDaySchedule'} />
-                <GameList />
-                <TitleWithShowAll title={'Labels.homeFeed.MyHostedGames'} />
-                <MyHostedGames />
-                <HomeAdBanner />
-                <AdvertiseView />
-                <TitleWithShowAll title={'Labels.homeFeed.MyPendingInvites'} />
-                <GamePendingInvites />
-                <View style={styles.bottomView} />
-              </View>
+              )}
+              {renderHomeFeedTabs()}
             </ScrollView>
           </View>
         );
