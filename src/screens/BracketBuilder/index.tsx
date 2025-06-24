@@ -46,7 +46,7 @@ const BracketBuilder = () => {
     }
     switch (item?.title) {
       case BracketBuilderEnum.MY_PICKUP_GAMES:
-        navigate(screens.MY_GAMES);
+        navigate(screens.GAME_TIER);
         break;
       case BracketBuilderEnum.RECORD_A_GAME:
         navigate(screens.SELECT_FORMAT, {

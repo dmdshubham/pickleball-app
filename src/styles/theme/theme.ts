@@ -20,7 +20,7 @@ export const LightTheme = {
     contactListText: Color.chineseBlack,
     searchInputBackground: ColorPalette.primaryL50,
     arrowColor: Color.dimGray,
-    headerBackground: Color.lightGrayHeader,
+    headerBackground: Color.white,
     title: Color.black,
     subTitle: Color.greyDim,
     subHeading: Color.aquaMarine1,
@@ -31,6 +31,8 @@ export const LightTheme = {
     tabIconColor: Color.lightGray,
     deviderLine: Color.textLight,
     chineseText: Color.lightBlack,
+    cardBackground: Color.lotion,
+    buttonText: Color.white
   },
 };
 
@@ -59,5 +61,7 @@ export const DarkTheme = {
     tabIconColor: Color.white,
     deviderLine: Color.textLight,
     chineseText: Color.white,
+    cardBackground: Color.greyDark,
+    buttonText: Color.black
   },
 };
