@@ -2,7 +2,7 @@ import * as React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 interface SettingIconProps extends SvgProps {
-  pathFill: string;
+  pathFill?: string;
 }
 
 function SettingIcon({ pathFill, ...props }: SettingIconProps) {

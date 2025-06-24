@@ -97,7 +97,7 @@ const Account = () => {
       itemName: 'Labels.myAccount.deleteMyAccount',
     },
     {
-      icon: <SettingIcon pathFill={theme.colors.primary} />,
+      icon: <SettingIcon color={theme.colors.primary} />,
       itemName: 'Labels.myAccount.appSettings',
     },
   ];

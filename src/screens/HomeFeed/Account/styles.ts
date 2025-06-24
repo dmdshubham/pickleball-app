@@ -15,8 +15,7 @@ import {
 } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import { Overflow } from '@enums/ENUM';
-import { DarkTheme } from '@react-navigation/native';
-import { LightTheme } from '@styles/theme/theme';
+import { LightTheme, DarkTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
