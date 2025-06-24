@@ -114,7 +114,8 @@
     "CURRENT": "Current",
     "SAVED": "Saved",
     "SAVE_COURT_SETTING": "Save court settings",
-    "COPY_INVITE": "Copy Invite"
+    "COPY_INVITE": "Copy Invite",
+    "OPEN_SETTINGS": "Open Settings"
   },
 
   "Placeholders": {
@@ -184,7 +185,8 @@
       "comingSoonDesc": "Exciting updates are on the way! Stay tuned for something new.",
       "textAlerts": "Text Alerts",
       "createNewGame": "Create a new game",
-      "getReadyForMatch": "Get ready for a pickleball match 🎉"
+      "getReadyForMatch": "Get ready for a pickleball match 🎉",
+      "allowAccessToContacts": "Allow access to your contacts to see your contacts."
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -722,8 +724,8 @@
       "friends": "Friends",
       "searchFriends": "Search Friends",
       "myGroups": "My Groups",
-      "alreadyMuteUser":"This user is already mute do you want to unmute?",
-      "muteUser":"Are you sure you want to mute this user?"
+      "alreadyMuteUser": "This user is already mute do you want to unmute?",
+      "muteUser": "Are you sure you want to mute this user?"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -1005,7 +1007,7 @@
       "P%": "P%",
       "WL": "W-L",
       "EA": "E-A",
-      "CPts":"C-Pts"
+      "CPts": "C-Pts"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1138,8 +1140,10 @@
       "minimumPlayers": "Each pool must have at least {{players}} players",
       "minimumTwoPlayerRequired": "Each pool must have at least 2 players for this game.",
       "minimumFourPlayerRequired": "Each pool must have at least 4 players for this game.",
-      "noGroupToShowYet": "No group to show yet",
-      "noFriendsToShowYet": "No friends to show yet",
+      "noGroupToShowYet": "No private groups available yet",
+      "noContactToShowYet": "No contacts found. To see your contacts, please allow access.",
+      "noSelectedToShowYet": "There is no selected players",
+      "noFriendsToShowYet": "No friends here just yet",
       "invite": "Invite",
       "friendInvited": "Invited",
       "wantToPlayPublicGame": "This is a public pickup game. Do you want to play?",

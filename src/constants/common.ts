@@ -96,6 +96,7 @@ export enum Color {
   swipeGreen = '#087443',
   swipeRed = '#BC1B06',
   greyDim = '#414651',
+  lavenderBlue = '#D3CCF0',
   purpleLight = '#E9D7FE',
 }
 
@@ -502,6 +503,7 @@ export enum Width {
   width30 = 30,
   width35 = 35,
   width40 = 40,
+  width48 = 48,
   width50 = 50,
   width60 = 60,
   width76 = 76,

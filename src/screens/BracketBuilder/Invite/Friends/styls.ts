@@ -6,10 +6,11 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Percentages,
   Spacing,
   Thickness
 } from '@constants/common';
-import { rh } from '@utils/commonUtils';
+import { rh, rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -45,6 +46,15 @@ export const styles = StyleSheet.create({
   },
   sendInviteButton: {
     marginTop: rh(Spacing.medium1),
+  },
+  enableBtnContainer:{
+    flexDirection: FlexDirection.row,
+    justifyContent:Alignment.flex_end,
+    width:Percentages.hundred,
+    alignItems:Alignment.center
+  },
+  buttonStyle:{
+    paddingVertical:rw(Spacing.small3), paddingHorizontal: rw(Spacing.medium1), height: 'auto'
   },
  
 });

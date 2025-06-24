@@ -1,0 +1,29 @@
+export interface GroupListProps {
+  groupImage: string;
+  groupName: string;
+  playerCount: number;
+  checked: boolean;
+  disabled?: boolean;
+  onToggle: () => void;
+}
+export interface PhoneUserProps {
+  name: string;
+  email: string;
+  phone: string;
+  checked: boolean;
+  disabled?: boolean;
+  onToggle: () => void;
+}
+export interface PickleBallUserProps {
+  profileUrl: string;
+  name: string;
+  phone?: string;
+  city?: string;
+  ratingDoubles?: string;
+  ratingSingles?: string;
+  ratingSkinnySingles?: string;
+  checked: boolean;
+  disabled?: boolean;
+  onToggle: () => void;
+  onPress?: () => void;
+}
