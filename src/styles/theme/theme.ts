@@ -46,6 +46,8 @@ export const LightTheme = {
     buttonTitle: Color.white,
     cardBackground: Color.lotion,
     buttonText: Color.white,
+    locationBg:Color.lightGrey2,
+
   },
 };
 
@@ -89,5 +91,7 @@ export const DarkTheme = {
     buttonTitle: Color.black,
     cardBackground: Color.greyDark,
     buttonText: Color.black,
+    locationBg:Color.greyDark,
+
   },
 };
