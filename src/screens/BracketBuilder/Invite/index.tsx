@@ -45,7 +45,7 @@ import QrCodeModal from './QrCodeModal';
 import CrossIcon from '@assets/images/cross';
 import TouchableOpacity from '@components/Touchable';
 import { Buttons, Labels } from '@constants/labels';
-import Button from '@components/Button';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const InviteFriendsGroupContact = () => {
   const { t } = useTranslation();
@@ -80,6 +80,7 @@ const InviteFriendsGroupContact = () => {
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [selectedTab, setSelectedTab] = useState(1);
   const { generateTinyUrl, shareUrl } = useTinyUrl();
+
   const {
     joinGameStatus,
     loading: inviteLoading,
@@ -145,7 +146,7 @@ const InviteFriendsGroupContact = () => {
     setSelectedTab(item?.id);
   };
   return (
-    <SafeAreaView style={styles.safeAreaContianer}>
+    <CommonSafeAreaView style={styles.safeAreaContianer}>
       {inviteLoading && (
         <ActivityIndicatorComponent withModal={true} visible={inviteLoading} />
       )}
@@ -178,7 +179,7 @@ const InviteFriendsGroupContact = () => {
 
           <InviteTabSwitcher
             selectedTab={selectedTab}
-            userId={'1'}
+            userId={userData?.uuid}
             gameId={gameId}
             gameDayId={gameDayId}
           />
@@ -219,7 +220,7 @@ const InviteFriendsGroupContact = () => {
           </CommonAlertModal>
         </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

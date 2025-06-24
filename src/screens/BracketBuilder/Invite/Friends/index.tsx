@@ -263,7 +263,7 @@ const InviteFriends: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
           title={Buttons.SAVE}
           role={ButtonRole.primary}
           onPress={() => {}}
-          titleStyle={{ color: Color.white }}
+          titleStyle={friendListStyles.textColor}
         />
       </View>
     </CommonSafeAreaView>

@@ -2,14 +2,12 @@ import { StyleSheet } from 'react-native';
 import {
   Alignment,
   BorderRadius,
-  Color,
   Flex,
   FlexDirection,
   Fonts,
   FontSizes,
   FontWeight,
   Height,
-  Opacity,
   Percentages,
   Spacing,
   Width,
@@ -32,7 +30,6 @@ export const groupListStyles = StyleSheet.create({
     height: Height.height40,
     borderRadius: BorderRadius.large4,
     marginRight: Spacing.medium2,
-    backgroundColor: Color.greyDark,
   },
   groupName: {
     marginLeft: Spacing.small1,
@@ -47,7 +44,6 @@ export const phoneUserStyles = StyleSheet.create({
     justifyContent: Alignment.space_between,
     paddingVertical: Spacing.medium1,
     paddingHorizontal: Spacing.medium4,
-    backgroundColor: Color.white,
   },
   infoSection: {
     flexDirection: FlexDirection.row,
@@ -59,7 +55,6 @@ export const phoneUserStyles = StyleSheet.create({
     height: Height.height48,
     borderRadius: BorderRadius.large4,
     marginRight: Spacing.medium2,
-    backgroundColor: Color.greyDark,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     overflow: 'hidden',
@@ -104,7 +99,6 @@ export const pickleballUserStyles = StyleSheet.create({
     height: Height.height48,
     borderRadius: BorderRadius.large4,
     marginRight: Spacing.medium2,
-    backgroundColor: Color.greyDark,
   },
   userInfoContainer: {
     flex: Flex.flex1,

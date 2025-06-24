@@ -3,7 +3,6 @@ import {
   Alignment,
   BorderRadius,
   BorderWidth,
-  Color,
   Dimension,
   FlexDirection,
   Fonts,
@@ -24,12 +23,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     headerTitle: {
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium3,
-      color: Color.white,
       marginLeft: Spacing.large2,
     },
     borderStyle: {
       height: Spacing.xSmall1,
-      backgroundColor: Color.dimGray,
       width: Percentages.hundred,
       marginLeft: Percentages.percent18,
     },
@@ -46,29 +43,24 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginRight: Spacing.medium4,
       marginLeft: Spacing.medium3,
       borderWidth: Thickness.small2,
-      borderColor: Color.white,
     },
     userInfoContainer: {
       flex: Spacing.xSmall1,
     },
     username: {
       fontSize: FontSizes.fontMedium5,
-      color: Color.white,
       fontFamily: Fonts.workSansMedium,
     },
     cityDetail: {
       fontSize: FontSizes.fontSmall4,
-      color: Color.white,
       fontFamily: Fonts.workSansMedium,
     },
     searchName: {
       fontSize: FontSizes.fontMedium1,
-      color: Color.dimGray,
       fontFamily: Fonts.interRegular,
     },
     role: {
       fontSize: FontSizes.fontSmall4,
-      color: Color.lightGrey,
       fontFamily: Fonts.sfProRegular,
     },
     moreOptionsButton: {
@@ -80,7 +72,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: BorderRadius.medium4,
       paddingVertical: rw(Spacing.large3),
       paddingHorizontal: rw(Spacing.large2),
-      backgroundColor: Color.greyDark,
     },
     scanQRButton: {
       marginTop: rh(Spacing.medium1),
@@ -99,7 +90,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       borderWidth: BorderWidth.small1,
-      borderColor: Color.shadowGray,
       height: Spacing.xxxLarge3,
       alignItems: Alignment.center,
       marginTop: Spacing.small3,
@@ -146,5 +136,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width:Percentages.hundred,
       alignItems:Alignment.center
     },
+    textColor:{
+      color:theme.colors.background
+    }
    
   });

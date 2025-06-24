@@ -113,4 +113,15 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width:Percentages.hundred,
       alignItems:Alignment.center
     },
+    textColor:{
+      color:theme.colors.background
+    },
+    separator: {
+      height: Spacing.xSmall1,
+      backgroundColor: theme.colors.border,
+    },
+    buttonStyle:{
+      width:Percentages.percent50,
+      color: Color.white
+    },
   });

@@ -19,6 +19,7 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
   onToggle,
   onPress,
 }) => {
+  const ratingsText = `D: ${ratingDoubles || '-'}  S: ${ratingSingles || '-'}  SS: ${ratingSkinnySingles || '-'}`;
   return (
     <View style={pickleballUserStyles.userItemContainer}>
       <TouchableOpacity
@@ -43,7 +44,7 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
             />
           )}
           <Text
-            content={`D: ${ratingDoubles || '-'}  S: ${ratingSingles || '-'}  SS: ${ratingSkinnySingles || '-'}`}
+            content={ratingsText}
             fontFamily={Fonts.workSansRegular}
             fontSize={FontSizes.fontSmall4}
             style={pickleballUserStyles.rattingText}
