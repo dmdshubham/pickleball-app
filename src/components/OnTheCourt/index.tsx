@@ -1,11 +1,14 @@
 import UserXIcon from '@assets/images/userX';
 import { View } from 'react-native';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const OnTheCourt = ({ extraStyle }: { extraStyle?: object }) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <View style={[styles.leftIconImg, extraStyle]}>
-      <UserXIcon />
+      <UserXIcon color={theme.colors.background} />
     </View>
   );
 };

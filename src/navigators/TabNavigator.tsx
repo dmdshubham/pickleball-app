@@ -10,7 +10,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import SignUpModal from '@components/SignUpModal';
 import { Color, Position } from '../constants/common';
-import { styles } from './TabNavigatorStyle';
+import { createStyles } from './TabNavigatorStyle';
 import ExploreFeedNavigator from './ExploreFeedNavigator';
 import {
   TabFirstIcon,
@@ -28,6 +28,7 @@ import {
   setShowActionSheet,
   setShowSignupModal,
 } from '@redux/reducers/bottomTabActionSlice';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface RenderIconTypeProps {
   routeName: string;
@@ -70,7 +71,11 @@ const TabNavigator = () => {
 
     return (
       <Icon
-        color={routeName === selectedTab ? Color.arcticLime : Color.white}
+        color={
+          routeName === selectedTab
+            ? theme.colors.primary
+            : theme.colors.tabIconColor
+        }
         style={styles.centerTab}
       />
     );
@@ -96,13 +101,15 @@ const TabNavigator = () => {
       </TouchableOpacity>
     );
   };
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   return (
     <>
       <CurvedBottomBar.Navigator
         type="DOWN"
         shadowStyle={styles.shadowStyle}
-        bgColor={Color.tabBlack}
+        bgColor={theme.colors.background}
         initialRouteName={HOME_FEED}
         screenOptions={{
           headerShown: false,
@@ -116,7 +123,7 @@ const TabNavigator = () => {
               {showActionSheet ? (
                 <ActionCloseIcon />
               ) : (
-                <TabThirdIconWhite color={Color.black} />
+                <TabThirdIconWhite color={theme.colors.background} />
               )}
             </TouchableOpacity>
           </Animated.View>

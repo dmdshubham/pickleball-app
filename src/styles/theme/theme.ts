@@ -23,6 +23,17 @@ export const LightTheme = {
     headerBackground: Color.lightGrayHeader,
     title: Color.black,
     subTitle: Color.greyDim,
+    subHeading: Color.aquaMarine1,
+    iconColor: Color.chineseBlack,
+    advertiseColor: Color.lavenderBlue,
+    advertiseColor2: Color.lightSalmonPink,
+    advertiseColor3: Color.skyBlue,
+    tabIconColor: Color.lightGray,
+    deviderLine: Color.textLight,
+    dimGray:Color.dimGray,
+    transparentBlack80Percent:Color.transparentBlack80Percent,
+    arcticLime:Color.arcticLime
+
   },
 };
 
@@ -43,5 +54,15 @@ export const DarkTheme = {
     headerBackground: Color.chineseBlack,
     title: Color.white,
     subTitle: Color.lightWhite,
+    subHeading: Color.white,
+    iconColor: Color.white,
+    advertiseColor: Color.chineseBlack,
+    advertiseColor2: Color.iris,
+    advertiseColor3: Color.white,
+    tabIconColor: Color.white,
+    deviderLine: Color.textLight,
+    dimGray:Color.dimGray,
+    transparentBlack80Percent:Color.transparentBlack80Percent,
+    arcticLime:Color.arcticLime
   },
 };

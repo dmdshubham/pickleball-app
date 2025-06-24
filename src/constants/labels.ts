@@ -137,6 +137,7 @@ export const Labels = {
       },
       ' Consent is not a condition for using any of Pickleball Inc products. Msg frequency varies. Msg and data rates may apply. You can reply type HELP for help and STOP to cancel.',
     ],
+    tier1:'Tier 1'
   },
   authentication: {
     Get_Started: 'Let’s get started',

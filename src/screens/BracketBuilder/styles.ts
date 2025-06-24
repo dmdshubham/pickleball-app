@@ -21,6 +21,7 @@ import {
 } from '@constants/common';
 import { Overflow } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { rf, rh, rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 
@@ -816,173 +817,162 @@ export const editableScoreCardStyles = StyleSheet.create({
   },
 });
 
-export const playerSearchModalStyles = StyleSheet.create({
-  searchName: {
-    fontSize: FontSizes.fontLarge2,
-    fontWeight: FontWeight.medium,
-    color: Color.dimGray,
-    fontFamily: Fonts.workSansMedium,
-  },
-  searchContainer: {
-    height: Dimension.xLarge1,
-    flexDirection: FlexDirection.row,
-    backgroundColor: Color.greyDark,
-    alignItems: Alignment.center,
-    paddingHorizontal: Spacing.medium2,
-  },
-  friendsContainer: {
-    marginHorizontal: Spacing.large2,
-    marginBottom: Spacing.medium3,
-    flex: Dimension.xxxxSmall2,
-    flexDirection: FlexDirection.column,
-    justifyContent: Alignment.space_between,
-  },
-  inputContainer: {
-    width: Percentages.percent80,
-    justifyContent: Alignment.center,
-    height: Height.height30,
-  },
-  userInfoContainer: {
-    gap: Flex.flex1,
-    flex: Spacing.xSmall1,
-  },
-  username: {
-    color: Color.white,
-  },
-  searchUsername: {
-    fontSize: FontSizes.fontMedium1,
-    color: Color.white,
-    fontFamily: Fonts.workSansMedium,
-  },
-  userMobile: {
-    fontSize: FontSizes.fontSmall4,
-    color: Color.white,
-    fontFamily: Fonts.interRegular,
-  },
-  rattingView: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-  },
-  rattingText: {
-    fontSize: FontSizes.fontSmall4,
-    color: Color.white,
-    fontFamily: Fonts.interRegular,
-    marginRight: Spacing.medium2,
-    lineHeight: Spacing.large2,
-  },
-  cityDetail: {
-    fontSize: FontSizes.fontSmall4,
-    color: Color.white,
-    fontFamily: Fonts.interRegular,
-    lineHeight: Spacing.large2,
-  },
-  userItemContainer: {
-    flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_between,
-    alignItems: Alignment.center,
-    paddingVertical: Spacing.medium2,
-  },
-  avatar: {
-    height: Percentages.hundred,
-    width: Percentages.hundred,
-  },
-  searchAvatar: {
-    width: Spacing.xxxxLarge1,
-    height: Spacing.xxxxLarge1,
-    borderRadius: BorderRadius.large50,
-    marginRight: Spacing.medium1,
-    borderWidth: Thickness.small2,
-    borderColor: Color.white,
-  },
-  safeAreaStyles: {
-    flex: Flex.flex1,
-    backgroundColor: Color.jetBlack,
-  },
-  subsPlayerStyle: {
-    paddingRight: rw(Spacing.medium4),
-    paddingLeft: rw(Spacing.medium2),
-    borderRadius: BorderRadius.medium4,
-    marginVertical: rw(Spacing.medium2),
-  },
-  searchInput: {
-    fontSize: FontSizes.fontMedium1,
-    fontFamily: Fonts.interRegular,
-    color: Color.white,
-    paddingVertical: Spacing.xxSmall,
-  },
-  emptyListContainer: {
-    paddingVertical: Spacing.large3,
-  },
-  emptyListText: {
-    fontSize: FontSizes.fontSmall5,
-    color: Color.gray,
-    fontFamily: Fonts.workSansMedium,
-  },
-  blackSubstitutionStyle: {
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.white,
-    borderRadius: BorderRadius.medium4,
-    flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_between,
-    alignItems: Alignment.center,
-    marginVertical: rw(Spacing.large3),
-    paddingLeft: rw(Spacing.medium2),
-    paddingRight: rw(Spacing.medium4),
-    paddingVertical: rw(Spacing.small4),
-  },
-  marginRightMedium1: {
-    marginRight: Spacing.small5,
-  },
-  imageStyle: {
-    borderWidth: Thickness.small2,
-    borderColor: Color.white,
-    width: Spacing.xxLarge3,
-    height: Spacing.xxLarge3,
-    borderRadius: BorderRadius.large2,
-    marginRight: Spacing.medium4,
-    overflow: Overflow.HIDDEN,
-  },
-  inviteContainer: {
-    backgroundColor: Color.arcticLime,
-    borderRadius: BorderRadius.extraLarge,
-    alignItems: Alignment.center,
-    paddingVertical: Spacing.small2,
-    width: Width.width76,
-  },
-  invitedContainer: {
-    borderRadius: BorderRadius.extraLarge,
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.arcticLime,
-    alignItems: Alignment.center,
-    paddingVertical: Spacing.small2,
-    width: Width.width76,
-  },
-  mobileNomContainer: {
-    flexDirection: FlexDirection.row,
-    marginTop: Spacing.spacing3,
-  },
-  marginTopS1: {
-    marginTop: Spacing.small1,
-  },
-  addButtonText: {
-    fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontMedium1,
-    lineHeight: Spacing.large3,
-  },
-  addButtonStyle: {
-    height: Dimension.xSmall2,
-    width: Dimension.xxLarge3,
-  },
-  absoluteView: {
-    position: Position.absolute,
-    height: Percentages.hundred,
-    width: Percentages.hundred,
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
-    backgroundColor: Color.transparentBlack80Percent,
-    zIndex: CountInt.count1,
-  },
-});
+export const playerSearchModalStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    searchName: {
+      fontSize: FontSizes.fontLarge2,
+      fontWeight: FontWeight.medium,
+      fontFamily: Fonts.workSansMedium,
+    },
+    searchContainer: {
+      height: Dimension.xLarge1,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      paddingHorizontal: Spacing.medium2,
+    },
+    friendsContainer: {
+      paddingHorizontal: Spacing.large2,
+      marginVertical: Spacing.medium3,
+      flex: Dimension.xxxxSmall2,
+      flexDirection: FlexDirection.column,
+      justifyContent: Alignment.space_between,
+    },
+    inputContainer: {
+      width: Percentages.percent80,
+      justifyContent: Alignment.center,
+      height: Height.height30,
+    },
+    userInfoContainer: {
+      gap: Flex.flex1,
+      flex: Spacing.xSmall1,
+    },
+    username: {
+    },
+    searchUsername: {
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+    },
+    userMobile: {
+      fontSize: FontSizes.fontSmall4,
+      fontFamily: Fonts.interRegular,
+    },
+    rattingView: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    rattingText: {
+      fontSize: FontSizes.fontSmall4,
+      fontFamily: Fonts.interRegular,
+      marginRight: Spacing.medium2,
+      lineHeight: Spacing.large2,
+    },
+    cityDetail: {
+      fontSize: FontSizes.fontSmall4,
+      fontFamily: Fonts.interRegular,
+      lineHeight: Spacing.large2,
+    },
+    userItemContainer: {
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      paddingVertical: Spacing.medium2,
+    },
+    avatar: {
+      height: Percentages.hundred,
+      width: Percentages.hundred,
+    },
+    searchAvatar: {
+      width: Spacing.xxxxLarge1,
+      height: Spacing.xxxxLarge1,
+      borderRadius: BorderRadius.large50,
+      marginRight: Spacing.medium1,
+    },
+    safeAreaStyles: {
+      flex: Flex.flex1,
+    },
+    subsPlayerStyle: {
+      paddingRight: rw(Spacing.medium4),
+      paddingLeft: rw(Spacing.medium2),
+      borderRadius: BorderRadius.medium4,
+      marginVertical: rw(Spacing.medium2),
+    },
+    searchInput: {
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.interRegular,
+      paddingVertical: Spacing.xxSmall,
+    },
+    emptyListContainer: {
+      paddingVertical: Spacing.large3,
+    },
+    emptyListText: {
+      fontSize: FontSizes.fontSmall5,
+      color: Color.gray,
+      fontFamily: Fonts.workSansMedium,
+    },
+    blackSubstitutionStyle: {
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.text,
+      borderRadius: BorderRadius.medium4,
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      alignItems: Alignment.center,
+      marginVertical: rw(Spacing.large3),
+      paddingLeft: rw(Spacing.medium2),
+      paddingRight: rw(Spacing.medium4),
+      paddingVertical: rw(Spacing.small4),
+    },
+    marginRightMedium1: {
+      marginRight: Spacing.small5,
+    },
+    imageStyle: {
+      borderWidth: Thickness.small2,
+      borderColor: theme.colors.text,
+      width: Spacing.xxLarge3,
+      height: Spacing.xxLarge3,
+      borderRadius: BorderRadius.large2,
+      marginRight: Spacing.medium4,
+      overflow: Overflow.HIDDEN,
+    },
+    inviteContainer: {
+      backgroundColor: theme.colors.arcticLime,
+      borderRadius: BorderRadius.extraLarge,
+      alignItems: Alignment.center,
+      paddingVertical: Spacing.small2,
+      width: Width.width76,
+    },
+    invitedContainer: {
+      borderRadius: BorderRadius.extraLarge,
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.searchInputBackground,
+      alignItems: Alignment.center,
+      paddingVertical: Spacing.small2,
+      width: Width.width76,
+    },
+    mobileNomContainer: {
+      flexDirection: FlexDirection.row,
+      marginTop: Spacing.spacing3,
+    },
+    marginTopS1: {
+      marginTop: Spacing.small1,
+    },
+    addButtonText: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+      lineHeight: Spacing.large3,
+    },
+    addButtonStyle: {
+      height: Dimension.xSmall2,
+      width: Dimension.xxLarge3,
+    },
+    absoluteView: {
+      position: Position.absolute,
+      height: Percentages.hundred,
+      width: Percentages.hundred,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      backgroundColor: theme.colors.transparentBlack80Percent,
+      zIndex: CountInt.count1,
+    },
+  });
 
 export const gameDayPopupStyles = StyleSheet.create({
   container: {

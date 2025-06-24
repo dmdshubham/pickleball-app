@@ -204,7 +204,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     gameInfoView: {
       borderRadius: BorderRadius.medium2,
-      backgroundColor: Color.purple,
+      backgroundColor: Color.purpleLight,
       padding: Spacing.medium1,
       flexDirection: FlexDirection.row,
       marginVertical: Spacing.medium3,

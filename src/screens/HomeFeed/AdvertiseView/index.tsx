@@ -1,5 +1,3 @@
-import { PickleballGo } from '@assets/images';
-import PlusLogo from '@assets/images/plusLogo';
 import Text from '@components/Text';
 import {
   Color,
@@ -13,6 +11,9 @@ import ColorPalette from '@styles/theme/Palette';
 import { useEffect, useState } from 'react';
 import { usePaywall } from '@hooks/usePaywall';
 import { EllipsizeMode } from '@enums/ENUM';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import GameMakerImage from '@assets/images/gameMakerImage';
+import globalStyles from '@styles/globalStyles';
 
 const AdvertiseView = ({
   customStyle = {},
@@ -21,7 +22,8 @@ const AdvertiseView = ({
   customStyle?: ViewStyle;
   titleStyle?: TextStyle;
 }) => {
-  const [fontColor, setFontColor] = useState<string>(Color.white);
+  const { theme } = useTheme();
+  const [fontColor, setFontColor] = useState<string>(theme.colors.textActive);
   const [backgroundColor, setBackgroundColor] = useState<string>(
     Color.chineseBlack,
   );
@@ -29,15 +31,15 @@ const AdvertiseView = ({
 
   const getBackgroundColor = () => {
     const colors = [
-      Color.chineseBlack,
-      Color.iris,
+      theme.colors.advertiseColor,
+      theme.colors.advertiseColor2,
       Color.americanOrange,
       ColorPalette.primaryL100,
-      Color.white,
+      theme.colors.advertiseColor3,
     ];
     const dayIndex = new Date().getDay() % colors.length;
     if (dayIndex === CountInt.count2 || dayIndex === CountInt.count3) {
-      setFontColor(Color.chineseBlack);
+      setFontColor(theme.colors.text);
     } else if (dayIndex === CountInt.count4) {
       setFontColor(Color.iris);
     }
@@ -65,10 +67,8 @@ const AdvertiseView = ({
           { backgroundColor: backgroundColor },
           customStyle,
         ]}>
-        <PickleballGo width={Percentages.percent35} />
-        <View style={styles.plusLogo}>
-          <PlusLogo width={Percentages.percent27} />
-        </View>
+        <GameMakerImage />
+
         <Text
           content="Labels.homeFeed.UnlockExclusiveFeatures"
           style={[

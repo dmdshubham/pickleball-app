@@ -10,42 +10,15 @@ import {
   TeamIcon,
 } from '@assets/images';
 import { styles } from './styles';
-import { BracketFormatEnum, EllipsizeMode } from '@enums/ENUM';
-import { CountInt, windowWidth } from '@constants/common';
-import {
-  getPickupGameFormat,
-  getTimeWithCurrentTimeZone,
-  getUserAddress,
-} from '@utils/commonUtils';
+import { BracketFormatEnum } from '@enums/ENUM';
+import { CountInt } from '@constants/common';
+import { getTimeWithCurrentTimeZone, getUserAddress } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { GAME_DETAILS } from '@constants/screens';
-import { ITEM_WIDTH } from '../../UpcomingGames';
 import Text from '@components/Text';
-
-interface GameItemProps {
-  name: string;
-  date_time_start: string;
-  location_description: string;
-  city?: string;
-  country?: string;
-  state?: string;
-  gameType: string;
-  isLastItem?: boolean;
-  format_id: number;
-  location_details?: {
-    city?: string;
-    state_abbreviation?: string;
-    country_abbreviation?: string;
-  };
-  upcoming_game_days?: [];
-  uuid?: string;
-  is_organizer?: boolean;
-  category_id?: number;
-  past_game_days?: object;
-  game_format_id: number
-}
-
-const itemWidth = windowWidth * 0.7;
+import { GameItemProps } from '../types';
+import { commonStyles } from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 export const getGameIcon = (gameType: string, size?: Number) => {
   switch (gameType) {
@@ -81,6 +54,10 @@ const GameItem: React.FC<GameItemProps> = ({
   game_format_id,
 }) => {
   const locationString = getUserAddress(location_details);
+  const { theme } = useTheme();
+
+  // const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   return (
     <Pressable
       onPress={() => {
@@ -93,16 +70,14 @@ const GameItem: React.FC<GameItemProps> = ({
           categoryId: category_id,
         });
       }}>
-      <View style={[styles.container, { width: ITEM_WIDTH }]}>
-        <View style={styles.iconContainer}>
-          {getGameIcon(getPickupGameFormat(game_format_id))}
-        </View>
-
-        <View style={styles.content}>
+        <View
+          style={[
+            globalStyles.cardBorder,
+            globalStyles.cardStyle,
+          ]}>
           <Text
             style={styles.name}
             numberOfLines={CountInt.count1}
-            ellipsizeMode={EllipsizeMode.TAIL}
             content={name}
           />
           <Text
@@ -113,13 +88,11 @@ const GameItem: React.FC<GameItemProps> = ({
                 : null
             }
             numberOfLines={CountInt.count1}
-            ellipsizeMode={EllipsizeMode.TAIL}
           />
           {location_description && (
             <Text
               style={styles.info}
               numberOfLines={CountInt.count1}
-              ellipsizeMode={EllipsizeMode.TAIL}
               content={location_description}
             />
           )}
@@ -128,10 +101,8 @@ const GameItem: React.FC<GameItemProps> = ({
               style={styles.info}
               content={locationString}
               numberOfLines={CountInt.count1}
-              ellipsizeMode={EllipsizeMode.TAIL}
             />
           )}
-        </View>
       </View>
     </Pressable>
   );

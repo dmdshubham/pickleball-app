@@ -96,8 +96,9 @@ export enum Color {
   swipeGreen = '#087443',
   swipeRed = '#BC1B06',
   greyDim = '#414651',
-  purple = '#E9D7FE',
   blue = '#3E1A9A',
+  lavenderBlue = '#D3CCF0',
+  purpleLight = '#E9D7FE',
 }
 
 export enum POSITION {
@@ -347,6 +348,7 @@ export enum DateFormat {
   HH_mm = 'HH:mm',
   ddd_MMM_DD = 'ddd MMM DD',
   hh_mm_a = 'hh:mm a',
+  hh_mm_A = 'hh:mmA',
   days = 'days',
   ddd = 'ddd',
   day = 'day',
@@ -355,7 +357,7 @@ export enum DateFormat {
   dddd_MMM_DD = 'dddd MMM DD',
   D_MMMMM = 'D MMMM',
   H_MM_A_Z = 'h:mm A z',
-  ddd_MM_D_h_mmA_z = 'ddd, MMM D | h:mm A z',
+  ddd_MM_D_h_mmA_z = 'ddd MMM D | h:mm A z',
   dddd_D = 'dddd D',
   mmA_z_ddd_MM_D_h = 'h:mm A z | ddd, MMM D',
   MMM_DD_h_MM_A_z = 'MMM DD, h:mm A z',
@@ -502,6 +504,7 @@ export enum Width {
   width30 = 30,
   width35 = 35,
   width40 = 40,
+  width48 = 48,
   width50 = 50,
   width60 = 60,
   width76 = 76,
@@ -1047,6 +1050,8 @@ export enum TimePickerButtonEnum {
 
 export const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 export const MILLISECONDS_PER_Minute = 60 * 1000;
+
+export const HOME_CARD_WIDTH = windowWidth * 0.7;
 
 export enum ToastEnumType {
   success = 'success',
