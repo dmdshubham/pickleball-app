@@ -101,6 +101,7 @@ export enum Color {
   purpleLight = '#E9D7FE',
   homeBackground = '#F2F4F7',
   lightBlack = '#1A1A1A',
+  mediumBlack = '#181D27',
 }
 
 export enum POSITION {
