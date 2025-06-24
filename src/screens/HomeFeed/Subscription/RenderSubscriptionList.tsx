@@ -1,7 +1,7 @@
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { Alert, Linking, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import {
   ButtonRole,
   Color,
@@ -26,6 +26,7 @@ import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { useFocusEffect } from '@react-navigation/native';
 import { isAndroid } from '@constants/platform';
 import { Links } from '@constants/links';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const RenderSubscriptionList = ({
   label,
@@ -44,7 +45,8 @@ const RenderSubscriptionList = ({
   const listenerRef = useRef(null);
   const { customerInfo } = useRevenueCatHook();
   const [isCheckingExpiry, setIsCheckingExpiry] = useState(false);
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const fetchCustomerInfo = async () => {
     setIsCheckingExpiry(true);
     try {

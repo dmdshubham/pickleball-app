@@ -630,7 +630,7 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     marginBottom64: {
       marginBottom: Height.height64,
     },
-    backgroundColorJetBlack: { backgroundColor: Color.jetBlack },
+    backgroundColorJetBlack: { backgroundColor: theme.colors.background },
     backgroundColorChineseBlack: { backgroundColor: Color.chineseBlack },
     headingStyle: {
       fontSize: FontSizes.fontMedium3,
