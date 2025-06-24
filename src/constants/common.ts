@@ -96,6 +96,8 @@ export enum Color {
   swipeGreen = '#087443',
   swipeRed = '#BC1B06',
   greyDim = '#414651',
+  purple = '#E9D7FE',
+  blue = '#3E1A9A',
 }
 
 export enum POSITION {
@@ -946,6 +948,8 @@ export const CountString = {
   count2: '2',
   count3: '3',
   count4: '4',
+  count5: '5',
+  count6: '6',
 };
 
 export const OpenEmailLink = {

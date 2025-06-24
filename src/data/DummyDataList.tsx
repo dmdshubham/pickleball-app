@@ -2362,3 +2362,16 @@ export const homeFeedTabs = [
   { label: 'My Invites', route: 'MyInvitesScreen' },
   { label: 'My Schedule', route: 'MyScheduleScreen' },
 ];
+
+export const hoursData = Array.from({ length: 48 }, (_, i) => {
+  const hour = i + 1;
+  return {
+    label: `${hour} hours`,
+    value: `${hour}`,
+  };
+});
+
+export const minutesData = [0, 15, 30, 45].map(min => ({
+  label: `${min} minutes`,
+  value: `${min}`,
+}));

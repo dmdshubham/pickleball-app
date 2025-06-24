@@ -11,6 +11,7 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  CountString,
   Durations,
   FlexDirection,
   FontSizes,
@@ -31,13 +32,10 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import { goBack, navigate, pop } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
-  kotcDuprBracketTypeData,
-  maxPlayerData,
-  roundRobinBracketTypeDummyData,
-  roundRobinMaxPlayerData,
+  hoursData,
+  minutesData,
   scrambleEndRepeatDummyData,
   scrambleGenderDummyData,
-  scrambleMaxPlayerData,
   scramblePlayOffFormatData,
   scrambleRepeatDummyData,
   scrambleStopAutomationPriorData,
@@ -56,6 +54,7 @@ import {
   DeleteTrashIcon,
   FavouriteSelected,
   LimeGreenCrossIcon,
+  Location_marker,
   LocBlack,
   ProfileEdit,
 } from '@assets/images';
@@ -73,10 +72,9 @@ import moment from 'moment';
 import { regex } from '@utils/commonUtils';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
-import { DuplicateIcon } from '@assets/images/duplicateIcon';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { ScoreFormatOption, ScrambleBasicInfoProps } from './types';
-import { styles } from './styles';
+import { createStyle } from './styles';
 import DateTimeComponent from './components/DateTimeComponent';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { DATE_FORMATS } from '@constants/formats';
@@ -89,6 +87,9 @@ import { usePaywall } from '@hooks/usePaywall';
 import { GameInfoStyles } from '@screens/BracketBuilder/GameDetails/styles';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import BlueInfoIcon from '@assets/images/blueInfoIcon';
+import AddBirthday from '@screens/PersonalInfo/AddBirthday';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -100,7 +101,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { t } = useTranslation();
 
   const scrollViewRef = useRef<ScrollView>(null);
-
+  const { theme } = useTheme();
+  const styles = createStyle(theme);
   const route = useRoute();
   const {
     isEdit: routeIsEdit,
@@ -174,6 +176,15 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   >('');
   const [selectedPreviousEndRepeatDate, setSelectedPreviousEndRepeatDate] =
     useState<string>('');
+  const [age, setAge] = useState(null);
+  const [dob, setDOB] = useState('');
+  const [date, setDate] = useState('');
+  const [month, setMonth] = useState('');
+  const [year, setYear] = useState('');
+  const [birthdateError, setBirthdateError] = useState<string>('');
+  const [isChecked, setIsChecked] = useState(true);
+  const [selectedHour, setSelectedHour] = useState(CountString.count6);
+  const [selectedMinute, setSelectedMinute] = useState(CountString.count0);
 
   const { sendNewPickupGameDetails, loading } = useCreateNewPickupGame();
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
@@ -197,6 +208,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       onAlreadySubscribed,
     });
   };
+
+  useEffect(() => {
+    const today = new Date();
+    setDate(today.getDate());
+    setMonth(today.getMonth() + 1);
+    setYear(today.getFullYear());
+  }, []);
 
   useEffect(() => {
     if (isEdit) {
@@ -721,38 +739,24 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                   onPress={() => setOpenDeleteAlert(true)}
                 />
               ) : null}
-              {/* Remove duplicate button option */}
-              {/* <Button
-                rightImageComponent={<DuplicateIcon />}
-                iconColor={Color.chineseBlack}
-                width={Percentages.percent48}
-                color={Color.white}
-                title={Buttons.DUPLICATE + ' '}
-                role={ButtonRole.transparentContainerYellow}
-                onPress={() => setOpenDuplicateAlert(true)}
-              /> */}
             </View>
           ) : null}
           <Text
-            content={
-              pickupGameFormatId == CountInt.count1
-                ? 'Labels.scramble.scrambleTitle'
-                : pickupGameFormatId === CountInt.count3
-                  ? 'Labels.brackets.kingOfTheCourt'
-                  : pickupGameFormatId === CountInt.count4
-                    ? 'Labels.brackets.DUPRRattingSession'
-                    : 'Labels.scramble.roundRobin'
-            }
+            content={'Buttons.CREATE_A_GAME'}
             fontFamily={Fonts.workSansSemiBold}
             fontSize={FontSizes.fontLarge2}
             style={styles.setLoc}
           />
-          <Text
-            content={'Labels.scramble.scrambleInfoDesc'}
-            fontFamily={Fonts.interRegular}
-            fontSize={FontSizes.fontMedium1}
-            style={styles.setDesc}
-          />
+
+          <View style={styles.gameInfoView}>
+            <BlueInfoIcon />
+            <Text
+              content={'Labels.scramble.gameInfoText'}
+              fontFamily={Fonts.interRegular}
+              fontSize={FontSizes.fontSmall4}
+              style={styles.infoText}
+            />
+          </View>
 
           <View style={styles.inputContainerStyle}>
             <Input
@@ -770,167 +774,37 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               handleOnPress={() => setEventName('')}
             />
           </View>
-          {pickupGameFormatId != CountInt.count1 ? (
-            <>
-              <Text
-                content={'Labels.scramble.bracketType'}
-                style={styles.label}
-              />
-              <CustomeDropDown
-                data={
-                  pickupGameFormatId == CountInt.count4 ||
-                  pickupGameFormatId == CountInt.count3
-                    ? kotcDuprBracketTypeData
-                    : roundRobinBracketTypeDummyData
-                }
-                value={bracketType}
-                setValue={setBracketType}
-                placeholder={t('Labels.scramble.select')}
-                dropDownStyle={[
-                  styles.dropDownStyle,
-                  { marginBottom: Spacing.large1 },
-                ]}
-                placeholderStyle={styles.placeholderStyle}
-                selectedTextStyle={styles.placeholderStyle}
-              />
-            </>
-          ) : null}
 
-          <Text content={'Labels.scramble.gender'} style={styles.label} />
-
-          <CustomeDropDown
-            data={scrambleGenderDummyData}
-            value={gender}
-            setValue={setGender}
-            placeholder={t('Labels.scramble.select')}
-            dropDownStyle={styles.dropDownStyle}
-            placeholderStyle={styles.placeholderStyle}
-            selectedTextStyle={styles.placeholderStyle}
+          <Text content={'Labels.scramble.date'} style={styles.label} />
+          <AddBirthday
+            fromYourProfile={true}
+            age={age}
+            setAge={setAge}
+            setDOB={setDOB}
+            date={date}
+            month={month}
+            year={year}
+            setDate={date => {
+              setBirthdateError('');
+              setDate(date);
+            }}
+            setMonth={month => {
+              setBirthdateError('');
+              setMonth(month);
+            }}
+            setYear={year => {
+              setBirthdateError('');
+              setYear(year);
+            }}
+            isChecked={isChecked}
+            setIsChecked={val => setIsChecked(val)}
+            editProfile={true}
+            error={birthdateError}
+            isCheckVisible={false}
           />
 
           <Text
-            content={'Labels.scramble.ageRange'}
-            style={[styles.mainLabel, styles.marginBottomSmall3]}
-          />
-
-          <View style={styles.rowFlex}>
-            <View style={{ width: Percentages.percent48 }}>
-              <Text
-                content={'Labels.scramble.from'}
-                style={[styles.label, styles.marginVerticalMedium1]}
-              />
-              <TextInput
-                style={styles.maxPlayerInput}
-                placeholder={t('Labels.scramble.any')}
-                placeholderTextColor={Color.dimGray}
-                keyboardType={InputMode.numeric}
-                defaultValue={String(fromValue)}
-                onChangeText={val => setFromValue(val)}
-                maxLength={Length.length2}
-                allowFontScaling={false}
-              />
-            </View>
-            <View style={{ width: Percentages.percent48 }}>
-              <Text
-                content={'Labels.scramble.to'}
-                style={[styles.label, styles.marginVerticalMedium1]}
-              />
-              <TextInput
-                style={[styles.maxPlayerInput, { marginRight: Spacing.small5 }]}
-                placeholder={t('Labels.scramble.any')}
-                placeholderTextColor={Color.dimGray}
-                keyboardType={InputMode.numeric}
-                defaultValue={String(toValue)}
-                onChangeText={val => setToValue(val)}
-                maxLength={Length.length2}
-                allowFontScaling={false}
-              />
-            </View>
-          </View>
-
-          <Text
-            content={'Labels.scramble.ratingRange'}
-            style={[styles.mainLabel, styles.marginBottomSmall3]}
-          />
-
-          <View style={styles.rowFlex}>
-            <View style={{ width: Percentages.percent48 }}>
-              <Text
-                content={'Labels.scramble.from'}
-                style={[styles.label, styles.marginVerticalMedium1]}
-              />
-              <TextInput
-                style={styles.maxPlayerInput}
-                placeholder={t('Labels.scramble.any')}
-                placeholderTextColor={Color.dimGray}
-                keyboardType={InputMode.numeric}
-                defaultValue={ratingFrom}
-                onChangeText={val => handleRatingInput(val, setRatingFrom)}
-                onBlur={() => onBlurFunction(ratingFrom, setRatingFrom)}
-                maxLength={Length.length5}
-                allowFontScaling={false}
-              />
-            </View>
-            <View style={{ width: Percentages.percent48 }}>
-              <Text
-                content={'Labels.scramble.to'}
-                style={[styles.label, styles.marginVerticalMedium1]}
-              />
-              <TextInput
-                style={[styles.maxPlayerInput, { marginRight: Spacing.small5 }]}
-                placeholder={t('Labels.scramble.any')}
-                placeholderTextColor={Color.dimGray}
-                keyboardType={InputMode.numeric}
-                defaultValue={ratingTo}
-                onChangeText={val => handleRatingInput(val, setRatingTo)}
-                onBlur={() => onBlurFunction(ratingTo, setRatingTo)}
-                maxLength={Length.length5}
-                allowFontScaling={false}
-              />
-            </View>
-          </View>
-
-          <Text
-            content={'Labels.scramble.scoreFormat'}
-            style={[styles.label, styles.marginBottomSmall3]}
-          />
-
-          <CustomeDropDown
-            data={allScoreFormat}
-            value={selectedScoreFormat}
-            setValue={setSelectedScoreFormat}
-            placeholder={t('Labels.scramble.scoreFormatPlaceholder')}
-            dropDownStyle={styles.dropDownStyle}
-            placeholderStyle={styles.placeholderStyle}
-            selectedTextStyle={styles.placeholderStyle}
-            parentScrollViewRef={scrollViewRef}
-          />
-
-          <Text
-            content={
-              bracketType == CountInt.count1 || bracketType == CountInt.count999
-                ? 'Labels.scramble.maxTeams'
-                : 'Labels.scramble.maxPlayers'
-            }
-            style={[styles.label, styles.marginBottomSmall3]}
-          />
-
-          <CustomeDropDown
-            data={
-              pickupGameFormatId != CountInt.count2
-                ? roundRobinMaxPlayerData
-                : scrambleMaxPlayerData
-            }
-            value={maxPlayer}
-            placeholder={t('Labels.scramble.unlimited')}
-            setValue={val => selectPlayerFun(val)}
-            dropDownStyle={styles.dropDownStyle}
-            placeholderStyle={styles.placeholderStyle}
-            selectedTextStyle={styles.placeholderStyle}
-          />
-
-          <Text
-            content={'Labels.scramble.dateTime'}
+            content={'Labels.scramble.time'}
             style={[styles.label, styles.marginBottomSmall3]}
           />
 
@@ -943,6 +817,151 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               .add(CountInt.count1, CalendarGameType.MONTH)
               .valueOf()}
           />
+
+          <View style={styles.locationMainView}>
+            <Text
+              fontSize={FontSizes.fontMedium1}
+              fontFamily={Fonts.workSansMedium}
+              content={'Labels.brackets.location'}
+            />
+            <TouchableOpacity
+              onPress={() => setShowLocations(true)}
+              style={createAndPlayStyles.addLocationWrapper}>
+              {location?.court_name ? (
+                <>
+                  {isFavorite ? (
+                    <FavouriteSelected
+                      height={Spacing.xLarge3}
+                      width={Spacing.xLarge3}
+                    />
+                  ) : (
+                    <LocBlack />
+                  )}
+                </>
+              ) : (
+                <Location_marker
+                  width={Spacing.large4}
+                  height={Spacing.large4}
+                  color={theme.colors.text}
+                />
+              )}
+              <View style={createAndPlayStyles.valueTextWrapper}>
+                <Text
+                  color={Color.lightGray}
+                  fontFamily={Fonts.interRegular}
+                  fontSize={FontSizes.fontMedium1}
+                  content={
+                    location?.court_name
+                      ? location.court_name?.trim()
+                      : t('Labels.scramble.addLocation')
+                  }
+                />
+              </View>
+              {location?.court_name && (
+                <TouchableOpacity
+                  onPress={() => setShowLocations(true)}
+                  style={createAndPlayStyles.profileEdit}>
+                  <ProfileEdit size={IconSize.large4} />
+                </TouchableOpacity>
+              )}
+            </TouchableOpacity>
+          </View>
+          <Text
+            fontSize={FontSizes.fontMedium1}
+            fontFamily={Fonts.workSansMedium}
+            content={'Labels.scramble.WaitingList'}
+            style={createAndPlayStyles.enterTheDetailsText}
+          />
+          <Text
+            fontSize={FontSizes.fontMedium1}
+            fontFamily={Fonts.workSansMedium}
+            content={'Labels.scramble.StopAutomationPrior'}
+            style={styles.marginTopSmall5}
+          />
+
+          <View style={styles.automationContainer}>
+            <View style={styles.flex1}>
+              <Text
+                fontSize={FontSizes.fontMedium1}
+                fontFamily={Fonts.workSansMedium}
+                content={'Labels.scramble.hours'}
+                style={{ marginBottom: 10 }}
+              />
+
+              <CustomeDropDown
+                data={hoursData}
+                value={selectedHour}
+                setValue={setSelectedHour}
+                placeholder={t('Labels.scramble.hours')}
+                dropDownStyle={[styles.boxDropdown]}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.placeholderStyle}
+              />
+            </View>
+            <View style={[styles.flex1, styles.marginLeftMedium1]}>
+              <Text
+                fontSize={FontSizes.fontMedium1}
+                fontFamily={Fonts.workSansMedium}
+                content={'Labels.scramble.minutes'}
+                style={styles.marginBottomMedium1}
+              />
+              <CustomeDropDown
+                data={minutesData}
+                value={selectedMinute}
+                setValue={setSelectedMinute}
+                placeholder={t('Labels.scramble.minutes')}
+                dropDownStyle={[styles.boxDropdown]}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.placeholderStyle}
+              />
+            </View>
+          </View>
+          <Text
+            fontSize={FontSizes.fontSmall4}
+            fontFamily={Fonts.interRegular}
+            content={'Labels.scramble.StopAutomationPriorDesc'}
+            style={styles.stopAutoDescText}
+          />
+
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+            <Text
+              style={styles.normalText}
+              content={'Labels.scramble.setPrivateGame'}
+            />
+            <ToggleSwitch
+              isToggled={isPrivet}
+              onChangeToggle={onPrivetToggle}
+            />
+          </View>
+
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+            <Text
+              style={styles.normalText}
+              content={'Labels.scramble.allowInvitePlayers'}
+            />
+            <ToggleSwitch
+              isToggled={allowInvite}
+              onChangeToggle={allowPlayerInviteToggle}
+            />
+          </View>
+
+          <View style={[styles.inputContainerStyle, styles.marginTopLarge2]}>
+            <Input
+              value={maxPlayer}
+              onChangeText={value => setMaxPlayer(value)}
+              placeholder={'Labels.scramble.leaveBlankUnlimited'}
+              keyboardType={InputMode.numeric}
+              label={'Labels.scramble.maxPlayersOnList'}
+              containerStyle={styles.innerInputStyle}
+              inputStyle={styles.inputStyle}
+              rightImageComponent={
+                eventName.length > CountInt.count0 ? (
+                  <LimeGreenCrossIcon />
+                ) : null
+              }
+              handleOnPress={() => setMaxPlayer('')}
+            />
+          </View>
 
           <Text
             content={'Labels.scramble.repeatGame'}
@@ -1014,51 +1033,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             </>
           ) : null}
 
-          <Text
-            fontSize={FontSizes.fontMedium1}
-            fontFamily={Fonts.workSansMedium}
-            content={'Labels.brackets.location'}
-            style={createAndPlayStyles.enterTheDetailsText}
-          />
-          <TouchableOpacity
-            onPress={() => setShowLocations(true)}
-            style={createAndPlayStyles.addLocationWrapper}>
-            {location?.court_name ? (
-              <>
-                {isFavorite ? (
-                  <FavouriteSelected
-                    height={Spacing.xLarge3}
-                    width={Spacing.xLarge3}
-                  />
-                ) : (
-                  <LocBlack />
-                )}
-              </>
-            ) : (
-              <LocBlack
-                fill={Color.lightGrey}
-                height={Spacing.xLarge3}
-                width={Spacing.xLarge3}
-              />
-            )}
-            <View style={createAndPlayStyles.valueTextWrapper}>
-              <Text
-                color={Color.lightGrey}
-                fontSize={FontSizes.fontMedium3}
-                content={
-                  location?.court_name
-                    ? location.court_name?.trim()
-                    : t('Labels.scramble.addLocation')
-                }
-              />
-            </View>
-            <TouchableOpacity
-              onPress={() => setShowLocations(true)}
-              style={createAndPlayStyles.profileEdit}>
-              <ProfileEdit size={IconSize.large4} />
-            </TouchableOpacity>
-          </TouchableOpacity>
-
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
               style={styles.normalText}
@@ -1093,18 +1067,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             </>
           )}
 
-          {/* TODO: Remove this for phase 1 as per discuss with JSON */}
-          {/* <View style={[styles.toggleContainer, styles.marginTopLarge]}>
-            <Text
-              style={styles.normalText}
-              content={'Labels.scramble.playoff'}
-            />
-            <ToggleSwitch
-              isToggled={isPlayOff}
-              onChangeToggle={onPlayoffToggle}
-            />
-          </View> */}
-
           {isPlayOff && (
             <>
               <Text
@@ -1130,26 +1092,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               />
             </>
           )}
-          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
-            <Text
-              style={styles.normalText}
-              content={'Labels.scramble.setPrivate'}
-            />
-            <ToggleSwitch
-              isToggled={isPrivet}
-              onChangeToggle={onPrivetToggle}
-            />
-          </View>
-          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
-            <Text
-              style={styles.normalText}
-              content={'Labels.scramble.allowInvitePlayers'}
-            />
-            <ToggleSwitch
-              isToggled={allowInvite}
-              onChangeToggle={allowPlayerInviteToggle}
-            />
-          </View>
 
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text

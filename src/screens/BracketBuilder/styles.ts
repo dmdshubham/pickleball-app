@@ -329,12 +329,13 @@ export const createAndPlayStyles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
   },
   addLocationWrapper: {
-    backgroundColor: Color.greyDark,
-    borderRadius: BorderRadius.medium4,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    borderRadius: BorderRadius.medium2,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    paddingHorizontal: rw(Spacing.medium4),
-    paddingVertical: rw(Spacing.small4),
+    paddingHorizontal: Spacing.medium4,
+    paddingVertical: Spacing.medium1,
     marginTop: Spacing.large2,
   },
   profileEdit: {
@@ -354,7 +355,7 @@ export const createAndPlayStyles = StyleSheet.create({
   },
   valueTextWrapper: {
     flex: Spacing.xSmall1,
-    marginHorizontal: rw(Spacing.medium4),
+    marginHorizontal: rw(Spacing.medium1),
   },
   toggleOptionWrapper: {
     marginTop: rw(Spacing.large2),

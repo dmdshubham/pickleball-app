@@ -10,174 +10,235 @@ import {
   windowWidth,
   BorderWidth,
   BorderRadius,
+  Flex,
+  Height,
 } from '@constants/common';
 import { rh, rw } from '@utils/commonUtils';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 
 const HeightWidth = {
   profilePic: Spacing.spacing216,
   editIcon: Spacing.xxLarge3,
 };
 
-export const styles = StyleSheet.create({
-  safeAreaContainer: {
-    backgroundColor: Color.black,
-  },
-  safeArea: {
-    backgroundColor: Color.chineseBlack,
-    flex: Spacing.xSmall1,
-  },
-  container: {
-    flex: Spacing.xSmall1,
-    paddingHorizontal: rw(Spacing.large3),
-    marginTop: rh(Spacing.small2),
-  },
-  editContainer: {
-    flex: Spacing.xSmall1,
-    marginTop: rh(Spacing.small2),
-  },
-  setLoc: {
-    marginBottom: Spacing.small4,
-  },
-  setDesc: {
-    marginVertical: Spacing.medium2,
-  },
-  footerBg: {
-    height: Spacing.xxxxLarge3,
-  },
-  profileEdit: {
-    bottom: Spacing.xxSmall,
-    left: Spacing.spacing105,
-    position: Position.absolute,
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
-    backgroundColor: Color.arcticLime,
-    width: Spacing.xLarge3,
-    height: Spacing.xLarge3,
-    borderRadius: HeightWidth.editIcon / 2,
-  },
-  imageStyle: {
-    height: Spacing.spacing156,
-    width: Spacing.spacing156,
-    borderRadius: HeightWidth.profilePic / 2,
-  },
-  formatText: {
-    marginBottom: Spacing.small4,
-    marginTop: Spacing.medium1,
-  },
-  innerInputStyle: {
-    marginTop: Spacing.small3,
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.shadowGray,
-    paddingHorizontal: Spacing.large2,
-    borderRadius: BorderRadius.medium2,
-    height: Spacing.xxxLarge3,
-  },
-  inputStyle: {
-    borderBottomWidth: BorderWidth.extraSmall,
-    fontSize: FontSizes.fontMedium1,
-    fontFamily: Fonts.interRegular,
-  },
-  inputContainerStyle: {
-    marginTop: Spacing.medium3,
-  },
-  footerStyle: {
-    backgroundColor: Color.transparent,
-  },
-  ratingButtonBg: {
-    backgroundColor: Color.chineseBlack,
-  },
-  profilePicWrapper: {
-    marginVertical: Spacing.large4,
-  },
-  label: {
-    marginBottom: Spacing.medium1,
-    color: Color.white,
-    fontSize: FontSizes.fontMedium1,
-    fontFamily: Fonts.workSansMedium,
-  },
-  mainLabel: {
-    marginBottom: Spacing.medium1,
-    color: Color.white,
-    fontSize: FontSizes.fontMedium3,
-    fontFamily: Fonts.workSansSemiBold,
-  },
-  toggleContainer: {
-    flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_between,
-    alignItems: Alignment.center,
-    marginVertical: Spacing.small2,
-  },
-  normalText: {
-    color: Color.white,
-    fontSize: FontSizes.fontSmall4,
-    lineHeight: Spacing.large3,
-    fontFamily: Fonts.workSansMedium,
-    width: windowWidth * 0.7,
-  },
-  paddingVerticalLarge1: {
-    paddingVertical: Spacing.large1,
-  },
-  marginBottomSmall3: {
-    marginVertical: Spacing.large1,
-  },
-  marginVerticalMedium1: {
-    marginVertical: Spacing.medium1,
-  },
-  marginBottomlarge1: {
-    marginBottom: Spacing.large1,
-  },
-  rowFlex: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-  },
-  maxPlayerInput: {
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.shadowGray,
-    color: Color.white,
-    fontSize: FontSizes.fontMedium1,
-    paddingBottom: Spacing.small3,
-    fontFamily: Fonts.interRegular,
-    borderRadius: BorderRadius.medium2,
-    height: Spacing.xxxLarge3,
-    flex: Spacing.xSmall1,
-    paddingHorizontal: Spacing.large2,
-  },
-  marginTopLarge: {
-    marginTop: Spacing.xLarge2,
-  },
-  buttonContainer: {
-    position: Position.absolute,
-    bottom: Spacing.large4,
-    alignSelf: Alignment.center,
-    backgroundColor: Color.chineseBlack,
-    paddingTop: Spacing.small4,
-  },
-  notAcceptBtnContainer: {
-    flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_between,
-    marginVertical: Spacing.medium4,
-  },
-  marginBottomMedium3: {
-    marginBottom: Spacing.medium3,
-  },
-  dropDownStyle: {
-    height: Spacing.xxxLarge4,
-    borderBottomColor: Color.dimGray,
-    borderBottomWidth: BorderWidth.small1,
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.shadowGray,
-    paddingHorizontal: Spacing.large2,
-    borderRadius: BorderRadius.medium2,
-  },
-  placeholderStyle: {
-    fontSize: FontSizes.fontMedium1,
-    fontFamily: Fonts.interRegular,
-  },
-  marginLeftLarge2: {
-    marginLeft: Spacing.large2,
-  },
-  paddingHMedium1: {
-    paddingHorizontal: Spacing.medium1,
-  },
-});
+export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    safeAreaContainer: {
+      backgroundColor: Color.black,
+    },
+    safeArea: {
+      backgroundColor: theme.colors.background,
+      flex: Spacing.xSmall1,
+    },
+    container: {
+      flex: Spacing.xSmall1,
+      paddingHorizontal: rw(Spacing.large3),
+      marginTop: rh(Spacing.small2),
+    },
+    editContainer: {
+      flex: Spacing.xSmall1,
+      marginTop: rh(Spacing.small2),
+    },
+    setLoc: {
+      marginBottom: Spacing.small4,
+      color: theme.colors.text,
+    },
+    setDesc: {
+      marginVertical: Spacing.medium2,
+    },
+    footerBg: {
+      height: Spacing.xxxxLarge3,
+    },
+    profileEdit: {
+      bottom: Spacing.xxSmall,
+      left: Spacing.spacing105,
+      position: Position.absolute,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      backgroundColor: Color.arcticLime,
+      width: Spacing.xLarge3,
+      height: Spacing.xLarge3,
+      borderRadius: HeightWidth.editIcon / 2,
+    },
+    imageStyle: {
+      height: Spacing.spacing156,
+      width: Spacing.spacing156,
+      borderRadius: HeightWidth.profilePic / 2,
+    },
+    formatText: {
+      marginBottom: Spacing.small4,
+      marginTop: Spacing.medium1,
+    },
+    innerInputStyle: {
+      marginTop: Spacing.small3,
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.shadowGray,
+      paddingHorizontal: Spacing.large2,
+      borderRadius: BorderRadius.medium2,
+      height: Spacing.xxxLarge3,
+    },
+    inputStyle: {
+      borderBottomWidth: BorderWidth.extraSmall,
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.interRegular,
+    },
+    inputContainerStyle: {
+      marginTop: Spacing.medium3,
+    },
+    footerStyle: {
+      backgroundColor: Color.transparent,
+    },
+    ratingButtonBg: {
+      backgroundColor: Color.chineseBlack,
+    },
+    profilePicWrapper: {
+      marginVertical: Spacing.large4,
+    },
+    label: {
+      marginBottom: Spacing.medium1,
+      color: theme.colors.text,
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+    },
+    mainLabel: {
+      marginBottom: Spacing.medium1,
+      color: theme.colors.text,
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansSemiBold,
+    },
+    toggleContainer: {
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      alignItems: Alignment.center,
+      marginVertical: Spacing.small2,
+    },
+    normalText: {
+      color: theme.colors.text,
+      fontSize: FontSizes.fontSmall4,
+      lineHeight: Spacing.large3,
+      fontFamily: Fonts.workSansMedium,
+      width: windowWidth * 0.7,
+    },
+    paddingVerticalLarge1: {
+      paddingVertical: Spacing.large1,
+    },
+    marginBottomSmall3: {
+      marginVertical: Spacing.large1,
+    },
+    marginVerticalMedium1: {
+      marginVertical: Spacing.medium1,
+    },
+    marginBottomlarge1: {
+      marginBottom: Spacing.large1,
+    },
+    rowFlex: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+    },
+    maxPlayerInput: {
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.shadowGray,
+      color: Color.white,
+      fontSize: FontSizes.fontMedium1,
+      paddingBottom: Spacing.small3,
+      fontFamily: Fonts.interRegular,
+      borderRadius: BorderRadius.medium2,
+      height: Spacing.xxxLarge3,
+      flex: Spacing.xSmall1,
+      paddingHorizontal: Spacing.large2,
+    },
+    marginTopLarge: {
+      marginTop: Spacing.xLarge2,
+    },
+    buttonContainer: {
+      position: Position.absolute,
+      bottom: Spacing.large4,
+      alignSelf: Alignment.center,
+      backgroundColor: Color.chineseBlack,
+      paddingTop: Spacing.small4,
+    },
+    notAcceptBtnContainer: {
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      marginVertical: Spacing.medium4,
+    },
+    marginBottomMedium3: {
+      marginBottom: Spacing.medium3,
+    },
+    dropDownStyle: {
+      height: Spacing.xxxLarge4,
+      borderBottomColor: Color.dimGray,
+      borderBottomWidth: BorderWidth.small1,
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.shadowGray,
+      paddingHorizontal: Spacing.large2,
+      borderRadius: BorderRadius.medium2,
+    },
+    placeholderStyle: {
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.interRegular,
+    },
+    marginLeftLarge2: {
+      marginLeft: Spacing.large2,
+    },
+    paddingHMedium1: {
+      paddingHorizontal: Spacing.medium1,
+    },
+    infoText: {
+      color: Color.blue,
+      marginLeft: Spacing.medium1,
+      lineHeight: Spacing.large2,
+    },
+    marginBottomMedium1: {
+      marginBottom: Spacing.medium1,
+    },
+    boxDropdown: {
+      height: Height.height48,
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.shadowGray,
+      borderRadius: BorderRadius.small4,
+      paddingHorizontal: Spacing.medium2,
+      justifyContent: Alignment.center,
+      flex: Flex.flex1,
+    },
+    gameInfoView: {
+      borderRadius: BorderRadius.medium2,
+      backgroundColor: Color.purple,
+      padding: Spacing.medium1,
+      flexDirection: FlexDirection.row,
+      marginVertical: Spacing.medium3,
+    },
+    marginTopSmall5: {
+      marginTop: Spacing.small5,
+    },
+    automationContainer: {
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      gap: Spacing.medium2,
+      marginTop: Spacing.medium3,
+      marginLeft: Spacing.medium3,
+    },
+    flex1: {
+      flex: Flex.flex1,
+    },
+    marginLeftMedium1: {
+      marginLeft: Spacing.medium1,
+    },
+    stopAutoDescText: {
+      marginTop: Spacing.medium1,
+      marginLeft: Spacing.medium3,
+      lineHeight: Spacing.large2,
+    },
+    marginTopLarge2: {
+      marginTop: Spacing.large2,
+    },
+    locationMainView: {
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.shadowGray,
+      paddingHorizontal: Spacing.medium1,
+      marginTop: Spacing.large2,
+      paddingVertical: Spacing.large2,
+      borderRadius: BorderRadius.medium2,
+    },
+  });
