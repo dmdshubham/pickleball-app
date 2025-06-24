@@ -22,7 +22,7 @@ export const LightTheme = {
     contactListText: Color.chineseBlack,
     searchInputBackground: ColorPalette.primaryL50,
     arrowColor: Color.dimGray,
-    headerBackground: Color.lightGrayHeader,
+    headerBackground: Color.white,
     title: Color.black,
     subTitle: Color.greyDim,
     safeAreaViewBackground: Color.white,
@@ -40,6 +40,8 @@ export const LightTheme = {
     loaderColor: Color.white,
     emptyListBackground: ColorPalette.primaryL100,
     buttonTitle: Color.white,
+    cardBackground: Color.lotion,
+    buttonText: Color.white,
   },
 };
 
@@ -77,5 +79,7 @@ export const DarkTheme = {
     loaderColor: Color.white,
     emptyListBackground: Color.chineseBlack2,
     buttonTitle: Color.black,
+    cardBackground: Color.greyDark,
+    buttonText: Color.black,
   },
 };

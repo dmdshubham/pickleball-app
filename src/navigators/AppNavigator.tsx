@@ -74,6 +74,7 @@ import AddMemberToGroup from '@screens/Chats/AddMemberToGroup';
 import MyGroupNavigator from './MyGroupNavigator';
 import Notifications from '@screens/Notifications';
 import NotificationsSettings from '@screens/Notifications/NotificationSettings';
+import GameTier from '@screens/BracketBuilder/GameTier';
 
 const AppStack = createStackNavigator();
 
@@ -296,6 +297,7 @@ const AppNavigator = () => {
         name={screens.NOTIFICATIONS_SETTINGS}
         component={NotificationsSettings}
       />
+      <AppStack.Screen name={screens.GAME_TIER} component={GameTier} />
     </AppStack.Navigator>
   );
 };
