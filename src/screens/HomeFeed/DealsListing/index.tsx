@@ -13,7 +13,7 @@ import {
 import { Labels } from '@constants/labels';
 import TouchableOpacity from '@components/Touchable';
 import { Links } from '@constants/links';
-import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 const DealsListing = ({ deals, handleLoadMore }) => {
@@ -21,6 +21,7 @@ const DealsListing = ({ deals, handleLoadMore }) => {
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const EventTourneyStyles = createStylesEvent(theme);
 
   const openOfferDetails = item => {
     const link = item['Product URL'];

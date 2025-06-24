@@ -16,7 +16,7 @@ import { useDispatch } from 'react-redux';
 import { PickleballCom } from '@assets/images';
 import { Links } from '@constants/links';
 import { dealHeader } from '../DealsListing';
-import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
 import { PointValue } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
@@ -25,8 +25,8 @@ const NewsList = ({ newsData, handleLoadMore }) => {
   const { newsFeedAds } = useGetAdvertise();
   const userProps = useUserTrackingProps();
   const { theme } = useTheme();
-
   const styles = createStyles(theme);
+  const EventTourneyStyles = createStylesEvent(theme);
 
   const openNewsDetails = item => {
     const link = item.detailsUrl;

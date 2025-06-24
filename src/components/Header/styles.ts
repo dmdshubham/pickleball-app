@@ -1,5 +1,6 @@
 import {
   Alignment,
+  BorderWidth,
   Color,
   Dimension,
   FlexDirection,
@@ -18,6 +19,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: theme.colors.headerBackground,
       alignItems: Alignment.center,
       paddingHorizontal: Spacing.medium2,
+      borderBottomWidth: BorderWidth.small1,
+      borderBottomColor: theme.colors.deviderLine,
     },
     headerTxt: {
       color: Color.arcticLime,

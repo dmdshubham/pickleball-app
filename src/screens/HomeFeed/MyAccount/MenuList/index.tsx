@@ -1,8 +1,9 @@
 import Text from '@components/Text';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { ReactNode } from 'react';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface RenderItemProps {
   index?: string;
@@ -10,10 +11,15 @@ interface RenderItemProps {
   label: string;
 }
 
-const MenuList = (
-  item: RenderItemProps,
-  handleItemClick: (label: string) => void,
-) => {
+interface MenuListProps {
+  item: RenderItemProps;
+  handleItemClick: (label: string) => void;
+}
+
+const MenuList = ({ item, handleItemClick }: MenuListProps) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   return (
     <TouchableOpacity
       onPress={() => handleItemClick(item.label)}

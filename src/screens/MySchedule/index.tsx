@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
-import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { createStyles } from '@screens/EventsTourney/styles';
 import ScheduleCard from '@components/ScheduleCard';
 import styles from './styles';
 import { Labels } from '@constants/labels';
@@ -34,6 +34,7 @@ import {
   setShowSignupModal,
 } from '@redux/reducers/bottomTabActionSlice';
 import moment from 'moment';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
@@ -70,6 +71,9 @@ const MyScheduleScreen = () => {
   const hasScrolled = useRef(false);
   const isDetailsOpen = useRef(false);
   const today = new Date();
+
+  const { theme } = useTheme();
+  const EventTourneyStyles = createStyles(theme);
 
   useFocusEffect(
     useCallback(() => {
