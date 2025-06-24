@@ -63,7 +63,7 @@ const SearchBar = ({
       value={searchVal}
       onChangeText={onChangeText}
       onSubmitEditing={onSearchComplete}
-      placeholderTextColor={Color.dimGray}
+      placeholderTextColor={theme.colors.tabIconColor}
       inputStyle={[styles.inputTxt, { color: Color.white }, titleStyle]}
       rightImageComponent={
         searchVal ? (
@@ -85,7 +85,7 @@ const SearchBar = ({
       }
       style={[
         styles.borderWidth0,
-        { color: Color.white, width: Percentages.hundred },
+        { color: theme.colors.textActive, width: Percentages.hundred },
       ]}
       containerStyle={[styles.containerStyle, style]}
       hitSlop={{

@@ -602,12 +602,12 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       right: Spacing.xxSmall,
     },
     headerContainer: {
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
     },
     headerTitle: {
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
-      color: Color.white,
+      color: theme.colors.textActive,
     },
     cardStyle: {
       backgroundColor: theme.colors.card,
@@ -630,8 +630,10 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     marginBottom64: {
       marginBottom: Height.height64,
     },
-    backgroundColorJetBlack: { backgroundColor: theme.colors.background },
-    backgroundColorChineseBlack: { backgroundColor: Color.chineseBlack },
+    backgroundColorJetBlack: {
+      backgroundColor: theme.colors.safeAreaViewBackground,
+    },
+    backgroundColorChineseBlack: { backgroundColor: theme.colors.background },
     headingStyle: {
       fontSize: FontSizes.fontMedium3,
       fontFamily: Fonts.workSansSemiBold,

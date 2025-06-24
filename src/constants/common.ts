@@ -101,6 +101,7 @@ export enum Color {
   purpleLight = '#E9D7FE',
   homeBackground = '#F2F4F7',
   lightBlack = '#1A1A1A',
+  mediumBlack = '#181D27',
 }
 
 export enum POSITION {
@@ -205,6 +206,7 @@ export enum Spacing {
   spacing156 = 156,
   spacing198 = 198,
   spacing235 = 235,
+  spacing350 = 350,
   spacing550 = 550,
   spacingPoint2 = 0.2,
   spacingPoint4 = 0.4,
