@@ -304,6 +304,11 @@ const globalStyles = StyleSheet.create({
     lineHeight: Spacing.large3,
     marginBottom: Spacing.medium4,
   },
+  divider: {
+    height: Spacing.xSmall1,
+    backgroundColor: Color.textLight,
+    marginVertical: Spacing.small4,
+  },
 });
 
 export default globalStyles;
@@ -510,7 +515,7 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     yelloCircle: {
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
-      backgroundColor: Color.arcticLime,
+      backgroundColor: theme.colors.primary,
       width: Dimension.xSmall3,
       height: Dimension.xSmall3,
       borderRadius: Dimension.medium1 / 2,
@@ -597,12 +602,12 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       right: Spacing.xxSmall,
     },
     headerContainer: {
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
     },
     headerTitle: {
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
-      color: Color.white,
+      color: theme.colors.textActive,
     },
     cardStyle: {
       backgroundColor: theme.colors.card,
@@ -625,13 +630,20 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     marginBottom64: {
       marginBottom: Height.height64,
     },
-    backgroundColorJetBlack: { backgroundColor: Color.jetBlack },
-    backgroundColorChineseBlack: { backgroundColor: Color.chineseBlack },
+    backgroundColorJetBlack: {
+      backgroundColor: theme.colors.safeAreaViewBackground,
+    },
+    backgroundColorChineseBlack: { backgroundColor: theme.colors.background },
     headingStyle: {
       fontSize: FontSizes.fontMedium3,
       fontFamily: Fonts.workSansSemiBold,
       color: Color.arcticLime,
       lineHeight: Spacing.large3,
       marginBottom: Spacing.medium4,
+    },
+    divider: {
+      height: Spacing.xSmall1,
+      backgroundColor: Color.textLight,
+      marginVertical: Spacing.small4,
     },
   });

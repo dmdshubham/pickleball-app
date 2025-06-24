@@ -17,12 +17,14 @@ export const styles = StyleSheet.create({
   name: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
-    marginBottom: Spacing.small3,
   },
   info: {
     fontSize: FontSizes.fontSmall4,
     fontFamily: Fonts.interRegular,
     marginTop: Spacing.small2,
+  },
+  dateContainer: {
+    marginTop: Spacing.small3,
   },
   verticalLine: {
     width: Width.width1,

@@ -28,9 +28,9 @@ const GameList: React.FC = () => {
     },
   });
 
-  if (!pickupUpcomingGameData?.data || !pickupUpcomingGameData?.data?.length) {
-    return <FreeGameView />;
-  }
+  // if (!pickupUpcomingGameData?.data || !pickupUpcomingGameData?.data?.length) {
+  //   return <FreeGameView />;
+  // }
 
   return (
     <View style={globalStyles.flex1}>
@@ -48,7 +48,7 @@ const GameList: React.FC = () => {
           paddingLeft: Spacing.medium4,
           paddingRight: windowWidth - CARD_WIDTH, // Aligning last item correctly
         }}
-        ListEmptyComponent={<FreeGameView />}
+        // ListEmptyComponent={<FreeGameView />}
         onScroll={handleScroll}
         onMomentumScrollEnd={event => {
           const newIndex = Math.round(

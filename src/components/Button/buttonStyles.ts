@@ -252,7 +252,7 @@ const buttonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     primaryText: {
       ...baseTextStyle,
-      color: theme.colors.textActive,
+      color: theme.colors.background,
     },
     primaryTextSmall: {
       ...smallTextStyle,

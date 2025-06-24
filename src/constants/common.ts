@@ -61,7 +61,6 @@ export enum Color {
   skyBlue = '#89CFF0',
   pink = '#FF4B95',
   lightGrey = '#C6C5C8',
-  lightBlack = '#00000000',
   darkBlue = '#133584',
   lightBlue = '#275bc0',
   dimBlue = '#3b5fae',
@@ -96,7 +95,13 @@ export enum Color {
   swipeGreen = '#087443',
   swipeRed = '#BC1B06',
   greyDim = '#414651',
+  lightThemeBorder = '#DEE0E2',
+  lightThemeDivider = '#DADCDF',
+  lavenderBlue = '#D3CCF0',
   purpleLight = '#E9D7FE',
+  homeBackground = '#F2F4F7',
+  lightBlack = '#1A1A1A',
+  mediumBlack = '#181D27',
 }
 
 export enum POSITION {
@@ -201,6 +206,7 @@ export enum Spacing {
   spacing156 = 156,
   spacing198 = 198,
   spacing235 = 235,
+  spacing350 = 350,
   spacing550 = 550,
   spacingPoint2 = 0.2,
   spacingPoint4 = 0.4,

@@ -114,7 +114,9 @@
     "CURRENT": "Current",
     "SAVED": "Saved",
     "SAVE_COURT_SETTING": "Save court settings",
-    "COPY_INVITE": "Copy Invite"
+    "COPY_INVITE": "Copy Invite",
+    "INVITE_TIME": "Invite Time",
+    "MANAGE_INVITES": "Manage Invites"
   },
 
   "Placeholders": {
@@ -481,7 +483,8 @@
       "ShowAll": "Show All",
       "ThreeDaySchedule": "3 Day Schedule",
       "MyHostedGames": "My Hosted Games",
-      "MyPendingInvites": "My Pending Invites"
+      "MyPendingInvites": "My Pending Invites",
+      "Host": "Host"
     },
     "availability": {
       "Availability_Header": "When do you play?",
@@ -504,6 +507,8 @@
       "Want_To_Play": "Want to play",
       "playing": "Playing",
       "playingAt": "Playing at",
+      "waitList": "Waitlist",
+      "noReply": "No reply",
       "You_Not_Looking": "You’re not looking to play right now.",
       "Let_Others_Know": "Let others know when you’re available to play by selecting courts & times.",
       "Select_Courts": "Select Courts",
@@ -1162,7 +1167,8 @@
       "startPlaySetting": "Start play by setting {{pools}}",
       "bench": "Bench",
       "leaderBoard": "Leaderboard",
-      "twoPlayerRequired": "Each court must have 2 players for this game."
+      "twoPlayerRequired": "Each court must have 2 players for this game.",
+      "tierNumber":"Tier {{tierNumber}}"
     },
     "toast": {
       "success": "Success",
