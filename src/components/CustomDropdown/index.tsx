@@ -12,12 +12,16 @@ import Animated, {
   withTiming,
   Easing,
 } from 'react-native-reanimated';
-import styles from './styles';
+import { createStyles } from './styles';
 import Text from '@components/Text';
 import { ANIMATION_TYPE } from '@constants/enum';
 import ModalView from '@components/ModalView';
 import { DropdownItemProps, DropdownProps } from './Types';
 import globalStyles from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { isiOS } from '@constants/platform';
+import { Spacing } from '@constants/common';
+import TennisBallIcon from '@assets/images/tennisBallIcon';
 
 const CustomDropdown: React.FC<DropdownProps> = ({
   items,
@@ -40,6 +44,9 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   const height = useSharedValue(0);
   const buttonRef = useRef<TouchableOpacity | null>(null);
 
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   const handleCloseModal = () => {
     setTimeout(() => {
       setExpanded(false);
@@ -55,7 +62,12 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   const toggleExpand = () => {
     if (!expanded) {
       buttonRef.current?.measure((fx, fy, width, height, px, py) => {
-        setDropdownPosition({ top: py + height, left: px, width });
+        const topPosition = py + height; // Calculate top position based on button's position and height
+        setDropdownPosition({
+          top: isiOS ? topPosition : topPosition - Spacing.large3, // Adjust for Android
+          left: px,
+          width,
+        });
       });
     }
     setExpanded(!expanded);
@@ -88,7 +100,11 @@ const CustomDropdown: React.FC<DropdownProps> = ({
         <View style={styles.headerContent}>
           {fromExploreFeed ? selectedOption?.icon : null}
           <Text content={selectedOption.label} style={styles.headerText} />
-          {expanded ? <ArrowUpIcon /> : <ArrowDownIcon />}
+          {expanded ? (
+            <ArrowUpIcon fill={theme.colors.primary} />
+          ) : (
+            <ArrowDownIcon fill={theme.colors.primary} />
+          )}
         </View>
         {selectedOption.subtitle ? (
           <Text
@@ -124,7 +140,11 @@ const CustomDropdown: React.FC<DropdownProps> = ({
                         ...styles.card,
                         ...itemContainer,
                       }}>
-                      {item?.icon}
+                      {item?.icon ? (
+                        item?.icon
+                      ) : (
+                        <TennisBallIcon fill={theme.colors.primary} />
+                      )}
                       <View style={styles.contentView}>
                         <Text
                           content={item.label}

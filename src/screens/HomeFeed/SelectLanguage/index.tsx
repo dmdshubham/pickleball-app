@@ -7,16 +7,21 @@ import { goBack } from '@utils/navUtils';
 import { FlatList } from 'react-native-gesture-handler';
 import languageListData from '../../../data/languageList.json';
 import RenderLanguageList from './RenderLanguageList';
-import { styles } from '../styles';
+import { createStyles } from '../styles';
 import i18n from './hooks/useChangeLanguage';
 import Button from '@components/Button';
 import { ButtonRole, Color, Keys } from '@constants/common';
 import { retrieveData } from '@utils/authUtils';
-import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const SelectLanguage = () => {
   const [languageList, setLanguageList] = useState(languageListData);
   const [selectedCode, setSelectedCode] = useState(null);
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const EventTourneyStyles = createStylesEvent(theme);
 
   useEffect(() => {
     const fetchSelectedLanguage = async () => {
