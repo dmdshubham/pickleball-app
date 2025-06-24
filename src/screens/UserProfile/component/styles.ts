@@ -19,9 +19,10 @@ import {
   windowWidth,
 } from '@constants/common';
 import { Overflow } from '@enums/ENUM';
+import { LightTheme, DarkTheme } from '@styles/theme/theme';
 
-export const styles = StyleSheet.create({
-  bottomsheetView: {
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({  bottomsheetView: {
     height: windowHeight / 5,
     marginTop: Spacing.large3,
     marginBottom: Spacing.xxxLarge4,
@@ -234,13 +235,15 @@ export const styles = StyleSheet.create({
     height: Dimension.xLarge3,
     width: Dimension.xLarge3,
     borderRadius: Dimension.xLarge3 / 2,
+    borderColor: theme.colors.primary,
+    borderWidth: BorderWidth.small1,
   },
   btnStyle: {
     height: Spacing.xLarge2,
     width: Percentages.percent43,
   },
   textStyle: {
-    color: Color.white,
+    color: theme.colors.text,
     fontSize: Spacing.medium4,
     fontFamily: Fonts.workSansMedium,
     lineHeight: Spacing.large3,
@@ -250,7 +253,7 @@ export const styles = StyleSheet.create({
   locStyle: {
     fontFamily: Fonts.interRegular,
     fontSize: FontSizes.fontSmall4,
-    color: Color.white,
+    color:theme.colors.text,
     lineHeight: Height.height20,
   },
   imageView: {
