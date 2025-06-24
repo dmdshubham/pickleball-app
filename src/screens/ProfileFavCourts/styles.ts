@@ -135,7 +135,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
    
     cardBottom: {
-      backgroundColor: Color.greyDark,
+      backgroundColor: theme.colors.locationBg,
       width: Percentages.hundred,
       paddingHorizontal: Spacing.medium4,
       flexDirection: FlexDirection.row,
@@ -145,13 +145,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.space_between,
     },
     text: {
-      color: Color.white,
       fontSize: FontSizes.fontSmall4,
       marginLeft: Spacing.small5,
       marginRight:Spacing.medium4,
     },
     playingText: {
-      color: Color.arcticLime,
+      color:theme.colors.primary,
       fontSize: FontSizes.fontSmall4,
       marginLeft: Spacing.small5,
     },
