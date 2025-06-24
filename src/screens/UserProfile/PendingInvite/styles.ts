@@ -26,28 +26,28 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     headerStyle: {
       fontSize: FontSizes.fontMedium3,
       fontFamily: Fonts.workSansSemiBold,
-      color:theme.colors.text,
+      color: theme.colors.primary,
       lineHeight: Spacing.large3,
       marginTop: Spacing.medium4,
       marginLeft: Spacing.medium4,
     },
     headerTitle: {
-    fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontMedium1,
-    color: theme.colors.text,
-  },
-  headerContainer: {
-    backgroundColor: theme.colors.background,
-  },
-  horizontalRule:{
-    width: Percentages.hundred, 
-    marginVertical: 0
-  },
-   itemSeparator: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+      color: theme.colors.text,
+    },
+    headerContainer: {
+      backgroundColor: theme.colors.background,
+    },
+    horizontalRule: {
+      width: Percentages.hundred,
+      marginVertical: 0,
+    },
+    itemSeparator: {
       height: Spacing.xSmall1,
       backgroundColor: theme.colors.deviderLine,
       width: Percentages.hundred,
       marginLeft: Percentages.percent20,
-      marginTop: Spacing.medium2
+      marginTop: Spacing.medium2,
     },
   });

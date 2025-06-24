@@ -89,9 +89,12 @@ const PendingInvite = () => {
         containerStyle={styles.headerContainer}
         title="Buttons.BACK"
       />
-      {!theme.dark && <HorizontalRule style={styles.horizontalRule}/>}
+      {!theme.dark && <HorizontalRule style={styles.horizontalRule} />}
       <View
-        style={[theme.colors.background, { flex: Flex.flex1 }]}>
+        style={[
+          { backgroundColor: theme.colors.background },
+          { flex: Flex.flex1 },
+        ]}>
         <Text
           content="Labels.myAccount.pendingInvitesHeading"
           style={styles.headerStyle}
