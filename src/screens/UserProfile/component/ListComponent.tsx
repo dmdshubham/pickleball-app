@@ -1,10 +1,5 @@
-import {
-  ButtonRole,
-  Color,
-  ResizeMode,
-  Spacing,
-} from '@constants/common';
-import { createStyles } from './styles';
+import { ButtonRole, Color, ResizeMode, Spacing } from '@constants/common';
+import { createStyless } from './styles';
 import { Image, View } from 'react-native';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import Text from '@components/Text';
@@ -30,8 +25,8 @@ const ListComponent = ({
   onPressButton1,
   onPressButton2,
 }: ListComponentProps) => {
-  const { theme, themeMode } = useTheme();
-  const styles = createStyles(theme);
+  const { theme } = useTheme();
+  const styles = createStyless(theme);
 
   const openUserDetails = () => {
     push(USER_PROFILE_OTHER, {
@@ -76,7 +71,7 @@ const ListComponent = ({
             title={button2Title}
             role={ButtonRole.transparentContainerYellow}
             onPress={onPressButton2}
-             titleStyle={[
+            titleStyle={[
               styles.textStyle,
               theme.dark ? { color: Color.white } : { color: Color.black },
             ]}

@@ -233,8 +233,8 @@ export const createStyless = (theme: typeof DarkTheme | typeof LightTheme) =>
       alignItems: Alignment.center,
     },
     userImageUrl: {
-      height: Dimension.xLarge3,
-      width: Dimension.xLarge3,
+      height: Dimension.xLarge63,
+      width: Dimension.xLarge63,
       borderRadius: Dimension.xLarge3 / 2,
     },
     btnStyle: {
@@ -242,7 +242,7 @@ export const createStyless = (theme: typeof DarkTheme | typeof LightTheme) =>
       width: Percentages.percent43,
     },
     textStyle: {
-      color: Color.white,
+      color: theme.colors.textActive,
       fontSize: Spacing.medium4,
       fontFamily: Fonts.workSansMedium,
       lineHeight: Spacing.large3,
@@ -252,14 +252,14 @@ export const createStyless = (theme: typeof DarkTheme | typeof LightTheme) =>
     locStyle: {
       fontFamily: Fonts.interRegular,
       fontSize: FontSizes.fontSmall4,
-      color: Color.white,
+      color: theme.colors.textActive,
       lineHeight: Height.height20,
     },
     imageView: {
       height: Dimension.xLarge3,
       width: Dimension.xLarge3,
       borderWidth: BorderWidth.small1,
-      borderColor: Color.white,
+      borderColor: theme.colors.borderWhite,
       borderRadius: Dimension.xLarge3 / 2,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,

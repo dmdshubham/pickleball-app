@@ -245,6 +245,7 @@ export enum Dimension {
   medium4 = 52,
   xLarge1 = 56,
   xLarge2 = 60,
+  xLarge63 = 62,
   xLarge3 = 64,
   xLarge4 = 68,
   xxLarge1 = 72,
