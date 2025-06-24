@@ -1,12 +1,13 @@
 import React from 'react';
 import { View, TouchableWithoutFeedback } from 'react-native';
-import { styles } from './styles';
+import { createStyless, styles } from './styles';
 import { ShareModalProps } from './types';
 import InviteLink from '@components/InviteLink';
 import ModalView from '@components/ModalView';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ShareLinkModal = ({
   isSheetVisible,
@@ -19,9 +20,11 @@ const ShareLinkModal = ({
   const dispatch = useDispatch<AppDispatch>();
   const onClosePopup = () => {
     dispatch(clearShareUrl());
-    setSheetVisible(false)
-    onCloseShare && onCloseShare()
-  }
+    setSheetVisible(false);
+    onCloseShare && onCloseShare();
+  };
+  const { theme } = useTheme();
+  const styles = createStyless(theme);
   return (
     <ModalView
       visible={isSheetVisible}
@@ -34,7 +37,7 @@ const ShareLinkModal = ({
             <InviteLink
               title={title}
               link={`${link}`}
-              shareMessage={shareMessage ?? ""}
+              shareMessage={shareMessage ?? ''}
               style={styles.shareInnerView}
             />
           </View>

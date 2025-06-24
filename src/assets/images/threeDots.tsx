@@ -12,7 +12,7 @@ function ThreeDots(props) {
       {...props}>
       <Path
         d="M11.004 10a.833.833 0 10-1.667 0 .833.833 0 001.667 0zM5.17 10a.833.833 0 10-1.666 0 .833.833 0 001.667 0zM16.837 10a.833.833 0 10-1.666 0 .833.833 0 001.666 0z"
-        stroke="#fff"
+        stroke={props?.color ?? '#fff'}
         strokeWidth={1.66667}
         strokeLinecap="round"
         strokeLinejoin="round"

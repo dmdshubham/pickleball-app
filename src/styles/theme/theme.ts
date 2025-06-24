@@ -37,6 +37,10 @@ export const LightTheme = {
     tabIconColor: Color.lightGray,
     deviderLine: Color.textLight,
     chineseText: Color.lightBlack,
+    borderWhite: Color.iris,
+    borderLine: Color.textLight,
+    borderShadow: Color.lightThemeDivider,
+    detailsTxt: Color.mediumBlack,
   },
 };
 
@@ -71,5 +75,9 @@ export const DarkTheme = {
     tabIconColor: Color.white,
     deviderLine: Color.textLight,
     chineseText: Color.white,
+    borderWhite: Color.white,
+    borderLine: Color.dimGray,
+    borderShadow: Color.shadowGray,
+    detailsTxt: Color.white,
   },
 };

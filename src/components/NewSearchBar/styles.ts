@@ -15,11 +15,11 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontSize: Spacing.medium4,
       fontFamily: Fonts.sfProBold,
       lineHeight: Spacing.large3,
-      color: Color.white,
+      color: theme.colors.textActive,
     },
     containerStyle: {
       borderWidth: BorderWidth.small1,
-      borderColor: Color.shadowGray,
+      borderColor: theme.colors.borderShadow,
       borderRadius: BorderRadius.medium2,
       paddingHorizontal: Spacing.medium2,
       height: Spacing.xxLarge3,
