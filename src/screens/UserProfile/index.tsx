@@ -410,14 +410,14 @@ const UserProfile = ({}) => {
                   }
                   style={[
                     styles.profileImageView,
-                    { borderColor: getUserStatusColor(userStatus) },
+                    { borderColor: getUserStatusColor(userStatus, theme) },
                   ]}
                 />
 
                 <TouchableOpacity
                   style={[
                     styles.statusViewContainer,
-                    { backgroundColor: getUserStatusColor(userStatus) },
+                    { backgroundColor: getUserStatusColor(userStatus, theme) },
                   ]}
                   disabled={!isLoggedinUser}
                   onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
@@ -428,7 +428,7 @@ const UserProfile = ({}) => {
                     color={
                       userStatus === 'Labels.setStatus.Resting'
                         ? Color.white
-                        : Color.black
+                        : theme.colors.background
                     }
                   />
                   {isLoggedinUser ? (
@@ -436,7 +436,7 @@ const UserProfile = ({}) => {
                       color={
                         userStatus === 'Labels.setStatus.Resting'
                           ? Color.white
-                          : Color.black
+                          : theme.colors.background
                       }
                       size={Height.height14}
                     />

@@ -1,13 +1,13 @@
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
 import { SafeAreaView, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { FlatList } from 'react-native-gesture-handler';
 import ListComponent from '../component/ListComponent';
 import SearchBar from '@components/NewSearchBar';
 import { useEffect, useRef, useState } from 'react';
 import CommonAlertModal from '@components/CommonAlertModal';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { getPendingRequestList } from '@screens/Friends/reducers/pendingRequestSlice';
@@ -22,6 +22,7 @@ import { CountInt, Durations, Flex } from '@constants/common';
 import { useGetRequest } from '@screens/Friends/hooks/useGetRequest';
 import PaginationFooter from '@components/PaginationFooter';
 import Text from '@components/Text';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const RequestList = () => {
   const [searchText, setSearchText] = useState('');
@@ -29,7 +30,9 @@ const RequestList = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [declineFriendId, setDeclineFriendId] = useState(null);
   const onEndReachedRequestList = useRef(false);
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   const dispatch = useDispatch();
   const { state, loading } = useSelector(
     (state: RootState) => state.reducer.handleRequestSlice,
