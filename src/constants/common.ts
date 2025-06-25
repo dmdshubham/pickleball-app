@@ -96,6 +96,7 @@ export enum Color {
   swipeGreen = '#087443',
   swipeRed = '#BC1B06',
   greyDim = '#414651',
+  blue = '#3E1A9A',
   lavenderBlue = '#D3CCF0',
   purpleLight = '#E9D7FE',
 }
@@ -950,6 +951,8 @@ export const CountString = {
   count2: '2',
   count3: '3',
   count4: '4',
+  count5: '5',
+  count6: '6',
 };
 
 export const OpenEmailLink = {

@@ -2370,3 +2370,16 @@ export const gameInviteTabs = [
   { id: 4, label: 'Friends', route: 'Friends' },
   { id: 5, label: 'Private Groups', route: 'Private Groups' },
 ];
+
+export const hoursData = Array.from({ length: 48 }, (_, i) => {
+  const hour = i + 1;
+  return {
+    label: `${hour} hours`,
+    value: `${hour}`,
+  };
+});
+
+export const minutesData = [0, 15, 30, 45].map(min => ({
+  label: `${min} minutes`,
+  value: `${min}`,
+}));

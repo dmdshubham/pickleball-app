@@ -982,7 +982,7 @@
       "stopAutomationPrior": "Stop automation prior to start",
       "specifyGroupMove": "Specify how many per group move on",
       "didntFindPlayer": "Didn’t find a player? Send an invite link or share qr code.",
-      "allowInvitePlayers": "Allow players to invite others",
+      "allowInvitePlayers": "Allow players to invite others with Invite Link",
       "addLocation": "Add location",
       "roundRobin": "Round Robin",
       "bracketType": "Bracket type *",
@@ -1007,7 +1007,18 @@
       "P%": "P%",
       "WL": "W-L",
       "EA": "E-A",
-      "CPts": "C-Pts"
+      "CPts":"C-Pts",
+      "hours":"Hours",
+      "minutes":"Minutes",
+      "date":"Date*",
+      "time":"Time*",
+      "WaitingList":"Waiting List",
+      "setPrivateGame":"Set to private game",
+      "StopAutomationPrior":"When to stop automation prior to start",
+      "leaveBlankUnlimited":"Leave blank for unlimited",
+      "maxPlayersOnList":"Max players on playing list",
+      "StopAutomationPriorDesc":"How many hours and minutes do you want to STOP automatically moving players from the wait list to the playing list prior to start time.",
+      "gameInfoText":"Event details appear below your invitation. Information added here will not show on the actual invitation."
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",

@@ -14,57 +14,59 @@ import {
 import { Overflow } from '@enums/ENUM';
 import { CalendarProps } from 'react-native-calendars';
 import { rf } from '@utils/commonUtils';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 
-export const styles = StyleSheet.create({
-  daySubContainer: {
-    flexDirection: FlexDirection.column,
-    justifyContent: Alignment.center,
-    alignSelf: Alignment.stretch,
-    width: Percentages.percent30,
-  },
-  monthSubContainer: {
-    flexDirection: FlexDirection.column,
-    justifyContent: Alignment.center,
-    width: Percentages.hundred,
-  },
-  calendarModal: {
-    backgroundColor: Color.transparentBlack80Percent,
-    height: Percentages.hundred,
-    width: Percentages.hundred,
-    paddingHorizontal: Spacing.large2,
-    justifyContent: Alignment.center,
-  },
-  dateTextContainer: {
-    paddingVertical: Spacing.medium1,
-    marginBottom: Spacing.medium1,
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.shadowGray,
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-    borderRadius: BorderRadius.medium2,
-    paddingHorizontal: Spacing.large2,
-  },
-  calendarStyle: {
-    borderRadius: BorderRadius.small4,
-    backgroundColor: Color.chineseBlack,
-    padding: Spacing.small2,
-    overflow: Overflow.HIDDEN,
-  },
-  crossIconbutton: {
-    alignSelf: Alignment.flex_end,
-    padding: Spacing.small2,
-    marginBottom: Spacing.small4,
-  },
-  rowCenter: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-  },
-  marginLeftLarge2: {
-    marginLeft: Spacing.large2,
-  },
-});
+export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    daySubContainer: {
+      flexDirection: FlexDirection.column,
+      justifyContent: Alignment.center,
+      alignSelf: Alignment.stretch,
+      width: Percentages.percent30,
+    },
+    monthSubContainer: {
+      flexDirection: FlexDirection.column,
+      justifyContent: Alignment.center,
+      width: Percentages.hundred,
+    },
+    calendarModal: {
+      backgroundColor: Color.transparentBlack80Percent,
+      height: Percentages.hundred,
+      width: Percentages.hundred,
+      paddingHorizontal: Spacing.large2,
+      justifyContent: Alignment.center,
+    },
+    dateTextContainer: {
+      paddingVertical: Spacing.medium1,
+      marginBottom: Spacing.medium1,
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.shadowGray,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      borderRadius: BorderRadius.medium2,
+      paddingHorizontal: Spacing.large2,
+    },
+    calendarStyle: {
+      borderRadius: BorderRadius.small4,
+      backgroundColor: Color.chineseBlack,
+      padding: Spacing.small2,
+      overflow: Overflow.HIDDEN,
+    },
+    crossIconbutton: {
+      alignSelf: Alignment.flex_end,
+      padding: Spacing.small2,
+      marginBottom: Spacing.small4,
+    },
+    rowCenter: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+    },
+    marginLeftLarge2: {
+      marginLeft: Spacing.large2,
+    },
+  });
 const baseViewStyle: ViewStyle = {
   paddingVertical: Spacing.small4,
   borderBottomWidth: BorderWidth.small1,

@@ -3,11 +3,12 @@ import { View } from 'react-native';
 import Text from '@components/Text';
 import { ArrowDown, ArrowUp, CheckCircle } from '@assets/images';
 import { Dropdown } from 'react-native-element-dropdown';
-import { styles } from './styles';
+import { createStyle } from './styles';
 import { CustomDropDownProps, DropDownDataProps } from './types';
 import { IconSize } from '@constants/common';
 import InfoCircle from '@assets/images/info-circle';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const CustomeDropDown = ({
   data,
@@ -26,6 +27,9 @@ const CustomeDropDown = ({
   ...rest
 }: CustomDropDownProps) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const styles = createStyle(theme);
+
   const renderItem = (item: DropDownDataProps) => {
     return (
       <View style={[styles.items, itemContainer]}>
@@ -62,9 +66,17 @@ const CustomeDropDown = ({
         }}
         renderRightIcon={visible =>
           visible ? (
-            <ArrowUp height={iconSize} width={iconSize} />
+            <ArrowUp
+              height={iconSize}
+              width={iconSize}
+              color={theme.colors.text}
+            />
           ) : (
-            <ArrowDown height={iconSize} width={iconSize} />
+            <ArrowDown
+              height={iconSize}
+              width={iconSize}
+              color={theme.colors.text}
+            />
           )
         }
         renderItem={renderItem}
