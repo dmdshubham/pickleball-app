@@ -18,12 +18,14 @@ import { StyleSheet } from 'react-native';
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     header: {
-      backgroundColor: theme.colors.searchInputBackground,
+      backgroundColor: theme.colors.courtCardBG,
       height: Height.height80,
       padding: Spacing.xSmall1,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
       marginBottom: Spacing.large1,
+      borderBottomWidth:Spacing.xSmall1,
+      borderBlockColor:theme.colors.deviderLine
     },
     headerText: {
       fontFamily: Fonts.workSansMedium,
@@ -44,7 +46,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: Percentages.hundred,
     },
     card: {
-      backgroundColor: theme.colors.background,
+      backgroundColor: theme.colors.courtCardBG,
       height: Height.height80,
       borderRadius: BorderRadius.medium4,
       flexDirection: FlexDirection.row,
