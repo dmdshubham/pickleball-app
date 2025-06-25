@@ -2,7 +2,6 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { AvailabilityProps } from '@types/common';
 import { useSaveAvailableTime } from './hooks/useSaveAvailableTime';
 import { useGetAvailableTime } from './hooks/useGetAvailableTime';
-import { useDeleteAvailableTime } from './hooks/useDeleteAvailableTime';
 import { useEffect, useState } from 'react';
 import { Days } from '../../data/days';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -15,20 +14,15 @@ import Card from '@components/Card';
 import Text from '@components/Text';
 import { t } from 'i18next';
 import globalStyles from '@styles/globalStyles';
-import { ButtonRole, Color, Timeout, ToastEnumType } from '@constants/common';
+import { ButtonRole, Timeout, ToastEnumType } from '@constants/common';
 import TrashIcon from '@assets/images/trashIcon';
-import TimeComponent from '@components/TimeComponent';
 import TimePicker from '@screens/AddNewCourt/TimePicker';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { PROFILE_AVAILABILITY } from '@constants/screens';
-import {
-  convert12HourFormat,
-  convertSingleTimeTo12HourFormat,
-  convertTo24HourFormat,
-} from '@utils/commonUtils';
+import { convert12HourFormat, convertTo24HourFormat } from '@utils/commonUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 
 const ProfileAvailability = ({
@@ -37,9 +31,8 @@ const ProfileAvailability = ({
   route,
 }: AvailabilityProps) => {
   const { saveAvailability, data } = useSaveAvailableTime();
-  const { deleteAvailability, deleteData } = useDeleteAvailableTime();
   const { availableData, getData, loading } = useGetAvailableTime();
-  const [isFormValid, setIsFormValid] = useState<boolean>(false);
+  const [isFormValid, setIsFormValid] = useState<boolean>(true);
 
   const userProps = useUserTrackingProps();
 
@@ -49,7 +42,7 @@ const ProfileAvailability = ({
   const styles = createStyles(theme);
   useEffect(() => {
     getData();
-  }, [deleteData]);
+  }, [data]);
   useEffect(() => {
     if (availableData) {
       const updatedDays = days.map(dayItem => {
@@ -70,12 +63,16 @@ const ProfileAvailability = ({
       setDays(updatedDays);
     }
   }, [availableData]);
+  const formatAMPM = (time: string) =>
+    time.slice(0, -2) + time.slice(-2).toUpperCase();
+
   const updateTimeSlot = (
     day: string,
     index: number,
     field: 'startTime' | 'endTime',
     value: string,
   ) => {
+    const val = formatAMPM(value);
     const updatedDays = days.map(dayItem => {
       if (dayItem.day === day) {
         const updatedAvailableTimes = [...dayItem.availableTimes];
@@ -86,18 +83,18 @@ const ProfileAvailability = ({
             ...updatedAvailableTimes[index],
             time_from:
               field === 'startTime'
-                ? value
+                ? val
                 : (updatedAvailableTimes[index].time_from ?? ''),
             time_to:
               field === 'endTime'
-                ? value
+                ? val
                 : (updatedAvailableTimes[index].time_to ?? ''),
           };
         } else {
           // If not exists, create new slot with partial info
           updatedAvailableTimes[index] = {
-            time_from: field === 'startTime' ? value : '',
-            time_to: field === 'endTime' ? value : '',
+            time_from: field === 'startTime' ? val : '',
+            time_to: field === 'endTime' ? val : '',
           };
         }
 
@@ -197,10 +194,6 @@ const ProfileAvailability = ({
       }
       return item;
     });
-    const params = {
-      id: time?.id,
-    };
-    deleteAvailability(params);
     setDays(updatedDays);
   };
   const handleNextPress = () => {
@@ -212,18 +205,21 @@ const ProfileAvailability = ({
       );
       return;
     } else {
-      days.map(item => {
-        if (item.availableTimes.length > 0) {
-          item.availableTimes.map(time => {
-            const params = {
-              dow: item.day,
+      const formattedAvailability = [];
+
+      days.forEach(dayItem => {
+        dayItem.availableTimes.forEach(time => {
+          if (time.time_from && time.time_to) {
+            formattedAvailability.push({
+              dow: dayItem.day,
               time_from: `${convertTo24HourFormat(time.time_from)}:00`,
               time_to: `${convertTo24HourFormat(time.time_to)}:00`,
-            };
-            saveAvailability(params);
-          });
-        }
+            });
+          }
+        });
       });
+      saveAvailability(formattedAvailability);
+      goBack();
     }
   };
 
@@ -239,37 +235,37 @@ const ProfileAvailability = ({
           />
         </View>
 
-        {item.availableTimes.map(time => (
+        {item.availableTimes.map((time, indexx) => (
           <View>
             <View style={styles.divider} />
             <View style={styles.cardView}>
-              <View style={{ width: '40%', marginTop: 12 }}>
+              <View style={styles.viewStyle}>
                 <Text
                   style={[styles.dayTxt, globalStyles.marginBottom8]}
                   content="Labels.availability.Start_Time"
                 />
                 <TimePicker
                   setSelectedTime={value =>
-                    updateTimeSlot(item.day, index, 'startTime', value)
+                    updateTimeSlot(item.day, indexx, 'startTime', value)
                   }
                   selectedTime={time?.time_from}
                 />
               </View>
-              <View style={{ width: '40%', marginTop: 12 }}>
+              <View style={styles.viewStyle}>
                 <Text
                   style={[styles.dayTxt, globalStyles.marginBottom8]}
                   content="Labels.availability.End_Time"
                 />
                 <TimePicker
                   setSelectedTime={value =>
-                    updateTimeSlot(item.day, index, 'endTime', value)
+                    updateTimeSlot(item.day, indexx, 'endTime', value)
                   }
                   selectedTime={time?.time_to}
                 />
               </View>
               <TouchableOpacity
-                onPress={() => removeTimeSlot(item?.day, index, time)}
-                style={{ alignSelf: 'center', top: 15 }}>
+                onPress={() => removeTimeSlot(item?.day, indexx, time)}
+                style={styles.trashStyle}>
                 <TrashIcon />
               </TouchableOpacity>
             </View>
@@ -309,25 +305,26 @@ const ProfileAvailability = ({
             <RenderDays item={item} index={index} />
           )}
         />
-        <OnboardingFooter
-          role={isFormValid ? ButtonRole.primary : ButtonRole.default}
-          onBackPress={() => {
-            fromAddAvailability ? handleClose && handleClose() : goBack();
-          }}
-          onNextPress={() => {
-            amplitudeTrackEvent(
-              amplitudeEvents.PROFILE_AVAILIBILITY,
-              userProps,
-              {
-                screenName: PROFILE_AVAILABILITY,
-              },
-            );
-            handleNextPress();
-          }}
-          isNextDisable={!isFormValid}
-          backTitle={'Buttons.CANCEL'}
-          nextTitle={'Buttons.SAVE'}
-        />
+        <View style={styles.bottomSpace}>
+          <OnboardingFooter
+            role={isFormValid ? ButtonRole.primary : ButtonRole.default}
+            onBackPress={() => {
+              fromAddAvailability ? handleClose && handleClose() : goBack();
+            }}
+            onNextPress={() => {
+              amplitudeTrackEvent(
+                amplitudeEvents.PROFILE_AVAILIBILITY,
+                userProps,
+                {
+                  screenName: PROFILE_AVAILABILITY,
+                },
+              );
+              handleNextPress();
+            }}
+            backTitle={'Buttons.CANCEL'}
+            nextTitle={'Buttons.SAVE'}
+          />
+        </View>
       </View>
     </CommonSafeAreaView>
   );
