@@ -42,6 +42,8 @@ const MyHostedGames = () => {
         horizontal={true}
         renderItem={renderItem}
         keyExtractor={item => item.id}
+        contentContainerStyle={styles.contentContainer}
+        showsHorizontalScrollIndicator={false}
       />
     </View>
   );

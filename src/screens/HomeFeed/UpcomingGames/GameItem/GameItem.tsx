@@ -85,7 +85,9 @@ const GameItem: React.FC<GameItemProps> = ({
           }
           numberOfLines={CountInt.count1}
         />
-        <View style={globalStyles.divider} />
+        {location_description || locationString ? (
+          <View style={globalStyles.divider} />
+        ): null}
         {location_description && (
           <Text
             numberOfLines={CountInt.count1}

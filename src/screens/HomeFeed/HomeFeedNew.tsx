@@ -33,9 +33,10 @@ import GameList from './UpcomingGames';
 import MyHostedGames from './MyHostedGames';
 import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
-import { Timeout } from '@constants/common';
+import { CountInt, pickupGameViewType, Timeout } from '@constants/common';
 import Header from '@components/Header';
 import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
+import useUpcomingGame from './NewsTab/hooks/useUpcomingGame';
 
 const HomeFeedNew = () => {
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
@@ -60,6 +61,7 @@ const HomeFeedNew = () => {
 
   const { getUserDetailAPI } = useGetUserDetails();
   const { clearScheduleData } = useSchedule();
+  const { getPickupUpcomingGameData } = useUpcomingGame();
 
   const role = useUserRole();
   const isFocused = useIsFocused();
@@ -85,6 +87,15 @@ const HomeFeedNew = () => {
   useEffect(() => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
+
+   useEffect(() => {
+    const pickupParams = {
+      page: CountInt.count1,
+      limit: CountInt.count10,
+      view: pickupGameViewType.upcomingGames,
+    };
+    getPickupUpcomingGameData(pickupParams);
+  }, []);
 
   const navigateMyAccount = () => {
     if (checkSetStatus()) {
