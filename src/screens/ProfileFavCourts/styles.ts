@@ -162,7 +162,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
     },
     overrideCardStyle:{
-      backgroundColor: theme.colors.findContactBackground,
+      backgroundColor: theme.colors.courtCardBG,
       padding: Spacing.xxSmall,
     },
     courtTitle:{
