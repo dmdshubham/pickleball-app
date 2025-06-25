@@ -32,6 +32,7 @@ const RenderUser = ({
     if (userData?.uuid === item?.uuid) {
       return null;
     }
+    // this is for blocked button
     if (item?.is_blocked) {
       return (
         <View
@@ -40,9 +41,15 @@ const RenderUser = ({
             styles.followButtonNew,
             styles.smallWidth,
             styles.noHorizontalPadding,
-            { backgroundColor: Color.chineseBlack },
+            { backgroundColor: theme.colors.primary },
           ]}>
-          <Text content={Labels.contacts.blocked} style={styles.buttonText} />
+          <Text
+            content={Labels.contacts.blocked}
+            style={[
+              styles.buttonText,
+              { color: item.isBlocked && theme.dark ? Color.black : Color.white },
+            ]}
+          />
         </View>
       );
     }
@@ -113,11 +120,11 @@ const RenderUser = ({
                 numberOfLines={1}
               />
             ) : null}
-              <Text
-                content={extractAddress(item)}
-                style={styles.headerDesc}
-                numberOfLines={1}
-              />
+            <Text
+              content={extractAddress(item)}
+              style={styles.headerDesc}
+              numberOfLines={1}
+            />
           </View>
         </TouchableOpacity>
         {renderButton()}
