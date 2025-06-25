@@ -13,23 +13,25 @@ import {
   windowWidth,
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
+import { LightTheme, DarkTheme } from '@styles/theme/theme';
 
-export const styles = StyleSheet.create({
-  container: {
-    backgroundColor: Color.chineseBlack,
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    container: {
+    backgroundColor: theme.colors.background,
     flex: Flex.flex1,
   },
   innerContainer: {
-    backgroundColor: Color.jetBlack,
+    backgroundColor: theme.colors.background,
     flex: Flex.flex1,
   },
   headerTitle: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
-    color: Color.white,
+    color: theme.colors.text,
   },
   headerContainer: {
-    backgroundColor: Color.chineseBlack,
+    backgroundColor: theme.colors.background,
   },
   headerRightView: {
     alignItems: Alignment.center,
@@ -37,7 +39,7 @@ export const styles = StyleSheet.create({
     height: Height.height32,
     width: Height.height32,
     borderRadius: BorderRadius.medium4,
-    backgroundColor: Color.arcticLime,
+    backgroundColor:theme.colors.primary,
   },
   userprofileView: {
     flexDirection: FlexDirection.row,
@@ -75,7 +77,7 @@ export const styles = StyleSheet.create({
   headerDesc: {
     fontFamily: Fonts.interRegular,
     fontSize: FontSizes.fontSmall4,
-    color: Color.white,
+    color: theme.colors.text,
     lineHeight: Height.height20,
     flex: Flex.flex1,
   },
@@ -84,7 +86,7 @@ export const styles = StyleSheet.create({
   },
   followButton: {
     borderWidth: BorderWidth.small1,
-    borderColor: Color.arcticLime,
+    borderColor: theme.colors.primary,
     borderRadius: BorderRadius.large2,
     alignItems: Alignment.flex_end,
     justifyContent: Alignment.center,
@@ -93,7 +95,7 @@ export const styles = StyleSheet.create({
   },
   buttonText: {
     fontFamily: Fonts.workSansMedium,
-    color: Color.white,
+    color: theme.colors.text,
     fontSize: FontSizes.fontMedium1,
   },
   listContainer: {
@@ -102,14 +104,14 @@ export const styles = StyleSheet.create({
   },
   seperator: {
     height: Height.height1,
-    backgroundColor: Color.dimGray,
+    backgroundColor: theme.colors.deviderLine,
     marginLeft: Percentages.percent15,
     marginVertical: Spacing.medium3,
   },
   userNameFont: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
-    color: Color.white,
+    color: theme.colors.text,
   },
   followButtonText: {
     fontFamily: Fonts.workSansMedium,
@@ -126,7 +128,7 @@ export const styles = StyleSheet.create({
   },
   smallWidth: { width: windowWidth * 0.2 },
   alertText: {
-    color: Color.white,
+    color: theme.colors.text,
     fontFamily: Fonts.workSansSemiBold,
     fontSize: FontSizes.fontMedium3,
     lineHeight: Spacing.large3,
@@ -134,12 +136,12 @@ export const styles = StyleSheet.create({
   headText: {
     fontFamily: Fonts.workSansSemiBold,
     fontSize: FontSizes.fontMedium3,
-    color: Color.arcticLime,
+    color: theme.colors.text,
   },
   descText: {
     fontFamily: Fonts.interRegular,
     fontSize: FontSizes.fontMedium1,
-    color: Color.white,
+    color: theme.colors.text,
     lineHeight: Height.height24,
     marginTop: Spacing.medium1,
   },
