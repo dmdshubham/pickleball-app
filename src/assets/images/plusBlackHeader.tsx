@@ -12,7 +12,7 @@ function PlusBlackHeader(props: SvgProps) {
       {...props}>
       <Path
         d="M7.999 3.333v9.334M3.332 8h9.333"
-        stroke="#15121E"
+        stroke={props?.stroke}
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"

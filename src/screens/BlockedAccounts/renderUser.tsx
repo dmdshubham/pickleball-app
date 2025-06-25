@@ -2,7 +2,7 @@ import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import Text from '@components/Text';
 import { default as React } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { extractAddress, maskPhone } from '@utils/commonUtils';
 import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
@@ -11,6 +11,7 @@ import { Labels } from '@constants/labels';
 import { Color, Timeout } from '@constants/common';
 import { push } from '@utils/navUtils';
 import { USER_PROFILE_OTHER } from '@constants/screens';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const RenderUser = ({
   item,
@@ -20,6 +21,9 @@ const RenderUser = ({
   onPressUser = null,
 }: any) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
