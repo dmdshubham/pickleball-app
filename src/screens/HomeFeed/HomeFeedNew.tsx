@@ -128,7 +128,11 @@ const HomeFeedNew = () => {
   };
 
   const handleClick = (item: CardItem) => {
-    setSelectedTab(item.id);
+    if (item.id === 3) {
+      navigate(screen.EVENTS_TOURNEY);
+    } else {
+      setSelectedTab(item.id);
+    }
     amplitudeTrackEvent(`${item.label} clicked`, userProps, {
       screenName: screen.HOME_FEED,
     });

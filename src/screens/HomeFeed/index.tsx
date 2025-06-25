@@ -77,7 +77,6 @@ const HomeFeed = () => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
 
-
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
     amplitudeTrackEvent(`${itemName} clicked`, userProps, {
