@@ -885,7 +885,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 fontSize={FontSizes.fontMedium1}
                 fontFamily={Fonts.workSansMedium}
                 content={'Labels.scramble.hours'}
-                style={{ marginBottom: 10 }}
+                style={styles.marginBottomMedium1}
               />
 
               <CustomeDropDown
