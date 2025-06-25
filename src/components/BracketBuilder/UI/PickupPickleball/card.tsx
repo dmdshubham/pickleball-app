@@ -1,22 +1,25 @@
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes, Height, Spacing } from '@constants/common';
+import { Fonts, FontSizes, Height } from '@constants/common';
 import React from 'react';
 import { View } from 'react-native';
-import { styles } from './style';
+import { createStyle } from './style';
 import { CardProps } from '@screens/BracketBuilder/types';
 import RightChevron from '@assets/images/rightChevron';
 import TouchableOpacity from '@components/Touchable';
 import globalStyles from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const Card: React.FC<CardProps> = ({ data, handlePress, style }) => {
   const { CardIcon } = data;
+  const { theme } = useTheme();
+  const styles = createStyle(theme);
   return (
     <TouchableOpacity
       onPress={handlePress}
       style={[globalStyles.cardBorder, styles.cardContainer, style]}>
       {CardIcon ? (
         <CardIcon
-          color={Color.arcticLime}
+          color={theme.colors.primary}
           height={Height.height30}
           width={Height.height30}
         />
@@ -27,18 +30,18 @@ const Card: React.FC<CardProps> = ({ data, handlePress, style }) => {
           style={styles.title}
           fontFamily={Fonts.workSansSemiBold}
           fontSize={FontSizes.fontMedium3}
-          color={Color.white}
+          color={theme.colors.text}
         />
         <Text
           content={data.description}
           fontFamily={Fonts.interRegular}
           fontSize={FontSizes.fontSmall4}
-          color={Color.white}
+          color={theme.colors.text}
           style={styles.description}
         />
       </View>
       <View style={styles.iconContainer}>
-        <RightChevron color={Color.white} />
+        <RightChevron color={theme.colors.text} />
       </View>
     </TouchableOpacity>
   );
