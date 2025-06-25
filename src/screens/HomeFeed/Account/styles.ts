@@ -44,7 +44,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexGrow: Spacing.xSmall1,
       paddingVertical: Spacing.large3,
       paddingHorizontal: Spacing.medium4,
-      backgroundColor: Color.jetBlack,
+      backgroundColor: theme.colors.background,
     },
     inputContainer: {
       borderWidth: Dimension.xxxxSmall2,
@@ -59,7 +59,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       textAlign: POSITION.left,
       fontFamily: Fonts.interRegular,
       fontSize: FontSizes.fontMedium1,
-      color: Color.white,
+      color: theme.colors.text,
       height: Height.height300,
       paddingLeft: Spacing.medium1,
     },
@@ -67,11 +67,18 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     bottomLabel: {
       fontFamily: Fonts.interRegular,
       fontSize: FontSizes.fontSmall4,
-      color: Color.white,
+      color: theme.colors.text,
       lineHeight: Height.height20,
       marginBottom: Spacing.large1,
     },
     newPassStyle: {
       marginBottom: Spacing.small4,
+    },
+    headerStyle: {
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansSemiBold,
+      color: theme.colors.text,
+      lineHeight: Spacing.large3,
+      marginBottom: Spacing.medium4,
     },
   });
