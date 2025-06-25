@@ -15,6 +15,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: theme.colors.homeBackground,
     },
     flatListContent: {
+      paddingHorizontal: Spacing.medium4,
       gap: Spacing.medium2,
     },
     headerStyle: {

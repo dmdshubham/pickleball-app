@@ -48,13 +48,13 @@ const GamePendingInvites = () => {
   return (
     <CommonSafeAreaView style={styles.safeAreaStyle}>
       {isFullScreen ? <Header goBack={goBack} title="Buttons.BACK" /> : null}
-      <View style={styles.container}>
+      {/* <View style={styles.container}>  // Will uncomment if needed for full screen
         {isFullScreen ? (
           <Text
             content="Labels.homeFeed.MyPendingInvites"
             style={styles.headerStyle}
           />
-        ) : null}
+        ) : null} */}
         <FlatList
           data={invitedList?.data ?? []}
           horizontal={isFullScreen ? false : true}
@@ -64,7 +64,7 @@ const GamePendingInvites = () => {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.flatListContent}
         />
-      </View>
+      {/* </View> */}
     </CommonSafeAreaView>
   );
 };
