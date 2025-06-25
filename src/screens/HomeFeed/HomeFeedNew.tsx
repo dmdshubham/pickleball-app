@@ -151,17 +151,44 @@ const HomeFeedNew = () => {
     }
   };
 
+  const onShowAllPress = (title: string) => {
+    switch (title) {
+      case 'Labels.homeFeed.MyPendingInvites':
+        navigate(screen.PENDING_GAME_INVITES, { isFullScreen: true });
+        break;
+      case 'Labels.homeFeed.MyHostedGames':
+        // navigate(screen.HOSTED_GAMES);  // waiting for approval on Pending invite screen.
+        break;
+      case 'Labels.homeFeed.ThreeDaySchedule':
+        // navigate(screen.THREE_DAY_SCHEDULE);
+        break;
+      default:
+        break;
+    }
+  };
+
   const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     return (
       <View style={styles.homeContainer}>
         <FreeGameView />
-        <TitleWithShowAll title={'Labels.homeFeed.ThreeDaySchedule'} />
+        <TitleWithShowAll
+          title={'Labels.homeFeed.ThreeDaySchedule'}
+          onShowAllPress={() => onShowAllPress('Labels.homeFeed.MyHostedGames')}
+        />
         <GameList />
-        <TitleWithShowAll title={'Labels.homeFeed.MyHostedGames'} />
+        <TitleWithShowAll
+          title={'Labels.homeFeed.MyHostedGames'}
+          onShowAllPress={() => onShowAllPress('Labels.homeFeed.MyHostedGames')}
+        />
         <MyHostedGames />
         <HomeAdBanner />
         <AdvertiseView />
-        <TitleWithShowAll title={'Labels.homeFeed.MyPendingInvites'} />
+        <TitleWithShowAll
+          title={'Labels.homeFeed.MyPendingInvites'}
+          onShowAllPress={() =>
+            onShowAllPress('Labels.homeFeed.MyPendingInvites')
+          }
+        />
         <GamePendingInvites />
         <View style={styles.bottomView} />
       </View>
