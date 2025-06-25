@@ -30,13 +30,11 @@ const Card: React.FC<CardProps> = ({ data, handlePress, style }) => {
           style={styles.title}
           fontFamily={Fonts.workSansSemiBold}
           fontSize={FontSizes.fontMedium3}
-          color={theme.colors.text}
         />
         <Text
           content={data.description}
           fontFamily={Fonts.interRegular}
           fontSize={FontSizes.fontSmall4}
-          color={theme.colors.text}
           style={styles.description}
         />
       </View>
