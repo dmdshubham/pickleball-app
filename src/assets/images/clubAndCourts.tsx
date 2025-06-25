@@ -1,7 +1,9 @@
+import { Color } from '@constants/common';
 import * as React from 'react';
 import Svg, { Mask, Path, G, Rect } from 'react-native-svg';
 
 function ClubAndCourts(props) {
+  const { color = Color.arcticLime } = props;
   return (
     <Svg
       width={32}
@@ -22,7 +24,7 @@ function ClubAndCourts(props) {
         height={23}>
         <Path d="M0 1h27v15H11v7.5H0V1z" fill="#D9D9D9" />
       </Mask>
-      <G mask="url(#a)" stroke="#D9F518">
+      <G mask="url(#a)" stroke={color}>
         <Rect
           x={3}
           y={6}
@@ -36,20 +38,20 @@ function ClubAndCourts(props) {
       </G>
       <Path
         d="M15.5 26.5v-8m2.5 8v-8m2.5 8v-8m2.5 8v-8m2.5 8v-8"
-        stroke="#D9F518"
+        stroke={color}
         strokeWidth={0.7}
       />
       <Path
         d="M13 26.5V4m15 22.5v-9"
-        stroke="#D9F518"
+        stroke={color}
         strokeWidth={2}
         strokeLinecap="round"
       />
-      <Path d="M12.5 18.5h16" stroke="#D9F518" strokeWidth={2} />
-      <Path d="M12.5 21.5h16M12.5 24h16" stroke="#D9F518" strokeWidth={0.7} />
+      <Path d="M12.5 18.5h16" stroke={color} strokeWidth={2} />
+      <Path d="M12.5 21.5h16M12.5 24h16" stroke={color} strokeWidth={0.7} />
       <Path
         d="M12 27h17"
-        stroke="#D9F518"
+        stroke={color}
         strokeWidth={2}
         strokeLinecap="round"
       />

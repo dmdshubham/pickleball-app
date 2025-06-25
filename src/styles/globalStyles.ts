@@ -50,7 +50,6 @@ const globalStyles = StyleSheet.create({
     marginTop: Spacing.small4,
   },
   header2: {
-    color: Color.white,
     fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansMedium,
