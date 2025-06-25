@@ -23,7 +23,9 @@ import useLocationPermission from './src/hooks/useLocationPermission';
 import DeviceInfo from 'react-native-device-info';
 import { check, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import useAppState from './src/hooks/useAppState';
-import { AppStateEnum } from './src/enums/ENUM';
+import { AppStateEnum, STORAGE_KEYS, Themes } from './src/enums/ENUM';
+import { useTheme } from './src/styles/theme/ThemeProvider';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const MainApp = () => {
   // can't use this useSelector hook in the App.tsx since it is was getting called before the provider
@@ -31,9 +33,29 @@ const MainApp = () => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
+  const { setThemeMode } = useTheme();
 
   const { updateLocationPermission } = useLocationPermission();
   const appState = useAppState();
+
+  useEffect(() => {
+    const loadStoredPreferences = async () => {
+      try {
+        const storedIsAutomatic = await AsyncStorage.getItem(
+          STORAGE_KEYS.IS_AUTOMATIC,
+        );
+        const storedDarkMode = await AsyncStorage.getItem(STORAGE_KEYS.IS_DARK);
+
+        if (storedIsAutomatic !== null && JSON.parse(storedIsAutomatic)) {
+          setThemeMode(Themes.SYSTEM);
+        } else if (storedDarkMode !== null) {
+          setThemeMode(JSON.parse(storedDarkMode) ? Themes.DARK : Themes.LIGHT);
+        }
+      } catch (error) {}
+    };
+
+    loadStoredPreferences();
+  }, [setThemeMode]);
 
   useEffect(() => {
     console.log('userData?.uuid', userData?.uuid);

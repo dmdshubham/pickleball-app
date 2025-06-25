@@ -15,7 +15,7 @@ import React, { useEffect, useState } from 'react';
 import { SafeAreaView, View } from 'react-native';
 import Courts from './Courts';
 import FriendsFeed from './FriendsFeed';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { Color, MapRadius, Timeout } from '@constants/common';
 import GameFeed from './GameFeed';
 import Games from '@assets/images/games';
@@ -24,12 +24,13 @@ import Friends from '@assets/images/friends';
 import LookingToPlayIcon from '@assets/images/lookingToPlayIcon';
 import { isGuestUser } from '@utils/authRoles';
 import { FindFriendIcon } from '@assets/images';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters';
 import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -44,6 +45,10 @@ const ExploreFeed = ({ route }) => {
   const isFocused = useIsFocused();
   useFetchLocation({ setLocation });
 
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
+
   const { sliderValue: gameSliderValue } = useGameFilters();
   const { sliderValue: courtSliderValue } = useCourtsFilters();
   const { sliderValue: friendsSliderValue } = useFriendsFilters();
@@ -57,7 +62,7 @@ const ExploreFeed = ({ route }) => {
     id: '1',
     label: Labels.exploreScreen.Games,
     subtitle: getWithinMilesText(Labels.exploreScreen.Games, sliderValue),
-    icon: <Games />,
+    icon: <Games color={theme.colors.primary} />,
   });
   const clubAndCourtsTab = (sliderValue: number) => ({
     id: '2',
@@ -66,7 +71,7 @@ const ExploreFeed = ({ route }) => {
       Labels.exploreScreen.CourtAndClub,
       sliderValue,
     ),
-    icon: <ClubAndCourts />,
+    icon: <ClubAndCourts color={theme.colors.primary} />,
   });
   const lookingToPlayTab = (sliderValue: number) => ({
     id: '3',
@@ -75,7 +80,7 @@ const ExploreFeed = ({ route }) => {
       Labels.exploreScreen.LookingToPlay,
       sliderValue,
     ),
-    icon: <LookingToPlayIcon />,
+    icon: <LookingToPlayIcon color={theme.colors.primary} />,
   });
   const friendsTab = (sliderValue: number) => ({
     id: '4',
@@ -84,7 +89,7 @@ const ExploreFeed = ({ route }) => {
       Labels.exploreScreen.FriendsLookingToPlay,
       sliderValue,
     ),
-    icon: <Friends />,
+    icon: <Friends color={theme.colors.primary} />,
   });
   const findFriendsTab = (sliderValue: number) => ({
     id: '5',
@@ -93,7 +98,7 @@ const ExploreFeed = ({ route }) => {
       Labels.exploreScreen.FindNewFriends,
       sliderValue,
     ),
-    icon: <FindFriendIcon color={Color.arcticLime} />,
+    icon: <FindFriendIcon color={theme.colors.primary} />,
   });
 
   useEffect(() => {
@@ -231,9 +236,6 @@ const ExploreFeed = ({ route }) => {
             items={exploreCourtDropdownOptions}
             selectedItem={selectedOption}
             onSelectItem={onSelectDropdown}
-            itemContainer={styles.itemContainer}
-            headerStyle={styles.headerStyle}
-            customCardTitleStyle={styles.cardItemStyle}
             fromExploreFeed={true}
           />
           {renderTabContent()}

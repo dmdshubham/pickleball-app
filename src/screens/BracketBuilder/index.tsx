@@ -101,14 +101,12 @@ const BracketBuilder = () => {
               content={`${getGreeting()},`}
               fontFamily={Fonts.workSansSemiBold}
               fontSize={FontSizes.fontLarge2}
-              color={theme.colors.text}
             />
             {userData?.first_name ? (
               <Text
                 content={`${userData?.first_name}!`}
                 fontFamily={Fonts.workSansSemiBold}
                 fontSize={FontSizes.fontLarge2}
-                color={theme.colors.text}
               />
             ) : null}
           </View>

@@ -44,7 +44,7 @@ import {
   ToastEnumType,
   windowHeight,
 } from '../../../constants/common';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { CourtsProps } from './types';
 import { isiOS } from '@constants/platform';
 import { ShowGlobalToast } from '@utils/toastProvider';
@@ -57,6 +57,7 @@ import { usePaywall } from '@hooks/usePaywall';
 import * as screen from '@constants/screens';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 import useLocationPermission from '@hooks/useLocationPermission';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -113,6 +114,9 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const hasUnlimitedAccess =
     !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
@@ -386,7 +390,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
                   text: t('Labels.exploreScreen.AddCourt'),
                   onPress: addCourtPress,
                   style: {
-                    color: Color.arcticLime,
+                    color: theme.colors.primary,
                   },
                 },
               ]}

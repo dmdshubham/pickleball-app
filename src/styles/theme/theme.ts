@@ -47,7 +47,7 @@ export const LightTheme = {
     cardBackground: Color.lotion,
     buttonText: Color.white,
     locationBg:Color.lightGrey2,
-
+    courtCardBG:Color.lotion,
   },
 };
 
@@ -92,6 +92,7 @@ export const DarkTheme = {
     cardBackground: Color.greyDark,
     buttonText: Color.black,
     locationBg:Color.greyDark,
+    courtCardBG:Color.chineseBlack,
 
   },
 };
