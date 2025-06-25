@@ -57,7 +57,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     width: Spacing.xxxLarge3,
     borderRadius: BorderRadius.large4,
     borderWidth: BorderWidth.borderWidth2,
-    borderColor: Color.white,
+    borderColor: theme.colors.primary,
   },
   detailContainer: {
     marginLeft: Spacing.medium4,
@@ -95,7 +95,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   },
   buttonText: {
     fontFamily: Fonts.workSansMedium,
-    color: theme.colors.text,
     fontSize: FontSizes.fontMedium1,
   },
   listContainer: {
@@ -116,10 +115,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   followButtonText: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
-    color: Color.chineseBlack,
+    color: theme.colors.textInActive,
   },
   followButtonNew: {
-    backgroundColor: Color.arcticLime,
+    backgroundColor: theme.colors.primary,
     paddingVertical: Spacing.small3,
     borderRadius: BorderRadius.large2,
     alignItems: Alignment.center,
