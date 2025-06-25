@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Platform } from 'react-native';
 import { useSelector } from 'react-redux';
 import { SendbirdUIKitContainer } from '@sendbird/uikit-react-native';
 import Config from 'react-native-config';
@@ -18,57 +19,95 @@ import { ChatEnum } from './src/constants/common';
 import { navigate } from './src/utils/navUtils';
 import * as screens from './src/constants/screens';
 import { ToastProvider } from './src/utils/toastProvider';
+import useLocationPermission from './src/hooks/useLocationPermission';
+import DeviceInfo from 'react-native-device-info';
+import { check, PERMISSIONS, RESULTS } from 'react-native-permissions';
+import useAppState from './src/hooks/useAppState';
+import { AppStateEnum } from './src/enums/ENUM';
 
 const MainApp = () => {
-    // can't use this useSelector hook in the App.tsx since it is was getting called before the provider
-    // so moved all code from App.tsx to MainApp
-    const { userData } = useSelector(
-        (state: RootState) => state?.reducer?.getUserDetails,
-    );
+  // can't use this useSelector hook in the App.tsx since it is was getting called before the provider
+  // so moved all code from App.tsx to MainApp
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
-    useEffect(() => {
-        console.log("userData?.uuid", userData?.uuid)
-        firebase.initializeApp(firebaseConfig);    
-        initializeSDKs(userData);
-    
-        return () => {
-            unregisterAdjust();
-        };
-    }, []);
+  const { updateLocationPermission } = useLocationPermission();
+  const appState = useAppState();
 
-    const mmkv = new MMKV();
+  useEffect(() => {
+    console.log('userData?.uuid', userData?.uuid);
+    firebase.initializeApp(firebaseConfig);
+    initializeSDKs(userData);
 
-    const handleCreateChannel = async (channel: SendbirdGroupChannel) => {
-        try {
-            await channel.updateChannel({
-                name: ChatEnum.PrivateChat,
-                isDistinct: true,
-                isDiscoverable: false,
-                isPublic: false,
-                customType: ChatEnum.PrivateChat,
-            });
-            navigate(screens.GROUP_CHANNEL, { channelUrl: channel.url });
-        } catch (error) {
-            console.error('Error updating channel with custom parameters:', error);
-        }
+    return () => {
+      unregisterAdjust();
+    };
+  }, []);
+
+  useEffect(() => {
+    const checkLocationPermission = async () => {
+      const gpsEnabled = await DeviceInfo.isLocationEnabled();
+
+      if (!gpsEnabled) {
+        updateLocationPermission(false);
+        return;
+      }
+      const permission = Platform.select({
+        ios: PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
+        android: PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
+      });
+
+      const result = await check(permission);
+
+      if (result === RESULTS.GRANTED) {
+        updateLocationPermission(true);
+      } else if (result === RESULTS.DENIED || result === RESULTS.BLOCKED) {
+        updateLocationPermission(false);
+      } else {
+        updateLocationPermission(false);
+      }
     };
 
-    return (
-        <SendbirdUIKitContainer
-            appId={`${Config.APP_ID}`}
-            chatOptions={{ localCacheStorage: mmkv }}
-            platformServices={platformServices}
-            userProfile={{ onCreateChannel: handleCreateChannel }}
-            styles={{ theme: DarkUIKitTheme }}>
-            <SafeAreaProvider>
-                <PersistGate loading={null} persistor={persistor}>
-                    <ToastProvider>
-                        <RootNavigator />
-                    </ToastProvider>
-                </PersistGate>
-            </SafeAreaProvider>
-        </SendbirdUIKitContainer>
-    );
+    if (appState === AppStateEnum.ACTIVE) {
+      // Just recheck location permission when the app is active
+      checkLocationPermission();
+    }
+  }, [appState]);
+
+  const mmkv = new MMKV();
+
+  const handleCreateChannel = async (channel: SendbirdGroupChannel) => {
+    try {
+      await channel.updateChannel({
+        name: ChatEnum.PrivateChat,
+        isDistinct: true,
+        isDiscoverable: false,
+        isPublic: false,
+        customType: ChatEnum.PrivateChat,
+      });
+      navigate(screens.GROUP_CHANNEL, { channelUrl: channel.url });
+    } catch (error) {
+      console.error('Error updating channel with custom parameters:', error);
+    }
+  };
+
+  return (
+    <SendbirdUIKitContainer
+      appId={`${Config.APP_ID}`}
+      chatOptions={{ localCacheStorage: mmkv }}
+      platformServices={platformServices}
+      userProfile={{ onCreateChannel: handleCreateChannel }}
+      styles={{ theme: DarkUIKitTheme }}>
+      <SafeAreaProvider>
+        <PersistGate loading={null} persistor={persistor}>
+          <ToastProvider>
+            <RootNavigator />
+          </ToastProvider>
+        </PersistGate>
+      </SafeAreaProvider>
+    </SendbirdUIKitContainer>
+  );
 };
 
-export default MainApp  
+export default MainApp;
