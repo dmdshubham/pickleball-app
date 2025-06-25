@@ -16,7 +16,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     container: {
       flex: Dimension.xxxxSmall2,
       padding: Spacing.large3,
-      justifyContent: Alignment.flex_end,
+      top: Percentages.percent10,
+      justifyContent: Alignment.center,
       alignItems: Alignment.center,
     },
     footer: {
@@ -29,7 +30,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     btnLogin: {
       flexDirection: FlexDirection.row,
-      justifyContent:Alignment.space_between,
+      justifyContent: Alignment.space_between,
     },
     spacing16: {
       marginRight: Spacing.medium4,
@@ -39,14 +40,14 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginBottom: Spacing.xxSmall,
     },
     footerText: {
-      fontFamily: Fonts.sfProRegular,
-      fontSize: FontSizes.fontSmall2,
+      fontFamily: Fonts.interRegular,
+      fontSize: FontSizes.fontSmall4,
       color: theme.colors.text,
     },
     hightlightedText: {
       color: theme.colors.linkColor,
-      fontSize: FontSizes.fontSmall2,
-      fontFamily: Fonts.sfProRegular,
+      fontFamily: Fonts.interRegular,
+      fontSize: FontSizes.fontSmall4,
     },
     alignSelf: {
       alignSelf: Alignment.center,
