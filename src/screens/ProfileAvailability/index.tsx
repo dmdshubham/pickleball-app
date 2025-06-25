@@ -30,7 +30,11 @@ const ProfileAvailability = ({
   handleClose,
   route,
 }: AvailabilityProps) => {
-  const { saveAvailability, data } = useSaveAvailableTime();
+  const {
+    saveAvailability,
+    data,
+    loading: saveLoading,
+  } = useSaveAvailableTime();
   const { availableData, getData, loading } = useGetAvailableTime();
   const [isFormValid, setIsFormValid] = useState<boolean>(true);
 
@@ -219,7 +223,6 @@ const ProfileAvailability = ({
         });
       });
       saveAvailability(formattedAvailability);
-      goBack();
     }
   };
 
@@ -277,13 +280,11 @@ const ProfileAvailability = ({
 
   return (
     <CommonSafeAreaView>
-      {loading && (
-        <ActivityIndicatorComponent
-          withModal={false}
-          visible={loading}
-          style={styles.absoluteModalContainer}
-        />
-      )}
+      <ActivityIndicatorComponent
+        withModal={false}
+        visible={loading || saveLoading}
+        style={styles.absoluteModalContainer}
+      />
 
       <TouchableOpacity onPress={goBack} style={styles.crossIconStyle}>
         <CrossIcon />
