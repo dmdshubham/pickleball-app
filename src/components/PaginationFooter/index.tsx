@@ -9,7 +9,7 @@ const PaginationFooter = () => {
   const { theme } = useTheme();
   return (
     <View style={styles.footerLoader}>
-      <ActivityIndicator size={LoaderSize.Large} color={theme.dark ? Color.arcticLime: Color.iris} />
+      <ActivityIndicator size={LoaderSize.Large} color={theme.colors.primary} />
       <Text content={Labels.setStatus.Loading_More} style={styles.footerText} />
     </View>
   );
