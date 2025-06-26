@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, TouchableWithoutFeedback } from 'react-native';
-import { createStyless } from './styles';
+import { createStyles } from './styles';
 import Text from '@components/Text';
 import { ButtonRole, Color, Percentages } from '@constants/common';
 import Button from '@components/Button';
@@ -37,7 +37,7 @@ const AlertModal = ({
         : unfollowUser && unfollowUser();
   };
   const { theme } = useTheme();
-  const styles = createStyless(theme);
+  const styles = createStyles(theme);
   return (
     <ModalView
       transparent

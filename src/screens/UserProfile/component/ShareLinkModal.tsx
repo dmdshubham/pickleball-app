@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, TouchableWithoutFeedback } from 'react-native';
-import { createStyless, styles } from './styles';
+import { createStyles } from './styles';
 import { ShareModalProps } from './types';
 import InviteLink from '@components/InviteLink';
 import ModalView from '@components/ModalView';
@@ -24,7 +24,7 @@ const ShareLinkModal = ({
     onCloseShare && onCloseShare();
   };
   const { theme } = useTheme();
-  const styles = createStyless(theme);
+  const styles = createStyles(theme);
   return (
     <ModalView
       visible={isSheetVisible}
