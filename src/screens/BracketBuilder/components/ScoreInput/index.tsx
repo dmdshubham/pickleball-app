@@ -18,6 +18,8 @@ const ScoreInput = ({
   onPressInput,
   isGameCancelled,
   selectTextOnFocus,
+  isError,
+  scoreAchieved
 }: ScoreInputTypeProps) => {
   const [scoreValue, setScoreValue] = useState<string>('');
 
@@ -35,9 +37,6 @@ const ScoreInput = ({
   useEffect(() => {
     onChangeValue(scoreValue);
   }, [scoreValue]);
-
-  const isError = Number(scoreValue) > Number(maxScore);
-  const scoreAchieved = Number(scoreValue) === Number(maxScore);
   const inputRef = useRef<TextInput>(null);
   const handleFocus = () => {
     setTimeout(() => {
@@ -80,6 +79,10 @@ const ScoreInput = ({
           roundType === BracketBuilderEnum.MULTIPLE &&
             scoreAchieved &&
             editableScoreCardStyles.multipleScoreInputAchieved,
+          roundType === BracketBuilderEnum.MULTIPLE &&
+            scoreAchieved &&
+            isError &&
+            editableScoreCardStyles.multipleScoreInputAchieveError,
         ]}
         maxLength={maxLength}
         onChangeText={setScoreValue}
