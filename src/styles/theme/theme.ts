@@ -46,9 +46,10 @@ export const LightTheme = {
     buttonTitle: Color.white,
     cardBackground: Color.lotion,
     buttonText: Color.white,
+    tabUnselected: Color.white,
     locationBg: Color.lightGrey2,
     courtCardBG: Color.lotion,
-    tabUnselected: Color.white,
+    popupBgColor: Color.transparentLightWhite,
   },
 };
 
@@ -92,8 +93,9 @@ export const DarkTheme = {
     buttonTitle: Color.black,
     cardBackground: Color.greyDark,
     buttonText: Color.black,
+    tabUnselected: Color.tabUnselected,
     locationBg: Color.greyDark,
     courtCardBG: Color.chineseBlack,
-    tabUnselected: Color.tabUnselected,
+    popupBgColor: Color.transparentLightBlack,
   },
 };
