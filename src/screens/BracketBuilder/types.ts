@@ -234,6 +234,7 @@ export interface ScoreInputTypeProps {
   onPressInput?: () => void;
   isGameCancelled?: boolean;
   selectTextOnFocus?: boolean;
+  scoreAchieved?: boolean
 }
 
 export interface AlertModalDataTypes {

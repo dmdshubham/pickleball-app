@@ -153,6 +153,7 @@ const EditableScoreCard = React.forwardRef(
       String(CountInt.count9),
     );
     const [maxScore, setMaxScore] = useState<number | string>(CountInt.count25);
+    const [winBy, setWinBy] = useState<number | string>(CountInt.count1);
     const [showOptions, setShowOptions] = useState<boolean>(false);
     const [scoreFormatInfo, setScoreFormatInfo] = useState<DropDownDataProps>();
 
@@ -175,26 +176,15 @@ const EditableScoreCard = React.forwardRef(
     useEffect(() => {
       if (scoreFormatInfo) {
         setOptionValue(scoreFormatInfo?.value);
-        setTotalRounds(scoreFormatInfo.max_games || 0);
-        setMaxScore(scoreFormatInfo.max_score || 0);
+        setTotalRounds(scoreFormatInfo.max_games || CountInt.count0);
+        setMaxScore(scoreFormatInfo.max_score || CountInt.count0);
+        setWinBy(scoreFormatInfo.win_difference || CountInt.count1);
       }
     }, [scoreFormatInfo]);
 
     useEffect(() => {
       getScoreFormatsList();
     }, []);
-
-    const [errorIndexes, setErrorIndexes] = useState<number[]>([]);
-
-    const handleInputChange = (val: number, index: number) => {
-      setErrorIndexes(prevState => {
-        if (val > Number(maxScore)) {
-          return prevState.includes(index) ? prevState : [...prevState, index];
-        } else {
-          return prevState.filter(i => i !== index); // Remove from errorIndexes if valid
-        }
-      });
-    };
 
     const [scores, setScores] = useState<{ teamA: number; teamB: number }[]>(
       Array.from({ length: totalRounds }, () => ({ teamA: 0, teamB: 0 })),
@@ -300,6 +290,34 @@ const EditableScoreCard = React.forwardRef(
         roundScores[`team_two_game_${index + CountInt.count1}_score`] ||
         CountInt.count0,
     }));
+
+    const isInvalidRoundScore = (
+      teamAScore: number,
+      teamBScore: number,
+      max_score: number,
+      win_by: number,
+    ): boolean => {
+      if (teamAScore === CountInt.count0 && teamBScore === CountInt.count0)
+        return false;
+
+      const scoreDiff = Math.abs(teamAScore - teamBScore);
+      const winningScore = Math.max(teamAScore, teamBScore);
+
+      // Win by 1 rule
+      if (win_by === CountInt.count1) {
+        if (winningScore !== max_score) return true; // Must be exactly max
+        if (scoreDiff < CountInt.count1) return true; // Must have a winner
+      } else {
+        // Win by 2 or more
+        if (scoreDiff < win_by) return true; // Difference must match
+        if (teamAScore > max_score && scoreDiff > win_by) return true;
+        if (teamBScore > max_score && scoreDiff > win_by) return true;
+        if (winningScore < max_score) return true; // Winner must reach at least max
+      }
+
+      return false;
+    };
+
     return (
       <View
         ref={ref}
@@ -451,14 +469,15 @@ const EditableScoreCard = React.forwardRef(
               contentContainerStyle={scoreListContentContainer}
               scrollEnabled={false}
               renderItem={({ item, index }) => {
-                // Check if the score is greater than maxScore (even without editing)
-                const isScoreExceeded =
-                  !scoreEditable &&
-                  (item.teamOneScore > Number(maxScore) ||
-                    item.teamTwoScore > Number(maxScore));
-                // Check if the input field was edited and had an error
-                const hasError =
-                  errorIndexes.includes(index) || isScoreExceeded;
+                const teamAScore = scores[index]?.teamA;
+                const teamBScore = scores[index]?.teamB;
+
+                const showError = isInvalidRoundScore(
+                  teamAScore,
+                  teamBScore,
+                  Number(maxScore),
+                  Number(winBy),
+                );
 
                 return (
                   <View
@@ -466,7 +485,7 @@ const EditableScoreCard = React.forwardRef(
                       totalRounds > Length.length1
                         ? [
                             editableScoreCardStyles.multipleScoreBoxStyle,
-                            hasError && editableScoreCardStyles.errorBorder,
+                            showError && editableScoreCardStyles.errorBorder,
                             isGameCancelled &&
                               editableScoreCardStyles.gameCancelledStyle,
                           ]
@@ -492,7 +511,6 @@ const EditableScoreCard = React.forwardRef(
                         }
                         value={String(item.teamOneScore)}
                         onChangeValue={val => {
-                          handleInputChange(Number(val), index);
                           handleScoreChange(
                             Number(val),
                             index,
@@ -508,6 +526,11 @@ const EditableScoreCard = React.forwardRef(
                           isGameCancelled
                         }
                         selectTextOnFocus
+                        isError={showError}
+                        scoreAchieved={
+                          (teamAScore === maxScore && teamBScore < maxScore) ||
+                          teamAScore > teamBScore
+                        }
                       />
                     </TouchableOpacity>
 
@@ -536,7 +559,6 @@ const EditableScoreCard = React.forwardRef(
                         }
                         value={String(item.teamTwoScore)}
                         onChangeValue={val => {
-                          handleInputChange(Number(val), index);
                           handleScoreChange(
                             Number(val),
                             index,
@@ -552,6 +574,11 @@ const EditableScoreCard = React.forwardRef(
                           isGameCancelled
                         }
                         selectTextOnFocus
+                        isError={showError}
+                        scoreAchieved={
+                          (teamBScore === maxScore && teamAScore < maxScore) ||
+                          teamBScore > teamAScore
+                        }
                       />
                     </TouchableOpacity>
                   </View>
