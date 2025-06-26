@@ -62,7 +62,6 @@ const HomeFeedNew = () => {
   const { getUserDetailAPI } = useGetUserDetails();
   const { clearScheduleData } = useSchedule();
   const { getPickupUpcomingGameData } = useUpcomingGame();
-
   const role = useUserRole();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
@@ -168,10 +167,10 @@ const HomeFeedNew = () => {
         navigate(screen.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
         break;
       case 'Labels.homeFeed.MyHostedGames':
-        // navigate(screen.HOSTED_GAMES);  // waiting for approval on Pending invite screen.
+        navigate(screen.MY_GAMES);  // TODO: This may change if Jason asked for it.
         break;
       case 'Labels.homeFeed.ThreeDaySchedule':
-        // navigate(screen.THREE_DAY_SCHEDULE);
+        navigate(screen.MY_GAMES);
         break;
       default:
         break;

@@ -7,15 +7,7 @@ import {styles} from './styles';
 import { BracketBuilderEnum } from '@enums/ENUM';
 
 const MyHostedGames = () => {
-  const {
-    myPickupGames,
-    loading,
-    loadMoreUser,
-    loadingMore,
-    hasMoreData,
-    page,
-    fetchMyGames,
-  } = useGetMyPickupGames();
+  const {  myPickupGames, fetchMyGames } = useGetMyPickupGames();
 
   useEffect(() => {
     fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE);
