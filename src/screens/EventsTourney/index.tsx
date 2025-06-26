@@ -13,7 +13,13 @@ import { useTranslation } from 'react-i18next';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
-const EventsTourney = () => {
+const EventsTourney = ({
+  isRefreshing = false,
+  isShownHeader = true,
+}: {
+  isRefreshing?: boolean;
+  isShownHeader?: boolean;
+}) => {
   const { t } = useTranslation();
   const [selectedOption, setSelectedOption] = useState<DropdownItemProps>(
     eventsDropdownOptions[0],
@@ -33,12 +39,14 @@ const EventsTourney = () => {
   return (
     <View style={EventTourneyStyles.container}>
       <CommonSafeAreaView style={EventTourneyStyles.container}>
-        <Header
-          goBack={goBack}
-          title={t('Buttons.BACK')}
-          titleStyle={EventTourneyStyles.headerTitle}
-          containerStyle={EventTourneyStyles.headerContainer}
-        />
+        {isShownHeader ? (
+          <Header
+            goBack={goBack}
+            title={t('Buttons.BACK')}
+            titleStyle={EventTourneyStyles.headerTitle}
+            containerStyle={EventTourneyStyles.headerContainer}
+          />
+        ) : null}
         <FlatList
           style={EventTourneyStyles.container}
           data={[selectedOption]}

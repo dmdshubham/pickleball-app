@@ -451,6 +451,19 @@ export enum PaddleCards {
   CLUBS = 'Clubs',
 }
 
+export enum HomeFeedTabs {
+  NEWS = 'News',
+  DEALS = 'Deals',
+  EVENTS = 'Events',
+  MY_GAMES = 'My Games',
+  MY_INVITES = 'My Invites',
+  MY_SCHEDULE = 'My Schedule',
+  ALL_GAMES = 'All Games',
+  ALL_COURTS_CLUBS = 'All Courts & Clubs',
+  LOOKING_TO_PLAY = 'Looking to Play',
+  FIND_FRIENDS = 'Find Friends',
+}
+
 export enum EllipsizeMode {
   HEAD = 'head',
   MIDDLE = 'middle',

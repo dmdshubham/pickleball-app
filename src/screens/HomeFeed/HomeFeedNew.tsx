@@ -8,7 +8,7 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { RootState } from '@redux/store';
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
-import { AuthRoles, BracketBuilderEnum } from '@enums/ENUM';
+import { AuthRoles, BracketBuilderEnum, HomeFeedTabs } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
@@ -37,6 +37,9 @@ import { CountInt, pickupGameViewType, Timeout } from '@constants/common';
 import Header from '@components/Header';
 import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
 import useUpcomingGame from './NewsTab/hooks/useUpcomingGame';
+import * as screens from '@constants/screens';
+import { Labels } from '@constants/labels';
+import EventsTourney from '@screens/EventsTourney';
 
 const HomeFeedNew = () => {
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
@@ -45,7 +48,7 @@ const HomeFeedNew = () => {
   );
   const { getStatus } = useUserStatus();
   const [userStatus, setUserStatus] = useState<string>('');
-  const [selectedTab, setSelectedTab] = useState<number>(0);
+  const [selectedTab, setSelectedTab] = useState<string | number>(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const { getData } = useGetAvailableTime();
 
@@ -87,7 +90,7 @@ const HomeFeedNew = () => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
 
-   useEffect(() => {
+  useEffect(() => {
     const pickupParams = {
       page: CountInt.count1,
       limit: CountInt.count10,
@@ -138,11 +141,51 @@ const HomeFeedNew = () => {
   };
 
   const handleClick = (item: CardItem) => {
-    if (item.id === 3) {
-      navigate(screen.EVENTS_TOURNEY);
-    } else {
-      setSelectedTab(item.id);
+    switch (item.label) {
+      case HomeFeedTabs.MY_GAMES:
+        navigate(screens.MY_GAMES);
+        break;
+
+      case HomeFeedTabs.MY_INVITES:
+        navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+        break;
+
+      case HomeFeedTabs.MY_SCHEDULE:
+        navigate(screen.SCHEDULE);
+        break;
+
+      case HomeFeedTabs.ALL_COURTS_CLUBS:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
+        break;
+
+      case HomeFeedTabs.LOOKING_TO_PLAY:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.LookingToPlay,
+          });
+        }, Timeout.timeout0);
+        break;
+
+      case HomeFeedTabs.FIND_FRIENDS:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.FindNewFriends,
+          });
+        }, Timeout.timeout0);
+        break;
+
+      default:
+        setSelectedTab(item.label);
+        break;
     }
+
     amplitudeTrackEvent(`${item.label} clicked`, userProps, {
       screenName: screen.HOME_FEED,
     });
@@ -167,7 +210,7 @@ const HomeFeedNew = () => {
         navigate(screen.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
         break;
       case 'Labels.homeFeed.MyHostedGames':
-        navigate(screen.MY_GAMES);  // TODO: This may change if Jason asked for it.
+        navigate(screen.MY_GAMES); // TODO: This may change if Jason asked for it.
         break;
       case 'Labels.homeFeed.ThreeDaySchedule':
         navigate(screen.MY_GAMES);
@@ -207,10 +250,14 @@ const HomeFeedNew = () => {
 
   const renderHomeFeedTabs = () => {
     switch (selectedTab) {
-      case 1:
+      case HomeFeedTabs.NEWS:
         return <NewsTab isRefreshing={isRefreshing} />;
-      case 2:
+      case HomeFeedTabs.DEALS:
         return <DealsTab isRefreshing={isRefreshing} />;
+      case HomeFeedTabs.EVENTS:
+        return (
+          <EventsTourney isRefreshing={isRefreshing} isShownHeader={false} />
+        );
       default:
         return <HomeTab isRefreshing={isRefreshing} />;
     }
@@ -246,7 +293,16 @@ const HomeFeedNew = () => {
                   />
                 ) : null
               }>
-              {selectedTab !== 1 && selectedTab !== 2 ? (
+              {selectedTab === HomeFeedTabs.DEALS ||
+              selectedTab === HomeFeedTabs.NEWS ||
+              selectedTab === HomeFeedTabs.EVENTS ? (
+                <Header
+                  goBack={() => setSelectedTab(0)}
+                  title={'Buttons.BACK'}
+                  titleStyle={EventTourneyStyles.headerTitle}
+                  containerStyle={EventTourneyStyles.headerContainer}
+                />
+              ) : (
                 <View style={styles.headerStyle}>
                   <Chips
                     data={homeFeedTabs}
@@ -254,13 +310,6 @@ const HomeFeedNew = () => {
                     activeTab={selectedTab}
                   />
                 </View>
-              ) : (
-                <Header
-                  goBack={() => setSelectedTab(0)}
-                  title={'Buttons.BACK'}
-                  titleStyle={EventTourneyStyles.headerTitle}
-                  containerStyle={EventTourneyStyles.headerContainer}
-                />
               )}
               {renderHomeFeedTabs()}
             </ScrollView>
