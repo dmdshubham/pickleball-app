@@ -12,6 +12,7 @@ import {
   FontSizes,
   FontWeight,
   Fonts,
+  HOME_CARD_FULL_WIDTH,
   HOME_CARD_WIDTH,
   Height,
   Opacity,
@@ -613,6 +614,9 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: BorderRadius.medium2,
       padding: Spacing.medium4,
       width: HOME_CARD_WIDTH,
+    },
+    fullScreenCardStyle: {
+      width: HOME_CARD_FULL_WIDTH
     },
     cardBorder: {
       borderWidth: BorderWidth.extraSmall03,

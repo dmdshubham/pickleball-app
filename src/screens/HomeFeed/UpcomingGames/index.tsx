@@ -4,21 +4,18 @@ import Animated, {
   useSharedValue,
   useAnimatedScrollHandler,
 } from 'react-native-reanimated';
-import FreeGameView from './CreateNewGameView';
 import GameItem from './GameItem/GameItem';
 import globalStyles from '@styles/globalStyles';
 import { CountInt, HOME_CARD_WIDTH, Spacing, windowWidth } from '@constants/common';
-import { useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
+import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
+import { styles } from './styles';
 
 // 70% of window width for the GameItem, remaining is for padding and vertical line
 export const SEPARATOR_WIDTH = 8;
 export const CARD_WIDTH = HOME_CARD_WIDTH + SEPARATOR_WIDTH;
 
 const GameList: React.FC = () => {
-  const { pickupUpcomingGameData = [] } = useSelector(
-    (state: RootState) => state?.reducer?.upcomingGameSlice,
-  );
+  const { pickupUpcomingGameData } = useUpcomingGame();
   const scrollX = useSharedValue(0);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -44,10 +41,7 @@ const GameList: React.FC = () => {
         snapToInterval={CARD_WIDTH}
         snapToAlignment="start"
         decelerationRate="fast"
-        contentContainerStyle={{
-          paddingLeft: Spacing.medium4,
-          paddingRight: windowWidth - CARD_WIDTH, // Aligning last item correctly
-        }}
+        contentContainerStyle={styles.contentContainer}
         // ListEmptyComponent={<FreeGameView />}
         onScroll={handleScroll}
         onMomentumScrollEnd={event => {

@@ -3,7 +3,7 @@ import { View, Image } from 'react-native';
 import { GamePendingInvitesCardProps } from './types';
 import { createStyles } from './styles';
 import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
-import { Spacing } from '@constants/common';
+import { CountInt, Spacing } from '@constants/common';
 import { Location_marker } from '@assets/images';
 import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -53,20 +53,22 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
           />
         </View>
       )}
-      <View style={globalStyles.divider} />
       {locationDescription ? (
-        <View style={styles.locationRow}>
-          <Location_marker
-            color={theme.colors.text}
-            height={Spacing.large3}
-            width={Spacing.large3}
-          />
-          <Text
-            style={styles.location}
-            content={locationDescription}
-            numberOfLines={1}
-          />
-        </View>
+        <>
+          <View style={globalStyles.divider} />
+          <View style={styles.locationRow}>
+            <Location_marker
+              color={theme.colors.text}
+              height={Spacing.large3}
+              width={Spacing.large3}
+            />
+            <Text
+              style={styles.location}
+              content={locationDescription}
+              numberOfLines={CountInt.count1}
+            />
+          </View>
+        </>
       ) : null}
     </View>
   );

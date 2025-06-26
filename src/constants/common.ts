@@ -1055,6 +1055,7 @@ export const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 export const MILLISECONDS_PER_Minute = 60 * 1000;
 
 export const HOME_CARD_WIDTH = windowWidth * 0.7;
+export const HOME_CARD_FULL_WIDTH = windowWidth - (2* Spacing.medium4);
 
 export enum ToastEnumType {
   success = 'success',
