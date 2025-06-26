@@ -14,17 +14,13 @@ import {
   Spacing,
 } from '@constants/common';
 import { rw } from '@utils/commonUtils';
-import globalStyles from '@styles/globalStyles';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 
-export const styles = StyleSheet.create({
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+ StyleSheet.create({
   container: {
-    backgroundColor: Color.chineseBlack,
+    backgroundColor: theme.colors.background,
     flex: Spacing.xSmall1,
-  },
-  headerTitle: {
-    fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontMedium1,
-    color: Color.white,
   },
   semiContainer: {
     paddingHorizontal: Spacing.large3,
@@ -79,7 +75,7 @@ export const styles = StyleSheet.create({
   userLocation: {
     fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontMedium1,
-    color: Color.lightGrey,
+    color: theme.colors.userProfileLocationTxt,
     marginTop: Spacing.small2,
   },
   actionButtons: {
@@ -91,7 +87,7 @@ export const styles = StyleSheet.create({
   followButton: {
     flex: Spacing.xSmall1,
     borderWidth: BorderWidth.small1,
-    borderColor: Color.arcticLime,
+    borderColor: theme.colors.primary,
     borderRadius: BorderRadius.large2,
     marginHorizontal: Spacing.small3,
     alignItems: Alignment.center,
@@ -101,12 +97,12 @@ export const styles = StyleSheet.create({
   unFollowButton: {
     flex: Spacing.xSmall1,
     borderWidth: BorderWidth.small1,
-    borderColor: Color.arcticLime,
+    borderColor: theme.colors.primary,
     borderRadius: BorderRadius.large2,
     marginHorizontal: Spacing.small3,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
-    backgroundColor: Color.arcticLime,
+    backgroundColor: theme.colors.primary,
     paddingVertical: Spacing.small3,
   },
   unFollowButtonText: {
@@ -116,14 +112,13 @@ export const styles = StyleSheet.create({
   },
   buttonText: {
     fontFamily: Fonts.workSansMedium,
-    color: Color.white,
     fontSize: FontSizes.fontMedium1,
   },
   moreButton: {
     height: Spacing.xxLarge1,
     width: Spacing.xxLarge1,
     borderWidth: BorderWidth.small1,
-    borderColor: Color.arcticLime,
+    borderColor: theme.colors.primary,
     borderRadius: BorderRadius.large50,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
@@ -170,9 +165,6 @@ export const styles = StyleSheet.create({
   },
   joinedGameNameText: {
     marginVertical: rw(Spacing.medium4),
-  },
-  headerContainer: {
-    backgroundColor: Color.chineseBlack,
   },
   adViewContainer: {
     backgroundColor: Color.chineseBlack,
@@ -223,7 +215,6 @@ export const styles = StyleSheet.create({
     width: Percentages.percent48,
   },
   textStyle: {
-    color: Color.white,
     fontSize: Spacing.medium4,
     fontFamily: Fonts.workSansMedium,
     lineHeight: Spacing.large3,
@@ -232,7 +223,6 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansSemiBold,
     fontSize: FontSizes.fontMedium3,
     lineHeight: Height.height24,
-    color: Color.white,
   },
   friendsCount: {
     flexDirection: FlexDirection.row,
