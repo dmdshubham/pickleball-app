@@ -9,7 +9,7 @@ import {
 import Text from '@components/Text';
 import { ButtonRole, Color, CountInt } from '@constants/common';
 import { Labels, Placeholders } from '@constants/labels';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { useEffect, useState } from 'react';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -23,7 +23,7 @@ import { useContactSupport } from '@redux/hooks/useContactSupport';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useRoute } from '@react-navigation/native';
 import useReportUser from '@screens/UserProfile/hooks/useReportUser';
-import globalStyles from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const HelpAndSupport = () => {
   const [supportVal, setSupportVal] = useState<string>('');
@@ -46,6 +46,10 @@ const HelpAndSupport = () => {
   const [emailVal, setEmailVal] = useState<boolean>(
     isForReportUser ? userDetail?.email : userData?.email,
   );
+
+  const { theme } = useTheme();
+
+  const styles = createStyles(theme);
 
   const handleOnChange = (val: string) => {
     setSupportError('');
@@ -85,14 +89,10 @@ const HelpAndSupport = () => {
   };
 
   return (
-    <CommonSafeAreaView style={globalStyles.backgroundColorChineseBlack}>
-      <Header
-        containerStyle={globalStyles.backgroundColorChineseBlack}
-        title={'Buttons.BACK'}
-        goBack={goBack}
-      />
+    <CommonSafeAreaView style={styles.outerContainer}>
+      <Header title={'Buttons.BACK'} goBack={goBack} />
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <ScrollView style={globalStyles.backgroundColorJetBlack}>
+        <ScrollView style={styles.innerContainer}>
           <View style={styles.mainContainer}>
             {isForReportUser ? (
               <Text
@@ -161,7 +161,7 @@ const HelpAndSupport = () => {
       <ActivityIndicatorComponent
         style={{
           ...StyleSheet.absoluteFillObject,
-          backgroundColor: Color.transparentBlack80Percent,
+          backgroundColor: Color.transparentGrey,
         }}
         visible={loading}
         withModal={false}

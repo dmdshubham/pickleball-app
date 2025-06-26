@@ -44,6 +44,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: Color.transparentGrey,
       height: windowHeight - Spacing.spacing350,
     },
+    loaderContainerFull: {
+      alignItems: Alignment.center,
+      justifyContent: Alignment.center,
+      backgroundColor: Color.transparentGrey,
+      height: windowHeight,
+    },
     loaderStyle: {
       backgroundColor: Color.transparent,
     },
