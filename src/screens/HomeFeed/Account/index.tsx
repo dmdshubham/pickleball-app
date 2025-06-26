@@ -22,7 +22,7 @@ import { DeleteAccountAlert } from '@components/DeleteAccountAlert';
 import { DeleteAccount } from '@assets/images';
 import LockYellow from '@assets/images/lockYellow';
 import { createStyles } from '@screens/EventsTourney/styles';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import LanguageIcon from '@assets/images/languageIcon';
 import SettingIcon from '@assets/images/settingIcon';
 
@@ -145,8 +145,9 @@ const Account = () => {
         {loading ? (
           <View
             style={[
+              StyleSheet.absoluteFill,
               EventTourneyStyles.container,
-              EventTourneyStyles.loaderContainer,
+              EventTourneyStyles.loaderContainerFull,
             ]}>
             <ActivityIndicatorComponent
               visible
