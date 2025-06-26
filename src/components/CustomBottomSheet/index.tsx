@@ -12,15 +12,15 @@ import {
   HandlerStateChangeEvent,
   PanGestureHandler,
   PanGestureHandlerEventPayload,
-  State
+  State,
 } from 'react-native-gesture-handler';
 import { BlurView } from '@react-native-community/blur';
 
 import { BlurTypeEnum } from '@enums/ENUM';
 import { Color, Radius } from '@constants/common';
 import { ANIMATION_TYPE } from '@constants/enum';
-import globalStyles from '@styles/globalStyles';
-import { styles } from './styles';
+import { createStyles } from './styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface CustomBottomSheetProps {
   visible: boolean;
@@ -58,6 +58,8 @@ const CustomBottomSheet = ({
       onClose && onClose();
     }
   };
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   return (
     <Modal

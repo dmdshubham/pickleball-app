@@ -48,9 +48,9 @@ const AddProfilePic = (props: AddProfilePicProps) => {
 
   const removeProfilePic = () => {
     handleClose();
-    handleRemoveProfilePic && handleRemoveProfilePic()
-    setProfilePic("");
-  }
+    handleRemoveProfilePic && handleRemoveProfilePic();
+    setProfilePic('');
+  };
 
   return (
     <View style={styles.container}>
@@ -92,7 +92,7 @@ const AddProfilePic = (props: AddProfilePicProps) => {
                 ? HeightWidth.smallEditIcon
                 : HeightWidth.defaultEditIcon
             }
-            color={theme.colors.textActive}
+            color={theme.colors.textInActive}
           />
         </TouchableOpacity>
       </View>

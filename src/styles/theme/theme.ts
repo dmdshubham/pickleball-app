@@ -12,7 +12,7 @@ export const LightTheme = {
     ...NavigationDefaultTheme.colors,
     background: Color.white,
     homeBackground: Color.homeBackground,
-    text: Color.black,
+    text: Color.mediumBlack,
     primary: Color.iris,
     linkColor: Color.iris,
     textActive: Color.black,
@@ -46,8 +46,8 @@ export const LightTheme = {
     buttonTitle: Color.white,
     cardBackground: Color.lotion,
     buttonText: Color.white,
-    locationBg:Color.lightGrey2,
-    courtCardBG:Color.lotion,
+    locationBg: Color.lightGrey2,
+    courtCardBG: Color.lotion,
   },
 };
 
@@ -91,8 +91,7 @@ export const DarkTheme = {
     buttonTitle: Color.black,
     cardBackground: Color.greyDark,
     buttonText: Color.black,
-    locationBg:Color.greyDark,
-    courtCardBG:Color.chineseBlack,
-
+    locationBg: Color.greyDark,
+    courtCardBG: Color.chineseBlack,
   },
 };
