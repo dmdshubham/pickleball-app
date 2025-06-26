@@ -61,7 +61,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
     },
     overlay: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: Color.transparentLightBlack,
+      backgroundColor: theme.colors.popupBgColor,
       justifyContent: Alignment.center,
     },
     bottomSheet: {
@@ -267,7 +267,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
     btnContainer: { flexDirection: FlexDirection.row },
     shareContainer: {
       marginHorizontal: Spacing.medium4,
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
       borderRadius: Spacing.medium4,
       padding: Spacing.large3,
     },

@@ -12,7 +12,7 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { RootState } from '@redux/store';
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
-import { AuthRoles, BracketBuilderEnum } from '@enums/ENUM';
+import { AuthRoles, BracketBuilderEnum, HomeFeedTabs } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
@@ -46,11 +46,12 @@ import { Labels } from '@constants/labels';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
+import EventsTourney from '@screens/EventsTourney';
 
 const HomeFeedNew = () => {
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
-  const [selectedTab, setSelectedTab] = useState<number>(0);
+  const [selectedTab, setSelectedTab] = useState<string | number>(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const status = useSelector(
@@ -262,10 +263,14 @@ const HomeFeedNew = () => {
 
   const renderHomeFeedTabs = () => {
     switch (selectedTab) {
-      case 1:
+      case HomeFeedTabs.NEWS:
         return <NewsTab isRefreshing={isRefreshing} />;
-      case 2:
+      case HomeFeedTabs.DEALS:
         return <DealsTab isRefreshing={isRefreshing} />;
+      case HomeFeedTabs.EVENTS:
+        return (
+          <EventsTourney isRefreshing={isRefreshing} isShownHeader={false} />
+        );
       default:
         return <HomeTab isRefreshing={isRefreshing} />;
     }
@@ -301,7 +306,16 @@ const HomeFeedNew = () => {
                   />
                 ) : null
               }>
-              {selectedTab !== 1 && selectedTab !== 2 ? (
+              {selectedTab === HomeFeedTabs.DEALS ||
+              selectedTab === HomeFeedTabs.NEWS ||
+              selectedTab === HomeFeedTabs.EVENTS ? (
+                <Header
+                  goBack={() => setSelectedTab(0)}
+                  title={'Buttons.BACK'}
+                  titleStyle={EventTourneyStyles.headerTitle}
+                  containerStyle={EventTourneyStyles.headerContainer}
+                />
+              ) : (
                 <View style={styles.headerStyle}>
                   <Chips
                     data={homeFeedTabs}
@@ -309,13 +323,6 @@ const HomeFeedNew = () => {
                     activeTab={selectedTab}
                   />
                 </View>
-              ) : (
-                <Header
-                  goBack={() => setSelectedTab(0)}
-                  title={'Buttons.BACK'}
-                  titleStyle={EventTourneyStyles.headerTitle}
-                  containerStyle={EventTourneyStyles.headerContainer}
-                />
               )}
               {renderHomeFeedTabs()}
             </ScrollView>

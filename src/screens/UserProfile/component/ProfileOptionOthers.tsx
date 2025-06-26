@@ -3,49 +3,67 @@ import React from 'react';
 import { FlatList, View, TouchableOpacity } from 'react-native';
 import { createStyles } from './styles';
 import Text from '@components/Text';
-import {
-  ownProfileMoreOptionData,
-  profileMoreOptionData,
-} from '../../../data/DummyDataList';
 import { ChatEnum, ProfileEnum } from '@constants/common';
 import { ProfileOptionModalProps } from './types';
 import { useTranslation } from 'react-i18next';
 import { Labels } from '@constants/labels';
 import { CrossIcon } from '@assets/images';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import ReportIcon from '@assets/images/reportIcon';
+import BlockIcon from '@assets/images/blockIcon';
+import ShareYellowIcon from '@assets/images/ShareYellowIcon';
+import YellowBellIcon from '@assets/images/yellow_bellIcon';
 
 const ProfileOptionOthers = ({
   isSheetVisible,
   setSheetVisible,
   onPressShare,
-  onPressUnfollow,
   onPressBlock,
   onPressReport,
-  is_followed,
-  onPressBlockedAccount,
-  isMyAccount,
   isBlocked,
   onPressMute,
 }: ProfileOptionModalProps) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const styles = createStyles(theme);
+
+  const profileMoreOptionData = [
+    {
+      id: '1',
+      icon: <ReportIcon color={theme.colors.primary} />,
+      label: Labels.contacts.report,
+      key: ProfileEnum.report,
+    },
+    {
+      id: '2',
+      icon: <BlockIcon color={theme.colors.primary}  />,
+      label: Labels.contacts.blockAccount,
+      key: ProfileEnum.block,
+    },
+    {
+      id: '3',
+      icon: <ShareYellowIcon color={theme.colors.primary}  />,
+      label: Labels.contacts.share,
+      key: ProfileEnum.share,
+    },
+    {
+      id: '4',
+      icon: <YellowBellIcon color={theme.colors.primary}  />,
+      label: Labels.chatFeed.Mute,
+      key: ChatEnum.mute,
+    },
+  ];
+
   const handlePress = (key: string) => {
     switch (key) {
       case ProfileEnum.share:
         onPressShare && onPressShare();
-        break;
-      case ProfileEnum.unfollow:
-        onPressUnfollow && onPressUnfollow();
         break;
       case ProfileEnum.block:
         onPressBlock && onPressBlock();
         break;
       case ProfileEnum.report:
         onPressReport && onPressReport();
-        break;
-      case ProfileEnum.blockList:
-        onPressBlockedAccount && onPressBlockedAccount();
         break;
       case ChatEnum.mute:
         onPressMute && onPressMute();
@@ -83,14 +101,14 @@ const ProfileOptionOthers = ({
     >
       <View style={styles.bottomsheetView}>
         <FlatList
-          data={isMyAccount ? ownProfileMoreOptionData : profileMoreOptionData}
+          data={profileMoreOptionData}
           renderItem={renderItem}
           keyExtractor={item => item.id}
         />
         <TouchableOpacity
           style={styles.closeIcon}
           onPress={() => setSheetVisible(false)}>
-          <CrossIcon />
+          <CrossIcon color={theme.colors.text} />
         </TouchableOpacity>
       </View>
     </CustomBottomSheet>
