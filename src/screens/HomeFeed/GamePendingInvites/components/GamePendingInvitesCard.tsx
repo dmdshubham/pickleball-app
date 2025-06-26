@@ -18,19 +18,13 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
   organizerLastName,
   organizerProfileImage,
   locationDescription,
-  isFullScreenCard,
 }) => {
   const { themeMode, setThemeMode, theme } = useTheme();
 
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
   return (
-    <View
-      style={[
-        globalStyles.cardBorder,
-        globalStyles.cardStyle,
-        isFullScreenCard && globalStyles.fullScreenCardStyle,
-      ]}>
+    <View style={[globalStyles.cardBorder, globalStyles.cardStyle]}>
       <Text style={styles.title} content={name} numberOfLines={1} />
       <Text
         style={styles.dateTime}

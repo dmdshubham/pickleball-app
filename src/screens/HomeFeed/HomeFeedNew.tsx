@@ -8,7 +8,7 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { RootState } from '@redux/store';
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
-import { AuthRoles } from '@enums/ENUM';
+import { AuthRoles, BracketBuilderEnum } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
@@ -165,7 +165,7 @@ const HomeFeedNew = () => {
   const onShowAllPress = (title: string) => {
     switch (title) {
       case 'Labels.homeFeed.MyPendingInvites':
-        navigate(screen.PENDING_GAME_INVITES, { isFullScreen: true });
+        navigate(screen.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
         break;
       case 'Labels.homeFeed.MyHostedGames':
         // navigate(screen.HOSTED_GAMES);  // waiting for approval on Pending invite screen.

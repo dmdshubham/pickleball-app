@@ -8,5 +8,4 @@ export interface GamePendingInvitesCardProps {
     organizerLastName?: string;
     organizerProfileImage?: string;
     locationDescription?: string;
-    isFullScreenCard?: boolean;
   }

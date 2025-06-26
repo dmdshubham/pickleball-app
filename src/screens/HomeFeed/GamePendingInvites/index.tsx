@@ -41,30 +41,19 @@ const GamePendingInvites = () => {
       organizerLastName={item?.organizer?.organizer_last_name ?? ''}
       organizerProfileImage={item?.organizer?.organizer_profile_image ?? null}
       locationDescription={item.location_description}
-      isFullScreenCard={isFullScreen}
     />
   );
 
   return (
     <CommonSafeAreaView style={styles.safeAreaStyle}>
-      {isFullScreen ? <Header goBack={goBack} title="Buttons.BACK" /> : null}
-      {/* <View style={styles.container}>  // Will uncomment if needed for full screen
-        {isFullScreen ? (
-          <Text
-            content="Labels.homeFeed.MyPendingInvites"
-            style={styles.headerStyle}
-          />
-        ) : null} */}
         <FlatList
           data={invitedList?.data ?? []}
-          horizontal={isFullScreen ? false : true}
+          horizontal={true}
           renderItem={renderItem}
           keyExtractor={item => item.id}
           showsHorizontalScrollIndicator={false}
-          showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.flatListContent}
         />
-      {/* </View> */}
     </CommonSafeAreaView>
   );
 };
