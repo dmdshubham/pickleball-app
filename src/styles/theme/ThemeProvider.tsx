@@ -16,7 +16,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [themeMode, setThemeMode] = useState<ThemeMode>(Themes.DARK);
+  const [themeMode, setThemeMode] = useState<ThemeMode>(Themes.LIGHT);
   const [theme, setTheme] = useState(
     Appearance.getColorScheme() === 'dark' ? DarkTheme : LightTheme,
   );

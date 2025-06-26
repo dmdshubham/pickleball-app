@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Modal, View, TouchableWithoutFeedback } from 'react-native';
-import { createStyles, styles } from './styles';
+import { createStyles } from '../styles';
 import Text from '@components/Text';
 import { ButtonRole, Color, Percentages } from '@constants/common';
 import Button from '@components/Button';
