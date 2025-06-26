@@ -621,33 +621,6 @@ export const FriendOption = [
   },
 ];
 
-export const profileMoreOptionData = [
-  {
-    id: '1',
-    icon: <ReportIcon />,
-    label: Labels.contacts.report,
-    key: ProfileEnum.report,
-  },
-  {
-    id: '2',
-    icon: <BlockIcon />,
-    label: Labels.contacts.blockAccount,
-    key: ProfileEnum.block,
-  },
-  {
-    id: '3',
-    icon: <ShareYellowIcon />,
-    label: Labels.contacts.share,
-    key: ProfileEnum.share,
-  },
-  {
-    id: '4',
-    icon: <YellowBellIcon />,
-    label: Labels.chatFeed.Mute,
-    key: ChatEnum.mute,
-  },
-];
-
 export const ownProfileMoreOptionData = [
   {
     id: '1',
