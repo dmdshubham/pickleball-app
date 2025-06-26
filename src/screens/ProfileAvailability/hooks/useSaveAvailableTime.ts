@@ -9,6 +9,7 @@ import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserD
 import { Steps } from '@constants/common';
 import { AppDispatch, RootState } from '@redux/store';
 import { Status } from '@enums/ENUM';
+import { goBack } from '@utils/navUtils';
 
 export const useSaveAvailableTime = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -18,6 +19,8 @@ export const useSaveAvailableTime = () => {
   );
   const saveAvailability = (params: SaveAvailabilityProps) => {
     dispatch(saveAvailableTime(params)).then(response => {
+      goBack();
+
       if (response?.meta?.requestStatus === Status.FULLFILLED) {
         updateUserDetailAPI({
           profile_step: Steps.Step7,

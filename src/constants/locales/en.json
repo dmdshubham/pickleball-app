@@ -539,6 +539,7 @@
       "Recent_Courts": "Recent Courts",
       "All_Nearby_Courts": "All Nearby Courts",
       "Select_Days_Times": "Select days & times",
+      "Select_Days_Times_Avaliable": "Select the days and times avaliable",
       "Game_Timer": "Game Timer",
       "Location": "Location",
       "Based_On_Location": "Based on your location you’re playing at:",
@@ -727,9 +728,9 @@
       "friends": "Friends",
       "searchFriends": "Search Friends",
       "myGroups": "My Groups",
-      "alreadyMuteUser":"This user is already mute do you want to unmute?",
-      "muteUser":"Are you sure you want to mute this user?",
-      "blockMoreAccountsHeading": "Block more accounts",
+      "alreadyMuteUser": "This user is already mute do you want to unmute?",
+      "muteUser": "Are you sure you want to mute this user?",
+      "blockMoreAccountsHeading": "Block more accounts"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -1011,7 +1012,7 @@
       "P%": "P%",
       "WL": "W-L",
       "EA": "E-A",
-      "CPts":"C-Pts"
+      "CPts": "C-Pts"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1169,7 +1170,7 @@
       "bench": "Bench",
       "leaderBoard": "Leaderboard",
       "twoPlayerRequired": "Each court must have 2 players for this game.",
-      "tierNumber":"Tier {{tierNumber}}"
+      "tierNumber": "Tier {{tierNumber}}"
     },
     "toast": {
       "success": "Success",
@@ -1195,6 +1196,7 @@
       "myQrCode": "My QR Code",
       "scanPlayerQR": "Scan player’s profile QR code to invite",
       "alignTheCodeToFrame": "Align the code within the frame",
+      "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
       "emptyFriendText": "Search friends with your following list",
       "teamMustWinTotalGames": "A team must win exactly {{game_best}} games to complete the match.",

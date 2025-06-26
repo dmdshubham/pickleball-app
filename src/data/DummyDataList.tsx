@@ -2361,6 +2361,11 @@ export const homeFeedTabs = [
   { id: 4, label: 'My Games', route: 'MyGamesScreen' },
   { id: 5, label: 'My Invites', route: 'MyInvitesScreen' },
   { id: 6, label: 'My Schedule', route: 'MyScheduleScreen' },
+  { id: 7, label: 'All Games', route: 'AllGames' },
+  { id: 8, label: 'All Courts & Clubs', route: 'AllCourts' },
+  { id: 9, label: 'Looking to Play', route: 'Lookingtoplay' },
+  { id: 10, label: 'Find Friends', route: 'FindFriends' },
+
 ];
 
 export const gameInviteTabs = [
