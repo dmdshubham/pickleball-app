@@ -1221,8 +1221,8 @@
       "canNotChat": "You do not have access to chat with this player.",
       "friendRequestSentSuccessfully": "Friend request sent successfully!",
       "enterScoreWarning": "You can only enter scores for matches you’re playing. Only the organizer can update all scores.",
-      "tiedMatchWarning": "Tied matches cannot be saved. Please enter a valid score that includes a winner.",
-      "enterScoreNotGivenAccess": "The organizer turned off the ability for players to enter their own scores."
+      "enterScoreNotGivenAccess": "The organizer turned off the ability for players to enter their own scores.",
+      "tiedMatchWarning": "Tied matches cannot be saved. Please enter a valid score that includes a winner."
     },
     "notification": {
       "notificationSettings": "Notification settings",
