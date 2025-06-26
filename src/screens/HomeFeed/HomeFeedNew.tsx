@@ -37,6 +37,8 @@ import { CountInt, pickupGameViewType, Timeout } from '@constants/common';
 import Header from '@components/Header';
 import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
 import useUpcomingGame from './NewsTab/hooks/useUpcomingGame';
+import * as screens from '@constants/screens';
+import { Labels } from '@constants/labels';
 
 const HomeFeedNew = () => {
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
@@ -138,15 +140,51 @@ const HomeFeedNew = () => {
   };
 
   const handleClick = (item: CardItem) => {
-    if (item.id === 3) {
+  switch (item.id) {
+    case 3:
       navigate(screen.EVENTS_TOURNEY);
-    } else {
+      break;
+
+    case 4:
+      navigate(screens.MY_GAMES);
+      break;
+
+    case 5:
+      navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+      break;
+
+    case 6:
+      navigate(screen.SCHEDULE);
+      break;
+
+    case 8:
+      navigate(screens.GAME_FEED);
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.CourtAndClub,
+        });
+      }, Timeout.timeout0);
+      break;
+
+    case 9:
+      navigate(screens.GAME_FEED);
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.LookingToPlay,
+        });
+      }, Timeout.timeout0);
+      break;
+
+    default:
       setSelectedTab(item.id);
-    }
-    amplitudeTrackEvent(`${item.label} clicked`, userProps, {
-      screenName: screen.HOME_FEED,
-    });
-  };
+      break;
+  }
+
+  amplitudeTrackEvent(`${item.label} clicked`, userProps, {
+    screenName: screen.HOME_FEED,
+  });
+};
+
 
   const shouldContentScroll = () => {
     return true;
