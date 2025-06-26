@@ -1,21 +1,15 @@
 import Text from '@components/Text';
 import TextWrapper from '@components/TextWrapper';
-import {
-  ButtonRole,
-  Color,
-  Percentages,
-  Radius,
-  Spacing,
-} from '@constants/common';
+import { ButtonRole, Color, Percentages, Spacing } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import { openPickleballWebsite } from '@utils/authUtils';
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
-import { styles } from './styles';
+import { View } from 'react-native';
+import { createStyles } from './styles';
 import { useTranslation } from 'react-i18next';
 import Button from '@components/Button';
-import { BlurView } from '@react-native-community/blur';
-import { BlurTypeEnum } from '@enums/ENUM';
+import ModalView from '@components/ModalView';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface DeleteAccountAlertProps {
   onHandleContinue: (buttonName: string) => void;
@@ -29,15 +23,16 @@ export const DeleteAccountAlert = ({
   isDeleted,
 }: DeleteAccountAlertProps) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
-    <BlurView
-      style={StyleSheet.absoluteFill}
-      blurType={BlurTypeEnum.LIGHT}
-      blurAmount={Radius.radius30}
-      reducedTransparencyFallbackColor={
-        globalStyles.blurBackground.backgroundColor
-      }>
-      <View style={[globalStyles.centeredView, globalStyles.blurBackground]}>
+    <ModalView
+      transparent
+      visible={true}
+      animationType="fade"
+      showBlurBackground
+      onRequestClose={() => onHandleCancel()}>
+      <View style={styles.overlay}>
         <View style={styles.container}>
           <View style={styles.subContainer}>
             <Text
@@ -52,7 +47,7 @@ export const DeleteAccountAlert = ({
               <TextWrapper>
                 <Text
                   content={t('Labels.myAccount.accountDeletedMsg')}
-                  style={globalStyles.subHeading}
+                  style={styles.subHeading}
                   links={[
                     {
                       text: t('Labels.common.pickleballUrl'),
@@ -83,7 +78,7 @@ export const DeleteAccountAlert = ({
                   width={Percentages.percent45}
                   title={'Buttons.CANCEL'}
                   role={ButtonRole.transparentContainerYellow}
-                  color={Color.white}
+                  color={theme.colors.textActive}
                   onPress={onHandleCancel}
                   titleStyle={styles.btnStyle}
                 />
@@ -103,6 +98,6 @@ export const DeleteAccountAlert = ({
           </View>
         </View>
       </View>
-    </BlurView>
+    </ModalView>
   );
 };
