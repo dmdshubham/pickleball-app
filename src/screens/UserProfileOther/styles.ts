@@ -206,7 +206,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   requestText: {
     fontFamily: Fonts.interRegular,
     fontSize: FontSizes.fontSmall4,
-    color: Color.lightGrey,
+    color: theme.colors.userProfileLocationTxt,
     marginTop: Spacing.medium4,
     marginBottom: Spacing.small4,
   },
