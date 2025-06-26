@@ -17,13 +17,11 @@ import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import ModalView from '@components/ModalView';
 import { DeleteAccountAlert } from '@components/DeleteAccountAlert';
 import { DeleteAccount } from '@assets/images';
 import LockYellow from '@assets/images/lockYellow';
 import { createStyles } from '@screens/EventsTourney/styles';
 import { StyleSheet, View } from 'react-native';
-import LanguageIcon from '@assets/images/languageIcon';
 import SettingIcon from '@assets/images/settingIcon';
 
 const Account = () => {
@@ -132,16 +130,12 @@ const Account = () => {
             />
           )}
         />
-        <ModalView
-          showBlurBackground={true}
-          visible={deleteAccountAlertVisible}>
-          <DeleteAccountAlert
-            isDeleted={isDeleted}
-            onHandleContinue={buttonName => handleContinue(buttonName)}
-            onHandleCancel={() => setDeleteAccountAlertVisible(false)}
-          />
-        </ModalView>
-
+        <DeleteAccountAlert
+          isDeleted={isDeleted}
+          visible={deleteAccountAlertVisible}
+          onHandleContinue={buttonName => handleContinue(buttonName)}
+          onHandleCancel={() => setDeleteAccountAlertVisible(false)}
+        />
         {loading ? (
           <View
             style={[

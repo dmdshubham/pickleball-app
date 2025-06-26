@@ -15,12 +15,14 @@ interface DeleteAccountAlertProps {
   onHandleContinue: (buttonName: string) => void;
   onHandleCancel: () => void;
   isDeleted?: boolean;
+  visible?: boolean;
 }
 
 export const DeleteAccountAlert = ({
   onHandleContinue,
   onHandleCancel,
   isDeleted,
+  visible,
 }: DeleteAccountAlertProps) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
@@ -28,7 +30,7 @@ export const DeleteAccountAlert = ({
   return (
     <ModalView
       transparent
-      visible={true}
+      visible={visible}
       animationType="fade"
       showBlurBackground
       onRequestClose={() => onHandleCancel()}>
