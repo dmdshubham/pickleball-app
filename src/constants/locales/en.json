@@ -113,7 +113,10 @@
     "ADDED": "Added",
     "CURRENT": "Current",
     "SAVED": "Saved",
-    "SAVE_COURT_SETTING": "Save court settings"
+    "SAVE_COURT_SETTING": "Save court settings",
+    "COPY_INVITE": "Copy Invite",
+    "INVITE_TIME": "Invite Time",
+    "MANAGE_INVITES": "Manage Invites"
   },
 
   "Placeholders": {
@@ -181,7 +184,9 @@
       "youAreFree": "Looks like you're free...",
       "comingSoon": "Coming Soon",
       "comingSoonDesc": "Exciting updates are on the way! Stay tuned for something new.",
-      "textAlerts": "Text Alerts"
+      "textAlerts": "Text Alerts",
+      "createNewGame": "Create a new game",
+      "getReadyForMatch": "Get ready for a pickleball match 🎉"
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -474,7 +479,12 @@
       "MySchedule": "My Schedule",
       "locations": "locations",
       "CreateGameNow": "Create a Game Now",
-      "NoGamesThisMonth": "No games this month"
+      "NoGamesThisMonth": "No games this month",
+      "ShowAll": "Show All",
+      "ThreeDaySchedule": "3 Day Schedule",
+      "MyHostedGames": "My Hosted Games",
+      "MyPendingInvites": "My Pending Invites",
+      "Host": "Host"
     },
     "availability": {
       "Availability_Header": "When do you play?",
@@ -497,6 +507,8 @@
       "Want_To_Play": "Want to play",
       "playing": "Playing",
       "playingAt": "Playing at",
+      "waitList": "Waitlist",
+      "noReply": "No reply",
       "You_Not_Looking": "You’re not looking to play right now.",
       "Let_Others_Know": "Let others know when you’re available to play by selecting courts & times.",
       "Select_Courts": "Select Courts",
@@ -593,7 +605,7 @@
       "createGroupError": "Please enter group name",
       "logout": "Log out",
       "login": "Login",
-      "changePassword": "Change password",
+      "changePassword": "Change Password",
       "subscription": "Subscription",
       "groups": "Groups",
       "paddlePassport": "Paddle Passport",
@@ -715,7 +727,10 @@
       "copy": "Copy",
       "friends": "Friends",
       "searchFriends": "Search Friends",
-      "myGroups": "My Groups"
+      "myGroups": "My Groups",
+      "alreadyMuteUser": "This user is already mute do you want to unmute?",
+      "muteUser": "Are you sure you want to mute this user?",
+      "blockMoreAccountsHeading": "Block more accounts"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -1148,7 +1163,11 @@
       "kingOfTheCourt": "King of the court",
       "DUPRRattingSession": "DUPR Ratting Session",
       "goToMatches": "Go to matches",
-      "startPlaySetting": "Start play by setting {{pools}}"
+      "startPlaySetting": "Start play by setting {{pools}}",
+      "bench": "Bench",
+      "leaderBoard": "Leaderboard",
+      "twoPlayerRequired": "Each court must have 2 players for this game.",
+      "tierNumber": "Tier {{tierNumber}}"
     },
     "toast": {
       "success": "Success",

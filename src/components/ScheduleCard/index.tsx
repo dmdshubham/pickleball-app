@@ -11,10 +11,10 @@ import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import PrivetGameIcon from '@assets/images/privetGameIcon';
 import Text from '@components/Text';
-import { CountInt } from '@constants/common';
+import { CountInt, Timeout } from '@constants/common';
 import { checkIcon } from '@screens/BracketBuilder/MyGames/common';
 
-const ScheduleCard: React.FC<Game> = item => {
+const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
   const date = moment.utc(item?.start_time).format('D');
   const day = moment.utc(item?.start_time).format('ddd');
   const time = moment.utc(item?.start_time).format('h:mm A');
@@ -27,6 +27,7 @@ const ScheduleCard: React.FC<Game> = item => {
     return !isGuestLogin && userData?.uuid === organizerUuid;
   };
   const handleGoGameDetails = () => {
+    item?.onPress?.();
     if (item?.category_id === CountInt.count3) {
       navigate(RECORD_YOUR_GAMES, {
         routeFrom: SCHEDULE,

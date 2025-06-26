@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
-import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { createStyles } from '@screens/EventsTourney/styles';
 import ScheduleCard from '@components/ScheduleCard';
 import styles from './styles';
 import { Labels } from '@constants/labels';
@@ -17,6 +17,7 @@ import { useSchedule } from '@redux/hooks/useSchedule';
 import {
   Color,
   CountInt,
+  DateFormat,
   LoaderSize,
   PointValue,
   Timeout,
@@ -32,6 +33,8 @@ import {
   setShowActionSheet,
   setShowSignupModal,
 } from '@redux/reducers/bottomTabActionSlice';
+import moment from 'moment';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
@@ -42,8 +45,9 @@ const SCROLL_EVENT_THROTTLE = CountInt.count16;
 const COUNT_ZERO = CountInt.count0;
 const COUNT_ONE = CountInt.count1;
 const COUNT_TWO = CountInt.count2;
-const ITEM_HEIGHT = CountInt.count145;
+const ITEM_HEIGHT = CountInt.count133;
 const MINUS_ONE = CountInt.countMinus1;
+const SECTION_HEADER_HEIGHT = CountInt.count48;
 
 const MyScheduleScreen = () => {
   const {
@@ -65,14 +69,23 @@ const MyScheduleScreen = () => {
   );
 
   const hasScrolled = useRef(false);
+  const isDetailsOpen = useRef(false);
   const today = new Date();
+
+  const { theme } = useTheme();
+  const EventTourneyStyles = createStyles(theme);
 
   useFocusEffect(
     useCallback(() => {
-      loadMore();
+      isDetailsOpen.current = false;
+      if (!isDetailsOpen.current && !hasScrolled.current) {
+        loadMore();
+      }
       return () => {
-        clearScheduleData();
-        hasScrolled.current = false;
+        if (hasScrolled.current && !isDetailsOpen.current) {
+          clearScheduleData();
+          hasScrolled.current = false;
+        }
       };
     }, []),
   );
@@ -93,7 +106,12 @@ const MyScheduleScreen = () => {
       scrollOffsetY.current = offsetY;
     }
 
-    if (loading || onEndReachedTop || data?.length === COUNT_ZERO) {
+    if (
+      loading ||
+      onEndReachedTop ||
+      data?.length === COUNT_ZERO ||
+      !hasScrolled.current
+    ) {
       return;
     }
 
@@ -114,8 +132,12 @@ const MyScheduleScreen = () => {
     }));
   }, [data]);
 
+  const onPressItem = () => {
+    isDetailsOpen.current = true;
+  };
+
   function renderScheduleItem({ item }: { item: Game }) {
-    return <ScheduleCard {...item} key={item?.game_id} />;
+    return <ScheduleCard {...item} key={item?.game_id} onPress={onPressItem} />;
   }
 
   const renderSectionHeader = useCallback(
@@ -136,27 +158,125 @@ const MyScheduleScreen = () => {
   }, [data]);
 
   const scrollToCurrentDate = () => {
-    if (data?.length > COUNT_ZERO && !hasScrolled.current && listRef.current) {
-      const firstSection = data[COUNT_ZERO];
+    if (
+      data?.length > COUNT_ZERO &&
+      !hasScrolled.current &&
+      !isDetailsOpen.current &&
+      listRef.current
+    ) {
       const todayStr = today.toISOString().split('T')[COUNT_ZERO];
+      const todayMoment = moment(todayStr);
 
-      const index = firstSection?.games?.findIndex(game =>
-        game?.start_time?.startsWith(todayStr),
+      const { targetSectionIndex, targetItemIndex } = findTargetIndices(
+        todayStr,
+        todayMoment,
       );
 
-      if (index !== MINUS_ONE && listRef?.current) {
-        setTimeout(() => {
-          listRef?.current?.scrollToLocation({
-            sectionIndex: COUNT_ZERO,
-            itemIndex: index ?? COUNT_ZERO,
-            animated: true,
-            viewOffset: ITEM_HEIGHT,
-            viewPosition: COUNT_ZERO,
-          });
-          hasScrolled.current = true;
-        }, Timeout.timeoutHalfSec);
+      if (
+        targetSectionIndex !== MINUS_ONE &&
+        targetItemIndex !== MINUS_ONE &&
+        listRef?.current
+      ) {
+        scrollToTarget(targetSectionIndex, targetItemIndex);
       }
     }
+  };
+
+  const findTargetIndices = (todayStr: string, todayMoment: moment.Moment) => {
+    const sectionIndex = findCurrentMonthSectionIndex(todayStr);
+    let targetSectionIndex = MINUS_ONE;
+    let targetItemIndex = MINUS_ONE;
+
+    if (sectionIndex !== MINUS_ONE) {
+      const { sectionTargetIndex, itemTargetIndex } = findInCurrentMonth(
+        sectionIndex,
+        todayStr,
+        todayMoment,
+      );
+      targetSectionIndex = sectionTargetIndex;
+      targetItemIndex = itemTargetIndex;
+    }
+
+    if (targetSectionIndex === MINUS_ONE || targetItemIndex === MINUS_ONE) {
+      ({
+        sectionTargetIndex: targetSectionIndex,
+        itemTargetIndex: targetItemIndex,
+      } = findInFutureMonths(sectionIndex, todayMoment));
+    }
+
+    return { targetSectionIndex, targetItemIndex };
+  };
+
+  const findCurrentMonthSectionIndex = (todayStr: string) =>
+    data.findIndex(section =>
+      section?.month_year
+        ?.toLowerCase()
+        ?.startsWith(moment(today).format(DateFormat.MMMM_YYYY).toLowerCase()),
+    );
+
+  const findInCurrentMonth = (
+    sectionIndex: number,
+    todayStr: string,
+    todayMoment: moment.Moment,
+  ) => {
+    const section = data[sectionIndex];
+    const games = section?.games || [];
+
+    const todayGameIndex = games.findIndex(game =>
+      game?.start_time?.startsWith(todayStr),
+    );
+
+    if (todayGameIndex !== MINUS_ONE) {
+      return {
+        sectionTargetIndex: sectionIndex,
+        itemTargetIndex: todayGameIndex,
+      };
+    }
+
+    const futureGameIndex = games.findIndex(game =>
+      moment(game?.start_time).isAfter(todayMoment),
+    );
+
+    if (futureGameIndex !== MINUS_ONE) {
+      return {
+        sectionTargetIndex: sectionIndex,
+        itemTargetIndex: futureGameIndex,
+      };
+    }
+
+    return { sectionTargetIndex: MINUS_ONE, itemTargetIndex: MINUS_ONE };
+  };
+
+  const findInFutureMonths = (
+    sectionIndex: number,
+    todayMoment: moment.Moment,
+  ) => {
+    for (let i = sectionIndex + COUNT_ONE; i < data.length; i++) {
+      const games = data[i]?.games || [];
+      const futureGameIndex = games.findIndex(game =>
+        moment(game?.start_time).isAfter(todayMoment),
+      );
+
+      if (futureGameIndex !== MINUS_ONE) {
+        return { sectionTargetIndex: i, itemTargetIndex: futureGameIndex };
+      } else if (games.length > COUNT_ZERO) {
+        return { sectionTargetIndex: i, itemTargetIndex: COUNT_ZERO };
+      }
+    }
+    return { sectionTargetIndex: MINUS_ONE, itemTargetIndex: MINUS_ONE };
+  };
+
+  const scrollToTarget = (sectionIndex: number, itemIndex: number) => {
+    setTimeout(() => {
+      listRef?.current?.scrollToLocation({
+        sectionIndex,
+        itemIndex,
+        animated: true,
+        viewOffset: ITEM_HEIGHT - SECTION_HEADER_HEIGHT,
+        viewPosition: COUNT_ZERO,
+      });
+      hasScrolled.current = true;
+    }, Timeout.timeoutHalfSec);
   };
 
   return (
@@ -199,7 +319,10 @@ const MyScheduleScreen = () => {
           onScroll={handleScroll}
           onEndReachedThreshold={PointValue.point2}
           onEndReached={() =>
-            !loading && !onEndReachedEnd && data?.length > COUNT_ZERO
+            !loading &&
+            !onEndReachedEnd &&
+            data?.length > COUNT_ZERO &&
+            hasScrolled.current
               ? loadMore()
               : null
           }
@@ -211,7 +334,8 @@ const MyScheduleScreen = () => {
           }}
           getItemLayout={(data, index) => ({
             length: ITEM_HEIGHT,
-            offset: ITEM_HEIGHT * index,
+            offset:
+              ITEM_HEIGHT * index + sections.length * SECTION_HEADER_HEIGHT,
             index,
           })}
           initialNumToRender={SCROLL_LIMIT}

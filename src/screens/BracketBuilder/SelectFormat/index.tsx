@@ -8,14 +8,17 @@ import * as screens from '@constants/screens';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { selectFormatStyles } from './styles';
+import { createStyle } from './styles';
 import ComingSoonModal from '@components/ComingSoonModal';
 import { CountInt } from '@constants/common';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 type SelectFormatRoutProps = RouteProp<RootStackParamList, 'SelectFormat'>;
 
 const SelectFormat = () => {
   const route = useRoute<SelectFormatRoutProps>();
+  const { theme } = useTheme();
+  const selectFormatStyles = createStyle(theme);
   const { pickupGameOption, listFormatData } = route.params;
   const [showComingSoonModal, setShowComingSoonModal] =
     useState<boolean>(false);
@@ -116,7 +119,6 @@ const SelectFormat = () => {
   return (
     <CommonSafeAreaView style={selectFormatStyles.safeAreaContainer}>
       <Header
-        containerStyle={selectFormatStyles.headerContainerStyle}
         titleStyle={selectFormatStyles.headerTitleStyle}
         goBack={goBack}
         title={'Buttons.BACK'}

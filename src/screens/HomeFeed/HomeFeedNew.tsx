@@ -1,0 +1,242 @@
+import React, { useEffect, useState } from 'react';
+import { RefreshControl, ScrollView, View } from 'react-native';
+import { createStyles } from './styles';
+import TopBar from '@components/TopBar';
+import { navigate } from '@utils/navUtils';
+import { useSelector } from 'react-redux';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { RootState } from '@redux/store';
+import SignUpModal from '@components/SignUpModal';
+import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
+import { AuthRoles } from '@enums/ENUM';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { useUserStatus } from '@redux/hooks/useUserStatus';
+import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
+import { useIsFocused } from '@react-navigation/native';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import * as screen from '@constants/screens';
+import globalStyles from '@styles/globalStyles';
+import { getStatusNameById } from '@utils/commonUtils';
+import { useSchedule } from '@redux/hooks/useSchedule';
+import { useGetZones } from '@redux/hooks/useGetZones';
+import Chips, { CardItem } from '@components/Chips';
+import { homeFeedTabs } from '../../data/DummyDataList';
+import FreeGameView from './UpcomingGames/CreateNewGameView';
+import HomeAdBanner from './HomeAdBanner';
+import AdvertiseView from './AdvertiseView';
+import TitleWithShowAll from './NearbyTab/components/TitleWithShowAll';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import GamePendingInvites from './GamePendingInvites';
+import GameList from './UpcomingGames';
+import MyHostedGames from './MyHostedGames';
+import NewsTab from './NewsTab';
+import DealsTab from './DealsTab';
+import { Timeout } from '@constants/common';
+import Header from '@components/Header';
+import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
+
+const HomeFeedNew = () => {
+  const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
+  const status = useSelector(
+    (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
+  );
+  const { getStatus } = useUserStatus();
+  const [userStatus, setUserStatus] = useState<string>('');
+  const [selectedTab, setSelectedTab] = useState<number>(0);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const { getData } = useGetAvailableTime();
+
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+
+  const { theme } = useTheme();
+
+  const EventTourneyStyles = createStylesEvent(theme);
+
+  const styles = createStyles(theme);
+
+  const { getUserDetailAPI } = useGetUserDetails();
+  const { clearScheduleData } = useSchedule();
+
+  const role = useUserRole();
+  const isFocused = useIsFocused();
+  const isGuestLogin = isGuestUser();
+  const userProps = useUserTrackingProps();
+  const { fetchZones } = useGetZones();
+
+  useEffect(() => {
+    clearScheduleData();
+    if (!isGuestLogin) {
+      getStatus();
+      getData(); // get availability
+      fetchZones();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isGuestLogin) {
+      getUserDetailAPI();
+    }
+  }, [isFocused]);
+
+  useEffect(() => {
+    setUserStatus(getStatusNameById(status));
+  }, [status]);
+
+  const navigateMyAccount = () => {
+    if (checkSetStatus()) {
+      setShowGuestModal(true);
+    } else {
+      navigate(screen.USER_PROFILE_NAVIGATOR, {
+        screen: screen.USER_PROFILE,
+        params: {
+          userId: userData?.uuid,
+          userStatus,
+        },
+      });
+    }
+    amplitudeTrackEvent(amplitudeEvents.USER_PROFILE, userProps, {
+      screenName: screen.USER_PROFILE,
+    });
+  };
+
+  const checkSetStatus = () => {
+    return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
+  };
+
+  const _handleBellPress = () => {
+    if (checkSetStatus()) {
+      setShowGuestModal(true);
+    } else {
+      navigate(screen.NOTIFICATIONS);
+      amplitudeTrackEvent(amplitudeEvents.NOTIFICATIONS_CLICK, userProps, {
+        screenName: screen.NOTIFICATIONS,
+        status: status,
+      });
+    }
+  };
+
+  const _handleChatPress = () => {
+    if (checkSetStatus()) {
+      setShowGuestModal(true);
+    } else {
+      navigate(screen.MESSAGE_FEED);
+    }
+  };
+
+  const handleClick = (item: CardItem) => {
+    if (item.id === 3) {
+      navigate(screen.EVENTS_TOURNEY);
+    } else {
+      setSelectedTab(item.id);
+    }
+    amplitudeTrackEvent(`${item.label} clicked`, userProps, {
+      screenName: screen.HOME_FEED,
+    });
+  };
+
+  const shouldContentScroll = () => {
+    return true;
+  };
+
+  const onRefresh = async () => {
+    if (shouldContentScroll()) {
+      setIsRefreshing(true);
+      setTimeout(() => {
+        setIsRefreshing(false);
+      }, Timeout.timeout1Sec);
+    }
+  };
+
+  const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
+    return (
+      <View style={styles.homeContainer}>
+        <FreeGameView />
+        <TitleWithShowAll title={'Labels.homeFeed.ThreeDaySchedule'} />
+        <GameList />
+        <TitleWithShowAll title={'Labels.homeFeed.MyHostedGames'} />
+        <MyHostedGames />
+        <HomeAdBanner />
+        <AdvertiseView />
+        <TitleWithShowAll title={'Labels.homeFeed.MyPendingInvites'} />
+        <GamePendingInvites />
+        <View style={styles.bottomView} />
+      </View>
+    );
+  };
+
+  const renderHomeFeedTabs = () => {
+    switch (selectedTab) {
+      case 1:
+        return <NewsTab isRefreshing={isRefreshing} />;
+      case 2:
+        return <DealsTab isRefreshing={isRefreshing} />;
+      default:
+        return <HomeTab isRefreshing={isRefreshing} />;
+    }
+  };
+
+  const RenderUI = () => {
+    switch (true) {
+      case showGuestModal:
+        return <SignUpModal handleClose={() => setShowGuestModal(false)} />;
+      default:
+        return (
+          <View>
+            <TopBar
+              title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
+              bellIconPress={_handleBellPress}
+              availabilityText={userStatus}
+              navigateToMyAccount={navigateMyAccount}
+              imageUrl={userData?.profile_image}
+              handleChatPress={_handleChatPress}
+            />
+            <ScrollView
+              style={globalStyles.flexGrow}
+              contentContainerStyle={styles.scrollContainerStyle}
+              showsVerticalScrollIndicator={false}
+              // stickyHeaderIndices={[0]} // TODO: will enable if required
+              refreshControl={
+                shouldContentScroll() ? (
+                  <RefreshControl
+                    refreshing={isRefreshing}
+                    onRefresh={onRefresh}
+                    tintColor={theme.colors.loaderColor}
+                    colors={[theme.colors.loaderColor]}
+                  />
+                ) : null
+              }>
+              {selectedTab !== 1 && selectedTab !== 2 ? (
+                <View style={styles.headerStyle}>
+                  <Chips
+                    data={homeFeedTabs}
+                    handleClick={handleClick}
+                    activeTab={selectedTab}
+                  />
+                </View>
+              ) : (
+                <Header
+                  goBack={() => setSelectedTab(0)}
+                  title={'Buttons.BACK'}
+                  titleStyle={EventTourneyStyles.headerTitle}
+                  containerStyle={EventTourneyStyles.headerContainer}
+                />
+              )}
+              {renderHomeFeedTabs()}
+            </ScrollView>
+          </View>
+        );
+    }
+  };
+
+  return (
+    <CommonSafeAreaView>
+      <View style={styles.container}>{RenderUI()}</View>
+    </CommonSafeAreaView>
+  );
+};
+
+export default HomeFeedNew;

@@ -17,7 +17,7 @@ import { alertBox } from '@utils/commonUtils';
 import { resetData } from '@redux/reducers/changePasswordSlice';
 import { isPasswordValid } from '@utils/authUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
 import { useTranslation } from 'react-i18next';
 import Text from '@components/Text';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -35,6 +35,7 @@ const ChangePassword = () => {
   const { changePasswordData } = useChangePassword();
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const EventTourneyStyles = createStylesEvent(theme);
 
   const userData = useSelector(
     (state: any) => state.reducer.getUserDetails.userData,
@@ -100,13 +101,17 @@ const ChangePassword = () => {
     <View style={EventTourneyStyles.container}>
       <CommonSafeAreaView style={EventTourneyStyles.container}>
         <Header
-          goBack={() => goBack()}
+          goBack={goBack}
           title={t('Buttons.BACK')}
           titleStyle={EventTourneyStyles.headerTitle}
           containerStyle={EventTourneyStyles.headerContainer}
         />
         <View style={styles.subView}>
           <KeyboardAvoidView>
+            <Text
+              content="Labels.myAccount.changePassword"
+              style={styles.headerStyle}
+            />
             <PasswordInput
               value={password}
               onChangeText={handleSetPassword}

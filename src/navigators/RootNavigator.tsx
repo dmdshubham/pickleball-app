@@ -60,20 +60,21 @@ const RootNavigator = () => {
 
   useEffect(() => {
     if (!userData?.uuid) return;
-  
+
     RNPusherPushNotifications.setInstanceId(Config.BEAM_INSTANCE_ID);
     RNPusherPushNotifications.on(NotificationEvents.REGISTERED, () => {
       subscribeToInterest(userData.uuid);
     });
-  
-    RNPusherPushNotifications.on(NotificationEvents.NOTIFICATION, (notification) =>
-      handleNotification(notification, appState)
+
+    RNPusherPushNotifications.on(
+      NotificationEvents.NOTIFICATION,
+      notification => handleNotification(notification, appState),
     );
-  
-    RNPusherPushNotifications.setOnSubscriptionsChangedListener((interests) => {
+
+    RNPusherPushNotifications.setOnSubscriptionsChangedListener(interests => {
       subscribeToInterest(interests);
     });
-  
+
     return () => {
       RNPusherPushNotifications.setOnSubscriptionsChangedListener(null);
     };

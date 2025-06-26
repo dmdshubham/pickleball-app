@@ -9,6 +9,7 @@ import { CountInt } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
 import { useCourtsFilters } from './useCourtsFilters';
+import useLocationPermission from '@hooks/useLocationPermission';
 
 interface CourtsDataTypeProps {
   Data: Court[];
@@ -21,7 +22,6 @@ export const useFetchCourts = (
   longitude?: number,
   favCourtIds?: number[],
   isUser?: boolean,
-  hasPermission?: boolean | null,
 ) => {
   const [courtsData, setCourtsData] = useState<CourtsDataTypeProps>({
     Data: [],
@@ -30,6 +30,8 @@ export const useFetchCourts = (
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [isCourtCountChecking, setIsCourtCountChecking] = useState(false);
+
+  const { hasPermission } = useLocationPermission();
 
   const { userData } = useGetUserDetails();
 

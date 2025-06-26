@@ -7,7 +7,6 @@ export interface CourtsProps {
   searchText?: string;
   isUser?: boolean;
   setSliderValueToDropdown?: React.Dispatch<React.SetStateAction<number>>;
-  hasPermission?: boolean | null;
 }
 
 export interface CourtAvailabilitiesProps {

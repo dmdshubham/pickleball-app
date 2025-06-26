@@ -13,7 +13,7 @@ const NewsTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const [pageNum, setPageNum] = useState<number>(1);
-  const hasPermission = useLocationPermission();
+  const { hasPermission } = useLocationPermission();
 
   useEffect(() => {
     fetchHomeFeedNews(CountInt.count1);

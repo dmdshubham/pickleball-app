@@ -13,7 +13,7 @@ function SingleElimination(props) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       {...props}>
-      <G fill="#D9F518">
+      <G fill="currentColor">
         <Ellipse
           cx={2.4}
           cy={2.4}
@@ -23,13 +23,13 @@ function SingleElimination(props) {
         />
         <Path
           d="M9.2 12h1.2a1.6 1.6 0 011.6 1.6.8.8 0 01-.8.8h-4V14a2 2 0 012-2z"
-          stroke="#D9F518"
+          stroke="currentColor"
           strokeWidth={1.5}
           strokeMiterlimit={10}
           strokeLinecap="round"
         />
       </G>
-      <G stroke="#D9F518" strokeWidth={1.5}>
+      <G stroke="currentColor" strokeWidth={1.5}>
         <Circle
           cx={2.4}
           cy={2.4}
@@ -42,12 +42,12 @@ function SingleElimination(props) {
           strokeLinecap="round"
         />
       </G>
-      <G stroke="#D9F518" strokeWidth={1.5} strokeLinecap="round">
+      <G stroke="currentColor" strokeWidth={1.5} strokeLinecap="round">
         <Path d="M12.8 20l-5.6 5.6M12.8 25.6L7.2 20" />
       </G>
       <Path
         d="M23.25 10.4a3.25 3.25 0 11-6.5 0 3.25 3.25 0 016.5 0z"
-        stroke="#D9F518"
+        stroke="currentColor"
         strokeWidth={1.5}
       />
     </Svg>

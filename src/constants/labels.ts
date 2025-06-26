@@ -392,6 +392,11 @@ export const Labels = {
     newsError: 'Invalid Url',
     Advertise: 'Advertise',
     CreateGameNow: 'Create a Game Now',
+    ThreeDaySchedule: '3 Day Schedule',
+    MyHostedGames: 'My Hosted Games',
+    MyPendingInvites: 'My Pending Invites',
+    Host: 'Host',
+    ShowAll: 'Show All',
   },
   availability: {
     Availability_Header: 'When do you play?',
@@ -418,6 +423,8 @@ export const Labels = {
     Want_To_Play: 'Want to play',
     playing: 'Playing',
     playingAt: 'Playing at',
+    waitList: 'Waitlist',
+    noReply: 'No reply',
     You_Not_Looking: 'You’re not looking to play right now.',
     Let_Others_Know:
       'Let others know when you’re available to play by selecting courts & times.',

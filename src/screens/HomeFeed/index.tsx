@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import NearbyTab from './NearbyTab';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
@@ -27,6 +27,8 @@ import HomeHeader from '@components/HomeHeader';
 import { getStatusNameById } from '@utils/commonUtils';
 import { useSchedule } from '@redux/hooks/useSchedule';
 import { useGetZones } from '@redux/hooks/useGetZones';
+import HomeFeedNew from './HomeFeedNew';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.Nearby');
@@ -42,6 +44,10 @@ const HomeFeed = () => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
+
+  const { themeMode, setThemeMode, theme } = useTheme();
+
+  const styles = createStyles(theme);
 
   const { getUserDetailAPI } = useGetUserDetails();
   const { clearScheduleData } = useSchedule();
@@ -70,7 +76,6 @@ const HomeFeed = () => {
   useEffect(() => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
-
 
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
@@ -151,6 +156,9 @@ const HomeFeed = () => {
       case showGuestModal:
         return <SignUpModal handleClose={() => setShowGuestModal(false)} />;
       default:
+        // return (  // Uncomment this line to use the new HomeFeedNew component
+        //   <HomeFeedNew />
+        // )
         return (
           <View>
             <TopBar

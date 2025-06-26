@@ -10,8 +10,8 @@ import {
 } from '@constants/common';
 import { goBack } from '@utils/navUtils';
 import { t } from 'i18next';
-import { StatusBar, TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
+import { TouchableOpacity, View } from 'react-native';
+import { createStyles } from './styles';
 import { useEffect, useRef, useState } from 'react';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
@@ -21,6 +21,7 @@ import { usePaywall } from '@hooks/usePaywall';
 import { useDispatch, useSelector } from 'react-redux';
 import { ghostModeFriendsRequest } from './reducers/friendRequestSlice';
 import { RootState } from '@redux/store';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface GhostModeProps {
   route: { params: { ghostMode: boolean } };
@@ -46,6 +47,9 @@ const GhostMode = ({ route }: GhostModeProps) => {
   useEffect(() => {
     dispatch(ghostModeFriendsRequest());
   }, []);
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const copyLink = () => {
     const copyString = `${t('ShareTexts.ghostLinkShare', {userName: userName})} ${ghostModeData?.url}`
@@ -84,7 +88,7 @@ const GhostMode = ({ route }: GhostModeProps) => {
       <Header
         goBack={goBack}
         title={t('Buttons.BACK')}
-        containerStyle={{ backgroundColor: Color.chineseBlack }}
+        containerStyle={{ backgroundColor: theme.colors.background }}
       />
       <ActivityIndicatorComponent visible={loading} />
       <View style={styles.subView}>

@@ -53,7 +53,10 @@ import {
 
 import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
 import { BracketCourtTypeProps, EditableRowPropTypes } from '../types';
-import { roundRobinBracketTypeDummyData } from '../../../data/DummyDataList';
+import {
+  kotcDuprBracketTypeData,
+  roundRobinBracketTypeDummyData,
+} from '../../../data/DummyDataList';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import ToggleOptions from '../components/ToggleOption';
 import { t } from 'i18next';
@@ -375,7 +378,12 @@ const CreateAndPlay = () => {
                 style={createAndPlayStyles.label}
               />
               <CustomeDropDown
-                data={roundRobinBracketTypeDummyData}
+                data={
+                  pickupGameFormatId == CountInt.count4 ||
+                  pickupGameFormatId == CountInt.count3
+                    ? kotcDuprBracketTypeData
+                    : roundRobinBracketTypeDummyData
+                }
                 value={bracketType}
                 setValue={setBracketType}
                 placeholder={t('Labels.scramble.select')}

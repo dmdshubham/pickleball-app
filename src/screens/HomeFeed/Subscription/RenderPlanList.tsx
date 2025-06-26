@@ -1,13 +1,16 @@
 import CheckYello from '@assets/images/checkYellow';
 import Text from '@components/Text';
 import { View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { RenderPlanListProps } from './types';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const RenderPlanList = ({ item }: RenderPlanListProps) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <View style={styles.planList}>
-      <CheckYello />
+      <CheckYello color={theme.colors.primary} />
       <Text
         content={item}
         style={[styles.secondaryText, styles.marginLeft8, styles.flexContainer]}

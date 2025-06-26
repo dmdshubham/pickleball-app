@@ -24,7 +24,7 @@ import {
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
-import MapView from 'react-native-map-clustering';
+import MapViewClustering from 'react-native-map-clustering';
 import { Circle, Marker } from 'react-native-maps';
 import {
   FavouriteCourtMarker,
@@ -49,6 +49,8 @@ import ProfileStatusCard from '@components/ProfileStatusCard';
 import { isGuestUser } from '@utils/authRoles';
 import SignUpModal from '@components/SignUpModal';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
+import FavCourt from '@assets/images/court/favCourt';
+import CustomClusterMarker from './CustomClusterMarker';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
 const milesToLatitudeDelta = (miles: number): number => miles / 69;
@@ -264,7 +266,7 @@ const CustomMap = ({
         style,
       ]}>
       {region && (
-        <MapView
+        <MapViewClustering
           {...rest}
           ref={mapRef}
           style={[styles.mapView, mapStyle]}
@@ -275,7 +277,17 @@ const CustomMap = ({
           zoomControlEnabled
           onLongPress={handleLongPress}
           clusterColor={Color.green}
-          animationEnabled>
+          animationEnabled
+          renderCluster={({ id, geometry, properties }) => (
+            <Marker
+              key={`cluster-${id}`}
+              coordinate={{
+                latitude: geometry.coordinates[1],
+                longitude: geometry.coordinates[0],
+              }}>
+              <CustomClusterMarker count={properties.point_count} />
+            </Marker>
+          )}>
           <Marker
             cluster={false}
             coordinate={{
@@ -284,7 +296,7 @@ const CustomMap = ({
             }}>
             {isCourtIconAsMarker ? (
               isFavoriteCourt ? (
-                <FavouriteCourtMarker />
+                <FavCourt />
               ) : (
                 <PickleballCourt />
               )
@@ -328,14 +340,10 @@ const CustomMap = ({
                   court?.longitude || court?.location_details?.longitude,
               }}
               onPress={() => handleMarkerPress(court)}>
-              {checkIfFav(court) ? (
-                <FavouriteCourtMarker />
-              ) : (
-                <PickleballCourt />
-              )}
+              {checkIfFav(court) ? <FavCourt /> : <PickleballCourt />}
             </Marker>
           ))}
-        </MapView>
+        </MapViewClustering>
       )}
 
       {isCurrentLocationMarker && (

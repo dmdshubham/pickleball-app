@@ -61,7 +61,6 @@ export enum Color {
   skyBlue = '#89CFF0',
   pink = '#FF4B95',
   lightGrey = '#C6C5C8',
-  lightBlack = '#00000000',
   darkBlue = '#133584',
   lightBlue = '#275bc0',
   dimBlue = '#3b5fae',
@@ -95,6 +94,15 @@ export enum Color {
   notificationUnreadBg = 'rgba(217, 245, 24, 0.10)',
   swipeGreen = '#087443',
   swipeRed = '#BC1B06',
+  greyDim = '#414651',
+  lightThemeBorder = '#DEE0E2',
+  lightThemeDivider = '#DADCDF',
+  lavenderBlue = '#D3CCF0',
+  purpleLight = '#E9D7FE',
+  homeBackground = '#F2F4F7',
+  lightBlack = '#1A1A1A',
+  mediumBlack = '#181D27',
+  lightGrey2 = '#E9EAEB',
 }
 
 export enum POSITION {
@@ -199,6 +207,7 @@ export enum Spacing {
   spacing156 = 156,
   spacing198 = 198,
   spacing235 = 235,
+  spacing350 = 350,
   spacing550 = 550,
   spacingPoint2 = 0.2,
   spacingPoint4 = 0.4,
@@ -236,6 +245,7 @@ export enum Dimension {
   medium4 = 52,
   xLarge1 = 56,
   xLarge2 = 60,
+  xLarge63 = 62,
   xLarge3 = 64,
   xLarge4 = 68,
   xxLarge1 = 72,
@@ -344,6 +354,7 @@ export enum DateFormat {
   HH_mm = 'HH:mm',
   ddd_MMM_DD = 'ddd MMM DD',
   hh_mm_a = 'hh:mm a',
+  hh_mm_A = 'hh:mmA',
   days = 'days',
   ddd = 'ddd',
   day = 'day',
@@ -352,7 +363,7 @@ export enum DateFormat {
   dddd_MMM_DD = 'dddd MMM DD',
   D_MMMMM = 'D MMMM',
   H_MM_A_Z = 'h:mm A z',
-  ddd_MM_D_h_mmA_z = 'ddd, MMM D | h:mm A z',
+  ddd_MM_D_h_mmA_z = 'ddd MMM D | h:mm A z',
   dddd_D = 'dddd D',
   mmA_z_ddd_MM_D_h = 'h:mm A z | ddd, MMM D',
   MMM_DD_h_MM_A_z = 'MMM DD, h:mm A z',
@@ -413,7 +424,7 @@ export enum Position {
   relative = 'relative',
   absolute = 'absolute',
   left = 'LEFT',
-  right = 'RIGHT'
+  right = 'RIGHT',
 }
 export enum ResizeMode {
   cover = 'cover',
@@ -423,20 +434,22 @@ export enum ResizeMode {
 export enum Fonts {
   sfProLight = 'SF-Pro-Display-Light', // 300
   sfProRegular = 'SF-Pro-Display-Regular', // 400
-  sfProBold = 'SF-Pro-Display-Bold', // 700
-  sfProSemibold = 'SF-Pro-Display-Semibold', // 600
   sfProMedium = 'SF-Pro-Display-Medium', // 500
+  sfProSemibold = 'SF-Pro-Display-Semibold', // 600
+  sfProBold = 'SF-Pro-Display-Bold', // 700
   sfProBlack = 'SF-Pro-Display-Black', // 900
+
+  workSansLight = 'WorkSans-Light', // 300
   workSansRegular = 'WorkSans-Regular', // 400
   workSansMedium = 'WorkSans-Medium', // 500
-  workSansLight = 'WorkSans-Light', // 300
   workSansSemiBold = 'WorkSans-SemiBold', // 600
   workSansBold = 'WorkSans-Bold', // 700
   workSansExtraBold = 'WorkSans-ExtraBold', // 800
   workSansBlack = 'WorkSans-Black', // 900
+
+  interLight = 'Inter-Light', // 300
   interRegular = 'Inter-Regular', // 400
   interMedium = 'Inter-Medium', // 500
-  interLight = 'Inter-Light', // 300
   interSemiBold = 'Inter-SemiBold', // 600
   interBold = 'Inter-Bold', // 700
   interExtraBold = 'Inter-ExtraBold', // 800
@@ -453,6 +466,7 @@ export enum Height {
   height20 = 20,
   height24 = 24,
   height26 = 26,
+  height28 = 28,
   height30 = 30,
   height32 = 32,
   height33 = 33,
@@ -492,6 +506,7 @@ export enum Width {
   width20 = 20,
   width24 = 24,
   width26 = 26,
+  width28 = 28,
   width30 = 30,
   width35 = 35,
   width40 = 40,
@@ -713,6 +728,7 @@ export enum SliceNames {
   findFriendsFilters = 'findFriendsFilters',
   getNotification = 'getNotification',
   notificationPreference = 'notificationPreference',
+  locationService = 'locationService',
 }
 
 export enum GameType {
@@ -924,9 +940,11 @@ export const CountInt = {
   count24: 24,
   count25: 25,
   count28: 28,
+  count48: 48,
   count60: 60,
   count91: 91,
   count100: 100,
+  count133: 133,
   count145: 145,
   count999: 999,
   count20: 20,
@@ -1035,6 +1053,8 @@ export enum TimePickerButtonEnum {
 
 export const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 export const MILLISECONDS_PER_Minute = 60 * 1000;
+
+export const HOME_CARD_WIDTH = windowWidth * 0.7;
 
 export enum ToastEnumType {
   success = 'success',

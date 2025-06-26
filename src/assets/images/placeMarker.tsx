@@ -1,64 +1,57 @@
 import * as React from 'react';
-import Svg, { Path, Circle, Rect } from 'react-native-svg';
+import Svg, { Path, Circle, Rect, Ellipse } from 'react-native-svg';
 
 function PlaceMarker(props) {
   return (
     <Svg
-      width="60"
+      width="45"
       height="74"
-      viewBox="0 0 60 74"
+      viewBox="0 0 45 74"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      {...props}>
-      <Path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
-        d="M30.0006 9.4667C17.0695 9.61541 8.90397 20.1907 10.1917 32.3715C11.3104 42.9198 19.6111 49 30.0006 49.3481C40.3866 49 48.6907 42.9198 49.8061 32.3715C51.0971 20.1874 42.9316 9.61541 30.0006 9.4667Z"
-        fill="#572BD6"
+      xmlns="http://www.w3.org/2000/svg">
+      <Ellipse
+        cx="22.5"
+        cy="71"
+        rx="9.5"
+        ry="3"
+        fill="black"
+        fill-opacity="0.2"
+      />
+      <Ellipse
+        cx="22.5"
+        cy="71"
+        rx="4.5"
+        ry="1"
+        fill="black"
+        fill-opacity="0.1"
       />
       <Path
         fill-rule="evenodd"
         clip-rule="evenodd"
-        d="M30.0003 58.8251C14.842 58.4871 1.79602 48.7973 0.180489 33.1489C-1.69867 14.9319 11.3 0.216306 29.6454 0H30.0003H30.3552C48.7006 0.216306 61.6959 14.9319 59.8201 33.1489C58.627 44.6942 51.2118 52.9983 41.3158 56.6924L40.0788 74.0037L31.653 58.7473C31.1055 58.7845 30.5546 58.8082 29.9969 58.8217M44.1007 15.307C36.3137 7.51663 23.6835 7.51663 15.8965 15.307C8.10945 23.094 8.10945 35.7209 15.8965 43.5113C23.6835 51.2983 36.3137 51.2983 44.1007 43.5113C51.8844 35.7209 51.8844 23.094 44.1007 15.307Z"
+        d="M45 23.6842C45 29.035 43.3143 33.9713 40.4715 37.9369C39.3951 39.5132 37.8666 41.1911 36.162 43.0623C30.7022 49.0558 23.4364 57.0319 23.4364 70V70.0636C23.4364 70.5808 23.0172 71 22.5 71C21.9828 71 21.5636 70.5808 21.5636 70.0636V70C21.5636 57.0319 14.2978 49.0558 8.83798 43.0623C7.13344 41.1911 5.60494 39.5132 4.52852 37.9369C1.68567 33.9713 0 29.035 0 23.6842C0 10.6038 10.0736 0 22.5 0C34.9264 0 45 10.6038 45 23.6842Z"
         fill="#572BD6"
       />
-      <Circle cx="30.0004" cy="29.4" r="24.6" fill="#572BD6" />
+      <Circle cx="22.5" cy="22.5" r="19.5" fill="#4329A1" />
       <Rect
-        x="15.6545"
-        y="18.9042"
-        width="28.6917"
-        height="20.1917"
-        rx="2.0625"
+        x="12"
+        y="15"
+        width="22"
+        height="16"
+        rx="2.3"
         stroke="white"
-        stroke-width="2.475"
+        stroke-width="2"
         stroke-linejoin="round"
       />
       <Path
-        d="M30 17.6667L30 40.3333"
+        d="M23 13L23 33"
         stroke="white"
-        stroke-width="2.475"
+        stroke-width="2"
         stroke-linecap="round"
       />
-      <Path
-        d="M39.916 23.3333L39.916 34.6667"
-        stroke="white"
-        stroke-width="2.475"
-      />
-      <Path
-        d="M20.084 23.3333L20.084 34.6667"
-        stroke="white"
-        stroke-width="2.475"
-      />
-      <Path
-        d="M44.167 34.6667L15.8337 34.6667"
-        stroke="white"
-        stroke-width="2.475"
-      />
-      <Path
-        d="M44.167 23.3333L15.8337 23.3333"
-        stroke="white"
-        stroke-width="2.475"
-      />
+      <Path d="M27 15.0972V30.8277" stroke="white" stroke-width="2" />
+      <Path d="M19 15.0972L19 30.8277" stroke="white" stroke-width="2" />
+      <Path d="M34 23H27" stroke="white" stroke-width="2" />
+      <Path d="M20 23H13" stroke="white" stroke-width="2" />
     </Svg>
   );
 }

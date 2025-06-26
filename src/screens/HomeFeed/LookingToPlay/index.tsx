@@ -12,7 +12,6 @@ import { changeFriendObj } from '../../../models/friendsGameModel';
 import PaginationFooter from '@components/PaginationFooter';
 import { push } from '@utils/navUtils';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { Labels } from '@constants/labels';
@@ -39,6 +38,7 @@ import { sentryEvents } from '@analytics/sentryEvents';
 import CustomMap from '@components/CustomMap';
 import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters';
+import useLocationPermission from '@hooks/useLocationPermission';
 
 // eslint-disable-next-line complexity
 const LookingToPlay = ({
@@ -58,8 +58,7 @@ const LookingToPlay = ({
   const [searchText, setSearchText] = useState<string>('');
   const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
-
-  const hasPermission = useLocationPermission();
+  const { hasPermission } = useLocationPermission();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const isGuestLogin = isGuestUser();
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
@@ -113,7 +112,7 @@ const LookingToPlay = ({
   // Reset filter on screen change.
   useEffect(() => {
     if (!isLocationFetching) {
-      getFilteredPlayerLookingToPlay(CountInt.count1, true);
+      getFilteredPlayerLookingToPlay(CountInt.count1, false);
     }
   }, [isFriendsLookingToPlay, isLocationFetching]);
 

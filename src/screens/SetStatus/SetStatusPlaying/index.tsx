@@ -65,7 +65,7 @@ const SetStatusPlaying = ({
   const [filteredData, setfilteredData] = useState([]);
 
   const [location, setLocation] = useState(null);
-  const hasPermission = useLocationPermission();
+  const { hasPermission } = useLocationPermission();
 
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,

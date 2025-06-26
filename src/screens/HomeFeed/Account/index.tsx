@@ -21,9 +21,10 @@ import ModalView from '@components/ModalView';
 import { DeleteAccountAlert } from '@components/DeleteAccountAlert';
 import { DeleteAccount } from '@assets/images';
 import LockYellow from '@assets/images/lockYellow';
-import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { createStyles } from '@screens/EventsTourney/styles';
 import { View } from 'react-native';
 import LanguageIcon from '@assets/images/languageIcon';
+import SettingIcon from '@assets/images/settingIcon';
 
 const Account = () => {
   const [deleteAccountAlertVisible, setDeleteAccountAlertVisible] =
@@ -36,7 +37,7 @@ const Account = () => {
   const { deleteMyAccount, loading, data, clearDataAfterDeleteAccount } =
     useDeleteAccount();
   const { theme } = useTheme();
-
+  const EventTourneyStyles = createStyles(theme);
   useEffect(() => {
     if (data?.message) {
       setIsDeleted(true);
@@ -95,6 +96,10 @@ const Account = () => {
       icon: <DeleteAccount color={theme.colors.primary} />,
       itemName: 'Labels.myAccount.deleteMyAccount',
     },
+    {
+      icon: <SettingIcon color={theme.colors.primary} />,
+      itemName: 'Labels.myAccount.appSettings',
+    },
   ];
 
   const updatedAccountSettingList = AccountSettingList.map(item => ({
@@ -143,7 +148,12 @@ const Account = () => {
               EventTourneyStyles.container,
               EventTourneyStyles.loaderContainer,
             ]}>
-            <ActivityIndicatorComponent visible withModal={false} />
+            <ActivityIndicatorComponent
+              visible
+              withModal={false}
+              style={EventTourneyStyles.loaderStyle}
+              color={theme.colors.loaderColor}
+            />
           </View>
         ) : null}
       </CommonSafeAreaView>

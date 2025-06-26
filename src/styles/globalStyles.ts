@@ -12,6 +12,7 @@ import {
   FontSizes,
   FontWeight,
   Fonts,
+  HOME_CARD_WIDTH,
   Height,
   Opacity,
   Percentages,
@@ -49,7 +50,6 @@ const globalStyles = StyleSheet.create({
     marginTop: Spacing.small4,
   },
   header2: {
-    color: Color.white,
     fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansMedium,
@@ -274,6 +274,11 @@ const globalStyles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
   },
+  cardStyle: {
+    backgroundColor: Color.chineseBlack,
+    borderRadius: BorderRadius.medium2,
+    padding: Spacing.medium4,
+  },
   cardBorder: {
     borderWidth: BorderWidth.extraSmall03,
     borderColor: Color.aquaMarine1,
@@ -297,6 +302,11 @@ const globalStyles = StyleSheet.create({
     color: Color.arcticLime,
     lineHeight: Spacing.large3,
     marginBottom: Spacing.medium4,
+  },
+  divider: {
+    height: Spacing.xSmall1,
+    backgroundColor: Color.textLight,
+    marginVertical: Spacing.small4,
   },
 });
 
@@ -504,7 +514,7 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     yelloCircle: {
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
-      backgroundColor: Color.arcticLime,
+      backgroundColor: theme.colors.primary,
       width: Dimension.xSmall3,
       height: Dimension.xSmall3,
       borderRadius: Dimension.medium1 / 2,
@@ -589,5 +599,50 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       left: Spacing.xxSmall,
       bottom: Spacing.xxSmall,
       right: Spacing.xxSmall,
+    },
+    headerContainer: {
+      backgroundColor: theme.colors.background,
+    },
+    headerTitle: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+      color: theme.colors.textActive,
+    },
+    cardStyle: {
+      backgroundColor: theme.colors.card,
+      borderRadius: BorderRadius.medium2,
+      padding: Spacing.medium4,
+      width: HOME_CARD_WIDTH,
+    },
+    cardBorder: {
+      borderWidth: BorderWidth.extraSmall03,
+      borderColor: Color.aquaMarine1,
+      overflow: Overflow.HIDDEN,
+      padding: BorderWidth.extraSmall03,
+    },
+    bgBlack: {
+      backgroundColor: Color.black,
+    },
+    paddingBottom64: {
+      paddingBottom: Height.height64,
+    },
+    marginBottom64: {
+      marginBottom: Height.height64,
+    },
+    backgroundColorJetBlack: {
+      backgroundColor: theme.colors.safeAreaViewBackground,
+    },
+    backgroundColorChineseBlack: { backgroundColor: theme.colors.background },
+    headingStyle: {
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansSemiBold,
+      color: Color.arcticLime,
+      lineHeight: Spacing.large3,
+      marginBottom: Spacing.medium4,
+    },
+    divider: {
+      height: Spacing.xSmall1,
+      backgroundColor: Color.textLight,
+      marginVertical: Spacing.small4,
     },
   });

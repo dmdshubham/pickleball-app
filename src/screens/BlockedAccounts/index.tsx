@@ -6,7 +6,7 @@ import { goBack } from '@utils/navUtils';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 import { useDispatch, useSelector } from 'react-redux';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -20,9 +20,12 @@ import { clearBlockUserState } from '@screens/UserProfile/reducers/blockUserSlic
 import { clearUnblockUserState } from '@screens/UserProfile/reducers/unblockUserSlice';
 import PlusBlackHeader from '@assets/images/plusBlackHeader';
 import NoDataComponent from '@components/NoDataComponent';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const BlockedList = () => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const { getBlockList } = useBlockedAccounts();
   const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
@@ -73,7 +76,7 @@ const BlockedList = () => {
         containerStyle={styles.headerContainer}
         rightElement={
           <View style={styles.headerRightView}>
-            <PlusBlackHeader />
+            <PlusBlackHeader stroke={theme.dark ? Color.chineseBlack : Color.white}/>
           </View>
         }
         onPressRightText={handlePlusButton}

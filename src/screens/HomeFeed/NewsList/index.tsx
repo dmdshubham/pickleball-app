@@ -1,7 +1,7 @@
 /* eslint-disable complexity */
 import React, { useEffect, useState } from 'react';
 import { View, FlatList, Linking } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import ListItem from './ListItem/ListItem';
 import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
 import AdView from '@components/AdView';
@@ -16,13 +16,18 @@ import { useDispatch } from 'react-redux';
 import { PickleballCom } from '@assets/images';
 import { Links } from '@constants/links';
 import { dealHeader } from '../DealsListing';
-import { EventTourneyStyles } from '@screens/EventsTourney/styles';
+import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
 import { PointValue } from '@constants/common';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const NewsList = ({ newsData, handleLoadMore }) => {
   const [listData, setListData] = useState(newsData);
   const { newsFeedAds } = useGetAdvertise();
   const userProps = useUserTrackingProps();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const EventTourneyStyles = createStylesEvent(theme);
+
   const openNewsDetails = item => {
     const link = item.detailsUrl;
     if (!link || !isValidUrl(link)) {
@@ -40,10 +45,10 @@ const NewsList = ({ newsData, handleLoadMore }) => {
 
   // Repeat ad in list
   const lesserAdCheck = (index: number) => {
-    if(index < newsFeedAds.length){
-      return index
+    if (index < newsFeedAds.length) {
+      return index;
     }
-      return index % newsFeedAds.length
+    return index % newsFeedAds.length;
   };
 
   const renderAdView = (index: number) => {
@@ -76,7 +81,7 @@ const NewsList = ({ newsData, handleLoadMore }) => {
           isLargeView={isLargeView(index)}
           onNewsPress={() => openNewsDetails(item)}
         />
-        {newsFeedAds && newsFeedAds?.length  ? renderAdView(index) : null}
+        {newsFeedAds && newsFeedAds?.length ? renderAdView(index) : null}
         {/* && (index+1) % 2 === 0  Condition needs to check with Jason */}
         {/* <NewsVideoView
           item={{

@@ -8,21 +8,22 @@ import {
   Height,
   Spacing,
 } from '@constants/common';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
-  textStyle: {
-    color: Color.white,
-    fontSize: FontSizes.fontMedium1,
-    lineHeight: Spacing.large3,
-    fontFamily: Fonts.workSansMedium,
-  },
-  menuStyle: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    height: Height.height56,
-    borderBottomWidth: BorderWidth.small1,
-    borderColor: Color.aquaMarine1,
-  },
-  marginLeft8: { marginRight: Spacing.small4 },
-});
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+StyleSheet.create({
+    textStyle: {
+      fontSize: FontSizes.fontMedium1,
+      lineHeight: Spacing.large3,
+      fontFamily: Fonts.workSansMedium,
+    },
+    menuStyle: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      height: Height.height56,
+      borderBottomWidth: BorderWidth.small1,
+      borderColor: Color.aquaMarine1,
+    },
+    marginLeft8: { marginRight: Spacing.small4 },
+  });

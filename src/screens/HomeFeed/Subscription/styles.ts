@@ -12,8 +12,11 @@ import {
 } from '@constants/common';
 import { Overflow } from '@enums/ENUM';
 import { StyleSheet } from 'react-native';
+import { LightTheme, DarkTheme } from '@styles/theme/theme';
 
-export const styles = StyleSheet.create({
+
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+ StyleSheet.create({
   flexContainer: {
     flex: Flex.flex1,
   },
@@ -36,7 +39,6 @@ export const styles = StyleSheet.create({
     borderBottomLeftRadius: Spacing.large3,
   },
   header2: {
-    color: Color.white,
     fontSize: FontSizes.fontMedium3,
     lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansSemiBold,
@@ -55,7 +57,6 @@ export const styles = StyleSheet.create({
   secondaryText: {
     fontFamily: Fonts.interRegular,
     fontSize: FontSizes.fontSmall4,
-    color: Color.white,
     lineHeight: Spacing.large2,
   },
   activeText: {
@@ -72,7 +73,6 @@ export const styles = StyleSheet.create({
   },
   marginLeft8: { marginLeft: Spacing.small4 },
   primaryText: {
-    color: Color.white,
     fontSize: FontSizes.fontLarge2,
     lineHeight: FontSizes.fontLarge6,
     fontFamily: Fonts.workSansSemiBold,

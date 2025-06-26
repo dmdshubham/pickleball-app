@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { EventTourneyStyles } from '../styles';
+import { createStyles } from '../styles';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import EventTourneyCard from '@components/EventTourneyCard';
 import { FlatList, Linking, View } from 'react-native';
@@ -24,17 +24,20 @@ import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { t } from 'i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 export const EventTourneyList = () => {
   const { tourneyList, loading, getEventsTourneyList, setEventsTourney } =
     useGetEventsTourney();
 
   const [location, setLocation] = useState(null);
-  const hasPermission = useLocationPermission();
+  const { hasPermission } = useLocationPermission();
 
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
   });
+  const { theme } = useTheme();
+  const EventTourneyStyles = createStyles(theme);
 
   const fetchLocation = useCallback(async () => {
     try {
@@ -114,7 +117,12 @@ export const EventTourneyList = () => {
                   EventTourneyStyles.container,
                   EventTourneyStyles.loaderContainer,
                 ]}>
-                <ActivityIndicatorComponent visible withModal={false} />
+                <ActivityIndicatorComponent
+                  visible
+                  withModal={false}
+                  style={EventTourneyStyles.loaderStyle}
+                  color={theme.colors.loaderColor}
+                />
               </View>
             ) : (
               <NoEventsCard onPress={searchTournament} />
@@ -137,16 +145,7 @@ const EventTourneyItem = ({
   const searchTourneyItem = () => {
     Linking.openURL(item?.url ?? '');
   };
-  return (
-    <EventTourneyCard
-      key={index}
-      customStyle={EventTourneyStyles.listItemStyle}
-      logoStyle={EventTourneyStyles.itemBannerStyle}
-      imageViewStyle={EventTourneyStyles.imageViewStyle}
-      onPress={searchTourneyItem}
-      {...item}
-    />
-  );
+  return <EventTourneyCard key={index} onPress={searchTourneyItem} {...item} />;
 };
 
 export default EventTourneyItem;

@@ -18,7 +18,7 @@ const InviteLink = ({ link, title, style, handleClose, shareMessage }: InviteLin
       shareMessageWithLink += link;
     }
     const result = await Share.share({
-      message: shareMessage ?? "",
+      message: shareMessageWithLink ?? "",
       url: link,
     });
   };

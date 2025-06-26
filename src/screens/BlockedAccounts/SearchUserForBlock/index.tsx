@@ -6,7 +6,7 @@ import useSuggestedFollow from '@redux/hooks/useSuggestedFollow';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useGlobalSearchUser from '@redux/hooks/useGlobalSearchUser';
 import PaginationFooter from '@components/PaginationFooter';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
 import { ItemProps, SearchUserForBlockProps } from '../types';
@@ -16,9 +16,14 @@ import Header from '@components/Header';
 import SearchBar from '@components/NewSearchBar';
 import RenderUser from '../renderUser';
 import NoDataComponent from '@components/NoDataComponent';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import Text from '@components/Text';
 
 const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   const [searchText, setSearchText] = useState('');
   const [others, setOthers] = useState([]);
   const { getSuggestedFollowList } = useSuggestedFollow();
@@ -106,6 +111,10 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
           containerStyle={styles.headerContainer}
         />
         <View style={styles.subContainer}>
+          <Text
+          content="Labels.myAccount.blockMoreAccountsHeading"
+          style={styles.headerStyle}
+        />
           <View style={styles.searchContainer}>
             <SearchBar
               searchText={searchText}

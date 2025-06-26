@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   Alert,
   Linking,
@@ -71,12 +70,13 @@ import { sentryEvents } from '@analytics/sentryEvents';
 import { ShowGlobalToast } from './toastProvider';
 import { DropdownItemProps } from '@components/CustomDropdown/Types';
 import tzLookup from 'tz-lookup';
-import TennisBallIcon from '@assets/images/tennisBallIcon';
 import {
   OptOutBodyDataType,
   PoolPlayerType,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { isEmailValid } from './authUtils';
+import { DarkTheme } from '@react-navigation/native';
+import { LightTheme } from '@styles/theme/theme';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -103,19 +103,16 @@ export const eventsDropdownOptions: DropdownItemProps[] = [
     id: CountString.count1,
     label: 'Tournaments near me',
     subtitle: 'Within 200 miles radius',
-    icon: React.createElement(TennisBallIcon),
   },
   {
     id: CountString.count2,
     label: 'Ladder Leagues near me',
     subtitle: 'Within 200 miles radius',
-    icon: React.createElement(TennisBallIcon),
   },
   {
     id: CountString.count3,
     label: 'Team Leagues near me',
     subtitle: 'Within 200 miles radius',
-    icon: React.createElement(TennisBallIcon),
   },
 ];
 
@@ -406,12 +403,15 @@ export const getGameBgColor = (gameType: string) => {
   }
 };
 
-export const getUserStatusColor = (availabilityText: string | undefined) => {
+export const getUserStatusColor = (
+  availabilityText: string | undefined,
+  theme?: typeof DarkTheme | typeof LightTheme,
+) => {
   switch (availabilityText) {
     case 'Labels.setStatus.LookingToPlay':
       return Color.americanOrange;
     case 'Labels.setStatus.OnTheCourts':
-      return Color.arcticLime;
+      return theme ? theme.colors.primary : Color.arcticLime;
     case 'Labels.setStatus.Resting':
       return Color.statusRed;
     default:
