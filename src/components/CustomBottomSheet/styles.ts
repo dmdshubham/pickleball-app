@@ -1,27 +1,37 @@
-import { Alignment, BorderRadius, Color, Dimension, Flex, Position, Spacing } from "@constants/common";
-import { StyleSheet } from "react-native";
+import {
+  Alignment,
+  BorderRadius,
+  Color,
+  Dimension,
+  Flex,
+  Position,
+  Spacing,
+} from '@constants/common';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
+import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
     overlay: {
-        flex: Dimension.xxxxSmall2,
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-        justifyContent: Alignment.flex_end,
-      },
-      bottomSheet: {
-        backgroundColor: Color.black,
-        borderTopLeftRadius: BorderRadius.large2,
-        borderTopRightRadius: BorderRadius.large2,
-        paddingHorizontal: Spacing.medium4,
-      },
-        blurViewStyle: {
-          position: Position.absolute,
-          top: Spacing.xxSmall,
-          left: Spacing.xxSmall,
-          bottom: Spacing.xxSmall,
-          right: Spacing.xxSmall,
-        },
-        gestureHandlerStyle: {
-          flex: Flex.flex1,
-          justifyContent: Alignment.flex_end,
-        },
-})
+      flex: Dimension.xxxxSmall2,
+      backgroundColor: theme.colors.popupBgColor,
+      justifyContent: Alignment.flex_end,
+    },
+    bottomSheet: {
+      backgroundColor: theme.colors.background,
+      borderTopLeftRadius: BorderRadius.large2,
+      borderTopRightRadius: BorderRadius.large2,
+      paddingHorizontal: Spacing.medium4,
+    },
+    blurViewStyle: {
+      position: Position.absolute,
+      top: Spacing.xxSmall,
+      left: Spacing.xxSmall,
+      bottom: Spacing.xxSmall,
+      right: Spacing.xxSmall,
+    },
+    gestureHandlerStyle: {
+      flex: Flex.flex1,
+      justifyContent: Alignment.flex_end,
+    },
+  });
