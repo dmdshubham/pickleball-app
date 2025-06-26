@@ -108,6 +108,10 @@ const ChangePassword = () => {
         />
         <View style={styles.subView}>
           <KeyboardAvoidView>
+            <Text
+              content="Labels.myAccount.changePassword"
+              style={styles.headerStyle}
+            />
             <PasswordInput
               value={password}
               onChangeText={handleSetPassword}

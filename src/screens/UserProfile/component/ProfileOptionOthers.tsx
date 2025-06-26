@@ -1,7 +1,7 @@
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import React from 'react';
 import { FlatList, View, TouchableOpacity } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import Text from '@components/Text';
 import {
   ownProfileMoreOptionData,
@@ -12,6 +12,7 @@ import { ProfileOptionModalProps } from './types';
 import { useTranslation } from 'react-i18next';
 import { Labels } from '@constants/labels';
 import { CrossIcon } from '@assets/images';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ProfileOptionOthers = ({
   isSheetVisible,
@@ -27,7 +28,8 @@ const ProfileOptionOthers = ({
   onPressMute,
 }: ProfileOptionModalProps) => {
   const { t } = useTranslation();
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const handlePress = (key: string) => {
     switch (key) {
       case ProfileEnum.share:
@@ -77,7 +79,8 @@ const ProfileOptionOthers = ({
       closeActionSheet
       showBlurBackground
       visible={isSheetVisible}
-      onClose={() => setSheetVisible(false)}>
+      onClose={() => setSheetVisible(false)}
+    >
       <View style={styles.bottomsheetView}>
         <FlatList
           data={isMyAccount ? ownProfileMoreOptionData : profileMoreOptionData}

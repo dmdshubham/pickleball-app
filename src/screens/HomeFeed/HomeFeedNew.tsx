@@ -8,7 +8,7 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { RootState } from '@redux/store';
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
-import { AuthRoles } from '@enums/ENUM';
+import { AuthRoles, BracketBuilderEnum } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
@@ -33,9 +33,10 @@ import GameList from './UpcomingGames';
 import MyHostedGames from './MyHostedGames';
 import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
-import { Timeout } from '@constants/common';
+import { CountInt, pickupGameViewType, Timeout } from '@constants/common';
 import Header from '@components/Header';
 import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
+import useUpcomingGame from './NewsTab/hooks/useUpcomingGame';
 
 const HomeFeedNew = () => {
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
@@ -60,7 +61,7 @@ const HomeFeedNew = () => {
 
   const { getUserDetailAPI } = useGetUserDetails();
   const { clearScheduleData } = useSchedule();
-
+  const { getPickupUpcomingGameData } = useUpcomingGame();
   const role = useUserRole();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
@@ -85,6 +86,15 @@ const HomeFeedNew = () => {
   useEffect(() => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
+
+   useEffect(() => {
+    const pickupParams = {
+      page: CountInt.count1,
+      limit: CountInt.count10,
+      view: pickupGameViewType.upcomingGames,
+    };
+    getPickupUpcomingGameData(pickupParams);
+  }, []);
 
   const navigateMyAccount = () => {
     if (checkSetStatus()) {
@@ -151,17 +161,44 @@ const HomeFeedNew = () => {
     }
   };
 
+  const onShowAllPress = (title: string) => {
+    switch (title) {
+      case 'Labels.homeFeed.MyPendingInvites':
+        navigate(screen.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+        break;
+      case 'Labels.homeFeed.MyHostedGames':
+        navigate(screen.MY_GAMES);  // TODO: This may change if Jason asked for it.
+        break;
+      case 'Labels.homeFeed.ThreeDaySchedule':
+        navigate(screen.MY_GAMES);
+        break;
+      default:
+        break;
+    }
+  };
+
   const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     return (
       <View style={styles.homeContainer}>
         <FreeGameView />
-        <TitleWithShowAll title={'Labels.homeFeed.ThreeDaySchedule'} />
+        <TitleWithShowAll
+          title={'Labels.homeFeed.ThreeDaySchedule'}
+          onShowAllPress={() => onShowAllPress('Labels.homeFeed.MyHostedGames')}
+        />
         <GameList />
-        <TitleWithShowAll title={'Labels.homeFeed.MyHostedGames'} />
+        <TitleWithShowAll
+          title={'Labels.homeFeed.MyHostedGames'}
+          onShowAllPress={() => onShowAllPress('Labels.homeFeed.MyHostedGames')}
+        />
         <MyHostedGames />
         <HomeAdBanner />
         <AdvertiseView />
-        <TitleWithShowAll title={'Labels.homeFeed.MyPendingInvites'} />
+        <TitleWithShowAll
+          title={'Labels.homeFeed.MyPendingInvites'}
+          onShowAllPress={() =>
+            onShowAllPress('Labels.homeFeed.MyPendingInvites')
+          }
+        />
         <GamePendingInvites />
         <View style={styles.bottomView} />
       </View>

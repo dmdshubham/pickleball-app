@@ -1,15 +1,18 @@
 import React from 'react';
 import { Modal, View, Image, TouchableOpacity, Pressable } from 'react-native';
 import { CrossIcon } from '@assets/images';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { FullImageProps } from './types';
 import { CountInt } from '@constants/common';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const FullScreenImageModal: React.FC<FullImageProps> = ({
   visible,
   onClose,
   imageUri,
 }) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <Modal visible={visible} transparent animationType="fade">
       <Pressable style={styles.popupImageContainer} onPress={onClose}>
@@ -19,7 +22,6 @@ const FullScreenImageModal: React.FC<FullImageProps> = ({
           hitSlop={CountInt.count10}>
           <CrossIcon />
         </TouchableOpacity>
-
         <View
           style={styles.popupImageWrapper}
           onStartShouldSetResponder={() => true}>

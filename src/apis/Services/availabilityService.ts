@@ -11,10 +11,3 @@ export const getAvailableTimeAPI = async () => {
   const response = await getData(API_ENDPOINTS.AVAILABILITY);
   return response;
 };
-
-export const deleteAvailableTimeAPI = async params => {
-  const response = await deleteData(
-    `${API_ENDPOINTS.AVAILABILITY}/${params.id}`,
-  );
-  return response;
-};

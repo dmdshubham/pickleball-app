@@ -56,7 +56,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     locationRow: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
-      marginTop: Spacing.small4,
     },
     pin: {
       marginRight: Spacing.small2,

@@ -21,7 +21,7 @@ import {
 import { Overflow } from '@enums/ENUM';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 
-export const createStyless = (theme: typeof DarkTheme | typeof LightTheme) =>
+export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
   StyleSheet.create({
     bottomsheetView: {
       height: windowHeight / 5,

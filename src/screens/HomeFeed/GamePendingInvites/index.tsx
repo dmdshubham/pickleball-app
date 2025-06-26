@@ -1,19 +1,20 @@
 import React, { useEffect } from 'react';
-import { FlatList, View, StyleSheet } from 'react-native';
+import { FlatList } from 'react-native';
 import GamePendingInvitesCard from './components/GamePendingInvitesCard';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { CountInt } from '@constants/common';
-import {styles} from './styles';
+import { createStyles } from './styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const GamePendingInvites = () => {
   const {
     invitedList,
-    inviteLoading,
-    loadMoreInvitedList,
-    inviteLoadMore,
-    inviteHasMoreData,
     fetchPickupInvitations,
   } = usePickupInvites();
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   useEffect(() => {
     fetchPickupInvitations(CountInt.count1, CountInt.count10);
@@ -26,22 +27,24 @@ const GamePendingInvites = () => {
       dateTimeStart={item.date_time_start}
       ratingRangeFrom={item.rating_range_from}
       ratingRangeTo={item.rating_range_to}
-      organizerFirstName={item?.organizer?.organizer_first_name ?? ""}
-      organizerLastName={item?.organizer?.organizer_last_name?? ""}
-      organizerProfileImage={item?.organizer?.organizer_profile_image?? null}
+      organizerFirstName={item?.organizer?.organizer_first_name ?? ''}
+      organizerLastName={item?.organizer?.organizer_last_name ?? ''}
+      organizerProfileImage={item?.organizer?.organizer_profile_image ?? null}
       locationDescription={item.location_description}
     />
   );
 
   return (
-    <View style={styles.container}>
-      <FlatList
-        data={invitedList?.data ?? []}
-        horizontal={true}
-        renderItem={renderItem}
-        keyExtractor={item => item.id}
-      />
-    </View>
+    <CommonSafeAreaView style={styles.safeAreaStyle}>
+        <FlatList
+          data={invitedList?.data ?? []}
+          horizontal={true}
+          renderItem={renderItem}
+          keyExtractor={item => item.id}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.flatListContent}
+        />
+    </CommonSafeAreaView>
   );
 };
 

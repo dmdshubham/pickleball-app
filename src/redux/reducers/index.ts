@@ -14,7 +14,6 @@ import updateUserDetailsSlice from '@screens/PersonalInfo/reducers/updateUserDet
 import getAvailableTimeSlice from '@screens/ProfileAvailability/reducers/getAvailableTimeSlice';
 import saveAvailableTimeSlice from '@screens/ProfileAvailability/reducers/saveAvailableTimeSlice';
 import ratingsSlice from './ratingsSlice';
-import deleteAvailableTimeSlice from '@screens/ProfileAvailability/reducers/deleteAvailableTimeSlice';
 import newsSlice from './newsSlice';
 import logoutSlice from '@screens/HomeFeed/YourProfile/reducers/logoutSlice';
 import changePasswordSlice from './changePasswordSlice';
@@ -111,7 +110,6 @@ const appReducer = combineReducers({
   saveAvailableTime: saveAvailableTimeSlice,
   getAvailableTime: getAvailableTimeSlice,
   getUserRatingsApi: ratingsSlice,
-  deleteAvailableTime: deleteAvailableTimeSlice,
   homeNews: newsSlice,
   changePassword: changePasswordSlice,
   logoutSlice: logoutSlice,
