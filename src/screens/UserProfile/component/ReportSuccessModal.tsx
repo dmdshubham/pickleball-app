@@ -1,18 +1,22 @@
 import React from 'react';
 import { Modal, View, TouchableWithoutFeedback } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import Text from '@components/Text';
 import { ButtonRole, Color, Percentages } from '@constants/common';
 import Button from '@components/Button';
 import { useTranslation } from 'react-i18next';
 import { ReportUserModalProps } from './types';
 import ReportConfirmIcon from '@assets/images/reportConfirmIcon';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ReportSuccessModal = ({
   isSheetVisible,
   setSheetVisible,
 }: ReportUserModalProps) => {
   const { t } = useTranslation();
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   return (
     <Modal

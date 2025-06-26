@@ -1,5 +1,5 @@
 import { ButtonRole, Color, ResizeMode, Spacing } from '@constants/common';
-import { createStyless } from './styles';
+import { createStyles } from './styles';
 import { Image, View } from 'react-native';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import Text from '@components/Text';
@@ -26,7 +26,7 @@ const ListComponent = ({
   onPressButton2,
 }: ListComponentProps) => {
   const { theme } = useTheme();
-  const styles = createStyless(theme);
+  const styles = createStyles(theme);
 
   const openUserDetails = () => {
     push(USER_PROFILE_OTHER, {
