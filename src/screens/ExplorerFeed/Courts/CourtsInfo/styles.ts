@@ -22,11 +22,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     mainContainer: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
     },
     container: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: Color.jetBlack,
+      backgroundColor: theme.colors.safeAreaViewBackground,
     },
     courtContainer: {
       paddingHorizontal: Spacing.medium4,
@@ -170,7 +170,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     tabContainer: {
       paddingVertical: Spacing.large3,
       paddingHorizontal: Spacing.medium4,
-      backgroundColor: Color.jetBlack,
+      backgroundColor: theme.colors.safeAreaViewBackground,
     },
     editCourtIcon: {
       flex: Flex.flex1,
@@ -187,7 +187,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     contentContainer: {
       paddingHorizontal: Spacing.large3,
       alignItems: Alignment.center,
-      backgroundColor: Color.jetBlack,
+      backgroundColor: theme.colors.safeAreaViewBackground,
       flex: Flex.flex1,
     },
   });
