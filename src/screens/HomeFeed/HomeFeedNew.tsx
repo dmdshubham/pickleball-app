@@ -175,6 +175,15 @@ const HomeFeedNew = () => {
       }, Timeout.timeout0);
       break;
 
+    case 10:
+      navigate(screens.GAME_FEED);
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.FindNewFriends,
+        });
+      }, Timeout.timeout0);
+      break;
+
     default:
       setSelectedTab(item.id);
       break;
