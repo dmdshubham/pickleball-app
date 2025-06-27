@@ -1,9 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  RefreshControl,
-  ScrollView,
-  View,
-} from 'react-native';
+import { RefreshControl, ScrollView, View } from 'react-native';
 import { createStyles } from './styles';
 import TopBar from '@components/TopBar';
 import { navigate } from '@utils/navUtils';
@@ -93,7 +89,7 @@ const HomeFeedNew = () => {
           await getPickupUpcomingGameData(pickupParams);
         }
       } catch (error) {
-         sentryCaptureException(error, sentryEvents.HOMEFEED_LOAD_DATA);
+        sentryCaptureException(error, sentryEvents.HOMEFEED_LOAD_DATA);
       }
     };
 
@@ -150,24 +146,20 @@ const HomeFeedNew = () => {
   };
 
   const handleClick = (item: CardItem) => {
-    switch (item.id) {
-      case 3:
-        navigate(screen.EVENTS_TOURNEY);
-        break;
-
-      case 4:
+    switch (item.label) {
+      case HomeFeedTabs.MY_GAMES:
         navigate(screens.MY_GAMES);
         break;
 
-      case 5:
+      case HomeFeedTabs.MY_INVITES:
         navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
         break;
 
-      case 6:
+      case HomeFeedTabs.MY_SCHEDULE:
         navigate(screen.SCHEDULE);
         break;
 
-      case 8:
+      case HomeFeedTabs.ALL_COURTS_CLUBS:
         navigate(screens.GAME_FEED);
         setTimeout(() => {
           navigate(screens.EXPLORE_FEED, {
@@ -176,7 +168,7 @@ const HomeFeedNew = () => {
         }, Timeout.timeout0);
         break;
 
-      case 9:
+      case HomeFeedTabs.LOOKING_TO_PLAY:
         navigate(screens.GAME_FEED);
         setTimeout(() => {
           navigate(screens.EXPLORE_FEED, {
@@ -185,7 +177,7 @@ const HomeFeedNew = () => {
         }, Timeout.timeout0);
         break;
 
-      case 10:
+      case HomeFeedTabs.FIND_FRIENDS:
         navigate(screens.GAME_FEED);
         setTimeout(() => {
           navigate(screens.EXPLORE_FEED, {
@@ -195,7 +187,7 @@ const HomeFeedNew = () => {
         break;
 
       default:
-        setSelectedTab(item.id);
+        setSelectedTab(item.label);
         break;
     }
 
