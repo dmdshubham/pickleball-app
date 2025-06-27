@@ -1,21 +1,17 @@
 /* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  View,
-  ScrollView,
-  TextInput,
-  TouchableOpacity,
-  SafeAreaView,
-} from 'react-native';
+import { View, ScrollView, TouchableOpacity, SafeAreaView } from 'react-native';
 import {
   ButtonRole,
   Color,
   CountInt,
   CountString,
+  DateFormat,
   Durations,
   FlexDirection,
   FontSizes,
   Fonts,
+  Height,
   IconSize,
   InputMode,
   Length,
@@ -25,6 +21,7 @@ import {
   Spacing,
   Timeout,
   ToastEnumType,
+  Width,
 } from '@constants/common';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
@@ -32,6 +29,7 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import { goBack, navigate, pop } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
+  futureYears,
   hoursData,
   minutesData,
   scrambleEndRepeatDummyData,
@@ -90,6 +88,8 @@ import { RootState } from '@redux/store';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import BlueInfoIcon from '@assets/images/blueInfoIcon';
 import AddBirthday from '@screens/PersonalInfo/AddBirthday';
+import PluCircleIcon from '@assets/images/plusCircleIcon';
+import TimeComponent from './components/TimeComponent';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -119,7 +119,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     ? propBracketFormatId
     : routeBracketFormatId;
 
-  const [eventName, setEventName] = useState('');
+  const [eventName, setEventName] = useState<string>(
+    moment().format(DateFormat.MMM_DD_YYYY),
+  );
   const [bracketType, setBracketType] = useState<string | number>(
     gameFormatId == CountInt.count1 ? CountInt.count7 : '',
   );
@@ -128,9 +130,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [isWaitingList, setIsWaitingList] = useState(false);
   const [isPlayOff, setIsPlayOff] = useState(false);
   const [isPrivet, setIsPrivet] = useState(false);
-  const [countRating, setCountRating] = useState(
-    gameFormatId === CountInt.count4,
-  );
   const [fromValue, setFromValue] = useState<number | string>('');
   const [toValue, setToValue] = useState<number | string>('');
   const [repeatValue, setRepeatValue] = useState<string | number>('');
@@ -348,7 +347,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       setAllowInvite(
         pickupGameData?.pickup_game?.allow_players_to_invite_others,
       );
-      setCountRating(pickupGameData?.pickup_game?.count_in_dupr_ratings);
       setPickupGameFormatId(pickupGameData?.pickup_game?.game_format_id);
       setAllowToEditScore(
         pickupGameData?.pickup_game?.allow_players_to_enter_score,
@@ -499,7 +497,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       playoff_format: isPlayOff,
       set_private: isPrivet,
       allow_players_to_invite_others: allowInvite,
-      count_in_dupr_ratings: countRating,
       specify_how_many_per_group_move_on: specifyGroupMoveValue,
       playoff_format_type: playoffFormatValue,
       game_format_id: isEdit ? '' : pickupGameFormatId,
@@ -538,7 +535,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         playoff_format: isPlayOff,
         set_private: isPrivet,
         allow_players_to_invite_others: allowInvite,
-        count_in_dupr_ratings: countRating,
         specify_how_many_per_group_move_on: specifyGroupMoveValue,
         playoff_format_type: playoffFormatValue,
         game_format_id: isEdit ? '' : pickupGameFormatId,
@@ -550,7 +546,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   const resetAllTheState = async () => {
-    setEventName('');
+    setEventName(moment().format(DateFormat.MMM_DD_YYYY));
     setBracketType(
       gameFormatId == CountInt.count1 ? CountInt.count7 : CountInt.count0,
     );
@@ -559,7 +555,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     setIsWaitingList(false);
     setIsPlayOff(false);
     setIsPrivet(false);
-    setCountRating(gameFormatId === CountInt.count4);
     setFromValue('');
     setToValue('');
     setRepeatValue('');
@@ -599,9 +594,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES);
     }
   };
-  const onCountRatingToggle = (isEnabled: boolean) => {
-    setCountRating(isEnabled);
-  };
+
   const allowPlayerInviteToggle = async (isEnabled: boolean) => {
     if (isSubscribed) {
       setAllowInvite(isEnabled);
@@ -768,7 +761,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               inputStyle={styles.inputStyle}
               rightImageComponent={
                 eventName.length > CountInt.count0 ? (
-                  <LimeGreenCrossIcon />
+                  <LimeGreenCrossIcon color={Color.greyDim} />
                 ) : null
               }
               handleOnPress={() => setEventName('')}
@@ -778,6 +771,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           <Text content={'Labels.scramble.date'} style={styles.label} />
           <AddBirthday
             fromYourProfile={true}
+            allYears={futureYears}
             age={age}
             setAge={setAge}
             setDOB={setDOB}
@@ -808,7 +802,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             style={[styles.label, styles.marginBottomSmall3]}
           />
 
-          <DateTimeComponent
+          <TimeComponent
             selectedDate={selectedStartDate}
             setSelectedDate={setSelectedStartDate}
             setSelectedTime={setSelectedStartTime}
@@ -865,6 +859,25 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 </TouchableOpacity>
               )}
             </TouchableOpacity>
+            {/* This is static UI and text will change it after API */}
+            {[1, 2].map(() => {
+              return (
+                <View style={styles.prevLocationView}>
+                  <Text
+                    fontSize={FontSizes.fontSmall4}
+                    fontFamily={Fonts.workSansMedium}
+                    content={
+                      'Santa Barbara Municipal Tennis & Pickleball Courts'
+                    }
+                  />
+                  <PluCircleIcon
+                    height={Height.height32}
+                    width={Width.width30}
+                    color={Color.purpleLogo}
+                  />
+                </View>
+              );
+            })}
           </View>
           <Text
             fontSize={FontSizes.fontMedium1}
@@ -955,8 +968,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               containerStyle={styles.innerInputStyle}
               inputStyle={styles.inputStyle}
               rightImageComponent={
-                eventName.length > CountInt.count0 ? (
-                  <LimeGreenCrossIcon />
+                maxPlayer.length > CountInt.count0 ? (
+                  <LimeGreenCrossIcon color={Color.greyDim} />
                 ) : null
               }
               handleOnPress={() => setMaxPlayer('')}
@@ -1031,89 +1044,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 />
               </View>
             </>
-          ) : null}
-
-          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
-            <Text
-              style={styles.normalText}
-              content={'Labels.scramble.waitingList'}
-            />
-
-            <ToggleSwitch
-              isToggled={isWaitingList}
-              onChangeToggle={val => onWaitingListToggle(val)}
-            />
-          </View>
-
-          {isWaitingList && (
-            <>
-              <Text
-                content={'Labels.scramble.stopAutomationPrior'}
-                style={[
-                  styles.label,
-                  styles.marginBottomSmall3,
-                  styles.marginLeftLarge2,
-                ]}
-              />
-              <CustomeDropDown
-                data={scrambleStopAutomationPriorData}
-                value={automationValue}
-                setValue={val => setAutomationValue(val)}
-                placeholder={t('Labels.scramble.any')}
-                dropDownStyle={[styles.dropDownStyle, styles.marginLeftLarge2]}
-                placeholderStyle={styles.placeholderStyle}
-                selectedTextStyle={styles.placeholderStyle}
-              />
-            </>
-          )}
-
-          {isPlayOff && (
-            <>
-              <Text
-                content={'Labels.scramble.specifyGroupMove'}
-                style={[styles.label, styles.marginBottomSmall3]}
-              />
-              <CustomeDropDown
-                data={specifyGroupMoveOnData}
-                value={specifyGroupMoveValue}
-                setValue={setSpecifyGroupMoveValue}
-                placeholder={t('Labels.scramble.any')}
-              />
-
-              <Text
-                content={'Labels.scramble.playoffFormat'}
-                style={[styles.label, styles.marginBottomSmall3]}
-              />
-              <CustomeDropDown
-                data={scramblePlayOffFormatData}
-                value={playoffFormatValue}
-                setValue={setPlayoffFormatValue}
-                placeholder={t('Labels.scramble.any')}
-              />
-            </>
-          )}
-
-          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
-            <Text
-              style={styles.normalText}
-              content={'Labels.scramble.allowPlayersToEnterScore'}
-            />
-            <ToggleSwitch
-              isToggled={allowToEditScore}
-              onChangeToggle={allowPlayerToScoreToggle}
-            />
-          </View>
-          {pickupGameFormatId !== CountInt.count4 ? (
-            <View style={[styles.toggleContainer, styles.marginTopLarge]}>
-              <Text
-                style={styles.normalText}
-                content={'Labels.scramble.countDuprRating'}
-              />
-              <ToggleSwitch
-                isToggled={countRating}
-                onChangeToggle={onCountRatingToggle}
-              />
-            </View>
           ) : null}
         </ScrollView>
         <View style={styles.footerBg}>

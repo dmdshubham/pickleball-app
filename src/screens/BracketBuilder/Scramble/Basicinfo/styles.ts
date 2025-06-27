@@ -241,4 +241,13 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingVertical: Spacing.large2,
       borderRadius: BorderRadius.medium2,
     },
+    prevLocationView: {
+      backgroundColor: Color.utilGray,
+      padding: Spacing.medium1,
+      borderRadius: Spacing.medium2,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      marginTop: Spacing.medium1,
+    },
   });

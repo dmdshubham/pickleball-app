@@ -99,6 +99,7 @@ export enum Color {
   blue = '#3E1A9A',
   lavenderBlue = '#D3CCF0',
   purpleLight = '#E9D7FE',
+  utilGray = '#E9EAEB',
 }
 
 export enum POSITION {
