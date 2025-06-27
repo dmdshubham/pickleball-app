@@ -25,6 +25,7 @@ import Icon from '../Icon';
 import globalStyles from '../../styles/globalStyles';
 import { useTranslation } from 'react-i18next';
 import Text from '@components/Text';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface ButtonProps {
   bordered?: boolean;
@@ -84,10 +85,11 @@ const Button: React.FC<ButtonProps> = ({
   activeOpacity = Opacity.opacity10,
 }) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
 
   const onPressButton = (event: any) => onPress && onPress();
   const getIndicatorColor =
-    role === ButtonRole.primary ? Color.black : Color.white;
+    role === ButtonRole.primary ? Color.black : theme.colors.text;
   return (
     <TouchableOpacity
       activeOpacity={activeOpacity}

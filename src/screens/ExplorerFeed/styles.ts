@@ -12,7 +12,6 @@ import {
   Percentages,
   BorderWidth,
   Fonts,
-  Flex,
 } from '../../constants/common';
 import { LightTheme } from '@styles/theme/theme';
 import { DarkTheme } from '@react-navigation/native';
@@ -21,7 +20,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     container: {
       backgroundColor: theme.colors.courtCardBG,
-      flexGrow: Flex.flex1,
+      flexGrow: 1,
     },
     headerContainer: {
       paddingHorizontal: Spacing.medium4,

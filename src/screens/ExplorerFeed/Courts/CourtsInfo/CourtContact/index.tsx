@@ -14,8 +14,10 @@ import { Linking, Pressable, View } from 'react-native';
 import { styles } from './styles';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const CourtContact = ({ courtInfo }) => {
+  const { theme } = useTheme();
   const openLink = (item: string) => {
     const link = item;
     if (!link || !isValidUrl(link)) {
@@ -33,7 +35,7 @@ const CourtContact = ({ courtInfo }) => {
     <View style={styles.container}>
       {courtInfo?.phone && (
         <View style={styles.contactRow}>
-          <Phone />
+          <Phone color={theme.colors.primary} />
           <Pressable onPress={() => openDialer(courtInfo.phone)}>
             <Text content={courtInfo.phone} style={styles.contactContent} />
           </Pressable>
@@ -42,7 +44,7 @@ const CourtContact = ({ courtInfo }) => {
       {courtInfo?.website && (
         <TouchableOpacity onPress={() => openLink(courtInfo?.website)}>
           <View style={styles.contactRow}>
-            <WebSite />
+            <WebSite color={theme.colors.primary} />
             <Text content={courtInfo.website} style={styles.contactContent} />
           </View>
         </TouchableOpacity>
@@ -50,7 +52,7 @@ const CourtContact = ({ courtInfo }) => {
       {courtInfo?.full_address && (
         <View style={styles.contactRow}>
           <Location_marker
-            color={Color.arcticLime}
+            color={theme.colors.primary}
             width={Dimension.xSmall1}
             height={Dimension.xSmall1}
           />

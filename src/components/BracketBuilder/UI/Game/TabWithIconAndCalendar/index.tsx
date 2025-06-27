@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import { ArrowCircleLeft, ArrowCircleRight, CalendarImg } from '@assets/images';
 import Text from '@components/Text';
 import {
@@ -12,11 +13,12 @@ import {
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { HeaderProps } from '../type';
-import { styles } from './style';
+import { createStyles } from './style';
 import { TabId } from '@screens/BracketBuilder/types';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import ArrowRightIcon from '@assets/images/ArrowRightIcon';
 import { t } from 'i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   datetime,
@@ -40,6 +42,9 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   const isIncludeInvite = tabs?.some(
     val => val.id === BracketBuilderEnum.INVITE,
   );
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const tabsLength =
     isIncludeInvite && tabs?.length > CountInt.count2
@@ -72,7 +77,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
             style={[styles.dateContainer, disabled && styles.buttonWidth]}
             onPress={onPressDate}>
             <CalendarImg
-              color={Color.white}
+              color={theme.colors.primary}
               height={Height.height20}
               width={Width.width20}
             />
@@ -132,7 +137,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
                   height: Height.height24,
                   width: Width.width26,
                   color:
-                    activeTabId === tab.id ? Color.chineseBlack : Color.white,
+                    activeTabId === tab.id ? Color.white : Color.chineseBlack,
                 })}
               </View>
             )}
