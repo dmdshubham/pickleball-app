@@ -25,17 +25,13 @@ import { getTimezoneString } from '@utils/commonUtils';
 import { includes } from 'lodash';
 
 interface DateMonthComponentTypes {
-  selectedDate: DateData | null;
-  setSelectedDate: (val: DateData) => void;
   selectedTime: string;
   minimumTime: string;
   minimumDate: DateData | null;
   setSelectedTime: (val: string) => void;
-  dateInputStyle?: ViewStyle;
-  maxDate: number | null;
 }
 
-const TimeComponent = ({
+const GameTimeComponent = ({
   setSelectedTime,
   selectedTime,
   minimumTime,
@@ -160,4 +156,4 @@ const TimeComponent = ({
     </View>
   );
 };
-export default TimeComponent;
+export default GameTimeComponent;

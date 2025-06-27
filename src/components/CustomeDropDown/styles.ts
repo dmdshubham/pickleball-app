@@ -22,7 +22,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     dropDownContainerStyle: {
       padding: Spacing.medium1,
-      backgroundColor: Color.greyDark,
+      backgroundColor: theme.colors.background,
       borderColor: Color.dimGray,
       borderRadius: BorderRadius.medium2,
     },
@@ -30,11 +30,10 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       alignItems: Alignment.center,
-      backgroundColor: Color.greyDark,
+      backgroundColor: theme.colors.background,
     },
     listTextStyle: {
       fontSize: FontSizes.fontMedium1,
-      color: Color.white,
       paddingVertical: Spacing.small4,
       fontFamily: Fonts.workSansMedium,
       lineHeight: Spacing.large3,

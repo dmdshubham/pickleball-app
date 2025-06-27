@@ -89,7 +89,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import BlueInfoIcon from '@assets/images/blueInfoIcon';
 import AddBirthday from '@screens/PersonalInfo/AddBirthday';
 import PluCircleIcon from '@assets/images/plusCircleIcon';
-import TimeComponent from './components/TimeComponent';
+import GameTimeComponent from './components/GameTimeComponent';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -802,7 +802,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             style={[styles.label, styles.marginBottomSmall3]}
           />
 
-          <TimeComponent
+          <GameTimeComponent
             selectedDate={selectedStartDate}
             setSelectedDate={setSelectedStartDate}
             setSelectedTime={setSelectedStartTime}
