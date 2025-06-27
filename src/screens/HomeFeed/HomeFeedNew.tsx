@@ -39,45 +39,61 @@ import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles
 import useUpcomingGame from './NewsTab/hooks/useUpcomingGame';
 import * as screens from '@constants/screens';
 import { Labels } from '@constants/labels';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import EventsTourney from '@screens/EventsTourney';
 
 const HomeFeedNew = () => {
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
-  const status = useSelector(
-    (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
-  );
-  const { getStatus } = useUserStatus();
   const [userStatus, setUserStatus] = useState<string>('');
   const [selectedTab, setSelectedTab] = useState<string | number>(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const { getData } = useGetAvailableTime();
 
+  const status = useSelector(
+    (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
+  );
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
   const { theme } = useTheme();
-
+  const styles = createStyles(theme);
   const EventTourneyStyles = createStylesEvent(theme);
 
-  const styles = createStyles(theme);
-
+  const { getStatus } = useUserStatus();
+  const { getData } = useGetAvailableTime();
   const { getUserDetailAPI } = useGetUserDetails();
   const { clearScheduleData } = useSchedule();
-  const { getPickupUpcomingGameData } = useUpcomingGame();
-  const role = useUserRole();
+  const { getPickupUpcomingGameData, loading } = useUpcomingGame();
+  const { fetchZones } = useGetZones();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
+  const role = useUserRole();
   const userProps = useUserTrackingProps();
-  const { fetchZones } = useGetZones();
 
   useEffect(() => {
-    clearScheduleData();
-    if (!isGuestLogin) {
-      getStatus();
-      getData(); // get availability
-      fetchZones();
-    }
+    const loadData = async () => {
+      try {
+        clearScheduleData();
+        const pickupParams = {
+          page: CountInt.count1,
+          limit: CountInt.count10,
+          view: pickupGameViewType.upcomingGames,
+        };
+
+        if (!isGuestLogin) {
+          await getStatus();
+          await getData();
+          await fetchZones();
+          await getPickupUpcomingGameData(pickupParams);
+        }
+      } catch (error) {
+        sentryCaptureException(error, sentryEvents.HOMEFEED_LOAD_DATA);
+      }
+    };
+
+    loadData();
   }, []);
 
   useEffect(() => {
@@ -89,15 +105,6 @@ const HomeFeedNew = () => {
   useEffect(() => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
-
-  useEffect(() => {
-    const pickupParams = {
-      page: CountInt.count1,
-      limit: CountInt.count10,
-      view: pickupGameViewType.upcomingGames,
-    };
-    getPickupUpcomingGameData(pickupParams);
-  }, []);
 
   const navigateMyAccount = () => {
     if (checkSetStatus()) {
@@ -116,9 +123,7 @@ const HomeFeedNew = () => {
     });
   };
 
-  const checkSetStatus = () => {
-    return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
-  };
+  const checkSetStatus = () => getUserRole(role) !== AuthRoles.LOGGEDIN_USER;
 
   const _handleBellPress = () => {
     if (checkSetStatus()) {
@@ -127,7 +132,7 @@ const HomeFeedNew = () => {
       navigate(screen.NOTIFICATIONS);
       amplitudeTrackEvent(amplitudeEvents.NOTIFICATIONS_CLICK, userProps, {
         screenName: screen.NOTIFICATIONS,
-        status: status,
+        status,
       });
     }
   };
@@ -320,7 +325,20 @@ const HomeFeedNew = () => {
 
   return (
     <CommonSafeAreaView>
-      <View style={styles.container}>{RenderUI()}</View>
+      {loading ? (
+        <View
+          style={[
+            styles.container,
+            { flex: 1, alignItems: 'center', justifyContent: 'center' },
+          ]}>
+          <ActivityIndicatorComponent
+            visible={loading}
+            color={theme.colors.primary}
+          />
+        </View>
+      ) : (
+        <View style={styles.container}>{RenderUI()}</View>
+      )}
     </CommonSafeAreaView>
   );
 };
