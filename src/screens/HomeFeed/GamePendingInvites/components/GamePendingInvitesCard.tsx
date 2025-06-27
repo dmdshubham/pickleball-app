@@ -8,8 +8,12 @@ import { Location_marker } from '@assets/images';
 import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
+import { navigate } from '@utils/navUtils';
+import { GAME_DETAILS } from '@constants/screens';
+import TouchableOpacity from '@components/Touchable';
 
 const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
+  uuid,
   name,
   dateTimeStart,
   ratingRangeFrom = -1,
@@ -19,12 +23,20 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
   organizerProfileImage,
   locationDescription,
 }) => {
-  const { themeMode, setThemeMode, theme } = useTheme();
+  const { theme } = useTheme();
 
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
+
+  const openGameDetails = () => {
+    navigate(GAME_DETAILS, {
+      gameId: uuid,
+    });
+  };
   return (
-    <View style={[globalStyles.cardBorder, globalStyles.cardStyle]}>
+    <TouchableOpacity
+      style={[globalStyles.cardBorder, globalStyles.cardStyle]}
+      onPress={openGameDetails}>
       <Text style={styles.title} content={name} numberOfLines={1} />
       <Text
         style={styles.dateTime}
@@ -70,7 +82,7 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
           </View>
         </>
       ) : null}
-    </View>
+    </TouchableOpacity>
   );
 };
 
