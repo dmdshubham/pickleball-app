@@ -3,13 +3,13 @@ import { FlatList, View } from 'react-native';
 import MyHostedGamesCard from './components/MyHostedGamesCard';
 import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import { CountInt } from '@constants/common';
-import {styles} from './styles';
+import { styles } from './styles';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import NoGameComponent from '@components/NoGameComponent';
 import { NoHostedGmaes } from '@assets/images';
 
 const MyHostedGames = () => {
-  const {  myPickupGames, fetchMyGames } = useGetMyPickupGames();
+  const { myPickupGames, fetchMyGames } = useGetMyPickupGames();
 
   useEffect(() => {
     fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE);
@@ -20,12 +20,10 @@ const MyHostedGames = () => {
       uuid={item.uuid}
       name={item.name}
       dateTimeStart={item.date_time_start}
-      ratingRangeFrom={item.rating_range_from}
-      ratingRangeTo={item.rating_range_to}
-      organizerFirstName={item?.organizer?.organizer_first_name ?? ""}
-      organizerLastName={item?.organizer?.organizer_last_name?? ""}
-      organizerProfileImage={item?.organizer?.organizer_profile_image?? null}
-      locationDescription={item.location_description}
+      playingCount={0}
+      notPlayingCount={0}
+      waitlistCount={0}
+      noReplyCount={0}
     />
   );
 
