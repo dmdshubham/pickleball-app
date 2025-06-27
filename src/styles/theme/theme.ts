@@ -52,6 +52,7 @@ export const LightTheme = {
     VerticalDotsIconColor: Color.mediumBlack,
     cardLocationBg: Color.textLight,
     locationIconColor: Color.mediumBlack,
+    tabUnselected: Color.white,
   },
 };
 
@@ -101,5 +102,6 @@ export const DarkTheme = {
     VerticalDotsIconColor: Color.arcticLime,
     cardLocationBg: Color.borderColor,
     locationIconColor: Color.textLight,
+    tabUnselected: Color.tabUnselected,
   },
 };

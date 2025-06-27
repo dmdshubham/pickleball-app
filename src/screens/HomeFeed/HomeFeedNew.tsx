@@ -8,7 +8,7 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { RootState } from '@redux/store';
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
-import { AuthRoles, BracketBuilderEnum } from '@enums/ENUM';
+import { AuthRoles, BracketBuilderEnum, HomeFeedTabs } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
@@ -39,44 +39,61 @@ import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles
 import useUpcomingGame from './NewsTab/hooks/useUpcomingGame';
 import * as screens from '@constants/screens';
 import { Labels } from '@constants/labels';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
+import EventsTourney from '@screens/EventsTourney';
 
 const HomeFeedNew = () => {
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
+  const [userStatus, setUserStatus] = useState<string>('');
+  const [selectedTab, setSelectedTab] = useState<string | number>(0);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
   const status = useSelector(
     (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
   );
-  const { getStatus } = useUserStatus();
-  const [userStatus, setUserStatus] = useState<string>('');
-  const [selectedTab, setSelectedTab] = useState<number>(0);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const { getData } = useGetAvailableTime();
-
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
   const { theme } = useTheme();
-
+  const styles = createStyles(theme);
   const EventTourneyStyles = createStylesEvent(theme);
 
-  const styles = createStyles(theme);
-
+  const { getStatus } = useUserStatus();
+  const { getData } = useGetAvailableTime();
   const { getUserDetailAPI } = useGetUserDetails();
   const { clearScheduleData } = useSchedule();
-  const { getPickupUpcomingGameData } = useUpcomingGame();
-  const role = useUserRole();
+  const { getPickupUpcomingGameData, loading } = useUpcomingGame();
+  const { fetchZones } = useGetZones();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
+  const role = useUserRole();
   const userProps = useUserTrackingProps();
-  const { fetchZones } = useGetZones();
 
   useEffect(() => {
-    clearScheduleData();
-    if (!isGuestLogin) {
-      getStatus();
-      getData(); // get availability
-      fetchZones();
-    }
+    const loadData = async () => {
+      try {
+        clearScheduleData();
+        const pickupParams = {
+          page: CountInt.count1,
+          limit: CountInt.count10,
+          view: pickupGameViewType.upcomingGames,
+        };
+
+        if (!isGuestLogin) {
+          await getStatus();
+          await getData();
+          await fetchZones();
+          await getPickupUpcomingGameData(pickupParams);
+        }
+      } catch (error) {
+        sentryCaptureException(error, sentryEvents.HOMEFEED_LOAD_DATA);
+      }
+    };
+
+    loadData();
   }, []);
 
   useEffect(() => {
@@ -88,15 +105,6 @@ const HomeFeedNew = () => {
   useEffect(() => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
-
-   useEffect(() => {
-    const pickupParams = {
-      page: CountInt.count1,
-      limit: CountInt.count10,
-      view: pickupGameViewType.upcomingGames,
-    };
-    getPickupUpcomingGameData(pickupParams);
-  }, []);
 
   const navigateMyAccount = () => {
     if (checkSetStatus()) {
@@ -115,9 +123,7 @@ const HomeFeedNew = () => {
     });
   };
 
-  const checkSetStatus = () => {
-    return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
-  };
+  const checkSetStatus = () => getUserRole(role) !== AuthRoles.LOGGEDIN_USER;
 
   const _handleBellPress = () => {
     if (checkSetStatus()) {
@@ -126,7 +132,7 @@ const HomeFeedNew = () => {
       navigate(screen.NOTIFICATIONS);
       amplitudeTrackEvent(amplitudeEvents.NOTIFICATIONS_CLICK, userProps, {
         screenName: screen.NOTIFICATIONS,
-        status: status,
+        status,
       });
     }
   };
@@ -140,60 +146,55 @@ const HomeFeedNew = () => {
   };
 
   const handleClick = (item: CardItem) => {
-  switch (item.id) {
-    case 3:
-      navigate(screen.EVENTS_TOURNEY);
-      break;
+    switch (item.label) {
+      case HomeFeedTabs.MY_GAMES:
+        navigate(screens.MY_GAMES);
+        break;
 
-    case 4:
-      navigate(screens.MY_GAMES);
-      break;
+      case HomeFeedTabs.MY_INVITES:
+        navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+        break;
 
-    case 5:
-      navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
-      break;
+      case HomeFeedTabs.MY_SCHEDULE:
+        navigate(screen.SCHEDULE);
+        break;
 
-    case 6:
-      navigate(screen.SCHEDULE);
-      break;
+      case HomeFeedTabs.ALL_COURTS_CLUBS:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
+        break;
 
-    case 8:
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.CourtAndClub,
-        });
-      }, Timeout.timeout0);
-      break;
+      case HomeFeedTabs.LOOKING_TO_PLAY:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.LookingToPlay,
+          });
+        }, Timeout.timeout0);
+        break;
 
-    case 9:
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.LookingToPlay,
-        });
-      }, Timeout.timeout0);
-      break;
+      case HomeFeedTabs.FIND_FRIENDS:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.FindNewFriends,
+          });
+        }, Timeout.timeout0);
+        break;
 
-    case 10:
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.FindNewFriends,
-        });
-      }, Timeout.timeout0);
-      break;
+      default:
+        setSelectedTab(item.label);
+        break;
+    }
 
-    default:
-      setSelectedTab(item.id);
-      break;
-  }
-
-  amplitudeTrackEvent(`${item.label} clicked`, userProps, {
-    screenName: screen.HOME_FEED,
-  });
-};
-
+    amplitudeTrackEvent(`${item.label} clicked`, userProps, {
+      screenName: screen.HOME_FEED,
+    });
+  };
 
   const shouldContentScroll = () => {
     return true;
@@ -214,7 +215,7 @@ const HomeFeedNew = () => {
         navigate(screen.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
         break;
       case 'Labels.homeFeed.MyHostedGames':
-        navigate(screen.MY_GAMES);  // TODO: This may change if Jason asked for it.
+        navigate(screen.MY_GAMES); // TODO: This may change if Jason asked for it.
         break;
       case 'Labels.homeFeed.ThreeDaySchedule':
         navigate(screen.MY_GAMES);
@@ -254,10 +255,14 @@ const HomeFeedNew = () => {
 
   const renderHomeFeedTabs = () => {
     switch (selectedTab) {
-      case 1:
+      case HomeFeedTabs.NEWS:
         return <NewsTab isRefreshing={isRefreshing} />;
-      case 2:
+      case HomeFeedTabs.DEALS:
         return <DealsTab isRefreshing={isRefreshing} />;
+      case HomeFeedTabs.EVENTS:
+        return (
+          <EventsTourney isRefreshing={isRefreshing} isShownHeader={false} />
+        );
       default:
         return <HomeTab isRefreshing={isRefreshing} />;
     }
@@ -293,7 +298,16 @@ const HomeFeedNew = () => {
                   />
                 ) : null
               }>
-              {selectedTab !== 1 && selectedTab !== 2 ? (
+              {selectedTab === HomeFeedTabs.DEALS ||
+              selectedTab === HomeFeedTabs.NEWS ||
+              selectedTab === HomeFeedTabs.EVENTS ? (
+                <Header
+                  goBack={() => setSelectedTab(0)}
+                  title={'Buttons.BACK'}
+                  titleStyle={EventTourneyStyles.headerTitle}
+                  containerStyle={EventTourneyStyles.headerContainer}
+                />
+              ) : (
                 <View style={styles.headerStyle}>
                   <Chips
                     data={homeFeedTabs}
@@ -301,13 +315,6 @@ const HomeFeedNew = () => {
                     activeTab={selectedTab}
                   />
                 </View>
-              ) : (
-                <Header
-                  goBack={() => setSelectedTab(0)}
-                  title={'Buttons.BACK'}
-                  titleStyle={EventTourneyStyles.headerTitle}
-                  containerStyle={EventTourneyStyles.headerContainer}
-                />
               )}
               {renderHomeFeedTabs()}
             </ScrollView>
@@ -318,7 +325,20 @@ const HomeFeedNew = () => {
 
   return (
     <CommonSafeAreaView>
-      <View style={styles.container}>{RenderUI()}</View>
+      {loading ? (
+        <View
+          style={[
+            styles.container,
+            { flex: 1, alignItems: 'center', justifyContent: 'center' },
+          ]}>
+          <ActivityIndicatorComponent
+            visible={loading}
+            color={theme.colors.primary}
+          />
+        </View>
+      ) : (
+        <View style={styles.container}>{RenderUI()}</View>
+      )}
     </CommonSafeAreaView>
   );
 };

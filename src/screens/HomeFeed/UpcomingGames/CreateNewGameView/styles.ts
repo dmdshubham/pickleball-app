@@ -25,7 +25,7 @@ StyleSheet.create({
     borderColor: Color.textLight,
     backgroundColor: theme.colors.background,
     marginHorizontal: Spacing.medium4,
-    marginVertical:Spacing.medium4,
+    marginTop:Spacing.medium4,
   },
   textContainer: {
     flex: 1,

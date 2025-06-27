@@ -617,7 +617,7 @@ const UserProfileOther = ({}) => {
                     title={'Buttons.ACCEPT'}
                     role={ButtonRole.primary}
                     onPress={() => confirmFriendRequest(userId)}
-                    titleStyle={[styles.textStyle, { color: Color.black }]}
+                    titleStyle={[styles.textStyle]}
                     style={styles.btnStyle}
                   />
                   <Button
