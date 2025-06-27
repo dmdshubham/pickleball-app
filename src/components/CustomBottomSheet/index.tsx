@@ -41,7 +41,7 @@ const CustomBottomSheet = ({
   animationType = ANIMATION_TYPE.FADE,
   closeActionSheet = false,
 }: CustomBottomSheetProps) => {
-  const {theme} = useTheme();
+  const { theme } = useTheme();
   const styles = createStyles(theme);
   let translationY = 0;
   const handleGestureEvent = (
@@ -60,9 +60,6 @@ const CustomBottomSheet = ({
       onClose && onClose();
     }
   };
-  const { theme } = useTheme();
-  const styles = createStyles(theme);
-
   return (
     <Modal
       transparent
