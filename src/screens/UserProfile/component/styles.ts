@@ -307,10 +307,8 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       backgroundColor: theme.colors.background,
       paddingTop: Spacing.large3,
     },
-
     popupImageContainer: {
       flex: Flex.flex1,
-      backgroundColor: Color.black,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
     },
