@@ -14,11 +14,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     overlay: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: 'rgba(0, 0, 0, 0.5)',
+      backgroundColor: theme.colors.popupBgColor,
       justifyContent: Alignment.flex_end,
     },
     bottomSheet: {
-      backgroundColor: theme.colors.buttonTitle,
+      backgroundColor: theme.colors.background,
       borderTopLeftRadius: BorderRadius.large2,
       borderTopRightRadius: BorderRadius.large2,
       paddingHorizontal: Spacing.medium4,

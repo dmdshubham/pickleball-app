@@ -313,7 +313,8 @@ const globalStyles = StyleSheet.create({
 
 export default globalStyles;
 
-export const toastStyles = StyleSheet.create({
+export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+StyleSheet.create({
   toastContainer: {
     position: Position.absolute,
     top: windowHeight * PointValue.point1,
@@ -323,7 +324,7 @@ export const toastStyles = StyleSheet.create({
     borderRadius: BorderRadius.small4,
     zIndex: zIndex.zIndex1000,
     elevation: CountInt.count4,
-    backgroundColor: Color.chineseBlack2,
+    backgroundColor: theme.colors.emptyListBackground,
   },
   toastTitleWrapper: {
     flexDirection: FlexDirection.row,
@@ -339,16 +340,15 @@ export const toastStyles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontWeight: FontWeight.medium,
   },
-
   modalBackdrop: {
     flex: Flex.flex1,
-    backgroundColor: Color.transparentLightBlack,
+    backgroundColor: theme.colors.popupBgColor,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
   modalContainer: {
     width: Percentages.percent85,
-    backgroundColor: Color.black,
+    backgroundColor: theme.colors.textInActive,
     borderRadius: BorderRadius.medium4,
     padding: Spacing.large3,
   },
@@ -367,7 +367,7 @@ export const toastStyles = StyleSheet.create({
     left: Spacing.xxSmall,
     bottom: Spacing.xxSmall,
     right: Spacing.xxSmall,
-    backgroundColor: Color.shadedGray,
+    backgroundColor: theme.colors.duprRatingBackground,
   },
 });
 

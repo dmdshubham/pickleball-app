@@ -41,6 +41,8 @@ const CustomBottomSheet = ({
   animationType = ANIMATION_TYPE.FADE,
   closeActionSheet = false,
 }: CustomBottomSheetProps) => {
+  const {theme} = useTheme();
+  const styles = createStyles(theme);
   let translationY = 0;
   const handleGestureEvent = (
     event: GestureEvent<PanGestureHandlerEventPayload>,
