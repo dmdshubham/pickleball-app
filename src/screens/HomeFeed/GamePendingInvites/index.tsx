@@ -6,6 +6,8 @@ import { CountInt } from '@constants/common';
 import { createStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import NoGameComponent from '@components/NoGameComponent';
+import { NoPendingGames } from '@assets/images';
 
 const GamePendingInvites = () => {
   const {
@@ -43,6 +45,12 @@ const GamePendingInvites = () => {
           keyExtractor={item => item.id}
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.flatListContent}
+          ListEmptyComponent={
+            <NoGameComponent
+              noDataText="Labels.homeFeed.NoPandingInvites"
+              noDataIcon={<NoPendingGames />}
+            />
+          }
         />
     </CommonSafeAreaView>
   );

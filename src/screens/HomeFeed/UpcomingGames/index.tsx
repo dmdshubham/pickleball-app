@@ -9,6 +9,8 @@ import globalStyles from '@styles/globalStyles';
 import { CountInt, HOME_CARD_WIDTH, Spacing, windowWidth } from '@constants/common';
 import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { styles } from './styles';
+import NoGameComponent from '@components/NoGameComponent';
+import { NoScheduledGame } from '@assets/images';
 
 // 70% of window width for the GameItem, remaining is for padding and vertical line
 export const SEPARATOR_WIDTH = 8;
@@ -42,7 +44,12 @@ const GameList: React.FC = () => {
         snapToAlignment="start"
         decelerationRate="fast"
         contentContainerStyle={styles.contentContainer}
-        // ListEmptyComponent={<FreeGameView />}
+        ListEmptyComponent={
+          <NoGameComponent 
+            noDataText="Labels.homeFeed.NoScheduledGames"
+            noDataIcon={<NoScheduledGame />}
+          />
+        }
         onScroll={handleScroll}
         onMomentumScrollEnd={event => {
           const newIndex = Math.round(

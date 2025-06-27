@@ -5,6 +5,8 @@ import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import { CountInt } from '@constants/common';
 import {styles} from './styles';
 import { BracketBuilderEnum } from '@enums/ENUM';
+import NoGameComponent from '@components/NoGameComponent';
+import { NoHostedGmaes } from '@assets/images';
 
 const MyHostedGames = () => {
   const {  myPickupGames, fetchMyGames } = useGetMyPickupGames();
@@ -36,6 +38,12 @@ const MyHostedGames = () => {
         keyExtractor={item => item.id}
         contentContainerStyle={styles.contentContainer}
         showsHorizontalScrollIndicator={false}
+        ListEmptyComponent={
+          <NoGameComponent
+            noDataText="Labels.homeFeed.NoHostedGames"
+            noDataIcon={<NoHostedGmaes />}
+          />
+        }
       />
     </View>
   );

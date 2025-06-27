@@ -215,10 +215,10 @@ const HomeFeedNew = () => {
         navigate(screen.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
         break;
       case 'Labels.homeFeed.MyHostedGames':
-        navigate(screen.MY_GAMES); // TODO: This may change if Jason asked for it.
+        navigate(screen.MY_GAMES);
         break;
       case 'Labels.homeFeed.ThreeDaySchedule':
-        navigate(screen.MY_GAMES);
+        navigate(screen.SCHEDULE);
         break;
       default:
         break;
@@ -231,7 +231,7 @@ const HomeFeedNew = () => {
         <FreeGameView />
         <TitleWithShowAll
           title={'Labels.homeFeed.ThreeDaySchedule'}
-          onShowAllPress={() => onShowAllPress('Labels.homeFeed.MyHostedGames')}
+          onShowAllPress={() => onShowAllPress('Labels.homeFeed.ThreeDaySchedule')}
         />
         <GameList />
         <TitleWithShowAll

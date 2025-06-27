@@ -30,6 +30,7 @@ export const Buttons = {
   EDIT_GROUP: 'Edit Group',
   DELETE_GROUP: 'Delete Group',
   NEW_GAME: 'New game',
+  CREATE_GAME: 'Create a game',
   EXPLORE_APP: 'Explore the app',
   REGISTER_NOW: 'Register Now',
   ADD_COURT: 'Add a court',
@@ -397,6 +398,9 @@ export const Labels = {
     MyPendingInvites: 'My Pending Invites',
     Host: 'Host',
     ShowAll: 'Show All',
+    NoScheduledGames: 'No games scheduled yet.',
+    NoHostedGames: 'You haven\'t hosted any games yet.',
+    NoPandingInvites: 'No pending invites right now.',
   },
   availability: {
     Availability_Header: 'When do you play?',
