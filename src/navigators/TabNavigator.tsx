@@ -121,7 +121,7 @@ const TabNavigator = () => {
               style={styles.renderCircleStyle}
               onPress={() => dispatch(setShowActionSheet(!showActionSheet))}>
               {showActionSheet ? (
-                <ActionCloseIcon />
+                <ActionCloseIcon pathFill={theme.colors.background} />
               ) : (
                 <TabThirdIconWhite color={theme.colors.background} />
               )}
