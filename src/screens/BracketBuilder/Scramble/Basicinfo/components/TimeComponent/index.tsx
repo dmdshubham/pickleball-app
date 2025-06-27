@@ -129,7 +129,7 @@ const TimeComponent = ({
           setValue={val => {
             handleTimeZone(val);
           }}
-          placeholder={t('Labels.scramble.select')}
+          placeholder={t('Labels.onboarding.timezone')}
           dropDownStyle={styles.dropDownStyle}
           placeholderStyle={styles.placeholderStyle}
           selectedTextStyle={styles.placeholderStyle}
