@@ -1279,7 +1279,8 @@
     "FIND_GAME": "Find games",
     "CREATE_GAROUP": "Create a Private Group",
     "CREATE_GAME": "Create a pickup game",
-    "EXPLORE_FREINDS": "Find new friends"
+    "EXPLORE_FREINDS": "Find new friends",
+    "RECORD_GAME_RESULTS": "Record Game Results"
   },
   "Affirmatives": {
     "YES": "yes",
