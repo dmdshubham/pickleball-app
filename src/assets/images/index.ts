@@ -157,6 +157,9 @@ import { SkinnySinglesBat } from './skinnySinglesBat';
 import { ErrorImageIcon } from './error';
 import { ActionCloseIcon } from './actionClose';
 import CrownHostIcon from './crownHostIcon';
+import NoHostedGmaes from './noHostedGmaes';
+import NoScheduledGame from './noScheduledGame';
+import NoPendingGames from './noPendingGames';
 
 export {
   ProfileEdit,
@@ -317,8 +320,10 @@ export {
   SkinnySinglesBat,
   ErrorImageIcon,
   ActionCloseIcon,
-  CrownHostIcon
-
+  CrownHostIcon,
+  NoHostedGmaes,
+  NoScheduledGame,
+  NoPendingGames,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
