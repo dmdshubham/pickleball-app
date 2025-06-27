@@ -381,8 +381,8 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontWeight: FontWeight.medium,
     },
     secondaryText: {
-      fontFamily: Fonts.sfProRegular,
-      fontSize: FontSizes.fontSmall2,
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontSmall4,
       color: theme.colors.text,
       lineHeight: Spacing.medium4,
     },
@@ -616,7 +616,7 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: HOME_CARD_WIDTH,
     },
     fullScreenCardStyle: {
-      width: HOME_CARD_FULL_WIDTH
+      width: HOME_CARD_FULL_WIDTH,
     },
     cardBorder: {
       borderWidth: BorderWidth.extraSmall03,
@@ -648,5 +648,8 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: Spacing.xSmall1,
       backgroundColor: Color.textLight,
       marginVertical: Spacing.small4,
+    },
+    marginBottom18: {
+      marginBottom: Spacing.large1,
     },
   });

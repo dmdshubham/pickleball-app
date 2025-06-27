@@ -3,11 +3,12 @@ import { View } from 'react-native';
 import Text from '@components/Text';
 import { ArrowDown, ArrowUp, CheckCircle } from '@assets/images';
 import { Dropdown } from 'react-native-element-dropdown';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { CustomDropDownProps, DropDownDataProps } from './types';
-import { IconSize } from '@constants/common';
+import { Color, IconSize } from '@constants/common';
 import InfoCircle from '@assets/images/info-circle';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const CustomeDropDown = ({
   data,
@@ -26,11 +27,18 @@ const CustomeDropDown = ({
   ...rest
 }: CustomDropDownProps) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const renderItem = (item: DropDownDataProps) => {
     return (
       <View style={[styles.items, itemContainer]}>
         <Text content={item.label} style={styles.listTextStyle} />
-        {value === item?.value && <CheckCircle />}
+        {value === item?.value && (
+          <CheckCircle
+            pathStroke={!theme.dark ? Color.white : null}
+            rectFill={!theme.dark ? Color.iris : null}
+          />
+        )}
       </View>
     );
   };
@@ -62,9 +70,17 @@ const CustomeDropDown = ({
         }}
         renderRightIcon={visible =>
           visible ? (
-            <ArrowUp height={iconSize} width={iconSize} />
+            <ArrowUp
+              color={theme.colors.text}
+              height={iconSize}
+              width={iconSize}
+            />
           ) : (
-            <ArrowDown height={iconSize} width={iconSize} />
+            <ArrowDown
+              color={theme.colors.text}
+              height={iconSize}
+              width={iconSize}
+            />
           )
         }
         renderItem={renderItem}
