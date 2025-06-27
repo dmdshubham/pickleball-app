@@ -26,7 +26,6 @@ import { homeFeedTabs } from '../../data/DummyDataList';
 import FreeGameView from './UpcomingGames/CreateNewGameView';
 import HomeAdBanner from './HomeAdBanner';
 import AdvertiseView from './AdvertiseView';
-import TitleWithShowAll from './NearbyTab/components/TitleWithShowAll';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import GamePendingInvites from './GamePendingInvites';
 import GameList from './UpcomingGames';
@@ -209,44 +208,14 @@ const HomeFeedNew = () => {
     }
   };
 
-  const onShowAllPress = (title: string) => {
-    switch (title) {
-      case 'Labels.homeFeed.MyPendingInvites':
-        navigate(screen.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
-        break;
-      case 'Labels.homeFeed.MyHostedGames':
-        navigate(screen.MY_GAMES);
-        break;
-      case 'Labels.homeFeed.ThreeDaySchedule':
-        navigate(screen.SCHEDULE);
-        break;
-      default:
-        break;
-    }
-  };
-
   const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     return (
       <View style={styles.homeContainer}>
         <FreeGameView />
-        <TitleWithShowAll
-          title={'Labels.homeFeed.ThreeDaySchedule'}
-          onShowAllPress={() => onShowAllPress('Labels.homeFeed.ThreeDaySchedule')}
-        />
         <GameList />
-        <TitleWithShowAll
-          title={'Labels.homeFeed.MyHostedGames'}
-          onShowAllPress={() => onShowAllPress('Labels.homeFeed.MyHostedGames')}
-        />
         <MyHostedGames />
         <HomeAdBanner />
         <AdvertiseView />
-        <TitleWithShowAll
-          title={'Labels.homeFeed.MyPendingInvites'}
-          onShowAllPress={() =>
-            onShowAllPress('Labels.homeFeed.MyPendingInvites')
-          }
-        />
         <GamePendingInvites />
         <View style={styles.bottomView} />
       </View>

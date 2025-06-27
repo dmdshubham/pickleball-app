@@ -8,6 +8,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 const TitleWithShowAll: React.FC<TitleWithShowAllProps> = ({
   title,
   onShowAllPress,
+  showButton = true,
 }) => {
   const { themeMode, setThemeMode, theme } = useTheme();
   const styles = createStyles(theme);
@@ -15,9 +16,11 @@ const TitleWithShowAll: React.FC<TitleWithShowAllProps> = ({
   return (
     <View style={styles.container}>
       <Text content={title} style={styles.title} />
-      <TouchableOpacity onPress={onShowAllPress}>
-        <Text content={'Labels.homeFeed.ShowAll'} style={styles.showAll} />
-      </TouchableOpacity>
+      {showButton ? (
+        <TouchableOpacity onPress={onShowAllPress}>
+          <Text content={'Labels.homeFeed.ShowAll'} style={styles.showAll} />
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 };
