@@ -209,14 +209,20 @@ const CourtsInfo = () => {
         title={'Buttons.BACK'}
         rightElement={
           isShareEnable && (
-            <ShareIconNew width={Width.width20} height={Height.height20} />
+            <View style={styles.iconBg}>
+              <ShareIconNew
+                color={theme.colors.textInActive}
+                width={Width.width20}
+                height={Height.height20}
+              />
+            </View>
           )
         }
         onPressRightText={handleShare}
         otherElement={
           (isEditEnable || hasUnlimitedAccess) && (
-            <View style={styles.editCourtIcon}>
-              <CourtEdit />
+            <View style={[styles.editCourtIcon, styles.iconBg]}>
+              <CourtEdit colors={theme.colors.textInActive} />
             </View>
           )
         }

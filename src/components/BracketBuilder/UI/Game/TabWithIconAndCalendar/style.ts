@@ -56,13 +56,13 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderColor: theme.colors.primary,
     },
     tabLabel: {
-      color: Color.white,
+      color: theme.colors.text,
       fontSize: FontSizes.fontSmall2,
       fontFamily: Fonts.workSansMedium,
       paddingTop: Spacing.small3,
     },
     activeTabLabel: {
-      color: Color.chineseBlack,
+      color: theme.colors.textInActive,
     },
     rowContainerStyle: {
       flexDirection: FlexDirection.row,

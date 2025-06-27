@@ -13,9 +13,9 @@ const CheckMarkLime = ({ strokColor, ...props }: CheckmarkLineProps) => {
           id="Vector-17"
           d="M1 5.5L5.667 10L15 1"
           stroke={strokColor}
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </G>
     </Svg>
