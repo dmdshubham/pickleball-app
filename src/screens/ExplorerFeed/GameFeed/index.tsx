@@ -260,7 +260,9 @@ const GameFeed = () => {
 
   const { t } = useTranslation();
 
-  const { isLoading: isLocationFetching } = useFetchLocation({});
+  const { isLoading: isLocationFetching } = useFetchLocation({
+     setLocation,
+   });
 
   const handleGoToSetting = async () => {
     try {
@@ -401,7 +403,7 @@ const GameFeed = () => {
         setIsLocationSelected={setIsLocationSelected}
       />
 
-      {!location?.latitude && !isLocationFetching ? (
+      {!location?.latitude && !isLocationFetching && !hasPermission ? (
         <View style={styles.accessLocationContainer}>
           <LocationDeniedView
             handleGoToSetting={handleGoToSetting}
@@ -421,16 +423,6 @@ const GameFeed = () => {
               <View style={globalStyles.marginTop24} />
               {isListView ? listViewContent() : mapViewContent()}
             </>
-          )}
-
-          {!location?.latitude && !isLocationFetching && (
-            <View style={styles.accessLocationContainer}>
-              <LocationDeniedView
-                handleGoToSetting={handleGoToSetting}
-                buttonLabel={t('Labels.exploreScreen.AllowAccess')}
-                title={t('Labels.exploreScreen.NoLocationGameText')}
-              />
-            </View>
           )}
         </>
       )}

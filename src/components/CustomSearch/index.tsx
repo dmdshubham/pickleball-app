@@ -65,10 +65,11 @@ const CustomSearch = ({
   );
 
   const handleClear = async () => {
-    setInputText('');
-    setSearchText && setSearchText('');
-    setIsLocationSelected(false);
-    googlePlacesRef.current?.setAddressText('');
+  setInputText('');
+  setSearchText && setSearchText('');
+  setIsLocationSelected(false);
+  googlePlacesRef.current?.setAddressText('');
+  if (location?.latitude && location?.longitude) {
     const currentLocation = {
       geometry: {
         location: {
@@ -78,8 +79,9 @@ const CustomSearch = ({
       },
     };
     handleLocationSelect(currentLocation);
-    onClearSearch && onClearSearch();
-  };
+  }
+  onClearSearch && onClearSearch();
+};
 
   const renderHeaderSearch = () => {
     const googlePlacesAutocomplete = (
