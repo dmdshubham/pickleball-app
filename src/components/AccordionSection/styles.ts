@@ -22,7 +22,6 @@ export const styles = StyleSheet.create({
   },
   checkboxLabel: {
     fontSize: Spacing.medium4,
-    color: Color.white,
   },
   radioButton: {
     width: Width.width24,
@@ -48,7 +47,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.arcticLime,
   },
    sectionBlockTitleText: {
-      color: Color.white,
+      // color: Color.white,
       fontWeight: FontWeight.medium,
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.workSansMedium,

@@ -129,7 +129,6 @@ export const styles = StyleSheet.create({
   },
   label: {
     marginBottom: Spacing.small3,
-    color: Color.white,
     fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.workSansMedium,
   },
@@ -146,7 +145,6 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.medium2,
   },
   normalText: {
-    color: Color.white,
     fontSize: FontSizes.fontMedium1,
     fontWeight:FontWeight.medium,
     lineHeight: Spacing.large3,

@@ -39,7 +39,6 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
   activeIconColor = Color.arcticLime,
   inactiveIconColor = Color.lightGrey,
   selected = {},
-  textColor = Color.white,
 }) => {
   const [radioData, setRadioData] = useState<RadioButtonData[]>(
     data.map(item => ({ ...item, isSelected: item.isSelected || false })),
@@ -140,12 +139,10 @@ const styles = StyleSheet.create({
 
   // Shared Styles
   label: {
-    color: Color.white,
     fontSize: FontSizes.fontMedium1,
     fontWeight: FontWeight.medium,
   },
   description: {
-    color: Color.white,
     fontSize: FontSizes.fontSmall4,
     marginTop: Spacing.small3,
   },
