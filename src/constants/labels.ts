@@ -9,7 +9,7 @@ export const Buttons = {
   OPEN_EMAIL_LINK: 'Open Email',
   SIGN_UP: 'Sign Up',
   LOGIN: 'Login',
-  EXPLORE_PICKLEBALL_GO: 'Explore PickleballGo',
+  EXPLORE_PICKLEBALL_GO: 'Explore Game Maker',
   CANCEL: 'Cancel',
   NEXT: 'Next',
   BACK: 'Back',
@@ -108,10 +108,10 @@ export const Placeholders = {
 export const Labels = {
   common: {
     Email: 'Email',
-    Account_Exist: 'Already have a Pickleball.com account? Log in',
+    Account_Exist: 'Already have a gamemaker.com account? Log in',
     Log_In: 'Log in',
     Sign_Up: 'Sign up',
-    Pickleball_Url: 'Pickleball.com',
+    Pickleball_Url: 'gamemaker.com',
     Password: 'Password',
     Do_Later: 'Do this later',
     Open: 'Open',
@@ -126,7 +126,7 @@ export const Labels = {
     goodAfternoon: 'Good afternoon',
     goodEvening: 'Good evening',
     termsAndCondition: [
-      'By checking this box, you agree to receive text messages for notifications, alerts, and general communication purposes including promotions from Pickleball Inc products. By checking this box you also agree to our ',
+      'By checking this box, you agree to receive text messages for notifications, alerts, and general communication purposes including promotions from Game Maker Inc products. By checking this box you also agree to our ',
       {
         title: 'Terms of Use',
         url: Links.Term_Condition_Url,
@@ -136,17 +136,17 @@ export const Labels = {
         title: 'Privacy Policy.',
         url: Links.Privacy_Policy_Url,
       },
-      ' Consent is not a condition for using any of Pickleball Inc products. Msg frequency varies. Msg and data rates may apply. You can reply type HELP for help and STOP to cancel.',
+      ' Consent is not a condition for using any of Game Maker Inc products. Msg frequency varies. Msg and data rates may apply. You can reply type HELP for help and STOP to cancel.',
     ],
   },
   authentication: {
     Get_Started: 'Let’s get started',
     Signup_Email_Note:
-      'Enter your email to sign up for your Pickleball.com account.',
-    Log_In_Note: 'Enter your email to login to your Pickleball.com account.',
-    Dont_Have_Account: 'Don’t have a Pickleball.com account? Sign up',
+      'Enter your email to sign up for your gamemaker.com account.',
+    Log_In_Note: 'Enter your email to login to your gamemaker.com account.',
+    Dont_Have_Account: 'Don’t have a gamemaker.com account? Sign up',
     Account_Exist_I: 'You already have an account',
-    Account_Exist_II: 'We found an existing Pickleball.com account for:',
+    Account_Exist_II: 'We found an existing gamemaker.com account for:',
     Email_Link_Note:
       'We’ve sent you an email with a link to login. Alternatively, you can create a new account with a different email.',
     No_Email_Link: 'Didn’t receive a link? Resend',
@@ -157,20 +157,20 @@ export const Labels = {
     Confirm_Password: 'Confirm Password',
     Welcome: 'Welcome!',
     Account_Created:
-      'Your Pickleball.com account was created, now it’s time to setup your profile.',
+      'Your gamemaker.com account was created, now it’s time to setup your profile.',
     Enter_Password_Note:
       'Enter your password or get a link sent to your email to sign in.',
     Reset_Password_Note: 'Forgot your password? Reset password',
     Reset_Password: 'Reset password',
     Welcome_User: 'Welcome',
     Login_Success_Note:
-      'Your Pickleball.com account was successfully linked to PickleballGo.',
+      'Your gamemaker.com account was successfully linked to Game Maker.',
     Welcome_to: 'Welcome to',
     Welcome_Note:
-      'Login with an existing Pickleball.com account or sign up for a new account.',
+      'Login with an existing gamemaker.com account or sign up for a new account.',
     Error_Message: "Your passwords don't match.",
     Password_Length_Error: 'Your password must be at least 8 characters long',
-    Welcome_Footer: 'PickleballGo is powered by Pickleball.com',
+    Welcome_Footer: 'Game Maker is powered by gamemaker.com',
     Go_To_Login_Message:
       'We have sent a verification email to your email address. Please check your inbox, click on the verification link, and complete the login process.',
   },
@@ -181,7 +181,7 @@ export const Labels = {
     Nick_Name: 'Nickname',
     Middle_Name: 'Middle Name',
     This_Will_Be_Your_PickleballGo_Handle:
-      'This will be your PickleballGo handle.',
+      'This will be your Game Maker handle.',
     Cancel: 'Cancel',
     Next: 'Next',
     Put_A_face_To_Your_Name: 'Put a face to your name',
@@ -204,7 +204,7 @@ export const Labels = {
     Game_Category_Doubles: 'Doubles',
     Game_Category_Other: 'Other',
     dialogContent:
-      'A form of singles in pickleball that divides the playing court in half.', //TODO: this is dummy content and need to replace it with actual one
+      'A form of singles in game maker that divides the playing court in half.', //TODO: this is dummy content and need to replace it with actual one
     Allow_Access_To_Your_Location: 'Allow access to your location',
     Without_Location_Access:
       'Without location access the app will be very limited.',
@@ -238,7 +238,7 @@ export const Labels = {
     ZIP: 'Zip',
   },
   ratings: {
-    Rating_Header: 'Connect \nPickleballGo to \nDUPR',
+    Rating_Header: 'Connect \nGame Maker to \nDUPR',
     Rating_Header_Success: 'Connected to DUPR',
     DUPR_Rating: 'DUPR Rating',
     Powered_By_DUPR: 'Powered by DUPR',
@@ -247,7 +247,7 @@ export const Labels = {
     Rate_Yourself: 'Rate yourself',
     No_Dupr_Account: 'Don’t have a DUPR account?',
     Rate_Yourself_Sub_Heading:
-      'Not an issue! You can still match games in PickleballGo without a DUPR ID, but to help us create the optimal matchups, sign up for DUPR here - completely free.',
+      'Not an issue! You can still match games in Game Maker without a DUPR ID, but to help us create the optimal matchups, sign up for DUPR here - completely free.',
     Singles: 'Singles',
     Doubles: 'Doubles',
     Skinny_Singles: 'Skinny Singles',
@@ -259,11 +259,11 @@ export const Labels = {
     Expert: 'Expert',
     Pro: 'Pro',
     Novice_Note:
-      'You’re just starting out and have started to understand the basic rules of Pickleball',
+      'You’re just starting out and have started to understand the basic rules of Game Maker',
     Intermediate_Note:
       'You understand the rules and strategy and can sustain a rally using a combination of shots, including dinks and drop shots.',
     Advanced_Note:
-      'You are proficient and adept in all aspects of the game, playing with patience and using advanced pickleball strategies to create opportunities to attack.',
+      'You are proficient and adept in all aspects of the game, playing with patience and using advanced game maker strategies to create opportunities to attack.',
     Expert_Note:
       'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
     Pro_Note:
@@ -272,10 +272,10 @@ export const Labels = {
     DuprLoading: 'Loading DUPR...',
     DuprSync: 'Syncing your data...',
     DuprSyncDesc:
-      'Your DUPR account details are currently syncing with PickleballGo.',
+      'Your DUPR account details are currently syncing with Game Maker.',
     Help: 'Help',
     Dupr_Success_Msg: 'Your DUPR account has connected successfully!',
-    Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.',
+    Setup_Ac_Note: 'Now you can continue to set up your Game Maker account.',
     Here: 'here',
   },
   exploreScreen: {
@@ -489,7 +489,7 @@ export const Labels = {
     addNewGroup: 'Add a new group',
     editGroup: 'Edit group',
     groupPhoto: 'Group Photo',
-    yourPickleballRating: 'Your Pickleball Rating',
+    yourPickleballRating: 'Your Game Maker Rating',
     yourCourts: 'Your Courts',
     yourAvailability: 'Your Availability',
     account: 'Account',
@@ -501,7 +501,7 @@ export const Labels = {
     notConnected: 'Not Connected',
     startImportingContacts: 'Start importing contacts',
     addStudentNote:
-      'Please add your student email address to be added to your University’s Pickleball group.',
+      'Please add your student email address to be added to your University’s Game Maker group.',
     updateYourProfile: 'Update your profile here.',
     logout: 'Logout',
     login: 'Login',
@@ -716,14 +716,14 @@ export const Labels = {
   contacts: {
     findFriends: 'Find your friends and follow to play',
     syncContactsDesc:
-      'Sync your contacts to find friends on PickleballGo, private message, create groups and challenge to games',
+      'Sync your contacts to find friends on Game Maker, private message, create groups and challenge to games',
     contactsUploadedToServer:
-      'Your contacts are uploaded to PickleballGo servers and temporarly processed to help you find friends. Your contacts are never shared with third parties. Learn more on our Privacy Policy.',
+      'Your contacts are uploaded to Game Maker servers and temporarly processed to help you find friends. Your contacts are never shared with third parties. Learn more on our Privacy Policy.',
     skip: 'Skip',
     follow: 'Follow',
     playPickleball: 'Let’s play pickleball!',
     excellent: 'Excellent! ',
-    alreadyMemberPickleball: ' of your friends are already on PickleballGo.',
+    alreadyMemberPickleball: ' of your friends are already on Game Maker.',
     searchPlayers: 'Search by players',
     suggested: 'Suggested',
     othersToFollow: 'Others people to follow',
@@ -769,7 +769,7 @@ export const Labels = {
   scramble: {
     scrambleTitle: 'Scramble',
     scrambleInfoDesc:
-      'Enter the details to set up your new pickleball tournament!',
+      'Enter the details to set up your new game maker tournament!',
     eventName: 'Event Name',
     enterEventName: 'enter event name',
     ageRange: 'Age range',
