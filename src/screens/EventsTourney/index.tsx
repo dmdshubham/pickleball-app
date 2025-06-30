@@ -30,7 +30,7 @@ const EventsTourney = ({
 
   const renderList = ({ item }: { item: DropdownItemProps }) => {
     if (item?.id === CountString.count1) {
-      return <EventTourneyList />;
+      return <EventTourneyList selectedItem={selectedOption} />;
     } else {
       return <EventLeagueList selectedItem={selectedOption} />;
     }

@@ -9,24 +9,20 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Links } from '@constants/links';
 import { dealHeader } from '@screens/HomeFeed/DealsListing';
 import PickleballTourney from '@assets/images/pickleballTourney';
-import { CountInt } from '@constants/common';
+import { CountInt, CountString } from '@constants/common';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import { getCurrentPosition } from '@utils/commonUtils';
+import { getCurrentPosition, handleGoToSetting } from '@utils/commonUtils';
 import LocationDeniedView from '@components/LocationDeniedView';
-import DeviceInfo from 'react-native-device-info';
-import { isiOS } from '@constants/platform';
-import {
-  OPEN_APP_SETTINGS,
-  OPEN_LOCATION_SETTINGS,
-} from '@constants/settingConstants';
-import { openSettings } from 'react-native-permissions';
-import { sentryCaptureException } from '@analytics/sentryAnalytics';
-import { sentryEvents } from '@analytics/sentryEvents';
 import { t } from 'i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { DropdownItemProps } from '@components/CustomDropdown/Types';
 
-export const EventTourneyList = () => {
+export const EventTourneyList = ({
+  selectedItem,
+}: {
+  selectedItem: DropdownItemProps;
+}) => {
   const { tourneyList, loading, getEventsTourneyList, setEventsTourney } =
     useGetEventsTourney();
 
@@ -61,24 +57,14 @@ export const EventTourneyList = () => {
   const searchTournament = () => {
     Linking.openURL(Links.SEARCH_TOURNAMENT_URL);
   };
-  const handleGoToSetting = async () => {
-    try {
-      const enabled = await DeviceInfo.isLocationEnabled();
-      if (isiOS) {
-        if (enabled) {
-          Linking.openURL(OPEN_APP_SETTINGS);
-        } else {
-          Linking.openURL(OPEN_LOCATION_SETTINGS);
-        }
-      } else {
-        if (enabled) {
-          openSettings();
-        } else {
-          Linking.openSettings().catch(() => {});
-        }
-      }
-    } catch (error) {
-      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
+
+  const getLocationAccessTitle = () => {
+    if (selectedItem?.id === CountString.count2) {
+      return t('Labels.exploreScreen.NoLocationLeaguesNearText');
+    } else if (selectedItem?.id === CountString.count3) {
+      return t('Labels.exploreScreen.NoLocationTeamLeaguesNearText');
+    } else {
+      return t('Labels.exploreScreen.NoLocationEventsNearText');
     }
   };
 
@@ -89,7 +75,7 @@ export const EventTourneyList = () => {
           <LocationDeniedView
             handleGoToSetting={handleGoToSetting}
             buttonLabel={t('Labels.exploreScreen.AllowAccess')}
-            title={t('Labels.exploreScreen.NoLocationGameText')}
+            title={getLocationAccessTitle()}
           />
         </View>
       ) : (

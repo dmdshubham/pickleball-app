@@ -5,7 +5,7 @@ import Text from '@components/Text';
 import ListItem from './ListItem';
 import { CourtListingProps } from './Types/types';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
-import { Color, LoaderSize, PointValue } from '@constants/common';
+import { Color, PointValue } from '@constants/common';
 import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
 import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
@@ -17,7 +17,6 @@ import PaginationFooter from '@components/PaginationFooter';
 import { RootState } from '@redux/store';
 import { Court } from '../SelectCourtsTimeView/Types/types';
 import { FlatList } from 'react-native-gesture-handler';
-import EmptyListComponent from './EmptyListComponent';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import NoLocationCourt from '@assets/images/noLocationCourt';
 import LocationDeniedView from '@components/LocationDeniedView';
@@ -190,7 +189,8 @@ const AddCourt = ({
                   <NoLocationCourt />
                   <LocationDeniedView
                     handleGoToSetting={() => {
-                      handleGoToSetting(), handleClose();
+                      handleGoToSetting();
+                      handleClose ? handleClose() : null;
                     }}
                     buttonLabel={t('Labels.exploreScreen.AllowAccess')}
                     title={t('Labels.exploreScreen.NoLocationCourtText')}
