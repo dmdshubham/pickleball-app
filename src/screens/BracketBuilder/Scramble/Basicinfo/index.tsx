@@ -32,7 +32,6 @@ import { goBack, navigate, pop } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
   kotcDuprBracketTypeData,
-  maxPlayerData,
   roundRobinBracketTypeDummyData,
   roundRobinMaxPlayerData,
   scrambleEndRepeatDummyData,
@@ -47,10 +46,7 @@ import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
 import { GAME_DETAILS, MY_GAMES } from '@constants/screens';
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import {
-  bracketBuilderStyles,
-  createAndPlayStyles,
-} from '@screens/BracketBuilder/styles';
+import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
 import {
   CrossIcon,
   DeleteTrashIcon,
@@ -1231,14 +1227,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         containerStyle={createAndPlayStyles.locationBottomSheet}
         onClose={() => setShowLocations(false)}
         visible={showLocations}>
-        <View style={bracketBuilderStyles.listHeaderContainerStyle}>
+        <View style={styles.listHeaderContainerStyle}>
           <Text
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontLarge2}
             content={'Labels.brackets.selectLocation'}
           />
           <TouchableOpacity
-            style={bracketBuilderStyles.popupHeaderCrossIcon}
+            style={styles.popupHeaderCrossIcon}
             activeOpacity={Opacity.opacity7}
             onPress={() => setShowLocations(false)}>
             <CrossIcon />
