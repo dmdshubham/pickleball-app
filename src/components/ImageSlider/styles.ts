@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
     image: {
-      width: windowWidth - Spacing.xxxLarge3,
+      width: windowWidth - Spacing.xLarge3,
       height: Height.height314 ,
       resizeMode: ResizeMode.cover,
     },
