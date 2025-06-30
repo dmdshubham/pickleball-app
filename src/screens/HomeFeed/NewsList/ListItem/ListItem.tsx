@@ -2,9 +2,9 @@ import React from 'react';
 import { View, Image } from 'react-native';
 import { createStyles } from './styles';
 import Text from '@components/Text';
-import { CountInt, Fonts, FontSizes, ResizeMode } from '@constants/common';
+import { CountInt, ResizeMode } from '@constants/common';
 import { ListItemProps } from '../Types/types';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { timeAgo, getAssetsFullUrl } from '@utils/commonUtils';
 import { ClockTime } from '@assets/images';
 import TouchableOpacity from '@components/Touchable';
@@ -12,6 +12,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ListItem = ({ item, onNewsPress, isLargeView }: ListItemProps) => {
   const { theme } = useTheme();
+  const globalStyles =   commonStyles(theme);
 
   const styles = createStyles(theme);
   return (
