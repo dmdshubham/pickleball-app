@@ -2,7 +2,7 @@ import InputBox from './InputBox';
 import { View } from 'react-native';
 import { Length, Percentages } from '@constants/common';
 import { KeyboardType } from '@enums/ENUM';
-import { styles } from '../styles';
+import { createStyles } from '../styles';
 import { useCallback } from 'react';
 import { countryPhoneLengthArr } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
@@ -10,6 +10,7 @@ import { isvalidPhone } from '@utils/commonUtils';
 import InfoCircle from '@assets/images/info-circle';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const InputPhone = ({
   phoneNumberVal,
@@ -23,6 +24,9 @@ const InputPhone = ({
   setPhoneNumberVal: (phoneNumberVal: string) => void;
   error: string | null;
 }) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   const { t } = useTranslation();
   const getMaxNumberLength = useCallback(
     (code: string) => {

@@ -133,12 +133,8 @@ const ManageCourt = () => {
   return (
     <CommonSafeAreaView style={styles.mainContainer}>
       <ActivityIndicatorComponent visible={loading || isCourtCountChecking} />
-      <Header
-        goBack={handleBack}
-        title={'Buttons.BACK'}
-        containerStyle={globalStyles.backgroundColorChineseBlack}
-      />
-      <View style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
+      <Header goBack={handleBack} title={'Buttons.BACK'} />
+      <View style={[globalStyles.flex1]}>
         <View style={styles.subContainer}>
           <SearchBar
             searchText={currentSearchText}
@@ -163,44 +159,44 @@ const ManageCourt = () => {
                 text: t('Labels.exploreScreen.AddCourt'),
                 onPress: addCourtPress,
                 style: {
-                  color: Color.arcticLime,
-                }}
-            
-          ]}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontMedium1}
-          style={globalStyles.header3}
-        />
-      </View>
-      <View style={styles.listView}>
-        <FlatList
-          data={filteredData ?? []}
-          onEndReachedThreshold={PointValue.point5}
-          onEndReached={handleLoadMore}
-          showsVerticalScrollIndicator={false}
-          keyExtractor={(item, index) => `${item?.court_id}-${index}`}
-          scrollEnabled
-          nestedScrollEnabled
-          scrollEventThrottle={isiOS ? Timeout.Timeout700 : CountInt.count0}
-          onMomentumScrollBegin={resetMomentumFlag}
-          ListEmptyComponent={
-            <View>
-              {!loading && (
-                <EmptyCourt title={t('Labels.exploreScreen.EmptyCourt')} />
-              )}
-            </View>
-          }
-          renderItem={({ item }) => (
-            <ListItem
-              item={item}
-              routeFrom={screens.MANAGE_COURT}
-              isBack={false}
-              isEditIcon={true}
-            />
-          )}
-          ListFooterComponent={loadingMore ? <PaginationFooter /> : null}
-        />
-      </View>
+                  color: theme.colors.primary,
+                },
+              },
+            ]}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            style={globalStyles.header3}
+          />
+        </View>
+        <View style={styles.listView}>
+          <FlatList
+            data={filteredData ?? []}
+            onEndReachedThreshold={PointValue.point5}
+            onEndReached={handleLoadMore}
+            showsVerticalScrollIndicator={false}
+            keyExtractor={(item, index) => `${item?.court_id}-${index}`}
+            scrollEnabled
+            nestedScrollEnabled
+            scrollEventThrottle={isiOS ? Timeout.Timeout700 : CountInt.count0}
+            onMomentumScrollBegin={resetMomentumFlag}
+            ListEmptyComponent={
+              <View>
+                {!loading && (
+                  <EmptyCourt title={t('Labels.exploreScreen.EmptyCourt')} />
+                )}
+              </View>
+            }
+            renderItem={({ item }) => (
+              <ListItem
+                item={item}
+                routeFrom={screens.MANAGE_COURT}
+                isBack={false}
+                isEditIcon={true}
+              />
+            )}
+            ListFooterComponent={loadingMore ? <PaginationFooter /> : null}
+          />
+        </View>
       </View>
     </CommonSafeAreaView>
   );

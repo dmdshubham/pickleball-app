@@ -20,7 +20,6 @@ const AvailabilitySet = () => {
   const navigation = useNavigation<NavigationProp>();
   const route = useRoute();
   const { selectedCourts, selectedTimes } = route.params;
-  console.log('selectedCourts', selectedCourts);
 
   return (
     <ImageBackground startShadow={Opacity.opacity1} image={AVAILABILITY_IMAGE}>

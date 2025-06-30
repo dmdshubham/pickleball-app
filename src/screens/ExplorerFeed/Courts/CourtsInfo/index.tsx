@@ -167,10 +167,12 @@ const CourtsInfo = () => {
     const shareLink = async () => {
       if (shareUrl) {
         const clubOrCourt = `${isClub ? 'club' : 'court'}`;
-        const baseMessage =  `${t('ShareTexts.shareCourt', { userName: userName })}`
-        const courtSpecificMessage = isCourtPublic ? courtName : `${t('ShareTexts.sharePrivateCourt')} ${clubOrCourt}`
+        const baseMessage = `${t('ShareTexts.shareCourt', { userName: userName })}`;
+        const courtSpecificMessage = isCourtPublic
+          ? courtName
+          : `${t('ShareTexts.sharePrivateCourt')} ${clubOrCourt}`;
         let shareMessageWithLink = `${baseMessage} ${courtSpecificMessage}\n`;
-        if(isAndroid) {
+        if (isAndroid) {
           shareMessageWithLink += shareUrl;
         }
         try {
@@ -207,14 +209,20 @@ const CourtsInfo = () => {
         title={'Buttons.BACK'}
         rightElement={
           isShareEnable && (
-            <ShareIconNew width={Width.width20} height={Height.height20} />
+            <View style={styles.iconBg}>
+              <ShareIconNew
+                color={theme.colors.textInActive}
+                width={Width.width20}
+                height={Height.height20}
+              />
+            </View>
           )
         }
         onPressRightText={handleShare}
         otherElement={
           (isEditEnable || hasUnlimitedAccess) && (
-            <View style={styles.editCourtIcon}>
-              <CourtEdit />
+            <View style={[styles.editCourtIcon, styles.iconBg]}>
+              <CourtEdit colors={theme.colors.textInActive} />
             </View>
           )
         }
@@ -224,7 +232,6 @@ const CourtsInfo = () => {
             params: { isEdit: true, courtId: courtId, routeFrom: routeFrom },
           });
         }}
-        containerStyle={globalStyles.backgroundColorChineseBlack}
       />
 
       <View style={styles.tabContainer}>

@@ -77,7 +77,6 @@ const HomeFeed = () => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
 
-
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
     amplitudeTrackEvent(`${itemName} clicked`, userProps, {
@@ -157,9 +156,9 @@ const HomeFeed = () => {
       case showGuestModal:
         return <SignUpModal handleClose={() => setShowGuestModal(false)} />;
       default:
-        // return (  // Uncomment this line to use the new HomeFeedNew component
-        //   <HomeFeedNew />
-        // )
+        return (
+          <HomeFeedNew />
+        )
         return (
           <View>
             <TopBar

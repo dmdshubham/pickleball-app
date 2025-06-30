@@ -33,7 +33,7 @@ import {
   ToastEnumType,
   Width,
 } from '@constants/common';
-import { toastStyles } from '@styles/globalStyles';
+import { toastThemeStyles } from '@styles/globalStyles';
 import {
   ToastContextType,
   ToastMessage,
@@ -55,6 +55,7 @@ import { SuccessImageIcon } from '@assets/images/SuccessImageIcon';
 import Text from '@components/Text';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { goBack } from './navUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 type ToastRenderType = 'toast' | 'modal';
@@ -210,6 +211,8 @@ export const Toast: React.FC<{
 }> = ({ message, onHide }) => {
   const slideAnim = useRef(new Animated.Value(-Dimension.dimension110)).current;
   const [visible, setVisible] = useState(false);
+  const { theme } = useTheme();
+  const toastStyles = toastThemeStyles(theme);
 
   useEffect(() => {
     if (message) {
@@ -256,13 +259,12 @@ export const Toast: React.FC<{
           <Text
             content={getToastTitle(message.type || ToastEnumType.info)}
             fontSize={rf(FontSizes.fontMedium1)}
-            color={Color.white}
             style={toastStyles.toastTitle}
           />
           <Text
             content={message.message}
             fontSize={rf(FontSizes.fontSmall4)}
-            color={Color.lightWhite}
+            color={theme.colors.subTitle}
             style={toastStyles.toastMessage}
           />
         </View>
@@ -276,6 +278,8 @@ export const ToastModal: React.FC<{
   onHide: () => void;
 }> = ({ message, onHide }) => {
   const fadeAnim = useRef(new Animated.Value(CountInt.count0)).current;
+  const { theme } = useTheme();
+  const toastStyles = toastThemeStyles(theme);
 
   useEffect(() => {
     Animated.timing(fadeAnim, {
@@ -315,7 +319,6 @@ export const ToastModal: React.FC<{
             content={getToastTitle(message.type || ToastEnumType.info)}
             fontSize={FontSizes.fontMedium3}
             fontFamily={Fonts.workSansSemiBold}
-            color={Color.white}
             style={toastStyles.modalTitle}
             lineHeight={Spacing.large3}
           />
@@ -323,7 +326,6 @@ export const ToastModal: React.FC<{
             content={message.message}
             fontSize={FontSizes.fontMedium1}
             fontFamily={Fonts.interRegular}
-            color={Color.white}
             style={toastStyles.modalMessage}
             lineHeight={Spacing.large3}
           />

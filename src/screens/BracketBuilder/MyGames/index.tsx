@@ -72,6 +72,8 @@ import {
 import { Invite } from '@screens/HomeFeed/NewsList/Types/types';
 import globalStyles from '@styles/globalStyles';
 import { checkIcon } from './common';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { createMyGamesStyles } from './styles';
 
 interface GameDayItemProps {
   uuid: string;
@@ -97,6 +99,8 @@ const MyGames = () => {
   const dispatch = useDispatch<AppDispatch>();
   const onEndReachedCalledDuringMomentum = useRef(false);
   const onEndReachedInvitedList = useRef(false);
+  const { theme } = useTheme();
+  const styles = createMyGamesStyles(theme);
   const [selectedTab, setSelectedTab] = useState<string>(
     BracketBuilderEnum.MY_GAMES,
   );
@@ -196,7 +200,7 @@ const MyGames = () => {
     return (
       <View style={gameCardStyles.listEmptyContainer}>
         <Text
-          style={bracketBuilderStyles.noGamesText}
+          style={styles.noGamesText}
           color={Color.lightWhite}
           fontFamily={Fonts.workSansMedium}
           fontSize={rf(FontSizes.fontMedium1)}
@@ -413,20 +417,18 @@ const MyGames = () => {
   const deviceTimezone = moment.tz.guess();
 
   return (
-    <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      <Header
-        titleStyle={bracketBuilderStyles.myGamesTitle}
-        goBack={goBack}
-        title={'Buttons.BACK'}
-        containerStyle={globalStyles.backgroundColorChineseBlack}
-      />
+    <CommonSafeAreaView style={styles.safeArea}>
+      <Header goBack={goBack} title={'Buttons.BACK'} />
       <View
-        style={[globalStyles.backgroundColorJetBlack, { flex: Flex.flex1 }]}>
+        style={[
+          globalStyles.flex1,
+          { backgroundColor: theme.colors.homeBackground },
+        ]}>
         {isFocused && (
           <ActivityIndicatorComponent visible={loading || isLoading} />
         )}
-        <View style={bracketBuilderStyles.myGameContainer}>
-          <View style={bracketBuilderStyles.switchHeaderTab}>
+        <View style={styles.myGameContainer}>
+          <View style={styles.switchHeaderTab}>
             <SwitchHeaderButton
               selected={selectedTab === BracketBuilderEnum.MY_GAMES}
               title={BracketBuilderEnum.MY_GAMES}
@@ -441,7 +443,7 @@ const MyGames = () => {
             />
           </View>
           {selectedTab === BracketBuilderEnum.MY_GAMES ? (
-            <View style={bracketBuilderStyles.topButtonRowContainer}>
+            <View style={styles.topButtonRowContainer}>
               <Button
                 onPress={() => setSelectedGameTab(BracketBuilderEnum.ACTIVE)}
                 title="Buttons.ACTIVE"
@@ -450,28 +452,18 @@ const MyGames = () => {
                     ? ButtonRole.primary
                     : ButtonRole.transparentContainerYellow
                 }
-                color={
-                  selectedGameTab == BracketBuilderEnum.ACTIVE
-                    ? Color.black
-                    : Color.white
-                }
                 width={Percentages.percent48}
               />
               <Button
                 title={'Buttons.PAST'}
                 onPress={() => setSelectedGameTab(BracketBuilderEnum.PAST)}
-                color={
-                  selectedGameTab == BracketBuilderEnum.PAST
-                    ? Color.black
-                    : Color.white
-                }
                 role={
                   selectedGameTab == BracketBuilderEnum.PAST
                     ? ButtonRole.primary
                     : ButtonRole.transparentContainerYellow
                 }
                 width={Percentages.percent48}
-                titleStyle={bracketBuilderStyles.pickDateButtonTextStyle}
+                titleStyle={styles.pickDateButtonTextStyle}
               />
             </View>
           ) : null}
@@ -497,7 +489,7 @@ const MyGames = () => {
                 return loading || isLoading ? null : gameEmptyList();
               }}
               CellRendererComponent={gameCardCellRenderer}
-              contentContainerStyle={bracketBuilderStyles.paddingBottomLarge2}
+              contentContainerStyle={styles.paddingBottomLarge2}
               renderItem={({ item }) => (
                 <GameCard
                   gameTitle={item?.name}
@@ -578,6 +570,7 @@ const MyGames = () => {
               showsVerticalScrollIndicator={false}
               onEndReached={handleLoadMoreInvited}
               onMomentumScrollBegin={resetMomentumInvited}
+              contentContainerStyle={styles.paddingBottomLarge2}
               ListEmptyComponent={() => {
                 return loading || isLoading ? null : gameEmptyList();
               }}

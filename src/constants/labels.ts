@@ -30,6 +30,7 @@ export const Buttons = {
   EDIT_GROUP: 'Edit Group',
   DELETE_GROUP: 'Delete Group',
   NEW_GAME: 'New game',
+  CREATE_GAME: 'Create a game',
   EXPLORE_APP: 'Explore the app',
   REGISTER_NOW: 'Register Now',
   ADD_COURT: 'Add a court',
@@ -396,7 +397,11 @@ export const Labels = {
     ThreeDaySchedule: '3 Day Schedule',
     MyHostedGames: 'My Hosted Games',
     MyPendingInvites: 'My Pending Invites',
+    Host: 'Host',
     ShowAll: 'Show All',
+    NoScheduledGames: 'No games scheduled yet.',
+    NoHostedGames: 'You haven\'t hosted any games yet.',
+    NoPandingInvites: 'No pending invites right now.',
   },
   availability: {
     Availability_Header: 'When do you play?',
@@ -423,6 +428,8 @@ export const Labels = {
     Want_To_Play: 'Want to play',
     playing: 'Playing',
     playingAt: 'Playing at',
+    waitList: 'Waitlist',
+    noReply: 'No reply',
     You_Not_Looking: 'You’re not looking to play right now.',
     Let_Others_Know:
       'Let others know when you’re available to play by selecting courts & times.',

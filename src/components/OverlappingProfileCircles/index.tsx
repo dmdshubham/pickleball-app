@@ -1,10 +1,11 @@
 import React from 'react';
 import { View, Image } from 'react-native';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
 import { OverlappingProfileCirclesProps } from './type';
 import { Dimension } from '@constants/common';
 import { ProfileImages } from '../../data/DummyDataList';
 import { DefaultUserImg, ProfilePic } from '@assets/images';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const OverlappingProfileCircles = ({
   images = ProfileImages,
@@ -12,6 +13,8 @@ const OverlappingProfileCircles = ({
 }: OverlappingProfileCirclesProps) => {
   const displayImages = images.slice(0, 3);
   const hidePercent = 80;
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const calculateViewWidth = () => {
     return (
       imageDimension +

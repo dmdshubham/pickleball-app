@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback, memo } from 'react';
-import { View } from 'react-native';
+import { InteractionManager, View } from 'react-native';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import Text from '../../components/Text';
@@ -58,11 +58,13 @@ const GameFilters = ({ handleClose }: GameFiltersProps) => {
 
   const handleSliderChange = async (value: number) => {
     if (value > SliderValues.PAYWALL_VALUE) {
-      triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
-        onAlreadySubscribed: () => {
-          updateSliderValue(value);
-        },
+      InteractionManager.runAfterInteractions(() => {
+        triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
+          onAlreadySubscribed: () => {
+            updateSliderValue(value);
+          },
+        });
       });
     } else {
       updateSliderValue(value);

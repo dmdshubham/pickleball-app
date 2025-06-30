@@ -1,8 +1,9 @@
-import * as React from "react"
-import Svg, { Path } from "react-native-svg"
+import { Color } from '@constants/common';
+import * as React from 'react';
+import Svg, { Path } from 'react-native-svg';
 
 function FindFriendIcon(props) {
-  const { color = '#15121E' } = props;
+  const { color = Color.chineseBlack } = props;
   return (
     <Svg
       width={26}
@@ -10,8 +11,7 @@ function FindFriendIcon(props) {
       viewBox="0 0 26 26"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      {...props}
-    >
+      {...props}>
       <Path
         d="M10 17H4a3 3 0 00-3 3v5h9a3 3 0 003-3v-2a3 3 0 00-3-3z"
         fill={color}
@@ -28,14 +28,10 @@ function FindFriendIcon(props) {
         strokeMiterlimit={10}
         strokeLinecap="round"
       />
-      <Path
-        d="M19 1a4 4 0 110 8 4 4 0 010-8z"
-        stroke={color}
-        strokeWidth={2}
-      />
+      <Path d="M19 1a4 4 0 110 8 4 4 0 010-8z" stroke={color} strokeWidth={2} />
       <Path d="M26 19H15v4h7a4 4 0 004-4z" fill={color} />
     </Svg>
-  )
+  );
 }
 
-export default FindFriendIcon
+export default FindFriendIcon;

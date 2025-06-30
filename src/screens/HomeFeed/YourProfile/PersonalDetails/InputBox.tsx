@@ -10,6 +10,7 @@ import {
   Percentages,
   Spacing,
 } from '@constants/common';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const InputBox = ({
   value,
@@ -24,6 +25,7 @@ const InputBox = ({
   keyboardType = 'default',
   maxLength = CountInt.count60,
 }: InputProps) => {
+  const { theme } = useTheme();
   return (
     <Input
       value={value}
@@ -40,7 +42,7 @@ const InputBox = ({
       style={[
         {
           borderWidth: BorderWidth.extraSmall,
-          color: Color.white,
+          color: theme.colors.text,
           width: Percentages.hundred,
           fontFamily: Fonts.interRegular,
           fontSize: FontSizes.fontMedium1,
@@ -49,7 +51,7 @@ const InputBox = ({
       containerStyle={{
         marginTop: Spacing.small3,
         borderWidth: BorderWidth.small1,
-        borderColor: Color.shadowGray,
+        borderColor: theme.colors.borderShadow,
         paddingHorizontal: Spacing.large2,
         borderRadius: BorderRadius.medium2,
         height: Spacing.xxxLarge3,

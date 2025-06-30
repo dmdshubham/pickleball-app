@@ -19,11 +19,12 @@ import { useCallback, useRef, useState } from 'react';
 import { Pressable, TouchableOpacity, View } from 'react-native';
 import Config from 'react-native-config';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
-import { styles } from './style';
+import { createStyles } from './style';
 import ListViewIcon from '@assets/images/listView';
 import { LocationFilterProps } from './types';
 import debounce from 'lodash.debounce';
 import SearchBar from '@components/NewSearchBar';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const CustomSearch = ({
   handleLocationSelect,
@@ -43,6 +44,9 @@ const CustomSearch = ({
   const [location, setLocation] = useState(null);
   useFetchLocation({ setLocation });
 
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   const handleFilter = () => {
     toggleFilter(!isFilterOpen);
   };
@@ -61,10 +65,11 @@ const CustomSearch = ({
   );
 
   const handleClear = async () => {
-    setInputText('');
-    setSearchText && setSearchText('');
-    setIsLocationSelected(false);
-    googlePlacesRef.current?.setAddressText('');
+  setInputText('');
+  setSearchText && setSearchText('');
+  setIsLocationSelected(false);
+  googlePlacesRef.current?.setAddressText('');
+  if (location?.latitude && location?.longitude) {
     const currentLocation = {
       geometry: {
         location: {
@@ -74,8 +79,9 @@ const CustomSearch = ({
       },
     };
     handleLocationSelect(currentLocation);
-    onClearSearch && onClearSearch();
-  };
+  }
+  onClearSearch && onClearSearch();
+};
 
   const renderHeaderSearch = () => {
     const googlePlacesAutocomplete = (
@@ -117,6 +123,7 @@ const CustomSearch = ({
             <LimeCurrentLocation
               height={rw(IconSize.large4)}
               width={rw(IconSize.large4)}
+              color={theme.colors.primary}
             />
           </Pressable>
         )}
@@ -126,6 +133,7 @@ const CustomSearch = ({
               <LimeFilter
                 height={rw(IconSize.large4)}
                 width={rw(IconSize.large4)}
+                color={theme.colors.primary}
               />
             </Pressable>
           ) : (
@@ -133,6 +141,7 @@ const CustomSearch = ({
               <LimeGreenCrossIcon
                 height={rw(IconSize.large4)}
                 width={rw(IconSize.large4)}
+                color={theme.colors.primary}
               />
             </Pressable>
           )
@@ -166,13 +175,13 @@ const CustomSearch = ({
               style={styles.toggleBtnContainer}>
               {isListView ? (
                 <MapBottomImg
-                  color={Color.white}
+                  color={theme.colors.primary}
                   width={Height.height24}
                   height={Height.height24}
                 />
               ) : (
                 <ListViewIcon
-                  color={Color.white}
+                  color={theme.colors.primary}
                   width={Height.height24}
                   height={Height.height24}
                 />

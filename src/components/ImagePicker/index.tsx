@@ -39,7 +39,7 @@ const ImagePickerModal = ({
   hitUpdateProfileImageApi,
   type,
   canRemovePicture = false,
-  removeProfile = () => {}
+  removeProfile = () => {},
 }: ImagePickerProps) => {
   const { courtPicData } = useSelector(state => state?.reducer?.courtImage);
   const { theme } = useTheme();
@@ -103,66 +103,69 @@ const ImagePickerModal = ({
 
   return (
     <>
-    {!canRemovePicture ? (
-    <ModalView
-      transparent={true}
-      animationType="slide"
-      visible={modalVisible}
-      showBlurBackground>
-      <View style={styles.centeredView}>
-        <View style={styles.modalView}>
-          <View style={styles.uploadImages}>
-            <View style={styles.width70}>
-              <Text
-                style={styles.heading}
-                content={renderImagePickerLabels(type)}
-                color={theme.colors.text}
-              />
-            </View>
-            <TouchableOpacity onPress={handleClose}>
-              <CrossIcon style={styles.paddingLeft50} />
-            </TouchableOpacity>
-          </View>
-          <View style={styles.btnLogin}>
-            <Button
-              onPress={handleOpenCamera}
-              sideImageComponent={
-                <Camera
+      {!canRemovePicture ? (
+        <ModalView
+          transparent={true}
+          animationType="slide"
+          visible={modalVisible}
+          showBlurBackground>
+          <View style={styles.centeredView}>
+            <View style={styles.modalView}>
+              <View style={styles.uploadImages}>
+                <View style={styles.width70}>
+                  <Text
+                    style={styles.heading}
+                    content={renderImagePickerLabels(type)}
+                    color={theme.colors.text}
+                  />
+                </View>
+                <TouchableOpacity onPress={handleClose}>
+                  <CrossIcon
+                    color={theme.colors.textActive}
+                    style={styles.paddingLeft50}
+                  />
+                </TouchableOpacity>
+              </View>
+              <View style={styles.btnLogin}>
+                <Button
+                  onPress={handleOpenCamera}
+                  sideImageComponent={
+                    <Camera
+                      color={theme.colors.text}
+                      style={globalStyles.marginRight12}
+                    />
+                  }
+                  width={Percentages.percent45}
+                  title={'Buttons.PHOTO'}
+                  role={ButtonRole.transparentContainerYellow}
                   color={theme.colors.text}
-                  style={globalStyles.marginRight12}
                 />
-              }
-              width={Percentages.percent45}
-              title={'Buttons.PHOTO'}
-              role={ButtonRole.transparentContainerYellow}
-              color={theme.colors.text}
-            />
-            <TextWrapper style={styles.spacing16} />
-            <Button
-              onPress={handleOpenGallery}
-              sideImageComponent={
-                <Upload
+                <TextWrapper style={styles.spacing16} />
+                <Button
+                  onPress={handleOpenGallery}
+                  sideImageComponent={
+                    <Upload
+                      color={theme.colors.background}
+                      style={globalStyles.marginRight12}
+                    />
+                  }
+                  width={Percentages.percent45}
                   color={theme.colors.textActive}
-                  style={globalStyles.marginRight12}
+                  title={'Buttons.UPLOAD'}
+                  role={ButtonRole.primary}
                 />
-              }
-              width={Percentages.percent45}
-              color={theme.colors.textActive}
-              title={'Buttons.UPLOAD'}
-              role={ButtonRole.primary}
-            />
+              </View>
+            </View>
           </View>
-        </View>
-      </View>
-    </ModalView>
+        </ModalView>
       ) : (
-      <EditRemoveProfilePic
-        modalVisible={modalVisible}
-        handleClose={handleClose}
-        handleOpenGallery={handleOpenGallery}
-        handleOpenCamera={handleOpenCamera}
-        removeProfile={removeProfile}
-      />
+        <EditRemoveProfilePic
+          modalVisible={modalVisible}
+          handleClose={handleClose}
+          handleOpenGallery={handleOpenGallery}
+          handleOpenCamera={handleOpenCamera}
+          removeProfile={removeProfile}
+        />
       )}
     </>
   );

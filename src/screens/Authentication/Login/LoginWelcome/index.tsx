@@ -4,16 +4,18 @@ import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import { commonStyles } from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
-import { ButtonRole, Opacity, Percentages } from '../../../../constants/common';
+import {
+  ButtonRole,
+  Fonts,
+  FontSizes,
+  Height,
+  Opacity,
+  Percentages,
+} from '../../../../constants/common';
 import { LOGIN_WELCOME } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
-import {
-  LoginButtonIcon,
-  PickleballGo,
-  PickleballLogo,
-  SPLASH_IMAGE,
-} from '../../../../assets/images';
+import { SPLASH_IMAGE } from '../../../../assets/images';
 import { createStyles } from './styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { guestUser } from '@redux/reducers/authRoles';
@@ -31,6 +33,9 @@ import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { useAuthNavigation } from '@redux/hooks/useAuthNavigation';
 import { useAuth } from '@redux/hooks/useAuth';
+import AdvertiseView from '@screens/HomeFeed/AdvertiseView';
+import GameMakerImage from '@assets/images/gameMakerImage';
+import GameMakerLogo from '@assets/images/gameMakerLogo';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
@@ -97,26 +102,37 @@ const LoginWelcome = () => {
   };
 
   return (
-    <ImageBackground image={SPLASH_IMAGE} startShadow={Opacity.opacity5}>
+    <ImageBackground
+      image={SPLASH_IMAGE}
+      startShadow={theme?.dark ? Opacity.opacity5 : Opacity.opacity10}>
       <View style={[styles.container]}>
         <ActivityIndicatorComponent
           visible={loading || loginLoading || ssoLoading}
         />
-        <PickleballLogo />
         <Text
-          style={globalStyles.primaryText}
+          style={{
+            fontFamily: Fonts.workSansSemiBold,
+            fontSize: FontSizes.fontLarge2,
+            lineHeight: Height.height32,
+          }}
           content={'Labels.authentication.Welcome_to'}
         />
-        <PickleballGo />
+        <GameMakerLogo />
         <TextWrapper>
           <Text
             content={'Labels.authentication.Welcome_Note'}
-            style={[globalStyles.subHeading, styles.paddingHorizontal5]}
+            style={[
+              {
+                fontFamily: Fonts.interRegular,
+                fontSize: FontSizes.fontMedium1,
+                lineHeight: Height.height24,
+              },
+              styles.paddingHorizontal5,
+            ]}
           />
         </TextWrapper>
         <View style={styles.btnLogin}>
           <Button
-            sideImageComponent={<LoginButtonIcon color={theme.colors.text} />}
             titleStyle={styles.LoginButtonIconStyle}
             onPress={login}
             width={Percentages.percent45}

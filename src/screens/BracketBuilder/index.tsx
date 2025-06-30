@@ -25,9 +25,11 @@ import SignUpModal from '@components/SignUpModal';
 import { isGuestUser } from '@utils/authRoles';
 import TouchableOpacity from '@components/Touchable';
 import { Labels } from '@constants/labels';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const BracketBuilder = () => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
   const listformatData = useRef<PickupGameFormatListProps[]>();
   const [showComingSoonModal, setShowComingSoonModal] =
     useState<boolean>(false);
@@ -92,21 +94,19 @@ const BracketBuilder = () => {
           <TouchableOpacity
             style={bracketBuilderStyles.backPosition}
             onPress={goBack}>
-            <ArrowLeft color={Color.white} />
+            <ArrowLeft color={theme.colors.text} />
           </TouchableOpacity>
           <View style={bracketBuilderStyles.greetingContainer}>
             <Text
               content={`${getGreeting()},`}
               fontFamily={Fonts.workSansSemiBold}
               fontSize={FontSizes.fontLarge2}
-              color={Color.white}
             />
             {userData?.first_name ? (
               <Text
                 content={`${userData?.first_name}!`}
                 fontFamily={Fonts.workSansSemiBold}
                 fontSize={FontSizes.fontLarge2}
-                color={Color.white}
               />
             ) : null}
           </View>

@@ -143,3 +143,7 @@ export const NOTIFICATIONS = 'Notifications';
 export const NOTIFICATIONS_SETTINGS = 'NotificationsSettings';
 export const MANAGE_COURT = 'ManageCourt';
 export const ADD_AVAILABILITY = 'AddAvailability';
+export const GAME_TIER = 'GameTier'
+export const PENDING_GAME_INVITES = 'PendingGameInvites';
+export const HOSTED_GAMES = 'HostedGames';
+export const THREE_DAY_SCHEDULE = 'ThreeDaySchedule';

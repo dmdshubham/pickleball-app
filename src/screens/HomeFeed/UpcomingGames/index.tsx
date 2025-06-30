@@ -4,21 +4,23 @@ import Animated, {
   useSharedValue,
   useAnimatedScrollHandler,
 } from 'react-native-reanimated';
-import FreeGameView from './CreateNewGameView';
 import GameItem from './GameItem/GameItem';
 import globalStyles from '@styles/globalStyles';
-import { CountInt, HOME_CARD_WIDTH, Spacing, windowWidth } from '@constants/common';
-import { useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
+import { CountInt, HOME_CARD_WIDTH } from '@constants/common';
+import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
+import { styles } from './styles';
+import NoGameComponent from '@components/NoGameComponent';
+import { NoScheduledGame } from '@assets/images';
+import TitleWithShowAll from '../NearbyTab/components/TitleWithShowAll';
+import { navigate } from '@utils/navUtils';
+import * as screen from '@constants/screens';
 
 // 70% of window width for the GameItem, remaining is for padding and vertical line
 export const SEPARATOR_WIDTH = 8;
 export const CARD_WIDTH = HOME_CARD_WIDTH + SEPARATOR_WIDTH;
 
 const GameList: React.FC = () => {
-  const { pickupUpcomingGameData = [] } = useSelector(
-    (state: RootState) => state?.reducer?.upcomingGameSlice,
-  );
+  const { pickupUpcomingGameData, loading } = useUpcomingGame();
   const scrollX = useSharedValue(0);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -28,12 +30,20 @@ const GameList: React.FC = () => {
     },
   });
 
-  if (!pickupUpcomingGameData?.data || !pickupUpcomingGameData?.data?.length) {
-    return <FreeGameView />;
-  }
+  const onShowAllPress = () => {
+    navigate(screen.SCHEDULE);
+  };
 
   return (
     <View style={globalStyles.flex1}>
+      <TitleWithShowAll
+        title={'Labels.homeFeed.ThreeDaySchedule'}
+        onShowAllPress={onShowAllPress}
+        showButton={
+          pickupUpcomingGameData?.data &&
+          pickupUpcomingGameData?.data?.length > CountInt.count0
+        }
+      />
       <Animated.FlatList
         data={pickupUpcomingGameData?.data ?? []}
         horizontal
@@ -44,11 +54,15 @@ const GameList: React.FC = () => {
         snapToInterval={CARD_WIDTH}
         snapToAlignment="start"
         decelerationRate="fast"
-        contentContainerStyle={{
-          paddingLeft: Spacing.medium4,
-          paddingRight: windowWidth - CARD_WIDTH, // Aligning last item correctly
-        }}
-        ListEmptyComponent={<FreeGameView />}
+        contentContainerStyle={styles.contentContainer}
+        ListEmptyComponent={
+          loading ? null : (
+            <NoGameComponent
+              noDataText="Labels.homeFeed.NoScheduledGames"
+              noDataIcon={<NoScheduledGame />}
+            />
+          )
+        }
         onScroll={handleScroll}
         onMomentumScrollEnd={event => {
           const newIndex = Math.round(
@@ -56,9 +70,7 @@ const GameList: React.FC = () => {
           );
           setActiveIndex(newIndex);
         }}
-        renderItem={({ item, index }) => (
-            <GameItem {...item} />
-        )}
+        renderItem={({ item, index }) => <GameItem {...item} />}
         keyExtractor={(item, index) => index.toString()}
       />
     </View>

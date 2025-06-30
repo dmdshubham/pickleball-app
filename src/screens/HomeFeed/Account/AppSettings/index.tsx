@@ -123,7 +123,7 @@ const AppSettings = () => {
                 content="Labels.myAccount.selectLanguage"
                 style={styles.textStyle}
               />
-              <RightArrow size={Spacing.xLarge2} color={Color.white} />
+              <RightArrow size={Spacing.xLarge2} color={theme.colors.text} />
             </View>
           </TouchableOpacity>
         </View>

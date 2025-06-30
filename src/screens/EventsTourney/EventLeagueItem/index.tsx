@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { EventTourneyStyles } from '../styles';
+import { createStyles } from '../styles';
 import { FlatList, Linking, View } from 'react-native';
 import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import EventLeagueCard from '@components/EventLeagueCard';
@@ -28,6 +28,7 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { t } from 'i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 export const EventLeagueList = ({
   selectedItem,
@@ -44,6 +45,9 @@ export const EventLeagueList = ({
 
   const [location, setLocation] = useState(null);
   const { hasPermission } = useLocationPermission();
+
+  const { theme } = useTheme();
+  const EventTourneyStyles = createStyles(theme);
 
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
@@ -154,7 +158,12 @@ export const EventLeagueList = ({
                   EventTourneyStyles.container,
                   EventTourneyStyles.loaderContainer,
                 ]}>
-                <ActivityIndicatorComponent visible withModal={false} />
+                <ActivityIndicatorComponent
+                  visible
+                  withModal={false}
+                  style={EventTourneyStyles.loaderStyle}
+                  color={theme.colors.loaderColor}
+                />
               </View>
             ) : selectedItem?.id === CountString.count2 ? (
               <NoEventsCard
@@ -187,16 +196,7 @@ const EventLeagueItem = ({
   const searchLeagueItem = () => {
     Linking.openURL(item?.url ?? '');
   };
-  return (
-    <EventLeagueCard
-      key={index}
-      customStyle={EventTourneyStyles.listItemStyle}
-      logoStyle={EventTourneyStyles.itemBannerStyle}
-      imageViewStyle={EventTourneyStyles.imageViewStyle}
-      onPress={searchLeagueItem}
-      {...item}
-    />
-  );
+  return <EventLeagueCard key={index} onPress={searchLeagueItem} {...item} />;
 };
 
 export default EventLeagueItem;

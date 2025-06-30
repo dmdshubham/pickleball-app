@@ -11,7 +11,7 @@ import {
 import Text from '@components/Text';
 import { ArrowLeft } from '@assets/images';
 import { createStyles } from './styles';
-import { CountInt, Opacity } from '@constants/common';
+import { Color, CountInt, Opacity } from '@constants/common';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { Buttons } from '@constants/labels';
@@ -65,7 +65,7 @@ const Header = ({
       {isShowLeftArrow && (
         <TouchableOpacity activeOpacity={Opacity.opacity8} onPress={goBack}>
           <ArrowLeft
-            color={theme.colors.primary}
+            color={theme.dark ? Color.white : Color.black}
             style={globalStyles.marginRight12}
           />
         </TouchableOpacity>
