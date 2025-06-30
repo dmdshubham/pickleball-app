@@ -1,28 +1,19 @@
 import { Image, View } from 'react-native';
 import { t } from 'i18next';
-
 import Text from '@components/Text';
 import { rf } from '@utils/commonUtils';
 import {
   ButtonRole,
-  Color,
   CountInt,
   Fonts,
   FontSizes,
-  IconSize,
   Percentages,
   ResizeMode,
   Spacing,
-  Thickness,
 } from '@constants/common';
-import {
-  CalendarImg,
-  UsersIcon,
-  Location_marker,
-  CHAT_USER_DEFAULT_PIC,
-} from '@assets/images';
+import { Location_marker, CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import { InviteGameCardProps } from '../../types';
-import { createStyles, createStyles2, inviteCardStyless } from '../../styles';
+import { createStyles, inviteCardStyless } from '../../styles';
 import Button from '@components/Button';
 import GrayCalendarIcon from '@assets/images/grayCalendarIcon';
 import RatingRange from '@assets/images/ratingRange';
@@ -31,6 +22,7 @@ import AgeRate from '@assets/images/ageRate';
 import TouchableOpacity from '@components/Touchable';
 import PrivetGameIcon from '@assets/images/privetGameIcon';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { createInviteStyles } from './styles';
 
 const BracketsInviteCard = ({
   tournamentName,
@@ -49,29 +41,28 @@ const BracketsInviteCard = ({
   isPrivet,
 }: InviteGameCardProps) => {
   const { theme } = useTheme();
+  const styles = createInviteStyles(theme);
   const bracketBuilderStyles = createStyles(theme);
-  const gameCardStyles = createStyles2(theme);
   const inviteCardStyles = inviteCardStyless(theme);
   return (
     <TouchableOpacity
       onPress={() => onPressInviteCard()}
-      style={gameCardStyles.gameCardContainer}>
-      <View style={gameCardStyles.inviteGameCard}>
-        <View style={[bracketBuilderStyles.topButtonRowContainer]}>
+      style={styles.gameCardContainer}>
+      <View style={styles.inviteGameCard}>
+        <View style={styles.topButtonRowContainer}>
           <Text
             fontSize={rf(FontSizes.fontMedium1)}
             fontFamily={Fonts.workSansMedium}
             numberOfLines={CountInt.count1}
             content={tournamentName}
-            color={Color.white}
             style={bracketBuilderStyles.width90Percentage}
           />
-          {formatIcon}
+          {/* {formatIcon} */}
         </View>
         <View style={inviteCardStyles.inviterUserWrapper}>
           <Image
             resizeMode={ResizeMode.contain}
-            style={inviteCardStyles.inviterUserImage}
+            style={styles.inviterUserImage}
             source={
               inviterUserImg ? { uri: inviterUserImg } : CHAT_USER_DEFAULT_PIC
             }
@@ -81,57 +72,51 @@ const BracketsInviteCard = ({
               fontSize={rf(FontSizes.fontMedium1)}
               fontFamily={Fonts.interRegular}
               content={inviterName}
-              color={Color.white}
               style={inviteCardStyles.inviterNameText}
             />
             <Text
               fontSize={rf(FontSizes.fontSmall4)}
               fontFamily={Fonts.interRegular}
               content={'Labels.brackets.organizer'}
-              color={Color.white}
             />
           </View>
         </View>
-        <View style={gameCardStyles.dateTextRowWrapper}>
-          <GrayCalendarIcon color={Color.white} />
+        <View style={styles.dateTextRowWrapper}>
+          <GrayCalendarIcon color={theme.colors.textActive} />
           <Text
             fontSize={rf(FontSizes.fontSmall4)}
             fontFamily={Fonts.workSansRegular}
-            color={Color.white}
             content={date}
             style={{ marginLeft: Spacing.medium4 }}
           />
         </View>
         {ratingRange && (
-          <View style={gameCardStyles.ageAndLevelTextWrapper}>
-            <RatingRange color={Color.white} />
+          <View style={styles.ageAndLevelTextWrapper}>
+            <RatingRange color={theme.colors.textActive} />
             <Text
               fontSize={rf(FontSizes.fontSmall4)}
               fontFamily={Fonts.workSansRegular}
-              color={Color.white}
               content={ratingRange}
               style={{ marginLeft: Spacing.medium1 }}
             />
           </View>
         )}
-        <View style={gameCardStyles.ageAndLevelTextWrapper}>
-          <AgeRate color={Color.white} />
+        <View style={styles.ageAndLevelTextWrapper}>
+          <AgeRate color={theme.colors.textActive} />
           <Text
             fontSize={rf(FontSizes.fontSmall4)}
             fontFamily={Fonts.interRegular}
             content={age}
-            color={Color.white}
             style={{ marginLeft: Spacing.medium1 }}
           />
         </View>
-        <View style={gameCardStyles.playersRowContainer}>
-          <Players color={Color.white} />
+        <View style={styles.playersRowContainer}>
+          <Players color={theme.colors.textActive} />
           <Text
             fontSize={rf(FontSizes.fontSmall4)}
             fontFamily={Fonts.interRegular}
             content={String(players)}
             additionalText={t('Labels.brackets.players')}
-            color={Color.white}
             style={{ marginLeft: Spacing.medium1 }}
           />
         </View>
@@ -140,18 +125,16 @@ const BracketsInviteCard = ({
           fontFamily={Fonts.interRegular}
           content={'Labels.brackets.invited'}
           additionalText={invitedDate}
-          color={Color.white}
         />
         <View style={inviteCardStyles.buttonRowContainer}>
           <Button
             onPress={() => declineInvitedGame()}
             role={ButtonRole.default}
-            color={Color.arcticLime}
-            style={inviteCardStyles.buttonDecline}
+            color={'#572BD6'}
+            style={styles.buttonDecline}
             title={'Buttons.DECLINE'}
             fontSize={rf(FontSizes.fontMedium3)}
             width={Percentages.percent45}
-            titleStyle={inviteCardStyles.declineButtonTitle}
           />
           <Button
             onPress={() => acceptInvitedGame()}
@@ -163,11 +146,11 @@ const BracketsInviteCard = ({
         </View>
       </View>
       {(location || isPrivet) && (
-        <View style={inviteCardStyles.cardBottom}>
+        <View style={styles.cardBottom}>
           {location && (
             <View style={inviteCardStyles.inviterUserWrapper}>
               <Location_marker
-                color={Color.textLight}
+                color={theme.colors.locationIconColor}
                 height={Spacing.large3}
                 width={Spacing.large3}
               />
