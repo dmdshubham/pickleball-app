@@ -132,7 +132,6 @@ const MyGames = () => {
   });
   const [selectedGameData, setSelectedGameData] =
     useState<PickupGamesDataType>();
-  const { theme } = useTheme();
   const bracketBuilderStyles = createStyles(theme);
   const gameCardStyles = createStyles2(theme);
   const globalStyles = commonStyles(theme);
