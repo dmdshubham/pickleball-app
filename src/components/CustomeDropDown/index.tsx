@@ -34,12 +34,7 @@ const CustomeDropDown = ({
     return (
       <View style={[styles.items, itemContainer]}>
         <Text content={item.label} style={styles.listTextStyle} />
-        {value === item?.value && (
-          <CheckCircle
-            pathStroke={theme.colors.background}
-            rectFill={theme.colors.primary}
-          />
-        )}
+        {value === item?.value && <CheckCircle />}
       </View>
     );
   };
