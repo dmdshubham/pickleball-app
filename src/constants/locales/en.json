@@ -363,6 +363,11 @@
       "Playing": "playing",
       "AllowAccess": "Allow Access",
       "NoLocationGameText": "Allow access to your location to see all the games near you.",
+      "NoLocationPlayerNearText": "Allow access to your location to see players near you.",
+      "NoLocationFriendNearText": "Allow access to your location to see friends near you.",
+      "NoLocationEventsNearText": "Allow access to your location to see tournaments near you.",
+      "NoLocationLeaguesNearText": "Allow access to your location to see ladder leagues near you.",
+      "NoLocationTeamLeaguesNearText": "Allow access to your location to see team leagues near you.",
       "NoLocationCourtText": "Allow access to your location to see all the courts near you.",
       "NoLocationFriendsText": "Allow access to your location to see all the friends near you.",
       "NearCurrentLocation": "Near Current location",
@@ -488,7 +493,7 @@
       "Host": "Host",
       "NoScheduledGames": "No games scheduled yet.",
       "NoHostedGames": "You haven't hosted any games yet.",
-      "NoPandingInvites": "No pending invites right now.",
+      "NoPandingInvites": "No pending invites right now."
     },
     "availability": {
       "Availability_Header": "When do you play?",

@@ -13,7 +13,7 @@ import {
 } from '@constants/common';
 import { Location_marker, CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import { InviteGameCardProps } from '../../types';
-import { bracketBuilderStyles, inviteCardStyles } from '../../styles';
+import { createStyles, inviteCardStyless } from '../../styles';
 import Button from '@components/Button';
 import GrayCalendarIcon from '@assets/images/grayCalendarIcon';
 import RatingRange from '@assets/images/ratingRange';
@@ -22,7 +22,7 @@ import AgeRate from '@assets/images/ageRate';
 import TouchableOpacity from '@components/Touchable';
 import PrivetGameIcon from '@assets/images/privetGameIcon';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { createStyles } from './styles';
+import { createInviteStyles } from './styles';
 
 const BracketsInviteCard = ({
   tournamentName,
@@ -41,8 +41,9 @@ const BracketsInviteCard = ({
   isPrivet,
 }: InviteGameCardProps) => {
   const { theme } = useTheme();
-  const styles = createStyles(theme);
-
+  const styles = createInviteStyles(theme);
+  const bracketBuilderStyles = createStyles(theme);
+  const inviteCardStyles = inviteCardStyless(theme);
   return (
     <TouchableOpacity
       onPress={() => onPressInviteCard()}

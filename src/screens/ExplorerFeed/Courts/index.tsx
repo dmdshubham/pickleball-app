@@ -453,7 +453,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
           <View style={styles.noLocationContainer}>
             <NoLocationCourt />
             <LocationDeniedView
-              handleGoToSetting={() => handleGoToSetting()}
+              handleGoToSetting={handleGoToSetting}
               buttonLabel={t('Labels.exploreScreen.AllowAccess')}
               title={t('Labels.exploreScreen.NoLocationCourtText')}
             />

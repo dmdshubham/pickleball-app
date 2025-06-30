@@ -12,7 +12,9 @@ import { LightTheme } from '@styles/theme/theme';
 import { rh, rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 
-export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+export const createInviteStyles = (
+  theme: typeof LightTheme | typeof DarkTheme,
+) =>
   StyleSheet.create({
     gameCardContainer: {
       backgroundColor: theme.colors.courtCardBG,

@@ -16,16 +16,7 @@ import PickleballLeague from '@assets/images/pickleballLeague';
 import PickleballTeamLeague from '@assets/images/pickleballTeamLeague';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import { getCurrentPosition } from '@utils/commonUtils';
-import DeviceInfo from 'react-native-device-info';
-import {
-  OPEN_APP_SETTINGS,
-  OPEN_LOCATION_SETTINGS,
-} from '@constants/settingConstants';
-import { isiOS } from '@constants/platform';
-import { openSettings } from 'react-native-permissions';
-import { sentryCaptureException } from '@analytics/sentryAnalytics';
-import { sentryEvents } from '@analytics/sentryEvents';
+import { getCurrentPosition, handleGoToSetting } from '@utils/commonUtils';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { t } from 'i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -87,24 +78,14 @@ export const EventLeagueList = ({
   const searchTeamLeagues = () => {
     Linking.openURL(Links.SEARCH_TEAM_LEAGUE_URL);
   };
-  const handleGoToSetting = async () => {
-    try {
-      const enabled = await DeviceInfo.isLocationEnabled();
-      if (isiOS) {
-        if (enabled) {
-          Linking.openURL(OPEN_APP_SETTINGS);
-        } else {
-          Linking.openURL(OPEN_LOCATION_SETTINGS);
-        }
-      } else {
-        if (enabled) {
-          openSettings();
-        } else {
-          Linking.openSettings().catch(() => {});
-        }
-      }
-    } catch (error) {
-      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
+
+  const getLocationAccessTitle = () => {
+    if (selectedItem?.id === CountString.count2) {
+      return t('Labels.exploreScreen.NoLocationLeaguesNearText');
+    } else if (selectedItem?.id === CountString.count3) {
+      return t('Labels.exploreScreen.NoLocationTeamLeaguesNearText');
+    } else {
+      return t('Labels.exploreScreen.NoLocationEventsNearText');
     }
   };
 
@@ -115,7 +96,7 @@ export const EventLeagueList = ({
           <LocationDeniedView
             handleGoToSetting={handleGoToSetting}
             buttonLabel={t('Labels.exploreScreen.AllowAccess')}
-            title={t('Labels.exploreScreen.NoLocationGameText')}
+            title={getLocationAccessTitle()}
           />
         </View>
       ) : (

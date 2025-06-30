@@ -16,6 +16,12 @@ import {
   VerticalDotsIcon,
 } from '@assets/images';
 import { GameCardItemProps } from '../../types';
+import { createStyles, createStyles2, inviteCardStyless } from '../../styles';
+import {
+  GameCardOptionsData,
+  GameCardOrganizerOptionsData,
+  OrganizerOptionsWithoutGameDay,
+} from '../../../../data/DummyDataList';
 import { bracketBuilderStyles } from '../../styles';
 import AbsoluteOptions from '../AbsoluteOptions';
 import RatingRange from '@assets/images/ratingRange';
@@ -52,6 +58,9 @@ const GameCard = ({
   selectedGameTab,
 }: GameCardItemProps) => {
   const { theme } = useTheme();
+  const bracketBuilderStyles = createStyles(theme);
+  const gameCardStyles = createStyles2(theme);
+  const inviteCardStyles = inviteCardStyless(theme);
   const styles = createGameCardStyles(theme);
   const [showOptions, setShowOptions] = useState<boolean>(false);
 

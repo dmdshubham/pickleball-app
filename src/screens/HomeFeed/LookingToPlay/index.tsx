@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { FlatList, Linking, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
-
 import ProfileStatusCard from '@components/ProfileStatusCard';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import CustomSearch from '@components/CustomSearch';
@@ -12,7 +11,7 @@ import { changeFriendObj } from '../../../models/friendsGameModel';
 import PaginationFooter from '@components/PaginationFooter';
 import { push } from '@utils/navUtils';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import { getCurrentPosition } from '@utils/commonUtils';
+import { getCurrentPosition, handleGoToSetting } from '@utils/commonUtils';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { Labels } from '@constants/labels';
 import { isGuestUser } from '@utils/authRoles';
@@ -26,15 +25,6 @@ import useFollowUser from '@redux/hooks/useFollowUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { t } from 'i18next';
-import DeviceInfo from 'react-native-device-info';
-import { isiOS } from '@constants/platform';
-import {
-  OPEN_APP_SETTINGS,
-  OPEN_LOCATION_SETTINGS,
-} from '@constants/settingConstants';
-import { openSettings } from 'react-native-permissions';
-import { sentryCaptureException } from '@analytics/sentryAnalytics';
-import { sentryEvents } from '@analytics/sentryEvents';
 import CustomMap from '@components/CustomMap';
 import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters';
@@ -212,27 +202,6 @@ const LookingToPlay = ({
     }
   };
 
-  const handleGoToSetting = async () => {
-    try {
-      const enabled = await DeviceInfo.isLocationEnabled();
-      if (isiOS) {
-        if (enabled) {
-          Linking.openURL(OPEN_APP_SETTINGS);
-        } else {
-          Linking.openURL(OPEN_LOCATION_SETTINGS);
-        }
-      } else {
-        if (enabled) {
-          openSettings();
-        } else {
-          Linking.openSettings().catch(() => {});
-        }
-      }
-    } catch (error) {
-      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
-    }
-  };
-
   const noFriends = () => {
     return <NoDataComponent noDataText={'Labels.homeFeed.NoPlayer'} />;
   };
@@ -255,7 +224,11 @@ const LookingToPlay = ({
           <LocationDeniedView
             handleGoToSetting={handleGoToSetting}
             buttonLabel={t('Labels.exploreScreen.AllowAccess')}
-            title={t('Labels.exploreScreen.NoLocationGameText')}
+            title={
+              isFriendsLookingToPlay
+                ? t('Labels.exploreScreen.NoLocationFriendNearText')
+                : t('Labels.exploreScreen.NoLocationPlayerNearText')
+            }
           />
         </View>
       ) : (
