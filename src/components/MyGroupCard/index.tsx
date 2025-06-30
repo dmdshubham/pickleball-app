@@ -1,11 +1,11 @@
 import React from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
-import styles, { createStyles1 } from './styles';
+import { createStyles1 } from './styles';
 import Text from '@components/Text';
 import { MyGroupCardProps } from './Types';
 import { DefaultUserImg } from '@assets/images';
 import { useTranslation } from 'react-i18next';
-import { Color, CountInt, Dimension, Height } from '@constants/common';
+import { CountInt, Dimension, Height } from '@constants/common';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import RightChevron from '@assets/images/rightChevron';
 import { navigate } from '@utils/navUtils';
