@@ -162,12 +162,6 @@ export const bracketBuilderStyles = StyleSheet.create({
   popupHeaderCrossIcon: {
     padding: Spacing.small2,
   },
-  topButtonRowContainer: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-    marginBottom: rw(Spacing.large2),
-  },
   pickDateButtonTextStyle: {
     marginLeft: rw(Spacing.medium1),
   },
@@ -263,27 +257,8 @@ export const inviteCardStyles = StyleSheet.create({
     justifyContent: Alignment.space_between,
     marginTop: rh(Spacing.small3),
   },
-  buttonDecline: {
-    backgroundColor: Color.transparent,
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.arcticLime,
-  },
-  declineButtonTitle: {
-    color: Color.white,
-    fontWeight: FontWeight.medium,
-    marginLeft: rw(Spacing.small3),
-  },
   accecptButtonTitleStyle: {
     marginLeft: rw(Spacing.small3),
-  },
-  cardBottom: {
-    backgroundColor: Color.borderColor,
-    paddingHorizontal: Spacing.medium4,
-    flexDirection: FlexDirection.row,
-    paddingVertical: Spacing.small4,
-    borderBottomLeftRadius: Spacing.medium4,
-    borderBottomRightRadius: Spacing.medium4,
-    alignItems: Alignment.center,
   },
   leftAuto: {
     marginLeft: Alignment.auto,
@@ -425,13 +400,6 @@ export const createAndPlayStyles = StyleSheet.create({
 });
 
 export const gameCardStyles = StyleSheet.create({
-  gameCardContainer: {
-    backgroundColor: Color.chineseBlack,
-    marginBottom: rh(Spacing.small4),
-    borderRadius: BorderRadius.medium4,
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.borderColor,
-  },
   gameCard: {
     backgroundColor: Color.greyDark,
     borderRadius: BorderRadius.medium4,
@@ -439,16 +407,6 @@ export const gameCardStyles = StyleSheet.create({
     paddingLeft: rw(Spacing.large2),
     paddingRight: rw(Spacing.medium2),
     marginBottom: rh(Spacing.small4),
-  },
-  inviteGameCard: {
-    backgroundColor: Color.chineseBlack,
-    borderRadius: BorderRadius.medium4,
-    paddingVertical: Spacing.medium4,
-    paddingLeft: rw(Spacing.large2),
-    paddingRight: rw(Spacing.medium2),
-  },
-  zIndex1: {
-    zIndex: zIndex.zIndex1,
   },
   centerDot: {
     height: rw(Height.height5),
@@ -479,36 +437,11 @@ export const gameCardStyles = StyleSheet.create({
   calendarIconStyle: {
     marginRight: rw(Spacing.small2),
   },
-  locationIconStyle: {
-    marginRight: rw(Spacing.small2),
-    right: rw(Spacing.small1),
-  },
   listEmptyContainer: {
     backgroundColor: Color.greyDark,
     justifyContent: Alignment.center,
     padding: rw(Spacing.medium4),
     borderRadius: BorderRadius.medium4,
-  },
-  locationTextWidth: {
-    width: Percentages.percent95,
-  },
-  verticalDotsWrapper: {
-    padding: Spacing.small2,
-  },
-  nameWidth: {
-    width: Percentages.percent90,
-  },
-  marginTopMedium1: {
-    marginTop: Spacing.medium1,
-  },
-  myGamePlayersRowContainer: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-  },
-  rowFlexContainer: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
   },
 });
 
