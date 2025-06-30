@@ -3,13 +3,17 @@ import { View, Image } from 'react-native';
 import { GamePendingInvitesCardProps } from './types';
 import { createStyles } from './styles';
 import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
-import { Spacing } from '@constants/common';
+import { CountInt, Spacing } from '@constants/common';
 import { Location_marker } from '@assets/images';
 import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
+import { navigate } from '@utils/navUtils';
+import { GAME_DETAILS } from '@constants/screens';
+import TouchableOpacity from '@components/Touchable';
 
 const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
+  uuid,
   name,
   dateTimeStart,
   ratingRangeFrom = -1,
@@ -19,18 +23,26 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
   organizerProfileImage,
   locationDescription,
 }) => {
-  const { themeMode, setThemeMode, theme } = useTheme();
+  const { theme } = useTheme();
 
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
+
+  const openGameDetails = () => {
+    navigate(GAME_DETAILS, {
+      gameId: uuid,
+    });
+  };
   return (
-    <View style={[globalStyles.cardBorder, globalStyles.cardStyle]}>
+    <TouchableOpacity
+      style={[globalStyles.cardBorder, globalStyles.cardStyle]}
+      onPress={openGameDetails}>
       <Text style={styles.title} content={name} numberOfLines={1} />
-      <View style={styles.divider} />
       <Text
         style={styles.dateTime}
         content={getTimeWithCurrentTimeZone(dateTimeStart)}
       />
+      <View style={globalStyles.divider} />
       {(ratingRangeFrom > -1 || ratingRangeTo > -1) && (
         <Text
           style={styles.rating}
@@ -53,22 +65,24 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
           />
         </View>
       )}
-      <View style={styles.divider} />
       {locationDescription ? (
-        <View style={styles.locationRow}>
-          <Location_marker
-            color={theme.colors.text}
-            height={Spacing.large3}
-            width={Spacing.large3}
-          />
-          <Text
-            style={styles.location}
-            content={locationDescription}
-            numberOfLines={1}
-          />
-        </View>
+        <>
+          <View style={globalStyles.divider} />
+          <View style={styles.locationRow}>
+            <Location_marker
+              color={theme.colors.text}
+              height={Spacing.large3}
+              width={Spacing.large3}
+            />
+            <Text
+              style={styles.location}
+              content={locationDescription}
+              numberOfLines={CountInt.count1}
+            />
+          </View>
+        </>
       ) : null}
-    </View>
+    </TouchableOpacity>
   );
 };
 

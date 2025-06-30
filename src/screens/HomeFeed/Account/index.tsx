@@ -17,13 +17,11 @@ import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import ModalView from '@components/ModalView';
 import { DeleteAccountAlert } from '@components/DeleteAccountAlert';
 import { DeleteAccount } from '@assets/images';
 import LockYellow from '@assets/images/lockYellow';
-import { EventTourneyStyles } from '@screens/EventsTourney/styles';
-import { View } from 'react-native';
-import LanguageIcon from '@assets/images/languageIcon';
+import { createStyles } from '@screens/EventsTourney/styles';
+import { StyleSheet, View } from 'react-native';
 import SettingIcon from '@assets/images/settingIcon';
 
 const Account = () => {
@@ -37,7 +35,7 @@ const Account = () => {
   const { deleteMyAccount, loading, data, clearDataAfterDeleteAccount } =
     useDeleteAccount();
   const { theme } = useTheme();
-
+  const EventTourneyStyles = createStyles(theme);
   useEffect(() => {
     if (data?.message) {
       setIsDeleted(true);
@@ -97,7 +95,7 @@ const Account = () => {
       itemName: 'Labels.myAccount.deleteMyAccount',
     },
     {
-      icon: <SettingIcon pathFill={theme.colors.primary} />,
+      icon: <SettingIcon color={theme.colors.primary} />,
       itemName: 'Labels.myAccount.appSettings',
     },
   ];
@@ -132,23 +130,25 @@ const Account = () => {
             />
           )}
         />
-        <ModalView
-          showBlurBackground={true}
-          visible={deleteAccountAlertVisible}>
-          <DeleteAccountAlert
-            isDeleted={isDeleted}
-            onHandleContinue={buttonName => handleContinue(buttonName)}
-            onHandleCancel={() => setDeleteAccountAlertVisible(false)}
-          />
-        </ModalView>
-
+        <DeleteAccountAlert
+          isDeleted={isDeleted}
+          visible={deleteAccountAlertVisible}
+          onHandleContinue={buttonName => handleContinue(buttonName)}
+          onHandleCancel={() => setDeleteAccountAlertVisible(false)}
+        />
         {loading ? (
           <View
             style={[
+              StyleSheet.absoluteFill,
               EventTourneyStyles.container,
-              EventTourneyStyles.loaderContainer,
+              EventTourneyStyles.loaderContainerFull,
             ]}>
-            <ActivityIndicatorComponent visible withModal={false} />
+            <ActivityIndicatorComponent
+              visible
+              withModal={false}
+              style={EventTourneyStyles.loaderStyle}
+              color={theme.colors.loaderColor}
+            />
           </View>
         ) : null}
       </CommonSafeAreaView>

@@ -1,7 +1,9 @@
-import { Alignment, BorderRadius, BorderWidth, Color, FlexDirection, Percentages, Spacing } from "@constants/common";
+import { Alignment, BorderRadius, Color, FlexDirection, Percentages, Spacing } from "@constants/common";
+import { DarkTheme, LightTheme } from "@styles/theme/theme";
 import { StyleSheet } from "react-native";
 
-export const styles = StyleSheet.create({
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+StyleSheet.create({
   linkContainer: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
@@ -20,7 +22,7 @@ export const styles = StyleSheet.create({
   },
   iconButton: {
     padding: Spacing.small4,
-    backgroundColor: Color.arcticLime,
+    backgroundColor: theme.colors.primary,
     borderRadius: BorderRadius.large50,
   },
   titleContainer:{

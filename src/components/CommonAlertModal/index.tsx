@@ -10,12 +10,13 @@ import {
   Radius,
 } from '@constants/common';
 import Button from '@components/Button';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { CommonAlertModalProps } from './types';
 import { BlurView } from '@react-native-community/blur';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { BlurTypeEnum } from '@enums/ENUM';
 import { Toast } from '@utils/toastProvider';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const CommonAlertModal = ({
   isSheetVisible,
@@ -43,6 +44,8 @@ const CommonAlertModal = ({
   transparentButtonTitleStyle,
   disableOutsideClick = false,
 }: CommonAlertModalProps) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <Modal
       transparent
@@ -115,7 +118,7 @@ const CommonAlertModal = ({
                             : 'Buttons.CANCEL'
                         }
                         role={ButtonRole.transparentContainerYellow}
-                        color={Color.white}
+                        color={theme.colors.textActive}
                         style={transparentButtonStyle}
                         titleStyle={transparentButtonTitleStyle}
                       />

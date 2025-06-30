@@ -1,11 +1,12 @@
 import { ScrollView, TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
 import { useEffect } from 'react';
 import {
   ButtonRole,
   Color,
   CountInt,
+  Dimension,
   Durations,
   GenderList,
   GenderPrefix,
@@ -21,7 +22,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Text from '@components/Text';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import AddBirthday from '@screens/PersonalInfo/AddBirthday';
 import CheckBox from './PersonalDetails/checkBox';
 import InputPhone from './PersonalDetails/InputPhone';
@@ -40,6 +41,8 @@ import { DROP_DOWN_POSITIONS } from '@constants/enum';
 import InfoCircle from '@assets/images/info-circle';
 import { Labels } from '@constants/labels';
 import ToggleSwitch from '@components/ToggleSwitch';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { isiOS } from '@constants/platform';
 
 const YourProfile = () => {
   const isFocused = useIsFocused();
@@ -152,7 +155,9 @@ const YourProfile = () => {
     skinnyId,
     setSkinnyId,
   } = useSetTextData();
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   const { triggerPaywall, isSubscribed } = usePaywall();
 
   const openPaywall = async (
@@ -377,7 +382,7 @@ const YourProfile = () => {
                 }}>
                 <Text content={userData?.uuid} style={styles.textStyle} />
                 <TouchableOpacity onPress={copyCode}>
-                  <CopyYellow />
+                  <CopyYellow color={theme.colors.primary} />
                 </TouchableOpacity>
               </View>
 
@@ -785,13 +790,15 @@ const YourProfile = () => {
             <View style={styles.marginBottom90} />
           </ScrollView>
         </KeyboardAvoidView>
-        <View style={styles.saveStyle}>
-          <Button
-            title={'Buttons.SAVE'}
-            role={ButtonRole.primary}
-            color={Color.black}
-            onPress={handleOnSave}
-          />
+        <View style={styles.bottomView}>
+          <View style={styles.saveStyle}>
+            <Button
+              title={'Buttons.SAVE'}
+              role={ButtonRole.primary}
+              color={Color.black}
+              onPress={handleOnSave}
+            />
+          </View>
         </View>
       </View>
     </CommonSafeAreaView>

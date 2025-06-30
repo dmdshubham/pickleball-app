@@ -12,6 +12,7 @@ import {
   FontSizes,
   FontWeight,
   Fonts,
+  HOME_CARD_FULL_WIDTH,
   HOME_CARD_WIDTH,
   Height,
   Opacity,
@@ -50,7 +51,6 @@ const globalStyles = StyleSheet.create({
     marginTop: Spacing.small4,
   },
   header2: {
-    color: Color.white,
     fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansMedium,
@@ -304,11 +304,17 @@ const globalStyles = StyleSheet.create({
     lineHeight: Spacing.large3,
     marginBottom: Spacing.medium4,
   },
+  divider: {
+    height: Spacing.xSmall1,
+    backgroundColor: Color.textLight,
+    marginVertical: Spacing.small4,
+  },
 });
 
 export default globalStyles;
 
-export const toastStyles = StyleSheet.create({
+export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+StyleSheet.create({
   toastContainer: {
     position: Position.absolute,
     top: windowHeight * PointValue.point1,
@@ -318,7 +324,7 @@ export const toastStyles = StyleSheet.create({
     borderRadius: BorderRadius.small4,
     zIndex: zIndex.zIndex1000,
     elevation: CountInt.count4,
-    backgroundColor: Color.chineseBlack2,
+    backgroundColor: theme.colors.emptyListBackground,
   },
   toastTitleWrapper: {
     flexDirection: FlexDirection.row,
@@ -334,16 +340,15 @@ export const toastStyles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontWeight: FontWeight.medium,
   },
-
   modalBackdrop: {
     flex: Flex.flex1,
-    backgroundColor: Color.transparentLightBlack,
+    backgroundColor: theme.colors.popupBgColor,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
   modalContainer: {
     width: Percentages.percent85,
-    backgroundColor: Color.black,
+    backgroundColor: theme.colors.textInActive,
     borderRadius: BorderRadius.medium4,
     padding: Spacing.large3,
   },
@@ -362,7 +367,7 @@ export const toastStyles = StyleSheet.create({
     left: Spacing.xxSmall,
     bottom: Spacing.xxSmall,
     right: Spacing.xxSmall,
-    backgroundColor: Color.shadedGray,
+    backgroundColor: theme.colors.duprRatingBackground,
   },
 });
 
@@ -376,8 +381,8 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontWeight: FontWeight.medium,
     },
     secondaryText: {
-      fontFamily: Fonts.sfProRegular,
-      fontSize: FontSizes.fontSmall2,
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontSmall4,
       color: theme.colors.text,
       lineHeight: Spacing.medium4,
     },
@@ -510,7 +515,7 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     yelloCircle: {
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
-      backgroundColor: Color.arcticLime,
+      backgroundColor: theme.colors.primary,
       width: Dimension.xSmall3,
       height: Dimension.xSmall3,
       borderRadius: Dimension.medium1 / 2,
@@ -597,18 +602,21 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       right: Spacing.xxSmall,
     },
     headerContainer: {
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
     },
     headerTitle: {
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
-      color: Color.white,
+      color: theme.colors.textActive,
     },
     cardStyle: {
       backgroundColor: theme.colors.card,
       borderRadius: BorderRadius.medium2,
       padding: Spacing.medium4,
       width: HOME_CARD_WIDTH,
+    },
+    fullScreenCardStyle: {
+      width: HOME_CARD_FULL_WIDTH,
     },
     cardBorder: {
       borderWidth: BorderWidth.extraSmall03,
@@ -625,13 +633,23 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     marginBottom64: {
       marginBottom: Height.height64,
     },
-    backgroundColorJetBlack: { backgroundColor: Color.jetBlack },
-    backgroundColorChineseBlack: { backgroundColor: Color.chineseBlack },
+    backgroundColorJetBlack: {
+      backgroundColor: theme.colors.safeAreaViewBackground,
+    },
+    backgroundColorChineseBlack: { backgroundColor: theme.colors.background },
     headingStyle: {
       fontSize: FontSizes.fontMedium3,
       fontFamily: Fonts.workSansSemiBold,
       color: Color.arcticLime,
       lineHeight: Spacing.large3,
       marginBottom: Spacing.medium4,
+    },
+    divider: {
+      height: Spacing.xSmall1,
+      backgroundColor: Color.textLight,
+      marginVertical: Spacing.small4,
+    },
+    marginBottom18: {
+      marginBottom: Spacing.large1,
     },
   });

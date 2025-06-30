@@ -1,46 +1,37 @@
 import {
   Alignment,
-  Color,
   Flex,
   Fonts,
   FontSizes,
-  Percentages,
   Spacing,
 } from '@constants/common';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
-  safeArea: {
-    flex: Flex.flex1,
-    backgroundColor: Color.chineseBlack,
-  },
-  pageContainer: {
-    flex: Flex.flex1,
-    justifyContent: Alignment.space_between,
-    paddingHorizontal: Spacing.large3,
-    backgroundColor: Color.jetBlack,
-  },
-  listContent: {
-    paddingBottom: Spacing.large2,
-  },
-  versionContainer: {
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
-    paddingVertical: Spacing.medium1,
-    marginBottom: Spacing.medium1,
-  },
-  versionText: {
-    color: Color.white,
-    fontSize: FontSizes.fontMedium3,
-    lineHeight: Spacing.large3,
-    fontFamily: Fonts.workSansMedium,
-  },
-  headerContainer: {
-    backgroundColor: Color.chineseBlack,
-  },
-  headerTitle: {
-    fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontMedium1,
-    color: Color.white,
-  },
-});
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    safeArea: {
+      flex: Flex.flex1,
+      backgroundColor: theme.colors.background,
+    },
+    pageContainer: {
+      flex: Flex.flex1,
+      justifyContent: Alignment.space_between,
+      paddingHorizontal: Spacing.large3,
+      backgroundColor: theme.colors.background,
+    },
+    listContent: {
+      paddingBottom: Spacing.large2,
+    },
+    versionContainer: {
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      paddingVertical: Spacing.medium1,
+      marginBottom: Spacing.medium1,
+    },
+    versionText: {
+      fontSize: FontSizes.fontMedium3,
+      lineHeight: Spacing.large3,
+      fontFamily: Fonts.workSansMedium,
+    },
+  });

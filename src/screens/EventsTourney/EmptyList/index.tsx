@@ -1,8 +1,9 @@
 import React from 'react';
 import { View, TouchableOpacity } from 'react-native';
-import styles from './styles';
+import { createStyles } from './styles';
 import { Labels } from '@constants/labels';
 import Text from '@components/Text';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface NoEventsCardProps {
   title?: string;
@@ -17,6 +18,8 @@ const NoEventsCard: React.FC<NoEventsCardProps> = ({
   buttonText = Labels.eventsList.searchTourney,
   onPress = () => {},
 }) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <View style={styles.container}>
       <Text content={title} style={styles.title} />

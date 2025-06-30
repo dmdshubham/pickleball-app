@@ -22,11 +22,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     modalView: {
       width: Percentages.hundred,
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
       borderTopStartRadius: Spacing.large3,
       borderTopEndRadius: Spacing.large3,
       padding: Spacing.large3,
-      shadowColor: Color.black,
+      shadowColor: theme.colors.background,
       shadowOffset: {
         width: 0,
         height: 2,
@@ -53,11 +53,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     paddingLeft50: {
       paddingLeft: Spacing.xxxLarge4,
     },
-    heading:{
+    heading: {
       color: theme.colors.text,
       fontSize: FontSizes.fontMedium5,
       fontFamily: Fonts.workSansMedium,
       fontWeight: FontWeight.semiBold,
-      marginBottom:Spacing.large3
-    }
+      marginBottom: Spacing.large3,
+    },
   });

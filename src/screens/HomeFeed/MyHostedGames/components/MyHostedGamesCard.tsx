@@ -1,0 +1,76 @@
+import React from 'react';
+import { TouchableOpacity, View } from 'react-native';
+import { MyHostedGamesCardProps } from './types';
+import { createStyles } from './styles';
+import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
+import { CrownHostIcon, PlusWhite } from '@assets/images';
+import Text from '@components/Text';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { commonStyles } from '@styles/globalStyles';
+import { navigate } from '@utils/navUtils';
+import { GAME_DETAILS } from '@constants/screens';
+
+const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
+  uuid,
+  name,
+  dateTimeStart,
+  playingCount = 0,
+  notPlayingCount = 0,
+  waitlistCount = 0,
+  noReplyCount = 0,
+}) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
+
+  const openGameDetails = () => {
+    navigate(GAME_DETAILS, {
+      gameId: uuid,
+    });
+  };
+
+  const playerCountView = (playerCount: any, playingStatus: string) => {
+    return (
+      <View style={styles.playerCountContainer}>
+        <Text content={playerCount} style={styles.playerCount} />
+        <Text content={playingStatus} style={styles.playingStatus} />
+      </View>
+    );
+  };
+  return (
+    <TouchableOpacity
+      style={[globalStyles.cardBorder, globalStyles.cardStyle]}
+      onPress={openGameDetails}>
+      <Text style={styles.title} content={name} numberOfLines={1} />
+      <Text
+        style={styles.dateTime}
+        content={getTimeWithCurrentTimeZone(dateTimeStart)}
+      />
+      <View style={globalStyles.divider} />
+      <View style={styles.rowContainer}>
+        {playerCountView(playingCount, 'Labels.setStatus.playing')}
+        {playerCountView(notPlayingCount, 'Labels.setStatus.Not_Playing')}
+      </View>
+      <View style={[styles.rowContainer, styles.smallMarginTop]}>
+        {playerCountView(waitlistCount, 'Labels.setStatus.waitList')}
+        {playerCountView(noReplyCount, 'Labels.setStatus.noReply')}
+      </View>
+      <View style={globalStyles.divider} />
+      <View style={styles.buttonsContainer}>
+        <View style={styles.hostView}>
+          <CrownHostIcon color={theme.colors.primary} />
+          <Text content={'Labels.homeFeed.Host'} style={styles.host} />
+        </View>
+        <View style={styles.addPlayerView}>
+          <PlusWhite color={theme.colors.textInActive} />
+          <Text
+            content={'Labels.brackets.addPlayer'}
+            style={styles.addPlayer}
+          />
+        </View>
+      </View>
+    </TouchableOpacity>
+  );
+};
+
+export default MyHostedGamesCard;

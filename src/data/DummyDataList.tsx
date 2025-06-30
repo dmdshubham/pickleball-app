@@ -52,6 +52,7 @@ import StatsIcon from '@assets/images/statsIcon';
 import {
   BracketBuilderEnum,
   BracketFormatEnum,
+  HomeFeedTabs,
   SliderValues,
 } from '@enums/ENUM';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
@@ -618,33 +619,6 @@ export const FriendOption = [
     label: 'Block account',
     key: ProfileEnum.block,
     labelUnBlock: 'Unblock account',
-  },
-];
-
-export const profileMoreOptionData = [
-  {
-    id: '1',
-    icon: <ReportIcon />,
-    label: Labels.contacts.report,
-    key: ProfileEnum.report,
-  },
-  {
-    id: '2',
-    icon: <BlockIcon />,
-    label: Labels.contacts.blockAccount,
-    key: ProfileEnum.block,
-  },
-  {
-    id: '3',
-    icon: <ShareYellowIcon />,
-    label: Labels.contacts.share,
-    key: ProfileEnum.share,
-  },
-  {
-    id: '4',
-    icon: <YellowBellIcon />,
-    label: Labels.chatFeed.Mute,
-    key: ChatEnum.mute,
   },
 ];
 
@@ -2355,12 +2329,16 @@ export const notificationSettingsListData: NotificationSettingListProps[] = [
 ];
 
 export const homeFeedTabs = [
-  { id: 1, label: 'News', route: 'NewsScreen' },
-  { id: 2, label: 'Deals', route: 'DealsScreen' },
-  { id: 3, label: 'Events', route: 'EventsScreen' },
-  { id: 4, label: 'My Games', route: 'MyGamesScreen' },
-  { id: 5, label: 'My Invites', route: 'MyInvitesScreen' },
-  { id: 6, label: 'My Schedule', route: 'MyScheduleScreen' },
+  { id: 1, label: HomeFeedTabs.NEWS, route: 'NewsScreen' },
+  { id: 2, label: HomeFeedTabs.DEALS, route: 'DealsScreen' },
+  { id: 3, label: HomeFeedTabs.EVENTS, route: 'EventsScreen' },
+  { id: 4, label: HomeFeedTabs.MY_GAMES, route: 'MyGamesScreen' },
+  { id: 5, label: HomeFeedTabs.MY_INVITES, route: 'MyInvitesScreen' },
+  { id: 6, label: HomeFeedTabs.MY_SCHEDULE, route: 'MyScheduleScreen' },
+  { id: 7, label: HomeFeedTabs.ALL_GAMES, route: 'AllGames' },
+  { id: 8, label: HomeFeedTabs.ALL_COURTS_CLUBS, route: 'AllCourts' },
+  { id: 9, label: HomeFeedTabs.LOOKING_TO_PLAY, route: 'Lookingtoplay' },
+  { id: 10, label: HomeFeedTabs.FIND_FRIENDS, route: 'FindFriends' },
 ];
 
 export const gameInviteTabs = [

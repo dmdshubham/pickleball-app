@@ -13,7 +13,7 @@ import {
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 
-export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
+export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
   StyleSheet.create({
     dropDownMainStyle: {
       height: Spacing.xxxLarge4,
@@ -22,7 +22,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     dropDownContainerStyle: {
       padding: Spacing.medium1,
-      backgroundColor: Color.greyDark,
+      backgroundColor: theme.colors.searchInputBackground,
       borderColor: Color.dimGray,
       borderRadius: BorderRadius.medium2,
     },
@@ -30,18 +30,18 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       alignItems: Alignment.center,
-      backgroundColor: Color.greyDark,
+      backgroundColor: theme.colors.searchInputBackground,
     },
     listTextStyle: {
       fontSize: FontSizes.fontMedium1,
-      color: Color.white,
+      color: theme.colors.textActive,
       paddingVertical: Spacing.small4,
       fontFamily: Fonts.workSansMedium,
       lineHeight: Spacing.large3,
     },
     selectedTextStyle: {
       fontSize: FontSizes.fontMedium3,
-      color: theme.colors.text,
+      color: theme.colors.textActive,
       fontFamily: Fonts.workSansMedium,
     },
     placeHolderTextStyle: {

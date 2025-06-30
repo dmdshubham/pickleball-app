@@ -61,7 +61,6 @@ export enum Color {
   skyBlue = '#89CFF0',
   pink = '#FF4B95',
   lightGrey = '#C6C5C8',
-  lightBlack = '#00000000',
   darkBlue = '#133584',
   lightBlue = '#275bc0',
   dimBlue = '#3b5fae',
@@ -71,6 +70,7 @@ export enum Color {
   borderColor = '#393741',
   lightWhite = '#ADACB0',
   transparentLightBlack = 'rgba(0, 0, 0, 0.5)',
+  transparentLightWhite = 'rgba(256, 256, 256, 0.5)',
   transparentBlack80Percent = 'rgba(0, 0, 0, 0.8)',
   spanishDarkGray = '#475467',
   toastBackground = '#272727',
@@ -97,9 +97,15 @@ export enum Color {
   swipeRed = '#BC1B06',
   greyDim = '#414651',
   blue = '#3E1A9A',
+  lightThemeBorder = '#DEE0E2',
+  lightThemeDivider = '#DADCDF',
   lavenderBlue = '#D3CCF0',
   purpleLight = '#E9D7FE',
   utilGray = '#E9EAEB',
+  homeBackground = '#F2F4F7',
+  lightBlack = '#1A1A1A',
+  mediumBlack = '#181D27',
+  lightGrey2 = '#E9EAEB',
 }
 
 export enum POSITION {
@@ -204,6 +210,7 @@ export enum Spacing {
   spacing156 = 156,
   spacing198 = 198,
   spacing235 = 235,
+  spacing350 = 350,
   spacing550 = 550,
   spacingPoint2 = 0.2,
   spacingPoint4 = 0.4,
@@ -241,6 +248,7 @@ export enum Dimension {
   medium4 = 52,
   xLarge1 = 56,
   xLarge2 = 60,
+  xLarge63 = 62,
   xLarge3 = 64,
   xLarge4 = 68,
   xxLarge1 = 72,
@@ -1053,6 +1061,7 @@ export const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 export const MILLISECONDS_PER_Minute = 60 * 1000;
 
 export const HOME_CARD_WIDTH = windowWidth * 0.7;
+export const HOME_CARD_FULL_WIDTH = windowWidth - 2 * Spacing.medium4;
 
 export enum ToastEnumType {
   success = 'success',

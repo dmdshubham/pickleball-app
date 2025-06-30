@@ -10,10 +10,8 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import NoDataComponent from '@components/NoDataComponent';
 
 import { goBack } from '@utils/navUtils';
-import { styles } from './styles';
-import globalStyles from '@styles/globalStyles';
+import { createStyles } from './styles';
 
-import { getPendingInviteList } from '@screens/Friends/reducers/pendingInviteSlice';
 import { resendInvite } from '../reducers/handlePendingInviteSlice';
 import { deletePendingInvite } from '../reducers/deletePendingInviteSlice';
 
@@ -22,9 +20,14 @@ import { RootState } from '@redux/store';
 import PaginationFooter from '@components/PaginationFooter';
 import { usePendingInvite } from '@screens/Friends/hooks/usePendingInvite';
 import Text from '@components/Text';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import HorizontalRule from '@components/HorizontalRule';
 
 const PendingInvite = () => {
   const dispatch = useDispatch();
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -82,12 +85,16 @@ const PendingInvite = () => {
 
       <Header
         goBack={goBack}
-        titleStyle={globalStyles.headerTitle}
-        containerStyle={globalStyles.headerContainer}
+        titleStyle={styles.headerTitle}
+        containerStyle={styles.headerContainer}
         title="Buttons.BACK"
       />
+      {!theme.dark && <HorizontalRule style={styles.horizontalRule} />}
       <View
-        style={[globalStyles.backgroundColorJetBlack, { flex: Flex.flex1 }]}>
+        style={[
+          { backgroundColor: theme.colors.background },
+          { flex: Flex.flex1 },
+        ]}>
         <Text
           content="Labels.myAccount.pendingInvitesHeading"
           style={styles.headerStyle}
@@ -109,6 +116,7 @@ const PendingInvite = () => {
               }}
             />
           )}
+          ItemSeparatorComponent={() => <View style={styles.itemSeparator} />}
           ListEmptyComponent={
             inviteLoading || loadingResend || loadingDelete ? null : (
               <NoDataComponent noDataText="Labels.myAccount.noInviteFound" />

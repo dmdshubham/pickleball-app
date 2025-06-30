@@ -7,7 +7,7 @@ import {
   FlatList,
 } from 'react-native';
 import Text from '@components/Text';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import Header from '@components/Header';
 import { goBack, navigate } from '@utils/navUtils';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
@@ -86,9 +86,10 @@ import { usePaywall } from '@hooks/usePaywall';
 import FullScreenImageModal from '@screens/UserProfile/component/FullScreenImageModal';
 import ListItem from '@components/CourtsList/ListItem';
 import useGetUserLocations from '@redux/hooks/useGetUserLocations';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -111,7 +112,9 @@ const UserProfileOther = ({}) => {
     getUserLocations,
     locationData,
   } = useGetUserLocations();
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   const { followUser } = useFollowUser();
   const [data, setData] = useState();
   const [userData, setUserData] = useState();
@@ -424,7 +427,7 @@ const UserProfileOther = ({}) => {
           { backgroundColor: Color.transparent },
         ]}>
         <DuprMenuItem
-          icon={<DuprDoublesIcon />}
+          icon={<DuprDoublesIcon color={theme.colors.primary} />}
           count={fixUserDuprRating(
             isDuprConnected
               ? data?.dupr_doubles
@@ -436,7 +439,7 @@ const UserProfileOther = ({}) => {
           isSelfRating={!isDuprConnected}
         />
         <DuprMenuItem
-          icon={<DuprSinglesIcon />}
+          icon={<DuprSinglesIcon color={theme.colors.primary} />}
           count={fixUserDuprRating(
             isDuprConnected
               ? data?.dupr_singles
@@ -448,7 +451,7 @@ const UserProfileOther = ({}) => {
           isSelfRating={!isDuprConnected}
         />
         <DuprMenuItem
-          icon={<DuprSkinySinglesIcon />}
+          icon={<DuprSkinySinglesIcon color={theme.colors.primary} />}
           count={fixUserDuprRating(
             data?.skinny_singles_rating
               ? data?.skinny_singles_rating
@@ -485,8 +488,6 @@ const UserProfileOther = ({}) => {
       <Header
         goBack={() => handleBack()}
         title={t('Buttons.BACK')}
-        titleStyle={styles.headerTitle}
-        containerStyle={styles.headerContainer}
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
@@ -557,7 +558,7 @@ const UserProfileOther = ({}) => {
                   content={` ${t('Labels.exploreScreen.Friends')}`}
                   fontFamily={Fonts.workSansMedium}
                   fontSize={FontSizes.fontSmall4}
-                  color={Color.lightGrey}
+                  color={theme.colors.userProfileLocationTxt}
                 />
               </View>
             ) : null}
@@ -566,7 +567,7 @@ const UserProfileOther = ({}) => {
                 content={`${t('Labels.myAccount.friendSince')} ${formatDate(userData?.friends_since)}`}
                 fontFamily={Fonts.interRegular}
                 fontSize={FontSizes.fontSmall4}
-                color={Color.lightGrey}
+                color={theme.colors.userProfileLocationTxt}
               />
             ) : null}
             <View style={styles.actionButtons}>
@@ -616,7 +617,7 @@ const UserProfileOther = ({}) => {
                     title={'Buttons.ACCEPT'}
                     role={ButtonRole.primary}
                     onPress={() => confirmFriendRequest(userId)}
-                    titleStyle={[styles.textStyle, { color: Color.black }]}
+                    titleStyle={[styles.textStyle]}
                     style={styles.btnStyle}
                   />
                   <Button
@@ -640,7 +641,7 @@ const UserProfileOther = ({}) => {
                     title={'Buttons.RESEND'}
                     role={ButtonRole.primary}
                     onPress={handleResendInvite}
-                    titleStyle={[styles.textStyle, { color: Color.black }]}
+                    titleStyle={[styles.textStyle]}
                     style={styles.btnStyle}
                   />
                   <Button

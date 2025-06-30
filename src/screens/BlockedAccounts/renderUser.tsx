@@ -2,7 +2,7 @@ import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import Text from '@components/Text';
 import { default as React } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { extractAddress, maskPhone } from '@utils/commonUtils';
 import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
@@ -11,6 +11,7 @@ import { Labels } from '@constants/labels';
 import { Color, Timeout } from '@constants/common';
 import { push } from '@utils/navUtils';
 import { USER_PROFILE_OTHER } from '@constants/screens';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const RenderUser = ({
   item,
@@ -20,6 +21,9 @@ const RenderUser = ({
   onPressUser = null,
 }: any) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
@@ -28,6 +32,7 @@ const RenderUser = ({
     if (userData?.uuid === item?.uuid) {
       return null;
     }
+    // this is for blocked button
     if (item?.is_blocked) {
       return (
         <View
@@ -36,9 +41,15 @@ const RenderUser = ({
             styles.followButtonNew,
             styles.smallWidth,
             styles.noHorizontalPadding,
-            { backgroundColor: Color.chineseBlack },
+            { backgroundColor: theme.colors.primary },
           ]}>
-          <Text content={Labels.contacts.blocked} style={styles.buttonText} />
+          <Text
+            content={Labels.contacts.blocked}
+            style={[
+              styles.buttonText,
+              { color: item.isBlocked && theme.dark ? Color.black : Color.white },
+            ]}
+          />
         </View>
       );
     }
@@ -109,11 +120,11 @@ const RenderUser = ({
                 numberOfLines={1}
               />
             ) : null}
-              <Text
-                content={extractAddress(item)}
-                style={styles.headerDesc}
-                numberOfLines={1}
-              />
+            <Text
+              content={extractAddress(item)}
+              style={styles.headerDesc}
+              numberOfLines={1}
+            />
           </View>
         </TouchableOpacity>
         {renderButton()}

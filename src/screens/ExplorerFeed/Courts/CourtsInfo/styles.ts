@@ -22,11 +22,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     mainContainer: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
     },
     container: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: Color.jetBlack,
+      backgroundColor: theme.colors.safeAreaViewBackground,
     },
     courtContainer: {
       paddingHorizontal: Spacing.medium4,
@@ -129,9 +129,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.medium2,
     },
     wheatherContainer: {
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.borderLine,
       marginTop: Spacing.large3,
       flexDirection: FlexDirection.row,
-      backgroundColor: Color.chineseBlack,
+      backgroundColor:theme.colors.courtCardBG,
       width: Percentages.hundred,
       padding: Spacing.medium2,
       borderRadius: BorderRadius.medium4,
@@ -170,13 +172,13 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     tabContainer: {
       paddingVertical: Spacing.large3,
       paddingHorizontal: Spacing.medium4,
-      backgroundColor: Color.jetBlack,
+      backgroundColor: theme.colors.safeAreaViewBackground,
     },
     editCourtIcon: {
-      flex: Flex.flex1,
-      paddingLeft: Spacing.medium4,
+      marginLeft: Spacing.medium4,
       alignItems: Alignment.center,
       justifyContent: Alignment.center,
+      backgroundColor: theme.colors.primary, 
     },
     paddingLeft8: {
       paddingLeft: Spacing.small4,
@@ -187,7 +189,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     contentContainer: {
       paddingHorizontal: Spacing.large3,
       alignItems: Alignment.center,
-      backgroundColor: Color.jetBlack,
+      backgroundColor: theme.colors.safeAreaViewBackground,
       flex: Flex.flex1,
     },
+    iconBg:{
+      borderRadius: BorderRadius.extraLarge, 
+      backgroundColor: theme.colors.primary, 
+      padding: Spacing.small3 
+    }
   });

@@ -1,11 +1,10 @@
 import { AppState, ScrollView, View } from 'react-native';
 import Header from '@components/Header';
 import Text from '@components/Text';
-import globalStyles from '@styles/globalStyles';
 import RenderSubscriptionList from './RenderSubscriptionList';
 import { FlatList } from 'react-native-gesture-handler';
 import RenderPlanList from './RenderPlanList';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { PlanList } from '../../../data/DummyDataList';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -20,7 +19,12 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Color, SubscriptionType, Timeout } from '@constants/common';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { commonStyles } from '@styles/globalStyles';
 const Subscription = () => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   const [subscriptionList, setSubscriptionList] = useState<SubscriptionItem[]>(
     [],
   );
@@ -210,7 +214,9 @@ const Subscription = () => {
           />
           <FlatList
             data={PlanList}
-            renderItem={({ item }) => RenderPlanList({ item })}
+            renderItem={({ item }) => 
+              <RenderPlanList item={item} />
+            }
             keyExtractor={(item, index) => index.toString()}
             scrollEnabled={false}
           />

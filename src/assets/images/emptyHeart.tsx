@@ -1,7 +1,9 @@
+import { Color } from '@constants/common';
 import * as React from 'react';
 import Svg, { Path } from 'react-native-svg';
 
 function EmptyHeart(props) {
+  const { color = Color.white } = props;
   return (
     <Svg
       width="20"
@@ -14,7 +16,7 @@ function EmptyHeart(props) {
         fill-rule="evenodd"
         clip-rule="evenodd"
         d="M9.99462 4.27985C8.32849 2.332 5.55011 1.80804 3.46257 3.59168C1.37503 5.37532 1.08113 8.35748 2.72049 10.467C4.08351 12.2209 8.20847 15.9201 9.56041 17.1174C9.71166 17.2513 9.78729 17.3183 9.8755 17.3446C9.9525 17.3676 10.0367 17.3676 10.1137 17.3446C10.2019 17.3183 10.2776 17.2513 10.4288 17.1174C11.7808 15.9201 15.9057 12.2209 17.2687 10.467C18.9081 8.35748 18.6501 5.35656 16.5267 3.59168C14.4032 1.8268 11.6607 2.332 9.99462 4.27985Z"
-        stroke="white"
+        stroke={color}
         strokeWidth="1.66667"
         strokeLinecap="round"
         strokeLinejoin="round"

@@ -1,6 +1,5 @@
 import { StyleSheet } from 'react-native';
 import {
-  Color,
   Spacing,
   FontWeight,
   BorderRadius,
@@ -11,65 +10,78 @@ import {
   Height,
   windowWidth,
 } from '@constants/common';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 
-export const styles = StyleSheet.create({
-  listMainView: {
-    borderRadius: BorderRadius.medium4,
-    flexDirection: FlexDirection.row,
-    marginHorizontal: Spacing.large3,
-    backgroundColor: Color.greyDark
-  },
-  largMainView: {
-    borderRadius: BorderRadius.medium4,
-    marginHorizontal: Spacing.large3,
-    backgroundColor: Color.greyDark
-  },
-  listImgView: {
-    backgroundColor: Color.greyDark,
-    width: Height.height100,
-    height: Height.height100,
-    borderTopLeftRadius: BorderRadius.medium4,
-    borderBottomLeftRadius: BorderRadius.medium4,
-  },
-  largeImgView: {
-    backgroundColor: Color.greyDark,
-    width: windowWidth - Spacing.xxxLarge3,
-    height: Height.height150,
-    borderTopLeftRadius: BorderRadius.medium4,
-    borderTopRightRadius: BorderRadius.medium4,
-  },
-  listTextView: {
-    backgroundColor: Color.chineseBlack,
-    flex: Spacing.xSmall1,
-    paddingHorizontal: Spacing.medium2,
-    paddingVertical: Spacing.medium1,
-    fontWeight: FontWeight.medium,
-  },
-  largeTextView: {
-    borderBottomLeftRadius: BorderRadius.medium4,
-    borderBottomRightRadius: BorderRadius.medium4,
-  },
-  smallTextView: {
-    borderTopRightRadius: BorderRadius.medium4,
-    borderBottomRightRadius: BorderRadius.medium4,
-  },
-  newsTitle: {
-    fontFamily: Fonts.workSansMedium, 
-    fontSize: FontSizes.fontSmall4, 
-    color: Color.white,
-    marginBottom: Spacing.small2
-  },
-  newsDesc: {
-    fontFamily: Fonts.workSansRegular, 
-    fontSize: FontSizes.fontSmall2, 
-    color: Color.white
-  },
-  dateTimeContainer: {
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    listMainView: {
+      borderRadius: BorderRadius.medium4,
       flexDirection: FlexDirection.row,
-      alignItems: Alignment.center, 
+      marginHorizontal: Spacing.large3,
+      backgroundColor: theme.colors.searchInputBackground,
+    },
+    largMainView: {
+      borderRadius: BorderRadius.medium4,
+      marginHorizontal: Spacing.large3,
+      backgroundColor: theme.colors.searchInputBackground,
+    },
+    listImgView: {
+      backgroundColor: theme.colors.searchInputBackground,
+      width: Height.height100,
+      height: Height.height100,
+      borderTopLeftRadius: BorderRadius.medium4,
+      borderBottomLeftRadius: BorderRadius.medium4,
+    },
+    largeImgView: {
+      backgroundColor: theme.colors.searchInputBackground,
+      width: windowWidth - Spacing.xxxLarge3,
+      height: Height.height150,
+      borderTopLeftRadius: BorderRadius.medium4,
+      borderTopRightRadius: BorderRadius.medium4,
+    },
+    listTextView: {
+      backgroundColor: theme.colors.background,
+      flex: Spacing.xSmall1,
+      paddingHorizontal: Spacing.medium2,
+      paddingVertical: Spacing.medium1,
+      fontWeight: FontWeight.medium,
+    },
+    largeTextView: {
+      borderBottomLeftRadius: BorderRadius.medium4,
+      borderBottomRightRadius: BorderRadius.medium4,
+    },
+    smallTextView: {
+      borderTopRightRadius: BorderRadius.medium4,
+      borderBottomRightRadius: BorderRadius.medium4,
+    },
+    newsTitle: {
+      fontFamily: Fonts.workSansSemiBold,
+      fontSize: FontSizes.fontMedium3,
+      lineHeight: Height.height24,
+      color: theme.colors.text,
+      marginBottom: Spacing.small2,
+    },
+    newsDesc: {
+      fontFamily: Fonts.interRegular,
+      fontSize: FontSizes.fontSmall4,
+      lineHeight: Height.height20,
+      color: theme.colors.chineseText,
+    },
+    dateTimeContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
       marginTop: Spacing.medium1,
-  },
-  dateTime: {
-    marginLeft: Spacing.small2
-  },
-});
+    },
+    dateTime: {
+      marginLeft: Spacing.small2,
+    },
+    statusText: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontSmall4,
+      lineHeight: Height.height20,
+      color: theme.colors.chineseText,
+    },
+    timeIcon: {
+      color: theme.colors.chineseText,
+    },
+  });

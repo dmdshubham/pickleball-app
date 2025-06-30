@@ -3,13 +3,13 @@ import { View, Text, FlatList, TouchableOpacity } from 'react-native';
 import { createStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
-interface CardItem {
+export interface CardItem {
   id: number;
   label: string;
   route: string;
 }
 
-interface ChipsProps {
+export interface ChipsProps {
   data: CardItem[];
   activeTab: string | number;
   handleClick: (tab: CardItem) => void;

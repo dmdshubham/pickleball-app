@@ -1,7 +1,7 @@
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import React, { useEffect } from 'react';
 import { FlatList, View, TouchableOpacity, Image } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import Text from '@components/Text';
 import { FriendOption } from '../../../data/DummyDataList';
 import { Alignment, ProfileEnum } from '@constants/common';
@@ -15,6 +15,7 @@ import {
   getUserAddress,
   timeAgoShort,
 } from '@utils/commonUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ProfileOptionModal = ({
   isSheetVisible,
@@ -27,7 +28,8 @@ const ProfileOptionModal = ({
 }: ProfileOptionModalProps) => {
   const { t } = useTranslation();
   const { getBlockList, blockUserList } = useBlockedAccounts();
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   useEffect(() => {
     isSheetVisible ? getBlockList() : null;
   }, [isSheetVisible]);
@@ -107,7 +109,7 @@ const ProfileOptionModal = ({
           </View>
         </View>
         <TouchableOpacity onPress={() => setSheetVisible(false)}>
-          <CrossIcon />
+          <CrossIcon color={theme.colors.textActive} />
         </TouchableOpacity>
       </View>
       <View style={styles.bottomsheetView}>

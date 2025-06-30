@@ -3,7 +3,7 @@ import * as React from 'react';
 import Svg, { G, Path, Rect } from 'react-native-svg';
 
 function CourtIcon(props) {
-  const { color = Color.white} = props;
+  const { color = Color.white } = props;
   return (
     <Svg
       width="20"

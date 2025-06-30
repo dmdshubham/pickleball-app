@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, TouchableWithoutFeedback } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import Text from '@components/Text';
 import { ButtonRole, Color, Percentages } from '@constants/common';
 import Button from '@components/Button';
@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { AlertModalProps } from './types';
 import ModalView from '@components/ModalView';
 import { Buttons } from '@constants/labels';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const AlertModal = ({
   isSheetVisible,
@@ -35,6 +36,8 @@ const AlertModal = ({
         ? blockUser()
         : unfollowUser && unfollowUser();
   };
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <ModalView
       transparent
@@ -73,13 +76,13 @@ const AlertModal = ({
                       width={Percentages.percent45}
                       title={'Buttons.CANCEL'}
                       role={ButtonRole.transparentContainerYellow}
-                      color={Color.white}
+                      color={theme.colors.textActive}
                     />
                     <TextWrapper style={styles.spacing16} />
                     <Button
                       onPress={() => handleOnPress()}
                       width={Percentages.percent45}
-                      color={Color.chineseBlack}
+                      color={theme.colors.background}
                       title={alertFor}
                       role={ButtonRole.primary}
                     />
@@ -88,7 +91,7 @@ const AlertModal = ({
                   <Button
                     onPress={onPressBtn}
                     width={Percentages.percent45}
-                    color={Color.chineseBlack}
+                    color={theme.colors.background}
                     title={btnTitle}
                     role={ButtonRole.primary}
                     style={btnStyle}

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Modal, View, TouchableWithoutFeedback } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from '../styles';
 import Text from '@components/Text';
 import { ButtonRole, Color, Percentages } from '@constants/common';
 import Button from '@components/Button';
@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { ManualInviteModalProps } from './types';
 import InputBox from '@screens/HomeFeed/YourProfile/PersonalDetails/InputBox';
 import { isEmailValid } from '@utils/authUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const InviteManuallyModal = ({
   isSheetVisible,
@@ -18,6 +19,8 @@ const InviteManuallyModal = ({
   const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [emailError, setemailError] = useState('');
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const handleSubmit = () => {
     setEmail('');

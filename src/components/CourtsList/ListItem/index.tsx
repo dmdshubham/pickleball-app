@@ -130,7 +130,7 @@ const ListItem = ({
             </View>
             {isEditIcon ? (
               <View style={styles.iconContainer}>
-                <CourtEdit />
+                <CourtEdit colors={theme.colors.primary} />
               </View>
             ) : (
               <>
@@ -139,7 +139,6 @@ const ListItem = ({
                     <FavouriteSelected
                       width={Height.height24}
                       height={Height.height24}
-                      color={theme.colors.text}
                     />
                   </View>
                 )}
@@ -151,7 +150,7 @@ const ListItem = ({
             <View style={{ gap: Spacing.small3 }}>
               <View style={styles.courtItemContainer}>
                 <FindFriendIcon
-                  color={Color.arcticLime}
+                  color={theme.colors.primary}
                   height={Height.height16}
                   width={Height.height20}
                 />
@@ -162,13 +161,13 @@ const ListItem = ({
               </View>
               {totalCourts > Length.length0 && (
                 <View style={styles.courtItemContainer}>
-                  <CourtIcon />
+                  <CourtIcon color={theme.colors.text} />
                   <Text content={`${totalCourts} Courts`} style={styles.text} />
                 </View>
               )}
               {item?.surface_and_features && (
                 <View style={styles.courtItemContainer}>
-                  <Netline />
+                  <Netline color={theme.colors.text} />
                   <Text
                     content={item?.surface_and_features}
                     style={styles.text}
@@ -177,7 +176,7 @@ const ListItem = ({
               )}
               {item?.badges && (
                 <View style={styles.courtItemContainer}>
-                  <Member />
+                  <Member color={theme.colors.text} />
                   <Text
                     content={item?.badges}
                     style={styles.text}
@@ -194,7 +193,7 @@ const ListItem = ({
               <Location_marker
                 width={Height.height20}
                 height={Height.height20}
-                color={Color.white}
+                color={theme.colors.text}
               />
               <Text
                 content={getUserAddress(item)}

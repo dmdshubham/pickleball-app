@@ -5,11 +5,10 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import Text from '@components/Text';
 import { DefaultUserImg, RightArrow, ThreeDots } from '@assets/images';
 import Header from '@components/Header';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { goBack, navigate, push } from '@utils/navUtils';
 import { t } from 'i18next';
 import SearchBar from '@components/NewSearchBar';
@@ -27,7 +26,7 @@ import {
   REQUEST_LIST,
   USER_PROFILE_OTHER,
 } from '@constants/screens';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -54,6 +53,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { useGetRequest } from './hooks/useGetRequest';
 import { usePendingInvite } from './hooks/usePendingInvite';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -69,7 +69,9 @@ const Friends = () => {
   const [inviteProfileImages, setInviteProfileImages] = useState([]);
 
   const onEndReachedFriendsList = useRef(false);
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   const { state, loading: removeFriendLoading } = useSelector(
     (state: RootState) => state.reducer.removeFriendSlice,
   );
@@ -267,7 +269,7 @@ const Friends = () => {
             setSelectedItem(item);
           }}
           style={styles.moreOptions}>
-          <ThreeDots />
+          <ThreeDots color={theme.colors.textActive} />
         </TouchableOpacity>
       </View>
     </TouchableOpacity>
@@ -283,7 +285,12 @@ const Friends = () => {
         goBack={() => goBack()}
         title={t('Buttons.BACK')}
         titleStyle={globalStyles.headerTitle}
-        containerStyle={globalStyles.headerContainer}
+        containerStyle={[
+          globalStyles.headerContainer,
+          !theme.dark
+            ? { borderBottomWidth: 1, borderColor: Color.textLight }
+            : null,
+        ]}
         disabledHeaderRight={false}
       />
       <View style={[globalStyles.backgroundColorJetBlack, { flex: 1 }]}>
@@ -313,7 +320,7 @@ const Friends = () => {
                   content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.friend_request_count ?? CountInt.count0} ${t('Labels.myAccount.friendRequests')}`}
                 />
               </View>
-              <RightArrow color={Color.white} />
+              <RightArrow color={theme.colors.borderWhite} />
             </TouchableOpacity>
           ) : null}
           {friendsCountData?.pending_invites_count ? (
@@ -330,7 +337,7 @@ const Friends = () => {
                   content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.pending_invites_count ?? CountInt.count0} ${t('Labels.myAccount.pendingInvites')}`}
                 />
               </View>
-              <RightArrow color={Color.white} />
+              <RightArrow color={theme.colors.borderWhite} />
             </TouchableOpacity>
           ) : null}
         </View>
