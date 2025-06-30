@@ -15,6 +15,7 @@ const CourtFeatures = ({ item }: SurfaceAndFeatureProps) => {
         source={{ uri: item?.icon_url }}
         style={styles.surfaceListIcon}
         resizeMode={ResizeMode.contain}
+        tintColor={theme.colors.primary}
       />
       <Text
         content={item?.TypeOfSurface}

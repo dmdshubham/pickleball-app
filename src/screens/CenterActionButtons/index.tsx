@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { TouchableWithoutFeedback, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { Labels } from '@constants/labels';
 import ActionButtonCard from './ActionButtonCard';
 import {
@@ -10,6 +10,7 @@ import {
   MessageImg,
   PickleballYellow,
   Search,
+  Trophy,
 } from '@assets/images';
 import { Color, IconSize, Radius, Timeout } from '@constants/common';
 import { navigate, push } from '@utils/navUtils';
@@ -21,11 +22,13 @@ import { useTranslation } from 'react-i18next';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { SET_STATUS_NAVIGATOR } from '../../constants/screens';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { BlurTypeEnum, ChatType } from '@enums/ENUM';
+import { BlurTypeEnum, BracketBuilderEnum, ChatType } from '@enums/ENUM';
 import { BlurView } from '@react-native-community/blur';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { setShowActionSheet } from '@redux/reducers/bottomTabActionSlice';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { recordGameFormats } from '../../data/DummyDataList';
 
 const CenterActionButtons = ({
   hideCenterActionButtons,
@@ -35,6 +38,9 @@ const CenterActionButtons = ({
   const userProps = useUserTrackingProps();
   const isGuestLogin = isGuestUser();
   const dispatch = useDispatch<AppDispatch>();
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const checkIn = () => {
     hideCenterActionButtons();
@@ -94,21 +100,32 @@ const CenterActionButtons = ({
       navigate(screens.BRACKET_PICKUP_PICKLEBALL);
     }
   };
+  const recordGameResults = () => {
+    hideCenterActionButtons();
+    if (isGuestLogin) {
+      showSignupModal();
+    } else {
+      navigate(screens.SELECT_FORMAT, {
+        pickupGameOption: BracketBuilderEnum.RECORD_A_GAME,
+        listFormatData: recordGameFormats,
+      });
+    }
+  };
   return (
     <TouchableWithoutFeedback
       onPress={() => dispatch(setShowActionSheet(false))}>
       <View style={styles.container}>
         <BlurView
           style={styles.blurViewStyle}
-          blurType={BlurTypeEnum.DARK}
-          blurAmount={Radius.radius1}
+          blurType={BlurTypeEnum.LIGHT}
+          blurAmount={Radius.radius4}
           reducedTransparencyFallbackColor={Color.white}
         />
         <ActionButtonCard
           buttonText={'ActionBottons.CHECK_IN'}
           buttonIcon={
             <Location_marker
-              color={Color.chineseBlack}
+              color={theme.colors.background}
               height={IconSize.xlarge1}
               width={IconSize.xlarge1}
             />
@@ -125,7 +142,7 @@ const CenterActionButtons = ({
           buttonText={'ActionBottons.FIND_GAME'}
           buttonIcon={
             <Search
-              color={Color.chineseBlack}
+              color={theme.colors.background}
               height={IconSize.xlarge1}
               width={IconSize.xlarge1}
             />
@@ -140,7 +157,7 @@ const CenterActionButtons = ({
         />
         <ActionButtonCard
           buttonText={'ActionBottons.EXPLORE_FREINDS'}
-          buttonIcon={<FindFriendIcon />}
+          buttonIcon={<FindFriendIcon color={theme.colors.background} />}
           onButtonPress={() => {
             findFriend();
 
@@ -163,7 +180,7 @@ const CenterActionButtons = ({
         />
         <ActionButtonCard
           buttonText={'ActionBottons.CREATE_GAROUP'}
-          buttonIcon={<CreateGroup style={{ color: Color.chineseBlack }} />}
+          buttonIcon={<CreateGroup pathFill={theme.colors.background} />}
           onButtonPress={() => {
             createGroup();
             amplitudeTrackEvent(
@@ -174,11 +191,28 @@ const CenterActionButtons = ({
         />
         <ActionButtonCard
           buttonText={'ActionBottons.CREATE_GAME'}
-          buttonIcon={<PickleballYellow color={Color.chineseBlack} />}
+          buttonIcon={<PickleballYellow color={theme.colors.background} />}
           onButtonPress={() => {
             createGame();
             amplitudeTrackEvent(
               `${t('ActionBottons.CREATE_GAME')} clicked`,
+              userProps,
+            );
+          }}
+        />
+        <ActionButtonCard
+          buttonText={'ActionBottons.RECORD_GAME_RESULTS'}
+          buttonIcon={
+            <Trophy
+              height={IconSize.xlarge1}
+              width={IconSize.xlarge1}
+              color={theme.colors.background}
+            />
+          }
+          onButtonPress={() => {
+            recordGameResults();
+            amplitudeTrackEvent(
+              `${t('ActionBottons.RECORD_GAME_RESULTS')} clicked`,
               userProps,
             );
           }}

@@ -271,7 +271,7 @@ const CourtDetail = ({
       </View>
     ) : (
       <View style={styles.paddingLeft8}>
-        <EmptyHeart />
+        <EmptyHeart color={theme.colors.text} />
       </View>
     );
 
@@ -361,7 +361,7 @@ const CourtDetail = ({
                 color={theme.colors.text}
                 rightImageComponent={
                   <View style={styles.paddingLeft8}>
-                    <CheckIn />
+                    <CheckIn color={theme.colors.text} />
                   </View>
                 }
                 onPress={() => handleUnCheck()}
@@ -374,7 +374,7 @@ const CourtDetail = ({
                 color={theme.colors.text}
                 rightImageComponent={
                   <View style={styles.paddingLeft8}>
-                    <CheckIn />
+                    <CheckIn color={theme.colors.text} />
                   </View>
                 }
                 onPress={() => handleCheckIn()}
@@ -429,15 +429,16 @@ const CourtDetail = ({
               onPress={handleCheckedInPlayers}
               style={styles.marginTop12}>
               <Text
-                style={styles.playerCheckedInTitle}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium1}
                 content={`${courtDetails?.players_count_checkedin} players checked in`}
-                color={theme.colors.text}
+                color={theme.colors.primary}
               />
             </Pressable>
           )}
           <View style={styles.wheatherContainer}>
             <View style={styles.iconDegree}>
-              <SunIcon />
+              <SunIcon color={theme.colors.primary} />
               <Text style={styles.degreeTitle} content={'12'} />
             </View>
             <View style={styles.padding12}>
@@ -445,7 +446,6 @@ const CourtDetail = ({
                 content={'Patchy rain nearby'}
                 fontSize={FontSizes.fontMedium1}
                 fontWeight={FontWeight.medium}
-                color={theme.colors.text}
                 lineHeight={Spacing.large3}
               />
               <Text

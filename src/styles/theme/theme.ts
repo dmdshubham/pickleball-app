@@ -50,6 +50,9 @@ export const LightTheme = {
     courtCardBG: Color.lotion,
     tabUnselected: Color.white,
     popupBgColor: Color.transparentLightWhite,
+    VerticalDotsIconColor: Color.mediumBlack,
+    cardLocationBg: Color.textLight,
+    locationIconColor: Color.mediumBlack,
   },
 };
 
@@ -97,5 +100,8 @@ export const DarkTheme = {
     courtCardBG: Color.chineseBlack,
     tabUnselected: Color.tabUnselected,
     popupBgColor: Color.transparentLightBlack,
+    VerticalDotsIconColor: Color.arcticLime,
+    cardLocationBg: Color.borderColor,
+    locationIconColor: Color.textLight,
   },
 };

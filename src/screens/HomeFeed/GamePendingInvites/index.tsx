@@ -2,16 +2,19 @@ import React, { useEffect } from 'react';
 import { FlatList } from 'react-native';
 import GamePendingInvitesCard from './components/GamePendingInvitesCard';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
-import { CountInt } from '@constants/common';
+import { CountInt, Length } from '@constants/common';
 import { createStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import NoGameComponent from '@components/NoGameComponent';
+import { NoPendingGames } from '@assets/images';
+import TitleWithShowAll from '../NearbyTab/components/TitleWithShowAll';
+import { navigate } from '@utils/navUtils';
+import { BracketBuilderEnum } from '@enums/ENUM';
+import * as screen from '@constants/screens';
 
 const GamePendingInvites = () => {
-  const {
-    invitedList,
-    fetchPickupInvitations,
-  } = usePickupInvites();
+  const { invitedList, fetchPickupInvitations } = usePickupInvites();
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -19,6 +22,10 @@ const GamePendingInvites = () => {
   useEffect(() => {
     fetchPickupInvitations(CountInt.count1, CountInt.count10);
   }, []);
+
+  const onShowAllPress = () => {
+    navigate(screen.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+  };
 
   const renderItem = ({ item }) => (
     <GamePendingInvitesCard
@@ -36,14 +43,27 @@ const GamePendingInvites = () => {
 
   return (
     <CommonSafeAreaView style={styles.safeAreaStyle}>
-        <FlatList
-          data={invitedList?.data ?? []}
-          horizontal={true}
-          renderItem={renderItem}
-          keyExtractor={item => item.id}
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.flatListContent}
-        />
+      <TitleWithShowAll
+        title={'Labels.homeFeed.MyPendingInvites'}
+        onShowAllPress={onShowAllPress}
+        showButton={
+          invitedList?.data && invitedList?.data?.length > Length.length0
+        }
+      />
+      <FlatList
+        data={invitedList?.data ?? []}
+        horizontal={true}
+        renderItem={renderItem}
+        keyExtractor={item => item.id}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.flatListContent}
+        ListEmptyComponent={
+          <NoGameComponent
+            noDataText="Labels.homeFeed.NoPandingInvites"
+            noDataIcon={<NoPendingGames />}
+          />
+        }
+      />
     </CommonSafeAreaView>
   );
 };

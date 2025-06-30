@@ -14,7 +14,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     mainContainer: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
     },
 
     subContainer: {

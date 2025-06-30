@@ -1,9 +1,9 @@
 import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
-import { Color, Opacity } from '@constants/common';
-import { createStyles } from '@screens/BracketBuilder/styles';
+import { Color, Fonts, FontSizes, Opacity, Spacing } from '@constants/common';
 import { SwitchHeaderButtonProps } from '@screens/BracketBuilder/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { createSwitchHeaderStyles } from './styles';
 
 export const SwitchHeaderButton = ({
   title,
@@ -14,40 +14,32 @@ export const SwitchHeaderButton = ({
   containerStyle,
 }: SwitchHeaderButtonProps) => {
   const { theme } = useTheme();
-  const bracketBuilderStyles = createStyles(theme);
+  const styles = createSwitchHeaderStyles(theme);
   return (
     <TouchableOpacity
       activeOpacity={Opacity.opacity7}
       onPress={onPress}
-      style={[
-        bracketBuilderStyles.tabSize,
-        selected && bracketBuilderStyles.selectedTab,
-
-        containerStyle,
-      ]}>
-      <View style={[bracketBuilderStyles.switchButtonStyle, style]}>
+      style={[styles.tabSize, selected && styles.selectedTab, containerStyle]}>
+      <View style={[styles.switchButtonStyle, style]}>
         <Text
-          color={
-            selected
-              ? theme.dark
-                ? Color.white
-                : Color.black
-              : Color.aquaMarine1
-          }
-          style={bracketBuilderStyles.switchButtonTitle}
+          color={selected ? theme.colors.text : Color.aquaMarine1}
+          style={styles.switchButtonTitle}
           content={title}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontMedium1}
+          lineHeight={Spacing.large3}
         />
-        {count ? (
-          <View style={bracketBuilderStyles.countBackground}>
+        <View style={[styles.countBackground, !count && styles.transparent]}>
+          {count ? (
             <Text
               content={String(count)}
-              style={
-                ([bracketBuilderStyles.countText],
-                !theme.dark ? { color: Color.white } : null)
-              }
+              style={styles.countText}
+              color={theme.colors.background}
+              fontFamily={Fonts.interRegular}
+              lineHeight={Spacing.large2}
             />
-          </View>
-        ) : null}
+          ) : null}
+        </View>
       </View>
     </TouchableOpacity>
   );

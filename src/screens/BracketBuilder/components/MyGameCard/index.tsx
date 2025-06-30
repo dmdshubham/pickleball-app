@@ -4,7 +4,6 @@ import { t } from 'i18next';
 import Text from '@components/Text';
 import { rf } from '@utils/commonUtils';
 import {
-  Color,
   CountInt,
   Fonts,
   FontSizes,
@@ -23,6 +22,7 @@ import {
   GameCardOrganizerOptionsData,
   OrganizerOptionsWithoutGameDay,
 } from '../../../../data/DummyDataList';
+import { bracketBuilderStyles } from '../../styles';
 import AbsoluteOptions from '../AbsoluteOptions';
 import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
@@ -35,6 +35,8 @@ import {
 } from '@enums/ENUM';
 import PrivetGameIcon from '@assets/images/privetGameIcon';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { createGameCardStyles } from './styles';
+import { useIconOptions } from './useIconOptions';
 
 const GameCard = ({
   gameTitle,
@@ -59,6 +61,7 @@ const GameCard = ({
   const bracketBuilderStyles = createStyles(theme);
   const gameCardStyles = createStyles2(theme);
   const inviteCardStyles = inviteCardStyless(theme);
+  const styles = createGameCardStyles(theme);
   const [showOptions, setShowOptions] = useState<boolean>(false);
 
   const isGameDayCompleted = gameStatus === PickupGameStatusType.GameComplete;
@@ -84,20 +87,18 @@ const GameCard = ({
     });
   };
 
+  const iconOptions = useIconOptions({ isOrganizer, isNeverRepeated });
+
   return (
     <TouchableOpacity
+      activeOpacity={Opacity.opacity8}
       onPress={() => onPressGame()}
-      style={gameCardStyles.gameCardContainer}>
-      <View style={[gameCardStyles.inviteGameCard, gameCardStyles.zIndex1]}>
-        <View
-          style={[
-            gameCardStyles.myGamePlayersRowContainer,
-            gameCardStyles.zIndex1,
-          ]}>
+      style={styles.gameCardContainer}>
+      <View style={[styles.inviteGameCard, styles.zIndex1]}>
+        <View style={[styles.myGamePlayersRowContainer, styles.zIndex1]}>
           <Text
-            fontSize={rf(FontSizes.fontMedium3)}
+            fontSize={FontSizes.fontMedium3}
             fontFamily={Fonts.workSansSemiBold}
-            color={theme.colors.textActive}
             numberOfLines={CountInt.count1}
             content={gameTitle}
             style={bracketBuilderStyles.width90Percentage}
@@ -106,10 +107,10 @@ const GameCard = ({
           selectedGameTab === BracketBuilderEnum.PAST ||
           (isNeverRepeated && !isOrganizer) ? null : (
             <TouchableOpacity
-              style={gameCardStyles.verticalDotsWrapper}
+              style={styles.verticalDotsWrapper}
               onPress={() => setShowOptions(!showOptions)}
               activeOpacity={Opacity.opacity7}>
-              <VerticalDotsIcon color={!theme.dark ? Color.iris : null} />
+              <VerticalDotsIcon pathFill={theme.colors.VerticalDotsIconColor} />
             </TouchableOpacity>
           )}
           {showOptions ? (
@@ -118,27 +119,16 @@ const GameCard = ({
                 setShowOptions(false);
                 onPressOptions(item);
               }}
-              data={filterOptionsByDelete(
-                isOrganizer
-                  ? isNeverRepeated
-                    ? OrganizerOptionsWithoutGameDay
-                    : GameCardOrganizerOptionsData
-                  : GameCardOptionsData,
-              )}
+              data={filterOptionsByDelete(iconOptions)}
               isVisible={showOptions}
             />
           ) : null}
         </View>
-        <View
-          style={[
-            gameCardStyles.ageAndLevelTextWrapper,
-            gameCardStyles.marginTopMedium1,
-          ]}>
-          <CalendarWithClock color={!theme.dark ? Color.black : null} />
+        <View style={[styles.ageAndLevelTextWrapper, styles.marginTopMedium1]}>
+          <CalendarWithClock pathFill={theme.colors.iconColor} />
           <Text
             fontSize={rf(FontSizes.fontSmall4)}
             fontFamily={Fonts.interRegular}
-            color={theme.colors.textActive}
             numberOfLines={CountInt.count1}
             content={date}
             style={[
@@ -148,44 +138,41 @@ const GameCard = ({
           />
         </View>
         {gameLevel && (
-          <View style={gameCardStyles.ageAndLevelTextWrapper}>
-            <RatingRange color={!theme.dark ? Color.black : null} />
+          <View style={styles.ageAndLevelTextWrapper}>
+            <RatingRange color={theme.colors.iconColor} />
             <Text
               fontSize={rf(FontSizes.fontSmall4)}
               fontFamily={Fonts.workSansRegular}
-              color={theme.colors.textActive}
               content={gameLevel}
               style={{ marginLeft: Spacing.medium1 }}
             />
           </View>
         )}
-        <View style={gameCardStyles.myGamePlayersRowContainer}>
-          <View style={gameCardStyles.ageAndLevelTextWrapper}>
-            <AgeRate color={!theme.dark ? Color.black : null} />
+        <View style={styles.myGamePlayersRowContainer}>
+          <View style={styles.ageAndLevelTextWrapper}>
+            <AgeRate color={theme.colors.iconColor} />
             <Text
               fontSize={rf(FontSizes.fontSmall4)}
               fontFamily={Fonts.interRegular}
               content={age}
-              color={theme.colors.textActive}
               style={{ marginLeft: Spacing.medium1 }}
             />
           </View>
           {formatIcon}
         </View>
-        <View style={gameCardStyles.myGamePlayersRowContainer}>
-          <View style={gameCardStyles.rowFlexContainer}>
-            <Players color={!theme.dark ? Color.black : Color.white} />
+        <View style={styles.myGamePlayersRowContainer}>
+          <View style={styles.rowFlexContainer}>
+            <Players color={theme.colors.iconColor} />
             <Text
               fontSize={rf(FontSizes.fontSmall4)}
               fontFamily={Fonts.interRegular}
               content={String(players)}
               additionalText={t('Labels.brackets.players')}
-              color={theme.colors.textActive}
               style={{ marginLeft: Spacing.medium1 }}
             />
           </View>
           <Text
-            fontSize={rf(FontSizes.fontSize10)}
+            fontSize={FontSizes.fontSmall4}
             fontFamily={Fonts.interRegular}
             content={organizerName}
             color={theme.colors.primary}
@@ -194,16 +181,16 @@ const GameCard = ({
         </View>
       </View>
       {(location || isPrivet) && (
-        <View style={inviteCardStyles.cardBottom}>
+        <View style={styles.cardBottom}>
           {location && (
-            <View style={inviteCardStyles.inviterUserWrapper}>
+            <View style={styles.inviterUserWrapper}>
               <Location_marker
-                color={theme.dark ? Color.textLight : Color.black}
+                color={theme.colors.locationIconColor}
                 height={Spacing.large3}
                 width={Spacing.large3}
               />
               <Text
-                fontSize={rf(FontSizes.fontSmall4)}
+                fontSize={FontSizes.fontSmall4}
                 fontFamily={Fonts.interRegular}
                 content={location?.trim()}
                 style={{ marginLeft: Spacing.small3 }}
@@ -211,8 +198,8 @@ const GameCard = ({
             </View>
           )}
           {isPrivet ? (
-            <View style={inviteCardStyles.leftAuto}>
-              <PrivetGameIcon color={!theme.dark ? Color.black : null} />
+            <View style={styles.leftAuto}>
+              <PrivetGameIcon pathFill={theme.colors.locationIconColor} />
             </View>
           ) : null}
         </View>

@@ -130,7 +130,7 @@ const ListItem = ({
             </View>
             {isEditIcon ? (
               <View style={styles.iconContainer}>
-                <CourtEdit />
+                <CourtEdit colors={theme.colors.primary} />
               </View>
             ) : (
               <>
