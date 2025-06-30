@@ -10,7 +10,7 @@ const TitleWithShowAll: React.FC<TitleWithShowAllProps> = ({
   onShowAllPress,
   showButton,
 }) => {
-  const { themeMode, setThemeMode, theme } = useTheme();
+  const { theme } = useTheme();
   const styles = createStyles(theme);
 
   return (

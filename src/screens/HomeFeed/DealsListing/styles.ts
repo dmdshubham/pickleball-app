@@ -5,7 +5,7 @@ import { LightTheme, DarkTheme } from '@styles/theme/theme';
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     flatlistStyle: {
-      gap: Spacing.large3,
+      gap: Spacing.medium4,
     },
     header: {
       marginHorizontal: Spacing.large3,

@@ -17,12 +17,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     listMainView: {
       borderRadius: BorderRadius.medium4,
       flexDirection: FlexDirection.row,
-      marginHorizontal: Spacing.large3,
+      marginHorizontal: Spacing.medium4,
       backgroundColor: theme.colors.searchInputBackground,
     },
     largMainView: {
       borderRadius: BorderRadius.medium4,
-      marginHorizontal: Spacing.large3,
+      marginHorizontal: Spacing.medium4,
       backgroundColor: theme.colors.searchInputBackground,
     },
     listImgView: {
