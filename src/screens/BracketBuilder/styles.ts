@@ -820,7 +820,9 @@ export const editableScoreCardStyles = StyleSheet.create({
   },
 });
 
-export const playerSearchModalStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+export const playerSearchModalStyles = (
+  theme: typeof LightTheme | typeof DarkTheme,
+) =>
   StyleSheet.create({
     searchName: {
       fontSize: FontSizes.fontLarge2,
@@ -849,8 +851,7 @@ export const playerSearchModalStyles = (theme: typeof LightTheme | typeof DarkTh
       gap: Flex.flex1,
       flex: Spacing.xSmall1,
     },
-    username: {
-    },
+    username: {},
     searchUsername: {
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.workSansMedium,

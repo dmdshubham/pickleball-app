@@ -72,7 +72,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     innerInputStyle: {
       marginTop: Spacing.small3,
       borderWidth: BorderWidth.small1,
-      borderColor: Color.shadowGray,
+      borderColor: theme.colors.borderShadow,
       paddingHorizontal: Spacing.large2,
       borderRadius: BorderRadius.medium2,
       height: Spacing.xxxLarge3,
@@ -168,10 +168,10 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     dropDownStyle: {
       height: Spacing.xxxLarge4,
-      borderBottomColor: Color.dimGray,
+      borderBottomColor: theme.colors.borderShadow,
       borderBottomWidth: BorderWidth.small1,
       borderWidth: BorderWidth.small1,
-      borderColor: Color.shadowGray,
+      borderColor: theme.colors.borderShadow,
       paddingHorizontal: Spacing.large2,
       borderRadius: BorderRadius.medium2,
     },
@@ -196,7 +196,8 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     boxDropdown: {
       height: Height.height48,
       borderWidth: BorderWidth.small1,
-      borderColor: Color.shadowGray,
+      borderColor: theme.colors.borderShadow,
+      borderBottomColor: theme.colors.borderShadow,
       borderRadius: BorderRadius.small4,
       paddingHorizontal: Spacing.medium2,
       justifyContent: Alignment.center,
@@ -235,7 +236,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     locationMainView: {
       borderWidth: BorderWidth.small1,
-      borderColor: Color.shadowGray,
+      borderColor: theme.colors.borderShadow,
       paddingHorizontal: Spacing.medium1,
       marginTop: Spacing.large2,
       paddingVertical: Spacing.large2,
@@ -249,5 +250,15 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignItems: Alignment.center,
       justifyContent: Alignment.space_between,
       marginTop: Spacing.medium1,
+    },
+    addLocationWrapper: {
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.borderShadow,
+      borderRadius: BorderRadius.medium2,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      paddingHorizontal: Spacing.medium4,
+      paddingVertical: Spacing.medium1,
+      marginTop: Spacing.large2,
     },
   });

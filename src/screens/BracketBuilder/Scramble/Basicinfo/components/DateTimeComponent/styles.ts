@@ -40,7 +40,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingVertical: Spacing.medium1,
       marginBottom: Spacing.medium1,
       borderWidth: BorderWidth.small1,
-      borderColor: Color.shadowGray,
+      borderColor: theme.colors.borderShadow,
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       justifyContent: Alignment.space_between,

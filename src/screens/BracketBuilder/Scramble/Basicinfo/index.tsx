@@ -820,7 +820,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             />
             <TouchableOpacity
               onPress={() => setShowLocations(true)}
-              style={createAndPlayStyles.addLocationWrapper}>
+              style={styles.addLocationWrapper}>
               {location?.court_name ? (
                 <>
                   {isFavorite ? (
