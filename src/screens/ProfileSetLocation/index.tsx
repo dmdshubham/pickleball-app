@@ -9,32 +9,23 @@ import StepHeader from '@components/StepHeader';
 import Text from '@components/Text';
 import { Fonts, FontSizes, Steps, Timeout } from '@constants/common';
 import { Labels } from '@constants/labels';
-import { isiOS } from '@constants/platform';
 import { PROFILE_FAV_COURTS, PROFILE_SET_LOCATION } from '@constants/screens';
 import { LocationDeltas, SliderValues } from '@enums/ENUM';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
-import { getCurrentPosition } from '@utils/commonUtils';
+import { getCurrentPosition, handleGoToSetting } from '@utils/commonUtils';
 import { goBack, navigate } from '@utils/navUtils';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Linking, View } from 'react-native';
-import { openSettings } from 'react-native-permissions';
+import { View } from 'react-native';
 import { useDispatch } from 'react-redux';
 import { createStyles } from './styles';
-import {
-  OPEN_APP_SETTINGS,
-  OPEN_LOCATION_SETTINGS,
-} from '@constants/settingConstants';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import MapView from 'react-native-maps';
-import globalStyles, { commonStyles } from '@styles/globalStyles';
-import DeviceInfo from 'react-native-device-info';
+import { commonStyles } from '@styles/globalStyles';
 import { AppDispatch } from '@redux/store';
-import { sentryCaptureException } from '@analytics/sentryAnalytics';
-import { sentryEvents } from '@analytics/sentryEvents';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import { debounce } from 'lodash';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -78,27 +69,6 @@ const ProfileSetLocation = () => {
       dispatch(setCourts(courtsData?.Data));
     }
   }, [courtsData?.Data, dispatch]);
-
-  const handleGoToSetting = async () => {
-    try {
-      const enabled = await DeviceInfo.isLocationEnabled();
-      if (isiOS) {
-        if (enabled) {
-          Linking.openURL(OPEN_APP_SETTINGS);
-        } else {
-          Linking.openURL(OPEN_LOCATION_SETTINGS);
-        }
-      } else {
-        if (enabled) {
-          openSettings();
-        } else {
-          Linking.openSettings().catch(() => {});
-        }
-      }
-    } catch (error) {
-      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
-    }
-  };
 
   const animateToRegion = {
     latitude: location?.latitude ?? 0,

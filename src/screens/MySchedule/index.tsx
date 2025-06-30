@@ -178,6 +178,8 @@ const MyScheduleScreen = () => {
         listRef?.current
       ) {
         scrollToTarget(targetSectionIndex, targetItemIndex);
+      } else {
+        hasScrolled.current = true;
       }
     }
   };

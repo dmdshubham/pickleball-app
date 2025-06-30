@@ -1,20 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FlatList, View, Linking, TouchableOpacity } from 'react-native';
+import { FlatList, View, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import SignUpModal from '@components/SignUpModal';
-import { openSettings } from 'react-native-permissions';
 import globalStyles from '@styles/globalStyles';
-import { isiOS } from '@constants/platform';
-import { getStatusNameById } from '@utils/commonUtils';
+import { getStatusNameById, handleGoToSetting } from '@utils/commonUtils';
 import { isGuestUser } from '@utils/authRoles';
-import {
-  OPEN_APP_SETTINGS,
-  OPEN_LOCATION_SETTINGS,
-} from '@constants/settingConstants';
-import DeviceInfo from 'react-native-device-info';
-import { sentryCaptureException } from '@analytics/sentryAnalytics';
-import { sentryEvents } from '@analytics/sentryEvents';
 import ProfileStatusCard from '@components/ProfileStatusCard';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
@@ -45,6 +36,8 @@ import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { SearchPlayerParams } from '@apis/Services/userProfileService';
 import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
+import LocationDeniedView from '@components/LocationDeniedView';
+
 const FriendsFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
@@ -255,27 +248,6 @@ const FriendsFeed = () => {
     handleManualInvite(params);
   };
 
-  const handleGoToSetting = async () => {
-    try {
-      const enabled = await DeviceInfo.isLocationEnabled();
-      if (isiOS) {
-        if (enabled) {
-          Linking.openURL(OPEN_APP_SETTINGS);
-        } else {
-          Linking.openURL(OPEN_LOCATION_SETTINGS);
-        }
-      } else {
-        if (enabled) {
-          openSettings();
-        } else {
-          Linking.openSettings().catch(() => {});
-        }
-      }
-    } catch (error) {
-      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
-    }
-  };
-
   return (
     <View style={styles.container}>
       <CustomSearch
@@ -293,16 +265,26 @@ const FriendsFeed = () => {
         onClearSearch={handleClear}
       />
 
-      <View style={styles.marginTop24}>
-        {listViewContent()}
+      {!location?.latitude && !isLocationFetching ? (
+        <View style={globalStyles.marginTop16}>
+          <LocationDeniedView
+            handleGoToSetting={handleGoToSetting}
+            buttonLabel={'Labels.exploreScreen.AllowAccess'}
+            title={'Labels.exploreScreen.NoLocationFriendNearText'}
+          />
+        </View>
+      ) : (
+        <View style={styles.marginTop24}>
+          {listViewContent()}
 
-        {showGuestModal ? (
-          <SignUpModal handleClose={() => setShowGuestModal(false)} />
-        ) : null}
-        {isVisiblePlayerFilter ? (
-          <FriendsFilter handleClose={handleClose} type={'findFriends'} />
-        ) : null}
-      </View>
+          {showGuestModal ? (
+            <SignUpModal handleClose={() => setShowGuestModal(false)} />
+          ) : null}
+          {isVisiblePlayerFilter ? (
+            <FriendsFilter handleClose={handleClose} type={'findFriends'} />
+          ) : null}
+        </View>
+      )}
       <InviteManuallyModal
         isSheetVisible={isSheetVisible}
         setSheetVisible={setSheetVisible}

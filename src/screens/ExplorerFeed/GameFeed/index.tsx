@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { FlatList, Linking, TouchableOpacity, View } from 'react-native';
+import { FlatList, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
@@ -29,15 +29,6 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import LocationDeniedView from '@components/LocationDeniedView';
-import DeviceInfo from 'react-native-device-info';
-import { isiOS } from '@constants/platform';
-import {
-  OPEN_APP_SETTINGS,
-  OPEN_LOCATION_SETTINGS,
-} from '@constants/settingConstants';
-import { openSettings } from 'react-native-permissions';
-import { sentryCaptureException } from '@analytics/sentryAnalytics';
-import { sentryEvents } from '@analytics/sentryEvents';
 import { Affirmatives, CourtViewType } from '@enums/ENUM';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
@@ -52,7 +43,7 @@ import CalendarDateSelectModal from '@components/CalendarModal';
 import { DateData } from 'react-native-calendars';
 import PaginationFooter from '@components/PaginationFooter';
 import { Labels } from '@constants/labels';
-import { getCurrentPosition } from '@utils/commonUtils';
+import { getCurrentPosition, handleGoToSetting } from '@utils/commonUtils';
 import { requestPermission } from '@utils/authUtils';
 import GameFilters from '@components/Filters/GameFilters';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
@@ -260,29 +251,8 @@ const GameFeed = () => {
   const { t } = useTranslation();
 
   const { isLoading: isLocationFetching } = useFetchLocation({
-     setLocation,
-   });
-
-  const handleGoToSetting = async () => {
-    try {
-      const enabled = await DeviceInfo.isLocationEnabled();
-      if (isiOS) {
-        if (enabled) {
-          Linking.openURL(OPEN_APP_SETTINGS);
-        } else {
-          Linking.openURL(OPEN_LOCATION_SETTINGS);
-        }
-      } else {
-        if (enabled) {
-          openSettings();
-        } else {
-          Linking.openSettings().catch(() => {});
-        }
-      }
-    } catch (error) {
-      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
-    }
-  };
+    setLocation,
+  });
 
   const handleLoadMore = () => {
     let newLocation = null;
