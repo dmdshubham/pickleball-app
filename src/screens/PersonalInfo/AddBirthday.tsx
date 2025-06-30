@@ -29,6 +29,7 @@ const AddBirthday = ({
   setIsChecked,
   error,
   isCheckVisible = true,
+  allYears = years,
 }: AddBirthdayProps) => {
   const handleAgeChange = (calculatedAge: React.SetStateAction<null>) => {
     setAge(calculatedAge);
@@ -76,7 +77,7 @@ const AddBirthday = ({
         </View>
         <View style={styles.width30}>
           <CustomeDropDown
-            data={years}
+            data={allYears}
             value={year}
             setValue={setYear}
             dropDownStyle={styles.dropDownStyle}

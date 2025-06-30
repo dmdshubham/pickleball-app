@@ -101,6 +101,7 @@ export enum Color {
   lightThemeDivider = '#DADCDF',
   lavenderBlue = '#D3CCF0',
   purpleLight = '#E9D7FE',
+  utilGray = '#E9EAEB',
   homeBackground = '#F2F4F7',
   lightBlack = '#1A1A1A',
   mediumBlack = '#181D27',
