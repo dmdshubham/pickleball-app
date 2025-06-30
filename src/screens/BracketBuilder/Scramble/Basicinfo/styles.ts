@@ -261,4 +261,18 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingVertical: Spacing.medium1,
       marginTop: Spacing.large2,
     },
+    listHeaderContainerStyle: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      paddingVertical: Spacing.large3,
+      paddingHorizontal: Spacing.medium4,
+      backgroundColor: Color.greyDark,
+      marginBottom: Spacing.large3,
+      borderTopLeftRadius: BorderRadius.large2,
+      borderTopRightRadius: BorderRadius.large2,
+    },
+    popupHeaderCrossIcon: {
+      padding: Spacing.small2,
+    },
   });
