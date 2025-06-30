@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, TouchableOpacity } from 'react-native';
-import styles from './styles';
+import { createStyles } from './styles';
 import { Labels } from '@constants/labels';
 import { Game } from '@screens/MySchedule/Types';
 import moment from 'moment';
@@ -11,8 +11,9 @@ import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import PrivetGameIcon from '@assets/images/privetGameIcon';
 import Text from '@components/Text';
-import { CountInt, Timeout } from '@constants/common';
+import { CountInt } from '@constants/common';
 import { checkIcon } from '@screens/BracketBuilder/MyGames/common';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
   const date = moment.utc(item?.start_time).format('D');
@@ -20,6 +21,8 @@ const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
   const time = moment.utc(item?.start_time).format('h:mm A');
   const organizer = `${item?.organizer_first_name} ${item?.organizer_last_name}`;
   const isGuestLogin = isGuestUser();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
@@ -83,6 +86,7 @@ const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
             item?.game_format_id,
             item?.category_id,
             item?.format_id ?? CountInt.count0,
+            theme.colors.primary,
           )}
         </View>
       </View>

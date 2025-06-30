@@ -13,6 +13,7 @@ export const checkIcon = (
   gameFormatId: number,
   category_id: number,
   formatId: number,
+  color: string = Color.arcticLime,
 ) => {
   // category_id 1 for schedule pickup
   // category_id 2 for create & play now
@@ -20,26 +21,26 @@ export const checkIcon = (
   if (category_id === CountInt.count3) {
     switch (formatId) {
       case CountInt.count1:
-        return <DoublesBat color={Color.arcticLime} />;
+        return <DoublesBat color={color} />;
       case CountInt.count2:
-        return <SinglesBat color={Color.arcticLime} />;
+        return <SinglesBat color={color} />;
       case CountInt.count6:
-        return <SkinnySinglesBat color={Color.arcticLime} />;
+        return <SkinnySinglesBat color={color} />;
       default:
-        return <ScrambleIcon />;
+        return <ScrambleIcon color={color} />;
     }
   } else {
     switch (gameFormatId) {
       case CountInt.count1:
-        return <ScrambleIcon />;
+        return <ScrambleIcon color={color} />;
       case CountInt.count2:
-        return <RoundRobinIcon />;
+        return <RoundRobinIcon color={color} />;
       case CountInt.count3:
-        return <KingOfCourtIcon />;
+        return <KingOfCourtIcon color={color} />;
       case CountInt.count4:
-        return <DuprRatingIcon />;
+        return <DuprRatingIcon color={color} />;
       default:
-        return <ScrambleIcon />;
+        return <ScrambleIcon color={color} />;
     }
   }
 };
