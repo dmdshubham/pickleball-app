@@ -14,7 +14,7 @@ import {
   schedulePickupGames,
   recordGameFormats,
 } from '../../data/DummyDataList';
-import { bracketBuilderStyles } from './styles';
+import { createStyles } from './styles';
 import { goBack, navigate } from '@utils/navUtils';
 import { PickupCardItemProps, PickupGameFormatListProps } from './types';
 import { ArrowLeft, PickupPickleball } from '@assets/images';
@@ -30,6 +30,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 const BracketBuilder = () => {
   const { t } = useTranslation();
   const { theme } = useTheme();
+  const bracketBuilderStyles = createStyles(theme);
   const listformatData = useRef<PickupGameFormatListProps[]>();
   const [showComingSoonModal, setShowComingSoonModal] =
     useState<boolean>(false);

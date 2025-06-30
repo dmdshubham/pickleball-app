@@ -31,7 +31,7 @@ import {
   PickupGamesDataType,
   InviteAcceptResponseTypes,
 } from '../types';
-import { bracketBuilderStyles, gameCardStyles } from '../styles';
+import { createStyles, createStyles2 } from '../styles';
 import BracketsInviteCard from '../components/InviteCard';
 import GameCard from '../components/MyGameCard';
 import { SwitchHeaderButton } from '../components/SwitchHeaderButton';
@@ -70,7 +70,7 @@ import {
   PublicInviteAcceptedSheet,
 } from '../components/InviteAcceptedSheet';
 import { Invite } from '@screens/HomeFeed/NewsList/Types/types';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { checkIcon } from './common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createMyGamesStyles } from './styles';
@@ -132,7 +132,9 @@ const MyGames = () => {
   });
   const [selectedGameData, setSelectedGameData] =
     useState<PickupGamesDataType>();
-
+  const bracketBuilderStyles = createStyles(theme);
+  const gameCardStyles = createStyles2(theme);
+  const globalStyles = commonStyles(theme);
   const {
     myPickupGames,
     loading,
@@ -200,8 +202,8 @@ const MyGames = () => {
     return (
       <View style={gameCardStyles.listEmptyContainer}>
         <Text
-          style={styles.noGamesText}
-          color={Color.lightWhite}
+          style={bracketBuilderStyles.noGamesText}
+          color={theme?.dark ? Color.lightWhite : Color.white}
           fontFamily={Fonts.workSansMedium}
           fontSize={rf(FontSizes.fontMedium1)}
           content="Labels.brackets.noGamesToShowYet"
@@ -452,11 +454,21 @@ const MyGames = () => {
                     ? ButtonRole.primary
                     : ButtonRole.transparentContainerYellow
                 }
+                color={
+                  selectedGameTab == BracketBuilderEnum.ACTIVE
+                    ? Color.black
+                    : theme.colors.borderWhite
+                }
                 width={Percentages.percent48}
               />
               <Button
                 title={'Buttons.PAST'}
                 onPress={() => setSelectedGameTab(BracketBuilderEnum.PAST)}
+                color={
+                  selectedGameTab == BracketBuilderEnum.PAST
+                    ? Color.black
+                    : theme.colors.borderWhite
+                }
                 role={
                   selectedGameTab == BracketBuilderEnum.PAST
                     ? ButtonRole.primary
