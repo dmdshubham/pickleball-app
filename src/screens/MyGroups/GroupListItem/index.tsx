@@ -1,15 +1,17 @@
 import React from 'react';
-import { MyGroupsStyles } from '../styles';
 import { MyGroupItemProps } from '@components/MyGroupCard/Types';
 import MyGroupCard from '@components/MyGroupCard';
+import { createStyles } from '../styles';
 
 const GroupListItem = ({
   item,
   index,
+  theme,
 }: {
   item: MyGroupItemProps;
   index: number;
 }) => {
+  const MyGroupsStyles = createStyles(theme);
   return (
     <MyGroupCard
       key={index}

@@ -9,17 +9,20 @@ import {
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { CountInt } from '@constants/common';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const MyGroupFriend: React.FC<MyGroupFriendListProps> = ({
   item,
   noRightButton,
   isGroup,
 }) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const [duprSingles, setDuprSingles] = useState<number | null>(null);
   const [duprDoubles, setDuprDoubles] = useState<number | null>(null);
   const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<

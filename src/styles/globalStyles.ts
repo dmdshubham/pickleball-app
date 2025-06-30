@@ -314,62 +314,62 @@ const globalStyles = StyleSheet.create({
 export default globalStyles;
 
 export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
-StyleSheet.create({
-  toastContainer: {
-    position: Position.absolute,
-    top: windowHeight * PointValue.point1,
-    left: Spacing.large2,
-    right: Spacing.large2,
-    padding: Spacing.medium4,
-    borderRadius: BorderRadius.small4,
-    zIndex: zIndex.zIndex1000,
-    elevation: CountInt.count4,
-    backgroundColor: theme.colors.emptyListBackground,
-  },
-  toastTitleWrapper: {
-    flexDirection: FlexDirection.row,
-    marginBottom: Spacing.small2,
-  },
-  toastTypeText: {
-    marginLeft: Spacing.medium1,
-  },
-  toastMessage: {
-    marginTop: Spacing.small2,
-  },
-  toastTitle: {
-    fontFamily: Fonts.workSansMedium,
-    fontWeight: FontWeight.medium,
-  },
-  modalBackdrop: {
-    flex: Flex.flex1,
-    backgroundColor: theme.colors.popupBgColor,
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
-  },
-  modalContainer: {
-    width: Percentages.percent85,
-    backgroundColor: theme.colors.textInActive,
-    borderRadius: BorderRadius.medium4,
-    padding: Spacing.large3,
-  },
-  modalTitle: {
-    marginBottom: Spacing.medium2,
-  },
-  modalMessage: {
-    marginBottom: Spacing.large3,
-  },
-  errorImageWrapper: {
-    alignSelf: Alignment.center,
-  },
-  blurViewStyle: {
-    position: Position.absolute,
-    top: Spacing.xxSmall,
-    left: Spacing.xxSmall,
-    bottom: Spacing.xxSmall,
-    right: Spacing.xxSmall,
-    backgroundColor: theme.colors.duprRatingBackground,
-  },
-});
+  StyleSheet.create({
+    toastContainer: {
+      position: Position.absolute,
+      top: windowHeight * PointValue.point1,
+      left: Spacing.large2,
+      right: Spacing.large2,
+      padding: Spacing.medium4,
+      borderRadius: BorderRadius.small4,
+      zIndex: zIndex.zIndex1000,
+      elevation: CountInt.count4,
+      backgroundColor: theme.colors.emptyListBackground,
+    },
+    toastTitleWrapper: {
+      flexDirection: FlexDirection.row,
+      marginBottom: Spacing.small2,
+    },
+    toastTypeText: {
+      marginLeft: Spacing.medium1,
+    },
+    toastMessage: {
+      marginTop: Spacing.small2,
+    },
+    toastTitle: {
+      fontFamily: Fonts.workSansMedium,
+      fontWeight: FontWeight.medium,
+    },
+    modalBackdrop: {
+      flex: Flex.flex1,
+      backgroundColor: theme.colors.popupBgColor,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+    },
+    modalContainer: {
+      width: Percentages.percent85,
+      backgroundColor: theme.colors.textInActive,
+      borderRadius: BorderRadius.medium4,
+      padding: Spacing.large3,
+    },
+    modalTitle: {
+      marginBottom: Spacing.medium2,
+    },
+    modalMessage: {
+      marginBottom: Spacing.large3,
+    },
+    errorImageWrapper: {
+      alignSelf: Alignment.center,
+    },
+    blurViewStyle: {
+      position: Position.absolute,
+      top: Spacing.xxSmall,
+      left: Spacing.xxSmall,
+      bottom: Spacing.xxSmall,
+      right: Spacing.xxSmall,
+      backgroundColor: theme.colors.duprRatingBackground,
+    },
+  });
 
 export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -640,7 +640,7 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     headingStyle: {
       fontSize: FontSizes.fontMedium3,
       fontFamily: Fonts.workSansSemiBold,
-      color: Color.arcticLime,
+      color: theme.colors.primary,
       lineHeight: Spacing.large3,
       marginBottom: Spacing.medium4,
     },

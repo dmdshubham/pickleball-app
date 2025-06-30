@@ -6,19 +6,23 @@ import { useTranslation } from 'react-i18next';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import SearchBar from '@components/NewSearchBar';
 import { useIsFocused } from '@react-navigation/native';
-import { MyGroupsStyles } from '../styles';
+import { createStyles } from '../styles';
 import MyGroupHeader from '@components/MyGroupHeader';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 import { useGetFriends } from '@screens/Friends/hooks/useGetFriends';
 import { CountInt } from '@constants/common';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { ownStyle } from '../GroupFriends/styles';
+import { createStyles1 } from '../GroupFriends/styles';
 import MyGroupFriend from '@components/MyGroupFriend';
 import { MyGroupFriendProps } from '@components/MyGroupCard/Types';
 import NoDataComponent from '@components/NoDataComponent';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const AddGroupsFriends = () => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const MyGroupsStyles = createStyles(theme);
+  const ownStyle = createStyles1(theme);
   const onEndReachedFriendsList = useRef(false);
   const [filteredFriends, setFilteredFriends] = useState([]);
 
