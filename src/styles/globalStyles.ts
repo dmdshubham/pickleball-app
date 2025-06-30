@@ -547,7 +547,7 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       zIndex: 1000,
     },
     dotSeperator: {
-      backgroundColor: Color.arcticLime,
+      backgroundColor: theme.colors.primary,
       height: Dimension.xxxSmall1,
       width: Dimension.xxxSmall1,
       borderRadius: Dimension.xxxSmall1,
