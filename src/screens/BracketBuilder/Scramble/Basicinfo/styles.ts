@@ -180,4 +180,18 @@ export const styles = StyleSheet.create({
   paddingHMedium1: {
     paddingHorizontal: Spacing.medium1,
   },
+  listHeaderContainerStyle: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    paddingVertical: Spacing.large3,
+    paddingHorizontal: Spacing.medium4,
+    backgroundColor: Color.greyDark,
+    marginBottom: Spacing.large3,
+    borderTopLeftRadius: BorderRadius.large2,
+    borderTopRightRadius: BorderRadius.large2,
+  },
+  popupHeaderCrossIcon: {
+    padding: Spacing.small2,
+  },
 });
