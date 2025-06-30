@@ -8,14 +8,13 @@ import {
 } from 'react-native';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
-import { createStyles } from '@screens/EventsTourney/styles';
+import { createStyles as createStylesEvents } from '@screens/EventsTourney/styles';
 import ScheduleCard from '@components/ScheduleCard';
-import styles from './styles';
+import { createStyles } from './styles';
 import { Labels } from '@constants/labels';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useSchedule } from '@redux/hooks/useSchedule';
 import {
-  Color,
   CountInt,
   DateFormat,
   LoaderSize,
@@ -73,7 +72,8 @@ const MyScheduleScreen = () => {
   const today = new Date();
 
   const { theme } = useTheme();
-  const EventTourneyStyles = createStyles(theme);
+  const styles = createStyles(theme);
+  const EventTourneyStyles = createStylesEvents(theme);
 
   useFocusEffect(
     useCallback(() => {
@@ -122,7 +122,7 @@ const MyScheduleScreen = () => {
 
   const showLoaderToLoad = () =>
     loading ? (
-      <ActivityIndicator size={LoaderSize.Large} color={Color.arcticLime} />
+      <ActivityIndicator size={LoaderSize.Large} color={theme.colors.primary} />
     ) : null;
 
   const sections = useMemo(() => {
@@ -178,6 +178,8 @@ const MyScheduleScreen = () => {
         listRef?.current
       ) {
         scrollToTarget(targetSectionIndex, targetItemIndex);
+      } else {
+        hasScrolled.current = true;
       }
     }
   };

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
-import { MyGroupsStyles } from './styles';
+import { createStyles } from './styles';
 import Header from '@components/Header';
 import { goBack, navigate } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
@@ -11,17 +11,21 @@ import NoDataComponent from '@components/NoDataComponent';
 import useGetMyGroups from '@redux/hooks/useGetMyGroups';
 import PlusBlackHeader from '@assets/images/plusBlackHeader';
 import SearchBar from '@components/NewSearchBar';
-import { PAYWALL_OFFERINGS } from '@constants/common';
+import { Color, PAYWALL_OFFERINGS } from '@constants/common';
 import { usePaywall } from '@hooks/usePaywall';
 import { ADD_NEW_GROUP } from '@constants/screens';
 import { useIsFocused } from '@react-navigation/native';
 import { MyGroupItemProps } from '@components/MyGroupCard/Types';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 import Text from '@components/Text';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const MyGroups = () => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const MyGroupsStyles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   const {
     myGroupsList,
     filteredList,
@@ -78,7 +82,7 @@ const MyGroups = () => {
           containerStyle={MyGroupsStyles.headerContainer}
           rightElement={
             <View style={MyGroupsStyles.headerRightView}>
-              <PlusBlackHeader />
+              <PlusBlackHeader stroke={theme?.dark ? null : Color.white} />
             </View>
           }
           onPressRightText={handlePlusButton}
@@ -103,7 +107,9 @@ const MyGroups = () => {
         <FlatList
           style={MyGroupsStyles.innerView}
           data={filteredList}
-          renderItem={GroupListItem}
+          renderItem={({ item, index }) => (
+            <GroupListItem item={item} index={index} theme={theme} />
+          )}
           ListEmptyComponent={
             loading ? (
               <View

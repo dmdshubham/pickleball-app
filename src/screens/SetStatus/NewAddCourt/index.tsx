@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { Linking, View } from 'react-native';
+import React, { useEffect, useState, useRef } from 'react';
+import { View } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import ListItem from './ListItem';
@@ -9,7 +9,6 @@ import {
   CountInt,
   Fonts,
   FontSizes,
-  LoaderSize,
   PointValue,
   Spacing,
 } from '@constants/common';
@@ -27,16 +26,8 @@ import { FlatList } from 'react-native-gesture-handler';
 import SearchBar from '@components/NewSearchBar';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import { isiOS } from '@constants/platform';
-import {
-  OPEN_APP_SETTINGS,
-  OPEN_LOCATION_SETTINGS,
-} from '@constants/settingConstants';
-import { sentryCaptureException } from '@analytics/sentryAnalytics';
-import { sentryEvents } from '@analytics/sentryEvents';
-import { openSettings } from 'react-native-permissions';
 import LocationDeniedView from '@components/LocationDeniedView';
-import DeviceInfo from 'react-native-device-info';
+import { handleGoToSetting } from '@utils/commonUtils';
 
 const AddCourt = ({
   handleClose,
@@ -63,27 +54,6 @@ const AddCourt = ({
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
   });
-
-  const handleGoToSetting = async () => {
-    try {
-      const enabled = await DeviceInfo.isLocationEnabled();
-      if (isiOS) {
-        if (enabled) {
-          Linking.openURL(OPEN_APP_SETTINGS);
-        } else {
-          Linking.openURL(OPEN_LOCATION_SETTINGS);
-        }
-      } else {
-        if (enabled) {
-          openSettings();
-        } else {
-          Linking.openSettings().catch(() => {});
-        }
-      }
-    } catch (error) {
-      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
-    }
-  };
 
   const onEndReachedCalledDuringMomentum = useRef(false);
 
@@ -198,7 +168,7 @@ const AddCourt = ({
                   customStyle={styles.margin0}
                   handleGoToSetting={handleGoToSetting}
                   buttonLabel={t('Labels.exploreScreen.AllowAccess')}
-                  title={t('Labels.exploreScreen.NoLocationGameText')}
+                  title={t('Labels.exploreScreen.NoLocationCourtText')}
                 />
               </View>
             )}

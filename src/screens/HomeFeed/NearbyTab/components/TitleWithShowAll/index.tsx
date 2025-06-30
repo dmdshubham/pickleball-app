@@ -8,9 +8,9 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 const TitleWithShowAll: React.FC<TitleWithShowAllProps> = ({
   title,
   onShowAllPress,
-  showButton = true,
+  showButton,
 }) => {
-  const { themeMode, setThemeMode, theme } = useTheme();
+  const { theme } = useTheme();
   const styles = createStyles(theme);
 
   return (

@@ -73,12 +73,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     noSpaceDeals: {
       marginTop: Spacing.large2,
       marginBottom: Spacing.xxSmall,
-      marginHorizontal: Spacing.large3,
+      marginHorizontal: Spacing.medium4,
     },
     noSpaceNews: {
       marginTop: Spacing.medium1,
       marginBottom: Spacing.small3,
-      marginHorizontal: Spacing.large3,
+      marginHorizontal: Spacing.medium4,
     },
     redColorLogo: {
       backgroundColor: Color.redLogo,

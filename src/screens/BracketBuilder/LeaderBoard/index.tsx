@@ -113,23 +113,23 @@ const LeaderBoard = ({
     const arrangePlayerData = async () => {
       const transformedData = {
         stats: leaderBoardData.stats
-        .filter(val => val.standing !== null)
-        .map(pool => ({
-          title: pool.title,
-          standing: pool.standing.map(player => ({
-            id: player.rank.toString(),
-            playerName1: player.player_one,
-            playerName2: player.player_two,
-            playerProfile1: player.player_one_pic,
-            playerProfile2: player.player_two_pic,
-            stat1: player?.w_percent,
-            stat2: `${player.W} - ${player.L}\n${player.wl}`,
-            stat3: player.H,
-            stat4: player.PctP,
-            stat5: player.PctH,
-            stat6: `${player.E} - ${player.A}\n${player.ea}`,
+          .filter(val => val.standing !== null)
+          .map(pool => ({
+            title: pool.title,
+            standing: pool.standing.map(player => ({
+              id: player.rank.toString(),
+              playerName1: player.player_one,
+              playerName2: player.player_two,
+              playerProfile1: player.player_one_pic,
+              playerProfile2: player.player_two_pic,
+              stat1: player?.w_percent,
+              stat2: `${player.W} - ${player.L}\n${player.wl}`,
+              stat3: player.H,
+              stat4: player.PctP,
+              stat5: player.PctH,
+              stat6: `${player.E} - ${player.A}\n${player.ea}`,
+            })),
           })),
-        })),
       };
 
       setPlayerData(transformedData);

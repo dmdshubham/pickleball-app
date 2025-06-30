@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { View, Pressable, Linking, Keyboard } from 'react-native';
+import { View, Pressable, Keyboard } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import CustomMap from '@components/CustomMap';
 import { autosuggestStyle, styles } from './styles';
@@ -19,15 +19,9 @@ import {
   cleanAddress,
   getCurrentPosition,
   getGeocodeFromLatLng,
+  handleGoToSetting,
 } from '@utils/commonUtils';
 import LocationDeniedView from '@components/LocationDeniedView';
-import DeviceInfo from 'react-native-device-info';
-import { isiOS } from '@constants/platform';
-import {
-  OPEN_APP_SETTINGS,
-  OPEN_LOCATION_SETTINGS,
-} from '@constants/settingConstants';
-import { openSettings } from 'react-native-permissions';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import useLocationPermission from '@hooks/useLocationPermission';
@@ -129,27 +123,6 @@ const AddCourtAddress = ({
       fetchLocation();
     }
   }, [hasPermission]);
-
-  const handleGoToSetting = async () => {
-    try {
-      const enabled = await DeviceInfo.isLocationEnabled();
-      if (isiOS) {
-        if (enabled) {
-          Linking.openURL(OPEN_APP_SETTINGS);
-        } else {
-          Linking.openURL(OPEN_LOCATION_SETTINGS);
-        }
-      } else {
-        if (enabled) {
-          openSettings();
-        } else {
-          Linking.openSettings().catch(() => {});
-        }
-      }
-    } catch (error) {
-      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
-    }
-  };
 
   return (
     <Pressable style={styles.container} onPress={() => Keyboard.dismiss()}>

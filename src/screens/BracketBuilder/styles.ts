@@ -25,271 +25,275 @@ import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { rf, rh, rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 
-export const bracketBuilderStyles = StyleSheet.create({
-  safeArea: {
-    paddingTop: Spacing.xxSmall,
-  },
-  wrapper: {
-    flex: Spacing.xSmall1,
-    paddingHorizontal: Spacing.large3,
-  },
-  featureText: {
-    paddingVertical: Spacing.large3,
-    fontWeight: FontWeight.medium,
-    lineHeight: Height.height40,
-  },
-  backPosition: {
-    position: Position.absolute,
-    top: Spacing.medium4,
-  },
-  greetingContainer: {
-    position: Position.absolute,
-    bottom: Spacing.medium4,
-    zIndex: zIndex.zIndex1,
-  },
-  imageContainer: {
-    alignSelf: Alignment.flex_end,
-  },
-  descriptionText: {
-    padding: Spacing.medium4,
-    backgroundColor: Color.greyDark,
-    borderRadius: BorderRadius.medium4,
-  },
-  saperatorHeight: { height: Height.height14 },
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    safeArea: {
+      paddingTop: Spacing.xxSmall,
+    },
+    wrapper: {
+      flex: Spacing.xSmall1,
+      paddingHorizontal: Spacing.large3,
+    },
+    featureText: {
+      paddingVertical: Spacing.large3,
+      fontWeight: FontWeight.medium,
+      lineHeight: Height.height40,
+    },
+    backPosition: {
+      position: Position.absolute,
+      top: Spacing.medium4,
+    },
+    greetingContainer: {
+      position: Position.absolute,
+      bottom: Spacing.medium4,
+      zIndex: zIndex.zIndex1,
+    },
+    imageContainer: {
+      alignSelf: Alignment.flex_end,
+    },
+    descriptionText: {
+      padding: Spacing.medium4,
+      backgroundColor: Color.greyDark,
+      borderRadius: BorderRadius.medium4,
+    },
+    saperatorHeight: { height: Height.height14 },
 
-  bottomsheetView: {
-    justifyContent: Alignment.flex_end,
-    alignItems: Alignment.center,
-  },
-  myGameContainer: {
-    flex: Spacing.xSmall1,
-    paddingHorizontal: Spacing.medium4,
-  },
-  flex1: {
-    flex: Flex.flex1,
-  },
-  myGamesTitle: {
-    fontWeight: FontWeight.medium,
-  },
-  switchHeaderTab: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    paddingVertical: Spacing.small3,
-    justifyContent: Alignment.space_around,
-    marginBottom: rw(Spacing.medium1),
-  },
-  switchButtonTitle: {
-    fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontMedium1,
-  },
-  switchButtonStyle: {
-    paddingVertical: Spacing.small4,
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-  },
-  tabSize: {
-    width: Percentages.percent50,
-    alignItems: Alignment.center,
-    borderBottomWidth: BorderWidth.small1,
-    borderColor: Color.aquaMarine1,
-    paddingBottom: Spacing.small4,
-  },
-  selectedTab: {
-    borderBottomColor: Color.white,
-    borderBottomWidth: BorderWidth.extraSmall3,
-  },
-  countText: {
-    fontFamily: Fonts.interRegular,
-    fontSize: FontSizes.fontSmall4,
-  },
-  countBackground: {
-    borderRadius: rw(Spacing.large2) / Spacing.small1,
-    height: rw(Spacing.large2),
-    width: rw(Spacing.large2),
-    backgroundColor: Color.greyDark,
-    marginLeft: rw(Spacing.medium1),
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
-  },
-  inviteCardTitleText: {
-    marginBottom: Spacing.large1,
-  },
-  noGamesText: {
-    fontWeight: FontWeight.medium,
-  },
-  cardStyle: {
-    marginBottom: rh(Spacing.small4),
-  },
-  absoluteOptionContainer: {
-    backgroundColor: Color.greyDark,
-    borderRadius: BorderRadius.small4,
-    paddingVertical: rw(Spacing.small2),
-    position: Position.absolute,
-    right: rw(Spacing.small3),
-    ...globalStyles.shadow,
-    top: rh(Spacing.medium2),
-    width: rw(Width.width180),
-  },
-  optionsButtonStyle: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-    height: rw(Height.height33),
-    paddingHorizontal: rw(Spacing.medium4),
-  },
-  absoluteOptionsTitle: {
-    fontWeight: FontWeight.medium,
-  },
-  itemLineSeparator: {
-    height: Height.height1,
-    width: Percentages.hundred,
-    backgroundColor: Color.dimGray,
-  },
-  popupLitContainerStyle: {
-    paddingHorizontal: Spacing.xxSmall,
-    height: Percentages.hundred,
-  },
-  listHeaderContainerStyle: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-    paddingVertical: Spacing.large3,
-    paddingHorizontal: Spacing.medium4,
-    backgroundColor: Color.greyDark,
-    marginBottom: Spacing.large3,
-    borderTopLeftRadius: BorderRadius.large2,
-    borderTopRightRadius: BorderRadius.large2,
-  },
-  popupHeaderCrossIcon: {
-    padding: Spacing.small2,
-  },
-  topButtonRowContainer: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-    marginBottom: rw(Spacing.large2),
-  },
-  pickDateButtonTextStyle: {
-    marginLeft: rw(Spacing.medium1),
-  },
-  calendarModal: {
-    backgroundColor: Color.transparentBlack80Percent,
-    height: Percentages.hundred,
-    width: Percentages.hundred,
-    paddingHorizontal: Spacing.large2,
-    justifyContent: Alignment.center,
-  },
-  dateTextContainer: {
-    paddingVertical: Spacing.medium1,
-    marginBottom: Spacing.medium1,
-    borderBottomWidth: BorderWidth.borderWidth2,
-    borderColor: Color.borderColor,
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-  },
-  calendarStyle: {
-    borderRadius: BorderRadius.small4,
-    backgroundColor: Color.chineseBlack,
-    padding: Spacing.small2,
-    overflow: Overflow.HIDDEN,
-  },
-  crossIconbutton: {
-    alignSelf: Alignment.flex_end,
-    padding: Spacing.small2,
-    marginBottom: Spacing.small4,
-  },
-  popupContainerStyle: {
-    paddingBottom: rh(Spacing.xxxLarge4),
-  },
-  paddingBottomLarge2: {
-    paddingBottom: rh(Spacing.large2),
-  },
-  childContainer: {
-    paddingHorizontal: rw(Spacing.large2),
-  },
-  leaderBoardContainer: {
-    paddingHorizontal: Spacing.xxSmall,
-  },
-  headerContainerStyle: {
-    paddingHorizontal: Spacing.medium4,
-  },
-  absoluteIconWrapper: {
-    flex: Flex.flexPoint2,
-    alignItems: Alignment.flex_end,
-  },
-  startMatchesButton: {
-    marginTop: Spacing.large3,
-  },
-  groupCreatedMatchesText: {
-    padding: Spacing.medium4,
-    borderRadius: BorderRadius.medium4,
-    backgroundColor: Color.greyDark,
-    marginTop: Spacing.medium4,
-  },
-  topHeaderWidth: {
-    marginHorizontal: rw(Spacing.medium4),
-  },
-  cardContainerStyle: {
-    paddingTop: Spacing.medium1,
-    paddingVertical: Spacing.large2,
-    paddingBottom: Spacing.xxxxLarge3,
-  },
-  width90Percentage: {
-    width: Percentages.percent90,
-  },
-});
+    bottomsheetView: {
+      justifyContent: Alignment.flex_end,
+      alignItems: Alignment.center,
+    },
+    myGameContainer: {
+      flex: Spacing.xSmall1,
+      paddingHorizontal: Spacing.medium4,
+    },
+    flex1: {
+      flex: Flex.flex1,
+    },
+    myGamesTitle: {
+      fontWeight: FontWeight.medium,
+    },
+    switchHeaderTab: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      paddingVertical: Spacing.small3,
+      justifyContent: Alignment.space_around,
+      marginBottom: rw(Spacing.medium1),
+    },
+    switchButtonTitle: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+    },
+    switchButtonStyle: {
+      paddingVertical: Spacing.small4,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    tabSize: {
+      width: Percentages.percent50,
+      alignItems: Alignment.center,
+      borderBottomWidth: BorderWidth.small1,
+      borderColor: theme?.dark ? Color.aquaMarine1 : Color.lightGrey2,
+      paddingBottom: Spacing.small4,
+    },
+    selectedTab: {
+      borderBottomColor: theme.colors.borderWhite,
+      borderBottomWidth: BorderWidth.extraSmall3,
+    },
+    countText: {
+      fontFamily: Fonts.interRegular,
+      fontSize: FontSizes.fontSmall4,
+    },
+    countBackground: {
+      borderRadius: rw(Spacing.large2) / Spacing.small1,
+      height: rw(Spacing.large2),
+      width: rw(Spacing.large2),
+      backgroundColor: theme?.dark ? Color.greyDark : Color.lightGray,
+      marginLeft: rw(Spacing.medium1),
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+    },
+    inviteCardTitleText: {
+      marginBottom: Spacing.large1,
+    },
+    noGamesText: {
+      fontWeight: FontWeight.medium,
+    },
+    cardStyle: {
+      marginBottom: rh(Spacing.small4),
+    },
+    absoluteOptionContainer: {
+      backgroundColor: Color.greyDark,
+      borderRadius: BorderRadius.small4,
+      paddingVertical: rw(Spacing.small2),
+      position: Position.absolute,
+      right: rw(Spacing.small3),
+      ...globalStyles.shadow,
+      top: rh(Spacing.medium2),
+      width: rw(Width.width180),
+    },
+    optionsButtonStyle: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      height: rw(Height.height33),
+      paddingHorizontal: rw(Spacing.medium4),
+    },
+    absoluteOptionsTitle: {
+      fontWeight: FontWeight.medium,
+    },
+    itemLineSeparator: {
+      height: Height.height1,
+      width: Percentages.hundred,
+      backgroundColor: Color.dimGray,
+    },
+    popupLitContainerStyle: {
+      paddingHorizontal: Spacing.xxSmall,
+      height: Percentages.hundred,
+    },
+    listHeaderContainerStyle: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      paddingVertical: Spacing.large3,
+      paddingHorizontal: Spacing.medium4,
+      backgroundColor: Color.greyDark,
+      marginBottom: Spacing.large3,
+      borderTopLeftRadius: BorderRadius.large2,
+      borderTopRightRadius: BorderRadius.large2,
+    },
+    popupHeaderCrossIcon: {
+      padding: Spacing.small2,
+    },
+    topButtonRowContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      marginBottom: rw(Spacing.large2),
+    },
+    pickDateButtonTextStyle: {
+      marginLeft: rw(Spacing.medium1),
+    },
+    calendarModal: {
+      backgroundColor: Color.transparentBlack80Percent,
+      height: Percentages.hundred,
+      width: Percentages.hundred,
+      paddingHorizontal: Spacing.large2,
+      justifyContent: Alignment.center,
+    },
+    dateTextContainer: {
+      paddingVertical: Spacing.medium1,
+      marginBottom: Spacing.medium1,
+      borderBottomWidth: BorderWidth.borderWidth2,
+      borderColor: Color.borderColor,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+    },
+    calendarStyle: {
+      borderRadius: BorderRadius.small4,
+      backgroundColor: Color.chineseBlack,
+      padding: Spacing.small2,
+      overflow: Overflow.HIDDEN,
+    },
+    crossIconbutton: {
+      alignSelf: Alignment.flex_end,
+      padding: Spacing.small2,
+      marginBottom: Spacing.small4,
+    },
+    popupContainerStyle: {
+      paddingBottom: rh(Spacing.xxxLarge4),
+    },
+    paddingBottomLarge2: {
+      paddingBottom: rh(Spacing.large2),
+    },
+    childContainer: {
+      paddingHorizontal: rw(Spacing.large2),
+    },
+    leaderBoardContainer: {
+      paddingHorizontal: Spacing.xxSmall,
+    },
+    headerContainerStyle: {
+      paddingHorizontal: Spacing.medium4,
+    },
+    absoluteIconWrapper: {
+      flex: Flex.flexPoint2,
+      alignItems: Alignment.flex_end,
+    },
+    startMatchesButton: {
+      marginTop: Spacing.large3,
+    },
+    groupCreatedMatchesText: {
+      padding: Spacing.medium4,
+      borderRadius: BorderRadius.medium4,
+      backgroundColor: Color.greyDark,
+      marginTop: Spacing.medium4,
+    },
+    topHeaderWidth: {
+      marginHorizontal: rw(Spacing.medium4),
+    },
+    cardContainerStyle: {
+      paddingTop: Spacing.medium1,
+      paddingVertical: Spacing.large2,
+      paddingBottom: Spacing.xxxxLarge3,
+    },
+    width90Percentage: {
+      width: Percentages.percent90,
+    },
+  });
 
-export const inviteCardStyles = StyleSheet.create({
-  inviterUserWrapper: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-  },
-  inviterUserImage: {
-    height: rw(Dimension.xSmall3),
-    width: rw(Dimension.xSmall3),
-    borderRadius: rw(Dimension.xSmall3) / Spacing.small1,
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.white,
-    marginRight: rw(Spacing.medium2),
-  },
-  inviterNameText: {
-    fontWeight: FontWeight.medium,
-    lineHeight: Spacing.large3,
-    marginBottom: Spacing.small2,
-  },
-  buttonRowContainer: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-    marginTop: rh(Spacing.small3),
-  },
-  buttonDecline: {
-    backgroundColor: Color.transparent,
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.arcticLime,
-  },
-  declineButtonTitle: {
-    color: Color.white,
-    fontWeight: FontWeight.medium,
-    marginLeft: rw(Spacing.small3),
-  },
-  accecptButtonTitleStyle: {
-    marginLeft: rw(Spacing.small3),
-  },
-  cardBottom: {
-    backgroundColor: Color.borderColor,
-    paddingHorizontal: Spacing.medium4,
-    flexDirection: FlexDirection.row,
-    paddingVertical: Spacing.small4,
-    borderBottomLeftRadius: Spacing.medium4,
-    borderBottomRightRadius: Spacing.medium4,
-    alignItems: Alignment.center,
-  },
-  leftAuto: {
-    marginLeft: Alignment.auto,
-  },
-});
+export const inviteCardStyless = (
+  theme: typeof DarkTheme | typeof LightTheme,
+) =>
+  StyleSheet.create({
+    inviterUserWrapper: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    inviterUserImage: {
+      height: rw(Dimension.xSmall3),
+      width: rw(Dimension.xSmall3),
+      borderRadius: rw(Dimension.xSmall3) / Spacing.small1,
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.white,
+      marginRight: rw(Spacing.medium2),
+    },
+    inviterNameText: {
+      fontWeight: FontWeight.medium,
+      lineHeight: Spacing.large3,
+      marginBottom: Spacing.small2,
+    },
+    buttonRowContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      marginTop: rh(Spacing.small3),
+    },
+    buttonDecline: {
+      backgroundColor: Color.transparent,
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.arcticLime,
+    },
+    declineButtonTitle: {
+      color: Color.white,
+      fontWeight: FontWeight.medium,
+      marginLeft: rw(Spacing.small3),
+    },
+    accecptButtonTitleStyle: {
+      marginLeft: rw(Spacing.small3),
+    },
+    cardBottom: {
+      backgroundColor: theme.dark ? Color.borderColor : Color.textLight,
+      paddingHorizontal: Spacing.medium4,
+      flexDirection: FlexDirection.row,
+      paddingVertical: Spacing.small4,
+      borderBottomLeftRadius: Spacing.medium4,
+      borderBottomRightRadius: Spacing.medium4,
+      alignItems: Alignment.center,
+    },
+    leftAuto: {
+      marginLeft: Alignment.auto,
+    },
+  });
 
 export const createAndPlayStyles = StyleSheet.create({
   safeArea: {
@@ -426,93 +430,94 @@ export const createAndPlayStyles = StyleSheet.create({
   },
 });
 
-export const gameCardStyles = StyleSheet.create({
-  gameCardContainer: {
-    backgroundColor: Color.chineseBlack,
-    marginBottom: rh(Spacing.small4),
-    borderRadius: BorderRadius.medium4,
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.borderColor,
-  },
-  gameCard: {
-    backgroundColor: Color.greyDark,
-    borderRadius: BorderRadius.medium4,
-    paddingVertical: Spacing.medium4,
-    paddingLeft: rw(Spacing.large2),
-    paddingRight: rw(Spacing.medium2),
-    marginBottom: rh(Spacing.small4),
-  },
-  inviteGameCard: {
-    backgroundColor: Color.chineseBlack,
-    borderRadius: BorderRadius.medium4,
-    paddingVertical: Spacing.medium4,
-    paddingLeft: rw(Spacing.large2),
-    paddingRight: rw(Spacing.medium2),
-  },
-  zIndex1: {
-    zIndex: zIndex.zIndex1,
-  },
-  centerDot: {
-    height: rw(Height.height5),
-    width: rw(Width.width5),
-    borderRadius: rw(Width.width5) / Spacing.small1,
-    backgroundColor: Color.arcticLime,
-    marginHorizontal: Spacing.medium1,
-  },
-  ageAndLevelTextWrapper: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    marginBottom: rw(Spacing.small4),
-  },
-  playersRowContainer: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    marginBottom: rw(Spacing.medium2),
-  },
-  gameCardPlayersText: {
-    marginLeft: rw(Spacing.small2),
-  },
-  dateTextRowWrapper: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    marginTop: rw(Spacing.medium2),
-    marginBottom: rw(Spacing.small4),
-  },
-  calendarIconStyle: {
-    marginRight: rw(Spacing.small2),
-  },
-  locationIconStyle: {
-    marginRight: rw(Spacing.small2),
-    right: rw(Spacing.small1),
-  },
-  listEmptyContainer: {
-    backgroundColor: Color.greyDark,
-    justifyContent: Alignment.center,
-    padding: rw(Spacing.medium4),
-    borderRadius: BorderRadius.medium4,
-  },
-  locationTextWidth: {
-    width: Percentages.percent95,
-  },
-  verticalDotsWrapper: {
-    padding: Spacing.small2,
-  },
-  nameWidth: {
-    width: Percentages.percent90,
-  },
-  marginTopMedium1: {
-    marginTop: Spacing.medium1,
-  },
-  myGamePlayersRowContainer: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-  },
-  rowFlexContainer: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-  },
-});
+export const createStyles2 = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    gameCardContainer: {
+      backgroundColor: theme.colors.background,
+      marginBottom: rh(Spacing.small4),
+      borderRadius: BorderRadius.medium4,
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.borderColor,
+    },
+    gameCard: {
+      backgroundColor: Color.greyDark,
+      borderRadius: BorderRadius.medium4,
+      paddingVertical: Spacing.medium4,
+      paddingLeft: rw(Spacing.large2),
+      paddingRight: rw(Spacing.medium2),
+      marginBottom: rh(Spacing.small4),
+    },
+    inviteGameCard: {
+      backgroundColor: theme.colors.background,
+      borderRadius: BorderRadius.medium4,
+      paddingVertical: Spacing.medium4,
+      paddingLeft: rw(Spacing.large2),
+      paddingRight: rw(Spacing.medium2),
+    },
+    zIndex1: {
+      zIndex: zIndex.zIndex1,
+    },
+    centerDot: {
+      height: rw(Height.height5),
+      width: rw(Width.width5),
+      borderRadius: rw(Width.width5) / Spacing.small1,
+      backgroundColor: Color.arcticLime,
+      marginHorizontal: Spacing.medium1,
+    },
+    ageAndLevelTextWrapper: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      marginBottom: rw(Spacing.small4),
+    },
+    playersRowContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      marginBottom: rw(Spacing.medium2),
+    },
+    gameCardPlayersText: {
+      marginLeft: rw(Spacing.small2),
+    },
+    dateTextRowWrapper: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      marginTop: rw(Spacing.medium2),
+      marginBottom: rw(Spacing.small4),
+    },
+    calendarIconStyle: {
+      marginRight: rw(Spacing.small2),
+    },
+    locationIconStyle: {
+      marginRight: rw(Spacing.small2),
+      right: rw(Spacing.small1),
+    },
+    listEmptyContainer: {
+      backgroundColor: theme?.dark ? Color.greyDark : Color.lightGray,
+      justifyContent: Alignment.center,
+      padding: rw(Spacing.medium4),
+      borderRadius: BorderRadius.medium4,
+    },
+    locationTextWidth: {
+      width: Percentages.percent95,
+    },
+    verticalDotsWrapper: {
+      padding: Spacing.small2,
+    },
+    nameWidth: {
+      width: Percentages.percent90,
+    },
+    marginTopMedium1: {
+      marginTop: Spacing.medium1,
+    },
+    myGamePlayersRowContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+    },
+    rowFlexContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+  });
 
 export const recordYourGameStyles = StyleSheet.create({
   container: {

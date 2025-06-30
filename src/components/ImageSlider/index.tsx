@@ -11,7 +11,7 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
   const flatListRef = useRef<FlatList>(null);
 
   const onScroll = (event: any) => {
-    const index = Math.round(event.nativeEvent.contentOffset.x / (windowWidth - Spacing.xxxLarge3));
+    const index = Math.round(event.nativeEvent.contentOffset.x / (windowWidth - Spacing.xLarge3));
     setCurrentIndex(index);
   };
 

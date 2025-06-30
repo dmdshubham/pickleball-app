@@ -17,17 +17,17 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     purchaseCardMainView: {
       borderRadius: BorderRadius.medium4,
-      marginHorizontal: Spacing.large3,
+      marginHorizontal: Spacing.medium4,
       backgroundColor: theme.colors.background,
       overflow: Overflow.HIDDEN,
     },
     purchaseCardImgView: {
       backgroundColor: Color.white,
-      width: windowWidth - Spacing.xxxLarge3,
+      width: windowWidth - Spacing.xLarge3,
       alignItems: Alignment.center,
     },
     dealImg: {
-      width: windowWidth - Spacing.xxxLarge3,
+      width: windowWidth - Spacing.xLarge3,
       height: Height.height314,
       resizeMode: ResizeMode.contain,
     },

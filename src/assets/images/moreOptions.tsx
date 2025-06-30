@@ -12,7 +12,7 @@ function MoreOptions(props: SvgProps) {
       {...props}>
       <Path
         d="M12 13a1 1 0 100-2 1 1 0 000 2zM12 6a1 1 0 100-2 1 1 0 000 2zM12 20a1 1 0 100-2 1 1 0 000 2z"
-        stroke="#D9F518"
+        stroke={props?.color ?? '#D9F518'}
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"

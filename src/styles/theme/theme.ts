@@ -56,6 +56,9 @@ export const LightTheme = {
     VerticalDotsIconColor: Color.mediumBlack,
     cardLocationBg: Color.textLight,
     locationIconColor: Color.mediumBlack,
+    scheduleHeader: Color.textLight,
+    scheduleSeparator: Color.textLight,
+    scheduleTitle: Color.purpleLogo,
   },
 };
 
@@ -109,5 +112,8 @@ export const DarkTheme = {
     VerticalDotsIconColor: Color.arcticLime,
     cardLocationBg: Color.borderColor,
     locationIconColor: Color.textLight,
+    scheduleHeader: Color.chineseBlack,
+    scheduleSeparator: Color.arcticLime,
+    scheduleTitle: Color.softViolet,
   },
 };

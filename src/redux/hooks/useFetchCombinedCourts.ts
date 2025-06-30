@@ -18,7 +18,11 @@ export const useFetchCombinedCourts = () => {
   const { willing_to_travel_miles = MapRadius } = userData || {};
 
   const fetchCourtsData = async (currentPage: number) => {
-    if (!lat || !long || !county) return;
+    if (!lat || !long || !county) {
+      setLoading(false);
+      setHasMoreData(false);
+      return;
+    }
 
     try {
       if (currentPage === CountInt.count1) setLoading(true);
@@ -60,8 +64,8 @@ export const useFetchCombinedCourts = () => {
   }, [lat, long, county, page, locationLoading]);
 
   useEffect(() => {
-    setLoading(locationLoading || !lat || !long || !county);
-  }, [locationLoading, lat, long, county]);
+    setLoading(locationLoading);
+  }, [locationLoading]);
 
   return {
     courtsData,
