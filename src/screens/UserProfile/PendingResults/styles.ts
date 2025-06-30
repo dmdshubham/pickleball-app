@@ -7,37 +7,39 @@ import {
   Height,
   Spacing,
 } from '@constants/common';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 
-export const styles = StyleSheet.create({
-  safeAreaStyle: {
-    backgroundColor: Color.chineseBlack,
-    flexGrow: Flex.flex1,
-  },
-  contentStyle: {
-    fontFamily: Fonts.workSansSemiBold,
-    fontSize: FontSizes.fontMedium3,
-    lineHeight: Height.height24,
-    color: Color.white,
-  },
-  headText: {
-    fontFamily: Fonts.workSansSemiBold,
-    fontSize: FontSizes.fontMedium3,
-    color: Color.arcticLime,
-  },
-  descText: {
-    fontFamily: Fonts.interRegular,
-    fontSize: FontSizes.fontMedium1,
-    color: Color.white,
-    lineHeight: Height.height24,
-    marginTop: Spacing.medium1,
-  },
-  marginTopL2: {
-    marginTop: Spacing.large2,
-  },
-  listContainer: {
-    flex: Spacing.xSmall1,
-    paddingHorizontal: Spacing.large2,
-    paddingTop: Spacing.large2,
-    backgroundColor: Color.jetBlack,
-  },
-});
+export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
+  StyleSheet.create({
+    safeAreaStyle: {
+      backgroundColor: theme.colors.background,
+      flexGrow: Flex.flex1,
+    },
+    contentStyle: {
+      fontFamily: Fonts.workSansSemiBold,
+      fontSize: FontSizes.fontMedium3,
+      lineHeight: Height.height24,
+      color: Color.white,
+    },
+    headText: {
+      fontFamily: Fonts.workSansSemiBold,
+      fontSize: FontSizes.fontMedium3,
+      color: theme.colors.primary,
+    },
+    descText: {
+      fontFamily: Fonts.interRegular,
+      fontSize: FontSizes.fontMedium1,
+      color: Color.white,
+      lineHeight: Height.height24,
+      marginTop: Spacing.medium1,
+    },
+    marginTopL2: {
+      marginTop: Spacing.large2,
+    },
+    listContainer: {
+      flex: Spacing.xSmall1,
+      paddingHorizontal: Spacing.large2,
+      paddingTop: Spacing.large2,
+      backgroundColor: theme.colors.safeAreaViewBackground,
+    },
+  });

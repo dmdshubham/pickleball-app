@@ -34,8 +34,12 @@ const ChatGroupGames = () => {
     CalendarGameType.MONTH,
   );
   const [currentDate, setCurrentDate] = useState<Moment>(moment());
-  const [fromDate, setFromDate] = useState<Moment>(moment().startOf(CalendarGameType.MONTH));
-  const [toDate, setToDate] = useState<Moment>(moment().endOf(CalendarGameType.MONTH));
+  const [fromDate, setFromDate] = useState<Moment>(
+    moment().startOf(CalendarGameType.MONTH),
+  );
+  const [toDate, setToDate] = useState<Moment>(
+    moment().endOf(CalendarGameType.MONTH),
+  );
 
   const updateDates = (date: Moment) => {
     setFromDate(date.clone().startOf(CalendarGameType.MONTH));
@@ -60,7 +64,7 @@ const ChatGroupGames = () => {
         players: `${game?.how_many_joined}/${game?.max_players} ${BracketBuilderEnum.PLAYERS}`,
         is_joined: game?.is_joined,
         id: game?.id,
-        channel_url: game?.channel_url
+        channel_url: game?.channel_url,
       }));
       setListData(transformedData);
     } else {
@@ -101,28 +105,28 @@ const ChatGroupGames = () => {
   const disablePrevious =
     viewType === CalendarGameType.WEEK
       ? currentDate.isSame(
-        moment().startOf(CalendarGameType.YEAR),
-        CalendarGameType.WEEK,
-      )
+          moment().startOf(CalendarGameType.YEAR),
+          CalendarGameType.WEEK,
+        )
       : currentDate.isSame(
-        moment().startOf(CalendarGameType.YEAR),
-        CalendarGameType.MONTH,
-      );
+          moment().startOf(CalendarGameType.YEAR),
+          CalendarGameType.MONTH,
+        );
 
   const disabledNext =
     viewType === CalendarGameType.WEEK
       ? currentDate.isSameOrAfter(
-        moment()
-          .add(1, CalendarGameType.MONTH)
-          .startOf(CalendarGameType.WEEK),
-        CalendarGameType.WEEK,
-      )
+          moment()
+            .add(1, CalendarGameType.MONTH)
+            .startOf(CalendarGameType.WEEK),
+          CalendarGameType.WEEK,
+        )
       : currentDate.isSameOrAfter(
-        moment()
-          .add(1, CalendarGameType.MONTH)
-          .startOf(CalendarGameType.MONTH),
-        CalendarGameType.MONTH,
-      );
+          moment()
+            .add(1, CalendarGameType.MONTH)
+            .startOf(CalendarGameType.MONTH),
+          CalendarGameType.MONTH,
+        );
 
   const _handleArrowButtons = useCallback(
     (val: number) => {
@@ -135,8 +139,8 @@ const ChatGroupGames = () => {
 
   const renderGameCard = ({ item }: GameCardProps) => <GameCard item={item} />;
 
-  const createGame = () => push(screens.BRACKET_PICKUP_PICKLEBALL);;  
-  
+  const createGame = () => push(screens.BRACKET_PICKUP_PICKLEBALL);
+
   return (
     <CommonSafeAreaView>
       <Header

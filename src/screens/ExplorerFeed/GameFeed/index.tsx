@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Linking, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';

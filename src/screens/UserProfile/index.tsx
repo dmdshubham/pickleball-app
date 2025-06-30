@@ -615,16 +615,6 @@ const UserProfile = ({}) => {
                   icon={<ShareIconNew color={theme.colors.primary} />}
                   onPress={onPressShare}
                 />
-                {/* Commenting for phase 1 */}
-                <Button
-                  width={Percentages.hundred}
-                  color={Color.chineseBlack}
-                  title={Labels.myAccount.startImportingContacts}
-                  role={ButtonRole.duprConnectButton}
-                  titleStyle={styles.connectDuprText}
-                  style={[styles.adViewContainer, styles.marginBottom]}
-                  onPress={() => navigate(screens.FIND_CONTACTS)}
-                />
               </React.Fragment>
               <View style={styles.versionContainer}>
                 <Text content={finalVersion} style={styles.versionText} />

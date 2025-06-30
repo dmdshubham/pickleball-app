@@ -3,9 +3,9 @@ import { SafeAreaView, View } from 'react-native';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
 import { FlatList } from 'react-native-gesture-handler';
-import globalStyles from '@styles/globalStyles';
+import globalStyles, { commonStyles } from '@styles/globalStyles';
 import Text from '@components/Text';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
 import ResultScoreCard from './component/ResultScoreCard';
 import usePendingResult from '@redux/hooks/usePendingResult';
 import moment from 'moment';
@@ -24,8 +24,12 @@ import NoDataComponent from '@components/NoDataComponent';
 import { CountInt, DateFormat } from '@constants/common';
 import { DATE_FORMATS } from '@constants/formats';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const PendingResults = () => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   const { pendingResultData, pendingResultLoading, getPendingResult } =
     usePendingResult();
 

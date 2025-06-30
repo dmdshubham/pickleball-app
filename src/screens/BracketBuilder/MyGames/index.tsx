@@ -31,7 +31,7 @@ import {
   PickupGamesDataType,
   InviteAcceptResponseTypes,
 } from '../types';
-import { bracketBuilderStyles, gameCardStyles } from '../styles';
+import { createStyles, createStyles2 } from '../styles';
 import BracketsInviteCard from '../components/InviteCard';
 import GameCard from '../components/MyGameCard';
 import { SwitchHeaderButton } from '../components/SwitchHeaderButton';
@@ -70,8 +70,9 @@ import {
   PublicInviteAcceptedSheet,
 } from '../components/InviteAcceptedSheet';
 import { Invite } from '@screens/HomeFeed/NewsList/Types/types';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { checkIcon } from './common';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface GameDayItemProps {
   uuid: string;
@@ -128,7 +129,10 @@ const MyGames = () => {
   });
   const [selectedGameData, setSelectedGameData] =
     useState<PickupGamesDataType>();
-
+  const { theme } = useTheme();
+  const bracketBuilderStyles = createStyles(theme);
+  const gameCardStyles = createStyles2(theme);
+  const globalStyles = commonStyles(theme);
   const {
     myPickupGames,
     loading,
@@ -197,7 +201,7 @@ const MyGames = () => {
       <View style={gameCardStyles.listEmptyContainer}>
         <Text
           style={bracketBuilderStyles.noGamesText}
-          color={Color.lightWhite}
+          color={theme?.dark ? Color.lightWhite : Color.white}
           fontFamily={Fonts.workSansMedium}
           fontSize={rf(FontSizes.fontMedium1)}
           content="Labels.brackets.noGamesToShowYet"
@@ -453,7 +457,7 @@ const MyGames = () => {
                 color={
                   selectedGameTab == BracketBuilderEnum.ACTIVE
                     ? Color.black
-                    : Color.white
+                    : theme.colors.borderWhite
                 }
                 width={Percentages.percent48}
               />
@@ -463,7 +467,7 @@ const MyGames = () => {
                 color={
                   selectedGameTab == BracketBuilderEnum.PAST
                     ? Color.black
-                    : Color.white
+                    : theme.colors.borderWhite
                 }
                 role={
                   selectedGameTab == BracketBuilderEnum.PAST
