@@ -27,6 +27,7 @@ const NewsList = ({ newsData, handleLoadMore }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const EventTourneyStyles = createStylesEvent(theme);
+  const NewsAdRepeateCount = 3; // How many times we want to repeat the ad in the news feed.
 
   const openNewsDetails = item => {
     const link = item.detailsUrl;
@@ -67,6 +68,13 @@ const NewsList = ({ newsData, handleLoadMore }) => {
     return index % 2 === 0;
   };
 
+  const checkAdRendering = (index: number) => {
+    if (index > 0 && (index + 1) % NewsAdRepeateCount === 0) {
+      return true;
+    }
+    return false;
+  };
+
   const renderNewsCardUi = ({ item, index }) => {
     return (
       <>
@@ -81,8 +89,9 @@ const NewsList = ({ newsData, handleLoadMore }) => {
           isLargeView={isLargeView(index)}
           onNewsPress={() => openNewsDetails(item)}
         />
-        {newsFeedAds && newsFeedAds?.length ? renderAdView(index) : null}
-        {/* && (index+1) % 2 === 0  Condition needs to check with Jason */}
+        {newsFeedAds && newsFeedAds?.length && checkAdRendering(index)
+          ? renderAdView(index)
+          : null}
         {/* <NewsVideoView
           item={{
             title: item.title,
