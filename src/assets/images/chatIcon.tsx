@@ -13,7 +13,7 @@ function ChatIcon(props: SvgProps) {
       <G clipPath="url(#clip0_8476_9366)">
         <Path
           d="M3.625 0c-1.655 0-3 1.345-3 3v13.5c0 1.655 1.345 3 3 3h4.5v3.75c0 .286.16.544.412.67a.759.759 0 00.788-.07l5.798-4.35h6.502c1.655 0 3-1.345 3-3V3c0-1.655-1.345-3-3-3h-18z"
-          fill="#D9F518"
+          fill={props?.color ?? '#D9F518'}
         />
       </G>
       <Defs>

@@ -6,17 +6,23 @@ import { useTranslation } from 'react-i18next';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import SearchBar from '@components/NewSearchBar';
 import { useIsFocused } from '@react-navigation/native';
-import { MyGroupsStyles } from '../styles';
+import { createStyles } from '../styles';
 import MyGroupHeader from '@components/MyGroupHeader';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
-import { CountInt, Durations, Timeout, ToastEnumType } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  Durations,
+  Timeout,
+  ToastEnumType,
+} from '@constants/common';
 import {
   ADD_GROUP_FRIENDS,
   ADD_NEW_GROUP,
   GROUP_CHANNEL,
 } from '@constants/screens';
 import Text from '@components/Text';
-import { ownStyle } from './styles';
+import { createStyles1 } from './styles';
 import PlusBlackHeader from '@assets/images/plusBlackHeader';
 import { Labels } from '@constants/labels';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -30,9 +36,13 @@ import GroupOptionModal from '../GroupOptionModal/GroupOptionModal';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import NoDataComponent from '@components/NoDataComponent';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GroupsFriends = () => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const MyGroupsStyles = createStyles(theme);
+  const ownStyle = createStyles1(theme);
   const [filteredFriends, setFilteredFriends] = useState<
     Array<MyGroupFriendProps>
   >([]);
@@ -130,13 +140,13 @@ const GroupsFriends = () => {
                   })
                 }
                 style={MyGroupsStyles.chatOption}>
-                <ChatIcon />
+                <ChatIcon color={theme.colors.primary} />
               </TouchableOpacity>
               {userData?.uuid === groupObj?.created_by_uuid ? (
                 <TouchableOpacity
                   onPress={() => setSheetVisible(true)}
                   style={MyGroupsStyles.moreOptions}>
-                  <MoreOptions />
+                  <MoreOptions color={theme.colors.primary} />
                 </TouchableOpacity>
               ) : null}
             </View>
@@ -159,7 +169,7 @@ const GroupsFriends = () => {
             <TouchableOpacity
               style={MyGroupsStyles.headerRightView}
               onPress={() => navigate(ADD_GROUP_FRIENDS)}>
-              <PlusBlackHeader />
+              <PlusBlackHeader stroke={theme?.dark ? null : Color.white} />
             </TouchableOpacity>
           ) : null}
         </View>

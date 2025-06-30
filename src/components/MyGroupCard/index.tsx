@@ -1,16 +1,17 @@
 import React from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
-import styles from './styles';
+import { createStyles1 } from './styles';
 import Text from '@components/Text';
 import { MyGroupCardProps } from './Types';
 import { DefaultUserImg } from '@assets/images';
 import { useTranslation } from 'react-i18next';
-import { Color, CountInt, Dimension, Height } from '@constants/common';
+import { CountInt, Dimension, Height } from '@constants/common';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import RightChevron from '@assets/images/rightChevron';
 import { navigate } from '@utils/navUtils';
 import { GROUP_FRIENDS } from '@constants/screens';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const MyGroupCard: React.FC<MyGroupCardProps> = item => {
   const { t } = useTranslation();
@@ -19,6 +20,8 @@ const MyGroupCard: React.FC<MyGroupCardProps> = item => {
     setGroupInfo(item);
     navigate(GROUP_FRIENDS);
   };
+  const { theme } = useTheme();
+  const styles = createStyles1(theme);
   return (
     <TouchableOpacity
       onPress={searchGroupItem}
@@ -54,7 +57,7 @@ const MyGroupCard: React.FC<MyGroupCardProps> = item => {
           />
         ) : null}
         <RightChevron
-          color={Color.white}
+          color={theme.colors.textActive}
           height={Height.height14}
           width={Height.height14}
           style={styles.arrowIcon}
