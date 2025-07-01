@@ -44,7 +44,7 @@ import {
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
-import { GAME_DETAILS, MY_GAMES } from '@constants/screens';
+import { GAME_DETAILS, GAME_TIER, MY_GAMES } from '@constants/screens';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
 import {
@@ -885,7 +885,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           ) : null}
         </ScrollView>
         <View style={styles.footerBg}>
-          <OnboardingFooter
+          {/* <OnboardingFooter
             isNextDisable={!hasAllRequiredFields()}
             style={styles.footerStyle}
             coverFullWidth={true}
@@ -898,6 +898,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 isEdit ? BracketBuilderEnum.EDIT : BracketBuilderEnum.NEW_GAME,
               )
             }
+          /> */}
+          <OnboardingFooter
+            isNextDisable={false}
+            style={styles.footerStyle}
+            coverFullWidth={true}
+            backTitle={'Buttons.CANCEL'}
+            nextTitle={'Buttons.CONTINUE'}
+            role={ButtonRole.primary}
+            onBackPress={() => goBack()}
+            onNextPress={() => navigate(GAME_TIER)}
           />
         </View>
       </View>
