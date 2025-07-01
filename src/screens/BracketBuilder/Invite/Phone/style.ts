@@ -24,6 +24,29 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     container: {
       flex: Spacing.xSmall1,
     },
+    searchContainer: {
+      paddingHorizontal: Spacing.medium4,
+      borderRadius: Spacing.medium2,
+      marginHorizontal: Spacing.medium3,
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.borderLine,
+      height: Spacing.xxxLarge3,
+      alignItems: Alignment.center,
+      marginTop: Spacing.small3,
+      marginBottom: Spacing.medium1,
+    },
+    inputContainer: {
+      width: Percentages.percent80,
+      justifyContent: Alignment.center,
+      height: Height.height30,
+    },
+    searchInput: {
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.interRegular,
+      paddingVertical: Spacing.xxSmall,
+    },
     semiContainer: {
       justifyContent: Alignment.flex_end,
       flex: Spacing.xSmall1,
@@ -105,23 +128,23 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     marginLeftMedium3: {
       marginLeft: Spacing.medium3,
     },
-    enableBtnContainer:{
-      paddingTop:Spacing.medium1,
-      paddingHorizontal:rw(Spacing.medium4),
+    enableBtnContainer: {
+      paddingTop: Spacing.medium1,
+      paddingHorizontal: rw(Spacing.medium4),
       flexDirection: FlexDirection.row,
-      justifyContent:Alignment.center,
-      width:Percentages.hundred,
-      alignItems:Alignment.center
+      justifyContent: Alignment.center,
+      width: Percentages.hundred,
+      alignItems: Alignment.center,
     },
-    textColor:{
-      color:theme.colors.background
+    textColor: {
+      color: theme.colors.background,
     },
     separator: {
       height: Spacing.xSmall1,
       backgroundColor: theme.colors.border,
     },
-    buttonStyle:{
-      width:Percentages.percent50,
-      color: Color.white
+    buttonStyle: {
+      width: Percentages.percent50,
+      color: Color.white,
     },
   });

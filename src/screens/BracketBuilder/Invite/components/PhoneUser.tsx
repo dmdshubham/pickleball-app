@@ -22,7 +22,6 @@ const PhoneUser: React.FC<PhoneUserProps> = ({
           {!phone && email && (
             <Text content={email} style={phoneUserStyles.emailText} />
           )}
-          <Text content={'Phone Contact'} style={phoneUserStyles.labelText} />
         </View>
       </View>
       <View style={phoneUserStyles.checkboxSection}>

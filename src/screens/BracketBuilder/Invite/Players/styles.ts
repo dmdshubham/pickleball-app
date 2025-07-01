@@ -90,6 +90,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.borderLine,
       height: Spacing.xxxLarge3,
       alignItems: Alignment.center,
       marginTop: Spacing.small3,
@@ -129,15 +130,14 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     centerText: {
       margin: 'auto',
     },
-    enableBtnContainer:{
-      paddingHorizontal:rw(Spacing.medium4),
+    enableBtnContainer: {
+      paddingHorizontal: rw(Spacing.medium4),
       flexDirection: FlexDirection.row,
-      justifyContent:Alignment.center,
-      width:Percentages.hundred,
-      alignItems:Alignment.center
+      justifyContent: Alignment.center,
+      width: Percentages.hundred,
+      alignItems: Alignment.center,
     },
-    textColor:{
-      color:theme.colors.background
-    }
-   
+    textColor: {
+      color: theme.colors.background,
+    },
   });

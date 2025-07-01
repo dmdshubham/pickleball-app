@@ -219,7 +219,7 @@ const InviteFriends: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
               placeholder={`${t('Labels.brackets.searchName')}`}
               placeholderTextColor={Color.aquaMarine1}
               style={styles.searchInput}
-              autoFocus={true}
+              autoFocus={false}
             />
           </View>
           {searchText?.length > Length.length0 ? (

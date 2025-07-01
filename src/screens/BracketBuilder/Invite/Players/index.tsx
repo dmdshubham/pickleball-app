@@ -313,7 +313,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
               placeholder={`${t('Labels.contacts.searchByName')}`}
               placeholderTextColor={Color.aquaMarine1}
               style={styles.searchInput}
-              autoFocus={true}
+              autoFocus={false}
             />
           </View>
           {searchText?.length > Length.length0 ? (
