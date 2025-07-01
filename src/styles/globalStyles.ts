@@ -566,7 +566,6 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     safeareaViewStyle: {
       flex: Dimension.xxxxSmall2,
       backgroundColor: theme.colors.background,
-      paddingTop: Spacing.large3,
     },
     indicatorOverlay: {
       backgroundColor: Color.transparent,
