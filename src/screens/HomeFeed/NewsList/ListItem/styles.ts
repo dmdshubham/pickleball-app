@@ -28,7 +28,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     listImgView: {
       backgroundColor: theme.colors.searchInputBackground,
       width: Height.height100,
-      height: Height.height100,
+      height: Height.height120,
       borderTopLeftRadius: BorderRadius.medium4,
       borderBottomLeftRadius: BorderRadius.medium4,
     },

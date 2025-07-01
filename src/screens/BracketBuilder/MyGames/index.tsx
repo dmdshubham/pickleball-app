@@ -531,6 +531,7 @@ const MyGames = () => {
                     item?.game_format_id,
                     item?.category_id,
                     item?.format_id,
+                    theme.colors.primary,
                   )}
                   date={getTimeWithCurrentTimeZone(
                     item?.upcoming_game_days?.[0]?.start_time
@@ -619,6 +620,7 @@ const MyGames = () => {
                     item?.game_format_id,
                     item?.category_id,
                     item?.format_id,
+                    theme.colors.primary,
                   )}
                   date={moment(item.game_day_start_time).format(
                     DateFormat.ddd_MMM_DD_h_MM_A,
