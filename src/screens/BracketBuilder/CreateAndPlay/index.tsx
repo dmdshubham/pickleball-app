@@ -51,7 +51,7 @@ import {
   TypeOfKeyEnum,
 } from '@enums/ENUM';
 
-import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
+import { createAndPlayStyles, createStyles } from '../styles';
 import { BracketCourtTypeProps, EditableRowPropTypes } from '../types';
 import {
   kotcDuprBracketTypeData,
@@ -72,6 +72,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { usePaywall } from '@hooks/usePaywall';
 import { GameInfoStyles } from '../GameDetails/styles';
 import { isAndroid, isiOS } from '@constants/platform';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
 
@@ -81,6 +82,7 @@ const EditableRowWithIcon = ({
   iconComponent,
   onPress,
 }: EditableRowPropTypes) => {
+  
   return (
     <>
       {label && (
@@ -302,6 +304,9 @@ const CreateAndPlay = () => {
       setIsPrivate(isEnabled);
     });
   };
+
+  const { theme } = useTheme();
+  const bracketBuilderStyles = createStyles(theme);
 
   return (
     <CommonSafeAreaView style={createAndPlayStyles.safeArea}>
