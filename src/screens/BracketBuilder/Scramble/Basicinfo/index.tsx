@@ -123,37 +123,24 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     gameFormatId == CountInt.count1 ? CountInt.count7 : '',
   );
   const [maxPlayer, setMaxPlayer] = useState<string | number>('');
-  const [gender, setGender] = useState<string | number>('');
-  const [isWaitingList, setIsWaitingList] = useState(false);
   const [isPlayOff, setIsPlayOff] = useState(false);
   const [isPrivet, setIsPrivet] = useState(false);
-  const [fromValue, setFromValue] = useState<number | string>('');
-  const [toValue, setToValue] = useState<number | string>('');
   const [repeatValue, setRepeatValue] = useState<string | number>('');
   const [repeatEndValue, setRepeatEndValue] = useState<string | number>('');
   const [selectedEndRepeatDate, setSelectedEndRepeatDate] =
     useState<string>('');
   const [selectedEndRepeatTime, setSelectedEndRepeatTime] =
     useState<string>('');
-  const [ratingFrom, setRatingFrom] = useState('');
-  const [ratingTo, setRatingTo] = useState('');
   const [selectedStartDate, setSelectedStartDate] = useState<string>('');
   const [automationValue, setAutomationValue] = useState<string | number>('');
   const [specifyGroupMoveValue, setSpecifyGroupMoveValue] = useState<
     string | number
   >(CountInt.count0);
-  const [playoffFormatValue, setPlayoffFormatValue] = useState<string | number>(
-    CountInt.count10,
-  );
   const [selectedStartTime, setSelectedStartTime] = useState<string>('');
   const [allowInvite, setAllowInvite] = useState<boolean>(false);
-  const [allowToEditScore, setAllowToEditScore] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [location, setLocation] = useState<BracketCourtTypeProps>();
   const [allScoreFormat, setAllScoreFormat] = useState<ScoreFormatOption[]>([]);
-  const [selectedScoreFormat, setSelectedScoreFormat] = useState<
-    number | string
-  >('');
   const [openDeleteAlert, setOpenDeleteAlert] = useState<boolean>(false);
   const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
   const [pickupGameFormatId, setPickupGameFormatId] =
@@ -249,30 +236,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     if (pickupGameData?.pickup_game && isEdit) {
       setEventName(pickupGameData?.pickup_game?.name);
       setBracketType(pickupGameData?.pickup_game?.format_id);
-      setGender(pickupGameData?.pickup_game?.gender);
-      setFromValue(
-        pickupGameData?.pickup_game?.age_range_from == -1
-          ? ''
-          : pickupGameData?.pickup_game?.age_range_from,
-      );
-      setToValue(
-        pickupGameData?.pickup_game?.age_range_to == -1
-          ? ''
-          : pickupGameData?.pickup_game?.age_range_to,
-      );
-      setRatingFrom(
-        pickupGameData?.pickup_game?.rating_range_from == -1
-          ? ''
-          : String(pickupGameData?.pickup_game?.rating_range_from),
-      );
-      setRatingTo(
-        pickupGameData?.pickup_game?.rating_range_to == -1
-          ? ''
-          : String(pickupGameData?.pickup_game?.rating_range_to),
-      );
-      setSelectedScoreFormat(
-        String(pickupGameData?.pickup_game?.score_format_id),
-      );
       setMaxPlayer(
         pickupGameData?.pickup_game?.max_players == -1
           ? ''
@@ -331,7 +294,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             }
           : {},
       );
-      setIsWaitingList(pickupGameData?.pickup_game?.use_waiting_list);
       setAutomationValue(
         pickupGameData?.pickup_game?.stop_automation_prior_to_start,
       );
@@ -339,15 +301,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       setSpecifyGroupMoveValue(
         pickupGameData?.pickup_game?.specify_how_many_per_group_move_on,
       );
-      setPlayoffFormatValue(pickupGameData?.pickup_game?.playoff_format_type);
       setIsPrivet(pickupGameData?.pickup_game?.set_private);
       setAllowInvite(
         pickupGameData?.pickup_game?.allow_players_to_invite_others,
       );
       setPickupGameFormatId(pickupGameData?.pickup_game?.game_format_id);
-      setAllowToEditScore(
-        pickupGameData?.pickup_game?.allow_players_to_enter_score,
-      );
     }
   }, [pickupGameData]);
 
@@ -366,9 +324,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       );
 
       if (defaultFormat && !isEdit) {
-        setSelectedScoreFormat(defaultFormat.score_format_id);
         setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
-        setGender(scrambleGenderDummyData[0].value);
         setMaxPlayer(CountInt.count4);
       }
     }
@@ -392,8 +348,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     return (
       eventName &&
       bracketType &&
-      gender &&
-      selectedScoreFormat &&
       selectedStartDate &&
       selectedStartTime &&
       repeatValue &&
@@ -405,49 +359,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   const onClickNext = async (apiType: string) => {
-    if (
-      (fromValue != '' && toValue == '') ||
-      (toValue != '' && fromValue == '')
-    ) {
-      return ShowGlobalToast(
-        'Alert.ageRangeError',
-        ToastEnumType.error,
-        Durations.Intermidiate,
-        ToastEnumType.modal,
-      );
-    } else if (
-      parseInt(fromValue) < CountInt.count9 ||
-      parseInt(toValue) > CountInt.count91 ||
-      parseInt(fromValue) > parseInt(toValue) ||
-      parseInt(fromValue) == parseInt(toValue)
-    ) {
-      return ShowGlobalToast(
-        'Alert.ageRangeError',
-        ToastEnumType.error,
-        Durations.Intermidiate,
-        ToastEnumType.modal,
-      );
-    } else if (
-      (ratingFrom != '' && ratingTo == '') ||
-      (ratingTo != '' && ratingFrom == '')
-    ) {
-      return ShowGlobalToast(
-        'Alert.ratingRangeError',
-        ToastEnumType.error,
-        Durations.Intermidiate,
-        ToastEnumType.modal,
-      );
-    } else if (
-      parseFloat(ratingFrom) > parseFloat(ratingTo) ||
-      parseFloat(ratingFrom) == parseFloat(ratingTo)
-    ) {
-      return ShowGlobalToast(
-        'Alert.ratingRangeError',
-        ToastEnumType.error,
-        Durations.Intermidiate,
-        ToastEnumType.modal,
-      );
-    } else if (!isPrivet && !location?.court_name) {
+    if (!isPrivet && !location?.court_name) {
       return ShowGlobalToast(
         'Labels.toast.scheduledPickupGamesLocationRequire',
         ToastEnumType.error,
@@ -468,15 +380,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     }
 
     const data = {
-      bracket_format_id: bracketFormatId, // TODO : It is static "4" for Scramble and Round robin
-      format_id: bracketType,
       name: eventName,
-      gender: gender,
-      age_range_from: fromValue != '' ? parseInt(fromValue) : -1,
-      age_range_to: toValue != '' ? parseInt(toValue) : -1,
-      rating_range_from: ratingFrom != '' ? parseFloat(ratingFrom) : -1,
-      rating_range_to: ratingTo != '' ? parseFloat(ratingTo) : -1,
-      score_format_id: parseInt(selectedScoreFormat),
       max_players: maxPlayer != '' ? maxPlayer : -1,
       date_time_start: formatTime(selectedStartDate, selectedStartTime),
       repeated: repeatValue,
@@ -485,19 +389,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         selectedEndRepeatDate,
         selectedEndRepeatTime,
       ),
+      system_location_id: location?.location_id ? location?.location_id : -1,
+      stop_automation_prior_to_start: automationValue, // convert to seconds in INT value
+      set_private: isPrivet,
       location_description: location?.court_name
         ? location?.court_name?.trim()
         : '',
-      system_location_id: location?.location_id ? location?.location_id : -1,
-      use_waiting_list: isWaitingList,
-      stop_automation_prior_to_start: automationValue,
-      playoff_format: isPlayOff,
-      set_private: isPrivet,
       allow_players_to_invite_others: allowInvite,
-      specify_how_many_per_group_move_on: specifyGroupMoveValue,
-      playoff_format_type: playoffFormatValue,
-      game_format_id: isEdit ? '' : pickupGameFormatId,
-      allow_players_to_enter_score: allowToEditScore,
+      category_id: 1,
     };
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
@@ -516,26 +415,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         bracket_format_id: bracketFormatId, // TODO : It is static "4" for Scramble and Round robin
         format_id: bracketType,
         name: eventName,
-        gender: gender,
-        age_range_from: fromValue != '' ? parseInt(fromValue) : -1,
-        age_range_to: toValue != '' ? parseInt(toValue) : -1,
-        rating_range_from: ratingFrom != '' ? parseFloat(ratingFrom) : -1,
-        rating_range_to: ratingTo != '' ? parseFloat(ratingTo) : -1,
-        score_format_id: parseInt(selectedScoreFormat),
         max_players: maxPlayer != '' ? maxPlayer : -1,
         location_description: location?.court_name
           ? location?.court_name?.trim()
           : '',
         system_location_id: location?.location_id ? location?.location_id : -1,
-        use_waiting_list: isWaitingList,
         stop_automation_prior_to_start: automationValue,
         playoff_format: isPlayOff,
         set_private: isPrivet,
         allow_players_to_invite_others: allowInvite,
         specify_how_many_per_group_move_on: specifyGroupMoveValue,
-        playoff_format_type: playoffFormatValue,
         game_format_id: isEdit ? '' : pickupGameFormatId,
-        allow_players_to_enter_score: allowToEditScore,
       };
 
       editPickupGame(isChangeDateTime ? data : notChangedDateData, gameId);
@@ -548,29 +438,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       gameFormatId == CountInt.count1 ? CountInt.count7 : CountInt.count0,
     );
     setMaxPlayer('');
-    setGender('');
-    setIsWaitingList(false);
     setIsPlayOff(false);
     setIsPrivet(false);
-    setFromValue('');
-    setToValue('');
     setRepeatValue('');
     setRepeatEndValue('');
     setSelectedEndRepeatDate('');
     setSelectedEndRepeatTime('');
-    setRatingFrom('');
-    setRatingTo('');
     setSelectedStartDate('');
     setAutomationValue('');
     setSpecifyGroupMoveValue(CountInt.count0);
-    setPlayoffFormatValue(CountInt.count10);
     setSelectedStartTime('');
     setAllowInvite(false);
-    setAllowToEditScore(false);
     setShowLocations(false);
     setLocation({});
     setAllScoreFormat([]);
-    setSelectedScoreFormat('');
     setPickupGameFormatId(gameFormatId);
   };
 
@@ -578,12 +459,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     return moment(`${date} ${time}`, 'YYYY-MM-DD hh:mm a').utc().toISOString();
   };
 
-  const onWaitingListToggle = (isEnabled: boolean) => {
-    setIsWaitingList(isEnabled);
-  };
-  const onPlayoffToggle = (isEnabled: boolean) => {
-    setIsPlayOff(isEnabled);
-  };
   const onPrivetToggle = async (isEnabled: boolean) => {
     if (isSubscribed) {
       setIsPrivet(isEnabled);
@@ -597,46 +472,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       setAllowInvite(isEnabled);
     } else {
       handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES);
-    }
-  };
-
-  const allowPlayerToScoreToggle = (isEnabled: boolean) => {
-    setAllowToEditScore(isEnabled);
-  };
-
-  const handleRatingInput = (
-    val: string,
-    setValue: React.Dispatch<React.SetStateAction<string>>,
-  ) => {
-    if (val === '') {
-      setValue('');
-      return;
-    }
-    let formattedValue = val.replace(regex.skillReplace, '');
-    if (
-      !formattedValue.includes('.') &&
-      formattedValue.length > Length.length1
-    ) {
-      formattedValue = formattedValue[0] + '.' + formattedValue.slice(1);
-    }
-    const [integerPart, decimalPart = ''] = formattedValue.split('.');
-    const clampedInteger = Math.min(
-      Math.max(parseInt(integerPart || '0', 10), 2),
-      8,
-    );
-    formattedValue = `${clampedInteger}.${decimalPart}`;
-    setValue(formattedValue);
-  };
-
-  const onBlurFunction = (
-    value: string,
-    setValue: React.Dispatch<React.SetStateAction<string>>,
-  ) => {
-    if (value != '') {
-      const [integerPart, decimalPart = ''] = value.split('.');
-      const paddedDecimal = decimalPart.padEnd(3, '0').slice(0, 3);
-      const finalValue = `${integerPart}.${paddedDecimal}`;
-      setValue(finalValue);
     }
   };
 
@@ -765,7 +600,21 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             />
           </View>
 
-          <Text content={'Labels.scramble.date'} style={styles.label} />
+          <View style={[styles.toggleContainer]}>
+            <Text
+              style={styles.normalText}
+              content={'Labels.scramble.setPrivateGame'}
+            />
+            <ToggleSwitch
+              isToggled={isPrivet}
+              onChangeToggle={onPrivetToggle}
+            />
+          </View>
+
+          <Text
+            content={'Labels.scramble.date'}
+            style={[styles.label, styles.marginTopLarge1]}
+          />
           <AddBirthday
             fromYourProfile={true}
             allYears={futureYears}
@@ -932,17 +781,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             content={'Labels.scramble.StopAutomationPriorDesc'}
             style={styles.stopAutoDescText}
           />
-
-          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
-            <Text
-              style={styles.normalText}
-              content={'Labels.scramble.setPrivateGame'}
-            />
-            <ToggleSwitch
-              isToggled={isPrivet}
-              onChangeToggle={onPrivetToggle}
-            />
-          </View>
 
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text

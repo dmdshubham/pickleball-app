@@ -4,11 +4,9 @@ import moment from 'moment';
 import { Calendar, DateData } from 'react-native-calendars';
 import { t } from 'i18next';
 import TimePicker from '@react-native-community/datetimepicker';
-
 import { CrossIcon } from '@assets/images';
 import ModalView from '@components/ModalView';
 import {
-  Color,
   Dimension,
   FontSizes,
   Opacity,
@@ -22,8 +20,9 @@ import { isAndroid, isiOS } from '@constants/platform';
 import Text from '@components/Text';
 import { rf } from '@utils/commonUtils';
 import { CalendarDateSelectTypeProps } from './../../types/common';
-import { calendarDateStyles, CalendarThemeStyle } from './styles';
+import { CalendarThemeStyle, createStyle } from './styles';
 import { CalenderMode, Themes } from '@enums/ENUM';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const CalendarDateSelectModal = ({
   isVisible,
@@ -31,7 +30,7 @@ const CalendarDateSelectModal = ({
   minDate,
   maxDate,
   markedDates,
-  theme,
+  theme: propTheme,
   onDayPress,
   initialDate,
   isTimeSelect,
@@ -39,6 +38,9 @@ const CalendarDateSelectModal = ({
   mode,
   timeValue,
 }: CalendarDateSelectTypeProps) => {
+  const { theme } = useTheme();
+  const calendarDateStyles = createStyle(theme);
+
   const [showTimePicker, setShowTimePicker] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date>(moment().toDate());
   const [time, setTime] = useState<number>(moment().valueOf());
@@ -129,7 +131,7 @@ const CalendarDateSelectModal = ({
                         maxDate={maxDate}
                         initialDate={initialDate}
                         markedDates={markedDates}
-                        theme={theme ? theme : CalendarThemeStyle}
+                        theme={propTheme ? propTheme : CalendarThemeStyle}
                       />
                     )}
                     {isiOS && isTimeSelect && showTimePicker ? (
@@ -139,7 +141,7 @@ const CalendarDateSelectModal = ({
                           onChange={val => setTime(val.nativeEvent.timestamp)}
                           value={selectedDate}
                           display={PickerDisplayEnum.spinner}
-                          themeVariant={Themes.DARK}
+                          themeVariant={Themes.LIGHT}
                         />
                         <TouchableOpacity
                           onPress={() => _handleConfirmButton(time)}
@@ -148,7 +150,7 @@ const CalendarDateSelectModal = ({
                           <Text
                             fontSize={rf(FontSizes.fontMedium1)}
                             style={calendarDateStyles.buttonTitleStyle}
-                            color={Color.arcticLime}
+                            color={theme.colors.primary}
                             content="Buttons.CONFIRM"
                           />
                         </TouchableOpacity>
@@ -165,7 +167,7 @@ const CalendarDateSelectModal = ({
                           <Text
                             fontSize={rf(FontSizes.fontMedium1)}
                             style={calendarDateStyles.buttonTitleStyle}
-                            color={Color.white}
+                            color={theme.colors.textActive}
                             content="Buttons.CANCEL"
                           />
                         </TouchableOpacity>

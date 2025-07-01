@@ -85,6 +85,9 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     inputContainerStyle: {
       marginTop: Spacing.medium3,
     },
+    marginTopLarge1: {
+      marginTop: Spacing.large1,
+    },
     footerStyle: {
       backgroundColor: Color.transparent,
     },
@@ -110,7 +113,6 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       alignItems: Alignment.center,
-      marginVertical: Spacing.small2,
     },
     normalText: {
       color: theme.colors.text,
