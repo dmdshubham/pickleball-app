@@ -229,7 +229,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         resetAllTheState();
       }
       return () => {
-        // TODO : Will remove this commented line later once change EDIT API
         // resetPickupGameDetail();
       };
     }, []),
