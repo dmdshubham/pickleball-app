@@ -16,7 +16,7 @@ import {
 import { goBack, navigate } from '@utils/navUtils';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import TimePicker from '../TimePicker';
-import { styles } from './style';
+import { createStyles } from './style';
 import useAddCourtDetails from '@redux/hooks/useAddCourtDetails';
 import * as screens from '@constants/screens';
 import { useRoute } from '@react-navigation/native';
@@ -32,6 +32,7 @@ import {
 import { daysOfWeek } from '../../../data/DummyDataList';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import Text from '@components/Text';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const transformScheduleToApiPayload = (
   scheduleInput: ScheduleInput,
@@ -93,6 +94,9 @@ const CourtSchedule: React.FC = () => {
     locationAvailabilities,
     isEdit = false,
   } = route.params || {};
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const [expandedDays, setExpandedDays] = useState<Record<string, boolean>>({});
   const [schedule, setSchedule] = useState<ScheduleState>({
@@ -380,7 +384,7 @@ const CourtSchedule: React.FC = () => {
                         addTimeSlot(day);
                       }
                     }}>
-                    <PlusWhite />
+                    <PlusWhite color={theme.colors.text} />
                     <Text
                       content={'Labels.availability.Add_Availability'}
                       style={styles.addButtonText}
@@ -394,7 +398,7 @@ const CourtSchedule: React.FC = () => {
                       e.stopPropagation();
                       addTimeSlot(day);
                     }}>
-                    <PlusWhite />
+                    <PlusWhite color={theme.colors.text} />
                     <Text
                       content={'Labels.availability.Add_Availability'}
                       style={styles.addButtonText}
@@ -439,6 +443,7 @@ const CourtSchedule: React.FC = () => {
                         <DeleteTrashIcon
                           width={Width.width24}
                           height={Height.height24}
+                          pathFill={theme.colors.primary}
                         />
                       </TouchableOpacity>
                     </View>

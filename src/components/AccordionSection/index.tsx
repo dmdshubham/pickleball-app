@@ -9,14 +9,14 @@ import {
   CheckboxItemProps,
   CheckedItemsState,
 } from './type';
-import RNText from '@components/Text'
+import RNText from '@components/Text';
 
 const CheckboxItem: React.FC<CheckboxItemProps> = ({
   item,
   onToggle,
   isChecked,
   isMultiSelect,
-  activeIconColor = Color.arcticLime,
+  activeIconColor = Color.iris,
   inactiveIconColor = Color.lightGrey,
 }) => {
   return (

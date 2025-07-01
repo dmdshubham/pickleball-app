@@ -27,6 +27,7 @@ import { Calendar, DateData } from 'react-native-calendars';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import { CalendarThemeStyle, styles } from './styles';
 import { isAndroid, isiOS } from '@constants/platform';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface DateMonthComponentTypes {
   selectedDate: DateData | null;
@@ -50,6 +51,7 @@ const TimePicker = ({
 }: DateMonthComponentTypes) => {
   const [showCalendar, setShowCalendar] = useState<boolean>(false);
 
+  const { theme } = useTheme();
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isSelectedTime, setIsSelectedTime] = useState<Date>();
 
@@ -93,7 +95,7 @@ const TimePicker = ({
               content={selectedTime ? selectedTime : 'Labels.gameScreen.time'}
               fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontMedium1}
-              color={selectedTime ? Color.white : Color.dimGray}
+              color={selectedTime ? theme.colors.text : Color.dimGray}
             />
             <ArrowDown />
           </View>

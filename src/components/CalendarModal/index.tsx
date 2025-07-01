@@ -24,6 +24,7 @@ import { rf } from '@utils/commonUtils';
 import { CalendarDateSelectTypeProps } from './../../types/common';
 import { calendarDateStyles, CalendarThemeStyle } from './styles';
 import { CalenderMode, Themes } from '@enums/ENUM';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const CalendarDateSelectModal = ({
   isVisible,
@@ -31,7 +32,6 @@ const CalendarDateSelectModal = ({
   minDate,
   maxDate,
   markedDates,
-  theme,
   onDayPress,
   initialDate,
   isTimeSelect,
@@ -43,6 +43,7 @@ const CalendarDateSelectModal = ({
   const [selectedDate, setSelectedDate] = useState<Date>(moment().toDate());
   const [time, setTime] = useState<number>(moment().valueOf());
   const hideCalendarView = useRef<boolean>(false);
+  const { theme } = useTheme();
   useEffect(() => {
     if (isiOS) {
       setTime(moment(selectedDate).valueOf());
@@ -148,7 +149,7 @@ const CalendarDateSelectModal = ({
                           <Text
                             fontSize={rf(FontSizes.fontMedium1)}
                             style={calendarDateStyles.buttonTitleStyle}
-                            color={Color.arcticLime}
+                            color={theme.colors.primary}
                             content="Buttons.CONFIRM"
                           />
                         </TouchableOpacity>

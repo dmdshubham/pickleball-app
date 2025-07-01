@@ -25,7 +25,8 @@ import React, { FC, useCallback, useState } from 'react';
 import { FlatList, ListRenderItem, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { CourtDetails, CourtScheduleProps } from '../types';
-import { styles } from './style';
+import { createStyles } from './style';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 export type GroupedAvailability = LocationAvailability[];
 
@@ -38,7 +39,8 @@ const CourtSchedule: FC<CourtScheduleProps> = ({
   const [courtDetails, setCourtDetails] = useState<CourtDetails>();
   const [locationData, setLocationData] = useState<CourtDetails>();
   const [isLoading, setIsLoading] = useState<boolean>(true);
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
@@ -157,7 +159,6 @@ const CourtSchedule: FC<CourtScheduleProps> = ({
                   <Button
                     title={'Labels.exploreScreen.editCourtSchedule'}
                     role={ButtonRole.transparentContainerYellow}
-                    color={Color.white}
                     onPress={() => handleEditCourt()}
                     style={styles.buttonPadding}
                   />
@@ -189,7 +190,6 @@ const CourtSchedule: FC<CourtScheduleProps> = ({
                   <Button
                     title={'Labels.exploreScreen.createSchedule'}
                     role={ButtonRole.transparentContainerYellow}
-                    color={Color.white}
                     onPress={() => handleCreateCourt()}
                     style={styles.buttonPadding}
                   />
