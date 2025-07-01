@@ -39,6 +39,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.small2,
     },
     gap12: {
-      gap: 12,
+      gap: Spacing.medium2,
     },
   });

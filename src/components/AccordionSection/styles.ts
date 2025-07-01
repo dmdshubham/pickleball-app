@@ -46,11 +46,10 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.small3,
     backgroundColor: Color.arcticLime,
   },
-   sectionBlockTitleText: {
-      // color: Color.white,
-      fontWeight: FontWeight.medium,
-      fontSize: FontSizes.fontMedium1,
-      fontFamily: Fonts.workSansMedium,
-      lineHeight: Spacing.large3,
-    },
+  sectionBlockTitleText: {
+    fontWeight: FontWeight.medium,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSansMedium,
+    lineHeight: Spacing.large3,
+  },
 })
