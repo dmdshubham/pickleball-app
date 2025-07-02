@@ -2,11 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View, ViewStyle } from 'react-native';
 import moment from 'moment';
 import { ANIMATION_TYPE } from '@constants/enum';
-import {
-  bracketBuilderStyles,
-  gameCardStyles,
-  gameDayPopupStyles,
-} from '@screens/BracketBuilder/styles';
+import { gameDayPopupStyles } from '@screens/BracketBuilder/styles';
 import {
   CheckCircle,
   CrossIcon,
@@ -125,9 +121,9 @@ const GameDayModal = ({
 
   const gameDayEmptyList = () => {
     return (
-      <View style={gameCardStyles.listEmptyContainer}>
+      <View style={gameDayPopupStyles.listEmptyContainer}>
         <Text
-          style={bracketBuilderStyles.noGamesText}
+          style={gameDayPopupStyles.noGamesText}
           color={Color.lightWhite}
           fontFamily={Fonts.workSansMedium}
           fontSize={rf(FontSizes.fontMedium1)}
@@ -145,14 +141,14 @@ const GameDayModal = ({
       containerStyle={gameDayPopupStyles.modalParentContainer}
       onRequestClose={onRequestClose}
       visible={isVisible}>
-      <View style={bracketBuilderStyles.listHeaderContainerStyle}>
+      <View style={gameDayPopupStyles.listHeaderContainerStyle}>
         <Text
           color={Color.white}
           fontSize={rf(FontSizes.fontLarge2)}
           content={headerTitle ?? ''}
         />
         <TouchableOpacity
-          style={bracketBuilderStyles.popupHeaderCrossIcon}
+          style={gameDayPopupStyles.popupHeaderCrossIcon}
           activeOpacity={Opacity.opacity7}
           onPress={onRequestClose}>
           <CrossIcon

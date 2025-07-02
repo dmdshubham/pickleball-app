@@ -22,10 +22,7 @@ import {
   ToastEnumType,
 } from '@constants/common';
 import Text from '@components/Text';
-import {
-  bracketBuilderStyles,
-  createAndPlayStyles,
-} from '@screens/BracketBuilder/styles';
+import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { styles } from './styles';
 import RefreshIcon from '@assets/images/refreshIcon';
@@ -546,7 +543,7 @@ const MatchesList = ({
   };
 
   return (
-    <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
+    <CommonSafeAreaView style={styles.safeArea}>
       {loading || isLoading || gameDayLoading ? (
         <ActivityIndicatorComponent
           style={styles.indicatorBackground}
@@ -651,7 +648,7 @@ const MatchesList = ({
           ) : (
             <>
               {gameDayData && (
-                <View style={bracketBuilderStyles.groupCreatedMatchesText}>
+                <View style={styles.groupCreatedMatchesText}>
                   <Text
                     fontFamily={Fonts.sfProRegular}
                     fontSize={FontSizes.fontMedium1}
@@ -673,7 +670,7 @@ const MatchesList = ({
                     color={Color.chineseBlack}
                     title={'Buttons.START_MATCHES'}
                     role={ButtonRole.primary}
-                    style={bracketBuilderStyles.startMatchesButton}
+                    style={styles.startMatchesButton}
                   />
                 )}
             </>

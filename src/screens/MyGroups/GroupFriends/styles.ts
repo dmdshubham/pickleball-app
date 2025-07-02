@@ -1,6 +1,5 @@
 import {
   Alignment,
-  Color,
   Dimension,
   Flex,
   FlexDirection,
@@ -21,7 +20,7 @@ const HeightWidth = {
 
 export const createStyles1 = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
-    container: { backgroundColor: theme.colors.safeAreaViewBackground },
+    container: { backgroundColor: theme.colors.background },
     subView: {
       flexGrow: Spacing.xSmall1,
       padding: Spacing.medium4,
@@ -31,7 +30,7 @@ export const createStyles1 = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: HeightWidth.profilePic,
       width: HeightWidth.profilePic,
       borderRadius: HeightWidth.profilePic / 2,
-      backgroundColor: Color.white,
+      backgroundColor: theme.colors.profilePic,
     },
     profileEdit: {
       bottom: Percentages.percent20,
@@ -58,13 +57,13 @@ export const createStyles1 = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontFamily: Fonts.workSansSemiBold,
       fontSize: FontSizes.fontMedium3,
       lineHeight: Height.height24,
-      color: Color.white,
+      color: theme.colors.text,
     },
     textStyle: {
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
       lineHeight: Height.height24,
-      color: Color.white,
+      color: theme.colors.text,
       marginTop: Spacing.xLarge3,
     },
     userItem: {
@@ -80,7 +79,7 @@ export const createStyles1 = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.space_between,
     },
     name: {
-      color: Color.white,
+      color: theme.colors.text,
       fontSize: Spacing.medium4,
       fontFamily: Fonts.workSansMedium,
       lineHeight: Spacing.large3,
@@ -88,7 +87,7 @@ export const createStyles1 = (theme: typeof LightTheme | typeof DarkTheme) =>
     searchContainer: {
       padding: Spacing.medium4,
       paddingBottom: Spacing.xxSmall,
-      backgroundColor: theme.colors.safeAreaViewBackground,
+      backgroundColor: theme.colors.background,
       paddingTop: Spacing.small4,
     },
   });

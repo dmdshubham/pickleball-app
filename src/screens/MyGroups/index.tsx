@@ -82,7 +82,7 @@ const MyGroups = () => {
           containerStyle={MyGroupsStyles.headerContainer}
           rightElement={
             <View style={MyGroupsStyles.headerRightView}>
-              <PlusBlackHeader stroke={theme?.dark ? null : Color.white} />
+              <PlusBlackHeader stroke={theme.colors.background} />
             </View>
           }
           onPressRightText={handlePlusButton}
@@ -117,7 +117,11 @@ const MyGroups = () => {
                   MyGroupsStyles.container,
                   MyGroupsStyles.loaderContainer,
                 ]}>
-                <ActivityIndicatorComponent visible withModal={false} />
+                <ActivityIndicatorComponent
+                  visible
+                  withModal={false}
+                  style={MyGroupsStyles.loaderStyle}
+                />
               </View>
             ) : (
               <NoDataComponent noDataText={'Labels.homeFeed.NoGroups'} />

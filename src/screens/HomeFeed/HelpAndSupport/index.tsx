@@ -94,12 +94,14 @@ const HelpAndSupport = () => {
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <ScrollView style={styles.innerContainer}>
           <View style={styles.mainContainer}>
-            {isForReportUser ? (
-              <Text
-                content={`${t('Labels.myAccount.report')} ${userDetail?.name} ${t('Labels.myAccount.forAbuse')} `}
-                style={styles.abuseTitle}
-              />
-            ) : null}
+            <Text
+              content={
+                isForReportUser
+                  ? `${t('Labels.myAccount.report')} ${userDetail?.name} ${t('Labels.myAccount.forAbuse')} `
+                  : `${t('Labels.myAccount.help&Support')}`
+              }
+              style={styles.abuseTitle}
+            />
             <Input
               value={emailVal}
               onChangeText={setEmailVal}

@@ -17,6 +17,9 @@ import {
 import { rh } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
+  safeArea: {
+    paddingTop: Spacing.xxSmall,
+  },
   remainMatch: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
@@ -152,6 +155,15 @@ export const styles = StyleSheet.create({
     width: Percentages.hundred,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    zIndex:CountInt.count1
+    zIndex: CountInt.count1,
+  },
+  groupCreatedMatchesText: {
+    padding: Spacing.medium4,
+    borderRadius: BorderRadius.medium4,
+    backgroundColor: Color.greyDark,
+    marginTop: Spacing.medium4,
+  },
+  startMatchesButton: {
+    marginTop: Spacing.large3,
   },
 });

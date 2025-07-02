@@ -36,8 +36,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     loaderContainer: {
       alignItems: Alignment.center,
       justifyContent: Alignment.center,
-      backgroundColor: Color.transparentLightBlack,
+      backgroundColor: Color.transparentGrey,
       height: windowHeight - Spacing.spacing200,
+    },
+    loaderStyle: {
+      backgroundColor: Color.transparent,
     },
     headerTitle: {
       fontFamily: Fonts.workSansMedium,

@@ -16,8 +16,9 @@ import {
 import { CalendarImg, UsersIcon, VerticalDotsIcon } from '@assets/images';
 import AbsoluteOptions from '../components/AbsoluteOptions';
 import { GameCardItemProps } from '../types';
-import { gameCardStyles } from '../styles';
+import { createStyles2 } from '../styles';
 import { GameCardOptionsData } from '../../../data/DummyDataList';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GameCard = ({
   gameTitle,
@@ -28,6 +29,8 @@ const GameCard = ({
   date = '',
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
+  const { theme } = useTheme();
+  const gameCardStyles = createStyles2(theme);
 
   return (
     <View style={gameCardStyles.gameCard}>

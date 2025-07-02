@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { useEffect, useState } from 'react';
 import {
   ButtonRole,
@@ -23,13 +23,16 @@ import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 import { GROUP_FRIENDS } from '@constants/screens';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { Labels } from '@constants/labels';
-import globalStyles from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const CreateGroup = () => {
   const [groupVal, setGroupVal] = useState('');
   const [groupError, setGroupError] = useState('');
   const [profilePic, setProfilePic] = useState('');
   const [modalVisible, setModalVisible] = useState(false);
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const handleOnChange = (val: string) => {
     setGroupError('');
@@ -90,7 +93,8 @@ const CreateGroup = () => {
       <Header
         title={'Buttons.BACK'}
         goBack={goBack}
-        containerStyle={globalStyles.backgroundColorChineseBlack}
+        titleStyle={styles.headerTitle}
+        containerStyle={styles.headerContainer}
       />
       <View style={styles.subView}>
         <KeyboardAvoidView>
