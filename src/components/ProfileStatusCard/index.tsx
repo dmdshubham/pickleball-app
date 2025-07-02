@@ -1,7 +1,7 @@
 /* eslint-disable complexity */
 import Text from '@components/Text';
 import { Image, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
 import Card from '@components/Card';
 import { ArrowRight, CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
@@ -13,6 +13,7 @@ import OnTheCourt from '@components/OnTheCourt';
 import Resting from '@components/Resting';
 import TouchableOpacity from '@components/Touchable';
 import WhiteHeart from '@assets/images/whiteHeart';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ProfileStatusCard = ({
   item,
@@ -24,6 +25,9 @@ const ProfileStatusCard = ({
   containerStyle,
 }: FriendListProps) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  
   const getUserStatus = () => {
     const availabilityText = item.status;
     return (
@@ -65,7 +69,7 @@ const ProfileStatusCard = ({
               content={`${item?.name}`}
               fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontSmall4}
-              color={Color.white}
+              color={theme.colors.text}
               numberOfLines={CountInt.count1}
             />
             {item?.address ? (
@@ -73,7 +77,7 @@ const ProfileStatusCard = ({
                 content={item?.address}
                 fontFamily={Fonts.interRegular}
                 fontSize={FontSizes.fontSmall4}
-                color={Color.white}
+                color={theme.colors.text}
                 style={styles.marginTop2}
               />
             ) : null}
@@ -82,7 +86,7 @@ const ProfileStatusCard = ({
               content={`D: ${item.ratingDoubles ?? item.dupr_doubles}  S: ${item?.ratingSingles ?? item.dupr_singles}  SS: ${item?.ratingSkinnySingles ?? item.dupr_skinny_singles}`}
               fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontSmall4}
-              color={Color.white}
+              color={theme.colors.text}
             />
             {isShowLocations && !fromFindNewFriend ? (
               item?.location_count === CountInt.count1 ? (
@@ -90,7 +94,7 @@ const ProfileStatusCard = ({
                   content={`${item?.locations?.court_name ?? ''}`}
                   fontFamily={Fonts.workSansMedium}
                   fontSize={FontSizes.fontSmall4}
-                  color={Color.white}
+                  color={theme.colors.text}
                   numberOfLines={CountInt.count1}
                 />
               ) : (
@@ -99,7 +103,7 @@ const ProfileStatusCard = ({
                     content={`${item?.location_count} ${t('Labels.homeFeed.locations')} `}
                     fontFamily={Fonts.workSansMedium}
                     fontSize={FontSizes.fontSmall4}
-                    color={Color.white}
+                    color={theme.colors.text}
                   />
                   <ArrowRight />
                 </View>

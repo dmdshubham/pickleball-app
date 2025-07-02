@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FlatList, View, TouchableOpacity } from 'react-native';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import SignUpModal from '@components/SignUpModal';
 import globalStyles from '@styles/globalStyles';
@@ -37,12 +37,16 @@ import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { SearchPlayerParams } from '@apis/Services/userProfileService';
 import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
 import LocationDeniedView from '@components/LocationDeniedView';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const FriendsFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const isGuestLogin = isGuestUser();
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const [isVisiblePlayerFilter, setIsVisiblePlayerFilter] = useState(false);
   const [isFilteredApplied, setIsFilteredApplied] = useState(false);
@@ -192,12 +196,12 @@ const FriendsFeed = () => {
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
           lineHeight={CountInt.count24}
-          color={Color.arcticLime}
+          color={theme.colors.text}
           style={styles.marginLeft16}
         />
       </TouchableOpacity>
       {loading ? (
-        <ActivityIndicatorComponent visible={loading} withModal={false} />
+        <ActivityIndicatorComponent visible={loading} withModal={false} color={theme.colors.primary}/>
       ) : (
         <FlatList
           style={globalStyles.marginTop16}
