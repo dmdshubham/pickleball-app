@@ -14,6 +14,9 @@ import {
 import { rh, rw } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
+  safeArea: {
+    paddingTop: Spacing.xxSmall,
+  },
   container: {
     flex: Spacing.xSmall1,
     paddingTop: rh(Spacing.small2),
