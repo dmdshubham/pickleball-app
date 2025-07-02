@@ -1,4 +1,14 @@
-import { Flex, Fonts, FontSizes, Spacing } from '@constants/common';
+import {
+  Alignment,
+  BorderRadius,
+  Color,
+  Flex,
+  Fonts,
+  FontSizes,
+  FontWeight,
+  Spacing,
+} from '@constants/common';
+import { rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -25,7 +35,16 @@ export const styles = StyleSheet.create({
   columnDesTextInfo: {
     marginTop: Spacing.medium4,
   },
-  buttonMargins:{
-    marginTop: Spacing.xxSmall
-  }
+  buttonMargins: {
+    marginTop: Spacing.xxSmall,
+  },
+  noGamesText: {
+    fontWeight: FontWeight.medium,
+  },
+  listEmptyContainer: {
+    backgroundColor: Color.lightGray,
+    justifyContent: Alignment.center,
+    padding: rw(Spacing.medium4),
+    borderRadius: BorderRadius.medium4,
+  },
 });

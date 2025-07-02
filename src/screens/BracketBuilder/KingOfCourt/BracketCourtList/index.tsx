@@ -14,10 +14,7 @@ import {
 } from '@constants/common';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
-import {
-  bracketBuilderStyles,
-  editableScoreCardStyles,
-} from '@screens/BracketBuilder/styles';
+import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { styles } from './styles';
 import ToggleSwitch from '@components/ToggleSwitch';
@@ -525,7 +522,7 @@ const BracketCourtList = ({
   };
 
   return (
-    <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
+    <CommonSafeAreaView style={styles.safeArea}>
       {loading || getDataLoading || gameDayLoading || saveSettingLoading ? (
         <ActivityIndicatorComponent
           withModal={false}

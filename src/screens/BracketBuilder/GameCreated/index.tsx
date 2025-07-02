@@ -464,7 +464,7 @@ const GamesCreated = ({
     return (
       <View style={{ alignItems: 'center' }}>
         <EmptyFriendsIcon fillRule="evenodd" style={styles.emptyFriendsIcon} />
-        <View style={bracketBuilderStyles.descriptionText}>
+        <View style={styles.descriptionText}>
           <Text
             content="Labels.common.notInvitedAnyPlayersDes"
             fontFamily={Fonts.sfProRegular}
@@ -500,7 +500,7 @@ const GamesCreated = ({
   const deviceTimezone = moment.tz.guess();
 
   return (
-    <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
+    <CommonSafeAreaView style={styles.safeArea}>
       {isInviteListNotPrepared ? (
         <ActivityIndicatorComponent
           visible={isInviteListNotPrepared}

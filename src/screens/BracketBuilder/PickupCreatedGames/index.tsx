@@ -12,7 +12,6 @@ import {
 } from '@react-navigation/native';
 import {
   BracketBuilderEnum,
-  BracketFormatEnum,
   DirectionEnum,
   PickupGameStatusType,
   Status,
@@ -20,12 +19,10 @@ import {
 } from '@enums/ENUM';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import {
-  Color,
   CountInt,
   DateFormat,
   Opacity,
   pickupGameTabs,
-  Spacing,
   Timeout,
 } from '@constants/common';
 import { DetailsIcon, PencilCircleIcon } from '@assets/images';
@@ -47,7 +44,6 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { GameInfoStyles } from '../GameDetails/styles';
 import { GetPickupGameTypes } from '../../../types/common';
 import { tabsWithRoundRobin } from '../../../data/DummyDataList';
-import { bracketBuilderStyles } from '../styles';
 import { GameDayTypeProps, PickupCreatedGamesParams, TabId } from '../types';
 import BracketPools from '../BracketPools';
 import LeaderBoard from '../LeaderBoard';
@@ -576,7 +572,7 @@ const PickupCreatedGames = () => {
   ]);
 
   return (
-    <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
+    <CommonSafeAreaView style={styles.safeArea}>
       {isLoading || !filterRoundRobinTabs ? (
         <ActivityIndicatorComponent
           visible={isLoading || !filterRoundRobinTabs}
@@ -600,10 +596,10 @@ const PickupCreatedGames = () => {
           />
           <View
             style={[
-              bracketBuilderStyles.myGameContainer,
+              styles.myGameContainer,
               (activeTabId === BracketBuilderEnum.STATS ||
                 activeTabId === BracketBuilderEnum.FINAL) &&
-                bracketBuilderStyles.leaderBoardContainer,
+                styles.leaderBoardContainer,
             ]}>
             <TabWithIconAndCalendar
               onPressInvite={() =>
@@ -616,7 +612,7 @@ const PickupCreatedGames = () => {
               containerStyle={
                 (activeTabId === BracketBuilderEnum.STATS ||
                   activeTabId === BracketBuilderEnum.FINAL) &&
-                bracketBuilderStyles.headerContainerStyle
+                styles.headerContainerStyle
               }
               datetime={moment(activeGameDayData?.StartTime).format(
                 DateFormat.ddd_MMM_DD_h_MM_A,

@@ -1,5 +1,6 @@
 import {
   Alignment,
+  BorderRadius,
   Color,
   FlexDirection,
   Fonts,
@@ -15,6 +16,9 @@ import { rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
+  safeArea: {
+    backgroundColor: Color.chineseBlack,
+  },
   buttonContainer: {
     marginTop: Spacing.large3,
     marginBottom: Spacing.medium4,
@@ -82,5 +86,10 @@ export const styles = StyleSheet.create({
   },
   nameRatingContainer: {
     alignItems: Alignment.center,
+  },
+  descriptionText: {
+    padding: Spacing.medium4,
+    backgroundColor: Color.greyDark,
+    borderRadius: BorderRadius.medium4,
   },
 });
