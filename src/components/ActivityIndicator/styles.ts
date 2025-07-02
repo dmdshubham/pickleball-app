@@ -1,11 +1,13 @@
-import { Alignment, Color } from '@constants/common';
+import { Alignment } from '@constants/common';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
-    backgroundColor: Color.transparentLightBlack,
-  },
-});
+export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      backgroundColor: theme.colors.popupBgColor,
+    },
+  });
