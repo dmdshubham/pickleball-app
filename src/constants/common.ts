@@ -457,6 +457,7 @@ export enum Fonts {
 }
 
 export enum Height {
+  height0 = 0,
   height1 = 1,
   height2 = 2,
   height3 = 3,
