@@ -47,6 +47,12 @@ const GameTimeComponent = ({
   const { lookupTimezone, getTimeZones } = useLookupTimezones();
 
   useEffect(() => {
+    if (!lookupTimezone?.length) {
+      getTimeZones();
+    }
+  }, [lookupTimezone]);
+
+  useEffect(() => {
     const setAllTimeZone = () => {
       const tempTimeZone = lookupTimezone?.flatMap(
         item =>
@@ -72,18 +78,18 @@ const GameTimeComponent = ({
 
   const handleConfirm = (time: number) => {
     if (minimumTime && minimumDate) {
-      const minTime = moment(minimumTime, DateFormat.hh_mm_a).valueOf();
+      const minTime = moment(minimumTime, DateFormat.HH_MM_A).valueOf();
       if (time < minTime) {
         Alert.alert(
           t('Labels.gameScreen.invalidTime'),
           t('Labels.gameScreen.errorTimes'),
         );
       } else {
-        setSelectedTime(moment(time).format(DateFormat.hh_mm_a));
+        setSelectedTime(moment(time).format(DateFormat.HH_MM_A));
         setIsSelectedTime(moment(time).toDate());
       }
     } else {
-      setSelectedTime(moment(time).format(DateFormat.hh_mm_a));
+      setSelectedTime(moment(time).format(DateFormat.HH_MM_A));
       setIsSelectedTime(moment(time).toDate());
     }
 
