@@ -2,7 +2,6 @@ import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { ANIMATION_TYPE } from '@constants/enum';
 import {
-  bracketBuilderStyles,
   gameDayPopupStyles,
   subPlayerModalStyles,
 } from '@screens/BracketBuilder/styles';
@@ -80,7 +79,7 @@ const SubPlayerModal = ({
           content="Labels.brackets.subPlayer"
         />
         <TouchableOpacity
-          style={bracketBuilderStyles.popupHeaderCrossIcon}
+          style={subPlayerModalStyles.popupHeaderCrossIcon}
           activeOpacity={Opacity.opacity7}
           onPress={onRequestClose}>
           <CrossIcon

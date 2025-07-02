@@ -30,7 +30,6 @@ import { pop } from '@utils/navUtils';
 import { useEffect } from 'react';
 import { scrollableTabs } from '../../../data/DummyDataList';
 import GameListEmptyView from '../components/GameListEmptyView';
-import { bracketBuilderStyles } from '../styles';
 import {
   GameDayTypeProps,
   GamesCreatedProps,

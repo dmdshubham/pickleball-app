@@ -900,13 +900,14 @@ export const pickupPickleball = [
       'Plan single or recuring games.\nPrivate or open it up to the\npublic and meet new people',
     CardIcon: SinglesBat,
   },
-  {
-    id: 2,
-    title: BracketBuilderEnum.RECORD_A_GAME,
-    description:
-      "Enter games you've already played without a schedule or invites",
-    CardIcon: Trophy,
-  },
+  // REMOVED RECORD GAME RESULTS AS WE HAVE ADDED THIS IN ACTION MENU.
+  // {
+  //   id: 2,
+  //   title: BracketBuilderEnum.RECORD_A_GAME,
+  //   description:
+  //     "Enter games you've already played without a schedule or invites",
+  //   CardIcon: Trophy,
+  // },
   {
     id: 6,
     title: BracketBuilderEnum.SCHEDULE_TRAINING_SESSION,

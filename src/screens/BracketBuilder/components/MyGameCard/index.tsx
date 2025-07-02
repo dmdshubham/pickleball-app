@@ -22,7 +22,6 @@ import {
   GameCardOrganizerOptionsData,
   OrganizerOptionsWithoutGameDay,
 } from '../../../../data/DummyDataList';
-import { bracketBuilderStyles } from '../../styles';
 import AbsoluteOptions from '../AbsoluteOptions';
 import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';

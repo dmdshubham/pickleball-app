@@ -5,7 +5,7 @@ import { FlatList } from 'react-native-gesture-handler';
 import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes } from '@constants/common';
+import { Fonts, FontSizes } from '@constants/common';
 import { getGreeting } from '@utils/commonUtils';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import * as screens from '@constants/screens';
