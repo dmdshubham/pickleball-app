@@ -1,5 +1,5 @@
-import React from 'react';
-import { Modal, View, TouchableWithoutFeedback } from 'react-native';
+import { CrossIcon } from '@assets/images';
+import Button from '@components/Button';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -9,14 +9,15 @@ import {
   Percentages,
   Radius,
 } from '@constants/common';
-import Button from '@components/Button';
-import { createStyles } from './styles';
-import { CommonAlertModalProps } from './types';
-import { BlurView } from '@react-native-community/blur';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { BlurTypeEnum } from '@enums/ENUM';
-import { Toast } from '@utils/toastProvider';
+import { BlurView } from '@react-native-community/blur';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { Toast } from '@utils/toastProvider';
+import React from 'react';
+import { Modal, Pressable, TouchableWithoutFeedback, View } from 'react-native';
+import { createStyles } from './styles';
+import { CommonAlertModalProps } from './types';
 
 const CommonAlertModal = ({
   isSheetVisible,
@@ -43,6 +44,7 @@ const CommonAlertModal = ({
   transparentButtonStyle,
   transparentButtonTitleStyle,
   disableOutsideClick = false,
+  isCloseButton = false,
 }: CommonAlertModalProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -82,7 +84,16 @@ const CommonAlertModal = ({
                   reducedTransparencyFallbackColor={Color.white}
                 />
               ) : null}
+
               <View style={[styles.bottomSheet, modalContainerStyle]}>
+                {isCloseButton && (
+                  <Pressable
+                    onPress={onPressTransparentButton}
+                    style={styles.closeButton}>
+                    <CrossIcon color={theme.colors.text} />
+                  </Pressable>
+                )}
+
                 <View>
                   {!hideTextContent ? (
                     <Text
@@ -90,6 +101,7 @@ const CommonAlertModal = ({
                       style={[styles.alertText, contentStyle]}
                     />
                   ) : null}
+
                   {children}
                   <View
                     style={[

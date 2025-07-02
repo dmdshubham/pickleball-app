@@ -9,6 +9,7 @@ import {
   Durations,
   FontWeight,
   Spacing,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import * as screens from '@constants/screens';
@@ -107,6 +108,8 @@ const AddNewCourt: React.FC = () => {
   const [mapLocation, setMapLocation] = useState<any | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
+  const [isLocationSavedPopup, setIsLocationSavedPopup] =
+    useState<boolean>(false);
   const [selectedCountry, setSelectedCountry] =
     useState<CountryCodeListProps>(defaultCountryObj);
 
@@ -234,10 +237,7 @@ const AddNewCourt: React.FC = () => {
           const newLocationId = resp?.data?.location_id;
           setLocationId(newLocationId);
           dispatch(resetCourtImageData());
-          navigate(screens.COURT_INFO, {
-            courtId: newLocationId,
-            routeFrom: routeFrom,
-          });
+          setIsLocationSavedPopup(true);
         }
       }
     }
@@ -336,6 +336,25 @@ const AddNewCourt: React.FC = () => {
     }
   }, [isEdit]);
 
+  const handleYes = () => {
+    setIsLocationSavedPopup(false);
+    setTimeout(() => {
+      navigate(screens.ADD_COURT_NAVIGATOR, {
+        screen: screens.ADD_NEW_COURT,
+        params: { isEdit: true, courtId: locationId, routeFrom: routeFrom },
+      });
+    }, Timeout.timeout100);
+  };
+  const handleNo = () => {
+    setIsLocationSavedPopup(false);
+    setTimeout(() => {
+      navigate(screens.COURT_INFO, {
+        courtId: locationId,
+        routeFrom: routeFrom,
+      });
+    }, Timeout.timeout200);
+  };
+
   return (
     <CommonSafeAreaView>
       {loading || isLoading ? (
@@ -378,6 +397,11 @@ const AddNewCourt: React.FC = () => {
               courtDetails={courtDetails}
               selectedCountry={selectedCountry}
               setSelectedCountry={setSelectedCountry}
+              isLocationSavedPopup={isLocationSavedPopup}
+              setIsLocationSavedPopup={setIsLocationSavedPopup}
+              isEdit={isEdit}
+              handleYes={handleYes}
+              handleNo={handleNo}
             />
           )}
           <OnboardingFooter

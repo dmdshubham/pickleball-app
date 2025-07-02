@@ -36,7 +36,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
   onSelectionChange,
   style,
   isRow = true,
-  activeIconColor = Color.arcticLime,
+  activeIconColor = Color.iris,
   inactiveIconColor = Color.lightGrey,
   selected = {},
 }) => {

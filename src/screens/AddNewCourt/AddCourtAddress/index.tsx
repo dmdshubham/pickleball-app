@@ -28,6 +28,7 @@ import useLocationPermission from '@hooks/useLocationPermission';
 import { ClearButtonMode } from '@enums/ENUM';
 import { LongPressEvent } from 'react-native-maps';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const NEW_LOCATION_LAT_DELTA = 0.0052;
 const NEW_LOCATION_LONG_DELTA = 0.0071;
@@ -45,7 +46,7 @@ const AddCourtAddress = ({
   const [markerPosition, setMarkerPosition] = useState(null);
 
   const { hasPermission } = useLocationPermission();
-
+  const { theme } = useTheme();
   useFetchLocation({ setLocation });
 
   const [inputText, setInputText] = useState('');
@@ -167,10 +168,10 @@ const AddCourtAddress = ({
           renderRightButton={() =>
             inputText ? (
               <Pressable onPress={handleClear}>
-                <LimeGreenCrossIcon />
+                <LimeGreenCrossIcon color={theme.colors.primary} />
               </Pressable>
             ) : (
-              <Search />
+              <Search color={theme.colors.primary} />
             )
           }
           styles={{
