@@ -1,12 +1,13 @@
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import React from 'react';
-import { View, TouchableOpacity, Touchable } from 'react-native';
-import { styles } from './styles';
+import { View, TouchableOpacity } from 'react-native';
+import { createStyles } from './styles';
 import Text from '@components/Text';
 import { GroupOptionModalProps } from './Types';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Height } from '@constants/common';
 import { isiOS } from '@constants/platform';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GroupOptionModal = ({
   isSheetVisible,
@@ -15,6 +16,9 @@ const GroupOptionModal = ({
   onPressDelete = () => {},
 }: GroupOptionModalProps) => {
   const insest = useSafeAreaInsets();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   const handlePressEdit = () => {
     setSheetVisible(false);
     onPressEdit();

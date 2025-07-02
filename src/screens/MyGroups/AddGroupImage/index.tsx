@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Image, TouchableOpacity, StyleSheet } from 'react-native';
-import { ProfileEdit, ProfilePic } from '@assets/images';
+import { ProfileEdit } from '@assets/images';
 import ImagePickerModal from '@components/ImagePicker';
 import { ResizeMode, Spacing } from '@constants/common';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -8,6 +8,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import { AddProfilePicProps } from '@screens/PersonalInfo/types';
 import { createStyles } from '@screens/PersonalInfo/styles';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
+import GameMakerPic from '@assets/images/gameMakerPic';
 
 const AddGroupImage = (props: AddProfilePicProps) => {
   const [imageLoading, setImageLoading] = useState(false);
@@ -47,10 +48,9 @@ const AddGroupImage = (props: AddProfilePicProps) => {
               onLoadEnd={() => setImageLoading(false)}
             />
           ) : (
-            <ProfilePic
-              height={HeightWidth.smallProfilePic}
-              width={HeightWidth.smallProfilePic}
-            />
+            <View style={styles.dummyProfileView}>
+              <GameMakerPic />
+            </View>
           )}
         </View>
         <TouchableOpacity
@@ -58,7 +58,7 @@ const AddGroupImage = (props: AddProfilePicProps) => {
           style={[styles.profileEdit, profileEditStyle]}>
           <ProfileEdit
             size={HeightWidth.smallEditIcon}
-            color={theme.colors.textActive}
+            color={theme.colors.background}
           />
         </TouchableOpacity>
       </View>

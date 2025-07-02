@@ -9,13 +9,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { createStyles } from '../styles';
 import MyGroupHeader from '@components/MyGroupHeader';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
-import {
-  Color,
-  CountInt,
-  Durations,
-  Timeout,
-  ToastEnumType,
-} from '@constants/common';
+import { CountInt, Durations, Timeout, ToastEnumType } from '@constants/common';
 import {
   ADD_GROUP_FRIENDS,
   ADD_NEW_GROUP,
@@ -169,7 +163,7 @@ const GroupsFriends = () => {
             <TouchableOpacity
               style={MyGroupsStyles.headerRightView}
               onPress={() => navigate(ADD_GROUP_FRIENDS)}>
-              <PlusBlackHeader stroke={theme?.dark ? null : Color.white} />
+              <PlusBlackHeader stroke={theme.colors.background} />
             </TouchableOpacity>
           ) : null}
         </View>
