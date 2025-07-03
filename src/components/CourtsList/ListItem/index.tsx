@@ -150,7 +150,7 @@ const ListItem = ({
             <View style={{ gap: Spacing.small3 }}>
               <View style={styles.courtItemContainer}>
                 <FindFriendIcon
-                  color={theme.colors.primary}
+                  color={theme.colors.text}
                   height={Height.height16}
                   width={Height.height20}
                 />
