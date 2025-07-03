@@ -41,6 +41,7 @@ interface InputProps extends TextInputProps {
   secureTextEntry?: boolean;
   keyboardType?: 'default' | 'email-address' | 'numeric' | 'phone-pad';
   label?: string;
+  additionalLabel?: string;
   error?: string;
   iconName?: string;
   handleOnPress?: () => void;
@@ -65,6 +66,7 @@ const Input = forwardRef<TextInput, InputProps>(
       secureTextEntry = false,
       keyboardType = 'default',
       label,
+      additionalLabel,
       error,
       iconName,
       handleOnPress,
@@ -92,15 +94,26 @@ const Input = forwardRef<TextInput, InputProps>(
               : styles.container,
           parentStyle,
         ]}>
-        {label && (
-          <Text
-            content={t(label)}
-            style={[
-              styles.label,
-              props?.fromEditProfile ? globalStyles.marginBottom8 : null,
-            ]}
-          />
-        )}
+        <View style={styles.rowCenter}>
+          {label && (
+            <Text
+              content={t(label)}
+              style={[
+                styles.label,
+                props?.fromEditProfile ? globalStyles.marginBottom8 : null,
+              ]}
+            />
+          )}
+          {additionalLabel && (
+            <Text
+              content={t(additionalLabel)}
+              style={[
+                styles.additionalLabel,
+                props?.fromEditProfile ? globalStyles.marginBottom8 : null,
+              ]}
+            />
+          )}
+        </View>
         {subLabel && (
           <Text
             content={t(subLabel)}
@@ -196,6 +209,12 @@ const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.workSansMedium,
     },
+    additionalLabel: {
+      marginBottom: Spacing.small3,
+      color: theme.colors.primary,
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+    },
     leftIcon: {
       marginRight: Spacing.small4,
     },
@@ -238,6 +257,10 @@ const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: Color.darkBlue,
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.interSemiBold,
+    },
+    rowCenter: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
     },
   });
 
