@@ -26,5 +26,6 @@ export interface CommonAlertModalProps {
   hideFilledButton?: boolean;
   transparentButtonStyle?: ViewProps['style']
   transparentButtonTitleStyle?: TextProps['style'];
-  disableOutsideClick?: boolean
+  disableOutsideClick?: boolean;
+  isCloseButton?: boolean;
 }

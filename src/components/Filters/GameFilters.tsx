@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback, memo } from 'react';
-import { InteractionManager, View } from 'react-native';
+import { View } from 'react-native';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import Text from '../../components/Text';
@@ -18,7 +18,6 @@ import {
 import MultiSliderComponent from '@components/MultiSlider';
 import FilterHeader from './FilterHeader';
 import { usePaywall } from '@hooks/usePaywall';
-import { PAYWALL_OFFERINGS } from '@constants/common';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
 import DynamicRadioButton from '@components/RadioButton';
 
@@ -56,20 +55,6 @@ const GameFilters = ({ handleClose }: GameFiltersProps) => {
     updateSelectedGameTypes(gameId);
   }, []);
 
-  const handleSliderChange = async (value: number) => {
-    if (value > SliderValues.PAYWALL_VALUE) {
-      InteractionManager.runAfterInteractions(() => {
-        triggerPaywall({
-          offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
-          onAlreadySubscribed: () => {
-            updateSliderValue(value);
-          },
-        });
-      });
-    } else {
-      updateSliderValue(value);
-    }
-  };
 
   return (
     <ModalView onRequestClose={handleClose}>
@@ -95,7 +80,7 @@ const GameFilters = ({ handleClose }: GameFiltersProps) => {
                 min={SliderValues.MIN}
                 max={SliderValues.MAX}
                 sliderValue={sliderValue}
-                onValueChange={handleSliderChange}
+                onValueChange={updateSliderValue}
                 initialValue={sliderValue}
                 step={SliderValues.STEP}
               />

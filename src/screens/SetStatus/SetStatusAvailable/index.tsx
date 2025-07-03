@@ -1,13 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import React, { useState } from 'react';
+import { FlatList, View, KeyboardAvoidingView, Platform } from 'react-native';
 import Text from '@components/Text';
 import {
   ButtonRole,
   Color,
-  Flex,
   Fonts,
   FontSizes,
-  Spacing,
+  Height,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import { styles } from './styles';
@@ -23,8 +22,7 @@ import { CourtAndTimeListType } from '@enums/ENUM';
 import AddCourt from '../NewAddCourt';
 import SetStatusToggle from '@components/SetStatusToggle';
 import globalStyles from '@styles/globalStyles';
-import KeyboardAvoidView from '@components/KeyboardAvoidingView';
-
+import { isiOS } from '@constants/platform';
 const SetStatusAvailable = ({
   onSelectCourts,
   onSelectTimes,
@@ -63,9 +61,11 @@ const SetStatusAvailable = ({
     <>
       <View style={globalStyles.marginTop16} />
       <SetStatusToggle setVisibility={setVisibility} visibility={visibility} />
-      <KeyboardAvoidView
-        styles={[globalStyles.flex1]}
-        iosSpacing={Spacing.spacing70}>
+      <KeyboardAvoidingView
+        style={globalStyles.flex1}
+        behavior={isiOS ? "padding" : "height"}
+        keyboardVerticalOffset={isiOS ? Height.height100 : Height.height0}
+      >
         <FlatList
           data={flatListData}
           style={styles.container}
@@ -81,7 +81,6 @@ const SetStatusAvailable = ({
                 style={styles.setLoc}
                 color={Color.lightGrey}
               />
-              {/* {currentStep === CourtAndTimeListType.TIMES && ( */}
               <SelectTimeView
                 onTimeSelect={handleSaveTimes}
                 selectedTimes={selectedTimes}
@@ -93,7 +92,7 @@ const SetStatusAvailable = ({
             </>
           )}
         />
-      </KeyboardAvoidView>
+      </KeyboardAvoidingView>
       <View style={styles.bottomSpace}>
         <OnboardingFooter
           nextTitle={Buttons.SAVE}

@@ -13,7 +13,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignItems: Alignment.center,
     },
     card: {
-      backgroundColor: Color.white,
+      backgroundColor: theme.colors.background,
       paddingVertical: Spacing.small4,
       paddingHorizontal: Spacing.medium4,
       marginRight: Spacing.medium1,

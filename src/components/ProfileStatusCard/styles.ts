@@ -14,8 +14,10 @@ import {
   Spacing,
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
+import { LightTheme, DarkTheme } from '@styles/theme/theme';
 
-export const styles = StyleSheet.create({
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({ 
   mainView: {
     marginHorizontal: Spacing.medium4,
   },
