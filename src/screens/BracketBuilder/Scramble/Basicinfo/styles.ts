@@ -49,17 +49,6 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     footerBg: {
       height: Spacing.xxxxLarge3,
     },
-    profileEdit: {
-      bottom: Spacing.xxSmall,
-      left: Spacing.spacing105,
-      position: Position.absolute,
-      justifyContent: Alignment.center,
-      alignItems: Alignment.center,
-      backgroundColor: Color.arcticLime,
-      width: Spacing.xLarge3,
-      height: Spacing.xLarge3,
-      borderRadius: HeightWidth.editIcon / 2,
-    },
     imageStyle: {
       height: Spacing.spacing156,
       width: Spacing.spacing156,
@@ -269,12 +258,20 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.space_between,
       paddingVertical: Spacing.large3,
       paddingHorizontal: Spacing.medium4,
-      backgroundColor: Color.greyDark,
+      backgroundColor: theme.colors.cardLocationBg,
       marginBottom: Spacing.large3,
       borderTopLeftRadius: BorderRadius.large2,
       borderTopRightRadius: BorderRadius.large2,
     },
     popupHeaderCrossIcon: {
       padding: Spacing.small2,
+    },
+    profileEdit: {
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      backgroundColor: theme.colors.primary,
+      width: Spacing.xLarge3,
+      height: Spacing.xLarge3,
+      borderRadius: Spacing.xLarge3 / Spacing.small1,
     },
   });
