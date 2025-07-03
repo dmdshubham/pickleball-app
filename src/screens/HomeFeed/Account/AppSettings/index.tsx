@@ -25,7 +25,9 @@ const AppSettings = () => {
   useEffect(() => {
     const loadStoredPreferences = async () => {
       try {
-        const storedIsAutomatic = await AsyncStorage.getItem(STORAGE_KEYS.IS_AUTOMATIC);
+        const storedIsAutomatic = await AsyncStorage.getItem(
+          STORAGE_KEYS.IS_AUTOMATIC,
+        );
         const storedDarkMode = await AsyncStorage.getItem(STORAGE_KEYS.IS_DARK);
 
         if (storedIsAutomatic !== null) {
@@ -55,7 +57,10 @@ const AppSettings = () => {
   const handleToggleAutomatic = async (value: boolean) => {
     try {
       setIsAutomatic(value);
-      await AsyncStorage.setItem(STORAGE_KEYS.IS_AUTOMATIC, JSON.stringify(value));
+      await AsyncStorage.setItem(
+        STORAGE_KEYS.IS_AUTOMATIC,
+        JSON.stringify(value),
+      );
 
       if (value) {
         setThemeMode(Themes.SYSTEM);

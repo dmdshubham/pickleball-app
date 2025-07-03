@@ -4,7 +4,7 @@ import { ButtonRole, Fonts, FontSizes, Spacing } from '@constants/common';
 import { View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import {
   SET_STATUS,
   AVAILABILITY_SET,
@@ -27,6 +27,7 @@ import { CourtAndTimeListType, UserPlayingStatus } from '@enums/ENUM';
 import { RootState } from '@redux/store';
 import { SetStatusProps } from './SetStatusPlaying/types';
 import { getStatusNameById } from '@utils/commonUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const SetStatus = ({ route }: SetStatusProps) => {
   const visible = useSelector(
@@ -45,6 +46,9 @@ const SetStatus = ({ route }: SetStatusProps) => {
   const status = useSelector(
     (state: RootState) => state?.reducer?.userStatus?.status?.status ?? 0,
   );
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   useEffect(() => {
     setVisibility(visible);
   }, [visible]);

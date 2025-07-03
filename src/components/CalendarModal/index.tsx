@@ -22,7 +22,7 @@ import { isAndroid, isiOS } from '@constants/platform';
 import Text from '@components/Text';
 import { rf } from '@utils/commonUtils';
 import { CalendarDateSelectTypeProps } from './../../types/common';
-import { calendarDateStyles, CalendarThemeStyle } from './styles';
+import { createStyles, CalendarThemeStyle } from './styles';
 import { CalenderMode, Themes } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
@@ -44,6 +44,7 @@ const CalendarDateSelectModal = ({
   const [time, setTime] = useState<number>(moment().valueOf());
   const hideCalendarView = useRef<boolean>(false);
   const { theme } = useTheme();
+  const calendarDateStyles = createStyles(theme);
   useEffect(() => {
     if (isiOS) {
       setTime(moment(selectedDate).valueOf());

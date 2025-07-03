@@ -111,4 +111,7 @@ export const createGameCardStyles = (
     leftAuto: {
       marginLeft: Alignment.auto,
     },
+    marginLeftMedium2: {
+      marginLeft: Spacing.medium2,
+    },
   });

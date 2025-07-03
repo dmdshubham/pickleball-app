@@ -29,7 +29,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     inActiveTrack: {
       height: Dimension.xxxSmall2,
-      backgroundColor: Color.greyDark,
+      backgroundColor: theme.colors.locationBg,
       position: Position.relative,
       borderRadius: BorderRadius.large4,
     },
@@ -44,9 +44,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     stepMarker: {
       position: Position.absolute,
       width: Width.width1,
-      height:Spacing.medium2,
+      height: Spacing.medium2,
       backgroundColor: theme.colors.linkColor,
       top: -CountInt.count2,
     },
-
   });

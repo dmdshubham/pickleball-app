@@ -1,15 +1,9 @@
 import React, { useState } from 'react';
 import { FlatList, View, KeyboardAvoidingView, Platform } from 'react-native';
 import Text from '@components/Text';
-import {
-  ButtonRole,
-  Color,
-  Fonts,
-  FontSizes,
-  Height,
-} from '@constants/common';
+import { ButtonRole, Color, Fonts, FontSizes, Height } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
 import SelectTimeView from '../SelectTimeView';
 import {
   SetStatusCallbackProps,
@@ -23,6 +17,7 @@ import AddCourt from '../NewAddCourt';
 import SetStatusToggle from '@components/SetStatusToggle';
 import globalStyles from '@styles/globalStyles';
 import { isiOS } from '@constants/platform';
+import { useTheme } from '@styles/theme/ThemeProvider';
 const SetStatusAvailable = ({
   onSelectCourts,
   onSelectTimes,
@@ -34,7 +29,8 @@ const SetStatusAvailable = ({
   const [selectedCourts, setSelectedCourts] = useState<Court[]>([]);
   const [selectedTimes, setSelectedTimes] = useState<TimeSlot[]>([]);
   const [flatListData, setFlatListData] = useState<number[]>([1]);
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const handleSaveCourts = (courts: Court[]) => {
     setSelectedCourts(courts);
     onSelectCourts(courts);
@@ -63,9 +59,8 @@ const SetStatusAvailable = ({
       <SetStatusToggle setVisibility={setVisibility} visibility={visibility} />
       <KeyboardAvoidingView
         style={globalStyles.flex1}
-        behavior={isiOS ? "padding" : "height"}
-        keyboardVerticalOffset={isiOS ? Height.height100 : Height.height0}
-      >
+        behavior={isiOS ? 'padding' : 'height'}
+        keyboardVerticalOffset={isiOS ? Height.height100 : Height.height0}>
         <FlatList
           data={flatListData}
           style={styles.container}
@@ -79,7 +74,7 @@ const SetStatusAvailable = ({
                 fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontMedium1}
                 style={styles.setLoc}
-                color={Color.lightGrey}
+                color={theme.dark ? Color.lightGrey : Color.greyDim}
               />
               <SelectTimeView
                 onTimeSelect={handleSaveTimes}

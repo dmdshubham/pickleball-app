@@ -2,11 +2,7 @@ import { CloseYellow } from '@assets/images';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import { Labels } from '@constants/labels';
-import {
-  FilterType,
-  SkillSelectionMode,
-  SliderValues,
-} from '@enums/ENUM';
+import { FilterType, SkillSelectionMode, SliderValues } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
@@ -19,9 +15,10 @@ import {
   TimeInSeconds,
 } from '../../constants/common';
 import SkillRatingsFilter from './SkillRatingsFilter';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { ItemProps, closeButtonProps } from './types';
 import { FlatList, ScrollView } from 'react-native-gesture-handler';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const Filters = ({
   filterData,
@@ -37,6 +34,8 @@ const Filters = ({
 }: closeButtonProps) => {
   const [resetRating, setResetRating] = useState(false);
   const [data, setData] = useState(filterData);
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const clearSelections = () => {
     const clearedItems = filterData.map(group => ({

@@ -22,14 +22,19 @@ export const SwitchHeaderButton = ({
       style={[styles.tabSize, selected && styles.selectedTab, containerStyle]}>
       <View style={[styles.switchButtonStyle, style]}>
         <Text
-          color={selected ? theme.colors.text : Color.aquaMarine1}
+          color={selected ? theme.colors.primary : Color.aquaMarine1}
           style={styles.switchButtonTitle}
           content={title}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
           lineHeight={Spacing.large3}
         />
-        <View style={[styles.countBackground, !count && styles.transparent]}>
+        <View
+          style={[
+            styles.countBackground,
+            !count && styles.transparent,
+            selected && { backgroundColor: theme.colors.primary },
+          ]}>
           {count ? (
             <Text
               content={String(count)}

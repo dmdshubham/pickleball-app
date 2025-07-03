@@ -11,7 +11,7 @@ import {
 } from '@assets/images';
 import { styles } from './styles';
 import { BracketFormatEnum } from '@enums/ENUM';
-import { CountInt, Fonts, FontSizes } from '@constants/common';
+import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
 import { getTimeWithCurrentTimeZone, getUserAddress } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { GAME_DETAILS } from '@constants/screens';
@@ -20,22 +20,26 @@ import { GameItemProps } from '../types';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
-export const getGameIcon = (gameType: string, size?: Number) => {
+export const getGameIcon = (
+  gameType: string,
+  size?: number,
+  color?: string = Color.black,
+) => {
   switch (gameType) {
     case BracketFormatEnum.SCRAMBLE:
-      return <ScrambleIcon size={size ?? null} />;
+      return <ScrambleIcon size={size ?? null} color={color} />;
     case BracketFormatEnum.ROUND_ROBIN:
-      return <RoundRobinIcon size={size ?? null} />;
+      return <RoundRobinIcon size={size ?? null} color={color} />;
     case BracketFormatEnum.KING_OF_THE_COURT:
-      return <KingOfCourtIcon size={size ?? null} />;
+      return <KingOfCourtIcon size={size ?? null} color={color} />;
     case BracketFormatEnum.DUPR_RATING_SESSION:
-      return <DuprRatingIcon size={size ?? null} />;
+      return <DuprRatingIcon size={size ?? null} color={color} />;
     case BracketFormatEnum.TEAM:
-      return <TeamIcon size={size ?? null} />;
+      return <TeamIcon size={size ?? null} color={color} />;
     case BracketFormatEnum.SINGLE_ELIMINATION:
-      return <SingleElimination size={size ?? null} />;
+      return <SingleElimination size={size ?? null} color={color} />;
     case BracketFormatEnum.DOUBLE_ELIMINATION:
-      return <DoubleElimination size={size ?? null} />;
+      return <DoubleElimination size={size ?? null} color={color} />;
     default:
       return null;
   }
@@ -87,7 +91,7 @@ const GameItem: React.FC<GameItemProps> = ({
         />
         {location_description || locationString ? (
           <View style={globalStyles.divider} />
-        ): null}
+        ) : null}
         {location_description && (
           <Text
             numberOfLines={CountInt.count1}

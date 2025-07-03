@@ -1,12 +1,5 @@
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import Text from '@components/Text';
-import {
-  BorderWidth,
-  Color,
-  Fonts,
-  FontSizes,
-  Spacing,
-} from '@constants/common';
+import { BorderWidth, Color } from '@constants/common';
 import {
   CourtViewType,
   LocationDeltas,
@@ -18,7 +11,6 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import {
   calculateDeltas,
   calculateDistance,
-  getCourtAvailabilityMessage,
   getCurrentPosition,
 } from '@utils/commonUtils';
 import React, { useEffect, useState } from 'react';
@@ -27,9 +19,6 @@ import { TouchableOpacity, View } from 'react-native';
 import MapViewClustering from 'react-native-map-clustering';
 import { Circle, Marker } from 'react-native-maps';
 import {
-  FavouriteCourtMarker,
-  FavouriteSelected,
-  FavouriteUnselected,
   GpsCurrentLocation,
   PickleballCourt,
   PlaceMarker,
@@ -51,6 +40,7 @@ import SignUpModal from '@components/SignUpModal';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import FavCourt from '@assets/images/court/favCourt';
 import CustomClusterMarker from './CustomClusterMarker';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
 const milesToLatitudeDelta = (miles: number): number => miles / 69;
@@ -92,6 +82,7 @@ const CustomMap = ({
   const [selectedItem, setSelectedItem] = useState<boolean>(null);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { followUser } = useFollowUser();
+  const { theme } = useTheme();
   const isGuestLogin = isGuestUser();
 
   useEffect(() => {
@@ -272,7 +263,7 @@ const CustomMap = ({
           style={[styles.mapView, mapStyle]}
           region={region}
           onRegionChangeComplete={handleRegionChangeComplete}
-          userInterfaceStyle={Themes.DARK}
+          userInterfaceStyle={theme.dark ? Themes.DARK : Themes.LIGHT}
           mapType={MapType.STANDARD}
           zoomControlEnabled
           onLongPress={handleLongPress}

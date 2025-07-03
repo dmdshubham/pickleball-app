@@ -126,6 +126,8 @@ const MyAccount = () => {
         title={t('Buttons.BACK')}
         disabledHeaderRight={false}
       />
+      <Text content={'Settings'} style={styles.headerStyle}/>
+
       <View style={styles.pageContainer}>
         <FlatList
           contentContainerStyle={styles.listContent}
