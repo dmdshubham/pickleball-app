@@ -185,6 +185,15 @@ const HomeFeedNew = () => {
         }, Timeout.timeout0);
         break;
 
+      case HomeFeedTabs.ALL_GAMES:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.Games,
+          });
+        }, Timeout.timeout0);
+        break;
+
       default:
         setSelectedTab(item.label);
         break;

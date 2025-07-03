@@ -6,7 +6,7 @@ import Text from '../../components/Text';
 import { Labels } from '@constants/labels';
 import { AgeFilterValue, RatingsFilterValue, SliderValues } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
 import { GenderOptions } from '../../data/DummyDataList';
@@ -18,12 +18,15 @@ import { PAYWALL_OFFERINGS } from '@constants/common';
 import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
 import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const FriendsFilters = ({
   handleClose,
   type = 'friends',
 }: FriendsFiltersProps) => {
   const { triggerPaywall } = usePaywall();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const {
     sliderValue: friendsSliderValue,
@@ -155,7 +158,12 @@ const FriendsFilters = ({
   return (
     <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
-        <View style={[globalStyles.modalView, globalStyles.fullHeightModal]}>
+        <View
+          style={[
+            globalStyles.modalView,
+            globalStyles.fullHeightModal,
+            styles.popupBakcground,
+          ]}>
           <FilterHeader
             handleClose={handleClose}
             clearSelections={clearSelections}

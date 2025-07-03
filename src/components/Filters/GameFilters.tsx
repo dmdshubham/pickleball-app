@@ -8,7 +8,7 @@ import { AgeFilterValue, RatingsFilterValue, SliderValues } from '@enums/ENUM';
 import { GameFiltersProps } from '@apis/Types';
 import globalStyles from '@styles/globalStyles';
 import { TimeInSeconds } from '../../constants/common';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
 import {
@@ -20,10 +20,13 @@ import FilterHeader from './FilterHeader';
 import { usePaywall } from '@hooks/usePaywall';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
 import DynamicRadioButton from '@components/RadioButton';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GameFilters = ({ handleClose }: GameFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
   const { triggerPaywall } = usePaywall();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const {
     selectedGameTypes,
@@ -55,11 +58,15 @@ const GameFilters = ({ handleClose }: GameFiltersProps) => {
     updateSelectedGameTypes(gameId);
   }, []);
 
-
   return (
     <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
-        <View style={[globalStyles.modalView, globalStyles.fullHeightModal]}>
+        <View
+          style={[
+            globalStyles.modalView,
+            globalStyles.fullHeightModal,
+            styles.popupBakcground,
+          ]}>
           <FilterHeader
             handleClose={handleClose}
             clearSelections={clearSelections}
@@ -130,6 +137,7 @@ const GameFilters = ({ handleClose }: GameFiltersProps) => {
                 selected={{ type: duprCountMatchesValue }}
                 onSelectionChange={item => updateDuprCountMatchesValue(item.id)}
                 style={styles.skillContainer}
+                activeIconColor={theme.colors.primary}
               />
             </View>
           </ScrollView>

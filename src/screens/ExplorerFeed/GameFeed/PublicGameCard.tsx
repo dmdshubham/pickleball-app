@@ -1,8 +1,8 @@
 import { TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import Card from '@components/Card';
 import Text from '../../../components/Text';
-import { Color, CountInt, Fonts, Length, Spacing } from '@constants/common';
+import { CountInt, Fonts, Length, Spacing } from '@constants/common';
 import WhiteHeart from '@assets/images/whiteHeart';
 import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
@@ -16,9 +16,12 @@ import {
 } from '@utils/commonUtils';
 import { EllipsizeMode } from '@enums/ENUM';
 import { getGameIcon } from '@screens/HomeFeed/UpcomingGames/GameItem/GameItem';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   return (
     <TouchableOpacity onPress={onPressGameCard}>
@@ -38,15 +41,15 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
         </View>
 
         <View style={styles.dateTimeContainer}>
-          <CalendarWithClock />
+          <CalendarWithClock pathFill={theme.colors.text} />
           <Text
             content={getTimeWithCurrentTimeZone(item?.next_game_day)}
             numberOfLines={Spacing.small1}
-            color={Color.white}
+            color={theme.colors.text}
           />
         </View>
-        <View style={styles.textView}>
-          <RatingRange color={Color.white} />
+        <View style={[styles.textView, { marginTop: Spacing.xxSmall }]}>
+          <RatingRange color={theme.colors.text} />
           <Text
             content={
               item?.rating_range_from === CountInt.countMinus1 ||
@@ -59,7 +62,7 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
         </View>
         <View style={styles.thirdRow}>
           <View style={styles.textView}>
-            <AgeRate color={Color.white} />
+            <AgeRate color={theme.colors.text} />
             <Text
               content={
                 item?.age_range_from === CountInt.countMinus1
@@ -69,22 +72,30 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
               style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
             />
           </View>
-          <View>
-            {getGameIcon(getPickupGameFormat(item?.format_id), Spacing.large3)}
-          </View>
         </View>
         <View style={styles.lastRow}>
           <View style={styles.textView}>
-            <Players color={Color.white} />
+            <Players color={theme.colors.text} />
             <Text
               content={`${item?.players_count} ${t('Labels.brackets.players')}`}
               style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
             />
           </View>
-          {/** TODO: this is organiser name and not getting from the API */}
+        </View>
+
+        <View style={[styles.dateTimeContainer, styles.lastRowName]}>
+          {getGameIcon(
+            getPickupGameFormat(item?.format_id),
+            Spacing.large3,
+            theme.colors.primary,
+          )}
           <Text
             content={`${item?.organizer_first_name} ${item?.organizer_last_name}`}
-            style={[styles.organiserName, styles.organiserMore]}
+            style={[
+              styles.organiserName,
+              styles.organiserMore,
+              { marginTop: Spacing.xxSmall },
+            ]}
             numberOfLines={Length.length1}
             ellipsizeMode={EllipsizeMode.TAIL}
           />
@@ -94,13 +105,13 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
           <View style={styles.cardBottom}>
             <View style={styles.footerView}>
               <Location_marker
-                color={Color.textLight}
+                color={theme.colors.locationIconColor}
                 height={Spacing.large2}
                 width={Spacing.large2}
               />
               <Text
                 content={item?.location_details?.court_name}
-                style={[styles.text, { color: Color.white }]}
+                style={[styles.text, { color: theme.colors.text }]}
               />
             </View>
           </View>
