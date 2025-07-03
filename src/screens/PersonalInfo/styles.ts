@@ -20,6 +20,8 @@ import { DarkTheme, LightTheme } from '@styles/theme/theme';
 const HeightWidth = {
   profilePic: 216,
   editIcon: 40,
+  smallProfilePic: 156,
+  smallEditIcon: 22,
 };
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
@@ -72,6 +74,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: HeightWidth.profilePic,
       borderRadius: HeightWidth.profilePic / 2,
       backgroundColor: theme.colors.background,
+    },
+    dummyProfileView: {
+      height: HeightWidth.smallProfilePic,
+      width: HeightWidth.smallProfilePic,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.center,
     },
     marginTop48: {
       marginTop: Spacing.xxxLarge3,

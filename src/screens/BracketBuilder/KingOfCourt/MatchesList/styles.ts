@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 import {
   Alignment,
+  BorderRadius,
   BorderWidth,
   Color,
   CountInt,
@@ -15,6 +16,9 @@ import {
 import { rh } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
+  safeArea: {
+    paddingTop: Spacing.xxSmall,
+  },
   remainMatch: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
@@ -109,5 +113,14 @@ export const styles = StyleSheet.create({
   poolHeaderStyles: {
     borderBottomWidth: BorderWidth.small1,
     borderBottomColor: Color.aquaMarine1,
+  },
+  startMatchesButton: {
+    marginTop: Spacing.large3,
+  },
+  groupCreatedMatchesText: {
+    padding: Spacing.medium4,
+    borderRadius: BorderRadius.medium4,
+    backgroundColor: Color.greyDark,
+    marginTop: Spacing.medium4,
   },
 });

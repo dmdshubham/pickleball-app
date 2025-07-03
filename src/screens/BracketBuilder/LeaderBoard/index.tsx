@@ -15,11 +15,7 @@ import {
   Timeout,
 } from '@constants/common';
 import CommonAlertModal from '@components/CommonAlertModal';
-import {
-  bracketBuilderStyles,
-  gameCardStyles,
-  leaderBoardStyles,
-} from '../styles';
+import { leaderBoardStyles } from '../styles';
 import LeaderBoardTable from '../components/LeaderBoardTable';
 import { useGetLeaderBoardData } from './hooks/useGetLeaderBoardData';
 import { styles } from './styles';
@@ -163,9 +159,9 @@ const LeaderBoard = ({
 
   const gameEmptyList = () => {
     return (
-      <View style={[gameCardStyles.listEmptyContainer, styles.emptyView]}>
+      <View style={[styles.listEmptyContainer, styles.emptyView]}>
         <Text
-          style={bracketBuilderStyles.noGamesText}
+          style={styles.noGamesText}
           color={Color.lightWhite}
           fontFamily={Fonts.workSansMedium}
           fontSize={rf(FontSizes.fontMedium1)}

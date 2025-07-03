@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Color, Dimension, Spacing } from '@constants/common';
+import { Color, Dimension, Fonts, FontSizes, Percentages, Spacing } from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -13,4 +13,14 @@ export const styles = StyleSheet.create({
     height: Dimension.xxxLarge1,
     backgroundColor: Color.black,
   },
+  contentTextStyle: {
+    fontSize: FontSizes.fontMedium3,
+    fontFamily: Fonts.workSansSemiBold,
+    lineHeight: FontSizes.fontMedium3,
+    marginBottom: Spacing.small5,
+  },
+  alertBoxContainer: {
+    width: Percentages.percent85,
+  },
+   
 });

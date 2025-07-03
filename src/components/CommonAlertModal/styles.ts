@@ -62,4 +62,9 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
     filledButtonStyle: {
       marginBottom: Spacing.medium4,
     },
+    closeButton: {
+      position: Position.absolute,
+      right: Spacing.medium4,
+      top: Spacing.medium4,
+    },
   });

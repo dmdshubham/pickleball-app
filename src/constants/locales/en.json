@@ -1356,7 +1356,10 @@
     "areYouSureToOptOutCourt": "Opting out a player will reset courts settings. To add them back, you'll need to lock out courts and manually add them again.",
     "profileAccessDenied": "You cannot access the user profile because they are in ghost mode.",
     "copiedToClipboard": "Copied to clipboard",
-    "optOutFrommatches": "Once you opt out this player, they will be removed from the bench and will not be available for any upcoming rounds."
+    "optOutFrommatches": "Once you opt out this player, they will be removed from the bench and will not be available for any upcoming rounds.",
+    "locationSavedp1": "Would you like to add more detail information?",
+    "locationSavedp2": "You can always edit details later.",
+    "locationAlertTitle": "Location Saved! "
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a PickleballGo invitation to",
