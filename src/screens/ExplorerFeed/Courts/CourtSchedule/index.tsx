@@ -157,6 +157,7 @@ const CourtSchedule: FC<CourtScheduleProps> = ({
                 hasUnlimitedAccess) && (
                 <View style={styles.editButtonAlign}>
                   <Button
+                    color={theme.colors.text}
                     title={'Labels.exploreScreen.editCourtSchedule'}
                     role={ButtonRole.transparentContainerYellow}
                     onPress={() => handleEditCourt()}
@@ -188,6 +189,7 @@ const CourtSchedule: FC<CourtScheduleProps> = ({
                 hasUnlimitedAccess) && (
                 <View style={styles.editButtonAlign}>
                   <Button
+                    color={theme.colors.text}
                     title={'Labels.exploreScreen.createSchedule'}
                     role={ButtonRole.transparentContainerYellow}
                     onPress={() => handleCreateCourt()}

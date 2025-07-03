@@ -1,10 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
 import {
-  Color,
   CountInt,
   DateFormat,
   MapRadius,
@@ -48,6 +47,7 @@ import { requestPermission } from '@utils/authUtils';
 import GameFilters from '@components/Filters/GameFilters';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
 import useLocationPermission from '@hooks/useLocationPermission';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GameFeed = () => {
   const [isListView, setIsListView] = useState(true);
@@ -70,7 +70,8 @@ const GameFeed = () => {
   const userProps = useUserTrackingProps();
   const isGuestLogin = isGuestUser();
   const { hasPermission } = useLocationPermission();
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const [count, setCount] = useState(0);
   const [date, setDate] = useState(moment().format(DateFormat.ddd_MMM_DD));
   const [dateForm, setDateForm] = useState(
@@ -315,12 +316,12 @@ const GameFeed = () => {
             content="Labels.homeFeed.MySchedule"
             style={styles.headingText}
           />
-          <ArrowRight />
+          <ArrowRight fill={theme.colors.primary} />
         </TouchableOpacity>
         <TouchableOpacity onPress={createGame}>
           <Text
             content={'Labels.homeFeed.AddGame'}
-            style={[styles.headingText, { color: Color.arcticLime }]}
+            style={[styles.headingText, { color: theme.colors.primary }]}
           />
         </TouchableOpacity>
       </View>
@@ -399,17 +400,21 @@ const GameFeed = () => {
       {showGuestModal ? (
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
       ) : null}
-      {isListView ? (
+      {isListView && !loading ? (
         <View style={styles.footerContainer}>
           <TouchableOpacity onPress={() => changeDate(count - 1)}>
-            <CircleBackButton icon={<LeftArrow />} />
+            <CircleBackButton
+              icon={<LeftArrow fill={theme.colors.primary} />}
+            />
           </TouchableOpacity>
           <CalendarDateComponent
             date={date}
             onPress={() => setShowDatePicker(true)}
           />
           <TouchableOpacity onPress={() => changeDate(count + 1)}>
-            <CircleBackButton icon={<ArrowRight />} />
+            <CircleBackButton
+              icon={<ArrowRight fill={theme.colors.primary} />}
+            />
           </TouchableOpacity>
         </View>
       ) : null}

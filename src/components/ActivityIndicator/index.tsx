@@ -27,7 +27,6 @@ const ActivityIndicatorComponent = ({
 }: Props) => {
   const { theme } = useTheme();
   const styles = createStyle(theme);
-
   if (!visible) {
     return null;
   }

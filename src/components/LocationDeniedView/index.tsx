@@ -8,7 +8,8 @@ import {
 } from '@constants/common';
 import { StyleProp, View, ViewStyle } from 'react-native';
 import Text from '../Text';
-import { styles } from './styles';
+import { createStyles } from './styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface LocationDeniedViewProps {
   handleGoToSetting: () => void;
@@ -23,6 +24,8 @@ const LocationDeniedView = ({
   title = 'Labels.onboarding.Location_Denied',
   customStyle,
 }: LocationDeniedViewProps) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <View style={{ ...styles.accessDeniedTextContainer, ...customStyle }}>
       <Text
@@ -30,14 +33,14 @@ const LocationDeniedView = ({
         fontFamily={Fonts.sfProRegular}
         fontSize={FontSizes.fontMedium1}
         style={styles.textStyle}
-        color={Color.white}
+        color={theme.colors.text}
       />
       <View style={styles.enableLocationBtnContainer}>
         <Button
           width={Percentages.percent95}
           title={buttonLabel}
           role={ButtonRole.transparentContainerYellow}
-          color={Color.white}
+          color={theme.colors.text}
           onPress={() => handleGoToSetting()}
           style={styles.buttonStyle}
         />
