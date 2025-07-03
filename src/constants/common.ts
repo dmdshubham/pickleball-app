@@ -1149,3 +1149,6 @@ export const NotificationEvents = {
 
 export const ErrorProfileAccess =
   'This profile you are trying to view has requested to not be seen';
+
+export const NewsAdZoneId = 946048;
+export const HomeAdZoneId = 946049;
