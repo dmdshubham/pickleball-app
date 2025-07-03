@@ -645,7 +645,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                     fontSize={FontSizes.fontSmall4}
                     fontFamily={Fonts.workSansMedium}
                     content={
-                      'Santa Barbara Municipal Tennissssssss & Pickleball Courts'
+                      'Santa Barbara Municipal Tennis & Pickleball Courts'
                     }
                     style={styles.locationTextDesc}
                   />
