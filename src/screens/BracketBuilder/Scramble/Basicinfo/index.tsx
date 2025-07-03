@@ -306,7 +306,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const formatTime = (date: string, time: string, timezone: string) => {
     const localTime = moment.tz(
       `${date} ${time}`,
-      'YYYY-MM-DD hh:mm A',
+      DateFormat.YYYY_DD_MMM_hh_mm_A,
       timezone,
     );
     return localTime.utc().toISOString();
