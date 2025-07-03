@@ -175,13 +175,13 @@ const CustomSearch = ({
               style={styles.toggleBtnContainer}>
               {isListView ? (
                 <MapBottomImg
-                  color={theme.colors.text}
+                  color={theme.colors.VerticalDotsIconColor}
                   width={Height.height24}
                   height={Height.height24}
                 />
               ) : (
                 <ListViewIcon
-                  color={theme.colors.text}
+                  color={theme.colors.VerticalDotsIconColor}
                   width={Height.height24}
                   height={Height.height24}
                 />
