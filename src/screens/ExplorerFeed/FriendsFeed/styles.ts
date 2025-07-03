@@ -9,10 +9,12 @@ import {
   Fonts,
   FontSizes,
 } from '@constants/common';
+import { LightTheme, DarkTheme } from '@styles/theme/theme';
 
-export const styles = StyleSheet.create({
-  container: {
-    backgroundColor: Color.black,
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({  
+    container: {
+    backgroundColor: theme.colors.background,
     flex: Dimension.xxxxSmall2,
   },
   listView: {

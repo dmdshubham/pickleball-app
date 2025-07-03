@@ -1,6 +1,8 @@
 import { BorderRadius, BorderWidth, Color, Spacing } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 import { StyleSheet, View, ViewStyle } from 'react-native';
+import { LightTheme, DarkTheme } from '@styles/theme/theme';
 
 interface CardProps {
     children?: React.ReactNode,
@@ -8,6 +10,9 @@ interface CardProps {
   }
 
 const Card = ({ children, cardStyle }: CardProps) => {
+   const { theme } = useTheme();
+     const styles = createStyles(theme);
+   
   return (
     <View style={[globalStyles.cardBorder, styles.card, cardStyle]}>
       {children}
@@ -15,9 +20,10 @@ const Card = ({ children, cardStyle }: CardProps) => {
   );
 };
   
-const styles = StyleSheet.create({
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({ 
   card: {
-    backgroundColor: Color.chineseBlack,
+    backgroundColor: theme.colors.background,
     padding: Spacing.medium4,
     borderRadius: BorderRadius.medium4,
     marginBottom: Spacing.medium4,
