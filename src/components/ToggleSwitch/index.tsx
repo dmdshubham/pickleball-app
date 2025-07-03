@@ -8,7 +8,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 const ToggleSwitch = ({ onChangeToggle, isToggled }: ToggleSwitchProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
-  
+
   const toggleSwitch = () => {
     showLayoutAnimation();
     if (onChangeToggle) {
@@ -21,7 +21,15 @@ const ToggleSwitch = ({ onChangeToggle, isToggled }: ToggleSwitchProps) => {
       onPress={toggleSwitch}
       style={[styles.toggleView, isToggled && styles.toggleEnabledStyle]}>
       <View
-        style={[styles.toggleCircle, isToggled && styles.toggleCircleAlignment]}
+        style={[
+          styles.toggleCircle,
+          isToggled && styles.toggleCircleAlignment,
+          {
+            backgroundColor: isToggled
+              ? theme.colors.textInActive
+              : theme.colors.primary,
+          },
+        ]}
       />
     </TouchableOpacity>
   );

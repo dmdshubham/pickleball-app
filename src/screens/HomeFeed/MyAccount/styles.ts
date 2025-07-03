@@ -34,4 +34,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       lineHeight: Spacing.large3,
       fontFamily: Fonts.workSansMedium,
     },
+     headerStyle: {
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansSemiBold,
+      color: theme.colors.text,
+      lineHeight: Spacing.large3,
+      marginVertical: Spacing.medium4,
+      marginLeft: Spacing.medium4,
+    },
   });
