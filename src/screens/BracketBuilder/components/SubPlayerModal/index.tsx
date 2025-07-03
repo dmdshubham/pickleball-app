@@ -3,16 +3,18 @@ import { TouchableOpacity, View } from 'react-native';
 import { ANIMATION_TYPE } from '@constants/enum';
 import {
   gameDayPopupStyles,
-  subPlayerModalStyles,
+  createSubPlayerModalStyles,
 } from '@screens/BracketBuilder/styles';
 import { CrossIcon } from '@assets/images';
 import Text from '@components/Text';
 import {
   Color,
   CountInt,
+  Fonts,
   FontSizes,
   IconSize,
   Opacity,
+  Spacing,
 } from '@constants/common';
 import { rf, rw } from '@utils/commonUtils';
 import ModalView from '@components/ModalView';
@@ -23,6 +25,7 @@ import {
 } from '@screens/BracketBuilder/types';
 import { FlatList } from 'react-native-gesture-handler';
 import { get } from 'lodash';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface RenderItemProps {
   item: MatchPlayerTypeProps;
@@ -36,6 +39,8 @@ const SubPlayerModal = ({
   selectedPlayer,
   onPressItem,
 }: SubPlayerModalProps) => {
+  const { theme } = useTheme();
+  const subPlayerModalStyles = createSubPlayerModalStyles(theme);
   const renderGameDayItem = ({ item, index }: RenderItemProps) => {
     const isSelected = item?.uuid === selectedPlayer?.uuid;
     let user_name = item?.name.split(' ');
@@ -56,6 +61,7 @@ const SubPlayerModal = ({
           isSelected && subPlayerModalStyles.selectedPlayerStyle,
         ]}
         isTouchable
+        isSelected={isSelected}
       />
     );
   };
@@ -74,8 +80,9 @@ const SubPlayerModal = ({
       visible={isVisible}>
       <View style={subPlayerModalStyles.subPlayerModalHeader}>
         <Text
-          color={Color.white}
-          fontSize={rf(FontSizes.fontLarge2)}
+          fontSize={FontSizes.fontMedium3}
+          fontFamily={Fonts.workSansSemiBold}
+          lineHeight={Spacing.large3}
           content="Labels.brackets.subPlayer"
         />
         <TouchableOpacity
@@ -85,7 +92,7 @@ const SubPlayerModal = ({
           <CrossIcon
             width={rw(IconSize.large3)}
             height={rw(IconSize.large3)}
-            color={Color.arcticLime}
+            color={theme.colors.iconColor}
           />
         </TouchableOpacity>
       </View>

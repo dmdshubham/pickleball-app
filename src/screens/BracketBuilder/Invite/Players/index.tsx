@@ -25,7 +25,7 @@ import { Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
-import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
+import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { t } from 'i18next';
 import { FontWeight } from '@constants/common';
@@ -43,6 +43,7 @@ import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { PickupGameLink } from '../../../../data/DummyDataList';
 import ManualInviteGameModal from '../ManualInviteGameModal';
 import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const InvitePlayers = ({
   route,
@@ -59,6 +60,9 @@ const InvitePlayers = ({
 
   const [isNoApiCall, setIsNoApiCall] = useState(false);
   const [rerenderFlag, setRerenderFlag] = useState(false);
+
+  const { theme } = useTheme();
+  const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
 
   useEffect(() => {
     if (gameId) {

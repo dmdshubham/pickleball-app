@@ -280,7 +280,6 @@ const FinalStandings = ({
           style={styles.indicatorBgColor}
           withModal={false}
           visible={loading}
-          color={theme.colors.textActive}
         />
       ) : (
         <FlatList

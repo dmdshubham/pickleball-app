@@ -12,7 +12,7 @@ import { Status } from '@enums/ENUM';
 import { useIsFocused } from '@react-navigation/native';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { resetPickupGameInviteData } from '@redux/reducers/inviteToGameSlice';
-import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
+import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { GroupProps } from '@screens/GameInvite/types';
 import React, { useEffect, useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
@@ -21,6 +21,7 @@ import { GroupsState } from '../types';
 import { styles } from './style';
 import { rf } from '@utils/commonUtils';
 import useGetMyGroups from '@redux/hooks/useGetMyGroups';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const InviteGroups = ({
   route,
@@ -37,6 +38,8 @@ const InviteGroups = ({
   const [rerenderFlag, setRerenderFlag] = useState(false);
 
   const { myGroupsList, loading, getMyGroupsList } = useGetMyGroups();
+  const { theme } = useTheme();
+  const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
 
   useEffect(() => {
     getMyGroupsList();

@@ -31,7 +31,7 @@ import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import usePickleballSearchUser from '@redux/hooks/usePickleballSearchUser';
-import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
+import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { t } from 'i18next';
 import { FontWeight } from '../../../../constants/common';
@@ -44,6 +44,7 @@ import { USER_PROFILE } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useFocusEffect } from '@react-navigation/native';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const InviteFriends = ({
   route,
@@ -56,6 +57,9 @@ const InviteFriends = ({
   const [invitedFriendData, setInvitedFriendData] = useState({});
   const dispatch = useDispatch();
   const [rerenderFlag, setRerenderFlag] = useState(false);
+
+  const { theme } = useTheme();
+  const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
 
   useEffect(() => {
     if (gameId) {
