@@ -645,8 +645,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                     fontSize={FontSizes.fontSmall4}
                     fontFamily={Fonts.workSansMedium}
                     content={
-                      'Santa Barbara Municipal Tennis & Pickleball Courts'
+                      'Santa Barbara Municipal Tennissssssss & Pickleball Courts'
                     }
+                    style={styles.locationTextDesc}
                   />
                   <PluCircleIcon
                     height={Height.height32}

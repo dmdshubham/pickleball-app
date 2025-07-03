@@ -12,6 +12,7 @@ import {
   BorderRadius,
   Flex,
   Height,
+  Percentages,
 } from '@constants/common';
 import { rh, rw } from '@utils/commonUtils';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
@@ -273,5 +274,8 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: Spacing.xLarge3,
       height: Spacing.xLarge3,
       borderRadius: Spacing.xLarge3 / Spacing.small1,
+    },
+    locationTextDesc: {
+      width: Percentages.percent88,
     },
   });
