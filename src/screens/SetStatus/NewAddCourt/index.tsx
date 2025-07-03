@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { View, FlatList } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import Text from '@components/Text';
 import ListItem from './ListItem';
 import { CourtListingProps } from './Types/types';
@@ -27,12 +27,15 @@ import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { handleGoToSetting } from '@utils/commonUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
 const AddCourt = ({
   handleClose,
   onSaveCourts,
   singleSelectCourt,
   selectedLocation,
 }: CourtListingProps) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const [searchText, setSearchText] = useState('');
   const [filteredData, setFilteredData] = useState([]);
   const isGuestLogin = isGuestUser();
@@ -141,7 +144,6 @@ const AddCourt = ({
   };
 
   return (
-
     <View style={styles.centeredView}>
       <View style={styles.modalView}>
         <View style={styles.textView}>
@@ -198,7 +200,6 @@ const AddCourt = ({
         </View>
       </View>
     </View>
-
   );
 };
 

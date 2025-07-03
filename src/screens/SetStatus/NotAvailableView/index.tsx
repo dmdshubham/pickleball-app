@@ -1,6 +1,6 @@
 import NotPlaying from '@assets/images/notPlaying';
 import AdView from '@components/AdView';
-import { Fonts, FontSizes, Height, Spacing } from '@constants/common';
+import { Color, Fonts, FontSizes, Height, Spacing } from '@constants/common';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import React from 'react';
@@ -9,8 +9,10 @@ import { styles } from './styles';
 import { NotAvailableViewProps } from './types';
 import Text from '@components/Text';
 import HomeAdBanner from '@screens/HomeFeed/HomeAdBanner';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
+  const { theme } = useTheme();
   return (
     <ScrollView style={globalStyles.flex1}>
       <View style={styles.notPlaying}>
@@ -28,7 +30,10 @@ const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
               content={'Labels.setStatus.You_Not_Looking'}
               fontFamily={Fonts.workSansRegular}
               fontSize={FontSizes.fontMedium1}
-              style={styles.youNotLooking}
+              style={[
+                styles.youNotLooking,
+                !theme.dark ? { color: Color.greyDim } : null,
+              ]}
             />
             <View style={styles.addBanner}>
               <HomeAdBanner />

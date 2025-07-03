@@ -54,7 +54,7 @@ const Account = () => {
         navigate(CHANGE_PHONE_NUMBER, { title: itemName }),
       'Labels.myAccount.changePhone': () =>
         navigate(CHANGE_PHONE_NUMBER, { title: itemName }),
-      'Labels.myAccount.language': SELECT_LANGUAGE,
+      'Labels.myAccount.selectLanguage': SELECT_LANGUAGE,
     };
 
     const route = navigationRoutes[itemName];
@@ -94,9 +94,13 @@ const Account = () => {
       icon: <DeleteAccount color={theme.colors.primary} />,
       itemName: 'Labels.myAccount.deleteMyAccount',
     },
+    // {
+    //   icon: <SettingIcon color={theme.colors.primary} />,
+    //   itemName: 'Labels.myAccount.appSettings',
+    // },
     {
       icon: <SettingIcon color={theme.colors.primary} />,
-      itemName: 'Labels.myAccount.appSettings',
+      itemName: 'Labels.myAccount.selectLanguage',
     },
   ];
 
