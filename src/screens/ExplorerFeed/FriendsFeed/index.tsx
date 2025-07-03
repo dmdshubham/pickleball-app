@@ -196,7 +196,7 @@ const FriendsFeed = () => {
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
           lineHeight={CountInt.count24}
-          color={theme.colors.text}
+          color={theme.colors.primary}
           style={styles.marginLeft16}
         />
       </TouchableOpacity>

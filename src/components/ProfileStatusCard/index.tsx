@@ -69,7 +69,6 @@ const ProfileStatusCard = ({
               content={`${item?.name}`}
               fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontSmall4}
-              color={theme.colors.text}
               numberOfLines={CountInt.count1}
             />
             {item?.address ? (
@@ -77,7 +76,6 @@ const ProfileStatusCard = ({
                 content={item?.address}
                 fontFamily={Fonts.interRegular}
                 fontSize={FontSizes.fontSmall4}
-                color={theme.colors.text}
                 style={styles.marginTop2}
               />
             ) : null}
@@ -86,7 +84,6 @@ const ProfileStatusCard = ({
               content={`D: ${item.ratingDoubles ?? item.dupr_doubles}  S: ${item?.ratingSingles ?? item.dupr_singles}  SS: ${item?.ratingSkinnySingles ?? item.dupr_skinny_singles}`}
               fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontSmall4}
-              color={theme.colors.text}
             />
             {isShowLocations && !fromFindNewFriend ? (
               item?.location_count === CountInt.count1 ? (
@@ -94,7 +91,6 @@ const ProfileStatusCard = ({
                   content={`${item?.locations?.court_name ?? ''}`}
                   fontFamily={Fonts.workSansMedium}
                   fontSize={FontSizes.fontSmall4}
-                  color={theme.colors.text}
                   numberOfLines={CountInt.count1}
                 />
               ) : (
@@ -103,7 +99,6 @@ const ProfileStatusCard = ({
                     content={`${item?.location_count} ${t('Labels.homeFeed.locations')} `}
                     fontFamily={Fonts.workSansMedium}
                     fontSize={FontSizes.fontSmall4}
-                    color={theme.colors.text}
                   />
                   <ArrowRight />
                 </View>
