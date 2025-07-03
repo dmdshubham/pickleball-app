@@ -108,10 +108,10 @@ export const Placeholders = {
 export const Labels = {
   common: {
     Email: 'Email',
-    Account_Exist: 'Already have a gamemaker.com account? Log in',
+    Account_Exist: 'Already have a Pickleball.com account? Log in',
     Log_In: 'Log in',
     Sign_Up: 'Sign up',
-    Pickleball_Url: 'gamemaker.com',
+    Pickleball_Url: 'Pickleball.com',
     Password: 'Password',
     Do_Later: 'Do this later',
     Open: 'Open',
@@ -142,11 +142,11 @@ export const Labels = {
   authentication: {
     Get_Started: 'Let’s get started',
     Signup_Email_Note:
-      'Enter your email to sign up for your gamemaker.com account.',
-    Log_In_Note: 'Enter your email to login to your gamemaker.com account.',
-    Dont_Have_Account: 'Don’t have a gamemaker.com account? Sign up',
+      'Enter your email to sign up for your Pickleball.com account.',
+    Log_In_Note: 'Enter your email to login to your Pickleball.com account.',
+    Dont_Have_Account: 'Don’t have a Pickleball.com account? Sign up',
     Account_Exist_I: 'You already have an account',
-    Account_Exist_II: 'We found an existing gamemaker.com account for:',
+    Account_Exist_II: 'We found an existing Pickleball.com account for:',
     Email_Link_Note:
       'We’ve sent you an email with a link to login. Alternatively, you can create a new account with a different email.',
     No_Email_Link: 'Didn’t receive a link? Resend',
@@ -157,20 +157,20 @@ export const Labels = {
     Confirm_Password: 'Confirm Password',
     Welcome: 'Welcome!',
     Account_Created:
-      'Your gamemaker.com account was created, now it’s time to setup your profile.',
+      'Your Pickleball.com account was created, now it’s time to setup your profile.',
     Enter_Password_Note:
       'Enter your password or get a link sent to your email to sign in.',
     Reset_Password_Note: 'Forgot your password? Reset password',
     Reset_Password: 'Reset password',
     Welcome_User: 'Welcome',
     Login_Success_Note:
-      'Your gamemaker.com account was successfully linked to Game Maker.',
+      'Your Pickleball.com account was successfully linked to Game Maker.',
     Welcome_to: 'Welcome to',
     Welcome_Note:
-      'Login with an existing gamemaker.com account or sign up for a new account.',
+      'Login with an existing Pickleball.com account or sign up for a new account.',
     Error_Message: "Your passwords don't match.",
     Password_Length_Error: 'Your password must be at least 8 characters long',
-    Welcome_Footer: 'Game Maker is powered by gamemaker.com',
+    Welcome_Footer: 'Game Maker is powered by Pickleball.com',
     Go_To_Login_Message:
       'We have sent a verification email to your email address. Please check your inbox, click on the verification link, and complete the login process.',
   },
