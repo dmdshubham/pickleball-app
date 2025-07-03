@@ -21,7 +21,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginHorizontal: Spacing.medium4,
       paddingVertical: Spacing.medium4,
       borderBottomWidth: BorderWidth.small1,
-      borderColor: Color.dimGray,
+      borderColor: theme.colors.borderLine,
     },
     subView: {
       flexDirection: FlexDirection.row,

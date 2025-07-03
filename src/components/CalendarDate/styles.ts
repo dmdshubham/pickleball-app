@@ -27,6 +27,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
       lineHeight: Spacing.large3,
-      color: Color.white,
+      color: theme.colors.text,
     },
   });
