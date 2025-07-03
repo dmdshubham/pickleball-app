@@ -13,6 +13,7 @@ import {
   Percentages,
   Spacing,
 } from '@constants/common';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -24,7 +25,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingVertical: Spacing.small4,
       borderRadius: Spacing.large3,
       borderWidth: BorderWidth.small1,
-      borderColor: Color.arcticLime,
+      borderColor: theme.colors.primary,
       width: Percentages.percent70,
     },
     calendarIcon: {
@@ -32,7 +33,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginRight: Spacing.small4,
     },
     dateText: {
-      color: Color.white,
       fontSize: FontSizes.fontMedium1,
       flex: Dimension.xxxxSmall2,
       textAlign: Alignment.center,
@@ -105,7 +105,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.center,
     },
     playSettingLabel: {
-      color: Color.arcticLime,
+      color: theme.colors.primary,
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.workSansSemiBold,
       marginRight: Spacing.small4,

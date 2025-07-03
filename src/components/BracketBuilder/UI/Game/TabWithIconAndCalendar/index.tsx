@@ -4,6 +4,7 @@ import Text from '@components/Text';
 import {
   Color,
   CountInt,
+  Fonts,
   Height,
   IconSize,
   Opacity,
@@ -64,8 +65,9 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
               disabled={disabledLeftArrow}>
               <ArrowCircleLeft
                 RectStroke={
-                  disabledLeftArrow ? Color.dimGray : Color.arcticLime
+                  disabledLeftArrow ? Color.lightSilver : theme.colors.primary
                 }
+                pathFill={theme.colors.iconColor}
                 width={IconSize.iconSize40}
                 height={IconSize.iconSize40}
               />
@@ -81,7 +83,11 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
               height={Height.height20}
               width={Width.width20}
             />
-            <Text content={datetime} style={styles.dateText} />
+            <Text
+              content={datetime}
+              fontFamily={Fonts.workSansMedium}
+              style={styles.dateText}
+            />
           </TouchableOpacity>
           {!disabled && (
             <TouchableOpacity
@@ -89,8 +95,9 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
               disabled={disabledRightArrow}
               activeOpacity={Opacity.opacity8}>
               <ArrowCircleRight
+                pathFill={theme.colors.iconColor}
                 RectStroke={
-                  disabledRightArrow ? Color.dimGray : Color.arcticLime
+                  disabledRightArrow ? Color.lightSilver : theme.colors.primary
                 }
                 width={IconSize.iconSize40}
                 height={IconSize.iconSize40}
@@ -196,7 +203,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
             content={'Labels.brackets.goToMatches'}
             style={styles.playSettingLabel}
           />
-          <ArrowRightIcon />
+          <ArrowRightIcon color={theme.colors.primary} />
         </TouchableOpacity>
       )}
     </View>

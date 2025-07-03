@@ -11,7 +11,7 @@ function ArrowRightIcon(props) {
       xmlns="http://www.w3.org/2000/svg">
       <Path
         d="M5 12H19M19 12L12 5M19 12L12 19"
-        stroke="#D9F518"
+        stroke={props?.color ?? "#D9F518"}
         strokeWidth="2"
         stroke-linecap="round"
         stroke-linejoin="round"

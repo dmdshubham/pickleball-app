@@ -14,9 +14,9 @@ import {
 } from '@constants/common';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
-import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
+import { createEditableScoreCardStyles } from '@screens/BracketBuilder/styles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { styles } from './styles';
+import { createBracketPoolStyles } from './styles';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
   NestableScrollContainer,
@@ -51,6 +51,7 @@ import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { canRemovePlayer } from '@utils/commonUtils';
 import CommonAlertModal from '@components/CommonAlertModal';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
@@ -83,6 +84,9 @@ const BracketPools = ({
   const [showOptOutWarning, setShowOptOutWarning] = useState<boolean>(false);
   const [optOutPlayerInfo, setOptOutPlayerInfo] =
     useState<OptOutBodyDataType | null>(null);
+  const { theme } = useTheme();
+  const editableScoreCardStyles = createEditableScoreCardStyles(theme);
+  const styles = createBracketPoolStyles(theme);
 
   // STEP:1 get game status
   const { getGameDayDetails, gameDayData, gameDayLoading } =
@@ -437,7 +441,11 @@ const BracketPools = ({
       return (
         <>
           <View style={styles.rowSpaceBetween}>
-            <Text style={styles.courtNameText} content={item.pool} />
+            <Text
+              style={styles.courtNameText}
+              lineHeight={Spacing.large3}
+              content={item.pool}
+            />
             <Text
               style={styles.totalPlayersText}
               content={`${playersCount} ${t('Labels.scramble.playersLable')}`}
@@ -616,6 +624,8 @@ const BracketPools = ({
           visible={
             loading || getDataLoading || gameDayLoading || saveSettingLoading
           }
+          color={theme.colors.iconColor}
+          style={styles.indicatorBackground}
         />
       ) : (
         <View style={styles.container}>
@@ -645,7 +655,6 @@ const BracketPools = ({
                   : gameDayData?.player_count < CountInt.count4
               ) ? (
                 <Text
-                  color={Color.white}
                   lineHeight={Spacing.large1}
                   fontFamily={Fonts.sfProRegular}
                   fontSize={FontSizes.fontMedium1}
@@ -660,7 +669,6 @@ const BracketPools = ({
                 />
               ) : (
                 <Text
-                  color={Color.white}
                   lineHeight={Spacing.large1}
                   fontFamily={Fonts.sfProRegular}
                   fontSize={FontSizes.fontMedium1}
