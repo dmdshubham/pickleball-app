@@ -2,10 +2,11 @@ import React from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
 import { Color } from '@constants/common';
 import Text from '@components/Text';
-import { styles } from './styles';
+import { createCourtPlayerListStyles } from './styles';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import PlayerDragIcon from '@assets/images/playerDragIcon';
 import { CourtPlayerListViewProps } from './types';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const CourtPlayerListView = ({
   item,
@@ -15,12 +16,14 @@ const CourtPlayerListView = ({
   hideDragOption,
   hideOptOutOption,
 }: CourtPlayerListViewProps) => {
+  const { theme } = useTheme();
+  const styles = createCourtPlayerListStyles(theme);
   return (
     <View
       style={[
         styles.playerContainer,
         {
-          backgroundColor: isActive ? Color.spanishGrayMedium : Color.greyDark,
+          backgroundColor: isActive ? Color.spanishGrayMedium : theme.colors.cardBackground,
         },
       ]}>
       <View style={styles.playerNameContainer}>

@@ -44,7 +44,7 @@ export const LightTheme = {
     loaderColor: Color.white,
     emptyListBackground: ColorPalette.primaryL100,
     buttonTitle: Color.white,
-    cardBackground: Color.lotion,
+    cardBackground: Color.whiteSmoke,
     buttonText: Color.white,
     locationBg: Color.lightGrey2,
     courtCardBG: Color.lotion,
@@ -57,6 +57,7 @@ export const LightTheme = {
     scheduleSeparator: Color.textLight,
     scheduleTitle: Color.purpleLogo,
     profilePic: Color.lightGrey,
+    activeBorderColor: Color.iris
   },
 };
 
@@ -111,5 +112,6 @@ export const DarkTheme = {
     scheduleSeparator: Color.arcticLime,
     scheduleTitle: Color.softViolet,
     profilePic: Color.white,
+    activeBorderColor: Color.white
   },
 };

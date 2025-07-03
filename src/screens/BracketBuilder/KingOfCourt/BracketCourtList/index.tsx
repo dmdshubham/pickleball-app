@@ -14,7 +14,7 @@ import {
 } from '@constants/common';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
-import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
+import { createEditableScoreCardStyles } from '@screens/BracketBuilder/styles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { styles } from './styles';
 import ToggleSwitch from '@components/ToggleSwitch';
@@ -50,6 +50,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { canRemovePlayer } from '@utils/commonUtils';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { ScoreFormatOption } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
@@ -78,6 +79,8 @@ const BracketCourtList = ({
   const [isCreateNewCourt, setIsCreateNewCourt] = useState<boolean>(false);
   const [optOutPlayerInfo, setOptOutPlayerInfo] =
     useState<OptOutBodyDataType | null>(null);
+  const { theme } = useTheme();
+  const editableScoreCardStyles = createEditableScoreCardStyles(theme);
 
   // STEP:1 get game status
   const { getGameDayDetails, gameDayData, gameDayLoading } =

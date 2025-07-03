@@ -30,7 +30,7 @@ import {
 import Text from '@components/Text';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { styles } from './styles';
+import { createKotcMatchesStyles } from './styles';
 import RefreshIcon from '@assets/images/refreshIcon';
 import {
   FriendsDataPropType,
@@ -88,6 +88,7 @@ import PlayerDragIcon from '@assets/images/playerDragIcon';
 import { OptOutBodyDataType, OptOutBodyTypes } from '../BracketPools/types';
 import useOptOutPlayerPool from '@redux/hooks/useOptOutPlayerPool';
 import { ScrollView } from 'react-native-gesture-handler';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 export interface GameCardItemProps {
   item: UpdatedMatchesType;
@@ -129,6 +130,8 @@ const KotcDuprMatches = ({
   const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
   );
+  const { theme } = useTheme();
+  const styles = createKotcMatchesStyles(theme);
   const { postOptOutMatchBenchPlayer } = useOptOutPlayerPool();
   const tabScrollRef = useRef<ScrollView>(null);
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();

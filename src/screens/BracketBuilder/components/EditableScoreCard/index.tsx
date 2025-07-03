@@ -24,7 +24,7 @@ import {
   PlusBlack,
   VerticalDotsIcon,
 } from '@assets/images';
-import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
+import { createEditableScoreCardStyles } from '@screens/BracketBuilder/styles';
 import { formatPlayerName, rf, rw } from '@utils/commonUtils';
 import { BracketBuilderEnum, BracketFormatEnum, TeamsEnum } from '@enums/ENUM';
 import ScoreInput from '../ScoreInput';
@@ -39,6 +39,7 @@ import { updateScoreFormatList } from '../../../../models/scoreFormatListModal';
 import AbsoluteOptions from '../AbsoluteOptions';
 import { DropDownDataProps } from '@components/CustomeDropDown/types';
 import { isAndroid, isiOS } from '@constants/platform';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const AddPlayer = ({
   onPress,
@@ -54,6 +55,8 @@ const AddPlayer = ({
   const playerPicture = playerProfileUrl?.includes(BracketBuilderEnum.HTTP)
     ? { uri: playerProfileUrl }
     : CHAT_USER_DEFAULT_PIC;
+  const { theme } = useTheme();
+  const editableScoreCardStyles = createEditableScoreCardStyles(theme);
 
   return (
     <TouchableOpacity
@@ -73,6 +76,7 @@ const AddPlayer = ({
           ) : (
             <View style={editableScoreCardStyles.addPlayerButtonBackground}>
               <PlusBlack
+                color={theme.colors.background}
                 width={rw(IconSize.large5)}
                 height={rw(IconSize.large5)}
               />
@@ -156,6 +160,8 @@ const EditableScoreCard = React.forwardRef(
     const [winBy, setWinBy] = useState<number | string>(CountInt.count1);
     const [showOptions, setShowOptions] = useState<boolean>(false);
     const [scoreFormatInfo, setScoreFormatInfo] = useState<DropDownDataProps>();
+    const { theme } = useTheme();
+    const editableScoreCardStyles = createEditableScoreCardStyles(theme);
 
     useEffect(() => {
       if (scoreFormatId && scoreFormatList.length > 0) {
@@ -366,7 +372,6 @@ const EditableScoreCard = React.forwardRef(
                   fontSize={FontSizes.fontSmall4}
                   lineHeight={Spacing.large2}
                   style={editableScoreCardStyles.topLeftTextStyle}
-                  color={Color.white}
                 />
               )}
               {!isGameComplete && isOrganizer && (
@@ -382,11 +387,13 @@ const EditableScoreCard = React.forwardRef(
                   activeOpacity={Opacity.opacity6}>
                   {!matchesScoreCard ? (
                     <DeleteTrashIcon
+                      pathFill={theme.colors.iconColor}
                       width={rw(IconSize.large2)}
                       height={rw(IconSize.large2)}
                     />
                   ) : (
                     <VerticalDotsIcon
+                      pathFill={theme.colors.iconColor}
                       width={rw(IconSize.large2)}
                       height={rw(IconSize.large2)}
                     />

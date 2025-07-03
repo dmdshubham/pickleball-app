@@ -27,6 +27,7 @@ import {
 } from '../../../../data/DummyDataList';
 import { LeaderBoardPlayer } from '../LeaderBoardPlayer';
 import { CellTextComponent } from '../LeaderBoardCellText';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
   data,
@@ -38,6 +39,7 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
   const [maxWidths, setMaxWidths] = useState<{ [key: string]: number }>({});
   const [hideProfile, setHideProfile] = useState<boolean>(false);
   const scrollViewRef = useRef<ScrollView>(null);
+  const { theme } = useTheme();
   const handleLayout = (columnKey: string, event: any) => {
     const { width } = event.nativeEvent.layout;
     const newWidth = Math.max(width, Dimension.medium3);
@@ -60,10 +62,10 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
       <View>
         <CellTextComponent
           style={leaderBoardStyles.tableNameColumn}
-          color={Color.white}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
           title={poolTitle ?? ''}
+          color={theme.colors.primary}
         />
       </View>
     );
@@ -94,7 +96,12 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
               },
             ]}
             title={cellItem.title}
-            titleStyle={leaderBoardStyles.headerText}
+            titleStyle={[
+              leaderBoardStyles.headerText,
+              {
+                color: theme.colors.primary,
+              },
+            ]}
             onPressColumnTitle={() =>
               onPressColumnTitle && onPressColumnTitle(cellItem.title)
             }
