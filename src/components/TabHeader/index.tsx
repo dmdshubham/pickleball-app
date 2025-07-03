@@ -2,7 +2,7 @@ import Text from '../Text';
 import React, { useEffect, useRef } from 'react';
 import { View, FlatList, TouchableOpacity } from 'react-native';
 import globalStyles from '../../styles/globalStyles';
-import { styles } from './style';
+import { createStyles } from './style';
 import { ADD_NEW_COURT, SET_STATUS } from '@constants/screens';
 import { Color, CountInt, Durations, Spacing } from '@constants/common';
 import { TabHeaderPorps } from './types';
@@ -10,6 +10,7 @@ import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
 import { getUserStatusColor } from '@utils/commonUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const TabHeader = ({
   selectedTitle,
@@ -22,7 +23,8 @@ const TabHeader = ({
   containerStyle,
 }: TabHeaderPorps) => {
   const flatListRef = useRef<FlatList>(null);
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   useEffect(() => {
     if (selectedTitle === 'Labels.setStatus.OnTheCourts') {
       setTimeout(() => {
@@ -64,11 +66,11 @@ const TabHeader = ({
             ? selectedTitle === item
               ? [
                   styles.selectedPurpleBg,
-                  { backgroundColor: getUserStatusColor(item) },
+                  { backgroundColor: getUserStatusColor(item, theme) },
                 ]
               : [
                   styles.selectedBlackBg,
-                  { borderColor: getUserStatusColor(item) },
+                  { borderColor: getUserStatusColor(item, theme) },
                 ]
             : null,
           isDualButtonLayout ? styles.tabView : null,
@@ -92,7 +94,7 @@ const TabHeader = ({
               selectedTitle === item &&
               (selectedTitle === 'Labels.setStatus.LookingToPlay' ||
                 selectedTitle === 'Labels.setStatus.OnTheCourts')
-                ? { color: Color.black }
+                ? { color: theme.dark ? Color.black : Color.white }
                 : null,
             ]}
             content={item}

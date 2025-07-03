@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import Text from '@components/Text';
 import { Alignment, Color, Fonts, FontSizes } from '@constants/common';
 import { Labels } from '@constants/labels';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import {
   PlusBlack,
   BlackToggle,
@@ -23,6 +23,7 @@ import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import globalStyles from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const SelectCourtsTimeView = ({
   listData = [],
@@ -42,7 +43,8 @@ const SelectCourtsTimeView = ({
   const { status } = useSelector(state => state?.reducer?.userStatus);
   const [isAnytimeSelected, setIsAnytimeSelected] = useState<boolean>(false);
   const ANYTIME_ID = 'anytime';
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   useEffect(() => {
     if (addedCourts) {
       setSelectedCourts(addedCourts);
@@ -158,14 +160,14 @@ const SelectCourtsTimeView = ({
             content={heading}
             fontFamily={Fonts.workSansSemiBold}
             fontSize={FontSizes.fontMedium3}
-            color={Color.white}
+            color={theme.colors.text}
           />
           <TouchableOpacity onPress={plusButtonClick}>
             <Text
               content="Edit Availability"
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
-              color={Color.arcticLime}
+              color={theme.colors.primary}
             />
           </TouchableOpacity>
         </View>
@@ -181,7 +183,17 @@ const SelectCourtsTimeView = ({
     return (
       <View>
         {type === CourtAndTimeListType.TIMES && (
-          <View style={styles.courtListViewItem}>
+          <View
+            style={[
+              styles.courtListViewItem,
+              !theme?.dark
+                ? {
+                    borderColor: Color.textLight,
+                    borderWidth: 1,
+                    backgroundColor: Color.lotion,
+                  }
+                : null,
+            ]}>
             <Text
               content={'Labels.setStatus.ICanPlayAnytime'}
               fontFamily={Fonts.workSansMedium}
@@ -193,8 +205,8 @@ const SelectCourtsTimeView = ({
               onPress={() => handleTimeSelection({ id: ANYTIME_ID })}>
               {isAnytimeSelected ? (
                 <RadioSelected
-                  strokColor={Color.black}
-                  fillColor={Color.arcticLime}
+                  strokColor={theme.dark ? Color.black : Color.white}
+                  fillColor={theme.colors.primary}
                 />
               ) : (
                 <RadioUnseleted fillColor={Color.lightGrey} />
@@ -248,7 +260,18 @@ const SelectCourtsTimeView = ({
             ? handleCourtSelection(item)
             : handleTimeSelection(item)
         }>
-        <View key={index} style={styles.courtListViewItem}>
+        <View
+          key={index}
+          style={[
+            styles.courtListViewItem,
+            !theme?.dark
+              ? {
+                  borderColor: Color.textLight,
+                  borderWidth: 1,
+                  backgroundColor: Color.lotion,
+                }
+              : null,
+          ]}>
           <Text
             content={
               type === CourtAndTimeListType.COURTS
@@ -262,8 +285,8 @@ const SelectCourtsTimeView = ({
           <View style={globalStyles.marginTop4}>
             {isSelected ? (
               <RadioSelected
-                strokColor={Color.black}
-                fillColor={Color.arcticLime}
+                strokColor={theme?.dark ? Color.black : Color.white}
+                fillColor={theme.colors.primary}
               />
             ) : (
               <RadioUnseleted fillColor={Color.lightGrey} />

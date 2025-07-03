@@ -167,7 +167,7 @@ const Input = forwardRef<TextInput, InputProps>(
             {iconName && (
               <Icon
                 iconName={iconName}
-                color={theme.colors.linkColor}
+                color={theme.colors.iconColor}
                 size={IconSize.medium4}
               />
             )}

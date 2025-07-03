@@ -10,7 +10,8 @@ import { StyleSheet } from 'react-native';
 import { LightTheme, DarkTheme } from '@styles/theme/theme';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
-  StyleSheet.create({  toggleView: {
+  StyleSheet.create({  
+    toggleView: {
     height: rw(Dimension.xxSmall3),
     width: rw(Dimension.xSmall4),
     borderRadius: BorderRadius.medium2,
