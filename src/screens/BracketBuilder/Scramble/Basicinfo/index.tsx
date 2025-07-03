@@ -519,6 +519,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               onChangeText={value => setEventName(value)}
               placeholder={'Labels.scramble.enterEventName'}
               label={'Labels.scramble.eventName'}
+              additionalLabel={'*'}
               containerStyle={styles.innerInputStyle}
               inputStyle={styles.inputStyle}
               rightImageComponent={
@@ -541,10 +542,15 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             />
           </View>
 
-          <Text
-            content={'Labels.scramble.date'}
-            style={[styles.label, styles.marginTopLarge1]}
-          />
+          <View
+            style={[
+              styles.marginTopLarge1,
+              styles.marginBottomMedium1,
+              styles.flexRow,
+            ]}>
+            <Text content={'Labels.scramble.date'} style={[styles.label]} />
+            <Text content={'*'} style={[styles.starLabel]} />
+          </View>
           <AddBirthday
             fromYourProfile={true}
             allYears={futureYears}
@@ -573,10 +579,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             isCheckVisible={false}
           />
 
-          <Text
-            content={'Labels.scramble.time'}
-            style={[styles.label, styles.marginBottomSmall3]}
-          />
+          <View style={[styles.marginBottomSmall3, styles.flexRow]}>
+            <Text content={'Labels.scramble.time'} style={[styles.label]} />
+            <Text content={'*'} style={[styles.starLabel]} />
+          </View>
 
           <GameTimeComponent
             selectedDate={selectedStartDate}
