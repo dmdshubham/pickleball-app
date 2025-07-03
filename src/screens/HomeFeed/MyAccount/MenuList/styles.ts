@@ -23,7 +23,8 @@ StyleSheet.create({
       alignItems: Alignment.center,
       height: Height.height56,
       borderBottomWidth: BorderWidth.small1,
-      borderColor: Color.aquaMarine1,
+      borderColor: Color.textLight,
     },
     marginLeft8: { marginRight: Spacing.small4 },
+    chevronIcon : { marginLeft: 'auto' }
   });

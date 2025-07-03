@@ -10,7 +10,7 @@ const RenderPlanList = ({ item }: RenderPlanListProps) => {
   const styles = createStyles(theme);
   return (
     <View style={styles.planList}>
-      <CheckYello color={theme.colors.primary} />
+      <CheckYello color={theme.colors.textActive} />
       <Text
         content={item}
         style={[styles.secondaryText, styles.marginLeft8, styles.flexContainer]}
