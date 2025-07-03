@@ -29,7 +29,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     headerStyle: {
       fontSize: FontSizes.fontMedium3,
       fontFamily: Fonts.workSansSemiBold,
-      color: theme.colors.primary,
+      color: theme.colors.text,
       lineHeight: Spacing.large3,
       marginTop: Spacing.medium4,
       marginLeft: Spacing.medium4,
