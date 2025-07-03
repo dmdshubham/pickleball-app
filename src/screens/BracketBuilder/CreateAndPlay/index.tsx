@@ -51,7 +51,7 @@ import {
   TypeOfKeyEnum,
 } from '@enums/ENUM';
 
-import { createAndPlayStyles, createStyles } from '../styles';
+import { createAndPlayStyles } from '../styles';
 import { BracketCourtTypeProps, EditableRowPropTypes } from '../types';
 import {
   kotcDuprBracketTypeData,
@@ -305,9 +305,6 @@ const CreateAndPlay = () => {
     });
   };
 
-  const { theme } = useTheme();
-  const bracketBuilderStyles = createStyles(theme);
-
   return (
     <CommonSafeAreaView style={createAndPlayStyles.safeArea}>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -492,14 +489,14 @@ const CreateAndPlay = () => {
         containerStyle={createAndPlayStyles.locationBottomSheet}
         onClose={() => setShowLocations(false)}
         visible={showLocations}>
-        <View style={bracketBuilderStyles.listHeaderContainerStyle}>
+        <View style={createAndPlayStyles.listHeaderContainerStyle}>
           <Text
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontLarge2}
             content={'Labels.brackets.selectLocation'}
           />
           <TouchableOpacity
-            style={bracketBuilderStyles.popupHeaderCrossIcon}
+            style={createAndPlayStyles.popupHeaderCrossIcon}
             activeOpacity={Opacity.opacity7}
             onPress={() => setShowLocations(false)}>
             <CrossIcon />

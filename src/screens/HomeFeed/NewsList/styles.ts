@@ -25,7 +25,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     adImg: {
       alignSelf: Alignment.center,
       width: Percentages.percent90,
-      height: Spacing.xLarge3,
+      height: Height.height56,
       marginTop: Spacing.large2,
       borderRadius: BorderRadius.small4,
     },

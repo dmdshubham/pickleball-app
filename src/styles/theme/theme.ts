@@ -59,6 +59,7 @@ export const LightTheme = {
     scheduleHeader: Color.textLight,
     scheduleSeparator: Color.textLight,
     scheduleTitle: Color.purpleLogo,
+    profilePic: Color.lightGrey,
   },
 };
 
@@ -115,5 +116,6 @@ export const DarkTheme = {
     scheduleHeader: Color.chineseBlack,
     scheduleSeparator: Color.arcticLime,
     scheduleTitle: Color.softViolet,
+    profilePic: Color.white,
   },
 };

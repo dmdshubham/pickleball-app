@@ -52,4 +52,16 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     lineHeight: Spacing.large3,
   },
-})
+  toggleContainerStyle: {
+    backgroundColor: Color.white,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    paddingHorizontal: Spacing.medium2,
+    borderRadius: BorderRadius.extraLarge,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    height: Width.width24,
+    width: Width.width24,
+    marginLeft: Spacing.small4,
+  },
+});

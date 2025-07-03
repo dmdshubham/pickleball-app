@@ -9,6 +9,9 @@ import {
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
+  safeArea: {
+    paddingTop: Spacing.xxSmall,
+  },
   buttonContainer: {
     marginTop: Spacing.large3,
     marginBottom: Spacing.medium4,
@@ -39,5 +42,15 @@ export const styles = StyleSheet.create({
   parentContainer: {
     backgroundColor: Color.jetBlack,
     flex: Flex.flex1,
+  },
+  myGameContainer: {
+    flex: Spacing.xSmall1,
+    paddingHorizontal: Spacing.medium4,
+  },
+  leaderBoardContainer: {
+    paddingHorizontal: Spacing.xxSmall,
+  },
+  headerContainerStyle: {
+    paddingHorizontal: Spacing.medium4,
   },
 });

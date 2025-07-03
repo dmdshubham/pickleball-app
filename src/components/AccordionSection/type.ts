@@ -22,6 +22,7 @@ export interface AccordionSectionProps {
   selectedValues?: () => void;
   isMultiSelect?:boolean;
   isAlwaysExpanded?: boolean;
+  children?: React.ReactNode;
 }
 
 export interface CheckedItemsState {

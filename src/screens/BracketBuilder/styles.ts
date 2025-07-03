@@ -428,6 +428,20 @@ export const createAndPlayStyles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
+  popupHeaderCrossIcon: {
+    padding: Spacing.small2,
+  },
+  listHeaderContainerStyle: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    paddingVertical: Spacing.large3,
+    paddingHorizontal: Spacing.medium4,
+    backgroundColor: Color.greyDark,
+    marginBottom: Spacing.large3,
+    borderTopLeftRadius: BorderRadius.large2,
+    borderTopRightRadius: BorderRadius.large2,
+  },
 });
 
 export const createStyles2 = (theme: typeof LightTheme | typeof DarkTheme) =>
@@ -517,6 +531,10 @@ export const createStyles2 = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
     },
+    gameTitleRowContainer:{
+      flexDirection:FlexDirection.row,
+      alignItems:Alignment.center
+    }
   });
 
 export const recordYourGameStyles = StyleSheet.create({
@@ -1070,6 +1088,29 @@ export const gameDayPopupStyles = StyleSheet.create({
     flex: Flex.flexPoint2,
     alignItems: Alignment.flex_end,
   },
+  listHeaderContainerStyle: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    paddingVertical: Spacing.large3,
+    paddingHorizontal: Spacing.medium4,
+    backgroundColor: Color.greyDark,
+    marginBottom: Spacing.large3,
+    borderTopLeftRadius: BorderRadius.large2,
+    borderTopRightRadius: BorderRadius.large2,
+  },
+  popupHeaderCrossIcon: {
+    padding: Spacing.small2,
+  },
+  listEmptyContainer: {
+    backgroundColor: Color.lightGray,
+    justifyContent: Alignment.center,
+    padding: rw(Spacing.medium4),
+    borderRadius: BorderRadius.medium4,
+  },
+  noGamesText: {
+    fontWeight: FontWeight.medium,
+  },
 });
 
 export const subPlayerModalStyles = StyleSheet.create({
@@ -1103,6 +1144,9 @@ export const subPlayerModalStyles = StyleSheet.create({
   },
   selectedPlayerStyle: {
     borderWidth: BorderWidth.extraSmall,
+  },
+  popupHeaderCrossIcon: {
+    padding: Spacing.small2,
   },
 });
 

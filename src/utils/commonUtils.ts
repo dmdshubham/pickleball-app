@@ -1175,8 +1175,8 @@ const capitalizedEnvLabel =
   envLabel.charAt(0).toUpperCase() + envLabel.slice(1);
 
 export const finalVersion = isiOS
-  ? `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`
-  : `PickleballGo V${appVersion} (${buildNumber})`;
+  ? `Game Maker ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`
+  : `Game Maker V${appVersion} (${buildNumber})`;
 
 export const convertTo24HourFormat = (time12h: string | null): string => {
   if (!time12h) {

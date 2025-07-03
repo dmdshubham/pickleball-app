@@ -77,7 +77,6 @@ export const autosuggestStyle = StyleSheet.create({
     paddingLeft: Spacing.xxSmall,
     marginBottom:Spacing.xxSmall,
     backgroundColor: Color.transparent,
-    color: Color.white,
   },
   listView: {
     backgroundColor: Color.greyDark,
@@ -86,7 +85,6 @@ export const autosuggestStyle = StyleSheet.create({
     paddingHorizontal: Spacing.medium1,
   },
   description: {
-    color: Color.white,
     fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.sfProRegular,
   },
