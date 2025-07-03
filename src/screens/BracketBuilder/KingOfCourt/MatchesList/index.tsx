@@ -24,7 +24,7 @@ import {
 import Text from '@components/Text';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { styles } from './styles';
+import { createScrambleMatchStyles, styles } from './styles';
 import RefreshIcon from '@assets/images/refreshIcon';
 import {
   FriendsDataPropType,
@@ -70,6 +70,7 @@ import { RootState } from '@redux/store';
 import { ShowGlobalToast, Toast } from '@utils/toastProvider';
 import { UpdatedMatchesType } from '../../../../types/common';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 export interface GameCardItemProps {
   item: UpdatedMatchesType;
@@ -126,6 +127,8 @@ const MatchesList = ({
   const [playerCount, setPlayerCount] = useState<number>(CountInt.count0);
   const { getGameDayDetails, gameDayData, gameDayLoading } =
     usePickupGameDayDetail();
+  const { theme } = useTheme();
+  const styles = createScrambleMatchStyles(theme);
 
   useFocusEffect(
     useCallback(() => {
@@ -583,7 +586,7 @@ const MatchesList = ({
                               style={styles.remainMatch}
                             />
                             <View style={styles.refreshIconView}>
-                              <RefreshIcon />
+                              <RefreshIcon color={theme.colors.iconColor} />
                             </View>
                           </TouchableOpacity>
                         </View>
@@ -652,7 +655,6 @@ const MatchesList = ({
                   <Text
                     fontFamily={Fonts.sfProRegular}
                     fontSize={FontSizes.fontMedium1}
-                    color={Color.white}
                     content={
                       isOrganizer &&
                       gameDayData?.Status === PickupGameStatusType.PoolsCreated

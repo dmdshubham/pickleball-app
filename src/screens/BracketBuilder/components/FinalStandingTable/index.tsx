@@ -16,7 +16,8 @@ import {
 } from '../../../../data/DummyDataList';
 import { LeaderBoardPlayer } from '../LeaderBoardPlayer';
 import { CellTextComponent } from '../LeaderBoardCellText';
-import { styles } from './styles';
+import { createFinalStandingStyles } from './styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface FinalStandingTableProps {
   data?: {
@@ -44,6 +45,9 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({
   const [maxWidths, setMaxWidths] = useState<{ [key: string]: number }>({});
   const [hideProfile, setHideProfile] = useState<boolean>(false);
   const scrollViewRef = useRef<ScrollView>(null);
+  const { theme } = useTheme();
+  const styles = createFinalStandingStyles(theme);
+
   const handleLayout = (columnKey: string, event: any) => {
     const { width } = event.nativeEvent.layout;
     const newWidth = Math.max(width, Dimension.medium3);

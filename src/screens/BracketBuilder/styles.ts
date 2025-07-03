@@ -530,10 +530,10 @@ export const createStyles2 = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
     },
-    gameTitleRowContainer:{
-      flexDirection:FlexDirection.row,
-      alignItems:Alignment.center
-    }
+    gameTitleRowContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
   });
 
 export const recordYourGameStyles = StyleSheet.create({
@@ -606,241 +606,249 @@ export const recordYourGameStyles = StyleSheet.create({
   },
 });
 
-export const editableScoreCardStyles = StyleSheet.create({
-  cardContainer: {
-    paddingHorizontal: rw(Spacing.medium2),
-    paddingVertical: rw(Spacing.medium4),
-    borderRadius: BorderRadius.medium4,
-    backgroundColor: Color.greyDark,
-    width: Percentages.hundred,
-    marginBottom: rw(Spacing.large3),
-  },
-  deleteIconButton: {
-    alignSelf: Alignment.flex_end,
-    padding: Spacing.small1,
-  },
-  bestOfPickerButton: {
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.arcticLime,
-    height: null,
-    paddingHorizontal: Spacing.large2,
-    paddingVertical: rw(Spacing.small2),
-    marginBottom: Spacing.medium4,
-    width: Percentages.percent65,
-    alignSelf: Alignment.center,
-    borderRadius: BorderRadius.medium4,
-    borderBottomColor: Color.arcticLime,
-  },
-  bestOfPickerButtonText: {
-    marginRight: rw(Spacing.medium1),
-    color: Color.white,
-  },
-  rowContainer: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-  },
-  firstTeamWrapper: {
-    flex: Flex.flexPoint5,
-    alignItems: Alignment.center,
-  },
-  secondTeamWrapper: {
-    flex: Flex.flexPoint5,
-    alignItems: Alignment.center,
-  },
-  gameScoreWrapper: {
-    flex: Flex.flex1,
-    alignItems: Alignment.center,
-  },
-  playerProfileStyle: {
-    height: Percentages.hundred,
-    width: Percentages.hundred,
-  },
-  addPlayerButtonBackground: {
-    height: Dimension.medium3,
-    width: Dimension.medium3,
-    borderRadius: Dimension.medium3 / Radius.radius2,
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
-    backgroundColor: Color.arcticLime,
-    marginBottom: rw(Spacing.small1),
-  },
-  playerMarginStyle: {
-    marginBottom: rw(Spacing.small4),
-  },
-  addPlayerWrapper: {
-    alignItems: Alignment.center,
-  },
-  singleRoundInputWrapper: {
-    borderRadius: BorderRadius.medium1,
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
-    backgroundColor: Color.arcticLime,
-    width: rw(Dimension.medium3),
-    height: rw(Dimension.xLarge2),
-  },
-  singleRoundInputStyle: {
-    fontFamily: Fonts.workSansSemiBold,
-    fontSize: FontSizes.fontLarge2,
-    color: Color.black,
-    paddingVertical: Spacing.xxSmall,
-    height: Percentages.hundred,
-    width: Percentages.hundred,
-    textAlign: Alignment.center,
-    borderRadius: BorderRadius.medium1,
-  },
-  dashTextStyle: {
-    marginHorizontal: rw(Spacing.small1),
-    fontWeight: FontWeight.medium,
-  },
-  multipleRoundInputWrapper: {
-    backgroundColor: Color.transparent,
-    padding: rw(Spacing.medium1),
-    borderRadius: BorderRadius.small3,
-    height: Percentages.hundred,
-  },
-  multipleRoundInputStyle: {
-    color: Color.white,
-    height: Height.height40,
-    textAlign: Alignment.center,
-    width: Width.width60,
-  },
-  multipleScoreBoxStyle: {
-    borderColor: Color.white,
-    borderWidth: BorderWidth.small1,
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    borderRadius: BorderRadius.small3,
-    marginBottom: rw(Spacing.small4),
-    height: rw(Spacing.xxLarge3),
-    justifyContent: Alignment.center,
-  },
-  singleScoreStyle: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-  },
-  mainScoreAbsoluteStyle: {
-    position: Position.absolute,
-    flexDirection: FlexDirection.row,
-    alignSelf: Alignment.center,
-    alignItems: Alignment.center,
-    top: -rw(Spacing.xLarge2),
-  },
-  absoluteStyles: {
-    marginTop: rw(Spacing.xLarge2),
-  },
-  pickerListContainer: {
-    backgroundColor: Color.greyDark,
-    borderRadius: BorderRadius.medium2,
-    borderColor: Color.arcticLime,
-    maxHeight: Height.height250,
-  },
-  listItemContainer: {
-    backgroundColor: Color.greyDark,
-    paddingHorizontal: Spacing.large2,
-  },
-  selectedRoundOptionText: {
-    fontSize: FontSizes.fontMedium1,
-    fontWeight: FontWeight.medium,
-    color: Color.white,
-    fontFamily: Fonts.workSansMedium,
-    lineHeight: Spacing.large3,
-    textAlign: Alignment.center,
-  },
-  selectedPickerRoundOptionText: {
-    fontSize: FontSizes.fontMedium1,
-    fontWeight: FontWeight.medium,
-    color: Color.white,
-    fontFamily: Fonts.workSansMedium,
-    lineHeight: Spacing.large3,
-  },
-  dottedLines: {
-    height: rw(Dimension.xxxSmall1),
-    width: rw(Dimension.xxxSmall1),
-    borderRadius: rw(Dimension.xxxSmall1) / Spacing.small1,
-    backgroundColor: Color.aquaMarine1,
-    marginBottom: rw(Spacing.small2),
-  },
-  dottedCircleWrapper: {
-    alignSelf: Alignment.center,
-    marginLeft: rw(Spacing.small3),
-  },
-  singlePlayerMargin: {
-    marginBottom: Spacing.xxSmall,
-  },
-  playerProfileAndTexrStyle: {
-    alignItems: Alignment.center,
-    flex: Flex.flex1,
-  },
-  inCorrectScore: {
-    backgroundColor: Color.errorRed,
-  },
-  inCorrectInputScore: {
-    color: Color.white,
-    paddingVertical: Spacing.xxSmall,
-  },
-  multipleScoreInputError: {
-    color: Color.errorRed,
-  },
-  multipleScoreInputAchieved: {
-    color: Color.arcticLime,
-  },
-  multipleScoreInputAchieveError: {
-    color: Color.errorRed,
-  },
-  errorBorder: {
-    borderColor: Color.errorRed,
-  },
-  playerNameText: {
-    textAlign: Alignment.center,
-    marginTop: Spacing.small2,
-  },
-  topLeftTextStyle: {
-    alignSelf: Alignment.flex_start,
-  },
-  topRowContainer: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-    zIndex: zIndex.zIndex1000,
-  },
-  contentAlignment: {
-    justifyContent: Alignment.flex_end,
-  },
-  absolutePickerDropDown: {
-    paddingHorizontal: rw(Spacing.medium4),
-    borderBottomWidth: Spacing.xxSmall,
-    height: rw(Height.height33),
-  },
-  absolutePickerListContainer: {
-    backgroundColor: Color.greyDark,
-    borderRadius: BorderRadius.medium2,
-    height: rh(Spacing.xxxxLarge3),
-  },
-  playerProfileWrapper: {
-    height: rw(Dimension.xSmall3),
-    width: rw(Dimension.xSmall3),
-    borderRadius: rw(Dimension.xSmall3) / Radius.radius2,
-    borderWidth: BorderWidth.extraSmall1,
-    borderColor: Color.white,
-    overflow: Overflow.HIDDEN,
-  },
-  gameCancelledStyle: {
-    backgroundColor: Color.aquaMarine1,
-  },
-  scoreFormatText: {
-    textAlign: Alignment.center,
-    marginBottom: Spacing.medium2,
-  },
-  textMargins: {
-    marginVertical: Spacing.medium2,
-  },
-  placeHolderTextStyle: {
-    fontSize: FontSizes.fontMedium1,
-    color: Color.dimGray,
-    fontFamily: Fonts.workSansMedium,
-    lineHeight: Spacing.large3,
-  },
-});
+export const createEditableScoreCardStyles = (
+  theme: typeof LightTheme | typeof DarkTheme,
+) =>
+  StyleSheet.create({
+    cardContainer: {
+      paddingHorizontal: rw(Spacing.medium2),
+      paddingVertical: rw(Spacing.medium4),
+      borderRadius: BorderRadius.medium4,
+      backgroundColor: theme.colors.cardBackground,
+      width: Percentages.hundred,
+      marginBottom: rw(Spacing.large3),
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.borderLine,
+    },
+    deleteIconButton: {
+      alignSelf: Alignment.flex_end,
+      padding: Spacing.small1,
+    },
+    bestOfPickerButton: {
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.arcticLime,
+      height: null,
+      paddingHorizontal: Spacing.large2,
+      paddingVertical: rw(Spacing.small2),
+      marginBottom: Spacing.medium4,
+      width: Percentages.percent65,
+      alignSelf: Alignment.center,
+      borderRadius: BorderRadius.medium4,
+      borderBottomColor: Color.arcticLime,
+    },
+    bestOfPickerButtonText: {
+      marginRight: rw(Spacing.medium1),
+      color: Color.white,
+    },
+    rowContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    firstTeamWrapper: {
+      flex: Flex.flexPoint5,
+      alignItems: Alignment.center,
+    },
+    secondTeamWrapper: {
+      flex: Flex.flexPoint5,
+      alignItems: Alignment.center,
+    },
+    gameScoreWrapper: {
+      flex: Flex.flex1,
+      alignItems: Alignment.center,
+    },
+    playerProfileStyle: {
+      height: Percentages.hundred,
+      width: Percentages.hundred,
+    },
+    addPlayerButtonBackground: {
+      height: Dimension.medium3,
+      width: Dimension.medium3,
+      borderRadius: Dimension.medium3 / Radius.radius2,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      backgroundColor: theme.colors.primary,
+      marginBottom: rw(Spacing.small1),
+    },
+    playerMarginStyle: {
+      marginBottom: rw(Spacing.small4),
+    },
+    addPlayerWrapper: {
+      alignItems: Alignment.center,
+    },
+    singleRoundInputWrapper: {
+      borderRadius: BorderRadius.medium1,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      backgroundColor: theme.colors.primary,
+      width: rw(Dimension.medium3),
+      height: rw(Dimension.xLarge2),
+    },
+    singleRoundInputStyle: {
+      fontFamily: Fonts.workSansSemiBold,
+      fontSize: FontSizes.fontLarge2,
+      color: theme.colors.buttonTitle,
+      paddingVertical: Spacing.xxSmall,
+      height: Percentages.hundred,
+      width: Percentages.hundred,
+      textAlign: Alignment.center,
+      borderRadius: BorderRadius.medium1,
+    },
+    dashTextStyle: {
+      marginHorizontal: rw(Spacing.small1),
+      fontWeight: FontWeight.medium,
+    },
+    multipleRoundInputWrapper: {
+      backgroundColor: Color.transparent,
+      padding: rw(Spacing.medium1),
+      borderRadius: BorderRadius.small3,
+      height: Percentages.hundred,
+    },
+    multipleRoundInputStyle: {
+      color: theme.colors.text,
+      height: rw(Height.height40),
+      textAlign: Alignment.center,
+      width: Width.width60,
+      fontSize: FontSizes.fontLarge2,
+      fontFamily: Fonts.workSansSemiBold,
+      lineHeight: Spacing.xLarge3,
+    },
+    multipleScoreBoxStyle: {
+      borderColor: theme.colors.borderLine,
+      borderWidth: BorderWidth.small1,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      borderRadius: BorderRadius.small3,
+      marginBottom: rw(Spacing.small4),
+      height: rw(Spacing.xxLarge3),
+      justifyContent: Alignment.center,
+      backgroundColor: theme.colors.background,
+    },
+    singleScoreStyle: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    mainScoreAbsoluteStyle: {
+      position: Position.absolute,
+      flexDirection: FlexDirection.row,
+      alignSelf: Alignment.center,
+      alignItems: Alignment.center,
+      top: -rw(Spacing.xLarge2),
+    },
+    absoluteStyles: {
+      marginTop: rw(Spacing.xLarge2),
+    },
+    pickerListContainer: {
+      backgroundColor: theme.colors.background,
+      borderRadius: BorderRadius.medium2,
+      borderColor: theme.colors.primary,
+      maxHeight: Height.height250,
+    },
+    listItemContainer: {
+      backgroundColor: theme.colors.background,
+      paddingHorizontal: Spacing.large2,
+    },
+    selectedRoundOptionText: {
+      fontSize: FontSizes.fontMedium1,
+      fontWeight: FontWeight.medium,
+      fontFamily: Fonts.workSansMedium,
+      lineHeight: Spacing.large3,
+      textAlign: Alignment.center,
+    },
+    selectedPickerRoundOptionText: {
+      fontSize: FontSizes.fontMedium1,
+      fontWeight: FontWeight.medium,
+      fontFamily: Fonts.workSansMedium,
+      lineHeight: Spacing.large3,
+    },
+    dottedLines: {
+      height: rw(Dimension.xxxSmall1),
+      width: rw(Dimension.xxxSmall1),
+      borderRadius: rw(Dimension.xxxSmall1) / Spacing.small1,
+      backgroundColor: Color.aquaMarine1,
+      marginBottom: rw(Spacing.small2),
+    },
+    dottedCircleWrapper: {
+      alignSelf: Alignment.center,
+      marginLeft: rw(Spacing.small3),
+    },
+    singlePlayerMargin: {
+      marginBottom: Spacing.xxSmall,
+    },
+    playerProfileAndTexrStyle: {
+      alignItems: Alignment.center,
+      flex: Flex.flex1,
+    },
+    inCorrectScore: {
+      backgroundColor: Color.errorRed,
+    },
+    inCorrectInputScore: {
+      color: Color.white,
+      paddingVertical: Spacing.xxSmall,
+    },
+    multipleScoreInputError: {
+      color: Color.errorRed,
+    },
+    multipleScoreInputAchieved: {
+      color: Color.arcticLime,
+    },
+    multipleScoreInputAchieveError: {
+      color: Color.errorRed,
+    },
+    errorBorder: {
+      borderColor: Color.errorRed,
+    },
+    playerNameText: {
+      textAlign: Alignment.center,
+      marginTop: Spacing.small2,
+    },
+    topLeftTextStyle: {
+      alignSelf: Alignment.flex_start,
+    },
+    topRowContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      zIndex: zIndex.zIndex1000,
+    },
+    contentAlignment: {
+      justifyContent: Alignment.flex_end,
+    },
+    absolutePickerDropDown: {
+      paddingHorizontal: rw(Spacing.medium4),
+      borderBottomWidth: Spacing.xxSmall,
+      height: rw(Height.height33),
+    },
+    absolutePickerListContainer: {
+      backgroundColor: theme.colors.background,
+      borderRadius: BorderRadius.medium2,
+      height: rh(Spacing.xxxxLarge3),
+      borderColor: theme.colors.borderLine,
+    },
+    playerProfileWrapper: {
+      height: rw(Dimension.xSmall3),
+      width: rw(Dimension.xSmall3),
+      borderRadius: rw(Dimension.xSmall3) / Radius.radius2,
+      borderWidth: BorderWidth.extraSmall1,
+      borderColor: Color.iris,
+      overflow: Overflow.HIDDEN,
+    },
+    gameCancelledStyle: {
+      backgroundColor: Color.lightSilver,
+    },
+    scoreFormatText: {
+      textAlign: Alignment.center,
+      marginBottom: Spacing.medium2,
+    },
+    textMargins: {
+      marginVertical: Spacing.medium2,
+    },
+    placeHolderTextStyle: {
+      fontSize: FontSizes.fontMedium1,
+      color: Color.dimGray,
+      fontFamily: Fonts.workSansMedium,
+      lineHeight: Spacing.large3,
+    },
+  });
 
 export const playerSearchModalStyles = StyleSheet.create({
   searchName: {
@@ -1170,7 +1178,6 @@ export const leaderBoardStyles = StyleSheet.create({
   headerText: {
     fontSize: FontSizes.fontSmall2,
     fontFamily: Fonts.workSansMedium,
-    color: Color.white,
     lineHeight: Spacing.medium4,
   },
   row: {
@@ -1178,7 +1185,6 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   cellText: {
     fontSize: FontSizes.fontSmall2,
-    color: Color.arcticLime,
     fontFamily: Fonts.workSansMedium,
     lineHeight: Spacing.medium4,
     textAlign: Alignment.center,
@@ -1207,7 +1213,7 @@ export const leaderBoardStyles = StyleSheet.create({
     width: Dimension.xSmall3,
     borderRadius: Dimension.xSmall3 / CountInt.count2,
     borderWidth: BorderWidth.small1,
-    borderColor: Color.white,
+    borderColor: Color.iris,
     marginRight: Spacing.small4,
   },
   horizontalContainerStyle: {

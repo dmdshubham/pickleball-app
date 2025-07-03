@@ -37,9 +37,10 @@ import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import { UpdateScoreForMatesApiParams } from '../BracketPools/types';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import EditableScoreCard from '../components/EditableScoreCard';
-import { updateScoreStyles } from './styles';
+import { createUpdateScoreStyles } from './styles';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { t } from 'i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface UpdateMatchScoreTypeProp {
   poolId: string;
@@ -59,6 +60,8 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     scoreFormat,
     loading: isLoading,
   } = useGetBracketLookupField();
+  const { theme } = useTheme();
+  const updateScoreStyles = createUpdateScoreStyles(theme);
   useEffect(() => {
     getScoreFormatsList();
   }, []);
@@ -272,7 +275,6 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                   activeOpacity={Opacity.opacity7}
                   width={Percentages.percent48}
                   role={ButtonRole.transparentContainerYellow}
-                  color={Color.white}
                   title="Buttons.CANCEL"
                 />
                 <Button
