@@ -6,7 +6,7 @@ import {
   ViewStyle,
   Modal,
 } from 'react-native';
-import { createStyles, styles } from './styles';
+import { createStyles } from './styles';
 import { Color, LoaderSize } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
