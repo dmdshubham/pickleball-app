@@ -108,7 +108,8 @@ export enum Color {
   lightGrey2 = '#E9EAEB',
   backgroundDelete = '#BC1B0626',
   backgroundEdit = '#572BD626',
-  whiteSmoke ='#F5F5F5'
+  whiteSmoke = '#F5F5F5',
+  lavenderBlush = '#EEE9FB',
 }
 
 export enum POSITION {

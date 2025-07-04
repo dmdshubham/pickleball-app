@@ -10,10 +10,11 @@ import {
   Percentages,
   Spacing,
 } from '@constants/common';
-import { styles } from '../styles';
+import { createStyles } from '../styles';
 import moment from 'moment-timezone';
 import { NotificationsType } from '@enums/ENUM';
 import Button from '@components/Button';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface NotificationTileProps {
   title: string;
@@ -32,6 +33,9 @@ const NotificationTile = ({
   onPressNotification,
 }: NotificationTileProps) => {
   const deviceTimezone = moment.tz.guess();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   return (
     <TouchableOpacity
       activeOpacity={Opacity.opacity8}
@@ -39,7 +43,7 @@ const NotificationTile = ({
       <View
         style={[
           styles.notificationTileContainer,
-          !isOpened && styles.backgroundColor,
+          !isOpened ? styles.backgroundColor : { backgroundColor: Color.white },
         ]}>
         <View style={styles.userImageStyle}>
           <Image style={styles.imageStyle} source={{ uri: userImage }} />
