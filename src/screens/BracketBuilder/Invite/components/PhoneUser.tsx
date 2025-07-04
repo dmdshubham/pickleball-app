@@ -4,6 +4,9 @@ import React from 'react';
 import { View } from 'react-native';
 import { phoneUserStyles } from './style';
 import { PhoneUserProps } from './types';
+import TouchableOpacity from '@components/Touchable';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { VerticalDotsIcon } from '@assets/images';
 
 const PhoneUser: React.FC<PhoneUserProps> = ({
   name,
@@ -12,7 +15,12 @@ const PhoneUser: React.FC<PhoneUserProps> = ({
   checked,
   disabled = false,
   onToggle,
+  isManageInvites = false,
+  isShowCheck = true,
+  handleThreeDotPress,
+  ...props
 }) => {
+  const { theme } = useTheme();
   return (
     <View style={phoneUserStyles.container}>
       <View style={phoneUserStyles.infoSection}>
@@ -22,11 +30,28 @@ const PhoneUser: React.FC<PhoneUserProps> = ({
           {!phone && email && (
             <Text content={email} style={phoneUserStyles.emailText} />
           )}
+          {isManageInvites && (
+            <Text content={'Phone Contact'} style={phoneUserStyles.labelText} />
+          )}
         </View>
       </View>
-      <View style={phoneUserStyles.checkboxSection}>
-        <RNCheckBox intialState={checked} value={checked} callBack={onToggle} />
-      </View>
+      {isManageInvites && (
+        <TouchableOpacity
+          onPress={() => handleThreeDotPress(props.uuid)}
+          style={phoneUserStyles.moreOptions}>
+          <VerticalDotsIcon pathFill={theme.colors.tabIconColor} />
+        </TouchableOpacity>
+      )}
+
+      {isShowCheck && (
+        <View style={phoneUserStyles.checkboxSection}>
+          <RNCheckBox
+            intialState={checked}
+            value={checked}
+            callBack={onToggle}
+          />
+        </View>
+      )}
     </View>
   );
 };

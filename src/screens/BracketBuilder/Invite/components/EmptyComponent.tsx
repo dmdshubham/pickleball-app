@@ -5,6 +5,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import { rf } from '@utils/commonUtils';
 import { View } from 'react-native';
 import { createStyles } from '../Players/styles';
+import NoInviteIcon from '@assets/images/noInviteIcon';
 
 const EmptyListComponent = ({ text }: { text: string }) => {
   const { theme } = useTheme();
@@ -12,7 +13,7 @@ const EmptyListComponent = ({ text }: { text: string }) => {
 
   return (
     <View style={friendListStyles.listEmptyContainer}>
-      <NoCourtIcon />
+      <NoInviteIcon />
       <Text
         fontFamily={Fonts.workSansMedium}
         fontSize={rf(FontSizes.fontMedium1)}

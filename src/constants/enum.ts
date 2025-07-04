@@ -23,3 +23,8 @@ export enum DROP_DOWN_POSITIONS {
   BOTTOM = 'bottom',
   TOP = 'top',
 }
+  
+export enum MANAGE_INVITES_TABS {
+  PICKLEBALL = 'pickleball',
+  PHONE = 'phone',
+}

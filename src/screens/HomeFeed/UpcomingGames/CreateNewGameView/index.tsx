@@ -7,7 +7,7 @@ import { createStyles } from './styles';
 import PluCircleIcon from '@assets/images/plusCircleIcon';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { navigate } from '@utils/navUtils';
-import { SCRAMBLE_BASIC_INFO } from '@constants/screens';
+import { GAME_TIER, SCRAMBLE_BASIC_INFO } from '@constants/screens';
 
 const CreateNewGameView = () => {
   const { theme } = useTheme();
