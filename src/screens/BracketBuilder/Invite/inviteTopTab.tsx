@@ -20,13 +20,16 @@ import { TouchableOpacity, View } from 'react-native';
 import InviteFriends from './Friends';
 import InviteGroups from './Groups';
 import InvitePlayers from './Players';
-import { styles } from './style';
+import { createStyles } from './style';
 import { TabBarProps, UserTopTabProps } from './types';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const Tab = createMaterialTopTabNavigator();
 
 const TabItem = ({ route, index, isFocused, onPress, label }: TabBarProps) => {
   const labelColor = isFocused ? Color.white : Color.aquaMarine1;
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <TouchableOpacity
       key={index}
@@ -55,7 +58,8 @@ const MyTabBar = ({
   navigation,
 }: MaterialTopTabBarProps) => {
   const userProps = useUserTrackingProps();
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const handlePress = (route: any, index: number, isFocused: boolean) => {
     const event = navigation.emit({
       type: ChatType.TAB_PRESS,

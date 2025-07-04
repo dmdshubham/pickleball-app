@@ -9,14 +9,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: Height.height40,
     },
     listContent: {
-      paddingHorizontal: Spacing.medium1,
+      gap: Spacing.medium1,
       alignItems: Alignment.center,
     },
     card: {
       backgroundColor: theme.colors.background,
-      paddingVertical: Spacing.small4,
       paddingHorizontal: Spacing.medium4,
-      marginRight: Spacing.medium1,
       height: Height.height40,
       alignItems:  Alignment.center,
       justifyContent:  Alignment.center,

@@ -12,7 +12,7 @@ import {
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 
-export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+export const createStylesLocal = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     centeredView: {
       flex: Dimension.xxxxSmall2,

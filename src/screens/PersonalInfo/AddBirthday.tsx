@@ -28,6 +28,8 @@ const AddBirthday = ({
   editProfile,
   setIsChecked,
   error,
+  isCheckVisible = true,
+  allYears = years,
 }: AddBirthdayProps) => {
   const handleAgeChange = (calculatedAge: React.SetStateAction<null>) => {
     setAge(calculatedAge);
@@ -75,7 +77,7 @@ const AddBirthday = ({
         </View>
         <View style={styles.width30}>
           <CustomeDropDown
-            data={years}
+            data={allYears}
             value={year}
             setValue={setYear}
             dropDownStyle={styles.dropDownStyle}
@@ -92,27 +94,31 @@ const AddBirthday = ({
         </View>
       )}
 
-      <View style={styles.checkBoxView}>
-        <TouchableOpacity
-          activeOpacity={1}
-          onPress={() => setIsChecked(!isChecked)}
-          style={[
-            styles.check,
-            editProfile ? { height: 16, width: 16, borderRadius: 5 } : null,
+      {isCheckVisible ? (
+        <View style={styles.checkBoxView}>
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={() => setIsChecked(!isChecked)}
+            style={[
+              styles.check,
+              editProfile ? { height: 16, width: 16, borderRadius: 5 } : null,
 
-            {
-              borderColor: isChecked ? theme.colors.linkColor : Color.lightGrey,
-            },
-          ]}>
-          {isChecked ? (
-            <CheckYello editProfile color={theme.colors.linkColor} />
-          ) : null}
-        </TouchableOpacity>
-        <Text
-          content={'Labels.myAccount.showAgeToPublic'}
-          style={globalStyles.secondaryText}
-        />
-      </View>
+              {
+                borderColor: isChecked
+                  ? theme.colors.linkColor
+                  : Color.lightGrey,
+              },
+            ]}>
+            {isChecked ? (
+              <CheckYello editProfile color={theme.colors.linkColor} />
+            ) : null}
+          </TouchableOpacity>
+          <Text
+            content={'Labels.myAccount.showAgeToPublic'}
+            style={globalStyles.secondaryText}
+          />
+        </View>
+      ) : null}
     </View>
   );
 };

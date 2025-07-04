@@ -4,7 +4,6 @@ import moment from 'moment';
 import { Calendar, DateData } from 'react-native-calendars';
 import { t } from 'i18next';
 import TimePicker from '@react-native-community/datetimepicker';
-
 import { CrossIcon } from '@assets/images';
 import ModalView from '@components/ModalView';
 import {
@@ -32,6 +31,7 @@ const CalendarDateSelectModal = ({
   minDate,
   maxDate,
   markedDates,
+  theme: propTheme,
   onDayPress,
   initialDate,
   isTimeSelect,
@@ -131,7 +131,7 @@ const CalendarDateSelectModal = ({
                         maxDate={maxDate}
                         initialDate={initialDate}
                         markedDates={markedDates}
-                        theme={theme ? theme : CalendarThemeStyle}
+                        theme={propTheme ? propTheme : CalendarThemeStyle}
                       />
                     )}
                     {isiOS && isTimeSelect && showTimePicker ? (

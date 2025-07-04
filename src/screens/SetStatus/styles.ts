@@ -18,7 +18,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
     container: {
       backgroundColor: theme.colors.buttonText,
       flexGrow: Spacing.xSmall1,
-      paddingHorizontal: Spacing.large2,
+      paddingHorizontal: Spacing.medium4,
     },
     mainContainer: {
       backgroundColor: theme.colors.buttonText,

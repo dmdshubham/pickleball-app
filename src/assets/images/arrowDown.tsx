@@ -2,6 +2,7 @@ import * as React from 'react';
 import Svg, { Path, SvgProps } from 'react-native-svg';
 
 function ArrowDown(props: SvgProps) {
+  const { color = '#fff' } = props;
   return (
     <Svg
       width={16}
@@ -12,7 +13,7 @@ function ArrowDown(props: SvgProps) {
       {...props}>
       <Path
         d="M4 6l4 4 4-4"
-        stroke={props?.color ?? '#fff'}
+        stroke={color}
         strokeWidth={1.66667}
         strokeLinecap="round"
         strokeLinejoin="round"

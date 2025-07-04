@@ -7,9 +7,10 @@ import {
   RadioUnseleted,
 } from '@assets/images';
 import Text from '@components/Text';
-import { Fonts, FontSizes } from '@constants/common';
+import { Color, Fonts, FontSizes } from '@constants/common';
 import { ListItemProps } from '../Types/types';
 import TouchableOpacity from '@components/Touchable';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ListItem = ({
   item,
@@ -17,11 +18,16 @@ const ListItem = ({
   selectedCourts,
 }: ListItemProps) => {
   const isFavorite = item?.flags?.includes('favorite');
+  const { theme } = useTheme();
   return (
     <TouchableOpacity onPress={() => handleSelectCourt(item)}>
       <View style={styles.listItemView}>
         <View style={styles.listFirstItemView}>
-          {isFavorite ? <FavouriteSelected /> : <LocBlack />}
+          {isFavorite ? (
+            <FavouriteSelected />
+          ) : (
+            <LocBlack fill={Color.lightGrey} />
+          )}
           <Text
             content={item?.court_name?.trim()}
             fontFamily={Fonts.workSansSemiBold}
@@ -32,9 +38,12 @@ const ListItem = ({
         {selectedCourts?.some(
           court => court?.location_id === item?.location_id,
         ) ? (
-          <RadioSelected />
+          <RadioSelected
+            strokColor={theme.colors.background}
+            fillColor={theme.colors.primary}
+          />
         ) : (
-          <RadioUnseleted />
+          <RadioUnseleted fillColor={theme.colors.text} />
         )}
       </View>
     </TouchableOpacity>

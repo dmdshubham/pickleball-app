@@ -10,5 +10,8 @@ export const styles = StyleSheet.create({
     flex: Dimension.xxxxSmall2,
     alignItems: Alignment.center,
   },
-  addBanner: { marginTop: Spacing.large3, marginBottom: Spacing.spacing120 },
+  addBanner: { 
+    marginTop: Spacing.large3, 
+    marginBottom: Spacing.spacing120 
+  },
 });

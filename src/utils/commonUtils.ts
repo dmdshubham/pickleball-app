@@ -635,6 +635,7 @@ export const regex = {
   skillReplace: /[^0-9.]/g,
   onlyNumber: /[^0-9]/g,
   removeSpaces: /\s+/g,
+  formatContact: /[\s()\-]/g,
 };
 export const isValidUrl = (url: string) => {
   const urlPattern = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;

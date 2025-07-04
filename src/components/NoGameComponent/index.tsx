@@ -1,6 +1,7 @@
 import {
   ButtonRole,
   Color,
+  CountInt,
   Fonts,
   FontSizes,
   Percentages,
@@ -13,6 +14,8 @@ import { NoScheduledGame, PlusWhite } from '@assets/images';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import Button from '@components/Button';
+import { navigate } from '@utils/navUtils';
+import { SCRAMBLE_BASIC_INFO } from '@constants/screens';
 
 const NoGameComponent = ({
   noDataText,
@@ -25,8 +28,13 @@ const NoGameComponent = ({
   const globalStyles = commonStyles(theme);
 
   const createNewGame = () => {
-    
-  }
+    navigate(SCRAMBLE_BASIC_INFO, {
+      isEdit: false,
+      gameFormatId: '',
+      routeFrom: '',
+      bracket_format_id: CountInt.count4,
+    });
+  };
   return (
     <View
       style={[globalStyles.cardBorder, globalStyles.cardStyle, styles.noData]}>

@@ -1,41 +1,31 @@
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
-import Text from '@components/Text';
-import {
-  Color,
-  Fonts,
-  FontSizes,
-  FontWeight,
-  Percentages,
-} from '@constants/common';
 import { Status } from '@enums/ENUM';
 import { useIsFocused } from '@react-navigation/native';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
-import { resetPickupGameInviteData } from '@redux/reducers/inviteToGameSlice';
-import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
-import { GroupProps } from '@screens/GameInvite/types';
-import React, { useEffect, useState } from 'react';
-import { FlatList, TouchableOpacity, View } from 'react-native';
-import { useDispatch } from 'react-redux';
-import { GroupsState } from '../types';
-import { styles } from './style';
-import { rf } from '@utils/commonUtils';
 import useGetMyGroups from '@redux/hooks/useGetMyGroups';
+import { resetPickupGameInviteData } from '@redux/reducers/inviteToGameSlice';
+import { GroupProps } from '@screens/GameInvite/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import React, { useEffect, useState } from 'react';
+import { FlatList, View } from 'react-native';
+import { useDispatch } from 'react-redux';
+import EmptyListComponent from '../components/EmptyComponent';
+import GroupList from '../components/Groups';
+import { GroupsState, InviteProps } from '../types';
+import Button from '@components/Button';
+import { ButtonRole, Color, Percentages } from '@constants/common';
+import { Buttons } from '@constants/labels';
+import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
+import { rf } from '@utils/commonUtils';
 
-const InviteGroups = ({
-  route,
-}: {
-  route: { params: { userId: number; gameId: string; gameDayId: string } };
-}) => {
-  const { gameId, gameDayId } = route.params;
-
+const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
   const dispatch = useDispatch();
   const [groupData, setGroupData] = useState<GroupsState>({ groups: [] });
   const { pickupGameInviteGroups, pickupGameInviteData } = useGameInvite();
   const [invitedGroupData, setInvitedGroupData] = useState({});
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
+  const [selectedGroups, setSelectedGroups] = useState<string[]>([]);
 
   const { myGroupsList, loading, getMyGroupsList } = useGetMyGroups();
   const { theme } = useTheme();
@@ -77,65 +67,30 @@ const InviteGroups = ({
     };
   }, [pickupGameInviteData, isFocused]);
 
-  const renderGroups = ({ item }: { item: GroupProps; index: number }) => {
-    return (
-      <View style={styles.container}>
-        <View style={styles.groupContainer}>
-          <OverlappingProfileCircles images={[item.group_image]} />
-          <Text
-            content={item.group_name}
-            fontSize={FontSizes.fontMedium1}
-            fontFamily={Fonts.workSansMedium}
-            style={styles.groupName}
-            numberOfLines={1}
-          />
-          <Text
-            content={'(' + item?.member_images?.length + ')'}
-            fontSize={FontSizes.fontMedium1}
-            fontFamily={Fonts.workSansMedium}
-            style={styles.groupName}
-          />
-        </View>
-        <View style={{ width: Percentages.percent25 }}>
-          {!item?.is_invited ? (
-            <TouchableOpacity
-              style={playerSearchModalStyles.inviteContainer}
-              onPress={() => handleSendInvite(item)}>
-              <Text
-                content="Invite"
-                fontSize={FontSizes.fontMedium1}
-                style={{ fontWeight: FontWeight.medium }}
-                color={Color.black}></Text>
-            </TouchableOpacity>
-          ) : (
-            <View style={playerSearchModalStyles.invitedContainer}>
-              <Text
-                content="Invited"
-                fontSize={FontSizes.fontMedium1}
-                style={{ fontWeight: FontWeight.medium }}
-                color={Color.white}></Text>
-            </View>
-          )}
-        </View>
-      </View>
+  const handleCheckBoxToggle = (groupId: string) => {
+    setSelectedGroups(
+      prev =>
+        prev.includes(groupId)
+          ? prev.filter(id => id !== groupId) // deselect if already selected
+          : [...prev, groupId], // select if not selected
     );
   };
 
-  const gameEmptyList = () => {
+  const renderGroups = ({ item }: { item: GroupProps; index: number }) => {
+    const isChecked = selectedGroups.includes(item.id);
     return (
-      <View style={styles.listEmptyContainer}>
-        <Text
-          color={Color.lightWhite}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={rf(FontSizes.fontMedium1)}
-          content="Labels.brackets.noGroupToShowYet"
-          fontWeight={FontWeight.medium}
-        />
-      </View>
+      <GroupList
+        groupImage={item.group_image}
+        groupName={item.group_name}
+        playerCount={item?.member_images?.length || 0}
+        checked={isChecked}
+        disabled={!!item?.is_invited}
+        onToggle={() => handleCheckBoxToggle(item.id)}
+      />
     );
   };
   return (
-    <View style={styles.friendsContainer}>
+    <View style={playerSearchModalStyles.friendsContainer}>
       {loading && isFocused ? (
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : null}
@@ -145,9 +100,26 @@ const InviteGroups = ({
         keyExtractor={(_, index) => index.toString()}
         scrollEnabled={true}
         renderItem={renderGroups}
-        contentContainerStyle={styles.playerList}
-        ListEmptyComponent={!loading ? gameEmptyList() : null}
+        contentContainerStyle={playerSearchModalStyles.playerList}
+        ListEmptyComponent={
+          !loading &&
+          groupData?.length === 0 && (
+            <EmptyListComponent text={'Labels.brackets.noGroupToShowYet'} />
+          )
+        }
+        ItemSeparatorComponent={() => (
+          <View style={playerSearchModalStyles.separator} />
+        )}
       />
+      <View style={playerSearchModalStyles.enableBtnContainer}>
+        <Button
+          width={Percentages.hundred}
+          title={Buttons.SAVE}
+          role={ButtonRole.primary}
+          onPress={() => {}}
+          titleStyle={{ color: Color.white }}
+        />
+      </View>
     </View>
   );
 };

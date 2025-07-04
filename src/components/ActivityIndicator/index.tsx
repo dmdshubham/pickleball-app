@@ -6,8 +6,8 @@ import {
   ViewStyle,
   Modal,
 } from 'react-native';
-import { createStyles, styles } from './styles';
-import { Color, LoaderSize } from '@constants/common';
+import { createStyle } from './styles';
+import { LoaderSize } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface Props {
@@ -26,7 +26,7 @@ const ActivityIndicatorComponent = ({
   withModal = true,
 }: Props) => {
   const { theme } = useTheme();
-  const styles = createStyles(theme);
+  const styles = createStyle(theme);
   if (!visible) {
     return null;
   }
@@ -36,7 +36,7 @@ const ActivityIndicatorComponent = ({
       <View style={[styles.container, style]}>
         <ActivityIndicator
           size={size ?? LoaderSize.Large}
-          color={color ?? Color.iris}
+          color={color ?? theme.colors.primary}
         />
       </View>
     ) : null;
