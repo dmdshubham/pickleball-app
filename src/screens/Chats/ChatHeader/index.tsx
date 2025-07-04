@@ -17,7 +17,7 @@ const ChatHeader = ({ goBack }: ChatHeaderProps) => {
       <View style={chatHeaderStyle.header}>
         <TouchableOpacity activeOpacity={Opacity.opacity8} onPress={goBack}>
           <ArrowLeft
-            color={theme.colors.primary}
+            color={theme.colors.textActive}
             style={globalStyles.marginRight12}
           />
         </TouchableOpacity>
@@ -25,7 +25,6 @@ const ChatHeader = ({ goBack }: ChatHeaderProps) => {
           content={'Labels.chatFeed.Chats'}
           fontFamily={Fonts.workSansSemiBold}
           fontSize={FontSizes.fontLarge2}
-          color={Color.white}
           style={chatHeaderStyle.marginLeft12}
         />
       </View>

@@ -23,14 +23,15 @@ import {
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { SafeAreaView, TouchableOpacity, View } from 'react-native';
-import { styles } from '../styles';
+import { SafeAreaView, View } from 'react-native';
+import { createStyles } from '../styles';
 import Header from '@components/Header';
 import { DirectChatIcon } from '@assets/images/directChatIcon';
 import Text from '@components/Text';
 import ToggleSwitch from '@components/ToggleSwitch';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import globalStyles from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -38,6 +39,8 @@ const GroupChannelListFragment = createGroupChannelListFragment({
 
 const CourtChannelList = () => {
   const { sdk } = useSendbirdChat();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const [openModal, setOpenModal] = useState<boolean>(false);
   const [muteStatus, setMuteStatus] = useState<boolean>(false);
   const [selectedChannel, setSelectedChannel] = useState<
