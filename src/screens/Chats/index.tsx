@@ -3,15 +3,18 @@ import { SafeAreaView, StatusBar, TouchableOpacity, View } from 'react-native';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import { goBack, navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import ChatHeader from './ChatHeader';
 import GroupChatIcon from '@assets/images/groupChatIcon';
 import Text from '@components/Text';
 import { RightArrow } from '@assets/images';
 import ClubsChatIcon from '@assets/images/clubsChatIcon';
 import { DirectChatIcon } from '@assets/images/directChatIcon';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ChatFeed = () => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <SafeAreaView style={styles.safeAreaContianer}>
       <StatusBar backgroundColor={Color.chineseBlack} />
@@ -24,12 +27,11 @@ const ChatFeed = () => {
           onPress={() => navigate(screens.GROUP_CHAT)}
           style={styles.chatTypeView}>
           <View style={styles.rowFlex}>
-            <GroupChatIcon />
+            <GroupChatIcon color={theme.colors.primary} />
             <Text
               content={'Labels.chatFeed.groupChats'}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
-              color={Color.white}
               style={styles.marginL10}
             />
           </View>
@@ -39,12 +41,11 @@ const ChatFeed = () => {
           onPress={() => navigate(screens.COURT_CHAT)}
           style={styles.chatTypeView}>
           <View style={styles.rowFlex}>
-            <ClubsChatIcon />
+            <ClubsChatIcon color={theme.colors.primary} />
             <Text
               content={'Labels.chatFeed.clubsCourtsChats'}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
-              color={Color.white}
               style={styles.marginL10}
             />
           </View>
@@ -54,12 +55,11 @@ const ChatFeed = () => {
           onPress={() => navigate(screens.PRIVATE_CHAT)}
           style={styles.chatTypeView}>
           <View style={styles.rowFlex}>
-            <DirectChatIcon />
+            <DirectChatIcon color={theme.colors.primary} />
             <Text
               content={'Labels.chatFeed.directChats'}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
-              color={Color.white}
               style={styles.marginL10}
             />
           </View>
