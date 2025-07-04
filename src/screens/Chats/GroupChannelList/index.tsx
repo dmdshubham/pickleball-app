@@ -17,7 +17,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { SafeAreaView, TouchableOpacity, View } from 'react-native';
-import { styles } from '../styles';
+import { createStyles } from '../styles';
 import Header from '@components/Header';
 import { DirectChatIcon } from '@assets/images/directChatIcon';
 import ToggleSwitch from '@components/ToggleSwitch';
@@ -25,6 +25,7 @@ import Text from '@components/Text';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import globalStyles from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -32,6 +33,8 @@ const GroupChannelListFragment = createGroupChannelListFragment({
 
 const GroupChannelList = () => {
   const { sdk } = useSendbirdChat();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const [openModal, setOpenModal] = useState(false);
   const [muteStatus, setMuteStatus] = useState(false);
   const [selectedChannel, setSelectedChannel] = useState<

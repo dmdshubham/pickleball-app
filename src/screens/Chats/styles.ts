@@ -1,6 +1,5 @@
 import {
   Alignment,
-  BorderRadius,
   BorderWidth,
   Color,
   Dimension,
@@ -10,72 +9,74 @@ import {
   Height,
   Spacing,
 } from '@constants/common';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
-  container: {
-    flex: Dimension.xxxxSmall2,
-    backgroundColor: Color.jetBlack,
-  },
-  chatHeaderWrapper: {
-    paddingTop: Spacing.large3,
-    paddingHorizontal: Spacing.large3,
-  },
-  safeAreaContianer: {
-    flex: Dimension.xxxxSmall2,
-    backgroundColor: Color.chineseBlack,
-  },
-  chatTypeView: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-    backgroundColor: Color.chineseBlack,
-    paddingVertical: Spacing.medium4,
-    paddingHorizontal: Spacing.medium4,
-    borderRadius: Spacing.medium4,
-    marginVertical: Spacing.small3,
-    marginHorizontal: Spacing.large2,
-    borderWidth: BorderWidth.small1,
-    borderColor: Color.raisinCharcoal,
-  },
-  rowFlex: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-  },
-  marginL10: {
-    marginLeft: Spacing.medium1,
-  },
-  headerTitle: {
-    fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontMedium1,
-    color: Color.white,
-  },
-  headerContainer: {
-    backgroundColor: Color.chineseBlack,
-  },
-  toggleContainer: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-    paddingBottom: Spacing.large3,
-    paddingHorizontal: Spacing.medium4,
-    backgroundColor: Color.jetBlack,
-  },
-  searchContainer: {
-    paddingHorizontal: Spacing.medium4,
-    paddingBottom: Spacing.xxSmall,
-    backgroundColor: Color.jetBlack,
-  },
-  searchBox: {
-    height: Height.height48,
-  },
-  searchTitle: {
-    fontFamily: Fonts.interRegular,
-    fontSize: FontSizes.fontMedium1,
-    color: Color.white,
-    marginLeft: Spacing.large2,
-  },
-  paddingTop: {
-    paddingTop: Spacing.xxSmall,
-  },
-});
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    container: {
+      flex: Dimension.xxxxSmall2,
+      backgroundColor: theme.colors.background,
+    },
+    chatHeaderWrapper: {
+      paddingTop: Spacing.large3,
+      paddingHorizontal: Spacing.large3,
+    },
+    safeAreaContianer: {
+      flex: Dimension.xxxxSmall2,
+      backgroundColor: theme.colors.background,
+    },
+    chatTypeView: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      backgroundColor: theme.colors.duprRatingBackground,
+      paddingVertical: Spacing.medium4,
+      paddingHorizontal: Spacing.medium4,
+      borderRadius: Spacing.medium4,
+      marginVertical: Spacing.small3,
+      marginHorizontal: Spacing.large2,
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.borderLine,
+    },
+    rowFlex: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    marginL10: {
+      marginLeft: Spacing.medium1,
+    },
+    headerTitle: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+      color: Color.white,
+    },
+    headerContainer: {
+      backgroundColor: Color.chineseBlack,
+    },
+    toggleContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      paddingBottom: Spacing.large3,
+      paddingHorizontal: Spacing.medium4,
+      backgroundColor: Color.jetBlack,
+    },
+    searchContainer: {
+      paddingHorizontal: Spacing.medium4,
+      paddingBottom: Spacing.xxSmall,
+      backgroundColor: Color.jetBlack,
+    },
+    searchBox: {
+      height: Height.height48,
+    },
+    searchTitle: {
+      fontFamily: Fonts.interRegular,
+      fontSize: FontSizes.fontMedium1,
+      color: Color.white,
+      marginLeft: Spacing.large2,
+    },
+    paddingTop: {
+      paddingTop: Spacing.xxSmall,
+    },
+  });

@@ -22,13 +22,14 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { SafeAreaView, View } from 'react-native';
-import { styles } from '../styles';
+import { createStyles } from '../styles';
 import Header from '@components/Header';
 import Text from '@components/Text';
 import ToggleSwitch from '@components/ToggleSwitch';
 import SearchBar from '@components/NewSearchBar';
 import useGetMyFriendsName from '@redux/hooks/useGetMyFriendsName';
 import globalStyles from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -36,6 +37,8 @@ const GroupChannelListFragment = createGroupChannelListFragment({
 
 const PrivateChannelList = () => {
   const { sdk, currentUser } = useSendbirdChat();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const [openModal, setOpenModal] = useState<boolean>(false);
   const [muteStatus, setMuteStatus] = useState<boolean>(false);
   const [selectedChannel, setSelectedChannel] = useState<
