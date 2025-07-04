@@ -7,6 +7,7 @@ import TimePicker from '@react-native-community/datetimepicker';
 import { CrossIcon } from '@assets/images';
 import ModalView from '@components/ModalView';
 import {
+  Color,
   Dimension,
   FontSizes,
   Opacity,
@@ -109,6 +110,7 @@ const CalendarDateSelectModal = ({
                     <CrossIcon
                       height={Dimension.xSmall1}
                       width={Dimension.xSmall1}
+                      color={Color.white}
                     />
                   </TouchableOpacity>
                   <View style={calendarDateStyles.calendarStyle}>
@@ -166,7 +168,7 @@ const CalendarDateSelectModal = ({
                           <Text
                             fontSize={rf(FontSizes.fontMedium1)}
                             style={calendarDateStyles.buttonTitleStyle}
-                            color={theme.colors.textActive}
+                            color={theme?.dark ? Color.white : Color.greyDark}
                             content="Buttons.CANCEL"
                           />
                         </TouchableOpacity>

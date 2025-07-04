@@ -22,7 +22,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     container: {
       flex: Spacing.xSmall1,
-      backgroundColor: Color.black,
+      backgroundColor: theme.colors.buttonText,
     },
     absoluteModalContainer: {
       height: Percentages.hundred,
@@ -33,7 +33,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     bottomSpace: {
       height: Dimension.xxxLarge1,
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
       position: Position.absolute,
       width: Percentages.hundred,
       bottom: Spacing.xxSmall,
@@ -46,13 +46,13 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     dayTxt: {
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
-      color: Color.white,
+      color: theme.colors.textActive,
       lineHeight: Height.height24,
     },
     addTimeTxt: {
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontSmall4,
-      color: Color.white,
+      color: theme.colors.textActive,
       lineHeight: Height.height20,
     },
     selectTimeHeading: {
@@ -60,14 +60,14 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginLeft: Spacing.large3,
       fontFamily: Fonts.workSansSemiBold,
       fontSize: FontSizes.fontLarge2,
-      color: Color.white,
+      color: theme.colors.textActive,
       lineHeight: Height.height32,
     },
     selectTimeSubHeading: {
       marginLeft: Spacing.large3,
       fontFamily: Fonts.interRegular,
       fontSize: FontSizes.fontMedium1,
-      color: Color.white,
+      color: theme.colors.textActive,
       lineHeight: Height.height24,
       marginBottom: Spacing.large3,
     },
@@ -75,7 +75,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginHorizontal: Spacing.large3,
       paddingVertical: Spacing.medium2,
       paddingHorizontal: Spacing.medium4,
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
       borderWidth: BorderWidth.small1,
       borderColor: Color.raisinCharcoal,
     },
