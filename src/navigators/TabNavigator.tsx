@@ -29,6 +29,7 @@ import {
   setShowSignupModal,
 } from '@redux/reducers/bottomTabActionSlice';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import ExploreNavigator from './ExploreNavigator';
 
 interface RenderIconTypeProps {
   routeName: string;
@@ -146,7 +147,7 @@ const TabNavigator = () => {
         <CurvedBottomBar.Screen
           name={BRACKET_PICKUP_PICKLEBALL}
           position={Position.right}
-          component={BracketsNavigator}
+          component={ExploreNavigator}
         />
       </CurvedBottomBar.Navigator>
       {showSignupModal ? (
