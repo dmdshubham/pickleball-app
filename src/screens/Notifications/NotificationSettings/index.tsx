@@ -7,8 +7,9 @@ import { Fonts, FontSizes, Spacing } from '@constants/common';
 import Text from '@components/Text';
 import NotificationToggle from '../components/NotificationToggle';
 import { notificationSettingsListData } from '../../../data/DummyDataList';
-import { notificationSettingStyles } from '../styles';
+import { createNotificationSettingStyles } from '../styles';
 import useNotificationPreference from '@redux/hooks/useNotificationPreference';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 export interface NotificationPreferencePayload {
   chats: boolean;
@@ -30,9 +31,12 @@ export interface NotificationSettingListProps {
 }
 
 const NotificationsSettings = () => {
-  const [settingsListData, setSettingsListData] = useState<NotificationSettingListProps[]>(
-    notificationSettingsListData
-  );
+  const { theme } = useTheme();
+  const notificationSettingStyles = createNotificationSettingStyles(theme);
+
+  const [settingsListData, setSettingsListData] = useState<
+    NotificationSettingListProps[]
+  >(notificationSettingsListData);
 
   const {
     handleUpdateNotificationPreference,
@@ -42,18 +46,16 @@ const NotificationsSettings = () => {
 
   const handleToggle = (id: number) => {
     const updatedList = settingsListData.map(item =>
-      item.id === id ? { ...item, isToggled: !item.isToggled } : item
+      item.id === id ? { ...item, isToggled: !item.isToggled } : item,
     );
 
     setSettingsListData(updatedList);
 
-    const updatedPreferences: NotificationPreferencePayload = updatedList.reduce(
-      (acc, item) => {
+    const updatedPreferences: NotificationPreferencePayload =
+      updatedList.reduce((acc, item) => {
         acc[item.key] = item.isToggled;
         return acc;
-      },
-      {} as NotificationPreferencePayload
-    );
+      }, {} as NotificationPreferencePayload);
 
     handleUpdateNotificationPreference(updatedPreferences);
   };

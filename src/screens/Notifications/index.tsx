@@ -9,7 +9,7 @@ import Reanimated, {
 } from 'react-native-reanimated';
 
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import Header from '@components/Header';
 import { goBack, navigate } from '@utils/navUtils';
 import { NotificationsType } from '@enums/ENUM';
@@ -33,6 +33,7 @@ import { NOTIFICATIONS_SETTINGS } from '@constants/screens';
 import { useDispatch, useSelector } from 'react-redux';
 import { getNotification } from './reducers/getNotificationSlice';
 import { RootState } from '@redux/store';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface NotificationType {
   date: string;
@@ -43,6 +44,8 @@ interface NotificationType {
 }
 
 const Notifications = () => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const dispatch = useDispatch();
   const [selectedTab, setSelectedTab] = useState<string>(
     NotificationsType.CURRENT,
@@ -55,7 +58,8 @@ const Notifications = () => {
     data?.forEach(item => {
       const itemDate = moment(item.created_at);
       const isToday = itemDate.isSame(moment(), DateFormat.day);
-      if (!item.isOpened) {
+
+      if (!item.is_viewed) {
         unread.push(item);
       } else if (isToday) {
         today.push(item);
@@ -90,7 +94,9 @@ const Notifications = () => {
   useEffect(() => {}, [notificationData]);
 
   const sectionNotificationData = groupNotificationsForSectionList(data.data);
-
+  const unreadCount =
+    sectionNotificationData.find(item => item.title === 'Unread')?.data
+      .length || 0;
   // Render right actions (Delete)
   const RightAction = (
     prog: SharedValue<number>,
@@ -150,7 +156,10 @@ const Notifications = () => {
         title="Buttons.BACK"
         onPressRightText={() => navigate(NOTIFICATIONS_SETTINGS)}
         rightElement={
-          <SettingIcon pathFill={Color.arcticLime} stroke={Color.arcticLime} />
+          <SettingIcon
+            pathFill={theme.colors.primary}
+            stroke={theme.colors.primary}
+          />
         }
       />
       <View style={styles.container}>
@@ -160,6 +169,7 @@ const Notifications = () => {
             title={'Buttons.CURRENT'}
             onPress={() => setSelectedTab(NotificationsType.CURRENT)}
             containerStyle={styles.tabContainerStyle}
+            count={unreadCount}
           />
           <SwitchHeaderButton
             selected={selectedTab === NotificationsType.SAVED}
@@ -176,38 +186,38 @@ const Notifications = () => {
               showsVerticalScrollIndicator={false}
               ItemSeparatorComponent={itemSeparatorComponent}
               stickySectionHeadersEnabled={false}
-              renderSectionHeader={({ section: { metadata } }) => (
-                <View style={styles.sectionHeaderStyle}>
-                  <Text
-                    content={metadata?.user_name}
-                    lineHeight={Spacing.large3}
-                    fontFamily={Fonts.workSansMedium}
-                    fontSize={FontSizes.fontMedium1}
-                  />
-                </View>
-              )}
-              renderItem={({ item, index }) => {
+              renderSectionHeader={({ section: { metadata } }) => {
                 return (
-                  <GestureHandlerRootView>
-                    <ReanimatedSwipeable
-                      friction={CountInt.count2}
-                      enableTrackpadTwoFingerGesture
-                      rightThreshold={40}
-                      leftThreshold={40}
-                      renderLeftActions={LeftAction}
-                      renderRightActions={RightAction}>
-                      <NotificationTile
-                        userImage={item.userImage}
-                        title={item.metadata.user_name}
-                        date={item.created_at}
-                        type={item.notification_type}
-                        isOpened={item.isOpened}
-                        onPressNotification={() => {}}
-                      />
-                    </ReanimatedSwipeable>
-                  </GestureHandlerRootView>
+                  <View style={styles.sectionHeaderStyle}>
+                    <Text
+                      content={sectionNotificationData[0].title}
+                      lineHeight={Spacing.large3}
+                      fontFamily={Fonts.workSansMedium}
+                      fontSize={FontSizes.fontMedium1}
+                    />
+                  </View>
                 );
               }}
+              renderItem={({ item, index }) => (
+                <GestureHandlerRootView>
+                  <ReanimatedSwipeable
+                    friction={CountInt.count2}
+                    enableTrackpadTwoFingerGesture
+                    rightThreshold={40}
+                    leftThreshold={40}
+                    renderLeftActions={LeftAction}
+                    renderRightActions={RightAction}>
+                    <NotificationTile
+                      userImage={item.userImage}
+                      title={item.metadata.user_name}
+                      date={item.created_at}
+                      type={item.notification_type}
+                      isOpened={item.is_viewed}
+                      onPressNotification={() => {}}
+                    />
+                  </ReanimatedSwipeable>
+                </GestureHandlerRootView>
+              )}
             />
           </>
         )}
