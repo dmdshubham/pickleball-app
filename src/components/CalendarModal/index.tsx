@@ -141,7 +141,7 @@ const CalendarDateSelectModal = ({
                           onChange={val => setTime(val.nativeEvent.timestamp)}
                           value={selectedDate}
                           display={PickerDisplayEnum.spinner}
-                          themeVariant={Themes.DARK}
+                          themeVariant={Themes.LIGHT}
                         />
                         <TouchableOpacity
                           onPress={() => _handleConfirmButton(time)}
@@ -167,7 +167,7 @@ const CalendarDateSelectModal = ({
                           <Text
                             fontSize={rf(FontSizes.fontMedium1)}
                             style={calendarDateStyles.buttonTitleStyle}
-                            color={Color.white}
+                            color={theme?.dark ? Color.white : Color.greyDark}
                             content="Buttons.CANCEL"
                           />
                         </TouchableOpacity>

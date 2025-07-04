@@ -13,7 +13,7 @@ import { CrossIcon } from '@assets/images';
 import Card from '@components/Card';
 import Text from '@components/Text';
 import { t } from 'i18next';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { ButtonRole, Timeout, ToastEnumType } from '@constants/common';
 import TrashIcon from '@assets/images/trashIcon';
 import TimePicker from '@screens/AddNewCourt/TimePicker';
@@ -42,8 +42,8 @@ const ProfileAvailability = ({
 
   const [days, setDays] = useState(Days);
   const { theme } = useTheme();
-
   const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   useEffect(() => {
     getData();
   }, [data]);
@@ -269,7 +269,7 @@ const ProfileAvailability = ({
               <TouchableOpacity
                 onPress={() => removeTimeSlot(item?.day, indexx, time)}
                 style={styles.trashStyle}>
-                <TrashIcon />
+                <TrashIcon color={theme.colors.primary} />
               </TouchableOpacity>
             </View>
           </View>
@@ -287,7 +287,7 @@ const ProfileAvailability = ({
       />
 
       <TouchableOpacity onPress={goBack} style={styles.crossIconStyle}>
-        <CrossIcon />
+        <CrossIcon color={theme.colors.textActive} />
       </TouchableOpacity>
       <View style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
         <Text
