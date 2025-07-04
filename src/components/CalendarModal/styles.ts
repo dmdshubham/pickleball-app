@@ -38,7 +38,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     calendarStyle: {
       borderRadius: BorderRadius.small4,
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
       padding: Spacing.small2,
       overflow: Overflow.HIDDEN,
     },
