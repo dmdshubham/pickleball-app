@@ -1,6 +1,6 @@
 import NewCalendar from '@assets/images/newCalendar';
 import Text from '@components/Text';
-import { TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { createStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
@@ -15,7 +15,10 @@ const CalendarDateComponent = ({
   const styles = createStyles(theme);
   return (
     <TouchableOpacity onPress={onPress} style={styles.container}>
-      <NewCalendar />
+      <NewCalendar
+        fill={theme.colors.borderWhite}
+        stroke={theme.colors.borderWhite}
+      />
       <Text content={date} style={styles.txt} />
     </TouchableOpacity>
   );

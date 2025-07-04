@@ -108,6 +108,7 @@ export enum Color {
   lightGrey2 = '#E9EAEB',
   backgroundDelete = '#BC1B0626',
   backgroundEdit = '#572BD626',
+  whiteSmoke ='#F5F5F5'
 }
 
 export enum POSITION {
@@ -379,6 +380,7 @@ export enum DateFormat {
   HH_mm_ss = 'HH:mm:ss',
   YYYY_MM_DD_HH_mm = 'YYYY-MM-DD HH:mm',
   DD_MMM_YYYY = 'DD MMM YYYY',
+  YYYY_DD_MMM_hh_mm_A = 'YYYY-MM-DD hh:mm A',
 }
 
 export enum Alignment {

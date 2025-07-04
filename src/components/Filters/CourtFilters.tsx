@@ -10,7 +10,7 @@ import { RootState } from '@redux/store';
 import { CourtFiltersProps } from '@apis/Types';
 import globalStyles from '@styles/globalStyles';
 import { Length, TimeInSeconds } from '../../constants/common';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
 import RNCheckBox from '@components/Checkbox';
@@ -23,10 +23,13 @@ import { useAmenities } from '@redux/hooks/useAmenities';
 import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
 import FilterHeader from './FilterHeader';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const CourtFilters = ({ handleClose }: CourtFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
   const [courtFilters, setCourtFilters] = useState(filterCourtNumber);
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const {
     sliderValue,
@@ -119,7 +122,12 @@ const CourtFilters = ({ handleClose }: CourtFiltersProps) => {
   return (
     <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
-        <View style={[globalStyles.modalView, styles.modalHeight]}>
+        <View
+          style={[
+            globalStyles.modalView,
+            styles.modalHeight,
+            styles.popupBakcground,
+          ]}>
           <FilterHeader
             handleClose={handleClose}
             clearSelections={clearSelections}

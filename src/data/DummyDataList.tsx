@@ -1154,7 +1154,7 @@ export const tournamentResults = [
 export const ScoreCardOptionsData = [
   {
     title: 'Labels.brackets.cancelGame',
-    icon: <CrossIcon color={Color.arcticLime} />,
+    icon: <CrossIcon color={Color.iris} />,
     value: 1,
   },
   {

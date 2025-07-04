@@ -12,16 +12,12 @@ import {
 } from '@constants/common';
 import {
   CalendarWithClock,
+  CrownHostIcon,
   Location_marker,
   VerticalDotsIcon,
 } from '@assets/images';
 import { GameCardItemProps } from '../../types';
 import { createStyles, createStyles2, inviteCardStyless } from '../../styles';
-import {
-  GameCardOptionsData,
-  GameCardOrganizerOptionsData,
-  OrganizerOptionsWithoutGameDay,
-} from '../../../../data/DummyDataList';
 import AbsoluteOptions from '../AbsoluteOptions';
 import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
@@ -157,25 +153,27 @@ const GameCard = ({
               style={{ marginLeft: Spacing.medium1 }}
             />
           </View>
-          {formatIcon}
+          {/* {formatIcon} */}
         </View>
-        <View style={styles.myGamePlayersRowContainer}>
-          <View style={styles.rowFlexContainer}>
-            <Players color={theme.colors.iconColor} />
-            <Text
-              fontSize={rf(FontSizes.fontSmall4)}
-              fontFamily={Fonts.interRegular}
-              content={String(players)}
-              additionalText={t('Labels.brackets.players')}
-              style={{ marginLeft: Spacing.medium1 }}
-            />
-          </View>
+        <View style={styles.rowFlexContainer}>
+          <Players color={theme.colors.iconColor} />
+          <Text
+            fontSize={rf(FontSizes.fontSmall4)}
+            fontFamily={Fonts.interRegular}
+            content={String(players)}
+            additionalText={t('Labels.brackets.players')}
+            style={{ marginLeft: Spacing.medium1 }}
+          />
+        </View>
+
+        <View style={[styles.rowFlexContainer, styles.marginTopMedium1]}>
+          <CrownHostIcon />
           <Text
             fontSize={FontSizes.fontSmall4}
             fontFamily={Fonts.interRegular}
             content={organizerName}
             color={theme.colors.primary}
-            style={{ marginLeft: Spacing.medium1 }}
+            style={styles.marginLeftMedium2}
           />
         </View>
       </View>

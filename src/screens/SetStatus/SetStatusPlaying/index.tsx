@@ -39,12 +39,14 @@ import { useFetchLocation } from '@hooks/useFetchLocation';
 import LocationDeniedView from '@components/LocationDeniedView';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition, handleGoToSetting } from '@utils/commonUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const SetStatusPlaying = ({
   onCourtSelect,
   setVisibility,
   visibility,
 }: SetStatusPlayingProps) => {
+  const { theme } = useTheme();
   const [selectedCourt, setSelectedCourt] = useState(null);
   const { status } = useSelector(
     (state: RootState) => state?.reducer?.userStatus,
@@ -126,21 +128,31 @@ const SetStatusPlaying = ({
         <Card>
           <View style={styles.listItemView}>
             <View style={styles.listFirstItemView}>
-              {isFavorite ? <FavouriteSelected /> : <LocBlack />}
+              {isFavorite ? (
+                <FavouriteSelected />
+              ) : (
+                <LocBlack
+                  fill={theme.colors.primary}
+                  color={theme.colors.background}
+                />
+              )}
               <View style={styles.width100}>
                 <Text
                   content={item?.court_name?.trim()}
                   fontFamily={Fonts.workSansMedium}
                   fontSize={FontSizes.fontSmall4}
                   lineHeight={Spacing.large2}
-                  style={styles.textStyle}
+                  style={[
+                    styles.textStyle,
+                    { color: theme.dark ? Color.white : Color.chineseBlack },
+                  ]}
                 />
                 <Text
                   content={item?.full_address}
                   fontFamily={Fonts.sfProRegular}
                   fontSize={FontSizes.fontSmall4}
                   style={styles.textStyle}
-                  color={Color.aquaMarine1}
+                  color={theme.dark ? Color.aquaMarine1 : Color.greyDim}
                 />
                 <Text
                   content={
@@ -152,14 +164,14 @@ const SetStatusPlaying = ({
                   fontFamily={Fonts.sfProRegular}
                   fontSize={FontSizes.fontSmall4}
                   style={styles.textStyle}
-                  color={Color.white}
+                  color={theme.dark ? Color.white : Color.chineseBlack}
                 />
               </View>
             </View>
             {isSelected ? (
               <RadioSelected
-                strokColor={Color.black}
-                fillColor={Color.arcticLime}
+                strokColor={theme?.dark ? Color.black : Color.white}
+                fillColor={theme.colors.primary}
               />
             ) : (
               <RadioUnseleted fillColor={Color.lightGrey} />

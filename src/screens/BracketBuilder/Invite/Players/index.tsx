@@ -28,7 +28,7 @@ import { Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
-import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
+import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { t } from 'i18next';
 import { FontWeight } from '@constants/common';
@@ -69,10 +69,13 @@ const InvitePlayers: React.FC<InviteProps> = ({
   const [rerenderFlag, setRerenderFlag] = useState(false);
   const [selectedFriends, setSelectedFriends] = useState<string[]>([]);
 
+  // const { theme } = useTheme();
+  // const styles = playerSearchModalStyles(theme);
   const { theme } = useTheme();
-  const styles = playerSearchModalStyles(theme);
   const friendListStyles = createStyles(theme);
   const [selectedPlayers, setSelectedPlayers] = useState<string[]>([]);
+
+  const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
 
   useEffect(() => {
     if (gameId) {
@@ -303,16 +306,16 @@ const InvitePlayers: React.FC<InviteProps> = ({
       {loading && isFocused && (
         <ActivityIndicatorComponent visible={loading && isFocused} />
       )}
-      <View style={styles.safeAreaStyles}>
+      <View style={playerSearchModalStyles.safeAreaStyles}>
         <View style={friendListStyles.searchContainer}>
-          <View style={styles.inputContainer}>
+          <View style={playerSearchModalStyles.inputContainer}>
             <TextInput
               allowFontScaling={false}
               onChangeText={onChangeText}
               value={searchText}
               placeholder={`${t('Labels.contacts.searchByName')}`}
               placeholderTextColor={Color.aquaMarine1}
-              style={styles.searchInput}
+              style={playerSearchModalStyles.searchInput}
               autoFocus={false}
             />
           </View>
@@ -324,7 +327,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
             <Search />
           )}
         </View>
-        <View style={styles.friendsContainer}>
+        <View style={playerSearchModalStyles.friendsContainer}>
           <FlatList
             data={filteredList}
             extraData={rerenderFlag}
@@ -335,7 +338,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
             renderItem={renderFriends}
             contentContainerStyle={{ marginBottom: 10 }}
             ListEmptyComponent={
-              <View style={styles.emptyListContainer}>
+              <View style={playerSearchModalStyles.emptyListContainer}>
                 {/* TODO we will uncomment later after json comment */}
                 {/* <Text
                   content={`${t('Labels.brackets.emptyFriendText')}`}

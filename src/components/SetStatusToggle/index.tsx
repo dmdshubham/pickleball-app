@@ -8,12 +8,15 @@ import {
   Spacing,
 } from '@constants/common';
 import { TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { useEffect, useState } from 'react';
 import { usePaywall } from '@hooks/usePaywall';
 import ToggleSwitch from '@components/ToggleSwitch';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const SetStatusToggle = ({ setVisibility, visibility }) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const [canAnyoneCanSee, setCanAnyoneCanSee] = useState<boolean>(
     visibility === CountInt.count0,
   );
@@ -63,7 +66,7 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
           style={{
             fontFamily: Fonts.sfProRegular,
             fontSize: FontSizes.fontMedium1,
-            color: Color.white,
+            color: theme.colors.text,
           }}
         />
         <ToggleSwitch
@@ -77,7 +80,7 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
           style={{
             fontFamily: Fonts.sfProRegular,
             fontSize: FontSizes.fontMedium1,
-            color: Color.white,
+            color: theme.colors.text,
           }}
         />
         <ToggleSwitch

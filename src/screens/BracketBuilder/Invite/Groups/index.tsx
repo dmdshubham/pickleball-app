@@ -12,10 +12,11 @@ import { useDispatch } from 'react-redux';
 import EmptyListComponent from '../components/EmptyComponent';
 import GroupList from '../components/Groups';
 import { GroupsState, InviteProps } from '../types';
-import { createStyles } from './style';
 import Button from '@components/Button';
 import { ButtonRole, Color, Percentages } from '@constants/common';
 import { Buttons } from '@constants/labels';
+import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
+import { rf } from '@utils/commonUtils';
 
 const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
   const dispatch = useDispatch();
@@ -26,10 +27,9 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
   const [rerenderFlag, setRerenderFlag] = useState(false);
   const [selectedGroups, setSelectedGroups] = useState<string[]>([]);
 
-  const { theme } = useTheme();
-  const styles = createStyles(theme);
-
   const { myGroupsList, loading, getMyGroupsList } = useGetMyGroups();
+  const { theme } = useTheme();
+  const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
 
   useEffect(() => {
     getMyGroupsList();
@@ -90,7 +90,7 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
     );
   };
   return (
-    <View style={styles.friendsContainer}>
+    <View style={playerSearchModalStyles.friendsContainer}>
       {loading && isFocused ? (
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : null}
@@ -100,16 +100,18 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
         keyExtractor={(_, index) => index.toString()}
         scrollEnabled={true}
         renderItem={renderGroups}
-        contentContainerStyle={styles.playerList}
+        contentContainerStyle={playerSearchModalStyles.playerList}
         ListEmptyComponent={
           !loading &&
           groupData?.length === 0 && (
             <EmptyListComponent text={'Labels.brackets.noGroupToShowYet'} />
           )
         }
-        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ItemSeparatorComponent={() => (
+          <View style={playerSearchModalStyles.separator} />
+        )}
       />
-      <View style={styles.enableBtnContainer}>
+      <View style={playerSearchModalStyles.enableBtnContainer}>
         <Button
           width={Percentages.hundred}
           title={Buttons.SAVE}

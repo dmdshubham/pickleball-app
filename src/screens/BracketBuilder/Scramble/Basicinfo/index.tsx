@@ -53,7 +53,7 @@ import { BracketCourtTypeProps } from '@screens/BracketBuilder/types';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
 import { BracketBuilderEnum, CalendarGameType } from '@enums/ENUM';
 import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import CommonAlertModal from '@components/CommonAlertModal';
@@ -141,7 +141,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [isChecked, setIsChecked] = useState(true);
   const [selectedHour, setSelectedHour] = useState(CountString.count6);
   const [selectedMinute, setSelectedMinute] = useState(CountString.count0);
-
+  const [selectedTimezoneId, setSelectedTimezoneId] = useState('');
+  const [timezoneIdentifier, setTimezoneIdentifier] = useState('');
   const { sendNewPickupGameDetails, loading } = useCreateNewPickupGame();
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
     useGetPickupGameDetails();
@@ -202,6 +203,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   useEffect(() => {
     if (pickupGameData?.pickup_game && isEdit) {
       setEventName(pickupGameData?.pickup_game?.name);
+      setSelectedTimezoneId(pickupGameData?.timezoneId);
       setMaxPlayer(
         pickupGameData?.pickup_game?.max_players == -1
           ? ''
@@ -292,12 +294,22 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       eventName &&
       selectedDate &&
       selectedStartTime &&
+      selectedTimezoneId &&
       repeatValue &&
       repeatEndValue &&
       repeatEndValue &&
       (repeatEndValue !== BracketBuilderEnum.ON_DATE ||
         (selectedEndRepeatDate && selectedEndRepeatTime))
     );
+  };
+
+  const formatTime = (date: string, time: string, timezone: string) => {
+    const localTime = moment.tz(
+      `${date} ${time}`,
+      DateFormat.YYYY_DD_MMM_hh_mm_A,
+      timezone,
+    );
+    return localTime.utc().toISOString();
   };
 
   const onClickNext = async (apiType: string) => {
@@ -329,12 +341,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     const data = {
       name: eventName,
       max_players: maxPlayer != '' ? parseInt(maxPlayer) : -1,
-      date_time_start: formatTime(selectedDate, selectedStartTime),
+      date_time_start: formatTime(
+        selectedDate,
+        selectedStartTime,
+        timezoneIdentifier,
+      ),
       repeated: repeatValue,
       end_repeated: repeatEndValue,
       end_repeated_time: formatTime(
         selectedEndRepeatDate,
         selectedEndRepeatTime,
+        timezoneIdentifier,
       ),
       system_location_id: location?.location_id ? location?.location_id : -1,
       stop_automation_prior_to_start: totalSeconds,
@@ -383,10 +400,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     setAllowInvite(false);
     setShowLocations(false);
     setLocation({});
-  };
-
-  const formatTime = (date: string, time: string) => {
-    return moment(`${date} ${time}`, 'YYYY-MM-DD hh:mm A').utc().toISOString();
   };
 
   const onPrivetToggle = async (isEnabled: boolean) => {
@@ -486,11 +499,12 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             <View style={styles.notAcceptBtnContainer}>
               {pickupGameData?.is_Delete_enabled ? (
                 <Button
-                  rightImageComponent={<DeleteTrashIcon />}
+                  rightImageComponent={
+                    <DeleteTrashIcon pathFill={theme.colors.primary} />
+                  }
                   width={Percentages.percent45}
                   title={Buttons.DELETE + ' '}
                   role={ButtonRole.transparentContainerYellow}
-                  color={Color.white}
                   onPress={() => setOpenDeleteAlert(true)}
                 />
               ) : null}
@@ -519,6 +533,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               onChangeText={value => setEventName(value)}
               placeholder={'Labels.scramble.enterEventName'}
               label={'Labels.scramble.eventName'}
+              additionalLabel={'*'}
               containerStyle={styles.innerInputStyle}
               inputStyle={styles.inputStyle}
               rightImageComponent={
@@ -541,10 +556,15 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             />
           </View>
 
-          <Text
-            content={'Labels.scramble.date'}
-            style={[styles.label, styles.marginTopLarge1]}
-          />
+          <View
+            style={[
+              styles.marginTopLarge1,
+              styles.marginBottomMedium1,
+              styles.flexRow,
+            ]}>
+            <Text content={'Labels.scramble.date'} style={[styles.label]} />
+            <Text content={'*'} style={[styles.starLabel]} />
+          </View>
           <AddBirthday
             fromYourProfile={true}
             allYears={futureYears}
@@ -573,16 +593,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             isCheckVisible={false}
           />
 
-          <Text
-            content={'Labels.scramble.time'}
-            style={[styles.label, styles.marginBottomSmall3]}
-          />
+          <View style={[styles.marginBottomSmall3, styles.flexRow]}>
+            <Text content={'Labels.scramble.time'} style={[styles.label]} />
+            <Text content={'*'} style={[styles.starLabel]} />
+          </View>
 
           <GameTimeComponent
-            selectedDate={selectedStartDate}
-            setSelectedDate={setSelectedStartDate}
             setSelectedTime={setSelectedStartTime}
             selectedTime={selectedStartTime}
+            setSelectedTimezoneId={setSelectedTimezoneId}
+            selectedTimezoneId={selectedTimezoneId}
+            setTimezoneIdentifier={setTimezoneIdentifier}
             maxDate={moment()
               .add(CountInt.count1, CalendarGameType.MONTH)
               .valueOf()}

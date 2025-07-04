@@ -3,10 +3,13 @@ import { View, TouchableOpacity } from 'react-native';
 import Text from '../../components/Text';
 import { CrossIcon } from '@assets/images';
 import { Color, FontSizes, Fonts, HitSlop } from '../../constants/common';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { FilterHeaderProps } from './types';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const FilterHeader = ({ handleClose, clearSelections }: FilterHeaderProps) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <View style={styles.topHeadingView}>
       <View style={styles.headingTitleView}>

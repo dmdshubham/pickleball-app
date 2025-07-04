@@ -33,7 +33,7 @@ import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import usePickleballSearchUser from '@redux/hooks/usePickleballSearchUser';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
-import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
+import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
@@ -55,9 +55,10 @@ const InviteFriends: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
   const [rerenderFlag, setRerenderFlag] = useState(false);
 
   const { theme } = useTheme();
-  const styles = playerSearchModalStyles(theme);
   const friendListStyles = createStyles(theme);
   const [selectedFriends, setSelectedFriends] = useState<string[]>([]);
+  const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
+
   useEffect(() => {
     if (gameId) {
       getPickupGameData(gameId);
@@ -209,16 +210,16 @@ const InviteFriends: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
   return (
     <CommonSafeAreaView style={friendListStyles.safeAreaContainer}>
       {loading && <ActivityIndicatorComponent visible={loading} />}
-      <View style={styles.safeAreaStyles}>
+      <View style={playerSearchModalStyles.safeAreaStyles}>
         <View style={friendListStyles.searchContainer}>
-          <View style={styles.inputContainer}>
+          <View style={playerSearchModalStyles.inputContainer}>
             <TextInput
               allowFontScaling={false}
               onChangeText={onChangeText}
               value={searchText}
               placeholder={`${t('Labels.brackets.searchName')}`}
               placeholderTextColor={Color.aquaMarine1}
-              style={styles.searchInput}
+              style={playerSearchModalStyles.searchInput}
               autoFocus={false}
             />
           </View>
@@ -230,7 +231,7 @@ const InviteFriends: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
             <Search />
           )}
         </View>
-        <View style={styles.friendsContainer}>
+        <View style={playerSearchModalStyles.friendsContainer}>
           <FlatList
             data={filteredList}
             extraData={rerenderFlag}

@@ -31,7 +31,6 @@ export const LeaderBoardPlayer = ({
         content={serialNumber}
         fontSize={FontSizes.fontSmall2}
         fontFamily={Fonts.sfProRegular}
-        color={Color.white}
         style={leaderBoardStyles.numberCountText}
       />
       <View>
@@ -52,7 +51,6 @@ export const LeaderBoardPlayer = ({
             numberOfLines={isDoubles ? CountInt.count1 : CountInt.count2}
             fontSize={FontSizes.fontSmall2}
             fontFamily={Fonts.workSansMedium}
-            color={Color.white}
             lineHeight={Spacing.medium4}
           />
         </View>

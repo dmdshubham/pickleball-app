@@ -203,7 +203,7 @@ const RenderSubscriptionList = ({
         {introPrice && (
           <Text
             content={`${introPrice} ${t('Labels.myAccount.subscriptionScreen.forFirstYear')}`}
-            style={globalStyles.topTabText}
+            style={styles.firstYearPriceText}
           />
         )}
         <Text
@@ -237,6 +237,7 @@ const RenderSubscriptionList = ({
             ? handleCancelSubscription()
             : handleSubscribe(packageData, activeProductId)
         }
+        titleStyle={styles.buttonStyles}
       />
     }
 

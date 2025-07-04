@@ -88,8 +88,12 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginVertical: Spacing.large4,
     },
     label: {
-      marginBottom: Spacing.medium1,
       color: theme.colors.text,
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+    },
+    starLabel: {
+      color: theme.colors.primary,
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.workSansMedium,
     },
@@ -277,5 +281,8 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     locationTextDesc: {
       width: Percentages.percent88,
+    },
+    flexRow: {
+      flexDirection: FlexDirection.row,
     },
   });

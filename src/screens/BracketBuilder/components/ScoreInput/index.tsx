@@ -2,11 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View, TextInput } from 'react-native';
 
 import { Color, CountInt, Length, Timeout } from '@constants/common';
-import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
+import { createEditableScoreCardStyles } from '@screens/BracketBuilder/styles';
 import { ScoreInputTypeProps } from '@screens/BracketBuilder/types';
 import { BracketBuilderEnum, KeyboardType } from '@enums/ENUM';
 import { t } from 'i18next';
 import { regex } from '@utils/commonUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ScoreInput = ({
   roundType,
@@ -19,9 +20,11 @@ const ScoreInput = ({
   isGameCancelled,
   selectTextOnFocus,
   isError,
-  scoreAchieved
+  scoreAchieved,
 }: ScoreInputTypeProps) => {
   const [scoreValue, setScoreValue] = useState<string>('');
+  const { theme } = useTheme();
+  const editableScoreCardStyles = createEditableScoreCardStyles(theme);
 
   useEffect(() => {
     setScoreValue(value || ''); // Initialize based on value

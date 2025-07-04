@@ -65,23 +65,23 @@ const CustomSearch = ({
   );
 
   const handleClear = async () => {
-  setInputText('');
-  setSearchText && setSearchText('');
-  setIsLocationSelected(false);
-  googlePlacesRef.current?.setAddressText('');
-  if (location?.latitude && location?.longitude) {
-    const currentLocation = {
-      geometry: {
-        location: {
-          lat: location.latitude,
-          lng: location.longitude,
+    setInputText('');
+    setSearchText && setSearchText('');
+    setIsLocationSelected(false);
+    googlePlacesRef.current?.setAddressText('');
+    if (location?.latitude && location?.longitude) {
+      const currentLocation = {
+        geometry: {
+          location: {
+            lat: location.latitude,
+            lng: location.longitude,
+          },
         },
-      },
-    };
-    handleLocationSelect(currentLocation);
-  }
-  onClearSearch && onClearSearch();
-};
+      };
+      handleLocationSelect(currentLocation);
+    }
+    onClearSearch && onClearSearch();
+  };
 
   const renderHeaderSearch = () => {
     const googlePlacesAutocomplete = (
@@ -175,13 +175,13 @@ const CustomSearch = ({
               style={styles.toggleBtnContainer}>
               {isListView ? (
                 <MapBottomImg
-                  color={theme.colors.primary}
+                  color={theme.colors.VerticalDotsIconColor}
                   width={Height.height24}
                   height={Height.height24}
                 />
               ) : (
                 <ListViewIcon
-                  color={theme.colors.primary}
+                  color={theme.colors.VerticalDotsIconColor}
                   width={Height.height24}
                   height={Height.height24}
                 />

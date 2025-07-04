@@ -41,6 +41,7 @@ interface InputProps extends TextInputProps {
   secureTextEntry?: boolean;
   keyboardType?: 'default' | 'email-address' | 'numeric' | 'phone-pad';
   label?: string;
+  additionalLabel?: string;
   error?: string;
   iconName?: string;
   handleOnPress?: () => void;
@@ -65,6 +66,7 @@ const Input = forwardRef<TextInput, InputProps>(
       secureTextEntry = false,
       keyboardType = 'default',
       label,
+      additionalLabel,
       error,
       iconName,
       handleOnPress,
@@ -92,15 +94,26 @@ const Input = forwardRef<TextInput, InputProps>(
               : styles.container,
           parentStyle,
         ]}>
-        {label && (
-          <Text
-            content={t(label)}
-            style={[
-              styles.label,
-              props?.fromEditProfile ? globalStyles.marginBottom8 : null,
-            ]}
-          />
-        )}
+        <View style={styles.rowCenter}>
+          {label && (
+            <Text
+              content={t(label)}
+              style={[
+                styles.label,
+                props?.fromEditProfile ? globalStyles.marginBottom8 : null,
+              ]}
+            />
+          )}
+          {additionalLabel && (
+            <Text
+              content={t(additionalLabel)}
+              style={[
+                styles.additionalLabel,
+                props?.fromEditProfile ? globalStyles.marginBottom8 : null,
+              ]}
+            />
+          )}
+        </View>
         {subLabel && (
           <Text
             content={t(subLabel)}
@@ -154,7 +167,7 @@ const Input = forwardRef<TextInput, InputProps>(
             {iconName && (
               <Icon
                 iconName={iconName}
-                color={theme.colors.linkColor}
+                color={theme.colors.iconColor}
                 size={IconSize.medium4}
               />
             )}
@@ -193,6 +206,12 @@ const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     label: {
       marginBottom: Spacing.small3,
       color: theme.colors.text,
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+    },
+    additionalLabel: {
+      marginBottom: Spacing.small3,
+      color: theme.colors.primary,
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.workSansMedium,
     },
@@ -238,6 +257,10 @@ const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: Color.darkBlue,
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.interSemiBold,
+    },
+    rowCenter: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
     },
   });
 

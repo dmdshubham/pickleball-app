@@ -13,7 +13,7 @@ import { CalenderMode } from '@enums/ENUM';
 import { t } from 'i18next';
 import moment from 'moment';
 import { default as React, useEffect, useState } from 'react';
-import { Alert, TouchableOpacity, View, ViewStyle } from 'react-native';
+import { Alert, TouchableOpacity, View } from 'react-native';
 import { DateData } from 'react-native-calendars';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import { createStyle } from './styles';
@@ -29,6 +29,9 @@ interface DateMonthComponentTypes {
   minimumTime: string;
   minimumDate: DateData | null;
   setSelectedTime: (val: string) => void;
+  setSelectedTimezoneId: (val: string) => void;
+  setTimezoneIdentifier: (val: string) => void;
+  selectedTimezoneId: string;
 }
 
 const GameTimeComponent = ({
@@ -36,14 +39,16 @@ const GameTimeComponent = ({
   selectedTime,
   minimumTime,
   minimumDate,
+  setSelectedTimezoneId,
+  setTimezoneIdentifier,
+  selectedTimezoneId,
 }: DateMonthComponentTypes) => {
   const { theme } = useTheme();
   const styles = createStyle(theme);
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isSelectedTime, setIsSelectedTime] = useState<Date>();
   const [allTimeZones, setAllTimeZones] = useState([]);
-  const [timezone, setTimezone] = useState('');
-  const [timezoneId, setId] = useState('');
+  const [timezone, setTimezone] = useState<string>('');
   const { lookupTimezone, getTimeZones } = useLookupTimezones();
 
   useEffect(() => {
@@ -62,11 +67,20 @@ const GameTimeComponent = ({
           }) || [],
       );
       setAllTimeZones(tempTimeZone);
+      if (selectedTimezoneId) {
+        lookupTimezone?.map(item => {
+          if (includes(selectedTimezoneId, item?.id)) {
+            setTimezone(getTimezoneString(item));
+            setSelectedTimezoneId(item?.id);
+            setTimezoneIdentifier(item?.iana_tz_identifier);
+          }
+        });
+      }
     };
     if (lookupTimezone?.length) {
       setAllTimeZone();
     }
-  }, [lookupTimezone]);
+  }, [lookupTimezone, selectedTimezoneId]);
 
   const showDatePicker = () => {
     setDatePickerVisibility(true);
@@ -96,12 +110,13 @@ const GameTimeComponent = ({
     hideDatePicker();
   };
 
-  const handleTimeZone = val => {
+  const handleTimeZone = (val: string) => {
     setTimezone && setTimezone(val);
     if (val) {
       lookupTimezone?.map(item => {
         if (includes(val, item.name)) {
-          setId(item.id);
+          setSelectedTimezoneId(item?.id);
+          setTimezoneIdentifier(item?.iana_tz_identifier);
         }
       });
     }

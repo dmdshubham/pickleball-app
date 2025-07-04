@@ -10,13 +10,12 @@ import {
   Spacing,
 } from '@constants/common';
 import { Overflow } from '@enums/ENUM';
-import { DarkTheme } from '@react-navigation/native';
-import { LightTheme } from '@styles/theme/theme';
+import { LightTheme, DarkTheme } from '@styles/theme/theme';
 import { rf, rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 import { CalendarProps } from 'react-native-calendars';
 
-export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     calendarModal: {
       backgroundColor: Color.transparentBlack80Percent,
@@ -39,7 +38,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     calendarStyle: {
       borderRadius: BorderRadius.small4,
-      backgroundColor: theme.colors.background,
+      backgroundColor: Color.chineseBlack,
       padding: Spacing.small2,
       overflow: Overflow.HIDDEN,
     },

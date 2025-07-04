@@ -52,10 +52,11 @@ import BracketCourtList from '../KingOfCourt/BracketCourtList';
 import MatchesList from '../KingOfCourt/MatchesList';
 import FinalStandings from '../FinalStandings';
 import Header from '@components/Header';
-import { styles } from './styles';
+import { createPickupGameStyles } from './styles';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import KotcDuprMatches from '../KotcDuprMatches';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const PickupCreatedGames = () => {
   const navigation = useNavigation();
@@ -70,6 +71,9 @@ const PickupCreatedGames = () => {
   } = route.params;
   const { getPickupGameData, pickupGameData, dispatch } =
     useGetPickupGameDetails();
+
+  const { theme } = useTheme();
+  const styles = createPickupGameStyles(theme);
 
   useEffect(() => {
     if (gameId) {
@@ -524,9 +528,19 @@ const PickupCreatedGames = () => {
       !isGameDayStarted &&
       !isGameOptInOrCreated
     ) {
-      return <PencilCircleIcon />;
+      return (
+        <PencilCircleIcon
+          pathStroke={theme.colors.background}
+          rectFill={theme.colors.primary}
+        />
+      );
     } else {
-      return <DetailsIcon />;
+      return (
+        <DetailsIcon
+          pathStroke={theme.colors.background}
+          rectFill={theme.colors.primary}
+        />
+      );
     }
   };
 
@@ -609,11 +623,12 @@ const PickupCreatedGames = () => {
                   gameDayId: gameDayId,
                 })
               }
-              containerStyle={
+              containerStyle={[
+                styles.tabContainer,
                 (activeTabId === BracketBuilderEnum.STATS ||
                   activeTabId === BracketBuilderEnum.FINAL) &&
-                styles.headerContainerStyle
-              }
+                  styles.headerContainerStyle,
+              ]}
               datetime={moment(activeGameDayData?.StartTime).format(
                 DateFormat.ddd_MMM_DD_h_MM_A,
               )}

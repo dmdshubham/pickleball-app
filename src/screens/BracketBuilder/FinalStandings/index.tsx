@@ -15,7 +15,7 @@ import {
   FinalStandingsDataProps,
   leaderBoardPlayerDataTypeProps,
 } from '../../../types/common';
-import { styles } from './styles';
+import { createFinalStandingsStyles } from './styles';
 import { leaderBoardStyles } from '../styles';
 import FinalStandingTable from '../components/FinalStandingTable';
 import {
@@ -38,6 +38,7 @@ import Button from '@components/Button';
 import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
 import { usePickupGames } from '@redux/hooks/usePickupGames';
 import { useGameComplete } from '../LeaderBoard/hooks/useGameComplete';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface FinalStandingsPropTypes {
   gameDayId?: string;
@@ -63,15 +64,17 @@ const TitleInfoComponent = ({
         fontSize={FontSizes.fontMedium3}
         lineHeight={Spacing.large3}
         content={titleFullForm}
-        color={Color.white}
       />
       <Text
         fontFamily={Fonts.interRegular}
         fontSize={FontSizes.fontMedium1}
         lineHeight={Spacing.large3}
         content={titleDescription}
-        color={Color.white}
-        style={isPoolDescription ? {} : styles.columnDesTextInfo}
+        style={
+          isPoolDescription
+            ? {}
+            : createFinalStandingsStyles(useTheme().theme).columnDesTextInfo
+        }
       />
     </View>
   );
@@ -102,6 +105,8 @@ const FinalStandings = ({
   const [openNewRoundModal, setOpenNewRoundModal] = useState<boolean>(false);
   const [openCompleteGameModal, setOpenCompleteGameModal] =
     useState<boolean>(false);
+  const { theme } = useTheme();
+  const styles = createFinalStandingsStyles(theme);
 
   useEffect(() => {
     if (gameDayId && isFocused) {
@@ -271,7 +276,11 @@ const FinalStandings = ({
   return (
     <View style={leaderBoardStyles.container}>
       {loading ? (
-        <ActivityIndicatorComponent withModal={false} visible={loading} />
+        <ActivityIndicatorComponent
+          style={styles.indicatorBgColor}
+          withModal={false}
+          visible={loading}
+        />
       ) : (
         <FlatList
           showsVerticalScrollIndicator={false}

@@ -65,7 +65,7 @@ const ModalView = ({
               {showBlurBackground && (
                 <BlurView
                   style={globalStyles.blurViewStyle}
-                  blurType={BlurTypeEnum.DARK}
+                  blurType={BlurTypeEnum.LIGHT}
                   blurAmount={blurValue}
                   reducedTransparencyFallbackColor={Color.white}
                 />
