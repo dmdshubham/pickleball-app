@@ -37,6 +37,7 @@ export interface AddBirthdayProps {
   isChecked: boolean;
   setIsChecked: (val: boolean) => void;
   error?: string;
+  isCheckVisible?: boolean;
 }
 
 export interface UpdateDetailProps {

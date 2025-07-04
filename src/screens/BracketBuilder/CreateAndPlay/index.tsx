@@ -72,6 +72,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { usePaywall } from '@hooks/usePaywall';
 import { GameInfoStyles } from '../GameDetails/styles';
 import { isAndroid, isiOS } from '@constants/platform';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
 
@@ -81,6 +82,7 @@ const EditableRowWithIcon = ({
   iconComponent,
   onPress,
 }: EditableRowPropTypes) => {
+  
   return (
     <>
       {label && (

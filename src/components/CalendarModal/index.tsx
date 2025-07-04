@@ -4,11 +4,9 @@ import moment from 'moment';
 import { Calendar, DateData } from 'react-native-calendars';
 import { t } from 'i18next';
 import TimePicker from '@react-native-community/datetimepicker';
-
 import { CrossIcon } from '@assets/images';
 import ModalView from '@components/ModalView';
 import {
-  Color,
   Dimension,
   FontSizes,
   Opacity,
@@ -32,6 +30,7 @@ const CalendarDateSelectModal = ({
   minDate,
   maxDate,
   markedDates,
+  theme: propTheme,
   onDayPress,
   initialDate,
   isTimeSelect,
@@ -131,7 +130,7 @@ const CalendarDateSelectModal = ({
                         maxDate={maxDate}
                         initialDate={initialDate}
                         markedDates={markedDates}
-                        theme={theme ? theme : CalendarThemeStyle}
+                        theme={propTheme ? propTheme : CalendarThemeStyle}
                       />
                     )}
                     {isiOS && isTimeSelect && showTimePicker ? (
@@ -141,7 +140,7 @@ const CalendarDateSelectModal = ({
                           onChange={val => setTime(val.nativeEvent.timestamp)}
                           value={selectedDate}
                           display={PickerDisplayEnum.spinner}
-                          themeVariant={Themes.DARK}
+                          themeVariant={Themes.LIGHT}
                         />
                         <TouchableOpacity
                           onPress={() => _handleConfirmButton(time)}
@@ -167,7 +166,7 @@ const CalendarDateSelectModal = ({
                           <Text
                             fontSize={rf(FontSizes.fontMedium1)}
                             style={calendarDateStyles.buttonTitleStyle}
-                            color={Color.white}
+                            color={theme.colors.textActive}
                             content="Buttons.CANCEL"
                           />
                         </TouchableOpacity>

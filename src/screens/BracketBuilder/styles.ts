@@ -334,12 +334,13 @@ export const createAndPlayStyles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
   },
   addLocationWrapper: {
-    backgroundColor: Color.greyDark,
-    borderRadius: BorderRadius.medium4,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    borderRadius: BorderRadius.medium2,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    paddingHorizontal: rw(Spacing.medium4),
-    paddingVertical: rw(Spacing.small4),
+    paddingHorizontal: Spacing.medium4,
+    paddingVertical: Spacing.medium1,
     marginTop: Spacing.large2,
   },
   profileEdit: {
@@ -359,7 +360,7 @@ export const createAndPlayStyles = StyleSheet.create({
   },
   valueTextWrapper: {
     flex: Spacing.xSmall1,
-    marginHorizontal: rw(Spacing.medium4),
+    marginHorizontal: rw(Spacing.medium1),
   },
   toggleOptionWrapper: {
     marginTop: rw(Spacing.large2),
@@ -857,19 +858,17 @@ export const createPlayerSearchModalStyles = (
     searchName: {
       fontSize: FontSizes.fontLarge2,
       fontWeight: FontWeight.medium,
-      color: Color.dimGray,
       fontFamily: Fonts.workSansMedium,
     },
     searchContainer: {
       height: Dimension.xLarge1,
       flexDirection: FlexDirection.row,
-      backgroundColor: Color.greyDark,
       alignItems: Alignment.center,
       paddingHorizontal: Spacing.medium2,
     },
     friendsContainer: {
-      marginHorizontal: Spacing.large2,
-      marginBottom: Spacing.medium3,
+      paddingHorizontal: Spacing.large2,
+      marginVertical: Spacing.medium3,
       flex: Dimension.xxxxSmall2,
       flexDirection: FlexDirection.column,
       justifyContent: Alignment.space_between,
@@ -883,17 +882,13 @@ export const createPlayerSearchModalStyles = (
       gap: Flex.flex1,
       flex: Spacing.xSmall1,
     },
-    username: {
-      color: Color.white,
-    },
+    username: {},
     searchUsername: {
       fontSize: FontSizes.fontMedium1,
-      color: Color.white,
       fontFamily: Fonts.workSansMedium,
     },
     userMobile: {
       fontSize: FontSizes.fontSmall4,
-      color: Color.white,
       fontFamily: Fonts.interRegular,
     },
     rattingView: {
@@ -902,21 +897,18 @@ export const createPlayerSearchModalStyles = (
     },
     rattingText: {
       fontSize: FontSizes.fontSmall4,
-      color: Color.white,
       fontFamily: Fonts.interRegular,
       marginRight: Spacing.medium2,
       lineHeight: Spacing.large2,
     },
     cityDetail: {
       fontSize: FontSizes.fontSmall4,
-      color: Color.white,
       fontFamily: Fonts.interRegular,
       lineHeight: Spacing.large2,
     },
     userItemContainer: {
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
-      alignItems: Alignment.center,
       paddingVertical: Spacing.medium2,
     },
     avatar: {
@@ -928,12 +920,9 @@ export const createPlayerSearchModalStyles = (
       height: Spacing.xxxxLarge1,
       borderRadius: BorderRadius.large50,
       marginRight: Spacing.medium1,
-      borderWidth: Thickness.small2,
-      borderColor: Color.white,
     },
     safeAreaStyles: {
       flex: Flex.flex1,
-      backgroundColor: Color.jetBlack,
     },
     subsPlayerStyle: {
       paddingRight: rw(Spacing.medium4),
@@ -944,7 +933,6 @@ export const createPlayerSearchModalStyles = (
     searchInput: {
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.interRegular,
-      color: Color.white,
       paddingVertical: Spacing.xxSmall,
     },
     emptyListContainer: {
@@ -957,7 +945,7 @@ export const createPlayerSearchModalStyles = (
     },
     blackSubstitutionStyle: {
       borderWidth: BorderWidth.small1,
-      borderColor: Color.white,
+      borderColor: theme.colors.text,
       borderRadius: BorderRadius.medium4,
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
@@ -972,6 +960,7 @@ export const createPlayerSearchModalStyles = (
     },
     imageStyle: {
       borderWidth: Thickness.small2,
+      borderColor: theme.colors.text,
       width: Spacing.xxLarge3,
       height: Spacing.xxLarge3,
       borderRadius: BorderRadius.large2,
@@ -979,7 +968,7 @@ export const createPlayerSearchModalStyles = (
       overflow: Overflow.HIDDEN,
     },
     inviteContainer: {
-      backgroundColor: Color.arcticLime,
+      backgroundColor: theme.colors.arcticLime,
       borderRadius: BorderRadius.extraLarge,
       alignItems: Alignment.center,
       paddingVertical: Spacing.small2,
@@ -988,7 +977,7 @@ export const createPlayerSearchModalStyles = (
     invitedContainer: {
       borderRadius: BorderRadius.extraLarge,
       borderWidth: BorderWidth.small1,
-      borderColor: Color.arcticLime,
+      borderColor: theme.colors.searchInputBackground,
       alignItems: Alignment.center,
       paddingVertical: Spacing.small2,
       width: Width.width76,
@@ -1015,7 +1004,7 @@ export const createPlayerSearchModalStyles = (
       width: Percentages.hundred,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
-      backgroundColor: Color.transparentBlack80Percent,
+      backgroundColor: theme.colors.transparentBlack80Percent,
       zIndex: CountInt.count1,
     },
   });

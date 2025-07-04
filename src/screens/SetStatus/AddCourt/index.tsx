@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { View } from 'react-native';
-import { styles } from './styles';
+import { createStyle } from './styles';
 import Text from '@components/Text';
 import ListItem from './ListItem';
 import { CourtListingProps } from './Types/types';
@@ -22,6 +22,7 @@ import NoLocationCourt from '@assets/images/noLocationCourt';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { handleGoToSetting } from '@utils/commonUtils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const AddCourt = ({
   handleClose,
@@ -29,6 +30,8 @@ const AddCourt = ({
   singleSelectCourt,
   selectedLocation,
 }: CourtListingProps) => {
+  const { theme } = useTheme();
+  const styles = createStyle(theme);
   const [searchText, setSearchText] = useState('');
   const [filteredData, setFilteredData] = useState([]);
   const isGuestLogin = isGuestUser();
@@ -157,7 +160,7 @@ const AddCourt = ({
                     {
                       text: t('Labels.onboarding.Add_Court'),
                       onPress: addCourtPress,
-                      style: { color: Color.arcticLime },
+                      style: { color: theme.colors.primary },
                     },
                   ]}
                   style={styles.textBottomSpace}

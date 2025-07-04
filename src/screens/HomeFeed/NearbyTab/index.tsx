@@ -43,7 +43,7 @@ import { useGameFilters } from '@redux/hooks/useGameFilters';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 
-const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
+const NearbyTab = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [location, setLocation] = useState<{
     latitude: number;
@@ -139,7 +139,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   }, [hasPermission]);
 
   useEffect(() => {
-    if (isRefreshing) {
+    //if (isRefreshing) {
       if (location?.latitude && location?.longitude) {
         fetchHomeFeedStats({
           lat: location?.latitude,
@@ -149,9 +149,9 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           radius_looking_to_play: Math.round(friendsLookingSliderValue),
         });
       }
-    }
+    //}
   }, [
-    isRefreshing,
+    //isRefreshing,
     location,
     gameSliderValue,
     courtSliderValue,

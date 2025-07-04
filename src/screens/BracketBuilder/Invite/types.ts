@@ -93,9 +93,13 @@ export interface GroupsState {
   groups: Group[];
 }
 
-
 export interface ManualInviteGameModalProps {
   isSheetVisible: boolean;
   onCloseSheet: () => void;
   shareUrl: string;
+}
+export interface InviteProps {
+  userId?: string;
+  gameId?: string;
+  gameDayId?: string;
 }
