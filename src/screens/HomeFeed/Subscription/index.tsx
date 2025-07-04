@@ -169,12 +169,16 @@ const Subscription = () => {
     <CommonSafeAreaView style={{ backgroundColor: Color.chineseBlack }}>
       <Header title={'Buttons.BACK'} goBack={goBack} />
       <View style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
-        <ScrollView nestedScrollEnabled style={styles.subContainer}>
+        <ScrollView 
+          nestedScrollEnabled 
+          style={styles.subContainer}
+          showsVerticalScrollIndicator={false}
+        >
           {activeSubscriptionData && (
             <>
               <Text
                 content={'Labels.myAccount.subscriptionScreen.YourSubscription'}
-                style={[styles.primaryText, globalStyles.marginBottom24]}
+                style={[styles.primaryText, globalStyles.marginBottom8]}
               />
               <RenderSubscriptionList
                 key={`active-${activeSubscriptionData.label}`}
@@ -190,7 +194,7 @@ const Subscription = () => {
             <>
               <Text
                 content={'Labels.myAccount.subscriptionScreen.subscriptions'}
-                style={[styles.primaryText, globalStyles.marginBottom24]}
+                style={[styles.primaryText, globalStyles.marginBottom8]}
               />
               <FlatList
                 data={subscriptionList}

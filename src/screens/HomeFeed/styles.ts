@@ -29,7 +29,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: theme.colors.homeBackground,
     },
     bottomView: {
-      height: verticalScale(Height.height120)
+      height: verticalScale(Height.height180)
     },
     stepCountView: {
       flexDirection: FlexDirection.row,
