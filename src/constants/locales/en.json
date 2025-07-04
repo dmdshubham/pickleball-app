@@ -1024,18 +1024,18 @@
       "P%": "P%",
       "WL": "W-L",
       "EA": "E-A",
-      "CPts":"C-Pts",
-      "hours":"Hours",
-      "minutes":"Minutes",
-      "date":"Date",
-      "time":"Time",
-      "WaitingList":"Waiting List",
-      "setPrivateGame":"Set to private game",
-      "StopAutomationPrior":"When to stop automation prior to start",
-      "leaveBlankUnlimited":"Leave blank for unlimited",
-      "maxPlayersOnList":"Max players on playing list",
-      "StopAutomationPriorDesc":"How many hours and minutes do you want to STOP automatically moving players from the wait list to the playing list prior to start time.",
-      "gameInfoText":"Event details appear below your invitation. Information added here will not show on the actual invitation."
+      "CPts": "C-Pts",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "date": "Date",
+      "time": "Time",
+      "WaitingList": "Waiting List",
+      "setPrivateGame": "Set to private game",
+      "StopAutomationPrior": "When to stop automation prior to start",
+      "leaveBlankUnlimited": "Leave blank for unlimited",
+      "maxPlayersOnList": "Max players on playing list",
+      "StopAutomationPriorDesc": "How many hours and minutes do you want to STOP automatically moving players from the wait list to the playing list prior to start time.",
+      "gameInfoText": "Event details appear below your invitation. Information added here will not show on the actual invitation."
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1195,7 +1195,9 @@
       "bench": "Bench",
       "leaderBoard": "Leaderboard",
       "twoPlayerRequired": "Each court must have 2 players for this game.",
-      "tierNumber": "Tier {{tierNumber}}"
+      "tierNumber": "Tier {{tierNumber}}",
+      "addPlayers": "Add players +",
+      "noPlayersFound": "No Invited Players for this Tier yet."
     },
     "toast": {
       "success": "Success",

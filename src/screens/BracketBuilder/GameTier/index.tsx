@@ -17,14 +17,18 @@ import {
 import TierInviteCard from '../components/TierInviteCard';
 import Button from '@components/Button';
 import * as screens from '@constants/screens';
+import { t } from 'i18next';
 
 const GameTier = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
-  const handleContinue = () => {
-    push(screens.BRACKET_INVITE_PLAYERS, {
+  const handleContinue = (tierNumber: string) => {
+    push(screens.MANAGE_INVITES, {
       initialTab: screens.INVITE_FRIENDS_TAB,
+      heading: t('Labels.brackets.tierNumber', {
+        tierNumber: tierNumber,
+      }),
     });
   };
   return (
@@ -56,7 +60,9 @@ const GameTier = () => {
           </View>
           <TierInviteCard
             tierNumber={CountInt.count1.toString()}
-            onPressManageInvites={() => handleContinue()}
+            onPressManageInvites={() =>
+              handleContinue(CountInt.count1.toString())
+            }
             onPressInviteTime={() => {}}
             isMultipleButtons={false}
             secondText="2 Private Groups | 26 Players"
@@ -64,21 +70,27 @@ const GameTier = () => {
           />
           <TierInviteCard
             tierNumber={CountInt.count2.toString()}
-            onPressManageInvites={() => handleContinue()}
+            onPressManageInvites={() =>
+              handleContinue(CountInt.count2.toString())
+            }
             onPressInviteTime={() => {}}
             firstText="2 hours 30 minutes Prior to Start"
             secondText="1 Private Groups | 26 Players"
           />
           <TierInviteCard
             tierNumber={CountInt.count3.toString()}
-            onPressManageInvites={() => handleContinue()}
+            onPressManageInvites={() =>
+              handleContinue(CountInt.count3.toString())
+            }
             onPressInviteTime={() => {}}
             firstText="1 hours 0 minutes Prior to Start"
             secondText="0 Private Groups | 5 Players"
           />
           <TierInviteCard
             tierNumber={CountInt.count4.toString()}
-            onPressManageInvites={() => handleContinue()}
+            onPressManageInvites={() =>
+              handleContinue(CountInt.count4.toString())
+            }
             onPressInviteTime={() => {}}
             secondText="Edit this list and have a tier ready to use for game invites"
             isMultipleButtons={false}

@@ -106,6 +106,8 @@ export enum Color {
   lightBlack = '#1A1A1A',
   mediumBlack = '#181D27',
   lightGrey2 = '#E9EAEB',
+  backgroundDelete = '#BC1B0626',
+  backgroundEdit = '#572BD626',
   whiteSmoke ='#F5F5F5'
 }
 
@@ -521,6 +523,7 @@ export enum Width {
   width50 = 50,
   width60 = 60,
   width76 = 76,
+  width80 = 80,
   width87 = 87,
   width120 = 120,
   width180 = 180,
