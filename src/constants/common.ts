@@ -106,7 +106,11 @@ export enum Color {
   lightBlack = '#1A1A1A',
   mediumBlack = '#181D27',
   lightGrey2 = '#E9EAEB',
-  whiteSmoke ='#F5F5F5'
+  whiteSmoke ='#F5F5F5',
+  tomatoRed ='#F04438',
+  lightRose = '#FEF3F2',
+  deepGreen = '#079455',
+  paleMintGreen ='#ECFDF3'
 }
 
 export enum POSITION {

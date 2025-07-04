@@ -314,7 +314,8 @@ export interface PlayerStatusBadgeProps {
   ratings?: string;
   playerInfoStyle?: ViewProps['style'];
   playerRowContainer?: ViewProps['style'];
-  isSelected?:boolean
+  isSelected?:boolean;
+  buttonColor?: string;
 }
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
