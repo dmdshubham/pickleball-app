@@ -75,9 +75,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderWidth: Height.height1,
       borderColor: Color.textLight,
       paddingHorizontal: Spacing.medium2,
-      paddingVertical: Spacing.small4,
       borderRadius: BorderRadius.small4,
       marginRight: Spacing.small4,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.center,
     },
     host: {
       fontSize: FontSizes.fontSmall4,

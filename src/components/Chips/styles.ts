@@ -14,7 +14,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     card: {
       backgroundColor: theme.colors.background,
-      paddingVertical: Spacing.small4,
       paddingHorizontal: Spacing.medium4,
       height: Height.height40,
       alignItems:  Alignment.center,
