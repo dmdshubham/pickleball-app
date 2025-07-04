@@ -1,0 +1,110 @@
+/* eslint-disable indent */
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import Chips from '@components/Chips';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import Text from '@components/Text';
+import { Labels } from '@constants/labels';
+import { isiOS } from '@constants/platform';
+import { BehaviourType } from '@enums/ENUM';
+import { useRoute } from '@react-navigation/native';
+import { useGameInvite } from '@redux/hooks/useGameInvite';
+import { commonStyles } from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { goBack, push } from '@utils/navUtils';
+import React, { useRef, useState } from 'react';
+import { KeyboardAvoidingView, Pressable, View } from 'react-native';
+
+import Header from '@components/Header';
+import * as screens from '@constants/screens';
+import {
+  dummyManageInvites,
+  tierManageTabs,
+} from '../../../../data/DummyDataList';
+import InviteGroups from '../Groups';
+import InviteList from './InviteList';
+import { createStyles } from './style';
+import { CountInt } from '@constants/common';
+
+const ManageInvites = () => {
+  const route = useRoute();
+  const swipeableRefs = useRef<{ [key: string]: any }>({});
+
+  const [searchText, setSearchText] = useState<string>('');
+  const [selectedTab, setSelectedTab] = useState(1);
+  const onChangeText = (text: string) => {
+    setSearchText(text);
+  };
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
+
+  const { heading = Labels.common.tier1 } = route.params as {
+    heading: string;
+  };
+
+  const { loading: inviteLoading } = useGameInvite();
+
+  const handleClickTab = (item: { id: number }) => {
+    setSelectedTab(item?.id);
+  };
+  const handleAddPlayer = () => {
+    push(screens.BRACKET_INVITE_PLAYERS, {
+      initialTab: screens.INVITE_FRIENDS_TAB,
+    });
+  };
+
+  const renderScreen = () => {
+    switch (String(selectedTab)) {
+      case String(CountInt.count1):
+        return (
+          <InviteList
+            searchText={searchText}
+            setSearchText={setSearchText}
+            onChangeText={onChangeText}
+            styles={styles}
+            data={dummyManageInvites.results.invited_players}
+            swipeableRefs={swipeableRefs}
+            theme={theme}
+          />
+        );
+      case String(CountInt.count2):
+        return <InviteGroups />;
+      default:
+        return null;
+    }
+  };
+  return (
+    <CommonSafeAreaView style={styles.safeAreaContainer}>
+      {inviteLoading && (
+        <ActivityIndicatorComponent withModal={true} visible={inviteLoading} />
+      )}
+      <KeyboardAvoidingView
+        style={globalStyles.flex1}
+        behavior={isiOS ? BehaviourType.PADDING : BehaviourType.HEIGHT}>
+        <Header title="Buttons.BACK" goBack={goBack} />
+        <View style={styles.container}>
+          <View style={styles.headingContainer}>
+            <Text style={styles.headerTitle} content={heading + ' Players'} />
+            <Pressable onPress={() => handleAddPlayer()}>
+              <Text
+                style={styles.addPlayerText}
+                content={'Labels.brackets.addPlayers'}
+              />
+            </Pressable>
+          </View>
+
+          <View style={styles.headerStyle}>
+            <Chips
+              activeTab={selectedTab}
+              handleClick={handleClickTab}
+              data={tierManageTabs}
+            />
+          </View>
+          {renderScreen()}
+        </View>
+      </KeyboardAvoidingView>
+    </CommonSafeAreaView>
+  );
+};
+
+export default ManageInvites;

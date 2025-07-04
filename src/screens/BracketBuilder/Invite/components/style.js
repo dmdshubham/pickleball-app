@@ -43,7 +43,7 @@ export const phoneUserStyles = StyleSheet.create({
     alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
     paddingVertical: Spacing.medium1,
-    paddingHorizontal: Spacing.medium4,
+    paddingLeft: Spacing.medium4,
   },
   infoSection: {
     flexDirection: FlexDirection.row,
@@ -80,6 +80,13 @@ export const phoneUserStyles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     paddingHorizontal: Spacing.small4,
+  },
+  moreOptions: {
+    width: Spacing.xLarge3,
+    borderRadius: Spacing.medium4,
+    justifyContent: Alignment.flex_start,
+    alignItems: Alignment.flex_start,
+    height: Percentages.hundred,
   },
 });
 
@@ -119,5 +126,12 @@ export const pickleballUserStyles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     paddingHorizontal: Spacing.small4,
+  },
+  moreOptions: {
+    width: Spacing.xLarge3,
+    borderRadius: Spacing.medium4,
+    justifyContent: Alignment.flex_start,
+    alignItems: Alignment.flex_start,
+    height: Percentages.hundred,
   },
 });

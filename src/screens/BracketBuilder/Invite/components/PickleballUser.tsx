@@ -5,6 +5,8 @@ import React from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import { pickleballUserStyles } from './style';
 import { PickleBallUserProps } from './types';
+import { VerticalDotsIcon } from '@assets/images';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const PickleballUser: React.FC<PickleBallUserProps> = ({
   profileUrl,
@@ -18,8 +20,13 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
   disabled = false,
   onToggle,
   onPress,
+  isManageInvites = false,
+  isShowCheck = true,
+  handleThreeDotPress,
+  ...props
 }) => {
   const ratingsText = `D: ${ratingDoubles || '-'}  S: ${ratingSingles || '-'}  SS: ${ratingSkinnySingles || '-'}`;
+  const { theme } = useTheme();
   return (
     <View style={pickleballUserStyles.userItemContainer}>
       <TouchableOpacity
@@ -51,9 +58,24 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
           />
         </View>
       </TouchableOpacity>
-      <View style={pickleballUserStyles.checkboxSection}>
-        <RNCheckBox intialState={checked} value={checked} callBack={onToggle} />
-      </View>
+
+      {isManageInvites && (
+        <TouchableOpacity
+          onPress={() => handleThreeDotPress(props.uuid)}
+          style={pickleballUserStyles.moreOptions}>
+          <VerticalDotsIcon pathFill={theme.colors.tabIconColor} />
+        </TouchableOpacity>
+      )}
+
+      {isShowCheck && (
+        <View style={pickleballUserStyles.checkboxSection}>
+          <RNCheckBox
+            intialState={checked}
+            value={checked}
+            callBack={onToggle}
+          />
+        </View>
+      )}
     </View>
   );
 };
