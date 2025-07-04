@@ -18,6 +18,7 @@ import {
   Fonts,
   Opacity,
   Percentages,
+  Spacing,
   Timeout,
   ToastEnumType,
 } from '@constants/common';
@@ -226,12 +227,14 @@ const MatchesList = ({
         .then(cancelRes => {
           if (cancelRes.meta?.requestStatus === Status.FULLFILLED) {
             let successMessage = cancelRes.payload?.message;
-            ShowGlobalToast(
-              successMessage,
-              ToastEnumType.success,
-              Durations.VeryHigh,
-              ToastEnumType.modal,
-            );
+            setTimeout(() => {
+              ShowGlobalToast(
+                successMessage,
+                ToastEnumType.success,
+                Durations.VeryHigh,
+                ToastEnumType.modal,
+              );
+            }, Timeout.timeoutHalfSec);
             matchIdRef.current = '';
             matchesPools &&
               _handlePoolTabChange({
@@ -252,12 +255,15 @@ const MatchesList = ({
         .then(uncancelRes => {
           if (uncancelRes.meta?.requestStatus === Status.FULLFILLED) {
             let successMessage = uncancelRes.payload?.message;
-            ShowGlobalToast(
-              successMessage,
-              ToastEnumType.success,
-              Durations.VeryHigh,
-              ToastEnumType.modal,
-            );
+            setTimeout(() => {
+              ShowGlobalToast(
+                successMessage,
+                ToastEnumType.success,
+                Durations.VeryHigh,
+                ToastEnumType.modal,
+              );
+            }, Timeout.timeoutHalfSec);
+
             matchIdRef.current = '';
             matchesPools &&
               _handlePoolTabChange({
@@ -627,8 +633,9 @@ const MatchesList = ({
                       </View>
                     )}
                     <Text
-                      fontFamily={Fonts.sfProRegular}
-                      fontSize={FontSizes.fontSmall2}
+                      fontFamily={Fonts.interRegular}
+                      fontSize={FontSizes.fontSmall4}
+                      lineHeight={Spacing.large2}
                       style={styles.poolDesTextStyle}
                       content={t('Labels.brackets.poolMatchDescription', {
                         pool: activeRound + CountInt.count1,

@@ -1084,7 +1084,7 @@
       "completeGameDay": "Complete the game day",
       "startNewRoundAlertMessage": "All unplayed matches will be marked as cancelled. This will start a new round.",
       "completeGameDayAlertMessage": "Are you sure you want to complete game day?\n\nAll unplayed matches will be marked as cancelled. This will complete the game day.",
-      "subPlayer": "Substitute a player",
+      "subPlayer": "Sub player",
       "sub": "Sub",
       "unnamedSubstitution": "Unnamed Substitution",
       "playingText": "No players on the Playing list. Click \"Invite players\" above to add players.",

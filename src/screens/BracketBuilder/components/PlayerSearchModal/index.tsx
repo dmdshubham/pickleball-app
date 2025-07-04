@@ -37,7 +37,7 @@ import {
 } from '@constants/common';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { useIsFocused } from '@react-navigation/native';
-import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
+import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import {
   FriendsDataPropType,
   PlayerSearchModalProps,
@@ -52,6 +52,7 @@ import { AppDispatch } from '@redux/store';
 import { Status } from '@enums/ENUM';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { useFetchLocation } from '@hooks/useFetchLocation';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface SearchPlayersApiParams {
   currentPage: number;
@@ -102,6 +103,9 @@ const PlayerSearchModal = ({
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const [page, setPage] = useState<number>(CountInt.count1);
   const [totalRecords, setTotalRecords] = useState<number>(0);
+
+  const { theme } = useTheme();
+  const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
 
   useEffect(() => {
     setSearchText('');

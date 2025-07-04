@@ -624,7 +624,6 @@ const BracketPools = ({
           visible={
             loading || getDataLoading || gameDayLoading || saveSettingLoading
           }
-          color={theme.colors.iconColor}
           style={styles.indicatorBackground}
         />
       ) : (

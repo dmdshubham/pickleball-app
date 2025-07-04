@@ -36,7 +36,7 @@ const ActivityIndicatorComponent = ({
       <View style={[styles.container, style]}>
         <ActivityIndicator
           size={size ?? LoaderSize.Large}
-          color={color ?? Color.white}
+          color={color ?? Color.iris}
         />
       </View>
     ) : null;
