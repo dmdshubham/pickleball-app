@@ -1,8 +1,8 @@
 import ModalView from '@components/ModalView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import React, { useEffect, useState } from 'react';
-import { TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
-import { createStyles } from './style';
+import { TouchableWithoutFeedback, View } from 'react-native';
+import { createStylesLocal } from './style';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -22,7 +22,7 @@ import { ScanQRCode } from '@components/ScanQRCode';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { rf } from '@utils/commonUtils';
 import { t } from 'i18next';
-import { friendListStyles } from '../Players/styles';
+import { createStyles } from '../Players/styles';
 import InviteLink from '@components/InviteLink';
 import Button from '@components/Button';
 import { PickupGameLink } from '../../../../data/DummyDataList';
@@ -51,7 +51,8 @@ const QrCodeModal = ({
   shareMessage,
 }: ImagePickerProps) => {
   const { theme } = useTheme();
-  const styles = createStyles(theme);
+  const styles = createStylesLocal(theme);
+  const friendListStyles = createStyles(theme);
 
   const { getPickupGameData, pickupGameData } = useGetPickupGameDetails();
   const [showQrCode, setShowQRCode] = useState<boolean>(false);
@@ -83,9 +84,9 @@ const QrCodeModal = ({
           <View style={styles.modalView}>
             <View style={styles.uploadImages}></View>
             <View style={friendListStyles.bottomShareContainer}>
-              <InviteLink 
-                handleClose={handleClose} 
-                link={shareUrl ?? ''} 
+              <InviteLink
+                handleClose={handleClose}
+                link={shareUrl ?? ''}
                 shareMessage={shareMessage}
               />
               <View style={friendListStyles.qrButtonRowContainer}>

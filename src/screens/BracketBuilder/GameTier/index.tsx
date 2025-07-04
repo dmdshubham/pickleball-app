@@ -3,7 +3,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
 import Header from '@components/Header';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate, push } from '@utils/navUtils';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -16,11 +16,17 @@ import {
 } from '@constants/common';
 import TierInviteCard from '../components/TierInviteCard';
 import Button from '@components/Button';
+import * as screens from '@constants/screens';
 
 const GameTier = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
+  const handleContinue = () => {
+    push(screens.BRACKET_INVITE_PLAYERS, {
+      initialTab: screens.INVITE_FRIENDS_TAB,
+    });
+  };
   return (
     <CommonSafeAreaView style={styles.safeAreaStyles}>
       {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
@@ -50,7 +56,7 @@ const GameTier = () => {
           </View>
           <TierInviteCard
             tierNumber={CountInt.count1.toString()}
-            onPressManageInvites={() => {}}
+            onPressManageInvites={() => handleContinue()}
             onPressInviteTime={() => {}}
             isMultipleButtons={false}
             secondText="2 Private Groups | 26 Players"
@@ -58,21 +64,21 @@ const GameTier = () => {
           />
           <TierInviteCard
             tierNumber={CountInt.count2.toString()}
-            onPressManageInvites={() => {}}
+            onPressManageInvites={() => handleContinue()}
             onPressInviteTime={() => {}}
             firstText="2 hours 30 minutes Prior to Start"
             secondText="1 Private Groups | 26 Players"
           />
           <TierInviteCard
             tierNumber={CountInt.count3.toString()}
-            onPressManageInvites={() => {}}
+            onPressManageInvites={() => handleContinue()}
             onPressInviteTime={() => {}}
             firstText="1 hours 0 minutes Prior to Start"
             secondText="0 Private Groups | 5 Players"
           />
           <TierInviteCard
             tierNumber={CountInt.count4.toString()}
-            onPressManageInvites={() => {}}
+            onPressManageInvites={() => handleContinue()}
             onPressInviteTime={() => {}}
             secondText="Edit this list and have a tier ready to use for game invites"
             isMultipleButtons={false}

@@ -96,10 +96,12 @@ export enum Color {
   swipeGreen = '#087443',
   swipeRed = '#BC1B06',
   greyDim = '#414651',
+  blue = '#3E1A9A',
   lightThemeBorder = '#DEE0E2',
   lightThemeDivider = '#DADCDF',
   lavenderBlue = '#D3CCF0',
   purpleLight = '#E9D7FE',
+  utilGray = '#E9EAEB',
   homeBackground = '#F2F4F7',
   lightBlack = '#1A1A1A',
   mediumBlack = '#181D27',
@@ -376,6 +378,7 @@ export enum DateFormat {
   HH_mm_ss = 'HH:mm:ss',
   YYYY_MM_DD_HH_mm = 'YYYY-MM-DD HH:mm',
   DD_MMM_YYYY = 'DD MMM YYYY',
+  YYYY_DD_MMM_hh_mm_A = 'YYYY-MM-DD hh:mm A',
 }
 
 export enum Alignment {
@@ -514,6 +517,7 @@ export enum Width {
   width30 = 30,
   width35 = 35,
   width40 = 40,
+  width48 = 48,
   width50 = 50,
   width60 = 60,
   width76 = 76,
@@ -960,6 +964,8 @@ export const CountString = {
   count2: '2',
   count3: '3',
   count4: '4',
+  count5: '5',
+  count6: '6',
 };
 
 export const OpenEmailLink = {
@@ -1059,7 +1065,7 @@ export const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 export const MILLISECONDS_PER_Minute = 60 * 1000;
 
 export const HOME_CARD_WIDTH = windowWidth * 0.7;
-export const HOME_CARD_FULL_WIDTH = windowWidth - (2* Spacing.medium4);
+export const HOME_CARD_FULL_WIDTH = windowWidth - 2 * Spacing.medium4;
 
 export enum ToastEnumType {
   success = 'success',

@@ -15,7 +15,7 @@ import Text from '../Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 export interface CheckBoxProp {
-  title: string | JSX.Element;
+  title?: string | JSX.Element;
   color?: Color;
   size?: FontSizes;
   intialState: boolean;
