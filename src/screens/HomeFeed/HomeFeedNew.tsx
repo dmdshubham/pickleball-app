@@ -263,7 +263,6 @@ const HomeFeedNew = () => {
             />
             <ScrollView
               style={globalStyles.flexGrow}
-              contentContainerStyle={styles.scrollContainerStyle}
               showsVerticalScrollIndicator={false}
               // stickyHeaderIndices={[0]} // TODO: will enable if required
               refreshControl={

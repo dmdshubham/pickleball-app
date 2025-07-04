@@ -10,6 +10,7 @@ import {
   Spacing,
 } from '@constants/common';
 import { LightTheme, DarkTheme } from '@styles/theme/theme';
+import { verticalScale } from '@utils/commonUtils';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -28,7 +29,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: theme.colors.homeBackground,
     },
     bottomView: {
-      height: Height.height80,
+      height: verticalScale(Height.height120)
     },
     stepCountView: {
       flexDirection: FlexDirection.row,
@@ -74,8 +75,5 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: Percentages.percent88,
       alignSelf: Alignment.center,
       backgroundColor: Color.black,
-    },
-    scrollContainerStyle: {
-      paddingBottom: Spacing.xxxLarge4,
     },
   });
