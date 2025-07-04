@@ -851,7 +851,7 @@ export const createEditableScoreCardStyles = (
     },
   });
 
-export const playerSearchModalStyles = (
+export const createPlayerSearchModalStyles = (
   theme: typeof LightTheme | typeof DarkTheme,
 ) =>
   StyleSheet.create({
@@ -1121,42 +1121,46 @@ export const gameDayPopupStyles = StyleSheet.create({
   },
 });
 
-export const subPlayerModalStyles = StyleSheet.create({
-  subPlayerStyle: {
-    borderColor: Color.white,
-    borderWidth: BorderWidth.small1,
-    marginVertical: Spacing.xxSmall,
-  },
-  subPlayerModalHeader: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
-    paddingVertical: Spacing.large3,
-    paddingHorizontal: Spacing.medium4,
-    backgroundColor: Color.greyDark,
-    borderTopLeftRadius: BorderRadius.large2,
-    borderTopRightRadius: BorderRadius.large2,
-  },
-  childContainer: {
-    paddingHorizontal: rw(Spacing.medium4),
-    paddingVertical: rw(Spacing.xLarge2),
-    marginBottom: rh(Spacing.medium1),
-  },
-  container: {
-    paddingHorizontal: Spacing.xxSmall,
-    backgroundColor: Color.chineseBlack,
-    flex: Flex.flex0,
-    flexGrow: Flex.flex0,
-    borderTopLeftRadius: BorderRadius.large2,
-    borderTopRightRadius: BorderRadius.large2,
-  },
-  selectedPlayerStyle: {
-    borderWidth: BorderWidth.extraSmall,
-  },
-  popupHeaderCrossIcon: {
-    padding: Spacing.small2,
-  },
-});
+export const createSubPlayerModalStyles = (
+  theme: typeof LightTheme | typeof DarkTheme,
+) =>
+  StyleSheet.create({
+    subPlayerStyle: {
+      borderColor: theme.colors.primary,
+      borderWidth: BorderWidth.small1,
+      marginVertical: Spacing.xxSmall,
+    },
+    subPlayerModalHeader: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      paddingVertical: Spacing.medium2,
+      paddingHorizontal: Spacing.medium4,
+      backgroundColor: theme.colors.locationBg,
+      borderTopLeftRadius: BorderRadius.large4,
+      borderTopRightRadius: BorderRadius.large4,
+    },
+    childContainer: {
+      paddingHorizontal: rw(Spacing.medium4),
+      paddingVertical: rw(Spacing.xLarge2),
+      marginBottom: rh(Spacing.medium1),
+      backgroundColor: theme.colors.background,
+    },
+    container: {
+      paddingHorizontal: Spacing.xxSmall,
+      backgroundColor: Color.chineseBlack,
+      flex: Flex.flex0,
+      flexGrow: Flex.flex0,
+      borderTopLeftRadius: BorderRadius.large4,
+      borderTopRightRadius: BorderRadius.large4,
+    },
+    selectedPlayerStyle: {
+      borderWidth: BorderWidth.extraSmall,
+    },
+    popupHeaderCrossIcon: {
+      padding: Spacing.small2,
+    },
+  });
 
 export const leaderBoardStyles = StyleSheet.create({
   container: {

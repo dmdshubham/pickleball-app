@@ -1,8 +1,9 @@
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import Text from '@components/Text';
 import { Color, Fonts, FontSizes, Opacity, Spacing } from '@constants/common';
-import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
+import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { PlayerStatusBadgeProps } from '@screens/BracketBuilder/types';
+import { useTheme } from '@styles/theme/ThemeProvider';
 import { rf } from '@utils/commonUtils';
 import { Image, TouchableOpacity, View } from 'react-native';
 
@@ -21,9 +22,12 @@ const PlayerStatusBadge = ({
   ratings,
   playerInfoStyle,
   playerRowContainer,
+  isSelected,
 }: PlayerStatusBadgeProps) => {
   const isProfilePic = profileUrl ? { uri: profileUrl } : CHAT_USER_DEFAULT_PIC;
   const playerName = title ? title : 'Labels.brackets.unnamed';
+  const { theme } = useTheme();
+  const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
   return (
     <TouchableOpacity
       onPress={onPressPlayer}
@@ -40,7 +44,15 @@ const PlayerStatusBadge = ({
             playerRowContainer,
           ]}>
           {!isBlankSubstitution ? (
-            <View style={playerSearchModalStyles.imageStyle}>
+            <View
+              style={[
+                playerSearchModalStyles.imageStyle,
+                {
+                  borderColor: isSelected
+                    ? theme.colors.textInActive
+                    : theme.colors.borderWhite,
+                },
+              ]}>
               <Image
                 source={isProfilePic}
                 style={playerSearchModalStyles.avatar}
@@ -54,19 +66,19 @@ const PlayerStatusBadge = ({
             ]}>
             <Text
               fontSize={FontSizes.fontMedium1}
-              fontFamily={Fonts.workSansRegular}
+              fontFamily={Fonts.workSansMedium}
               content={playerName}
-              style={playerSearchModalStyles.username}
+              color={isSelected ? theme.colors.buttonText : theme.colors.text}
             />
             {!isBlankSubstitution && subTitle ? (
               <Text
                 fontSize={
                   ratings ? FontSizes.fontSmall4 : FontSizes.fontMedium1
                 }
-                fontFamily={Fonts.workSansRegular}
+                fontFamily={Fonts.workSansMedium}
                 lineHeight={Spacing.large2}
                 content={subTitle}
-                color={Color.white}
+                color={isSelected ? theme.colors.buttonText : theme.colors.text}
               />
             ) : null}
             {!isBlankSubstitution && ratings ? (
@@ -75,7 +87,7 @@ const PlayerStatusBadge = ({
                 content={ratings}
                 fontFamily={Fonts.workSansRegular}
                 lineHeight={Spacing.large2}
-                color={Color.white}
+                color={isSelected ? theme.colors.buttonText : theme.colors.text}
               />
             ) : null}
           </View>
@@ -84,9 +96,12 @@ const PlayerStatusBadge = ({
             activeOpacity={Opacity.opacity6}
             onPress={onPress && onPress}>
             <Text
-              fontSize={rf(FontSizes.fontMedium1)}
+              fontSize={FontSizes.fontMedium1}
               content={buttonTitle ?? ''}
-              style={playerSearchModalStyles.username}
+              color={
+                isSelected ? theme.colors.background : theme.colors.primary
+              }
+              fontFamily={Fonts.workSansMedium}
             />
           </TouchableOpacity>
         </View>

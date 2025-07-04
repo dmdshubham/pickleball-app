@@ -547,7 +547,7 @@ const GameDetails = () => {
       />
       <View style={GameInfoStyles.parentContainer}>
         {gameInfoLoading ? (
-          <ActivityIndicatorComponent visible={gameInfoLoading} />
+          <ActivityIndicatorComponent color={Color.iris} visible={gameInfoLoading} />
         ) : (
           <>
             {isLoading && (
