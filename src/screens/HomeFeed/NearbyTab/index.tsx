@@ -23,7 +23,6 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import GameList from '../UpcomingGames';
-import HorizontalRule from '@components/HorizontalRule';
 import AdvertiseView from '../AdvertiseView';
 import CardGrid from '../PaddleCards';
 import GameCarousel from '../CreateGameCorousal/GameCarousel';
@@ -35,10 +34,6 @@ import { Labels } from '@constants/labels';
 import HomeAdBanner from '../HomeAdBanner';
 import { isGuestUser } from '@utils/authRoles';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
-import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
-import { useGetZones } from '@redux/hooks/useGetZones';
-import { useDispatch } from 'react-redux';
-import { removeadvertiseData } from '@redux/reducers/getAdvertiseSlice';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
@@ -76,23 +71,6 @@ const NearbyTab = () => {
   const { customerInfo } = useRevenueCatHook();
   const activeSubscriptions = customerInfo?.activeSubscriptions || [];
   const isSubscribed = activeSubscriptions.length > 0;
-
-  const { getAd } = useGetAdvertise();
-  const { zonesData } = useGetZones();
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    if (zonesData?.length > 0) {
-      dispatch(removeadvertiseData());
-      getMultipleAds();
-    }
-  }, [zonesData]);
-
-  const getMultipleAds = () => {
-    zonesData.forEach(zone => {
-      getAd(zone.id);
-    });
-  };
 
   useFocusEffect(
     useCallback(() => {
