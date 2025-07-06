@@ -36,7 +36,7 @@ const NotificationToggle = ({
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
           lineHeight={Spacing.large3}
-          color={Color.white}
+          color={theme.colors.text}
           content={title}
         />
       </View>
