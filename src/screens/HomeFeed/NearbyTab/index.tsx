@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Linking, Pressable, View } from 'react-native';
+import { Linking, ScrollView, View } from 'react-native';
 import { styles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -23,7 +23,6 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import GameList from '../UpcomingGames';
-import HorizontalRule from '@components/HorizontalRule';
 import AdvertiseView from '../AdvertiseView';
 import CardGrid from '../PaddleCards';
 import GameCarousel from '../CreateGameCorousal/GameCarousel';
@@ -35,13 +34,11 @@ import { Labels } from '@constants/labels';
 import HomeAdBanner from '../HomeAdBanner';
 import { isGuestUser } from '@utils/authRoles';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
-import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
-import { useGetZones } from '@redux/hooks/useGetZones';
-import { useDispatch } from 'react-redux';
-import { removeadvertiseData } from '@redux/reducers/getAdvertiseSlice';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
+import globalStyles from '@styles/globalStyles';
+import FreeGameView from '../UpcomingGames/CreateNewGameView';
 
 const NearbyTab = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -74,23 +71,6 @@ const NearbyTab = () => {
   const { customerInfo } = useRevenueCatHook();
   const activeSubscriptions = customerInfo?.activeSubscriptions || [];
   const isSubscribed = activeSubscriptions.length > 0;
-
-  const { getAd } = useGetAdvertise();
-  const { zonesData } = useGetZones();
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    if (zonesData?.length > 0) {
-      dispatch(removeadvertiseData());
-      getMultipleAds();
-    }
-  }, [zonesData]);
-
-  const getMultipleAds = () => {
-    zonesData.forEach(zone => {
-      getAd(zone.id);
-    });
-  };
 
   useFocusEffect(
     useCallback(() => {
@@ -140,15 +120,15 @@ const NearbyTab = () => {
 
   useEffect(() => {
     //if (isRefreshing) {
-      if (location?.latitude && location?.longitude) {
-        fetchHomeFeedStats({
-          lat: location?.latitude,
-          long: location?.longitude,
-          radius_game: Math.round(gameSliderValue),
-          radius_court: calculateRadiusInMeter(courtSliderValue),
-          radius_looking_to_play: Math.round(friendsLookingSliderValue),
-        });
-      }
+    if (location?.latitude && location?.longitude) {
+      fetchHomeFeedStats({
+        lat: location?.latitude,
+        long: location?.longitude,
+        radius_game: Math.round(gameSliderValue),
+        radius_court: calculateRadiusInMeter(courtSliderValue),
+        radius_looking_to_play: Math.round(friendsLookingSliderValue),
+      });
+    }
     //}
   }, [
     //isRefreshing,
@@ -276,18 +256,18 @@ const NearbyTab = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       {loading ? (
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : (
         <>
+          <FreeGameView />
           <GameList />
-          <HorizontalRule style={styles.horizontalRule} />
+          <View style={globalStyles.marginTop16} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
           {!isSubscribed && !isGuestLogin ? <AdvertiseView /> : null}
-
           <HomeAdBanner />
-          <GameCarousel />
+          {/* <GameCarousel /> */}
           {showGuestModal ? (
             <SignUpModal handleClose={() => setShowGuestModal(false)} />
           ) : null}
@@ -304,7 +284,7 @@ const NearbyTab = () => {
       {showPermissionGranted && (
         <LocationGrantedPopup handleContinue={closeGrantedPopUp} />
       )}
-    </View>
+    </ScrollView>
   );
 };
 

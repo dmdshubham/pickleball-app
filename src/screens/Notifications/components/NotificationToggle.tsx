@@ -10,11 +10,12 @@ import {
   Percentages,
   Spacing,
 } from '@constants/common';
-import { notificationSettingStyles, styles } from '../styles';
+import { createNotificationSettingStyles } from '../styles';
 import moment from 'moment-timezone';
 import { NotificationsType } from '@enums/ENUM';
 import Button from '@components/Button';
 import ToggleSwitch from '@components/ToggleSwitch';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface NotificationToggleProps {
   title: string;
@@ -26,6 +27,8 @@ const NotificationToggle = ({
   isToggled,
   onChangeToggle,
 }: NotificationToggleProps) => {
+  const { theme } = useTheme();
+  const notificationSettingStyles = createNotificationSettingStyles(theme);
   return (
     <View style={notificationSettingStyles.notificationToggleContainer}>
       <View style={notificationSettingStyles.notificationTitleWrapper}>
@@ -33,7 +36,7 @@ const NotificationToggle = ({
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
           lineHeight={Spacing.large3}
-          color={Color.white}
+          color={theme.colors.text}
           content={title}
         />
       </View>

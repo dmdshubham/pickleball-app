@@ -56,8 +56,8 @@ const NewsList = ({ newsData, handleLoadMore }) => {
     const lessAdIndex = lesserAdCheck(index);
     return (
       <AdView
-        url={newsFeedAds[lessAdIndex]?.redirect_url}
-        imageUrl={newsFeedAds[lessAdIndex]?.image_url}
+        url={newsFeedAds[lessAdIndex]?.redirect_url ?? ""}
+        imageUrl={newsFeedAds[lessAdIndex]?.image_url ?? ""}
         imageStyle={styles.adImg}
       />
     );
@@ -89,7 +89,7 @@ const NewsList = ({ newsData, handleLoadMore }) => {
           isLargeView={isLargeView(index)}
           onNewsPress={() => openNewsDetails(item)}
         />
-        {newsFeedAds && newsFeedAds?.length && checkAdRendering(index)
+        {checkAdRendering(index)
           ? renderAdView(index)
           : null}
         {/* <NewsVideoView

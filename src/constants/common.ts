@@ -110,7 +110,10 @@ export enum Color {
   tomatoRed ='#F04438',
   lightRose = '#FEF3F2',
   deepGreen = '#079455',
-  paleMintGreen ='#ECFDF3'
+  paleMintGreen ='#ECFDF3',
+  backgroundDelete = '#BC1B0626',
+  backgroundEdit = '#572BD626',
+  lavenderBlush = '#EEE9FB',
 }
 
 export enum POSITION {
@@ -496,6 +499,7 @@ export enum Height {
   height132 = 132,
   height150 = 150,
   height170 = 170,
+  height180 = 180,
   height192 = 192,
   height200 = 200,
   height220 = 220,
@@ -525,6 +529,7 @@ export enum Width {
   width50 = 50,
   width60 = 60,
   width76 = 76,
+  width80 = 80,
   width87 = 87,
   width120 = 120,
   width180 = 180,

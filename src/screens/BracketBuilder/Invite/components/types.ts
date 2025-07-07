@@ -13,7 +13,10 @@ export interface PhoneUserProps {
   checked: boolean;
   disabled?: boolean;
   onToggle: () => void;
-}
+  isManageInvites?: boolean;
+  isShowCheck?: boolean;
+  handleThreeDotPress: (phone: string) => void;
+  }
 export interface PickleBallUserProps {
   profileUrl: string;
   name: string;
@@ -26,4 +29,7 @@ export interface PickleBallUserProps {
   disabled?: boolean;
   onToggle: () => void;
   onPress?: () => void;
+  isManageInvites?: boolean;
+  isShowCheck?: boolean;
+  handleThreeDotPress: () => void;
 }

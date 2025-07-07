@@ -38,7 +38,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     calendarStyle: {
       borderRadius: BorderRadius.small4,
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
       padding: Spacing.small2,
       overflow: Overflow.HIDDEN,
     },
@@ -56,11 +56,13 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
   });
 
-export const CalendarThemeStyle: CalendarProps['theme'] = {
-  selectedDayBackgroundColor: Color.purpleBlue,
-  arrowColor: Color.white,
-  calendarBackground: Color.chineseBlack,
-  monthTextColor: Color.white,
+export const CalendarThemeStyle = (
+  theme: typeof LightTheme | typeof DarkTheme
+) => ({
+  selectedDayBackgroundColor: theme.colors.primary,
+  arrowColor: theme.colors.primary,
+  calendarBackground: theme.colors.background,
+  monthTextColor: theme.colors.primary,
   textMonthFontWeight: FontWeight.medium,
   contentStyle: {
     borderRadius: BorderRadius.medium2,
@@ -68,9 +70,12 @@ export const CalendarThemeStyle: CalendarProps['theme'] = {
   textDayStyle: {
     fontSize: rf(FontSizes.fontMedium1),
     fontWeight: FontWeight.medium,
-    color: Color.white,
+    color: theme.colors.text,
   },
   textDisabledColor: Color.dimGray,
-  textSectionTitleColor: Color.white,
+  textSectionTitleColor: theme.colors.primary,
   textDayHeaderFontWeight: FontWeight.medium,
-};
+  backgroundColor: theme.colors.background,
+  selectedDayTextColor: theme.colors.background,
+  todayTextColor: theme.colors.primary,
+});

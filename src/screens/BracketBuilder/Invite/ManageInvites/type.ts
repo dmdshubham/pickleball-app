@@ -1,0 +1,9 @@
+export interface InviteListProps {
+  searchText: string;
+  setSearchText: (text: string) => void;
+  onChangeText: (text: string) => void;
+  styles: any;
+  data: any[];
+  swipeableRefs: React.MutableRefObject<{ [key: string]: any }>;
+  theme: any;
+};

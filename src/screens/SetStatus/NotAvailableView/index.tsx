@@ -16,30 +16,19 @@ const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
   return (
     <ScrollView style={globalStyles.flex1}>
       <View style={styles.notPlaying}>
-        {adData && adData.image_url ? (
-          <AdView
-            url={adData?.redirect_url}
-            imageUrl={adData?.image_url}
-            height={Height.height200}
-            width={Height.height300}
-          />
-        ) : (
-          <>
-            <NotPlaying />
-            <Text
-              content={'Labels.setStatus.You_Not_Looking'}
-              fontFamily={Fonts.workSansRegular}
-              fontSize={FontSizes.fontMedium1}
-              style={[
-                styles.youNotLooking,
-                !theme.dark ? { color: Color.greyDim } : null,
-              ]}
-            />
-            <View style={styles.addBanner}>
-              <HomeAdBanner />
-            </View>
-          </>
-        )}
+        <NotPlaying />
+        <Text
+          content={'Labels.setStatus.You_Not_Looking'}
+          fontFamily={Fonts.workSansRegular}
+          fontSize={FontSizes.fontMedium1}
+          style={[
+            styles.youNotLooking,
+            !theme.dark ? { color: Color.greyDim } : null,
+          ]}
+        />
+        <View style={styles.addBanner}>
+          <HomeAdBanner />
+        </View>
       </View>
     </ScrollView>
   );

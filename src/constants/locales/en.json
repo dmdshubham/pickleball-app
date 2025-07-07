@@ -133,7 +133,7 @@
     "YYYY": "0000",
     "DD": "00",
     "RATINGS": "0.0",
-    "SEARCH_COURT": "Search for a court",
+    "SEARCH_COURT": "Search for a location",
     "PLACEHOLDER_ZERO": "0",
     "SEARCH_ADDRESS": "Search address",
     "SEARCH": "Search...",
@@ -1024,18 +1024,18 @@
       "P%": "P%",
       "WL": "W-L",
       "EA": "E-A",
-      "CPts":"C-Pts",
-      "hours":"Hours",
-      "minutes":"Minutes",
-      "date":"Date",
-      "time":"Time",
-      "WaitingList":"Waiting List",
-      "setPrivateGame":"Set to private game",
-      "StopAutomationPrior":"When to stop automation prior to start",
-      "leaveBlankUnlimited":"Leave blank for unlimited",
-      "maxPlayersOnList":"Max players on playing list",
-      "StopAutomationPriorDesc":"How many hours and minutes do you want to STOP automatically moving players from the wait list to the playing list prior to start time.",
-      "gameInfoText":"Event details appear below your invitation. Information added here will not show on the actual invitation."
+      "CPts": "C-Pts",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "date": "Date",
+      "time": "Time",
+      "WaitingList": "Waiting List",
+      "setPrivateGame": "Set to private game",
+      "StopAutomationPrior": "When to stop automation prior to start",
+      "leaveBlankUnlimited": "Leave blank for unlimited",
+      "maxPlayersOnList": "Max players on playing list",
+      "StopAutomationPriorDesc": "How many hours and minutes do you want to STOP automatically moving players from the wait list to the playing list prior to start time.",
+      "gameInfoText": "Event details appear below your invitation. Information added here will not show on the actual invitation."
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1195,7 +1195,9 @@
       "bench": "Bench",
       "leaderBoard": "Leaderboard",
       "twoPlayerRequired": "Each court must have 2 players for this game.",
-      "tierNumber": "Tier {{tierNumber}}"
+      "tierNumber": "Tier {{tierNumber}}",
+      "addPlayers": "Add players +",
+      "noPlayersFound": "No Invited Players for this Tier yet."
     },
     "toast": {
       "success": "Success",
@@ -1238,7 +1240,7 @@
       "blockSuccess": "User blocked successfully.",
       "unblockSuccess": "User unblocked successfully.",
       "createPlayNowLocationRequire": "Public Create & Play Now game require a location",
-      "scheduledPickupGamesLocationRequire": "Public Scheduled Pickup Games require a location",
+      "scheduledPickupGamesLocationRequire": "Public scheduled games require a location",
       "exclamationError": "Error!",
       "exclamationSuccess": "Success!",
       "addPlayerToEnterScore": "Scores can not be entered untill all players are added.",
@@ -1374,7 +1376,8 @@
     "optOutFrommatches": "Once you opt out this player, they will be removed from the bench and will not be available for any upcoming rounds.",
     "locationSavedp1": "Would you like to add more detail information?",
     "locationSavedp2": "You can always edit details later.",
-    "locationAlertTitle": "Location Saved! "
+    "locationAlertTitle": "Location Saved! ",
+    "validFutureDate":"Please select a valid date. The date must be today or in the future."
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",
