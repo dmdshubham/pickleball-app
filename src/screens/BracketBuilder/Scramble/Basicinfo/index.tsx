@@ -487,13 +487,41 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     }
   };
 
+  const onChangeDate = (date: string) => {
+    const selectedDate = new Date(date);
+    const today = new Date();
+    selectedDate.setHours(
+      CountInt.count0,
+      CountInt.count0,
+      CountInt.count0,
+      CountInt.count0,
+    );
+    today.setHours(
+      CountInt.count0,
+      CountInt.count0,
+      CountInt.count0,
+      CountInt.count0,
+    );
+
+    if (selectedDate < today) {
+      return ShowGlobalToast(
+        'Alert.validFutureDate',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
+    } else {
+      setSelectedDate(date);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
         <ScrollView
           ref={scrollViewRef}
-          style={styles.marginBottomMedium3}
+          contentContainerStyle={styles.paddingBottomXxxxLarge2}
           showsVerticalScrollIndicator={false}>
           {isEdit ? (
             <View style={styles.notAcceptBtnContainer}>
@@ -570,7 +598,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             allYears={futureYears}
             age={age}
             setAge={setAge}
-            setDOB={setSelectedDate}
+            setDOB={date => onChangeDate(date)}
             date={date}
             month={month}
             year={year}

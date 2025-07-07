@@ -370,7 +370,7 @@ export const createAndPlayStyles = StyleSheet.create({
     paddingHorizontal: Spacing.medium4,
   },
   locationBottomSheet: {
-    height: Percentages.percent90,
+    height: Percentages.percent92,
     paddingHorizontal: Spacing.xxSmall,
   },
   willBeReplacedText: {
