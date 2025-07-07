@@ -126,4 +126,12 @@ export const createScrambleMatchStyles = (
       backgroundColor: theme.colors.cardBackground,
       marginTop: Spacing.medium4,
     },
+    outPlayerStyles: {
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.tomatoRed,
+    },
+    inPlayerStyle: {
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.deepGreen,
+    },
   });

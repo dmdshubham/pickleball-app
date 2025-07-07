@@ -23,6 +23,7 @@ const PlayerStatusBadge = ({
   playerInfoStyle,
   playerRowContainer,
   isSelected,
+  buttonColor,
 }: PlayerStatusBadgeProps) => {
   const isProfilePic = profileUrl ? { uri: profileUrl } : CHAT_USER_DEFAULT_PIC;
   const playerName = title ? title : 'Labels.brackets.unnamed';
@@ -99,7 +100,11 @@ const PlayerStatusBadge = ({
               fontSize={FontSizes.fontMedium1}
               content={buttonTitle ?? ''}
               color={
-                isSelected ? theme.colors.background : theme.colors.primary
+                buttonColor
+                  ? buttonColor
+                  : isSelected
+                    ? theme.colors.background
+                    : theme.colors.primary
               }
               fontFamily={Fonts.workSansMedium}
             />
