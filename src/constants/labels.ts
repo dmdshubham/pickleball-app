@@ -90,7 +90,7 @@ export const Placeholders = {
   YYYY: '0000',
   DD: '00',
   RATINGS: '0.0',
-  SEARCH_COURT: 'Search for a court',
+  SEARCH_COURT: 'Search for a location',
   PLACEHOLDER_ZERO: '0',
   SEARCH_ADDRESS: 'Search address',
   SEARCH: 'Search...',
