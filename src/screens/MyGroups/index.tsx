@@ -89,10 +89,6 @@ const MyGroups = () => {
         />
 
         <View style={MyGroupsStyles.searchContainer}>
-          <Text
-            content="Labels.myAccount.myGroups"
-            style={globalStyles.headingStyle}
-          />
           <SearchBar
             searchText={searchText}
             handleSearch={val => handleSearch(val)}
@@ -101,7 +97,6 @@ const MyGroups = () => {
             isNumberAccept={true}
             style={MyGroupsStyles.searchBox}
             titleStyle={MyGroupsStyles.searchTitle}
-            isLeftIcon
           />
         </View>
         <FlatList

@@ -2,10 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
 import Text from '@components/Text';
 import { DefaultUserImg } from '@assets/images';
-import {
-  MyGroupFriendListProps,
-  MyGroupFriendProps,
-} from '@components/MyGroupCard/Types';
+import { MyGroupFriendListProps } from '@components/MyGroupCard/Types';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { CountInt } from '@constants/common';
