@@ -221,7 +221,7 @@ const SetStatusPlaying = ({
                 content="Labels.setStatus.Select_Courts"
                 fontFamily={Fonts.workSansSemiBold}
                 fontSize={FontSizes.fontMedium3}
-                color={Color.white}
+                color={theme.colors.text}
                 lineHeight={Spacing.large3}
                 style={globalStyles.marginBottom11}
               />

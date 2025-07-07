@@ -132,7 +132,7 @@ const CalendarDateSelectModal = ({
                         maxDate={maxDate}
                         initialDate={initialDate}
                         markedDates={markedDates}
-                        theme={propTheme ? propTheme : CalendarThemeStyle}
+                        theme={propTheme ? propTheme : CalendarThemeStyle(theme)}
                       />
                     )}
                     {isiOS && isTimeSelect && showTimePicker ? (
