@@ -98,10 +98,10 @@ const Account = () => {
     //   icon: <SettingIcon color={theme.colors.primary} />,
     //   itemName: 'Labels.myAccount.appSettings',
     // },
-    {
-      icon: <SettingIcon color={theme.colors.primary} />,
-      itemName: 'Labels.myAccount.selectLanguage',
-    },
+    // {
+    //   icon: <SettingIcon color={theme.colors.primary} />,
+    //   itemName: 'Labels.myAccount.selectLanguage',
+    // },
   ];
 
   const updatedAccountSettingList = AccountSettingList.map(item => ({
