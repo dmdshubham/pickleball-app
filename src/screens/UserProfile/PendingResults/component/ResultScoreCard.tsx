@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View, TouchableOpacity, Image } from 'react-native';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -28,6 +28,7 @@ import { UnSelectedGrayRadio } from '@assets/images/unSelectedGrayRadio';
 import SelectedYellowRadio from '@assets/images/selectedYellowRadio';
 import { pendingResultScoreCardProps } from '@screens/UserProfile/types';
 import GreenCheckMark from '@assets/images/greenCheckMark';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const checkConfirmation = (status: string) => {
   switch (status) {
@@ -48,6 +49,9 @@ const AddPlayer = ({
   disabled = false,
   confirmed,
 }: AddPlayerProps) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   const isPlayerName =
     playerName && playerName?.length > CountInt.count1
       ? playerName
@@ -92,7 +96,8 @@ const ResultScoreCard = ({
 }: pendingResultScoreCardProps) => {
   const [openConfirmAlert, setOpenConfirmAlert] = useState<boolean>(false);
   const [openDeclineAlert, setOpenDeclineAlert] = useState<boolean>(false);
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const getWinnerCounts = (
     scores: number[][],
   ): { team1Wins: number; team2Wins: number } => {
@@ -112,7 +117,12 @@ const ResultScoreCard = ({
   const { team1Wins, team2Wins } = getWinnerCounts(scores);
 
   return (
-    <View style={[styles.cardContainer, styles.marginTopXL4]}>
+    <View
+      style={[
+        styles.cardContainer,
+        styles.marginTopXL4,
+        theme?.dark ? null : { borderColor: Color.textLight, borderWidth: 1 },
+      ]}>
       <View style={styles.mainScoreAbsoluteStyle}>
         <ScoreInput
           roundType={BracketBuilderEnum.SINGLE}
@@ -140,13 +150,13 @@ const ResultScoreCard = ({
             content={date}
             fontFamily={Fonts.workSansSemiBold}
             fontSize={FontSizes.fontMedium3}
-            color={Color.white}
+            color={theme.colors.text}
           />
           <Text
             content={time}
             fontFamily={Fonts.interRegular}
             fontSize={FontSizes.fontMedium1}
-            color={Color.white}
+            color={theme.colors.text}
           />
         </View>
       </View>
@@ -155,7 +165,7 @@ const ResultScoreCard = ({
           content={location}
           fontFamily={Fonts.interRegular}
           fontSize={FontSizes.fontMedium1}
-          color={Color.white}
+          color={theme.colors.text}
         />
       ) : null}
 
@@ -195,7 +205,11 @@ const ResultScoreCard = ({
               return (
                 <View
                   key={index}
-                  style={[styles.multipleScoreBoxStyle, styles.marginBottomS4]}>
+                  style={[
+                    styles.multipleScoreBoxStyle,
+                    styles.marginBottomS4,
+                    theme.dark ? null : { backgroundColor: Color.white },
+                  ]}>
                   <TouchableOpacity
                     activeOpacity={Opacity.opacity8}
                     disabled={true}>
@@ -297,7 +311,7 @@ const ResultScoreCard = ({
               ]}>
               {myResponseStatus ==
               PlayerConfirmationStatus.DISPUTED_CONFIRMATION_STATUS ? (
-                <SelectedYellowRadio />
+                <SelectedYellowRadio color={theme.colors.primary} />
               ) : (
                 <UnSelectedGrayRadio />
               )}
