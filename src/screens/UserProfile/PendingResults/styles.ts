@@ -19,7 +19,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       fontFamily: Fonts.workSansSemiBold,
       fontSize: FontSizes.fontMedium3,
       lineHeight: Height.height24,
-      color: Color.white,
+      color: theme.colors.text,
     },
     headText: {
       fontFamily: Fonts.workSansSemiBold,
@@ -29,7 +29,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
     descText: {
       fontFamily: Fonts.interRegular,
       fontSize: FontSizes.fontMedium1,
-      color: Color.white,
+      color: theme.colors.text,
       lineHeight: Height.height24,
       marginTop: Spacing.medium1,
     },
