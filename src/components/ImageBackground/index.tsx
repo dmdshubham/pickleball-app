@@ -11,6 +11,7 @@ interface ImageBGProps {
   image?: string;
   shadow?: number;
   startShadow?: number;
+  isWelcome?: boolean;
 }
 
 const ImageBackground = ({
@@ -18,13 +19,14 @@ const ImageBackground = ({
   image,
   shadow = Opacity.opacity10,
   startShadow = Opacity.opacity8,
+  isWelcome = false,
 }: ImageBGProps) => {
   const { theme } = useTheme();
 
   return (
     <View style={styles.container}>
       <ImageBG source={image ? image : SPLASH_IMAGE} style={styles.image}>
-        {theme.dark ? (
+        {theme.dark || !isWelcome ? (
           <LinearGradient
             colors={
               theme.dark

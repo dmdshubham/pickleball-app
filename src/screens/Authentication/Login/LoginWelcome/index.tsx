@@ -105,7 +105,8 @@ const LoginWelcome = () => {
   return (
     <ImageBackground
       image={theme?.dark ? SPLASH_IMAGE : SPLASH_IMAGE_LIGHT}
-      startShadow={theme?.dark ? Opacity.opacity5 : 0}>
+      startShadow={theme?.dark ? Opacity.opacity5 : 0}
+      isWelcome={true}>
       <View style={[styles.container]}>
         <ActivityIndicatorComponent
           visible={loading || loginLoading || ssoLoading}
