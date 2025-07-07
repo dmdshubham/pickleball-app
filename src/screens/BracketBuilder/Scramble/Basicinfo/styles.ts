@@ -159,8 +159,8 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.space_between,
       marginVertical: Spacing.medium4,
     },
-    marginBottomMedium3: {
-      marginBottom: Spacing.medium3,
+    paddingBottomXxxxLarge2: {
+      paddingBottom: Spacing.xxxxLarge2,
     },
     dropDownStyle: {
       height: Spacing.xxxLarge4,
