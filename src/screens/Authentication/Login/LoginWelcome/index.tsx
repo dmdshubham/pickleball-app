@@ -6,6 +6,7 @@ import { commonStyles } from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
 import {
   ButtonRole,
+  Color,
   Fonts,
   FontSizes,
   Height,
@@ -15,7 +16,7 @@ import {
 import { LOGIN_WELCOME } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
-import { SPLASH_IMAGE } from '../../../../assets/images';
+import { SPLASH_IMAGE, SPLASH_IMAGE_LIGHT } from '../../../../assets/images';
 import { createStyles } from './styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { guestUser } from '@redux/reducers/authRoles';
@@ -103,8 +104,8 @@ const LoginWelcome = () => {
 
   return (
     <ImageBackground
-      image={SPLASH_IMAGE}
-      startShadow={theme?.dark ? Opacity.opacity5 : Opacity.opacity10}>
+      image={theme?.dark ? SPLASH_IMAGE : SPLASH_IMAGE_LIGHT}
+      startShadow={theme?.dark ? Opacity.opacity5 : 0}>
       <View style={[styles.container]}>
         <ActivityIndicatorComponent
           visible={loading || loginLoading || ssoLoading}
@@ -114,10 +115,11 @@ const LoginWelcome = () => {
             fontFamily: Fonts.workSansSemiBold,
             fontSize: FontSizes.fontLarge2,
             lineHeight: Height.height32,
+            color: theme?.dark ? Color.black : Color.white,
           }}
           content={'Labels.authentication.Welcome_to'}
         />
-        <GameMakerLogo />
+        <GameMakerLogo color={theme?.dark ? null : Color.white} />
         <TextWrapper>
           <Text
             content={'Labels.authentication.Welcome_Note'}
@@ -126,6 +128,7 @@ const LoginWelcome = () => {
                 fontFamily: Fonts.interRegular,
                 fontSize: FontSizes.fontMedium1,
                 lineHeight: Height.height24,
+                color: theme?.dark ? Color.black : Color.white,
               },
               styles.paddingHorizontal5,
             ]}
@@ -138,7 +141,8 @@ const LoginWelcome = () => {
             width={Percentages.percent45}
             title={'Buttons.LOGIN'}
             role={ButtonRole.transparentContainerYellow}
-            color={theme.colors.text}
+            color={theme.colors.textInActive}
+            style={theme?.dark ? null : { borderColor: Color.white }}
           />
           <TextWrapper style={styles.spacing16} />
           <Button
@@ -146,7 +150,8 @@ const LoginWelcome = () => {
             width={Percentages.percent45}
             title={'Buttons.SIGN_UP'}
             role={ButtonRole.primary}
-            color={theme.colors.textActive}
+            titleStyle={theme?.dark ? null : { color: Color.iris }}
+            style={theme?.dark ? null : { backgroundColor: Color.white }}
           />
         </View>
         <TextWrapper style={styles.spacingBtns} />
@@ -155,7 +160,8 @@ const LoginWelcome = () => {
           width={Percentages.percent95}
           title={'Buttons.EXPLORE_PICKLEBALL_GO'}
           role={ButtonRole.transparentContainerActive}
-          color={theme.colors.text}
+          color={theme?.dark ? Color.black : Color.white}
+          style={theme?.dark ? null : { borderColor: Color.white }}
         />
         <TextWrapper style={styles.footer}>
           <Text

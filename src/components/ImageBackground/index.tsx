@@ -24,17 +24,19 @@ const ImageBackground = ({
   return (
     <View style={styles.container}>
       <ImageBG source={image ? image : SPLASH_IMAGE} style={styles.image}>
-        <LinearGradient
-          colors={
-            theme.dark
-              ? [`rgba(0,0,0,${startShadow})`, `rgba(0,0,0,${shadow})`]
-              : [
-                  `rgba(255,255,255,${startShadow})`,
-                  `rgba(255,255,255,${shadow})`,
-                ]
-          }
-          style={styles.gradient}
-        />
+        {theme.dark ? (
+          <LinearGradient
+            colors={
+              theme.dark
+                ? [`rgba(0,0,0,${startShadow})`, `rgba(0,0,0,${shadow})`]
+                : [
+                    `rgba(255,255,255,${startShadow})`,
+                    `rgba(255,255,255,${shadow})`,
+                  ]
+            }
+            style={styles.gradient}
+          />
+        ) : null}
         {children}
       </ImageBG>
     </View>
