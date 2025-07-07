@@ -136,7 +136,7 @@ export const createNotificationSettingStyles = (
       backgroundColor: theme.colors.background,
     },
     container: {
-      backgroundColor: Color.black,
+      backgroundColor: theme.colors.background,
       flex: Flex.flex1,
       paddingHorizontal: Spacing.medium4,
     },
@@ -146,6 +146,7 @@ export const createNotificationSettingStyles = (
     titleStyle: {
       marginTop: Spacing.large3,
       marginBottom: Spacing.medium4,
+      color: theme.colors.title
     },
     notificationToggleContainer: {
       flexDirection: FlexDirection.row,
