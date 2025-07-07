@@ -7,3 +7,13 @@ export interface InviteListProps {
   swipeableRefs: React.MutableRefObject<{ [key: string]: any }>;
   theme: any;
 };
+
+export interface GroupListProps {
+  searchText: string;
+  setSearchText: (text: string) => void;
+  onChangeText: (text: string) => void;
+  styles: any;
+  data: any[];
+  swipeableRefs: React.MutableRefObject<{ [key: string]: any }>;
+  theme: any;
+};

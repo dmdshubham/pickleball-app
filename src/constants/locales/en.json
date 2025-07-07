@@ -821,7 +821,9 @@
       "InviteLink": "Invite link",
       "Groups": "Groups",
       "Invite": "Invite",
-      "InviteSent": "Your invites\nhave been sent!"
+      "InviteSent": "Your invites\nhave been sent!",
+      "NiceWork": "Nice work!",
+      "YourGameHasBeenCreated": "Your game has been created."
     },
     "chatFeed": {
       "Chats": "Chats",
@@ -1377,7 +1379,7 @@
     "locationSavedp1": "Would you like to add more detail information?",
     "locationSavedp2": "You can always edit details later.",
     "locationAlertTitle": "Location Saved! ",
-    "validFutureDate":"Please select a valid date. The date must be today or in the future."
+    "validFutureDate": "Please select a valid date. The date must be today or in the future."
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

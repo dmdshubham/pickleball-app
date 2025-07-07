@@ -2475,3 +2475,44 @@ export const tierManageTabs = [
   { id: 1, label: 'Invited (4)', route: 'Selected' },
   { id: 2, label: 'Private Groups (2)', route: 'Private Groups' },
 ];
+
+export const dummyManageInvitesGroups = [
+  {
+    id: 357,
+    created_by_uuid: '8be5e2a7-4667-4833-95be-6f2ece83cca1',
+    group_name: 'New group',
+    group_image: '',
+    created_at: '2025-06-09T11:13:26Z',
+    updated_at: '2025-06-09T11:13:26Z',
+    channel_url: '',
+    members: null,
+    member_images: [
+      'https://pbgo-io.b-cdn.net/profile-images/1fe08c59-c9a1-43db-852b-3faf18d42743/llrrfv2vfj.jpg',
+      '',
+    ],
+  },
+  {
+    id: 358,
+    created_by_uuid: '8be5e2a7-4667-4833-95be-6f2ece83cca1',
+    group_name: 'New group1',
+    group_image: '',
+    created_at: '2025-06-09T11:13:36Z',
+    updated_at: '2025-06-09T11:13:36Z',
+    channel_url: '',
+    members: null,
+    member_images: [
+      'https://pbgo-io.b-cdn.net/profile-images/1fe08c59-c9a1-43db-852b-3faf18d42743/llrrfv2vfj.jpg',
+    ],
+  },
+  {
+    id: 359,
+    created_by_uuid: '8be5e2a7-4667-4833-95be-6f2ece83cca1',
+    group_name: 'New group3',
+    group_image: '',
+    created_at: '2025-06-09T11:13:47Z',
+    updated_at: '2025-06-09T11:13:47Z',
+    channel_url: '',
+    members: null,
+    member_images: [],
+  },
+];

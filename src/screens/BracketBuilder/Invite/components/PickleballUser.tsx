@@ -61,7 +61,7 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
 
       {isManageInvites && (
         <TouchableOpacity
-          onPress={() => handleThreeDotPress(props.uuid)}
+          onPress={() => handleThreeDotPress && handleThreeDotPress(props.uuid)}
           style={pickleballUserStyles.moreOptions}>
           <VerticalDotsIcon pathFill={theme.colors.tabIconColor} />
         </TouchableOpacity>

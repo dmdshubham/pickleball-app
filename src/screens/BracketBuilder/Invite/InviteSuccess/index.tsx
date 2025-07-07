@@ -1,35 +1,33 @@
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import CheckYello from '@assets/images/checkYellow';
-import ImageBackground from '@components/ImageBackground';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { Buttons } from '@constants/labels';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { useRoute } from '@react-navigation/native';
-import { pop } from '@utils/navUtils';
+import { setActivePlayerTypeIndex } from '@redux/reducers/inviteToGameSlice';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { goBack, pop } from '@utils/navUtils';
 import React from 'react';
-import { FlatList, View } from 'react-native';
-import { INVITE_SUCCESS } from '../../../../assets/images';
+import { TouchableOpacity, View } from 'react-native';
+import { useDispatch } from 'react-redux';
+import { ArrowLeft, ArrowRight } from '../../../../assets/images';
 import Button from '../../../../components/Button';
 import Text from '../../../../components/Text';
 import {
   ButtonRole,
   Color,
   CountInt,
-  Opacity,
+  Fonts,
+  FontSizes,
+  FontWeight,
   Percentages,
 } from '../../../../constants/common';
 import * as screens from '../../../../constants/screens';
 import globalStyles from '../../../../styles/globalStyles';
-import { invitedList, RouteParams } from '../types';
-import { styles } from './styles';
-import { useDispatch } from 'react-redux';
-import { setActivePlayerTypeIndex } from '@redux/reducers/inviteToGameSlice';
+import { createStyles } from './styles';
 
 const InviteSuccess = () => {
-  const route = useRoute();
   const userProps = useUserTrackingProps();
   const dispatch = useDispatch();
-  const { inviteMemberList = [] } = route?.params as RouteParams;
   const handleViewGame = () => {
     dispatch(setActivePlayerTypeIndex(CountInt.count3));
     pop(2);
@@ -38,50 +36,41 @@ const InviteSuccess = () => {
     });
   };
 
-  const renderList = ({ item }: { item: invitedList }) => (
-    <View style={styles.inviteName} key={item.uuid}>
-      <CheckYello />
-      <Text
-        content={
-          item?.group_name
-            ? item.group_name
-            : item.first_name + ' ' + item.last_name
-        }
-        style={[globalStyles.subHeading, styles.name]}
-      />
-    </View>
-  );
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   return (
-    <ImageBackground
-      image={INVITE_SUCCESS}
-      startShadow={Opacity.opacity1}
-      shadow={Opacity.opacity10}>
+    <CommonSafeAreaView>
+      <TouchableOpacity style={styles.subContainer} onPress={goBack}>
+        <ArrowLeft
+          color={theme.dark ? Color.white : Color.black}
+          style={globalStyles.marginRight12}
+        />
+      </TouchableOpacity>
+
       <View style={styles.container}>
         <Text
-          content={'Labels.gameInvite.InviteSent'}
-          style={globalStyles.primaryText}
+          content={'Labels.gameInvite.NiceWork'}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontLarge2}
+          fontWeight={FontWeight.semiBold}
         />
-        <View style={styles.listContainer}>
-          <FlatList
-            data={inviteMemberList}
-            renderItem={renderList}
-            keyExtractor={(_, index) => index.toString()}
-            scrollEnabled={true}
-            showsVerticalScrollIndicator={false}
-          />
-        </View>
+        <Text
+          content={'Labels.gameInvite.YourGameHasBeenCreated'}
+          fontFamily={Fonts.interRegular}
+          fontSize={FontSizes.fontMedium1}
+        />
         <View style={styles.btnContainer}>
           <Button
             onPress={handleViewGame}
             width={Percentages.hundred}
-            color={Color.chineseBlack}
-            title={Buttons.CONTINUE}
+            title={Buttons.GO_TO_YOUR_GAME}
             role={ButtonRole.primary}
+            rightImageComponent={<ArrowRight />}
           />
         </View>
       </View>
-    </ImageBackground>
+    </CommonSafeAreaView>
   );
 };
 
