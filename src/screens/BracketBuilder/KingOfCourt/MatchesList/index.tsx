@@ -410,6 +410,9 @@ const MatchesList = ({
           subTitle={player_name[CountInt.count1]}
           title={player_name[CountInt.count0]}
           buttonTitle="Labels.brackets.out"
+          backgroundColor={Color.lightRose}
+          style={styles.outPlayerStyles}
+          buttonColor={Color.tomatoRed}
         />
         <Text
           fontSize={rf(FontSizes.fontMedium5)}
@@ -424,8 +427,10 @@ const MatchesList = ({
             inPlayerDetails?.first_name ?? 'Labels.brackets.unnamedSubstitution'
           }
           buttonTitle="Labels.brackets.in"
-          backgroundColor={Color.dimGray}
+          backgroundColor={Color.paleMintGreen}
           isBlankSubstitution={!inPlayerDetails}
+          style={styles.inPlayerStyle}
+          buttonColor={Color.deepGreen}
         />
       </View>
     );
@@ -553,17 +558,15 @@ const MatchesList = ({
 
   return (
     <CommonSafeAreaView style={styles.safeArea}>
-      {loading || isLoading || gameDayLoading ? (
+      {loading || isLoading || gameDayLoading || poolMatchLoading ? (
         <ActivityIndicatorComponent
           style={styles.indicatorBackground}
           withModal={false}
-          visible={loading || isLoading || gameDayLoading}
+          visible={loading || isLoading || gameDayLoading || poolMatchLoading}
         />
       ) : (
         <View style={styles.parentContainer}>
-          <ActivityIndicatorComponent
-            visible={poolMatchLoading || cancelMatchLoading}
-          />
+          <ActivityIndicatorComponent visible={cancelMatchLoading} />
           {gameDayData?.Status === PickupGameStatusType.MatchStarted ||
           gameDayData?.Status === PickupGameStatusType.GameComplete ? (
             <>

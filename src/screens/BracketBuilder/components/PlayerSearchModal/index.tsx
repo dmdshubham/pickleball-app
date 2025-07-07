@@ -335,7 +335,10 @@ const PlayerSearchModal = ({
         )}
         <View style={playerSearchModalStyles.searchContainer}>
           <TouchableOpacity onPress={handleBack}>
-            <ArrowLeft style={globalStyles.marginRight12} />
+            <ArrowLeft
+              color={theme.colors.primary}
+              style={globalStyles.marginRight12}
+            />
           </TouchableOpacity>
           <View style={playerSearchModalStyles.inputContainer}>
             <TextInput
