@@ -431,15 +431,6 @@ export const SubscriptionToggleBtnData = {
   totalAmt: 'then $9.99/month',
 };
 
-export const groupSettingsMenu = [
-  {
-    icon: <MemberIcon />,
-    label: 'Labels.chatFeed.members',
-    subtitle: Labels.chatFeed.subtitle,
-    key: ChatEnum.members,
-  },
-];
-
 export const groupLeaveOption = {
   icon: <LeaveIcon />,
   label: Labels.chatFeed.leaveGroup,
