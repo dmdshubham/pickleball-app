@@ -1,9 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
-
 import Text from '@components/Text';
-import ModalView from '@components/ModalView';
 import Button from '@components/Button';
 import {
   ButtonRole,
@@ -15,10 +13,11 @@ import {
 import { rf, rw } from '@utils/commonUtils';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { ShareQRCodeProps } from '../../types/common';
-import { shareQRStyles } from './styles';
+import { createStyles as createStylesShare } from './styles';
 import { CrossIcon } from '@assets/images';
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import { scanQRStyles } from '@components/ScanQRCode/styles';
+import { createStyles } from '@components/ScanQRCode/styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 export const ShareQRCode = ({
   qrValue,
@@ -32,7 +31,11 @@ export const ShareQRCode = ({
   onRequestClose,
   showCloseIcon = true,
   additionalDescription,
+  joinToDescriptionStyle = {},
 }: ShareQRCodeProps) => {
+  const { theme } = useTheme();
+  const scanQRStyles = createStyles(theme);
+  const shareQRStyles = createStylesShare(theme);
   return (
     <>
       <CustomBottomSheet
@@ -53,6 +56,7 @@ export const ShareQRCode = ({
             <CrossIcon
               height={rw(IconSize.large2)}
               width={rw(IconSize.large2)}
+              color={theme.colors.VerticalDotsIconColor}
             />
           </TouchableOpacity>
         </View>
@@ -63,6 +67,7 @@ export const ShareQRCode = ({
               content={joinToDescription}
               fontFamily={Fonts.sfProRegular}
               additionalText={additionalDescription}
+              style={joinToDescriptionStyle}
             />
           ) : null}
           <View style={shareQRStyles.qrCodeImageContainer}>
