@@ -1088,6 +1088,7 @@
       "shareQRCode": "Share QR Code",
       "shareQRDescription": "Whoever scans this QR code will added to",
       "myQrCode": "My QR Code",
+      "qrCode": "QR Code",
       "scanPlayerQR": "Scan player’s profile QR code to invite",
       "alignTheCodeToFrame": "Align the code within the frame",
       "addedUserToGame": "You’ve added {{userName}} to the Pickup Game!",
@@ -1221,6 +1222,7 @@
       "shareQRCode": "Share QR Code",
       "shareQRDescription": "Whoever scans this QR code will added to Feb 3, 2025 Doubles Pickup Game",
       "myQrCode": "My QR Code",
+      "qrCode": "QR Code",
       "scanPlayerQR": "Scan player’s profile QR code to invite",
       "alignTheCodeToFrame": "Align the code within the frame",
       "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
@@ -1377,7 +1379,7 @@
     "locationSavedp1": "Would you like to add more detail information?",
     "locationSavedp2": "You can always edit details later.",
     "locationAlertTitle": "Location Saved! ",
-    "validFutureDate":"Please select a valid date. The date must be today or in the future."
+    "validFutureDate": "Please select a valid date. The date must be today or in the future."
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",
