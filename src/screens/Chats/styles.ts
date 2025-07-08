@@ -79,11 +79,4 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     paddingTop: {
       paddingTop: Spacing.xxSmall,
     },
-    headingStyle: {
-      fontSize: FontSizes.fontMedium3,
-      fontFamily: Fonts.workSansSemiBold,
-      color: theme.colors.primary,
-      lineHeight: Spacing.large3,
-      marginBottom: Spacing.medium4,
-    },
   });

@@ -83,7 +83,7 @@ const PrivateChannelList = () => {
         <Text
           content="Labels.chatFeed.directChats"
           style={[
-            styles.headingStyle,
+            globalStyles.headingStyle,
             globalStyles.marginTop16,
             { paddingLeft: Spacing.medium4 },
           ]}

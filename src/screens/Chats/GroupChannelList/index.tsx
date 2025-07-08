@@ -77,7 +77,7 @@ const GroupChannelList = () => {
         <Text
           content="Labels.chatFeed.groupChats"
           style={[
-            styles.headingStyle,
+            globalStyles.headingStyle,
             globalStyles.marginTop16,
             { paddingLeft: Spacing.medium4 },
           ]}

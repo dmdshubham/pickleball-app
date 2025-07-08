@@ -90,7 +90,7 @@ const CourtChannelList = () => {
         <Text
           content="Labels.chatFeed.clubsCourtsChats"
           style={[
-            styles.headingStyle,
+            globalStyles.headingStyle,
             globalStyles.marginTop16,
             { paddingLeft: Spacing.medium4 },
           ]}

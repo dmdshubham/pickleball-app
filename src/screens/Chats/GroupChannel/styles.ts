@@ -1,4 +1,4 @@
-import { Alignment, Color, Spacing } from '@constants/common';
+import { Alignment, Spacing } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { rh } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
@@ -17,8 +17,5 @@ export const createStyles = (
       marginBottom: rh(Spacing.medium2),
       marginTop: rh(Spacing.small4),
       alignSelf: Alignment.center,
-    },
-    backgroundColorJetBlack: {
-      backgroundColor: theme.colors.safeAreaViewBackground,
     },
   });
