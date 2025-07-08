@@ -64,7 +64,7 @@ import UserProfileOther from '@screens/UserProfileOther';
 import PendingResults from '@screens/UserProfile/PendingResults';
 import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
 import UpdateRecordGameScore from '@screens/BracketBuilder/updateRecordGameScore';
-import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/Basicinfo';
+import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
 import BracketsNavigator from './BracketsNavigator';
 import GroupChannelList from '@screens/Chats/GroupChannelList';
 import CourtChannelList from '@screens/Chats/CourtChannelList';
