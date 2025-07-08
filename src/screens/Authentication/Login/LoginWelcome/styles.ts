@@ -42,12 +42,13 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     footerText: {
       fontFamily: Fonts.interRegular,
       fontSize: FontSizes.fontSmall4,
-      color: theme.colors.text,
+      color: theme?.dark ? theme.colors.text : Color.white,
     },
     hightlightedText: {
-      color: theme.colors.linkColor,
+      color: theme?.dark ? theme.colors.linkColor : Color.white,
       fontFamily: Fonts.interRegular,
       fontSize: FontSizes.fontSmall4,
+      textDecorationLine: 'underline',
     },
     alignSelf: {
       alignSelf: Alignment.center,
