@@ -19,6 +19,7 @@ import { ChatEnum } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { getChannelName, getChannelProfileUrl } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { commonStyles } from '@styles/globalStyles';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -28,6 +29,7 @@ const GroupChannelSettings = () => {
   const forceUpdate = useForceUpdate();
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
 
   useFocusEffect(
     useCallback(() => {
@@ -53,7 +55,7 @@ const GroupChannelSettings = () => {
         title={'Buttons.BACK'}
         titleStyle={styles.title}
         rightTextStyle={styles.editText}
-        containerStyle={styles.backgroundColorJetBlack}
+        containerStyle={globalStyles.backgroundColorJetBlack}
       />
     ),
     Info: () => (

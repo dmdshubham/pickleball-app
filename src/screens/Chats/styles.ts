@@ -79,9 +79,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     paddingTop: {
       paddingTop: Spacing.xxSmall,
     },
-    backgroundColorJetBlack: {
-      backgroundColor: theme.colors.safeAreaViewBackground,
-    },
     headingStyle: {
       fontSize: FontSizes.fontMedium3,
       fontFamily: Fonts.workSansSemiBold,

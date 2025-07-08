@@ -1,7 +1,6 @@
 import {
   BorderRadius,
   BorderWidth,
-  Color,
   Fonts,
   FontSizes,
   Spacing,
@@ -21,18 +20,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: BorderRadius.large50,
       marginBottom: Spacing.large3,
       borderWidth: BorderWidth.extraSmall1,
-      borderColor: Color.white,
+      borderColor: theme.colors.primary,
     },
     groupName: {
       fontSize: FontSizes.fontMedium3,
       fontFamily: Fonts.workSansSemiBold,
       marginBottom: Spacing.small2,
-    },
-    groupDetails: {
-      fontFamily: Fonts.sfProRegular,
-      fontSize: FontSizes.fontSmall2,
-      color: Color.white,
-      marginBottom: Spacing.small4,
     },
     organizerName: {
       fontSize: FontSizes.fontSmall4,

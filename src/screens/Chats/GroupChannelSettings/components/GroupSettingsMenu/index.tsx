@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { View, FlatList } from 'react-native';
 import Text from '@components/Text';
-import styles, { createStyles } from './styles';
+import { createStyles } from './styles';
 import { ChatEnum, CountInt } from '@constants/common';
-import { groupSettingsMenu } from '../../../../../data/DummyDataList';
 import MenuItem from '../MenuItem';
 import { GroupSettingsMenuItem, GroupSettingsMenuProps } from './types';
 import { Labels } from '@constants/labels';
@@ -11,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
 import ToggleSwitch from '@components/ToggleSwitch';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import MemberIcon from '@assets/images/members';
 
 const GroupSettingsMenu = ({
   onPressMember,
@@ -52,6 +52,15 @@ const GroupSettingsMenu = ({
       handlePress={() => handlePress(item.key)}
     />
   );
+
+  const groupSettingsMenu = [
+    {
+      icon: <MemberIcon color={theme.colors.primary} />,
+      label: 'Labels.chatFeed.members',
+      subtitle: Labels.chatFeed.subtitle,
+      key: ChatEnum.members,
+    },
+  ];
 
   const filteredMenuItem = groupSettingsMenu
     .filter(item => {

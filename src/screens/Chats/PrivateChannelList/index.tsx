@@ -17,7 +17,7 @@ import {
 import { GROUP_CHANNEL, PRIVATE_CHAT } from '@constants/screens';
 import GroupOptionModal from '../GroupChannelList/components/GroupOptionModal';
 import GroupList from '../GroupChannelList/components/GroupList';
-import { ChatEnum, Color, Fonts, FontSizes, Spacing } from '@constants/common';
+import { ChatEnum, Fonts, FontSizes, Spacing } from '@constants/common';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -28,7 +28,7 @@ import Text from '@components/Text';
 import ToggleSwitch from '@components/ToggleSwitch';
 import SearchBar from '@components/NewSearchBar';
 import useGetMyFriendsName from '@redux/hooks/useGetMyFriendsName';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
@@ -38,6 +38,7 @@ const GroupChannelListFragment = createGroupChannelListFragment({
 const PrivateChannelList = () => {
   const { sdk, currentUser } = useSendbirdChat();
   const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
   const [openModal, setOpenModal] = useState<boolean>(false);
   const [muteStatus, setMuteStatus] = useState<boolean>(false);
@@ -78,7 +79,7 @@ const PrivateChannelList = () => {
   return (
     <SafeAreaView style={styles.safeAreaContianer}>
       <Header goBack={() => goBack()} title={'Buttons.BACK'} />
-      <View style={styles.backgroundColorJetBlack}>
+      <View style={globalStyles.backgroundColorJetBlack}>
         <Text
           content="Labels.chatFeed.directChats"
           style={[

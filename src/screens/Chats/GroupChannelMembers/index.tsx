@@ -5,7 +5,7 @@ import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
 import { goBack } from '@utils/navUtils';
 import Header from '@components/Header';
 import { Labels } from '@constants/labels';
-import styles from './styles';
+import { createStyles } from './styles';
 import Text from '@components/Text';
 import { CountInt } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -17,9 +17,12 @@ import { MyGroupFriendProps } from '@components/MyGroupCard/Types';
 import NoDataComponent from '@components/NoDataComponent';
 import MyGroupFriend from '@components/MyGroupFriend';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GroupChannelMembers = ({ route: { params } }: any) => {
   const { sdk } = useSendbirdChat();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const { channel } = useGroupChannel(sdk, params.channelUrl);
   const { t } = useTranslation();
   const [searchText, setSearchText] = useState<string>('');

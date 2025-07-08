@@ -1,11 +1,8 @@
 import {
   Alignment,
   BorderWidth,
-  Color,
   FlexDirection,
   Fonts,
-  Percentages,
-  Position,
   Spacing,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
@@ -24,7 +21,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingRight: Spacing.medium1,
       paddingVertical: Spacing.medium4,
       borderBottomWidth: BorderWidth.small1,
-      borderBottomColor: Color.dimGray,
+      borderBottomColor: theme.colors.cardLocationBg,
     },
     rowCenter: {
       flexDirection: FlexDirection.row,
