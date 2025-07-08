@@ -1,5 +1,6 @@
 import Text from '@components/Text';
 import {
+  BorderWidth,
   Color,
   CountInt,
   PAYWALL_OFFERINGS,
@@ -11,11 +12,7 @@ import { useEffect, useState } from 'react';
 import { usePaywall } from '@hooks/usePaywall';
 import { EllipsizeMode } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import GameMakerLogoWhite from '@assets/images/gameMakerLogoWhite';
-import GameMakerLogoBlack from '@assets/images/gameMakerLogoBlack';
-import GameMakerLogoLight from '@assets/images/gameMakerLogoLight';
-import GameMakerLogoOffWhite from '@assets/images/gameMakerLogoOffWhite';
-import GameMakerLogoPurple from '@assets/images/gameMakerLogoPurple';
+import GameMakerAdLogo from '@assets/images/gameMakerAdLogo';
 
 const AdvertiseView = ({
   customStyle = {},
@@ -29,7 +26,8 @@ const AdvertiseView = ({
   const [backgroundColor, setBackgroundColor] = useState<string>(
     Color.chineseBlack,
   );
-  const [logo, setLogo] = useState(<GameMakerLogoWhite />);
+  const [logo, setLogo] = useState(null);
+  const [extraStyle, setExtraStyle] = useState(null);
   const { triggerPaywall } = usePaywall();
 
   const getBackgroundColor = () => {
@@ -37,35 +35,51 @@ const AdvertiseView = ({
       {
         color: Color.purpleLogo,
         textColor: Color.white,
-        logo: <GameMakerLogoPurple />,
+        logo: (
+          <GameMakerAdLogo bgColor={Color.purpleLogo} color={Color.white} />
+        ),
       },
       {
         color: Color.white,
         textColor: Color.mediumBlack,
-        logo: <GameMakerLogoWhite />,
+        logo: (
+          <GameMakerAdLogo bgColor={Color.white} color={Color.purpleBlue} />
+        ),
+        style: {
+          borderWidth: BorderWidth.small1,
+          borderColor: Color.purpleLogo,
+        },
       },
       {
         color: Color.black,
         textColor: Color.white,
-        logo: <GameMakerLogoBlack />,
+        logo: <GameMakerAdLogo bgColor={Color.black} color={Color.white} />,
       },
       {
         color: Color.softViolet,
         textColor: Color.black,
-        logo: <GameMakerLogoLight />,
+        logo: (
+          <GameMakerAdLogo
+            bgColor={Color.softViolet}
+            color={Color.purpleLogo}
+          />
+        ),
       },
       {
         color: Color.textLight,
         textColor: Color.black,
-        logo: <GameMakerLogoOffWhite />,
+        logo: (
+          <GameMakerAdLogo bgColor={Color.textLight} color={Color.purpleLogo} />
+        ),
       },
     ];
     const dayIndex = new Date().getDay() % colors.length;
     const selectedColorObj = colors[dayIndex];
 
-    setFontColor(selectedColorObj.textColor); // Set from textColor key
-    setBackgroundColor(selectedColorObj.color); // Set from color key
+    setFontColor(selectedColorObj.textColor);
+    setBackgroundColor(selectedColorObj.color);
     setLogo(selectedColorObj.logo);
+    setExtraStyle(selectedColorObj?.style ?? null);
   };
   useEffect(() => {
     getBackgroundColor();
@@ -74,9 +88,7 @@ const AdvertiseView = ({
   const openPaywall = () => {
     triggerPaywall({
       offeringKey: PAYWALL_OFFERINGS.DEFAULT,
-      onAlreadySubscribed: () => {
-        //TODOITEM
-      },
+      onAlreadySubscribed: () => {},
     });
   };
 
@@ -87,6 +99,7 @@ const AdvertiseView = ({
           styles.container,
           { backgroundColor: backgroundColor },
           customStyle,
+          extraStyle,
         ]}>
         {logo}
 
