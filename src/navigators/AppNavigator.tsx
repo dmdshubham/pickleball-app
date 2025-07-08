@@ -64,7 +64,7 @@ import UserProfileOther from '@screens/UserProfileOther';
 import PendingResults from '@screens/UserProfile/PendingResults';
 import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
 import UpdateRecordGameScore from '@screens/BracketBuilder/updateRecordGameScore';
-import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
+import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/Basicinfo';
 import BracketsNavigator from './BracketsNavigator';
 import GroupChannelList from '@screens/Chats/GroupChannelList';
 import CourtChannelList from '@screens/Chats/CourtChannelList';
@@ -76,6 +76,8 @@ import Notifications from '@screens/Notifications';
 import NotificationsSettings from '@screens/Notifications/NotificationSettings';
 import GameTier from '@screens/BracketBuilder/GameTier';
 import GamePendingInvites from '@screens/HomeFeed/GamePendingInvites';
+import { MANAGE_INVITES } from '../constants/screens';
+import ManageInvites from '@screens/BracketBuilder/Invite/ManageInvites';
 
 const AppStack = createStackNavigator();
 
@@ -205,6 +207,10 @@ const AppNavigator = () => {
         component={InviteFriendsGroupContact}
       />
       <AppStack.Screen
+        name={screens.MANAGE_INVITES}
+        component={ManageInvites}
+      />
+      <AppStack.Screen
         name={screens.INVITE_SUCCESS}
         component={InviteSuccess}
       />
@@ -299,9 +305,18 @@ const AppNavigator = () => {
         component={NotificationsSettings}
       />
       <AppStack.Screen name={screens.GAME_TIER} component={GameTier} />
-      <AppStack.Screen name={screens.THREE_DAY_SCHEDULE} component={GamePendingInvites} />
-      <AppStack.Screen name={screens.HOSTED_GAMES} component={GamePendingInvites} />
-      <AppStack.Screen name={screens.PENDING_GAME_INVITES} component={GamePendingInvites} />
+      <AppStack.Screen
+        name={screens.THREE_DAY_SCHEDULE}
+        component={GamePendingInvites}
+      />
+      <AppStack.Screen
+        name={screens.HOSTED_GAMES}
+        component={GamePendingInvites}
+      />
+      <AppStack.Screen
+        name={screens.PENDING_GAME_INVITES}
+        component={GamePendingInvites}
+      />
     </AppStack.Navigator>
   );
 };

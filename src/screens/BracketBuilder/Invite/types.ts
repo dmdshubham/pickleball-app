@@ -102,4 +102,5 @@ export interface InviteProps {
   userId?: string;
   gameId?: string;
   gameDayId?: string;
-}
+  groupData?: Group[];
+  }

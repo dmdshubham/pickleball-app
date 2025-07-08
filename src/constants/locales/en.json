@@ -821,7 +821,9 @@
       "InviteLink": "Invite link",
       "Groups": "Groups",
       "Invite": "Invite",
-      "InviteSent": "Your invites\nhave been sent!"
+      "InviteSent": "Your invites\nhave been sent!",
+      "NiceWork": "Nice work!",
+      "YourGameHasBeenCreated": "Your game has been created."
     },
     "chatFeed": {
       "Chats": "Chats",

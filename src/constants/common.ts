@@ -523,6 +523,7 @@ export enum Width {
   width26 = 26,
   width28 = 28,
   width30 = 30,
+  width32 = 32,
   width35 = 35,
   width40 = 40,
   width48 = 48,
