@@ -6,6 +6,7 @@ import { Color, Spacing } from '@constants/common';
 import styles from './styles';
 import { GroupSettingsMenuItem } from './types';
 import { t } from 'i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const MenuItem = ({
   item,
@@ -16,6 +17,8 @@ const MenuItem = ({
   handlePress: (val: string) => void;
   totalMembers?: number;
 }) => {
+  const { theme } = useTheme();
+
   return (
     <TouchableOpacity
       style={[styles.menuItem]}
@@ -33,7 +36,7 @@ const MenuItem = ({
             style={styles.menuSubTextStyle}
           />
           <RightArrow
-            color={Color.white}
+            color={theme.colors.textActive}
             height={Spacing.large4}
             width={Spacing.large4}
           />

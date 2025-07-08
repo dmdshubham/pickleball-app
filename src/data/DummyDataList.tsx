@@ -433,7 +433,7 @@ export const SubscriptionToggleBtnData = {
 
 export const groupSettingsMenu = [
   {
-    icon: <MemberIcon />,
+    icon: <MemberIcon color={Color.iris} />,
     label: 'Labels.chatFeed.members',
     subtitle: Labels.chatFeed.subtitle,
     key: ChatEnum.members,

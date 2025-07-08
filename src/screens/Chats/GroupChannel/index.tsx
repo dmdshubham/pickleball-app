@@ -23,7 +23,7 @@ import {
   Percentages,
   Spacing,
 } from '@constants/common';
-import { chatChannelStyles } from './styles';
+import { createStyles } from './styles';
 import { CHAT_USER_DEFAULT_PIC, InfoCircleFilled } from '@assets/images';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -43,6 +43,7 @@ import { discoverGroupJoinRequest } from '@redux/reducers/sendbirdChatSlice';
 import { Status } from '@enums/ENUM';
 import { isiOS } from '@constants/platform';
 import globalStyles from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GroupChannel = () => {
   const { params } = useRoute<any>();
@@ -54,13 +55,15 @@ const GroupChannel = () => {
   const userProps = useUserTrackingProps();
   const { fetchDiscoverGroupList } = useSendbirdChatInfo();
   const [loading, setLoading] = useState<boolean>(false);
+  const { theme } = useTheme();
+  const chatChannelStyles = createStyles(theme, top);
 
   useEffect(() => {
     channel?.refresh();
   }, [isFocused]);
 
   if (!channel) {
-    return <View style={chatChannelStyles().container} />;
+    return <View style={chatChannelStyles.container} />;
   }
 
   const GroupChannelFragment = createGroupChannelFragment({
@@ -96,7 +99,7 @@ const GroupChannel = () => {
             onPress={_handleJoinGroup}
             role={ButtonRole.primary}
             color={Color.black}
-            style={chatChannelStyles().joinButton}
+            style={chatChannelStyles.joinButton}
             showLoadingIndicator
           />
         )}
@@ -117,7 +120,7 @@ const GroupChannel = () => {
       .finally(() => setLoading(false));
   };
 
-  const RightInfoIcon = <InfoCircleFilled />;
+  const RightInfoIcon = <InfoCircleFilled color={theme.colors.primary} />;
 
   const _handPressInfo = () => {
     if (channel?.customType === ChatEnum.PrivateChat) {
@@ -155,7 +158,7 @@ const GroupChannel = () => {
   const channelData = channel?.data ? JSON.parse(channel.data) : {};
   const organizerName = channelData?.organiser_name;
   return (
-    <View style={chatChannelStyles(top).container}>
+    <View style={chatChannelStyles.container}>
       <Header
         goBack={goBack}
         isLeftImage
@@ -169,7 +172,7 @@ const GroupChannel = () => {
         semiTitle={organizerName}
         activeOpacity={Opacity.opacity6}
         onPressRightText={_handPressInfo}
-        containerStyle={globalStyles.backgroundColorChineseBlack}
+        containerStyle={chatChannelStyles.backgroundColorJetBlack}
       />
       <GroupChannelFragment
         channel={channel}

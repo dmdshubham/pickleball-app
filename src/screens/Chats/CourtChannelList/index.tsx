@@ -84,17 +84,12 @@ const CourtChannelList = () => {
 
   return (
     <SafeAreaView style={styles.safeAreaContianer}>
-      <Header
-        goBack={() => goBack()}
-        title={'Buttons.BACK'}
-        titleStyle={styles.headerTitle}
-        containerStyle={styles.headerContainer}
-      />
-      <View style={globalStyles.backgroundColorJetBlack}>
+      <Header goBack={() => goBack()} title={'Buttons.BACK'} />
+      <View style={styles.backgroundColorJetBlack}>
         <Text
           content="Labels.chatFeed.clubsCourtsChats"
           style={[
-            globalStyles.headingStyle,
+            styles.headingStyle,
             globalStyles.marginTop16,
             { paddingLeft: Spacing.medium4 },
           ]}
@@ -104,7 +99,6 @@ const CourtChannelList = () => {
             content={'Labels.chatFeed.showFavorites'}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
-            color={Color.white}
           />
           <ToggleSwitch
             isToggled={isMyGroup}

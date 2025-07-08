@@ -12,13 +12,13 @@ import { GROUP_CHANNEL_MEMBERS } from '@constants/screens';
 import GroupInfoComponent from './components/GroupInfoComponent';
 import GroupSettingsMenu from './components/GroupSettingsMenu';
 import Header from '@components/Header';
-import styles from './styles';
+import { createStyles } from './styles';
 import { useCallback } from 'react';
 import { useForceUpdate } from '@sendbird/uikit-utils';
 import { ChatEnum } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { getChannelName, getChannelProfileUrl } from '@utils/commonUtils';
-import globalStyles from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -26,6 +26,8 @@ const GroupChannelSettings = () => {
   const { sdk, currentUser } = useSendbirdChat();
   const { channel } = useGroupChannel(sdk, params.channelUrl);
   const forceUpdate = useForceUpdate();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   useFocusEffect(
     useCallback(() => {
@@ -51,7 +53,7 @@ const GroupChannelSettings = () => {
         title={'Buttons.BACK'}
         titleStyle={styles.title}
         rightTextStyle={styles.editText}
-        containerStyle={globalStyles.backgroundColorChineseBlack}
+        containerStyle={styles.backgroundColorJetBlack}
       />
     ),
     Info: () => (
