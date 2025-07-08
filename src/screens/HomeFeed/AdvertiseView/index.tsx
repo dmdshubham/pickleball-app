@@ -12,7 +12,7 @@ import { useEffect, useState } from 'react';
 import { usePaywall } from '@hooks/usePaywall';
 import { EllipsizeMode } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import GameMakerAdLogo from '@assets/images/gameMakerAdLogo';
+import GameMakerGMLogo from '@assets/images/gameMakerGMLogo';
 
 const AdvertiseView = ({
   customStyle = {},
@@ -36,14 +36,14 @@ const AdvertiseView = ({
         color: Color.purpleLogo,
         textColor: Color.white,
         logo: (
-          <GameMakerAdLogo bgColor={Color.purpleLogo} color={Color.white} />
+          <GameMakerGMLogo bgColor={Color.purpleLogo} color={Color.white} />
         ),
       },
       {
         color: Color.white,
         textColor: Color.mediumBlack,
         logo: (
-          <GameMakerAdLogo bgColor={Color.white} color={Color.purpleBlue} />
+          <GameMakerGMLogo bgColor={Color.white} color={Color.purpleBlue} />
         ),
         style: {
           borderWidth: BorderWidth.small1,
@@ -53,13 +53,13 @@ const AdvertiseView = ({
       {
         color: Color.black,
         textColor: Color.white,
-        logo: <GameMakerAdLogo bgColor={Color.black} color={Color.white} />,
+        logo: <GameMakerGMLogo bgColor={Color.black} color={Color.white} />,
       },
       {
         color: Color.softViolet,
         textColor: Color.black,
         logo: (
-          <GameMakerAdLogo
+          <GameMakerGMLogo
             bgColor={Color.softViolet}
             color={Color.purpleLogo}
           />
@@ -69,7 +69,7 @@ const AdvertiseView = ({
         color: Color.textLight,
         textColor: Color.black,
         logo: (
-          <GameMakerAdLogo bgColor={Color.textLight} color={Color.purpleLogo} />
+          <GameMakerGMLogo bgColor={Color.textLight} color={Color.purpleLogo} />
         ),
       },
     ];
