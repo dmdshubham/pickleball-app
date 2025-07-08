@@ -80,8 +80,8 @@ export const createStyles1 = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     name: {
       color: theme.colors.text,
-      fontSize: Spacing.medium4,
-      fontFamily: Fonts.workSansMedium,
+      fontSize: Spacing.large1,
+      fontFamily: Fonts.workSansSemiBold,
       lineHeight: Spacing.large3,
     },
     searchContainer: {

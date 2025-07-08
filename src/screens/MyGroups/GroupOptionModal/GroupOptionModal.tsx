@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Height } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { DeleteTrashIcon, ProfileEdit } from '@assets/images';
 
 const GroupOptionModal = ({
   isSheetVisible,
@@ -48,6 +49,7 @@ const GroupOptionModal = ({
             style={[styles.editPhotoView, styles.separatorView]}
             onPress={handlePressEdit}>
             <Text content={'Buttons.EDIT_GROUP'} style={[styles.editSubText]} />
+            <ProfileEdit color={theme.colors.primary} />
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.editPhotoView}
@@ -56,6 +58,7 @@ const GroupOptionModal = ({
               content={'Buttons.DELETE_GROUP'}
               style={[styles.editSubText]}
             />
+            <DeleteTrashIcon pathFill={theme.colors.primary} />
           </TouchableOpacity>
         </View>
       </TouchableOpacity>
