@@ -232,6 +232,7 @@ const ResultScoreCard = ({
                     value={scoreSet[0]?.toString() ?? ''}
                     maxScore={maxScore}
                     editable={false}
+                    scoreAchieved={scoreSet[CountInt.count0] === maxScore}
                   />
                 </TouchableOpacity>
                 <Text
@@ -252,6 +253,7 @@ const ResultScoreCard = ({
                     value={scoreSet[1]?.toString() ?? ''}
                     maxScore={maxScore}
                     editable={false}
+                    scoreAchieved={scoreSet[CountInt.count1] === maxScore}
                   />
                 </TouchableOpacity>
               </View>
