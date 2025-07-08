@@ -63,7 +63,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: Percentages.hundred,
       borderRadius: Dimension.xSmall3 / Radius.radius2,
       borderWidth: BorderWidth.extraSmall1,
-      borderColor: Color.white,
+      borderColor: theme.colors.primary,
     },
     playerNameText: {
       textAlign: Alignment.center,
@@ -94,6 +94,14 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     multipleScoreBoxStyle: {
       borderColor: theme.dark ? Color.white : Color.textLight,
       borderWidth: BorderWidth.small1,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      borderRadius: BorderRadius.small3,
+      marginBottom: Spacing.small4,
+      height: Spacing.xxLarge3,
+      justifyContent: Alignment.center,
+    },
+    singleScoreBoxStyle: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       borderRadius: BorderRadius.small3,
