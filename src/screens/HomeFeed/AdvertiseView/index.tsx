@@ -7,13 +7,15 @@ import {
 } from '@constants/common';
 import { Pressable, TextStyle, View, ViewStyle } from 'react-native';
 import { styles } from './styles';
-import ColorPalette from '@styles/theme/Palette';
 import { useEffect, useState } from 'react';
 import { usePaywall } from '@hooks/usePaywall';
 import { EllipsizeMode } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import GameMakerImage from '@assets/images/gameMakerImage';
-import globalStyles from '@styles/globalStyles';
+import GameMakerLogoWhite from '@assets/images/gameMakerLogoWhite';
+import GameMakerLogoBlack from '@assets/images/gameMakerLogoBlack';
+import GameMakerLogoLight from '@assets/images/gameMakerLogoLight';
+import GameMakerLogoOffWhite from '@assets/images/gameMakerLogoOffWhite';
+import GameMakerLogoPurple from '@assets/images/gameMakerLogoPurple';
 
 const AdvertiseView = ({
   customStyle = {},
@@ -27,25 +29,44 @@ const AdvertiseView = ({
   const [backgroundColor, setBackgroundColor] = useState<string>(
     Color.chineseBlack,
   );
+  const [logo, setLogo] = useState(<GameMakerLogoWhite />);
   const { triggerPaywall } = usePaywall();
 
   const getBackgroundColor = () => {
     const colors = [
-      theme.colors.advertiseColor,
-      theme.colors.advertiseColor2,
-      Color.americanOrange,
-      ColorPalette.primaryL100,
-      theme.colors.advertiseColor3,
+      {
+        color: Color.purpleLogo,
+        textColor: Color.white,
+        logo: <GameMakerLogoPurple />,
+      },
+      {
+        color: Color.white,
+        textColor: Color.mediumBlack,
+        logo: <GameMakerLogoWhite />,
+      },
+      {
+        color: Color.black,
+        textColor: Color.white,
+        logo: <GameMakerLogoBlack />,
+      },
+      {
+        color: Color.softViolet,
+        textColor: Color.black,
+        logo: <GameMakerLogoLight />,
+      },
+      {
+        color: Color.textLight,
+        textColor: Color.black,
+        logo: <GameMakerLogoOffWhite />,
+      },
     ];
     const dayIndex = new Date().getDay() % colors.length;
-    if (dayIndex === CountInt.count2 || dayIndex === CountInt.count3) {
-      setFontColor(theme.colors.text);
-    } else if (dayIndex === CountInt.count4) {
-      setFontColor(Color.iris);
-    }
-    setBackgroundColor(colors[dayIndex]);
-  };
+    const selectedColorObj = colors[dayIndex];
 
+    setFontColor(selectedColorObj.textColor); // Set from textColor key
+    setBackgroundColor(selectedColorObj.color); // Set from color key
+    setLogo(selectedColorObj.logo);
+  };
   useEffect(() => {
     getBackgroundColor();
   }, []);
@@ -67,7 +88,7 @@ const AdvertiseView = ({
           { backgroundColor: backgroundColor },
           customStyle,
         ]}>
-        <GameMakerImage />
+        {logo}
 
         <Text
           content="Labels.homeFeed.UnlockExclusiveFeatures"
