@@ -173,7 +173,7 @@ const GroupChannel = () => {
         semiTitle={organizerName}
         activeOpacity={Opacity.opacity6}
         onPressRightText={_handPressInfo}
-        containerStyle={globalStyles.backgroundColorJetBlack}
+        containerStyle={globalStyles.backgroundColorChineseBlack}
       />
       <GroupChannelFragment
         channel={channel}

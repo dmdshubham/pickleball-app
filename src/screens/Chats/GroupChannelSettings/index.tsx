@@ -55,7 +55,7 @@ const GroupChannelSettings = () => {
         title={'Buttons.BACK'}
         titleStyle={styles.title}
         rightTextStyle={styles.editText}
-        containerStyle={globalStyles.backgroundColorJetBlack}
+        containerStyle={globalStyles.backgroundColorChineseBlack}
       />
     ),
     Info: () => (
