@@ -107,8 +107,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderTopColor: theme.colors.border,
       borderTopWidth: Thickness.small1,
       paddingHorizontal: Spacing.medium4,
-      paddingBottom:12,
-      paddingTop:6
+      paddingBottom:Spacing.medium2,
+      paddingTop:Spacing.small3
       
     },
     groupDescription: {
@@ -150,4 +150,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     popupHeaderCrossIcon: {
       padding: Spacing.small2,
     },
+    marginTop16:{
+      marginTop:Spacing.medium4
+    }
   });

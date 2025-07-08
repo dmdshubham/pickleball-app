@@ -27,7 +27,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: HeightWidth.imageHeight,
       width: HeightWidth.imageWidth,
       borderRadius: Spacing.medium4,
-      backgroundColor: Color.white,
+      backgroundColor: theme.colors.background,
     },
     profileEdit: {
       position: Position.absolute,
