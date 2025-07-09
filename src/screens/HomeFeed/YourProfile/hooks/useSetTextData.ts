@@ -259,9 +259,8 @@ export const useSetTextData = () => {
         label,
         value,
       });
-
       if (
-        userData?.calling_code === code?.international_country_calling_code &&
+        userData?.phone_country_id === Number(code?.id) &&
         !isUserCountrySet
       ) {
         setSelectedCountry(label);
