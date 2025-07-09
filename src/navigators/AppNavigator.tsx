@@ -76,7 +76,6 @@ import Notifications from '@screens/Notifications';
 import NotificationsSettings from '@screens/Notifications/NotificationSettings';
 import GameTier from '@screens/BracketBuilder/GameTier';
 import GamePendingInvites from '@screens/HomeFeed/GamePendingInvites';
-import { MANAGE_INVITES } from '../constants/screens';
 import ManageInvites from '@screens/BracketBuilder/Invite/ManageInvites';
 
 const AppStack = createStackNavigator();

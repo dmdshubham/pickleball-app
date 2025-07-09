@@ -423,6 +423,7 @@ export enum PickupGameStatusType {
   MatchStarted = 'MATCH_STARTED_PICKUP_GAME_DAY_STATUS',
   GameComplete = 'GAME_COMPLETE_PICKUP_GAME_DAY_STATUS',
   PoolsCreated = 'POOL_CREATED_PICKUP_GAME_DAY_STATUS',
+  gameCreated = 'CREATED_PICKUP_GAME_DAY_STATUS',
 }
 
 export enum MatchCompletedEnum {
@@ -480,6 +481,9 @@ export enum updateStatusApiEnum {
   playing = 'playing',
   not_paying = 'notplaying',
   waitlisted = 'waitlisted',
+  notPlaying = 'not_playing',
+  no_replay = 'no_reply',
+  waitlist = 'waitlist',
 }
 
 export enum GameRequestStatus {

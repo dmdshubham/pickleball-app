@@ -790,7 +790,7 @@ export const createEditableScoreCardStyles = (
       color: Color.errorRed,
     },
     multipleScoreInputAchieved: {
-      color: Color.arcticLime,
+      color: theme.colors.scoreAchieve,
     },
     multipleScoreInputAchieveError: {
       color: Color.errorRed,
