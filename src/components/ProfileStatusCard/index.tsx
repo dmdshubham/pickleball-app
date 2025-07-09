@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import Text from '@components/Text';
 import { Image, View } from 'react-native';
 import { createStyles, styles } from './styles';
@@ -27,7 +26,7 @@ const ProfileStatusCard = ({
   const { t } = useTranslation();
   const { theme } = useTheme();
   const styles = createStyles(theme);
-  
+
   const getUserStatus = () => {
     const availabilityText = item.status;
     return (
@@ -52,7 +51,7 @@ const ProfileStatusCard = ({
           <View
             style={[
               styles.circle,
-              { borderColor: getUserStatusColor(item.status) },
+              { borderColor: getUserStatusColor(item.status, theme) },
             ]}>
             {item?.profile_image ? (
               <Image
