@@ -1,23 +1,16 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { FlatList, View } from 'react-native';
 import MyHostedGamesCard from './components/MyHostedGamesCard';
-import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import { CountInt } from '@constants/common';
 import { styles } from './styles';
-import { BracketBuilderEnum } from '@enums/ENUM';
 import NoGameComponent from '@components/NoGameComponent';
 import { NoHostedGmaes } from '@assets/images';
 import TitleWithShowAll from '../NearbyTab/components/TitleWithShowAll';
 import { navigate } from '@utils/navUtils';
 import * as screen from '@constants/screens';
+import { MyHostedGamesProps } from './types';
 
-const MyHostedGames = () => {
-  const { myPickupGames, fetchMyGames, loading } = useGetMyPickupGames();
-
-  useEffect(() => {
-    fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE, true);
-  }, []);
-
+const MyHostedGames = ({ myPickupGames, loading }: MyHostedGamesProps) => {
   const onShowAllPress = () => {
     navigate(screen.MY_GAMES);
   };

@@ -82,7 +82,6 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       marginRight: Spacing.medium4,
     },
     reportDescriptionText: {
-      color: Color.white,
       fontFamily: Fonts.interRegular,
       fontSize: FontSizes.fontSmall4,
       lineHeight: Spacing.large2,
