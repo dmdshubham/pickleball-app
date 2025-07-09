@@ -49,27 +49,25 @@ const CourtContact = ({ courtInfo }) => {
           </View>
         </TouchableOpacity>
       )}
-      {courtInfo?.full_address && (
-        <View style={styles.contactRow}>
-          <Location_marker
-            color={theme.colors.primary}
-            width={Dimension.xSmall1}
-            height={Dimension.xSmall1}
+      <View style={styles.contactRow}>
+        <Location_marker
+          color={theme.colors.primary}
+          width={Dimension.xSmall1}
+          height={Dimension.xSmall1}
+        />
+        <View>
+          <Text
+            content={courtInfo.street_address}
+            style={styles.contactContent}
+            numberOfLines={1}
           />
-          <View>
-            <Text
-              content={courtInfo.street_address}
-              style={styles.contactContent}
-              numberOfLines={1}
-            />
-            <Text
-              content={getUserAddress(courtInfo)}
-              style={styles.contactContent}
-            />
-            <Text content={courtInfo?.zipcode} style={styles.contactContent} />
-          </View>
+          <Text
+            content={getUserAddress(courtInfo)}
+            style={styles.contactContent}
+          />
+          <Text content={courtInfo?.zipcode} style={styles.contactContent} />
         </View>
-      )}
+      </View>
     </View>
   );
 };
