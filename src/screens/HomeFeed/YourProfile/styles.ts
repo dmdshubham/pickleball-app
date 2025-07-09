@@ -113,9 +113,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       borderWidth: Thickness.small1,
-      borderColor: Color.dimGray,
+      borderColor: Color.textLight,
       paddingVertical: Spacing.small3,
       borderRadius: BorderRadius.medium2,
+      justifyContent: Alignment.center,
       height: Spacing.xxxLarge3,
     },
     countryCodeText: {

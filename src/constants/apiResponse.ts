@@ -20,9 +20,9 @@ const API_ERROR_RESPONSE = {
   NO_INTERNET_TITLE: 'NO_INTERNET',
   INVALID_INPUT_MESSAGE:
     'The provided input is invalid. Please review and correct your entries.',
-  PHONE_NUMBER_ERROR: 'Invalid phone number',
+  PHONE_NUMBER_ERROR: 'Invalid mobile number',
   PHONE_NUMBER_NOT_VALID:
-    'The phone number you entered is not valid. Please check and try again.',
+    'The mobile number you entered is not valid. Please check and try again.',
   SSO_LOGIN_ERROR: 'Error logging in with SSO',
   ADD_MEMBER_TO_CHAT_GROUP: 'Add Member To Chat Group',
   REMOVE_USER_TO_CHAT_GROUP: 'Remove User To Chat Group',

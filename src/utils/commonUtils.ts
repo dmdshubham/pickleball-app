@@ -956,7 +956,7 @@ export function formatPhoneNumberWithCountryCode(
   if (countryCode === '+1') {
     if (cleanedNumber.length !== 10) {
       ShowGlobalToast(
-        'Invalid US phone number: must be 10 digits.',
+        'Invalid US mobile number: must be 10 digits.',
         ToastEnumType.error,
         Durations.High,
         ToastEnumType.modal,

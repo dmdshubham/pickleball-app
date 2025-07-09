@@ -61,8 +61,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
     },
     overlay: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor:
-      theme?.dark
+      backgroundColor: theme?.dark
         ? theme.colors.popupBgColor
         : Color.transparentBG,
       justifyContent: Alignment.center,

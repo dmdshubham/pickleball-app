@@ -114,6 +114,7 @@ export enum Color {
   backgroundDelete = '#BC1B0626',
   backgroundEdit = '#572BD626',
   lavenderBlush = '#EEE9FB',
+  transparentBG = '#1C13334D',
   playerSwipeChatBG = 'rgba(9, 146, 80, 0.15)',
   playerSwipeEditBG = 'rgba(87, 43, 214, 0.15)',
   greenPrimary = '#17B26A',
