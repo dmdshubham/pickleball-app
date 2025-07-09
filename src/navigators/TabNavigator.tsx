@@ -112,6 +112,7 @@ const TabNavigator = () => {
           tabBarActiveBackgroundColor: theme.colors.background,
           tabBarStyle: styles.mainTabbarStyle,
           tabBarHideOnKeyboard: true,
+          headerShown: false,
         })}
         tabBar={props => (
           <BottomFabBar
@@ -196,7 +197,7 @@ const TabNavigator = () => {
         <CenterActionButtons
           hideCenterActionButtons={hideCenterActionButtons}
           showSignupModal={() => setShowSignUpModal(true)}
-          onPressClose={()=> setShowBottomSheet(false)}
+          onPressClose={() => setShowBottomSheet(false)}
         />
       </CustomBottomSheet>
       {showSignUpModal ? (
