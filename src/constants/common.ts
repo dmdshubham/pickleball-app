@@ -114,6 +114,8 @@ export enum Color {
   backgroundDelete = '#BC1B0626',
   backgroundEdit = '#572BD626',
   lavenderBlush = '#EEE9FB',
+  playerSwipeChatBG = 'rgba(9, 146, 80, 0.15)',
+  playerSwipeEditBG = 'rgba(87, 43, 214, 0.15)',
   greenPrimary = '#17B26A',
 }
 
@@ -531,6 +533,7 @@ export enum Width {
   width50 = 50,
   width60 = 60,
   width76 = 76,
+  width77 = 77,
   width80 = 80,
   width87 = 87,
   width120 = 120,
