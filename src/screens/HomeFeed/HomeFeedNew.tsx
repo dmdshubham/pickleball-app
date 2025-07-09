@@ -65,7 +65,6 @@ const HomeFeedNew = () => {
   const { getUserDetailAPI } = useGetUserDetails();
   const { clearScheduleData } = useSchedule();
   const { getPickupUpcomingGameData, loading } = useUpcomingGame();
-  const { fetchZones } = useGetZones();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
   const role = useUserRole();
@@ -84,7 +83,6 @@ const HomeFeedNew = () => {
         if (!isGuestLogin) {
           await getStatus();
           await getData();
-          await fetchZones();
           await getPickupUpcomingGameData(pickupParams);
         }
       } catch (error) {

@@ -26,8 +26,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignSelf: Alignment.center,
       width: Percentages.percent90,
       height: Height.height56,
-      marginTop: Spacing.large2,
       borderRadius: BorderRadius.small4,
+    },
+    topMargin: {
+      marginTop: Spacing.medium4,
     },
     bottomHight: {
       height: Height.height120,

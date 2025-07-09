@@ -3,7 +3,7 @@ import useLocationPermission from '@hooks/useLocationPermission';
 import { useHomeFeedNews } from '@redux/hooks/useHomeFeedNews';
 import globalStyles from '@styles/globalStyles';
 import React, { useEffect, useState } from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import NewsList from '../NewsList';
 import NoDataComponent from '@components/NoDataComponent';
 import { NoNewsIcon } from '@assets/images';
@@ -47,7 +47,7 @@ const NewsTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   };
 
   return (
-    <ScrollView style={globalStyles.flexGrow} nestedScrollEnabled>
+    <View style={globalStyles.flexGrow}>
       {loading && !isRefreshing && !isLoadingMore ? (
         <ActivityIndicatorComponent
           visible={true}
@@ -68,7 +68,7 @@ const NewsTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           )}
         </>
       )}
-    </ScrollView>
+    </View>
   );
 };
 export default NewsTab;
