@@ -75,6 +75,7 @@ const TabNavigator = () => {
         focused && styles.selectedTabColor,
         styles.centerTabStyle,
         isKeyboardVisible && styles.displayNone,
+        showBottomSheet && styles.tabColorWithBottomSheet,
       ]}>
       <View style={styles.dotViewStyle}>
         <TabIcon
@@ -120,7 +121,9 @@ const TabNavigator = () => {
             bottomBarContainerStyle={styles.bottomWaveBar}
             springConfig={styles.springConfig}
             focusedButtonStyle={{
-              backgroundColor: theme.colors.primary,
+              backgroundColor: showBottomSheet
+                ? theme.colors.background
+                : theme.colors.primary,
             }}
             {...props}
           />

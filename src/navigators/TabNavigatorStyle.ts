@@ -63,6 +63,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     selectedTabColor: {
       backgroundColor: theme.colors.primary,
     },
+    tabColorWithBottomSheet:{
+     backgroundColor: theme.colors.background
+    },
     focusedTab: {
       color: Color.white,
       alignItems: Alignment.center,
