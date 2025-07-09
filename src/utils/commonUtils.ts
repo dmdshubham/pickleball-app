@@ -1266,3 +1266,44 @@ export const isNewsFeedAd = (adDetails: any) => {
   }
   return false;
 };
+
+export const isDateValid = (selectedDate: string) => {
+  const [yearStr, monthStr, dayStr] = selectedDate.split('-');
+  const year = parseInt(yearStr, 10);
+  const month = parseInt(monthStr, 10);
+  const day = parseInt(dayStr, 10);
+
+  const parsedDate = new Date(year, month - 1, day);
+  if (
+    parsedDate.getFullYear() !== year ||
+    parsedDate.getMonth() + 1 !== month ||
+    parsedDate.getDate() !== day
+  ) {
+    return false;
+  } else {
+    return true;
+  }
+};
+
+export const isDateFuture = (date: string) => {
+  const selectedDate = new Date(date);
+  const today = new Date();
+  selectedDate.setHours(
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+  );
+  today.setHours(
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+  );
+
+  if (selectedDate < today) {
+    return false;
+  } else {
+    return true;
+  }
+};

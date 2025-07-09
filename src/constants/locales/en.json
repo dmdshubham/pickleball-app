@@ -265,7 +265,7 @@
       "Step_six_set_radius": "Set your travel radius",
       "Step_Seven_Heading": "Choose your favourite courts",
       "Step_Seven_Subeading": "Select the courts you play at the most.",
-      "Cant_Find_Court": "Can’t find your court? Add it now!",
+      "Cant_Find_Court": "Can’t find your location? Add it now!",
       "Add_Court": "Add it now!",
       "No_Court_Note": "We don't have any courts listed in your area",
       "TOP": "top",
@@ -1389,7 +1389,8 @@
     "locationSavedp1": "Would you like to add more detail information?",
     "locationSavedp2": "You can always edit details later.",
     "locationAlertTitle": "Location Saved! ",
-    "validFutureDate": "Please select a valid date. The date must be today or in the future."
+    "validFutureDate": "Please select a valid date. The date must be today or in the future.",
+    "invalidDate": "Please select a valid date."
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

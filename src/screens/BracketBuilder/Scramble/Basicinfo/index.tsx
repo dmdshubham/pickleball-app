@@ -77,6 +77,7 @@ import AddBirthday from '@screens/PersonalInfo/AddBirthday';
 import PluCircleIcon from '@assets/images/plusCircleIcon';
 import GameTimeComponent from './components/GameTimeComponent';
 import useGetRecentLocation from '@redux/hooks/useGetRecentLocation';
+import { isDateFuture, isDateValid } from '@utils/commonUtils';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -322,10 +323,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const onClickNext = async (apiType: string) => {
     const hour = parseInt(selectedHour, CountInt.count10);
     const minute = parseInt(selectedMinute, CountInt.count10);
-
     const totalSeconds = hour * 3600 + minute * 60;
 
-    if (!isPrivet && !location?.court_name) {
+    if (!isDateValid(selectedDate)) {
+      return ShowGlobalToast(
+        'Alert.invalidDate',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
+    } else if (!isPrivet && !location?.court_name) {
       return ShowGlobalToast(
         'Labels.toast.scheduledPickupGamesLocationRequire',
         ToastEnumType.error,
@@ -399,8 +406,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     setMaxPlayer('');
     setIsPlayOff(false);
     setIsPrivet(false);
-    setRepeatValue('');
-    setRepeatEndValue('');
     setSelectedEndRepeatDate('');
     setSelectedEndRepeatTime('');
     setSelectedStartDate('');
@@ -496,22 +501,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   const onChangeDate = (date: string) => {
-    const selectedDate = new Date(date);
-    const today = new Date();
-    selectedDate.setHours(
-      CountInt.count0,
-      CountInt.count0,
-      CountInt.count0,
-      CountInt.count0,
-    );
-    today.setHours(
-      CountInt.count0,
-      CountInt.count0,
-      CountInt.count0,
-      CountInt.count0,
-    );
-
-    if (selectedDate < today) {
+    if (!isDateFuture(date)) {
       return ShowGlobalToast(
         'Alert.validFutureDate',
         ToastEnumType.error,
