@@ -76,6 +76,7 @@ import BlueInfoIcon from '@assets/images/blueInfoIcon';
 import AddBirthday from '@screens/PersonalInfo/AddBirthday';
 import PluCircleIcon from '@assets/images/plusCircleIcon';
 import GameTimeComponent from './components/GameTimeComponent';
+import useGetRecentLocation from '@redux/hooks/useGetRecentLocation';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -144,6 +145,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [selectedTimezoneId, setSelectedTimezoneId] = useState('');
   const [timezoneIdentifier, setTimezoneIdentifier] = useState('');
   const { sendNewPickupGameDetails, loading } = useCreateNewPickupGame();
+  const { recentLocationData, getRecentLocation } = useGetRecentLocation();
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
     useGetPickupGameDetails();
   const { editGameResponse, resetEditGameDetail, editPickupGame } =
@@ -154,6 +156,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
+
+  useEffect(() => {
+    getRecentLocation();
+  }, []);
 
   const handlePaywall = (
     offeringKey: string,
@@ -687,26 +693,35 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 </TouchableOpacity>
               )}
             </TouchableOpacity>
-            {/* This is static UI and text will change it after API */}
-            {[1, 2].map(() => {
-              return (
-                <View style={styles.prevLocationView}>
-                  <Text
-                    fontSize={FontSizes.fontSmall4}
-                    fontFamily={Fonts.workSansMedium}
-                    content={
-                      'Santa Barbara Municipal Tennis & Pickleball Courts'
-                    }
-                    style={styles.locationTextDesc}
-                  />
-                  <PluCircleIcon
-                    height={Height.height32}
-                    width={Width.width30}
-                    color={Color.purpleLogo}
-                  />
-                </View>
-              );
-            })}
+            {recentLocationData?.last_locations.length > CountInt.count0 &&
+            !location?.court_name ? (
+              <>
+                {recentLocationData?.last_locations?.map(i => {
+                  return (
+                    <TouchableOpacity
+                      onPress={() =>
+                        setLocation({
+                          location_id: i.system_location_id,
+                          court_name: i.location_description,
+                        })
+                      }
+                      style={styles.prevLocationView}>
+                      <Text
+                        fontSize={FontSizes.fontSmall4}
+                        fontFamily={Fonts.workSansMedium}
+                        content={i?.location_description}
+                        style={styles.locationTextDesc}
+                      />
+                      <PluCircleIcon
+                        height={Height.height32}
+                        width={Width.width30}
+                        color={Color.purpleLogo}
+                      />
+                    </TouchableOpacity>
+                  );
+                })}
+              </>
+            ) : null}
           </View>
           <Text
             fontSize={FontSizes.fontMedium1}
