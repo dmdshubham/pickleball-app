@@ -656,17 +656,20 @@ const UserProfile = ({}) => {
                 strokeLinecap={ChatEnum.round}
                 strokeLinejoin={ChatEnum.round}
                 style={styles.scanIconStyle}
+                pathColor={theme.colors.background}
               />
             }
             onRequestClose={() => setShowMyQRCode(false)}
             buttonTitle="Labels.brackets.scanQr"
             titleStyle={styles.myQrCodeText}
-            qrTitle="Labels.brackets.myQrCode"
+            qrTitle="Labels.brackets.qrCode"
+            joinToDescription="Labels.brackets.myQrCode"
             onPressButton={() => {
               setShowMyQRCode(false);
               setShowScanQRCode(true);
             }}
             isVisible={showMyQRCode}
+            joinToDescriptionStyle={styles.joinToDescriptionStyle}
           />
         )}
         <ScanQRCode

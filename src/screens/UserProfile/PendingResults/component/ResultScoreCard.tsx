@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View, TouchableOpacity, Image } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -28,6 +28,7 @@ import { UnSelectedGrayRadio } from '@assets/images/unSelectedGrayRadio';
 import SelectedYellowRadio from '@assets/images/selectedYellowRadio';
 import { pendingResultScoreCardProps } from '@screens/UserProfile/types';
 import GreenCheckMark from '@assets/images/greenCheckMark';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const checkConfirmation = (status: string) => {
   switch (status) {
@@ -48,6 +49,9 @@ const AddPlayer = ({
   disabled = false,
   confirmed,
 }: AddPlayerProps) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   const isPlayerName =
     playerName && playerName?.length > CountInt.count1
       ? playerName
@@ -92,7 +96,8 @@ const ResultScoreCard = ({
 }: pendingResultScoreCardProps) => {
   const [openConfirmAlert, setOpenConfirmAlert] = useState<boolean>(false);
   const [openDeclineAlert, setOpenDeclineAlert] = useState<boolean>(false);
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const getWinnerCounts = (
     scores: number[][],
   ): { team1Wins: number; team2Wins: number } => {
@@ -111,42 +116,54 @@ const ResultScoreCard = ({
 
   const { team1Wins, team2Wins } = getWinnerCounts(scores);
 
+  const getValidScores = (scores: number[][]): number[][] =>
+    scores.filter(
+      ([team1Score, team2Score]) => team1Score !== null && team2Score !== null,
+    );
+
   return (
-    <View style={[styles.cardContainer, styles.marginTopXL4]}>
-      <View style={styles.mainScoreAbsoluteStyle}>
-        <ScoreInput
-          roundType={BracketBuilderEnum.SINGLE}
-          onChangeValue={() => {}}
-          value={team1Wins.toString()}
-          maxLength={Length.length1}
-          editable={false}
-        />
-        <Text
-          fontSize={FontSizes.fontSmall2}
-          style={styles.dashTextStyle}
-          content="-"
-        />
-        <ScoreInput
-          roundType={BracketBuilderEnum.SINGLE}
-          value={team2Wins.toString()}
-          onChangeValue={() => {}}
-          maxLength={Length.length1}
-          editable={false}
-        />
-      </View>
+    <View
+      style={[
+        styles.cardContainer,
+        styles.marginTopXL4,
+        theme?.dark ? null : { borderColor: Color.textLight, borderWidth: 1 },
+      ]}>
+      {getValidScores(scores).length > CountInt.count1 ? (
+        <View style={styles.mainScoreAbsoluteStyle}>
+          <ScoreInput
+            roundType={BracketBuilderEnum.SINGLE}
+            onChangeValue={() => {}}
+            value={team1Wins.toString()}
+            maxLength={Length.length1}
+            editable={false}
+          />
+          <Text
+            fontSize={FontSizes.fontSmall2}
+            style={styles.dashTextStyle}
+            content="-"
+          />
+          <ScoreInput
+            roundType={BracketBuilderEnum.SINGLE}
+            value={team2Wins.toString()}
+            onChangeValue={() => {}}
+            maxLength={Length.length1}
+            editable={false}
+          />
+        </View>
+      ) : null}
       <View style={styles.marginTopM4}>
         <View style={[styles.topRowContainer]}>
           <Text
             content={date}
             fontFamily={Fonts.workSansSemiBold}
             fontSize={FontSizes.fontMedium3}
-            color={Color.white}
+            color={theme.colors.text}
           />
           <Text
             content={time}
             fontFamily={Fonts.interRegular}
             fontSize={FontSizes.fontMedium1}
-            color={Color.white}
+            color={theme.colors.text}
           />
         </View>
       </View>
@@ -155,7 +172,7 @@ const ResultScoreCard = ({
           content={location}
           fontFamily={Fonts.interRegular}
           fontSize={FontSizes.fontMedium1}
-          color={Color.white}
+          color={theme.colors.text}
         />
       ) : null}
 
@@ -189,43 +206,59 @@ const ResultScoreCard = ({
         </View>
 
         <View style={styles.gameScoreWrapper}>
-          {scores
-            .filter(scoreSet => scoreSet[0] !== null && scoreSet[1] !== null)
-            .map((scoreSet, index) => {
-              return (
-                <View
-                  key={index}
-                  style={[styles.multipleScoreBoxStyle, styles.marginBottomS4]}>
-                  <TouchableOpacity
-                    activeOpacity={Opacity.opacity8}
-                    disabled={true}>
-                    <ScoreInput
-                      onChangeValue={() => {}}
-                      roundType={BracketBuilderEnum.MULTIPLE}
-                      value={scoreSet[0]?.toString() ?? ''}
-                      maxScore={maxScore}
-                      editable={false}
-                    />
-                  </TouchableOpacity>
-                  <Text
-                    fontSize={FontSizes.fontSmall2}
-                    style={styles.dashTextStyle}
-                    content="-"
+          {getValidScores(scores).map((scoreSet, index) => {
+            return (
+              <View
+                key={index}
+                style={
+                  getValidScores(scores).length > CountInt.count1
+                    ? [
+                        styles.multipleScoreBoxStyle,
+                        styles.marginBottomS4,
+                        theme.dark ? null : { backgroundColor: Color.white },
+                      ]
+                    : [styles.singleScoreBoxStyle]
+                }>
+                <TouchableOpacity
+                  activeOpacity={Opacity.opacity8}
+                  disabled={true}>
+                  <ScoreInput
+                    onChangeValue={() => {}}
+                    roundType={
+                      getValidScores(scores).length > CountInt.count1
+                        ? BracketBuilderEnum.MULTIPLE
+                        : BracketBuilderEnum.SINGLE
+                    }
+                    value={scoreSet[0]?.toString() ?? ''}
+                    maxScore={maxScore}
+                    editable={false}
+                    scoreAchieved={scoreSet[CountInt.count0] === maxScore}
                   />
-                  <TouchableOpacity
-                    activeOpacity={Opacity.opacity8}
-                    disabled={true}>
-                    <ScoreInput
-                      onChangeValue={() => {}}
-                      roundType={BracketBuilderEnum.MULTIPLE}
-                      value={scoreSet[1]?.toString() ?? ''}
-                      maxScore={maxScore}
-                      editable={false}
-                    />
-                  </TouchableOpacity>
-                </View>
-              );
-            })}
+                </TouchableOpacity>
+                <Text
+                  fontSize={FontSizes.fontSmall2}
+                  style={styles.dashTextStyle}
+                  content="-"
+                />
+                <TouchableOpacity
+                  activeOpacity={Opacity.opacity8}
+                  disabled={true}>
+                  <ScoreInput
+                    onChangeValue={() => {}}
+                    roundType={
+                      getValidScores(scores).length > CountInt.count1
+                        ? BracketBuilderEnum.MULTIPLE
+                        : BracketBuilderEnum.SINGLE
+                    }
+                    value={scoreSet[1]?.toString() ?? ''}
+                    maxScore={maxScore}
+                    editable={false}
+                    scoreAchieved={scoreSet[CountInt.count1] === maxScore}
+                  />
+                </TouchableOpacity>
+              </View>
+            );
+          })}
         </View>
 
         <View style={styles.secondTeamWrapper}>
@@ -263,7 +296,7 @@ const ResultScoreCard = ({
             onPress={() => setOpenDeclineAlert(true)}
             width={Percentages.percent45}
             title={'Buttons.DECLINE'}
-            role={ButtonRole.primary}
+            role={ButtonRole.transparentContainerYellow}
             color={Color.chineseBlack}
           />
           <Button
@@ -297,7 +330,7 @@ const ResultScoreCard = ({
               ]}>
               {myResponseStatus ==
               PlayerConfirmationStatus.DISPUTED_CONFIRMATION_STATUS ? (
-                <SelectedYellowRadio />
+                <SelectedYellowRadio color={theme.colors.primary} />
               ) : (
                 <UnSelectedGrayRadio />
               )}
@@ -319,7 +352,7 @@ const ResultScoreCard = ({
               ]}>
               {myResponseStatus ==
               PlayerConfirmationStatus.CONFIRMED_CONFIRMATION_STATUS ? (
-                <SelectedYellowRadio />
+                <SelectedYellowRadio color={theme.colors.primary} />
               ) : (
                 <UnSelectedGrayRadio />
               )}

@@ -77,6 +77,7 @@ export const Buttons = {
   CHAT: 'Chat',
   PENDING: 'Pending',
   COPY_INVITE: 'Copy Invite',
+  GO_TO_YOUR_GAME: 'Go to your game',
 };
 
 export const Placeholders = {

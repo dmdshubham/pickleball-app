@@ -63,6 +63,8 @@ export const LightTheme = {
     activeBorderColor: Color.iris,
     favView: Color.black,
     iconBackground: Color.transparent,
+    pendingCardBackground: Color.whiteSmoke,
+    scoreAchieve: Color.greenPrimary,
   },
 };
 
@@ -123,5 +125,7 @@ export const DarkTheme = {
     activeBorderColor: Color.white,
     favView: Color.pink,
     iconBackground: Color.arcticLime,
+    pendingCardBackground: Color.chineseBlack,
+    scoreAchieve: Color.arcticLime,
   },
 };

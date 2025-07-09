@@ -5,6 +5,7 @@ import {
   BorderWidth,
   Color,
   CountInt,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -32,6 +33,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
       color: theme.colors.text,
+      flex: Flex.flex1,
     },
     editPhotoView: {
       paddingVertical: Spacing.medium2,

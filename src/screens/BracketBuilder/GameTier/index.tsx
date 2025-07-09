@@ -23,7 +23,7 @@ const GameTier = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
-  const handleContinue = (tierNumber: string) => {
+  const handleManageInvites = (tierNumber: string) => {
     push(screens.MANAGE_INVITES, {
       initialTab: screens.INVITE_FRIENDS_TAB,
       heading: t('Labels.brackets.tierNumber', {
@@ -31,6 +31,10 @@ const GameTier = () => {
       }),
     });
   };
+  const handleContinue = () => {
+    push(screens.INVITE_SUCCESS, {});
+  };
+
   return (
     <CommonSafeAreaView style={styles.safeAreaStyles}>
       {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
@@ -61,7 +65,7 @@ const GameTier = () => {
           <TierInviteCard
             tierNumber={CountInt.count1.toString()}
             onPressManageInvites={() =>
-              handleContinue(CountInt.count1.toString())
+              handleManageInvites(CountInt.count1.toString())
             }
             onPressInviteTime={() => {}}
             isMultipleButtons={false}
@@ -71,7 +75,7 @@ const GameTier = () => {
           <TierInviteCard
             tierNumber={CountInt.count2.toString()}
             onPressManageInvites={() =>
-              handleContinue(CountInt.count2.toString())
+              handleManageInvites(CountInt.count2.toString())
             }
             onPressInviteTime={() => {}}
             firstText="2 hours 30 minutes Prior to Start"
@@ -80,7 +84,7 @@ const GameTier = () => {
           <TierInviteCard
             tierNumber={CountInt.count3.toString()}
             onPressManageInvites={() =>
-              handleContinue(CountInt.count3.toString())
+              handleManageInvites(CountInt.count3.toString())
             }
             onPressInviteTime={() => {}}
             firstText="1 hours 0 minutes Prior to Start"
@@ -89,7 +93,7 @@ const GameTier = () => {
           <TierInviteCard
             tierNumber={CountInt.count4.toString()}
             onPressManageInvites={() =>
-              handleContinue(CountInt.count4.toString())
+              handleManageInvites(CountInt.count4.toString())
             }
             onPressInviteTime={() => {}}
             secondText="Edit this list and have a tier ready to use for game invites"
@@ -109,7 +113,7 @@ const GameTier = () => {
         <Button
           activeOpacity={Opacity.opacity7}
           width={Percentages.percent48}
-          onPress={() => {}}
+          onPress={() => handleContinue()}
           role={ButtonRole.primary}
           title="Buttons.CONTINUE"
           titleStyle={styles.buttonText}

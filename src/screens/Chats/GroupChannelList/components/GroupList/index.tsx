@@ -2,7 +2,6 @@ import React from 'react';
 import { Image, Pressable, View } from 'react-native';
 import Text from '@components/Text';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
-import styles from './styles';
 import ChatMuteIcon from '@assets/images/chatMuteIcon';
 import { useLocalization } from '@sendbird/uikit-react-native';
 import globalStyles from '@styles/globalStyles';
@@ -16,6 +15,8 @@ import {
 import { GroupListProps } from './type';
 import { t } from 'i18next';
 import moment from 'moment';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { createStyles } from './styles';
 
 const GroupList = ({
   channel,
@@ -30,6 +31,8 @@ const GroupList = ({
   address,
 }: GroupListProps) => {
   const { STRINGS } = useLocalization();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   let imageUrl =
     channel?.customType === ChatEnum.PrivateChat

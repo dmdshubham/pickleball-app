@@ -54,7 +54,7 @@ const TimePicker = ({
   const [showCalendar, setShowCalendar] = useState<boolean>(false);
 
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
-  const [isSelectedTime, setIsSelectedTimesetIsSelectedTime] = useState<Date>(
+  const [isSelectedTime, setIsSelectedTime] = useState<Date>(
     new Date(selectedTime).getTime(),
   );
 

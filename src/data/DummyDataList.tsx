@@ -431,15 +431,6 @@ export const SubscriptionToggleBtnData = {
   totalAmt: 'then $9.99/month',
 };
 
-export const groupSettingsMenu = [
-  {
-    icon: <MemberIcon />,
-    label: 'Labels.chatFeed.members',
-    subtitle: Labels.chatFeed.subtitle,
-    key: ChatEnum.members,
-  },
-];
-
 export const groupLeaveOption = {
   icon: <LeaveIcon />,
   label: Labels.chatFeed.leaveGroup,
@@ -2383,9 +2374,6 @@ export const minutesData = [0, 15, 30, 45].map(min => ({
 export const futureYears = [
   { label: '2025', value: 2025 },
   { label: '2026', value: 2026 },
-  { label: '2027', value: 2027 },
-  { label: '2028', value: 2028 },
-  { label: '2029', value: 2029 },
 ];
 
 export const dummyManageInvites = {
@@ -2491,4 +2479,45 @@ export const dummyManageInvites = {
 export const tierManageTabs = [
   { id: 1, label: 'Invited (4)', route: 'Selected' },
   { id: 2, label: 'Private Groups (2)', route: 'Private Groups' },
+];
+
+export const dummyManageInvitesGroups = [
+  {
+    id: 357,
+    created_by_uuid: '8be5e2a7-4667-4833-95be-6f2ece83cca1',
+    group_name: 'New group',
+    group_image: '',
+    created_at: '2025-06-09T11:13:26Z',
+    updated_at: '2025-06-09T11:13:26Z',
+    channel_url: '',
+    members: null,
+    member_images: [
+      'https://pbgo-io.b-cdn.net/profile-images/1fe08c59-c9a1-43db-852b-3faf18d42743/llrrfv2vfj.jpg',
+      '',
+    ],
+  },
+  {
+    id: 358,
+    created_by_uuid: '8be5e2a7-4667-4833-95be-6f2ece83cca1',
+    group_name: 'New group1',
+    group_image: '',
+    created_at: '2025-06-09T11:13:36Z',
+    updated_at: '2025-06-09T11:13:36Z',
+    channel_url: '',
+    members: null,
+    member_images: [
+      'https://pbgo-io.b-cdn.net/profile-images/1fe08c59-c9a1-43db-852b-3faf18d42743/llrrfv2vfj.jpg',
+    ],
+  },
+  {
+    id: 359,
+    created_by_uuid: '8be5e2a7-4667-4833-95be-6f2ece83cca1',
+    group_name: 'New group3',
+    group_image: '',
+    created_at: '2025-06-09T11:13:47Z',
+    updated_at: '2025-06-09T11:13:47Z',
+    channel_url: '',
+    members: null,
+    member_images: [],
+  },
 ];

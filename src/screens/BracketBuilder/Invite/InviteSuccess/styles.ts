@@ -1,41 +1,41 @@
 import {
   Alignment,
-  Color,
   FlexDirection,
-  Percentages,
-  Position,
   Spacing,
-  windowHeight,
+  windowHeight
 } from '@constants/common';
-import { isiOS } from '@constants/platform';
+import { LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
-  container: {
-    width: Percentages.percent85,
-    backgroundColor: Color.black,
-    position: Position.absolute,
-    alignSelf: Alignment.center,
-    bottom: isiOS ? Spacing.large4 : Spacing.spacing100,
-    paddingVertical: Spacing.large3,
-    paddingHorizontal: Spacing.medium4,
-    borderRadius: Spacing.medium4,
-  },
-  btnContainer: {
-    flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_between,
-  },
-  inviteName: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-  },
-  name: {
-    marginTop: Spacing.xxSmall,
-    marginLeft: Spacing.small4,
-  },
-  listContainer: {
-    marginTop: Spacing.medium4,
-    marginBottom: Spacing.xLarge1,
-    maxHeight: windowHeight * Spacing.spacingPoint4,
-  },
-});
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    container: {
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      paddingVertical: Spacing.large3,
+      paddingHorizontal: Spacing.medium4,
+      gap: Spacing.small4,
+    },
+    btnContainer: {
+      marginTop: Spacing.large3,
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+    },
+    inviteName: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    name: {
+      marginTop: Spacing.xxSmall,
+      marginLeft: Spacing.small4,
+    },
+    listContainer: {
+      marginTop: Spacing.medium4,
+      marginBottom: Spacing.xLarge1,
+      maxHeight: windowHeight * Spacing.spacingPoint4,
+    },
+    subContainer: {
+      paddingHorizontal: Spacing.medium2,
+      paddingVertical: Spacing.medium1,
+    }
+  });

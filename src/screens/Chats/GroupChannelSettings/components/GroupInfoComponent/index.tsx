@@ -2,7 +2,8 @@ import React from 'react';
 import { Image, View } from 'react-native';
 import Text from '@components/Text';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
-import styles from './styles';
+import { createStyles } from './styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface GroupInfoComponentProps {
   channelName: string | undefined;
@@ -15,6 +16,8 @@ const GroupInfoComponent = ({
   channelName,
   organizerName,
 }: GroupInfoComponentProps) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <View style={styles.infoContainer}>
       <Image

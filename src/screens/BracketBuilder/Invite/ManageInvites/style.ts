@@ -1,5 +1,6 @@
 import {
   Alignment,
+  BorderRadius,
   BorderWidth,
   Color,
   Dimension,
@@ -23,6 +24,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderTopColor: theme.colors.border,
       borderTopWidth: Thickness.small1,
       paddingLeft: Spacing.medium4,
+    },
+    groupUserContainer: {
+      borderBottomColor: theme.colors.border,
+      borderBottomWidth: Thickness.small1,
+      paddingHorizontal: Spacing.medium4,
     },
     safeAreaContainer: {
       flex: Dimension.xxxxSmall2,
@@ -97,4 +103,54 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontFamily: Fonts.interRegular,
       paddingVertical: Spacing.xxSmall,
     },
+    groupContainer: {
+      borderTopColor: theme.colors.border,
+      borderTopWidth: Thickness.small1,
+      paddingHorizontal: Spacing.medium4,
+      paddingBottom:Spacing.medium2,
+      paddingTop:Spacing.small3
+      
+    },
+    groupDescription: {
+      color: theme.colors.scheduleTitle,
+      fontSize: FontSizes.fontSmall4,
+      fontFamily: Fonts.interRegular,
+      fontWeight: FontWeight.medium,
+      lineHeight: Height.height20,
+      marginTop:2
+    },
+    groupName: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+      fontWeight: FontWeight.medium,
+      color: theme.colors.text,
+      lineHeight: Height.height24,
+    },
+    groupDescriptionContainer: {
+      flexDirection: FlexDirection.row,   
+      alignItems:Alignment.center
+    },
+    avatar: {
+      width: Width.width32,
+      height: Height.height32,
+      borderRadius: BorderRadius.large4,
+      marginRight: Spacing.medium2,
+    },
+    listHeaderContainerStyle: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      paddingVertical: Spacing.large3,
+      paddingHorizontal: Spacing.medium4,
+      backgroundColor: theme.colors.cardLocationBg,
+      marginBottom: Spacing.small2,
+      borderTopLeftRadius: BorderRadius.large2,
+      borderTopRightRadius: BorderRadius.large2,
+    },
+    popupHeaderCrossIcon: {
+      padding: Spacing.small2,
+    },
+    marginTop16:{
+      marginTop:Spacing.medium4
+    }
   });

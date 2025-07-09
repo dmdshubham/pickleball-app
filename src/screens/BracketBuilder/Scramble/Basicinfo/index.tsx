@@ -354,6 +354,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         selectedEndRepeatTime,
         timezoneIdentifier,
       ),
+      timezone_id: parseInt(selectedTimezoneId),
       system_location_id: location?.location_id ? location?.location_id : -1,
       stop_automation_prior_to_start: totalSeconds,
       set_private: isPrivet,
