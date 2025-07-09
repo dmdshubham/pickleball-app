@@ -792,7 +792,8 @@
       "websiteError": "Please enter valid website url",
       "viewWebsiteError": "The website URL is not valid.",
       "search": "Search",
-      "noChatAccess": "You can't access the chat, please check-in to the court."
+      "noChatAccess": "You can't access the chat, please check-in to the court.",
+      "errorText": "Please expand the section to validate the required fields."
     },
     "exploreCourtScreen": {
       "Filters": "Filters",

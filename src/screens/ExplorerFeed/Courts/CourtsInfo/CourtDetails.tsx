@@ -431,7 +431,7 @@ const CourtDetail = ({
               <Text
                 fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontMedium1}
-                content={`${courtDetails?.players_count_checkedin} players checked in`}
+                content={`${courtDetails?.players_count_checkedin} ${courtDetails?.players_count_checkedin > 1 ? 'Players' : 'Player'} checked in`}
                 color={theme.colors.primary}
               />
             </Pressable>

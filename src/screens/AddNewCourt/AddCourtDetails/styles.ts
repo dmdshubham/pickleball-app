@@ -4,6 +4,7 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  CountInt,
   Dimension,
   FlexDirection,
   Fonts,
@@ -11,7 +12,10 @@ import {
   FontWeight,
   Height,
   Percentages,
+  PointValue,
+  Position,
   Spacing,
+  textDecorationLine,
   Thickness,
   Width,
   windowWidth,
@@ -73,13 +77,14 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     rowInputWrapper: {
       flexDirection: FlexDirection.row,
       marginTop: Spacing.small4,
+      zIndex: CountInt.countMinus1,
     },
     countryCodeWrapper: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       paddingVertical: Spacing.small4,
       borderWidth: BorderWidth.small1,
-      borderColor: Color.shadowGray,
+      borderColor: theme.colors.borderLine,
       paddingHorizontal: Spacing.large2,
       borderRadius: BorderRadius.medium2,
       height: Spacing.xxxLarge3,
@@ -90,11 +95,16 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     addressInnerInputStyle: {
       borderWidth: BorderWidth.small1,
-      borderColor: Color.shadowGray,
+      borderColor: theme.colors.borderLine,
       paddingHorizontal: Spacing.medium2,
       borderRadius: BorderRadius.medium2,
-      height: Spacing.xxxLarge3,
       width: windowWidth * 0.77,
+      fontSize:FontSizes.fontMedium1,
+      justifyContent:Alignment.space_between,
+      position: Position.relative,
+      left: Dimension.xxxxSmall1,
+      right: Dimension.xxxxSmall1,
+      zIndex: CountInt.count10,
     },
     toggleContainerStyle: {
       backgroundColor: theme.colors.primary,
@@ -105,11 +115,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: Spacing.xLarge3,
       marginBottom: Spacing.medium1,
       alignSelf: Alignment.flex_end,
+      borderWidth: BorderWidth.small1,
       
     },
     innerInputStyle: {
       borderWidth: BorderWidth.small1,
-      borderColor: Color.shadowGray,
+      borderColor: theme.colors.borderLine,
       paddingHorizontal: Spacing.medium2,
       borderRadius: BorderRadius.medium2,
       height: Spacing.xxxLarge3,
@@ -121,10 +132,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     inputContainerStyle: {
       marginTop: Spacing.large1,
+      zIndex: CountInt.countMinus1,
     },
     addressInputContainer: {
-      marginTop: Spacing.large1,
-      width: Percentages.hundred,
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       alignItems: Alignment.center,
@@ -141,13 +151,15 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: Height.height1,
       marginVertical: Spacing.medium4,
       backgroundColor: Color.tabUnselected,
+      zIndex:CountInt.countMinus1,
+   
     },
     dropDownStyle: {
       height: Spacing.xxxLarge4,
-      borderBottomColor: Color.dimGray,
+      borderBottomColor: theme.colors.borderLine,
       borderBottomWidth: BorderWidth.small1,
       borderWidth: BorderWidth.small1,
-      borderColor: Color.shadowGray,
+      borderColor: theme.colors.borderLine,
       paddingHorizontal: Spacing.large2,
       borderRadius: BorderRadius.medium2,
     },
@@ -193,5 +205,67 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     paraStyle:{
       marginTop: Spacing.medium4
+    },
+    textInputContainer: {
+      flexDirection:FlexDirection.row,
+      justifyContent:Alignment.space_between,
+      borderWidth:0,
+      borderColor: theme.colors.borderLine,
+      borderRadius:Spacing.medium2,
+      backgroundColor: Color.transparent,
+      height: Dimension.medium3,
+      alignItems: Alignment.center,
+      zIndex: CountInt.count999
+    },
+    textInput: {
+      flex: Spacing.xSmall1,
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+      paddingLeft: Spacing.xxSmall,
+      marginBottom:Spacing.xxSmall,
+      backgroundColor: Color.transparent,
+    },
+    listView: {
+      width: windowWidth * 0.75,
+      borderRadius: BorderRadius.medium1,
+      marginTop: Spacing.small4,
+      paddingHorizontal: Spacing.medium1,
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.border,
+      position: Position.absolute,
+      top: Percentages.hundred,
+      left: -Spacing.small4,
+      right: 0,
+      zIndex: CountInt.count9,
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: PointValue.point2,
+      overflow: 'visible',
+      backgroundColor:theme.colors.background,
+    },
+    description: {
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.sfProRegular,
+    },
+    row: {
+      backgroundColor: theme.colors.background,
+      borderBottomWidth: BorderWidth.small1,
+      borderBottomColor: theme.colors.border,
+    },
+    poweredContainer: {
+      display:textDecorationLine.none,
+    },
+    errorStyle:{
+      borderColor: theme.colors.errorBorderColor,
+      borderWidth: BorderWidth.small1,
+      borderBottomColor: theme.colors.errorBorderColor,
+    },
+    errorText:{
+      fontSize: FontSizes.fontSmall4,
+      fontFamily: Fonts.workSansMedium,
+      color: theme.colors.errorBorderColor,
+      marginTop: Spacing.small4,
+    },
+    zIndexLow:{
+      zIndex:CountInt.countMinus1
     }
   });
