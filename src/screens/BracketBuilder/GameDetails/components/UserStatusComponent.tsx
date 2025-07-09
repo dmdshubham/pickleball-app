@@ -1,5 +1,5 @@
 import { Image, View } from 'react-native';
-import { GameInfoStyles } from '../styles';
+import { createGameInfoStyles } from '../styles';
 import { UserStatusComponentTypeProps } from '@screens/BracketBuilder/types';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import Text from '@components/Text';
@@ -13,14 +13,17 @@ import {
 } from '@constants/common';
 import Button from '@components/Button';
 import { startCase } from 'lodash';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 export const UserStatusComponent = ({
   onPressUpdate,
   userData,
   userStatus,
   style,
-  isShowUpdateButton
+  isShowUpdateButton,
 }: UserStatusComponentTypeProps) => {
+  const { theme } = useTheme();
+  const GameInfoStyles = createGameInfoStyles(theme);
   return (
     <View style={[GameInfoStyles.userStatusRowContainer, style]}>
       <View style={GameInfoStyles.userProfilePicture}>
@@ -49,16 +52,18 @@ export const UserStatusComponent = ({
           />
         )}
       </View>
-   {  isShowUpdateButton && <Button
-        width={Percentages.percent35}
-        style={GameInfoStyles.updateButton}
-        color={Color.white}
-        title="Buttons.UPDATE"
-        role={ButtonRole.transparentContainerYellow}
-        onPress={onPressUpdate}
-        activeOpacity={Opacity.opacity8}
-        titleStyle={GameInfoStyles.goToGameDayTextStyle}
-      />}
+      {isShowUpdateButton && (
+        <Button
+          width={Percentages.percent35}
+          style={GameInfoStyles.updateButton}
+          color={Color.white}
+          title="Buttons.UPDATE"
+          role={ButtonRole.transparentContainerYellow}
+          onPress={onPressUpdate}
+          activeOpacity={Opacity.opacity8}
+          titleStyle={GameInfoStyles.goToGameDayTextStyle}
+        />
+      )}
     </View>
   );
 };
