@@ -118,7 +118,11 @@
     "COPY_INVITE": "Copy Invite",
     "OPEN_SETTINGS": "Open Settings",
     "INVITE_TIME": "Invite Time",
-    "MANAGE_INVITES": "Manage Invites"
+    "MANAGE_INVITES": "Manage Invites",
+    "ADD_PLAYER": "Add Player",
+    "INVITE_LINK": "Invite Link",
+    "WAIT" : "Wait",
+    "NO_REPLAY" : "No Replay"
   },
 
   "Placeholders": {
@@ -1197,7 +1201,11 @@
       "twoPlayerRequired": "Each court must have 2 players for this game.",
       "tierNumber": "Tier {{tierNumber}}",
       "addPlayers": "Add players +",
-      "noPlayersFound": "No Invited Players for this Tier yet."
+      "noPlayersFound": "No Invited Players for this Tier yet.",
+      "playerList": "Player list",
+      "createOrganizedPlay": "Create Organized Play",
+      "goToMatchesDescription" :"Players, teams, and stats for all matches played 🏆",
+      "createOrganizedPlayDescription":"Take your Playing list and create a scramble, round robin, King of the Court, or DUPR Rating Session.🏆'"
     },
     "toast": {
       "success": "Success",

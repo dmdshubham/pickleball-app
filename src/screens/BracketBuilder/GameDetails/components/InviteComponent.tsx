@@ -12,9 +12,10 @@ import {
 } from '@constants/common';
 import { CrossIcon } from '@assets/images';
 import CheckYellow from '@assets/images/checkYellow';
-import { GameInfoStyles } from '../styles';
+import { createGameInfoStyles } from '../styles';
 import { InvitationComponentTypeProps } from '@screens/BracketBuilder/types';
-import { styles } from './styles';
+import { createStyles } from './styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface PublicInviteComponentProps {
   onPressAccept: () => void;
@@ -24,6 +25,8 @@ const InvitationRequestComponent = ({
   onPressAccept,
   onPressDecline,
 }: InvitationComponentTypeProps) => {
+  const { theme } = useTheme();
+  const GameInfoStyles = createGameInfoStyles(theme);
   return (
     <View style={GameInfoStyles.inviteContainer}>
       <Text
@@ -60,6 +63,9 @@ const InvitationRequestComponent = ({
 const PublicInviteComponent = ({
   onPressAccept,
 }: PublicInviteComponentProps) => {
+  const { theme } = useTheme();
+  const GameInfoStyles = createGameInfoStyles(theme);
+  const styles = createStyles(theme);
   return (
     <View style={GameInfoStyles.inviteContainer}>
       <Text

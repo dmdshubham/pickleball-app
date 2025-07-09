@@ -160,6 +160,7 @@ import CrownHostIcon from './crownHostIcon';
 import NoHostedGmaes from './noHostedGmaes';
 import NoScheduledGame from './noScheduledGame';
 import NoPendingGames from './noPendingGames';
+import { PencilIcon } from './pencilIcon';
 
 export {
   ProfileEdit,
@@ -324,6 +325,7 @@ export {
   NoHostedGmaes,
   NoScheduledGame,
   NoPendingGames,
+  PencilIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

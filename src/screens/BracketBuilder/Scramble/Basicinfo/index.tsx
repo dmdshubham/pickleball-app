@@ -68,7 +68,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 import { usePaywall } from '@hooks/usePaywall';
-import { GameInfoStyles } from '@screens/BracketBuilder/GameDetails/styles';
+import { createGameInfoStyles } from '@screens/BracketBuilder/GameDetails/styles';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -88,6 +88,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const scrollViewRef = useRef<ScrollView>(null);
   const { theme } = useTheme();
   const styles = createStyle(theme);
+  const GameInfoStyles = createGameInfoStyles(theme);
   const route = useRoute();
   const {
     isEdit: routeIsEdit,

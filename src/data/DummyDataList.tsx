@@ -1047,6 +1047,23 @@ export const GameCardOrganizerOptionsData = [
     value: 'Delete',
   },
 ];
+export const gameDetailsAbsoluteOptions = [
+  {
+    title: 'Labels.brackets.edit',
+    icon: <EditIconPencil color={Color.iris} />,
+    value: 'Edit',
+  },
+  {
+    title: 'Labels.myAccount.copy',
+    icon: <DuplicateIcon color={Color.iris} />,
+    value: 'Copy',
+  },
+  {
+    title: 'Labels.brackets.delete',
+    icon: <DeleteTrashIcon pathFill={Color.iris} />,
+    value: 'Delete',
+  },
+];
 
 export const OrganizerOptionsWithoutGameDay = [
   {

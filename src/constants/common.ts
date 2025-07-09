@@ -106,14 +106,16 @@ export enum Color {
   lightBlack = '#1A1A1A',
   mediumBlack = '#181D27',
   lightGrey2 = '#E9EAEB',
-  whiteSmoke ='#F5F5F5',
-  tomatoRed ='#F04438',
+  whiteSmoke = '#F5F5F5',
+  tomatoRed = '#F04438',
   lightRose = '#FEF3F2',
   deepGreen = '#079455',
-  paleMintGreen ='#ECFDF3',
+  paleMintGreen = '#ECFDF3',
   backgroundDelete = '#BC1B0626',
   backgroundEdit = '#572BD626',
   lavenderBlush = '#EEE9FB',
+  playerSwipeChatBG = 'rgba(9, 146, 80, 0.15)',
+  playerSwipeEditBG = 'rgba(87, 43, 214, 0.15)',
 }
 
 export enum POSITION {
@@ -529,6 +531,7 @@ export enum Width {
   width50 = 50,
   width60 = 60,
   width76 = 76,
+  width77 = 77,
   width80 = 80,
   width87 = 87,
   width120 = 120,
