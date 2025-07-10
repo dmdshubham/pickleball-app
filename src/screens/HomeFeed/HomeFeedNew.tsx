@@ -65,12 +65,12 @@ const HomeFeedNew = () => {
   const { getData } = useGetAvailableTime();
   const { getUserDetailAPI } = useGetUserDetails();
   const { clearScheduleData } = useSchedule();
-  const { getPickupUpcomingGameData, loading } = useUpcomingGame();
+  const { getPickupUpcomingGameData } = useUpcomingGame();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
   const role = useUserRole();
   const userProps = useUserTrackingProps();
-  const { fetchMyGames, myPickupGames, loading: myGameLoading } = useGetMyPickupGames();
+  const { fetchMyGames, myPickupGames, loading } = useGetMyPickupGames();
   const { fetchPickupInvitations } = usePickupInvites();
 
   const upcomingPickupParams = {
@@ -79,29 +79,14 @@ const HomeFeedNew = () => {
     view: pickupGameViewType.upcomingGames,
   };
 
-
   useEffect(() => {
-    const loadData = () => {
-      try {
-        clearScheduleData();
-       
-        if (!isGuestLogin) {
-          getStatus();
-          getData();
-          getPickupUpcomingGameData(upcomingPickupParams);
-          fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE, true);
-          fetchPickupInvitations(CountInt.count1, CountInt.count10);
-        }
-      } catch (error) {
-        sentryCaptureException(error, sentryEvents.HOMEFEED_LOAD_DATA);
-      }
-    };
-
-    loadData();
-  }, []);
-
-  useEffect(() => {
-    if (!isGuestLogin) {
+    clearScheduleData();
+    if (!isGuestLogin && isFocused) {
+      getStatus();
+      getData();
+      getPickupUpcomingGameData(upcomingPickupParams);
+      fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE, myPickupGames ? false : true);  // If myPickupGames is already fetched, do not show loader
+      fetchPickupInvitations(CountInt.count1, CountInt.count10);
       getUserDetailAPI();
     }
   }, [isFocused]);
@@ -230,7 +215,7 @@ const HomeFeedNew = () => {
         <GameList />
         <MyHostedGames
           myPickupGames={myPickupGames}
-          loading={myGameLoading}
+          loading={loading}
         />
         <HomeAdBanner />
         <AdvertiseView />
