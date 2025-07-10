@@ -16,8 +16,6 @@ import {
   Thickness,
   windowHeight,
 } from '@constants/common';
-import { isiOS } from '@constants/platform';
-import { autosuggestStyle } from '@screens/AddNewCourt/AddCourtAddress/styles';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 
@@ -86,14 +84,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       right: Dimension.xxxxSmall1,
       borderRadius: BorderRadius.medium2,
       zIndex: 1,
-    },
-    autosuggestionContainer: {
-      textInputContainer: autosuggestStyle.textInputContainer,
-      textInput: autosuggestStyle.textInput,
-      listView: autosuggestStyle.listView,
-      description: autosuggestStyle.description,
-      row: autosuggestStyle.row,
-      poweredContainer: autosuggestStyle.poweredContainer,
     },
     check: {
       marginRight: Spacing.small4,
