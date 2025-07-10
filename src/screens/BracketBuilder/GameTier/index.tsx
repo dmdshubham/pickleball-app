@@ -31,6 +31,13 @@ const GameTier = () => {
       }),
     });
   };
+  const handleInviteTime = (tierNumber: string) => {
+    push(screens.GAME_TIER_EDIT, {
+      heading: t('Labels.brackets.tierNumber', {
+        tierNumber: tierNumber,
+      }),
+    });
+  };
   const handleContinue = () => {
     push(screens.INVITE_SUCCESS, {});
   };
@@ -67,7 +74,9 @@ const GameTier = () => {
             onPressManageInvites={() =>
               handleManageInvites(CountInt.count1.toString())
             }
-            onPressInviteTime={() => {}}
+            onPressInviteTime={() =>
+              handleInviteTime(CountInt.count1.toString())
+            }
             isMultipleButtons={false}
             secondText="2 Private Groups | 26 Players"
             withIcon={false}
@@ -77,7 +86,9 @@ const GameTier = () => {
             onPressManageInvites={() =>
               handleManageInvites(CountInt.count2.toString())
             }
-            onPressInviteTime={() => {}}
+            onPressInviteTime={() =>
+              handleInviteTime(CountInt.count2.toString())
+            }
             firstText="2 hours 30 minutes Prior to Start"
             secondText="1 Private Groups | 26 Players"
           />
@@ -86,7 +97,9 @@ const GameTier = () => {
             onPressManageInvites={() =>
               handleManageInvites(CountInt.count3.toString())
             }
-            onPressInviteTime={() => {}}
+            onPressInviteTime={() =>
+              handleInviteTime(CountInt.count3.toString())
+            }
             firstText="1 hours 0 minutes Prior to Start"
             secondText="0 Private Groups | 5 Players"
           />
@@ -95,7 +108,9 @@ const GameTier = () => {
             onPressManageInvites={() =>
               handleManageInvites(CountInt.count4.toString())
             }
-            onPressInviteTime={() => {}}
+            onPressInviteTime={() =>
+              handleInviteTime(CountInt.count4.toString())
+            }
             secondText="Edit this list and have a tier ready to use for game invites"
             isMultipleButtons={false}
           />

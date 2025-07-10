@@ -144,9 +144,9 @@ export const NOTIFICATIONS_SETTINGS = 'NotificationsSettings';
 export const MANAGE_COURT = 'ManageCourt';
 export const ADD_AVAILABILITY = 'AddAvailability';
 export const GAME_TIER = 'GameTier';
+export const GAME_TIER_EDIT = 'GameTierEdit';
 export const PENDING_GAME_INVITES = 'PendingGameInvites';
 export const HOSTED_GAMES = 'HostedGames';
 export const THREE_DAY_SCHEDULE = 'ThreeDaySchedule';
 export const EXPLORE_NEARBY = 'ExploreNearby';
 export const MANAGE_INVITES = 'ManageInvites';
-

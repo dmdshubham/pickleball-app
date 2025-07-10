@@ -2358,7 +2358,7 @@ export const gameInviteTabs = [
   { id: 5, label: 'Private Groups', route: 'Private Groups' },
 ];
 
-export const hoursData = Array.from({ length: 48 }, (_, i) => {
+export const hoursData = Array.from({ length: 72 }, (_, i) => {
   const hour = i + 1;
   return {
     label: `${hour} hours`,
