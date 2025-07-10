@@ -7,4 +7,5 @@ export interface ActionButtonPros {
 export interface ActionButtonSheetProps {
   hideCenterActionButtons: () => void;
   showSignupModal: () => void;
+  onPressClose: () => void;
 }

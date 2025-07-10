@@ -288,6 +288,7 @@ export enum Dimension {
   dimension350 = 350,
   dimension680 = 350,
   dimension34 = 34,
+  dimension54 = 54,
 }
 
 export enum IconSize {
@@ -1051,6 +1052,7 @@ export const zIndex = {
   zIndex3: 3,
   zIndex4: 4,
   zIndex5: 5,
+  zIndex10: 10,
   zIndex1000: 1000,
 };
 
