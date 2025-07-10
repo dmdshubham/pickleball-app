@@ -137,32 +137,29 @@ const GameTimeComponent = ({
 
   return (
     <View style={styles.monthSubContainer}>
-      <View style={styles.rowCenter}>
-        <TouchableOpacity
-          style={{ width: Percentages.percent48 }}
-          activeOpacity={Opacity.opacity7}
-          onPress={showDatePicker}>
-          <View style={[styles.dateTextContainer]}>
-            <Text
-              content={selectedTime || t('Labels.gameScreen.time')}
-              fontFamily={Fonts.interRegular}
-              fontSize={FontSizes.fontMedium1}
-              color={selectedTime ? theme.colors.text : Color.dimGray}
-            />
-            <ArrowDown />
-          </View>
-        </TouchableOpacity>
+      <TouchableOpacity
+        activeOpacity={Opacity.opacity7}
+        onPress={showDatePicker}>
+        <View style={[styles.dateTextContainer]}>
+          <Text
+            content={selectedTime || t('Labels.gameScreen.time')}
+            fontFamily={Fonts.interRegular}
+            fontSize={FontSizes.fontMedium1}
+            color={selectedTime ? theme.colors.text : Color.dimGray}
+          />
+          <ArrowDown color={theme.colors.text} />
+        </View>
+      </TouchableOpacity>
 
-        <CustomeDropDown
-          data={allTimeZones}
-          value={timezone}
-          setValue={handleTimeZone}
-          placeholder={t('Labels.onboarding.timezone')}
-          dropDownStyle={styles.dropDownStyle}
-          placeholderStyle={styles.placeholderStyle}
-          selectedTextStyle={styles.placeholderStyle}
-        />
-      </View>
+      <CustomeDropDown
+        data={allTimeZones}
+        value={timezone}
+        setValue={handleTimeZone}
+        placeholder={t('Labels.onboarding.timezone')}
+        dropDownStyle={styles.dropDownStyle}
+        placeholderStyle={styles.placeholderStyle}
+        selectedTextStyle={styles.placeholderStyle}
+      />
       {isiOS && (
         <CalendarDateSelectModal
           onPressClose={hideDatePicker}
