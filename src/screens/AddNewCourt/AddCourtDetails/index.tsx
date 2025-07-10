@@ -155,19 +155,37 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   useEffect(() => {
     const newFieldErrors: Record<string, boolean> = {};
     newFieldErrors.court_name = !validateField(
-      'court_name',
+      CourtDetailField.COURT_NAME,
       courtDetails.court_name,
     );
     newFieldErrors.street_address = !validateField(
-      'street_address',
+      CourtDetailField.STREET_ADDRESS,
       courtDetails.street_address,
     );
-    newFieldErrors.city = !validateField('city', courtDetails.city);
-    newFieldErrors.country = !validateField('country', courtDetails.country);
-    newFieldErrors.state = !validateField('state', courtDetails.state);
-    newFieldErrors.zipcode = !validateField('zipcode', courtDetails.zipcode);
-    newFieldErrors.type = !validateField('type', courtDetails.type);
-    newFieldErrors.is_club = !validateField('is_club', courtDetails.is_club);
+    newFieldErrors.city = !validateField(
+      CourtDetailField.CITY,
+      courtDetails.city,
+    );
+    newFieldErrors.country = !validateField(
+      CourtDetailField.COUNTRY,
+      courtDetails.country,
+    );
+    newFieldErrors.state = !validateField(
+      CourtDetailField.STATE,
+      courtDetails.state,
+    );
+    newFieldErrors.zipcode = !validateField(
+      CourtDetailField.ZIPCODE,
+      courtDetails.zipcode,
+    );
+    newFieldErrors.type = !validateField(
+      CourtDetailField.TYPE,
+      courtDetails.type,
+    );
+    newFieldErrors.is_club = !validateField(
+      CourtDetailField.IS_CLUB,
+      courtDetails.is_club,
+    );
 
     setFieldErrors(newFieldErrors);
   }, [courtDetails, validateField]);
@@ -392,7 +410,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
           label={'Labels.exploreScreen.VenueName'}
           containerStyle={[
             styles.innerInputStyle,
-            getContainerStyle('court_name'),
+            getContainerStyle(CourtDetailField.COURT_NAME),
           ]}
           inputStyle={styles.inputStyle}
           parentStyle={styles.parentStyle}
@@ -476,7 +494,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                   label={'Labels.addCourt.City'}
                   containerStyle={[
                     styles.innerInputStyle,
-                    getContainerStyle('city'),
+                    getContainerStyle(CourtDetailField.CITY),
                   ]}
                   inputStyle={styles.inputStyle}
                   parentStyle={styles.parentStyle}
@@ -548,7 +566,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                   label={'Labels.addCourt.Zip'}
                   containerStyle={[
                     styles.innerInputStyle,
-                    getContainerStyle('zipcode'),
+                    getContainerStyle(CourtDetailField.ZIPCODE),
                   ]}
                   inputStyle={styles.inputStyle}
                   parentStyle={styles.parentStyle}
