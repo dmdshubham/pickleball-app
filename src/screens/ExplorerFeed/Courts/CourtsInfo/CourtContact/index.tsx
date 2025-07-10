@@ -37,7 +37,14 @@ const CourtContact = ({ courtInfo }) => {
         <View style={styles.contactRow}>
           <Phone color={theme.colors.primary} />
           <Pressable onPress={() => openDialer(courtInfo.phone)}>
-            <Text content={courtInfo.phone} style={styles.contactContent} />
+            <Text
+              content={
+                courtInfo?.country_code
+                  ? courtInfo?.country_code + ' ' + courtInfo.phone
+                  : courtInfo.phone
+              }
+              style={styles.contactContent}
+            />
           </Pressable>
         </View>
       )}

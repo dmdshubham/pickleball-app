@@ -7,7 +7,15 @@ import {
 } from 'react-native';
 import ModalView from '@components/ModalView';
 import Text from '@components/Text';
-import { Color, Dimension, Fonts, FontSizes, Opacity } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  Dimension,
+  Fonts,
+  FontSizes,
+  FontWeight,
+  Opacity,
+} from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import Input from '@components/TextInput';
 import { createStyles } from './styles';
@@ -21,6 +29,10 @@ import { BehaviourType, KeyboardPersistTapsEnum } from '@enums/ENUM';
 import { CrossIcon } from '@assets/images';
 import { FlatList } from 'react-native-gesture-handler';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import * as RNLocalize from 'react-native-localize';
+import { useMemo } from 'react';
+
+const PRIORITY_IDS = ['231', '38', '13'];
 
 const CountryCodePicker = ({
   isVisible,
@@ -29,21 +41,61 @@ const CountryCodePicker = ({
   selectedCountryCode,
   countryData,
 }: CountryCodePickerProps) => {
+  const countryCode = RNLocalize.getCountry();
+  const finalList = useMemo(() => {
+    const { prioritized, others } = (countryData || []).reduce(
+      (acc, item) => {
+        if (
+          PRIORITY_IDS.includes(item.id) ||
+          item.abbreviation_2_digit === countryCode
+        ) {
+          acc.prioritized.push(item);
+        } else {
+          acc.others.push(item);
+        }
+        return acc;
+      },
+      { prioritized: [], others: [] } as {
+        prioritized: CountryCodeListProps[];
+        others: CountryCodeListProps[];
+      },
+    );
+    const sortedCountries = prioritized.sort((a, b) => {
+      const priorityA = PRIORITY_IDS.indexOf(a.id);
+      const priorityB = PRIORITY_IDS.indexOf(b.id);
+      if (
+        priorityA === CountInt.countMinus1 &&
+        priorityB === CountInt.countMinus1
+      ) {
+        return 0;
+      }
+      if (priorityA === CountInt.countMinus1) {
+        return 1;
+      }
+      if (priorityB === CountInt.countMinus1) {
+        return CountInt.countMinus1;
+      }
+      return priorityA - priorityB;
+    });
+    return [...sortedCountries, ...others];
+  }, [countryData, countryCode]);
+
   const [searchText, setSearchText] = useState<string>('');
   const [filteredCountries, setFilteredCountries] =
-    useState<CountryCodeListProps[]>(countryData);
+    useState<CountryCodeListProps[]>(finalList);
   const { theme } = useTheme();
   const codePickerStyles = createStyles(theme);
+
   useEffect(() => {
     const filteredData =
-      countryData &&
-      countryData.filter(
+      finalList &&
+      finalList.filter(
         country =>
           country?.title.toLowerCase().includes(searchText.toLowerCase()) ||
           country?.international_country_calling_code?.includes(searchText),
       );
     setFilteredCountries(filteredData);
-  }, [searchText]);
+  }, [searchText, finalList]);
 
   const handleCountrySelect = (country: CountryCodeListProps) => {
     selectedCountryCode(country);
@@ -68,8 +120,9 @@ const CountryCodePicker = ({
                 <View style={codePickerStyles.modalContent}>
                   <View style={codePickerStyles.pickerHeader}>
                     <Text
-                      fontSize={rf(FontSizes.fontLarge2)}
+                      fontSize={rf(FontSizes.fontMedium2)}
                       fontFamily={Fonts.workSansMedium}
+                      fontWeight={FontWeight.semiBold}
                       content={'Labels.onboarding.SelectYourCountry'}
                       color={theme.colors.text}
                     />
@@ -118,13 +171,13 @@ const CountryCodePicker = ({
                           style={codePickerStyles.countryItem}
                           onPress={() => handleCountrySelect(item)}>
                           <Text
-                            fontSize={rf(FontSizes.fontMedium3)}
+                            fontSize={rf(FontSizes.fontMedium1)}
                             fontFamily={Fonts.workSansMedium}
                             color={theme.colors.contactListText}
                             content={item?.title}
                           />
                           <Text
-                            fontSize={rf(FontSizes.fontMedium3)}
+                            fontSize={rf(FontSizes.fontMedium1)}
                             fontFamily={Fonts.workSansMedium}
                             color={theme.colors.contactListText}
                             content={item?.international_country_calling_code}

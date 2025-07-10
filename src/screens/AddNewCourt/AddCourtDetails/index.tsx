@@ -64,25 +64,7 @@ import {
   GooglePlacesAutocomplete,
 } from 'react-native-google-places-autocomplete';
 import { findCountryByTitle } from '../utils';
-import { CourtDetails } from './Types';
-
-interface Item {
-  id?: string;
-  isClub?: boolean;
-  toString?: () => string;
-}
-
-interface AddCourtDetailsProps {
-  onDetailsChange: (details: Partial<CourtDetails>) => void;
-  courtDetails: CourtDetails;
-  selectedCountry: string;
-  setSelectedCountry?: React.Dispatch<React.SetStateAction<string>>;
-  isLocationSavedPopup: boolean;
-  setIsLocationSavedPopup: React.Dispatch<React.SetStateAction<boolean>>;
-  isEdit: boolean;
-  handleYes: () => void;
-  handleNo: () => void;
-}
+import { AddCourtDetailsProps, CourtDetails } from './Types';
 
 const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   onDetailsChange,
@@ -109,7 +91,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const { country, state, loading } = useSelector(
     (state: RootState) => state?.reducer?.stateAndCountry,
   );
-
+  const hasMounted = useRef(false);
   const [addressExpanded, setAddressExpanded] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({});
   const onDetailsChangeRef = useRef(onDetailsChange);
@@ -329,9 +311,22 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
     isEdit && courtDetails?.street_address ? courtDetails.street_address : '',
   );
 
+  const collapsedAddress = useMemo(() => {
+    const { street_address, city, state, country, zipcode } = courtDetails;
+    return [street_address, city, state, country, zipcode]
+      .filter(Boolean)
+      .join(', ');
+  }, [courtDetails]);
+
+  useEffect(() => {
+    hasMounted.current = true;
+  }, []);
+
   const handleInputChange = (text: string) => {
     setInputValue(text);
-    onDetailsChange({ ...courtDetails, street_address: text });
+    if (hasMounted.current && text !== (courtDetails.street_address || '')) {
+      onDetailsChange({ ...courtDetails, street_address: text });
+    }
   };
 
   const handleAddressSelect = useCallback(
@@ -382,18 +377,34 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   );
 
   useEffect(() => {
-    if (isEdit && courtDetails?.street_address) {
-      setInputValue(courtDetails.street_address);
-    } else if (!isEdit) {
-      setInputValue(courtDetails?.street_address || '');
+    if (addressExpanded) {
+      if (inputValue !== (courtDetails.street_address || '')) {
+        setInputValue(courtDetails.street_address || '');
+      }
+    } else {
+      if (inputValue !== collapsedAddress) {
+        setInputValue(collapsedAddress);
+      }
     }
-  }, [courtDetails?.street_address, isEdit]);
+  }, [addressExpanded, courtDetails.street_address, collapsedAddress]);
 
-  useEffect(() => {
-    if (isEdit) {
-      onDetailsChangeRef.current({ street_address: inputValue });
+  const handleClearAddress = () => {
+    handleInputChange('');
+    googlePlacesRef.current?.setAddressText('');
+    googlePlacesRef.current?.clear?.();
+    googlePlacesRef.current?.blur();
+
+    setInputValue('');
+    if (!addressExpanded) {
+      onDetailsChangeRef.current({
+        street_address: '',
+        city: '',
+        state: '',
+        country: '',
+        zipcode: '',
+      });
     }
-  }, [inputValue]);
+  };
 
   return (
     <View style={styles.container}>
@@ -439,20 +450,14 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                     value: inputValue,
                     onChangeText: handleInputChange,
                     clearButtonMode: ClearButtonMode.never,
-                    style: {
-                      color: theme.colors.text,
-                      fontSize: FontSizes.fontMedium1,
-                    },
+                    style: styles.searchInputStyle,
                     placeholderTextColor: Color.dimGray,
                   }}
                   renderRightButton={() =>
                     inputValue ? (
                       <Pressable
                         onPress={() => {
-                          handleInputChange('');
-                          googlePlacesRef.current?.setAddressText('');
-                          googlePlacesRef.current?.clear?.();
-                          googlePlacesRef.current?.blur();
+                          handleClearAddress();
                         }}>
                         <LimeGreenCrossIcon color={theme.colors.primary} />
                       </Pressable>
@@ -597,7 +602,11 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
             activeOpacity={Opacity.opacity8}>
             <View style={styles.countryCodeWrapper}>
               <Text
-                content={selectedCountry?.international_country_calling_code}
+                content={
+                  selectedCountry?.abbreviation_2_digit +
+                  ' ' +
+                  selectedCountry?.international_country_calling_code
+                }
                 fontFamily={Fonts.workSansRegular}
                 fontSize={FontSizes.fontMedium1}
               />
