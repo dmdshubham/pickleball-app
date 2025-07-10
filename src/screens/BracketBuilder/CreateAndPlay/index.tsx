@@ -70,7 +70,7 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { usePaywall } from '@hooks/usePaywall';
-import { GameInfoStyles } from '../GameDetails/styles';
+import { createGameInfoStyles } from '../GameDetails/styles';
 import { isAndroid, isiOS } from '@constants/platform';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
@@ -82,7 +82,6 @@ const EditableRowWithIcon = ({
   iconComponent,
   onPress,
 }: EditableRowPropTypes) => {
-  
   return (
     <>
       {label && (
@@ -150,6 +149,9 @@ const CreateAndPlay = () => {
   const [showTimePicker, setShowTimePicker] = useState<boolean>(false);
   const [time, setTime] = useState<string | number>('Labels.brackets.now');
   const [date, setDate] = useState<string | number>('Labels.brackets.now');
+
+  const { theme } = useTheme();
+  const GameInfoStyles = createGameInfoStyles(theme);
 
   const { triggerPaywall } = usePaywall();
 

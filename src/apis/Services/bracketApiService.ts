@@ -353,7 +353,7 @@ export const postUpdateRecordGameMatchScore = async (
     API_ENDPOINTS.UPDATE_RECORD_GAME_MATCH_SCORE,
     apiParams,
   );
-}
+};
 
 export const getPendingResultApi = async () => {
   const url = `${API_ENDPOINTS.GET_PENDING_RESULTS}`;
@@ -388,5 +388,10 @@ export const deleteLastKotcRound = async (game_id: string) => {
 
 export const optOutMatchBenchPlayer = async (apiParams: OptOutBodyTypes) => {
   const response = await postData(API_ENDPOINTS.OPT_OUT_FROM_MATCH, apiParams);
+  return response;
+};
+
+export const getRecentLocationCall = async () => {
+  const response = await getData(API_ENDPOINTS.GET_RECENT_LOCATION);
   return response;
 };

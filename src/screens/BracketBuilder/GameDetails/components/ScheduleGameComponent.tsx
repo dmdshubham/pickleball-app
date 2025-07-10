@@ -21,12 +21,13 @@ import Text from '@components/Text';
 import moment from 'moment';
 import { ChevronDown, ChevronUp } from '@assets/images';
 import { UserStatusComponent } from './UserStatusComponent';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { navigate } from '@utils/navUtils';
 import { PLAYER_LIST } from '@constants/screens';
 import { startCase } from 'lodash';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
 import RightChevron from '@assets/images/rightChevron';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface GameDayItemProps {
   uuid: string;
@@ -55,6 +56,8 @@ export const ScheduleGameDayPicker = ({
   isPrivateGame,
 }: ScheduleGameDayProps) => {
   const dispatch = useDispatch<AppDispatch>();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const { gameInvitations, setGameInvitationsData } = useGameRequest();
   const [scheduleGameDayStatus, setScheduleGameDayStatus] =
     useState<GameInvitationsTypeProps>();

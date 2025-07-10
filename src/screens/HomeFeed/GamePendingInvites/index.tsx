@@ -1,8 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { FlatList } from 'react-native';
 import GamePendingInvitesCard from './components/GamePendingInvitesCard';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
-import { CountInt, Length } from '@constants/common';
+import { Length } from '@constants/common';
 import { createStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -14,14 +14,10 @@ import { BracketBuilderEnum } from '@enums/ENUM';
 import * as screen from '@constants/screens';
 
 const GamePendingInvites = () => {
-  const { invitedList, fetchPickupInvitations } = usePickupInvites();
+  const { invitedList } = usePickupInvites();
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
-
-  useEffect(() => {
-    fetchPickupInvitations(CountInt.count1, CountInt.count10);
-  }, []);
 
   const onShowAllPress = () => {
     navigate(screen.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });

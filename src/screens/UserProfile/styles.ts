@@ -229,4 +229,11 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       backgroundColor: Color.jetBlack,
       paddingBottom: Spacing.xxxLarge4,
     },
+    joinToDescriptionStyle: {
+      fontFamily: Fonts.workSansSemiBold,
+      fontSize: FontSizes.fontLarge2,
+      lineHeight: Height.height32,
+      color: theme.colors.text,
+      textAlign: Alignment.center,
+    },
   });

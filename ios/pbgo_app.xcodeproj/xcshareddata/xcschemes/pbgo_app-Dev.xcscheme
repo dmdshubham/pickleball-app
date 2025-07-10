@@ -16,7 +16,7 @@
                   <BuildableReference
                      BuildableIdentifier = "primary"
                      BlueprintIdentifier = "1DAA16AA2C51BDBD0094A635"
-                     BuildableName = "pbgo_app-Dev.app"
+                     BuildableName = "Game Maker Dev.app"
                      BlueprintName = "pbgo_app-Dev"
                      ReferencedContainer = "container:pbgo_app.xcodeproj">
                   </BuildableReference>
@@ -34,7 +34,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "1DAA16AA2C51BDBD0094A635"
-               BuildableName = "pbgo_app-Dev.app"
+               BuildableName = "Game Maker Dev.app"
                BlueprintName = "pbgo_app-Dev"
                ReferencedContainer = "container:pbgo_app.xcodeproj">
             </BuildableReference>
@@ -63,7 +63,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "1DAA16AA2C51BDBD0094A635"
-            BuildableName = "pbgo_app-Dev.app"
+            BuildableName = "Game Maker Dev.app"
             BlueprintName = "pbgo_app-Dev"
             ReferencedContainer = "container:pbgo_app.xcodeproj">
          </BuildableReference>
@@ -80,7 +80,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "1DAA16AA2C51BDBD0094A635"
-            BuildableName = "pbgo_app-Dev.app"
+            BuildableName = "Game Maker Dev.app"
             BlueprintName = "pbgo_app-Dev"
             ReferencedContainer = "container:pbgo_app.xcodeproj">
          </BuildableReference>

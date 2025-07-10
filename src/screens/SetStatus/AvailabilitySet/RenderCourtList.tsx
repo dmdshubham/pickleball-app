@@ -21,7 +21,11 @@ export const RenderCourtList = (item: {
         <Pink_heart />
       ) : (
         <View style={styles.courtFavHeading}>
-          <Icon iconName={faCheck} size={IconSize.small} color={Color.black} />
+          <Icon
+            iconName={faCheck}
+            size={IconSize.small}
+            color={theme?.dark ? Color.black : Color.white}
+          />
         </View>
       )}
       <Text

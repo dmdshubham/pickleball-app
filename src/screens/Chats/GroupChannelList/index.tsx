@@ -24,7 +24,7 @@ import ToggleSwitch from '@components/ToggleSwitch';
 import Text from '@components/Text';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
@@ -35,6 +35,7 @@ const GroupChannelList = () => {
   const { sdk } = useSendbirdChat();
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   const [openModal, setOpenModal] = useState(false);
   const [muteStatus, setMuteStatus] = useState(false);
   const [selectedChannel, setSelectedChannel] = useState<
@@ -71,12 +72,7 @@ const GroupChannelList = () => {
 
   return (
     <SafeAreaView style={styles.safeAreaContianer}>
-      <Header
-        goBack={() => goBack()}
-        title={'Buttons.BACK'}
-        titleStyle={styles.headerTitle}
-        containerStyle={styles.headerContainer}
-      />
+      <Header goBack={() => goBack()} title={'Buttons.BACK'} />
       <View style={globalStyles.backgroundColorJetBlack}>
         <Text
           content="Labels.chatFeed.groupChats"
@@ -91,7 +87,6 @@ const GroupChannelList = () => {
             content={'Labels.chatFeed.showMyGroups'}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
-            color={Color.white}
           />
           <ToggleSwitch
             isToggled={isMyGroup}

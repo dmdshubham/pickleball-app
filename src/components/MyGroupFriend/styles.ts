@@ -26,6 +26,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: Height.height40,
       height: Height.height40,
       borderRadius: Height.height20,
+      borderWidth: BorderWidth.extraSmall1,
+      borderColor: theme.colors.primary,
       marginRight: Spacing.medium2,
     },
     borderLine: {
@@ -60,9 +62,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     defaultImage: {
       alignItems: Alignment.center,
       justifyContent: Alignment.center,
-      borderRadius: Dimension.xSmall4 / 2,
-      height: Dimension.xSmall4,
-      width: Dimension.xSmall4,
+      width: Height.height40,
+      height: Height.height40,
+      borderRadius: Height.height20,
+      borderWidth: BorderWidth.extraSmall1,
+      borderColor: theme.colors.primary,
       backgroundColor: Color.lightGrey,
     },
     imageWrapper: {
