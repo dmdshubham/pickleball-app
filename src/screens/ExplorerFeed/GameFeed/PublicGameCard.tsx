@@ -7,15 +7,15 @@ import WhiteHeart from '@assets/images/whiteHeart';
 import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
 import Players from '@assets/images/players';
-import { CalendarWithClock, Location_marker } from '@assets/images';
+import {
+  CalendarWithClock,
+  CrownHostIcon,
+  Location_marker,
+} from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import { useTranslation } from 'react-i18next';
-import {
-  getPickupGameFormat,
-  getTimeWithCurrentTimeZone,
-} from '@utils/commonUtils';
+import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
 import { EllipsizeMode } from '@enums/ENUM';
-import { getGameIcon } from '@screens/HomeFeed/UpcomingGames/GameItem/GameItem';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
@@ -84,11 +84,7 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
         </View>
 
         <View style={[styles.dateTimeContainer, styles.lastRowName]}>
-          {getGameIcon(
-            getPickupGameFormat(item?.format_id),
-            Spacing.large3,
-            theme.colors.primary,
-          )}
+          <CrownHostIcon style={styles.hostIcon} />
           <Text
             content={`${item?.organizer_first_name} ${item?.organizer_last_name}`}
             style={[
