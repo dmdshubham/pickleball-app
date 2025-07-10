@@ -1288,6 +1288,8 @@ export const isDateValid = (selectedDate: string) => {
 export const isDateFuture = (date: string) => {
   const selectedDate = new Date(date);
   const today = new Date();
+  const oneYearLater = new Date();
+
   selectedDate.setHours(
     CountInt.count0,
     CountInt.count0,
@@ -1301,7 +1303,17 @@ export const isDateFuture = (date: string) => {
     CountInt.count0,
   );
 
+  oneYearLater.setFullYear(today.getFullYear() + 1);
+  oneYearLater.setHours(
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+  );
+
   if (selectedDate < today) {
+    return false;
+  } else if (selectedDate > oneYearLater) {
     return false;
   } else {
     return true;
