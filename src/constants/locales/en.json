@@ -1067,7 +1067,7 @@
       "location": "Location",
       "selectFormat": "Select a format",
       "deleteAllMatchesRound": "Are you sure you want to delete all matches from Round {{roundFrom}} and unlock Round {{roundTo}}?",
-      "selectLocation": "Select location",
+      "selectLocation": "Search location",
       "lockOtp": "Lock Opt In/Out",
       "lockOptText": "Click on Opt In/Out to create and edit courts and start the matches.",
       "playersNumber": "17 Players",
@@ -1392,7 +1392,7 @@
     "locationSavedp1": "Would you like to add more detail information?",
     "locationSavedp2": "You can always edit details later.",
     "locationAlertTitle": "Location Saved! ",
-    "validFutureDate": "Please select a valid date. The date must be today or in the future.",
+    "validFutureDate": "Please select a valid date. The date must be today or a future date within one year.",
     "invalidDate": "Please select a valid date."
   },
   "ShareTexts": {
