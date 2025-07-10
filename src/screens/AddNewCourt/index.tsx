@@ -192,7 +192,8 @@ const AddNewCourt: React.FC = () => {
       if (courtDetails?.phone) {
         modifiedObj = {
           ...courtDetails,
-          phone: `${selectedCountry?.international_country_calling_code} ${courtDetails.phone}`,
+          phone: courtDetails.phone,
+          country_code: selectedCountry?.international_country_calling_code,
         };
       }
       const resp = await updateCourtDetails(modifiedObj);
@@ -221,17 +222,18 @@ const AddNewCourt: React.FC = () => {
         }
         let modifiedObj = { ...courtDetails };
 
+        if (courtDetails?.phone) {
+          modifiedObj = {
+            ...courtDetails,
+            phone: courtDetails.phone,
+            country_code: selectedCountry?.international_country_calling_code,
+          };
+        }
         if (!courtDetails?.state_id) {
           delete modifiedObj.state_id;
         }
         if (!courtDetails?.country_id) {
           delete modifiedObj.country_id;
-        }
-        if (courtDetails?.phone) {
-          modifiedObj = {
-            ...courtDetails,
-            phone: `${selectedCountry?.international_country_calling_code} ${courtDetails.phone}`,
-          };
         }
         const resp = await sendCourtDetails(modifiedObj);
         if (resp) {
