@@ -65,12 +65,12 @@ const HomeFeedNew = () => {
   const { getData } = useGetAvailableTime();
   const { getUserDetailAPI } = useGetUserDetails();
   const { clearScheduleData } = useSchedule();
-  const { getPickupUpcomingGameData, loading } = useUpcomingGame();
+  const { getPickupUpcomingGameData } = useUpcomingGame();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
   const role = useUserRole();
   const userProps = useUserTrackingProps();
-  const { fetchMyGames, myPickupGames, loading: myGameLoading } = useGetMyPickupGames();
+  const { fetchMyGames, myPickupGames, loading } = useGetMyPickupGames();
   const { fetchPickupInvitations } = usePickupInvites();
 
   const upcomingPickupParams = {
@@ -79,12 +79,10 @@ const HomeFeedNew = () => {
     view: pickupGameViewType.upcomingGames,
   };
 
-
   useEffect(() => {
     const loadData = () => {
       try {
         clearScheduleData();
-       
         if (!isGuestLogin) {
           getStatus();
           getData();
@@ -230,7 +228,7 @@ const HomeFeedNew = () => {
         <GameList />
         <MyHostedGames
           myPickupGames={myPickupGames}
-          loading={myGameLoading}
+          loading={loading}
         />
         <HomeAdBanner />
         <AdvertiseView />
