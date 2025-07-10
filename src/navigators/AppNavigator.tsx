@@ -75,6 +75,7 @@ import MyGroupNavigator from './MyGroupNavigator';
 import Notifications from '@screens/Notifications';
 import NotificationsSettings from '@screens/Notifications/NotificationSettings';
 import GameTier from '@screens/BracketBuilder/GameTier';
+import GameTierEdit from '@screens/BracketBuilder/GameTierEdit';
 import GamePendingInvites from '@screens/HomeFeed/GamePendingInvites';
 import ManageInvites from '@screens/BracketBuilder/Invite/ManageInvites';
 
@@ -304,6 +305,7 @@ const AppNavigator = () => {
         component={NotificationsSettings}
       />
       <AppStack.Screen name={screens.GAME_TIER} component={GameTier} />
+      <AppStack.Screen name={screens.GAME_TIER_EDIT} component={GameTierEdit} />
       <AppStack.Screen
         name={screens.THREE_DAY_SCHEDULE}
         component={GamePendingInvites}

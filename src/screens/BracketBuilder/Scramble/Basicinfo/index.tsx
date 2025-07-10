@@ -684,7 +684,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 </TouchableOpacity>
               )}
             </TouchableOpacity>
-            {recentLocationData?.last_locations.length > CountInt.count0 &&
+            {recentLocationData?.last_locations?.length > CountInt.count0 &&
             !location?.court_name ? (
               <>
                 {recentLocationData?.last_locations?.map(i => {

@@ -75,7 +75,7 @@ const TierInviteCard = ({
           <Button
             activeOpacity={Opacity.opacity7}
             width={Percentages.percent48}
-            onPress={() => onPressInviteTime && onPressInviteTime}
+            onPress={() => onPressInviteTime && onPressInviteTime()}
             title="Buttons.INVITE_TIME"
             role={ButtonRole.primary}
             titleStyle={styles.buttonText}
