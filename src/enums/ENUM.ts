@@ -567,3 +567,14 @@ export enum CourtType {
   PUBLIC = 'Public',
   PRIVATE = 'Private',
 }
+
+export enum CourtDetailField {
+  COURT_NAME = 'court_name',
+  STREET_ADDRESS = 'street_address',
+  CITY = 'city',
+  COUNTRY = 'country',
+  STATE = 'state',
+  ZIPCODE = 'zipcode',
+  TYPE = 'type',
+  IS_CLUB = 'is_club',
+}

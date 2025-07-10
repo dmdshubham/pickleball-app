@@ -12,6 +12,8 @@ import {
   Position,
   Spacing,
 } from '@constants/common';
+import { LightTheme } from '@styles/theme/light';
+import { DarkTheme } from '@styles/theme/dark';
 
 export const styles = StyleSheet.create({
   container: {
@@ -59,7 +61,7 @@ export const styles = StyleSheet.create({
   },
 });
 
-export const autosuggestStyle = StyleSheet.create({
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) => StyleSheet.create({
   textInputContainer: {
     borderWidth:Height.height1,
     borderColor: Color.shadowGray,
@@ -79,19 +81,21 @@ export const autosuggestStyle = StyleSheet.create({
     backgroundColor: Color.transparent,
   },
   listView: {
-    backgroundColor: Color.greyDark,
+    backgroundColor: theme.colors.background,
     borderRadius: BorderRadius.medium1,
     marginTop: Spacing.medium1,
     paddingHorizontal: Spacing.medium1,
+    borderWidth: BorderWidth.small1,
+    borderColor: theme.colors.border,
   },
   description: {
     fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.sfProRegular,
   },
   row: {
-    backgroundColor: Color.greyDark,
+    backgroundColor: theme.colors.background,
     borderBottomWidth: BorderWidth.small1,
-    borderBottomColor: Color.greyDark,
+    borderBottomColor: theme.colors.border,
   },
   poweredContainer: {
     display: 'none',

@@ -3,10 +3,11 @@ import { View, Modal, Image } from 'react-native';
 import Text from '@components/Text';
 import globalStyles from '../../../../styles/globalStyles';
 import { Buttons, Labels } from '../../../../constants/labels';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { SaveCourtImageProps } from './Types/Types';
 import ModalView from '@components/ModalView';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const SaveCourtImageModal = ({
   modalVisibleImgSaved,
@@ -14,6 +15,8 @@ const SaveCourtImageModal = ({
   setModalVisibleImgSaved,
   setIsSaveClicked,
 }: SaveCourtImageProps) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <ModalView
       showBlurBackground
