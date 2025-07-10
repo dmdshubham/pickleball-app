@@ -20,7 +20,6 @@ import * as screen from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
 import { getStatusNameById } from '@utils/commonUtils';
 import { useSchedule } from '@redux/hooks/useSchedule';
-import { useGetZones } from '@redux/hooks/useGetZones';
 import Chips, { CardItem } from '@components/Chips';
 import { homeFeedTabs } from '../../data/DummyDataList';
 import FreeGameView from './UpcomingGames/CreateNewGameView';
@@ -42,6 +41,8 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import EventsTourney from '@screens/EventsTourney';
+import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
+import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 
 const HomeFeedNew = () => {
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
@@ -65,27 +66,31 @@ const HomeFeedNew = () => {
   const { getUserDetailAPI } = useGetUserDetails();
   const { clearScheduleData } = useSchedule();
   const { getPickupUpcomingGameData, loading } = useUpcomingGame();
-  const { fetchZones } = useGetZones();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
   const role = useUserRole();
   const userProps = useUserTrackingProps();
+  const { fetchMyGames, myPickupGames, loading: myGameLoading } = useGetMyPickupGames();
+  const { fetchPickupInvitations } = usePickupInvites();
+
+  const upcomingPickupParams = {
+    page: CountInt.count1,
+    limit: CountInt.count10,
+    view: pickupGameViewType.upcomingGames,
+  };
+
 
   useEffect(() => {
-    const loadData = async () => {
+    const loadData = () => {
       try {
         clearScheduleData();
-        const pickupParams = {
-          page: CountInt.count1,
-          limit: CountInt.count10,
-          view: pickupGameViewType.upcomingGames,
-        };
-
+       
         if (!isGuestLogin) {
-          await getStatus();
-          await getData();
-          await fetchZones();
-          await getPickupUpcomingGameData(pickupParams);
+          getStatus();
+          getData();
+          getPickupUpcomingGameData(upcomingPickupParams);
+          fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE, true);
+          fetchPickupInvitations(CountInt.count1, CountInt.count10);
         }
       } catch (error) {
         sentryCaptureException(error, sentryEvents.HOMEFEED_LOAD_DATA);
@@ -209,12 +214,13 @@ const HomeFeedNew = () => {
   };
 
   const onRefresh = async () => {
-    if (shouldContentScroll()) {
       setIsRefreshing(true);
+      getPickupUpcomingGameData(upcomingPickupParams);
+      fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE, false);
+      fetchPickupInvitations(CountInt.count1, CountInt.count10);
       setTimeout(() => {
         setIsRefreshing(false);
       }, Timeout.timeout1Sec);
-    }
   };
 
   const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
@@ -222,7 +228,10 @@ const HomeFeedNew = () => {
       <View style={styles.homeContainer}>
         <FreeGameView />
         <GameList />
-        <MyHostedGames />
+        <MyHostedGames
+          myPickupGames={myPickupGames}
+          loading={myGameLoading}
+        />
         <HomeAdBanner />
         <AdvertiseView />
         <GamePendingInvites />
@@ -266,14 +275,12 @@ const HomeFeedNew = () => {
               showsVerticalScrollIndicator={false}
               // stickyHeaderIndices={[0]} // TODO: will enable if required
               refreshControl={
-                shouldContentScroll() ? (
                   <RefreshControl
                     refreshing={isRefreshing}
                     onRefresh={onRefresh}
                     tintColor={theme.colors.loaderColor}
                     colors={[theme.colors.loaderColor]}
                   />
-                ) : null
               }>
               {selectedTab === HomeFeedTabs.DEALS ||
               selectedTab === HomeFeedTabs.NEWS ||

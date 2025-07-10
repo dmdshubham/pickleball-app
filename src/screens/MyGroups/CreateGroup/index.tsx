@@ -106,10 +106,7 @@ const CreateGroup = () => {
             }
             style={styles.headerStyle}
           />
-          <Text
-            content={'Labels.myAccount.groupPhoto'}
-            style={styles.textStyle}
-          />
+          <View style={styles.textStyle} />
           <AddGroupImage
             modalVisible={modalVisible}
             profilePic={profilePic}

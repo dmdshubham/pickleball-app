@@ -43,7 +43,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       height: Spacing.medium2,
       width: Spacing.medium2,
       borderRadius: Spacing.small3,
-      backgroundColor: Color.arcticLime,
+      backgroundColor: theme.colors.primary,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
       marginLeft: Spacing.small1,

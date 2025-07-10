@@ -60,12 +60,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.space_between,
       paddingBottom: Spacing.large3,
       paddingHorizontal: Spacing.medium4,
-      backgroundColor: Color.jetBlack,
+      backgroundColor: theme.colors.safeAreaViewBackground,
     },
     searchContainer: {
       paddingHorizontal: Spacing.medium4,
       paddingBottom: Spacing.xxSmall,
-      backgroundColor: Color.jetBlack,
+      backgroundColor: theme.colors.safeAreaViewBackground,
     },
     searchBox: {
       height: Height.height48,

@@ -7,7 +7,6 @@ import { DefaultUserImg } from '@assets/images';
 import { useTranslation } from 'react-i18next';
 import { CountInt, Dimension, Height } from '@constants/common';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
-import RightChevron from '@assets/images/rightChevron';
 import { navigate } from '@utils/navUtils';
 import { GROUP_FRIENDS } from '@constants/screens';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
@@ -56,11 +55,11 @@ const MyGroupCard: React.FC<MyGroupCardProps> = item => {
             imageDimension={Dimension.xSmall1}
           />
         ) : null}
-        <RightChevron
-          color={theme.colors.textActive}
-          height={Height.height14}
-          width={Height.height14}
-          style={styles.arrowIcon}
+        <View
+          style={[
+            styles.arrowIcon,
+            { height: Height.height14, width: Height.height14 },
+          ]}
         />
       </View>
     </TouchableOpacity>

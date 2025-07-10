@@ -504,7 +504,7 @@ const UserProfileOther = ({}) => {
                   }
                   style={[
                     styles.profileImageView,
-                    { borderColor: getUserStatusColor(userStatus) },
+                    { borderColor: getUserStatusColor(userStatus, theme) },
                   ]}
                 />
               </Pressable>
@@ -512,7 +512,7 @@ const UserProfileOther = ({}) => {
               <TouchableOpacity
                 style={[
                   styles.statusViewContainer,
-                  { backgroundColor: getUserStatusColor(userStatus) },
+                  { backgroundColor: getUserStatusColor(userStatus, theme) },
                 ]}
                 disabled={!isLoggedinUser}
                 onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
@@ -523,7 +523,7 @@ const UserProfileOther = ({}) => {
                   color={
                     userStatus === 'Labels.setStatus.Resting'
                       ? Color.white
-                      : Color.black
+                      : theme.colors.background
                   }
                 />
               </TouchableOpacity>

@@ -64,7 +64,7 @@ import {
   postUpdateGameStatus,
   putUpdateGameDayStatus,
 } from '@redux/reducers/bracketsSlice';
-import { GameInfoStyles } from '../GameDetails/styles';
+import { createGameInfoStyles } from '../GameDetails/styles';
 import {
   InviteAcceptedSheet,
   PublicInviteAcceptedSheet,
@@ -130,11 +130,10 @@ const MyGames = () => {
     upcomingGameDay: [],
     pastGameDay: [],
   });
-  const [selectedGameData, setSelectedGameData] =
-    useState<PickupGamesDataType>();
   const bracketBuilderStyles = createStyles(theme);
   const gameCardStyles = createStyles2(theme);
   const globalStyles = commonStyles(theme);
+  const GameInfoStyles = createGameInfoStyles(theme);
   const {
     myPickupGames,
     loading,

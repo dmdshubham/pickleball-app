@@ -177,7 +177,6 @@ const GroupsFriends = () => {
               isNumberAccept={true}
               style={MyGroupsStyles.searchBox}
               titleStyle={MyGroupsStyles.searchTitle}
-              isLeftIcon
             />
           </View>
         ) : null}

@@ -4,6 +4,7 @@ import {
   Image,
   RefreshControl,
   ScrollView,
+  Share,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -17,10 +18,16 @@ import { goBack, navigate, pop, push } from '@utils/navUtils';
 import {
   ArrowCircleLeft,
   ArrowCircleRight,
+  ArrowRight,
   CalendarYellow,
   CHAT_USER_DEFAULT_PIC,
   DeleteTrashIcon,
+  LinkIcon,
   PencilCircleIcon,
+  PlusWhite,
+  ShareIcon,
+  ThreeDots,
+  VerticalDotsIcon,
 } from '@assets/images';
 import {
   ButtonRole,
@@ -37,6 +44,7 @@ import {
   ResizeMode,
   Spacing,
   Timeout,
+  ToastEnumType,
 } from '@constants/common';
 import Text from '@components/Text';
 import * as screens from '@constants/screens';
@@ -58,7 +66,7 @@ import { RootState } from '@redux/store';
 import { GetPickupGameTypes, ScanQrResponseTypes } from '../../../types/common';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { GameDayTypeProps } from '../types';
-import { GameInfoStyles } from './styles';
+import { createGameInfoStyles } from './styles';
 import {
   putUpdateGameDayStatus,
   getSingleGameDayDetails,
@@ -79,6 +87,17 @@ import {
   PublicInviteComponent,
 } from './components/InviteComponent';
 import { t } from 'i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import PluCircleIcon from '@assets/images/plusCircleIcon';
+import { gameDayInfoStyles } from '../GameDayDetails/styles';
+import AdView from '@components/AdView';
+import ArrowRightIcon from '@assets/images/ArrowRightIcon';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import AbsoluteOptions from '../components/AbsoluteOptions';
+import {
+  gameDetailsAbsoluteOptions,
+  ScoreCardCancelOptionData,
+} from '../../../data/DummyDataList';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -121,6 +140,8 @@ const GameDetails = () => {
   const [updateStatus, setUpdateStatus] = useState<string>('');
   const [statusSelected, setStatusSelected] = useState<boolean>(false);
   const [showDeleteAlert, setShowDeleteAlert] = useState<boolean>(false);
+  const [showAbsoluteOptions, setShowAbsoluteOptions] =
+    useState<boolean>(false);
   const [showGameDayPassedAlert, setShowGameDayPassedAlert] =
     useState<boolean>(false);
   const [showInviteAcceptedSheet, setShowInviteAcceptedSheet] =
@@ -130,6 +151,8 @@ const GameDetails = () => {
   const [showPublicInviteAcceptedSheet, setShowPublicInviteAcceptedSheet] =
     useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
+  const { theme } = useTheme();
+  const GameInfoStyles = createGameInfoStyles(theme);
 
   useEffect(() => {
     if (gameDayId && gameId) {
@@ -193,16 +216,15 @@ const GameDetails = () => {
     null,
   );
 
-  const organizerInfo = get(pickupGameData, 'organizer', null);
-
-  const separatorLine = () => <View style={GameInfoStyles.separatorLine} />;
-
   const is24HoursPassed =
     moment().diff(moment(currentGameDay?.StartTime), Times.HOURS) >=
     CountInt.count24;
 
   const isRepeatedGame =
     pickupGameInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER ? false : true;
+
+  const isAdminOrganizer =
+    isOrganizer || userData?.role_permissions?.PBGO_ADMIN;
 
   const _handleGoToGameDay = useCallback(() => {
     if (is24HoursPassed && !isRepeatedGame && !isGameDayCompleted) {
@@ -236,6 +258,8 @@ const GameDetails = () => {
   const isGameOptInOrCreated =
     currentGameDay?.Status === PickupGameStatusType.OptIn ||
     currentGameDay?.Status === PickupGameStatusType.PoolsCreated;
+  const isGameCreated =
+    currentGameDay?.Status === PickupGameStatusType.gameCreated;
 
   const switchGameDay = (
     direction: DirectionEnum.PREV | DirectionEnum.NEXT,
@@ -418,11 +442,6 @@ const GameDetails = () => {
     }
   };
 
-  let organizerName =
-    get(organizerInfo, 'organizer_first_name', '') +
-    ' ' +
-    get(organizerInfo, 'organizer_last_name', '');
-
   const _handleDeleteGame = () => {
     if (currentGameDay?.PickupGameUUID) {
       setIsLoading(true);
@@ -485,14 +504,35 @@ const GameDetails = () => {
     _handlePickupGameInfo(gameId, true);
   };
 
+  const _handleGameShareClick = async () => {
+    if (pickupGameInfo?.set_private) {
+      ShowGlobalToast(
+        'Share option is disabled because its a private event',
+        ToastEnumType.info,
+        Timeout.timeout100,
+        ToastEnumType.modal,
+      );
+    } else {
+      await Share.share({
+        message: 'Sharing the game link for public games only',
+      });
+    }
+  };
+
   const deviceTimezone = moment.tz.guess();
 
   const isEditEnabled =
-    (isOrganizer || userData?.role_permissions?.PBGO_ADMIN) &&
+    isAdminOrganizer &&
     !isGameDayCompleted &&
     !isGameDayStarted &&
     !isGameOptInOrCreated &&
     !is24HoursPassed;
+
+  const isShowButtons =
+    !is24HoursPassed &&
+    !isGameDayCompleted &&
+    !isGameDayStarted &&
+    !isGameOptInOrCreated;
 
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
@@ -510,44 +550,26 @@ const GameDetails = () => {
             goBack();
           }
         }}
-        containerStyle={GameInfoStyles.headerContainerStyle}
         titleStyle={GameInfoStyles.backTitleStyle}
         title="Buttons.BACK"
-        rightElement={isEditEnabled ? <PencilCircleIcon /> : null}
+        rightElement={
+          <View style={GameInfoStyles.shareIconBG}>
+            <ShareIcon color={theme.colors.background} />
+          </View>
+        }
         disabledHeaderRight={false}
         activeOpacity={Opacity.opacity8}
-        onPressRightText={() => {
-          if (pickupGameInfo?.category_id === CountInt.count1) {
-            navigate(screens.SCRAMBLE_BASIC_INFO, {
-              gameFormatId: pickupGameInfo?.game_format_id,
-              isEdit: true,
-              gameId: gameId,
-              routeFrom: routeFrom,
-              bracket_format_id: pickupGameInfo?.bracket_format_id,
-            });
-          } else {
-            navigate(screens.CREATE_AND_PLAY, {
-              isEdit: true,
-              gameId: gameId,
-              gameFormatId: pickupGameInfo?.game_format_id,
-              routeFrom: routeFrom,
-            });
-          }
-        }}
-        otherElement={
-          (isOrganizer || userData?.role_permissions?.PBGO_ADMIN) &&
-          pickupGameData?.is_Delete_enabled ? (
-            <View style={GameInfoStyles.trashIconBg}>
-              <DeleteTrashIcon pathFill={Color.black} />
-            </View>
-          ) : null
-        }
-        onPressOtherElement={() => setShowDeleteAlert(true)}
+        onPressRightText={_handleGameShareClick}
+        otherElement={<VerticalDotsIcon pathFill={theme.colors.text} />}
+        onPressOtherElement={() => setShowAbsoluteOptions(!showAbsoluteOptions)}
         disableOtherElement={false}
       />
       <View style={GameInfoStyles.parentContainer}>
         {gameInfoLoading ? (
-          <ActivityIndicatorComponent color={Color.iris} visible={gameInfoLoading} />
+          <ActivityIndicatorComponent
+            color={Color.iris}
+            visible={gameInfoLoading}
+          />
         ) : (
           <>
             {isLoading && (
@@ -568,126 +590,180 @@ const GameDetails = () => {
               <>
                 <View style={GameInfoStyles.userAndGameNameContainer}>
                   <View style={GameInfoStyles.inviterUserWrapper}>
-                    <Image
-                      resizeMode={ResizeMode.contain}
-                      style={GameInfoStyles.inviterUserImage}
-                      source={
-                        organizerInfo?.organizer_profile_image
-                          ? { uri: organizerInfo?.organizer_profile_image }
-                          : CHAT_USER_DEFAULT_PIC
-                      }
-                    />
                     <View>
                       <Text
                         fontSize={FontSizes.fontMedium3}
-                        fontFamily={Fonts.workSansMedium}
-                        content={organizerName}
-                        color={Color.white}
+                        fontFamily={Fonts.workSansSemiBold}
+                        content={pickupGameInfo?.name ?? ''}
                         lineHeight={Spacing.large3}
                         style={GameInfoStyles.inviterNameText}
                       />
                       <Text
                         fontSize={FontSizes.fontMedium1}
-                        fontFamily={Fonts.workSansRegular}
-                        content={'Labels.brackets.organizer'}
-                        color={Color.white}
-                        lineHeight={Spacing.large2}
+                        fontFamily={Fonts.interRegular}
+                        content={`${pickupGameData?.location_details?.court_name}\n${pickupGameData?.location_details.full_address}`}
+                        numberOfLines={CountInt.count2}
+                        lineHeight={Spacing.large3}
+                        style={GameInfoStyles.locationNameText}
                       />
                     </View>
                     <Text
                       content={isPublicOrPrivate}
                       fontSize={FontSizes.fontSmall4}
                       fontFamily={Fonts.workSansMedium}
-                      color={Color.arcticLime}
                       lineHeight={Spacing.large2}
                       style={GameInfoStyles.isPublicPrivateText}
+                      color={theme.colors.primary}
                     />
                   </View>
-                  <Text
-                    fontSize={FontSizes.fontMedium1}
-                    fontFamily={Fonts.workSansMedium}
-                    content={pickupGameInfo?.name ?? ''}
-                    numberOfLines={CountInt.count1}
-                    lineHeight={Spacing.large3}
-                    color={Color.white}
-                  />
-                </View>
-                {pickupGameInfo?.repeated ===
-                BracketBuilderEnum.REPEAT_NEVER ? null : (
-                  <View style={GameInfoStyles.gameDayDateWrapper}>
-                    <TouchableOpacity
-                      onPress={() => switchGameDay(DirectionEnum.PREV)}
-                      disabled={
-                        currentGameDay?.UUID ===
-                        allGameDays[CountInt.count0]?.uuid
-                      }>
-                      <ArrowCircleLeft
-                        RectStroke={
+                  {pickupGameInfo?.repeated ===
+                  BracketBuilderEnum.REPEAT_NEVER ? null : (
+                    <View style={GameInfoStyles.gameDayDateWrapper}>
+                      <TouchableOpacity
+                        onPress={() => switchGameDay(DirectionEnum.PREV)}
+                        disabled={
                           currentGameDay?.UUID ===
                           allGameDays[CountInt.count0]?.uuid
-                            ? Color.dimGray
-                            : Color.arcticLime
+                        }>
+                        <ArrowCircleLeft
+                          RectStroke={
+                            currentGameDay?.UUID ===
+                            allGameDays[CountInt.count0]?.uuid
+                              ? theme.colors.deviderLine
+                              : theme.colors.primary
+                          }
+                          width={IconSize.iconSize40}
+                          height={IconSize.iconSize40}
+                          pathFill={Color.black}
+                        />
+                      </TouchableOpacity>
+                      <Button
+                        width={Percentages.percent65}
+                        sideImageComponent={
+                          <CalendarYellow pathFill={Color.black} />
                         }
-                        width={IconSize.iconSize40}
-                        height={IconSize.iconSize40}
+                        style={GameInfoStyles.gameDayDateButton}
+                        title={moment(currentGameDay?.StartTime).format(
+                          DateFormat.ddd_MMM_DD,
+                        )}
+                        role={ButtonRole.transparentContainerYellow}
+                        onPress={() => {
+                          push(screens.GAME_DAY_DETAILS, {
+                            gameName: pickupGameInfo?.name,
+                            gameId: pickupGameInfo?.uuid,
+                            isOrganizer: isOrganizer,
+                            gameFormatId: pickupGameInfo?.game_format_id,
+                          });
+                        }}
+                        activeOpacity={Opacity.opacity8}
+                        titleStyle={GameInfoStyles.gameDayTextTitleStyle}
                       />
-                    </TouchableOpacity>
-                    <Button
-                      width={Percentages.percent65}
-                      sideImageComponent={
-                        <CalendarYellow pathFill={Color.white} />
-                      }
-                      style={GameInfoStyles.gameDayDateButton}
-                      color={Color.white}
-                      title={moment(currentGameDay?.StartTime).format(
-                        DateFormat.ddd_MMM_DD,
-                      )}
-                      role={ButtonRole.transparentContainerYellow}
-                      onPress={() => {
-                        push(screens.GAME_DAY_DETAILS, {
-                          gameName: pickupGameInfo?.name,
-                          gameId: pickupGameInfo?.uuid,
-                          isOrganizer: isOrganizer,
-                          gameFormatId: pickupGameInfo?.game_format_id,
-                        });
-                      }}
-                      activeOpacity={Opacity.opacity8}
-                      titleStyle={GameInfoStyles.gameDayTextTitleStyle}
-                    />
-                    <TouchableOpacity
-                      onPress={() => switchGameDay(DirectionEnum.NEXT)}
-                      disabled={
-                        currentGameDay?.UUID ===
-                        allGameDays[allGameDays.length - CountInt.count1]?.uuid
-                      }
-                      activeOpacity={Opacity.opacity8}>
-                      <ArrowCircleRight
-                        RectStroke={
+                      <TouchableOpacity
+                        onPress={() => switchGameDay(DirectionEnum.NEXT)}
+                        disabled={
                           currentGameDay?.UUID ===
                           allGameDays[allGameDays.length - CountInt.count1]
                             ?.uuid
-                            ? Color.dimGray
-                            : Color.arcticLime
                         }
-                        width={IconSize.iconSize40}
-                        height={IconSize.iconSize40}
+                        activeOpacity={Opacity.opacity8}>
+                        <ArrowCircleRight
+                          RectStroke={
+                            currentGameDay?.UUID ===
+                            allGameDays[allGameDays.length - CountInt.count1]
+                              ?.uuid
+                              ? theme.colors.deviderLine
+                              : theme.colors.primary
+                          }
+                          width={IconSize.iconSize40}
+                          height={IconSize.iconSize40}
+                          pathFill={Color.black}
+                        />
+                      </TouchableOpacity>
+                    </View>
+                  )}
+                  {isShowButtons && (
+                    <View style={GameInfoStyles.rowButtonContainer}>
+                      <Button
+                        onPress={() => {
+                          navigate(screens.GAME_TIER);
+                        }}
+                        title="Buttons.ADD_PLAYER"
+                        role={ButtonRole.primary}
+                        width={
+                          pickupGameInfo?.allow_players_to_invite_others
+                            ? Percentages.percent48
+                            : Percentages.hundred
+                        }
+                        sideImageComponent={<PlusWhite />}
+                        titleStyle={{
+                          fontFamily: Fonts.workSansMedium,
+                          lineHeight: Spacing.large2,
+                          fontSize: 14,
+                        }}
                       />
-                    </TouchableOpacity>
-                  </View>
-                )}
-                <Button
-                  width={Percentages.percent88}
-                  style={GameInfoStyles.goToGameDayButton}
-                  color={Color.white}
-                  title="Buttons.GO_TO_GAME_DAY"
-                  role={ButtonRole.transparentContainer}
-                  onPress={_handleGoToGameDay}
+                      {pickupGameInfo?.allow_players_to_invite_others && (
+                        <Button
+                          onPress={() => {}}
+                          title="Buttons.INVITE_LINK"
+                          role={ButtonRole.transparentContainerYellow}
+                          width={Percentages.percent48}
+                          sideImageComponent={
+                            <LinkIcon color={theme.colors.text} />
+                          }
+                          titleStyle={GameInfoStyles.inviteTitleText}
+                        />
+                      )}
+                    </View>
+                  )}
+                </View>
+                <TouchableOpacity
+                  onPress={() => {
+                    if (!isGameCreated) {
+                      _handleGoToGameDay();
+                    } else {
+                    }
+                  }}
                   activeOpacity={Opacity.opacity8}
-                  titleStyle={GameInfoStyles.goToGameDayTextStyle}
+                  style={GameInfoStyles.organizePlayContainer}>
+                  <View style={GameInfoStyles.organizePlayTextWrapper}>
+                    <Text
+                      fontFamily={Fonts.workSansMedium}
+                      fontSize={FontSizes.fontMedium1}
+                      lineHeight={Spacing.large3}
+                      content={
+                        isAdminOrganizer && isGameCreated
+                          ? 'Labels.brackets.createOrganizedPlay'
+                          : 'Labels.brackets.goToMatches'
+                      }
+                    />
+                    <Text
+                      fontFamily={Fonts.interRegular}
+                      fontSize={FontSizes.fontSmall4}
+                      lineHeight={Spacing.large2}
+                      content={
+                        isAdminOrganizer && isGameCreated
+                          ? 'Labels.brackets.createOrganizedPlayDescription'
+                          : 'Labels.brackets.goToMatchesDescription'
+                      }
+                    />
+                  </View>
+                  {isAdminOrganizer && isGameCreated ? (
+                    <PluCircleIcon
+                      width={IconSize.iconSize30}
+                      height={IconSize.iconSize30}
+                      color={theme.colors.primary}
+                    />
+                  ) : (
+                    <View style={GameInfoStyles.rightArrowBackground}>
+                      <ArrowRight />
+                    </View>
+                  )}
+                </TouchableOpacity>
+                <AdView
+                  url={''}
+                  imageUrl={''}
+                  imageStyle={GameInfoStyles.adImg}
                 />
-                {separatorLine()}
-                {renderStatusComponent()}
-                {separatorLine()}
                 <GameDetailsScheduleInfo
                   isFocused={isFocused}
                   scheduleGameDays={pickupGameData?.upcoming_game_days}
@@ -711,12 +787,20 @@ const GameDetails = () => {
                   scrollViewRef={scrollViewRef}
                   nextGameDay={pickupGameData?.upcoming_game_days[0]}
                   locationDescription={pickupGameData?.location_details}
+                  organizerInfo={pickupGameData?.organizer}
                 />
               </>
             </ScrollView>
           </>
         )}
       </View>
+      <AbsoluteOptions
+        style={GameInfoStyles.absoluteOptions}
+        data={gameDetailsAbsoluteOptions}
+        isVisible={showAbsoluteOptions}
+        onClickMenuItem={id => {}}
+        showItemSeparator={false}
+      />
       <StatusUpdateSheet
         onClose={() => {
           setShowUpdateStatusSheet(false);

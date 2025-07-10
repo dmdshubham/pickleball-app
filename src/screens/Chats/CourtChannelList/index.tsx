@@ -30,7 +30,7 @@ import { DirectChatIcon } from '@assets/images/directChatIcon';
 import Text from '@components/Text';
 import ToggleSwitch from '@components/ToggleSwitch';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
@@ -40,6 +40,7 @@ const GroupChannelListFragment = createGroupChannelListFragment({
 const CourtChannelList = () => {
   const { sdk } = useSendbirdChat();
   const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
   const [openModal, setOpenModal] = useState<boolean>(false);
   const [muteStatus, setMuteStatus] = useState<boolean>(false);
@@ -84,12 +85,7 @@ const CourtChannelList = () => {
 
   return (
     <SafeAreaView style={styles.safeAreaContianer}>
-      <Header
-        goBack={() => goBack()}
-        title={'Buttons.BACK'}
-        titleStyle={styles.headerTitle}
-        containerStyle={styles.headerContainer}
-      />
+      <Header goBack={() => goBack()} title={'Buttons.BACK'} />
       <View style={globalStyles.backgroundColorJetBlack}>
         <Text
           content="Labels.chatFeed.clubsCourtsChats"
@@ -104,7 +100,6 @@ const CourtChannelList = () => {
             content={'Labels.chatFeed.showFavorites'}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
-            color={Color.white}
           />
           <ToggleSwitch
             isToggled={isMyGroup}

@@ -1,15 +1,17 @@
-import React from 'react';
-import { Animated, TouchableOpacity } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Keyboard, TouchableOpacity, View } from 'react-native';
 import {
   HOME_FEED,
   GAME_FEED,
   BRACKET_PICKUP_PICKLEBALL,
   SCHEDULE,
+  CENTER_FEED,
 } from '@constants/screens';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
+import { BottomFabBar } from 'rn-wave-bottom-bar';
 import { RootState } from '@redux/store';
 import SignUpModal from '@components/SignUpModal';
-import { Color, Position } from '../constants/common';
+import { Color } from '../constants/common';
 import { createStyles } from './TabNavigatorStyle';
 import ExploreFeedNavigator from './ExploreFeedNavigator';
 import {
@@ -18,140 +20,191 @@ import {
   TabFourthIcon,
   TabThirdIconWhite,
   TabFifthIconNew,
-  ActionCloseIcon,
 } from '../assets/images';
 import HomeStackNavigator from './HomeStackNavigator';
-import BracketsNavigator from './BracketsNavigator';
 import MyScheduleScreen from '@screens/MySchedule';
-import { CurvedBottomBar } from 'react-native-curved-bottom-bar';
-import {
-  setShowActionSheet,
-  setShowSignupModal,
-} from '@redux/reducers/bottomTabActionSlice';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import ExploreNavigator from './ExploreNavigator';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import CenterActionButtons from '@screens/CenterActionButtons';
+import { KeyboardShowEnum } from '@enums/ENUM';
+import { isiOS } from '@constants/platform';
+import { BottomTabBarIconProps } from '../types/common';
+import CustomBottomSheet from '@components/CustomBottomSheet';
 
-interface RenderIconTypeProps {
-  routeName: string;
-  selectedTab: string;
-}
-interface RenderTabbarTypeProps {
-  routeName: string;
-  selectedTab: string;
-  navigate: (val: string) => void;
-}
+const Tab = createBottomTabNavigator();
+
 const TabNavigator = () => {
-  const dispatch = useDispatch();
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
-  const { showActionSheet, showSignupModal } = useSelector(
-    (state: RootState) => state.reducer?.bottomTabActions,
-  );
+  const [isKeyboardVisible, setKeyboardVisible] = useState<boolean>(false);
+  const [showBottomSheet, setShowBottomSheet] = useState<boolean>(false);
+  const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
+
+  useEffect(() => {
+    const keyboardWillShowListener = Keyboard.addListener(
+      isiOS
+        ? KeyboardShowEnum.KEYBOARD_WILL_SHOW
+        : KeyboardShowEnum.KEYBOARD_DID_SHOW,
+      () => {
+        setKeyboardVisible(true);
+      },
+    );
+    const keyboardWillHideListener = Keyboard.addListener(
+      isiOS
+        ? KeyboardShowEnum.KEYBOARD_WILL_HIDE
+        : KeyboardShowEnum.KEYBOARD_DID_HIDE,
+      () => {
+        setKeyboardVisible(false);
+      },
+    );
+    return () => {
+      keyboardWillShowListener.remove();
+      keyboardWillHideListener.remove();
+    };
+  }, []);
 
   const hideCenterActionButtons = () => {
-    dispatch(setShowActionSheet(false));
+    setShowBottomSheet(false);
   };
 
-  const RenderIcon = ({ routeName, selectedTab }: RenderIconTypeProps) => {
-    let Icon: any;
-    switch (routeName) {
-      case HOME_FEED:
-        Icon = TabFirstIcon;
-        break;
-      case GAME_FEED:
-        Icon = TabSecondIcon;
-        break;
-      case SCHEDULE:
-        Icon = TabFourthIcon;
-        break;
-      case BRACKET_PICKUP_PICKLEBALL:
-        Icon = TabFifthIconNew;
-        break;
-    }
+  const CenterFeedIcon = ({ focused, TabIcon }: BottomTabBarIconProps) => (
+    <View
+      style={[
+        focused && styles.selectedTabColor,
+        styles.centerTabStyle,
+        isKeyboardVisible && styles.displayNone,
+        showBottomSheet && styles.tabColorWithBottomSheet,
+      ]}>
+      <View style={styles.dotViewStyle}>
+        <TabIcon
+          color={focused ? theme.colors.background : theme.colors.tabIconColor}
+          style={[
+            styles.centerTab,
+            focused ? styles.selectedIconPosition : styles.iconPosition,
+          ]}
+        />
+      </View>
+    </View>
+  );
 
-    return (
-      <Icon
-        color={
-          routeName === selectedTab
-            ? theme.colors.primary
-            : theme.colors.tabIconColor
+  const _handleTabBarButton = (props: any) => (
+    <TouchableOpacity
+      {...props}
+      onPress={() => {
+        if (!userData) {
+          setShowSignUpModal(true);
+        } else {
+          props.onPress();
         }
-        style={styles.centerTab}
-      />
-    );
-  };
+      }}
+    />
+  );
 
-  const renderTabBar = ({
-    routeName,
-    selectedTab,
-    navigate,
-  }: RenderTabbarTypeProps) => {
-    return (
-      <TouchableOpacity
-        onPress={() => {
-          if (routeName === SCHEDULE && !userData) {
-            dispatch(setShowSignupModal(true));
-          } else {
-            navigate(routeName);
-            hideCenterActionButtons();
-          }
-        }}
-        style={styles.renderTabBarStyle}>
-        <RenderIcon routeName={routeName} selectedTab={selectedTab} />
-      </TouchableOpacity>
-    );
-  };
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
   return (
     <>
-      <CurvedBottomBar.Navigator
-        type="DOWN"
-        shadowStyle={styles.shadowStyle}
-        bgColor={theme.colors.background}
+      <Tab.Navigator
         initialRouteName={HOME_FEED}
-        screenOptions={{
+        screenOptions={({ route }) => ({
+          tabBarActiveBackgroundColor: theme.colors.background,
+          tabBarStyle: styles.mainTabbarStyle,
+          tabBarHideOnKeyboard: true,
           headerShown: false,
-        }}
-        tabBar={renderTabBar}
-        renderCircle={() => (
-          <Animated.View style={styles.centerTabIcon}>
-            <TouchableOpacity
-              style={styles.renderCircleStyle}
-              onPress={() => dispatch(setShowActionSheet(!showActionSheet))}>
-              {showActionSheet ? (
-                <ActionCloseIcon pathFill={theme.colors.background} />
-              ) : (
-                <TabThirdIconWhite color={theme.colors.background} />
-              )}
-            </TouchableOpacity>
-          </Animated.View>
+        })}
+        tabBar={props => (
+          <BottomFabBar
+            mode={'default'}
+            bottomBarContainerStyle={styles.bottomWaveBar}
+            springConfig={styles.springConfig}
+            focusedButtonStyle={{
+              backgroundColor: showBottomSheet
+                ? theme.colors.background
+                : theme.colors.primary,
+            }}
+            {...props}
+          />
         )}>
-        <CurvedBottomBar.Screen
+        <Tab.Screen
           name={HOME_FEED}
           component={HomeStackNavigator}
-          position={Position.left}
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <CenterFeedIcon focused={focused} TabIcon={TabFirstIcon} />
+            ),
+            tabBarLabel: '',
+          }}
         />
-        <CurvedBottomBar.Screen
+        <Tab.Screen
           name={GAME_FEED}
           component={ExploreFeedNavigator}
-          position={Position.left}
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <CenterFeedIcon focused={focused} TabIcon={TabSecondIcon} />
+            ),
+            tabBarLabel: '',
+            tabBarLabelStyle: {
+              backgroundColor: Color.transparent,
+            },
+          }}
         />
-        <CurvedBottomBar.Screen
+        <Tab.Screen
+          name={CENTER_FEED}
+          component={CenterActionButtons}
+          options={{
+            tabBarIcon: ({ focused }) => (
+              <CenterFeedIcon focused={focused} TabIcon={TabThirdIconWhite} />
+            ),
+            tabBarLabel: '',
+          }}
+          listeners={() => ({
+            tabPress: event => {
+              event.preventDefault();
+              setShowBottomSheet(prev => !prev);
+            },
+          })}
+        />
+        <Tab.Screen
           name={SCHEDULE}
-          position={Position.right}
           component={MyScheduleScreen}
+          options={{
+            tabBarButton: _handleTabBarButton,
+            tabBarIcon: ({ focused }) => (
+              <CenterFeedIcon focused={focused} TabIcon={TabFourthIcon} />
+            ),
+            tabBarLabel: '',
+          }}
         />
-        <CurvedBottomBar.Screen
+        <Tab.Screen
           name={BRACKET_PICKUP_PICKLEBALL}
-          position={Position.right}
           component={ExploreNavigator}
+          options={{
+            tabBarButton: _handleTabBarButton,
+            tabBarIcon: ({ focused }) => (
+              <CenterFeedIcon focused={focused} TabIcon={TabFifthIconNew} />
+            ),
+            tabBarLabel: '',
+            unmountOnBlur: true,
+          }}
         />
-      </CurvedBottomBar.Navigator>
-      {showSignupModal ? (
-        <SignUpModal handleClose={() => dispatch(setShowSignupModal(false))} />
+      </Tab.Navigator>
+      <CustomBottomSheet
+        showBlurBackground
+        visible={showBottomSheet}
+        closeActionSheet
+        containerStyle={styles.modalContainer}
+        onClose={hideCenterActionButtons}>
+        <CenterActionButtons
+          hideCenterActionButtons={hideCenterActionButtons}
+          showSignupModal={() => setShowSignUpModal(true)}
+          onPressClose={() => setShowBottomSheet(false)}
+        />
+      </CustomBottomSheet>
+      {showSignUpModal ? (
+        <SignUpModal handleClose={() => setShowSignUpModal(false)} />
       ) : null}
     </>
   );

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Modal, View, TouchableWithoutFeedback } from 'react-native';
-import { createStyles } from '../styles';
+import { createStyles } from './styles';
 import Text from '@components/Text';
 import { ButtonRole, Color, Percentages } from '@constants/common';
 import Button from '@components/Button';
@@ -49,7 +49,6 @@ const InviteManuallyModal = ({
       onRequestClose={() => setSheetVisible(false)}>
       <TouchableWithoutFeedback onPress={() => setSheetVisible(false)}>
         <View style={styles.overlay}>
-          <TouchableWithoutFeedback>
             <View style={styles.bottomSheet}>
               <Text
                 content={t('Labels.exploreScreen.inviteManually')}
@@ -73,7 +72,6 @@ const InviteManuallyModal = ({
                   width={Percentages.percent45}
                   title={'Buttons.CANCEL'}
                   role={ButtonRole.transparentContainerYellow}
-                  color={Color.white}
                 />
                 <TextWrapper style={styles.spacing16} />
                 <Button
@@ -86,7 +84,6 @@ const InviteManuallyModal = ({
                 />
               </View>
             </View>
-          </TouchableWithoutFeedback>
         </View>
       </TouchableWithoutFeedback>
     </Modal>

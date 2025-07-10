@@ -61,7 +61,9 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
     },
     overlay: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: theme.colors.popupBgColor,
+      backgroundColor: theme?.dark
+        ? theme.colors.popupBgColor
+        : Color.transparentBG,
       justifyContent: Alignment.center,
     },
     bottomSheet: {
@@ -80,7 +82,6 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       marginRight: Spacing.medium4,
     },
     reportDescriptionText: {
-      color: Color.white,
       fontFamily: Fonts.interRegular,
       fontSize: FontSizes.fontSmall4,
       lineHeight: Spacing.large2,
