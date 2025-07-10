@@ -267,5 +267,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     zIndexLow:{
       zIndex:CountInt.countMinus1
+    },
+    marginTop10:{
+      marginTop: Spacing.large1
     }
   });

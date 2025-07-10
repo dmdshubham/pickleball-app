@@ -54,7 +54,7 @@ import DynamicRadioButton from '@components/RadioButton';
 import ToggleSwitch from '@components/ToggleSwitch';
 import TouchableOpacity from '@components/Touchable';
 import { Labels } from '@constants/labels';
-import { ClearButtonMode, KeyboardType } from '@enums/ENUM';
+import { ClearButtonMode, CourtDetailField, KeyboardType } from '@enums/ENUM';
 import { usePaywall } from '@hooks/usePaywall';
 import { useStateAndCountry } from '@redux/hooks/useStateAndCountry';
 import Config from 'react-native-config';
@@ -129,21 +129,21 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const validateField = useCallback(
     (fieldName: string, value: any): boolean => {
       switch (fieldName) {
-        case 'court_name':
+        case CourtDetailField.COURT_NAME:
           return value && value.trim().length > 0;
-        case 'street_address':
+        case CourtDetailField.STREET_ADDRESS:
           return value && value.trim().length > 0;
-        case 'city':
+        case CourtDetailField.CITY:
           return value && value.trim().length > 0;
-        case 'country':
+        case CourtDetailField.COUNTRY:
           return value && value.trim().length > 0;
-        case 'state':
+        case CourtDetailField.STATE:
           return value && value.trim().length > 0;
-        case 'zipcode':
+        case CourtDetailField.ZIPCODE:
           return value && value.trim().length > 0;
-        case 'type':
+        case CourtDetailField.TYPE:
           return value && value.trim().length > 0;
-        case 'is_club':
+        case CourtDetailField.IS_CLUB:
           return value !== null && value !== undefined;
         default:
           return true;
@@ -401,7 +401,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         <View>
           <Text
             content={t('Labels.addCourt.Address')}
-            style={[styles.label, { marginTop: Spacing.large1 }]}
+            style={[styles.label, styles.marginTop10]}
           />
           <View style={styles.addressInputContainer}>
             <View>
