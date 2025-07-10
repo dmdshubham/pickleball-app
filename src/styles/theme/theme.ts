@@ -61,7 +61,7 @@ export const LightTheme = {
     scheduleTitle: Color.purpleLogo,
     profilePic: Color.lightGrey,
     activeBorderColor: Color.iris,
-    favView: Color.black,
+    favView: Color.lightPink,
     iconBackground: Color.transparent,
     pendingCardBackground: Color.whiteSmoke,
     errorBorderColor: Color.red,

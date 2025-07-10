@@ -60,7 +60,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginVertical: Spacing.medium4,
       position: Position.absolute,
       bottom: Height.height70,
-      paddingTop: Spacing.large2,
+      paddingVertical: Spacing.large2,
       backgroundColor: theme.colors.background,
       alignSelf: Alignment.center,
     },
@@ -165,5 +165,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingLeft: Spacing.medium2,
       marginTop: Spacing.small2,
       marginBottom: Spacing.xxSmall,
+    },
+    hostIcon: {
+      marginLeft: Spacing.small5,
     },
   });

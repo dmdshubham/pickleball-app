@@ -119,6 +119,7 @@ export enum Color {
   playerSwipeEditBG = 'rgba(87, 43, 214, 0.15)',
   greenPrimary = '#17B26A',
   transparentBG = '#1C13334D',
+  lightPink = '#EE46BC',
 }
 
 export enum POSITION {
