@@ -337,7 +337,12 @@ const ResultScoreCard = ({
               <Text
                 fontSize={FontSizes.fontSmall2}
                 style={styles.statusButtonText}
-                content={'Buttons.DECLINE'}
+                content={
+                  myResponseStatus ==
+                  PlayerConfirmationStatus.DISPUTED_CONFIRMATION_STATUS
+                    ? 'Buttons.DECLINED'
+                    : 'Buttons.DECLINE'
+                }
               />
             </TouchableOpacity>
 
@@ -359,7 +364,12 @@ const ResultScoreCard = ({
               <Text
                 fontSize={FontSizes.fontSmall2}
                 style={styles.statusButtonText}
-                content={'Buttons.CONFIRMED'}
+                content={
+                  myResponseStatus ==
+                  PlayerConfirmationStatus.CONFIRMED_CONFIRMATION_STATUS
+                    ? 'Buttons.CONFIRMED'
+                    : 'Buttons.CONFIRM'
+                }
               />
             </TouchableOpacity>
           </View>
