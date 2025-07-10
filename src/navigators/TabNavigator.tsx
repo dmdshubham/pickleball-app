@@ -193,6 +193,7 @@ const TabNavigator = () => {
       </Tab.Navigator>
       <CustomBottomSheet
         showBlurBackground
+        showWhiteBg={true}
         visible={showBottomSheet}
         closeActionSheet
         containerStyle={styles.modalContainer}

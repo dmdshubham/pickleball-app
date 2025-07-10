@@ -30,6 +30,7 @@ interface CustomBottomSheetProps {
   showBlurBackground?: boolean;
   animationType?: ModalProps['animationType'];
   closeActionSheet?: boolean;
+  showWhiteBg?: boolean;
 }
 
 const CustomBottomSheet = ({
@@ -40,6 +41,7 @@ const CustomBottomSheet = ({
   showBlurBackground = false,
   animationType = ANIMATION_TYPE.FADE,
   closeActionSheet = false,
+  showWhiteBg = false,
 }: CustomBottomSheetProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -67,7 +69,7 @@ const CustomBottomSheet = ({
       animationType={animationType}
       onRequestClose={onClose}>
       <TouchableWithoutFeedback onPress={onClose}>
-        <View style={styles.overlay}>
+        <View style={[styles.overlay, showWhiteBg && styles.whiteBg]}>
           {showBlurBackground ? (
             <BlurView
               style={styles.blurViewStyle}
