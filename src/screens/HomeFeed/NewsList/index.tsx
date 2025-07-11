@@ -112,7 +112,6 @@ const NewsList = ({ newsData, handleLoadMore }) => {
 
   const handleScroll = event => {
     const offsetY = event.nativeEvent.contentOffset.y;
-    console.log('Scroll Y offset:', offsetY);
   };
 
   const openPickleballWeb = () => {
@@ -137,7 +136,7 @@ const NewsList = ({ newsData, handleLoadMore }) => {
     <FlatList
       data={listData}
       extraData={listData}
-      // scrollEnabled={false}
+      scrollEnabled={false}
       keyExtractor={(item, index) => index.toString()}
       renderItem={renderNewsCardUi}
       contentContainerStyle={styles.listContainer}
