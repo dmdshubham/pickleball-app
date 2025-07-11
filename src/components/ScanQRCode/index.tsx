@@ -120,7 +120,7 @@ const ScanQRCodeComponent = ({
                 <Camera
                   style={scanQRStyles.scanCameraStyle}
                   codeScanner={codeScanner}
-                  device={device}
+                  device={device ?? {}}
                   isActive={isVisible && !hasScanned}
                 />
               </View>
