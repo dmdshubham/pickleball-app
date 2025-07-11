@@ -33,7 +33,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       minHeight: Percentages.percent20,
     },
     searchInput: {
-      fontSize: rf(FontSizes.fontMedium3),
+      fontSize: rf(FontSizes.fontMedium1),
       fontFamily: Fonts.workSansMedium,
       borderBottomWidth: Spacing.xxSmall,
       height: Percentages.hundred,

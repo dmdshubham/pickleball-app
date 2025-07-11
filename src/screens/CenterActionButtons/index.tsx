@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
-import { TouchableWithoutFeedback, View } from 'react-native';
+import {
+  Dimensions,
+  TouchableOpacity,
+  TouchableWithoutFeedback,
+  View,
+} from 'react-native';
 import { createStyles } from './styles';
 import { Labels } from '@constants/labels';
 import ActionButtonCard from './ActionButtonCard';
 import {
+  ActionCloseIcon,
   CreateGroup,
   FindFriendIcon,
   Location_marker,
@@ -12,7 +18,16 @@ import {
   Search,
   Trophy,
 } from '@assets/images';
-import { Color, IconSize, Radius, Timeout } from '@constants/common';
+import {
+  Color,
+  Dimension,
+  Height,
+  IconSize,
+  Opacity,
+  Radius,
+  Timeout,
+  windowWidth,
+} from '@constants/common';
 import { navigate, push } from '@utils/navUtils';
 import * as screens from '../../constants/screens';
 import { ActionButtonSheetProps } from './types';
@@ -29,15 +44,19 @@ import { AppDispatch } from '@redux/store';
 import { setShowActionSheet } from '@redux/reducers/bottomTabActionSlice';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { recordGameFormats } from '../../data/DummyDataList';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import Svg, { Path } from 'react-native-svg';
 
 const CenterActionButtons = ({
   hideCenterActionButtons,
   showSignupModal,
+  onPressClose,
 }: ActionButtonSheetProps) => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
   const isGuestLogin = isGuestUser();
   const dispatch = useDispatch<AppDispatch>();
+  const tabHeight = Dimension.xLarge3;
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -112,15 +131,10 @@ const CenterActionButtons = ({
     }
   };
   return (
+    <CommonSafeAreaView>
     <TouchableWithoutFeedback
       onPress={() => dispatch(setShowActionSheet(false))}>
       <View style={styles.container}>
-        <BlurView
-          style={styles.blurViewStyle}
-          blurType={BlurTypeEnum.LIGHT}
-          blurAmount={Radius.radius4}
-          reducedTransparencyFallbackColor={Color.white}
-        />
         <ActionButtonCard
           buttonText={'ActionBottons.CHECK_IN'}
           buttonIcon={
@@ -217,8 +231,32 @@ const CenterActionButtons = ({
             );
           }}
         />
+        <View style={styles.tabViewContainer}>
+          <View style={styles.tabContainer}>
+            <View style={styles.shadowWrapper}>
+              <Svg
+                width={windowWidth}
+                height={tabHeight + Height.height20}
+                viewBox="0 0 360 56"
+                preserveAspectRatio="none"
+                style={styles.svgStyle}>
+                <Path
+                  d="M128 0C138.25 0 147.43 5 152.23 12C157.601 19 168.26 23 180.53 23H181.47C193.74 23 204.4 19 209.77 12C214.57 5 223.75 0 234 0H360V56H0V0H128Z"
+                  fill={theme.colors.background}
+                />
+              </Svg>
+            </View>
+            <TouchableOpacity
+              activeOpacity={Opacity.opacity7}
+              onPress={onPressClose}
+              style={styles.fabButton}>
+              <ActionCloseIcon pathFill={theme.colors.background} />
+            </TouchableOpacity>
+          </View>
+        </View>
       </View>
     </TouchableWithoutFeedback>
+    </CommonSafeAreaView>
   );
 };
 export default CenterActionButtons;

@@ -33,7 +33,7 @@ export const SwitchHeaderButton = ({
           style={[
             styles.countBackground,
             !count && styles.transparent,
-            selected && { backgroundColor: theme.colors.primary },
+            count && selected && { backgroundColor: theme.colors.primary },
           ]}>
           {count ? (
             <Text

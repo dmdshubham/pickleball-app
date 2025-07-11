@@ -3,6 +3,7 @@ import CalendarDateSelectModal from '@components/CalendarModal';
 import Text from '@components/Text';
 import {
   Color,
+  CountInt,
   DateFormat,
   Fonts,
   FontSizes,
@@ -12,7 +13,7 @@ import {
 import { CalenderMode } from '@enums/ENUM';
 import { t } from 'i18next';
 import moment from 'moment';
-import { default as React, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Alert, TouchableOpacity, View } from 'react-native';
 import { DateData } from 'react-native-calendars';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
@@ -33,6 +34,13 @@ interface DateMonthComponentTypes {
   setTimezoneIdentifier: (val: string) => void;
   selectedTimezoneId: string;
 }
+
+const getCurrentTimezoneInfo = () => {
+  const ianaTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const offsetMinutes = new Date().getTimezoneOffset();
+  const utcOffset = -offsetMinutes / CountInt.count60;
+  return { ianaTimeZone, utcOffset };
+};
 
 const GameTimeComponent = ({
   setSelectedTime,
@@ -59,22 +67,32 @@ const GameTimeComponent = ({
 
   useEffect(() => {
     const setAllTimeZone = () => {
-      const tempTimeZone = lookupTimezone?.flatMap(
-        item =>
-          ({
-            label: getTimezoneString(item),
-            value: getTimezoneString(item),
-          }) || [],
-      );
+      const tempTimeZone = lookupTimezone?.map(item => ({
+        label: getTimezoneString(item),
+        value: getTimezoneString(item),
+      }));
       setAllTimeZones(tempTimeZone);
       if (selectedTimezoneId) {
-        lookupTimezone?.map(item => {
-          if (includes(selectedTimezoneId, item?.id)) {
-            setTimezone(getTimezoneString(item));
-            setSelectedTimezoneId(item?.id);
-            setTimezoneIdentifier(item?.iana_tz_identifier);
-          }
-        });
+        const selected = lookupTimezone.find(
+          item => item?.id === selectedTimezoneId,
+        );
+        if (selected) {
+          setTimezone(getTimezoneString(selected));
+          setSelectedTimezoneId(selected.id);
+          setTimezoneIdentifier(selected.iana_tz_identifier);
+        }
+      } else {
+        const { ianaTimeZone, utcOffset } = getCurrentTimezoneInfo();
+        const matched = lookupTimezone.find(
+          tz =>
+            tz.iana_tz_identifier === ianaTimeZone ||
+            tz.utc_offset === utcOffset,
+        );
+        if (matched) {
+          setTimezone(getTimezoneString(matched));
+          setSelectedTimezoneId(matched.id);
+          setTimezoneIdentifier(matched.iana_tz_identifier);
+        }
       }
     };
     if (lookupTimezone?.length) {
@@ -98,69 +116,57 @@ const GameTimeComponent = ({
           t('Labels.gameScreen.invalidTime'),
           t('Labels.gameScreen.errorTimes'),
         );
-      } else {
-        setSelectedTime(moment(time).format(DateFormat.HH_MM_A));
-        setIsSelectedTime(moment(time).toDate());
+        return;
       }
-    } else {
-      setSelectedTime(moment(time).format(DateFormat.HH_MM_A));
-      setIsSelectedTime(moment(time).toDate());
     }
-
+    setSelectedTime(moment(time).format(DateFormat.HH_MM_A));
+    setIsSelectedTime(moment(time).toDate());
     hideDatePicker();
   };
 
   const handleTimeZone = (val: string) => {
-    setTimezone && setTimezone(val);
+    setTimezone(val);
     if (val) {
-      lookupTimezone?.map(item => {
-        if (includes(val, item.name)) {
-          setSelectedTimezoneId(item?.id);
-          setTimezoneIdentifier(item?.iana_tz_identifier);
-        }
-      });
+      const matched = lookupTimezone.find(item => includes(val, item.name));
+      if (matched) {
+        setSelectedTimezoneId(matched.id);
+        setTimezoneIdentifier(matched.iana_tz_identifier);
+      }
     }
   };
 
   return (
     <View style={styles.monthSubContainer}>
-      <View style={styles.rowCenter}>
-        <TouchableOpacity
-          style={{ width: Percentages.percent48 }}
-          activeOpacity={Opacity.opacity7}
-          onPress={() => showDatePicker()}>
-          <View style={[styles.dateTextContainer]}>
-            <Text
-              content={selectedTime ? selectedTime : 'Labels.gameScreen.time'}
-              fontFamily={Fonts.interRegular}
-              fontSize={FontSizes.fontMedium1}
-              color={selectedTime ? theme.colors.text : Color.dimGray}
-            />
-            <ArrowDown />
-          </View>
-        </TouchableOpacity>
+      <TouchableOpacity
+        activeOpacity={Opacity.opacity7}
+        onPress={showDatePicker}>
+        <View style={[styles.dateTextContainer]}>
+          <Text
+            content={selectedTime || t('Labels.gameScreen.time')}
+            fontFamily={Fonts.interRegular}
+            fontSize={FontSizes.fontMedium1}
+            color={selectedTime ? theme.colors.text : Color.dimGray}
+          />
+          <ArrowDown color={theme.colors.text} />
+        </View>
+      </TouchableOpacity>
 
-        <CustomeDropDown
-          data={allTimeZones}
-          value={timezone}
-          setValue={val => {
-            handleTimeZone(val);
-          }}
-          placeholder={t('Labels.onboarding.timezone')}
-          dropDownStyle={styles.dropDownStyle}
-          placeholderStyle={styles.placeholderStyle}
-          selectedTextStyle={styles.placeholderStyle}
-        />
-      </View>
+      <CustomeDropDown
+        data={allTimeZones}
+        value={timezone}
+        setValue={handleTimeZone}
+        placeholder={t('Labels.onboarding.timezone')}
+        dropDownStyle={styles.dropDownStyle}
+        placeholderStyle={styles.placeholderStyle}
+        selectedTextStyle={styles.placeholderStyle}
+      />
       {isiOS && (
         <CalendarDateSelectModal
-          onPressClose={() => hideDatePicker()}
+          onPressClose={hideDatePicker}
           isVisible={isDatePickerVisible}
           initialDate={moment().toString()}
           isTimeSelect
-          selectedTime={val => {
-            handleConfirm(val);
-          }}
+          selectedTime={handleConfirm}
           mode={CalenderMode.TIME}
           timeValue={isSelectedTime}
         />

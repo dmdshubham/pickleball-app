@@ -479,6 +479,24 @@ export function timeAgoShort(minutes: number) {
   return `${Math.floor(minutes / 43800)}mo`;
 }
 
+export const convertSeconds = (totalSeconds: number) => {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  if (hours <= 0) {
+    return `${minutes} minutes ${seconds} seconds`;
+  }
+  if (minutes <= 0) {
+    return `${hours}hours ${seconds}seconds`;
+  }
+  if (seconds <= 0) {
+    return `${hours}hours ${minutes}minutes`;
+  }
+
+  return `${hours}hours ${minutes}minutes ${seconds}seconds`;
+};
+
 // Returns full url of Assets, assetId can be a CMS ID
 export const getAssetsFullUrl = (assetId?: string) => {
   if (assetId) {
@@ -956,7 +974,7 @@ export function formatPhoneNumberWithCountryCode(
   if (countryCode === '+1') {
     if (cleanedNumber.length !== 10) {
       ShowGlobalToast(
-        'Invalid US phone number: must be 10 digits.',
+        'Invalid US mobile number: must be 10 digits.',
         ToastEnumType.error,
         Durations.High,
         ToastEnumType.modal,
@@ -1265,4 +1283,57 @@ export const isNewsFeedAd = (adDetails: any) => {
     return true;
   }
   return false;
+};
+
+export const isDateValid = (selectedDate: string) => {
+  const [yearStr, monthStr, dayStr] = selectedDate.split('-');
+  const year = parseInt(yearStr, 10);
+  const month = parseInt(monthStr, 10);
+  const day = parseInt(dayStr, 10);
+
+  const parsedDate = new Date(year, month - 1, day);
+  if (
+    parsedDate.getFullYear() !== year ||
+    parsedDate.getMonth() + 1 !== month ||
+    parsedDate.getDate() !== day
+  ) {
+    return false;
+  } else {
+    return true;
+  }
+};
+
+export const isDateFuture = (date: string) => {
+  const selectedDate = new Date(date);
+  const today = new Date();
+  const oneYearLater = new Date();
+
+  selectedDate.setHours(
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+  );
+  today.setHours(
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+  );
+
+  oneYearLater.setFullYear(today.getFullYear() + 1);
+  oneYearLater.setHours(
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+  );
+
+  if (selectedDate < today) {
+    return false;
+  } else if (selectedDate > oneYearLater) {
+    return false;
+  } else {
+    return true;
+  }
 };

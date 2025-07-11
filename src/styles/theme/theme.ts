@@ -44,7 +44,7 @@ export const LightTheme = {
     borderLine: Color.textLight,
     borderShadow: Color.lightThemeDivider,
     detailsTxt: Color.mediumBlack,
-    loaderColor: Color.white,
+    loaderColor: Color.iris,
     emptyListBackground: ColorPalette.primaryL100,
     buttonTitle: Color.white,
     cardBackground: Color.whiteSmoke,
@@ -61,9 +61,11 @@ export const LightTheme = {
     scheduleTitle: Color.purpleLogo,
     profilePic: Color.lightGrey,
     activeBorderColor: Color.iris,
-    favView: Color.black,
+    favView: Color.lightPink,
     iconBackground: Color.transparent,
     pendingCardBackground: Color.whiteSmoke,
+    errorBorderColor: Color.red,
+    scoreAchieve: Color.greenPrimary,
   },
 };
 
@@ -105,7 +107,7 @@ export const DarkTheme = {
     borderLine: Color.dimGray,
     borderShadow: Color.shadowGray,
     detailsTxt: Color.white,
-    loaderColor: Color.white,
+    loaderColor: Color.arcticLime,
     emptyListBackground: Color.chineseBlack2,
     buttonTitle: Color.black,
     cardBackground: Color.greyDark,
@@ -125,5 +127,7 @@ export const DarkTheme = {
     favView: Color.pink,
     iconBackground: Color.arcticLime,
     pendingCardBackground: Color.chineseBlack,
+    errorBorderColor: Color.red,
+    scoreAchieve: Color.arcticLime,
   },
 };

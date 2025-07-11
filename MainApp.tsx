@@ -12,7 +12,7 @@ import RootNavigator from './src/navigators/RootNavigator';
 import store, { persistor, RootState } from './src/redux/store';
 import { platformServices } from './src/services';
 import { firebaseConfig } from './firebaseConfig';
-import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
+import LightUIKitTheme from './src/screens/Chats/theme/LightUIKitTheme';
 import { initializeSDKs } from './src/config/sdkManager';
 import { unregisterAdjust } from './src/analytics/analytics';
 import { ChatEnum } from './src/constants/common';
@@ -120,7 +120,7 @@ const MainApp = () => {
       chatOptions={{ localCacheStorage: mmkv }}
       platformServices={platformServices}
       userProfile={{ onCreateChannel: handleCreateChannel }}
-      styles={{ theme: DarkUIKitTheme }}>
+      styles={{ theme: LightUIKitTheme }}>
       <SafeAreaProvider>
         <PersistGate loading={null} persistor={persistor}>
           <ToastProvider>

@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { View, Pressable, Keyboard } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import CustomMap from '@components/CustomMap';
-import { autosuggestStyle, styles } from './styles';
+import { createStyles, styles } from './styles';
 import Config from 'react-native-config';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
@@ -47,6 +47,7 @@ const AddCourtAddress = ({
 
   const { hasPermission } = useLocationPermission();
   const { theme } = useTheme();
+  const autosuggestStyle = createStyles(theme);
   useFetchLocation({ setLocation });
 
   const [inputText, setInputText] = useState('');

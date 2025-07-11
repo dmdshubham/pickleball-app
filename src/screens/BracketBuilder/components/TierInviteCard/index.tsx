@@ -17,8 +17,8 @@ import { t } from 'i18next';
 
 interface TierInviteCardProps {
   tierNumber: string;
-  firstText?: string;
-  secondText?: string;
+  timeToStart?: string;
+  numOfGroupsAndMembers?: string;
   withIcon?: boolean;
   isMultipleButtons?: boolean;
   onPressManageInvites: () => void;
@@ -27,8 +27,8 @@ interface TierInviteCardProps {
 
 const TierInviteCard = ({
   tierNumber,
-  firstText,
-  secondText,
+  timeToStart,
+  numOfGroupsAndMembers,
   withIcon = true,
   isMultipleButtons = true,
   onPressInviteTime,
@@ -46,11 +46,11 @@ const TierInviteCard = ({
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontMedium1}
       />
-      {firstText && (
+      {timeToStart && (
         <View style={styles.firstTextWrapper}>
           {withIcon && <ClockTime fill={Color.greyDim} color={Color.white} />}
           <Text
-            content={firstText}
+            content={timeToStart}
             lineHeight={Spacing.large2}
             fontFamily={Fonts.interRegular}
             fontSize={FontSizes.fontSmall4}
@@ -58,9 +58,9 @@ const TierInviteCard = ({
           />
         </View>
       )}
-      {secondText && (
+      {numOfGroupsAndMembers && (
         <Text
-          content={secondText}
+          content={numOfGroupsAndMembers}
           lineHeight={Spacing.large2}
           fontFamily={Fonts.interRegular}
           fontSize={FontSizes.fontSmall4}
@@ -75,7 +75,7 @@ const TierInviteCard = ({
           <Button
             activeOpacity={Opacity.opacity7}
             width={Percentages.percent48}
-            onPress={() => onPressInviteTime && onPressInviteTime}
+            onPress={() => onPressInviteTime && onPressInviteTime()}
             title="Buttons.INVITE_TIME"
             role={ButtonRole.primary}
             titleStyle={styles.buttonText}

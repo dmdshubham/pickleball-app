@@ -5,6 +5,7 @@ export interface GroupListProps {
   checked: boolean;
   disabled?: boolean;
   onToggle: () => void;
+  isShowCheck?: boolean;
 }
 export interface PhoneUserProps {
   name: string;

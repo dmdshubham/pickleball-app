@@ -14,6 +14,7 @@ const GroupList: React.FC<GroupListProps> = ({
   checked,
   disabled = false,
   onToggle,
+  isShowCheck = true,
 }) => {
   return (
     <View style={groupListStyles.container}>
@@ -35,15 +36,17 @@ const GroupList: React.FC<GroupListProps> = ({
           />
         </View>
       </View>
-      <View style={{ width: Percentages.percent10 }}>
-        <TouchableOpacity onPress={onToggle} disabled={disabled}>
-          <RNCheckBox
-            intialState={checked}
-            value={checked}
-            callBack={() => onToggle()}
-          />
-        </TouchableOpacity>
-      </View>
+      {isShowCheck && (
+        <View style={{ width: Percentages.percent10 }}>
+          <TouchableOpacity onPress={onToggle} disabled={disabled}>
+            <RNCheckBox
+              intialState={checked}
+              value={checked}
+              callBack={() => onToggle()}
+            />
+          </TouchableOpacity>
+        </View>
+      )}
     </View>
   );
 };

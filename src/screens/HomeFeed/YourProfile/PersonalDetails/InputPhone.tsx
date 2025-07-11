@@ -1,16 +1,28 @@
 import InputBox from './InputBox';
-import { View } from 'react-native';
-import { Length, Percentages } from '@constants/common';
+import { TouchableOpacity, View } from 'react-native';
+import {
+  Dimension,
+  Fonts,
+  FontSizes,
+  Length,
+  Opacity,
+  Percentages,
+  Thickness,
+} from '@constants/common';
 import { KeyboardType } from '@enums/ENUM';
 import { createStyles } from '../styles';
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { countryPhoneLengthArr } from '../../../../data/DummyDataList';
-import CustomeDropDown from '@components/CustomeDropDown';
 import { isvalidPhone } from '@utils/commonUtils';
 import InfoCircle from '@assets/images/info-circle';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CountryCodePicker from '@components/CountryCodePicker';
+import { useAuth } from '@redux/hooks/useAuth';
+import ChevronUp from '@assets/images/chevronUp';
+import ChevronDown from '@assets/images/chevronDown';
+import * as RNLocalize from 'react-native-localize';
 
 const InputPhone = ({
   phoneNumberVal,
@@ -24,6 +36,11 @@ const InputPhone = ({
   setPhoneNumberVal: (phoneNumberVal: string) => void;
   error: string | null;
 }) => {
+  const { CountryCodeList, fetchCountryCodeList } = useAuth();
+  const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
+  const _handleToggleModal = () => {
+    setShowCountryModal(false);
+  };
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
@@ -41,22 +58,47 @@ const InputPhone = ({
   const maxNumberLength = getMaxNumberLength(
     selectedCountry?.international_country_calling_code,
   );
+  useEffect(() => {
+    fetchCountryCodeList();
+  }, []);
 
   return (
     <>
       <View style={styles.rowInputWrapper}>
         <View style={{ width: Percentages.percent30 }}>
-          {countryCode ? (
-            <CustomeDropDown
-              data={countryCode}
-              value={selectedCountry}
-              setValue={setSelectedCountry}
-              placeholder={''}
-              dropDownStyle={styles.dropDownStyle}
-              placeholderStyle={styles.placeholderStyle}
-              selectedTextStyle={styles.placeholderStyle}
+          {showCountryModal ? (
+            <CountryCodePicker
+              countryData={CountryCodeList}
+              selectedCountryCode={val =>
+                setSelectedCountry(
+                  `${val?.abbreviation_2_digit} ${val?.international_country_calling_code}`,
+                )
+              }
+              onDismiss={_handleToggleModal}
+              onRequestClose={_handleToggleModal}
+              isVisible={showCountryModal}
             />
           ) : null}
+          <TouchableOpacity
+            onPress={() => setShowCountryModal(true)}
+            activeOpacity={Opacity.opacity8}>
+            <View style={styles.countryCodeWrapper}>
+              <Text
+                content={selectedCountry}
+                fontFamily={Fonts.workSansRegular}
+                fontSize={FontSizes.fontMedium1}
+              />
+
+              {!showCountryModal ? (
+                <ChevronDown
+                  pathStroke={theme.colors.arrowColor}
+                  strokeWidth={Thickness.small2}
+                  height={Dimension.xSmall1}
+                  width={Dimension.xSmall1}
+                />
+              ) : null}
+            </View>
+          </TouchableOpacity>
         </View>
         <View style={styles.phoneInputWrapper}>
           <InputBox

@@ -14,6 +14,7 @@ import {
   PointValue,
   Opacity,
   Radius,
+  Elevation,
 } from '../constants/common';
 import { isiOS } from '@constants/platform';
 import { LightTheme, DarkTheme } from '@styles/theme/theme';
@@ -25,18 +26,20 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexGrow: Flex.flex1,
     },
     mainTabbarStyle: {
-      backgroundColor: Color.tabBlack,
-      height: isiOS ? Height.height80 : Height.height64,
+      height: Height.height64,
       paddingBottom: Spacing.medium1,
+      shadowColor: Color.black,
+      shadowOffset: {
+        width: Width.width0,
+        height: Height.height1,
+      },
+      shadowOpacity: PointValue.point2,
+      shadowRadius: Radius.radius5,
+      elevation: Elevation.elevation5,
     },
     tabIconContainer: {
       flex: Flex.flex1,
       paddingTop: isiOS ? Spacing.large2 : Spacing.medium1,
-    },
-    bottomTabIcon: {
-      height: Spacing.xLarge1,
-      width: Spacing.xLarge1,
-      color: Color.tabUnselected,
     },
     centerTab: {
       alignSelf: Alignment.center,
@@ -58,7 +61,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.center,
     },
     selectedTabColor: {
-      backgroundColor: Color.arcticLime,
+      backgroundColor: theme.colors.primary,
+    },
+    tabColorWithBottomSheet:{
+     backgroundColor: theme.colors.background
     },
     focusedTab: {
       color: Color.white,
@@ -79,24 +85,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       left: Spacing.xxSmall,
       right: Spacing.xxSmall,
     },
-    centerTabIcon: {
-      width: Dimension.xLarge2,
-      height: Dimension.xLarge2,
-      borderRadius: Dimension.xLarge2 / CountInt.count2,
-      alignItems: Alignment.center,
-      justifyContent: Alignment.center,
-      backgroundColor: theme.colors.linkColor,
-      bottom: Spacing.large1,
-      shadowColor: Color.black,
-      shadowOffset: {
-        width: Width.width0,
-        height: Height.height1,
-      },
-      shadowOpacity: PointValue.point2,
-      shadowRadius: Spacing.small1,
-      elevation: Spacing.xSmall1,
-      zIndex: 100,
-    },
     renderCircleStyle: {
       flex: Flex.flex1,
       justifyContent: Alignment.center,
@@ -109,11 +97,18 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       },
       shadowOpacity: Opacity.opacity3,
       shadowRadius: Radius.radius5,
-      elevation:CountInt.count4
+      elevation: CountInt.count4,
     },
     renderTabBarStyle: {
       flex: Flex.flex1,
       alignItems: Alignment.center,
       justifyContent: Alignment.center,
+    },
+    dotViewStyle: {
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+    },
+    modalContainer: {
+      paddingHorizontal: Spacing.xxSmall,
     },
   });

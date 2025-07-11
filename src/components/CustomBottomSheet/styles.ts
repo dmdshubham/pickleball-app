@@ -17,6 +17,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: theme.colors.popupBgColor,
       justifyContent: Alignment.flex_end,
     },
+    whiteBg: {
+      backgroundColor: Color.white,
+    },
     bottomSheet: {
       backgroundColor: theme.colors.background,
       borderTopLeftRadius: BorderRadius.large2,

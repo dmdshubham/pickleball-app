@@ -160,6 +160,7 @@ import CrownHostIcon from './crownHostIcon';
 import NoHostedGmaes from './noHostedGmaes';
 import NoScheduledGame from './noScheduledGame';
 import NoPendingGames from './noPendingGames';
+import { PencilIcon } from './pencilIcon';
 
 export {
   ProfileEdit,
@@ -324,6 +325,7 @@ export {
   NoHostedGmaes,
   NoScheduledGame,
   NoPendingGames,
+  PencilIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');
@@ -344,4 +346,4 @@ export const EVENT_IMAGE = require('./events.png');
 export const Home_Ad = require('./homeAd.png');
 export const Ping_Pong_Paddle = require('./pingpongpaddle.png');
 export const Fire_Emoji = require('./fire_emoji.png');
-
+export const SPLASH_IMAGE_LIGHT = require('./SplashScreens.png');

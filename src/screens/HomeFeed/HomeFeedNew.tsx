@@ -20,7 +20,6 @@ import * as screen from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
 import { getStatusNameById } from '@utils/commonUtils';
 import { useSchedule } from '@redux/hooks/useSchedule';
-import { useGetZones } from '@redux/hooks/useGetZones';
 import Chips, { CardItem } from '@components/Chips';
 import { homeFeedTabs } from '../../data/DummyDataList';
 import FreeGameView from './UpcomingGames/CreateNewGameView';
@@ -42,6 +41,8 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import EventsTourney from '@screens/EventsTourney';
+import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
+import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 
 const HomeFeedNew = () => {
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
@@ -64,37 +65,28 @@ const HomeFeedNew = () => {
   const { getData } = useGetAvailableTime();
   const { getUserDetailAPI } = useGetUserDetails();
   const { clearScheduleData } = useSchedule();
-  const { getPickupUpcomingGameData, loading } = useUpcomingGame();
+  const { getPickupUpcomingGameData } = useUpcomingGame();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
   const role = useUserRole();
   const userProps = useUserTrackingProps();
+  const { fetchMyGames, myPickupGames, loading } = useGetMyPickupGames();
+  const { fetchPickupInvitations } = usePickupInvites();
+
+  const upcomingPickupParams = {
+    page: CountInt.count1,
+    limit: CountInt.count10,
+    view: pickupGameViewType.upcomingGames,
+  };
 
   useEffect(() => {
-    const loadData = async () => {
-      try {
-        clearScheduleData();
-        const pickupParams = {
-          page: CountInt.count1,
-          limit: CountInt.count10,
-          view: pickupGameViewType.upcomingGames,
-        };
-
-        if (!isGuestLogin) {
-          await getStatus();
-          await getData();
-          await getPickupUpcomingGameData(pickupParams);
-        }
-      } catch (error) {
-        sentryCaptureException(error, sentryEvents.HOMEFEED_LOAD_DATA);
-      }
-    };
-
-    loadData();
-  }, []);
-
-  useEffect(() => {
-    if (!isGuestLogin) {
+    clearScheduleData();
+    if (!isGuestLogin && isFocused) {
+      getStatus();
+      getData();
+      getPickupUpcomingGameData(upcomingPickupParams);
+      fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE, myPickupGames ? false : true);  // If myPickupGames is already fetched, do not show loader
+      fetchPickupInvitations(CountInt.count1, CountInt.count10);
       getUserDetailAPI();
     }
   }, [isFocused]);
@@ -207,12 +199,13 @@ const HomeFeedNew = () => {
   };
 
   const onRefresh = async () => {
-    if (shouldContentScroll()) {
       setIsRefreshing(true);
+      getPickupUpcomingGameData(upcomingPickupParams);
+      fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE, false);
+      fetchPickupInvitations(CountInt.count1, CountInt.count10);
       setTimeout(() => {
         setIsRefreshing(false);
       }, Timeout.timeout1Sec);
-    }
   };
 
   const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
@@ -220,7 +213,10 @@ const HomeFeedNew = () => {
       <View style={styles.homeContainer}>
         <FreeGameView />
         <GameList />
-        <MyHostedGames />
+        <MyHostedGames
+          myPickupGames={myPickupGames}
+          loading={loading}
+        />
         <HomeAdBanner />
         <AdvertiseView />
         <GamePendingInvites />
@@ -264,14 +260,12 @@ const HomeFeedNew = () => {
               showsVerticalScrollIndicator={false}
               // stickyHeaderIndices={[0]} // TODO: will enable if required
               refreshControl={
-                shouldContentScroll() ? (
                   <RefreshControl
                     refreshing={isRefreshing}
                     onRefresh={onRefresh}
                     tintColor={theme.colors.loaderColor}
                     colors={[theme.colors.loaderColor]}
                   />
-                ) : null
               }>
               {selectedTab === HomeFeedTabs.DEALS ||
               selectedTab === HomeFeedTabs.NEWS ||

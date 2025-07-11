@@ -75,7 +75,9 @@ import MyGroupNavigator from './MyGroupNavigator';
 import Notifications from '@screens/Notifications';
 import NotificationsSettings from '@screens/Notifications/NotificationSettings';
 import GameTier from '@screens/BracketBuilder/GameTier';
+import GameTierEdit from '@screens/BracketBuilder/GameTierEdit';
 import GamePendingInvites from '@screens/HomeFeed/GamePendingInvites';
+import ManageInvites from '@screens/BracketBuilder/Invite/ManageInvites';
 
 const AppStack = createStackNavigator();
 
@@ -205,6 +207,10 @@ const AppNavigator = () => {
         component={InviteFriendsGroupContact}
       />
       <AppStack.Screen
+        name={screens.MANAGE_INVITES}
+        component={ManageInvites}
+      />
+      <AppStack.Screen
         name={screens.INVITE_SUCCESS}
         component={InviteSuccess}
       />
@@ -299,9 +305,19 @@ const AppNavigator = () => {
         component={NotificationsSettings}
       />
       <AppStack.Screen name={screens.GAME_TIER} component={GameTier} />
-      <AppStack.Screen name={screens.THREE_DAY_SCHEDULE} component={GamePendingInvites} />
-      <AppStack.Screen name={screens.HOSTED_GAMES} component={GamePendingInvites} />
-      <AppStack.Screen name={screens.PENDING_GAME_INVITES} component={GamePendingInvites} />
+      <AppStack.Screen name={screens.GAME_TIER_EDIT} component={GameTierEdit} />
+      <AppStack.Screen
+        name={screens.THREE_DAY_SCHEDULE}
+        component={GamePendingInvites}
+      />
+      <AppStack.Screen
+        name={screens.HOSTED_GAMES}
+        component={GamePendingInvites}
+      />
+      <AppStack.Screen
+        name={screens.PENDING_GAME_INVITES}
+        component={GamePendingInvites}
+      />
     </AppStack.Navigator>
   );
 };

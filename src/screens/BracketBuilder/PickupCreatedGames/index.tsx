@@ -41,7 +41,7 @@ import {
   UPDATE_GAME_SCORE,
 } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { GameInfoStyles } from '../GameDetails/styles';
+import { createGameInfoStyles } from '../GameDetails/styles';
 import { GetPickupGameTypes } from '../../../types/common';
 import { tabsWithRoundRobin } from '../../../data/DummyDataList';
 import { GameDayTypeProps, PickupCreatedGamesParams, TabId } from '../types';
@@ -74,6 +74,7 @@ const PickupCreatedGames = () => {
 
   const { theme } = useTheme();
   const styles = createPickupGameStyles(theme);
+  const GameInfoStyles = createGameInfoStyles(theme);
 
   useEffect(() => {
     if (gameId) {

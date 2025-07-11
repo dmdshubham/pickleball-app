@@ -10,19 +10,18 @@ import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
 import { rf, rw } from '@utils/commonUtils';
 import {
-  ChatEnum,
-  Color,
   CountInt,
+  Flex,
   FontSizes,
   IconSize,
   Length,
-  Thickness,
   Timeout,
 } from '@constants/common';
-import { CrossIcon, QrScanIcon } from '@assets/images';
+import { CrossIcon } from '@assets/images';
 import { ANIMATION_TYPE } from '@constants/enum';
-import { scanQRStyles } from './styles';
+import { createStyles } from './styles';
 import { CameraTypeEnum } from '@enums/ENUM';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface ScanQRCodeProps {
   isVisible: boolean;
@@ -44,6 +43,9 @@ const ScanQRCodeComponent = ({
   const [canRenderCamera, setCanRenderCamera] = useState<boolean>(false);
 
   const device = useCameraDevice(CameraTypeEnum.back);
+
+  const { theme } = useTheme();
+  const scanQRStyles = createStyles(theme);
 
   useEffect(() => {
     if (isVisible && !hasPermission && !isPermissionRequested) {
@@ -107,17 +109,18 @@ const ScanQRCodeComponent = ({
             <CrossIcon
               height={rw(IconSize.large2)}
               width={rw(IconSize.large2)}
+              color={theme.colors.VerticalDotsIconColor}
             />
           </TouchableOpacity>
         </View>
-        {device == null || !hasPermission || !canRenderCamera ? null : (
-          <>
-            <View style={scanQRStyles.scannerContainer}>
+        {device === null || !hasPermission || !canRenderCamera ? null : (
+          <View style={scanQRStyles.scannerContainer}>
+            <View style={[scanQRStyles.scannerContainer, { flex: Flex.flex0 }]}>
               <View>
                 <Camera
                   style={scanQRStyles.scanCameraStyle}
                   codeScanner={codeScanner}
-                  device={device}
+                  device={device ?? {}}
                   isActive={isVisible && !hasScanned}
                 />
               </View>
@@ -129,19 +132,13 @@ const ScanQRCodeComponent = ({
               </View>
             </View>
             <View style={scanQRStyles.bottomDescriptionText}>
-              <QrScanIcon
-                pathColor={Color.white}
-                strokeWidth={Thickness.small2}
-                strokeLinecap={ChatEnum.round}
-                strokeLinejoin={ChatEnum.round}
-              />
               <Text
                 style={scanQRStyles.alignTheCodeText}
                 fontSize={rf(FontSizes.fontMedium1)}
                 content="Labels.brackets.alignTheCodeToFrame"
               />
             </View>
-          </>
+          </View>
         )}
       </>
     </CustomBottomSheet>

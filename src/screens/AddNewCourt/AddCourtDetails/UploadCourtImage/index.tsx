@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
-import { HeightWidth, styles } from './styles';
-import { ProfileEdit, ProfilePic } from '@assets/images';
+import { HeightWidth, createStyles } from './styles';
+import { PlusWhite, ProfileEdit, ProfilePic } from '@assets/images';
 import ImagePickerModal from '@components/ImagePicker';
 import globalStyles from '@styles/globalStyles';
 import SaveCourtImageModal from '../SaveCourtImage';
@@ -9,6 +9,7 @@ import { ADD_NEW_COURT } from '@constants/screens';
 import { profilePicUtil } from '@utils/commonUtils';
 import { useCourtPic } from '@redux/hooks/useCourtImage';
 import { Alignment, Color, ResizeMode } from '@constants/common';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const UploadCourtImage = ({ selected }) => {
   const handleClose = () => setModalVisible(false);
@@ -17,6 +18,9 @@ const UploadCourtImage = ({ selected }) => {
   const [modalVisibleImgSaved, setModalVisibleImgSaved] = useState(false);
   const [isSaveClicked, setIsSaveClicked] = useState(false);
   const { loading, updateCourtPic } = useCourtPic();
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const updateCourtImageApi = async path => {
     const params = profilePicUtil(path);
@@ -56,8 +60,8 @@ const UploadCourtImage = ({ selected }) => {
         </View>
         <TouchableOpacity
           onPress={() => setModalVisible(true)}
-          style={[globalStyles.editPencil, styles.profileEdit]}>
-          <ProfileEdit />
+          style={[styles.profileEdit]}>
+          <PlusWhite />
         </TouchableOpacity>
       </View>
       <ImagePickerModal

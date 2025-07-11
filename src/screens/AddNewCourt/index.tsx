@@ -104,6 +104,7 @@ const AddNewCourt: React.FC = () => {
   const { courtPicData } = useSelector(state => state?.reducer?.courtImage);
   const [buttonRole, setButtonRole] = useState<ButtonRole>(ButtonRole.default);
   const [isLocationValid, setIsLocationValid] = useState<boolean>(false);
+  const [isFieldsValid, setIsFieldsValid] = useState<boolean>(false);
   const userProps = useUserTrackingProps();
   const [mapLocation, setMapLocation] = useState<any | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -191,7 +192,8 @@ const AddNewCourt: React.FC = () => {
       if (courtDetails?.phone) {
         modifiedObj = {
           ...courtDetails,
-          phone: `${selectedCountry?.international_country_calling_code} ${courtDetails.phone}`,
+          phone: courtDetails.phone,
+          country_code: selectedCountry?.international_country_calling_code,
         };
       }
       const resp = await updateCourtDetails(modifiedObj);
@@ -220,17 +222,18 @@ const AddNewCourt: React.FC = () => {
         }
         let modifiedObj = { ...courtDetails };
 
+        if (courtDetails?.phone) {
+          modifiedObj = {
+            ...courtDetails,
+            phone: courtDetails.phone,
+            country_code: selectedCountry?.international_country_calling_code,
+          };
+        }
         if (!courtDetails?.state_id) {
           delete modifiedObj.state_id;
         }
         if (!courtDetails?.country_id) {
           delete modifiedObj.country_id;
-        }
-        if (courtDetails?.phone) {
-          modifiedObj = {
-            ...courtDetails,
-            phone: `${selectedCountry?.international_country_calling_code} ${courtDetails.phone}`,
-          };
         }
         const resp = await sendCourtDetails(modifiedObj);
         if (resp) {
@@ -270,7 +273,7 @@ const AddNewCourt: React.FC = () => {
       is_club,
     } = courtDetails;
 
-    if (
+    const isValid = !!(
       country.trim() &&
       zipcode.trim() &&
       state.trim() &&
@@ -279,11 +282,14 @@ const AddNewCourt: React.FC = () => {
       type.trim() &&
       court_name.trim() &&
       is_club != null
-    ) {
+    );
+    setIsFieldsValid(isValid);
+    if (isValid) {
       setButtonRole(ButtonRole.primary);
     } else {
       setButtonRole(ButtonRole.default);
     }
+    return isValid;
   }, [courtDetails, autoSuggestLocation]);
 
   useEffect(() => {
@@ -413,16 +419,16 @@ const AddNewCourt: React.FC = () => {
                   ? 'Buttons.NEXT'
                   : 'Buttons.SAVE'
             }
-            role={showMap && isLocationValid ? ButtonRole.primary : buttonRole}
+            role={
+              showMap
+                ? ButtonRole.primary
+                : isFieldsValid
+                  ? ButtonRole.primary
+                  : buttonRole
+            }
             onBackPress={handleBackPress}
             onNextPress={handleNext}
-            isNextDisable={
-              showMap && isLocationValid
-                ? false
-                : buttonRole == ButtonRole.default
-                  ? true
-                  : false
-            }
+            isNextDisable={showMap ? false : !isFieldsValid ? true : false}
           />
         </View>
       )}

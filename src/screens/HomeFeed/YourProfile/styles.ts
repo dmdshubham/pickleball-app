@@ -16,8 +16,6 @@ import {
   Thickness,
   windowHeight,
 } from '@constants/common';
-import { isiOS } from '@constants/platform';
-import { autosuggestStyle } from '@screens/AddNewCourt/AddCourtAddress/styles';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 
@@ -87,14 +85,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: BorderRadius.medium2,
       zIndex: 1,
     },
-    autosuggestionContainer: {
-      textInputContainer: autosuggestStyle.textInputContainer,
-      textInput: autosuggestStyle.textInput,
-      listView: autosuggestStyle.listView,
-      description: autosuggestStyle.description,
-      row: autosuggestStyle.row,
-      poweredContainer: autosuggestStyle.poweredContainer,
-    },
     check: {
       marginRight: Spacing.small4,
       height: Spacing.large3,
@@ -113,9 +103,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       borderWidth: Thickness.small1,
-      borderColor: Color.dimGray,
+      borderColor: Color.textLight,
       paddingVertical: Spacing.small3,
       borderRadius: BorderRadius.medium2,
+      justifyContent: Alignment.center,
       height: Spacing.xxxLarge3,
     },
     countryCodeText: {

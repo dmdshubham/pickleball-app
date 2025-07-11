@@ -37,20 +37,22 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: theme.colors.text,
     },
     listView: {
-      backgroundColor: Color.greyDark,
+      backgroundColor: theme.colors.background,
       borderRadius: BorderRadius.medium1,
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.border,
       marginTop: Spacing.medium1,
       paddingHorizontal: Spacing.medium1,
     },
     description: {
-      color: Color.white,
+      color: theme.colors.text,
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.sfProRegular,
     },
     row: {
-      backgroundColor: Color.greyDark,
+      backgroundColor: theme.colors.background,
       borderBottomWidth: BorderWidth.small1,
-      borderBottomColor: Color.greyDark,
+      borderBottomColor: theme.colors.border,
     },
     searchBox: {
       height: Height.height48,

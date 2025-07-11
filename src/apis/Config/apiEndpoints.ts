@@ -162,6 +162,7 @@ const API_ENDPOINTS = {
   NEXT_KOTC_ROUND: `${PICKUP_GAME_ENDPOINT}/matches/next-round-KOTC`,
   LAST_KOTC_DELETE: `${PICKUP_GAME_ENDPOINT}/matches/last-round-KOTC`,
   OPT_OUT_FROM_MATCH: `${PICKUP_GAME_ENDPOINT}/pool/opt-out-player`,
+  GET_RECENT_LOCATION: `${PICKUP_GAME_ENDPOINT}/organised-pickup-locations`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
@@ -182,7 +183,10 @@ const API_ENDPOINTS = {
   OWNED_COURT_COUNT: '/v1/locations/owned-courts/count',
 
   // notifications
-  NOTIFICATION_PREFERENCE: '/v1/notifications/preferences',  
+  NOTIFICATION_PREFERENCE: '/v1/notifications/preferences',
+
+  //Tiers
+  GET_TIERS: '/v1/tiers',
 };
 
 export const getEventsTourneyEndpoint = ({

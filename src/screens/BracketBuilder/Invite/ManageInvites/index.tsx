@@ -18,12 +18,13 @@ import Header from '@components/Header';
 import * as screens from '@constants/screens';
 import {
   dummyManageInvites,
+  dummyManageInvitesGroups,
   tierManageTabs,
 } from '../../../../data/DummyDataList';
-import InviteGroups from '../Groups';
 import InviteList from './InviteList';
 import { createStyles } from './style';
 import { CountInt } from '@constants/common';
+import ManageGroupList from './ManageGroupList';
 
 const ManageInvites = () => {
   const route = useRoute();
@@ -68,7 +69,7 @@ const ManageInvites = () => {
           />
         );
       case String(CountInt.count2):
-        return <InviteGroups />;
+        return <ManageGroupList groupData={dummyManageInvitesGroups} />;
       default:
         return null;
     }

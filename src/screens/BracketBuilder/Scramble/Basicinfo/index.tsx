@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, ScrollView, TouchableOpacity, SafeAreaView } from 'react-native';
 import {
@@ -68,7 +67,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 import { usePaywall } from '@hooks/usePaywall';
-import { GameInfoStyles } from '@screens/BracketBuilder/GameDetails/styles';
+import { createGameInfoStyles } from '@screens/BracketBuilder/GameDetails/styles';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -76,6 +75,8 @@ import BlueInfoIcon from '@assets/images/blueInfoIcon';
 import AddBirthday from '@screens/PersonalInfo/AddBirthday';
 import PluCircleIcon from '@assets/images/plusCircleIcon';
 import GameTimeComponent from './components/GameTimeComponent';
+import useGetRecentLocation from '@redux/hooks/useGetRecentLocation';
+import { isDateFuture, isDateValid } from '@utils/commonUtils';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -88,6 +89,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const scrollViewRef = useRef<ScrollView>(null);
   const { theme } = useTheme();
   const styles = createStyle(theme);
+  const GameInfoStyles = createGameInfoStyles(theme);
   const route = useRoute();
   const {
     isEdit: routeIsEdit,
@@ -144,6 +146,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [selectedTimezoneId, setSelectedTimezoneId] = useState('');
   const [timezoneIdentifier, setTimezoneIdentifier] = useState('');
   const { sendNewPickupGameDetails, loading } = useCreateNewPickupGame();
+  const { recentLocationData, getRecentLocation } = useGetRecentLocation();
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
     useGetPickupGameDetails();
   const { editGameResponse, resetEditGameDetail, editPickupGame } =
@@ -154,6 +157,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
+
+  useEffect(() => {
+    getRecentLocation();
+  }, []);
 
   const handlePaywall = (
     offeringKey: string,
@@ -315,10 +322,23 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const onClickNext = async (apiType: string) => {
     const hour = parseInt(selectedHour, CountInt.count10);
     const minute = parseInt(selectedMinute, CountInt.count10);
-
     const totalSeconds = hour * 3600 + minute * 60;
 
-    if (!isPrivet && !location?.court_name) {
+    if (!isDateValid(selectedDate)) {
+      return ShowGlobalToast(
+        'Alert.invalidDate',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
+    } else if (!isDateFuture(selectedDate)) {
+      return ShowGlobalToast(
+        'Alert.validFutureDate',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
+    } else if (!isPrivet && !location?.court_name) {
       return ShowGlobalToast(
         'Labels.toast.scheduledPickupGamesLocationRequire',
         ToastEnumType.error,
@@ -353,6 +373,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         selectedEndRepeatTime,
         timezoneIdentifier,
       ),
+      timezone_id: parseInt(selectedTimezoneId),
       system_location_id: location?.location_id ? location?.location_id : -1,
       stop_automation_prior_to_start: totalSeconds,
       set_private: isPrivet,
@@ -365,7 +386,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
       if (response) {
-        navigate(GAME_TIER);
+        navigate(GAME_TIER, { name: eventName });
       }
     } else {
       const notChangedDateData = {
@@ -391,8 +412,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     setMaxPlayer('');
     setIsPlayOff(false);
     setIsPrivet(false);
-    setRepeatValue('');
-    setRepeatEndValue('');
     setSelectedEndRepeatDate('');
     setSelectedEndRepeatTime('');
     setSelectedStartDate('');
@@ -488,30 +507,21 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   const onChangeDate = (date: string) => {
-    const selectedDate = new Date(date);
-    const today = new Date();
-    selectedDate.setHours(
-      CountInt.count0,
-      CountInt.count0,
-      CountInt.count0,
-      CountInt.count0,
-    );
-    today.setHours(
-      CountInt.count0,
-      CountInt.count0,
-      CountInt.count0,
-      CountInt.count0,
-    );
-
-    if (selectedDate < today) {
+    setSelectedDate(date);
+    if (!isDateFuture(date)) {
       return ShowGlobalToast(
         'Alert.validFutureDate',
         ToastEnumType.error,
         Durations.Intermidiate,
         ToastEnumType.modal,
       );
-    } else {
-      setSelectedDate(date);
+    } else if (!isDateValid(date)) {
+      return ShowGlobalToast(
+        'Alert.invalidDate',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     }
   };
 
@@ -686,26 +696,35 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 </TouchableOpacity>
               )}
             </TouchableOpacity>
-            {/* This is static UI and text will change it after API */}
-            {[1, 2].map(() => {
-              return (
-                <View style={styles.prevLocationView}>
-                  <Text
-                    fontSize={FontSizes.fontSmall4}
-                    fontFamily={Fonts.workSansMedium}
-                    content={
-                      'Santa Barbara Municipal Tennis & Pickleball Courts'
-                    }
-                    style={styles.locationTextDesc}
-                  />
-                  <PluCircleIcon
-                    height={Height.height32}
-                    width={Width.width30}
-                    color={Color.purpleLogo}
-                  />
-                </View>
-              );
-            })}
+            {recentLocationData?.last_locations?.length > CountInt.count0 &&
+            !location?.court_name ? (
+              <>
+                {recentLocationData?.last_locations?.map(i => {
+                  return (
+                    <TouchableOpacity
+                      onPress={() =>
+                        setLocation({
+                          location_id: i.system_location_id,
+                          court_name: i.location_description,
+                        })
+                      }
+                      style={styles.prevLocationView}>
+                      <Text
+                        fontSize={FontSizes.fontSmall4}
+                        fontFamily={Fonts.workSansMedium}
+                        content={i?.location_description}
+                        style={styles.locationTextDesc}
+                      />
+                      <PluCircleIcon
+                        height={Height.height32}
+                        width={Width.width30}
+                        color={Color.purpleLogo}
+                      />
+                    </TouchableOpacity>
+                  );
+                })}
+              </>
+            ) : null}
           </View>
           <Text
             fontSize={FontSizes.fontMedium1}

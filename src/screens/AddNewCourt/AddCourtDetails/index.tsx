@@ -1,8 +1,17 @@
-import { ChevronDown, ChevronUp } from '@assets/images';
+/* eslint-disable indent */
+/* eslint-disable complexity */
+import {
+  ChevronDown,
+  ChevronUp,
+  LimeGreenCrossIcon,
+  Search,
+} from '@assets/images';
 import CountryCodePicker from '@components/CountryCodePicker';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import {
+  BorderWidth,
+  Color,
   CountInt,
   Dimension,
   FlexDirection,
@@ -19,14 +28,15 @@ import {
 import { useAuth } from '@redux/hooks/useAuth';
 import { RootState } from '@redux/store';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  LayoutAnimation,
-  ScrollView,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { LayoutAnimation, Pressable, ScrollView, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import {
   clubOrCourtData,
@@ -38,31 +48,23 @@ import { createStyles } from './styles';
 import UploadCourtImage from './UploadCourtImage';
 
 import AccordionSection from '@components/AccordionSection';
+import CommonAlertModal from '@components/CommonAlertModal';
 import CustomeDropDown from '@components/CustomeDropDown';
 import DynamicRadioButton from '@components/RadioButton';
 import ToggleSwitch from '@components/ToggleSwitch';
+import TouchableOpacity from '@components/Touchable';
 import { Labels } from '@constants/labels';
-import { KeyboardType } from '@enums/ENUM';
+import { ClearButtonMode, CourtDetailField, KeyboardType } from '@enums/ENUM';
 import { usePaywall } from '@hooks/usePaywall';
 import { useStateAndCountry } from '@redux/hooks/useStateAndCountry';
+import Config from 'react-native-config';
+import {
+  GooglePlaceData,
+  GooglePlaceDetail,
+  GooglePlacesAutocomplete,
+} from 'react-native-google-places-autocomplete';
 import { findCountryByTitle } from '../utils';
-import { CourtDetails } from './Types';
-import CommonAlertModal from '@components/CommonAlertModal';
-import { navigate } from '@utils/navUtils';
-import * as screens from '@constants/screens';
-
-interface Item {
-  id?: string;
-  isClub?: boolean;
-  toString?: () => string;
-}
-
-interface AddCourtDetailsProps {
-  onDetailsChange: (details: Partial<CourtDetails>) => void;
-  courtDetails: CourtDetails;
-  selectedCountry: string;
-  setSelectedCountry?: React.Dispatch<React.SetStateAction<string>>;
-}
+import { AddCourtDetailsProps, CourtDetails } from './Types';
 
 const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   onDetailsChange,
@@ -89,8 +91,15 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const { country, state, loading } = useSelector(
     (state: RootState) => state?.reducer?.stateAndCountry,
   );
-
+  const hasMounted = useRef(false);
   const [addressExpanded, setAddressExpanded] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({});
+  const onDetailsChangeRef = useRef(onDetailsChange);
+  const googlePlacesRef = useRef<any>(null);
+
+  useEffect(() => {
+    onDetailsChangeRef.current = onDetailsChange;
+  }, [onDetailsChange]);
 
   const toggleExpand = (): void => {
     setAddressExpanded(!addressExpanded);
@@ -98,6 +107,70 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   };
 
   const { isSubscribed, triggerPaywall, isPaywallReady } = usePaywall();
+
+  const validateField = useCallback(
+    (fieldName: string, value: any): boolean => {
+      switch (fieldName) {
+        case CourtDetailField.COURT_NAME:
+          return value && value.trim().length > 0;
+        case CourtDetailField.STREET_ADDRESS:
+          return value && value.trim().length > 0;
+        case CourtDetailField.CITY:
+          return value && value.trim().length > 0;
+        case CourtDetailField.COUNTRY:
+          return value && value.trim().length > 0;
+        case CourtDetailField.STATE:
+          return value && value.trim().length > 0;
+        case CourtDetailField.ZIPCODE:
+          return value && value.trim().length > 0;
+        case CourtDetailField.TYPE:
+          return value && value.trim().length > 0;
+        case CourtDetailField.IS_CLUB:
+          return value !== null && value !== undefined;
+        default:
+          return true;
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    const newFieldErrors: Record<string, boolean> = {};
+    newFieldErrors.court_name = !validateField(
+      CourtDetailField.COURT_NAME,
+      courtDetails.court_name,
+    );
+    newFieldErrors.street_address = !validateField(
+      CourtDetailField.STREET_ADDRESS,
+      courtDetails.street_address,
+    );
+    newFieldErrors.city = !validateField(
+      CourtDetailField.CITY,
+      courtDetails.city,
+    );
+    newFieldErrors.country = !validateField(
+      CourtDetailField.COUNTRY,
+      courtDetails.country,
+    );
+    newFieldErrors.state = !validateField(
+      CourtDetailField.STATE,
+      courtDetails.state,
+    );
+    newFieldErrors.zipcode = !validateField(
+      CourtDetailField.ZIPCODE,
+      courtDetails.zipcode,
+    );
+    newFieldErrors.type = !validateField(
+      CourtDetailField.TYPE,
+      courtDetails.type,
+    );
+    newFieldErrors.is_club = !validateField(
+      CourtDetailField.IS_CLUB,
+      courtDetails.is_club,
+    );
+
+    setFieldErrors(newFieldErrors);
+  }, [courtDetails, validateField]);
 
   useEffect(() => {
     getAllCountries();
@@ -145,7 +218,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const handleCourtType = useCallback(
     async (item: Item) => {
       if (isSubscribed) {
-        onDetailsChange({ type: t(item?.id || '') });
+        onDetailsChangeRef.current({ type: t(item?.id || '') });
       } else {
         if (!isPaywallReady) {
           return;
@@ -153,63 +226,185 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         const result = await triggerPaywall({
           offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
           onClose: () => {
-            onDetailsChange({ type: t('Public') });
+            onDetailsChangeRef.current({ type: t('Public') });
           },
         });
 
         if (!result) {
-          onDetailsChange({ type: t('Public') });
+          onDetailsChangeRef.current({ type: t('Public') });
         }
       }
     },
-    [onDetailsChange, t, isSubscribed, isPaywallReady],
+    [onDetailsChangeRef, t, isSubscribed, isPaywallReady],
   );
 
   const handleIsCourtOrClub = useCallback(
     (item: Item) => {
-      onDetailsChange({ is_club: item?.isClub ?? false });
+      onDetailsChangeRef.current({ is_club: item?.isClub ?? false });
     },
-    [onDetailsChange],
+    [onDetailsChangeRef],
   );
 
   const selectedAmenity = useCallback(
     (item: any) => {
-      onDetailsChange({ amenity_ids: item });
+      onDetailsChangeRef.current({ amenity_ids: item });
     },
-    [onDetailsChange],
+    [onDetailsChangeRef],
   );
 
   const selectedCourtType = useCallback(
     (item: any) => {
-      onDetailsChange({ court_type_ids: item });
+      onDetailsChangeRef.current({ court_type_ids: item });
     },
-    [onDetailsChange],
+    [onDetailsChangeRef],
   );
 
   const selectedSurface = useCallback(
     (item: any) => {
-      onDetailsChange({ surface_feature_ids: item });
+      onDetailsChangeRef.current({ surface_feature_ids: item });
     },
-    [onDetailsChange],
+    [onDetailsChangeRef],
   );
 
   const selectedAccess = useCallback(
     (item: Item) => {
-      onDetailsChange({ badges: item?.toString?.() || '' });
+      onDetailsChangeRef.current({ badges: item?.toString?.() || '' });
     },
-    [onDetailsChange],
+    [onDetailsChangeRef],
   );
 
   const handleAcceptReservation = (isEnabled: boolean) => {
-    onDetailsChange({ accepts_reservations: isEnabled });
+    onDetailsChangeRef.current({ accepts_reservations: isEnabled });
   };
 
   useEffect(() => {
     if (CountryCodeList.length > Length.length0 && courtDetails?.country) {
       const result = findCountryByTitle(CountryCodeList, courtDetails.country);
-      setSelectedCountry(result);
+      if (setSelectedCountry && result) {
+        setSelectedCountry(result);
+      }
     }
-  }, [courtDetails?.country]);
+  }, [courtDetails?.country, CountryCodeList, setSelectedCountry]);
+
+  const getContainerStyle = useCallback(
+    (fieldName: string) => {
+      const hasError = fieldErrors[fieldName];
+      return {
+        borderColor: hasError
+          ? theme.colors.errorBorderColor
+          : theme.colors.border,
+        borderWidth: BorderWidth.small1,
+      };
+    },
+    [fieldErrors, theme.colors],
+  );
+
+  const query = useMemo(
+    () => ({
+      key: `${Config.GOOOGLE_KEY}`,
+      language: 'en',
+    }),
+    [],
+  );
+
+  const [inputValue, setInputValue] = useState(
+    isEdit && courtDetails?.street_address ? courtDetails.street_address : '',
+  );
+
+  const collapsedAddress = useMemo(() => {
+    const { street_address, city, state, country, zipcode } = courtDetails;
+    return [street_address, city, state, country, zipcode]
+      .filter(Boolean)
+      .join(', ');
+  }, [courtDetails]);
+
+  useEffect(() => {
+    hasMounted.current = true;
+  }, []);
+
+  const handleInputChange = (text: string) => {
+    setInputValue(text);
+    if (hasMounted.current && text !== (courtDetails.street_address || '')) {
+      onDetailsChange({ ...courtDetails, street_address: text });
+    }
+  };
+
+  const handleAddressSelect = useCallback(
+    (data: GooglePlaceData, details: GooglePlaceDetail | null) => {
+      if (details) {
+        const addressComponents = details.address_components as any[];
+        const streetNumber = details?.name || '';
+        const route =
+          addressComponents.find((c: any) => c.types.includes('route'))
+            ?.long_name || '';
+        const streetAddress = `${streetNumber} ${route}`.trim();
+        const city =
+          addressComponents.find((c: any) => c.types.includes('locality'))
+            ?.long_name || '';
+        const state =
+          addressComponents.find((c: any) =>
+            c.types.includes('administrative_area_level_1'),
+          )?.long_name || '';
+        const country =
+          addressComponents.find((c: any) => c.types.includes('country'))
+            ?.long_name || '';
+        const zipCode =
+          addressComponents.find((c: any) => c.types.includes('postal_code'))
+            ?.long_name || '';
+        setInputValue(streetAddress);
+
+        onDetailsChange({
+          ...courtDetails,
+          street_address: streetAddress,
+          city,
+          state,
+          country,
+          zipcode: zipCode,
+        });
+      }
+    },
+    [courtDetails, onDetailsChange],
+  );
+
+  const isShowError = useMemo(
+    () =>
+      !addressExpanded &&
+      (fieldErrors.city ||
+        fieldErrors.country ||
+        fieldErrors.state ||
+        fieldErrors.zipcode),
+    [addressExpanded, fieldErrors],
+  );
+
+  useEffect(() => {
+    if (addressExpanded) {
+      if (inputValue !== (courtDetails.street_address || '')) {
+        setInputValue(courtDetails.street_address || '');
+      }
+    } else {
+      if (inputValue !== collapsedAddress) {
+        setInputValue(collapsedAddress);
+      }
+    }
+  }, [addressExpanded, courtDetails.street_address, collapsedAddress]);
+
+  const handleClearAddress = () => {
+    handleInputChange('');
+    googlePlacesRef.current?.setAddressText('');
+    googlePlacesRef.current?.clear?.();
+    googlePlacesRef.current?.blur();
+
+    setInputValue('');
+    if (!addressExpanded) {
+      onDetailsChangeRef.current({
+        street_address: '',
+        city: '',
+        state: '',
+        country: '',
+        zipcode: '',
+      });
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -219,25 +414,69 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         showsVerticalScrollIndicator={false}>
         <Input
           value={courtDetails.court_name}
-          onChangeText={value => onDetailsChange({ court_name: value })}
+          onChangeText={value =>
+            onDetailsChangeRef.current({ court_name: value })
+          }
           placeholder={'Labels.exploreScreen.VanuePlaceholder'}
           label={'Labels.exploreScreen.VenueName'}
-          containerStyle={styles.innerInputStyle}
+          containerStyle={[
+            styles.innerInputStyle,
+            getContainerStyle(CourtDetailField.COURT_NAME),
+          ]}
           inputStyle={styles.inputStyle}
           parentStyle={styles.parentStyle}
         />
 
         <View>
+          <Text
+            content={t('Labels.addCourt.Address')}
+            style={[styles.label, styles.marginTop10]}
+          />
           <View style={styles.addressInputContainer}>
-            <Input
-              value={courtDetails?.street_address}
-              onChangeText={value => onDetailsChange({ street_address: value })}
-              placeholder={'Labels.addCourt.AddressPlaceholder'}
-              label={'Labels.addCourt.Address'}
-              containerStyle={styles.addressInnerInputStyle}
-              inputStyle={styles.inputStyle}
-              parentStyle={styles.parentStyle}
-            />
+            <View>
+              <View
+                style={[
+                  styles.addressInnerInputStyle,
+                  getContainerStyle('street_address'),
+                ]}>
+                <GooglePlacesAutocomplete
+                  ref={googlePlacesRef}
+                  placeholder="Enter address"
+                  onPress={handleAddressSelect}
+                  query={query}
+                  fetchDetails={true}
+                  disableScroll={true}
+                  textInputProps={{
+                    value: inputValue,
+                    onChangeText: handleInputChange,
+                    clearButtonMode: ClearButtonMode.never,
+                    style: styles.searchInputStyle,
+                    placeholderTextColor: Color.dimGray,
+                  }}
+                  renderRightButton={() =>
+                    inputValue ? (
+                      <Pressable
+                        onPress={() => {
+                          handleClearAddress();
+                        }}>
+                        <LimeGreenCrossIcon color={theme.colors.primary} />
+                      </Pressable>
+                    ) : (
+                      <Search color={theme.colors.primary} />
+                    )
+                  }
+                  styles={{
+                    textInputContainer: styles.textInputContainer,
+                    textInput: styles.textInput,
+                    listView: styles.listView,
+                    description: styles.description,
+                    row: styles.row,
+                    poweredContainer: styles.poweredContainer,
+                  }}
+                />
+              </View>
+            </View>
+
             <TouchableOpacity
               style={styles.toggleContainerStyle}
               onPress={() => toggleExpand()}>
@@ -253,10 +492,15 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
               <View style={styles.inputContainerStyle}>
                 <Input
                   value={courtDetails?.city}
-                  onChangeText={value => onDetailsChange({ city: value })}
+                  onChangeText={value =>
+                    onDetailsChangeRef.current({ city: value })
+                  }
                   placeholder={'Labels.addCourt.CityPlaceholder'}
                   label={'Labels.addCourt.City'}
-                  containerStyle={styles.innerInputStyle}
+                  containerStyle={[
+                    styles.innerInputStyle,
+                    getContainerStyle(CourtDetailField.CITY),
+                  ]}
                   inputStyle={styles.inputStyle}
                   parentStyle={styles.parentStyle}
                 />
@@ -274,19 +518,18 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                   }))}
                   value={courtDetails?.country}
                   onChange={item =>
-                    onDetailsChange({
+                    onDetailsChangeRef.current({
                       country: item.label,
-                      country_id: item.id,
                     })
                   }
                   placeholder={t('Labels.scramble.select')}
-                  dropDownStyle={styles.dropDownStyle}
+                  dropDownStyle={[
+                    styles.dropDownStyle,
+                    fieldErrors.country && styles.errorStyle,
+                  ]}
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.placeholderStyle}
-                  searchPlaceholder={'Search country'}
                   isSearchEnable={true}
-                  inputSearchStyle={styles.countrySearchStyle}
-                  autoScroll={false}
                 />
               </View>
               <View style={styles.inputContainerStyle}>
@@ -297,7 +540,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                 <CustomeDropDown
                   data={
                     state?.states?.length > Length.length0
-                      ? state?.states?.map(item => ({
+                      ? state?.states?.map((item: any) => ({
                           label: item.title,
                           value: item.title,
                           id: item.id,
@@ -306,31 +549,43 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                   }
                   value={courtDetails?.state}
                   onChange={item =>
-                    onDetailsChange({ state: item.label, state_id: item.id })
+                    onDetailsChangeRef.current({ state: item.label })
                   }
                   placeholder={t('Labels.addCourt.StatePlaceholder')}
-                  dropDownStyle={styles.dropDownStyle}
+                  dropDownStyle={[
+                    styles.dropDownStyle,
+                    fieldErrors.state && styles.errorStyle,
+                  ]}
                   placeholderStyle={styles.placeholderStyle}
                   selectedTextStyle={styles.placeholderStyle}
-                  searchPlaceholder={'Search country'}
                   isSearchEnable={false}
-                  inputSearchStyle={styles.countrySearchStyle}
-                  autoScroll={false}
-                  disable={!courtDetails?.country}
                 />
               </View>
               <View style={styles.inputContainerStyle}>
                 <Input
                   value={courtDetails?.zipcode}
-                  onChangeText={value => onDetailsChange({ zipcode: value })}
+                  onChangeText={value =>
+                    onDetailsChangeRef.current({ zipcode: value })
+                  }
                   placeholder={'Labels.addCourt.ZipPlaceholder'}
                   label={'Labels.addCourt.Zip'}
-                  containerStyle={styles.innerInputStyle}
+                  containerStyle={[
+                    styles.innerInputStyle,
+                    getContainerStyle(CourtDetailField.ZIPCODE),
+                  ]}
                   inputStyle={styles.inputStyle}
                   parentStyle={styles.parentStyle}
                 />
               </View>
             </>
+          )}
+        </View>
+        <View style={styles.zIndexLow}>
+          {isShowError && (
+            <Text
+              style={styles.errorText}
+              content={t('Labels.addCourt.errorText')}
+            />
           )}
         </View>
 
@@ -347,7 +602,11 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
             activeOpacity={Opacity.opacity8}>
             <View style={styles.countryCodeWrapper}>
               <Text
-                content={selectedCountry?.international_country_calling_code}
+                content={
+                  selectedCountry?.abbreviation_2_digit +
+                  ' ' +
+                  selectedCountry?.international_country_calling_code
+                }
                 fontFamily={Fonts.workSansRegular}
                 fontSize={FontSizes.fontMedium1}
               />
@@ -371,7 +630,9 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
           <View style={styles.inputWrapper}>
             <Input
               value={courtDetails.phone}
-              onChangeText={value => onDetailsChange({ phone: value })}
+              onChangeText={value =>
+                onDetailsChangeRef.current({ phone: value })
+              }
               placeholder={'Placeholders.PHONE_NUMBER'}
               containerStyle={styles.innerInputStyle}
               inputStyle={styles.inputStyle}
@@ -386,7 +647,9 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
             <View style={styles.inputContainerStyle}>
               <Input
                 value={courtDetails.website}
-                onChangeText={value => onDetailsChange({ website: value })}
+                onChangeText={value =>
+                  onDetailsChangeRef.current({ website: value })
+                }
                 placeholder={'Labels.exploreScreen.Website'}
                 label={'Labels.exploreScreen.Website'}
                 containerStyle={styles.innerInputStyle}
@@ -400,7 +663,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
           </>
         )}
         <View style={styles.divider} />
-        <View>
+        <View style={styles.zIndexLow}>
           <DynamicRadioButton
             isRow={false}
             data={courtPublicPrivateData}
@@ -440,7 +703,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                   numValue >= CountInt.count0 &&
                   numValue <= CountInt.count100)
               ) {
-                onDetailsChange({
+                onDetailsChangeRef.current({
                   number_of_indoor_courts: value === '' ? null : numValue,
                 });
               }
@@ -468,7 +731,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                   numValue >= CountInt.count0 &&
                   numValue <= CountInt.count100)
               ) {
-                onDetailsChange({
+                onDetailsChangeRef.current({
                   number_of_outdoor_courts: value === '' ? null : numValue,
                 });
               }
@@ -525,7 +788,11 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
       {showCountryModal ? (
         <CountryCodePicker
           countryData={CountryCodeList}
-          selectedCountryCode={val => setSelectedCountry(val)}
+          selectedCountryCode={val => {
+            if (setSelectedCountry && val) {
+              setSelectedCountry(val);
+            }
+          }}
           onDismiss={_handleToggleModal}
           onRequestClose={_handleToggleModal}
           isVisible={showCountryModal}
