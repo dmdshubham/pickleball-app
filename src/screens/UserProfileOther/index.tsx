@@ -303,7 +303,8 @@ const UserProfileOther = ({}) => {
   };
 
   const handleFollow = () => {
-    if (!userData.is_friend) {
+    if(!userData) return
+    if (!userData?.is_friend) {
       if (isBlocked) {
         ShowGlobalToast(
           'Labels.toast.canNotSendFriendRequest',
