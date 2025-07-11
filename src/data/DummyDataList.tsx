@@ -1009,6 +1009,21 @@ export const filterGameDuprOptions = [
   },
 ];
 
+export const editUserOptions = [
+  {
+    id: 'email',
+    label: 'Email',
+    isSelected: true,
+    description: '',
+  },
+  {
+    id: 'phone',
+    label: 'Phone number',
+    isSelected: false,
+    description: '',
+  },
+];
+
 export const iconMapForPickupGame: Record<string, React.FC> = {
   Scramble: ScrambleIcon,
   'Round robin': RoundRobinIcon,

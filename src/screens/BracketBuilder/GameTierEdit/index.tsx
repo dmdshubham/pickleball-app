@@ -3,11 +3,10 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
 import Header from '@components/Header';
-import { goBack } from '@utils/navUtils';
+import { goBack, push } from '@utils/navUtils';
 import Text from '@components/Text';
 import {
   ButtonRole,
-  CountInt,
   Fonts,
   FontSizes,
   Opacity,
@@ -22,6 +21,7 @@ import { hoursData, minutesData } from '../../../data/DummyDataList';
 import { useState } from 'react';
 import BlueInfoIcon from '@assets/images/blueInfoIcon';
 import { PencilCircleIcon } from '@assets/images';
+import { GAME_INVITE_PLAYER, GAME_PLAYER_EDIT } from '@constants/screens';
 
 const GameTierEdit = () => {
   const route = useRoute();
@@ -36,12 +36,15 @@ const GameTierEdit = () => {
   };
 
   const handleContinue = () => {
-    if (!selectedHour || !selectedMinute) {
-      return;
-    }
-    const hour = parseInt(selectedHour, CountInt.count10);
-    const minute = parseInt(selectedMinute, CountInt.count10);
-    const totalSeconds = hour * 3600 + minute * 60;
+    push(GAME_INVITE_PLAYER, {
+      heading: heading,
+    });
+  };
+
+  const handlePlayerEdit = () => {
+    push(GAME_PLAYER_EDIT, {
+      heading: heading,
+    });
   };
 
   return (
@@ -56,6 +59,7 @@ const GameTierEdit = () => {
             pathStroke={theme.colors.background}
           />
         }
+        onPressRightText={handlePlayerEdit}
       />
       <ScrollView>
         <View style={styles.parentContainerStyle}>
