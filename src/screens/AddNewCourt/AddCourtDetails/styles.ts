@@ -105,6 +105,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       left: Dimension.xxxxSmall1,
       right: Dimension.xxxxSmall1,
       zIndex: CountInt.count10,
+      paddingRight: Spacing.large3,
+
     },
     toggleContainerStyle: {
       backgroundColor: theme.colors.primary,
@@ -215,7 +217,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: Color.transparent,
       height: Dimension.medium3,
       alignItems: Alignment.center,
-      zIndex: CountInt.count999
+      zIndex: CountInt.count999,
+
     },
     textInput: {
       flex: Spacing.xSmall1,
@@ -270,5 +273,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     marginTop10:{
       marginTop: Spacing.large1
+    },
+    searchInputStyle:{
+      color: theme.colors.text,
+      fontSize: FontSizes.fontMedium1,
     }
   });

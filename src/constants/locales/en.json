@@ -69,6 +69,7 @@
     "TRY_AGAIN": "Retry",
     "BACK_TO_COURTS": "Back to courts",
     "DECLINE": "Decline",
+    "DECLINED": "Declined",
     "ALL_GAMES": "All games",
     "PICK_DATE": "Pick a date",
     "COMPLETE": "Complete",
@@ -490,7 +491,7 @@
       "PlayingPickleball": "playing pickleball",
       "at": "at",
       "UnlockExclusiveFeatures": "Unlock exclusive features",
-      "AddGame": "Add new",
+      "AddGame": "Add game",
       "MySchedule": "My Schedule",
       "locations": "locations",
       "CreateGameNow": "Create a Game Now",
@@ -1045,7 +1046,8 @@
       "leaveBlankUnlimited": "Leave blank for unlimited",
       "maxPlayersOnList": "Max players on playing list",
       "StopAutomationPriorDesc": "How many hours and minutes do you want to STOP automatically moving players from the wait list to the playing list prior to start time.",
-      "gameInfoText": "Event details appear below your invitation. Information added here will not show on the actual invitation."
+      "gameInfoText": "Event details appear below your invitation. Information added here will not show on the actual invitation.",
+      "editTierInfo": "Select the number of hours and minutes before game time starts that Tier 2 players get an invite. Tier 2 players will only get an automated invitation if there are open spots in the Playing list."
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1068,7 +1070,7 @@
       "location": "Location",
       "selectFormat": "Select a format",
       "deleteAllMatchesRound": "Are you sure you want to delete all matches from Round {{roundFrom}} and unlock Round {{roundTo}}?",
-      "selectLocation": "Select location",
+      "selectLocation": "Search location",
       "lockOtp": "Lock Opt In/Out",
       "lockOptText": "Click on Opt In/Out to create and edit courts and start the matches.",
       "playersNumber": "17 Players",
@@ -1393,7 +1395,7 @@
     "locationSavedp1": "Would you like to add more detail information?",
     "locationSavedp2": "You can always edit details later.",
     "locationAlertTitle": "Location Saved! ",
-    "validFutureDate": "Please select a valid date. The date must be today or in the future.",
+    "validFutureDate": "Please select a valid date. The date must be today or a future date within one year.",
     "invalidDate": "Please select a valid date."
   },
   "ShareTexts": {

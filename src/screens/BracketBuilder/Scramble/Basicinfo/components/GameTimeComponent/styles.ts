@@ -28,11 +28,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignItems: Alignment.center,
       justifyContent: Alignment.space_between,
       borderRadius: BorderRadius.medium2,
-      paddingHorizontal: Spacing.large2,
-    },
-    rowCenter: {
-      flexDirection: FlexDirection.row,
-      justifyContent: Alignment.space_between,
+      paddingHorizontal: Spacing.medium2,
     },
     dropDownStyle: {
       height: Spacing.xxxLarge4,
@@ -42,7 +38,6 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderColor: theme.colors.borderShadow,
       paddingHorizontal: Spacing.medium2,
       borderRadius: BorderRadius.medium2,
-      width: Percentages.percent48,
     },
     placeholderStyle: {
       fontSize: FontSizes.fontMedium1,

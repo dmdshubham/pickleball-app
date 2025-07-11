@@ -331,6 +331,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         Durations.Intermidiate,
         ToastEnumType.modal,
       );
+    } else if (!isDateFuture(selectedDate)) {
+      return ShowGlobalToast(
+        'Alert.validFutureDate',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     } else if (!isPrivet && !location?.court_name) {
       return ShowGlobalToast(
         'Labels.toast.scheduledPickupGamesLocationRequire',
@@ -500,6 +507,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   const onChangeDate = (date: string) => {
+    setSelectedDate(date);
     if (!isDateFuture(date)) {
       return ShowGlobalToast(
         'Alert.validFutureDate',
@@ -507,8 +515,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         Durations.Intermidiate,
         ToastEnumType.modal,
       );
-    } else {
-      setSelectedDate(date);
+    } else if (!isDateValid(date)) {
+      return ShowGlobalToast(
+        'Alert.invalidDate',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     }
   };
 
@@ -683,7 +696,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 </TouchableOpacity>
               )}
             </TouchableOpacity>
-            {recentLocationData?.last_locations.length > CountInt.count0 &&
+            {recentLocationData?.last_locations?.length > CountInt.count0 &&
             !location?.court_name ? (
               <>
                 {recentLocationData?.last_locations?.map(i => {

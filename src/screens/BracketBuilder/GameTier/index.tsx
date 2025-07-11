@@ -45,6 +45,13 @@ const GameTier = ({ route }) => {
       }),
     });
   };
+  const handleInviteTime = (tierNumber: string) => {
+    push(screens.GAME_TIER_EDIT, {
+      heading: t('Labels.brackets.tierNumber', {
+        tierNumber: tierNumber,
+      }),
+    });
+  };
   const handleContinue = () => {
     push(screens.INVITE_SUCCESS, {});
   };
@@ -89,7 +96,7 @@ const GameTier = ({ route }) => {
                     onPressManageInvites={() =>
                       handleManageInvites(item?.tier_id)
                     }
-                    onPressInviteTime={() => {}}
+                    onPressInviteTime={() => handleInviteTime(item?.tier_id)}
                     isMultipleButtons={false}
                     numOfGroupsAndMembers={`${item?.num_of_groups} ${t('Labels.gameScreen.privateGroups')} | ${item?.num_of_members} ${t('Labels.gameScreen.players')}`}
                     withIcon={false}
@@ -102,7 +109,7 @@ const GameTier = ({ route }) => {
                     onPressManageInvites={() =>
                       handleManageInvites(item?.tier_id)
                     }
-                    onPressInviteTime={() => {}}
+                    onPressInviteTime={() => handleInviteTime(item?.tier_id)}
                     timeToStart={convertSeconds(item?.invitation_window)} //"2 hours 30 minutes Prior to Start"
                     numOfGroupsAndMembers={`${item?.num_of_groups} ${t('Labels.gameScreen.privateGroups')} | ${item?.num_of_members} ${t('Labels.gameScreen.players')}`}
                   />

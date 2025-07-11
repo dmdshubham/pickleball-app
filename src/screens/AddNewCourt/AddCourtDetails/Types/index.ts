@@ -53,3 +53,21 @@ export interface CourtDetails {
   badges: string;
   accepts_reservations:boolean
 }
+
+export interface Item {
+  id?: string;
+  isClub?: boolean;
+  toString?: () => string;
+}
+
+export interface AddCourtDetailsProps {
+  onDetailsChange: (details: Partial<CourtDetails>) => void;
+  courtDetails: CourtDetails;
+  selectedCountry: string;
+  setSelectedCountry?: React.Dispatch<React.SetStateAction<string>>;
+  isLocationSavedPopup: boolean;
+  setIsLocationSavedPopup: React.Dispatch<React.SetStateAction<boolean>>;
+  isEdit: boolean;
+  handleYes: () => void;
+  handleNo: () => void;
+}

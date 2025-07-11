@@ -38,7 +38,6 @@ const InputPhone = ({
 }) => {
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
-  const [sortedList, setSortedList] = useState([]);
   const _handleToggleModal = () => {
     setShowCountryModal(false);
   };
@@ -62,41 +61,14 @@ const InputPhone = ({
   useEffect(() => {
     fetchCountryCodeList();
   }, []);
-  useEffect(() => {
-    const countryCode = RNLocalize.getCountry();
-    const priorityIds = ['231', '38', '13'];
-    const { prioritized, others } = CountryCodeList.reduce(
-      (acc, item) => {
-        
-        if (priorityIds.includes(item.id) || item.abbreviation_2_digit === countryCode) {
-          acc.prioritized.push(item);
-        } else {
-          acc.others.push(item);
-        }
-        return acc;
-      },
-      { prioritized: [], others: [] },
-    );
-  const sortedCountries = prioritized.sort((a, b) => {
-  const priorityA = priorityIds.indexOf(a.id);
-  const priorityB = priorityIds.indexOf(b.id);
 
-  if (priorityA === -1 && priorityB === -1) return 0;
-  if (priorityA === -1) return 1;
-  if (priorityB === -1) return -1;
-  return priorityA - priorityB;
-});
-
-    setSortedList([...sortedCountries, ...others]);
-
-  }, [CountryCodeList]);
   return (
     <>
       <View style={styles.rowInputWrapper}>
         <View style={{ width: Percentages.percent30 }}>
           {showCountryModal ? (
             <CountryCodePicker
-              countryData={sortedList}
+              countryData={CountryCodeList}
               selectedCountryCode={val =>
                 setSelectedCountry(
                   `${val?.abbreviation_2_digit} ${val?.international_country_calling_code}`,

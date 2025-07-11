@@ -34,7 +34,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     largeImgView: {
       backgroundColor: theme.colors.searchInputBackground,
-      width: windowWidth - Spacing.xxxLarge3,
+      width: windowWidth - Spacing.xLarge3,
       height: Height.height150,
       borderTopLeftRadius: BorderRadius.medium4,
       borderTopRightRadius: BorderRadius.medium4,

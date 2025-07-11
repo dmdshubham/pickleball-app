@@ -119,6 +119,7 @@ export enum Color {
   playerSwipeEditBG = 'rgba(87, 43, 214, 0.15)',
   greenPrimary = '#17B26A',
   transparentBG = '#1C13334D',
+  lightPink = '#EE46BC',
 }
 
 export enum POSITION {
@@ -1175,6 +1176,7 @@ export const NotificationEvents = {
 
 export const ErrorProfileAccess =
   'This profile you are trying to view has requested to not be seen';
+export const RecordNotFound = 'record not found';
 
 export const NewsAdZoneId = 946048;
 export const HomeAdZoneId = 946049;

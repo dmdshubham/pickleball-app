@@ -24,7 +24,6 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
     headText: {
       fontFamily: Fonts.workSansSemiBold,
       fontSize: FontSizes.fontMedium3,
-      color: theme.colors.primary,
     },
     descText: {
       fontFamily: Fonts.interRegular,
