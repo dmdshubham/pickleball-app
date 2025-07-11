@@ -56,7 +56,7 @@ const GameTier = ({ route }) => {
     push(screens.INVITE_SUCCESS, {});
   };
   const getList = () => {
-    return Object.values(tierListSliceData);
+    return tierListSliceData ? Object.values(tierListSliceData) : [];
   };
 
   return (
