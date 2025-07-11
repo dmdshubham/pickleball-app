@@ -121,8 +121,8 @@
     "MANAGE_INVITES": "Manage Invites",
     "ADD_PLAYER": "Add Player",
     "INVITE_LINK": "Invite Link",
-    "WAIT" : "Wait",
-    "NO_REPLAY" : "No Replay"
+    "WAIT": "Wait",
+    "NO_REPLAY": "No Replay"
   },
 
   "Placeholders": {
@@ -445,7 +445,10 @@
       "SelectDate": "Select Date",
       "errorTimes": "Please enter proper times. End time cannot be earlier than start time.",
       "invalidTime": "Invalid Time",
-      "numberOfGames": "Number of Games"
+      "numberOfGames": "Number of Games",
+      "privateGroups": "Private Groups",
+      "sendTimedInvites": "Send Timed Invites",
+      "sendTimedInvitesMsg": "Send timed invitations to tiers of people where they have a limited time to accept before the next tier gets an invite"
     },
     "homeFeed": {
       "Nearby": "Nearby",
@@ -1208,8 +1211,8 @@
       "noPlayersFound": "No Invited Players for this Tier yet.",
       "playerList": "Player list",
       "createOrganizedPlay": "Create Organized Play",
-      "goToMatchesDescription" :"Players, teams, and stats for all matches played 🏆",
-      "createOrganizedPlayDescription":"Take your Playing list and create a scramble, round robin, King of the Court, or DUPR Rating Session.🏆'"
+      "goToMatchesDescription": "Players, teams, and stats for all matches played 🏆",
+      "createOrganizedPlayDescription": "Take your Playing list and create a scramble, round robin, King of the Court, or DUPR Rating Session.🏆'"
     },
     "toast": {
       "success": "Success",

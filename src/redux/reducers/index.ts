@@ -92,7 +92,7 @@ import findFriendsFiltersSlice from './findFriendsFilters';
 import getNotificationSlice from '../../screens/Notifications/reducers/getNotificationSlice';
 import notificationPreferenceSlice from './notificationPreferenceSlice';
 import locationServiceSlice from './locationService';
-
+import tierListSliceSlice from '@screens/BracketBuilder/GameTier/reducers/getTierListSlice';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -186,6 +186,7 @@ const appReducer = combineReducers({
   getNotificationSlice: getNotificationSlice,
   notificationPreferences: notificationPreferenceSlice,
   locationService: locationServiceSlice,
+  tierListSliceSlice: tierListSliceSlice,
 });
 
 const rootReducer = (state, action) => {
