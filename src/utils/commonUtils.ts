@@ -479,6 +479,24 @@ export function timeAgoShort(minutes: number) {
   return `${Math.floor(minutes / 43800)}mo`;
 }
 
+export const convertSeconds = (totalSeconds: number) => {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  if (hours <= 0) {
+    return `${minutes} minutes ${seconds} seconds`;
+  }
+  if (minutes <= 0) {
+    return `${hours}hours ${seconds}seconds`;
+  }
+  if (seconds <= 0) {
+    return `${hours}hours ${minutes}minutes`;
+  }
+
+  return `${hours}hours ${minutes}minutes ${seconds}seconds`;
+};
+
 // Returns full url of Assets, assetId can be a CMS ID
 export const getAssetsFullUrl = (assetId?: string) => {
   if (assetId) {
