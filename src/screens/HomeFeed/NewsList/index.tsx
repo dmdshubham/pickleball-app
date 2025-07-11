@@ -1,6 +1,6 @@
 /* eslint-disable complexity */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, FlatList, Linking, Alert } from 'react-native';
+import { View, FlatList, Linking } from 'react-native';
 import { createStyles } from './styles';
 import ListItem from './ListItem/ListItem';
 import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
@@ -10,15 +10,13 @@ import { Labels } from '@constants/labels';
 import { alertBox, isValidUrl } from '@utils/commonUtils';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { useGetZones } from '@redux/hooks/useGetZones';
-import { removeadvertiseData } from '@redux/reducers/getAdvertiseSlice';
-import { useDispatch } from 'react-redux';
 import { PickleballCom } from '@assets/images';
 import { Links } from '@constants/links';
 import { dealHeader } from '../DealsListing';
 import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
-import { NewsAdZoneId, PointValue, windowHeight } from '@constants/common';
+import { NewsAdZoneId, PointValue } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import globalStyles from '@styles/globalStyles';
 
 const NewsList = ({ newsData, handleLoadMore }) => {
   const [listData, setListData] = useState(newsData);
@@ -68,7 +66,7 @@ const NewsList = ({ newsData, handleLoadMore }) => {
       <View ref={adRefs.current[index]} style={styles.topMargin}>
         <AdView
           zoneId={NewsAdZoneId}
-          imageStyle={styles.adImg}
+          imageStyle={globalStyles.newsStripAd}
           adRef={adRefs.current[index]}
         />
       </View>

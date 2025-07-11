@@ -25,13 +25,11 @@ import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import GameList from '../UpcomingGames';
 import AdvertiseView from '../AdvertiseView';
 import CardGrid from '../PaddleCards';
-import GameCarousel from '../CreateGameCorousal/GameCarousel';
 import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
 import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
 import { Labels } from '@constants/labels';
-import HomeAdBanner from '../HomeAdBanner';
 import { isGuestUser } from '@utils/authRoles';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
@@ -39,6 +37,7 @@ import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 import globalStyles from '@styles/globalStyles';
 import FreeGameView from '../UpcomingGames/CreateNewGameView';
+import AdView from '@components/AdView';
 
 const NearbyTab = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -266,7 +265,8 @@ const NearbyTab = () => {
           <View style={globalStyles.marginTop16} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
           {!isSubscribed && !isGuestLogin ? <AdvertiseView /> : null}
-          <HomeAdBanner />
+          <AdView imageStyle={globalStyles.homeBannerAd} />
+
           {/* <GameCarousel /> */}
           {showGuestModal ? (
             <SignUpModal handleClose={() => setShowGuestModal(false)} />

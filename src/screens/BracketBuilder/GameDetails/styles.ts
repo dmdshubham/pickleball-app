@@ -277,13 +277,6 @@ export const createGameInfoStyles = (
     organizePlayTextWrapper: {
       width: Percentages.percent80,
     },
-    adImg: {
-      marginHorizontal: Spacing.medium4,
-      height: Height.height192,
-      width: windowWidth - 2 * Spacing.medium4,
-      borderRadius: Spacing.medium4,
-      marginVertical: Spacing.small4,
-    },
     rightArrowBackground: {
       backgroundColor: theme.colors.primary,
       height: Dimension.xSmall2,

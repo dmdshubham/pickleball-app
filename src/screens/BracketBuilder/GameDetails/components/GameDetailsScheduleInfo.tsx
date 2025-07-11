@@ -299,7 +299,7 @@ const GameDetailsScheduleInfo = ({
           lineHeight={Spacing.large3}
         />
       </View>
-      <ScrollView horizontal>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <View style={styles.infoTabContainer}>
           {playerStatusArray?.map((val, idx) => (
             <PlayerStatusRow

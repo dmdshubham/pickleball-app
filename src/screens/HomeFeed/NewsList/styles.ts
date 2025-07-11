@@ -22,12 +22,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.medium2,
       marginBottom: Spacing.small3,
     },
-    adImg: {
-      alignSelf: Alignment.center,
-      width: Percentages.percent90,
-      height: Height.height56,
-      borderRadius: BorderRadius.small4,
-    },
     topMargin: {
       marginTop: Spacing.medium4,
     },

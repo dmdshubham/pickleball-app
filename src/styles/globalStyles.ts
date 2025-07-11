@@ -23,6 +23,7 @@ import {
   Spacing,
   Width,
   windowHeight,
+  windowWidth,
   zIndex,
 } from '../constants/common';
 import { isAndroid } from '../constants/platform';
@@ -308,6 +309,19 @@ const globalStyles = StyleSheet.create({
     height: Spacing.xSmall1,
     backgroundColor: Color.textLight,
     marginVertical: Spacing.small4,
+  },
+  homeBannerAd: {
+    marginHorizontal: Spacing.medium4,
+    width: windowWidth - 2 * Spacing.medium4,
+    height: Height.height192,
+    borderRadius: Spacing.medium4,
+    marginVertical: Spacing.small4,
+  },
+  newsStripAd: {
+    alignSelf: Alignment.center,
+    width: windowWidth - 2 * Spacing.medium4,
+    height: Height.height56,
+    borderRadius: BorderRadius.small4,
   },
 });
 
@@ -651,5 +665,18 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     marginBottom18: {
       marginBottom: Spacing.large1,
+    },
+    homeBannerAd: {
+      marginHorizontal: Spacing.medium4,
+      width: windowWidth - 2 * Spacing.medium4,
+      height: Height.height192,
+      borderRadius: Spacing.medium4,
+      marginVertical: Spacing.small4,
+    },
+    newsStripAd: {
+      alignSelf: Alignment.center,
+      width: windowWidth - 2 * Spacing.medium4,
+      height: Height.height56,
+      borderRadius: BorderRadius.small4,
     },
   });
