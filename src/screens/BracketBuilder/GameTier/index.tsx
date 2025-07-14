@@ -68,7 +68,7 @@ const GameTier = ({ route }) => {
           <Text
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
-            content={route?.params.name ?? ''}
+            content={route?.params?.name ?? ''}
             style={styles.eventNametext}
           />
           <View style={styles.sendInviteCard}>
