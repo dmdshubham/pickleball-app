@@ -782,6 +782,13 @@ export const countryPhoneLengthArr = [
   { countryCode: '+263', numberLength: 9 }, // Zimbabwe
 ];
 
+export const bracketFormatList = [
+  { label: 'Scramble', value: 1 },
+  { label: 'Round Robin', value: 2 },
+  { label: 'King of the Court', value: 3 },
+  { label: 'DUPR Rating Session', value: 4 },
+];
+
 export const roundRobinBracketTypeDummyData = [
   // { label: 'Doubles', value: 1 }, //TODO : Remove for now as per discussion with json
   // { label: 'Mixed', value: 999 }, //TODO : Remove for now as per discussion with json

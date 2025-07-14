@@ -80,6 +80,7 @@ import GameEditPlayer from '@screens/BracketBuilder/GameEditPlayer';
 import GameInvitePlayer from '@screens/BracketBuilder/GameInvitePlayer';
 import GamePendingInvites from '@screens/HomeFeed/GamePendingInvites';
 import ManageInvites from '@screens/BracketBuilder/Invite/ManageInvites';
+import OrganizePlaySetting from '@screens/BracketBuilder/OrganizePlaySetting';
 
 const AppStack = createStackNavigator();
 
@@ -327,6 +328,10 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.PENDING_GAME_INVITES}
         component={GamePendingInvites}
+      />
+      <AppStack.Screen
+        name={screens.ORGANIZE_PLAY_SETTING}
+        component={OrganizePlaySetting}
       />
     </AppStack.Navigator>
   );
