@@ -200,7 +200,7 @@ const OrganizePlaySetting = ({}) => {
             style={styles.footerStyle}
             coverFullWidth={true}
             backTitle={'Buttons.CANCEL'}
-            nextTitle={'Buttons.SAVE'}
+            nextTitle={'Buttons.CONTINUE'}
             role={checkNextButton()}
             onBackPress={() => goBack()}
             onNextPress={() => {}}
