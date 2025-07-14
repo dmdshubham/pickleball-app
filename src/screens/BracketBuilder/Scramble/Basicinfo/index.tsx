@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, ScrollView, TouchableOpacity, SafeAreaView } from 'react-native';
 import {
@@ -387,7 +386,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
       if (response) {
-        navigate(GAME_TIER);
+        navigate(GAME_TIER, { name: eventName });
       }
     } else {
       const notChangedDateData = {

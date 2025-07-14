@@ -18,11 +18,25 @@ import TierInviteCard from '../components/TierInviteCard';
 import Button from '@components/Button';
 import * as screens from '@constants/screens';
 import { t } from 'i18next';
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { getTierList } from './reducers/getTierListSlice';
+import { RootState } from '@redux/store';
+import { FlatList } from 'react-native-gesture-handler';
+import { convertSeconds, timeAgoShort } from '@utils/commonUtils';
 
-const GameTier = () => {
+const GameTier = ({ route }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const dispatch = useDispatch();
+  const { tierListSliceData } = useSelector(
+    (state: RootState) => state?.reducer?.tierListSliceSlice,
+  );
+  console.log('route', route);
 
+  useEffect(() => {
+    dispatch(getTierList());
+  }, []);
   const handleManageInvites = (tierNumber: string) => {
     push(screens.MANAGE_INVITES, {
       initialTab: screens.INVITE_FRIENDS_TAB,
@@ -41,6 +55,9 @@ const GameTier = () => {
   const handleContinue = () => {
     push(screens.INVITE_SUCCESS, {});
   };
+  const getList = () => {
+    return tierListSliceData ? Object.values(tierListSliceData) : [];
+  };
 
   return (
     <CommonSafeAreaView style={styles.safeAreaStyles}>
@@ -51,68 +68,54 @@ const GameTier = () => {
           <Text
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
-            content="Sat, Nov 15"
+            content={route?.params.name ?? ''}
             style={styles.eventNametext}
           />
           <View style={styles.sendInviteCard}>
             <Text
-              content="Send Timed Invites"
+              content={'Labels.gameScreen.sendTimedInvites'}
               lineHeight={Spacing.large3}
               fontFamily={Fonts.workSansSemiBold}
               fontSize={FontSizes.fontMedium3}
             />
             <Text
-              content="Send timed invitations to tiers of people where they have a limited time to accept before the next tier gets an invite"
+              content={'Labels.gameScreen.sendTimedInvitesMsg'}
               lineHeight={Spacing.large2}
               fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontSmall4}
               style={styles.descriptionInviteCard}
             />
           </View>
-          <TierInviteCard
-            tierNumber={CountInt.count1.toString()}
-            onPressManageInvites={() =>
-              handleManageInvites(CountInt.count1.toString())
-            }
-            onPressInviteTime={() =>
-              handleInviteTime(CountInt.count1.toString())
-            }
-            isMultipleButtons={false}
-            secondText="2 Private Groups | 26 Players"
-            withIcon={false}
-          />
-          <TierInviteCard
-            tierNumber={CountInt.count2.toString()}
-            onPressManageInvites={() =>
-              handleManageInvites(CountInt.count2.toString())
-            }
-            onPressInviteTime={() =>
-              handleInviteTime(CountInt.count2.toString())
-            }
-            firstText="2 hours 30 minutes Prior to Start"
-            secondText="1 Private Groups | 26 Players"
-          />
-          <TierInviteCard
-            tierNumber={CountInt.count3.toString()}
-            onPressManageInvites={() =>
-              handleManageInvites(CountInt.count3.toString())
-            }
-            onPressInviteTime={() =>
-              handleInviteTime(CountInt.count3.toString())
-            }
-            firstText="1 hours 0 minutes Prior to Start"
-            secondText="0 Private Groups | 5 Players"
-          />
-          <TierInviteCard
-            tierNumber={CountInt.count4.toString()}
-            onPressManageInvites={() =>
-              handleManageInvites(CountInt.count4.toString())
-            }
-            onPressInviteTime={() =>
-              handleInviteTime(CountInt.count4.toString())
-            }
-            secondText="Edit this list and have a tier ready to use for game invites"
-            isMultipleButtons={false}
+          <FlatList
+            data={getList()}
+            renderItem={({ item }) => {
+              if (item?.tier_id === 1 || item?.tier_id === getList().length) {
+                return (
+                  <TierInviteCard
+                    tierNumber={item?.tier_id}
+                    onPressManageInvites={() =>
+                      handleManageInvites(item?.tier_id)
+                    }
+                    onPressInviteTime={() => handleInviteTime(item?.tier_id)}
+                    isMultipleButtons={false}
+                    numOfGroupsAndMembers={`${item?.num_of_groups} ${t('Labels.gameScreen.privateGroups')} | ${item?.num_of_members} ${t('Labels.gameScreen.players')}`}
+                    withIcon={false}
+                  />
+                );
+              } else {
+                return (
+                  <TierInviteCard
+                    tierNumber={item?.tier_id}
+                    onPressManageInvites={() =>
+                      handleManageInvites(item?.tier_id)
+                    }
+                    onPressInviteTime={() => handleInviteTime(item?.tier_id)}
+                    timeToStart={convertSeconds(item?.invitation_window)} //"2 hours 30 minutes Prior to Start"
+                    numOfGroupsAndMembers={`${item?.num_of_groups} ${t('Labels.gameScreen.privateGroups')} | ${item?.num_of_members} ${t('Labels.gameScreen.players')}`}
+                  />
+                );
+              }
+            }}
           />
         </View>
       </ScrollView>

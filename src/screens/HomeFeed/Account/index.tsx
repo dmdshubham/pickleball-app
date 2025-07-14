@@ -23,6 +23,7 @@ import LockYellow from '@assets/images/lockYellow';
 import { createStyles } from '@screens/EventsTourney/styles';
 import { StyleSheet, View } from 'react-native';
 import SettingIcon from '@assets/images/settingIcon';
+import { unsubscribeFromInterest } from '@utils/pushNotificationUtils';
 
 const Account = () => {
   const [deleteAccountAlertVisible, setDeleteAccountAlertVisible] =
@@ -74,6 +75,7 @@ const Account = () => {
     if (buttonName === 'Labels.myAccount.OK') {
       setDeleteAccountAlertVisible(false);
       clearDataAfterDeleteAccount();
+      userData?.uuid && unsubscribeFromInterest(userData.uuid)
       logoutUser();
       navigate(LOGIN_WELCOME);
     } else {

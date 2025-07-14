@@ -446,7 +446,10 @@
       "SelectDate": "Select Date",
       "errorTimes": "Please enter proper times. End time cannot be earlier than start time.",
       "invalidTime": "Invalid Time",
-      "numberOfGames": "Number of Games"
+      "numberOfGames": "Number of Games",
+      "privateGroups": "Private Groups",
+      "sendTimedInvites": "Send Timed Invites",
+      "sendTimedInvitesMsg": "Send timed invitations to tiers of people where they have a limited time to accept before the next tier gets an invite"
     },
     "homeFeed": {
       "Nearby": "Nearby",

@@ -184,6 +184,9 @@ const API_ENDPOINTS = {
 
   // notifications
   NOTIFICATION_PREFERENCE: '/v1/notifications/preferences',
+
+  //Tiers
+  GET_TIERS: '/v1/tiers',
 };
 
 export const getEventsTourneyEndpoint = ({
