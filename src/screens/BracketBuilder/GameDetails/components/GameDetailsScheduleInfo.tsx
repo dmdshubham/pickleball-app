@@ -48,6 +48,8 @@ import {
   PencilIcon,
   VerticalDotsIcon,
 } from '@assets/images';
+import { navigate } from '@utils/navUtils';
+import { EXIST_PLAYER_EDIT } from '@constants/screens';
 interface GameDetailsScheduleInfoProps {
   hideScheduleTab?: boolean;
   gameDetails: GetPickupGameTypes | null;
@@ -247,9 +249,16 @@ const GameDetailsScheduleInfo = ({
     }
   };
 
+  const handleEditTier = (item: any) => {
+    navigate(EXIST_PLAYER_EDIT, {
+      item: item,
+    });
+  };
+
   const RightAction = (
     prog: SharedValue<number>,
     drag: SharedValue<number>,
+    item: any,
   ) => {
     const styleAnimation = useAnimatedStyle(() => {
       return {
@@ -271,7 +280,7 @@ const GameDetailsScheduleInfo = ({
           />
         </TouchableOpacity>
         <TouchableOpacity
-          onPress={() => {}}
+          onPress={() => handleEditTier(item)}
           activeOpacity={Opacity.opacity7}
           style={styles.swipeRightEditButton}>
           <PencilIcon />
@@ -333,7 +342,9 @@ const GameDetailsScheduleInfo = ({
                   friction={CountInt.count2}
                   enableTrackpadTwoFingerGesture
                   renderLeftActions={undefined}
-                  renderRightActions={RightAction}>
+                  renderRightActions={(_prog: any, drag: any) =>
+                    RightAction(_prog, drag, item)
+                  }>
                   <View style={styles.playerCardStyle}>
                     <View style={styles.playerCardImageWrapper}>
                       <Image

@@ -1982,6 +1982,12 @@ export const SuffixList = [
   { label: 'IV', value: 'IV' },
   { label: 'V', value: 'V' },
 ];
+export const statusList = [
+  { label: 'Playing', value: 'Playing' },
+  { label: 'Not Playing', value: 'Not Playing' },
+  { label: 'Waitlist', value: 'Waitlist' },
+  { label: 'No Reply', value: 'No Reply' },
+];
 export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
 
 export const tabsForCourtInfo = [

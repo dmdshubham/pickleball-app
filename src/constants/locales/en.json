@@ -310,7 +310,8 @@
       "postal": "Postal",
       "selfRating": "Self Rating",
       "ShowLastNamePublic": "Show full last name to public",
-      "ID": "ID"
+      "ID": "ID",
+      "status": "Status"
     },
     "ratings": {
       "Rating_Header": "Connect \nGame Maker to \nDUPR",
@@ -989,6 +990,7 @@
       "duprCountMatch": "DUPR counting matches",
       "sendInvitationVia": "Send invitation via:",
       "editPlayer": "Edit Player",
+      "playerInfo": "Player Information",
       "invitePlayerManually": "Invite player manually",
       "gender": "Gender",
       "from": "From",
