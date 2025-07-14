@@ -160,10 +160,7 @@
     "ENTER_STATE": "enter state",
     "ENTER_CITY": "enter city",
     "ENTER_ZIP": "enter zip",
-    "ENTER_FIRST_NAME_FORM": "Enter First Name",
-    "ENTER_LAST_NAME_FORM": "Enter Last Name",
-    "ENTER_EMAIL_CAM": "Enter Email",
-    "ENTER_EMAIL_FORM": "Email",
+    "ENTER_LAST_NAME_FORM": "enter last name",
     "ENTER_PHONE_FORM": "Phone"
   },
 
@@ -1218,6 +1215,7 @@
       "twoPlayerRequired": "Each court must have 2 players for this game.",
       "tierNumber": "Tier {{tierNumber}}",
       "addPlayers": "Add players +",
+      "invitePlayerManually": "Invite Player Manually",
       "noPlayersFound": "No Invited Players for this Tier yet.",
       "playerList": "Player list",
       "createOrganizedPlay": "Create Organized Play",

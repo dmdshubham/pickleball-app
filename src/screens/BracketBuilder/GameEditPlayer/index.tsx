@@ -31,11 +31,17 @@ import { useAuth } from '@redux/hooks/useAuth';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { isEmailValid } from '@utils/authUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { t } from 'i18next';
+import { MANAGE_INVITES_TABS } from '@constants/enum';
 
 const GameEditPlayer = () => {
   const route = useRoute();
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const { heading = Labels.common.tier1, item = null } = route.params as {
+    heading: string;
+    item: any;
+  };
 
   const [firstName, setFirstName] = useState<string>('');
   const [lastName, setLastName] = useState<string>('');
@@ -49,6 +55,20 @@ const GameEditPlayer = () => {
   const [lastNameError, setLastNameError] = useState('');
   const [emailError, setEmailError] = useState('');
   const [phoneError, setPhoneError] = useState('');
+
+  useEffect(() => {
+    if (item.type === MANAGE_INVITES_TABS.PICKLEBALL) {
+      setFirstName(item.first_name || '');
+      setLastName(item.last_name || '');
+      setEmail(item.email || '');
+      setPhone(item.phone || '');
+    } else if (item.type === MANAGE_INVITES_TABS.PHONE) {
+      setFirstName(item.first_name || '');
+      setLastName(item.last_name || '');
+      setEmail(item.contact_email || '');
+      setPhone(item.contact_phone || '');
+    }
+  }, [item]);
 
   const checkValidField = () => {
     const completeAllFields = () => {
@@ -160,10 +180,6 @@ const GameEditPlayer = () => {
     setCountryCode(countryCodeList);
   }, [CountryCodeList, userData]);
 
-  const { heading = Labels.common.tier1 } = route.params as {
-    heading: string;
-  };
-
   const handleContinue = () => {};
 
   return (
@@ -192,8 +208,8 @@ const GameEditPlayer = () => {
               setFirstNameError('');
               setFirstName(text);
             }}
-            placeholder={'Placeholders.ENTER_FIRST_NAME_FORM'}
-            label={'Labels.onboarding.firstName'}
+            placeholder={'Placeholders.ENTER_FIRST_NAME'}
+            label={t('Labels.onboarding.firstName') + '*'}
             maxLength={CountInt.count20}
             error={firstNameError}
           />
@@ -205,7 +221,7 @@ const GameEditPlayer = () => {
               setLastName(text);
             }}
             placeholder={'Placeholders.ENTER_LAST_NAME_FORM'}
-            label={'Labels.onboarding.lastName'}
+            label={t('Labels.onboarding.lastName') + '*'}
             maxLength={CountInt.count20}
             error={lastNameError}
           />
@@ -236,14 +252,14 @@ const GameEditPlayer = () => {
                 setEmailError('');
                 setEmail(text);
               }}
-              placeholder={'Placeholders.ENTER_EMAIL_CAM'}
-              label={'Placeholders.ENTER_EMAIL_FORM'}
+              placeholder={'Placeholders.ENTER_EMAIL'}
+              label={t('Labels.common.Email') + '*'}
               error={emailError}
             />
           ) : (
             <>
               <Text
-                content={'Placeholders.ENTER_PHONE_FORM'}
+                content={t('Placeholders.ENTER_PHONE_FORM') + '*'}
                 style={globalStyles.header2}
               />
               <InputPhone

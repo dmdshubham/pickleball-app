@@ -3,7 +3,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
 import Header from '@components/Header';
-import { goBack, push } from '@utils/navUtils';
+import { goBack } from '@utils/navUtils';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -20,8 +20,6 @@ import CustomeDropDown from '@components/CustomeDropDown';
 import { hoursData, minutesData } from '../../../data/DummyDataList';
 import { useState } from 'react';
 import BlueInfoIcon from '@assets/images/blueInfoIcon';
-import { PencilCircleIcon } from '@assets/images';
-import { GAME_INVITE_PLAYER, GAME_PLAYER_EDIT } from '@constants/screens';
 
 const GameTierEdit = () => {
   const route = useRoute();
@@ -35,32 +33,10 @@ const GameTierEdit = () => {
     heading: string;
   };
 
-  const handleContinue = () => {
-    push(GAME_INVITE_PLAYER, {
-      heading: heading,
-    });
-  };
-
-  const handlePlayerEdit = () => {
-    push(GAME_PLAYER_EDIT, {
-      heading: heading,
-    });
-  };
-
   return (
     <CommonSafeAreaView style={styles.safeAreaStyles}>
       {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
-      <Header
-        title="Buttons.BACK"
-        goBack={goBack}
-        rightElement={
-          <PencilCircleIcon
-            rectFill={theme.colors.primary}
-            pathStroke={theme.colors.background}
-          />
-        }
-        onPressRightText={handlePlayerEdit}
-      />
+      <Header title="Buttons.BACK" goBack={goBack} />
       <ScrollView>
         <View style={styles.parentContainerStyle}>
           <Text
@@ -127,7 +103,7 @@ const GameTierEdit = () => {
         <Button
           activeOpacity={Opacity.opacity7}
           width={Percentages.hundred}
-          onPress={() => handleContinue()}
+          onPress={() => {}}
           role={ButtonRole.primary}
           disabled={!selectedHour || !selectedMinute}
           title="Buttons.SAVE"

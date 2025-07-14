@@ -31,6 +31,7 @@ import { useAuth } from '@redux/hooks/useAuth';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { isEmailValid } from '@utils/authUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { t } from 'i18next';
 
 const GameInvitePlayer = () => {
   const route = useRoute();
@@ -192,8 +193,8 @@ const GameInvitePlayer = () => {
               setFirstNameError('');
               setFirstName(text);
             }}
-            placeholder={'Placeholders.ENTER_FIRST_NAME_FORM'}
-            label={'Labels.onboarding.firstName'}
+            placeholder={'Placeholders.ENTER_FIRST_NAME'}
+            label={t('Labels.onboarding.firstName') + '*'}
             maxLength={CountInt.count20}
             error={firstNameError}
           />
@@ -205,7 +206,7 @@ const GameInvitePlayer = () => {
               setLastName(text);
             }}
             placeholder={'Placeholders.ENTER_LAST_NAME_FORM'}
-            label={'Labels.onboarding.lastName'}
+            label={t('Labels.onboarding.lastName') + '*'}
             maxLength={CountInt.count20}
             error={lastNameError}
           />
@@ -236,14 +237,14 @@ const GameInvitePlayer = () => {
                 setEmailError('');
                 setEmail(text);
               }}
-              placeholder={'Placeholders.ENTER_EMAIL_CAM'}
-              label={'Placeholders.ENTER_EMAIL_FORM'}
+              placeholder={'Placeholders.ENTER_EMAIL'}
+              label={t('Labels.common.Email') + '*'}
               error={emailError}
             />
           ) : (
             <>
               <Text
-                content={'Placeholders.ENTER_PHONE_FORM'}
+                content={t('Placeholders.ENTER_PHONE_FORM') + '*'}
                 style={globalStyles.header2}
               />
               <InputPhone
