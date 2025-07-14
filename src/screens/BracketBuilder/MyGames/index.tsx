@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, View, RefreshControl } from 'react-native';
-import moment from 'moment-timezone';
+import moment from 'moment';
 import Text from '@components/Text';
 import Header from '@components/Header';
 import {
@@ -24,7 +24,7 @@ import {
   Timeout,
 } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { getTimeWithCurrentTimeZone, rf } from '@utils/commonUtils';
+import { convertUTCtoTimezone, rf } from '@utils/commonUtils';
 import Button from '@components/Button';
 import {
   CellRendererProps,
@@ -74,6 +74,7 @@ import { commonStyles } from '@styles/globalStyles';
 import { checkIcon } from './common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createMyGamesStyles } from './styles';
+import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 
 interface GameDayItemProps {
   uuid: string;
@@ -166,6 +167,11 @@ const MyGames = () => {
     useState<boolean>(false);
   const [gameDayStatusInfo, setGameDayStatusInfo] =
     useState<GameDayStatusInfoProps>();
+  const { lookupTimezone, getTimeZones } = useLookupTimezones();
+
+  useEffect(() => {
+    getTimeZones();
+  }, []);
 
   useEffect(() => {
     if (flatListRef.current) {
@@ -417,6 +423,14 @@ const MyGames = () => {
 
   const deviceTimezone = moment.tz.guess();
 
+  const convertTimezone = (timezoneId, time) => {
+    if (timezoneId == CountInt.count0) return;
+    const timezone = lookupTimezone.find(tz => tz.id == timezoneId);
+    if (!timezone) return;
+    const formatedTime = convertUTCtoTimezone(timezone, time);
+    return formatedTime;
+  };
+
   return (
     <CommonSafeAreaView style={styles.safeArea}>
       <Header goBack={goBack} title={'Buttons.BACK'} />
@@ -532,10 +546,9 @@ const MyGames = () => {
                     item?.format_id,
                     theme.colors.primary,
                   )}
-                  date={getTimeWithCurrentTimeZone(
-                    item?.upcoming_game_days?.[0]?.start_time
-                      ? item?.upcoming_game_days?.[0]?.start_time
-                      : item?.past_game_days?.[0]?.start_time,
+                  date={convertTimezone(
+                    item?.timezone_id,
+                    item?.upcoming_game_days?.[0]?.start_time,
                   )}
                   gameStatus={
                     item?.upcoming_game_days?.[CountInt.count0]?.status
@@ -621,8 +634,9 @@ const MyGames = () => {
                     item?.format_id,
                     theme.colors.primary,
                   )}
-                  date={moment(item.game_day_start_time).format(
-                    DateFormat.ddd_MMM_DD_h_MM_A,
+                  date={convertTimezone(
+                    item?.timezone_id,
+                    item?.game_day_start_time,
                   )}
                   invitedDate={moment(item.invited_on).format(
                     DateFormat.MMM_DD_h_MM_A,
