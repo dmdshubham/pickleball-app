@@ -1,24 +1,22 @@
 /* eslint-disable indent */
-import React from 'react';
-import { View, FlatList, TouchableOpacity } from 'react-native';
-import { TextInput } from 'react-native-gesture-handler';
-import {
-  CrossIcon,
-  Search,
-  CHAT_USER_DEFAULT_PIC,
-  DeleteTrashIcon,
-  ProfileEdit,
-} from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC, CrossIcon, Search } from '@assets/images';
+import { DeleteOutlined } from '@assets/images/deleteOurlined';
+import { EditOutlined } from '@assets/images/editOutlined';
 import { Color, Dimension, Height, Length, Width } from '@constants/common';
-import PickleballUser from '../components/PickleballUser';
-import PhoneUser from '../components/PhoneUser';
+import { MANAGE_INVITES_TABS } from '@constants/enum';
+import { t } from 'i18next';
+import React from 'react';
+import { FlatList, TouchableOpacity, View } from 'react-native';
+import {
+  GestureHandlerRootView,
+  TextInput,
+} from 'react-native-gesture-handler';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import Reanimated, { useAnimatedStyle } from 'react-native-reanimated';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { t } from 'i18next';
-import { InviteListProps } from './type';
-import { MANAGE_INVITES_TABS } from '@constants/enum';
 import EmptyListComponent from '../components/EmptyComponent';
+import PhoneUser from '../components/PhoneUser';
+import PickleballUser from '../components/PickleballUser';
+import { InviteListProps } from './type';
 
 const InviteList: React.FC<InviteListProps> = ({
   searchText,
@@ -40,17 +38,17 @@ const InviteList: React.FC<InviteListProps> = ({
     return (
       <Reanimated.View style={[styleAnimation, styles.animatedContainer]}>
         <TouchableOpacity onPress={() => {}} style={styles.deleteContainer}>
-          <DeleteTrashIcon
-            width={Width.width24}
-            height={Height.height24}
-            pathFill={Color.swipeRed}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => {}} style={styles.editContainer}>
-          <ProfileEdit
+          <EditOutlined
             width={Width.width24}
             height={Height.height24}
             color={theme.colors.primary}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => {}} style={styles.editContainer}>
+          <DeleteOutlined
+            width={Width.width24}
+            height={Height.height24}
+            pathFill={Color.swipeRed}
           />
         </TouchableOpacity>
       </Reanimated.View>
