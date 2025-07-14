@@ -150,3 +150,4 @@ export const HOSTED_GAMES = 'HostedGames';
 export const THREE_DAY_SCHEDULE = 'ThreeDaySchedule';
 export const EXPLORE_NEARBY = 'ExploreNearby';
 export const MANAGE_INVITES = 'ManageInvites';
+export const ORGANIZE_PLAY_SETTING = 'OrganizePlaySetting';
