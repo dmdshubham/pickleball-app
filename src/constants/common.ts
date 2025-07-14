@@ -758,6 +758,7 @@ export enum SliceNames {
   notificationPreference = 'notificationPreference',
   locationService = 'locationService',
   getTierList = 'getTierList',
+  addTimeInvite = 'addTimeInvite',
 }
 
 export enum GameType {
