@@ -108,7 +108,6 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
                 isNumberAccept={true}
                 style={styles.searchBox}
                 titleStyle={styles.searchTitle}
-                isLeftIcon
               />
             </View>
           ) : null}

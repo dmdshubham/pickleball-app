@@ -33,7 +33,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     leftImage: {
       borderWidth: Thickness.small2,
-      borderColor: Color.white,
+      borderColor: theme.colors.primary,
       height: Spacing.xLarge4,
       width: Spacing.xLarge4,
       borderRadius: Spacing.xLarge4 / Spacing.small1,

@@ -23,7 +23,6 @@ import { useSchedule } from '@redux/hooks/useSchedule';
 import Chips, { CardItem } from '@components/Chips';
 import { homeFeedTabs } from '../../data/DummyDataList';
 import FreeGameView from './UpcomingGames/CreateNewGameView';
-import HomeAdBanner from './HomeAdBanner';
 import AdvertiseView from './AdvertiseView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import GamePendingInvites from './GamePendingInvites';
@@ -38,11 +37,10 @@ import useUpcomingGame from './NewsTab/hooks/useUpcomingGame';
 import * as screens from '@constants/screens';
 import { Labels } from '@constants/labels';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { sentryCaptureException } from '@analytics/sentryAnalytics';
-import { sentryEvents } from '@analytics/sentryEvents';
 import EventsTourney from '@screens/EventsTourney';
 import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
+import AdView from '@components/AdView';
 
 const HomeFeedNew = () => {
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
@@ -217,7 +215,7 @@ const HomeFeedNew = () => {
           myPickupGames={myPickupGames}
           loading={loading}
         />
-        <HomeAdBanner />
+        <AdView imageStyle={globalStyles.homeBannerAd} />
         <AdvertiseView />
         <GamePendingInvites />
         <View style={styles.bottomView} />

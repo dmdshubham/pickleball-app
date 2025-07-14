@@ -98,7 +98,6 @@ const PrivateChannelList = () => {
             isNumberAccept={true}
             style={styles.searchBox}
             titleStyle={styles.searchTitle}
-            isLeftIcon
           />
         </View>
       </View>
