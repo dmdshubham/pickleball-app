@@ -7,7 +7,6 @@ import { goBack } from '@utils/navUtils';
 import Text from '@components/Text';
 import {
   ButtonRole,
-  CountInt,
   Fonts,
   FontSizes,
   Opacity,
@@ -21,7 +20,6 @@ import CustomeDropDown from '@components/CustomeDropDown';
 import { hoursData, minutesData } from '../../../data/DummyDataList';
 import { useState } from 'react';
 import BlueInfoIcon from '@assets/images/blueInfoIcon';
-import { PencilCircleIcon } from '@assets/images';
 
 const GameTierEdit = () => {
   const route = useRoute();
@@ -35,28 +33,10 @@ const GameTierEdit = () => {
     heading: string;
   };
 
-  const handleContinue = () => {
-    if (!selectedHour || !selectedMinute) {
-      return;
-    }
-    const hour = parseInt(selectedHour, CountInt.count10);
-    const minute = parseInt(selectedMinute, CountInt.count10);
-    const totalSeconds = hour * 3600 + minute * 60;
-  };
-
   return (
     <CommonSafeAreaView style={styles.safeAreaStyles}>
       {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
-      <Header
-        title="Buttons.BACK"
-        goBack={goBack}
-        rightElement={
-          <PencilCircleIcon
-            rectFill={theme.colors.primary}
-            pathStroke={theme.colors.background}
-          />
-        }
-      />
+      <Header title="Buttons.BACK" goBack={goBack} />
       <ScrollView>
         <View style={styles.parentContainerStyle}>
           <Text
@@ -123,7 +103,7 @@ const GameTierEdit = () => {
         <Button
           activeOpacity={Opacity.opacity7}
           width={Percentages.hundred}
-          onPress={() => handleContinue()}
+          onPress={goBack} // TODO: Implement API functionality later
           role={ButtonRole.primary}
           disabled={!selectedHour || !selectedMinute}
           title="Buttons.SAVE"
