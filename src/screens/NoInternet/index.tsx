@@ -5,16 +5,18 @@ import ModalView from '@components/ModalView';
 import Text from '@components/Text';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { ButtonRole, Color, Fonts, FontSizes } from '@constants/common';
-import { noInternetStyles } from './styles';
+import { createStyles } from './styles';
 import { rf } from '@utils/commonUtils';
 import Button from '@components/Button';
 import { RequestMethodsEnum } from '@enums/ENUM';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const NoInternet = () => {
   const netInfo = useNetInfo();
   const [hasInternet, setHasInternet] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(false);
-
+  const { theme } = useTheme();
+  const noInternetStyles = createStyles(theme);
   useEffect(() => {
     _handleCheckInternet();
   }, []);
@@ -48,14 +50,14 @@ const NoInternet = () => {
         <View style={noInternetStyles.modalWrapper}>
           <View style={noInternetStyles.modalContainer}>
             <Text
-              color={Color.white}
+              color={theme.colors.textActive}
               fontFamily={Fonts.workSansBold}
               fontSize={rf(FontSizes.fontMedium5)}
               content="Alert.yourAreOffline"
               style={noInternetStyles.titleText}
             />
             <Text
-              color={Color.lightSilver}
+              color={theme?.dark ? Color.lightSilver : Color.lightBlack}
               style={noInternetStyles.detailText}
               fontFamily={Fonts.workSansRegular}
               fontSize={rf(FontSizes.fontMedium1)}
@@ -63,7 +65,7 @@ const NoInternet = () => {
             />
             <Button
               onPress={_handleRetry}
-              color={Color.arcticLime}
+              color={theme.colors.primary}
               title={'Buttons.TRY_AGAIN'}
               style={noInternetStyles.tryAgainButton}
               titleStyle={noInternetStyles.buttonTitle}
