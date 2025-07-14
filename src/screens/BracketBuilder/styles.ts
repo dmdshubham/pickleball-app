@@ -627,7 +627,7 @@ export const createEditableScoreCardStyles = (
     },
     bestOfPickerButton: {
       borderWidth: BorderWidth.small1,
-      borderColor: Color.arcticLime,
+      borderColor: theme.colors.primary,
       height: null,
       paddingHorizontal: Spacing.large2,
       paddingVertical: rw(Spacing.small2),
@@ -635,7 +635,7 @@ export const createEditableScoreCardStyles = (
       width: Percentages.percent65,
       alignSelf: Alignment.center,
       borderRadius: BorderRadius.medium4,
-      borderBottomColor: Color.arcticLime,
+      borderBottomColor: theme.colors.primary,
     },
     bestOfPickerButtonText: {
       marginRight: rw(Spacing.medium1),
