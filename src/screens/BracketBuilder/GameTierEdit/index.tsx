@@ -103,7 +103,7 @@ const GameTierEdit = () => {
         <Button
           activeOpacity={Opacity.opacity7}
           width={Percentages.hundred}
-          onPress={() => {}}
+          onPress={goBack} // TODO: Implement API functionality later
           role={ButtonRole.primary}
           disabled={!selectedHour || !selectedMinute}
           title="Buttons.SAVE"
