@@ -47,12 +47,13 @@ import {
 import { EditableRowPropTypes } from '../types';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import ToggleOptions from '../components/ToggleOption';
-import { styles } from './styles';
+import { createRecordGameStyles } from './styles';
 import CalendarDateSelectModal from '@components/CalendarModal';
 import { get } from 'lodash';
 import { useRecordGames } from '@redux/hooks/useRecordGames';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { isAndroid, isiOS } from '@constants/platform';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 type RecordGameRouteProps = RouteProp<RootStackParamList, 'RecordGame'>;
 
@@ -62,6 +63,8 @@ const EditableRowWithIcon = ({
   iconComponent,
   onPress,
 }: EditableRowPropTypes) => {
+  const { theme } = useTheme();
+  const styles = createRecordGameStyles(theme);
   return (
     <>
       {label && (
@@ -78,7 +81,6 @@ const EditableRowWithIcon = ({
           {iconComponent}
           <View style={styles.valueTextWrapper}>
             <Text
-              color={Color.lightGrey}
               fontSize={FontSizes.fontMedium3}
               fontFamily={Fonts.workSansMedium}
               content={value}
@@ -86,7 +88,10 @@ const EditableRowWithIcon = ({
             />
           </View>
           <View style={styles.profileEdit}>
-            <ProfileEdit size={IconSize.large4} />
+            <ProfileEdit
+              color={theme.colors.background}
+              size={IconSize.large4}
+            />
           </View>
         </View>
       </TouchableOpacity>
@@ -109,6 +114,8 @@ const RecordGame = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [time, setTime] = useState<string | number>('Labels.brackets.now');
   const [date, setDate] = useState<string | number>('Labels.brackets.now');
+  const { theme } = useTheme();
+  const styles = createRecordGameStyles(theme);
 
   const maxDate = moment().format(DateFormat.YYYY_MM_DD);
   const minDate = moment()
@@ -177,17 +184,18 @@ const RecordGame = () => {
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.container}>
           <Text
-            fontSize={FontSizes.fontLarge6}
-            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontLarge2}
+            fontFamily={Fonts.workSansSemiBold}
             content="Labels.brackets.recordGame"
             additionalText={route?.params?.titleName}
             style={styles.playNowText}
+            lineHeight={Spacing.xLarge3}
           />
           <Text
             fontSize={FontSizes.fontMedium1}
-            fontFamily={Fonts.workSansMedium}
+            fontFamily={Fonts.interRegular}
             content="Labels.brackets.recordGameDescription"
-            style={styles.enterTheDetailsText}
+            lineHeight={Spacing.large3}
           />
           <Input
             parentStyle={styles.eventNameInput}
@@ -206,7 +214,7 @@ const RecordGame = () => {
           <EditableRowWithIcon
             iconComponent={
               <View style={styles.calendarIconBg}>
-                <CalendarYellow pathFill={Color.black} />
+                <CalendarYellow pathFill={Color.white} />
               </View>
             }
             value={
@@ -218,7 +226,12 @@ const RecordGame = () => {
             onPress={() => setShowDatePicker(true)}
           />
           <EditableRowWithIcon
-            iconComponent={<ClockWithBackgroundIcon />}
+            iconComponent={
+              <ClockWithBackgroundIcon
+                pathFill={Color.white}
+                reactFill={Color.lightGray}
+              />
+            }
             value={
               typeof time === TypeOfKeyEnum.number
                 ? moment(time).format(DateFormat.HH_MM_A)
@@ -230,7 +243,8 @@ const RecordGame = () => {
           <EditableRowWithIcon
             iconComponent={
               <LocBlack
-                fill={Color.lightGrey}
+                fill={Color.lightGray}
+                color={Color.white}
                 height={Spacing.xLarge3}
                 width={Spacing.xLarge3}
               />
@@ -257,7 +271,6 @@ const RecordGame = () => {
           role={ButtonRole.transparentContainerYellow}
           width={Percentages.percent45}
           onPress={goBack}
-          color={Color.white}
           title="Buttons.CANCEL"
         />
         <Button

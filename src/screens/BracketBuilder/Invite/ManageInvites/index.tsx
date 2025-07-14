@@ -66,6 +66,7 @@ const ManageInvites = () => {
             data={dummyManageInvites.results.invited_players}
             swipeableRefs={swipeableRefs}
             theme={theme}
+            heading={heading}
           />
         );
       case String(CountInt.count2):

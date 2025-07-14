@@ -1,4 +1,4 @@
-import { GroupProps } from "@screens/GameInvite/types";
+import { GroupProps } from '@screens/GameInvite/types';
 
 export interface InviteListProps {
   searchText: string;
@@ -8,7 +8,8 @@ export interface InviteListProps {
   data: any[];
   swipeableRefs: React.MutableRefObject<{ [key: string]: any }>;
   theme: any;
-};
+  heading: string;
+}
 
 export interface GroupListProps {
   searchText: string;
@@ -18,7 +19,7 @@ export interface GroupListProps {
   data: any[];
   swipeableRefs: React.MutableRefObject<{ [key: string]: any }>;
   theme: any;
-};
+}
 
 export interface RenderGroupsItem extends GroupProps {
   member_images?: any[];
