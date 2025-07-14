@@ -78,7 +78,7 @@ const InviteFriendsGroupContact = () => {
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
   const [isQrInvite, setIsQrInvite] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
-  const [selectedTab, setSelectedTab] = useState(1);
+  const [selectedTab, setSelectedTab] = useState(initialTab);
   const { generateTinyUrl, shareUrl } = useTinyUrl();
 
   const {
@@ -96,6 +96,9 @@ const InviteFriendsGroupContact = () => {
       }
     }, [joinGameStatus]),
   );
+  useEffect(() => {
+    setSelectedTab(initialTab);
+  }, [initialTab]);
 
   const _handleQRCodeScan = useCallback((val: string) => {
     const linkId = val?.replace(UserProfileLink, '');
