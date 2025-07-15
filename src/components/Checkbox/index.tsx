@@ -36,7 +36,7 @@ const RNCheckBox = (checkBox: CheckBoxProp) => {
           if (typeof checkBox.title === 'string') {
             checkBox.callBack(checkBox.title, selected);
           } else {
-            checkBox.callBack('', selected);
+            checkBox?.callBack && checkBox?.callBack('', selected);
           }
         }}
         style={[styles.checkbox, checkBox.checkboxStyle]}
