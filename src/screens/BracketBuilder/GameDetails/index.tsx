@@ -722,7 +722,10 @@ const GameDetails = () => {
                     if (!isGameCreated) {
                       _handleGoToGameDay();
                     } else {
-                      navigate(screens.ORGANIZE_PLAY_SETTING);
+                      navigate(screens.ORGANIZE_PLAY_SETTING, {
+                        gameId: pickupGameInfo?.uuid,
+                        gameDayId: currentGameDay?.UUID,
+                      });
                     }
                   }}
                   activeOpacity={Opacity.opacity8}
