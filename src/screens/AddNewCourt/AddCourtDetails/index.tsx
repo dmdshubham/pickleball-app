@@ -324,9 +324,9 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
 
   const handleInputChange = (text: string) => {
     setInputValue(text);
-    if (hasMounted.current && text !== (courtDetails.street_address || '')) {
-      onDetailsChange({ ...courtDetails, street_address: text });
-    }
+    // if (hasMounted.current && text !== (courtDetails.street_address || '')) {
+    //   onDetailsChange({ ...courtDetails, street_address: text });
+    // }
   };
 
   const handleAddressSelect = useCallback(
@@ -377,15 +377,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   );
 
   useEffect(() => {
-    if (addressExpanded) {
-      if (inputValue !== (courtDetails.street_address || '')) {
-        setInputValue(courtDetails.street_address || '');
-      }
-    } else {
-      if (inputValue !== collapsedAddress) {
-        setInputValue(collapsedAddress);
-      }
-    }
+    setInputValue(collapsedAddress);
   }, [addressExpanded, courtDetails.street_address, collapsedAddress]);
 
   const handleClearAddress = () => {
@@ -393,17 +385,12 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
     googlePlacesRef.current?.setAddressText('');
     googlePlacesRef.current?.clear?.();
     googlePlacesRef.current?.blur();
-
     setInputValue('');
-    if (!addressExpanded) {
-      onDetailsChangeRef.current({
-        street_address: '',
-        city: '',
-        state: '',
-        country: '',
-        zipcode: '',
-      });
-    }
+    // onDetailsChangeRef.current({
+    //   street_address: '',
+    //   city: '',
+    //   zipcode: '',
+    // });
   };
 
   return (
@@ -441,7 +428,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                 ]}>
                 <GooglePlacesAutocomplete
                   ref={googlePlacesRef}
-                  placeholder="Enter address"
+                  placeholder={t('Labels.addCourt.AddressPlaceholder')}
                   onPress={handleAddressSelect}
                   query={query}
                   fetchDetails={true}
@@ -489,6 +476,22 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
           </View>
           {addressExpanded && (
             <>
+              <View style={styles.inputContainerStyle}>
+                <Input
+                  value={courtDetails?.street_address}
+                  onChangeText={value =>
+                    onDetailsChangeRef.current({ street_address: value })
+                  }
+                  placeholder={'Labels.addCourt.address1Placeholder'}
+                  label={'Labels.onboarding.address1'}
+                  containerStyle={[
+                    styles.innerInputStyle,
+                    getContainerStyle(CourtDetailField.CITY),
+                  ]}
+                  inputStyle={styles.inputStyle}
+                  parentStyle={styles.parentStyle}
+                />
+              </View>
               <View style={styles.inputContainerStyle}>
                 <Input
                   value={courtDetails?.city}
