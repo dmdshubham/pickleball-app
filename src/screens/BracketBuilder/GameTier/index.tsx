@@ -3,11 +3,10 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
 import Header from '@components/Header';
-import { goBack, navigate, push } from '@utils/navUtils';
+import { goBack, push } from '@utils/navUtils';
 import Text from '@components/Text';
 import {
   ButtonRole,
-  CountInt,
   Fonts,
   FontSizes,
   Opacity,
@@ -23,7 +22,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getTierList } from './reducers/getTierListSlice';
 import { RootState } from '@redux/store';
 import { FlatList } from 'react-native-gesture-handler';
-import { convertSeconds, timeAgoShort } from '@utils/commonUtils';
+import { convertSeconds } from '@utils/commonUtils';
 import { useIsFocused } from '@react-navigation/native';
 
 const GameTier = ({ route }) => {

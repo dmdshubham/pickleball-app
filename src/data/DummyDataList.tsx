@@ -782,6 +782,13 @@ export const countryPhoneLengthArr = [
   { countryCode: '+263', numberLength: 9 }, // Zimbabwe
 ];
 
+export const bracketFormatList = [
+  { label: 'Scramble', value: 1 },
+  { label: 'Round Robin', value: 2 },
+  { label: 'King of the Court', value: 3 },
+  { label: 'DUPR Rating Session', value: 4 },
+];
+
 export const roundRobinBracketTypeDummyData = [
   // { label: 'Doubles', value: 1 }, //TODO : Remove for now as per discussion with json
   // { label: 'Mixed', value: 999 }, //TODO : Remove for now as per discussion with json
@@ -1004,6 +1011,21 @@ export const filterGameDuprOptions = [
   {
     id: 'no',
     label: 'No',
+    isSelected: false,
+    description: '',
+  },
+];
+
+export const editUserOptions = [
+  {
+    id: 'email',
+    label: 'Email',
+    isSelected: true,
+    description: '',
+  },
+  {
+    id: 'phone',
+    label: 'Phone number',
     isSelected: false,
     description: '',
   },
@@ -1959,6 +1981,12 @@ export const SuffixList = [
   { label: 'III', value: 'III' },
   { label: 'IV', value: 'IV' },
   { label: 'V', value: 'V' },
+];
+export const statusList = [
+  { label: 'Playing', value: 'Playing' },
+  { label: 'Not Playing', value: 'Not Playing' },
+  { label: 'Waitlist', value: 'Waitlist' },
+  { label: 'No Reply', value: 'No Reply' },
 ];
 export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
 

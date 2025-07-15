@@ -3,7 +3,6 @@ import {
   Color,
   Spacing,
   Alignment,
-  Position,
   FontSizes,
   Fonts,
   FlexDirection,
@@ -17,16 +16,8 @@ import {
 import { rh, rw } from '@utils/commonUtils';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 
-const HeightWidth = {
-  profilePic: Spacing.spacing216,
-  editIcon: Spacing.xxLarge3,
-};
-
 export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
-    safeAreaContainer: {
-      backgroundColor: Color.black,
-    },
     safeArea: {
       backgroundColor: theme.colors.background,
       flex: Spacing.xSmall1,
@@ -36,28 +27,12 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingHorizontal: rw(Spacing.large3),
       marginTop: rh(Spacing.small2),
     },
-    editContainer: {
-      flex: Spacing.xSmall1,
-      marginTop: rh(Spacing.small2),
-    },
     setLoc: {
       marginBottom: Spacing.small4,
       color: theme.colors.text,
     },
-    setDesc: {
-      marginVertical: Spacing.medium2,
-    },
     footerBg: {
       height: Spacing.xxxxLarge3,
-    },
-    imageStyle: {
-      height: Spacing.spacing156,
-      width: Spacing.spacing156,
-      borderRadius: HeightWidth.profilePic / 2,
-    },
-    formatText: {
-      marginBottom: Spacing.small4,
-      marginTop: Spacing.medium1,
     },
     innerInputStyle: {
       marginTop: Spacing.small3,
@@ -81,12 +56,6 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     footerStyle: {
       backgroundColor: Color.transparent,
     },
-    ratingButtonBg: {
-      backgroundColor: Color.chineseBlack,
-    },
-    profilePicWrapper: {
-      marginVertical: Spacing.large4,
-    },
     label: {
       color: theme.colors.text,
       fontSize: FontSizes.fontMedium1,
@@ -96,12 +65,6 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: theme.colors.primary,
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.workSansMedium,
-    },
-    mainLabel: {
-      marginBottom: Spacing.medium1,
-      color: theme.colors.text,
-      fontSize: FontSizes.fontMedium3,
-      fontFamily: Fonts.workSansSemiBold,
     },
     toggleContainer: {
       flexDirection: FlexDirection.row,
@@ -115,44 +78,14 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontFamily: Fonts.workSansMedium,
       width: windowWidth * 0.7,
     },
-    paddingVerticalLarge1: {
-      paddingVertical: Spacing.large1,
-    },
     marginBottomSmall3: {
       marginVertical: Spacing.large1,
     },
     marginVerticalMedium1: {
       marginVertical: Spacing.medium1,
     },
-    marginBottomlarge1: {
-      marginBottom: Spacing.large1,
-    },
-    rowFlex: {
-      flexDirection: FlexDirection.row,
-      alignItems: Alignment.center,
-      justifyContent: Alignment.space_between,
-    },
-    maxPlayerInput: {
-      borderWidth: BorderWidth.small1,
-      borderColor: Color.shadowGray,
-      color: Color.white,
-      fontSize: FontSizes.fontMedium1,
-      paddingBottom: Spacing.small3,
-      fontFamily: Fonts.interRegular,
-      borderRadius: BorderRadius.medium2,
-      height: Spacing.xxxLarge3,
-      flex: Spacing.xSmall1,
-      paddingHorizontal: Spacing.large2,
-    },
     marginTopLarge: {
       marginTop: Spacing.xLarge2,
-    },
-    buttonContainer: {
-      position: Position.absolute,
-      bottom: Spacing.large4,
-      alignSelf: Alignment.center,
-      backgroundColor: Color.chineseBlack,
-      paddingTop: Spacing.small4,
     },
     notAcceptBtnContainer: {
       flexDirection: FlexDirection.row,

@@ -71,16 +71,7 @@ const GameTierEdit = () => {
   return (
     <CommonSafeAreaView style={styles.safeAreaStyles}>
       {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
-      <Header
-        title="Buttons.BACK"
-        goBack={goBack}
-        rightElement={
-          <PencilCircleIcon
-            rectFill={theme.colors.primary}
-            pathStroke={theme.colors.background}
-          />
-        }
-      />
+      <Header title="Buttons.BACK" goBack={goBack} />
       <ActivityIndicatorComponent visible={loading} />
       <ScrollView>
         <View style={styles.parentContainerStyle}>
@@ -148,7 +139,7 @@ const GameTierEdit = () => {
         <Button
           activeOpacity={Opacity.opacity7}
           width={Percentages.hundred}
-          onPress={() => handleContinue()}
+          onPress={handleContinue} // TODO: Implement API functionality later
           role={ButtonRole.primary}
           disabled={!selectedHour || !selectedMinute}
           title="Buttons.SAVE"

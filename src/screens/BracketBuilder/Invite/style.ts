@@ -42,6 +42,17 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingHorizontal: Spacing.medium4,
       paddingVertical: Spacing.medium4,
     },
+    rowWiseContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+    },
+    addPlayerText: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+      color: theme.colors.scheduleTitle,
+      lineHeight: Height.height24,
+    },
     headerTitle: {
       fontFamily: Fonts.workSansMedium,
       fontWeight: FontWeight.semiBold,

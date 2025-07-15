@@ -29,6 +29,7 @@ interface DynamicRadioButtonProps {
   activeIconColor?: string;
   inactiveIconColor?: string;
   textColor?: string;
+  reverse?: boolean;
 }
 
 const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
@@ -39,6 +40,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
   activeIconColor = Color.iris,
   inactiveIconColor = Color.lightGrey,
   selected = {},
+  reverse = false,
 }) => {
   const [radioData, setRadioData] = useState<RadioButtonData[]>(
     data.map(item => ({ ...item, isSelected: item.isSelected || false })),
@@ -81,9 +83,11 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
       {radioData?.map(item => (
         <View key={item.id}>
           <View style={styles.rowRadioButtonContainer}>
-            <View style={styles.rowLabelContainer}>
-              <Text style={styles.label} content={item.label} />
-            </View>
+            {!reverse ? (
+              <View style={styles.rowLabelContainer}>
+                <Text style={styles.label} content={item.label} />
+              </View>
+            ) : null}
             <TouchableOpacity
               onPress={() => handleSelection(item)}
               style={[
@@ -106,6 +110,11 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
                 />
               )}
             </TouchableOpacity>
+            {reverse ? (
+              <View style={styles.rowLabelContainerReverse}>
+                <Text style={styles.label} content={item.label} />
+              </View>
+            ) : null}
           </View>
 
           {item.description && (
@@ -131,6 +140,10 @@ const styles = StyleSheet.create({
   },
   rowLabelContainer: {
     marginRight: Spacing.medium2,
+  },
+
+  rowLabelContainerReverse: {
+    marginLeft: Spacing.medium2,
   },
 
   columnRadioButtonContainer: {

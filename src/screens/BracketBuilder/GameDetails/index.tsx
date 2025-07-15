@@ -722,6 +722,7 @@ const GameDetails = () => {
                     if (!isGameCreated) {
                       _handleGoToGameDay();
                     } else {
+                      navigate(screens.ORGANIZE_PLAY_SETTING);
                     }
                   }}
                   activeOpacity={Opacity.opacity8}
@@ -760,7 +761,12 @@ const GameDetails = () => {
                     </View>
                   )}
                 </TouchableOpacity>
-                <AdView imageStyle={[globalStyles.newsStripAd, globalStyles.marginTop16]} />
+                <AdView
+                  imageStyle={[
+                    globalStyles.newsStripAd,
+                    globalStyles.marginTop16,
+                  ]}
+                />
                 <GameDetailsScheduleInfo
                   isFocused={isFocused}
                   scheduleGameDays={pickupGameData?.upcoming_game_days}
