@@ -89,7 +89,7 @@ const Button: React.FC<ButtonProps> = ({
 
   const onPressButton = (event: any) => onPress && onPress();
   const getIndicatorColor =
-    role === ButtonRole.primary ? Color.black : theme.colors.text;
+    role === ButtonRole.primary ? theme.colors.textInActive : theme.colors.text;
   return (
     <TouchableOpacity
       activeOpacity={activeOpacity}

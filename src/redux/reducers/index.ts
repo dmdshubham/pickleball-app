@@ -93,6 +93,7 @@ import getNotificationSlice from '../../screens/Notifications/reducers/getNotifi
 import notificationPreferenceSlice from './notificationPreferenceSlice';
 import locationServiceSlice from './locationService';
 import tierListSliceSlice from '@screens/BracketBuilder/GameTier/reducers/getTierListSlice';
+import hostedGamesSlice from '@redux/reducers/hostedGamesSlice';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -187,6 +188,7 @@ const appReducer = combineReducers({
   notificationPreferences: notificationPreferenceSlice,
   locationService: locationServiceSlice,
   tierListSliceSlice: tierListSliceSlice,
+  hostedGamesSlice: hostedGamesSlice,
 });
 
 const rootReducer = (state, action) => {

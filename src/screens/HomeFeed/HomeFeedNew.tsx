@@ -3,7 +3,7 @@ import { RefreshControl, ScrollView, View } from 'react-native';
 import { createStyles } from './styles';
 import TopBar from '@components/TopBar';
 import { navigate } from '@utils/navUtils';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
 import SignUpModal from '@components/SignUpModal';
@@ -41,6 +41,7 @@ import EventsTourney from '@screens/EventsTourney';
 import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import AdView from '@components/AdView';
+import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
 
 const HomeFeedNew = () => {
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
@@ -77,17 +78,28 @@ const HomeFeedNew = () => {
     view: pickupGameViewType.upcomingGames,
   };
 
+  const dispatch = useDispatch();
+  const { hostedGamesData } = useSelector(
+    (state: RootState) => state?.reducer?.hostedGamesSlice,
+  );
   useEffect(() => {
     clearScheduleData();
     if (!isGuestLogin && isFocused) {
       getStatus();
       getData();
       getPickupUpcomingGameData(upcomingPickupParams);
-      fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE, myPickupGames ? false : true);  // If myPickupGames is already fetched, do not show loader
+      fetchMyGames(
+        CountInt.count1,
+        BracketBuilderEnum.ACTIVE,
+        myPickupGames ? false : true,
+      ); // If myPickupGames is already fetched, do not show loader
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
       getUserDetailAPI();
     }
   }, [isFocused]);
+  useEffect(() => {
+    dispatch(getHostedGames());
+  }, []);
 
   useEffect(() => {
     setUserStatus(getStatusNameById(status));
@@ -197,13 +209,13 @@ const HomeFeedNew = () => {
   };
 
   const onRefresh = async () => {
-      setIsRefreshing(true);
-      getPickupUpcomingGameData(upcomingPickupParams);
-      fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE, false);
-      fetchPickupInvitations(CountInt.count1, CountInt.count10);
-      setTimeout(() => {
-        setIsRefreshing(false);
-      }, Timeout.timeout1Sec);
+    setIsRefreshing(true);
+    getPickupUpcomingGameData(upcomingPickupParams);
+    fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE, false);
+    fetchPickupInvitations(CountInt.count1, CountInt.count10);
+    setTimeout(() => {
+      setIsRefreshing(false);
+    }, Timeout.timeout1Sec);
   };
 
   const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
@@ -211,10 +223,7 @@ const HomeFeedNew = () => {
       <View style={styles.homeContainer}>
         <FreeGameView />
         <GameList />
-        <MyHostedGames
-          myPickupGames={myPickupGames}
-          loading={loading}
-        />
+        <MyHostedGames hostedGamesData={hostedGamesData} loading={loading} />
         <AdView imageStyle={globalStyles.homeBannerAd} />
         <AdvertiseView />
         <GamePendingInvites />
@@ -258,12 +267,12 @@ const HomeFeedNew = () => {
               showsVerticalScrollIndicator={false}
               // stickyHeaderIndices={[0]} // TODO: will enable if required
               refreshControl={
-                  <RefreshControl
-                    refreshing={isRefreshing}
-                    onRefresh={onRefresh}
-                    tintColor={theme.colors.loaderColor}
-                    colors={[theme.colors.loaderColor]}
-                  />
+                <RefreshControl
+                  refreshing={isRefreshing}
+                  onRefresh={onRefresh}
+                  tintColor={theme.colors.loaderColor}
+                  colors={[theme.colors.loaderColor]}
+                />
               }>
               {selectedTab === HomeFeedTabs.DEALS ||
               selectedTab === HomeFeedTabs.NEWS ||

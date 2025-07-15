@@ -2,11 +2,12 @@
 
 import { getData } from '@apis/Config/commonRequests';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
+import moment from 'moment';
 
-export const getHostedGameList = async () => {
-  const date = new Date();
+export const getHostedGamesApi = async () => {
+  const date = moment.utc().format('YYYY-MM-DDTHH:mm:ss[Z]');
   const response = await getData(
-    `${API_ENDPOINTS.HOSTED_GAME_REQUEST}${date}&page=1&limit=25`,
+    `${API_ENDPOINTS.HOSTED_GAME_REQUEST}${date}&page=1&limit=10`,
   );
   return response;
 };
