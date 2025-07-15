@@ -9,7 +9,6 @@ import {
   Flex,
   Timeout,
   Position,
-  Dimension,
   Width,
   PointValue,
   Opacity,
@@ -62,9 +61,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     selectedTabColor: {
       backgroundColor: theme.colors.primary,
-    },
-    tabColorWithBottomSheet:{
-     backgroundColor: theme.colors.background
     },
     focusedTab: {
       color: Color.white,

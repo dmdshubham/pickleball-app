@@ -17,6 +17,8 @@ import EmptyListComponent from '../components/EmptyComponent';
 import PhoneUser from '../components/PhoneUser';
 import PickleballUser from '../components/PickleballUser';
 import { InviteListProps } from './type';
+import { navigate } from '@utils/navUtils';
+import { GAME_PLAYER_EDIT } from '@constants/screens';
 
 const InviteList: React.FC<InviteListProps> = ({
   searchText,
@@ -26,18 +28,28 @@ const InviteList: React.FC<InviteListProps> = ({
   data,
   swipeableRefs,
   theme,
+  heading,
 }) => {
   const handleThreeDotPress = (uuid: string) => {
     swipeableRefs.current[uuid]?.openRight();
   };
 
-  const RightAction = (_prog: any, drag: any) => {
+  const handleEditTier = (item: any) => {
+    navigate(GAME_PLAYER_EDIT, {
+      heading: heading,
+      item: item,
+    });
+  };
+
+  const RightAction = (_prog: any, drag: any, item: any) => {
     const styleAnimation = useAnimatedStyle(() => ({
       transform: [{ translateX: drag.value + 160 }],
     }));
     return (
       <Reanimated.View style={[styleAnimation, styles.animatedContainer]}>
-        <TouchableOpacity onPress={() => {}} style={styles.deleteContainer}>
+        <TouchableOpacity
+          onPress={() => handleEditTier(item)}
+          style={styles.deleteContainer}>
           <EditOutlined
             width={Width.width24}
             height={Height.height24}
@@ -111,7 +123,9 @@ const InviteList: React.FC<InviteListProps> = ({
           friction={2}
           enableTrackpadTwoFingerGesture
           rightThreshold={40}
-          renderRightActions={RightAction}>
+          renderRightActions={(_prog: any, drag: any) =>
+            RightAction(_prog, drag, item)
+          }>
           {content}
         </ReanimatedSwipeable>
       </GestureHandlerRootView>

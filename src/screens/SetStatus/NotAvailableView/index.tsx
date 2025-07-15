@@ -1,14 +1,12 @@
 import NotPlaying from '@assets/images/notPlaying';
 import AdView from '@components/AdView';
-import { Color, Fonts, FontSizes, Height, Spacing } from '@constants/common';
-import { Labels } from '@constants/labels';
+import { Color, Fonts, FontSizes, } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import React from 'react';
 import { ScrollView, View } from 'react-native';
 import { styles } from './styles';
 import { NotAvailableViewProps } from './types';
 import Text from '@components/Text';
-import HomeAdBanner from '@screens/HomeFeed/HomeAdBanner';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
@@ -27,7 +25,7 @@ const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
           ]}
         />
         <View style={styles.addBanner}>
-          <HomeAdBanner />
+          <AdView imageStyle={globalStyles.homeBannerAd} />
         </View>
       </View>
     </ScrollView>

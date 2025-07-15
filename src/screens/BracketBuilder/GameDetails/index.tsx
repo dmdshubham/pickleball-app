@@ -98,6 +98,7 @@ import {
   gameDetailsAbsoluteOptions,
   ScoreCardCancelOptionData,
 } from '../../../data/DummyDataList';
+import globalStyles from '@styles/globalStyles';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -721,6 +722,7 @@ const GameDetails = () => {
                     if (!isGameCreated) {
                       _handleGoToGameDay();
                     } else {
+                      navigate(screens.ORGANIZE_PLAY_SETTING);
                     }
                   }}
                   activeOpacity={Opacity.opacity8}
@@ -760,9 +762,10 @@ const GameDetails = () => {
                   )}
                 </TouchableOpacity>
                 <AdView
-                  url={''}
-                  imageUrl={''}
-                  imageStyle={GameInfoStyles.adImg}
+                  imageStyle={[
+                    globalStyles.newsStripAd,
+                    globalStyles.marginTop16,
+                  ]}
                 />
                 <GameDetailsScheduleInfo
                   isFocused={isFocused}

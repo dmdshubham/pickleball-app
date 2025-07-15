@@ -45,25 +45,21 @@ const HomeFeed = () => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
-  const { themeMode, setThemeMode, theme } = useTheme();
+  const { theme } = useTheme();
 
   const styles = createStyles(theme);
 
   const { getUserDetailAPI } = useGetUserDetails();
   const { clearScheduleData } = useSchedule();
 
-  const role = useUserRole();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
-  const userProps = useUserTrackingProps();
-  const { fetchZones } = useGetZones();
 
   useEffect(() => {
     clearScheduleData();
     if (!isGuestLogin) {
       getStatus();
       getData(); // get availability
-      fetchZones();
     }
   }, []);
 
@@ -77,79 +73,6 @@ const HomeFeed = () => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
 
-  const tabItemPress = (itemName: string) => {
-    setTab(itemName);
-    amplitudeTrackEvent(`${itemName} clicked`, userProps, {
-      screenName: HOME_FEED,
-    });
-  };
-
-  const navigateMyAccount = () => {
-    if (checkSetStatus()) {
-      setShowGuestModal(true);
-    } else {
-      navigate(screen.USER_PROFILE_NAVIGATOR, {
-        screen: screen.USER_PROFILE,
-        params: {
-          userId: userData?.uuid,
-          userStatus,
-        },
-      });
-    }
-    amplitudeTrackEvent(amplitudeEvents.USER_PROFILE, userProps, {
-      screenName: screen.USER_PROFILE,
-    });
-  };
-
-  const checkSetStatus = () => {
-    return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
-  };
-
-  const renderHomeFeedTabs = () => {
-    switch (tabName) {
-      case 'Labels.homeFeed.Nearby':
-        return <NearbyTab isRefreshing={isRefreshing} />;
-      case 'Labels.homeFeed.News':
-        return <NewsTab isRefreshing={isRefreshing} />;
-      case 'Labels.homeFeed.Deals':
-        return <DealsTab isRefreshing={isRefreshing} />;
-      default:
-        return null;
-    }
-  };
-
-  const _handleBellPress = () => {
-    if (checkSetStatus()) {
-      setShowGuestModal(true);
-    } else {
-      navigate(screen.NOTIFICATIONS);
-      amplitudeTrackEvent(amplitudeEvents.NOTIFICATIONS_CLICK, userProps, {
-        screenName: screen.NOTIFICATIONS,
-        status: status,
-      });
-    }
-  };
-
-  const _handleChatPress = () => {
-    if (checkSetStatus()) {
-      setShowGuestModal(true);
-    } else {
-      navigate(screen.MESSAGE_FEED);
-    }
-  };
-
-  const shouldContentScroll = () => {
-    return true;
-  };
-
-  const onRefresh = async () => {
-    if (shouldContentScroll()) {
-      setIsRefreshing(true);
-      setTimeout(() => {
-        setIsRefreshing(false);
-      }, 1000);
-    }
-  };
 
   const RenderUI = () => {
     switch (true) {
@@ -159,46 +82,6 @@ const HomeFeed = () => {
         return (
           <HomeFeedNew />
         )
-        return (
-          <View>
-            <TopBar
-              title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
-              bellIconPress={_handleBellPress}
-              availabilityText={userStatus}
-              navigateToMyAccount={navigateMyAccount}
-              imageUrl={userData?.profile_image}
-              handleChatPress={_handleChatPress}
-            />
-            <ScrollView
-              style={globalStyles.flexGrow}
-              contentContainerStyle={styles.scrollContainerStyle}
-              showsVerticalScrollIndicator={false}
-              stickyHeaderIndices={[0]}
-              refreshControl={
-                shouldContentScroll() ? (
-                  <RefreshControl
-                    refreshing={isRefreshing}
-                    onRefresh={onRefresh}
-                    tintColor={Color.white}
-                    colors={[Color.white]}
-                  />
-                ) : null
-              }>
-              <View style={styles.headerStyle}>
-                <HomeHeader
-                  selectedTitle={tabName}
-                  tabSelectedItem={tabItemPress}
-                  tabHeaders={[
-                    'Labels.homeFeed.News',
-                    'Labels.homeFeed.Nearby',
-                    'Labels.homeFeed.Deals',
-                  ]}
-                />
-              </View>
-              {renderHomeFeedTabs()}
-            </ScrollView>
-          </View>
-        );
     }
   };
 

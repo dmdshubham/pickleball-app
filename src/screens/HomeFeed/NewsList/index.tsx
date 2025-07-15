@@ -1,5 +1,5 @@
 /* eslint-disable complexity */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, FlatList, Linking } from 'react-native';
 import { createStyles } from './styles';
 import ListItem from './ListItem/ListItem';
@@ -10,15 +10,13 @@ import { Labels } from '@constants/labels';
 import { alertBox, isValidUrl } from '@utils/commonUtils';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { useGetZones } from '@redux/hooks/useGetZones';
-import { removeadvertiseData } from '@redux/reducers/getAdvertiseSlice';
-import { useDispatch } from 'react-redux';
 import { PickleballCom } from '@assets/images';
 import { Links } from '@constants/links';
 import { dealHeader } from '../DealsListing';
 import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
-import { PointValue } from '@constants/common';
+import { NewsAdZoneId, PointValue } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import globalStyles from '@styles/globalStyles';
 
 const NewsList = ({ newsData, handleLoadMore }) => {
   const [listData, setListData] = useState(newsData);
@@ -28,6 +26,7 @@ const NewsList = ({ newsData, handleLoadMore }) => {
   const styles = createStyles(theme);
   const EventTourneyStyles = createStylesEvent(theme);
   const NewsAdRepeateCount = 3; // How many times we want to repeat the ad in the news feed.
+  const adRefs = useRef({});
 
   const openNewsDetails = item => {
     const link = item.detailsUrl;
@@ -44,6 +43,12 @@ const NewsList = ({ newsData, handleLoadMore }) => {
     });
   };
 
+  useEffect(() => {
+    setListData(oldNews => {
+      return [...oldNews, ...newsData];
+    });
+  }, []);
+
   // Repeat ad in list
   const lesserAdCheck = (index: number) => {
     if (index < newsFeedAds.length) {
@@ -54,12 +59,17 @@ const NewsList = ({ newsData, handleLoadMore }) => {
 
   const renderAdView = (index: number) => {
     const lessAdIndex = lesserAdCheck(index);
+    if (!adRefs.current[index]) {
+      adRefs.current[index] = React.createRef();
+    }
     return (
-      <AdView
-        url={newsFeedAds[lessAdIndex]?.redirect_url ?? ""}
-        imageUrl={newsFeedAds[lessAdIndex]?.image_url ?? ""}
-        imageStyle={styles.adImg}
-      />
+      <View ref={adRefs.current[index]} style={styles.topMargin}>
+        <AdView
+          zoneId={NewsAdZoneId}
+          imageStyle={globalStyles.newsStripAd}
+          adRef={adRefs.current[index]}
+        />
+      </View>
     );
   };
 
@@ -89,9 +99,7 @@ const NewsList = ({ newsData, handleLoadMore }) => {
           isLargeView={isLargeView(index)}
           onNewsPress={() => openNewsDetails(item)}
         />
-        {checkAdRendering(index)
-          ? renderAdView(index)
-          : null}
+        {checkAdRendering(index) ? renderAdView(index) : null}
         {/* <NewsVideoView
           item={{
             title: item.title,
@@ -100,6 +108,10 @@ const NewsList = ({ newsData, handleLoadMore }) => {
         /> */}
       </>
     );
+  };
+
+  const handleScroll = event => {
+    const offsetY = event.nativeEvent.contentOffset.y;
   };
 
   const openPickleballWeb = () => {
@@ -132,6 +144,7 @@ const NewsList = ({ newsData, handleLoadMore }) => {
       ListFooterComponent={<View style={styles.bottomHight} />}
       onEndReached={handleLoadMore}
       onEndReachedThreshold={PointValue.point8}
+      onScroll={handleScroll}
     />
   );
 };

@@ -37,7 +37,7 @@ export const LightTheme = {
     tabIconColor: Color.lightGray,
     deviderLine: Color.textLight,
     dimGray: Color.dimGray,
-    transparentBlack80Percent: Color.transparentBlack80Percent,
+    transparentBlack80Percent: Color.transparentLightWhite,
     arcticLime: Color.arcticLime,
     chineseText: Color.lightBlack,
     borderWhite: Color.iris,

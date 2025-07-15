@@ -316,7 +316,10 @@ const PlayerSearchModal = ({
       visible={isVisible}>
       {loading && (
         <View style={playerSearchModalStyles.absoluteView}>
-          <ActivityIndicator size={LoaderSize.Large} color={Color.white} />
+          <ActivityIndicator
+            size={LoaderSize.Large}
+            color={theme.colors.primary}
+          />
         </View>
       )}
       <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
@@ -331,6 +334,7 @@ const PlayerSearchModal = ({
               setSearchText('');
             }}
             buttonTitle="Buttons.CANCEL"
+            isSelected
           />
         )}
         <View style={playerSearchModalStyles.searchContainer}>

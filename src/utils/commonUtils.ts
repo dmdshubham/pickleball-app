@@ -1337,3 +1337,22 @@ export const isDateFuture = (date: string) => {
     return true;
   }
 };
+
+export const convertUTCtoTimezone = (timezone: any, time: string) => {
+  const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
+  const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} | ${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
+  return formatted;
+};
+
+export const convertTimezoneToUTCTime = (
+  date: string,
+  time: string,
+  timezone: string,
+) => {
+  const localTime = moment.tz(
+    `${date} ${time}`,
+    DateFormat.YYYY_DD_MMM_hh_mm_A,
+    timezone,
+  );
+  return localTime.utc().toISOString();
+};

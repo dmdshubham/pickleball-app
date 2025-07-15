@@ -52,7 +52,7 @@ import { BracketCourtTypeProps } from '@screens/BracketBuilder/types';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
 import { BracketBuilderEnum, CalendarGameType } from '@enums/ENUM';
 import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
-import moment from 'moment-timezone';
+import moment from 'moment';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import CommonAlertModal from '@components/CommonAlertModal';
@@ -76,7 +76,11 @@ import AddBirthday from '@screens/PersonalInfo/AddBirthday';
 import PluCircleIcon from '@assets/images/plusCircleIcon';
 import GameTimeComponent from './components/GameTimeComponent';
 import useGetRecentLocation from '@redux/hooks/useGetRecentLocation';
-import { isDateFuture, isDateValid } from '@utils/commonUtils';
+import {
+  convertTimezoneToUTCTime,
+  isDateFuture,
+  isDateValid,
+} from '@utils/commonUtils';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -310,15 +314,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     );
   };
 
-  const formatTime = (date: string, time: string, timezone: string) => {
-    const localTime = moment.tz(
-      `${date} ${time}`,
-      DateFormat.YYYY_DD_MMM_hh_mm_A,
-      timezone,
-    );
-    return localTime.utc().toISOString();
-  };
-
   const onClickNext = async (apiType: string) => {
     const hour = parseInt(selectedHour, CountInt.count10);
     const minute = parseInt(selectedMinute, CountInt.count10);
@@ -361,14 +356,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     const data = {
       name: eventName,
       max_players: maxPlayer != '' ? parseInt(maxPlayer) : -1,
-      date_time_start: formatTime(
+      date_time_start: convertTimezoneToUTCTime(
         selectedDate,
         selectedStartTime,
         timezoneIdentifier,
       ),
       repeated: repeatValue,
       end_repeated: repeatEndValue,
-      end_repeated_time: formatTime(
+      end_repeated_time: convertTimezoneToUTCTime(
         selectedEndRepeatDate,
         selectedEndRepeatTime,
         timezoneIdentifier,

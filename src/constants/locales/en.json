@@ -159,7 +159,9 @@
     "ENTER_ADDRESS2": "enter address 2",
     "ENTER_STATE": "enter state",
     "ENTER_CITY": "enter city",
-    "ENTER_ZIP": "enter zip"
+    "ENTER_ZIP": "enter zip",
+    "ENTER_LAST_NAME_FORM": "enter last name",
+    "ENTER_PHONE_FORM": "Phone"
   },
 
   "Labels": {
@@ -308,7 +310,8 @@
       "postal": "Postal",
       "selfRating": "Self Rating",
       "ShowLastNamePublic": "Show full last name to public",
-      "ID": "ID"
+      "ID": "ID",
+      "status": "Status"
     },
     "ratings": {
       "Rating_Header": "Connect \nGame Maker to \nDUPR",
@@ -985,6 +988,10 @@
       "setPrivate": "Set private",
       "countDuprRating": "Count in DUPR Ratings",
       "duprCountMatch": "DUPR counting matches",
+      "sendInvitationVia": "Send invitation via:",
+      "editPlayer": "Edit Player",
+      "playerInfo": "Player Information",
+      "invitePlayerManually": "Invite player manually",
       "gender": "Gender",
       "from": "From",
       "to": "To",
@@ -1210,12 +1217,15 @@
       "twoPlayerRequired": "Each court must have 2 players for this game.",
       "tierNumber": "Tier {{tierNumber}}",
       "addPlayers": "Add players +",
+      "invitePlayerManually": "Invite Player Manually",
       "noPlayersFound": "No Invited Players for this Tier yet.",
       "playerList": "Player list",
       "createOrganizedPlay": "Create Organized Play",
       "goToMatchesDescription": "Players, teams, and stats for all matches played 🏆",
       "createOrganizedPlayDescription": "Take your Playing list and create a scramble, round robin, King of the Court, or DUPR Rating Session.🏆'",
       "noPlayersFoundForYouYet": "No players found for you yet."
+      "detailsOrganizedPlay": "Enter the details of your organized play.",
+      "bracketFormat": "Bracket Format"
     },
     "toast": {
       "success": "Success",

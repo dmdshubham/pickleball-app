@@ -1,0 +1,310 @@
+import { ScrollView, View } from 'react-native';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { createStyles } from './styles';
+import Header from '@components/Header';
+import { goBack } from '@utils/navUtils';
+import Text from '@components/Text';
+import {
+  ButtonRole,
+  Color,
+  CountInt,
+  Fonts,
+  FontSizes,
+  Opacity,
+  Percentages,
+  TimeInSeconds,
+  ToastEnumType,
+} from '@constants/common';
+import Button from '@components/Button';
+import { useRoute } from '@react-navigation/native';
+import { useEffect, useState } from 'react';
+import InputBox from '@screens/HomeFeed/YourProfile/PersonalDetails/InputBox';
+import { regex } from '@utils/commonUtils';
+import globalStyles from '@styles/globalStyles';
+import InputPhone from '@screens/HomeFeed/YourProfile/PersonalDetails/InputPhone';
+import { CountryCodeListProps } from '@types/common';
+import { useAuth } from '@redux/hooks/useAuth';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { t } from 'i18next';
+import CustomeDropDown from '@components/CustomeDropDown';
+import { statusList } from '../../../data/DummyDataList';
+
+const ExistEditPlayer = () => {
+  const route = useRoute();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const { item = null } = route.params as {
+    item: any;
+  };
+
+  const [firstName, setFirstName] = useState<string>('');
+  const [lastName, setLastName] = useState<string>('');
+  const [email, setEmail] = useState<string>('');
+  const [phone, setPhone] = useState<string>('');
+  const [status, setStatus] = useState<string>('');
+  const [isEditable, setIsEditable] = useState<boolean>(true);
+  const [selectedCountry, setSelectedCountry] =
+    useState<CountryCodeListProps | null>(null);
+  const [countryCode, setCountryCode] = useState(null);
+  const [firstNameError, setFirstNameError] = useState('');
+  const [lastNameError, setLastNameError] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [phoneError, setPhoneError] = useState('');
+
+  useEffect(() => {
+    if (!item) {
+      return;
+    }
+    setFirstName(item.first_name || '');
+    setLastName(item.last_name || '');
+    setEmail(item.email || '');
+    setPhone(item.phone || '');
+    setStatus(item.status || '');
+  }, [item]);
+
+  const checkValidField = () => {
+    const completeAllFields = () => {
+      ShowGlobalToast(
+        'InputFieldError.ENTER_ALL_REQUIRED_FIELDS',
+        ToastEnumType.error,
+        TimeInSeconds.TIME_1000,
+        ToastEnumType.modal,
+      );
+    };
+
+    switch (true) {
+      case firstName?.trim() === '':
+        setFirstNameError('InputFieldError.EMPTY_NAME');
+        completeAllFields();
+        break;
+      case firstName?.length < CountInt.count3:
+        setFirstNameError('InputFieldError.VALID_FIRST_NAME');
+        completeAllFields();
+        break;
+      case lastName?.trim() === '':
+        setLastNameError('InputFieldError.EMPTY_SURNAME');
+        completeAllFields();
+        break;
+      case lastName?.length < CountInt.count3:
+        setLastNameError('InputFieldError.VALID_LAST_NAME');
+        completeAllFields();
+        break;
+      default:
+        handleContinue();
+    }
+  };
+
+  const { CountryCodeList, fetchCountryCodeList } = useAuth();
+  const { userData } = useGetUserDetails();
+  useEffect(() => {
+    fetchCountryCodeList();
+  }, []);
+
+  useEffect(() => {
+    if (!CountryCodeList?.length) {
+      return;
+    }
+    const countryCodeList = [];
+    let isUserCountrySet = false;
+    CountryCodeList?.forEach(code => {
+      const label = `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`;
+      const value = label;
+      countryCodeList?.push({
+        id: Number(code?.id),
+        label,
+        value,
+      });
+      if (
+        userData?.phone_country_id === Number(code?.id) &&
+        !isUserCountrySet
+      ) {
+        setSelectedCountry(label);
+        isUserCountrySet = true;
+      }
+    });
+
+    if (!isUserCountrySet) {
+      const locale = Intl.DateTimeFormat().resolvedOptions().locale;
+      const country = locale.split('-')[1];
+      const usaCode = CountryCodeList.find(
+        c => c?.abbreviation_2_digit === country,
+      );
+      if (usaCode) {
+        const fallbackLabel = `${usaCode.abbreviation_2_digit} ${usaCode.international_country_calling_code}`;
+        setSelectedCountry(fallbackLabel);
+      }
+    }
+
+    setCountryCode(countryCodeList);
+  }, [CountryCodeList, userData]);
+
+  const handleContinue = () => {};
+
+  return (
+    <CommonSafeAreaView style={styles.safeAreaStyles}>
+      {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
+      <Header
+        title={'Buttons.BACK'}
+        titleStyle={styles.headerTitleStyle}
+        goBack={goBack}
+      />
+      <ScrollView>
+        <View style={styles.parentContainerStyle}>
+          <Text
+            fontFamily={Fonts.workSansSemiBold}
+            fontSize={FontSizes.fontMedium3}
+            content={'Labels.scramble.playerInfo'}
+            style={[styles.eventNametext, styles.marginBottomSmall]}
+          />
+          <View style={globalStyles.marginBottom18} />
+          {isEditable ? (
+            <InputBox
+              value={firstName?.replace(regex.removeSpaces, '')}
+              onChangeText={text => {
+                setFirstNameError('');
+                setFirstName(text);
+              }}
+              placeholder={'Placeholders.ENTER_FIRST_NAME'}
+              label={t('Labels.onboarding.firstName') + '*'}
+              maxLength={CountInt.count20}
+              error={firstNameError}
+            />
+          ) : (
+            <>
+              <Text
+                content={t('Labels.onboarding.firstName') + '*'}
+                style={globalStyles.header2}
+              />
+              <View style={styles.marginBottomSmall} />
+              <Text
+                content={
+                  firstName ? firstName?.replace(regex.removeSpaces, '') : '--'
+                }
+                style={[styles.placeholderStyle, { color: theme.colors.text }]}
+              />
+              <View style={styles.marginBottomSmall} />
+            </>
+          )}
+          <View style={globalStyles.marginBottom8} />
+          {isEditable ? (
+            <InputBox
+              value={lastName?.replace(regex.removeSpaces, '')}
+              onChangeText={text => {
+                setLastNameError('');
+                setLastName(text);
+              }}
+              placeholder={'Placeholders.ENTER_LAST_NAME_FORM'}
+              label={t('Labels.onboarding.lastName') + '*'}
+              maxLength={CountInt.count20}
+              error={lastNameError}
+            />
+          ) : (
+            <>
+              <Text
+                content={t('Labels.onboarding.lastName') + '*'}
+                style={globalStyles.header2}
+              />
+              <View style={styles.marginBottomSmall} />
+              <Text
+                content={
+                  lastName ? lastName?.replace(regex.removeSpaces, '') : '--'
+                }
+                style={[styles.placeholderStyle, { color: theme.colors.text }]}
+              />
+              <View style={styles.marginBottomSmall} />
+            </>
+          )}
+          <View style={styles.marginBottomSmall} />
+          {isEditable ? (
+            <InputBox
+              value={email}
+              onChangeText={text => {
+                setEmailError('');
+                setEmail(text);
+              }}
+              placeholder={'Placeholders.ENTER_EMAIL'}
+              label={'Labels.myAccount.emailAddress'}
+              error={emailError}
+            />
+          ) : (
+            <>
+              <Text
+                content={'Labels.myAccount.emailAddress'}
+                style={globalStyles.header2}
+              />
+              <View style={styles.marginBottomSmall} />
+              <Text
+                content={email ? email : '--'}
+                style={[styles.placeholderStyle, { color: theme.colors.text }]}
+              />
+              <View style={styles.marginBottomSmall} />
+            </>
+          )}
+          <View style={styles.marginBottomSmall} />
+          <Text
+            content={'Placeholders.ENTER_PHONE_FORM'}
+            style={globalStyles.header2}
+          />
+          {isEditable ? (
+            <InputPhone
+              selectedCountry={selectedCountry}
+              phoneNumberVal={phone}
+              setPhoneNumberVal={text => {
+                setPhoneError('');
+                setPhone(text);
+              }}
+              countryCode={countryCode}
+              setSelectedCountry={setSelectedCountry}
+              error={phoneError}
+            />
+          ) : (
+            <>
+              <Text
+                content={phone ? `${countryCode} ${phone}` : '--'}
+                style={[styles.placeholderStyle, { color: theme.colors.text }]}
+              />
+              <View style={styles.marginBottomSmall} />
+            </>
+          )}
+          <Text
+            content={'Labels.onboarding.status'}
+            style={globalStyles.header2}
+          />
+          <View style={globalStyles.marginBottom18} />
+          <CustomeDropDown
+            data={statusList}
+            value={status}
+            setValue={setStatus}
+            placeholder={t('Labels.scramble.select')}
+            dropDownStyle={styles.dropDownStyle}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.placeholderStyle}
+          />
+        </View>
+      </ScrollView>
+      <View style={styles.bottomButtonsWrapper}>
+        <Button
+          width={Percentages.percent48}
+          color={Color.white}
+          title={'Buttons.CANCEL'}
+          titleStyle={[styles.buttonText, { color: theme.colors.text }]}
+          role={ButtonRole.transparentContainerYellow}
+          onPress={goBack}
+          activeOpacity={Opacity.opacity8}
+        />
+        <Button
+          activeOpacity={Opacity.opacity7}
+          width={Percentages.percent48}
+          onPress={checkValidField}
+          role={ButtonRole.primary}
+          title={'Buttons.SAVE'}
+          titleStyle={styles.buttonText}
+        />
+      </View>
+    </CommonSafeAreaView>
+  );
+};
+
+export default ExistEditPlayer;
