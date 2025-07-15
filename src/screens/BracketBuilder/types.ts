@@ -636,3 +636,15 @@ export interface AddTimeInviteProps {
   tier_id: Number;
   invitation_window: Number;
 }
+
+export interface OrganizeSettingData {
+  uuid: string;
+  pickup_game_uuid: string;
+  bracket_format_id: number;
+  game_format_id: number;
+  format_id: number;
+  score_format_id: number;
+  playoff_format: boolean;
+  allow_players_to_invite_others: boolean;
+  count_in_dupr_ratings: boolean;
+}

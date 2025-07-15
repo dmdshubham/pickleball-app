@@ -163,6 +163,7 @@ const API_ENDPOINTS = {
   LAST_KOTC_DELETE: `${PICKUP_GAME_ENDPOINT}/matches/last-round-KOTC`,
   OPT_OUT_FROM_MATCH: `${PICKUP_GAME_ENDPOINT}/pool/opt-out-player`,
   GET_RECENT_LOCATION: `${PICKUP_GAME_ENDPOINT}/organised-pickup-locations`,
+  CREATE_ORGANIZE_SETTING: `${PICKUP_GAME_ENDPOINT}/game-day/organized-fields/`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

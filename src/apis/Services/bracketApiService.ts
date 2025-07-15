@@ -26,6 +26,7 @@ import {
   RecordGameUpdateMatchScoreParams,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
+import { OrganizeSettingData } from '@screens/BracketBuilder/types';
 
 export const createNewPickupGame = async (param: NewPickupGameDetailsTypes) => {
   const response = await postData(API_ENDPOINTS.CREATE_PICKUP_GAMES, param);
@@ -393,5 +394,16 @@ export const optOutMatchBenchPlayer = async (apiParams: OptOutBodyTypes) => {
 
 export const getRecentLocationCall = async () => {
   const response = await getData(API_ENDPOINTS.GET_RECENT_LOCATION);
+  return response;
+};
+
+export const organizeSettingApi = async (
+  id: string,
+  apiParams: OrganizeSettingData,
+) => {
+  const response = await patchData(
+    API_ENDPOINTS.CREATE_ORGANIZE_SETTING + id,
+    apiParams,
+  );
   return response;
 };
