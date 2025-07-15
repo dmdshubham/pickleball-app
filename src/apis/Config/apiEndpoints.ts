@@ -86,6 +86,7 @@ const API_ENDPOINTS = {
   REMOVE_GAME_PLAYER: '/player/', //  games/{game id}/player/{user-uuid}
   PICKUP_GAME_REQUEST_ACCEPT: 'invitation/accepted',
   PICKUP_GAME_REQUEST_REJECT: 'invitation/deleted',
+  HOSTED_GAME_REQUEST: 'v1/pickup-games/hosted',
 
   // Group Endpoints :
   UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,

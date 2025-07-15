@@ -5,7 +5,7 @@ import { getMyPickupGameCall } from '@apis/Services/bracketApiService';
 import { MyPickupGamesResponseType } from '@screens/BracketBuilder/types';
 import { CountInt } from '@constants/common';
 
-const useGetMyPickupGames = () => {
+const useGetMyPickupGames = (isShowhostedGames: boolean) => {
   const [myPickupGames, setMyPickupGames] =
     useState<MyPickupGamesResponseType | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -23,15 +23,25 @@ const useGetMyPickupGames = () => {
     try {
       const response = await getMyPickupGameCall(currentPage, gameListType);
       const isFirstPage = currentPage === CountInt.count1;
+      if (isShowhostedGames) {
+        const filteredData = response.data.filter(item => item?.is_organizer);
 
-      setMyPickupGames(prevData => ({
-        ...response,
-        data: isFirstPage
-          ? response?.data
-          : [...(prevData?.data || []), ...response?.data],
-      }));
+        setMyPickupGames(prevData => ({
+          ...response,
+          data: isFirstPage
+            ? filteredData
+            : [...(prevData?.data || []), ...filteredData],
+        }));
+      } else {
+        setMyPickupGames(prevData => ({
+          ...response,
+          data: isFirstPage
+            ? response?.data
+            : [...(prevData?.data || []), ...response?.data],
+        }));
 
-      setHasMoreData(currentPage < response?.total_pages);
+        setHasMoreData(currentPage < response?.total_pages);
+      }
     } catch (err) {
       sentryCaptureException(err, sentryEvents.GET_MY_PICKUP_GAMES);
     } finally {
