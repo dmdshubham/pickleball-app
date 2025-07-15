@@ -2354,8 +2354,9 @@ export const gameInviteTabs = [
   { id: 1, label: 'Selected', route: 'Selected' },
   { id: 2, label: 'Pickleball.com', route: 'Pickleball.com' },
   { id: 3, label: 'Phone', route: 'Phone' },
-  { id: 4, label: 'Friends', route: 'Friends' },
-  { id: 5, label: 'Private Groups', route: 'Private Groups' },
+  { id: 4, label: 'Frequent Players', route: 'Frequent Players' },
+  { id: 5, label: 'Friends', route: 'Friends' },
+  { id: 6, label: 'Private Groups', route: 'Private Groups' },
 ];
 
 export const hoursData = Array.from({ length: 72 }, (_, i) => {

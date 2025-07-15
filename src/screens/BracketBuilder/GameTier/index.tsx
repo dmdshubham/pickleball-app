@@ -89,7 +89,22 @@ const GameTier = ({ route }) => {
           <FlatList
             data={getList()}
             renderItem={({ item }) => {
-              if (item?.tier_id === 1 || item?.tier_id === getList().length) {
+              const parts = [];
+              if (item?.num_of_groups > CountInt.count0) {
+                parts.push(
+                  `${item?.num_of_groups} ${t('Labels.gameScreen.privateGroups')}`,
+                );
+              }
+              if (item?.num_of_members > CountInt.count0) {
+                parts.push(
+                  `${item?.num_of_members} ${t('Labels.gameScreen.players')}`,
+                );
+              }
+              const numOfGroupsAndMembers = parts.join(' | ');
+              if (
+                item?.tier_id === CountInt.count1 ||
+                item?.tier_id === getList().length
+              ) {
                 return (
                   <TierInviteCard
                     tierNumber={item?.tier_id}
@@ -98,7 +113,7 @@ const GameTier = ({ route }) => {
                     }
                     onPressInviteTime={() => handleInviteTime(item?.tier_id)}
                     isMultipleButtons={false}
-                    numOfGroupsAndMembers={`${item?.num_of_groups} ${t('Labels.gameScreen.privateGroups')} | ${item?.num_of_members} ${t('Labels.gameScreen.players')}`}
+                    numOfGroupsAndMembers={numOfGroupsAndMembers}
                     withIcon={false}
                   />
                 );
@@ -110,8 +125,12 @@ const GameTier = ({ route }) => {
                       handleManageInvites(item?.tier_id)
                     }
                     onPressInviteTime={() => handleInviteTime(item?.tier_id)}
-                    timeToStart={convertSeconds(item?.invitation_window)} //"2 hours 30 minutes Prior to Start"
-                    numOfGroupsAndMembers={`${item?.num_of_groups} ${t('Labels.gameScreen.privateGroups')} | ${item?.num_of_members} ${t('Labels.gameScreen.players')}`}
+                    timeToStart={convertSeconds(item?.invitation_window)}
+                    numOfGroupsAndMembers={numOfGroupsAndMembers}
+                    isMultipleButtons={
+                      item?.num_of_groups > CountInt.count0 ||
+                      item?.num_of_members > CountInt.count0
+                    }
                   />
                 );
               }
