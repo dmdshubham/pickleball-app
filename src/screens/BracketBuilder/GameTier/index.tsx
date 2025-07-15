@@ -110,8 +110,11 @@ const GameTier = ({ route }) => {
                       handleManageInvites(item?.tier_id)
                     }
                     onPressInviteTime={() => handleInviteTime(item?.tier_id)}
-                    timeToStart={convertSeconds(item?.invitation_window)} //"2 hours 30 minutes Prior to Start"
+                    timeToStart={`${convertSeconds(item?.invitation_window)} Prior to Start`} //"2 hours 30 minutes Prior to Start"
                     numOfGroupsAndMembers={`${item?.num_of_groups} ${t('Labels.gameScreen.privateGroups')} | ${item?.num_of_members} ${t('Labels.gameScreen.players')}`}
+                    isShowInviteTimeButton={
+                      item?.num_of_groups > 0 || item?.num_of_members > 0
+                    }
                   />
                 );
               }

@@ -23,6 +23,7 @@ interface TierInviteCardProps {
   isMultipleButtons?: boolean;
   onPressManageInvites: () => void;
   onPressInviteTime?: () => void;
+  isShowInviteTimeButton?: boolean;
 }
 
 const TierInviteCard = ({
@@ -33,9 +34,11 @@ const TierInviteCard = ({
   isMultipleButtons = true,
   onPressInviteTime,
   onPressManageInvites,
+  isShowInviteTimeButton,
 }: TierInviteCardProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
+
   return (
     <View style={styles.inviteCardContainer}>
       <Text
@@ -69,9 +72,11 @@ const TierInviteCard = ({
       )}
       <View
         style={
-          isMultipleButtons ? styles.buttonWrapper : styles.buttonContainer
+          isMultipleButtons && isShowInviteTimeButton
+            ? styles.buttonWrapper
+            : styles.buttonContainer
         }>
-        {isMultipleButtons && (
+        {isMultipleButtons && isShowInviteTimeButton && (
           <Button
             activeOpacity={Opacity.opacity7}
             width={Percentages.percent48}
@@ -85,7 +90,9 @@ const TierInviteCard = ({
         <Button
           activeOpacity={Opacity.opacity7}
           width={
-            isMultipleButtons ? Percentages.percent48 : Percentages.hundred
+            isMultipleButtons && isShowInviteTimeButton
+              ? Percentages.percent48
+              : Percentages.hundred
           }
           onPress={onPressManageInvites}
           role={ButtonRole.primary}
