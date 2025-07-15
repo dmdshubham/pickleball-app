@@ -24,10 +24,11 @@ import { errorMessage } from '@constants/errorMessage';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import EditableScoreCard from '../components/EditableScoreCard';
-import { styles } from './styles';
+import { createRecordGameScoreStyles } from './styles';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { RecordGameMatchUpdateScoreParams } from '../types';
 import { useRecordGames } from '@redux/hooks/useRecordGames';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 type UpdateRecordMatchScoreRouteProp = RouteProp<
   RootStackParamList,
@@ -39,6 +40,8 @@ const UpdateRecordGameScore = () => {
   const route = useRoute<UpdateRecordMatchScoreRouteProp>();
   const { dispatch, updateRecordResultMatchScore } = useRecordGames();
   const { matchInfo, gameType } = route.params;
+  const {theme} = useTheme();
+  const styles = createRecordGameScoreStyles(theme)
 
   const {
     getScoreFormatsList,
@@ -215,7 +218,6 @@ const UpdateRecordGameScore = () => {
                   activeOpacity={Opacity.opacity7}
                   width={Percentages.percent48}
                   role={ButtonRole.transparentContainerYellow}
-                  color={Color.white}
                   title="Buttons.CANCEL"
                 />
                 <Button
@@ -224,7 +226,6 @@ const UpdateRecordGameScore = () => {
                   activeOpacity={Opacity.opacity7}
                   role={isButtonDisabled ? ButtonRole.default : ButtonRole.primary}
                   width={Percentages.percent48}
-                  color={Color.black}
                   title="Buttons.SAVE"
                 />
               </View>

@@ -488,13 +488,13 @@ export const convertSeconds = (totalSeconds: number) => {
     return `${minutes} minutes ${seconds} seconds`;
   }
   if (minutes <= 0) {
-    return `${hours}hours ${seconds}seconds`;
+    return `${hours} hours ${seconds} seconds`;
   }
   if (seconds <= 0) {
-    return `${hours}hours ${minutes}minutes`;
+    return `${hours} hours ${minutes} minutes`;
   }
 
-  return `${hours}hours ${minutes}minutes ${seconds}seconds`;
+  return `${hours} hours ${minutes} minutes ${seconds} seconds`;
 };
 
 // Returns full url of Assets, assetId can be a CMS ID

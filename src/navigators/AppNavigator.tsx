@@ -76,8 +76,12 @@ import Notifications from '@screens/Notifications';
 import NotificationsSettings from '@screens/Notifications/NotificationSettings';
 import GameTier from '@screens/BracketBuilder/GameTier';
 import GameTierEdit from '@screens/BracketBuilder/GameTierEdit';
+import GameEditPlayer from '@screens/BracketBuilder/GameEditPlayer';
+import GameInvitePlayer from '@screens/BracketBuilder/GameInvitePlayer';
 import GamePendingInvites from '@screens/HomeFeed/GamePendingInvites';
 import ManageInvites from '@screens/BracketBuilder/Invite/ManageInvites';
+import OrganizePlaySetting from '@screens/BracketBuilder/OrganizePlaySetting';
+import ExistEditPlayer from '@screens/BracketBuilder/ExistEditPlayer';
 
 const AppStack = createStackNavigator();
 
@@ -307,6 +311,18 @@ const AppNavigator = () => {
       <AppStack.Screen name={screens.GAME_TIER} component={GameTier} />
       <AppStack.Screen name={screens.GAME_TIER_EDIT} component={GameTierEdit} />
       <AppStack.Screen
+        name={screens.GAME_PLAYER_EDIT}
+        component={GameEditPlayer}
+      />
+      <AppStack.Screen
+        name={screens.EXIST_PLAYER_EDIT}
+        component={ExistEditPlayer}
+      />
+      <AppStack.Screen
+        name={screens.GAME_INVITE_PLAYER}
+        component={GameInvitePlayer}
+      />
+      <AppStack.Screen
         name={screens.THREE_DAY_SCHEDULE}
         component={GamePendingInvites}
       />
@@ -317,6 +333,10 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.PENDING_GAME_INVITES}
         component={GamePendingInvites}
+      />
+      <AppStack.Screen
+        name={screens.ORGANIZE_PLAY_SETTING}
+        component={OrganizePlaySetting}
       />
     </AppStack.Navigator>
   );

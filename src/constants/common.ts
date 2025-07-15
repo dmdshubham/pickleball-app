@@ -759,6 +759,7 @@ export enum SliceNames {
   locationService = 'locationService',
   getTierList = 'getTierList',
   getHostedGames = 'getHostedGames',
+  addTimeInvite = 'addTimeInvite',
 }
 
 export enum GameType {

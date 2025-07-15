@@ -627,7 +627,7 @@ export const createEditableScoreCardStyles = (
     },
     bestOfPickerButton: {
       borderWidth: BorderWidth.small1,
-      borderColor: Color.arcticLime,
+      borderColor: theme.colors.primary,
       height: null,
       paddingHorizontal: Spacing.large2,
       paddingVertical: rw(Spacing.small2),
@@ -635,7 +635,7 @@ export const createEditableScoreCardStyles = (
       width: Percentages.percent65,
       alignSelf: Alignment.center,
       borderRadius: BorderRadius.medium4,
-      borderBottomColor: Color.arcticLime,
+      borderBottomColor: theme.colors.primary,
     },
     bestOfPickerButtonText: {
       marginRight: rw(Spacing.medium1),
@@ -860,15 +860,8 @@ export const createPlayerSearchModalStyles = (
       fontWeight: FontWeight.medium,
       fontFamily: Fonts.workSansMedium,
     },
-    searchContainer: {
-      height: Dimension.xLarge1,
-      flexDirection: FlexDirection.row,
-      alignItems: Alignment.center,
-      paddingHorizontal: Spacing.medium2,
-    },
     friendsContainer: {
       paddingHorizontal: Spacing.large2,
-      marginVertical: Spacing.medium3,
       flex: Dimension.xxxxSmall2,
       flexDirection: FlexDirection.column,
       justifyContent: Alignment.space_between,
@@ -1006,6 +999,17 @@ export const createPlayerSearchModalStyles = (
       alignItems: Alignment.center,
       backgroundColor: theme.colors.transparentBlack80Percent,
       zIndex: CountInt.count1,
+    },
+    searchContainer: {
+      paddingHorizontal: Spacing.medium4,
+      borderRadius: Spacing.medium2,
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.borderLine,
+      height: Spacing.xxxLarge3,
+      alignItems: Alignment.center,
+      marginTop: Spacing.small3,
     },
   });
 
