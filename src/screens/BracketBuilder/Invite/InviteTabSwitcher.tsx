@@ -6,6 +6,7 @@ import InvitePlayers from './Players';
 import { CountInt } from '@constants/common';
 import InvitePhone from './Phone';
 import InviteSelected from './Selected';
+import EmptyListComponent from './components/EmptyComponent';
 
 export interface InviteTabSwitcherProps {
   selectedTab: string;
@@ -37,10 +38,15 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
       );
     case String(CountInt.count4):
       return (
-        <InviteFriends userId={userId} gameId={gameId} gameDayId={gameDayId} />
+        <EmptyListComponent text={'Labels.brackets.noPlayersFoundForYouYet'} />
       );
 
     case String(CountInt.count5):
+      return (
+        <InviteFriends userId={userId} gameId={gameId} gameDayId={gameDayId} />
+      );
+
+    case String(CountInt.count6):
       return (
         <InviteGroups userId={userId} gameId={gameId} gameDayId={gameDayId} />
       );

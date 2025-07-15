@@ -23,6 +23,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     container: {
       flex: Spacing.xSmall1,
+      paddingRight: Spacing.medium3,
     },
     searchContainer: {
       paddingHorizontal: Spacing.medium4,
@@ -34,8 +35,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderColor: theme.colors.borderLine,
       height: Spacing.xxxLarge3,
       alignItems: Alignment.center,
-      marginTop: Spacing.small3,
       marginBottom: Spacing.medium1,
+      marginTop: Spacing.small3,
     },
     inputContainer: {
       width: Percentages.percent80,

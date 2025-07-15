@@ -67,14 +67,10 @@ const InvitePlayers: React.FC<InviteProps> = ({
 
   const [isNoApiCall, setIsNoApiCall] = useState(false);
   const [rerenderFlag, setRerenderFlag] = useState(false);
-  const [selectedFriends, setSelectedFriends] = useState<string[]>([]);
 
-  // const { theme } = useTheme();
-  // const styles = playerSearchModalStyles(theme);
   const { theme } = useTheme();
   const friendListStyles = createStyles(theme);
   const [selectedPlayers, setSelectedPlayers] = useState<string[]>([]);
-
   const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
 
   useEffect(() => {
@@ -253,7 +249,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
           uri: item?.profile_image,
         }
       : CHAT_USER_DEFAULT_PIC;
-    const isChecked = selectedFriends.includes(item?.uuid);
+    const isChecked = selectedPlayers.includes(item?.uuid);
     return (
       <PickleballUser
         profileUrl={profileUrl}
