@@ -29,6 +29,7 @@ const API_ERROR_RESPONSE = {
   SCHEDULE_ERROR: 'Error fetching schedule',
   ERROR_OPEN_URL: "Don't know how to open this URL: ",
   RECENT_LOCATION_ERROR: 'Error recent location',
+  POST_CREATE_ORGANIZE_SETTINGS: 'Error on create organize play settings',
 };
 
 const API_RESPONSE = {

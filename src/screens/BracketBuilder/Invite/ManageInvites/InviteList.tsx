@@ -1,24 +1,24 @@
 /* eslint-disable indent */
-import React from 'react';
-import { View, FlatList, TouchableOpacity } from 'react-native';
-import { TextInput } from 'react-native-gesture-handler';
-import {
-  CrossIcon,
-  Search,
-  CHAT_USER_DEFAULT_PIC,
-  DeleteTrashIcon,
-  ProfileEdit,
-} from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC, CrossIcon, Search } from '@assets/images';
+import { DeleteOutlined } from '@assets/images/deleteOurlined';
+import { EditOutlined } from '@assets/images/editOutlined';
 import { Color, Dimension, Height, Length, Width } from '@constants/common';
-import PickleballUser from '../components/PickleballUser';
-import PhoneUser from '../components/PhoneUser';
+import { MANAGE_INVITES_TABS } from '@constants/enum';
+import { t } from 'i18next';
+import React from 'react';
+import { FlatList, TouchableOpacity, View } from 'react-native';
+import {
+  GestureHandlerRootView,
+  TextInput,
+} from 'react-native-gesture-handler';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import Reanimated, { useAnimatedStyle } from 'react-native-reanimated';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { t } from 'i18next';
-import { InviteListProps } from './type';
-import { MANAGE_INVITES_TABS } from '@constants/enum';
 import EmptyListComponent from '../components/EmptyComponent';
+import PhoneUser from '../components/PhoneUser';
+import PickleballUser from '../components/PickleballUser';
+import { InviteListProps } from './type';
+import { navigate } from '@utils/navUtils';
+import { GAME_PLAYER_EDIT } from '@constants/screens';
 
 const InviteList: React.FC<InviteListProps> = ({
   searchText,
@@ -28,29 +28,39 @@ const InviteList: React.FC<InviteListProps> = ({
   data,
   swipeableRefs,
   theme,
+  heading,
 }) => {
   const handleThreeDotPress = (uuid: string) => {
     swipeableRefs.current[uuid]?.openRight();
   };
 
-  const RightAction = (_prog: any, drag: any) => {
+  const handleEditTier = (item: any) => {
+    navigate(GAME_PLAYER_EDIT, {
+      heading: heading,
+      item: item,
+    });
+  };
+
+  const RightAction = (_prog: any, drag: any, item: any) => {
     const styleAnimation = useAnimatedStyle(() => ({
       transform: [{ translateX: drag.value + 160 }],
     }));
     return (
       <Reanimated.View style={[styleAnimation, styles.animatedContainer]}>
-        <TouchableOpacity onPress={() => {}} style={styles.deleteContainer}>
-          <DeleteTrashIcon
-            width={Width.width24}
-            height={Height.height24}
-            pathFill={Color.swipeRed}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => {}} style={styles.editContainer}>
-          <ProfileEdit
+        <TouchableOpacity
+          onPress={() => handleEditTier(item)}
+          style={styles.deleteContainer}>
+          <EditOutlined
             width={Width.width24}
             height={Height.height24}
             color={theme.colors.primary}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => {}} style={styles.editContainer}>
+          <DeleteOutlined
+            width={Width.width24}
+            height={Height.height24}
+            pathFill={Color.swipeRed}
           />
         </TouchableOpacity>
       </Reanimated.View>
@@ -113,7 +123,9 @@ const InviteList: React.FC<InviteListProps> = ({
           friction={2}
           enableTrackpadTwoFingerGesture
           rightThreshold={40}
-          renderRightActions={RightAction}>
+          renderRightActions={(_prog: any, drag: any) =>
+            RightAction(_prog, drag, item)
+          }>
           {content}
         </ReanimatedSwipeable>
       </GestureHandlerRootView>

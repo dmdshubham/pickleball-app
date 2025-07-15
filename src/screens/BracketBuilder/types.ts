@@ -234,7 +234,7 @@ export interface ScoreInputTypeProps {
   onPressInput?: () => void;
   isGameCancelled?: boolean;
   selectTextOnFocus?: boolean;
-  scoreAchieved?: boolean
+  scoreAchieved?: boolean;
 }
 
 export interface AlertModalDataTypes {
@@ -314,7 +314,7 @@ export interface PlayerStatusBadgeProps {
   ratings?: string;
   playerInfoStyle?: ViewProps['style'];
   playerRowContainer?: ViewProps['style'];
-  isSelected?:boolean;
+  isSelected?: boolean;
   buttonColor?: string;
 }
 export interface GamesCreatedProps {
@@ -630,4 +630,21 @@ export interface RecordGameMatchUpdateScoreParams {
   team_two_game_three_score?: number;
   team_two_game_four_score?: number;
   team_two_game_five_score?: number;
+}
+
+export interface AddTimeInviteProps {
+  tier_id: Number;
+  invitation_window: Number;
+}
+
+export interface OrganizeSettingData {
+  uuid: string;
+  pickup_game_uuid: string;
+  bracket_format_id: number;
+  game_format_id: number;
+  format_id: number;
+  score_format_id: number;
+  playoff_format: boolean;
+  allow_players_to_invite_others: boolean;
+  count_in_dupr_ratings: boolean;
 }

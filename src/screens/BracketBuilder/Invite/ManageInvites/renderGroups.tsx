@@ -29,7 +29,10 @@ const RenderGroups = ({
           <Image source={groupImage || undefined} style={styles.avatar} />
         </View>
 
-        <View>
+        <Pressable
+          onPress={() => {
+            handlePlayersClick(item);
+          }}>
           <Text
             content={item.group_name}
             fontSize={FontSizes.fontMedium1}
@@ -37,11 +40,7 @@ const RenderGroups = ({
             style={styles.groupName}
             numberOfLines={1}
           />
-          <Pressable
-            onPress={() => {
-              handlePlayersClick(item);
-            }}
-            style={styles.groupDescriptionContainer}>
+          <View style={styles.groupDescriptionContainer}>
             <Text
               content={`${item?.member_images?.length || 0} players`}
               fontSize={FontSizes.fontSmall4}
@@ -49,8 +48,8 @@ const RenderGroups = ({
               style={styles.groupDescription}
             />
             <ArrowRight fill={theme.colors.primary} />
-          </Pressable>
-        </View>
+          </View>
+        </Pressable>
       </View>
     </View>
   );

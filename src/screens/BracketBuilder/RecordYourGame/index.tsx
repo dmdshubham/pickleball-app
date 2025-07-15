@@ -40,7 +40,7 @@ import { updateRecordMatches } from '../../../models/recordMatchesModal';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import PlayerSearchModal from '../components/PlayerSearchModal';
 import PlayerStatusBadge from '../components/PlayerStatusBadge';
-import { recordYourGameStyles } from './styles';
+import { createRecordYourGameStyles } from './styles';
 import {
   AlertModalDataTypes,
   CloneApiParamsProps,
@@ -54,6 +54,7 @@ import { RecordGameAddPlayerParams } from '../BracketPools/types';
 import { get } from 'lodash';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 type RecordYourGameRouteProps = RouteProp<RootStackParamList, 'RecordYourGame'>;
 
@@ -76,6 +77,8 @@ const RecordYourGames = () => {
   const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
   );
+  const {theme} = useTheme()
+  const recordYourGameStyles  = createRecordYourGameStyles(theme)
 
   const [showAddMatchAlert, setShowAddMatchAlert] = useState<boolean>(false);
   const [alertModalData, setAlertModalData] = useState<AlertModalDataTypes>({
@@ -578,6 +581,8 @@ const RecordYourGames = () => {
                       fontSize={FontSizes.fontSmall2}
                       style={recordYourGameStyles.playerNameText}
                       content={item?.name}
+                      fontFamily={Fonts.workSansMedium}
+                      lineHeight={Spacing.medium4}
                     />
                   </View>
                 </View>
@@ -658,7 +663,6 @@ const RecordYourGames = () => {
             goBack();
           }
         }}
-        containerStyle={recordYourGameStyles.headerContainerStyle}
         titleStyle={recordYourGameStyles.backTitleStyle}
         title="Buttons.BACK"
         disabledHeaderRight={true}
@@ -690,7 +694,7 @@ const RecordYourGames = () => {
                 width={Percentages.hundred}
                 onPress={_handleAddMatchButton}
                 title="Buttons.ADD_A_MATCH"
-                rightImageComponent={<PlusBlack />}
+                rightImageComponent={<PlusBlack color={theme.colors.background} />}
                 titleStyle={recordYourGameStyles.addMatchButtonTextStyle}
                 style={recordYourGameStyles.addButtonStyle}
               />

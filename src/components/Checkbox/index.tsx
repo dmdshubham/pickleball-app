@@ -35,6 +35,8 @@ const RNCheckBox = (checkBox: CheckBoxProp) => {
         onValueChange={(selected: boolean) => {
           if (typeof checkBox.title === 'string') {
             checkBox.callBack(checkBox.title, selected);
+          } else {
+            checkBox?.callBack && checkBox?.callBack('', selected);
           }
         }}
         style={[styles.checkbox, checkBox.checkboxStyle]}

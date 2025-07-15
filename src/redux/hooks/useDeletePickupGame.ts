@@ -22,7 +22,7 @@ const useDeletePickupGame = () => {
           Durations.VeryHigh,
           ToastEnumType.modal,
         );
-      }, Timeout.Timeout700);
+      }, Timeout.timeout1Sec);
       setData(response);
       return response;
     } catch (err) {

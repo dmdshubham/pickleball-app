@@ -23,6 +23,7 @@ import {
   EXPLORE_FEED,
   GAME_DETAILS,
   SCHEDULE,
+  SCRAMBLE_BASIC_INFO,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -202,7 +203,12 @@ const GameFeed = () => {
     if (isGuestLogin) {
       setShowGuestModal(true);
     } else {
-      navigate(BRACKET_PICKUP_PICKLEBALL);
+      navigate(SCRAMBLE_BASIC_INFO, {
+        isEdit: false,
+        gameFormatId: '',
+        routeFrom: '',
+        bracket_format_id: CountInt.count4,
+      });
     }
     amplitudeTrackEvent(amplitudeEvents.CREATE_GAME, userProps, {
       screenName: EXPLORE_FEED,

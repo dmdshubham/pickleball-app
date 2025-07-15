@@ -488,13 +488,13 @@ export const convertSeconds = (totalSeconds: number) => {
     return `${minutes} minutes ${seconds} seconds`;
   }
   if (minutes <= 0) {
-    return `${hours}hours ${seconds}seconds`;
+    return `${hours} hours ${seconds} seconds`;
   }
   if (seconds <= 0) {
-    return `${hours}hours ${minutes}minutes`;
+    return `${hours} hours ${minutes} minutes`;
   }
 
-  return `${hours}hours ${minutes}minutes ${seconds}seconds`;
+  return `${hours} hours ${minutes} minutes ${seconds} seconds`;
 };
 
 // Returns full url of Assets, assetId can be a CMS ID
@@ -1336,4 +1336,23 @@ export const isDateFuture = (date: string) => {
   } else {
     return true;
   }
+};
+
+export const convertUTCtoTimezone = (timezone: any, time: string) => {
+  const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
+  const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} | ${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
+  return formatted;
+};
+
+export const convertTimezoneToUTCTime = (
+  date: string,
+  time: string,
+  timezone: string,
+) => {
+  const localTime = moment.tz(
+    `${date} ${time}`,
+    DateFormat.YYYY_DD_MMM_hh_mm_A,
+    timezone,
+  );
+  return localTime.utc().toISOString();
 };

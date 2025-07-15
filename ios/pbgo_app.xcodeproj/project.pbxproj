@@ -87,7 +87,7 @@
 		00E356F21AD99517003FC87E /* pbgo_appTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = pbgo_appTests.m; sourceTree = "<group>"; };
 		025FA63F291F4FC587AFA501 /* WorkSans-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-Light.ttf"; path = "../src/assets/fonts/WorkSans-Light.ttf"; sourceTree = "<group>"; };
 		0DF62AE003244A0CA1B3F13B /* WorkSans-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-ExtraBold.ttf"; path = "../src/assets/fonts/WorkSans-ExtraBold.ttf"; sourceTree = "<group>"; };
-		13B07F961A680F5B00A75B9A /* pbgo_app.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = pbgo_app.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07F961A680F5B00A75B9A /* Game Maker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Game Maker.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = pbgo_app/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = pbgo_app/AppDelegate.mm; sourceTree = "<group>"; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = pbgo_app/Images.xcassets; sourceTree = "<group>"; };
@@ -99,8 +99,8 @@
 		1D0D1C7A2C6A93F500BA15CE /* GoogleService-Info-Dev.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Dev.plist"; sourceTree = "<group>"; };
 		1D0D1C7E2C6B0BAE00BA15CE /* GoogleService-Info-Prod.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Prod.plist"; sourceTree = "<group>"; };
 		1D0D1C802C6B0BBA00BA15CE /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
-		1DAA16BC2C51BDBD0094A635 /* pbgo_app-Dev.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "pbgo_app-Dev.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		1DAA16D02C51BF260094A635 /* pbgo_app-Stage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "pbgo_app-Stage.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1DAA16BC2C51BDBD0094A635 /* Game Maker Dev.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Game Maker Dev.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1DAA16D02C51BF260094A635 /* Game Maker Stage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Game Maker Stage.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1DD058C62C669F3100F93367 /* pbgo_app-Dev-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "pbgo_app-Dev-Info.plist"; sourceTree = "<group>"; };
 		1DD058C82C669F3A00F93367 /* pbgo_app-Stage-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "pbgo_app-Stage-Info.plist"; sourceTree = "<group>"; };
 		24DCA03ADC94465BBA92C20F /* WorkSans-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-Black.ttf"; path = "../src/assets/fonts/WorkSans-Black.ttf"; sourceTree = "<group>"; };
@@ -274,9 +274,9 @@
 		83CBBA001A601CBA00E9B192 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				13B07F961A680F5B00A75B9A /* pbgo_app.app */,
-				1DAA16BC2C51BDBD0094A635 /* pbgo_app-Dev.app */,
-				1DAA16D02C51BF260094A635 /* pbgo_app-Stage.app */,
+				13B07F961A680F5B00A75B9A /* Game Maker.app */,
+				1DAA16BC2C51BDBD0094A635 /* Game Maker Dev.app */,
+				1DAA16D02C51BF260094A635 /* Game Maker Stage.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -320,7 +320,7 @@
 			);
 			name = pbgo_app;
 			productName = pbgo_app;
-			productReference = 13B07F961A680F5B00A75B9A /* pbgo_app.app */;
+			productReference = 13B07F961A680F5B00A75B9A /* Game Maker.app */;
 			productType = "com.apple.product-type.application";
 		};
 		1DAA16AA2C51BDBD0094A635 /* pbgo_app-Dev */ = {
@@ -343,7 +343,7 @@
 			);
 			name = "pbgo_app-Dev";
 			productName = pbgo_app;
-			productReference = 1DAA16BC2C51BDBD0094A635 /* pbgo_app-Dev.app */;
+			productReference = 1DAA16BC2C51BDBD0094A635 /* Game Maker Dev.app */;
 			productType = "com.apple.product-type.application";
 		};
 		1DAA16BE2C51BF260094A635 /* pbgo_app-Stage */ = {
@@ -366,7 +366,7 @@
 			);
 			name = "pbgo_app-Stage";
 			productName = pbgo_app;
-			productReference = 1DAA16D02C51BF260094A635 /* pbgo_app-Stage.app */;
+			productReference = 1DAA16D02C51BF260094A635 /* Game Maker Stage.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -1026,6 +1026,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "pbgo_app-StageDebug.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = YES;

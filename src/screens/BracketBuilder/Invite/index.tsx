@@ -1,17 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  KeyboardAvoidingView,
-  SafeAreaView,
-  StatusBar,
-  View,
-} from 'react-native';
-
-import ScanQRIcon from '@assets/images/scanQRIcon';
+import { KeyboardAvoidingView, Pressable, StatusBar, View } from 'react-native';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Chips from '@components/Chips';
 import CommonAlertModal from '@components/CommonAlertModal';
-import Header from '@components/Header';
 import Text from '@components/Text';
 import {
   DateFormat,
@@ -31,7 +23,7 @@ import { RootState } from '@redux/store';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { rf } from '@utils/commonUtils';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -46,6 +38,7 @@ import CrossIcon from '@assets/images/cross';
 import TouchableOpacity from '@components/Touchable';
 import { Buttons, Labels } from '@constants/labels';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { GAME_INVITE_PLAYER } from '@constants/screens';
 
 const InviteFriendsGroupContact = () => {
   const { t } = useTranslation();
@@ -78,7 +71,7 @@ const InviteFriendsGroupContact = () => {
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
   const [isQrInvite, setIsQrInvite] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
-  const [selectedTab, setSelectedTab] = useState(1);
+  const [selectedTab, setSelectedTab] = useState(initialTab);
   const { generateTinyUrl, shareUrl } = useTinyUrl();
 
   const {
@@ -96,6 +89,9 @@ const InviteFriendsGroupContact = () => {
       }
     }, [joinGameStatus]),
   );
+  useEffect(() => {
+    setSelectedTab(initialTab);
+  }, [initialTab]);
 
   const _handleQRCodeScan = useCallback((val: string) => {
     const linkId = val?.replace(UserProfileLink, '');
@@ -145,6 +141,11 @@ const InviteFriendsGroupContact = () => {
   const handleClickTab = item => {
     setSelectedTab(item?.id);
   };
+  const handleAddPlayer = () => {
+    navigate(GAME_INVITE_PLAYER, {
+      heading: heading,
+    });
+  };
   return (
     <CommonSafeAreaView style={styles.safeAreaContianer}>
       {inviteLoading && (
@@ -165,8 +166,15 @@ const InviteFriendsGroupContact = () => {
               <CrossIcon color={theme.colors.text} />
             </TouchableOpacity>
           </View>
-          <View style={styles.headingContainer}>
+
+          <View style={[styles.headingContainer, styles.rowWiseContainer]}>
             <Text style={styles.headerTitle} content={heading} />
+            <Pressable onPress={() => handleAddPlayer()}>
+              <Text
+                style={styles.addPlayerText}
+                content={'Labels.brackets.invitePlayerManually'}
+              />
+            </Pressable>
           </View>
 
           <View style={styles.headerStyle}>

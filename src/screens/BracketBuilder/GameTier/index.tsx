@@ -3,7 +3,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
 import Header from '@components/Header';
-import { goBack, navigate, push } from '@utils/navUtils';
+import { goBack, push } from '@utils/navUtils';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -23,7 +23,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getTierList } from './reducers/getTierListSlice';
 import { RootState } from '@redux/store';
 import { FlatList } from 'react-native-gesture-handler';
-import { convertSeconds, timeAgoShort } from '@utils/commonUtils';
+import { convertSeconds } from '@utils/commonUtils';
+import { useIsFocused } from '@react-navigation/native';
 
 const GameTier = ({ route }) => {
   const { theme } = useTheme();
@@ -32,11 +33,11 @@ const GameTier = ({ route }) => {
   const { tierListSliceData } = useSelector(
     (state: RootState) => state?.reducer?.tierListSliceSlice,
   );
-  console.log('route', route);
+  const isFocused = useIsFocused();
 
   useEffect(() => {
     dispatch(getTierList());
-  }, []);
+  }, [isFocused]);
   const handleManageInvites = (tierNumber: string) => {
     push(screens.MANAGE_INVITES, {
       initialTab: screens.INVITE_FRIENDS_TAB,
@@ -68,7 +69,7 @@ const GameTier = ({ route }) => {
           <Text
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
-            content={route?.params.name ?? ''}
+            content={route?.params?.name ?? ''}
             style={styles.eventNametext}
           />
           <View style={styles.sendInviteCard}>
@@ -89,7 +90,22 @@ const GameTier = ({ route }) => {
           <FlatList
             data={getList()}
             renderItem={({ item }) => {
-              if (item?.tier_id === 1 || item?.tier_id === getList().length) {
+              const parts = [];
+              if (item?.num_of_groups > CountInt.count0) {
+                parts.push(
+                  `${item?.num_of_groups} ${t('Labels.gameScreen.privateGroups')}`,
+                );
+              }
+              if (item?.num_of_members > CountInt.count0) {
+                parts.push(
+                  `${item?.num_of_members} ${t('Labels.gameScreen.players')}`,
+                );
+              }
+              const numOfGroupsAndMembers = parts.join(' | ');
+              if (
+                item?.tier_id === CountInt.count1 ||
+                item?.tier_id === getList().length
+              ) {
                 return (
                   <TierInviteCard
                     tierNumber={item?.tier_id}
@@ -98,7 +114,7 @@ const GameTier = ({ route }) => {
                     }
                     onPressInviteTime={() => handleInviteTime(item?.tier_id)}
                     isMultipleButtons={false}
-                    numOfGroupsAndMembers={`${item?.num_of_groups} ${t('Labels.gameScreen.privateGroups')} | ${item?.num_of_members} ${t('Labels.gameScreen.players')}`}
+                    numOfGroupsAndMembers={numOfGroupsAndMembers}
                     withIcon={false}
                   />
                 );
@@ -110,8 +126,15 @@ const GameTier = ({ route }) => {
                       handleManageInvites(item?.tier_id)
                     }
                     onPressInviteTime={() => handleInviteTime(item?.tier_id)}
-                    timeToStart={convertSeconds(item?.invitation_window)} //"2 hours 30 minutes Prior to Start"
-                    numOfGroupsAndMembers={`${item?.num_of_groups} ${t('Labels.gameScreen.privateGroups')} | ${item?.num_of_members} ${t('Labels.gameScreen.players')}`}
+                    timeToStart={`${convertSeconds(item?.invitation_window)} ${t('Labels.gameScreen.priorToStart')}`}
+                    isShowInviteTimeButton={
+                      item?.num_of_groups > 0 || item?.num_of_members > 0
+                    }
+                    numOfGroupsAndMembers={numOfGroupsAndMembers}
+                    isMultipleButtons={
+                      item?.num_of_groups > CountInt.count0 ||
+                      item?.num_of_members > CountInt.count0
+                    }
                   />
                 );
               }

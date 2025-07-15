@@ -50,7 +50,7 @@ const ManageInvites = () => {
   };
   const handleAddPlayer = () => {
     push(screens.BRACKET_INVITE_PLAYERS, {
-      initialTab: screens.INVITE_FRIENDS_TAB,
+      initialTab: CountInt.count3,
     });
   };
 
@@ -66,6 +66,7 @@ const ManageInvites = () => {
             data={dummyManageInvites.results.invited_players}
             swipeableRefs={swipeableRefs}
             theme={theme}
+            heading={heading}
           />
         );
       case String(CountInt.count2):

@@ -19,19 +19,29 @@ import { useRoute } from '@react-navigation/native';
 import { Labels } from '@constants/labels';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { hoursData, minutesData } from '../../../data/DummyDataList';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import BlueInfoIcon from '@assets/images/blueInfoIcon';
 import { PencilCircleIcon } from '@assets/images';
+import { useDispatch, useSelector } from 'react-redux';
+import { addTimeInviteApi } from '@apis/Services/tiersService';
+import {
+  AddTimeInvite,
+  resettierListSliceData,
+} from './reducers/AddTimeInviteSlice';
+import { RootState } from '@redux/store';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const GameTierEdit = () => {
   const route = useRoute();
   const { theme } = useTheme();
   const styles = createStyles(theme);
-
+  const dispatch = useDispatch();
   const [selectedHour, setSelectedHour] = useState();
   const [selectedMinute, setSelectedMinute] = useState();
-
-  const { heading = Labels.common.tier1 } = route.params as {
+  const { loading, timeInviteData } = useSelector(
+    (state: RootState) => state?.reducer?.addTimeInviteSlice,
+  );
+  const { heading = Labels.common.tier1, tierId = '' } = route.params as {
     heading: string;
   };
 
@@ -42,21 +52,26 @@ const GameTierEdit = () => {
     const hour = parseInt(selectedHour, CountInt.count10);
     const minute = parseInt(selectedMinute, CountInt.count10);
     const totalSeconds = hour * 3600 + minute * 60;
+    const tier = parseInt(heading.replace(/\D/g, ''), 10);
+    const params = {
+      tier_id: tier,
+      invitation_window: totalSeconds,
+    };
+    dispatch(AddTimeInvite(params));
   };
+
+  useEffect(() => {
+    if (timeInviteData?.success) {
+      dispatch(resettierListSliceData());
+      goBack();
+    }
+  }, [timeInviteData]);
 
   return (
     <CommonSafeAreaView style={styles.safeAreaStyles}>
       {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
-      <Header
-        title="Buttons.BACK"
-        goBack={goBack}
-        rightElement={
-          <PencilCircleIcon
-            rectFill={theme.colors.primary}
-            pathStroke={theme.colors.background}
-          />
-        }
-      />
+      <Header title="Buttons.BACK" goBack={goBack} />
+      <ActivityIndicatorComponent visible={loading} />
       <ScrollView>
         <View style={styles.parentContainerStyle}>
           <Text
@@ -123,7 +138,7 @@ const GameTierEdit = () => {
         <Button
           activeOpacity={Opacity.opacity7}
           width={Percentages.hundred}
-          onPress={() => handleContinue()}
+          onPress={handleContinue} // TODO: Implement API functionality later
           role={ButtonRole.primary}
           disabled={!selectedHour || !selectedMinute}
           title="Buttons.SAVE"
