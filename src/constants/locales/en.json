@@ -452,7 +452,8 @@
       "numberOfGames": "Number of Games",
       "privateGroups": "Private Groups",
       "sendTimedInvites": "Send Timed Invites",
-      "sendTimedInvitesMsg": "Send timed invitations to tiers of people where they have a limited time to accept before the next tier gets an invite"
+      "sendTimedInvitesMsg": "Send timed invitations to tiers of people where they have a limited time to accept before the next tier gets an invite",
+      "priorToStart": "Prior to Start"
     },
     "homeFeed": {
       "Nearby": "Nearby",

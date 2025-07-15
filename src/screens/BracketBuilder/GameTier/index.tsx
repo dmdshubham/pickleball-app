@@ -7,6 +7,7 @@ import { goBack, push } from '@utils/navUtils';
 import Text from '@components/Text';
 import {
   ButtonRole,
+  CountInt,
   Fonts,
   FontSizes,
   Opacity,
@@ -125,7 +126,10 @@ const GameTier = ({ route }) => {
                       handleManageInvites(item?.tier_id)
                     }
                     onPressInviteTime={() => handleInviteTime(item?.tier_id)}
-                    timeToStart={convertSeconds(item?.invitation_window)}
+                    timeToStart={`${convertSeconds(item?.invitation_window)} ${t('Labels.gameScreen.priorToStart')}`}
+                    isShowInviteTimeButton={
+                      item?.num_of_groups > 0 || item?.num_of_members > 0
+                    }
                     numOfGroupsAndMembers={numOfGroupsAndMembers}
                     isMultipleButtons={
                       item?.num_of_groups > CountInt.count0 ||
