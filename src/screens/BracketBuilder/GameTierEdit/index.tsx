@@ -61,7 +61,6 @@ const GameTierEdit = () => {
   };
 
   useEffect(() => {
-    console.log(timeInviteData);
     if (timeInviteData?.success) {
       dispatch(resettierListSliceData());
       goBack();
