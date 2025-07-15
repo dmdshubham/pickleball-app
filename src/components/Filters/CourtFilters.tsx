@@ -11,7 +11,7 @@ import { CourtFiltersProps } from '@apis/Types';
 import globalStyles from '@styles/globalStyles';
 import { Length, TimeInSeconds } from '../../constants/common';
 import { createStyles } from './styles';
-import { ScrollView } from 'react-native-gesture-handler';
+import { Pressable, ScrollView } from 'react-native-gesture-handler';
 import AccordionSection from '@components/AccordionSection';
 import RNCheckBox from '@components/Checkbox';
 import {
@@ -164,7 +164,7 @@ const CourtFilters = ({ handleClose }: CourtFiltersProps) => {
                   const isEnd = (index + 1) % 3 === 0;
 
                   return (
-                    <TouchableOpacity
+                    <Pressable
                       key={item.id}
                       style={[
                         styles.item,
@@ -176,7 +176,7 @@ const CourtFilters = ({ handleClose }: CourtFiltersProps) => {
                       }>
                       <Text style={styles.text} content={item.name} />
                       <RNCheckBox value={item.isChecked} />
-                    </TouchableOpacity>
+                    </Pressable>
                   );
                 })}
               </View>

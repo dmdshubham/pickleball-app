@@ -10,6 +10,7 @@ import {
   CheckedItemsState,
 } from './type';
 import RNText from '@components/Text';
+import { Pressable } from 'react-native-gesture-handler';
 
 const CheckboxItem: React.FC<CheckboxItemProps> = ({
   item,
@@ -20,14 +21,14 @@ const CheckboxItem: React.FC<CheckboxItemProps> = ({
   inactiveIconColor = Color.lightGrey,
 }) => {
   return (
-    <TouchableOpacity
+    <Pressable
       onPress={() => onToggle(item.id)}
       style={styles.checkboxContainer}>
       <View>
         <RNText content={item?.name} style={styles.checkboxLabel} />
       </View>
       {isMultiSelect ? (
-        <RNCheckBox callBack={() => {}} value={isChecked} />
+        <RNCheckBox value={isChecked} />
       ) : (
         <TouchableOpacity
           onPress={() => onToggle(item.id)}
@@ -50,7 +51,7 @@ const CheckboxItem: React.FC<CheckboxItemProps> = ({
           )}
         </TouchableOpacity>
       )}
-    </TouchableOpacity>
+    </Pressable>
   );
 };
 
