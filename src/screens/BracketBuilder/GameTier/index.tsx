@@ -23,6 +23,7 @@ import { getTierList } from './reducers/getTierListSlice';
 import { RootState } from '@redux/store';
 import { FlatList } from 'react-native-gesture-handler';
 import { convertSeconds } from '@utils/commonUtils';
+import { useIsFocused } from '@react-navigation/native';
 
 const GameTier = ({ route }) => {
   const { theme } = useTheme();
@@ -31,10 +32,11 @@ const GameTier = ({ route }) => {
   const { tierListSliceData } = useSelector(
     (state: RootState) => state?.reducer?.tierListSliceSlice,
   );
+  const isFocused = useIsFocused();
 
   useEffect(() => {
     dispatch(getTierList());
-  }, []);
+  }, [isFocused]);
   const handleManageInvites = (tierNumber: string) => {
     push(screens.MANAGE_INVITES, {
       initialTab: screens.INVITE_FRIENDS_TAB,
