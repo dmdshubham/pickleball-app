@@ -43,11 +43,6 @@ const NewsList = ({ newsData, handleLoadMore }) => {
     });
   };
 
-  useEffect(() => {
-    setListData(oldNews => {
-      return [...oldNews, ...newsData];
-    });
-  }, []);
 
   // Repeat ad in list
   const lesserAdCheck = (index: number) => {
