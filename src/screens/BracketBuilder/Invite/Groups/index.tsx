@@ -7,16 +7,25 @@ import { resetPickupGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { GroupProps } from '@screens/GameInvite/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import React, { useEffect, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, TextInput, TouchableOpacity, View } from 'react-native';
 import { useDispatch } from 'react-redux';
 import EmptyListComponent from '../components/EmptyComponent';
 import GroupList from '../components/Groups';
 import { GroupsState, InviteProps } from '../types';
 import Button from '@components/Button';
-import { ButtonRole, Color, Percentages } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  Dimension,
+  Length,
+  Percentages,
+} from '@constants/common';
 import { Buttons } from '@constants/labels';
 import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { rf } from '@utils/commonUtils';
+import { CrossIcon, Search } from '@assets/images';
+import { sanitizeText } from '@screens/AddNewCourt/utils';
+import { t } from 'i18next';
 
 const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
   const dispatch = useDispatch();
@@ -30,6 +39,7 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
   const { myGroupsList, loading, getMyGroupsList } = useGetMyGroups();
   const { theme } = useTheme();
   const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
+  const [searchText, setSearchText] = useState<string>('');
 
   useEffect(() => {
     getMyGroupsList();
@@ -75,6 +85,10 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
           : [...prev, groupId], // select if not selected
     );
   };
+  const onChangeText = (text: string) => {
+    const q = sanitizeText(text);
+    setSearchText(q);
+  };
 
   const renderGroups = ({ item }: { item: GroupProps; index: number }) => {
     const isChecked = selectedGroups.includes(item.id);
@@ -84,18 +98,46 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
         groupName={item.group_name}
         playerCount={item?.member_images?.length || 0}
         checked={isChecked}
-        disabled={!!item?.is_invited}
+        disabled={false}
         onToggle={() => handleCheckBoxToggle(item.id)}
       />
     );
   };
+  const filteredGroups = React.useMemo(() => {
+    if (!searchText) return groupData;
+    return groupData.filter(item =>
+      item?.group_name?.toLowerCase().includes(searchText.toLowerCase()),
+    );
+  }, [groupData, searchText]);
+
   return (
     <View style={playerSearchModalStyles.friendsContainer}>
       {loading && isFocused ? (
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : null}
+      <View style={playerSearchModalStyles.searchContainer}>
+        <View style={playerSearchModalStyles.inputContainer}>
+          <TextInput
+            allowFontScaling={false}
+            onChangeText={onChangeText}
+            value={searchText}
+            placeholder={`${t('Placeholders.SEARCH')}`}
+            placeholderTextColor={Color.aquaMarine1}
+            style={playerSearchModalStyles.searchInput}
+            autoFocus={false}
+          />
+        </View>
+        {searchText?.length > Length.length0 ? (
+          <TouchableOpacity onPress={() => setSearchText('')}>
+            <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+          </TouchableOpacity>
+        ) : (
+          <Search />
+        )}
+      </View>
+
       <FlatList
-        data={groupData}
+        data={filteredGroups}
         extraData={rerenderFlag}
         keyExtractor={(_, index) => index.toString()}
         scrollEnabled={true}
@@ -103,7 +145,7 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
         contentContainerStyle={playerSearchModalStyles.playerList}
         ListEmptyComponent={
           !loading &&
-          groupData?.length === 0 && (
+          filteredGroups?.length === 0 && (
             <EmptyListComponent text={'Labels.brackets.noGroupToShowYet'} />
           )
         }

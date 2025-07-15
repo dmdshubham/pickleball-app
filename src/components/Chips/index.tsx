@@ -1,8 +1,9 @@
 import React, { useRef, useEffect } from 'react';
-import { View, Text, FlatList, TouchableOpacity } from 'react-native';
+import { View, FlatList, TouchableOpacity } from 'react-native';
 import { createStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { CountInt } from '@constants/common';
+import Text from '@components/Text';
 
 export interface CardItem {
   id: number;
@@ -45,7 +46,7 @@ const Chips = ({ data, activeTab, handleClick }: ChipsProps) => {
         ...(activeTab === item?.id && styles.activeTab),
       }}
       onPress={() => handleChipPress(item, index)}>
-      <Text style={styles.cardText}>{item.label}</Text>
+      <Text style={styles.cardText} content={item.label}></Text>
     </TouchableOpacity>
   );
 

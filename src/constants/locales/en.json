@@ -1224,6 +1224,7 @@
       "createOrganizedPlay": "Create Organized Play",
       "goToMatchesDescription": "Players, teams, and stats for all matches played 🏆",
       "createOrganizedPlayDescription": "Take your Playing list and create a scramble, round robin, King of the Court, or DUPR Rating Session.🏆'",
+      "noPlayersFoundForYouYet": "No players found for you yet."
       "detailsOrganizedPlay": "Enter the details of your organized play.",
       "bracketFormat": "Bracket Format"
     },
