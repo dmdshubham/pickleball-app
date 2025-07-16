@@ -551,7 +551,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           />
 
           <View style={styles.gameInfoView}>
-            <BlueInfoIcon />
+            <BlueInfoIcon color={theme.colors.scheduleTitle} />
             <Text
               content={'Labels.scramble.gameInfoText'}
               fontFamily={Fonts.interRegular}

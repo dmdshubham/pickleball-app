@@ -309,6 +309,9 @@ export enum BracketBuilderEnum {
   HTTP = 'http',
   DEFAULT_SCORE = '1 to 15 by 2',
   REPEAT_NEVER = 'Never',
+  REPEAT_EVERY_WEEK = 'Every week',
+  REPEAT_EVERY_TWO_WEEK = 'Every 2 weeks',
+  REPEAT_EVERYDAY = 'Everyday',
   YES = 'Yes',
   NO = 'No',
   InviteCard = 'Invite Card',
@@ -323,6 +326,7 @@ export enum BracketBuilderEnum {
   POOLS_TAB = 'Pools',
   COURTS_TAB = 'Courts',
   BENCH = 'Bench',
+  SHARE = 'Share',
 }
 
 export enum BracketFormatEnum {
