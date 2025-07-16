@@ -760,6 +760,9 @@ export enum SliceNames {
   getTierList = 'getTierList',
   getHostedGames = 'getHostedGames',
   addTimeInvite = 'addTimeInvite',
+  inviteMembers = 'inviteMembers',
+  deleteMember = 'deleteMember',
+  getInvitePlayerAndGroup = 'getInvitePlayerAndGroup',
 }
 
 export enum GameType {

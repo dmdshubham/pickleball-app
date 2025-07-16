@@ -1,4 +1,3 @@
-/* eslint-disable indent */
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Chips from '@components/Chips';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -11,7 +10,7 @@ import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { goBack, push } from '@utils/navUtils';
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Pressable, View } from 'react-native';
 
 import Header from '@components/Header';
@@ -25,6 +24,8 @@ import InviteList from './InviteList';
 import { createStyles } from './style';
 import { CountInt } from '@constants/common';
 import ManageGroupList from './ManageGroupList';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const ManageInvites = () => {
   const route = useRoute();
@@ -38,19 +39,27 @@ const ManageInvites = () => {
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
+  const { deleteData } = useSelector(
+    (state: RootState) => state?.reducer?.deleteMemberSlice,
+  );
 
   const { heading = Labels.common.tier1 } = route.params as {
     heading: string;
   };
 
   const { loading: inviteLoading } = useGameInvite();
-
+  useEffect(() => {
+    if (deleteData?.success) {
+      //get Member list API call
+    }
+  }, [deleteData]);
   const handleClickTab = (item: { id: number }) => {
     setSelectedTab(item?.id);
   };
   const handleAddPlayer = () => {
     push(screens.BRACKET_INVITE_PLAYERS, {
       initialTab: CountInt.count3,
+      tierId: heading.match(/\d+/)?.[0],
     });
   };
 
