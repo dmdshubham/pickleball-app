@@ -324,9 +324,6 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
 
   const handleInputChange = (text: string) => {
     setInputValue(text);
-    // if (hasMounted.current && text !== (courtDetails.street_address || '')) {
-    //   onDetailsChange({ ...courtDetails, street_address: text });
-    // }
   };
 
   const handleAddressSelect = useCallback(
@@ -386,11 +383,6 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
     googlePlacesRef.current?.clear?.();
     googlePlacesRef.current?.blur();
     setInputValue('');
-    // onDetailsChangeRef.current({
-    //   street_address: '',
-    //   city: '',
-    //   zipcode: '',
-    // });
   };
 
   return (
