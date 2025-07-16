@@ -116,6 +116,11 @@ const GameTier = ({ route }) => {
                     isMultipleButtons={false}
                     numOfGroupsAndMembers={numOfGroupsAndMembers}
                     withIcon={false}
+                    timeToStart={
+                      item?.tier_id === getList().length
+                        ? 'Labels.gameScreen.editThisList'
+                        : ''
+                    }
                   />
                 );
               } else {
@@ -126,7 +131,11 @@ const GameTier = ({ route }) => {
                       handleManageInvites(item?.tier_id)
                     }
                     onPressInviteTime={() => handleInviteTime(item?.tier_id)}
-                    timeToStart={`${convertSeconds(item?.invitation_window)} ${t('Labels.gameScreen.priorToStart')}`}
+                    timeToStart={
+                      item?.num_of_groups > 0 || item?.num_of_members > 0
+                        ? `${convertSeconds(item?.invitation_window)} ${t('Labels.gameScreen.priorToStart')}`
+                        : 'Labels.gameScreen.editThisList'
+                    }
                     isShowInviteTimeButton={
                       item?.num_of_groups > 0 || item?.num_of_members > 0
                     }
@@ -145,15 +154,7 @@ const GameTier = ({ route }) => {
       <View style={styles.bottomButtonsWrapper}>
         <Button
           activeOpacity={Opacity.opacity7}
-          width={Percentages.percent48}
-          onPress={goBack}
-          title="Buttons.CANCEL"
-          role={ButtonRole.transparentContainerYellow}
-          titleStyle={styles.cancelButtonText}
-        />
-        <Button
-          activeOpacity={Opacity.opacity7}
-          width={Percentages.percent48}
+          width={Percentages.hundred}
           onPress={() => handleContinue()}
           role={ButtonRole.primary}
           title="Buttons.CONTINUE"
