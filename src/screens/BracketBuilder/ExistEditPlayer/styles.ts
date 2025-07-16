@@ -5,6 +5,7 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  CountInt,
   Flex,
   FlexDirection,
   Fonts,
@@ -12,6 +13,7 @@ import {
   FontWeight,
   Height,
   Spacing,
+  windowWidth,
 } from '@constants/common';
 import { isiOS } from '@constants/platform';
 
@@ -56,6 +58,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     skillContainer: {
       marginTop: Spacing.medium2,
+      flexWrap: FlexDirection.wrap,
+      marginRight: windowWidth / CountInt.count4,
     },
     headerTitleStyle: {
       fontFamily: Fonts.workSansSemiBold,
@@ -75,5 +79,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     placeholderStyle: {
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.interRegular,
+    },
+    separatorView: {
+      height: Height.height1,
+      backgroundColor: theme.colors.scheduleSeparator,
     },
   });

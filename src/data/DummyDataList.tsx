@@ -1983,10 +1983,30 @@ export const SuffixList = [
   { label: 'V', value: 'V' },
 ];
 export const statusList = [
-  { label: 'Playing', value: 'Playing' },
-  { label: 'Not Playing', value: 'Not Playing' },
-  { label: 'Waitlist', value: 'Waitlist' },
-  { label: 'No Reply', value: 'No Reply' },
+  {
+    id: 'No Reply',
+    label: 'No Reply',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'Playing',
+    label: 'Playing',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'Not Playing',
+    label: 'Not Playing',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'Waitlist',
+    label: 'Waitlist',
+    isSelected: false,
+    description: '',
+  },
 ];
 export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
 
