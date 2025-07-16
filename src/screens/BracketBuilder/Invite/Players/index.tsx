@@ -1,4 +1,3 @@
-/* eslint-disable indent */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   FlatList,
@@ -52,11 +51,14 @@ import RNCheckBox from '@components/Checkbox';
 import PickleballUser from '../components/PickleballUser';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
+import { inviteMembers } from '../reducers/inviteMembersSlice';
 
 const InvitePlayers: React.FC<InviteProps> = ({
   userId,
   gameId,
   gameDayId,
+  tierId,
+  data,
 }) => {
   const isFocused = useIsFocused();
   const { getPickupGameData } = useGetPickupGameDetails();
@@ -78,6 +80,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
       getPickupGameData(gameId);
     }
   }, [gameId]);
+  console.log('selectedPl    dataayers', data);
 
   const { gameInviteData, pickupGameInviteFriends } = useGameInvite();
 
@@ -204,6 +207,14 @@ const InvitePlayers: React.FC<InviteProps> = ({
       onEndReachedCalledDuringMomentum.current = true;
       loadMoreUser();
     }
+  };
+  const saveInvitePlayer = () => {
+    selectedPlayers;
+    const params = {
+      tierId: tierId,
+      member_ids: selectedPlayers,
+    };
+    dispatch(inviteMembers(params));
   };
 
   const handleInvite = item => {
@@ -356,7 +367,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
           width={Percentages.hundred}
           title={Buttons.SAVE}
           role={ButtonRole.primary}
-          onPress={() => {}}
+          onPress={() => saveInvitePlayer()}
           titleStyle={friendListStyles.textColor}
         />
       </View>
