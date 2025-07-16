@@ -644,13 +644,21 @@ const MyGames = () => {
                     item?.format_id,
                     theme.colors.primary,
                   )}
-                  date={convertTimezone(
-                    item?.timezone_id,
-                    item?.game_day_start_time,
-                  )}
-                  invitedDate={moment(item.invited_on).format(
-                    DateFormat.MMM_DD_h_MM_A,
-                  )}
+                  date={
+                    item?.timezone_id
+                      ? convertTimezone(
+                          item?.timezone_id,
+                          item?.game_day_start_time,
+                        )
+                      : moment(item.game_day_start_time).format(
+                          DateFormat.ddd_MMM_DD_h_MM_A,
+                        )
+                  }
+                  invitedDate={
+                    item?.timezone_id
+                      ? convertTimezone(item?.timezone_id, item.invited_on)
+                      : moment(item.invited_on).format(DateFormat.MMM_DD_h_MM_A)
+                  }
                   location={item.location_description}
                   acceptInvitedGame={() => {
                     _handleUpdateRequestStatus(
@@ -660,8 +668,8 @@ const MyGames = () => {
                     );
                   }}
                   declineInvitedGame={() => {
-                    (setDeclineInvitedGameId(item?.uuid),
-                      setShowDeclineModal(true));
+                    setDeclineInvitedGameId(item?.uuid),
+                      setShowDeclineModal(true);
                   }}
                   onPressInviteCard={() =>
                     onPressInviteCard(
