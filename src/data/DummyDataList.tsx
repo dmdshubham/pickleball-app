@@ -24,6 +24,7 @@ import {
   SkinnySinglesBat,
   Camera,
   Upload,
+  ShareIcon,
 } from '@assets/images';
 import {
   ChatEnum,
@@ -1070,6 +1071,11 @@ export const gameDetailsAbsoluteOptions = [
     title: 'Labels.myAccount.copy',
     icon: <DuplicateIcon color={Color.iris} />,
     value: 'Copy',
+  },
+  {
+    title: 'Labels.contacts.share',
+    icon: <ShareIcon color={Color.iris} />,
+    value: 'Share',
   },
   {
     title: 'Labels.brackets.delete',
