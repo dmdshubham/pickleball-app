@@ -86,6 +86,7 @@ const API_ENDPOINTS = {
   REMOVE_GAME_PLAYER: '/player/', //  games/{game id}/player/{user-uuid}
   PICKUP_GAME_REQUEST_ACCEPT: 'invitation/accepted',
   PICKUP_GAME_REQUEST_REJECT: 'invitation/deleted',
+  HOSTED_GAME_REQUEST: 'v1/pickup-games/hosted',
 
   // Group Endpoints :
   UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,
@@ -163,6 +164,7 @@ const API_ENDPOINTS = {
   LAST_KOTC_DELETE: `${PICKUP_GAME_ENDPOINT}/matches/last-round-KOTC`,
   OPT_OUT_FROM_MATCH: `${PICKUP_GAME_ENDPOINT}/pool/opt-out-player`,
   GET_RECENT_LOCATION: `${PICKUP_GAME_ENDPOINT}/organised-pickup-locations`,
+  CREATE_ORGANIZE_SETTING: `${PICKUP_GAME_ENDPOINT}/game-day/organized-fields/`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

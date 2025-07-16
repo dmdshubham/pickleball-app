@@ -135,15 +135,7 @@ const MyGames = () => {
   const gameCardStyles = createStyles2(theme);
   const globalStyles = commonStyles(theme);
   const GameInfoStyles = createGameInfoStyles(theme);
-  const {
-    myPickupGames,
-    loading,
-    loadMoreUser,
-    loadingMore,
-    hasMoreData,
-    page,
-    fetchMyGames,
-  } = useGetMyPickupGames();
+
   const {
     invitedList,
     inviteLoading,
@@ -168,7 +160,17 @@ const MyGames = () => {
   const [gameDayStatusInfo, setGameDayStatusInfo] =
     useState<GameDayStatusInfoProps>();
   const { lookupTimezone, getTimeZones } = useLookupTimezones();
+  const isShowhostedGames = route?.params?.showHostedGames || false;
 
+  const {
+    myPickupGames,
+    loading,
+    loadMoreUser,
+    loadingMore,
+    hasMoreData,
+    page,
+    fetchMyGames,
+  } = useGetMyPickupGames(isShowhostedGames);
   useEffect(() => {
     getTimeZones();
   }, []);
@@ -424,9 +426,13 @@ const MyGames = () => {
   const deviceTimezone = moment.tz.guess();
 
   const convertTimezone = (timezoneId, time) => {
-    if (timezoneId == CountInt.count0) return;
+    if (timezoneId == CountInt.count0) {
+      return;
+    }
     const timezone = lookupTimezone.find(tz => tz.id == timezoneId);
-    if (!timezone) return;
+    if (!timezone) {
+      return;
+    }
     const formatedTime = convertUTCtoTimezone(timezone, time);
     return formatedTime;
   };
@@ -447,7 +453,11 @@ const MyGames = () => {
             <SwitchHeaderButton
               selected={selectedTab === BracketBuilderEnum.MY_GAMES}
               title={BracketBuilderEnum.MY_GAMES}
-              count={myPickupGames?.total_count}
+              count={
+                isShowhostedGames
+                  ? myPickupGames?.data.length
+                  : myPickupGames?.total_count
+              }
               onPress={() => setSelectedTab(BracketBuilderEnum.MY_GAMES)}
             />
             <SwitchHeaderButton
@@ -634,13 +644,21 @@ const MyGames = () => {
                     item?.format_id,
                     theme.colors.primary,
                   )}
-                  date={convertTimezone(
-                    item?.timezone_id,
-                    item?.game_day_start_time,
-                  )}
-                  invitedDate={moment(item.invited_on).format(
-                    DateFormat.MMM_DD_h_MM_A,
-                  )}
+                  date={
+                    item?.timezone_id
+                      ? convertTimezone(
+                          item?.timezone_id,
+                          item?.game_day_start_time,
+                        )
+                      : moment(item.game_day_start_time).format(
+                          DateFormat.ddd_MMM_DD_h_MM_A,
+                        )
+                  }
+                  invitedDate={
+                    item?.timezone_id
+                      ? convertTimezone(item?.timezone_id, item.invited_on)
+                      : moment(item.invited_on).format(DateFormat.MMM_DD_h_MM_A)
+                  }
                   location={item.location_description}
                   acceptInvitedGame={() => {
                     _handleUpdateRequestStatus(

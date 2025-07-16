@@ -8,22 +8,22 @@ import { NoHostedGmaes } from '@assets/images';
 import TitleWithShowAll from '../NearbyTab/components/TitleWithShowAll';
 import { navigate } from '@utils/navUtils';
 import * as screen from '@constants/screens';
-import { MyHostedGamesProps } from './types';
+import { itemProps, MyHostedGamesProps } from './types';
 
-const MyHostedGames = ({ myPickupGames, loading }: MyHostedGamesProps) => {
+const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
   const onShowAllPress = () => {
-    navigate(screen.MY_GAMES);
+    navigate(screen.MY_GAMES, { showHostedGames: true });
   };
 
-  const renderItem = ({ item }) => (
+  const renderItem = ({ item }: { item: itemProps }) => (
     <MyHostedGamesCard
-      uuid={item.uuid}
-      name={item.name}
-      dateTimeStart={item.date_time_start}
-      playingCount={0}
-      notPlayingCount={0}
-      waitlistCount={0}
-      noReplyCount={0}
+      uuid={item?.game_id}
+      name={item?.game_name}
+      dateTimeStart={item?.start_time}
+      playingCount={item?.playing}
+      notPlayingCount={item?.not_playing}
+      waitlistCount={item?.waitlisted}
+      noReplyCount={item?.pending_invites}
     />
   );
 
@@ -33,11 +33,12 @@ const MyHostedGames = ({ myPickupGames, loading }: MyHostedGamesProps) => {
         title={'Labels.homeFeed.MyHostedGames'}
         onShowAllPress={onShowAllPress}
         showButton={
-          myPickupGames?.data && myPickupGames?.data?.length > CountInt.count0
+          hostedGamesData?.data &&
+          hostedGamesData?.data?.length > CountInt.count0
         }
       />
       <FlatList
-        data={myPickupGames?.data ?? []}
+        data={hostedGamesData?.data ?? []}
         horizontal={true}
         renderItem={renderItem}
         keyExtractor={item => item.id}

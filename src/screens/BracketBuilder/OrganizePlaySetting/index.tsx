@@ -24,6 +24,8 @@ import {
 } from '../../../data/DummyDataList';
 import { ScoreFormatOption } from '../Scramble/BasicInfo/types';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
+import useOrganizePlaySetting from '@redux/hooks/useOrganizePlaySetting';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const OrganizePlaySetting = ({}) => {
   const { t } = useTranslation();
@@ -31,12 +33,13 @@ const OrganizePlaySetting = ({}) => {
   const { theme } = useTheme();
   const styles = createStyle(theme);
   const route = useRoute();
+  const { gameId, gameDayId } = route.params || {};
 
   const [bracketFormat, setBracketFormat] = useState<string | number>(
     CountInt.count0,
   );
   const [bracketType, setBracketType] = useState<string | number>(
-    CountInt.count0,
+    bracketFormat == CountInt.count1 ? CountInt.count7 : '',
   );
   const [isPlayOff, setIsPlayOff] = useState(false);
   const [allowToEditScore, setAllowToEditScore] = useState<boolean>(false);
@@ -48,6 +51,7 @@ const OrganizePlaySetting = ({}) => {
     number | string
   >('');
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
+  const { organizePlaySettingCall, loading } = useOrganizePlaySetting();
 
   useEffect(() => {
     getScoreFormatsList();
@@ -75,10 +79,35 @@ const OrganizePlaySetting = ({}) => {
     hasAllRequiredFields() ? ButtonRole.primary : ButtonRole.default;
 
   const hasAllRequiredFields = () => {
-    return true;
+    if (!bracketFormat) return false;
+    if (bracketFormat === CountInt.count1) {
+      return true;
+    }
+    return !!bracketType;
   };
 
-  const onClickNext = async (apiType: string) => {};
+  const onClickNext = async () => {
+    const data = {
+      uuid: gameDayId, // Game day id
+      pickup_game_uuid: gameId, // game id
+      bracket_format_id:
+        bracketFormat == CountInt.count1 || bracketFormat == CountInt.count2
+          ? CountInt.count4
+          : bracketFormat == CountInt.count3
+            ? CountInt.count8
+            : CountInt.count9,
+      game_format_id: bracketFormat,
+      format_id: parseInt(bracketType),
+      score_format_id: parseInt(selectedScoreFormat),
+      playoff_format: isPlayOff,
+      allow_players_to_invite_others: allowToEditScore,
+      count_in_dupr_ratings: countRating,
+    };
+    const response = await organizePlaySettingCall(gameDayId, data);
+    if (response) {
+      goBack();
+    }
+  };
 
   const onPlayoffToggle = (isEnabled: boolean) => {
     setIsPlayOff(isEnabled);
@@ -94,6 +123,7 @@ const OrganizePlaySetting = ({}) => {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
         <ScrollView
           ref={scrollViewRef}
@@ -203,7 +233,7 @@ const OrganizePlaySetting = ({}) => {
             nextTitle={'Buttons.CONTINUE'}
             role={checkNextButton()}
             onBackPress={() => goBack()}
-            onNextPress={() => {}}
+            onNextPress={() => onClickNext()}
           />
         </View>
       </View>
