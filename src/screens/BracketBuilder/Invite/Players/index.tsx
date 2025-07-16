@@ -209,7 +209,6 @@ const InvitePlayers: React.FC<InviteProps> = ({
     }
   };
   const saveInvitePlayer = () => {
-    selectedPlayers;
     const params = {
       tierId: tierId,
       member_ids: selectedPlayers,

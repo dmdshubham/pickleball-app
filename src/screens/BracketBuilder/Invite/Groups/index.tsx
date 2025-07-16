@@ -26,8 +26,9 @@ import { rf } from '@utils/commonUtils';
 import { CrossIcon, Search } from '@assets/images';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { t } from 'i18next';
+import { inviteMembers } from '../reducers/inviteMembersSlice';
 
-const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
+const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId, tierId }) => {
   const dispatch = useDispatch();
   const [groupData, setGroupData] = useState<GroupsState>({ groups: [] });
   const { pickupGameInviteGroups, pickupGameInviteData } = useGameInvite();
@@ -67,6 +68,14 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
     setRerenderFlag(prev => !prev);
   };
 
+  const saveInviteGroups = () => {
+    const params = {
+      tierId: tierId,
+      group_ids: selectedGroups,
+    };
+    dispatch(inviteMembers(params));
+  };
+
   useEffect(() => {
     if (pickupGameInviteData === Status.SUCCESS && isFocused) {
       invitedGroupData;
@@ -104,7 +113,9 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
     );
   };
   const filteredGroups = React.useMemo(() => {
-    if (!searchText) return groupData;
+    if (!searchText) {
+      return groupData;
+    }
     return groupData.filter(item =>
       item?.group_name?.toLowerCase().includes(searchText.toLowerCase()),
     );
@@ -158,7 +169,7 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
           width={Percentages.hundred}
           title={Buttons.SAVE}
           role={ButtonRole.primary}
-          onPress={() => {}}
+          onPress={() => saveInviteGroups()}
           titleStyle={{ color: Color.white }}
         />
       </View>
