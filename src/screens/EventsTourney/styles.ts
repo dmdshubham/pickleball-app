@@ -41,13 +41,13 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     loaderContainer: {
       alignItems: Alignment.center,
       justifyContent: Alignment.center,
-      backgroundColor: Color.transparentGrey,
-      height: windowHeight - Spacing.spacing350,
+      backgroundColor: Color.white,
+      height: windowHeight - Height.height400,
     },
     loaderContainerFull: {
       alignItems: Alignment.center,
       justifyContent: Alignment.center,
-      backgroundColor: Color.transparentGrey,
+      backgroundColor: Color.white,
       height: windowHeight,
     },
     loaderStyle: {
