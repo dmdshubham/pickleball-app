@@ -12,7 +12,13 @@ import {
   Width,
 } from '@constants/common';
 import React, { useEffect, useState } from 'react';
-import { View, TouchableOpacity, StyleSheet, ViewStyle } from 'react-native';
+import {
+  View,
+  TouchableOpacity,
+  StyleSheet,
+  ViewStyle,
+  TextStyle,
+} from 'react-native';
 
 interface RadioButtonData {
   id: number | string;
@@ -30,6 +36,7 @@ interface DynamicRadioButtonProps {
   inactiveIconColor?: string;
   textColor?: string;
   reverse?: boolean;
+  textStyle?: TextStyle;
 }
 
 const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
@@ -41,6 +48,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
   inactiveIconColor = Color.lightGrey,
   selected = {},
   reverse = false,
+  textStyle = {},
 }) => {
   const [radioData, setRadioData] = useState<RadioButtonData[]>(
     data.map(item => ({ ...item, isSelected: item.isSelected || false })),
@@ -85,7 +93,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
           <View style={styles.rowRadioButtonContainer}>
             {!reverse ? (
               <View style={styles.rowLabelContainer}>
-                <Text style={styles.label} content={item.label} />
+                <Text style={[styles.label, textStyle]} content={item.label} />
               </View>
             ) : null}
             <TouchableOpacity
@@ -112,7 +120,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
             </TouchableOpacity>
             {reverse ? (
               <View style={styles.rowLabelContainerReverse}>
-                <Text style={styles.label} content={item.label} />
+                <Text style={[styles.label, textStyle]} content={item.label} />
               </View>
             ) : null}
           </View>

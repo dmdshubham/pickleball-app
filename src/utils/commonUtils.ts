@@ -1356,3 +1356,13 @@ export const convertTimezoneToUTCTime = (
   );
   return localTime.utc().toISOString();
 };
+
+export const convertUTCtoTimezoneTime = (timezone: any, time: string) => {
+  const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
+  const formatted = `${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
+  return formatted;
+};
+
+export const getTimeInCurrentTimeZone = (timeUtc?: string) => {
+  return moment(timeUtc).tz(moment.tz.guess()).format(DateFormat.H_MM_A_Z);
+};
