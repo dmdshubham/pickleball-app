@@ -28,7 +28,13 @@ import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { t } from 'i18next';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 
-const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId, tierId }) => {
+const InviteGroups: React.FC<InviteProps> = ({
+  gameId,
+  gameDayId,
+  tierId,
+  data,
+  playerIdLoading,
+}) => {
   const dispatch = useDispatch();
   const [groupData, setGroupData] = useState<GroupsState>({ groups: [] });
   const { pickupGameInviteGroups, pickupGameInviteData } = useGameInvite();
@@ -123,8 +129,10 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId, tierId }) => {
 
   return (
     <View style={playerSearchModalStyles.friendsContainer}>
-      {loading && isFocused ? (
-        <ActivityIndicatorComponent visible={loading && isFocused} />
+      {(loading || playerIdLoading) && isFocused ? (
+        <ActivityIndicatorComponent
+          visible={(loading || playerIdLoading) && isFocused}
+        />
       ) : null}
       <View style={playerSearchModalStyles.searchContainer}>
         <View style={playerSearchModalStyles.inputContainer}>

@@ -51,6 +51,8 @@ const InviteFriends: React.FC<InviteProps> = ({
   gameId,
   gameDayId,
   tierId,
+  data,
+  playerIdLoading,
 }) => {
   const { getPickupGameData } = useGetPickupGameDetails();
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
@@ -221,7 +223,10 @@ const InviteFriends: React.FC<InviteProps> = ({
   };
   return (
     <CommonSafeAreaView style={friendListStyles.safeAreaContainer}>
-      {loading && <ActivityIndicatorComponent visible={loading} />}
+      {loading ||
+        (playerIdLoading && (
+          <ActivityIndicatorComponent visible={loading || playerIdLoading} />
+        ))}
       <View style={playerSearchModalStyles.safeAreaStyles}>
         <View style={friendListStyles.searchContainer}>
           <View style={playerSearchModalStyles.inputContainer}>

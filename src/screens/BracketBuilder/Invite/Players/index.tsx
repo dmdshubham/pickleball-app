@@ -59,6 +59,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
   gameDayId,
   tierId,
   data,
+  playerIdLoading,
 }) => {
   const isFocused = useIsFocused();
   const { getPickupGameData } = useGetPickupGameDetails();
@@ -309,8 +310,10 @@ const InvitePlayers: React.FC<InviteProps> = ({
   };
   return (
     <CommonSafeAreaView style={friendListStyles.safeAreaContainer}>
-      {loading && isFocused && (
-        <ActivityIndicatorComponent visible={loading && isFocused} />
+      {(loading || playerIdLoading) && isFocused && (
+        <ActivityIndicatorComponent
+          visible={(loading || playerIdLoading) && isFocused}
+        />
       )}
       <View style={playerSearchModalStyles.safeAreaStyles}>
         <View style={friendListStyles.searchContainer}>

@@ -29,7 +29,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
   const { data } = useSelector(
     (state: RootState) => state?.reducer?.getInvitePlayerAndGroupSlice,
   );
-  const { data: updateData } = useSelector(
+  const { data: updateData, loading } = useSelector(
     (state: RootState) => state?.reducer?.inviteMembersSlice,
   );
   useEffect(() => {
@@ -44,6 +44,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           gameDayId={gameDayId}
           tierId={tierId}
           data={data}
+          playerIdLoading={loading}
         />
       );
 
@@ -55,6 +56,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           gameDayId={gameDayId}
           tierId={tierId}
           data={data}
+          playerIdLoading={loading}
         />
       );
 
@@ -65,6 +67,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           gameId={gameId}
           gameDayId={gameDayId}
           tierId={tierId}
+          playerIdLoading={loading}
         />
       );
     case String(CountInt.count4):
@@ -79,6 +82,8 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           gameId={gameId}
           gameDayId={gameDayId}
           tierId={tierId}
+          data={data}
+          playerIdLoading={loading}
         />
       );
 
@@ -89,6 +94,8 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           gameId={gameId}
           gameDayId={gameDayId}
           tierId={tierId}
+          data={data}
+          playerIdLoading={loading}
         />
       );
 
