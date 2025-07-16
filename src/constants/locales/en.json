@@ -297,7 +297,7 @@
       "phone": "Mobile Number",
       "gender": "Gender",
       "timezone": "Timezone",
-      "address1": "Address 1",
+      "address1": "Address 1 *",
       "address2": "Address 2",
       "city": "City",
       "showCityToPublic": "Show city to public",
@@ -780,8 +780,8 @@
       "CountryPlaceholder": "Enter Country",
       "Zip": "Zip *",
       "ZipPlaceholder": "Enter zipcode",
-      "Address": "Address *",
-      "AddressPlaceholder": "Enter Address",
+      "Address": "Full Address",
+      "AddressPlaceholder": "Start typing address...",
       "NumberOfIndoreCourt": "Number of Indoor Courts",
       "NumberOfOutdoorCourt": "Number of Outdoor Courts",
       "CourtType": "Court Types",
@@ -805,7 +805,8 @@
       "viewWebsiteError": "The website URL is not valid.",
       "search": "Search",
       "noChatAccess": "You can't access the chat, please check-in to the court.",
-      "errorText": "Please expand the section to validate the required fields."
+      "errorText": "Please expand the section to validate the required fields.",
+      "address1Placeholder": "Enter street address"
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
