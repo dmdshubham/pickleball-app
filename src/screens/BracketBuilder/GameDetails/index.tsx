@@ -568,6 +568,9 @@ const GameDetails = () => {
   const onRefresh = () => {
     setRefreshing(true);
     _handlePickupGameInfo(gameId, true);
+    _handleSingleGameDayDetails(gameDayId, gameId);
+    _handleGamePlayerCount(gameDayId);
+    _handleGamePlayerList(selectedPlayerListTab, CountInt.count1);
   };
 
   const _handleGameShareClick = async () => {
