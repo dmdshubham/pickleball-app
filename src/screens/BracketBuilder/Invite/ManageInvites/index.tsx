@@ -59,6 +59,7 @@ const ManageInvites = () => {
   const handleAddPlayer = () => {
     push(screens.BRACKET_INVITE_PLAYERS, {
       initialTab: CountInt.count3,
+      heading: heading,
       tierId: heading.match(/\d+/)?.[0],
     });
   };

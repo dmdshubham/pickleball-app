@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import InviteFriends from './Friends';
 import InviteGroups from './Groups';
 import InvitePlayers from './Players';
@@ -35,6 +35,13 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
   useEffect(() => {
     dispatch(getInvitePlayerAndGroup(tierId));
   }, [updateData]);
+  console.log('updateData', updateData);
+  console.log('data', data);
+  // const [allSelectedData, setAllSelectedData] = useState([
+  //   data?.member_ids,
+  //   data?.group_ids,
+  // ]);
+
   switch (String(selectedTab)) {
     case String(CountInt.count1):
       return (
@@ -94,7 +101,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           gameId={gameId}
           gameDayId={gameDayId}
           tierId={tierId}
-          data={data}
+          data={data?.group_ids}
           playerIdLoading={loading}
         />
       );

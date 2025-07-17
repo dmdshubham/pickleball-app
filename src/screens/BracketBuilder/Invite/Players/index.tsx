@@ -212,7 +212,8 @@ const InvitePlayers: React.FC<InviteProps> = ({
   const saveInvitePlayer = () => {
     const params = {
       tierId: tierId,
-      member_ids: selectedPlayers,
+      group_ids: data?.group_ids ? [...data?.group_ids] : [],
+      member_ids: [...new Set([...selectedPlayers, ...data?.member_ids])],
     };
     dispatch(inviteMembers(params));
   };
@@ -244,6 +245,10 @@ const InvitePlayers: React.FC<InviteProps> = ({
     setIsManualInvite(false);
     dispatch(clearShareUrl());
   };
+
+  useEffect(() => {
+    setSelectedPlayers([...data?.member_ids]);
+  }, [data]);
 
   const handleCheckBoxToggle = (uuid: string) => {
     setSelectedPlayers(

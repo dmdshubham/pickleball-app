@@ -76,12 +76,21 @@ const InviteGroups: React.FC<InviteProps> = ({
 
   const saveInviteGroups = () => {
     const params = {
-      tierId: tierId,
-      group_ids: selectedGroups,
+      tierId,
+      member_ids: Array.isArray(data?.member_ids) ? [...data.member_ids] : [],
+      group_ids: Array.isArray(data?.group_ids)
+        ? [...new Set([...selectedGroups, ...data.group_ids])]
+        : [...selectedGroups],
     };
+
     dispatch(inviteMembers(params));
   };
 
+  useEffect(() => {
+    if (data?.group_ids) {
+      setSelectedGroups(data?.group_ids);
+    }
+  }, [data]);
   useEffect(() => {
     if (pickupGameInviteData === Status.SUCCESS && isFocused) {
       invitedGroupData;
