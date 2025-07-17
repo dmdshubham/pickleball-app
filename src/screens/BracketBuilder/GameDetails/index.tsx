@@ -134,7 +134,8 @@ const GameDetails = () => {
     (state: RootState) => state.reducer.getUserDetails,
   );
   const { getPickupGameInvitations } = useGameRequest();
-  const { gameDayId, gameId, isOrganizer, routeFrom } = route.params;
+  const { gameDayId, gameId, isOrganizer, routeFrom, isGameDayInvite } =
+    route.params;
   const [gameInfoLoading, setGameInfoLoading] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [showDeclineModal, setShowDeclineModal] = useState<boolean>(false);
@@ -440,6 +441,8 @@ const GameDetails = () => {
             game_id: pickupGameInfo?.uuid,
             status: status,
             player_id: userData?.uuid,
+            game_day_id: currentGameDay?.UUID,
+            is_game_day_invite: isGameDayInvite,
           }),
         )
           .then(res => {
@@ -474,6 +477,7 @@ const GameDetails = () => {
       userData?.uuid,
       currentGameDay?.UUID,
       _handleSingleGameDayDetails,
+      isGameDayInvite,
     ],
   );
   const _handleOnPressUpdate = (
@@ -683,14 +687,16 @@ const GameDetails = () => {
                         style={GameInfoStyles.inviterNameText}
                         numberOfLines={CountInt.count2}
                       />
-                      <Text
-                        fontSize={FontSizes.fontMedium1}
-                        fontFamily={Fonts.interRegular}
-                        content={`${pickupGameData?.location_details?.court_name}\n${pickupGameData?.location_details.full_address}`}
-                        numberOfLines={CountInt.count2}
-                        lineHeight={Spacing.large3}
-                        style={GameInfoStyles.locationNameText}
-                      />
+                      {pickupGameData?.location_details?.court_name && (
+                        <Text
+                          fontSize={FontSizes.fontMedium1}
+                          fontFamily={Fonts.interRegular}
+                          content={`${pickupGameData?.location_details?.court_name}\n${pickupGameData?.location_details.full_address}`}
+                          numberOfLines={CountInt.count2}
+                          lineHeight={Spacing.large3}
+                          style={GameInfoStyles.locationNameText}
+                        />
+                      )}
                     </View>
                   </View>
                   {pickupGameInfo?.repeated ===
@@ -767,14 +773,14 @@ const GameDetails = () => {
                         title="Buttons.ADD_PLAYER"
                         role={ButtonRole.primary}
                         width={
-                          pickupGameInfo?.allow_players_to_invite_others
+                          currentGameDay?.AllowPlayersToInviteOthers
                             ? Percentages.percent48
                             : Percentages.hundred
                         }
                         sideImageComponent={<PlusWhite />}
                         titleStyle={GameInfoStyles.addButtonTitleStyle}
                       />
-                      {pickupGameInfo?.allow_players_to_invite_others && (
+                      {currentGameDay?.AllowPlayersToInviteOthers && (
                         <Button
                           onPress={() => {}}
                           title="Buttons.INVITE_LINK"
@@ -794,7 +800,7 @@ const GameDetails = () => {
                   onPress={() => {
                     if (!isGameCreated) {
                       _handleGoToGameDay();
-                    } else {
+                    } else if (isAdminOrganizer) {
                       navigate(screens.ORGANIZE_PLAY_SETTING, {
                         gameId: pickupGameInfo?.uuid,
                         gameDayId: currentGameDay?.UUID,

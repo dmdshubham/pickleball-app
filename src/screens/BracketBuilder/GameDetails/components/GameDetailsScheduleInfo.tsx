@@ -19,6 +19,7 @@ import Reanimated, {
 import Text from '@components/Text';
 import {
   BorderWidth,
+  ChatEnum,
   Color,
   CountInt,
   Fonts,
@@ -45,8 +46,17 @@ import {
   VerticalDotsIcon,
 } from '@assets/images';
 import { navigate } from '@utils/navUtils';
-import { EXIST_PLAYER_EDIT } from '@constants/screens';
+import {
+  EXIST_PLAYER_EDIT,
+  GAME_DETAILS,
+  GROUP_CHANNEL,
+} from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
+import { useSendbirdChat } from '@sendbird/uikit-react-native';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 interface GameDetailsScheduleInfoProps {
   gameDetails: GetPickupGameTypes | null;
   currentGameDayInfo?: GameDayTypeProps;
@@ -73,6 +83,25 @@ interface PlayerStatusRowProps {
   disabled: boolean;
   selected?: boolean;
   maxPlayers?: number;
+}
+
+interface PlayerListItemProps {
+  dupr_id: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  name_suffix: string;
+  profile_image: string;
+  rating_doubles: number;
+  rating_singles: number;
+  rating_skinny_singles: number;
+  status: string;
+  uuid: string;
+  viewable: boolean;
+  city: string;
+  state_abbreviation: string;
+  country_abbreviation: string;
+  phone: string;
 }
 
 const PlayerStatusRow = ({
@@ -125,6 +154,8 @@ const GameDetailsScheduleInfo = ({
 }: GameDetailsScheduleInfoProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const { sdk, currentUser } = useSendbirdChat();
+  const userProps = useUserTrackingProps();
   const [selectedTab, setSelectedTab] = useState<string>(
     updateStatusApiEnum.playing,
   );
@@ -174,10 +205,32 @@ const GameDetailsScheduleInfo = ({
     });
   };
 
+  const replaceToGroupChannelScreen = (channel: SendbirdGroupChannel) => {
+    navigate(GROUP_CHANNEL, { channelUrl: channel.url });
+  };
+  const createChatRoom = async (otherUserId: string) => {
+    const params: SendbirdGroupChannelCreateParams = {
+      invitedUserIds: [currentUser?.userId, otherUserId],
+      name: ChatEnum.PrivateChat,
+      isDistinct: true,
+      isDiscoverable: false,
+      isPublic: false,
+      isStrict: true,
+      operatorUserIds: [otherUserId],
+      customType: ChatEnum.PrivateChat,
+    };
+    const channel = await sdk.groupChannel.createChannel(params);
+    replaceToGroupChannelScreen(channel);
+    amplitudeTrackEvent(amplitudeEvents.PRIVATE_GROUP, userProps, {
+      screenName: GAME_DETAILS,
+      channel: channel,
+    });
+  };
+
   const RightAction = (
     prog: SharedValue<number>,
     drag: SharedValue<number>,
-    item: any,
+    item: PlayerListItemProps,
   ) => {
     const styleAnimation = useAnimatedStyle(() => {
       return {
@@ -186,16 +239,24 @@ const GameDetailsScheduleInfo = ({
         ],
       };
     });
+    const isDisabled = currentUser?.userId === item.uuid;
     return (
       <Reanimated.View style={[styles.swipeRowWrapper, styleAnimation]}>
         <TouchableOpacity
-          onPress={() => {}}
+          onPress={() => {
+            if (!isDisabled) {
+              createChatRoom(item.uuid);
+            }
+          }}
           activeOpacity={Opacity.opacity7}
-          style={styles.swipeRightButton}>
+          style={[
+            styles.swipeRightButton,
+            isDisabled && styles.disabledChatButton,
+          ]}>
           <MessageIcon
             color={Color.transparent}
             strokeWidth={BorderWidth.extraSmall2}
-            stroke={Color.green}
+            stroke={isDisabled ? Color.greyDark : Color.green}
           />
         </TouchableOpacity>
         <TouchableOpacity

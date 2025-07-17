@@ -326,6 +326,8 @@ const MyGames = () => {
             game_id: gameId,
             status: status,
             player_id: userData?.uuid,
+            game_day_id: item?.game_day_id,
+            is_game_day_invite: item.is_game_day_invite,
           }),
         )
           .then(res => {
@@ -388,12 +390,14 @@ const MyGames = () => {
     gameId: string,
     organizerUuid: string,
     gameDayId: string,
+    isGameDayInvite: boolean,
   ) => {
     navigate(GAME_DETAILS, {
       gameId: gameId,
       isOrganizer: isUserOrganizer(organizerUuid),
       gameDayId: gameDayId,
       routeFrom: BracketBuilderEnum.InviteCard,
+      isGameDayInvite: isGameDayInvite,
     });
   };
 
@@ -666,14 +670,15 @@ const MyGames = () => {
                     );
                   }}
                   declineInvitedGame={() => {
-                    setDeclineInvitedGameId(item?.uuid),
-                      setShowDeclineModal(true);
+                    (setDeclineInvitedGameId(item?.uuid),
+                      setShowDeclineModal(true));
                   }}
                   onPressInviteCard={() =>
                     onPressInviteCard(
                       item?.uuid,
                       item?.organizer?.organizer_uuid,
                       item?.game_day_id,
+                      item?.is_game_day_invite,
                     )
                   }
                   isPrivet={item.set_private}
