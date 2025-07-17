@@ -6,6 +6,7 @@ import {
   Height,
   Percentages,
   Spacing,
+  Thickness,
 } from '@constants/common';
 import { DarkTheme } from '@react-navigation/native';
 import { LightTheme } from '@styles/theme/theme';
@@ -20,6 +21,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     buttonContainer: {
       paddingTop: Spacing.medium3,
+    },
+    userContainer: {
+      borderTopColor: theme.colors.border,
+      borderTopWidth: Thickness.small1,
+      paddingLeft: Spacing.medium4,
     },
     container: {
       paddingVertical: Spacing.medium4,
@@ -48,10 +54,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: Height.height1,
       backgroundColor: theme.colors.deviderLine,
     },
-    enableBtnContainer:{
+    enableBtnContainer: {
       flexDirection: FlexDirection.row,
-      justifyContent:Alignment.center,
-      width:Percentages.hundred,
-      alignItems:Alignment.center
+      justifyContent: Alignment.center,
+      width: Percentages.hundred,
+      alignItems: Alignment.center,
     },
   });

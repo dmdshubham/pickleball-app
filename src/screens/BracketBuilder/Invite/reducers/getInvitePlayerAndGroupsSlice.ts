@@ -10,7 +10,6 @@ export const getInvitePlayerAndGroup = createAsyncThunk(
   async (tierId: string, { rejectWithValue }) => {
     try {
       const response = await getInvitePlayerAndGroupApi(tierId);
-
       return response?.data ?? response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_HOME_FEED_DEALS);
