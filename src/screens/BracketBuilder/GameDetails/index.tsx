@@ -598,6 +598,11 @@ const GameDetails = () => {
       _handleGameShareClick();
     } else if (value == BracketFormatEnum.DELETE) {
       setShowDeleteAlert(true);
+    } else if (value == BracketFormatEnum.EDIT) {
+      navigate(screens.SCRAMBLE_BASIC_INFO, {
+        isEdit: true,
+        gameId: gameId,
+      });
     }
   };
 

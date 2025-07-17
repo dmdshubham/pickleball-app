@@ -638,6 +638,7 @@ export enum InputMode {
   tel = 'tel',
   text = 'text',
   url = 'url',
+  done = 'done',
 }
 
 export enum RatingRange {

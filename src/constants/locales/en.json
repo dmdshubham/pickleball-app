@@ -123,7 +123,8 @@
     "ADD_PLAYER": "Add Player",
     "INVITE_LINK": "Invite Link",
     "WAIT": "Wait",
-    "NO_REPLAY": "No Replay"
+    "NO_REPLAY": "No Replay",
+    "EDIT_GAME": "Edit a game"
   },
 
   "Placeholders": {
