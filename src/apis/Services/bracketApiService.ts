@@ -407,3 +407,20 @@ export const organizeSettingApi = async (
   );
   return response;
 };
+
+export const getPickupGamePlayerList = async (
+  game_day_id: string,
+  status: string,
+  page: number,
+) => {
+  let url = `${game_day_id}&status=${status}&page=${page}&limit=15%27`;
+  const response = await getData(API_ENDPOINTS.PICKUP_GAME_PLAYERS + url);
+  return response;
+};
+
+export const getPickupGamePlayerCount = async (game_day_id: string) => {
+  const response = await getData(
+    API_ENDPOINTS.PICKUP_GAME_PLAYER_COUNT + game_day_id,
+  );
+  return response;
+};

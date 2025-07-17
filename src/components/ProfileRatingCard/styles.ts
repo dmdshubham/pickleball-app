@@ -13,6 +13,7 @@ import {
   ResizeMode,
   Spacing,
 } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -23,13 +24,15 @@ export const styles = StyleSheet.create({
   subContainer: {
     flexDirection: FlexDirection.row,
     flex: Dimension.xxxxSmall2,
+    alignItems: Alignment.center,
   },
   circle: {
-    width: Dimension.dimension34,
-    height: Dimension.dimension34,
-    borderRadius: Dimension.dimension34 / CountInt.count2,
-    borderWidth: BorderWidth.extraSmall1,
-    borderColor: Color.white,
+    width: Dimension.medium3,
+    height: Dimension.medium3,
+    borderRadius: Dimension.medium3 / CountInt.count2,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.iris,
+    overflow: Overflow.HIDDEN,
   },
   ratingContainer: {
     position: Position.absolute,
@@ -44,22 +47,22 @@ export const styles = StyleSheet.create({
     paddingVertical: Spacing.xSmall1,
   },
   ratingText: {
-    marginTop:Spacing.small2,
+    marginTop: Spacing.small2,
     marginLeft: Spacing.medium2,
     fontSize: FontSizes.fontSmall4,
-    fontFamily: Fonts.workSansMedium,
+    fontFamily: Fonts.interRegular,
   },
   image: {
     width: Percentages.hundred,
     height: Percentages.hundred,
-    resizeMode: ResizeMode.cover,
-    borderRadius: BorderRadius.medium3,
+    // borderRadius: BorderRadius.medium3,
   },
   userName: {
     marginLeft: Spacing.medium2,
-    fontSize: FontSizes.fontMedium5,
+    fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.workSansMedium,
     width: Percentages.percent75,
+    marginBottom: Spacing.small3,
   },
   removeContainer: {
     paddingHorizontal: Spacing.medium4,

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   View,
   TouchableOpacity,
@@ -6,8 +6,6 @@ import {
   FlatList,
   Image,
 } from 'react-native';
-import { useTranslation } from 'react-i18next';
-import { useDispatch, useSelector } from 'react-redux';
 import {
   GestureHandlerRootView,
   Swipeable,
@@ -30,57 +28,30 @@ import {
   Spacing,
   Width,
 } from '@constants/common';
-import { Status, updateStatusApiEnum } from '@enums/ENUM';
+import { BracketBuilderEnum, updateStatusApiEnum } from '@enums/ENUM';
 import { GameDayTypeProps } from '@screens/BracketBuilder/types';
-import { pickupGameInvitations } from '@redux/reducers/gameRequestSlice';
-import { AppDispatch, RootState } from '@redux/store';
 import {
-  GameInvitationsTypeProps,
   GetPickupGameTypes,
-  GroupLocation,
+  PickupGamePlayerCountProps,
+  PickupGamePlayerListProps,
 } from '../../../../types/common';
 import { createStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import {
-  CHAT_USER_DEFAULT_PIC,
   CrownHostIcon,
   MessageIcon,
   PencilIcon,
+  USER_DEFAULT_PIC,
   VerticalDotsIcon,
 } from '@assets/images';
 import { navigate } from '@utils/navUtils';
 import { EXIST_PLAYER_EDIT } from '@constants/screens';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 interface GameDetailsScheduleInfoProps {
-  hideScheduleTab?: boolean;
   gameDetails: GetPickupGameTypes | null;
   currentGameDayInfo?: GameDayTypeProps;
-  scheduleGameDays?: {
-    uuid: string;
-    start_time: string;
-    status: string;
-    user_status: string;
-    is_waiting: boolean;
-  }[];
-  onPressUpdate: (val: {
-    uuid: string;
-    start_time: string;
-    status: string;
-    user_status: string;
-    is_waiting: boolean;
-  }) => void;
-  isOrganizer: boolean;
   disabled: boolean;
-  scrollViewRef: any;
   isFocused?: boolean;
-  nextGameDay?: {
-    uuid: string;
-    start_time: string;
-    status: string;
-    user_status: string;
-    is_waiting: boolean;
-  };
-  isPastGameDay?: boolean;
-  locationDescription?: GroupLocation;
   organizerInfo?: {
     organizer_uuid: string;
     organizer_game_id: string;
@@ -90,6 +61,10 @@ interface GameDetailsScheduleInfoProps {
     organizer_handle: null | string;
     organizer_profile_image: string;
   };
+  playerCountInfo: PickupGamePlayerCountProps;
+  currentTabSelected?: (val: string) => void;
+  playerListInfo?: PickupGamePlayerListProps;
+  playerListLoading?: boolean;
 }
 interface PlayerStatusRowProps {
   title: string;
@@ -98,19 +73,6 @@ interface PlayerStatusRowProps {
   disabled: boolean;
   selected?: boolean;
   maxPlayers?: number;
-}
-
-interface FilterListTypeProps {
-  count: number;
-  list: {
-    email: string;
-    first_name: string;
-    handle: string | null;
-    last_name: string;
-    profile_image: string;
-    status: string;
-    uuid: string;
-  }[];
 }
 
 const PlayerStatusRow = ({
@@ -153,101 +115,58 @@ const PlayerStatusRow = ({
 };
 
 const GameDetailsScheduleInfo = ({
-  hideScheduleTab = false,
   gameDetails,
-  currentGameDayInfo,
-  scheduleGameDays,
-  onPressUpdate,
-  isOrganizer,
   disabled,
-  scrollViewRef,
-  isFocused,
-  isPastGameDay,
-  locationDescription,
   organizerInfo,
+  playerCountInfo,
+  currentTabSelected,
+  playerListInfo,
+  playerListLoading,
 }: GameDetailsScheduleInfoProps) => {
-  const dispatch = useDispatch<AppDispatch>();
   const { theme } = useTheme();
   const styles = createStyles(theme);
-  const { userData } = useSelector(
-    (state: RootState) => state.reducer.getUserDetails,
-  );
   const [selectedTab, setSelectedTab] = useState<string>(
     updateStatusApiEnum.playing,
   );
-  const [gameInvitationsInfo, setGameInvitationsInfo] =
-    useState<GameInvitationsTypeProps>();
 
-  const { t } = useTranslation();
   const swipeableRef = useRef<Array<Swipeable | null>>([]);
 
-  useEffect(() => {
-    if (
-      isFocused &&
-      currentGameDayInfo?.UUID &&
-      currentGameDayInfo?.PickupGameUUID
-    ) {
-      _handleGameInvitations();
-    }
-  }, [isFocused]);
-
-  const _handleGameInvitations = useCallback(() => {
-    dispatch(
-      pickupGameInvitations({
-        gameDayId: currentGameDayInfo?.UUID,
-        gameId: currentGameDayInfo?.PickupGameUUID,
-      }),
-    )
-      .then(res => {
-        if (res.meta.requestStatus === Status.FULLFILLED) {
-          setGameInvitationsInfo(res.payload as GameInvitationsTypeProps);
-        }
-      })
-      .finally(() => {});
-  }, [dispatch, currentGameDayInfo?.UUID, currentGameDayInfo?.PickupGameUUID]);
-
-  useEffect(() => {
-    if (currentGameDayInfo?.UUID || currentGameDayInfo?.user_status) {
-      _handleGameInvitations();
-    }
-  }, [currentGameDayInfo?.UUID, currentGameDayInfo?.user_status]);
-
-  const playerStatusArray = gameInvitationsInfo
-    ? Object.entries(gameInvitationsInfo?.response?.player_status).map(
-        ([status, data]) => ({
-          status,
-          list: data.list || [],
-          count: data.count || CountInt.count0,
-        }),
-      )
-    : [];
-
-  const filterPlayerStatus = (status: string) => {
-    if (gameInvitationsInfo) {
-      return Object.entries(gameInvitationsInfo?.response?.player_status)
-        .filter(([key]) => key === status) // Keep only the matching key
-        .reduce((acc, [key, value]) => ({ ...acc, ...value }), {});
-    }
-  };
-
-  const filteredStatus: FilterListTypeProps = filterPlayerStatus(selectedTab);
-
   const renderTabTitle = (status: string) => {
-    console.log('status', status);
-
     switch (status) {
       case updateStatusApiEnum.playing:
         return 'Buttons.YES';
       case updateStatusApiEnum.notPlaying:
         return 'Buttons.NO';
-      case updateStatusApiEnum.waitlist:
+      case updateStatusApiEnum.waitlisted:
         return 'Buttons.WAIT';
-      case updateStatusApiEnum.no_replay:
+      case updateStatusApiEnum.pending_invites:
         return 'Buttons.NO_REPLAY';
       default:
-        return;
+        return '';
     }
   };
+
+  const renderTabStatus = (status: string) => {
+    switch (status) {
+      case updateStatusApiEnum.playing:
+        return BracketBuilderEnum.PLAYING;
+      case updateStatusApiEnum.notPlaying:
+        return BracketBuilderEnum.NOT_PLAYING;
+      case updateStatusApiEnum.waitlisted:
+        return BracketBuilderEnum.WAITING;
+      case updateStatusApiEnum.pending_invites:
+        return BracketBuilderEnum.PENDING;
+      default:
+        return BracketBuilderEnum.PLAYING;
+    }
+  };
+
+  const statusArray = playerCountInfo
+    ? Object.entries(playerCountInfo).map(([key, value]) => ({
+        status: key,
+        count: value,
+      }))
+    : [];
 
   const handleEditTier = (item: any) => {
     navigate(EXIST_PLAYER_EDIT, {
@@ -310,95 +229,111 @@ const GameDetailsScheduleInfo = ({
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <View style={styles.infoTabContainer}>
-          {playerStatusArray?.map((val, idx) => (
+          {statusArray?.map((val, idx) => (
             <PlayerStatusRow
               disabled={disabled}
               onPressInfoPlayerStatus={() => {
                 setSelectedTab(val.status);
+                currentTabSelected &&
+                  currentTabSelected(renderTabStatus(val.status));
               }}
               key={idx}
               playerCount={String(val?.count)}
               title={renderTabTitle(val?.status)}
               selected={selectedTab === val?.status}
-              maxPlayers={gameDetails?.max_players}
+              maxPlayers={gameDetails?.max_players ?? CountInt.count0}
             />
           ))}
         </View>
       </ScrollView>
-      <FlatList
-        data={filteredStatus?.list} // FOR NOW WE ARE SHOWING THE THIS PLAYER LIST FROM INVITATIONS API BUT WE NEED TO CHANGE THIS
-        keyExtractor={(_, index) => index.toString()}
-        style={styles.playerListStyle}
-        ItemSeparatorComponent={itemSeparatorComponent}
-        renderItem={({ item, index }) => {
-          return (
-            <GestureHandlerRootView>
-              <View style={styles.playerCardMargin}>
-                <ReanimatedSwipeable
-                  enabled={false}
-                  ref={ref => {
-                    swipeableRef.current[index] = ref as Swipeable;
-                  }}
-                  friction={CountInt.count2}
-                  enableTrackpadTwoFingerGesture
-                  renderLeftActions={undefined}
-                  renderRightActions={(_prog: any, drag: any) =>
-                    RightAction(_prog, drag, item)
-                  }>
-                  <View style={styles.playerCardStyle}>
-                    <View style={styles.playerCardImageWrapper}>
-                      <Image
-                        style={styles.playerCardImageStyle}
-                        source={CHAT_USER_DEFAULT_PIC}
-                      />
-                      {item?.uuid === organizerInfo?.organizer_uuid && (
-                        <View style={styles.iconWrapper}>
-                          <CrownHostIcon
-                            color={theme.colors.primary}
-                            size={IconSize.large4}
-                          />
-                        </View>
-                      )}
+      {playerListLoading ? (
+        <View style={styles.indicatorWrapper}>
+          <ActivityIndicatorComponent
+            style={styles.transparentBackground}
+            visible={playerListLoading}
+            withModal={false}
+          />
+        </View>
+      ) : (
+        <FlatList
+          data={playerListInfo?.list}
+          keyExtractor={(_, index) => index.toString()}
+          style={styles.playerListStyle}
+          ItemSeparatorComponent={itemSeparatorComponent}
+          renderItem={({ item, index }) => {
+            return (
+              <GestureHandlerRootView>
+                <View style={styles.playerCardMargin}>
+                  <ReanimatedSwipeable
+                    enabled={false}
+                    ref={ref => {
+                      swipeableRef.current[index] = ref as Swipeable;
+                    }}
+                    friction={CountInt.count2}
+                    enableTrackpadTwoFingerGesture
+                    renderLeftActions={undefined}
+                    renderRightActions={(_prog: any, drag: any) =>
+                      RightAction(_prog, drag, item)
+                    }>
+                    <View style={styles.playerCardStyle}>
+                      <View style={styles.playerCardImageWrapper}>
+                        <Image
+                          style={styles.playerCardImageStyle}
+                          source={
+                            item.profile_image
+                              ? { uri: item?.profile_image }
+                              : USER_DEFAULT_PIC
+                          }
+                        />
+                        {item?.uuid === organizerInfo?.organizer_uuid && (
+                          <View style={styles.iconWrapper}>
+                            <CrownHostIcon
+                              color={theme.colors.primary}
+                              size={IconSize.large4}
+                            />
+                          </View>
+                        )}
+                      </View>
+                      <View>
+                        <Text
+                          lineHeight={Spacing.large3}
+                          fontFamily={Fonts.workSansMedium}
+                          fontSize={FontSizes.fontMedium1}
+                          content={item.first_name}
+                        />
+                        <Text
+                          lineHeight={Spacing.large2}
+                          fontFamily={Fonts.interRegular}
+                          fontSize={FontSizes.fontSmall4}
+                          content={item.phone}
+                        />
+                        <Text
+                          lineHeight={Spacing.large2}
+                          fontFamily={Fonts.interRegular}
+                          fontSize={FontSizes.fontSmall4}
+                          content={`${item.city}, ${item.state_abbreviation} ${item.country_abbreviation}`}
+                        />
+                        <Text
+                          lineHeight={Spacing.large2}
+                          fontFamily={Fonts.interRegular}
+                          fontSize={FontSizes.fontSmall4}
+                          content={`D: ${item?.rating_doubles} S: ${item?.rating_singles} SS: ${item?.rating_skinny_singles}`}
+                        />
+                      </View>
+                      <TouchableOpacity
+                        onPress={() => openRightSwipe(index)}
+                        style={styles.threeDotsIconStyle}
+                        activeOpacity={Opacity.opacity6}>
+                        <VerticalDotsIcon pathFill={Color.lightGray} />
+                      </TouchableOpacity>
                     </View>
-                    <View>
-                      <Text
-                        lineHeight={Spacing.large3}
-                        fontFamily={Fonts.workSansMedium}
-                        fontSize={FontSizes.fontMedium1}
-                        content={item.first_name}
-                      />
-                      <Text
-                        lineHeight={Spacing.large2}
-                        fontFamily={Fonts.interRegular}
-                        fontSize={FontSizes.fontSmall4}
-                        content={'**** **** 4213'} // THIS IS STATIC AS OF NOW ONCE WE HAVE THE API WE SHOW THIS FROM API
-                      />
-                      <Text
-                        lineHeight={Spacing.large2}
-                        fontFamily={Fonts.interRegular}
-                        fontSize={FontSizes.fontSmall4}
-                        content={'Austin, TX, USA'} // THIS IS STATIC AS OF NOW ONCE WE HAVE THE API WE SHOW THIS FROM API
-                      />
-                      <Text
-                        lineHeight={Spacing.large2}
-                        fontFamily={Fonts.interRegular}
-                        fontSize={FontSizes.fontSmall4}
-                        content={'D: 4.324 S: 3.544 SS: 3.843'} // THIS IS STATIC AS OF NOW ONCE WE HAVE THE API WE SHOW THIS FROM API
-                      />
-                    </View>
-                    <TouchableOpacity
-                      onPress={() => openRightSwipe(index)}
-                      style={styles.threeDotsIconStyle}
-                      activeOpacity={Opacity.opacity6}>
-                      <VerticalDotsIcon pathFill={Color.lightGray} />
-                    </TouchableOpacity>
-                  </View>
-                </ReanimatedSwipeable>
-              </View>
-            </GestureHandlerRootView>
-          );
-        }}
-      />
+                  </ReanimatedSwipeable>
+                </View>
+              </GestureHandlerRootView>
+            );
+          }}
+        />
+      )}
     </View>
   );
 };

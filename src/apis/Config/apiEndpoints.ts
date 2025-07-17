@@ -164,6 +164,8 @@ const API_ENDPOINTS = {
   OPT_OUT_FROM_MATCH: `${PICKUP_GAME_ENDPOINT}/pool/opt-out-player`,
   GET_RECENT_LOCATION: `${PICKUP_GAME_ENDPOINT}/organised-pickup-locations`,
   CREATE_ORGANIZE_SETTING: `${PICKUP_GAME_ENDPOINT}/game-day/organized-fields/`,
+  PICKUP_GAME_PLAYERS: `${PICKUP_GAME_ENDPOINT}/invitation/players?game_day_id=`,
+  PICKUP_GAME_PLAYER_COUNT: `${PICKUP_GAME_ENDPOINT}/invitation/players/count?game_day_id=`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

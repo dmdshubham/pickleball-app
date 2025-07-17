@@ -484,6 +484,7 @@ export enum updateStatusApiEnum {
   notPlaying = 'not_playing',
   no_replay = 'no_reply',
   waitlist = 'waitlist',
+  pending_invites = 'pending_invites'
 }
 
 export enum GameRequestStatus {
