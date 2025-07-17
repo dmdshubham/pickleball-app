@@ -97,7 +97,10 @@ const OrganizePlaySetting = ({}) => {
             ? CountInt.count8
             : CountInt.count9,
       game_format_id: bracketFormat,
-      format_id: parseInt(bracketType),
+      format_id:
+        bracketFormat == CountInt.count1
+          ? CountInt.count7
+          : parseInt(bracketType),
       score_format_id: parseInt(selectedScoreFormat),
       playoff_format: isPlayOff,
       allow_players_to_invite_others: allowToEditScore,

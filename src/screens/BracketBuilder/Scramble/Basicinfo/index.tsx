@@ -267,7 +267,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
   useEffect(() => {
     setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
-    setMaxPlayer(CountInt.count4);
   }, []);
 
   useEffect(() => {
