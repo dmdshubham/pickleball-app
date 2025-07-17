@@ -90,12 +90,12 @@ import {
 } from '@utils/commonUtils';
 import globalStyles from '@styles/globalStyles';
 import { isiOS } from '@constants/platform';
+import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
   gameId: propGameId,
   routeFrom: propRouteFrom,
-  bracket_format_id: propBracketFormatId,
 }) => {
   const { t } = useTranslation();
 
@@ -108,7 +108,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     isEdit: routeIsEdit,
     gameId: routeGameId,
     routeFrom: routeRouteFrom,
-    bracket_format_id: routeBracketFormatId,
   } = route.params || {};
   const isEdit = propIsEdit ? propIsEdit : routeIsEdit;
   const gameId = propGameId ? propGameId : routeGameId;
@@ -118,7 +117,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     moment().format(DateFormat.MMM_DD_YYYY),
   );
   const [maxPlayer, setMaxPlayer] = useState<string | number>('');
-  const [isPlayOff, setIsPlayOff] = useState(false);
   const [isPrivet, setIsPrivet] = useState(false);
   const [repeatValue, setRepeatValue] = useState<string | number>('');
   const [repeatEndValue, setRepeatEndValue] = useState<string | number>('');
@@ -126,27 +124,12 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useState<string>('');
   const [selectedEndRepeatTime, setSelectedEndRepeatTime] =
     useState<string>('');
-  const [selectedStartDate, setSelectedStartDate] = useState<string>('');
   const [selectedStartTime, setSelectedStartTime] = useState<string>('');
   const [allowInvite, setAllowInvite] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [location, setLocation] = useState<BracketCourtTypeProps>();
   const [openDeleteAlert, setOpenDeleteAlert] = useState<boolean>(false);
   const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
-
-  // Previous sate
-  const [selectedPreviousStartDate, setSelectedPreviousStartDate] =
-    useState<string>('');
-  const [selectedPreviousStartTime, setSelectedPreviousStartTime] =
-    useState<string>('');
-  const [repeatPreviousValue, setRepeatPreviousValue] = useState<
-    string | number
-  >('');
-  const [repeatPreviousEndValue, setRepeatPreviousEndValue] = useState<
-    string | number
-  >('');
-  const [selectedPreviousEndRepeatDate, setSelectedPreviousEndRepeatDate] =
-    useState<string>('');
   const [age, setAge] = useState(null);
   const [selectedDate, setSelectedDate] = useState('');
   const [date, setDate] = useState('');
@@ -170,6 +153,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
+  const { lookupTimezone, getTimeZones } = useLookupTimezones();
 
   useEffect(() => {
     getRecentLocation();
@@ -220,47 +204,39 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     }, []),
   );
 
+  const setDateAndTime = (timezoneId: number, time: string) => {
+    setSelectedTimezoneId(String(timezoneId));
+    const selected = lookupTimezone?.find(item => item?.id == timezoneId);
+    if (selected) {
+      const convertedTime = moment
+        .utc(time)
+        .tz(selected.iana_tz_identifier)
+        .format(DateFormat.HH_MM_A);
+      setSelectedStartTime(convertedTime);
+
+      const localMoment = moment.utc(time).tz(selected.iana_tz_identifier);
+
+      setDate(localMoment.date());
+      setMonth(localMoment.month() + CountInt.count1);
+      setYear(localMoment.year());
+    }
+  };
+
   useEffect(() => {
     if (pickupGameData?.pickup_game && isEdit) {
       setEventName(pickupGameData?.pickup_game?.name);
-      setSelectedTimezoneId(pickupGameData?.timezoneId);
       setMaxPlayer(
         pickupGameData?.pickup_game?.max_players == -1
           ? ''
-          : pickupGameData?.pickup_game?.max_players,
+          : String(pickupGameData?.pickup_game?.max_players),
       );
-      setSelectedStartDate(
-        moment(pickupGameData?.pickup_game?.date_time_start)
-          .local()
-          .format(DATE_FORMATS.YYYYMMDD),
-      );
-      setSelectedPreviousStartDate(
-        moment(pickupGameData?.pickup_game?.date_time_start)
-          .local()
-          .format(DATE_FORMATS.YYYYMMDD),
-      );
-      setSelectedStartTime(
-        moment(pickupGameData?.pickup_game?.date_time_start)
-          .local()
-          .format(DATE_FORMATS.hmma),
-      );
-      setSelectedPreviousStartTime(
-        moment(pickupGameData?.pickup_game?.date_time_start)
-          .local()
-          .format(DATE_FORMATS.hmma),
+      setDateAndTime(
+        pickupGameData?.pickup_game?.timezone_id,
+        pickupGameData?.pickup_game?.date_time_start,
       );
       setRepeatValue(pickupGameData?.pickup_game?.repeated);
-      setRepeatPreviousValue(pickupGameData?.pickup_game?.repeated);
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
-      setRepeatPreviousEndValue(pickupGameData?.pickup_game?.end_repeated);
       setSelectedEndRepeatDate(
-        pickupGameData?.pickup_game?.end_repeated_time
-          ? moment(pickupGameData?.pickup_game?.end_repeated_time)
-              .local()
-              .format(DATE_FORMATS.YYYYMMDD)
-          : '',
-      );
-      setSelectedPreviousEndRepeatDate(
         pickupGameData?.pickup_game?.end_repeated_time
           ? moment(pickupGameData?.pickup_game?.end_repeated_time)
               .local()
@@ -282,7 +258,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             }
           : {},
       );
-      setIsPlayOff(pickupGameData?.pickup_game?.playoff_format);
       setIsPrivet(pickupGameData?.pickup_game?.set_private);
       setAllowInvite(
         pickupGameData?.pickup_game?.allow_players_to_invite_others,
@@ -351,20 +326,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       );
     }
 
-    let isChangeDateTime = false;
-    if (
-      selectedPreviousStartDate !== selectedDate ||
-      selectedPreviousStartTime !== selectedStartTime ||
-      repeatPreviousValue !== repeatValue ||
-      repeatPreviousEndValue !== repeatEndValue ||
-      selectedPreviousEndRepeatDate !== selectedEndRepeatDate
-    ) {
-      isChangeDateTime = true;
-    }
-
     const data = {
       name: eventName,
-      max_players: maxPlayer != '' ? parseInt(maxPlayer) : -1,
+      max_players: maxPlayer != '' ? parseInt(maxPlayer) : CountInt.countMinus1,
       date_time_start: convertTimezoneToUTCTime(
         selectedDate,
         selectedStartTime,
@@ -378,14 +342,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         timezoneIdentifier,
       ),
       timezone_id: parseInt(selectedTimezoneId),
-      system_location_id: location?.location_id ? location?.location_id : -1,
+      system_location_id: location?.location_id
+        ? location?.location_id
+        : CountInt.countMinus1,
       stop_automation_prior_to_start: totalSeconds,
       set_private: isPrivet,
       location_description: location?.court_name
         ? location?.court_name?.trim()
         : '',
       allow_players_to_invite_others: allowInvite,
-      category_id: 1,
+      category_id: CountInt.count1,
     };
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
@@ -396,32 +362,46 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         });
       }
     } else {
-      const notChangedDateData = {
-        category_id: CountInt.count1,
+      const editGameData = {
+        uuid: gameId,
         name: eventName,
-        max_players: maxPlayer != '' ? maxPlayer : -1,
+        max_players:
+          maxPlayer != '' ? parseInt(maxPlayer) : CountInt.countMinus1,
+        date_time_start: convertTimezoneToUTCTime(
+          selectedDate,
+          selectedStartTime,
+          timezoneIdentifier,
+        ),
+        timezone_id: parseInt(selectedTimezoneId),
+        category_id: CountInt.count1,
+        repeated: repeatValue,
+        end_repeated: repeatEndValue,
+        end_repeated_time: convertTimezoneToUTCTime(
+          selectedEndRepeatDate,
+          selectedEndRepeatTime,
+          timezoneIdentifier,
+        ),
+        system_location_id: location?.location_id
+          ? location?.location_id
+          : CountInt.countMinus1,
         location_description: location?.court_name
           ? location?.court_name?.trim()
           : '',
-        system_location_id: location?.location_id ? location?.location_id : -1,
         stop_automation_prior_to_start: totalSeconds,
-        playoff_format: isPlayOff,
         set_private: isPrivet,
         allow_players_to_invite_others: allowInvite,
       };
 
-      editPickupGame(isChangeDateTime ? data : notChangedDateData, gameId);
+      editPickupGame(editGameData, gameId);
     }
   };
 
   const resetAllTheState = async () => {
     setEventName(moment().format(DateFormat.MMM_DD_YYYY));
     setMaxPlayer('');
-    setIsPlayOff(false);
     setIsPrivet(false);
     setSelectedEndRepeatDate('');
     setSelectedEndRepeatTime('');
-    setSelectedStartDate('');
     setSelectedStartTime('');
     setAllowInvite(false);
     setShowLocations(false);
@@ -560,7 +540,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               </View>
             ) : null}
             <Text
-              content={'Buttons.CREATE_A_GAME'}
+              content={isEdit ? 'Buttons.EDIT_GAME' : 'Buttons.CREATE_A_GAME'}
               fontFamily={Fonts.workSansSemiBold}
               fontSize={FontSizes.fontLarge2}
               style={styles.setLoc}

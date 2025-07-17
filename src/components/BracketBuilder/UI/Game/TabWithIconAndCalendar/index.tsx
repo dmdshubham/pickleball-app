@@ -8,7 +8,6 @@ import {
   Height,
   IconSize,
   Opacity,
-  PointValue,
   Width,
 } from '@constants/common';
 import React from 'react';
@@ -40,131 +39,138 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   isOrganiser,
   playerCount,
 }) => {
-  const isIncludeInvite = tabs?.some(
-    val => val.id === BracketBuilderEnum.INVITE,
-  );
-
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
-  const tabsLength =
-    isIncludeInvite && tabs?.length > CountInt.count2
-      ? tabs?.length + CountInt.count1Point3
-      : isIncludeInvite && tabs?.length === CountInt.count2
-        ? tabs?.length + PointValue.point1
-        : tabs?.length;
+  const tabsLength = tabs?.length;
 
   return (
-    <View style={containerStyle}>
-      {datetime && (
-        <View style={styles.rowContainerStyle}>
-          {!disabled && (
+    <>
+      <View style={containerStyle}>
+        {datetime && (
+          <View style={styles.rowContainerStyle}>
+            {!disabled && (
+              <TouchableOpacity
+                activeOpacity={Opacity.opacity8}
+                onPress={() => onPressLeftArrow && onPressLeftArrow()}
+                disabled={disabledLeftArrow}>
+                <ArrowCircleLeft
+                  RectStroke={
+                    disabledLeftArrow ? Color.lightSilver : theme.colors.primary
+                  }
+                  pathFill={theme.colors.iconColor}
+                  width={IconSize.iconSize40}
+                  height={IconSize.iconSize40}
+                />
+              </TouchableOpacity>
+            )}
             <TouchableOpacity
               activeOpacity={Opacity.opacity8}
-              onPress={() => onPressLeftArrow && onPressLeftArrow()}
-              disabled={disabledLeftArrow}>
-              <ArrowCircleLeft
-                RectStroke={
-                  disabledLeftArrow ? Color.lightSilver : theme.colors.primary
-                }
-                pathFill={theme.colors.iconColor}
-                width={IconSize.iconSize40}
-                height={IconSize.iconSize40}
+              disabled={disabled}
+              style={[styles.dateContainer, disabled && styles.buttonWidth]}
+              onPress={onPressDate}>
+              <CalendarImg
+                color={theme.colors.primary}
+                height={Height.height20}
+                width={Width.width20}
+              />
+              <Text
+                content={datetime}
+                fontFamily={Fonts.workSansMedium}
+                style={styles.dateText}
               />
             </TouchableOpacity>
-          )}
-          <TouchableOpacity
-            activeOpacity={Opacity.opacity8}
-            disabled={disabled}
-            style={[styles.dateContainer, disabled && styles.buttonWidth]}
-            onPress={onPressDate}>
-            <CalendarImg
-              color={theme.colors.primary}
-              height={Height.height20}
-              width={Width.width20}
-            />
-            <Text
-              content={datetime}
-              fontFamily={Fonts.workSansMedium}
-              style={styles.dateText}
-            />
-          </TouchableOpacity>
-          {!disabled && (
-            <TouchableOpacity
-              onPress={() => onPressRightArrow && onPressRightArrow()}
-              disabled={disabledRightArrow}
-              activeOpacity={Opacity.opacity8}>
-              <ArrowCircleRight
-                pathFill={theme.colors.iconColor}
-                RectStroke={
-                  disabledRightArrow ? Color.lightSilver : theme.colors.primary
-                }
-                width={IconSize.iconSize40}
-                height={IconSize.iconSize40}
-              />
-            </TouchableOpacity>
-          )}
-        </View>
-      )}
-      <View
-        style={[
-          styles.tabsContainer,
-          tabs?.length === CountInt.count1 && styles.singleTabContainer,
-        ]}>
-        {tabs?.map(tab => (
-          <TouchableOpacity
-            activeOpacity={Opacity.opacity8}
-            key={tab.id}
-            style={[
-              styles.tab,
-              activeTabId === tab.id && styles.activeTab,
-              tab.id === BracketBuilderEnum.INVITE && styles.inviteTabButton,
-              {
-                width:
-                  tab.id === BracketBuilderEnum.INVITE
-                    ? null
-                    : `${Height.height95 / tabsLength}%`,
-              },
-            ]}
-            onPress={() => {
-              if (tab.id === BracketBuilderEnum.INVITE) {
-                onPressInvite && onPressInvite();
-              } else {
-                onTabPress(tab?.id as TabId);
-              }
-            }}>
-            {tab.icon && (
-              <View
-                style={
-                  tab.id === BracketBuilderEnum.INVITE
-                    ? styles.plusIconBackground
-                    : {}
-                }>
-                {React.cloneElement(tab.icon, {
-                  height: Height.height24,
-                  width: Width.width26,
-                  color:
-                    activeTabId === tab.id ? Color.white : Color.chineseBlack,
-                })}
-              </View>
+            {!disabled && (
+              <TouchableOpacity
+                onPress={() => onPressRightArrow && onPressRightArrow()}
+                disabled={disabledRightArrow}
+                activeOpacity={Opacity.opacity8}>
+                <ArrowCircleRight
+                  pathFill={theme.colors.iconColor}
+                  RectStroke={
+                    disabledRightArrow
+                      ? Color.lightSilver
+                      : theme.colors.primary
+                  }
+                  width={IconSize.iconSize40}
+                  height={IconSize.iconSize40}
+                />
+              </TouchableOpacity>
             )}
-            <Text
-              content={
-                tab.label == BracketBuilderEnum.POOLS_TAB
-                  ? gameFormatId == CountInt.count2 ||
-                    gameFormatId == CountInt.count1
-                    ? tab.label
-                    : BracketBuilderEnum.COURTS_TAB
-                  : tab.label
-              }
+          </View>
+        )}
+        <View
+          style={[
+            styles.tabsContainer,
+            tabs?.length === CountInt.count1 && styles.singleTabContainer,
+          ]}>
+          {tabs?.map(tab => (
+            <TouchableOpacity
+              activeOpacity={Opacity.opacity8}
+              key={tab.id}
               style={[
-                styles.tabLabel,
-                activeTabId === tab.id && styles.activeTabLabel,
-                tab.id === BracketBuilderEnum.INVITE && styles.inviteTextLabel,
+                styles.tab,
+                activeTabId === tab.id && styles.activeTab,
+                tab.id === BracketBuilderEnum.INVITE && styles.inviteTabButton,
+                {
+                  width:
+                    tab.id === BracketBuilderEnum.INVITE
+                      ? null
+                      : `${Height.height95 / tabsLength}%`,
+                },
               ]}
+              onPress={() => {
+                if (tab.id === BracketBuilderEnum.INVITE) {
+                  onPressInvite && onPressInvite();
+                } else {
+                  onTabPress(tab?.id as TabId);
+                }
+              }}>
+              {tab.icon && (
+                <View
+                  style={
+                    tab.id === BracketBuilderEnum.INVITE
+                      ? styles.plusIconBackground
+                      : {}
+                  }>
+                  {React.cloneElement(tab.icon, {
+                    height: Height.height24,
+                    width: Width.width26,
+                    color:
+                      activeTabId === tab.id ? Color.white : Color.chineseBlack,
+                  })}
+                </View>
+              )}
+              <Text
+                content={
+                  tab.label == BracketBuilderEnum.POOLS_TAB
+                    ? gameFormatId == CountInt.count2 ||
+                      gameFormatId == CountInt.count1
+                      ? tab.label
+                      : BracketBuilderEnum.COURTS_TAB
+                    : tab.label
+                }
+                style={[
+                  styles.tabLabel,
+                  activeTabId === tab.id && styles.activeTabLabel,
+                  tab.id === BracketBuilderEnum.INVITE &&
+                    styles.inviteTextLabel,
+                ]}
+              />
+            </TouchableOpacity>
+          ))}
+        </View>
+        {activeTabId === BracketBuilderEnum.POOLS && poolsCreated && (
+          <TouchableOpacity
+            style={styles.rowFlex}
+            onPress={() => onTabPress(BracketBuilderEnum.MATCHES)}>
+            <Text
+              content={'Labels.brackets.goToMatches'}
+              style={styles.playSettingLabel}
             />
+            <ArrowRightIcon color={theme.colors.primary} />
           </TouchableOpacity>
-        ))}
+        )}
       </View>
       {activeTabId === BracketBuilderEnum.PLAYERS && isOptIn && isOrganiser && (
         <>
@@ -185,28 +191,17 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
                   pools:
                     gameFormatId === CountInt.count2 ||
                     gameFormatId === CountInt.count1
-                      ? BracketBuilderEnum.POOLS
-                      : BracketBuilderEnum.COURTS,
+                      ? `[${BracketBuilderEnum.POOLS}]`
+                      : `[${BracketBuilderEnum.COURTS}]`,
                 })}
                 style={styles.playSettingLabel}
               />
-              <ArrowRightIcon />
+              <ArrowRightIcon color={Color.iris} />
             </TouchableOpacity>
           )}
         </>
       )}
-      {activeTabId === BracketBuilderEnum.POOLS && poolsCreated && (
-        <TouchableOpacity
-          style={styles.rowFlex}
-          onPress={() => onTabPress(BracketBuilderEnum.MATCHES)}>
-          <Text
-            content={'Labels.brackets.goToMatches'}
-            style={styles.playSettingLabel}
-          />
-          <ArrowRightIcon color={theme.colors.primary} />
-        </TouchableOpacity>
-      )}
-    </View>
+    </>
   );
 };
 

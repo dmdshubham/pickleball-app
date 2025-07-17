@@ -4,16 +4,18 @@ import { styles } from './styles';
 import Text from '@components/Text';
 import { FriendListProps } from './types';
 import {
-  CHAT_USER_DEFAULT_PIC,
   DeleteTrashIcon,
   RadioAlreadySeleted,
   RadioSelected,
   RadioUnseleted,
+  USER_DEFAULT_PIC,
 } from '@assets/images';
 import {
   ButtonRole,
   Color,
   CountInt,
+  Fonts,
+  FontSizes,
   Opacity,
   Spacing,
 } from '@constants/common';
@@ -74,9 +76,7 @@ const ProfileRatingCard = ({
       <View style={styles.subContainer}>
         <View style={[styles.circle, profileImageStyle]}>
           <Image
-            source={
-              profileImage ? { uri: profileImage } : CHAT_USER_DEFAULT_PIC
-            }
+            source={profileImage ? { uri: profileImage } : USER_DEFAULT_PIC}
             style={styles.image}
           />
         </View>
@@ -84,15 +84,15 @@ const ProfileRatingCard = ({
           {userName && (
             <Text
               content={userName}
-              color={isAlreadySelected ? Color.aquaMarine1 : Color.white}
               style={[styles.userName, nameTextStyle]}
               lineHeight={Spacing.large3}
               numberOfLines={1}
             />
           )}
           <Text
-            content={ratings ? ratings : CountInt.count0}
+            content={ratings ? ratings : CountInt.count0.toString()}
             style={[styles.ratingText]}
+            lineHeight={Spacing.large2}
           />
         </View>
       </View>

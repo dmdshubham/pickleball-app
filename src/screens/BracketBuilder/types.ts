@@ -587,6 +587,14 @@ export interface GameDayTypeProps {
   player_count: number;
   user_status: string;
   is_waiting: boolean;
+  BracketFormatID: number;
+  FormatID: number;
+  ScoreFormatID: number;
+  PlayoffFormat: boolean;
+  AllowPlayersToInviteOthers: boolean;
+  CountInDuprRatings: boolean;
+  SpecifyHowManyPerGroupMoveOn: null;
+  GameFormatId: number;
 }
 
 export interface InviteAcceptResponseTypes {

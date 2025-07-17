@@ -300,7 +300,7 @@ const PickupCreatedGames = () => {
               gameId={gameId}
               gameDayId={activeGameDayData?.UUID}
               setGameDayData={setActiveGameDayData}
-              gameFormatTypeId={pickupGameData?.pickup_game?.format_id}
+              gameFormatTypeId={activeGameDayData?.FormatID}
             />
           );
         } else {
@@ -310,7 +310,7 @@ const PickupCreatedGames = () => {
               gameId={gameId}
               gameDayId={activeGameDayData?.UUID}
               setGameDayData={setActiveGameDayData}
-              gameFormatTypeId={pickupGameData?.pickup_game?.format_id}
+              gameFormatTypeId={activeGameDayData?.FormatID}
             />
           );
         }
@@ -407,16 +407,11 @@ const PickupCreatedGames = () => {
           break;
         case PickupGameStatusType.OptIn:
         case PickupGameStatusType.PoolsCreated:
-          excludeTabs([
-            pickupGameTabs.invite,
-            pickupGameTabs.stats,
-            pickupGameTabs.final,
-          ]);
+          excludeTabs([pickupGameTabs.stats, pickupGameTabs.final]);
           break;
         case PickupGameStatusType.MatchStarted:
           if (!isKotcDuprMatch) {
             excludeTabs([
-              pickupGameTabs.invite,
               pickupGameTabs.players,
               pickupGameTabs.pools,
               pickupGameTabs.stats,
@@ -424,7 +419,6 @@ const PickupCreatedGames = () => {
             relabelFinalToLeaderboard();
           } else {
             excludeTabs([
-              pickupGameTabs.invite,
               pickupGameTabs.players,
               pickupGameTabs.pools,
               pickupGameTabs.final,
@@ -434,22 +428,16 @@ const PickupCreatedGames = () => {
         case PickupGameStatusType.GameComplete:
           if (!isKotcDuprMatch) {
             excludeTabs([
-              pickupGameTabs.invite,
               pickupGameTabs.pools,
               pickupGameTabs.players,
               pickupGameTabs.stats,
             ]);
           } else {
-            excludeTabs([
-              pickupGameTabs.invite,
-              pickupGameTabs.pools,
-              pickupGameTabs.players,
-            ]);
+            excludeTabs([pickupGameTabs.pools, pickupGameTabs.players]);
           }
           break;
       }
     } else {
-      const allowInvite = pickupGameInfo?.allow_players_to_invite_others;
       if (status === PickupGameStatusType.GameDefault) {
         const baseTabs = [
           pickupGameTabs.matches,
@@ -457,7 +445,6 @@ const PickupCreatedGames = () => {
           pickupGameTabs.pools,
           pickupGameTabs.final,
         ];
-        if (!allowInvite) baseTabs.push(pickupGameTabs.invite);
         excludeTabs(baseTabs);
       }
       if (
@@ -468,7 +455,6 @@ const PickupCreatedGames = () => {
           pickupGameTabs.matches,
           pickupGameTabs.stats,
           pickupGameTabs.pools,
-          pickupGameTabs.invite,
           pickupGameTabs.final,
         ]);
       }
@@ -485,7 +471,6 @@ const PickupCreatedGames = () => {
           excludeTabs([
             pickupGameTabs.players,
             pickupGameTabs.pools,
-            pickupGameTabs.invite,
             pickupGameTabs.final,
           ]);
         }
@@ -493,17 +478,12 @@ const PickupCreatedGames = () => {
       if (status === PickupGameStatusType.GameComplete) {
         if (!isKotcDuprMatch) {
           excludeTabs([
-            pickupGameTabs.invite,
             pickupGameTabs.pools,
             pickupGameTabs.players,
             pickupGameTabs.stats,
           ]);
         } else {
-          excludeTabs([
-            pickupGameTabs.invite,
-            pickupGameTabs.pools,
-            pickupGameTabs.players,
-          ]);
+          excludeTabs([pickupGameTabs.pools, pickupGameTabs.players]);
         }
       }
     }
@@ -564,7 +544,7 @@ const PickupCreatedGames = () => {
         navigate(CREATE_AND_PLAY, {
           isEdit: true,
           gameId: gameId,
-          gameFormatId: pickupGameInfo?.game_format_id,
+          gameFormatId: gameFormatId,
           routeFrom: routeFrom,
         });
       } else {

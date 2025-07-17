@@ -638,6 +638,7 @@ export enum InputMode {
   tel = 'tel',
   text = 'text',
   url = 'url',
+  done = 'done',
 }
 
 export enum RatingRange {
@@ -736,6 +737,7 @@ export enum SliceNames {
   nearByGame = 'nearbyGame',
   stateAndCountry = 'stateAndCountry',
   friendList = 'friendList',
+  invitedList = 'invitedList',
   pendingInviteList = 'pendingInviteList',
   pendingRequestList = 'pendingRequestList',
   handleRequest = 'handleRequest',

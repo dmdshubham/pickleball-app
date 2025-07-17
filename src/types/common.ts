@@ -1,6 +1,7 @@
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { MyGroupItemProps } from '@components/MyGroupCard/Types';
 import { NavigatorScreenParams } from '@react-navigation/native';
+import { InvitedListItemProps } from '@screens/BracketBuilder/Invite/ManageInvites/Types';
 import { GameDayTypeProps } from '@screens/BracketBuilder/types';
 import { ReactNode, RefObject } from 'react';
 import { ModalProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
@@ -12,6 +13,14 @@ export interface TourneyState {
   leaguesList: EventTourneyItemProps[];
   loading: boolean;
   error: object | null;
+}
+
+export interface InvitedListState {
+  invitedList: InvitedListItemProps[];
+  loading: boolean;
+  error: object | null;
+  onEndReached: boolean;
+  page: number;
 }
 
 export interface MyGroupsState {
@@ -1305,4 +1314,32 @@ export interface KotcDuprBenchPlayerProps {
   player_two_first_name: string;
   player_two_last_name: string;
   player_two_handle: string;
+}
+
+export interface PickupGamePlayerListProps {
+  is_waiting: boolean;
+  list: {
+    dupr_id: string;
+    email: string;
+    first_name: string;
+    last_name: string;
+    name_suffix: string;
+    profile_image: string;
+    rating_doubles: number;
+    rating_singles: number;
+    rating_skinny_singles: number;
+    status: string;
+    uuid: string;
+    viewable: boolean;
+    city: string;
+    state_abbreviation: string;
+    country_abbreviation: string;
+    phone: string;
+  }[];
+}
+export interface PickupGamePlayerCountProps {
+  not_playing: number;
+  pending_invites: number;
+  playing: number;
+  waitlisted: number;
 }

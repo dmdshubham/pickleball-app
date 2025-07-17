@@ -73,7 +73,7 @@ const GameTimeComponent = ({
       }));
       setAllTimeZones(tempTimeZone);
       if (selectedTimezoneId) {
-        const selected = lookupTimezone.find(
+        const selected = lookupTimezone?.find(
           item => item?.id === selectedTimezoneId,
         );
         if (selected) {
@@ -83,7 +83,7 @@ const GameTimeComponent = ({
         }
       } else {
         const { ianaTimeZone, utcOffset } = getCurrentTimezoneInfo();
-        const matched = lookupTimezone.find(
+        const matched = lookupTimezone?.find(
           tz =>
             tz.iana_tz_identifier === ianaTimeZone ||
             tz.utc_offset === utcOffset,
@@ -127,7 +127,7 @@ const GameTimeComponent = ({
   const handleTimeZone = (val: string) => {
     setTimezone(val);
     if (val) {
-      const matched = lookupTimezone.find(item => includes(val, item.name));
+      const matched = lookupTimezone?.find(item => includes(val, item.name));
       if (matched) {
         setSelectedTimezoneId(matched.id);
         setTimezoneIdentifier(matched.iana_tz_identifier);

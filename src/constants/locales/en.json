@@ -123,7 +123,8 @@
     "ADD_PLAYER": "Add Player",
     "INVITE_LINK": "Invite Link",
     "WAIT": "Wait",
-    "NO_REPLAY": "No Replay"
+    "NO_REPLAY": "No Replay",
+    "EDIT_GAME": "Edit a game"
   },
 
   "Placeholders": {
@@ -196,7 +197,9 @@
       "textAlerts": "Text Alerts",
       "createNewGame": "Create a new game",
       "getReadyForMatch": "Get ready for a pickleball match 🎉",
-      "allowAccessToContacts": "Allow access to your contacts to see your contacts."
+      "allowAccessToContacts": "Allow access to your contacts to see your contacts.",
+      "noPlayersOptedYet" : "No players have opted in to play yet.",
+      "noPlayersOptedInMessage" : "No players have opted in to play yet. You can invite or update their status."
     },
     "authentication": {
       "Get_Started": "Let’s get started",
