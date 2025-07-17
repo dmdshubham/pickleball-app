@@ -98,7 +98,7 @@ import hostedGamesSlice from '@redux/reducers/hostedGamesSlice';
 import addTimeInviteSlice from '@screens/BracketBuilder/GameTierEdit/reducers/AddTimeInviteSlice';
 import inviteMembersSlice from '@screens/BracketBuilder/Invite/reducers/inviteMembersSlice';
 import deleteMemberSlice from '@screens/BracketBuilder/Invite/reducers/deleteMemberSlice';
-import getInvitePlayerAndGroupSlice from '@screens/BracketBuilder/Invite/reducers/deleteMemberSlice';
+import getInvitePlayerAndGroupSlice from '@screens/BracketBuilder/Invite/reducers/getInvitePlayerAndGroupsSlice';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,

@@ -18,10 +18,9 @@ export const addTimeInviteApi = async (params: AddTimeInviteProps) => {
 };
 
 export const inviteMembersApi = async (params: string) => {
-  const refineParams = { member_ids: params.member_ids };
   const response = await postData(
     `${API_ENDPOINTS.GET_TIERS}/${params?.tierId}/members`,
-    refineParams,
+    params,
   );
   return response;
 };

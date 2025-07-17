@@ -1,14 +1,16 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import InviteFriends from './Friends';
 import InviteGroups from './Groups';
 import InvitePlayers from './Players';
-import { CountInt } from '@constants/common';
+import { CountInt, Durations, ToastEnumType } from '@constants/common';
 import InvitePhone from './Phone';
 import InviteSelected from './Selected';
 import EmptyListComponent from './components/EmptyComponent';
 import { useDispatch, useSelector } from 'react-redux';
 import { getInvitePlayerAndGroup } from './reducers/getInvitePlayerAndGroupsSlice';
 import { RootState } from '@redux/store';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { resetData } from './reducers/inviteMembersSlice';
 
 export interface InviteTabSwitcherProps {
   selectedTab: string;
@@ -34,7 +36,17 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
   );
   useEffect(() => {
     dispatch(getInvitePlayerAndGroup(tierId));
+    if (updateData) {
+      ShowGlobalToast(
+        'Member has beed added',
+        ToastEnumType.success,
+        Durations.High,
+        ToastEnumType.modal,
+      );
+    }
+    dispatch(resetData());
   }, [updateData]);
+
   switch (String(selectedTab)) {
     case String(CountInt.count1):
       return (
@@ -94,7 +106,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           gameId={gameId}
           gameDayId={gameDayId}
           tierId={tierId}
-          data={data}
+          data={data?.group_ids}
           playerIdLoading={loading}
         />
       );

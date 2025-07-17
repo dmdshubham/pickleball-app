@@ -2,16 +2,16 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { getInvitePlayerAndGroupApi } from '@apis/Services/tiersService';
 
-import { Length, SliceNames } from '@constants/common';
+import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-// Async thunk for handling user login
 export const getInvitePlayerAndGroup = createAsyncThunk(
   `${SliceNames.getInvitePlayerAndGroup}/getInvitePlayerAndGroup`,
   async (tierId: string, { rejectWithValue }) => {
     try {
       const response = await getInvitePlayerAndGroupApi(tierId);
-      return response;
+
+      return response?.data ?? response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_HOME_FEED_DEALS);
       return rejectWithValue(error);
@@ -28,6 +28,7 @@ const getInvitePlayerAndGroupSlice = createSlice({
   },
   reducers: {
     setData: (state, action) => {
+      console.log('📝 setData called');
       state.data = action.payload;
     },
   },
@@ -39,19 +40,11 @@ const getInvitePlayerAndGroupSlice = createSlice({
       })
       .addCase(getInvitePlayerAndGroup.fulfilled, (state, action) => {
         state.loading = false;
-        if (action.payload.current_page > Length.length1) {
-          let updatedDeals = [
-            ...state?.data?.results,
-            ...action.payload.results,
-          ];
-          state.data = { ...action.payload, results: updatedDeals };
-        } else {
-          state.data = { ...action.payload };
-        }
+        state.data = action.payload;
       })
       .addCase(getInvitePlayerAndGroup.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message;
+        state.error = action.error?.message || 'Something went wrong';
       });
   },
 });

@@ -85,10 +85,15 @@ const InviteFriends: React.FC<InviteProps> = ({
   const saveInvitePlayer = () => {
     const params = {
       tierId: tierId,
-      member_ids: selectedFriends,
+      group_ids: data?.group_ids ? [...data?.group_ids] : [],
+      member_ids: [...new Set([...selectedFriends, ...data?.member_ids])],
     };
     dispatch(inviteMembers(params));
   };
+
+  useEffect(() => {
+    setSelectedFriends([...data?.member_ids]);
+  }, [data]);
 
   useFocusEffect(
     useCallback(() => {
