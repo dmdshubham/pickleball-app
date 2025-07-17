@@ -25,6 +25,7 @@ import { RootState } from '@redux/store';
 import { FlatList } from 'react-native-gesture-handler';
 import { convertSeconds } from '@utils/commonUtils';
 import { useIsFocused } from '@react-navigation/native';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 
 const GameTier = ({ route }) => {
   const { theme } = useTheme();
@@ -35,9 +36,15 @@ const GameTier = ({ route }) => {
   );
   const isFocused = useIsFocused();
 
+  const { pickupGameData, getPickupGameData } = useGetPickupGameDetails();
+  useEffect(() => {
+    getPickupGameData(route?.params?.gameId);
+  }, [isFocused]);
+
   useEffect(() => {
     dispatch(getTierList());
   }, [isFocused]);
+
   const handleManageInvites = (tierNumber: string) => {
     push(screens.MANAGE_INVITES, {
       initialTab: screens.INVITE_FRIENDS_TAB,
@@ -54,7 +61,14 @@ const GameTier = ({ route }) => {
     });
   };
   const handleContinue = () => {
-    push(screens.INVITE_SUCCESS, {});
+    push(screens.INVITE_SUCCESS, {
+      gameId: route?.params?.gameId,
+      gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
+        ? pickupGameData?.upcoming_game_days?.[0]?.uuid
+        : pickupGameData?.past_game_days?.[0]?.uuid,
+      categoryId: pickupGameData?.pickup_game?.category_id,
+      organizer: true,
+    });
   };
   const getList = () => {
     return tierListSliceData ? Object.values(tierListSliceData) : [];

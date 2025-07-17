@@ -716,7 +716,10 @@ const GameDetails = () => {
                     <View style={GameInfoStyles.rowButtonContainer}>
                       <Button
                         onPress={() => {
-                          navigate(screens.GAME_TIER);
+                          navigate(screens.GAME_TIER, {
+                            eventName: pickupGameInfo?.name,
+                            gameId: pickupGameInfo?.uuid,
+                          });
                         }}
                         title="Buttons.ADD_PLAYER"
                         role={ButtonRole.primary}

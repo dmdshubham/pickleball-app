@@ -1,5 +1,12 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, ScrollView, TouchableOpacity, SafeAreaView, KeyboardAvoidingView } from 'react-native';
+import {
+  View,
+  ScrollView,
+  TouchableOpacity,
+  SafeAreaView,
+  KeyboardAvoidingView,
+} from 'react-native';
 import {
   ButtonRole,
   Color,
@@ -383,7 +390,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
       if (response) {
-        navigate(GAME_TIER, { name: eventName });
+        navigate(GAME_TIER, {
+          name: eventName,
+          gameId: response?.data?.results?.pickup_game?.uuid,
+        });
       }
     } else {
       const notChangedDateData = {
@@ -527,363 +537,365 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
         <KeyboardAvoidingView
-        style={globalStyles.flex1}
-        behavior={isiOS ? "padding" : "height"}
-        keyboardVerticalOffset={isiOS ? Height.height100 : Height.height0}
-      >
-        <ScrollView
-          ref={scrollViewRef}
-          contentContainerStyle={styles.paddingBottomXxxxLarge2}
-          showsVerticalScrollIndicator={false}>
-          {isEdit ? (
-            <View style={styles.notAcceptBtnContainer}>
-              {pickupGameData?.is_Delete_enabled ? (
-                <Button
-                  rightImageComponent={
-                    <DeleteTrashIcon pathFill={theme.colors.primary} />
-                  }
-                  width={Percentages.percent45}
-                  title={Buttons.DELETE + ' '}
-                  role={ButtonRole.transparentContainerYellow}
-                  onPress={() => setOpenDeleteAlert(true)}
-                />
+          style={globalStyles.flex1}
+          behavior={isiOS ? 'padding' : 'height'}
+          keyboardVerticalOffset={isiOS ? Height.height100 : Height.height0}>
+          <ScrollView
+            ref={scrollViewRef}
+            contentContainerStyle={styles.paddingBottomXxxxLarge2}
+            showsVerticalScrollIndicator={false}>
+            {isEdit ? (
+              <View style={styles.notAcceptBtnContainer}>
+                {pickupGameData?.is_Delete_enabled ? (
+                  <Button
+                    rightImageComponent={
+                      <DeleteTrashIcon pathFill={theme.colors.primary} />
+                    }
+                    width={Percentages.percent45}
+                    title={Buttons.DELETE + ' '}
+                    role={ButtonRole.transparentContainerYellow}
+                    onPress={() => setOpenDeleteAlert(true)}
+                  />
+                ) : null}
+              </View>
+            ) : null}
+            <Text
+              content={'Buttons.CREATE_A_GAME'}
+              fontFamily={Fonts.workSansSemiBold}
+              fontSize={FontSizes.fontLarge2}
+              style={styles.setLoc}
+            />
+
+            <View style={styles.gameInfoView}>
+              <BlueInfoIcon color={theme.colors.scheduleTitle} />
+              <Text
+                content={'Labels.scramble.gameInfoText'}
+                fontFamily={Fonts.interRegular}
+                fontSize={FontSizes.fontSmall4}
+                style={styles.infoText}
+              />
+            </View>
+
+            <View style={styles.inputContainerStyle}>
+              <Input
+                value={eventName}
+                onChangeText={value => setEventName(value)}
+                placeholder={'Labels.scramble.enterEventName'}
+                label={'Labels.scramble.eventName'}
+                additionalLabel={'*'}
+                containerStyle={styles.innerInputStyle}
+                inputStyle={styles.inputStyle}
+                rightImageComponent={
+                  eventName.length > CountInt.count0 ? (
+                    <LimeGreenCrossIcon color={Color.greyDim} />
+                  ) : null
+                }
+                handleOnPress={() => setEventName('')}
+              />
+            </View>
+
+            <View style={[styles.toggleContainer]}>
+              <Text
+                style={styles.normalText}
+                content={'Labels.scramble.setPrivateGame'}
+              />
+              <ToggleSwitch
+                isToggled={isPrivet}
+                onChangeToggle={onPrivetToggle}
+              />
+            </View>
+
+            <View
+              style={[
+                styles.marginTopLarge1,
+                styles.marginBottomMedium1,
+                styles.flexRow,
+              ]}>
+              <Text content={'Labels.scramble.date'} style={[styles.label]} />
+              <Text content={'*'} style={[styles.starLabel]} />
+            </View>
+            <AddBirthday
+              fromYourProfile={true}
+              allYears={futureYears}
+              age={age}
+              setAge={setAge}
+              setDOB={date => onChangeDate(date)}
+              date={date}
+              month={month}
+              year={year}
+              setDate={date => {
+                setBirthdateError('');
+                setDate(date);
+              }}
+              setMonth={month => {
+                setBirthdateError('');
+                setMonth(month);
+              }}
+              setYear={year => {
+                setBirthdateError('');
+                setYear(year);
+              }}
+              isChecked={isChecked}
+              setIsChecked={val => setIsChecked(val)}
+              editProfile={true}
+              error={birthdateError}
+              isCheckVisible={false}
+            />
+
+            <View style={[styles.marginBottomSmall3, styles.flexRow]}>
+              <Text content={'Labels.scramble.time'} style={[styles.label]} />
+              <Text content={'*'} style={[styles.starLabel]} />
+            </View>
+
+            <GameTimeComponent
+              setSelectedTime={setSelectedStartTime}
+              selectedTime={selectedStartTime}
+              setSelectedTimezoneId={setSelectedTimezoneId}
+              selectedTimezoneId={selectedTimezoneId}
+              setTimezoneIdentifier={setTimezoneIdentifier}
+              maxDate={moment()
+                .add(CountInt.count1, CalendarGameType.MONTH)
+                .valueOf()}
+            />
+
+            <View style={styles.locationMainView}>
+              <Text
+                fontSize={FontSizes.fontMedium1}
+                fontFamily={Fonts.workSansMedium}
+                content={'Labels.brackets.location'}
+              />
+              <TouchableOpacity
+                onPress={() => setShowLocations(true)}
+                style={styles.addLocationWrapper}>
+                {location?.court_name ? (
+                  <>
+                    {isFavorite ? (
+                      <FavouriteSelected
+                        height={Spacing.xLarge3}
+                        width={Spacing.xLarge3}
+                      />
+                    ) : (
+                      <LocBlack fill={Color.lightGrey} />
+                    )}
+                  </>
+                ) : (
+                  <Location_marker
+                    width={Spacing.large4}
+                    height={Spacing.large4}
+                    color={theme.colors.text}
+                  />
+                )}
+                <View style={createAndPlayStyles.valueTextWrapper}>
+                  <Text
+                    fontFamily={Fonts.interRegular}
+                    fontSize={FontSizes.fontMedium1}
+                    content={
+                      location?.court_name
+                        ? location.court_name?.trim()
+                        : t('Labels.scramble.addLocation')
+                    }
+                  />
+                </View>
+                {location?.court_name && (
+                  <TouchableOpacity
+                    onPress={() => setShowLocations(true)}
+                    style={styles.profileEdit}>
+                    <ProfileEdit
+                      color={theme.colors.background}
+                      size={IconSize.large4}
+                    />
+                  </TouchableOpacity>
+                )}
+              </TouchableOpacity>
+              {recentLocationData?.last_locations?.length > CountInt.count0 &&
+              !location?.court_name ? (
+                <>
+                  {recentLocationData?.last_locations?.map(i => {
+                    return (
+                      <TouchableOpacity
+                        onPress={() =>
+                          setLocation({
+                            location_id: i.system_location_id,
+                            court_name: i.location_description,
+                          })
+                        }
+                        style={styles.prevLocationView}>
+                        <Text
+                          fontSize={FontSizes.fontSmall4}
+                          fontFamily={Fonts.workSansMedium}
+                          content={i?.location_description}
+                          style={styles.locationTextDesc}
+                        />
+                        <PluCircleIcon
+                          height={Height.height32}
+                          width={Width.width30}
+                          color={Color.purpleLogo}
+                        />
+                      </TouchableOpacity>
+                    );
+                  })}
+                </>
               ) : null}
             </View>
-          ) : null}
-          <Text
-            content={'Buttons.CREATE_A_GAME'}
-            fontFamily={Fonts.workSansSemiBold}
-            fontSize={FontSizes.fontLarge2}
-            style={styles.setLoc}
-          />
-
-          <View style={styles.gameInfoView}>
-            <BlueInfoIcon color={theme.colors.scheduleTitle} />
-            <Text
-              content={'Labels.scramble.gameInfoText'}
-              fontFamily={Fonts.interRegular}
-              fontSize={FontSizes.fontSmall4}
-              style={styles.infoText}
-            />
-          </View>
-
-          <View style={styles.inputContainerStyle}>
-            <Input
-              value={eventName}
-              onChangeText={value => setEventName(value)}
-              placeholder={'Labels.scramble.enterEventName'}
-              label={'Labels.scramble.eventName'}
-              additionalLabel={'*'}
-              containerStyle={styles.innerInputStyle}
-              inputStyle={styles.inputStyle}
-              rightImageComponent={
-                eventName.length > CountInt.count0 ? (
-                  <LimeGreenCrossIcon color={Color.greyDim} />
-                ) : null
-              }
-              handleOnPress={() => setEventName('')}
-            />
-          </View>
-
-          <View style={[styles.toggleContainer]}>
-            <Text
-              style={styles.normalText}
-              content={'Labels.scramble.setPrivateGame'}
-            />
-            <ToggleSwitch
-              isToggled={isPrivet}
-              onChangeToggle={onPrivetToggle}
-            />
-          </View>
-
-          <View
-            style={[
-              styles.marginTopLarge1,
-              styles.marginBottomMedium1,
-              styles.flexRow,
-            ]}>
-            <Text content={'Labels.scramble.date'} style={[styles.label]} />
-            <Text content={'*'} style={[styles.starLabel]} />
-          </View>
-          <AddBirthday
-            fromYourProfile={true}
-            allYears={futureYears}
-            age={age}
-            setAge={setAge}
-            setDOB={date => onChangeDate(date)}
-            date={date}
-            month={month}
-            year={year}
-            setDate={date => {
-              setBirthdateError('');
-              setDate(date);
-            }}
-            setMonth={month => {
-              setBirthdateError('');
-              setMonth(month);
-            }}
-            setYear={year => {
-              setBirthdateError('');
-              setYear(year);
-            }}
-            isChecked={isChecked}
-            setIsChecked={val => setIsChecked(val)}
-            editProfile={true}
-            error={birthdateError}
-            isCheckVisible={false}
-          />
-
-          <View style={[styles.marginBottomSmall3, styles.flexRow]}>
-            <Text content={'Labels.scramble.time'} style={[styles.label]} />
-            <Text content={'*'} style={[styles.starLabel]} />
-          </View>
-
-          <GameTimeComponent
-            setSelectedTime={setSelectedStartTime}
-            selectedTime={selectedStartTime}
-            setSelectedTimezoneId={setSelectedTimezoneId}
-            selectedTimezoneId={selectedTimezoneId}
-            setTimezoneIdentifier={setTimezoneIdentifier}
-            maxDate={moment()
-              .add(CountInt.count1, CalendarGameType.MONTH)
-              .valueOf()}
-          />
-
-          <View style={styles.locationMainView}>
             <Text
               fontSize={FontSizes.fontMedium1}
               fontFamily={Fonts.workSansMedium}
-              content={'Labels.brackets.location'}
+              content={'Labels.scramble.WaitingList'}
+              style={createAndPlayStyles.enterTheDetailsText}
             />
-            <TouchableOpacity
-              onPress={() => setShowLocations(true)}
-              style={styles.addLocationWrapper}>
-              {location?.court_name ? (
-                <>
-                  {isFavorite ? (
-                    <FavouriteSelected
-                      height={Spacing.xLarge3}
-                      width={Spacing.xLarge3}
-                    />
-                  ) : (
-                    <LocBlack fill={Color.lightGrey} />
-                  )}
-                </>
-              ) : (
-                <Location_marker
-                  width={Spacing.large4}
-                  height={Spacing.large4}
-                  color={theme.colors.text}
-                />
-              )}
-              <View style={createAndPlayStyles.valueTextWrapper}>
+            <Text
+              fontSize={FontSizes.fontMedium1}
+              fontFamily={Fonts.workSansMedium}
+              content={'Labels.scramble.StopAutomationPrior'}
+              style={styles.marginTopSmall5}
+            />
+
+            <View style={styles.automationContainer}>
+              <View style={styles.flex1}>
                 <Text
-                  fontFamily={Fonts.interRegular}
                   fontSize={FontSizes.fontMedium1}
-                  content={
-                    location?.court_name
-                      ? location.court_name?.trim()
-                      : t('Labels.scramble.addLocation')
-                  }
+                  fontFamily={Fonts.workSansMedium}
+                  content={'Labels.scramble.hours'}
+                  style={styles.marginBottomMedium1}
+                />
+
+                <CustomeDropDown
+                  data={hoursData}
+                  value={selectedHour}
+                  setValue={setSelectedHour}
+                  placeholder={t('Labels.scramble.hours')}
+                  dropDownStyle={[styles.boxDropdown]}
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.placeholderStyle}
                 />
               </View>
-              {location?.court_name && (
-                <TouchableOpacity
-                  onPress={() => setShowLocations(true)}
-                  style={styles.profileEdit}>
-                  <ProfileEdit
-                    color={theme.colors.background}
-                    size={IconSize.large4}
-                  />
-                </TouchableOpacity>
-              )}
-            </TouchableOpacity>
-            {recentLocationData?.last_locations?.length > CountInt.count0 &&
-            !location?.court_name ? (
+              <View style={[styles.flex1, styles.marginLeftMedium1]}>
+                <Text
+                  fontSize={FontSizes.fontMedium1}
+                  fontFamily={Fonts.workSansMedium}
+                  content={'Labels.scramble.minutes'}
+                  style={styles.marginBottomMedium1}
+                />
+                <CustomeDropDown
+                  data={minutesData}
+                  value={selectedMinute}
+                  setValue={setSelectedMinute}
+                  placeholder={t('Labels.scramble.minutes')}
+                  dropDownStyle={[styles.boxDropdown]}
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.placeholderStyle}
+                />
+              </View>
+            </View>
+            <Text
+              fontSize={FontSizes.fontSmall4}
+              fontFamily={Fonts.interRegular}
+              content={'Labels.scramble.StopAutomationPriorDesc'}
+              style={styles.stopAutoDescText}
+            />
+
+            <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+              <Text
+                style={styles.normalText}
+                content={'Labels.scramble.allowInvitePlayers'}
+              />
+              <ToggleSwitch
+                isToggled={allowInvite}
+                onChangeToggle={allowPlayerInviteToggle}
+              />
+            </View>
+
+            <View style={[styles.inputContainerStyle, styles.marginTopLarge2]}>
+              <Input
+                value={maxPlayer}
+                onChangeText={value => setMaxPlayer(value)}
+                placeholder={'Labels.scramble.leaveBlankUnlimited'}
+                keyboardType={InputMode.numeric}
+                label={'Labels.scramble.maxPlayersOnList'}
+                containerStyle={styles.innerInputStyle}
+                inputStyle={styles.inputStyle}
+                rightImageComponent={
+                  maxPlayer.length > CountInt.count0 ? (
+                    <LimeGreenCrossIcon color={Color.greyDim} />
+                  ) : null
+                }
+                handleOnPress={() => setMaxPlayer('')}
+              />
+            </View>
+
+            <Text
+              content={'Labels.scramble.repeatGame'}
+              style={[styles.label, styles.marginVerticalMedium1]}
+            />
+
+            <Text
+              content={'Labels.scramble.repeat'}
+              style={[
+                styles.label,
+                styles.marginVerticalMedium1,
+                styles.marginLeftLarge2,
+              ]}
+            />
+
+            <CustomeDropDown
+              data={scrambleRepeatDummyData}
+              value={repeatValue}
+              setValue={handleRepeatValueChange}
+              placeholder={t('Labels.scramble.select')}
+              dropDownStyle={[styles.dropDownStyle, styles.marginLeftLarge2]}
+              placeholderStyle={styles.placeholderStyle}
+              selectedTextStyle={styles.placeholderStyle}
+            />
+
+            {repeatValue === BracketBuilderEnum.REPEAT_NEVER ||
+            repeatValue === '' ? null : (
               <>
-                {recentLocationData?.last_locations?.map(i => {
-                  return (
-                    <TouchableOpacity
-                      onPress={() =>
-                        setLocation({
-                          location_id: i.system_location_id,
-                          court_name: i.location_description,
-                        })
-                      }
-                      style={styles.prevLocationView}>
-                      <Text
-                        fontSize={FontSizes.fontSmall4}
-                        fontFamily={Fonts.workSansMedium}
-                        content={i?.location_description}
-                        style={styles.locationTextDesc}
-                      />
-                      <PluCircleIcon
-                        height={Height.height32}
-                        width={Width.width30}
-                        color={Color.purpleLogo}
-                      />
-                    </TouchableOpacity>
-                  );
-                })}
+                <Text
+                  content={'Labels.scramble.endRepeat'}
+                  style={[
+                    styles.label,
+                    styles.marginBottomSmall3,
+                    styles.marginLeftLarge2,
+                  ]}
+                />
+
+                <CustomeDropDown
+                  data={scrambleEndRepeatDummyData}
+                  value={repeatEndValue}
+                  setValue={val => setRepeatEndValue(val)}
+                  placeholder={t('Labels.scramble.select')}
+                  dropDownStyle={[
+                    styles.dropDownStyle,
+                    styles.marginLeftLarge2,
+                  ]}
+                  placeholderStyle={styles.placeholderStyle}
+                  selectedTextStyle={styles.placeholderStyle}
+                />
+              </>
+            )}
+
+            {repeatEndValue === BracketBuilderEnum.ON_DATE ? (
+              <>
+                <Text
+                  content={'Labels.scramble.endRepeatDate'}
+                  style={[
+                    styles.label,
+                    styles.marginBottomSmall3,
+                    styles.marginLeftLarge2,
+                  ]}
+                />
+                <View style={styles.marginLeftLarge2}>
+                  <DateTimeComponent
+                    selectedDate={selectedEndRepeatDate}
+                    setSelectedDate={setSelectedEndRepeatDate}
+                    setSelectedTime={setSelectedEndRepeatTime}
+                    selectedTime={selectedEndRepeatTime}
+                    dateInputStyle={styles.paddingHMedium1}
+                  />
+                </View>
               </>
             ) : null}
-          </View>
-          <Text
-            fontSize={FontSizes.fontMedium1}
-            fontFamily={Fonts.workSansMedium}
-            content={'Labels.scramble.WaitingList'}
-            style={createAndPlayStyles.enterTheDetailsText}
-          />
-          <Text
-            fontSize={FontSizes.fontMedium1}
-            fontFamily={Fonts.workSansMedium}
-            content={'Labels.scramble.StopAutomationPrior'}
-            style={styles.marginTopSmall5}
-          />
-
-          <View style={styles.automationContainer}>
-            <View style={styles.flex1}>
-              <Text
-                fontSize={FontSizes.fontMedium1}
-                fontFamily={Fonts.workSansMedium}
-                content={'Labels.scramble.hours'}
-                style={styles.marginBottomMedium1}
-              />
-
-              <CustomeDropDown
-                data={hoursData}
-                value={selectedHour}
-                setValue={setSelectedHour}
-                placeholder={t('Labels.scramble.hours')}
-                dropDownStyle={[styles.boxDropdown]}
-                placeholderStyle={styles.placeholderStyle}
-                selectedTextStyle={styles.placeholderStyle}
-              />
-            </View>
-            <View style={[styles.flex1, styles.marginLeftMedium1]}>
-              <Text
-                fontSize={FontSizes.fontMedium1}
-                fontFamily={Fonts.workSansMedium}
-                content={'Labels.scramble.minutes'}
-                style={styles.marginBottomMedium1}
-              />
-              <CustomeDropDown
-                data={minutesData}
-                value={selectedMinute}
-                setValue={setSelectedMinute}
-                placeholder={t('Labels.scramble.minutes')}
-                dropDownStyle={[styles.boxDropdown]}
-                placeholderStyle={styles.placeholderStyle}
-                selectedTextStyle={styles.placeholderStyle}
-              />
-            </View>
-          </View>
-          <Text
-            fontSize={FontSizes.fontSmall4}
-            fontFamily={Fonts.interRegular}
-            content={'Labels.scramble.StopAutomationPriorDesc'}
-            style={styles.stopAutoDescText}
-          />
-
-          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
-            <Text
-              style={styles.normalText}
-              content={'Labels.scramble.allowInvitePlayers'}
-            />
-            <ToggleSwitch
-              isToggled={allowInvite}
-              onChangeToggle={allowPlayerInviteToggle}
-            />
-          </View>
-
-          <View style={[styles.inputContainerStyle, styles.marginTopLarge2]}>
-            <Input
-              value={maxPlayer}
-              onChangeText={value => setMaxPlayer(value)}
-              placeholder={'Labels.scramble.leaveBlankUnlimited'}
-              keyboardType={InputMode.numeric}
-              label={'Labels.scramble.maxPlayersOnList'}
-              containerStyle={styles.innerInputStyle}
-              inputStyle={styles.inputStyle}
-              rightImageComponent={
-                maxPlayer.length > CountInt.count0 ? (
-                  <LimeGreenCrossIcon color={Color.greyDim} />
-                ) : null
-              }
-              handleOnPress={() => setMaxPlayer('')}
-            />
-          </View>
-
-          <Text
-            content={'Labels.scramble.repeatGame'}
-            style={[styles.label, styles.marginVerticalMedium1]}
-          />
-
-          <Text
-            content={'Labels.scramble.repeat'}
-            style={[
-              styles.label,
-              styles.marginVerticalMedium1,
-              styles.marginLeftLarge2,
-            ]}
-          />
-
-          <CustomeDropDown
-            data={scrambleRepeatDummyData}
-            value={repeatValue}
-            setValue={handleRepeatValueChange}
-            placeholder={t('Labels.scramble.select')}
-            dropDownStyle={[styles.dropDownStyle, styles.marginLeftLarge2]}
-            placeholderStyle={styles.placeholderStyle}
-            selectedTextStyle={styles.placeholderStyle}
-          />
-
-          {repeatValue === BracketBuilderEnum.REPEAT_NEVER ||
-          repeatValue === '' ? null : (
-            <>
-              <Text
-                content={'Labels.scramble.endRepeat'}
-                style={[
-                  styles.label,
-                  styles.marginBottomSmall3,
-                  styles.marginLeftLarge2,
-                ]}
-              />
-
-              <CustomeDropDown
-                data={scrambleEndRepeatDummyData}
-                value={repeatEndValue}
-                setValue={val => setRepeatEndValue(val)}
-                placeholder={t('Labels.scramble.select')}
-                dropDownStyle={[styles.dropDownStyle, styles.marginLeftLarge2]}
-                placeholderStyle={styles.placeholderStyle}
-                selectedTextStyle={styles.placeholderStyle}
-              />
-            </>
-          )}
-
-          {repeatEndValue === BracketBuilderEnum.ON_DATE ? (
-            <>
-              <Text
-                content={'Labels.scramble.endRepeatDate'}
-                style={[
-                  styles.label,
-                  styles.marginBottomSmall3,
-                  styles.marginLeftLarge2,
-                ]}
-              />
-              <View style={styles.marginLeftLarge2}>
-                <DateTimeComponent
-                  selectedDate={selectedEndRepeatDate}
-                  setSelectedDate={setSelectedEndRepeatDate}
-                  setSelectedTime={setSelectedEndRepeatTime}
-                  selectedTime={selectedEndRepeatTime}
-                  dateInputStyle={styles.paddingHMedium1}
-                />
-              </View>
-            </>
-          ) : null}
-        </ScrollView>
+          </ScrollView>
         </KeyboardAvoidingView>
         <View style={styles.footerBg}>
           <OnboardingFooter
