@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
@@ -355,7 +356,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
       if (response) {
-        navigate(GAME_TIER, { name: eventName });
+        navigate(GAME_TIER, {
+          name: eventName,
+          gameId: response?.data?.results?.pickup_game?.uuid,
+        });
       }
     } else {
       const editGameData = {
