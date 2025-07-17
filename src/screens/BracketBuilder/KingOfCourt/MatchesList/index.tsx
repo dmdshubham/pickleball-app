@@ -278,8 +278,8 @@ const MatchesList = ({
 
   const renderItem = ({ item, index }: GameCardItemProps) => {
     const gameType =
-      pickupGameInfo?.pickup_game?.format_id === CountInt.count7 ||
-      pickupGameInfo?.pickup_game?.format_id === CountInt.count1
+      gameDayData?.FormatID === CountInt.count7 ||
+      gameDayData?.FormatID === CountInt.count1
         ? BracketFormatEnum.DOUBLES
         : BracketFormatEnum.SINGLES;
 

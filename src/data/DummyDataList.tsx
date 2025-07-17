@@ -1273,11 +1273,6 @@ export const tabsWithRoundRobin = [
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
   { id: 'stats', label: 'Leaderboard', icon: <StatsIcon /> },
   { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
-  {
-    id: 'invite',
-    label: 'Invite Players',
-    icon: <PlusBlack />,
-  },
 ];
 export const tabsWithKingOfCourt = [
   { id: 'players', label: 'Players', icon: <User /> },
@@ -1285,11 +1280,6 @@ export const tabsWithKingOfCourt = [
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
   { id: 'stats', label: 'Leaderboard', icon: <StatsIcon /> },
   { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
-  {
-    id: 'invite',
-    label: 'Invite Players',
-    icon: <PlusBlack />,
-  },
 ];
 
 export const scrollableTabs = [
@@ -2532,8 +2522,8 @@ export const dummyManageInvites = {
 };
 
 export const tierManageTabs = [
-  { id: 1, label: 'Invited (4)', route: 'Selected' },
-  { id: 2, label: 'Private Groups (2)', route: 'Private Groups' },
+  { id: 1, label: 'Invited (0)', route: 'Selected' },
+  { id: 2, label: 'Private Groups (0)', route: 'Private Groups' },
 ];
 
 export const dummyManageInvitesGroups = [

@@ -31,7 +31,7 @@ const InvitationRequestComponent = ({
     <View style={GameInfoStyles.inviteContainer}>
       <Text
         lineHeight={Spacing.large3}
-        fontFamily={Fonts.workSansMedium}
+        fontFamily={Fonts.interRegular}
         fontSize={FontSizes.fontMedium1}
         content="Labels.brackets.youHaveBeenInvited"
       />
@@ -40,14 +40,13 @@ const InvitationRequestComponent = ({
           sideImageComponent={<CrossIcon />}
           titleStyle={GameInfoStyles.inviteButtonTextStyle}
           width={Percentages.percent48}
-          color={Color.white}
           title="Buttons.DECLINE"
           role={ButtonRole.transparentContainerYellow}
           onPress={onPressDecline}
           activeOpacity={Opacity.opacity8}
         />
         <Button
-          sideImageComponent={<CheckYellow color={Color.black} />}
+          sideImageComponent={<CheckYellow color={Color.white} />}
           width={Percentages.percent48}
           titleStyle={GameInfoStyles.inviteButtonTextStyle}
           color={Color.white}
@@ -75,7 +74,7 @@ const PublicInviteComponent = ({
         content="Labels.brackets.wantToPlayPublicGame"
       />
       <Button
-        sideImageComponent={<CheckYellow color={Color.black} />}
+        sideImageComponent={<CheckYellow color={Color.white} />}
         titleStyle={GameInfoStyles.inviteButtonTextStyle}
         color={Color.white}
         title="Buttons.I_WANT_TO_PLAY"
