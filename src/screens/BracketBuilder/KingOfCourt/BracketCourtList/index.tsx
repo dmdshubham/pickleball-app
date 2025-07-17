@@ -533,6 +533,7 @@ const BracketCourtList = ({
           visible={
             loading || getDataLoading || gameDayLoading || saveSettingLoading
           }
+          style={styles.indicatorBackground}
         />
       ) : (
         <View style={styles.container}>
@@ -546,6 +547,7 @@ const BracketCourtList = ({
               <Text
                 style={styles.normalText}
                 content={'Labels.brackets.lockOtp'}
+                lineHeight={Spacing.large3}
               />
               <ToggleSwitch
                 isToggled={checkLockSwitch}
@@ -562,7 +564,7 @@ const BracketCourtList = ({
                   : gameDayData?.player_count < CountInt.count4
               ) ? (
                 <Text
-                  lineHeight={Spacing.large1}
+                  lineHeight={Spacing.large2}
                   fontFamily={Fonts.interRegular}
                   fontSize={FontSizes.fontSmall4}
                   content={t('Labels.brackets.minimumPlayersAddCourt', {
@@ -576,7 +578,7 @@ const BracketCourtList = ({
                 />
               ) : (
                 <Text
-                  lineHeight={Spacing.large1}
+                  lineHeight={Spacing.large2}
                   fontFamily={Fonts.interRegular}
                   fontSize={FontSizes.fontSmall4}
                   content={'Labels.brackets.lockOptCourtsText'}
@@ -636,7 +638,6 @@ const BracketCourtList = ({
                         PickupGameStatusType.PoolsCreated ? (
                         <Button
                           onPress={() => saveSettings()}
-                          color={Color.chineseBlack}
                           title={'Buttons.SAVE_COURT_SETTING'}
                           role={ButtonRole.primary}
                           style={styles.buttonContainer}
