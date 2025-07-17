@@ -15,6 +15,7 @@ import {
   Spacing,
   Width,
   windowWidth,
+  zIndex,
 } from '@constants/common';
 import { Overflow } from '@enums/ENUM';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
@@ -301,5 +302,13 @@ export const createGameInfoStyles = (
       fontFamily: Fonts.workSansMedium,
       lineHeight: Spacing.large2,
       fontSize: FontSizes.fontSmall4,
+    },
+    absoluteModalView: {
+      position: Position.absolute,
+      top: CountInt.count0,
+      left: CountInt.count0,
+      right: CountInt.count0,
+      bottom: CountInt.count0,
+      zIndex: zIndex.zIndex1000,
     },
   });
