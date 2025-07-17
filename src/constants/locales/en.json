@@ -453,7 +453,8 @@
       "privateGroups": "Private Groups",
       "sendTimedInvites": "Send Timed Invites",
       "sendTimedInvitesMsg": "Send timed invitations to tiers of people where they have a limited time to accept before the next tier gets an invite",
-      "priorToStart": "Prior to Start"
+      "priorToStart": "Prior to Start",
+      "editThisList": "Edit this list and have a tier ready to use for game invites"
     },
     "homeFeed": {
       "Nearby": "Nearby",
@@ -1227,7 +1228,14 @@
       "createOrganizedPlayDescription": "Take your Playing list and create a scramble, round robin, King of the Court, or DUPR Rating Session.🏆'",
       "noPlayersFoundForYouYet": "No players found for you yet.",
       "detailsOrganizedPlay": "Enter the details of your organized play.",
-      "bracketFormat": "Bracket Format"
+      "bracketFormat": "Bracket Format",
+      "privateGame":"Private Game",
+      "privetGameDesc":"This game is only viewable by people that are invited",
+      "recurringStatus":"Recurring Status",
+      "gameNeverRepeat":"This game will never repeat",
+      "repeatEveryWeek":"This game repeats every week at",
+      "repeatEveryTwoWeek":"This game repeats every 2 weeks at",
+      "repeatEveryday":"This game repeats Everyday at"
     },
     "toast": {
       "success": "Success",

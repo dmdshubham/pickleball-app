@@ -103,4 +103,5 @@ export interface InviteProps {
   gameId?: string;
   gameDayId?: string;
   groupData?: Group[];
-  }
+  tierId?: string;
+}

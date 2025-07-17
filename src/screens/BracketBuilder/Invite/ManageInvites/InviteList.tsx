@@ -1,11 +1,10 @@
-/* eslint-disable indent */
 import { CHAT_USER_DEFAULT_PIC, CrossIcon, Search } from '@assets/images';
 import { DeleteOutlined } from '@assets/images/deleteOurlined';
 import { EditOutlined } from '@assets/images/editOutlined';
 import { Color, Dimension, Height, Length, Width } from '@constants/common';
 import { MANAGE_INVITES_TABS } from '@constants/enum';
 import { t } from 'i18next';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import {
   GestureHandlerRootView,
@@ -19,6 +18,9 @@ import PickleballUser from '../components/PickleballUser';
 import { InviteListProps } from './type';
 import { navigate } from '@utils/navUtils';
 import { GAME_PLAYER_EDIT } from '@constants/screens';
+import { useDispatch, useSelector } from 'react-redux';
+import { deleteMember } from '../reducers/deleteMemberSlice';
+import { RootState } from '@redux/store';
 
 const InviteList: React.FC<InviteListProps> = ({
   searchText,
@@ -40,6 +42,15 @@ const InviteList: React.FC<InviteListProps> = ({
       item: item,
     });
   };
+  const dispatch = useDispatch();
+
+  const handleDelete = memberId => {
+    const params = {
+      memberId: memberId,
+      tierId: heading.match(/\d+/)?.[0],
+    };
+    dispatch(deleteMember(params));
+  };
 
   const RightAction = (_prog: any, drag: any, item: any) => {
     const styleAnimation = useAnimatedStyle(() => ({
@@ -56,7 +67,9 @@ const InviteList: React.FC<InviteListProps> = ({
             color={theme.colors.primary}
           />
         </TouchableOpacity>
-        <TouchableOpacity onPress={() => {}} style={styles.editContainer}>
+        <TouchableOpacity
+          onPress={() => handleDelete(item?.uuid)}
+          style={styles.editContainer}>
           <DeleteOutlined
             width={Width.width24}
             height={Height.height24}

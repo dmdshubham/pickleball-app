@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, ScrollView, TouchableOpacity, SafeAreaView } from 'react-native';
+import { View, ScrollView, TouchableOpacity, SafeAreaView, KeyboardAvoidingView } from 'react-native';
 import {
   ButtonRole,
   Color,
@@ -81,6 +81,8 @@ import {
   isDateFuture,
   isDateValid,
 } from '@utils/commonUtils';
+import globalStyles from '@styles/globalStyles';
+import { isiOS } from '@constants/platform';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -524,6 +526,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     <SafeAreaView style={styles.safeArea}>
       <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
+        <KeyboardAvoidingView
+        style={globalStyles.flex1}
+        behavior={isiOS ? "padding" : "height"}
+        keyboardVerticalOffset={isiOS ? Height.height100 : Height.height0}
+      >
         <ScrollView
           ref={scrollViewRef}
           contentContainerStyle={styles.paddingBottomXxxxLarge2}
@@ -551,7 +558,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           />
 
           <View style={styles.gameInfoView}>
-            <BlueInfoIcon />
+            <BlueInfoIcon color={theme.colors.scheduleTitle} />
             <Text
               content={'Labels.scramble.gameInfoText'}
               fontFamily={Fonts.interRegular}
@@ -877,6 +884,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             </>
           ) : null}
         </ScrollView>
+        </KeyboardAvoidingView>
         <View style={styles.footerBg}>
           <OnboardingFooter
             isNextDisable={!hasAllRequiredFields()}

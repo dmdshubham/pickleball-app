@@ -87,7 +87,7 @@ const GameTierEdit = () => {
             style={[styles.eventNametext, styles.marginBottomSmall]}
           />
           <View style={styles.gameInfoView}>
-            <BlueInfoIcon />
+            <BlueInfoIcon color={theme.colors.scheduleTitle} />
             <Text
               content={'Labels.scramble.editTierInfo'}
               fontFamily={Fonts.interRegular}
