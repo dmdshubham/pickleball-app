@@ -738,6 +738,7 @@ export enum SliceNames {
   stateAndCountry = 'stateAndCountry',
   friendList = 'friendList',
   invitedList = 'invitedList',
+  tierGroupList = 'tierGroupList',
   pendingInviteList = 'pendingInviteList',
   pendingRequestList = 'pendingRequestList',
   handleRequest = 'handleRequest',
