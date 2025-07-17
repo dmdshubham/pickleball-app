@@ -347,4 +347,3 @@ export const Home_Ad = require('./homeAd.png');
 export const Ping_Pong_Paddle = require('./pingpongpaddle.png');
 export const Fire_Emoji = require('./fire_emoji.png');
 export const SPLASH_IMAGE_LIGHT = require('./SplashScreens.png');
-export const USER_DEFAULT_PIC = require('./userDefaultPic.png');

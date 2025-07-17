@@ -38,10 +38,10 @@ import {
 import { createStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import {
+  CHAT_USER_DEFAULT_PIC,
   CrownHostIcon,
   MessageIcon,
   PencilIcon,
-  USER_DEFAULT_PIC,
   VerticalDotsIcon,
 } from '@assets/images';
 import { navigate } from '@utils/navUtils';
@@ -282,7 +282,7 @@ const GameDetailsScheduleInfo = ({
                           source={
                             item.profile_image
                               ? { uri: item?.profile_image }
-                              : USER_DEFAULT_PIC
+                              : CHAT_USER_DEFAULT_PIC
                           }
                         />
                         {item?.uuid === organizerInfo?.organizer_uuid && (
