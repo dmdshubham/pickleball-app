@@ -191,8 +191,8 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
                   pools:
                     gameFormatId === CountInt.count2 ||
                     gameFormatId === CountInt.count1
-                      ? `[${BracketBuilderEnum.POOLS}]`
-                      : `[${BracketBuilderEnum.COURTS}]`,
+                      ? `${BracketBuilderEnum.POOLS}`
+                      : `${BracketBuilderEnum.COURTS}`,
                 })}
                 style={styles.playSettingLabel}
               />
