@@ -95,6 +95,13 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import AbsoluteOptions from '../components/AbsoluteOptions';
 import { gameDetailsAbsoluteOptions } from '../../../data/DummyDataList';
 import globalStyles from '@styles/globalStyles';
+import BlueInfoIcon from '@assets/images/blueInfoIcon';
+import { GameDetailsInfoSheet } from '../components/GameDetailsInfoSheet';
+import {
+  convertUTCtoTimezoneTime,
+  getTimeInCurrentTimeZone,
+} from '@utils/commonUtils';
+import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -156,6 +163,9 @@ const GameDetails = () => {
   const [selectedPlayerListTab, setSelectedPlayerListTab] = useState<string>(
     BracketBuilderEnum.PLAYING,
   );
+  const [showDetailsModal, setShowDetailsModal] = useState<boolean>(false);
+  const { lookupTimezone } = useLookupTimezones();
+
   const { theme } = useTheme();
   const GameInfoStyles = createGameInfoStyles(theme);
 
@@ -583,6 +593,26 @@ const GameDetails = () => {
     !isGameDayStarted &&
     !isGameOptInOrCreated;
 
+  const onPressOptions = (value: string) => {
+    if (value == BracketBuilderEnum.SHARE) {
+      _handleGameShareClick();
+    } else if (value == BracketFormatEnum.DELETE) {
+      setShowDeleteAlert(true);
+    }
+  };
+
+  const convertTimezone = (timezoneId: string | number, time: string) => {
+    if (timezoneId == CountInt.count0) {
+      return;
+    }
+    const timezone = lookupTimezone.find(tz => tz.id == timezoneId);
+    if (!timezone) {
+      return;
+    }
+    const formatedTime = convertUTCtoTimezoneTime(timezone, time);
+    return formatedTime;
+  };
+
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
       <Header
@@ -602,13 +632,13 @@ const GameDetails = () => {
         titleStyle={GameInfoStyles.backTitleStyle}
         title="Buttons.BACK"
         rightElement={
-          <View style={GameInfoStyles.shareIconBG}>
-            <ShareIcon color={theme.colors.background} />
+          <View style={[GameInfoStyles.shareIconBG]}>
+            <BlueInfoIcon color={theme.colors.background} />
           </View>
         }
         disabledHeaderRight={false}
         activeOpacity={Opacity.opacity8}
-        onPressRightText={_handleGameShareClick}
+        onPressRightText={() => setShowDetailsModal(true)}
         otherElement={<VerticalDotsIcon pathFill={theme.colors.text} />}
         onPressOtherElement={() => setShowAbsoluteOptions(!showAbsoluteOptions)}
         disableOtherElement={false}
@@ -832,7 +862,10 @@ const GameDetails = () => {
         style={GameInfoStyles.absoluteOptions}
         data={gameDetailsAbsoluteOptions}
         isVisible={showAbsoluteOptions}
-        onClickMenuItem={id => {}}
+        onClickMenuItem={id => {
+          setShowAbsoluteOptions(false);
+          onPressOptions(id);
+        }}
         showItemSeparator={false}
       />
       <StatusUpdateSheet
@@ -899,6 +932,30 @@ const GameDetails = () => {
             : true
         }
         gameDayInfo={gameDayStatusInfo}
+      />
+      <GameDetailsInfoSheet
+        onClose={() => setShowDetailsModal(false)}
+        visible={showDetailsModal}
+        eventName={pickupGameInfo?.name}
+        organizerName={
+          pickupGameData?.organizer?.organizer_first_name +
+          ' ' +
+          pickupGameData?.organizer?.organizer_last_name
+        }
+        locationName={pickupGameData?.location_details?.court_name}
+        locationAddress={pickupGameData?.location_details?.full_address}
+        isPrivate={pickupGameData?.pickup_game?.set_private}
+        repeated={pickupGameData?.pickup_game?.repeated}
+        startTime={
+          pickupGameData?.pickup_game?.timezone_id
+            ? convertTimezone(
+                pickupGameData?.pickup_game?.timezone_id,
+                pickupGameData?.pickup_game?.date_time_start,
+              )
+            : getTimeInCurrentTimeZone(
+                pickupGameData?.pickup_game?.date_time_start,
+              )
+        }
       />
       <PublicInviteAcceptedSheet
         onClose={() => {
@@ -983,7 +1040,6 @@ const GameDetails = () => {
           fontFamily={Fonts.interRegular}
           content="Alert.deleteDescription"
           lineHeight={Spacing.large2}
-          color={Color.white}
         />
       </CommonAlertModal>
       <CommonAlertModal

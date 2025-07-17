@@ -554,6 +554,7 @@ export interface GetPickupGameTypes {
   game_format_id: number;
   allow_players_to_enter_score: boolean;
   category_id: number;
+  timezone_id: number | string;
 }
 
 export interface PickupGameDaysTypes {

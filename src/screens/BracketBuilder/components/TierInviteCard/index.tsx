@@ -51,7 +51,9 @@ const TierInviteCard = ({
       />
       {timeToStart && (
         <View style={styles.firstTextWrapper}>
-          {withIcon && <ClockTime fill={Color.greyDim} color={Color.white} />}
+          {withIcon && isShowInviteTimeButton && (
+            <ClockTime fill={Color.greyDim} color={Color.white} />
+          )}
           <Text
             content={timeToStart}
             lineHeight={Spacing.large2}

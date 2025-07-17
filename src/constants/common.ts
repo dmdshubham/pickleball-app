@@ -758,7 +758,11 @@ export enum SliceNames {
   notificationPreference = 'notificationPreference',
   locationService = 'locationService',
   getTierList = 'getTierList',
+  getHostedGames = 'getHostedGames',
   addTimeInvite = 'addTimeInvite',
+  inviteMembers = 'inviteMembers',
+  deleteMember = 'deleteMember',
+  getInvitePlayerAndGroup = 'getInvitePlayerAndGroup',
 }
 
 export enum GameType {

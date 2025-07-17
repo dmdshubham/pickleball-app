@@ -116,7 +116,7 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      navigate(screens.BRACKET_PICKUP_PICKLEBALL);
+      navigate(screens.SCRAMBLE_BASIC_INFO);
     }
   };
   const recordGameResults = () => {
@@ -132,130 +132,130 @@ const CenterActionButtons = ({
   };
   return (
     <CommonSafeAreaView>
-    <TouchableWithoutFeedback
-      onPress={() => dispatch(setShowActionSheet(false))}>
-      <View style={styles.container}>
-        <ActionButtonCard
-          buttonText={'ActionBottons.CHECK_IN'}
-          buttonIcon={
-            <Location_marker
-              color={theme.colors.background}
-              height={IconSize.xlarge1}
-              width={IconSize.xlarge1}
-            />
-          }
-          onButtonPress={() => {
-            checkIn();
-            amplitudeTrackEvent(
-              `${t('ActionBottons.CHECK_IN')} clicked`,
-              userProps,
-            );
-          }}
-        />
-        <ActionButtonCard
-          buttonText={'ActionBottons.FIND_GAME'}
-          buttonIcon={
-            <Search
-              color={theme.colors.background}
-              height={IconSize.xlarge1}
-              width={IconSize.xlarge1}
-            />
-          }
-          onButtonPress={() => {
-            findGame();
-            amplitudeTrackEvent(
-              `${t('ActionBottons.FIND_GAME')} clicked`,
-              userProps,
-            );
-          }}
-        />
-        <ActionButtonCard
-          buttonText={'ActionBottons.EXPLORE_FREINDS'}
-          buttonIcon={<FindFriendIcon color={theme.colors.background} />}
-          onButtonPress={() => {
-            findFriend();
+      <TouchableWithoutFeedback
+        onPress={() => dispatch(setShowActionSheet(false))}>
+        <View style={styles.container}>
+          <ActionButtonCard
+            buttonText={'ActionBottons.CHECK_IN'}
+            buttonIcon={
+              <Location_marker
+                color={theme.colors.background}
+                height={IconSize.xlarge1}
+                width={IconSize.xlarge1}
+              />
+            }
+            onButtonPress={() => {
+              checkIn();
+              amplitudeTrackEvent(
+                `${t('ActionBottons.CHECK_IN')} clicked`,
+                userProps,
+              );
+            }}
+          />
+          <ActionButtonCard
+            buttonText={'ActionBottons.FIND_GAME'}
+            buttonIcon={
+              <Search
+                color={theme.colors.background}
+                height={IconSize.xlarge1}
+                width={IconSize.xlarge1}
+              />
+            }
+            onButtonPress={() => {
+              findGame();
+              amplitudeTrackEvent(
+                `${t('ActionBottons.FIND_GAME')} clicked`,
+                userProps,
+              );
+            }}
+          />
+          <ActionButtonCard
+            buttonText={'ActionBottons.EXPLORE_FREINDS'}
+            buttonIcon={<FindFriendIcon color={theme.colors.background} />}
+            onButtonPress={() => {
+              findFriend();
 
-            amplitudeTrackEvent(
-              `${t('ActionBottons.EXPLORE_FREINDS')} clicked`,
-              userProps,
-            );
-          }}
-        />
-        <ActionButtonCard
-          buttonText={'ActionBottons.SEND_MESSAGE'}
-          buttonIcon={<MessageImg style={styles.messageIcon} />}
-          onButtonPress={() => {
-            sendMessage();
-            amplitudeTrackEvent(
-              `${t('ActionBottons.SEND_MESSAGE')} clicked`,
-              userProps,
-            );
-          }}
-        />
-        <ActionButtonCard
-          buttonText={'ActionBottons.CREATE_GAROUP'}
-          buttonIcon={<CreateGroup pathFill={theme.colors.background} />}
-          onButtonPress={() => {
-            createGroup();
-            amplitudeTrackEvent(
-              `${t('ActionBottons.CREATE_GAROUP')} clicked`,
-              userProps,
-            );
-          }}
-        />
-        <ActionButtonCard
-          buttonText={'ActionBottons.CREATE_GAME'}
-          buttonIcon={<PickleballYellow color={theme.colors.background} />}
-          onButtonPress={() => {
-            createGame();
-            amplitudeTrackEvent(
-              `${t('ActionBottons.CREATE_GAME')} clicked`,
-              userProps,
-            );
-          }}
-        />
-        <ActionButtonCard
-          buttonText={'ActionBottons.RECORD_GAME_RESULTS'}
-          buttonIcon={
-            <Trophy
-              height={IconSize.xlarge1}
-              width={IconSize.xlarge1}
-              color={theme.colors.background}
-            />
-          }
-          onButtonPress={() => {
-            recordGameResults();
-            amplitudeTrackEvent(
-              `${t('ActionBottons.RECORD_GAME_RESULTS')} clicked`,
-              userProps,
-            );
-          }}
-        />
-        <View style={styles.tabViewContainer}>
-          <View style={styles.tabContainer}>
-            <View style={styles.shadowWrapper}>
-              <Svg
-                width={windowWidth}
-                height={tabHeight + Height.height20}
-                viewBox="0 0 360 56"
-                preserveAspectRatio="none"
-                style={styles.svgStyle}>
-                <Path
-                  d="M128 0C138.25 0 147.43 5 152.23 12C157.601 19 168.26 23 180.53 23H181.47C193.74 23 204.4 19 209.77 12C214.57 5 223.75 0 234 0H360V56H0V0H128Z"
-                  fill={theme.colors.background}
-                />
-              </Svg>
+              amplitudeTrackEvent(
+                `${t('ActionBottons.EXPLORE_FREINDS')} clicked`,
+                userProps,
+              );
+            }}
+          />
+          <ActionButtonCard
+            buttonText={'ActionBottons.SEND_MESSAGE'}
+            buttonIcon={<MessageImg style={styles.messageIcon} />}
+            onButtonPress={() => {
+              sendMessage();
+              amplitudeTrackEvent(
+                `${t('ActionBottons.SEND_MESSAGE')} clicked`,
+                userProps,
+              );
+            }}
+          />
+          <ActionButtonCard
+            buttonText={'ActionBottons.CREATE_GAROUP'}
+            buttonIcon={<CreateGroup pathFill={theme.colors.background} />}
+            onButtonPress={() => {
+              createGroup();
+              amplitudeTrackEvent(
+                `${t('ActionBottons.CREATE_GAROUP')} clicked`,
+                userProps,
+              );
+            }}
+          />
+          <ActionButtonCard
+            buttonText={'ActionBottons.CREATE_GAME'}
+            buttonIcon={<PickleballYellow color={theme.colors.background} />}
+            onButtonPress={() => {
+              createGame();
+              amplitudeTrackEvent(
+                `${t('ActionBottons.CREATE_GAME')} clicked`,
+                userProps,
+              );
+            }}
+          />
+          <ActionButtonCard
+            buttonText={'ActionBottons.RECORD_GAME_RESULTS'}
+            buttonIcon={
+              <Trophy
+                height={IconSize.xlarge1}
+                width={IconSize.xlarge1}
+                color={theme.colors.background}
+              />
+            }
+            onButtonPress={() => {
+              recordGameResults();
+              amplitudeTrackEvent(
+                `${t('ActionBottons.RECORD_GAME_RESULTS')} clicked`,
+                userProps,
+              );
+            }}
+          />
+          <View style={styles.tabViewContainer}>
+            <View style={styles.tabContainer}>
+              <View style={styles.shadowWrapper}>
+                <Svg
+                  width={windowWidth}
+                  height={tabHeight + Height.height20}
+                  viewBox="0 0 360 56"
+                  preserveAspectRatio="none"
+                  style={styles.svgStyle}>
+                  <Path
+                    d="M128 0C138.25 0 147.43 5 152.23 12C157.601 19 168.26 23 180.53 23H181.47C193.74 23 204.4 19 209.77 12C214.57 5 223.75 0 234 0H360V56H0V0H128Z"
+                    fill={theme.colors.background}
+                  />
+                </Svg>
+              </View>
+              <TouchableOpacity
+                activeOpacity={Opacity.opacity7}
+                onPress={onPressClose}
+                style={styles.fabButton}>
+                <ActionCloseIcon pathFill={theme.colors.background} />
+              </TouchableOpacity>
             </View>
-            <TouchableOpacity
-              activeOpacity={Opacity.opacity7}
-              onPress={onPressClose}
-              style={styles.fabButton}>
-              <ActionCloseIcon pathFill={theme.colors.background} />
-            </TouchableOpacity>
           </View>
         </View>
-      </View>
-    </TouchableWithoutFeedback>
+      </TouchableWithoutFeedback>
     </CommonSafeAreaView>
   );
 };

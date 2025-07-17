@@ -1,4 +1,3 @@
-/* eslint-disable indent */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   FlatList,
@@ -46,8 +45,15 @@ import { createStyles } from '../Players/styles';
 import { InviteProps } from '../types';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
+import { inviteMembers } from '../reducers/inviteMembersSlice';
 
-const InviteFriends: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
+const InviteFriends: React.FC<InviteProps> = ({
+  gameId,
+  gameDayId,
+  tierId,
+  data,
+  playerIdLoading,
+}) => {
   const { getPickupGameData } = useGetPickupGameDetails();
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
   const [invitedFriendData, setInvitedFriendData] = useState({});
@@ -74,6 +80,14 @@ const InviteFriends: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
       ),
     );
     setRerenderFlag(prev => !prev);
+  };
+
+  const saveInvitePlayer = () => {
+    const params = {
+      tierId: tierId,
+      member_ids: selectedFriends,
+    };
+    dispatch(inviteMembers(params));
   };
 
   useFocusEffect(
@@ -209,7 +223,10 @@ const InviteFriends: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
   };
   return (
     <CommonSafeAreaView style={friendListStyles.safeAreaContainer}>
-      {loading && <ActivityIndicatorComponent visible={loading} />}
+      {loading ||
+        (playerIdLoading && (
+          <ActivityIndicatorComponent visible={loading || playerIdLoading} />
+        ))}
       <View style={playerSearchModalStyles.safeAreaStyles}>
         <View style={friendListStyles.searchContainer}>
           <View style={playerSearchModalStyles.inputContainer}>
@@ -263,7 +280,7 @@ const InviteFriends: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
           width={Percentages.hundred}
           title={Buttons.SAVE}
           role={ButtonRole.primary}
-          onPress={() => {}}
+          onPress={() => saveInvitePlayer()}
           titleStyle={friendListStyles.textColor}
         />
       </View>

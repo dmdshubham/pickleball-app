@@ -3,7 +3,7 @@ import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import Text from '@components/Text';
 import { Fonts, FontSizes, Percentages } from '@constants/common';
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { Pressable, TouchableOpacity, View } from 'react-native';
 import { groupListStyles } from './style';
 import { GroupListProps } from './types';
 
@@ -38,13 +38,9 @@ const GroupList: React.FC<GroupListProps> = ({
       </View>
       {isShowCheck && (
         <View style={{ width: Percentages.percent10 }}>
-          <TouchableOpacity onPress={onToggle} disabled={disabled}>
-            <RNCheckBox
-              intialState={checked}
-              value={checked}
-              callBack={() => onToggle()}
-            />
-          </TouchableOpacity>
+          <Pressable onPress={onToggle} disabled={disabled}>
+            <RNCheckBox intialState={checked} value={checked} />
+          </Pressable>
         </View>
       )}
     </View>
