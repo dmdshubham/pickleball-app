@@ -27,6 +27,7 @@ import {
   IconSize,
   Opacity,
   Spacing,
+  Timeout,
   Width,
 } from '@constants/common';
 import { BracketBuilderEnum, updateStatusApiEnum } from '@enums/ENUM';
@@ -275,6 +276,9 @@ const GameDetailsScheduleInfo = ({
     const ref = swipeableRef.current[index];
     if (ref) {
       ref?.openRight();
+      setTimeout(() => {
+        ref?.openRight();
+      }, Timeout.timeout200);
     }
   };
 
