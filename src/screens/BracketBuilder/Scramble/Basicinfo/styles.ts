@@ -46,6 +46,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderBottomWidth: BorderWidth.extraSmall,
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.interRegular,
+      paddingRight: Spacing.large4,
     },
     inputContainerStyle: {
       marginTop: Spacing.medium3,

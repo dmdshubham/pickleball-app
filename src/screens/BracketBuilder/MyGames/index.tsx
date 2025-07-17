@@ -249,11 +249,9 @@ const MyGames = () => {
       case BracketBuilderEnum.EDIT:
         if (data.category_id === CountInt.count1) {
           navigate(SCRAMBLE_BASIC_INFO, {
-            gameFormatId: gameFormatId,
             isEdit: true,
             gameId: gameId,
             routeFrom: MY_GAMES,
-            bracket_format_id: data?.bracket_format_id,
           });
         } else {
           navigate(CREATE_AND_PLAY, {

@@ -62,6 +62,7 @@ export const GameDetailsInfoSheet = ({
             fontFamily={Fonts.workSansSemiBold}
             content={eventName}
             lineHeight={Spacing.large3}
+            style={styles.eventName}
           />
           <CrossIcon color={theme.colors.text} />
         </View>

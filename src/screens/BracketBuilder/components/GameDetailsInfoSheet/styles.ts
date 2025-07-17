@@ -1,4 +1,10 @@
-import { Alignment, FlexDirection, Spacing } from '@constants/common';
+import {
+  Alignment,
+  FlexDirection,
+  Percentages,
+  Spacing,
+  Width,
+} from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 
@@ -24,5 +30,8 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     marginTopMedium3: {
       marginTop: Spacing.medium3,
+    },
+    eventName: {
+      width: Percentages.percent92,
     },
   });
