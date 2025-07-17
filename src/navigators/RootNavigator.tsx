@@ -13,7 +13,7 @@ import NoInternet from '@screens/NoInternet';
 import { useConnection } from '@sendbird/uikit-react-native';
 import { navigationRef } from '../utils/navUtils';
 import { APP, AUTH, GUEST } from '@constants/screens';
-import { AuthRoles } from '@enums/ENUM';
+import { AppStateEnum, AuthRoles } from '@enums/ENUM';
 import { getUserRole } from '@utils/authRoles';
 import { RootState } from '@redux/store';
 import { sentrySetUser } from '@analytics/sentryAnalytics';
@@ -22,8 +22,14 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import useAppState from '@hooks/useAppState';
 import { subscribeToInterest } from '@utils/pushNotificationUtils';
 import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
-import { handleNotification } from '@utils/notificationHandler';
+import {
+  displayLocalNotification,
+  handleNotification,
+  setupNotificationChannel,
+} from '@utils/notificationHandler';
 import { NotificationEvents } from '@constants/common';
+import { useNotifeeForegroundHandler } from '@hooks/useNotifeeForegroundHandler';
+import { isiOS } from '@constants/platform';
 
 const RootStack = createStackNavigator();
 
@@ -36,6 +42,10 @@ const RootNavigator = () => {
   // TODO: connect to sendbird User and fetch the data from API
   const userProps = useUserTrackingProps();
   const appState = useAppState();
+
+  useEffect(() => {
+    setupNotificationChannel(); // this is required for andrpid
+  }, []);
 
   useEffect(() => {
     const connectSendbird = () => {
@@ -58,27 +68,37 @@ const RootNavigator = () => {
 
   useDeepLinkHandler(); // NOTE : ADD DEEP LINKS INSIDE THIS HOOK ONLY DO NOT CREATE NEW HOOK AND CALL IT HERE.
 
-  useEffect(() => {
-    if (!userData?.uuid) return;
+  useNotifeeForegroundHandler();
 
-    RNPusherPushNotifications.setInstanceId(Config.BEAM_INSTANCE_ID);
-    RNPusherPushNotifications.on(NotificationEvents.REGISTERED, () => {
-      subscribeToInterest(userData.uuid);
-    });
+ useEffect(() => {
+  if (!userData?.uuid) return;
 
-    RNPusherPushNotifications.on(
-      NotificationEvents.NOTIFICATION,
-      notification => handleNotification(notification, appState),
-    );
+  RNPusherPushNotifications.setInstanceId(Config.BEAM_INSTANCE_ID);
 
-    RNPusherPushNotifications.setOnSubscriptionsChangedListener(interests => {
-      subscribeToInterest(interests);
-    });
+  RNPusherPushNotifications.on(NotificationEvents.REGISTERED, () => {
+    subscribeToInterest(userData.uuid);
+  });
 
-    return () => {
-      RNPusherPushNotifications.setOnSubscriptionsChangedListener(null);
-    };
-  }, [userData?.uuid, appState]);
+  RNPusherPushNotifications.on(
+  NotificationEvents.NOTIFICATION,
+  notification => {
+    const data = isiOS ? notification?.userInfo?.data : notification?.data;
+    if (!data) return;
+
+    if (appState === AppStateEnum.BACKGROUND) {
+      //here do not displayLocalNotification — OS will show push
+      handleNotification(data, appState);
+    } else if (appState === AppStateEnum.ACTIVE || appState === AppStateEnum.INACTIVE) {
+      // here manually show it via Notifee wen app is in foreground
+      displayLocalNotification(notification, data);
+    }
+  },
+);
+
+  return () => {
+    RNPusherPushNotifications.setOnSubscriptionsChangedListener(null);
+  };
+}, [userData?.uuid, appState]);
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {
