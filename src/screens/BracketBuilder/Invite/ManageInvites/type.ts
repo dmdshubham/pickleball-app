@@ -9,6 +9,7 @@ export interface InviteListProps {
   swipeableRefs: React.MutableRefObject<{ [key: string]: any }>;
   theme: any;
   heading: string;
+  tierId?: string | number;
 }
 
 export interface GroupListProps {

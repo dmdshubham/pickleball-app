@@ -44,6 +44,7 @@ const GameTier = ({ route }) => {
       heading: t('Labels.brackets.tierNumber', {
         tierNumber: tierNumber,
       }),
+      tierId: tierNumber,
     });
   };
   const handleInviteTime = (tierNumber: string) => {

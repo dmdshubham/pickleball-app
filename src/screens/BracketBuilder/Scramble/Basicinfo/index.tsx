@@ -205,7 +205,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
   const setDateAndTime = (timezoneId: number, time: string) => {
     setSelectedTimezoneId(String(timezoneId));
-    const selected = lookupTimezone.find(item => item?.id == timezoneId);
+    const selected = lookupTimezone?.find(item => item?.id == timezoneId);
     if (selected) {
       const convertedTime = moment
         .utc(time)

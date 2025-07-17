@@ -11,6 +11,7 @@ export const USERS_FRIENDS_ENDPOINT = 'v1/users/friends';
 import {
   EventsTourneyEndpointParams,
   GroupFriendParams,
+  InvitedListParams,
   ScheduleListParams,
 } from '@apis/Types';
 import { CountInt } from '@constants/common';
@@ -213,5 +214,12 @@ export const addRemoveFriendIntoGroup = (params: GroupFriendParams) => {
 export const getScheduleList = (params: ScheduleListParams) => {
   return `${PICKUP_GAME_ENDPOINT}/schedule?page=${params?.page}&limit=${params?.limit}&view=${params?.view}`;
 };
+
+export const getInvitedList = ({
+  id,
+  page = CountInt.count1,
+  limit = CountInt.count10,
+}: InvitedListParams) =>
+  `${API_ENDPOINTS.GET_TIERS}/${id}/members?page=${page}&limit=${limit}`;
 
 export default API_ENDPOINTS;
