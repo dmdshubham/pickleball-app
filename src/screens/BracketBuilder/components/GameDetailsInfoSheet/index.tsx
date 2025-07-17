@@ -79,19 +79,23 @@ export const GameDetailsInfoSheet = ({
             lineHeight={Spacing.large3}
             content={organizerName}
           />
-          <Text
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-            lineHeight={Spacing.large3}
-            content={locationName}
-            style={styles.marginTopMedium3}
-          />
-          <Text
-            fontFamily={Fonts.sfProRegular}
-            fontSize={FontSizes.fontMedium1}
-            lineHeight={Spacing.large3}
-            content={locationAddress}
-          />
+          {locationName ? (
+            <Text
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              lineHeight={Spacing.large3}
+              content={locationName}
+              style={styles.marginTopMedium3}
+            />
+          ) : null}
+          {locationAddress ? (
+            <Text
+              fontFamily={Fonts.sfProRegular}
+              fontSize={FontSizes.fontMedium1}
+              lineHeight={Spacing.large3}
+              content={locationAddress}
+            />
+          ) : null}
           {isPrivate ? (
             <>
               <Text
@@ -108,7 +112,23 @@ export const GameDetailsInfoSheet = ({
                 content={'Labels.brackets.privetGameDesc'}
               />
             </>
-          ) : null}
+          ) : (
+            <>
+              <Text
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium1}
+                lineHeight={Spacing.large3}
+                content={'Labels.brackets.publicGame'}
+                style={styles.marginTopMedium3}
+              />
+              <Text
+                fontFamily={Fonts.sfProRegular}
+                fontSize={FontSizes.fontMedium1}
+                lineHeight={Spacing.large3}
+                content={'Labels.brackets.publicGameDesc'}
+              />
+            </>
+          )}
           <Text
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
