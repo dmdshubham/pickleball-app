@@ -6,6 +6,7 @@ import {
   Share,
   TouchableOpacity,
   View,
+  TouchableWithoutFeedback,
 } from 'react-native';
 import moment from 'moment-timezone';
 import { useSelector } from 'react-redux';
@@ -880,16 +881,27 @@ const GameDetails = () => {
           </>
         )}
       </View>
-      <AbsoluteOptions
-        style={GameInfoStyles.absoluteOptions}
-        data={gameDetailsAbsoluteOptions}
-        isVisible={showAbsoluteOptions}
-        onClickMenuItem={id => {
-          setShowAbsoluteOptions(false);
-          onPressOptions(id);
-        }}
-        showItemSeparator={false}
-      />
+      {showAbsoluteOptions && (
+        <TouchableWithoutFeedback onPress={() => setShowAbsoluteOptions(false)}>
+          <View style={GameInfoStyles.absoluteModalView}>
+            <TouchableWithoutFeedback onPress={() => {}}>
+              <View>
+                <AbsoluteOptions
+                  style={GameInfoStyles.absoluteOptions}
+                  data={gameDetailsAbsoluteOptions}
+                  isVisible={showAbsoluteOptions}
+                  onClickMenuItem={id => {
+                    setShowAbsoluteOptions(false);
+                    onPressOptions(id);
+                  }}
+                  showItemSeparator={false}
+                />
+              </View>
+            </TouchableWithoutFeedback>
+          </View>
+        </TouchableWithoutFeedback>
+      )}
+
       <StatusUpdateSheet
         onClose={() => {
           setShowUpdateStatusSheet(false);
