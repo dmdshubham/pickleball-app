@@ -27,8 +27,8 @@ const inviteMembersSlice = createSlice({
     error: null,
   },
   reducers: {
-    setData: (state, action) => {
-      state.data = action.payload;
+    resetData: state => {
+      state.data = null;
     },
   },
   extraReducers: builder => {
@@ -56,5 +56,5 @@ const inviteMembersSlice = createSlice({
   },
 });
 
-export const { setData } = inviteMembersSlice.actions;
+export const { resetData } = inviteMembersSlice.actions;
 export default inviteMembersSlice.reducer;
