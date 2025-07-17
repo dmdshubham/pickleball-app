@@ -8,15 +8,18 @@ import {
   Color,
   Fonts,
   FontSizes,
+  IconSize,
   Opacity,
   Percentages,
   Spacing,
 } from '@constants/common';
 import { CrossIcon } from '@assets/images';
 import Button from '@components/Button';
-import { styles } from './styles';
+import { createStatusUpdateStyles } from './styles';
 import globalStyles from '@styles/globalStyles';
 import { t } from 'i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { rw } from '@utils/commonUtils';
 
 interface StatusUpdateSheetProps {
   onClose: () => void;
@@ -45,6 +48,8 @@ export const StatusUpdateSheet = ({
   statusSelected,
   onPressStatusButton,
 }: StatusUpdateSheetProps) => {
+  const { theme } = useTheme();
+  const styles = createStatusUpdateStyles(theme);
   return (
     <CustomBottomSheet
       animationType={ANIMATION_TYPE.SLIDE}
@@ -69,17 +74,26 @@ export const StatusUpdateSheet = ({
               lineHeight={Spacing.large3}
             />
           </View>
+          <TouchableOpacity
+            onPress={onPressClose}
+            activeOpacity={Opacity.opacity7}>
+            <CrossIcon
+              width={rw(IconSize.large4)}
+              height={rw(IconSize.large4)}
+              color={theme.colors.iconColor}
+            />
+          </TouchableOpacity>
         </View>
         <View style={styles.sheetContentWrapper}>
           <Text
-            fontFamily={Fonts.workSansRegular}
+            fontFamily={Fonts.interRegular}
             fontSize={FontSizes.fontMedium1}
             lineHeight={Spacing.large3}
             content="Labels.brackets.currentStatus"
             additionalText={startCase(currentStatus)}
           />
           <Text
-            fontFamily={Fonts.workSansRegular}
+            fontFamily={Fonts.interRegular}
             fontSize={FontSizes.fontMedium1}
             lineHeight={Spacing.large3}
             content={t('Labels.brackets.selectStatusBelowAndClickSave', {
@@ -90,7 +104,6 @@ export const StatusUpdateSheet = ({
           <Button
             onPress={onPressStatusButton}
             width={Percentages.percent48}
-            color={Color.white}
             role={
               statusSelected
                 ? ButtonRole.primary
@@ -102,7 +115,6 @@ export const StatusUpdateSheet = ({
           <View style={styles.sheetButtonRowContainer}>
             <Button
               width={Percentages.percent45}
-              color={Color.white}
               title="Buttons.CANCEL"
               role={ButtonRole.transparentContainerYellow}
               onPress={onPressCancelButton}
@@ -110,7 +122,6 @@ export const StatusUpdateSheet = ({
             />
             <Button
               width={Percentages.percent45}
-              color={Color.white}
               title="Buttons.SAVE"
               role={!statusSelected ? ButtonRole.default : ButtonRole.primary}
               loading={isLoading}

@@ -10,6 +10,7 @@ import {
   FontSizes,
   Opacity,
   Percentages,
+  Spacing,
 } from '@constants/common';
 import Button from '@components/Button';
 import { startCase } from 'lodash';
@@ -42,13 +43,15 @@ export const UserStatusComponent = ({
           fontSize={FontSizes.fontMedium1}
           content={userData?.first_name + ' ' + userData?.last_name}
           style={GameInfoStyles.userNameTextStyle}
+          lineHeight={Spacing.large3}
         />
         {userStatus && (
           <Text
-            fontFamily={Fonts.workSansRegular}
+            fontFamily={Fonts.interRegular}
             fontSize={FontSizes.fontSmall4}
             style={GameInfoStyles.userStatusTextStyle}
             content={startCase(userStatus)}
+            lineHeight={Spacing.large2}
           />
         )}
       </View>
@@ -56,7 +59,6 @@ export const UserStatusComponent = ({
         <Button
           width={Percentages.percent35}
           style={GameInfoStyles.updateButton}
-          color={Color.white}
           title="Buttons.UPDATE"
           role={ButtonRole.transparentContainerYellow}
           onPress={onPressUpdate}
