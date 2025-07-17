@@ -19,6 +19,7 @@ import {
   Fonts,
   Height,
   IconSize,
+  InputMode,
   Length,
   Position,
   Spacing,
@@ -134,6 +135,7 @@ const Input = forwardRef<TextInput, InputProps>(
             onChangeText={onChangeText}
             onEndEditing={onEndEditing}
             value={value}
+            returnKeyType={InputMode.done}
             placeholder={truncateText(t(placeholder), Length.length30)}
             placeholderTextColor={Color.dimGray}
             secureTextEntry={secureTextEntry}
