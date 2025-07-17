@@ -199,4 +199,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
     },
+    disabledChatButton: {
+      backgroundColor: Color.textGray,
+    },
   });

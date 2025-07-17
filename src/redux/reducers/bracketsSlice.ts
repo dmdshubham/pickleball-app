@@ -248,6 +248,8 @@ export const postUpdateGameStatus = createAsyncThunk(
       game_id: string;
       status: string;
       player_id: string;
+      game_day_id: string;
+      is_game_day_invite: boolean
     },
     { rejectWithValue },
   ) => {
@@ -256,6 +258,8 @@ export const postUpdateGameStatus = createAsyncThunk(
         options.game_id,
         options.status,
         options?.player_id,
+        options?.game_day_id,
+        options.is_game_day_invite
       );
       return response;
     } catch (error) {

@@ -236,9 +236,13 @@ export const updateGameRequest = async (
   game_id: string,
   status: string,
   player_id: string,
+  game_day_id: string,
+  is_game_day_invite: boolean,
 ) => {
   let data = {
     player_id: player_id,
+    game_day_id: game_day_id,
+    is_game_day_invite: is_game_day_invite,
   };
   const response = await postData(
     `${API_ENDPOINTS.UPDATE_GAME_REQUEST}${game_id}/status/${status}`,
