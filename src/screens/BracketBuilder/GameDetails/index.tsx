@@ -211,14 +211,13 @@ const GameDetails = () => {
 
   const _handleGamePlayerCount = useCallback(
     (game_day_id: string) => {
-      setIsLoading(true);
       dispatch(fetchPickupGamePlayerCount(game_day_id))
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             setGamePlayerStatusCount(res.payload as PickupGamePlayerCountProps);
           }
         })
-        .finally(() => setIsLoading(false));
+        .finally(() => {});
     },
     [dispatch],
   );
@@ -253,6 +252,7 @@ const GameDetails = () => {
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             setGamePlayerListInfo(res.payload as PickupGamePlayerListProps);
+            _handleGamePlayerCount(gameDayId);
           }
         })
         .finally(() => setPlayerListLoading(false));
@@ -453,6 +453,8 @@ const GameDetails = () => {
                   currentGameDay?.UUID,
                   pickupGameInfo?.uuid,
                 );
+                _handleGamePlayerCount(currentGameDay?.UUID);
+                _handleGamePlayerList(selectedPlayerListTab, CountInt.count1);
                 setGameDayStatusInfo({
                   gameDayId: currentGameDay?.UUID,
                   gameDayStartDate: resData?.next_game_day?.StartTime,
@@ -478,6 +480,7 @@ const GameDetails = () => {
       currentGameDay?.UUID,
       _handleSingleGameDayDetails,
       isGameDayInvite,
+      selectedPlayerListTab,
     ],
   );
   const _handleOnPressUpdate = (
@@ -614,7 +617,7 @@ const GameDetails = () => {
     if (timezoneId == CountInt.count0) {
       return;
     }
-    const timezone = lookupTimezone.find(tz => tz.id == timezoneId);
+    const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
     if (!timezone) {
       return;
     }
@@ -773,6 +776,7 @@ const GameDetails = () => {
                         title="Buttons.ADD_PLAYER"
                         role={ButtonRole.primary}
                         width={
+                          isAdminOrganizer ||
                           currentGameDay?.AllowPlayersToInviteOthers
                             ? Percentages.percent48
                             : Percentages.hundred
@@ -780,7 +784,8 @@ const GameDetails = () => {
                         sideImageComponent={<PlusWhite />}
                         titleStyle={GameInfoStyles.addButtonTitleStyle}
                       />
-                      {currentGameDay?.AllowPlayersToInviteOthers && (
+                      {(isAdminOrganizer ||
+                        currentGameDay?.AllowPlayersToInviteOthers) && (
                         <Button
                           onPress={() => {}}
                           title="Buttons.INVITE_LINK"
