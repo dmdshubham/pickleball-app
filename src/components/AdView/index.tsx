@@ -9,7 +9,7 @@ import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
 import { styles } from './styles';
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getAdvertise } from '@redux/reducers/getAdvertiseSlice';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
@@ -22,7 +22,7 @@ interface AdvertisementInfo {
   eligibleURLCalled: boolean;
 }
 
-const AdView = ({ height, width, imageStyle, adRef, zoneId }: AdViewProps) => {
+const AdView = memo(({ height, width, imageStyle, adRef, zoneId }: AdViewProps) => {
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const [imageUrl, setImageUrl] = useState<string>('');
@@ -32,27 +32,36 @@ const AdView = ({ height, width, imageStyle, adRef, zoneId }: AdViewProps) => {
     viewableURLCalled: false,
     eligibleURLCalled: false,
   });
-
+  const intervalRef = useRef(null);
+const hasInitializedRef = useRef(false);
   useEffect(() => {
+    // if (hasInitializedRef.current) return;
+    // hasInitializedRef.current = true;
+
     const isInViewport = () => {
-      if (adRef && adRef.current) {
+      return true;
+      if (adRef && adRef?.current) {
+        console.log(">>>adRef", adRef?.current);
         const tabHeight = 68;
-        adRef.current.measure((x, y, width, height, pageX, pageY) => {
+        let isVIsible = false
+        adRef?.current.measure((x, y, width, height, pageX, pageY) => {
           if (pageY >= 0 && pageY + height <= windowHeight - tabHeight) {
             // Ad is fully visible
-            return true;
+            isVIsible = true;
           } else if (
             pageY < windowHeight + tabHeight &&
             pageY + height + tabHeight > 0
           ) {
-            return true;
+            isVIsible = true;
             // Ad is partially visible
           } else {
-            return false;
+            isVIsible = false;
             // Ad is not visible
             // TODO: Stop the time interval for refetch the ad
           }
         });
+        console.log(">>>isVIsible", isVIsible);
+        return isVIsible;
       }
       // if (!adRef?.current) return false;
       // const rect = adRef?.current?.getBoundingClientRect();
@@ -76,31 +85,38 @@ const AdView = ({ height, width, imageStyle, adRef, zoneId }: AdViewProps) => {
             eligibleURLCalled: false,
           }));
           setImageUrl(adDetails.image_url);
+          console.log(">>>adDetails.image_url", adDetails.image_url);
+          return true;
         }
-        return true;
+        return false;
       } else return false;
     };
 
+      
     if (isInViewport()) {
-      // If an image is already loaded and it has a refresh time, set up the refresh interval
-      // if (adInfo.image && adInfo.image.refresh_time) {
-      //   const interval = setInterval(async () => {
-      //     // Only trigger refresh if the ad element is visible
-      //     if (isInViewport()) {
-      //       const fetchedSuccessfuly = await fetchImage();
-      //       if (!fetchedSuccessfuly) {
-      //         clearInterval(interval);
-      //       }
-      //     }
-      //   }, +adInfo.image.refresh_time * 1000);
-      //   return () => clearInterval(interval);
-      // } else {
-      //   // If no image is yet fetched, fetch it immediately as element is visible
-      //   fetchImage();
-      // }
+    //  If an image is already loaded and it has a refresh time, set up the refresh interval
+      if (adInfo.image && adInfo.image.refresh_time) {
+        if (intervalRef.current) return; // Already set
+        // intervalRef.current = setInterval(async () => {
+          // Only trigger refresh if the ad element is visible
+          if (isInViewport()) {
+            const fetchedSuccessfuly = fetchImage();
+            console.log(">>>fetchedSuccessfuly", fetchedSuccessfuly);
+            if (!fetchedSuccessfuly) {
+              clearInterval(intervalRef?.current);
+              intervalRef.current = null;
+            }
+          }
+        // }, +adInfo.image.refresh_time * 1000);
+        return () => clearInterval(intervalRef?.current);
+      } else {
+        // If no image is yet fetched, fetch it immediately as element is visible
+        fetchImage();
+      }
     } else {
       // If the element is not yet in the viewport,
       // set up an IntersectionObserver to trigger fetchImage once it becomes visible.
+      
       // const lazyObserver = new IntersectionObserver(
       //   (entries) => {
       //     entries.forEach((entry) => {
@@ -117,11 +133,10 @@ const AdView = ({ height, width, imageStyle, adRef, zoneId }: AdViewProps) => {
       // }
       // return () => lazyObserver.disconnect();
     }
-
     // if (adDetails.refresh_time) {
     // refershAdAfterSec(adInfo?.image?.refresh_time ?? 0);
     // }
-  }, [adInfo.image]);
+  }, []);
 
   const openAdWeb = () => {
     navigate(WEBVIEW, {
@@ -151,6 +166,6 @@ const AdView = ({ height, width, imageStyle, adRef, zoneId }: AdViewProps) => {
       )}
     </View>
   );
-};
+});
 
 export default AdView;

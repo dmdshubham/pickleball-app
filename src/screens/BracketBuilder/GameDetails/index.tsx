@@ -39,6 +39,7 @@ import {
   FontSizes,
   IconSize,
   LoaderSize,
+  NewsAdZoneId,
   Opacity,
   Percentages,
   ResizeMode,
@@ -769,6 +770,7 @@ const GameDetails = () => {
                     globalStyles.newsStripAd,
                     globalStyles.marginTop16,
                   ]}
+                  zoneId={NewsAdZoneId}
                 />
                 <GameDetailsScheduleInfo
                   isFocused={isFocused}

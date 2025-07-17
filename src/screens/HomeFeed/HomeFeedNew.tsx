@@ -30,7 +30,12 @@ import GameList from './UpcomingGames';
 import MyHostedGames from './MyHostedGames';
 import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
-import { CountInt, pickupGameViewType, Timeout } from '@constants/common';
+import {
+  CountInt,
+  HomeAdZoneId,
+  pickupGameViewType,
+  Timeout,
+} from '@constants/common';
 import Header from '@components/Header';
 import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
 import useUpcomingGame from './NewsTab/hooks/useUpcomingGame';
@@ -224,7 +229,12 @@ const HomeFeedNew = () => {
         <FreeGameView />
         <GameList />
         <MyHostedGames hostedGamesData={hostedGamesData} loading={loading} />
-        <AdView imageStyle={globalStyles.homeBannerAd} />
+        {!loading ? (
+          <AdView
+            imageStyle={globalStyles.homeBannerAd}
+            zoneId={HomeAdZoneId}
+          />
+        ) : null}
         <AdvertiseView />
         <GamePendingInvites />
         <View style={styles.bottomView} />

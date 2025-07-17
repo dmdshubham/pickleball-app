@@ -1183,4 +1183,4 @@ export const ErrorProfileAccess =
 export const RecordNotFound = 'record not found';
 
 export const NewsAdZoneId = 946048;
-export const HomeAdZoneId = 946049;
+export const HomeAdZoneId = 679331;

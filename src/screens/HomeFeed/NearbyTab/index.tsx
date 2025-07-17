@@ -11,7 +11,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, BracketBuilderEnum, PaddleCards } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { CountInt, Keys, pickupGameViewType, Timeout } from '@constants/common';
+import { CountInt, HomeAdZoneId, Keys, pickupGameViewType, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -265,7 +265,7 @@ const NearbyTab = () => {
           <View style={globalStyles.marginTop16} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
           {!isSubscribed && !isGuestLogin ? <AdvertiseView /> : null}
-          <AdView imageStyle={globalStyles.homeBannerAd} />
+          <AdView imageStyle={globalStyles.homeBannerAd} zoneId={HomeAdZoneId} />
 
           {/* <GameCarousel /> */}
           {showGuestModal ? (

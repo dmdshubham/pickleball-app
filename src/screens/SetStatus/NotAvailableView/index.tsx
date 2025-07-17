@@ -1,6 +1,6 @@
 import NotPlaying from '@assets/images/notPlaying';
 import AdView from '@components/AdView';
-import { Color, Fonts, FontSizes, } from '@constants/common';
+import { Color, Fonts, FontSizes, HomeAdZoneId, } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import React from 'react';
 import { ScrollView, View } from 'react-native';
@@ -25,7 +25,7 @@ const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
           ]}
         />
         <View style={styles.addBanner}>
-          <AdView imageStyle={globalStyles.homeBannerAd} />
+          <AdView imageStyle={globalStyles.homeBannerAd} zoneId={HomeAdZoneId} />
         </View>
       </View>
     </ScrollView>
