@@ -43,8 +43,8 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
         Durations.High,
         ToastEnumType.modal,
       );
+      dispatch(resetData());
     }
-    dispatch(resetData());
   }, [updateData]);
 
   switch (String(selectedTab)) {
@@ -106,7 +106,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           gameId={gameId}
           gameDayId={gameDayId}
           tierId={tierId}
-          data={data?.group_ids}
+          data={data}
           playerIdLoading={loading}
         />
       );
