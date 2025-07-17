@@ -2,12 +2,19 @@ import { CrossIcon } from '@assets/images';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
 import TouchableOpacity from '@components/Touchable';
-import { Fonts, FontSizes, FontWeight, Opacity } from '@constants/common';
+import {
+  CountInt,
+  Fonts,
+  FontSizes,
+  FontWeight,
+  Opacity,
+  PointValue,
+} from '@constants/common';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
 import { GroupProps } from '@screens/GameInvite/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { t } from 'i18next';
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { dummyManageInvites } from '../../../../data/DummyDataList';
 import EmptyListComponent from '../components/EmptyComponent';
@@ -15,12 +22,41 @@ import { InviteProps } from '../types';
 import RenderGroups from './renderGroups';
 import RenderPlayers from './renderPlayers';
 import { createStyles } from './style';
+import { getGetGroupsList } from './hooks/getGetGroupsList';
+import { useFocusEffect } from '@react-navigation/native';
+import { createStyles as createEventStyles } from '@screens/EventsTourney/styles';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
-export const ManageGroupList: React.FC<InviteProps> = ({ groupData }) => {
+const PAGE_LIMIT = CountInt.count10;
+export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
   const [showLocations, setShowLocations] = useState<boolean>(false);
+
+  const {
+    groupList,
+    page,
+    onEndReached,
+    loading,
+    loadGroups,
+    clearGroupsData,
+  } = getGetGroupsList();
+
+  const EventTourneyStyles = createEventStyles(theme);
+
+  useFocusEffect(
+    useCallback(() => {
+      loadGroups({
+        page: page,
+        limit: PAGE_LIMIT,
+        id: tierId,
+      });
+      return () => {
+        clearGroupsData();
+      };
+    }, []),
+  );
 
   const handlePlayersClick = (item: GroupProps) => {
     setShowLocations(true);
@@ -28,7 +64,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ groupData }) => {
   return (
     <View>
       <FlatList
-        data={groupData}
+        data={groupList}
         keyExtractor={(_, index) => index.toString()}
         scrollEnabled={true}
         renderItem={({ item }) => (
@@ -36,9 +72,32 @@ export const ManageGroupList: React.FC<InviteProps> = ({ groupData }) => {
         )}
         contentContainerStyle={styles.marginTop16}
         ListEmptyComponent={
-          groupData?.length === 0 && (
+          loading ? (
+            <View
+              style={[
+                EventTourneyStyles.container,
+                EventTourneyStyles.loaderContainer,
+              ]}>
+              <ActivityIndicatorComponent
+                visible
+                withModal={false}
+                style={EventTourneyStyles.loaderStyle}
+                color={theme.colors.loaderColor}
+              />
+            </View>
+          ) : (
             <EmptyListComponent text={'Labels.brackets.noGroupToShowYet'} />
           )
+        }
+        onEndReachedThreshold={PointValue.point2}
+        onEndReached={() =>
+          !loading && !onEndReached && groupList?.length > CountInt.count0
+            ? loadGroups({
+                page: page,
+                limit: PAGE_LIMIT,
+                id: tierId,
+              })
+            : null
         }
       />
       <CustomBottomSheet

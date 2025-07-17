@@ -1,7 +1,8 @@
 export interface GroupProps {
-  group_name: string;
-  id: number;
-  group_image: string;
+  group_name?: string;
+  id?: number;
+  group_image?: string;
+  total_members?: number | string;
 }
 
 export interface GroupGameInviteProps {
@@ -22,15 +23,15 @@ export interface FriendsGameInviteProps {
   onFriendSelect: (friend: any) => void;
   friendsList: any;
   inviteLink?: string;
-  selectedFriendIds:string[]
-  invitedMemberList:InvitedMember[]
+  selectedFriendIds: string[];
+  invitedMemberList: InvitedMember[];
 }
 
 export interface GameInviteTypeProps {
   isGroupCreate?: boolean;
   onPressCancle?: () => void;
-  onCreateGroup?:() => void;
+  onCreateGroup?: () => void;
   joiningCode?: string;
   gameId: number;
-  invitedMemberList:InvitedMember[]
+  invitedMemberList: InvitedMember[];
 }

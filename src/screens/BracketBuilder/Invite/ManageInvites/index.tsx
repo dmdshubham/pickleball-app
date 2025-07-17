@@ -27,6 +27,7 @@ import ManageGroupList from './ManageGroupList';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { getGetInvitedList } from './hooks/getGetInvitedList';
+import { getGetGroupsList } from './hooks/getGetGroupsList';
 
 const ManageInvites = () => {
   const route = useRoute();
@@ -39,6 +40,7 @@ const ManageInvites = () => {
     setSearchText(text);
   };
   const { invitedList } = getGetInvitedList();
+  const { groupList } = getGetGroupsList();
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
@@ -53,21 +55,23 @@ const ManageInvites = () => {
 
   const { loading: inviteLoading } = useGameInvite();
   useEffect(() => {
+    var copyChips = chipsData;
     if (invitedList?.length > CountInt.count0) {
-      setChipsData([
-        {
-          id: CountInt.count1,
-          label: `Invited (${invitedList?.length})`,
-          route: 'Selected',
-        },
-        {
-          id: CountInt.count2,
-          label: 'Private Groups (3)',
-          route: 'Private Groups',
-        },
-      ]);
+      copyChips[CountInt.count0] = {
+        id: CountInt.count1,
+        label: `Invited (${invitedList?.length})`,
+        route: 'Selected',
+      };
     }
-  }, [invitedList]);
+    if (groupList?.length > CountInt.count0) {
+      copyChips[CountInt.count1] = {
+        id: CountInt.count2,
+        label: `Private Groups (${groupList?.length})`,
+        route: 'Private Groups',
+      };
+    }
+    setChipsData([...copyChips]);
+  }, [invitedList, groupList]);
   useEffect(() => {
     if (deleteData?.success) {
       //get Member list API call
@@ -101,7 +105,12 @@ const ManageInvites = () => {
           />
         );
       case String(CountInt.count2):
-        return <ManageGroupList groupData={dummyManageInvitesGroups} />;
+        return (
+          <ManageGroupList
+            groupData={dummyManageInvitesGroups}
+            tierId={tierId}
+          />
+        );
       default:
         return null;
     }

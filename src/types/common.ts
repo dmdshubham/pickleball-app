@@ -3,6 +3,7 @@ import { MyGroupItemProps } from '@components/MyGroupCard/Types';
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { InvitedListItemProps } from '@screens/BracketBuilder/Invite/ManageInvites/Types';
 import { GameDayTypeProps } from '@screens/BracketBuilder/types';
+import { GroupProps } from '@screens/GameInvite/types';
 import { ReactNode, RefObject } from 'react';
 import { ModalProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
 import { CalendarProps } from 'react-native-calendars';
@@ -17,6 +18,14 @@ export interface TourneyState {
 
 export interface InvitedListState {
   invitedList: InvitedListItemProps[];
+  loading: boolean;
+  error: object | null;
+  onEndReached: boolean;
+  page: number;
+}
+
+export interface TierGroupListState {
+  groupList: GroupProps[];
   loading: boolean;
   error: object | null;
   onEndReached: boolean;

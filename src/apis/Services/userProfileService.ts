@@ -1,4 +1,7 @@
-import API_ENDPOINTS, { getInvitedList } from '@apis/Config/apiEndpoints';
+import API_ENDPOINTS, {
+  getInvitedList,
+  getTierGroupList,
+} from '@apis/Config/apiEndpoints';
 import {
   deleteData,
   getData,
@@ -175,6 +178,11 @@ export const getFriendsApi = async params => {
 
 export const getInvitedListApi = async (params: InvitedListParams) => {
   const response = await getData(getInvitedList(params));
+  return response;
+};
+
+export const getTierGroupListApi = async (params: InvitedListParams) => {
+  const response = await getData(getTierGroupList(params));
   return response;
 };
 
