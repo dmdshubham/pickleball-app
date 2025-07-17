@@ -3,7 +3,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
 import Header from '@components/Header';
-import { goBack, push } from '@utils/navUtils';
+import { goBack, navigate, push } from '@utils/navUtils';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -24,8 +24,9 @@ import { getTierList } from './reducers/getTierListSlice';
 import { RootState } from '@redux/store';
 import { FlatList } from 'react-native-gesture-handler';
 import { convertSeconds } from '@utils/commonUtils';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import { CommonActions } from '@react-navigation/native';
 
 const GameTier = ({ route }) => {
   const { theme } = useTheme();
@@ -35,6 +36,7 @@ const GameTier = ({ route }) => {
     (state: RootState) => state?.reducer?.tierListSliceSlice,
   );
   const isFocused = useIsFocused();
+  const navigation = useNavigation();
 
   const { pickupGameData, getPickupGameData } = useGetPickupGameDetails();
   useEffect(() => {
@@ -62,14 +64,19 @@ const GameTier = ({ route }) => {
     });
   };
   const handleContinue = () => {
-    push(screens.INVITE_SUCCESS, {
-      gameId: route?.params?.gameId,
-      gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
-        ? pickupGameData?.upcoming_game_days?.[0]?.uuid
-        : pickupGameData?.past_game_days?.[0]?.uuid,
-      categoryId: pickupGameData?.pickup_game?.category_id,
-      organizer: true,
-    });
+    if (route?.params?.isShowSuccessScreen) {
+      navigation.setParams({ isShowSuccessScreen: false });
+      push(screens.INVITE_SUCCESS, {
+        gameId: route?.params?.gameId,
+        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
+          ? pickupGameData?.upcoming_game_days?.[0]?.uuid
+          : pickupGameData?.past_game_days?.[0]?.uuid,
+        categoryId: pickupGameData?.pickup_game?.category_id,
+        organizer: true,
+      });
+    } else {
+      goBack();
+    }
   };
   const getList = () => {
     return tierListSliceData ? Object.values(tierListSliceData) : [];

@@ -359,6 +359,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         replace(GAME_TIER, {
           name: eventName,
           gameId: response?.data?.results?.pickup_game?.uuid,
+          isShowSuccessScreen: true,
         });
       }
     } else {
