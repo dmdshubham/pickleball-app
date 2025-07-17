@@ -4,11 +4,11 @@ import { styles } from './styles';
 import Text from '@components/Text';
 import { FriendListProps } from './types';
 import {
+  CHAT_USER_DEFAULT_PIC,
   DeleteTrashIcon,
   RadioAlreadySeleted,
   RadioSelected,
   RadioUnseleted,
-  USER_DEFAULT_PIC,
 } from '@assets/images';
 import {
   ButtonRole,
@@ -76,7 +76,9 @@ const ProfileRatingCard = ({
       <View style={styles.subContainer}>
         <View style={[styles.circle, profileImageStyle]}>
           <Image
-            source={profileImage ? { uri: profileImage } : USER_DEFAULT_PIC}
+            source={
+              profileImage ? { uri: profileImage } : CHAT_USER_DEFAULT_PIC
+            }
             style={styles.image}
           />
         </View>
