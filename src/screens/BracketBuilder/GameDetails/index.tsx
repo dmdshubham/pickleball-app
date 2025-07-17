@@ -614,7 +614,7 @@ const GameDetails = () => {
     if (timezoneId == CountInt.count0) {
       return;
     }
-    const timezone = lookupTimezone.find(tz => tz.id == timezoneId);
+    const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
     if (!timezone) {
       return;
     }
