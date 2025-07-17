@@ -26,16 +26,19 @@ import { CountInt } from '@constants/common';
 import ManageGroupList from './ManageGroupList';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import { getGetInvitedList } from './hooks/getGetInvitedList';
 
 const ManageInvites = () => {
   const route = useRoute();
   const swipeableRefs = useRef<{ [key: string]: any }>({});
 
   const [searchText, setSearchText] = useState<string>('');
+  const [chipsData, setChipsData] = useState(tierManageTabs);
   const [selectedTab, setSelectedTab] = useState(1);
   const onChangeText = (text: string) => {
     setSearchText(text);
   };
+  const { invitedList } = getGetInvitedList();
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
@@ -43,11 +46,28 @@ const ManageInvites = () => {
     (state: RootState) => state?.reducer?.deleteMemberSlice,
   );
 
-  const { heading = Labels.common.tier1 } = route.params as {
+  const { heading = Labels.common.tier1, tierId } = route.params as {
     heading: string;
+    tierId: string | number;
   };
 
   const { loading: inviteLoading } = useGameInvite();
+  useEffect(() => {
+    if (invitedList?.length > CountInt.count0) {
+      setChipsData([
+        {
+          id: CountInt.count1,
+          label: `Invited (${invitedList?.length})`,
+          route: 'Selected',
+        },
+        {
+          id: CountInt.count2,
+          label: 'Private Groups (3)',
+          route: 'Private Groups',
+        },
+      ]);
+    }
+  }, [invitedList]);
   useEffect(() => {
     if (deleteData?.success) {
       //get Member list API call
@@ -76,6 +96,7 @@ const ManageInvites = () => {
             swipeableRefs={swipeableRefs}
             theme={theme}
             heading={heading}
+            tierId={tierId}
           />
         );
       case String(CountInt.count2):
@@ -108,7 +129,7 @@ const ManageInvites = () => {
             <Chips
               activeTab={selectedTab}
               handleClick={handleClickTab}
-              data={tierManageTabs}
+              data={chipsData}
             />
           </View>
           {renderScreen()}

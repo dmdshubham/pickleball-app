@@ -1,6 +1,7 @@
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { MyGroupItemProps } from '@components/MyGroupCard/Types';
 import { NavigatorScreenParams } from '@react-navigation/native';
+import { InvitedListItemProps } from '@screens/BracketBuilder/Invite/ManageInvites/Types';
 import { GameDayTypeProps } from '@screens/BracketBuilder/types';
 import { ReactNode, RefObject } from 'react';
 import { ModalProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
@@ -12,6 +13,14 @@ export interface TourneyState {
   leaguesList: EventTourneyItemProps[];
   loading: boolean;
   error: object | null;
+}
+
+export interface InvitedListState {
+  invitedList: InvitedListItemProps[];
+  loading: boolean;
+  error: object | null;
+  onEndReached: boolean;
+  page: number;
 }
 
 export interface MyGroupsState {

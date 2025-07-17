@@ -71,6 +71,7 @@ import homeFeedStats from './homeFeedStats';
 import nearByGameSlice from './nearByGameSlice';
 import stateAndCountrySlice from './stateAndCountrySlice';
 import friendsListSlice from '@screens/Friends/reducers/friendsListSlice';
+import invitedListSlice from '@screens/BracketBuilder/Invite/ManageInvites/reducers/invitedListSlice';
 import pendingInviteSlice from '@screens/Friends/reducers/pendingInviteSlice';
 import pendingRequestSlice from '@screens/Friends/reducers/pendingRequestSlice';
 import handleRequestSlice from '@screens/UserProfile/reducers/handleRequestSlice';
@@ -170,6 +171,7 @@ const appReducer = combineReducers({
   nearByGameSlice: nearByGameSlice,
   stateAndCountry: stateAndCountrySlice,
   friendsListSlice: friendsListSlice,
+  invitedListSlice: invitedListSlice,
   pendingInviteSlice: pendingInviteSlice,
   pendingRequestSlice: pendingRequestSlice,
   handleRequestSlice: handleRequestSlice,

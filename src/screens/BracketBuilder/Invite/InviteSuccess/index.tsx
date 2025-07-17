@@ -5,7 +5,7 @@ import { Buttons } from '@constants/labels';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { setActivePlayerTypeIndex } from '@redux/reducers/inviteToGameSlice';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { goBack, pop } from '@utils/navUtils';
+import { goBack, replace } from '@utils/navUtils';
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { useDispatch } from 'react-redux';
@@ -24,15 +24,17 @@ import {
 import * as screens from '../../../../constants/screens';
 import globalStyles from '../../../../styles/globalStyles';
 import { createStyles } from './styles';
+import { BracketBuilderEnum } from '@enums/ENUM';
 
-const InviteSuccess = () => {
+const InviteSuccess = ({ route }) => {
   const userProps = useUserTrackingProps();
   const dispatch = useDispatch();
   const handleViewGame = () => {
-    dispatch(setActivePlayerTypeIndex(CountInt.count3));
-    pop(2);
-    amplitudeTrackEvent(amplitudeEvents.VIEW_GAME, userProps, {
-      screenName: screens.GAME_INVITE_SUCCESS,
+    replace(screens.GAME_DETAILS, {
+      gameId: route?.params?.gameId,
+      isOrganizer: true,
+      gameDayId: route?.params?.gameDayId,
+      categoryId: route?.params?.categoryId,
     });
   };
 
