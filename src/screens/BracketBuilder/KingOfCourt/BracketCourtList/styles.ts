@@ -36,14 +36,14 @@ export const createBracketCourtStyles = (
       marginTop: Spacing.medium2,
     },
     normalText: {
-      color: Color.white,
-      fontSize: FontSizes.fontSmall4,
+      fontSize: FontSizes.fontMedium1,
       lineHeight: Spacing.medium3,
       fontFamily: Fonts.workSansMedium,
     },
     lockOptView: {
       backgroundColor: theme.colors.textBackground,
-      padding: Spacing.medium4,
+      paddingHorizontal: Spacing.large2,
+      paddingVertical: Spacing.large1,
       borderRadius: Spacing.medium4,
       marginTop: Spacing.large2,
     },
@@ -54,20 +54,19 @@ export const createBracketCourtStyles = (
       fontFamily: Fonts.sfProRegular,
     },
     courtNumberText: {
-      color: Color.white,
       fontSize: FontSizes.fontMedium1,
-      fontFamily: Fonts.workSansMedium,
+      fontFamily: Fonts.interRegular,
+      lineHeight: Spacing.large3,
     },
     courtNameText: {
-      color: Color.white,
-      fontSize: FontSizes.fontMedium5,
-      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansSemiBold,
       marginTop: Spacing.medium2,
       marginBottom: Spacing.medium3,
     },
     playerSelectionButonView: {
       borderWidth: BorderWidth.small1,
-      borderColor: Color.arcticLime,
+      borderColor: theme.colors.primary,
       borderRadius: BorderRadius.large4,
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
@@ -77,7 +76,7 @@ export const createBracketCourtStyles = (
     },
     bestOfPickerButton: {
       borderWidth: BorderWidth.small1,
-      borderColor: Color.arcticLime,
+      borderColor: theme.colors.primary,
       borderRadius: BorderRadius.medium4,
       height: null,
       paddingHorizontal: rw(Spacing.large2),
@@ -85,7 +84,7 @@ export const createBracketCourtStyles = (
       marginVertical: rw(Spacing.small1),
       width: Percentages.percent60,
       alignSelf: Alignment.center,
-      borderBottomColor: Color.arcticLime,
+      borderBottomColor: theme.colors.primary,
     },
     poolPlayerSelectionButonView: {
       alignSelf: Alignment.flex_end,
@@ -121,7 +120,7 @@ export const createBracketCourtStyles = (
     },
     borderView: {
       height: Spacing.xSmall1,
-      backgroundColor: Color.aquaMarine1,
+      backgroundColor: theme.colors.borderLine,
       marginBottom: Spacing.medium1,
     },
     scoreFormatLabel: {
@@ -131,5 +130,8 @@ export const createBracketCourtStyles = (
     poolSizeTextMargin: {
       marginBottom: Spacing.medium4,
       marginTop: Spacing.small4,
+    },
+    indicatorBackground: {
+      backgroundColor: theme.colors.background,
     },
   });
