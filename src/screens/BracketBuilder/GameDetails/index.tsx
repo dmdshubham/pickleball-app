@@ -998,6 +998,8 @@ const GameDetails = () => {
                 pickupGameData?.pickup_game?.date_time_start,
               )
         }
+        locationLatitude={pickupGameData?.location_details?.latitude}
+        locationLongitude={pickupGameData?.location_details?.longitude}
       />
       <PublicInviteAcceptedSheet
         onClose={() => {

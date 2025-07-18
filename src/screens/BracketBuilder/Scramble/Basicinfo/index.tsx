@@ -14,7 +14,6 @@ import {
   CountString,
   DateFormat,
   Durations,
-  FlexDirection,
   FontSizes,
   Fonts,
   Height,
@@ -22,7 +21,6 @@ import {
   InputMode,
   Opacity,
   PAYWALL_OFFERINGS,
-  Percentages,
   Spacing,
   Timeout,
   ToastEnumType,
@@ -47,7 +45,6 @@ import CustomBottomSheet from '@components/CustomBottomSheet';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
 import {
   CrossIcon,
-  DeleteTrashIcon,
   FavouriteSelected,
   LimeGreenCrossIcon,
   Location_marker,
@@ -60,8 +57,6 @@ import { useFocusEffect, useRoute } from '@react-navigation/native';
 import { BracketBuilderEnum, CalendarGameType } from '@enums/ENUM';
 import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
 import moment from 'moment';
-import Button from '@components/Button';
-import { Buttons } from '@constants/labels';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { ScrambleBasicInfoProps } from './types';
 import { createStyle } from './styles';
@@ -71,7 +66,6 @@ import { DATE_FORMATS } from '@constants/formats';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useEditPickupGameDetails } from '@redux/hooks/useEditPickupGameDetails';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 import { usePaywall } from '@hooks/usePaywall';
 import { createGameInfoStyles } from '@screens/BracketBuilder/GameDetails/styles';
@@ -128,7 +122,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [allowInvite, setAllowInvite] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [location, setLocation] = useState<BracketCourtTypeProps>();
-  const [openDeleteAlert, setOpenDeleteAlert] = useState<boolean>(false);
   const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
   const [age, setAge] = useState(null);
   const [selectedDate, setSelectedDate] = useState('');
@@ -147,7 +140,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useGetPickupGameDetails();
   const { editGameResponse, resetEditGameDetail, editPickupGame } =
     useEditPickupGameDetails();
-  const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
   const { duplicatePickupGameCall } = useDuplicatePickupGame();
   const { triggerPaywall, isSubscribed } = usePaywall();
   const { userData } = useSelector(
@@ -183,7 +175,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   }, [isEdit]);
 
   useEffect(() => {
-    if (deleteGameResponse || editGameResponse) {
+    if (editGameResponse) {
       resetEditGameDetail();
       if (routeFromName === MY_GAMES) {
         goBack();
@@ -191,7 +183,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         pop(2);
       }
     }
-  }, [deleteGameResponse, editGameResponse]);
+  }, [editGameResponse]);
 
   useFocusEffect(
     useCallback(() => {
@@ -429,11 +421,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     setOpenDuplicateAlert(false);
   };
 
-  const deleteGameCall = () => {
-    setOpenDeleteAlert(false);
-    deletePickupGameCall(pickupGameData?.pickup_game?.uuid);
-  };
-
   const isFavorite = location?.flags?.includes('favorite');
 
   const handleRepeatValueChange = async (val: string) => {
@@ -524,21 +511,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             ref={scrollViewRef}
             contentContainerStyle={styles.paddingBottomXxxxLarge2}
             showsVerticalScrollIndicator={false}>
-            {isEdit ? (
-              <View style={styles.notAcceptBtnContainer}>
-                {pickupGameData?.is_Delete_enabled ? (
-                  <Button
-                    rightImageComponent={
-                      <DeleteTrashIcon pathFill={theme.colors.primary} />
-                    }
-                    width={Percentages.percent45}
-                    title={Buttons.DELETE + ' '}
-                    role={ButtonRole.transparentContainerYellow}
-                    onPress={() => setOpenDeleteAlert(true)}
-                  />
-                ) : null}
-              </View>
-            ) : null}
             <Text
               content={isEdit ? 'Buttons.EDIT_GAME' : 'Buttons.CREATE_A_GAME'}
               fontFamily={Fonts.workSansSemiBold}
@@ -894,31 +866,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           />
         </View>
       </View>
-
-      <CommonAlertModal
-        showBlurBackground
-        isSheetVisible={openDeleteAlert}
-        setSheetVisible={setOpenDeleteAlert}
-        onPressFilledButton={() => setOpenDeleteAlert(false)}
-        onPressTransparentButton={() => {
-          setOpenDeleteAlert(false);
-          setTimeout(() => {
-            deleteGameCall();
-          }, Timeout.timeout200);
-        }}
-        filledButtonTitle={'Buttons.NO'}
-        transparentButtonTitle="Buttons.YES"
-        buttonDirection={FlexDirection.row}
-        content="Alert.deleteConfirmation"
-        contentStyle={GameInfoStyles.contentTextStyle}
-        modalContainerStyle={GameInfoStyles.alertBoxContainer}
-        buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
-        <Text
-          fontSize={FontSizes.fontSmall4}
-          fontFamily={Fonts.interRegular}
-          content="Alert.deleteDescription"
-        />
-      </CommonAlertModal>
 
       <CommonAlertModal
         isSheetVisible={openDuplicateAlert}

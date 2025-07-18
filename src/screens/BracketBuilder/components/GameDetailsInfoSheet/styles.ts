@@ -1,9 +1,11 @@
 import {
   Alignment,
+  BorderRadius,
   FlexDirection,
+  Fonts,
+  FontSizes,
   Percentages,
   Spacing,
-  Width,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
@@ -28,10 +30,31 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingHorizontal: Spacing.large3,
       paddingBottom: Spacing.large3,
     },
-    marginTopMedium3: {
-      marginTop: Spacing.medium3,
+    marginTopSmall4: {
+      marginTop: Spacing.small4,
     },
     eventName: {
       width: Percentages.percent92,
+    },
+    headingText: {
+      backgroundColor: theme.colors.cardBackground,
+      paddingHorizontal: Spacing.medium2,
+      paddingVertical: Spacing.small2,
+      borderRadius: BorderRadius.large50,
+      alignSelf: Alignment.flex_start,
+      marginTop: Spacing.medium3,
+    },
+    buttonTitleStyle: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontSmall4,
+    },
+    buttonStyle: {
+      height: Spacing.xLarge2,
+    },
+    buttonView: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      marginTop: Spacing.small3,
     },
   });
