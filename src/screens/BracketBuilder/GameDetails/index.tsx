@@ -775,10 +775,18 @@ const GameDetails = () => {
                     <View style={GameInfoStyles.rowButtonContainer}>
                       <Button
                         onPress={() => {
-                          navigate(screens.GAME_TIER, {
-                            eventName: pickupGameInfo?.name,
-                            gameId: pickupGameInfo?.uuid,
-                          });
+                          if (pickupGameInfo?.set_private) {
+                            navigate(screens.GAME_TIER, {
+                              name: pickupGameInfo?.name,
+                              gameId: pickupGameInfo?.uuid,
+                            });
+                          } else {
+                            navigate(screens.MANAGE_INVITES, {
+                              initialTab: screens.INVITE_FRIENDS_TAB,
+                              heading: '',
+                              tierId: CountInt.count1,  // Tier id 1
+                            });
+                          }
                         }}
                         title="Buttons.ADD_PLAYER"
                         role={ButtonRole.primary}

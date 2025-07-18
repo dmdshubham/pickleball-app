@@ -126,6 +126,7 @@ const PendingInvite = () => {
           ListFooterComponent={() =>
             inviteLoadMore ? <PaginationFooter /> : null
           }
+          showsVerticalScrollIndicator={false}
         />
 
         <CommonAlertModal
