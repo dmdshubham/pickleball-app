@@ -59,7 +59,7 @@ const InviteList: React.FC<InviteListProps> = ({
   useFocusEffect(
     useCallback(() => {
       loadInvited({
-        page: page,
+        page: CountInt.count1,
         limit: PAGE_LIMIT,
         id: tierId,
       });

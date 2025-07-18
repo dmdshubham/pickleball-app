@@ -25,6 +25,7 @@ const initialState: TierGroupListState = {
   error: null,
   onEndReached: false,
   page: CountInt.count1,
+  totalCount: CountInt.count0,
 };
 
 const groupsListSlice = createSlice({
@@ -49,6 +50,8 @@ const groupsListSlice = createSlice({
         state.error = null;
       })
       .addCase(getTierGroupList.fulfilled, (state, action) => {
+        state.totalCount =
+          action?.payload?.response?.total_count || CountInt.count0;
         state.loading = false;
         state.onEndReached =
           action?.payload?.response?.data?.length <
