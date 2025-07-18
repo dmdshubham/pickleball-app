@@ -22,6 +22,7 @@ export interface InvitedListState {
   error: object | null;
   onEndReached: boolean;
   page: number;
+  totalCount: number;
 }
 
 export interface TierGroupListState {
@@ -30,6 +31,7 @@ export interface TierGroupListState {
   error: object | null;
   onEndReached: boolean;
   page: number;
+  totalCount: number;
 }
 
 export interface MyGroupsState {

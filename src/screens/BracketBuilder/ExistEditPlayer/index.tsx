@@ -25,7 +25,6 @@ import globalStyles from '@styles/globalStyles';
 import InputPhone from '@screens/HomeFeed/YourProfile/PersonalDetails/InputPhone';
 import { CountryCodeListProps } from '@types/common';
 import { useAuth } from '@redux/hooks/useAuth';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
 import { statusList } from '../../../data/DummyDataList';
@@ -44,10 +43,9 @@ const ExistEditPlayer = () => {
   const [email, setEmail] = useState<string>('');
   const [phone, setPhone] = useState<string>('');
   const [status, setStatus] = useState<string>('');
-  const [isEditable, setIsEditable] = useState<boolean>(true);
+  const [isEditable, setIsEditable] = useState<boolean>(false);
   const [selectedCountry, setSelectedCountry] =
     useState<CountryCodeListProps | null>(null);
-  const [countryCode, setCountryCode] = useState(null);
   const [firstNameError, setFirstNameError] = useState('');
   const [lastNameError, setLastNameError] = useState('');
   const [emailError, setEmailError] = useState('');
@@ -97,7 +95,7 @@ const ExistEditPlayer = () => {
   };
 
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
-  const { userData } = useGetUserDetails();
+
   useEffect(() => {
     fetchCountryCodeList();
   }, []);
@@ -116,8 +114,9 @@ const ExistEditPlayer = () => {
         label,
         value,
       });
+
       if (
-        userData?.phone_country_id === Number(code?.id) &&
+        item?.country_abbreviation === code?.abbreviation &&
         !isUserCountrySet
       ) {
         setSelectedCountry(label);
@@ -136,9 +135,7 @@ const ExistEditPlayer = () => {
         setSelectedCountry(fallbackLabel);
       }
     }
-
-    setCountryCode(countryCodeList);
-  }, [CountryCodeList, userData]);
+  }, [CountryCodeList, item]);
 
   const handleContinue = () => {};
 
@@ -272,14 +269,17 @@ const ExistEditPlayer = () => {
                 setPhoneError('');
                 setPhone(text);
               }}
-              countryCode={countryCode}
               setSelectedCountry={setSelectedCountry}
               error={phoneError}
             />
           ) : (
             <>
               <Text
-                content={phone ? `${countryCode} ${phone}` : '--'}
+                content={
+                  phone
+                    ? `${typeof selectedCountry === 'string' ? selectedCountry?.split(' ')[1] : selectedCountry?.international_country_calling_code} ${phone}`
+                    : '--'
+                }
                 style={[styles.placeholderStyle, { color: theme.colors.text }]}
               />
               <View style={styles.marginBottomSmall} />
