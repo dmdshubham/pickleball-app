@@ -56,5 +56,6 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignItems: Alignment.center,
       justifyContent: Alignment.space_between,
       marginTop: Spacing.small3,
+      marginBottom: Spacing.small3,
     },
   });

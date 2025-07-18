@@ -9,7 +9,7 @@ import {
 } from '@constants/common';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { goBack } from '@utils/navUtils';
+import { goBack, replace } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
@@ -26,6 +26,10 @@ import { ScoreFormatOption } from '../Scramble/BasicInfo/types';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import useOrganizePlaySetting from '@redux/hooks/useOrganizePlaySetting';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import {
+  ORGANIZE_PLAY_SETTING,
+  PICKUP_CREATED_GAMES,
+} from '@constants/screens';
 
 const OrganizePlaySetting = ({}) => {
   const { t } = useTranslation();
@@ -33,10 +37,10 @@ const OrganizePlaySetting = ({}) => {
   const { theme } = useTheme();
   const styles = createStyle(theme);
   const route = useRoute();
-  const { gameId, gameDayId } = route.params || {};
+  const { gameId, gameDayId, gameFormatId } = route.params || {};
 
   const [bracketFormat, setBracketFormat] = useState<string | number>(
-    CountInt.count0,
+    gameFormatId,
   );
   const [bracketType, setBracketType] = useState<string | number>(
     bracketFormat == CountInt.count1 ? CountInt.count7 : '',
@@ -108,7 +112,13 @@ const OrganizePlaySetting = ({}) => {
     };
     const response = await organizePlaySettingCall(gameDayId, data);
     if (response) {
-      goBack();
+      replace(PICKUP_CREATED_GAMES, {
+        gameId: gameId,
+        isOrganiser: true,
+        gameFormatId: gameFormatId,
+        gameDayId: gameDayId,
+        routeFrom: ORGANIZE_PLAY_SETTING,
+      });
     }
   };
 

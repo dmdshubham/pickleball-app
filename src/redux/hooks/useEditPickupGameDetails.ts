@@ -30,7 +30,7 @@ export const useEditPickupGameDetails = () => {
   };
 
   return {
-    loading,
+    editLoading: loading,
     error,
     editGameResponse,
     resetEditGameDetail,

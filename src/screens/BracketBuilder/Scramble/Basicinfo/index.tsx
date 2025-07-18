@@ -40,7 +40,7 @@ import {
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
-import { GAME_TIER, MY_GAMES } from '@constants/screens';
+import { GAME_TIER } from '@constants/screens';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
 import {
@@ -138,7 +138,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { recentLocationData, getRecentLocation } = useGetRecentLocation();
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
     useGetPickupGameDetails();
-  const { editGameResponse, resetEditGameDetail, editPickupGame } =
+  const { editGameResponse, resetEditGameDetail, editPickupGame, editLoading } =
     useEditPickupGameDetails();
   const { duplicatePickupGameCall } = useDuplicatePickupGame();
   const { triggerPaywall, isSubscribed } = usePaywall();
@@ -177,11 +177,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   useEffect(() => {
     if (editGameResponse) {
       resetEditGameDetail();
-      if (routeFromName === MY_GAMES) {
-        goBack();
-      } else {
-        pop(2);
-      }
+      goBack();
     }
   }, [editGameResponse]);
 
@@ -501,7 +497,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ActivityIndicatorComponent visible={loading} />
+      <ActivityIndicatorComponent visible={loading || editLoading} />
       <View style={styles.container}>
         <KeyboardAvoidingView
           style={globalStyles.flex1}
