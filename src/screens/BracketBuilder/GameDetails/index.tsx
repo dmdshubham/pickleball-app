@@ -698,7 +698,7 @@ const GameDetails = () => {
                         <Text
                           fontSize={FontSizes.fontMedium1}
                           fontFamily={Fonts.interRegular}
-                          content={`${pickupGameData?.location_details?.court_name}\n${pickupGameData?.location_details.full_address}`}
+                          content={`${pickupGameData?.location_details?.court_name}`}
                           numberOfLines={CountInt.count2}
                           lineHeight={Spacing.large3}
                           style={GameInfoStyles.locationNameText}
@@ -990,6 +990,8 @@ const GameDetails = () => {
                 pickupGameData?.pickup_game?.date_time_start,
               )
         }
+        locationLatitude={pickupGameData?.location_details?.latitude}
+        locationLongitude={pickupGameData?.location_details?.longitude}
       />
       <PublicInviteAcceptedSheet
         onClose={() => {
