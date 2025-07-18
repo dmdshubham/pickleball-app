@@ -2,7 +2,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useIsFocused } from '@react-navigation/native';
 import { GroupProps } from '@screens/GameInvite/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import EmptyListComponent from '../components/EmptyComponent';
 import GroupList from '../components/Groups';
@@ -11,11 +11,24 @@ import { createStyles } from './style';
 import { getGetInvitedList } from '../ManageInvites/hooks/getGetInvitedList';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import PickleballUser from '../components/PickleballUser';
+import { ButtonRole, CountInt, Percentages } from '@constants/common';
+import { InvitedListItemProps } from '../ManageInvites/Types';
+import { friendListStyles } from '@screens/Chats/FriendList/styles';
+import Button from '@components/Button';
+import { Buttons } from '@constants/labels';
+import { useDispatch } from 'react-redux';
+import { inviteMembers } from '../reducers/inviteMembersSlice';
+const PAGE_LIMIT = CountInt.count10;
 
-const InviteSelected: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
+const InviteSelected: React.FC<InviteProps> = ({
+  gameId,
+  gameDayId,
+  tierId,
+  data,
+}) => {
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
-  const [selectedGroups, setSelectedGroups] = useState<string[]>([]);
+  const [selectedItems, setSelectedItems] = useState<string[]>([]);
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -28,19 +41,34 @@ const InviteSelected: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
     loadInvited,
     clearInvitedData,
   } = getGetInvitedList();
-  const renderGroups = ({ item }: { item: GroupProps; index: number }) => {
-    const isChecked = selectedGroups.includes(item.id);
-    return (
-      <GroupList
-        groupImage={item.group_image}
-        groupName={item.group_name}
-        playerCount={item?.member_images?.length || 0}
-        checked={isChecked}
-        disabled={!!item?.is_invited}
-        onToggle={() => handleCheckBoxToggle(item.id)}
-      />
+  useEffect(() => {
+    const params = { page: page, limit: PAGE_LIMIT, id: tierId };
+    loadInvited(params);
+  }, []);
+
+  const dispatch = useDispatch();
+  const handleCheckBoxToggle = (item: string) => {
+    const itemId = item?.uuid || item?.id;
+    setSelectedItems(prev =>
+      prev.includes(itemId)
+        ? prev.filter(id => id !== itemId)
+        : [...prev, itemId],
     );
   };
+
+  const saveInviteItems = () => {
+    const params = {
+      tierId: tierId,
+      group_ids: data?.group_ids ? [...data?.group_ids] : [],
+      member_ids: [...new Set([...selectedItems, ...data?.member_ids])],
+    };
+    dispatch(inviteMembers(params));
+  };
+
+  useEffect(() => {
+    const ids = invitedList?.map(item => item?.uuid).filter(Boolean) || [];
+    setSelectedItems(ids);
+  }, [data]);
 
   const renderInviteItem = ({ item }: { item: InvitedListItemProps }) => {
     let content = null;
@@ -50,6 +78,8 @@ const InviteSelected: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
           uri: item?.profile_picture_url,
         }
       : CHAT_USER_DEFAULT_PIC;
+    const isChecked = selectedItems.includes(item?.uuid);
+
     content = (
       <View style={styles.userContainer}>
         <PickleballUser
@@ -60,16 +90,19 @@ const InviteSelected: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
           ratingDoubles={item.doubles_rating?.toString()}
           ratingSingles={item.singles_rating?.toString()}
           ratingSkinnySingles={item.skinny_singles_rating?.toString()}
-          checked={false}
+          checked={true}
           onToggle={() => {}}
-          isManageInvites={true}
-          isShowCheck={false}
+          isManageInvites={false}
+          onToggle={() => handleCheckBoxToggle(item)}
+          isShowCheck={true}
           // handleThreeDotPress={() => handleThreeDotPress(item.uuid)}
           {...item}
         />
       </View>
     );
+    return content;
   };
+
   return (
     <View style={styles.friendsContainer}>
       {loading && isFocused ? (
@@ -89,6 +122,15 @@ const InviteSelected: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
         }
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
+      <View style={friendListStyles.enableBtnContainer}>
+        <Button
+          width={Percentages.hundred}
+          title={Buttons.SAVE}
+          role={ButtonRole.primary}
+          onPress={() => saveInviteItems()}
+          titleStyle={friendListStyles.textColor}
+        />
+      </View>
     </View>
   );
 };
