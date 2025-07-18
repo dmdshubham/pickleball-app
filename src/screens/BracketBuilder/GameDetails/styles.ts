@@ -215,7 +215,7 @@ export const createGameInfoStyles = (
       marginTop: Spacing.large3,
     },
     scrollContainerStyle: {
-      paddingBottom: Spacing.large3,
+      paddingBottom: Spacing.spacing100,
     },
     goToGameDayTextStyle: {
       fontSize: FontSizes.fontMedium1,
