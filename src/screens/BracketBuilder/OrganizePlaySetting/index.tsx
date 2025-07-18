@@ -192,7 +192,8 @@ const OrganizePlaySetting = ({}) => {
             parentScrollViewRef={scrollViewRef}
           />
 
-          <View style={styles.toggleContainer}>
+          {/* This is for phase 2 */}
+          {/* <View style={styles.toggleContainer}>
             <Text
               style={styles.normalText}
               content={'Labels.scramble.playoff'}
@@ -201,7 +202,7 @@ const OrganizePlaySetting = ({}) => {
               isToggled={isPlayOff}
               onChangeToggle={onPlayoffToggle}
             />
-          </View>
+          </View> */}
 
           <View style={styles.toggleContainer}>
             <Text
