@@ -35,14 +35,14 @@ const MyAccount = () => {
   const styles = createStyles(theme);
 
   const menuList = [
-    { image: <User color={theme.colors.textInActive} />, label: 'Labels.myAccount.yourProfile' },
-    { image: <Settings color={theme.colors.textInActive} />, label: 'Labels.myAccount.account' },
-    { image: <Frame color={theme.colors.textInActive} />, label: 'Labels.myAccount.subscription' },
-    { image: <PrivacyPolicy color={theme.colors.textInActive} />, label: 'Labels.myAccount.privacyPolicy' },
-    { image: <TermAndCondition color={theme.colors.textInActive} />, label: 'Labels.myAccount.termAndConditions',},
-    { image: <TermAndCondition color={theme.colors.textInActive} />, label: 'Labels.myAccount.DMCA' },
-    { image: <HelpAndSupport color={theme.colors.textInActive} />, label: 'Labels.myAccount.help&Support' },
-    { image: <Logout color={theme.colors.textInActive} />, label: 'Labels.myAccount.logout' },
+    { image: <User color={theme.colors.primary} />, label: 'Labels.myAccount.yourProfile' },
+    { image: <Settings color={theme.colors.primary} />, label: 'Labels.myAccount.account' },
+    { image: <Frame color={theme.colors.primary} />, label: 'Labels.myAccount.subscription' },
+    { image: <PrivacyPolicy color={theme.colors.primary} />, label: 'Labels.myAccount.privacyPolicy' },
+    { image: <TermAndCondition color={theme.colors.primary} />, label: 'Labels.myAccount.termAndConditions',},
+    { image: <TermAndCondition color={theme.colors.primary} />, label: 'Labels.myAccount.DMCA' },
+    { image: <HelpAndSupport color={theme.colors.primary} />, label: 'Labels.myAccount.help&Support' },
+    { image: <Logout color={theme.colors.primary} />, label: 'Labels.myAccount.logout' },
   ];
 
   const navigateToWebPage = ({ url, title }: WebPageComponentProps) => {
