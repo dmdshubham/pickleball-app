@@ -213,7 +213,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
     const params = {
       tierId: tierId,
       group_ids: data?.group_ids ? [...data?.group_ids] : [],
-      member_ids: [...new Set([...selectedPlayers, ...data?.member_ids])],
+      member_ids: [...new Set([...selectedPlayers])],
     };
     dispatch(inviteMembers(params));
   };

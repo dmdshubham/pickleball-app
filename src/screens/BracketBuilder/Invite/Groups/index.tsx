@@ -79,7 +79,7 @@ const InviteGroups: React.FC<InviteProps> = ({
       tierId,
       member_ids: Array.isArray(data?.member_ids) ? [...data.member_ids] : [],
       group_ids: Array.isArray(data?.group_ids)
-        ? [...new Set([...selectedGroups, ...data.group_ids])]
+        ? [...new Set([...selectedGroups])]
         : [...selectedGroups],
     };
     dispatch(inviteMembers(params));
