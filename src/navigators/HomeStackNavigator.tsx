@@ -17,6 +17,7 @@ import {
   setShowActionSheet,
   setShowSignupModal,
 } from '@redux/reducers/bottomTabActionSlice';
+import GameDetails from '@screens/BracketBuilder/GameDetails';
 
 const AppStack = createStackNavigator();
 
@@ -61,6 +62,7 @@ const HomeStackNavigator = () => {
           name={screens.EVENTS_TOURNEY}
           component={EventsTourney}
         />
+        <AppStack.Screen name={screens.GAME_DETAILS} component={GameDetails} />
       </AppStack.Navigator>
     </>
   );
