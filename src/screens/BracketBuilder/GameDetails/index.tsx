@@ -104,6 +104,7 @@ import { GameDetailsInfoSheet } from '../components/GameDetailsInfoSheet';
 import {
   convertUTCtoTimezoneTime,
   getTimeInCurrentTimeZone,
+  rw,
 } from '@utils/commonUtils';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 
@@ -690,7 +691,7 @@ const GameDetails = () => {
                   <View style={GameInfoStyles.inviterUserWrapper}>
                     <View>
                       <Text
-                        fontSize={FontSizes.fontMedium3}
+                        fontSize={rw(FontSizes.fontMedium2)}
                         fontFamily={Fonts.workSansSemiBold}
                         content={pickupGameInfo?.name ?? ''}
                         lineHeight={Spacing.large3}
@@ -699,10 +700,9 @@ const GameDetails = () => {
                       />
                       {pickupGameData?.location_details?.court_name && (
                         <Text
-                          fontSize={FontSizes.fontMedium1}
+                          fontSize={rw(FontSizes.fontSmall5)}
                           fontFamily={Fonts.interRegular}
                           content={`${pickupGameData?.location_details?.court_name}`}
-                          numberOfLines={CountInt.count2}
                           lineHeight={Spacing.large3}
                           style={GameInfoStyles.locationNameText}
                         />
@@ -725,13 +725,13 @@ const GameDetails = () => {
                               ? theme.colors.deviderLine
                               : theme.colors.primary
                           }
-                          width={IconSize.iconSize40}
-                          height={IconSize.iconSize40}
+                          width={IconSize.iconSize36}
+                          height={IconSize.iconSize36}
                           pathFill={Color.black}
                         />
                       </TouchableOpacity>
                       <Button
-                        width={Percentages.percent65}
+                        width={Percentages.percent73}
                         sideImageComponent={
                           <CalendarYellow pathFill={Color.black} />
                         }
@@ -778,10 +778,18 @@ const GameDetails = () => {
                     <View style={GameInfoStyles.rowButtonContainer}>
                       <Button
                         onPress={() => {
-                          navigate(screens.GAME_TIER, {
-                            eventName: pickupGameInfo?.name,
-                            gameId: pickupGameInfo?.uuid,
-                          });
+                          if (pickupGameInfo?.set_private) {
+                            navigate(screens.GAME_TIER, {
+                              name: pickupGameInfo?.name,
+                              gameId: pickupGameInfo?.uuid,
+                            });
+                          } else {
+                            navigate(screens.MANAGE_INVITES, {
+                              initialTab: screens.INVITE_FRIENDS_TAB,
+                              heading: '',
+                              tierId: CountInt.count1,  // Tier id 1
+                            });
+                          }
                         }}
                         title="Buttons.ADD_PLAYER"
                         role={ButtonRole.primary}
@@ -793,6 +801,12 @@ const GameDetails = () => {
                         }
                         sideImageComponent={<PlusWhite />}
                         titleStyle={GameInfoStyles.addButtonTitleStyle}
+                        style={
+                          isAdminOrganizer ||
+                          currentGameDay?.AllowPlayersToInviteOthers
+                            ? GameInfoStyles.buttonStyle
+                            : GameInfoStyles.addButtonStyle
+                        }
                       />
                       {(isAdminOrganizer ||
                         currentGameDay?.AllowPlayersToInviteOthers) && (
@@ -805,6 +819,7 @@ const GameDetails = () => {
                             <LinkIcon color={theme.colors.text} />
                           }
                           titleStyle={GameInfoStyles.inviteTitleText}
+                          style={GameInfoStyles.buttonStyle}
                         />
                       )}
                     </View>
@@ -830,7 +845,7 @@ const GameDetails = () => {
                   <View style={GameInfoStyles.organizePlayTextWrapper}>
                     <Text
                       fontFamily={Fonts.workSansMedium}
-                      fontSize={FontSizes.fontMedium1}
+                      fontSize={rw(FontSizes.fontSmall5)}
                       lineHeight={Spacing.large3}
                       content={
                         isAdminOrganizer && isGameCreated
@@ -840,13 +855,14 @@ const GameDetails = () => {
                     />
                     <Text
                       fontFamily={Fonts.interRegular}
-                      fontSize={FontSizes.fontSmall4}
+                      fontSize={rw(FontSizes.fontSmall3)}
                       lineHeight={Spacing.large2}
                       content={
                         isAdminOrganizer && isGameCreated
                           ? 'Labels.brackets.createOrganizedPlayDescription'
                           : 'Labels.brackets.goToMatchesDescription'
                       }
+                      color={theme.colors.subTitle}
                     />
                   </View>
                   {isAdminOrganizer && isGameCreated ? (

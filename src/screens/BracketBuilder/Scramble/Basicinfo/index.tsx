@@ -29,7 +29,7 @@ import {
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { goBack, navigate, pop, replace } from '@utils/navUtils';
+import { goBack, pop, replace } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
   futureYears,
@@ -40,7 +40,12 @@ import {
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
-import { GAME_TIER } from '@constants/screens';
+import {
+  GAME_TIER,
+  INVITE_FRIENDS_TAB,
+  MANAGE_INVITES,
+  MY_GAMES,
+} from '@constants/screens';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
 import {
@@ -343,11 +348,19 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
       if (response) {
-        replace(GAME_TIER, {
-          name: eventName,
-          gameId: response?.data?.results?.pickup_game?.uuid,
-          isShowSuccessScreen: true,
-        });
+        if (isPrivet) {
+          replace(GAME_TIER, {
+            name: eventName,
+            gameId: response?.data?.results?.pickup_game?.uuid,
+            isShowSuccessScreen: true,
+          });
+        } else {
+          replace(MANAGE_INVITES, {
+            initialTab: INVITE_FRIENDS_TAB,
+            heading: '',
+            tierId: CountInt.count1, // Tier 1
+          });
+        }
       }
     } else {
       const editGameData = {
