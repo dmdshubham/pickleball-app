@@ -24,6 +24,7 @@ import {
   SkinnySinglesBat,
   Camera,
   Upload,
+  ShareIcon,
 } from '@assets/images';
 import {
   ChatEnum,
@@ -1072,6 +1073,11 @@ export const gameDetailsAbsoluteOptions = [
     value: 'Copy',
   },
   {
+    title: 'Labels.contacts.share',
+    icon: <ShareIcon color={Color.iris} />,
+    value: 'Share',
+  },
+  {
     title: 'Labels.brackets.delete',
     icon: <DeleteTrashIcon pathFill={Color.iris} />,
     value: 'Delete',
@@ -1267,11 +1273,6 @@ export const tabsWithRoundRobin = [
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
   { id: 'stats', label: 'Leaderboard', icon: <StatsIcon /> },
   { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
-  {
-    id: 'invite',
-    label: 'Invite Players',
-    icon: <PlusBlack />,
-  },
 ];
 export const tabsWithKingOfCourt = [
   { id: 'players', label: 'Players', icon: <User /> },
@@ -1279,11 +1280,6 @@ export const tabsWithKingOfCourt = [
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
   { id: 'stats', label: 'Leaderboard', icon: <StatsIcon /> },
   { id: 'final', label: 'Final Standings', icon: <StatsIcon /> },
-  {
-    id: 'invite',
-    label: 'Invite Players',
-    icon: <PlusBlack />,
-  },
 ];
 
 export const scrollableTabs = [
@@ -1983,10 +1979,30 @@ export const SuffixList = [
   { label: 'V', value: 'V' },
 ];
 export const statusList = [
-  { label: 'Playing', value: 'Playing' },
-  { label: 'Not Playing', value: 'Not Playing' },
-  { label: 'Waitlist', value: 'Waitlist' },
-  { label: 'No Reply', value: 'No Reply' },
+  {
+    id: 'No Reply',
+    label: 'No Reply',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'Playing',
+    label: 'Playing',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'Not Playing',
+    label: 'Not Playing',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'Waitlist',
+    label: 'Waitlist',
+    isSelected: false,
+    description: '',
+  },
 ];
 export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
 
@@ -2506,8 +2522,8 @@ export const dummyManageInvites = {
 };
 
 export const tierManageTabs = [
-  { id: 1, label: 'Invited (4)', route: 'Selected' },
-  { id: 2, label: 'Private Groups (2)', route: 'Private Groups' },
+  { id: 1, label: 'Invited (0)', route: 'Selected' },
+  { id: 2, label: 'Private Groups (0)', route: 'Private Groups' },
 ];
 
 export const dummyManageInvitesGroups = [

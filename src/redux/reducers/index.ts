@@ -71,6 +71,8 @@ import homeFeedStats from './homeFeedStats';
 import nearByGameSlice from './nearByGameSlice';
 import stateAndCountrySlice from './stateAndCountrySlice';
 import friendsListSlice from '@screens/Friends/reducers/friendsListSlice';
+import invitedListSlice from '@screens/BracketBuilder/Invite/ManageInvites/reducers/invitedListSlice';
+import groupsListSlice from '@screens/BracketBuilder/Invite/ManageInvites/reducers/groupsListSlice';
 import pendingInviteSlice from '@screens/Friends/reducers/pendingInviteSlice';
 import pendingRequestSlice from '@screens/Friends/reducers/pendingRequestSlice';
 import handleRequestSlice from '@screens/UserProfile/reducers/handleRequestSlice';
@@ -95,6 +97,9 @@ import locationServiceSlice from './locationService';
 import tierListSliceSlice from '@screens/BracketBuilder/GameTier/reducers/getTierListSlice';
 import hostedGamesSlice from '@redux/reducers/hostedGamesSlice';
 import addTimeInviteSlice from '@screens/BracketBuilder/GameTierEdit/reducers/AddTimeInviteSlice';
+import inviteMembersSlice from '@screens/BracketBuilder/Invite/reducers/inviteMembersSlice';
+import deleteMemberSlice from '@screens/BracketBuilder/Invite/reducers/deleteMemberSlice';
+import getInvitePlayerAndGroupSlice from '@screens/BracketBuilder/Invite/reducers/getInvitePlayerAndGroupsSlice';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -167,6 +172,8 @@ const appReducer = combineReducers({
   nearByGameSlice: nearByGameSlice,
   stateAndCountry: stateAndCountrySlice,
   friendsListSlice: friendsListSlice,
+  invitedListSlice: invitedListSlice,
+  groupsListSlice: groupsListSlice,
   pendingInviteSlice: pendingInviteSlice,
   pendingRequestSlice: pendingRequestSlice,
   handleRequestSlice: handleRequestSlice,
@@ -191,6 +198,9 @@ const appReducer = combineReducers({
   tierListSliceSlice: tierListSliceSlice,
   hostedGamesSlice: hostedGamesSlice,
   addTimeInviteSlice: addTimeInviteSlice,
+  inviteMembersSlice: inviteMembersSlice,
+  deleteMemberSlice: deleteMemberSlice,
+  getInvitePlayerAndGroupSlice: getInvitePlayerAndGroupSlice,
 });
 
 const rootReducer = (state, action) => {

@@ -325,7 +325,7 @@ export {
   NoHostedGmaes,
   NoScheduledGame,
   NoPendingGames,
-  PencilIcon
+  PencilIcon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

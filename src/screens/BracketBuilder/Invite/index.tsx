@@ -60,12 +60,14 @@ const InviteFriendsGroupContact = () => {
     gameDayId,
     ScreenTitle = Buttons.INVITE_PLAYERS,
     heading = Labels.common.tier1,
+    tierId,
   } = route.params as {
     initialTab: string;
     gameId: string;
     gameDayId: string;
     ScreenTitle: string;
     heading: string;
+    tierId?: string;
   };
 
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
@@ -190,6 +192,7 @@ const InviteFriendsGroupContact = () => {
             userId={userData?.uuid}
             gameId={gameId}
             gameDayId={gameDayId}
+            tierId={tierId}
           />
 
           {/* <View style={[globalStyles.flex1]}>

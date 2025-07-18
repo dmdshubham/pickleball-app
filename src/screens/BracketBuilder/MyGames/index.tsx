@@ -249,11 +249,9 @@ const MyGames = () => {
       case BracketBuilderEnum.EDIT:
         if (data.category_id === CountInt.count1) {
           navigate(SCRAMBLE_BASIC_INFO, {
-            gameFormatId: gameFormatId,
             isEdit: true,
             gameId: gameId,
             routeFrom: MY_GAMES,
-            bracket_format_id: data?.bracket_format_id,
           });
         } else {
           navigate(CREATE_AND_PLAY, {
@@ -328,6 +326,8 @@ const MyGames = () => {
             game_id: gameId,
             status: status,
             player_id: userData?.uuid,
+            game_day_id: item?.game_day_id,
+            is_game_day_invite: item.is_game_day_invite,
           }),
         )
           .then(res => {
@@ -390,12 +390,14 @@ const MyGames = () => {
     gameId: string,
     organizerUuid: string,
     gameDayId: string,
+    isGameDayInvite: boolean,
   ) => {
     navigate(GAME_DETAILS, {
       gameId: gameId,
       isOrganizer: isUserOrganizer(organizerUuid),
       gameDayId: gameDayId,
       routeFrom: BracketBuilderEnum.InviteCard,
+      isGameDayInvite: isGameDayInvite,
     });
   };
 
@@ -429,7 +431,7 @@ const MyGames = () => {
     if (timezoneId == CountInt.count0) {
       return;
     }
-    const timezone = lookupTimezone.find(tz => tz.id == timezoneId);
+    const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
     if (!timezone) {
       return;
     }
@@ -668,14 +670,15 @@ const MyGames = () => {
                     );
                   }}
                   declineInvitedGame={() => {
-                    setDeclineInvitedGameId(item?.uuid),
-                      setShowDeclineModal(true);
+                    (setDeclineInvitedGameId(item?.uuid),
+                      setShowDeclineModal(true));
                   }}
                   onPressInviteCard={() =>
                     onPressInviteCard(
                       item?.uuid,
                       item?.organizer?.organizer_uuid,
                       item?.game_day_id,
+                      item?.is_game_day_invite,
                     )
                   }
                   isPrivet={item.set_private}

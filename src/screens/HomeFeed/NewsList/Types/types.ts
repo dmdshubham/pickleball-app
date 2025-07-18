@@ -45,6 +45,7 @@ export interface Invite {
   game_day_id: string;
   game_day_start_time:string;
   game_format_id: number
+  is_game_day_invite:boolean
 }
 
 export interface GamesOrganizerDataType {

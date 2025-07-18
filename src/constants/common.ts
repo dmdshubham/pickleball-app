@@ -638,6 +638,7 @@ export enum InputMode {
   tel = 'tel',
   text = 'text',
   url = 'url',
+  done = 'done',
 }
 
 export enum RatingRange {
@@ -736,6 +737,8 @@ export enum SliceNames {
   nearByGame = 'nearbyGame',
   stateAndCountry = 'stateAndCountry',
   friendList = 'friendList',
+  invitedList = 'invitedList',
+  tierGroupList = 'tierGroupList',
   pendingInviteList = 'pendingInviteList',
   pendingRequestList = 'pendingRequestList',
   handleRequest = 'handleRequest',
@@ -760,6 +763,9 @@ export enum SliceNames {
   getTierList = 'getTierList',
   getHostedGames = 'getHostedGames',
   addTimeInvite = 'addTimeInvite',
+  inviteMembers = 'inviteMembers',
+  deleteMember = 'deleteMember',
+  getInvitePlayerAndGroup = 'getInvitePlayerAndGroup',
 }
 
 export enum GameType {

@@ -10,7 +10,7 @@ import {
 import { goBack, navigate } from '@utils/navUtils';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { gameDayInfoStyles } from './styles';
+import { createGameDayInfoStyles } from './styles';
 import moment from 'moment-timezone';
 import Text from '@components/Text';
 import {
@@ -28,6 +28,7 @@ import { BracketBuilderEnum, CalendarGameType, Status } from '@enums/ENUM';
 import * as screens from '@constants/screens';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 type GameDayDetailsRouteProps = RouteProp<RootStackParamList, 'GameDayDetails'>;
 
@@ -46,6 +47,8 @@ const GameDayDetails = () => {
     pickupGameData,
     setPickupGameDetailData,
   } = useGetPickupGameDetails();
+  const { theme } = useTheme();
+  const gameDayInfoStyles = createGameDayInfoStyles(theme);
   const { gameName, gameFormatId, gameId, isOrganizer, routeFrom } =
     route.params;
   const [loading, setLoading] = useState<boolean>();
@@ -169,7 +172,7 @@ const GameDayDetails = () => {
         onPressRightText={goBack}
         rightElement={
           <View style={gameDayInfoStyles.closeIconBG}>
-            <CrossIcon color={Color.black} />
+            <CrossIcon color={Color.white} />
           </View>
         }
         title={gameName}
@@ -212,16 +215,16 @@ const GameDayDetails = () => {
                     <Text
                       content={formattedDay}
                       lineHeight={Spacing.large3}
-                      fontFamily={Fonts.sfProRegular}
-                      color={Color.white}
+                      fontFamily={Fonts.interRegular}
+                      fontSize={FontSizes.fontMedium1}
                     />
                   </View>
                   <View style={gameDayInfoStyles.gameDayDateTextIconWrapper}>
                     <Text
                       content={formattedTime}
                       lineHeight={Spacing.large3}
-                      fontFamily={Fonts.sfProRegular}
-                      color={Color.white}
+                      fontFamily={Fonts.interRegular}
+                      fontSize={FontSizes.fontMedium1}
                       style={gameDayInfoStyles.gameDayTimeTextStyle}
                     />
                     {getStatusIcon(item?.user_status)}

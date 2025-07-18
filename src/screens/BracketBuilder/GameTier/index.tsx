@@ -3,7 +3,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
 import Header from '@components/Header';
-import { goBack, push } from '@utils/navUtils';
+import { goBack, navigate, push } from '@utils/navUtils';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -24,7 +24,9 @@ import { getTierList } from './reducers/getTierListSlice';
 import { RootState } from '@redux/store';
 import { FlatList } from 'react-native-gesture-handler';
 import { convertSeconds } from '@utils/commonUtils';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import { CommonActions } from '@react-navigation/native';
 
 const GameTier = ({ route }) => {
   const { theme } = useTheme();
@@ -34,16 +36,24 @@ const GameTier = ({ route }) => {
     (state: RootState) => state?.reducer?.tierListSliceSlice,
   );
   const isFocused = useIsFocused();
+  const navigation = useNavigation();
+
+  const { pickupGameData, getPickupGameData } = useGetPickupGameDetails();
+  useEffect(() => {
+    getPickupGameData(route?.params?.gameId);
+  }, [isFocused]);
 
   useEffect(() => {
     dispatch(getTierList());
   }, [isFocused]);
+
   const handleManageInvites = (tierNumber: string) => {
     push(screens.MANAGE_INVITES, {
       initialTab: screens.INVITE_FRIENDS_TAB,
       heading: t('Labels.brackets.tierNumber', {
         tierNumber: tierNumber,
       }),
+      tierId: tierNumber,
     });
   };
   const handleInviteTime = (tierNumber: string) => {
@@ -54,7 +64,19 @@ const GameTier = ({ route }) => {
     });
   };
   const handleContinue = () => {
-    push(screens.INVITE_SUCCESS, {});
+    if (route?.params?.isShowSuccessScreen) {
+      navigation.setParams({ isShowSuccessScreen: false });
+      push(screens.INVITE_SUCCESS, {
+        gameId: route?.params?.gameId,
+        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
+          ? pickupGameData?.upcoming_game_days?.[0]?.uuid
+          : pickupGameData?.past_game_days?.[0]?.uuid,
+        categoryId: pickupGameData?.pickup_game?.category_id,
+        organizer: true,
+      });
+    } else {
+      goBack();
+    }
   };
   const getList = () => {
     return tierListSliceData ? Object.values(tierListSliceData) : [];
@@ -116,6 +138,11 @@ const GameTier = ({ route }) => {
                     isMultipleButtons={false}
                     numOfGroupsAndMembers={numOfGroupsAndMembers}
                     withIcon={false}
+                    timeToStart={
+                      item?.tier_id === getList().length
+                        ? 'Labels.gameScreen.editThisList'
+                        : ''
+                    }
                   />
                 );
               } else {
@@ -126,7 +153,11 @@ const GameTier = ({ route }) => {
                       handleManageInvites(item?.tier_id)
                     }
                     onPressInviteTime={() => handleInviteTime(item?.tier_id)}
-                    timeToStart={`${convertSeconds(item?.invitation_window)} ${t('Labels.gameScreen.priorToStart')}`}
+                    timeToStart={
+                      item?.num_of_groups > 0 || item?.num_of_members > 0
+                        ? `${convertSeconds(item?.invitation_window)} ${t('Labels.gameScreen.priorToStart')}`
+                        : 'Labels.gameScreen.editThisList'
+                    }
                     isShowInviteTimeButton={
                       item?.num_of_groups > 0 || item?.num_of_members > 0
                     }
@@ -145,15 +176,7 @@ const GameTier = ({ route }) => {
       <View style={styles.bottomButtonsWrapper}>
         <Button
           activeOpacity={Opacity.opacity7}
-          width={Percentages.percent48}
-          onPress={goBack}
-          title="Buttons.CANCEL"
-          role={ButtonRole.transparentContainerYellow}
-          titleStyle={styles.cancelButtonText}
-        />
-        <Button
-          activeOpacity={Opacity.opacity7}
-          width={Percentages.percent48}
+          width={Percentages.hundred}
           onPress={() => handleContinue()}
           role={ButtonRole.primary}
           title="Buttons.CONTINUE"

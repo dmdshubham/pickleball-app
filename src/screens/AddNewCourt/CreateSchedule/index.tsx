@@ -33,6 +33,7 @@ import { daysOfWeek } from '../../../data/DummyDataList';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { DeleteWithCrossIcon } from '@assets/images/deleteWithCross';
 
 const transformScheduleToApiPayload = (
   scheduleInput: ScheduleInput,
@@ -440,7 +441,7 @@ const CourtSchedule: React.FC = () => {
                       <TouchableOpacity
                         style={styles.deleteButton}
                         onPress={() => removeTimeSlot(day, index)}>
-                        <DeleteTrashIcon
+                        <DeleteWithCrossIcon
                           width={Width.width24}
                           height={Height.height24}
                           pathFill={theme.colors.primary}

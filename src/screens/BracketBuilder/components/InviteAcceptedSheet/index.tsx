@@ -8,6 +8,7 @@ import {
   Color,
   Fonts,
   FontSizes,
+  IconSize,
   Opacity,
   Percentages,
   Spacing,
@@ -15,8 +16,10 @@ import {
 import { CrossIcon } from '@assets/images';
 import Button from '@components/Button';
 import globalStyles from '@styles/globalStyles';
-import { styles } from './styles';
+import { createInviteAcceptSheetStyles } from './styles';
 import { BracketBuilderEnum, updateStatusApiEnum } from '@enums/ENUM';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { rw } from '@utils/commonUtils';
 
 interface InviteAcceptedSheetProps {
   onClose: () => void;
@@ -75,6 +78,8 @@ export const InviteAcceptedSheet = ({
   gameDayInfo,
 }: InviteAcceptedSheetProps) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const styles = createInviteAcceptSheetStyles(theme);
   const gameDayText = isRepeated
     ? 'Labels.brackets.nextGameDay'
     : 'Labels.brackets.singleGameDay';
@@ -101,18 +106,26 @@ export const InviteAcceptedSheet = ({
               lineHeight={Spacing.large3}
             />
           </View>
+          <TouchableOpacity
+            onPress={onPressClose}
+            activeOpacity={Opacity.opacity7}>
+            <CrossIcon
+              width={rw(IconSize.large4)}
+              height={rw(IconSize.large4)}
+              color={theme.colors.iconColor}
+            />
+          </TouchableOpacity>
         </View>
         <View style={styles.sheetContentWrapper}>
           <Text
-            fontFamily={Fonts.sfProRegular}
+            fontFamily={Fonts.interRegular}
             fontSize={FontSizes.fontMedium1}
             lineHeight={Spacing.large3}
             content="Labels.brackets.thankyouForAccepting"
-            color={Color.textLight}
           />
           <View style={styles.nextGameTextContainer}>
             <Text
-              fontFamily={Fonts.sfProMedium}
+              fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontMedium1}
               lineHeight={Spacing.large3}
               content={t(gameDayText, {
@@ -121,40 +134,36 @@ export const InviteAcceptedSheet = ({
               additionalText=" "
             />
             <Text
-              fontFamily={Fonts.sfProRegular}
+              fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontMedium1}
               lineHeight={Spacing.large3}
               content={nextGameDay}
-              color={Color.textLight}
             />
           </View>
           {isRepeated && !gameDayInfo?.isWaiting && (
             <Text
-              fontFamily={Fonts.sfProRegular}
+              fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontMedium1}
               lineHeight={Spacing.large3}
               content="Labels.brackets.pleaseSetYourStatus"
-              color={Color.textLight}
               style={styles.selectYourStatusText}
             />
           )}
           {isRepeated && gameDayInfo?.isWaiting && (
             <Text
-              fontFamily={Fonts.sfProRegular}
+              fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontMedium1}
               lineHeight={Spacing.large3}
               content="Labels.brackets.currentGameDayIsFull"
-              color={Color.textLight}
               style={styles.currentGameDayFullText}
             />
           )}
           {!isRepeated && (
             <Text
-              fontFamily={Fonts.sfProRegular}
+              fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontMedium1}
               lineHeight={Spacing.large3}
               content={notRepeatedContent}
-              color={Color.textLight}
               style={styles.currentGameDayFullText}
             />
           )}
@@ -163,7 +172,6 @@ export const InviteAcceptedSheet = ({
               <Button
                 onPress={onPressNotPlaying}
                 width={Percentages.percent48}
-                color={Color.white}
                 role={
                   updateStatus === updateStatusApiEnum.not_paying
                     ? ButtonRole.primary
@@ -174,7 +182,6 @@ export const InviteAcceptedSheet = ({
               <Button
                 onPress={onPressPlaying}
                 width={Percentages.percent48}
-                color={Color.white}
                 role={
                   updateStatus === updateStatusApiEnum.waitlisted ||
                   updateStatus === updateStatusApiEnum.playing
@@ -192,7 +199,6 @@ export const InviteAcceptedSheet = ({
           <View style={styles.inviteAcceptButtonContainer}>
             <Button
               width={isRepeated ? Percentages.percent45 : Percentages.hundred}
-              color={Color.white}
               title={isRepeated ? 'Buttons.CANCEL' : 'Buttons.CLOSE'}
               role={ButtonRole.transparentContainerYellow}
               onPress={onPressCancelButton}
@@ -201,7 +207,6 @@ export const InviteAcceptedSheet = ({
             {isRepeated && (
               <Button
                 width={Percentages.percent45}
-                color={Color.white}
                 title="Buttons.SAVE"
                 role={updateStatus ? ButtonRole.primary : ButtonRole.default}
                 onPress={onPressSaveButton}
@@ -233,6 +238,8 @@ export const PublicInviteAcceptedSheet = ({
   gameDayInfo,
 }: PublicInviteAcceptedSheetProps) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const styles = createInviteAcceptSheetStyles(theme);
   const gameDayText = isRepeated
     ? 'Labels.brackets.nextGameDay'
     : 'Labels.brackets.singleGameDay';
@@ -259,11 +266,20 @@ export const PublicInviteAcceptedSheet = ({
               lineHeight={Spacing.large3}
             />
           </View>
+          <TouchableOpacity
+            onPress={onPressClose}
+            activeOpacity={Opacity.opacity7}>
+            <CrossIcon
+              width={rw(IconSize.large4)}
+              height={rw(IconSize.large4)}
+              color={theme.colors.iconColor}
+            />
+          </TouchableOpacity>
         </View>
         <View style={styles.sheetContentWrapper}>
           <View>
             <Text
-              fontFamily={Fonts.sfProMedium}
+              fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontMedium1}
               lineHeight={Spacing.large3}
               content={t(gameDayText, {
@@ -272,40 +288,36 @@ export const PublicInviteAcceptedSheet = ({
               additionalText=" "
             />
             <Text
-              fontFamily={Fonts.sfProRegular}
+              fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontMedium1}
               lineHeight={Spacing.large3}
               content={nextGameDay}
-              color={Color.textLight}
             />
           </View>
           {isRepeated && !gameDayInfo?.isWaiting && (
             <Text
-              fontFamily={Fonts.sfProRegular}
+              fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontMedium1}
               lineHeight={Spacing.large3}
               content="Labels.brackets.pleaseSetYourStatus"
-              color={Color.textLight}
               style={styles.currentGameDayFullText}
             />
           )}
           {isRepeated && gameDayInfo?.isWaiting && (
             <Text
-              fontFamily={Fonts.sfProRegular}
+              fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontMedium1}
               lineHeight={Spacing.large3}
               content="Labels.brackets.currentGameDayIsFull"
-              color={Color.textLight}
               style={styles.currentGameDayFullText}
             />
           )}
           {!isRepeated && (
             <Text
-              fontFamily={Fonts.sfProRegular}
+              fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontMedium1}
               lineHeight={Spacing.large3}
               content={notRepeatedContent}
-              color={Color.textLight}
               style={styles.currentGameDayFullText}
             />
           )}
@@ -314,7 +326,6 @@ export const PublicInviteAcceptedSheet = ({
               <Button
                 onPress={onPressPlaying}
                 width={Percentages.hundred}
-                color={Color.white}
                 role={
                   updateStatus === updateStatusApiEnum.waitlisted ||
                   updateStatus === updateStatusApiEnum.playing
@@ -332,7 +343,6 @@ export const PublicInviteAcceptedSheet = ({
           <View style={styles.inviteAcceptButtonContainer}>
             <Button
               width={isRepeated ? Percentages.percent45 : Percentages.hundred}
-              color={Color.white}
               title={isRepeated ? 'Buttons.CANCEL' : 'Buttons.CLOSE'}
               role={ButtonRole.transparentContainerYellow}
               onPress={onPressCancelButton}
@@ -341,7 +351,6 @@ export const PublicInviteAcceptedSheet = ({
             {isRepeated && (
               <Button
                 width={Percentages.percent45}
-                color={Color.white}
                 title="Buttons.SAVE"
                 role={updateStatus ? ButtonRole.primary : ButtonRole.default}
                 onPress={onPressSaveButton}

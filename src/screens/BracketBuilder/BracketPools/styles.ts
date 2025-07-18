@@ -24,6 +24,7 @@ export const createBracketPoolStyles = (
     container: {
       flex: Spacing.xSmall1,
       paddingTop: rh(Spacing.small2),
+      backgroundColor: theme.colors.background,
     },
     toggleContainer: {
       flexDirection: FlexDirection.row,
@@ -65,7 +66,7 @@ export const createBracketPoolStyles = (
     },
     playerSelectionButonView: {
       borderWidth: BorderWidth.small1,
-      borderColor: Color.arcticLime,
+      borderColor: theme.colors.primary,
       borderRadius: BorderRadius.large4,
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
@@ -83,6 +84,7 @@ export const createBracketPoolStyles = (
       marginVertical: rw(Spacing.small1),
       width: Percentages.percent60,
       alignSelf: Alignment.center,
+      borderBottomColor: theme.colors.primary,
     },
     poolPlayerSelectionButonView: {
       alignSelf: Alignment.flex_end,
@@ -110,8 +112,9 @@ export const createBracketPoolStyles = (
       marginTop: Spacing.medium1,
     },
     totalPlayersText: {
-      fontSize: FontSizes.fontMedium1,
-      fontFamily: Fonts.interRegular,
+      color: Color.white,
+      fontSize: FontSizes.fontSmall2,
+      fontFamily: Fonts.workSansMedium,
       marginTop: Spacing.medium2,
       marginBottom: Spacing.medium3,
     },

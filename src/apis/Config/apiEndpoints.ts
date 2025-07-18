@@ -11,6 +11,7 @@ export const USERS_FRIENDS_ENDPOINT = 'v1/users/friends';
 import {
   EventsTourneyEndpointParams,
   GroupFriendParams,
+  InvitedListParams,
   ScheduleListParams,
 } from '@apis/Types';
 import { CountInt } from '@constants/common';
@@ -165,6 +166,8 @@ const API_ENDPOINTS = {
   OPT_OUT_FROM_MATCH: `${PICKUP_GAME_ENDPOINT}/pool/opt-out-player`,
   GET_RECENT_LOCATION: `${PICKUP_GAME_ENDPOINT}/organised-pickup-locations`,
   CREATE_ORGANIZE_SETTING: `${PICKUP_GAME_ENDPOINT}/game-day/organized-fields/`,
+  PICKUP_GAME_PLAYERS: `${PICKUP_GAME_ENDPOINT}/invitation/players?game_day_id=`,
+  PICKUP_GAME_PLAYER_COUNT: `${PICKUP_GAME_ENDPOINT}/invitation/players/count?game_day_id=`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
@@ -211,5 +214,19 @@ export const addRemoveFriendIntoGroup = (params: GroupFriendParams) => {
 export const getScheduleList = (params: ScheduleListParams) => {
   return `${PICKUP_GAME_ENDPOINT}/schedule?page=${params?.page}&limit=${params?.limit}&view=${params?.view}`;
 };
+
+export const getInvitedList = ({
+  id,
+  page = CountInt.count1,
+  limit = CountInt.count10,
+}: InvitedListParams) =>
+  `${API_ENDPOINTS.GET_TIERS}/${id}/members?page=${page}&limit=${limit}`;
+
+export const getTierGroupList = ({
+  id,
+  page = CountInt.count1,
+  limit = CountInt.count10,
+}: InvitedListParams) =>
+  `${API_ENDPOINTS.GET_TIERS}/${id}/groups?page=${page}&limit=${limit}`;
 
 export default API_ENDPOINTS;

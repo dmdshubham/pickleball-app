@@ -14,6 +14,8 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  Fonts,
+  FontSizes,
   Opacity,
   Spacing,
 } from '@constants/common';
@@ -84,15 +86,15 @@ const ProfileRatingCard = ({
           {userName && (
             <Text
               content={userName}
-              color={isAlreadySelected ? Color.aquaMarine1 : Color.white}
               style={[styles.userName, nameTextStyle]}
               lineHeight={Spacing.large3}
               numberOfLines={1}
             />
           )}
           <Text
-            content={ratings ? ratings : CountInt.count0}
+            content={ratings ? ratings : CountInt.count0.toString()}
             style={[styles.ratingText]}
+            lineHeight={Spacing.large2}
           />
         </View>
       </View>

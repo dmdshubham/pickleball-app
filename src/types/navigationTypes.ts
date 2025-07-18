@@ -33,6 +33,7 @@ export type RootStackParamList = {
     isOrganizer: boolean;
     gameDayId: string;
     routeFrom: string;
+    isGameDayInvite: boolean
   };
   UpdateGameScore: {
     matchInfo: UpdatedMatchesType;

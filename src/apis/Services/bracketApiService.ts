@@ -236,9 +236,13 @@ export const updateGameRequest = async (
   game_id: string,
   status: string,
   player_id: string,
+  game_day_id: string,
+  is_game_day_invite: boolean,
 ) => {
   let data = {
     player_id: player_id,
+    game_day_id: game_day_id,
+    is_game_day_invite: is_game_day_invite,
   };
   const response = await postData(
     `${API_ENDPOINTS.UPDATE_GAME_REQUEST}${game_id}/status/${status}`,
@@ -404,6 +408,23 @@ export const organizeSettingApi = async (
   const response = await patchData(
     API_ENDPOINTS.CREATE_ORGANIZE_SETTING + id,
     apiParams,
+  );
+  return response;
+};
+
+export const getPickupGamePlayerList = async (
+  game_day_id: string,
+  status: string,
+  page: number,
+) => {
+  let url = `${game_day_id}&status=${status}&page=${page}&limit=15%27`;
+  const response = await getData(API_ENDPOINTS.PICKUP_GAME_PLAYERS + url);
+  return response;
+};
+
+export const getPickupGamePlayerCount = async (game_day_id: string) => {
+  const response = await getData(
+    API_ENDPOINTS.PICKUP_GAME_PLAYER_COUNT + game_day_id,
   );
   return response;
 };

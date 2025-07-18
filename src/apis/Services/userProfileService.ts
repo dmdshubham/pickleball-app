@@ -1,10 +1,14 @@
-import API_ENDPOINTS from '@apis/Config/apiEndpoints';
+import API_ENDPOINTS, {
+  getInvitedList,
+  getTierGroupList,
+} from '@apis/Config/apiEndpoints';
 import {
   deleteData,
   getData,
   patchData,
   postData,
 } from '@apis/Config/commonRequests';
+import { InvitedListParams } from '@apis/Types';
 import { CountInt } from '@constants/common';
 
 export const userProfileService = async (id: string) => {
@@ -79,7 +83,7 @@ export const getPickleBallSearchUserList = async (
   params: SearchPlayerParams = {},
   limit: number = 15,
 ): Promise<any> => {
-  const { lat, long, game_id, game_day_id} = params;
+  const { lat, long, game_id, game_day_id } = params;
 
   const queryParams = new URLSearchParams({
     query: search,
@@ -99,7 +103,6 @@ export const getPickleBallSearchUserList = async (
   if (game_day_id !== undefined) {
     queryParams.append('game_day_id', game_day_id.toString());
   }
- 
 
   const response = await getData(
     `${API_ENDPOINTS.PICKUP_SEARCH_USER}?${queryParams.toString()}`,
@@ -114,7 +117,18 @@ export const getPickleBallSearchPlayerList = async (
   params: SearchPlayerParams = {},
   limit: number = 25,
 ): Promise<any> => {
-  const { lat, long, game_id, game_day_id, age_from, age_to, radius, rating_from, rating_to, gender } = params;
+  const {
+    lat,
+    long,
+    game_id,
+    game_day_id,
+    age_from,
+    age_to,
+    radius,
+    rating_from,
+    rating_to,
+    gender,
+  } = params;
   const queryParams = new URLSearchParams({
     query: search,
     page: page.toString(),
@@ -159,6 +173,16 @@ export const getFriendsApi = async params => {
   const response = await getData(
     `${API_ENDPOINTS.FRIENDS}?page=${params?.page}&limit=${params?.limit}`,
   );
+  return response;
+};
+
+export const getInvitedListApi = async (params: InvitedListParams) => {
+  const response = await getData(getInvitedList(params));
+  return response;
+};
+
+export const getTierGroupListApi = async (params: InvitedListParams) => {
+  const response = await getData(getTierGroupList(params));
   return response;
 };
 

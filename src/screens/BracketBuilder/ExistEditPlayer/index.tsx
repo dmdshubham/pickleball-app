@@ -28,8 +28,8 @@ import { useAuth } from '@redux/hooks/useAuth';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
-import CustomeDropDown from '@components/CustomeDropDown';
 import { statusList } from '../../../data/DummyDataList';
+import DynamicRadioButton from '@components/RadioButton';
 
 const ExistEditPlayer = () => {
   const route = useRoute();
@@ -159,6 +159,23 @@ const ExistEditPlayer = () => {
             style={[styles.eventNametext, styles.marginBottomSmall]}
           />
           <View style={globalStyles.marginBottom18} />
+          <Text
+            content={'Labels.onboarding.status'}
+            style={globalStyles.header2}
+          />
+          <DynamicRadioButton
+            isRow={true}
+            data={statusList}
+            selected={{ type: status }}
+            onSelectionChange={item => setStatus(item?.id)}
+            style={styles.skillContainer}
+            activeIconColor={theme.colors.primary}
+            textStyle={styles.placeholderStyle}
+            reverse
+          />
+          <View style={globalStyles.marginBottom18} />
+          <View style={styles.separatorView} />
+          <View style={globalStyles.marginBottom18} />
           {isEditable ? (
             <InputBox
               value={firstName?.replace(regex.removeSpaces, '')}
@@ -268,20 +285,6 @@ const ExistEditPlayer = () => {
               <View style={styles.marginBottomSmall} />
             </>
           )}
-          <Text
-            content={'Labels.onboarding.status'}
-            style={globalStyles.header2}
-          />
-          <View style={globalStyles.marginBottom18} />
-          <CustomeDropDown
-            data={statusList}
-            value={status}
-            setValue={setStatus}
-            placeholder={t('Labels.scramble.select')}
-            dropDownStyle={styles.dropDownStyle}
-            placeholderStyle={styles.placeholderStyle}
-            selectedTextStyle={styles.placeholderStyle}
-          />
         </View>
       </ScrollView>
       <View style={styles.bottomButtonsWrapper}>

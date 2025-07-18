@@ -26,8 +26,15 @@ import { rf } from '@utils/commonUtils';
 import { CrossIcon, Search } from '@assets/images';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { t } from 'i18next';
+import { inviteMembers } from '../reducers/inviteMembersSlice';
 
-const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
+const InviteGroups: React.FC<InviteProps> = ({
+  gameId,
+  gameDayId,
+  tierId,
+  data,
+  playerIdLoading,
+}) => {
   const dispatch = useDispatch();
   const [groupData, setGroupData] = useState<GroupsState>({ groups: [] });
   const { pickupGameInviteGroups, pickupGameInviteData } = useGameInvite();
@@ -67,6 +74,23 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
     setRerenderFlag(prev => !prev);
   };
 
+  const saveInviteGroups = () => {
+    const params = {
+      tierId,
+      member_ids: Array.isArray(data?.member_ids) ? [...data.member_ids] : [],
+      group_ids: Array.isArray(data?.group_ids)
+        ? [...new Set([...selectedGroups, ...data.group_ids])]
+        : [...selectedGroups],
+    };
+
+    dispatch(inviteMembers(params));
+  };
+
+  useEffect(() => {
+    if (data?.group_ids) {
+      setSelectedGroups(data?.group_ids);
+    }
+  }, [data]);
   useEffect(() => {
     if (pickupGameInviteData === Status.SUCCESS && isFocused) {
       invitedGroupData;
@@ -104,7 +128,9 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
     );
   };
   const filteredGroups = React.useMemo(() => {
-    if (!searchText) return groupData;
+    if (!searchText) {
+      return groupData;
+    }
     return groupData.filter(item =>
       item?.group_name?.toLowerCase().includes(searchText.toLowerCase()),
     );
@@ -112,8 +138,10 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
 
   return (
     <View style={playerSearchModalStyles.friendsContainer}>
-      {loading && isFocused ? (
-        <ActivityIndicatorComponent visible={loading && isFocused} />
+      {(loading || playerIdLoading) && isFocused ? (
+        <ActivityIndicatorComponent
+          visible={(loading || playerIdLoading) && isFocused}
+        />
       ) : null}
       <View style={playerSearchModalStyles.searchContainer}>
         <View style={playerSearchModalStyles.inputContainer}>
@@ -158,7 +186,7 @@ const InviteGroups: React.FC<InviteProps> = ({ gameId, gameDayId }) => {
           width={Percentages.hundred}
           title={Buttons.SAVE}
           role={ButtonRole.primary}
-          onPress={() => {}}
+          onPress={() => saveInviteGroups()}
           titleStyle={{ color: Color.white }}
         />
       </View>

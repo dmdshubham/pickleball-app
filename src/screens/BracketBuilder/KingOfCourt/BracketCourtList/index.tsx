@@ -16,7 +16,7 @@ import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
 import { createEditableScoreCardStyles } from '@screens/BracketBuilder/styles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { styles } from './styles';
+import { createBracketCourtStyles } from './styles';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
   NestableScrollContainer,
@@ -62,6 +62,9 @@ const BracketCourtList = ({
   gameFormatTypeId,
 }: BracketPoolsParams) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const editableScoreCardStyles = createEditableScoreCardStyles(theme);
+  const styles = createBracketCourtStyles(theme);
 
   const [userData, setUserData] = useState<PoolPlayerType[]>();
   const [defaultUserData, setDefaultUserData] = useState<PoolPlayerType[]>();
@@ -79,8 +82,6 @@ const BracketCourtList = ({
   const [isCreateNewCourt, setIsCreateNewCourt] = useState<boolean>(false);
   const [optOutPlayerInfo, setOptOutPlayerInfo] =
     useState<OptOutBodyDataType | null>(null);
-  const { theme } = useTheme();
-  const editableScoreCardStyles = createEditableScoreCardStyles(theme);
 
   // STEP:1 get game status
   const { getGameDayDetails, gameDayData, gameDayLoading } =
@@ -232,7 +233,7 @@ const BracketCourtList = ({
   useFocusEffect(
     useCallback(() => {
       return () => {
-        resetPoolGameDay(), ResetCreatePoolGameDay();
+        (resetPoolGameDay(), ResetCreatePoolGameDay());
       };
     }, []),
   );
@@ -532,6 +533,7 @@ const BracketCourtList = ({
           visible={
             loading || getDataLoading || gameDayLoading || saveSettingLoading
           }
+          style={styles.indicatorBackground}
         />
       ) : (
         <View style={styles.container}>
@@ -545,6 +547,7 @@ const BracketCourtList = ({
               <Text
                 style={styles.normalText}
                 content={'Labels.brackets.lockOtp'}
+                lineHeight={Spacing.large3}
               />
               <ToggleSwitch
                 isToggled={checkLockSwitch}
@@ -561,10 +564,9 @@ const BracketCourtList = ({
                   : gameDayData?.player_count < CountInt.count4
               ) ? (
                 <Text
-                  color={Color.white}
-                  lineHeight={Spacing.large1}
-                  fontFamily={Fonts.sfProRegular}
-                  fontSize={FontSizes.fontMedium1}
+                  lineHeight={Spacing.large2}
+                  fontFamily={Fonts.interRegular}
+                  fontSize={FontSizes.fontSmall4}
                   content={t('Labels.brackets.minimumPlayersAddCourt', {
                     minimumPlayers:
                       gameFormatTypeId === CountInt.count2 ||
@@ -576,10 +578,9 @@ const BracketCourtList = ({
                 />
               ) : (
                 <Text
-                  color={Color.white}
-                  lineHeight={Spacing.large1}
-                  fontFamily={Fonts.sfProRegular}
-                  fontSize={FontSizes.fontMedium1}
+                  lineHeight={Spacing.large2}
+                  fontFamily={Fonts.interRegular}
+                  fontSize={FontSizes.fontSmall4}
                   content={'Labels.brackets.lockOptCourtsText'}
                 />
               )}
@@ -637,7 +638,6 @@ const BracketCourtList = ({
                         PickupGameStatusType.PoolsCreated ? (
                         <Button
                           onPress={() => saveSettings()}
-                          color={Color.chineseBlack}
                           title={'Buttons.SAVE_COURT_SETTING'}
                           role={ButtonRole.primary}
                           style={styles.buttonContainer}

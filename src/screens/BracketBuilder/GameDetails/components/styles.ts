@@ -190,5 +190,16 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       position: Position.absolute,
       padding: Spacing.medium2,
       right: Spacing.xxSmall,
-    }
+    },
+    transparentBackground: {
+      backgroundColor: Color.transparent,
+    },
+    indicatorWrapper: {
+      marginTop: Spacing.large2,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+    },
+    disabledChatButton: {
+      backgroundColor: Color.textGray,
+    },
   });

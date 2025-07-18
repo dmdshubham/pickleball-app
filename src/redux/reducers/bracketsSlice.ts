@@ -32,6 +32,8 @@ import {
   deleteLastKotcRound,
   startKotcDuprMatch,
   optOutMatchBenchPlayer,
+  getPickupGamePlayerList,
+  getPickupGamePlayerCount,
 } from '@apis/Services/bracketApiService';
 import {
   UpdateScoreForMatesApiParams,
@@ -246,6 +248,8 @@ export const postUpdateGameStatus = createAsyncThunk(
       game_id: string;
       status: string;
       player_id: string;
+      game_day_id: string;
+      is_game_day_invite: boolean
     },
     { rejectWithValue },
   ) => {
@@ -254,6 +258,8 @@ export const postUpdateGameStatus = createAsyncThunk(
         options.game_id,
         options.status,
         options?.player_id,
+        options?.game_day_id,
+        options.is_game_day_invite
       );
       return response;
     } catch (error) {
@@ -534,6 +540,42 @@ export const postOptOutMatchBenchPlayer = createAsyncThunk(
     }
   },
 );
+export const fetchPickupGamePlayerList = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/fetchPickupGamePlayerList`,
+  async (
+    options: {
+      game_day_id: string;
+      status: string;
+      page: number;
+    },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await getPickupGamePlayerList(
+        options.game_day_id,
+        options.status,
+        options.page,
+      );
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.PICKUP_GAME_PLAYERS);
+      return rejectWithValue(error);
+    }
+  },
+);
+export const fetchPickupGamePlayerCount = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/fetchPickupGamePlayerCount`,
+  async (game_day_id: string, { rejectWithValue }) => {
+    try {
+      const response = await getPickupGamePlayerCount(game_day_id);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.PICKUP_GAME_PLAYER_COUNT);
+      return rejectWithValue(error);
+    }
+  },
+);
+
 const bracketsSlice = createSlice({
   name: SliceNames.editPickupGameDetails,
   initialState: bracketInitialState,

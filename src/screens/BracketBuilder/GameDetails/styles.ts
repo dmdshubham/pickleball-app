@@ -15,6 +15,7 @@ import {
   Spacing,
   Width,
   windowWidth,
+  zIndex,
 } from '@constants/common';
 import { Overflow } from '@enums/ENUM';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
@@ -65,8 +66,6 @@ export const createGameInfoStyles = (
       paddingTop: Spacing.large3,
     },
     inviterUserWrapper: {
-      flexDirection: FlexDirection.row,
-      alignItems: Alignment.center,
       marginBottom: Spacing.medium2,
     },
     inviterUserImage: {
@@ -79,6 +78,7 @@ export const createGameInfoStyles = (
     },
     inviterNameText: {
       marginBottom: Spacing.small2,
+      width: Percentages.percent95,
     },
     goToGameDayButton: {
       marginTop: Spacing.large3,
@@ -110,6 +110,7 @@ export const createGameInfoStyles = (
     },
     inviteContainer: {
       marginHorizontal: Spacing.medium4,
+      marginVertical: Spacing.medium4,
     },
     inviteButtonTextStyle: {
       marginLeft: Spacing.small3,
@@ -129,14 +130,19 @@ export const createGameInfoStyles = (
     userStatusRowContainer: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
-      paddingHorizontal: Spacing.medium4,
+      padding: Spacing.medium2,
+      backgroundColor: theme.colors.courtCardBG,
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.borderLine,
+      borderRadius: BorderRadius.medium2,
+      marginVertical: Spacing.medium4,
     },
     userProfilePicture: {
       height: Dimension.xSmall3,
       width: Dimension.xSmall3,
       borderRadius: Dimension.xSmall3 / Spacing.small1,
       borderWidth: BorderWidth.small1,
-      borderColor: Color.white,
+      borderColor: Color.iris,
       overflow: Overflow.HIDDEN,
       marginRight: Spacing.medium2,
     },
@@ -144,7 +150,9 @@ export const createGameInfoStyles = (
       height: Percentages.hundred,
       width: Percentages.hundred,
     },
-    updateButton: {},
+    updateButton: {
+      height: Dimension.xSmall4,
+    },
     useNameWrapper: {
       flex: Flex.flex1,
     },
@@ -287,7 +295,20 @@ export const createGameInfoStyles = (
     },
     absoluteOptions: {
       right: rw(Spacing.large1),
-      top:rw(Spacing.spacing90),
+      top: rw(Spacing.spacing90),
       width: rw(Width.width180),
+    },
+    addButtonTitleStyle: {
+      fontFamily: Fonts.workSansMedium,
+      lineHeight: Spacing.large2,
+      fontSize: FontSizes.fontSmall4,
+    },
+    absoluteModalView: {
+      position: Position.absolute,
+      top: CountInt.count0,
+      left: CountInt.count0,
+      right: CountInt.count0,
+      bottom: CountInt.count0,
+      zIndex: zIndex.zIndex1000,
     },
   });
