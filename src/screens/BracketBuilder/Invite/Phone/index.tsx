@@ -195,6 +195,7 @@ const InvitePhone = () => {
       <View style={styles.container}>
         <FlatList
           data={sortedContacts}
+          showsVerticalScrollIndicator={false}
           keyExtractor={(item, index) =>
             `${item.contact_phone ?? 'no-phone'}-${item.first_name ?? 'no-first'}-${index}`
           }
