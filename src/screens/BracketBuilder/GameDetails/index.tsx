@@ -94,7 +94,10 @@ import PluCircleIcon from '@assets/images/plusCircleIcon';
 import AdView from '@components/AdView';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import AbsoluteOptions from '../components/AbsoluteOptions';
-import { gameDetailsAbsoluteOptions } from '../../../data/DummyDataList';
+import {
+  gameDetailsAbsoluteOptions,
+  schedulePickupGames,
+} from '../../../data/DummyDataList';
 import globalStyles from '@styles/globalStyles';
 import BlueInfoIcon from '@assets/images/blueInfoIcon';
 import { GameDetailsInfoSheet } from '../components/GameDetailsInfoSheet';
@@ -828,7 +831,10 @@ const GameDetails = () => {
                     if (!isGameCreated) {
                       _handleGoToGameDay();
                     } else if (isAdminOrganizer) {
-                      navigate(screens.ORGANIZE_PLAY_SETTING, {
+                      navigate(screens.SELECT_FORMAT, {
+                        pickupGameOption:
+                          BracketBuilderEnum.SCHEDULE_PICKUP_GAME,
+                        listFormatData: schedulePickupGames,
                         gameId: pickupGameInfo?.uuid,
                         gameDayId: currentGameDay?.UUID,
                       });
