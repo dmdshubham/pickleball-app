@@ -22,12 +22,14 @@ import {
   ChatEnum,
   Color,
   CountInt,
+  Durations,
   Fonts,
   FontSizes,
   IconSize,
   Opacity,
   Spacing,
   Timeout,
+  ToastEnumType,
   Width,
 } from '@constants/common';
 import { BracketBuilderEnum, updateStatusApiEnum } from '@enums/ENUM';
@@ -58,6 +60,7 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { ShowGlobalToast } from '@utils/toastProvider';
 interface GameDetailsScheduleInfoProps {
   gameDetails: GetPickupGameTypes | null;
   currentGameDayInfo?: GameDayTypeProps;
@@ -233,33 +236,43 @@ const GameDetailsScheduleInfo = ({
     drag: SharedValue<number>,
     item: PlayerListItemProps,
   ) => {
+    const isDisabled = currentUser?.userId === item.uuid;
     const styleAnimation = useAnimatedStyle(() => {
       return {
         transform: [
-          { translateX: drag.value + Width.width87 * CountInt.count2 },
+          {
+            translateX:
+              drag.value +
+              Width.width87 * (isDisabled ? CountInt.count1 : CountInt.count2),
+          },
         ],
       };
     });
-    const isDisabled = currentUser?.userId === item.uuid;
     return (
       <Reanimated.View style={[styles.swipeRowWrapper, styleAnimation]}>
-        <TouchableOpacity
-          onPress={() => {
-            if (!isDisabled) {
-              createChatRoom(item.uuid);
-            }
-          }}
-          activeOpacity={Opacity.opacity7}
-          style={[
-            styles.swipeRightButton,
-            isDisabled && styles.disabledChatButton,
-          ]}>
-          <MessageIcon
-            color={Color.transparent}
-            strokeWidth={BorderWidth.extraSmall2}
-            stroke={isDisabled ? Color.greyDark : Color.green}
-          />
-        </TouchableOpacity>
+        {!isDisabled && (
+          <TouchableOpacity
+            onPress={() => {
+              if (!isDisabled) {
+                createChatRoom(item.uuid);
+              } else {
+                ShowGlobalToast(
+                  'Labels.toast.youCannotChat',
+                  ToastEnumType.notice,
+                  Durations.Low,
+                  ToastEnumType.modal,
+                );
+              }
+            }}
+            activeOpacity={Opacity.opacity7}
+            style={styles.swipeRightButton}>
+            <MessageIcon
+              color={Color.transparent}
+              strokeWidth={BorderWidth.extraSmall2}
+              stroke={Color.green}
+            />
+          </TouchableOpacity>
+        )}
         <TouchableOpacity
           onPress={() => handleEditTier(item)}
           activeOpacity={Opacity.opacity7}
@@ -330,7 +343,6 @@ const GameDetailsScheduleInfo = ({
               <GestureHandlerRootView>
                 <View style={styles.playerCardMargin}>
                   <ReanimatedSwipeable
-                    enabled={false}
                     ref={ref => {
                       swipeableRef.current[index] = ref as Swipeable;
                     }}
@@ -376,7 +388,7 @@ const GameDetailsScheduleInfo = ({
                           lineHeight={Spacing.large2}
                           fontFamily={Fonts.interRegular}
                           fontSize={FontSizes.fontSmall4}
-                          content={`${item.city}, ${item.state_abbreviation} ${item.country_abbreviation}`}
+                          content={`${item.city ? item.city + ', ' : ''}${[item.state_abbreviation, item.country_abbreviation].filter(Boolean).join(' ')}`}
                         />
                         <Text
                           lineHeight={Spacing.large2}

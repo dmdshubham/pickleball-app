@@ -39,8 +39,8 @@ const ManageInvites = () => {
   const onChangeText = (text: string) => {
     setSearchText(text);
   };
-  const { invitedList } = getGetInvitedList();
-  const { groupList } = getGetGroupsList();
+  const { totalCount: totalCountInvite } = getGetInvitedList();
+  const { totalCount: totalCountGroups } = getGetGroupsList();
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
@@ -55,23 +55,19 @@ const ManageInvites = () => {
 
   const { loading: inviteLoading } = useGameInvite();
   useEffect(() => {
-    var copyChips = chipsData;
-    if (invitedList?.length > CountInt.count0) {
-      copyChips[CountInt.count0] = {
+    setChipsData([
+      {
         id: CountInt.count1,
-        label: `Invited (${invitedList?.length})`,
+        label: `Invited (${totalCountInvite || CountInt.count0})`,
         route: 'Selected',
-      };
-    }
-    if (groupList?.length > CountInt.count0) {
-      copyChips[CountInt.count1] = {
+      },
+      {
         id: CountInt.count2,
-        label: `Private Groups (${groupList?.length})`,
+        label: `Private Groups (${totalCountGroups || CountInt.count0})`,
         route: 'Private Groups',
-      };
-    }
-    setChipsData([...copyChips]);
-  }, [invitedList, groupList]);
+      },
+    ]);
+  }, [totalCountInvite, totalCountGroups]);
   useEffect(() => {
     if (deleteData?.success) {
       //get Member list API call
@@ -84,7 +80,7 @@ const ManageInvites = () => {
     push(screens.BRACKET_INVITE_PLAYERS, {
       initialTab: CountInt.count3,
       heading: heading,
-      tierId: heading.match(/\d+/)?.[0],
+      tierId: tierId,
     });
   };
 

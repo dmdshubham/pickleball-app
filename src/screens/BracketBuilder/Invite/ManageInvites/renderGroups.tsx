@@ -42,7 +42,7 @@ const RenderGroups = ({
           />
           <View style={styles.groupDescriptionContainer}>
             <Text
-              content={`${item?.member_images?.length || 0} players`}
+              content={`${item?.total_members ? item?.total_members : item?.member_images?.length || 0} players`}
               fontSize={FontSizes.fontSmall4}
               fontFamily={Fonts.interRegular}
               style={styles.groupDescription}

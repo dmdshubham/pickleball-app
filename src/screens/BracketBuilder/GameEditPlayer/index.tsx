@@ -130,6 +130,10 @@ const GameEditPlayer = () => {
           setPhoneError('InputFieldError.EMPTY_PHONE_ERROR');
           completeAllFields();
           break;
+        case phone?.length < CountInt.count6:
+          setPhoneError('InputFieldError.VALID_PHONE_ERROR');
+          completeAllFields();
+          break;
         default:
           handleContinue();
       }
