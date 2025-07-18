@@ -39,6 +39,7 @@ import {
   CREATE_AND_PLAY,
   GAME_DETAILS,
   UPDATE_GAME_SCORE,
+  ORGANIZE_PLAY_SETTING,
 } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { createGameInfoStyles } from '../GameDetails/styles';
@@ -575,7 +576,9 @@ const PickupCreatedGames = () => {
       ) : (
         <View style={styles.parentContainer}>
           <Header
-            goBack={goBack}
+            goBack={() => {
+              routeFrom === ORGANIZE_PLAY_SETTING ? pop(2) : goBack();
+            }}
             containerStyle={[
               styles.headerStyle,
               (activeTabId === BracketBuilderEnum.STATS ||
