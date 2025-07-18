@@ -82,7 +82,6 @@ const InviteGroups: React.FC<InviteProps> = ({
         ? [...new Set([...selectedGroups, ...data.group_ids])]
         : [...selectedGroups],
     };
-
     dispatch(inviteMembers(params));
   };
 

@@ -99,7 +99,7 @@ const HomeFeedNew = () => {
   }, [isFocused]);
   useEffect(() => {
     dispatch(getHostedGames());
-  }, []);
+  }, [isFocused]);
 
   useEffect(() => {
     setUserStatus(getStatusNameById(status));
