@@ -120,14 +120,12 @@ const MainApp = () => {
       chatOptions={{ localCacheStorage: mmkv }}
       platformServices={platformServices}
       userProfile={{ onCreateChannel: handleCreateChannel }}
-      styles={{ theme: LightUIKitTheme }}>
-      <SafeAreaProvider>
+      styles={{ theme: LightUIKitTheme }}>  
         <PersistGate loading={null} persistor={persistor}>
           <ToastProvider>
             <RootNavigator />
           </ToastProvider>
         </PersistGate>
-      </SafeAreaProvider>
     </SendbirdUIKitContainer>
   );
 };
