@@ -17,6 +17,7 @@ import {
 import { StyleSheet } from 'react-native';
 
 import { LightTheme, DarkTheme } from '@styles/theme/theme';
+import { rh } from '@utils/commonUtils';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -107,9 +108,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderTopColor: theme.colors.border,
       borderTopWidth: Thickness.small1,
       paddingHorizontal: Spacing.medium4,
-      paddingBottom:Spacing.medium2,
-      paddingTop:Spacing.small3
-      
+      paddingBottom: Spacing.medium2,
+      paddingTop: Spacing.small3,
     },
     groupDescription: {
       color: theme.colors.scheduleTitle,
@@ -117,7 +117,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontFamily: Fonts.interRegular,
       fontWeight: FontWeight.medium,
       lineHeight: Height.height20,
-      marginTop:2
+      marginTop: 2,
     },
     groupName: {
       fontFamily: Fonts.workSansMedium,
@@ -127,8 +127,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       lineHeight: Height.height24,
     },
     groupDescriptionContainer: {
-      flexDirection: FlexDirection.row,   
-      alignItems:Alignment.center
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
     },
     avatar: {
       width: Width.width32,
@@ -150,7 +150,16 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     popupHeaderCrossIcon: {
       padding: Spacing.small2,
     },
-    marginTop16:{
-      marginTop:Spacing.medium4
-    }
+    marginTop16: {
+      marginTop: Spacing.medium4,
+    },
+    continueButtonWrapper: {
+      width: Percentages.percent90,
+      alignSelf: Alignment.center,
+      justifyContent: Alignment.center,
+    },
+    continueButton: {
+      height: rh(Spacing.large2),
+      marginBottom: rh(Spacing.small4),
+    },
   });
