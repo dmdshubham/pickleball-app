@@ -37,7 +37,7 @@ const InviteSelected: React.FC<InviteProps> = ({ tierId, data }) => {
     clearInvitedData,
   } = getGetInvitedList();
   useEffect(() => {
-    const params = { page: 1, limit: PAGE_LIMIT, id: tierId };
+    const params = { page: CountInt.count1, limit: PAGE_LIMIT, id: tierId };
     loadInvited(params);
     loadGroups(params);
     return () => {
@@ -62,8 +62,6 @@ const InviteSelected: React.FC<InviteProps> = ({ tierId, data }) => {
   const saveInviteItems = () => {
     const member_ids = selectedItems.filter(id => typeof id === 'string');
     const group_ids = selectedItems.filter(id => typeof id !== 'string');
-    console.log('member_ids', member_ids);
-    console.log('group_ids', group_ids);
 
     const params = {
       tierId: tierId,
@@ -72,8 +70,6 @@ const InviteSelected: React.FC<InviteProps> = ({ tierId, data }) => {
     };
     dispatch(inviteMembers(params));
   };
-  console.log(groupList);
-
   useEffect(() => {
     const ids = invitedList?.map(item => item?.uuid).filter(Boolean) || [];
     const gIds = groupList?.map(item => item?.id).filter(Boolean) || [];

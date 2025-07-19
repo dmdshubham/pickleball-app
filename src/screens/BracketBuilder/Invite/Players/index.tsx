@@ -81,8 +81,6 @@ const InvitePlayers: React.FC<InviteProps> = ({
       getPickupGameData(gameId);
     }
   }, [gameId]);
-  console.log('selectedPl    dataayers', data);
-
   const { gameInviteData, pickupGameInviteFriends } = useGameInvite();
 
   const updateInvitationStatus = (newData: FriendsDataPropType) => {
