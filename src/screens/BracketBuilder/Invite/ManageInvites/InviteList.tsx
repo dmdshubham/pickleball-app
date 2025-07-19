@@ -27,7 +27,8 @@ import { InviteListProps } from './type';
 import { navigate } from '@utils/navUtils';
 import { GAME_PLAYER_EDIT } from '@constants/screens';
 import { useDispatch } from 'react-redux';
-import { deleteMember } from '../reducers/deleteMemberSlice';
+import { deleteMember, resetData } from '../reducers/deleteMemberSlice';
+
 import { getGetInvitedList } from './hooks/getGetInvitedList';
 import { InvitedListItemProps } from './Types';
 import { useFocusEffect } from '@react-navigation/native';
@@ -44,6 +45,7 @@ const InviteList: React.FC<InviteListProps> = ({
   theme,
   heading,
   tierId,
+  deleteData,
 }) => {
   const {
     invitedList,
@@ -65,8 +67,9 @@ const InviteList: React.FC<InviteListProps> = ({
       });
       return () => {
         clearInvitedData();
+        dispatch(resetData());
       };
-    }, []),
+    }, [deleteData]),
   );
 
   const handleThreeDotPress = (uuid: string) => {
@@ -84,8 +87,9 @@ const InviteList: React.FC<InviteListProps> = ({
   const handleDelete = memberId => {
     const params = {
       memberId: memberId,
-      tierId: heading.match(/\d+/)?.[0],
+      tierId: heading ? heading.match(/\d+/)?.[0] : tierId,
     };
+
     dispatch(deleteMember(params));
   };
 

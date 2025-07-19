@@ -48,5 +48,5 @@ const deleteMemberSlice = createSlice({
   },
 });
 
-export const { setData } = deleteMemberSlice.actions;
+export const { resetData } = deleteMemberSlice.actions;
 export default deleteMemberSlice.reducer;

@@ -68,11 +68,6 @@ const ManageInvites = () => {
       },
     ]);
   }, [totalCountInvite, totalCountGroups]);
-  useEffect(() => {
-    if (deleteData?.success) {
-      //get Member list API call
-    }
-  }, [deleteData]);
   const handleClickTab = (item: { id: number }) => {
     setSelectedTab(item?.id);
   };
@@ -98,6 +93,7 @@ const ManageInvites = () => {
             theme={theme}
             heading={heading}
             tierId={tierId}
+            deleteData={deleteData}
           />
         );
       case String(CountInt.count2):
