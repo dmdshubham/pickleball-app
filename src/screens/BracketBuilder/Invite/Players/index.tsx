@@ -81,8 +81,6 @@ const InvitePlayers: React.FC<InviteProps> = ({
       getPickupGameData(gameId);
     }
   }, [gameId]);
-  console.log('selectedPl    dataayers', data);
-
   const { gameInviteData, pickupGameInviteFriends } = useGameInvite();
 
   const updateInvitationStatus = (newData: FriendsDataPropType) => {
@@ -213,7 +211,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
     const params = {
       tierId: tierId,
       group_ids: data?.group_ids ? [...data?.group_ids] : [],
-      member_ids: [...new Set([...selectedPlayers, ...data?.member_ids])],
+      member_ids: [...new Set([...selectedPlayers])],
     };
     dispatch(inviteMembers(params));
   };
