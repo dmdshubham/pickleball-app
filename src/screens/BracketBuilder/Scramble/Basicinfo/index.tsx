@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
@@ -359,7 +358,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           replace(MANAGE_INVITES, {
             initialTab: INVITE_FRIENDS_TAB,
             heading: '',
-            tierId: CountInt.count1, // Tier 1
+            tierId: CountInt.count1,
+            isPrivet: isPrivet,
           });
         }
       }

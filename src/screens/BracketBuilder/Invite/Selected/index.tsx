@@ -1,11 +1,9 @@
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useIsFocused } from '@react-navigation/native';
-import { GroupProps } from '@screens/GameInvite/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import EmptyListComponent from '../components/EmptyComponent';
-import GroupList from '../components/Groups';
 import { InviteProps } from '../types';
 import { createStyles } from './style';
 import { getGetInvitedList } from '../ManageInvites/hooks/getGetInvitedList';
@@ -18,21 +16,18 @@ import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { useDispatch } from 'react-redux';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
+import { getGetGroupsList } from '../ManageInvites/hooks/getGetGroupsList';
 const PAGE_LIMIT = CountInt.count10;
 
-const InviteSelected: React.FC<InviteProps> = ({
-  gameId,
-  gameDayId,
-  tierId,
-  data,
-}) => {
+const InviteSelected: React.FC<InviteProps> = ({ tierId, data }) => {
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
+  const [selectedList, setSelectedList] = useState<string[]>([]);
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
-
+  const { groupList, loadGroups, clearGroupsData } = getGetGroupsList();
   const {
     invitedList,
     page,
@@ -42,33 +37,47 @@ const InviteSelected: React.FC<InviteProps> = ({
     clearInvitedData,
   } = getGetInvitedList();
   useEffect(() => {
-    const params = { page: page, limit: PAGE_LIMIT, id: tierId };
+    const params = { page: CountInt.count1, limit: PAGE_LIMIT, id: tierId };
     loadInvited(params);
-  }, []);
+    loadGroups(params);
+    return () => {
+      clearInvitedData();
+      clearGroupsData();
+    };
+  }, [isFocused]);
 
   const dispatch = useDispatch();
-  const handleCheckBoxToggle = (item: string) => {
+  const handleCheckBoxToggle = (item: { id?: string; uuid?: string }) => {
     const itemId = item?.uuid || item?.id;
-    setSelectedItems(prev =>
-      prev.includes(itemId)
-        ? prev.filter(id => id !== itemId)
-        : [...prev, itemId],
-    );
+
+    setSelectedItems(prevSelectedItems => {
+      if (prevSelectedItems.includes(itemId)) {
+        return prevSelectedItems.filter(id => id !== itemId);
+      } else {
+        return [...prevSelectedItems, itemId];
+      }
+    });
   };
 
   const saveInviteItems = () => {
+    const member_ids = selectedItems.filter(id => typeof id === 'string');
+    const group_ids = selectedItems.filter(id => typeof id !== 'string');
+
     const params = {
       tierId: tierId,
-      group_ids: data?.group_ids ? [...data?.group_ids] : [],
-      member_ids: [...new Set([...selectedItems, ...data?.member_ids])],
+      group_ids: group_ids,
+      member_ids: member_ids,
     };
     dispatch(inviteMembers(params));
   };
-
   useEffect(() => {
     const ids = invitedList?.map(item => item?.uuid).filter(Boolean) || [];
-    setSelectedItems(ids);
-  }, [data]);
+    const gIds = groupList?.map(item => item?.id).filter(Boolean) || [];
+    setSelectedItems([...ids, ...gIds]);
+  }, [invitedList, groupList]);
+  useEffect(() => {
+    setSelectedList([...invitedList, ...groupList]);
+  }, [invitedList]);
 
   const renderInviteItem = ({ item }: { item: InvitedListItemProps }) => {
     let content = null;
@@ -84,7 +93,7 @@ const InviteSelected: React.FC<InviteProps> = ({
       <View style={styles.userContainer}>
         <PickleballUser
           profileUrl={profileUrl}
-          name={`${item.first_name} ${item.last_name}`}
+          name={item?.group_name ?? `${item.first_name} ${item.last_name}`}
           phone={item.phone}
           city={item.city}
           ratingDoubles={item.doubles_rating?.toString()}
@@ -95,6 +104,8 @@ const InviteSelected: React.FC<InviteProps> = ({
           isManageInvites={false}
           onToggle={() => handleCheckBoxToggle(item)}
           isShowCheck={true}
+          isSelectedTab={item?.id}
+          playerCount={item?.member_images?.length || 0}
           // handleThreeDotPress={() => handleThreeDotPress(item.uuid)}
           {...item}
         />
@@ -109,7 +120,7 @@ const InviteSelected: React.FC<InviteProps> = ({
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : null}
       <FlatList
-        data={invitedList}
+        data={selectedList}
         extraData={rerenderFlag}
         keyExtractor={(_, index) => index.toString()}
         scrollEnabled={true}

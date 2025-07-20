@@ -22,12 +22,13 @@ import {
 } from '../../../../data/DummyDataList';
 import InviteList from './InviteList';
 import { createStyles } from './style';
-import { CountInt } from '@constants/common';
+import { ButtonRole, CountInt } from '@constants/common';
 import ManageGroupList from './ManageGroupList';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { getGetInvitedList } from './hooks/getGetInvitedList';
 import { getGetGroupsList } from './hooks/getGetGroupsList';
+import Button from '@components/Button';
 
 const ManageInvites = () => {
   const route = useRoute();
@@ -48,9 +49,14 @@ const ManageInvites = () => {
     (state: RootState) => state?.reducer?.deleteMemberSlice,
   );
 
-  const { heading = Labels.common.tier1, tierId } = route.params as {
+  const {
+    heading = Labels.common.tier1,
+    tierId,
+    isPrivet = false,
+  } = route.params as {
     heading: string;
     tierId: string | number;
+    isPrivet?: boolean;
   };
 
   const { loading: inviteLoading } = useGameInvite();
@@ -68,11 +74,6 @@ const ManageInvites = () => {
       },
     ]);
   }, [totalCountInvite, totalCountGroups]);
-  useEffect(() => {
-    if (deleteData?.success) {
-      //get Member list API call
-    }
-  }, [deleteData]);
   const handleClickTab = (item: { id: number }) => {
     setSelectedTab(item?.id);
   };
@@ -98,6 +99,7 @@ const ManageInvites = () => {
             theme={theme}
             heading={heading}
             tierId={tierId}
+            deleteData={deleteData}
           />
         );
       case String(CountInt.count2):
@@ -140,6 +142,17 @@ const ManageInvites = () => {
           </View>
           {renderScreen()}
         </View>
+        {!isPrivet ? (
+          <View style={styles.continueButtonWrapper}>
+            <Button
+              style={styles.continueButton}
+              role={ButtonRole.primary}
+              color={theme.colors.textActive}
+              onPress={() => {}}
+              title={'Labels.onboarding.continue'}
+            />
+          </View>
+        ) : null}
       </KeyboardAvoidingView>
     </CommonSafeAreaView>
   );

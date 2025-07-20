@@ -3,7 +3,7 @@ import Text from '@components/Text';
 import { Fonts, FontSizes, Opacity } from '@constants/common';
 import React from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
-import { pickleballUserStyles } from './style';
+import { groupListStyles, pickleballUserStyles } from './style';
 import { PickleBallUserProps } from './types';
 import { VerticalDotsIcon } from '@assets/images';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -24,6 +24,8 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
   isManageInvites = false,
   isShowCheck = true,
   handleThreeDotPress,
+  playerCount,
+  isSelectedTab = false,
   ...props
 }) => {
   const ratingsText = `D: ${ratingDoubles ? fixUserDuprRating(Number(ratingDoubles)?.toFixed(1)) : '-'}  S: ${ratingSingles ? fixUserDuprRating(Number(ratingSingles).toFixed(1)) : '-'}  SS: ${ratingSkinnySingles ? fixUserDuprRating(Number(ratingSkinnySingles).toFixed(1)) : '-'}`;
@@ -51,12 +53,22 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
               style={pickleballUserStyles.cityDetail}
             />
           )}
-          <Text
-            content={ratingsText}
-            fontFamily={Fonts.workSansRegular}
-            fontSize={FontSizes.fontSmall4}
-            style={pickleballUserStyles.rattingText}
-          />
+
+          {isSelectedTab ? (
+            <Text
+              content={`${playerCount} players`}
+              fontSize={FontSizes.fontSmall4}
+              fontFamily={Fonts.interRegular}
+              style={groupListStyles.groupName}
+            />
+          ) : (
+            <Text
+              content={ratingsText}
+              fontFamily={Fonts.workSansRegular}
+              fontSize={FontSizes.fontSmall4}
+              style={pickleballUserStyles.rattingText}
+            />
+          )}
         </View>
       </TouchableOpacity>
 

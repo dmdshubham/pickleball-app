@@ -51,4 +51,10 @@ export const createMyGamesStyles = (
       paddingBottom: rh(Spacing.large2),
       paddingHorizontal: Spacing.medium4,
     },
+    checkBox: {
+      marginHorizontal: Spacing.medium4,
+      marginBottom: Spacing.medium4,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
   });
