@@ -54,6 +54,8 @@ const GameTier = ({ route }) => {
         tierNumber: tierNumber,
       }),
       tierId: tierNumber,
+      isPrivet: true,  // Only come to this screen from private game
+      gameId: route?.params?.gameId,
     });
   };
   const handleInviteTime = (tierNumber: string) => {

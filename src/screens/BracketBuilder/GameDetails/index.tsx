@@ -788,6 +788,8 @@ const GameDetails = () => {
                               initialTab: screens.INVITE_FRIENDS_TAB,
                               heading: '',
                               tierId: CountInt.count1,  // Tier id 1
+                              routeFrom: screens.GAME_DETAILS,
+                              gameId: pickupGameInfo?.uuid,
                             });
                           }
                         }}
