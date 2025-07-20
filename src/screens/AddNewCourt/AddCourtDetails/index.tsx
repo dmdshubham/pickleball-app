@@ -36,7 +36,7 @@ import React, {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LayoutAnimation, Pressable, ScrollView, View } from 'react-native';
+import { KeyboardAvoidingView, LayoutAnimation, Pressable, ScrollView, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import {
   clubOrCourtData,
@@ -65,6 +65,7 @@ import {
 } from 'react-native-google-places-autocomplete';
 import { findCountryByTitle } from '../utils';
 import { AddCourtDetailsProps, CourtDetails } from './Types';
+import { isiOS } from '@constants/platform';
 
 const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   onDetailsChange,
@@ -384,10 +385,20 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
     googlePlacesRef.current?.blur();
     setInputValue('');
   };
+const scrollRef = useRef<ScrollView>(null);
 
   return (
+    <KeyboardAvoidingView
+  style={{ flex: 1 }}
+  behavior={isiOS ? 'padding' : undefined}
+  keyboardVerticalOffset={isiOS ? 10 : 0}>
     <View style={styles.container}>
       <ScrollView
+          contentContainerStyle={{ flexGrow: 1 }}
+    keyboardShouldPersistTaps="handled"
+onContentSizeChange={() => {
+      scrollRef?.current?.scrollToEnd({ animated: true });
+    }}
         ref={scrollViewRef}
         style={styles.scrollStyle}
         showsVerticalScrollIndicator={false}>
@@ -830,7 +841,9 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         </View>
       </CommonAlertModal>
     </View>
+    </KeyboardAvoidingView>
   );
 };
 
 export default AddCourtDetails;
+
