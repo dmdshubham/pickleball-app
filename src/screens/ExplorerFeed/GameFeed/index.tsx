@@ -206,7 +206,7 @@ const GameFeed = () => {
       navigate(SCRAMBLE_BASIC_INFO, {
         isEdit: false,
         gameFormatId: '',
-        routeFrom: '',
+        routeFrom: Labels.exploreScreen.nearByGames,
         bracket_format_id: CountInt.count4,
       });
     }
