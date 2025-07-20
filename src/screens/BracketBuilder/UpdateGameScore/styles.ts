@@ -80,4 +80,7 @@ export const createUpdateScoreStyles = (
     transparentButtonTitleStyle: {
       textAlign: Alignment.center,
     },
+    cancelStyle: {
+      color: theme.colors.text,
+    },
   });

@@ -276,6 +276,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                   width={Percentages.percent48}
                   role={ButtonRole.transparentContainerYellow}
                   title="Buttons.CANCEL"
+                  titleStyle={updateScoreStyles.cancelStyle}
                 />
                 <Button
                   disabled={isButtonDisabled}

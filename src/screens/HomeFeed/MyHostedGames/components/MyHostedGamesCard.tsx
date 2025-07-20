@@ -18,6 +18,7 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
   notPlayingCount = 0,
   waitlistCount = 0,
   noReplyCount = 0,
+  gameDayId,
 }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -26,6 +27,8 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
   const openGameDetails = () => {
     navigate(GAME_DETAILS, {
       gameId: uuid,
+      isOrganizer: true,
+      gameDayId: gameDayId,
     });
   };
 
