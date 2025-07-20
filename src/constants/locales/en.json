@@ -1060,7 +1060,8 @@
       "maxPlayersOnList": "Max players on playing list",
       "StopAutomationPriorDesc": "How many hours and minutes do you want to STOP automatically moving players from the wait list to the playing list prior to start time.",
       "gameInfoText": "Event details appear below your invitation. Information added here will not show on the actual invitation.",
-      "editTierInfo": "Select the number of hours and minutes before game time starts that Tier 2 players get an invite. Tier 2 players will only get an automated invitation if there are open spots in the Playing list."
+      "editTierInfo": "Select the number of hours and minutes before game time starts that Tier 2 players get an invite. Tier 2 players will only get an automated invitation if there are open spots in the Playing list.",
+      "showOnlyHostedGames": "Show Only Hosted Games"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",

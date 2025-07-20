@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { FlatList, View, RefreshControl } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { FlatList, View, RefreshControl, Pressable } from 'react-native';
 import moment from 'moment';
 import Text from '@components/Text';
 import Header from '@components/Header';
@@ -75,6 +75,7 @@ import { checkIcon } from './common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createMyGamesStyles } from './styles';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
+import CheckBox from '@screens/HomeFeed/YourProfile/PersonalDetails/checkBox';
 
 interface GameDayItemProps {
   uuid: string;
@@ -161,7 +162,7 @@ const MyGames = () => {
     useState<GameDayStatusInfoProps>();
   const { lookupTimezone, getTimeZones } = useLookupTimezones();
   const isShowhostedGames = route?.params?.showHostedGames || false;
-
+  const [isHosted, setIsHosted] = useState(isShowhostedGames ?? false);
   const {
     myPickupGames,
     loading,
@@ -170,6 +171,7 @@ const MyGames = () => {
     hasMoreData,
     page,
     fetchMyGames,
+    handleHostedGames,
   } = useGetMyPickupGames(isShowhostedGames);
   useEffect(() => {
     getTimeZones();
@@ -456,7 +458,7 @@ const MyGames = () => {
               selected={selectedTab === BracketBuilderEnum.MY_GAMES}
               title={BracketBuilderEnum.MY_GAMES}
               count={
-                isShowhostedGames
+                isHosted
                   ? myPickupGames?.data.length
                   : myPickupGames?.total_count
               }
@@ -504,6 +506,19 @@ const MyGames = () => {
               />
             </View>
           ) : null}
+          <View
+            style={styles.checkBox}>
+          
+            <CheckBox
+              content={'Labels.scramble.showOnlyHostedGames'}
+              editProfile={true}
+              isChecked={isHosted}
+              setIsChecked={val => {
+                handleHostedGames(val, selectedGameTab)
+                setIsHosted(val)}
+              }
+            />
+          </View>
           {selectedTab === BracketBuilderEnum.MY_GAMES ? (
             <FlatList
               ref={flatListRef}

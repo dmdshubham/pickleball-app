@@ -12,7 +12,7 @@ const useGetMyPickupGames = (isShowhostedGames: boolean) => {
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
   const [page, setPage] = useState<number>(CountInt.count1);
   const [hasMoreData, setHasMoreData] = useState<boolean>(false);
-
+  const [isOrganized, setIsOrganized] = useState(false);
   const fetchMyGames = async (
     currentPage: number,
     gameListType: string,
@@ -23,7 +23,7 @@ const useGetMyPickupGames = (isShowhostedGames: boolean) => {
     try {
       const response = await getMyPickupGameCall(currentPage, gameListType);
       const isFirstPage = currentPage === CountInt.count1;
-      if (isShowhostedGames) {
+      if (isShowhostedGames || isOrganized) {
         const filteredData = response.data.filter(item => item?.is_organizer);
 
         setMyPickupGames(prevData => ({
@@ -35,7 +35,7 @@ const useGetMyPickupGames = (isShowhostedGames: boolean) => {
       } else {
         setMyPickupGames(prevData => ({
           ...response,
-          data: isFirstPage
+          data: 1
             ? response?.data
             : [...(prevData?.data || []), ...response?.data],
         }));
@@ -56,6 +56,10 @@ const useGetMyPickupGames = (isShowhostedGames: boolean) => {
       setPage(prevPage => prevPage + CountInt.count1);
     }
   };
+  const handleHostedGames = (isHosted, selectedGameTab) => {
+    setIsOrganized(isHosted);
+    fetchMyGames(page, selectedGameTab);
+  };
 
   return {
     myPickupGames,
@@ -65,6 +69,7 @@ const useGetMyPickupGames = (isShowhostedGames: boolean) => {
     hasMoreData,
     page,
     fetchMyGames,
+    handleHostedGames,
   };
 };
 
