@@ -28,7 +28,7 @@ import {
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { goBack, pop, replace } from '@utils/navUtils';
+import { goBack, navigate, replace } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
   futureYears,
@@ -43,7 +43,7 @@ import {
   GAME_TIER,
   INVITE_FRIENDS_TAB,
   MANAGE_INVITES,
-  MY_GAMES,
+  EXPLORE_FEED,
 } from '@constants/screens';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
@@ -89,6 +89,7 @@ import {
 import globalStyles from '@styles/globalStyles';
 import { isiOS } from '@constants/platform';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
+import { Labels } from '@constants/labels';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -396,6 +397,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       editPickupGame(editGameData, gameId);
     }
   };
+
+  const onCancelPress = () => {
+    if(routeFromName === Labels.exploreScreen.nearByGames){
+      navigate(EXPLORE_FEED, {
+        tabName: Labels.exploreScreen.Games,
+      });
+    }
+    else{
+      goBack()
+    }
+  }
 
   const resetAllTheState = async () => {
     setEventName(moment().format(DateFormat.MMM_DD_YYYY));
@@ -866,7 +878,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             backTitle={'Buttons.CANCEL'}
             nextTitle={isEdit ? 'Buttons.SAVE' : 'Buttons.CONTINUE'}
             role={checkNextButton()}
-            onBackPress={() => goBack()}
+            onBackPress={onCancelPress}
             onNextPress={() =>
               onClickNext(
                 isEdit ? BracketBuilderEnum.EDIT : BracketBuilderEnum.NEW_GAME,
