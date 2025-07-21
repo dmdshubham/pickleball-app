@@ -587,7 +587,8 @@ const GameDetails = () => {
             !isGameDayStarted &&
             !isGameOptInOrCreated &&
             !isGameDayCompleted &&
-            !isPastGameDay
+            !isPastGameDay && 
+             isGameCreated
           }
         />
       );
