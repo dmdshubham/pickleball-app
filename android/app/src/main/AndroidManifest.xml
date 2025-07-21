@@ -50,13 +50,20 @@ xmlns:tools="http://schemas.android.com/tools">
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" android:host="pickleball.go.link" />
-                <data android:scheme="https" android:host="pickleball.go.link" />
-            </intent-filter>
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="http" android:host="pickleball.go.link" />
+            <data android:scheme="https" android:host="pickleball.go.link" />
+        </intent-filter>
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="http" android:host="pbgmio.dev" />
+            <data android:scheme="https" android:host="pbgmio.dev" />
+        </intent-filter>
       </activity>
       <service
         android:name="com.pusher.pushnotifications.fcm.MessagingService"
