@@ -568,7 +568,7 @@ const PickupCreatedGames = () => {
   ]);
 
   return (
-    <CommonSafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       {isLoading || !filterRoundRobinTabs ? (
         <ActivityIndicatorComponent
           visible={isLoading || !filterRoundRobinTabs}
