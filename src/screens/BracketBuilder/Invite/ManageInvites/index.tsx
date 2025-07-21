@@ -29,6 +29,7 @@ import { RootState } from '@redux/store';
 import { getGetInvitedList } from './hooks/getGetInvitedList';
 import { getGetGroupsList } from './hooks/getGetGroupsList';
 import Button from '@components/Button';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 
 const ManageInvites = () => {
   const route = useRoute();
@@ -53,13 +54,20 @@ const ManageInvites = () => {
     heading = Labels.common.tier1,
     tierId,
     isPrivet = false,
+    routeFrom = '',
   } = route.params as {
     heading: string;
     tierId: string | number;
     isPrivet?: boolean;
+    routeFrom?: string;
   };
 
   const { loading: inviteLoading } = useGameInvite();
+  const { pickupGameData, getPickupGameData } = useGetPickupGameDetails();
+  useEffect(() => {
+    getPickupGameData(route?.params?.gameId);
+  }, []);
+
   useEffect(() => {
     setChipsData([
       {
@@ -83,6 +91,22 @@ const ManageInvites = () => {
       heading: heading,
       tierId: tierId,
     });
+  };
+
+  const handleContinue = () => {
+    if(isPrivet || routeFrom === screens.GAME_DETAILS){
+      goBack();
+    }
+    else{
+      push(screens.INVITE_SUCCESS, {
+        gameId: route?.params?.gameId,
+        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
+          ? pickupGameData?.upcoming_game_days?.[0]?.uuid
+          : pickupGameData?.past_game_days?.[0]?.uuid,
+        categoryId: pickupGameData?.pickup_game?.category_id,
+        organizer: true,
+      });
+    }
   };
 
   const renderScreen = () => {
@@ -142,17 +166,15 @@ const ManageInvites = () => {
           </View>
           {renderScreen()}
         </View>
-        {!isPrivet ? (
-          <View style={styles.continueButtonWrapper}>
-            <Button
-              style={styles.continueButton}
-              role={ButtonRole.primary}
-              color={theme.colors.textActive}
-              onPress={() => {}}
-              title={'Labels.onboarding.continue'}
-            />
-          </View>
-        ) : null}
+        <View style={styles.continueButtonWrapper}>
+          <Button
+            style={styles.continueButton}
+            role={ButtonRole.primary}
+            color={theme.colors.textActive}
+            onPress={handleContinue}
+            title={'Labels.onboarding.continue'}
+          />
+        </View>
       </KeyboardAvoidingView>
     </CommonSafeAreaView>
   );
