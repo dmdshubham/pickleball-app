@@ -27,6 +27,7 @@ import { convertSeconds } from '@utils/commonUtils';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { CommonActions } from '@react-navigation/native';
+import { intiveTier1 } from './reducers/intiveTierSlice';
 
 const GameTier = ({ route }) => {
   const { theme } = useTheme();
@@ -66,6 +67,7 @@ const GameTier = ({ route }) => {
     });
   };
   const handleContinue = () => {
+    dispatch(intiveTier1(route?.params?.gameId));
     if (route?.params?.isShowSuccessScreen) {
       navigation.setParams({ isShowSuccessScreen: false });
       push(screens.INVITE_SUCCESS, {
