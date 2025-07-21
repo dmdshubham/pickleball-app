@@ -1,21 +1,15 @@
-import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { Buttons } from '@constants/labels';
-import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { setActivePlayerTypeIndex } from '@redux/reducers/inviteToGameSlice';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { goBack, replace } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
-import { useDispatch } from 'react-redux';
 import { ArrowLeft, ArrowRight } from '../../../../assets/images';
 import Button from '../../../../components/Button';
 import Text from '../../../../components/Text';
 import {
   ButtonRole,
   Color,
-  CountInt,
   Fonts,
   FontSizes,
   FontWeight,
@@ -24,13 +18,10 @@ import {
 import * as screens from '../../../../constants/screens';
 import globalStyles from '../../../../styles/globalStyles';
 import { createStyles } from './styles';
-import { BracketBuilderEnum } from '@enums/ENUM';
 
 const InviteSuccess = ({ route }) => {
-  const userProps = useUserTrackingProps();
-  const dispatch = useDispatch();
   const handleViewGame = () => {
-    replace(screens.GAME_DETAILS, {
+    navigate(screens.GAME_DETAILS, {
       gameId: route?.params?.gameId,
       isOrganizer: true,
       gameDayId: route?.params?.gameDayId,
