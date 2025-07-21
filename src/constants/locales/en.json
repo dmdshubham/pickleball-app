@@ -1427,7 +1427,8 @@
     "locationSavedp2": "You can always edit details later.",
     "locationAlertTitle": "Location Saved! ",
     "validFutureDate": "Please select a valid date. The date must be today or a future date within one year.",
-    "invalidDate": "Please select a valid date."
+    "invalidDate": "Please select a valid date.",
+    "minimumPlayersRequired":"Minimum 4 players required"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

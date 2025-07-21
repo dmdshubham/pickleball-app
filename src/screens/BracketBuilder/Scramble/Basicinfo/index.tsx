@@ -316,6 +316,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         Durations.Intermidiate,
         ToastEnumType.modal,
       );
+    } else if (parseInt(maxPlayer) < CountInt.count4) {
+      return ShowGlobalToast(
+        'Alert.minimumPlayersRequired',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     }
 
     const data = {
@@ -399,15 +406,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   const onCancelPress = () => {
-    if(routeFromName === Labels.exploreScreen.nearByGames){
+    if (routeFromName === Labels.exploreScreen.nearByGames) {
       navigate(EXPLORE_FEED, {
         tabName: Labels.exploreScreen.Games,
       });
+    } else {
+      goBack();
     }
-    else{
-      goBack()
-    }
-  }
+  };
 
   const resetAllTheState = async () => {
     setEventName(moment().format(DateFormat.MMM_DD_YYYY));
