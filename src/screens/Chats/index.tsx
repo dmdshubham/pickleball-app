@@ -1,5 +1,5 @@
 import React from 'react';
-import { SafeAreaView, StatusBar, TouchableOpacity, View } from 'react-native';
+import { StatusBar, TouchableOpacity, View } from 'react-native';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import { goBack, navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
@@ -11,12 +11,13 @@ import { RightArrow } from '@assets/images';
 import ClubsChatIcon from '@assets/images/clubsChatIcon';
 import { DirectChatIcon } from '@assets/images/directChatIcon';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ChatFeed = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   return (
-    <SafeAreaView style={styles.safeAreaContianer}>
+    <CommonSafeAreaView>
       <StatusBar backgroundColor={Color.chineseBlack} />
       <View style={styles.container}>
         <View style={styles.chatHeaderWrapper}>
@@ -68,7 +69,7 @@ const ChatFeed = () => {
 
         {/* <ChatTopTabs /> */}
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

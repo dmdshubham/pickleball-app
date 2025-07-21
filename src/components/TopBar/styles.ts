@@ -23,7 +23,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignItems: Alignment.center,
       paddingLeft: Spacing.medium4,
       paddingRight: Spacing.medium4,
-      paddingVertical: Spacing.medium1,
+      paddingBottom: Spacing.medium1,
       opacity: Opacity.opacity9,
     },
     availabilityTxt: {

@@ -4,7 +4,7 @@ import { courtTabId, TabId } from '@screens/BracketBuilder/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { goBack, navigate } from '@utils/navUtils';
 import { useEffect, useState } from 'react';
-import { BackHandler, SafeAreaView, Share, View } from 'react-native';
+import { BackHandler, Share, View } from 'react-native';
 import {
   CourtDetailLink,
   tabsForCourtInfo,
@@ -39,6 +39,7 @@ import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 import { t } from 'i18next';
 import { isAndroid } from '@constants/platform';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
@@ -203,7 +204,7 @@ const CourtsInfo = () => {
   }, []);
 
   return (
-    <SafeAreaView style={styles.mainContainer}>
+    <CommonSafeAreaView>
       <Header
         goBack={handleBack}
         title={'Buttons.BACK'}
@@ -242,7 +243,7 @@ const CourtsInfo = () => {
         />
       </View>
       {renderTabContent()}
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

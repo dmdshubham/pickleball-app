@@ -49,7 +49,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   KeyboardAvoidingView,
-  SafeAreaView,
   ScrollView,
   TextInput,
   TouchableOpacity,
@@ -62,6 +61,7 @@ import { maxGameNumber } from '../../../data/DummyDataList';
 import DateMonthComponent from '../components/DateMonthComponent';
 import { styles } from './styles';
 import { CreateGamesParamsProps } from './types';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const CreateNewGame = ({ route }) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -368,7 +368,7 @@ const CreateNewGame = ({ route }) => {
         {loading ? (
           <ActivityIndicatorComponent visible={loading} />
         ) : (
-          <SafeAreaView style={globalStyles.flex1}>
+          <CommonSafeAreaView>
             <ScrollView
               contentContainerStyle={globalStyles.flexGrow}
               keyboardShouldPersistTaps={KeyboardPersistTapsEnum.HANDLED}
@@ -526,7 +526,7 @@ const CreateNewGame = ({ route }) => {
                 onNextPress={onNextPress}
               />
             </View>
-          </SafeAreaView>
+          </CommonSafeAreaView>
         )}
       </View>
     </KeyboardAvoidingView>
