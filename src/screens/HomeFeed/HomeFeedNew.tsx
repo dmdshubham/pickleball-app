@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { RefreshControl, ScrollView, View } from 'react-native';
+import { RefreshControl, ScrollView, StatusBar, View } from 'react-native';
 import { createStyles } from './styles';
 import TopBar from '@components/TopBar';
 import { navigate } from '@utils/navUtils';
@@ -298,6 +298,8 @@ const HomeFeedNew = () => {
         );
     }
   };
+
+  console.log("Statusbar", StatusBar.currentHeight);
 
   return (
     <CommonSafeAreaView>

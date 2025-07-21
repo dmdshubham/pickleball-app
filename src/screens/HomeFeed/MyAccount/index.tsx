@@ -1,5 +1,5 @@
 import { useCallback, useState, useEffect } from 'react';
-import { FlatList, SafeAreaView, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import Superwall from '@superwall/react-native-superwall';
 import { Logout } from '@assets/images';
 import Text from '@components/Text';
@@ -26,6 +26,7 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import Header from '@components/Header';
 import { finalVersion } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const MyAccount = () => {
   const { t } = useTranslation();
@@ -119,8 +120,7 @@ const MyAccount = () => {
   }, []);
 
   return (
-    <View style={styles.safeArea}>
-      <SafeAreaView />
+    <CommonSafeAreaView>
       <Header
         goBack={() => goBack()}
         title={t('Buttons.BACK')}
@@ -156,7 +156,7 @@ const MyAccount = () => {
           onPressTransparentButton={() => setLogoutModalVisible(false)}
         />
       </View>
-    </View>
+    </CommonSafeAreaView>
   );
 };
 

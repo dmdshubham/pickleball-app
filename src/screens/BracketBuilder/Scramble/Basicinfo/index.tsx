@@ -3,7 +3,6 @@ import {
   View,
   ScrollView,
   TouchableOpacity,
-  SafeAreaView,
   KeyboardAvoidingView,
 } from 'react-native';
 import {
@@ -90,6 +89,7 @@ import globalStyles from '@styles/globalStyles';
 import { isiOS } from '@constants/platform';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 import { Labels } from '@constants/labels';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -521,7 +521,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={loading || editLoading} />
       <View style={styles.container}>
         <KeyboardAvoidingView
@@ -927,7 +927,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           />
         </View>
       </CustomBottomSheet>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

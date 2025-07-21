@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
   View,
-  SafeAreaView,
   PermissionsAndroid,
   Platform,
   FlatList,
@@ -16,6 +15,7 @@ import useUpdateContacts from '@redux/hooks/useUpdateContacts';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { DefaultUserImg } from '@assets/images';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const FindContacts = ({}) => {
   const { t } = useTranslation();
@@ -75,7 +75,7 @@ const FindContacts = ({}) => {
   };
 
   return (
-    <SafeAreaView style={[globalStyles.flex1, styles.mainContainer]}>
+    <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
         <FlatList
@@ -112,7 +112,7 @@ const FindContacts = ({}) => {
           )}
         />
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

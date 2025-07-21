@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, ScrollView, SafeAreaView } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import {
   ButtonRole,
   CountInt,
@@ -30,6 +30,7 @@ import {
   ORGANIZE_PLAY_SETTING,
   PICKUP_CREATED_GAMES,
 } from '@constants/screens';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const OrganizePlaySetting = ({}) => {
   const { t } = useTranslation();
@@ -135,7 +136,7 @@ const OrganizePlaySetting = ({}) => {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
         <ScrollView
@@ -251,7 +252,7 @@ const OrganizePlaySetting = ({}) => {
           />
         </View>
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 
