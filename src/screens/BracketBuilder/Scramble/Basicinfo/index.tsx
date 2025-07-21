@@ -367,6 +367,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             heading: '',
             tierId: CountInt.count1,
             isPrivet: isPrivet,
+            gameId: response?.data?.results?.pickup_game?.uuid,
           });
         }
       }
