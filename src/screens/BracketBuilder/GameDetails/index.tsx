@@ -167,7 +167,7 @@ const GameDetails = () => {
     useState<PickupGamePlayerListProps>();
   const [playerListLoading, setPlayerListLoading] = useState<boolean>(false);
   const [selectedPlayerListTab, setSelectedPlayerListTab] = useState<string>(
-    BracketBuilderEnum.PLAYING,
+    updateStatusApiEnum.playing,
   );
   const [showDetailsModal, setShowDetailsModal] = useState<boolean>(false);
   const { lookupTimezone } = useLookupTimezones();
@@ -177,7 +177,7 @@ const GameDetails = () => {
 
   useEffect(() => {
     if (gameDayId && gameId) {
-      _handleSingleGameDayDetails(gameDayId, gameId);
+      _handleSingleGameDayDetails(gameDayId, gameId, false);
       _handleGamePlayerCount(gameDayId);
     }
   }, [gameDayId, gameId, isFocused]);
@@ -199,7 +199,7 @@ const GameDetails = () => {
   }, [selectedPlayerListTab, isFocused, currentGameDay?.UUID]);
 
   const _handleSingleGameDayDetails = useCallback(
-    (game_Day_Id: string, gameId: string) => {
+    (game_Day_Id: string, gameId: string, isTriggerApi?: boolean) => {
       setIsLoading(true);
       dispatch(
         getSingleGameDayDetails({
@@ -216,11 +216,13 @@ const GameDetails = () => {
         .finally(() => {
           setIsLoading(false);
           _handleGamePlayerCount(game_Day_Id);
-          _handleGamePlayerList(
-            game_Day_Id,
-            selectedPlayerListTab,
-            CountInt.count1,
-          );
+          if (isTriggerApi) {
+            _handleGamePlayerList(
+              game_Day_Id,
+              selectedPlayerListTab,
+              CountInt.count1,
+            );
+          }
         });
     },
     [dispatch, selectedPlayerListTab],
@@ -358,6 +360,7 @@ const GameDetails = () => {
       _handleSingleGameDayDetails(
         allGameDays[newIndex].uuid,
         pickupGameInfo?.uuid,
+        true
       );
     }
   };
@@ -420,7 +423,7 @@ const GameDetails = () => {
       )
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
-            _handleSingleGameDayDetails(gameDayId, pickupGameInfo?.uuid);
+            _handleSingleGameDayDetails(gameDayId, pickupGameInfo?.uuid, true);
             _handlePickupGameInfo(pickupGameInfo?.uuid, false);
             getPickupGameInvitations(
               pickupGameInfo?.uuid,
@@ -473,6 +476,7 @@ const GameDetails = () => {
                 _handleSingleGameDayDetails(
                   currentGameDay?.UUID,
                   pickupGameInfo?.uuid,
+                  true
                 );
                 _handleGamePlayerCount(currentGameDay?.UUID);
                 _handleGamePlayerList(
@@ -592,10 +596,11 @@ const GameDetails = () => {
 
   const onRefresh = () => {
     setRefreshing(true);
-    _handlePickupGameInfo(gameId, true);
-    _handleSingleGameDayDetails(gameDayId, gameId);
-    _handleGamePlayerCount(gameDayId);
-    _handleGamePlayerList(gameDayId, selectedPlayerListTab, CountInt.count1);
+    setSelectedPlayerListTab(updateStatusApiEnum.playing);
+    setTimeout(() => {
+      _handlePickupGameInfo(gameId, true);
+      _handleSingleGameDayDetails(gameDayId, gameId, false);
+    }, Timeout.timeout1Sec);
   };
 
   const _handleGameShareClick = async () => {
@@ -657,6 +662,10 @@ const GameDetails = () => {
   const filteredAbsoluteOptions = gameDetailsAbsoluteOptions.filter(val =>
     isEditEnabled ? t(val.title) !== BracketBuilderEnum.EDIT : val,
   );
+
+  const showAddPlayerButton = pickupGameInfo?.set_private
+    ? true
+    : isAdminOrganizer;
 
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
@@ -801,7 +810,7 @@ const GameDetails = () => {
                   )}
                   {isShowButtons && (
                     <View style={GameInfoStyles.rowButtonContainer}>
-                      {!pickupGameInfo?.set_private && isAdminOrganizer && (
+                      {showAddPlayerButton && (
                         <Button
                           onPress={() => {
                             if (pickupGameInfo?.set_private) {
