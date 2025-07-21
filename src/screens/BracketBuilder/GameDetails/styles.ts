@@ -17,6 +17,7 @@ import {
   windowWidth,
   zIndex,
 } from '@constants/common';
+import { isiOS } from '@constants/platform';
 import { Overflow } from '@enums/ENUM';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { rh, rw } from '@utils/commonUtils';
@@ -297,7 +298,7 @@ export const createGameInfoStyles = (
     },
     absoluteOptions: {
       right: rw(Spacing.large1),
-      top: rw(Spacing.spacing90),
+      top: isiOS ? rw(Spacing.spacing90) : rw(Spacing.xxxLarge4),
       width: rw(Width.width180),
     },
     addButtonTitleStyle: {
