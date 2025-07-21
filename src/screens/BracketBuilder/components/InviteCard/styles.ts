@@ -5,6 +5,7 @@ import {
   Color,
   Dimension,
   FlexDirection,
+  Percentages,
   Spacing,
 } from '@constants/common';
 import { DarkTheme } from '@react-navigation/native';
@@ -70,5 +71,9 @@ export const createInviteStyles = (
       backgroundColor: Color.transparent,
       borderWidth: BorderWidth.small1,
       borderColor: Color.iris,
+    },
+    locationName: {
+      marginLeft: Spacing.small3,
+      width: Percentages.percent85,
     },
   });

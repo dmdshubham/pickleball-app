@@ -114,4 +114,8 @@ export const createGameCardStyles = (
     marginLeftMedium2: {
       marginLeft: Spacing.medium2,
     },
+    locationName: {
+      marginLeft: Spacing.small3,
+      width: Percentages.percent85,
+    },
   });

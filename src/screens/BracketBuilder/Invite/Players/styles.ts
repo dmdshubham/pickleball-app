@@ -124,6 +124,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       padding: rw(Spacing.medium4),
       borderRadius: BorderRadius.medium4,
     },
+    alignSelfCenter: {
+      alignSelf: Alignment.center,
+    },
     manualInvite: {
       marginTop: Spacing.medium4,
     },
