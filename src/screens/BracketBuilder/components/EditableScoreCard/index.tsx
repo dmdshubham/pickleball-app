@@ -387,7 +387,7 @@ const EditableScoreCard = React.forwardRef(
                   activeOpacity={Opacity.opacity6}>
                   {!matchesScoreCard ? (
                     <DeleteTrashIcon
-                      pathFill={theme.colors.iconColor}
+                      pathFill={theme.colors.primary}
                       width={rw(IconSize.large2)}
                       height={rw(IconSize.large2)}
                     />

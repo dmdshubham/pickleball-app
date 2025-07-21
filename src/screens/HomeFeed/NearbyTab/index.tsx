@@ -4,12 +4,12 @@ import { styles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useLocationPermission from '@hooks/useLocationPermission';
-import { calculateRadiusInMeter, getCurrentPosition } from '@utils/commonUtils';
+import { calculateRadiusInMeter, getCurrentPosition, getStatusNameById } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
 import { EVENTS_TOURNEY } from '@constants/screens';
 import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
-import { Affirmatives, BracketBuilderEnum, PaddleCards } from '@enums/ENUM';
+import { Affirmatives, AuthRoles, BracketBuilderEnum, PaddleCards } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
 import { CountInt, Keys, pickupGameViewType, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
@@ -30,7 +30,7 @@ import * as screens from '@constants/screens';
 import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
 import { Labels } from '@constants/labels';
-import { isGuestUser } from '@utils/authRoles';
+import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
@@ -38,6 +38,13 @@ import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 import globalStyles from '@styles/globalStyles';
 import FreeGameView from '../UpcomingGames/CreateNewGameView';
 import AdView from '@components/AdView';
+import TopBar from '@components/TopBar';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
+import * as screen from '@constants/screens';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const NearbyTab = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -70,6 +77,15 @@ const NearbyTab = () => {
   const { customerInfo } = useRevenueCatHook();
   const activeSubscriptions = customerInfo?.activeSubscriptions || [];
   const isSubscribed = activeSubscriptions.length > 0;
+  const status = useSelector(
+    (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
+  );
+  const { userData } = useSelector(
+      (state: RootState) => state?.reducer?.getUserDetails,
+    );
+  const [userStatus, setUserStatus] = useState<string>('');
+  const userProps = useUserTrackingProps();
+  const role = useUserRole();
 
   useFocusEffect(
     useCallback(() => {
@@ -92,6 +108,11 @@ const NearbyTab = () => {
       friendsLookingSliderValue,
     ]),
   );
+
+
+    useEffect(() => {
+      setUserStatus(getStatusNameById(status));
+    }, [status]);
 
   const { hasPermission } = useLocationPermission();
 
@@ -254,12 +275,61 @@ const NearbyTab = () => {
     }
   };
 
+  const _handleBellPress = () => {
+      if (checkSetStatus()) {
+        setShowGuestModal(true);
+      } else {
+        navigate(screen.NOTIFICATIONS);
+        amplitudeTrackEvent(amplitudeEvents.NOTIFICATIONS_CLICK, userProps, {
+          screenName: screen.NOTIFICATIONS,
+          status: status,
+        });
+      }
+    };
+  
+    const _handleChatPress = () => {
+      if (checkSetStatus()) {
+        setShowGuestModal(true);
+      } else {
+        navigate(screen.MESSAGE_FEED);
+      }
+    };
+
+    const checkSetStatus = () => {
+        return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
+      };
+
+      const navigateMyAccount = () => {
+          if (checkSetStatus()) {
+            setShowGuestModal(true);
+          } else {
+            navigate(screen.USER_PROFILE_NAVIGATOR, {
+              screen: screen.USER_PROFILE,
+              params: {
+                userId: userData?.uuid,
+                userStatus,
+              },
+            });
+          }
+          amplitudeTrackEvent(amplitudeEvents.USER_PROFILE, userProps, {
+            screenName: screen.USER_PROFILE,
+          });
+        };
+
   return (
     <ScrollView style={styles.container}>
       {loading ? (
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : (
         <>
+         <TopBar
+              title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
+              bellIconPress={_handleBellPress}
+              availabilityText={userStatus}
+              navigateToMyAccount={navigateMyAccount}
+              imageUrl={userData?.profile_image}
+              handleChatPress={_handleChatPress}
+            />
           <FreeGameView />
           <GameList />
           <View style={globalStyles.marginTop16} />

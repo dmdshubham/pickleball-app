@@ -12,7 +12,7 @@ import {
 } from '@react-navigation/native';
 import LookingToPlay from '@screens/HomeFeed/LookingToPlay';
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import Courts from './Courts';
 import FriendsFeed from './FriendsFeed';
 import { createStyles } from './styles';
@@ -31,6 +31,7 @@ import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters';
 import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -224,7 +225,7 @@ const ExploreFeed = ({ route }) => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <CommonSafeAreaView>
       {isSelectedOptionNotReady ? (
         <ActivityIndicatorComponent
           visible={isSelectedOptionNotReady}
@@ -241,7 +242,7 @@ const ExploreFeed = ({ route }) => {
           {renderTabContent()}
         </View>
       )}
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 export default ExploreFeed;

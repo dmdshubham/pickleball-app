@@ -77,8 +77,8 @@ const RecordYourGames = () => {
   const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
   );
-  const {theme} = useTheme()
-  const recordYourGameStyles  = createRecordYourGameStyles(theme)
+  const { theme } = useTheme();
+  const recordYourGameStyles = createRecordYourGameStyles(theme);
 
   const [showAddMatchAlert, setShowAddMatchAlert] = useState<boolean>(false);
   const [alertModalData, setAlertModalData] = useState<AlertModalDataTypes>({
@@ -607,11 +607,16 @@ const RecordYourGames = () => {
           buttonTitle="Labels.brackets.out"
           playerInfoStyle={recordYourGameStyles.outPlayerInfoStyle}
           playerRowContainer={recordYourGameStyles.outPlayerContainerStyle}
+          style={recordYourGameStyles.outPlayerStyles}
+          buttonColor={Color.tomatoRed}
+          backgroundColor={Color.lightRose}
         />
         <Text
-          fontSize={FontSizes.fontMedium5}
+          fontSize={FontSizes.fontMedium3}
+          fontFamily={Fonts.workSansSemiBold}
           style={recordYourGameStyles.willBeReplacedText}
           content={'Labels.brackets.willBeReplacedBy'}
+          lineHeight={Spacing.large3}
         />
         <PlayerStatusBadge
           profileUrl={newPlayerDetails?.profile_image ?? ''}
@@ -619,9 +624,12 @@ const RecordYourGames = () => {
           title={newPlayerName ?? 'Labels.brackets.unnamedSubstitution'}
           subTitle={`${getUserAddress(newPlayerDetails)}, ${newPlayerDetails?.phone}`}
           buttonTitle="Labels.brackets.in"
-          backgroundColor={Color.dimGray}
+          backgroundColor={Color.paleMintGreen}
           isBlankSubstitution={!newPlayerDetails}
-          ratings={`D: ${fixUserDuprRating(newPlayerDetails?.rating_doubles?.toFixed(CountInt.count3))} S: ${fixUserDuprRating(newPlayerDetails?.rating_singles?.toFixed(CountInt.count3))} SS: ${fixUserDuprRating(newPlayerDetails?.rating_skinny_singles?.toFixed(CountInt.count3))}`}
+          ratings={`D: ${fixUserDuprRating(newPlayerDetails?.rating_doubles)} S: ${fixUserDuprRating(newPlayerDetails?.rating_singles)} SS: ${fixUserDuprRating(newPlayerDetails?.rating_skinny_singles)}`}
+          address={`${newPlayerDetails?.city ? newPlayerDetails?.city + ', ' : ''}${[newPlayerDetails?.state_abbreviation, newPlayerDetails?.country_abbreviation].filter(Boolean).join(' ')}`}
+          style={recordYourGameStyles.inPlayerStyle}
+          buttonColor={Color.deepGreen}
         />
       </View>
     );
@@ -694,7 +702,9 @@ const RecordYourGames = () => {
                 width={Percentages.hundred}
                 onPress={_handleAddMatchButton}
                 title="Buttons.ADD_A_MATCH"
-                rightImageComponent={<PlusBlack color={theme.colors.background} />}
+                rightImageComponent={
+                  <PlusBlack color={theme.colors.background} />
+                }
                 titleStyle={recordYourGameStyles.addMatchButtonTextStyle}
                 style={recordYourGameStyles.addButtonStyle}
               />

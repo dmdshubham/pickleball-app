@@ -47,7 +47,6 @@ import { useTranslation } from 'react-i18next';
 import {
   ImageBackground,
   Pressable,
-  SafeAreaView,
   ScrollView,
   View,
 } from 'react-native';
@@ -63,6 +62,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
 const getRandomSVG = () => {
@@ -202,9 +202,9 @@ const CourtDetail = ({
   );
   if (isLoading) {
     return (
-      <SafeAreaView style={styles.mainContainer}>
+      <CommonSafeAreaView>
         <ActivityIndicatorComponent visible={isLoading} />
-      </SafeAreaView>
+      </CommonSafeAreaView>
     );
   }
 
@@ -334,7 +334,7 @@ const CourtDetail = ({
   );
 
   return (
-    <SafeAreaView style={styles.mainContainer}>
+    <CommonSafeAreaView>
       <ScrollView style={styles.container}>
         {courtDetails?.photos_videos?.[0]?.photo_link && (
           <ImageBackground
@@ -489,7 +489,7 @@ const CourtDetail = ({
           {renderAmenitiesSection()}
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

@@ -13,7 +13,9 @@ const EmptyListComponent = ({ text }: { text: string }) => {
 
   return (
     <View style={friendListStyles.listEmptyContainer}>
-      <NoInviteIcon />
+      <View style={friendListStyles.alignSelfCenter}>
+        <NoInviteIcon />
+      </View>
       <Text
         fontFamily={Fonts.workSansMedium}
         fontSize={rf(FontSizes.fontMedium1)}
