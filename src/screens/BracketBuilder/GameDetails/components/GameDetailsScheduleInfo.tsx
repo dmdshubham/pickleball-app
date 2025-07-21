@@ -61,6 +61,9 @@ import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import EmptyListComponent from '@screens/BracketBuilder/Invite/components/EmptyComponent';
+import { t } from 'i18next';
+
 interface GameDetailsScheduleInfoProps {
   gameDetails: GetPickupGameTypes | null;
   currentGameDayInfo?: GameDayTypeProps;
@@ -338,6 +341,13 @@ const GameDetailsScheduleInfo = ({
           keyExtractor={(_, index) => index.toString()}
           style={styles.playerListStyle}
           ItemSeparatorComponent={itemSeparatorComponent}
+          ListEmptyComponent={() => {
+            return (
+              <EmptyListComponent
+                text={`${t('Labels.brackets.noPlayersThisList')}`}
+              />
+            );
+          }}
           renderItem={({ item, index }) => {
             return (
               <GestureHandlerRootView>
