@@ -19,7 +19,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
   StyleSheet.create({
     alertText: {
       color: theme.colors.textActive,
-      fontFamily: Fonts.workSansSemiBold,
+      fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium3,
       lineHeight: Spacing.large3,
     },
