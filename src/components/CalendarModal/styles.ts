@@ -18,7 +18,7 @@ import { CalendarProps } from 'react-native-calendars';
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     calendarModal: {
-      backgroundColor: Color.transparentBlack80Percent,
+      backgroundColor: Color.rgbaBlack,
       height: Percentages.hundred,
       width: Percentages.hundred,
       paddingHorizontal: Spacing.large2,

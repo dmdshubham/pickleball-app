@@ -63,7 +63,7 @@ export const createRecordGameStyles = (
       justifyContent: Alignment.space_between,
       paddingVertical: Spacing.large3,
       paddingHorizontal: Spacing.medium4,
-      backgroundColor: Color.greyDark,
+      backgroundColor: theme.colors.locationBg,
       marginBottom: Spacing.large3,
       borderTopLeftRadius: BorderRadius.large2,
       borderTopRightRadius: BorderRadius.large2,

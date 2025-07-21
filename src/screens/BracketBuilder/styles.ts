@@ -841,7 +841,7 @@ export const createEditableScoreCardStyles = (
       marginBottom: Spacing.medium2,
     },
     textMargins: {
-      marginVertical: Spacing.medium2,
+      marginVertical: Spacing.large3,
     },
     placeHolderTextStyle: {
       fontSize: FontSizes.fontMedium1,
@@ -868,7 +868,6 @@ export const createPlayerSearchModalStyles = (
     },
     inputContainer: {
       width: Percentages.percent80,
-      justifyContent: Alignment.center,
       height: Height.height30,
     },
     userInfoContainer: {
@@ -916,6 +915,15 @@ export const createPlayerSearchModalStyles = (
     },
     safeAreaStyles: {
       flex: Flex.flex1,
+      paddingHorizontal: Spacing.small4,
+    },
+    headerTitle: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+      color: theme.colors.text,
+    },
+    headerContainer: {
+      backgroundColor: theme.colors.background,
     },
     subsPlayerStyle: {
       paddingRight: rw(Spacing.medium4),
@@ -927,6 +935,7 @@ export const createPlayerSearchModalStyles = (
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.interRegular,
       paddingVertical: Spacing.xxSmall,
+      color: theme.colors.text,
     },
     emptyListContainer: {
       paddingVertical: Spacing.large3,
@@ -1009,7 +1018,13 @@ export const createPlayerSearchModalStyles = (
       borderColor: theme.colors.borderLine,
       height: Spacing.xxxLarge3,
       alignItems: Alignment.center,
-      marginTop: Spacing.small3,
+      marginTop: Spacing.large3,
+      marginBottom: Spacing.medium4,
+    },
+    itemSeparatorStyle: {
+      height: Spacing.xSmall1,
+      width: Percentages.hundred,
+      backgroundColor: theme.colors.borderLine,
     },
   });
 

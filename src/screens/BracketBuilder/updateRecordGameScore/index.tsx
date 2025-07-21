@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  TouchableWithoutFeedback,
+  View,
+} from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Button from '@components/Button';
@@ -12,10 +17,11 @@ import {
   letterCount,
   Opacity,
   Percentages,
+  Spacing,
   Timeout,
   ToastEnumType,
 } from '@constants/common';
-import { Status } from '@enums/ENUM';
+import { BehaviourType, Status } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import { goBack } from '@utils/navUtils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -29,6 +35,7 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import { RecordGameMatchUpdateScoreParams } from '../types';
 import { useRecordGames } from '@redux/hooks/useRecordGames';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { isiOS } from '@constants/platform';
 
 type UpdateRecordMatchScoreRouteProp = RouteProp<
   RootStackParamList,
@@ -40,8 +47,8 @@ const UpdateRecordGameScore = () => {
   const route = useRoute<UpdateRecordMatchScoreRouteProp>();
   const { dispatch, updateRecordResultMatchScore } = useRecordGames();
   const { matchInfo, gameType } = route.params;
-  const {theme} = useTheme();
-  const styles = createRecordGameScoreStyles(theme)
+  const { theme } = useTheme();
+  const styles = createRecordGameScoreStyles(theme);
 
   const {
     getScoreFormatsList,
@@ -179,7 +186,10 @@ const UpdateRecordGameScore = () => {
       {isLoading ? (
         <ActivityIndicatorComponent visible={isLoading} />
       ) : (
-        <>
+        <KeyboardAvoidingView
+          style={[globalStyles.flex1, globalStyles.marginTop16]}
+          keyboardVerticalOffset={isiOS ? Spacing.xxSmall : Spacing.xxLarge3}
+          behavior={isiOS ? BehaviourType.PADDING : BehaviourType.HEIGHT}>
           <ActivityIndicatorComponent visible={loading} />
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
             <View style={globalStyles.flex1}>
@@ -208,7 +218,7 @@ const UpdateRecordGameScore = () => {
                   isUpdateScore={false}
                   style={styles.scoreCardStyle}
                   onScoreChange={score => setMatchScores(score)}
-                  showScoreFor
+                  showScoreFormat
                   matchResults={result => setResults(result)}
                 />
               </View>
@@ -219,12 +229,15 @@ const UpdateRecordGameScore = () => {
                   width={Percentages.percent48}
                   role={ButtonRole.transparentContainerYellow}
                   title="Buttons.CANCEL"
+                  color={theme.colors.text}
                 />
                 <Button
                   disabled={isButtonDisabled}
                   onPress={_handleSaveButton}
                   activeOpacity={Opacity.opacity7}
-                  role={isButtonDisabled ? ButtonRole.default : ButtonRole.primary}
+                  role={
+                    isButtonDisabled ? ButtonRole.default : ButtonRole.primary
+                  }
                   width={Percentages.percent48}
                   title="Buttons.SAVE"
                 />
@@ -273,7 +286,7 @@ const UpdateRecordGameScore = () => {
               />
             </View>
           </TouchableWithoutFeedback>
-        </>
+        </KeyboardAvoidingView>
       )}
     </CommonSafeAreaView>
   );
