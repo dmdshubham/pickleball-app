@@ -26,6 +26,9 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       borderColor: Color.dimGray,
       borderRadius: BorderRadius.medium2,
     },
+    inputSearchStyle:{
+      borderColor: theme.colors.dimGray,
+    },
     items: {
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
