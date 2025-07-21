@@ -233,7 +233,7 @@ const BracketCourtList = ({
   useFocusEffect(
     useCallback(() => {
       return () => {
-        (resetPoolGameDay(), ResetCreatePoolGameDay());
+        resetPoolGameDay(), ResetCreatePoolGameDay();
       };
     }, []),
   );
@@ -546,7 +546,11 @@ const BracketCourtList = ({
             <View style={[styles.toggleContainer, styles.marginTopLarge]}>
               <Text
                 style={styles.normalText}
-                content={'Labels.brackets.lockOtp'}
+                content={
+                  checkLockSwitch
+                    ? 'Labels.brackets.unlocakToStartOver'
+                    : 'Labels.brackets.lockOtp'
+                }
                 lineHeight={Spacing.large3}
               />
               <ToggleSwitch
