@@ -415,8 +415,10 @@ const MatchesList = ({
           buttonColor={Color.tomatoRed}
         />
         <Text
-          fontSize={rf(FontSizes.fontMedium5)}
+          fontSize={FontSizes.fontMedium3}
           style={createAndPlayStyles.willBeReplacedText}
+          lineHeight={Spacing.large3}
+          fontFamily={Fonts.workSansSemiBold}
           content={'Labels.brackets.willBeReplacedBy'}
         />
         <PlayerStatusBadge
@@ -431,6 +433,8 @@ const MatchesList = ({
           isBlankSubstitution={!inPlayerDetails}
           style={styles.inPlayerStyle}
           buttonColor={Color.deepGreen}
+          ratings={`D: ${inPlayerDetails?.rating_doubles} S: ${inPlayerDetails?.rating_singles} SS: ${inPlayerDetails?.rating_skinny_singles}`}
+          address={`${inPlayerDetails?.city ? inPlayerDetails?.city + ', ' : ''}${[inPlayerDetails?.state_abbreviation, inPlayerDetails?.country_abbreviation].filter(Boolean).join(' ')}`}
         />
       </View>
     );

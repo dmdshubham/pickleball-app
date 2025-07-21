@@ -1146,6 +1146,7 @@
       "poolMatchDescription": "Pool {{pool}}: {{player}} players, {{matches}} matches remaining",
       "matchesNotStarted": "Pools have not been created yet.",
       "groupCreatedClickToStart": "Pools have been created, click to start matches.",
+      "courtsCreatedClickToStart": "Courts have been created, click to start matches.",
       "gameCompleted": "Game Completed",
       "uncancelGame": "Uncancel game",
       "uncancelGameDes": "Are you sure you want to uncancel this game?",
