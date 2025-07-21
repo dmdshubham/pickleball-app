@@ -44,6 +44,7 @@ import {
   INVITE_FRIENDS_TAB,
   MANAGE_INVITES,
   EXPLORE_FEED,
+  GAME_DETAILS,
 } from '@constants/screens';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
@@ -182,7 +183,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   useEffect(() => {
     if (editGameResponse) {
       resetEditGameDetail();
-      goBack();
+      // goBack();
+      navigate(GAME_DETAILS, {
+        gameId: gameId,
+        isOrganizer:
+          editGameResponse?.results.organizer?.organizer_uuid ===
+          userData?.uuid,
+        gameDayId: editGameResponse?.results?.upcoming_game_days?.[
+          CountInt.count0
+        ]?.uuid
+          ? editGameResponse?.results?.upcoming_game_days?.[CountInt.count0]
+              ?.uuid
+          : editGameResponse?.results?.past_game_days?.[CountInt.count0]?.uuid,
+        categoryId: editGameResponse?.results?.pickup_game?.category_id,
+      });
     }
   }, [editGameResponse]);
 
