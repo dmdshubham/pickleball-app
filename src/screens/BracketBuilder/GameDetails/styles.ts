@@ -272,6 +272,7 @@ export const createGameInfoStyles = (
       fontFamily: Fonts.workSansMedium,
       lineHeight: Spacing.large2,
       fontSize: FontSizes.fontSmall4,
+      color: theme.colors.text,
     },
     organizePlayContainer: {
       marginTop: Spacing.medium4,

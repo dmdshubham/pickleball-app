@@ -1,6 +1,6 @@
 import RNCheckBox from '@components/Checkbox';
 import Text from '@components/Text';
-import { Fonts, FontSizes, Opacity } from '@constants/common';
+import { CountInt, Fonts, FontSizes, Opacity } from '@constants/common';
 import React from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import { groupListStyles, pickleballUserStyles } from './style';
@@ -44,7 +44,11 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
           />
         </View>
         <View style={pickleballUserStyles.userInfoContainer}>
-          <Text content={name} style={pickleballUserStyles.username} />
+          <Text
+            content={name}
+            style={pickleballUserStyles.username}
+            numberOfLines={CountInt.count1}
+          />
           {phone && <Text content={phone} fontSize={FontSizes.fontSmall4} />}
           {city && (
             <Text

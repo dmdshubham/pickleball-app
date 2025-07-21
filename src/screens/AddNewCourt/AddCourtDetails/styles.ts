@@ -277,5 +277,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     searchInputStyle:{
       color: theme.colors.text,
       fontSize: FontSizes.fontMedium1,
+    },
+    flex1:{
+      flex: Dimension.xxxxSmall2
     }
   });

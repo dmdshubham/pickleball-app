@@ -1103,8 +1103,18 @@ export function decodeJWTPayload(
   }
 }
 
-export const fixUserDuprRating = (rating: number) => {
-  return !rating ? Labels.myAccount.noRatingInShort : String(rating);
+export const fixUserDuprRating = (rating: number | string | undefined | null) => {
+  const numRating = Number(rating);
+  if (
+    rating === undefined ||
+    rating === null ||
+    rating === '' ||
+    isNaN(numRating) ||
+    numRating === CountInt.count0
+  ) {
+    return Labels.myAccount.noRatingInShort;
+  }
+  return numRating.toFixed(CountInt.count3);
 };
 
 // Return address - city, state_abb country_abb
