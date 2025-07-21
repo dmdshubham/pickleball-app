@@ -27,6 +27,7 @@ import { convertSeconds } from '@utils/commonUtils';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { CommonActions } from '@react-navigation/native';
+import { intiveTier1 } from './reducers/intiveTierSlice';
 
 const GameTier = ({ route }) => {
   const { theme } = useTheme();
@@ -74,6 +75,7 @@ const GameTier = ({ route }) => {
         categoryId: pickupGameData?.pickup_game?.category_id,
         organizer: true,
       });
+      dispatch(intiveTier1(route?.params?.gameId));
     } else {
       goBack();
     }
