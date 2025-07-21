@@ -299,8 +299,6 @@ const HomeFeedNew = () => {
     }
   };
 
-  console.log("Statusbar", StatusBar.currentHeight);
-
   return (
     <CommonSafeAreaView>
       {loading ? (
