@@ -65,6 +65,7 @@ const GameTier = ({ route }) => {
     });
   };
   const handleContinue = () => {
+    dispatch(intiveTier1(route?.params?.gameId));
     if (route?.params?.isShowSuccessScreen) {
       navigation.setParams({ isShowSuccessScreen: false });
       push(screens.INVITE_SUCCESS, {
@@ -75,7 +76,6 @@ const GameTier = ({ route }) => {
         categoryId: pickupGameData?.pickup_game?.category_id,
         organizer: true,
       });
-      dispatch(intiveTier1(route?.params?.gameId));
     } else {
       goBack();
     }
