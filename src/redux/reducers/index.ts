@@ -100,6 +100,7 @@ import addTimeInviteSlice from '@screens/BracketBuilder/GameTierEdit/reducers/Ad
 import inviteMembersSlice from '@screens/BracketBuilder/Invite/reducers/inviteMembersSlice';
 import deleteMemberSlice from '@screens/BracketBuilder/Invite/reducers/deleteMemberSlice';
 import getInvitePlayerAndGroupSlice from '@screens/BracketBuilder/Invite/reducers/getInvitePlayerAndGroupsSlice';
+import intiveTier1Slice from '@screens/BracketBuilder/GameTier/reducers/intiveTierSlice';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -201,6 +202,7 @@ const appReducer = combineReducers({
   inviteMembersSlice: inviteMembersSlice,
   deleteMemberSlice: deleteMemberSlice,
   getInvitePlayerAndGroupSlice: getInvitePlayerAndGroupSlice,
+  intiveTier1Slice: intiveTier1Slice,
 });
 
 const rootReducer = (state, action) => {
