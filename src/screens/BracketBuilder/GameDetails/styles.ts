@@ -256,6 +256,7 @@ export const createGameInfoStyles = (
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
       marginHorizontal: Spacing.medium1,
+      marginRight: Spacing.medium4,
     },
     locationNameText: {
       width: Percentages.percent95,

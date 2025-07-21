@@ -186,17 +186,17 @@ const GameDetails = () => {
     if (gameId) {
       _handlePickupGameInfo(gameId, true);
     }
-  }, [gameId]);
+  }, [gameId, isFocused]);
 
   useEffect(() => {
-    if (isFocused && selectedPlayerListTab && currentGameDay) {
+    if (isFocused && selectedPlayerListTab && currentGameDay?.UUID) {
       _handleGamePlayerList(
         currentGameDay?.UUID,
         selectedPlayerListTab,
         CountInt.count1,
       );
     }
-  }, [selectedPlayerListTab, isFocused, currentGameDay]);
+  }, [selectedPlayerListTab, isFocused, currentGameDay?.UUID]);
 
   const _handleSingleGameDayDetails = useCallback(
     (game_Day_Id: string, gameId: string) => {
@@ -620,7 +620,8 @@ const GameDetails = () => {
     !isGameDayCompleted &&
     !isGameDayStarted &&
     !isGameOptInOrCreated &&
-    !is24HoursPassed;
+    !is24HoursPassed &&
+    !isGameCreated;
 
   const isShowButtons =
     !is24HoursPassed &&
@@ -634,7 +635,7 @@ const GameDetails = () => {
     } else if (value == BracketFormatEnum.DELETE) {
       setShowDeleteAlert(true);
     } else if (value == BracketFormatEnum.EDIT) {
-      navigate(screens.SCRAMBLE_BASIC_INFO, {
+      push(screens.SCRAMBLE_BASIC_INFO, {
         isEdit: true,
         gameId: gameId,
       });
@@ -652,6 +653,10 @@ const GameDetails = () => {
     const formatedTime = convertUTCtoTimezoneTime(timezone, time);
     return formatedTime;
   };
+
+  const filteredAbsoluteOptions = gameDetailsAbsoluteOptions.filter(val =>
+    isEditEnabled ? t(val.title) !== BracketBuilderEnum.EDIT : val,
+  );
 
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
@@ -932,7 +937,7 @@ const GameDetails = () => {
               <View>
                 <AbsoluteOptions
                   style={GameInfoStyles.absoluteOptions}
-                  data={gameDetailsAbsoluteOptions}
+                  data={filteredAbsoluteOptions}
                   isVisible={showAbsoluteOptions}
                   onClickMenuItem={id => {
                     setShowAbsoluteOptions(false);
