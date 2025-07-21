@@ -400,7 +400,6 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
       keyboardVerticalOffset={isiOS ? 10 : 0}>
       <View style={styles.container}>
         <ScrollView
-          contentContainerStyle={styles.flex1}
           keyboardShouldPersistTaps="handled"
           onContentSizeChange={() => {
             scrollRef?.current?.scrollToEnd({ animated: true });
