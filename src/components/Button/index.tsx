@@ -111,7 +111,11 @@ const Button: React.FC<ButtonProps> = ({
         <Text
           content={t(title)}
           allowFontScaling={false}
-          style={[{ color: color }, role && getTextStyle(role), titleStyle]}
+          style={[
+            { color: color ? color : theme.colors.text },
+            role && getTextStyle(role),
+            titleStyle,
+          ]}
         />
       )}
       {rightImageComponent && !showLoadingIndicator && !loading
