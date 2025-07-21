@@ -1,10 +1,8 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
   ScrollView,
   TouchableOpacity,
-  SafeAreaView,
   KeyboardAvoidingView,
 } from 'react-native';
 import {
@@ -29,7 +27,7 @@ import {
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { goBack, navigate, pop, replace } from '@utils/navUtils';
+import { goBack, navigate, replace } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
   futureYears,
@@ -40,7 +38,13 @@ import {
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
-import { GAME_TIER, MY_GAMES } from '@constants/screens';
+import {
+  GAME_TIER,
+  INVITE_FRIENDS_TAB,
+  MANAGE_INVITES,
+  EXPLORE_FEED,
+  GAME_DETAILS,
+} from '@constants/screens';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
 import {
@@ -85,6 +89,8 @@ import {
 import globalStyles from '@styles/globalStyles';
 import { isiOS } from '@constants/platform';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
+import { Labels } from '@constants/labels';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -138,7 +144,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { recentLocationData, getRecentLocation } = useGetRecentLocation();
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
     useGetPickupGameDetails();
-  const { editGameResponse, resetEditGameDetail, editPickupGame } =
+  const { editGameResponse, resetEditGameDetail, editPickupGame, editLoading } =
     useEditPickupGameDetails();
   const { duplicatePickupGameCall } = useDuplicatePickupGame();
   const { triggerPaywall, isSubscribed } = usePaywall();
@@ -177,11 +183,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   useEffect(() => {
     if (editGameResponse) {
       resetEditGameDetail();
-      if (routeFromName === MY_GAMES) {
-        goBack();
-      } else {
-        pop(2);
-      }
+      // goBack();
+      navigate(GAME_DETAILS, {
+        gameId: gameId,
+        isOrganizer:
+          editGameResponse?.results.organizer?.organizer_uuid ===
+          userData?.uuid,
+        gameDayId: editGameResponse?.results?.upcoming_game_days?.[
+          CountInt.count0
+        ]?.uuid
+          ? editGameResponse?.results?.upcoming_game_days?.[CountInt.count0]
+              ?.uuid
+          : editGameResponse?.results?.past_game_days?.[CountInt.count0]?.uuid,
+        categoryId: editGameResponse?.results?.pickup_game?.category_id,
+      });
     }
   }, [editGameResponse]);
 
@@ -315,6 +330,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         Durations.Intermidiate,
         ToastEnumType.modal,
       );
+    } else if (parseInt(maxPlayer) < CountInt.count4) {
+      return ShowGlobalToast(
+        'Alert.minimumPlayersRequired',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     }
 
     const data = {
@@ -347,11 +369,21 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
       if (response) {
-        replace(GAME_TIER, {
-          name: eventName,
-          gameId: response?.data?.results?.pickup_game?.uuid,
-          isShowSuccessScreen: true,
-        });
+        if (isPrivet) {
+          replace(GAME_TIER, {
+            name: eventName,
+            gameId: response?.data?.results?.pickup_game?.uuid,
+            isShowSuccessScreen: true,
+          });
+        } else {
+          replace(MANAGE_INVITES, {
+            initialTab: INVITE_FRIENDS_TAB,
+            heading: '',
+            tierId: CountInt.count1,
+            isPrivet: isPrivet,
+            gameId: response?.data?.results?.pickup_game?.uuid,
+          });
+        }
       }
     } else {
       const editGameData = {
@@ -385,6 +417,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       };
 
       editPickupGame(editGameData, gameId);
+    }
+  };
+
+  const onCancelPress = () => {
+    if (routeFromName === Labels.exploreScreen.nearByGames) {
+      navigate(EXPLORE_FEED, {
+        tabName: Labels.exploreScreen.Games,
+      });
+    } else {
+      goBack();
     }
   };
 
@@ -500,8 +542,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <ActivityIndicatorComponent visible={loading} />
+    <CommonSafeAreaView>
+      <ActivityIndicatorComponent visible={loading || editLoading} />
       <View style={styles.container}>
         <KeyboardAvoidingView
           style={globalStyles.flex1}
@@ -857,7 +899,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             backTitle={'Buttons.CANCEL'}
             nextTitle={isEdit ? 'Buttons.SAVE' : 'Buttons.CONTINUE'}
             role={checkNextButton()}
-            onBackPress={() => goBack()}
+            onBackPress={onCancelPress}
             onNextPress={() =>
               onClickNext(
                 isEdit ? BracketBuilderEnum.EDIT : BracketBuilderEnum.NEW_GAME,
@@ -906,7 +948,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           />
         </View>
       </CustomBottomSheet>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

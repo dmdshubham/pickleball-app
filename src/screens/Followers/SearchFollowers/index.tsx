@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { TouchableOpacity, View, SafeAreaView, FlatList } from 'react-native';
+import { TouchableOpacity, View, FlatList } from 'react-native';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
@@ -19,6 +19,7 @@ import useFollowUser from '@redux/hooks/useFollowUser';
 import useGlobalSearchUser from '@redux/hooks/useGlobalSearchUser';
 import FollowingListItem from '@screens/UserProfile/component/FollowingListItem';
 import PaginationFooter from '@components/PaginationFooter';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const SearchFollowers = ({}) => {
   const { t } = useTranslation();
@@ -113,7 +114,7 @@ const SearchFollowers = ({}) => {
   };
 
   return (
-    <SafeAreaView style={[globalStyles.flex1, styles.container]}>
+    <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={loading} />
       <TouchableOpacity onPress={() => popToTop()} style={styles.skipButton}>
         <CloseGray />
@@ -159,7 +160,7 @@ const SearchFollowers = ({}) => {
         onMomentumScrollBegin={resetMomentumFlag}
         ListFooterComponent={() => (loadingMore ? <PaginationFooter /> : null)}
       />
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

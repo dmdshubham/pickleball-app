@@ -583,6 +583,7 @@ export enum Percentages {
   percent60 = '60%',
   percent65 = '65%',
   percent70 = '70%',
+  percent73 = '73%',
   percent75 = '75%',
   percent80 = '80%',
   percent82 = '82%',
@@ -766,6 +767,7 @@ export enum SliceNames {
   inviteMembers = 'inviteMembers',
   deleteMember = 'deleteMember',
   getInvitePlayerAndGroup = 'getInvitePlayerAndGroup',
+  intiveTier1Slice = 'intiveTier1Slice',
 }
 
 export enum GameType {

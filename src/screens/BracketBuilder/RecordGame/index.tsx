@@ -207,7 +207,7 @@ const RecordGame = () => {
             inputStyle={styles.eventNameInputStyle}
             multiline
             rightImageComponent={
-              eventName.length > CountInt.count0 ? <LimeGreenCrossIcon /> : null
+              eventName.length > CountInt.count0 ? <LimeGreenCrossIcon color={theme.colors.iconColor} /> : null
             }
             handleOnPress={() => setEventName('')}
           />

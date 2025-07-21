@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { createStyles } from './styles';
 import Header from '@components/Header';
@@ -8,6 +7,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Color, Timeout } from '@constants/common';
 import globalStyles, { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 // const injectedDarkModeCSS = `
 //   const style = document.createElement('style');
@@ -41,7 +41,7 @@ const WebViewScreen = ({ route }) => {
   }, []);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <CommonSafeAreaView>
       <Header
         containerStyle={globalStyles.backgroundColorChineseBlack}
         title={route?.params?.title}
@@ -58,7 +58,7 @@ const WebViewScreen = ({ route }) => {
           <ActivityIndicatorComponent color={Color.black} visible={loading} />
         )}
       />
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

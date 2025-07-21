@@ -637,7 +637,11 @@ const BracketPools = ({
             <View style={[styles.toggleContainer, styles.marginTopLarge]}>
               <Text
                 style={styles.normalText}
-                content={'Labels.brackets.lockOtp'}
+                content={
+                  checkLockSwitch
+                    ? 'Labels.brackets.unlocakToStartOver'
+                    : 'Labels.brackets.lockOtp'
+                }
               />
               <ToggleSwitch
                 isToggled={checkLockSwitch}

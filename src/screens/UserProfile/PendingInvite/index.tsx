@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import { FlatList } from 'react-native-gesture-handler';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -22,6 +22,7 @@ import { usePendingInvite } from '@screens/Friends/hooks/usePendingInvite';
 import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import HorizontalRule from '@components/HorizontalRule';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const PendingInvite = () => {
   const dispatch = useDispatch();
@@ -78,7 +79,7 @@ const PendingInvite = () => {
   };
 
   return (
-    <SafeAreaView style={styles.safeAreaStyle}>
+    <CommonSafeAreaView>
       <ActivityIndicatorComponent
         visible={inviteLoading || loadingResend || loadingDelete}
       />
@@ -126,6 +127,7 @@ const PendingInvite = () => {
           ListFooterComponent={() =>
             inviteLoadMore ? <PaginationFooter /> : null
           }
+          showsVerticalScrollIndicator={false}
         />
 
         <CommonAlertModal
@@ -137,7 +139,7 @@ const PendingInvite = () => {
           contentStyle={styles.contentStyle}
         />
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

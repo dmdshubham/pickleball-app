@@ -25,6 +25,7 @@ const initialState: InvitedListState = {
   error: null,
   onEndReached: false,
   page: CountInt.count1,
+  totalCount: CountInt.count0,
 };
 
 const invitedListSlice = createSlice({
@@ -49,6 +50,8 @@ const invitedListSlice = createSlice({
         state.error = null;
       })
       .addCase(getInvitedList.fulfilled, (state, action) => {
+        state.totalCount =
+          action?.payload?.response?.total_records || CountInt.count0;
         state.loading = false;
         state.onEndReached =
           action?.payload?.response?.results?.users?.length <

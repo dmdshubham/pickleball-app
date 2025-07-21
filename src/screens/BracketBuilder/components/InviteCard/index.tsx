@@ -145,30 +145,28 @@ const BracketsInviteCard = ({
           />
         </View>
       </View>
-      {(location || isPrivet) && (
-        <View style={styles.cardBottom}>
-          {location && (
-            <View style={inviteCardStyles.inviterUserWrapper}>
-              <Location_marker
-                color={theme.colors.locationIconColor}
-                height={Spacing.large3}
-                width={Spacing.large3}
-              />
-              <Text
-                fontSize={rf(FontSizes.fontSmall4)}
-                fontFamily={Fonts.interRegular}
-                content={location}
-                style={{ marginLeft: Spacing.small3 }}
-              />
-            </View>
-          )}
-          {isPrivet ? (
-            <View style={inviteCardStyles.leftAuto}>
-              <PrivetGameIcon />
-            </View>
-          ) : null}
-        </View>
-      )}
+      <View style={styles.cardBottom}>
+        {location && (
+          <View style={inviteCardStyles.inviterUserWrapper}>
+            <Location_marker
+              color={theme.colors.locationIconColor}
+              height={Spacing.large3}
+              width={Spacing.large3}
+            />
+            <Text
+              fontSize={rf(FontSizes.fontSmall4)}
+              fontFamily={Fonts.interRegular}
+              content={location}
+              style={styles.locationName}
+            />
+          </View>
+        )}
+        {isPrivet ? (
+          <View style={inviteCardStyles.leftAuto}>
+            <PrivetGameIcon pathFill={theme.colors.locationIconColor} />
+          </View>
+        ) : null}
+      </View>
     </TouchableOpacity>
   );
 };

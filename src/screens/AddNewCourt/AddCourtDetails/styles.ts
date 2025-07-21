@@ -26,6 +26,7 @@ import { DarkTheme, LightTheme } from '@styles/theme/theme';
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     container: {
+      flex:Spacing.xSmall1,
       flexGrow: Spacing.xSmall1,
       paddingHorizontal: Spacing.large3,
       paddingBottom: Spacing.xxxxLarge3,
@@ -277,5 +278,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     searchInputStyle:{
       color: theme.colors.text,
       fontSize: FontSizes.fontMedium1,
+    },
+    flex1:{
+      flex: Dimension.xxxxSmall2
     }
   });

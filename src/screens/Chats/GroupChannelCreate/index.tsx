@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Image, SafeAreaView, View, TouchableOpacity } from 'react-native';
+import { Image, View, TouchableOpacity } from 'react-native';
 import {
   createGroupChannelCreateFragment,
   GroupChannelType,
@@ -32,6 +32,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const GroupChannelCreateFragment =
   createGroupChannelCreateFragment<SendbirdUser>({
@@ -135,7 +136,7 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
     selectedUsers?.length >= Spacing.xSmall1 ? selectedUsers?.length : '';
 
   return (
-    <SafeAreaView style={channelCreateStyles.safeAreaContiner}>
+    <CommonSafeAreaView>
       <Header
         goBack={goBack}
         title={'Labels.chatFeed.selectFriend'}
@@ -161,7 +162,7 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
         onPressHeaderLeft={navigateToBack}
         channelType={channelTypeFromGroupChannelListScreen}
       />
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

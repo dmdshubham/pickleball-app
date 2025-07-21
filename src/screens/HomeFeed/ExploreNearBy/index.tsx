@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { StatusBar, View } from 'react-native';
 import NearbyTab from '../NearbyTab';
 import { createStyles } from './styles';
 import TopBar from '@components/TopBar';
@@ -21,6 +21,7 @@ import * as screen from '@constants/screens';
 import { getStatusNameById } from '@utils/commonUtils';
 import { useSchedule } from '@redux/hooks/useSchedule';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import HomeFeedNew from '../HomeFeedNew';
 
 const ExploreNearBy = () => {
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
@@ -103,19 +104,17 @@ const ExploreNearBy = () => {
 
   return (
     <CommonSafeAreaView>
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle="dark-content"
+      />
       <View style={styles.container}>
         {showGuestModal ? (
           <SignUpModal handleClose={() => setShowGuestModal(false)} />
         ) : (
           <>
-            <TopBar
-              title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
-              bellIconPress={_handleBellPress}
-              availabilityText={userStatus}
-              navigateToMyAccount={navigateMyAccount}
-              imageUrl={userData?.profile_image}
-              handleChatPress={_handleChatPress}
-            />
+           
             <NearbyTab />
           </>
         )}

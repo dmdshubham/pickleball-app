@@ -27,12 +27,14 @@ import { InviteListProps } from './type';
 import { navigate } from '@utils/navUtils';
 import { GAME_PLAYER_EDIT } from '@constants/screens';
 import { useDispatch } from 'react-redux';
-import { deleteMember } from '../reducers/deleteMemberSlice';
+import { deleteMember, resetData } from '../reducers/deleteMemberSlice';
+
 import { getGetInvitedList } from './hooks/getGetInvitedList';
 import { InvitedListItemProps } from './Types';
 import { useFocusEffect } from '@react-navigation/native';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { createStyles } from '@screens/EventsTourney/styles';
+import { fixUserDuprRating } from '@utils/commonUtils';
 
 const PAGE_LIMIT = CountInt.count10;
 const InviteList: React.FC<InviteListProps> = ({
@@ -44,6 +46,7 @@ const InviteList: React.FC<InviteListProps> = ({
   theme,
   heading,
   tierId,
+  deleteData,
 }) => {
   const {
     invitedList,
@@ -59,14 +62,15 @@ const InviteList: React.FC<InviteListProps> = ({
   useFocusEffect(
     useCallback(() => {
       loadInvited({
-        page: page,
+        page: CountInt.count1,
         limit: PAGE_LIMIT,
         id: tierId,
       });
       return () => {
         clearInvitedData();
+        dispatch(resetData());
       };
-    }, []),
+    }, [deleteData]),
   );
 
   const handleThreeDotPress = (uuid: string) => {
@@ -84,8 +88,9 @@ const InviteList: React.FC<InviteListProps> = ({
   const handleDelete = memberId => {
     const params = {
       memberId: memberId,
-      tierId: heading.match(/\d+/)?.[0],
+      tierId: heading ? heading.match(/\d+/)?.[0] : tierId,
     };
+
     dispatch(deleteMember(params));
   };
 
@@ -132,9 +137,11 @@ const InviteList: React.FC<InviteListProps> = ({
           name={`${item.first_name} ${item.last_name}`}
           phone={item.phone}
           city={item.city}
-          ratingDoubles={item.doubles_rating?.toString()}
-          ratingSingles={item.singles_rating?.toString()}
-          ratingSkinnySingles={item.skinny_singles_rating?.toString()}
+          ratingDoubles={fixUserDuprRating(item.doubles_rating?.toString())}
+          ratingSingles={fixUserDuprRating(item.singles_rating?.toString())}
+          ratingSkinnySingles={fixUserDuprRating(
+            item.skinny_singles_rating?.toString(),
+          )}
           checked={false}
           onToggle={() => {}}
           isManageInvites={true}

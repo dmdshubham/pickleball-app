@@ -85,8 +85,8 @@ const InviteFriends: React.FC<InviteProps> = ({
   const saveInvitePlayer = () => {
     const params = {
       tierId: tierId,
-      group_ids: data?.group_ids ? [...data?.group_ids] : [],
-      member_ids: [...new Set([...selectedFriends, ...data?.member_ids])],
+      group_ids: data?.group_ids ? data?.group_ids : [],
+      member_ids: [...new Set([...selectedFriends])],
     };
     dispatch(inviteMembers(params));
   };

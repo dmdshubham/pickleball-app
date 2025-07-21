@@ -9,6 +9,7 @@ import { Color, IconSize } from '@constants/common';
 import InfoCircle from '@assets/images/info-circle';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { Placeholders } from '@constants/labels';
 
 const CustomeDropDown = ({
   data,
@@ -56,6 +57,8 @@ const CustomeDropDown = ({
         valueField="value"
         searchField="value"
         search={isSearchEnable}
+        searchPlaceholder={Placeholders.SEARCH}
+        inputSearchStyle={styles.inputSearchStyle}
         placeholder={placeholder}
         autoScroll={false}
         selectedTextProps={{

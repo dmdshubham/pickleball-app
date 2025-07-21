@@ -38,7 +38,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
     dispatch(getInvitePlayerAndGroup(tierId));
     if (updateData) {
       ShowGlobalToast(
-        'Member has beed added',
+        'Labels.brackets.membersListUpdated',
         ToastEnumType.success,
         Durations.High,
         ToastEnumType.modal,

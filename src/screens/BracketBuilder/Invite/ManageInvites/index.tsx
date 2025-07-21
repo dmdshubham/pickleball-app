@@ -22,12 +22,14 @@ import {
 } from '../../../../data/DummyDataList';
 import InviteList from './InviteList';
 import { createStyles } from './style';
-import { CountInt } from '@constants/common';
+import { ButtonRole, CountInt } from '@constants/common';
 import ManageGroupList from './ManageGroupList';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { getGetInvitedList } from './hooks/getGetInvitedList';
 import { getGetGroupsList } from './hooks/getGetGroupsList';
+import Button from '@components/Button';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 
 const ManageInvites = () => {
   const route = useRoute();
@@ -39,8 +41,8 @@ const ManageInvites = () => {
   const onChangeText = (text: string) => {
     setSearchText(text);
   };
-  const { invitedList } = getGetInvitedList();
-  const { groupList } = getGetGroupsList();
+  const { totalCount: totalCountInvite } = getGetInvitedList();
+  const { totalCount: totalCountGroups } = getGetGroupsList();
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
@@ -48,35 +50,38 @@ const ManageInvites = () => {
     (state: RootState) => state?.reducer?.deleteMemberSlice,
   );
 
-  const { heading = Labels.common.tier1, tierId } = route.params as {
+  const {
+    heading = Labels.common.tier1,
+    tierId,
+    isPrivet = false,
+    routeFrom = '',
+  } = route.params as {
     heading: string;
     tierId: string | number;
+    isPrivet?: boolean;
+    routeFrom?: string;
   };
 
   const { loading: inviteLoading } = useGameInvite();
+  const { pickupGameData, getPickupGameData } = useGetPickupGameDetails();
   useEffect(() => {
-    var copyChips = chipsData;
-    if (invitedList?.length > CountInt.count0) {
-      copyChips[CountInt.count0] = {
+    getPickupGameData(route?.params?.gameId);
+  }, []);
+
+  useEffect(() => {
+    setChipsData([
+      {
         id: CountInt.count1,
-        label: `Invited (${invitedList?.length})`,
+        label: `Invited (${totalCountInvite || CountInt.count0})`,
         route: 'Selected',
-      };
-    }
-    if (groupList?.length > CountInt.count0) {
-      copyChips[CountInt.count1] = {
+      },
+      {
         id: CountInt.count2,
-        label: `Private Groups (${groupList?.length})`,
+        label: `Private Groups (${totalCountGroups || CountInt.count0})`,
         route: 'Private Groups',
-      };
-    }
-    setChipsData([...copyChips]);
-  }, [invitedList, groupList]);
-  useEffect(() => {
-    if (deleteData?.success) {
-      //get Member list API call
-    }
-  }, [deleteData]);
+      },
+    ]);
+  }, [totalCountInvite, totalCountGroups]);
   const handleClickTab = (item: { id: number }) => {
     setSelectedTab(item?.id);
   };
@@ -84,8 +89,24 @@ const ManageInvites = () => {
     push(screens.BRACKET_INVITE_PLAYERS, {
       initialTab: CountInt.count3,
       heading: heading,
-      tierId: heading.match(/\d+/)?.[0],
+      tierId: tierId,
     });
+  };
+
+  const handleContinue = () => {
+    if(isPrivet || routeFrom === screens.GAME_DETAILS){
+      goBack();
+    }
+    else{
+      push(screens.INVITE_SUCCESS, {
+        gameId: route?.params?.gameId,
+        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
+          ? pickupGameData?.upcoming_game_days?.[0]?.uuid
+          : pickupGameData?.past_game_days?.[0]?.uuid,
+        categoryId: pickupGameData?.pickup_game?.category_id,
+        organizer: true,
+      });
+    }
   };
 
   const renderScreen = () => {
@@ -102,6 +123,7 @@ const ManageInvites = () => {
             theme={theme}
             heading={heading}
             tierId={tierId}
+            deleteData={deleteData}
           />
         );
       case String(CountInt.count2):
@@ -143,6 +165,15 @@ const ManageInvites = () => {
             />
           </View>
           {renderScreen()}
+        </View>
+        <View style={styles.continueButtonWrapper}>
+          <Button
+            style={styles.continueButton}
+            role={ButtonRole.primary}
+            color={theme.colors.textActive}
+            onPress={handleContinue}
+            title={'Labels.onboarding.continue'}
+          />
         </View>
       </KeyboardAvoidingView>
     </CommonSafeAreaView>

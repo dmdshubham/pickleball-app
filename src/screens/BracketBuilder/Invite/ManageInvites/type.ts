@@ -10,6 +10,7 @@ export interface InviteListProps {
   theme: any;
   heading: string;
   tierId?: string | number;
+  deleteData?: any;
 }
 
 export interface GroupListProps {

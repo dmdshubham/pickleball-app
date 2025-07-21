@@ -122,14 +122,17 @@ export const GameDetailsInfoSheet = ({
             content={organizerName}
             style={styles.marginTopSmall4}
           />
-          <View style={styles.headingText}>
-            <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium1}
-              lineHeight={Spacing.large3}
-              content={'Labels.brackets.location'}
-            />
-          </View>
+          {locationName ? (
+            <View style={styles.headingText}>
+              <Text
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium1}
+                lineHeight={Spacing.large3}
+                content={'Labels.brackets.location'}
+              />
+            </View>
+          ) : null}
+
           {locationName ? (
             <Text
               fontFamily={Fonts.workSansMedium}
@@ -177,7 +180,6 @@ export const GameDetailsInfoSheet = ({
                   fontSize={FontSizes.fontMedium1}
                   lineHeight={Spacing.large3}
                   content={'Labels.brackets.privateGame'}
-                  style={styles.marginTopSmall4}
                 />
               </View>
               <Text

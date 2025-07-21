@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { TouchableOpacity, View, SafeAreaView, FlatList } from 'react-native';
+import { TouchableOpacity, View, FlatList } from 'react-native';
 import { ButtonRole, Color } from '@constants/common';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
@@ -13,6 +13,7 @@ import { PERSONAL_INFO } from '@constants/screens';
 import { useTranslation } from 'react-i18next';
 import { useRoute } from '@react-navigation/native';
 import useFollowUser from '@redux/hooks/useFollowUser';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ContactFriends = ({}) => {
   const { t } = useTranslation();
@@ -49,7 +50,7 @@ const ContactFriends = ({}) => {
   };
 
   return (
-    <SafeAreaView style={[globalStyles.flex1, styles.container]}>
+    <CommonSafeAreaView>
       <View style={styles.semiContainer}>
         <TouchableOpacity
           onPress={() => onContinue()}
@@ -89,7 +90,7 @@ const ContactFriends = ({}) => {
           style={styles.buttonContainer}
         />
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

@@ -1,6 +1,6 @@
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import { createStyles } from './styles';
 import { FlatList } from 'react-native-gesture-handler';
 import ListComponent from '../component/ListComponent';
@@ -23,6 +23,7 @@ import { useGetRequest } from '@screens/Friends/hooks/useGetRequest';
 import PaginationFooter from '@components/PaginationFooter';
 import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const RequestList = () => {
   const [searchText, setSearchText] = useState('');
@@ -100,7 +101,7 @@ const RequestList = () => {
   };
 
   return (
-    <SafeAreaView style={styles.safeAreaStyle}>
+    <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={requestLoading || loading} />
       <Header
         goBack={goBack}
@@ -153,7 +154,7 @@ const RequestList = () => {
           contentStyle={styles.contentStyle}
         />
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

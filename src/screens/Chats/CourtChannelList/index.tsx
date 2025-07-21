@@ -23,7 +23,7 @@ import {
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import { createStyles } from '../styles';
 import Header from '@components/Header';
 import { DirectChatIcon } from '@assets/images/directChatIcon';
@@ -32,6 +32,7 @@ import ToggleSwitch from '@components/ToggleSwitch';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -84,7 +85,7 @@ const CourtChannelList = () => {
   };
 
   return (
-    <SafeAreaView style={styles.safeAreaContianer}>
+    <CommonSafeAreaView>
       <Header goBack={() => goBack()} title={'Buttons.BACK'} />
       <View style={globalStyles.backgroundColorJetBlack}>
         <Text
@@ -170,7 +171,7 @@ const CourtChannelList = () => {
         selectedChannel={selectedChannel}
         muteStatus={muteStatus}
       />
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

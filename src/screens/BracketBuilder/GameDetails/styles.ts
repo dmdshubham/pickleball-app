@@ -17,6 +17,7 @@ import {
   windowWidth,
   zIndex,
 } from '@constants/common';
+import { isiOS } from '@constants/platform';
 import { Overflow } from '@enums/ENUM';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { rh, rw } from '@utils/commonUtils';
@@ -77,7 +78,6 @@ export const createGameInfoStyles = (
       marginRight: rw(Spacing.medium2),
     },
     inviterNameText: {
-      marginBottom: Spacing.small2,
       width: Percentages.percent95,
     },
     goToGameDayButton: {
@@ -94,6 +94,7 @@ export const createGameInfoStyles = (
     },
     gameDayDateButton: {
       marginHorizontal: Spacing.medium1,
+      height: Dimension.xSmall4,
     },
     separatorLine: {
       height: Height.height1,
@@ -138,9 +139,9 @@ export const createGameInfoStyles = (
       marginVertical: Spacing.medium4,
     },
     userProfilePicture: {
-      height: Dimension.xSmall3,
-      width: Dimension.xSmall3,
-      borderRadius: Dimension.xSmall3 / Spacing.small1,
+      height: Dimension.medium2,
+      width: Dimension.medium2,
+      borderRadius: Dimension.medium2 / Spacing.small1,
       borderWidth: BorderWidth.small1,
       borderColor: Color.iris,
       overflow: Overflow.HIDDEN,
@@ -215,7 +216,7 @@ export const createGameInfoStyles = (
       marginTop: Spacing.large3,
     },
     scrollContainerStyle: {
-      paddingBottom: Spacing.large3,
+      paddingBottom: Spacing.spacing100,
     },
     goToGameDayTextStyle: {
       fontSize: FontSizes.fontMedium1,
@@ -255,9 +256,11 @@ export const createGameInfoStyles = (
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
       marginHorizontal: Spacing.medium1,
+      marginRight: Spacing.medium4,
     },
     locationNameText: {
       width: Percentages.percent95,
+      marginTop: Spacing.small2,
     },
     rowButtonContainer: {
       flexDirection: FlexDirection.row,
@@ -271,6 +274,7 @@ export const createGameInfoStyles = (
       fontFamily: Fonts.workSansMedium,
       lineHeight: Spacing.large2,
       fontSize: FontSizes.fontSmall4,
+      color: theme.colors.text,
     },
     organizePlayContainer: {
       marginTop: Spacing.medium4,
@@ -295,7 +299,7 @@ export const createGameInfoStyles = (
     },
     absoluteOptions: {
       right: rw(Spacing.large1),
-      top: rw(Spacing.spacing90),
+      top: isiOS ? rw(Spacing.spacing90) : rw(Spacing.xxxLarge4),
       width: rw(Width.width180),
     },
     addButtonTitleStyle: {
@@ -310,5 +314,11 @@ export const createGameInfoStyles = (
       right: CountInt.count0,
       bottom: CountInt.count0,
       zIndex: zIndex.zIndex1000,
+    },
+    buttonStyle: {
+      height: rw(Spacing.xLarge4),
+    },
+    addButtonStyle: {
+      height: rw(Spacing.xxLarge1),
     },
   });

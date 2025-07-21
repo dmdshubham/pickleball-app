@@ -1,5 +1,5 @@
 import { useCallback, useState, useEffect } from 'react';
-import { FlatList, SafeAreaView, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import Superwall from '@superwall/react-native-superwall';
 import { Logout } from '@assets/images';
 import Text from '@components/Text';
@@ -26,6 +26,7 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import Header from '@components/Header';
 import { finalVersion } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const MyAccount = () => {
   const { t } = useTranslation();
@@ -35,14 +36,14 @@ const MyAccount = () => {
   const styles = createStyles(theme);
 
   const menuList = [
-    { image: <User color={theme.colors.textInActive} />, label: 'Labels.myAccount.yourProfile' },
-    { image: <Settings color={theme.colors.textInActive} />, label: 'Labels.myAccount.account' },
-    { image: <Frame color={theme.colors.textInActive} />, label: 'Labels.myAccount.subscription' },
-    { image: <PrivacyPolicy color={theme.colors.textInActive} />, label: 'Labels.myAccount.privacyPolicy' },
-    { image: <TermAndCondition color={theme.colors.textInActive} />, label: 'Labels.myAccount.termAndConditions',},
-    { image: <TermAndCondition color={theme.colors.textInActive} />, label: 'Labels.myAccount.DMCA' },
-    { image: <HelpAndSupport color={theme.colors.textInActive} />, label: 'Labels.myAccount.help&Support' },
-    { image: <Logout color={theme.colors.textInActive} />, label: 'Labels.myAccount.logout' },
+    { image: <User color={theme.colors.primary} />, label: 'Labels.myAccount.yourProfile' },
+    { image: <Settings color={theme.colors.primary} />, label: 'Labels.myAccount.account' },
+    { image: <Frame color={theme.colors.primary} />, label: 'Labels.myAccount.subscription' },
+    { image: <PrivacyPolicy color={theme.colors.primary} />, label: 'Labels.myAccount.privacyPolicy' },
+    { image: <TermAndCondition color={theme.colors.primary} />, label: 'Labels.myAccount.termAndConditions',},
+    { image: <TermAndCondition color={theme.colors.primary} />, label: 'Labels.myAccount.DMCA' },
+    { image: <HelpAndSupport color={theme.colors.primary} />, label: 'Labels.myAccount.help&Support' },
+    { image: <Logout color={theme.colors.primary} />, label: 'Labels.myAccount.logout' },
   ];
 
   const navigateToWebPage = ({ url, title }: WebPageComponentProps) => {
@@ -119,8 +120,7 @@ const MyAccount = () => {
   }, []);
 
   return (
-    <View style={styles.safeArea}>
-      <SafeAreaView />
+    <CommonSafeAreaView>
       <Header
         goBack={() => goBack()}
         title={t('Buttons.BACK')}
@@ -156,7 +156,7 @@ const MyAccount = () => {
           onPressTransparentButton={() => setLogoutModalVisible(false)}
         />
       </View>
-    </View>
+    </CommonSafeAreaView>
   );
 };
 

@@ -14,7 +14,7 @@ import {
   Position,
   Spacing,
 } from '@constants/common';
-import { rh } from '@utils/commonUtils';
+import { rh, rw } from '@utils/commonUtils';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 
 export const createKotcMatchesStyles = (
@@ -25,9 +25,16 @@ export const createKotcMatchesStyles = (
       paddingTop: Spacing.xxSmall,
     },
     remainMatch: {
+      fontFamily: Fonts.workSansSemiBold,
+      fontSize: FontSizes.fontMedium3,
+      color: theme.colors.text,
+      lineHeight: Spacing.large3,
+    },
+    startOverText: {
       fontFamily: Fonts.workSansMedium,
-      fontSize: FontSizes.fontMedium1,
-      color: Color.white,
+      fontSize: FontSizes.fontSmall4,
+      color: theme.colors.text,
+      lineHeight: Spacing.large2,
     },
     container: {
       flex: Spacing.xSmall1,
@@ -41,7 +48,7 @@ export const createKotcMatchesStyles = (
     },
     startOverContainer: {
       borderWidth: BorderWidth.small1,
-      borderColor: Color.arcticLime,
+      borderColor: theme.colors.primary,
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       paddingHorizontal: Spacing.medium3,
@@ -70,11 +77,11 @@ export const createKotcMatchesStyles = (
       color: Color.aquaMarine1,
     },
     roundActive: {
-      color: Color.white,
+      color: theme.colors.primary,
     },
     bottomBorder: {
       borderBottomWidth: BorderWidth.extraSmall3,
-      borderBottomColor: Color.white,
+      borderBottomColor: theme.colors.primary,
       paddingHorizontal: Spacing.small4,
     },
     backRoundButton: {
@@ -118,8 +125,10 @@ export const createKotcMatchesStyles = (
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       paddingVertical: Spacing.small4,
-      backgroundColor: Color.greyDark,
+      backgroundColor: theme.colors.courtCardBG,
       borderRadius: BorderRadius.small3,
+      borderColor: theme.colors.borderLine,
+      borderWidth: BorderWidth.small1,
       paddingLeft: Spacing.small3,
       paddingRight: Spacing.medium4,
       marginBottom: Spacing.medium2,
@@ -132,16 +141,16 @@ export const createKotcMatchesStyles = (
       marginLeft: Spacing.small4,
     },
     benchPlayerProfile: {
-      height: Dimension.xSmall2,
-      width: Dimension.xSmall2,
-      borderRadius: Dimension.xSmall2 / BorderRadius.small1,
+      height: rw(Dimension.xSmall2),
+      width: rw(Dimension.xSmall2),
+      borderRadius: rw(Dimension.xSmall2) / BorderRadius.small1,
       marginRight: Spacing.small4,
       borderWidth: BorderWidth.small1,
       borderColor: Color.white,
     },
     roundHeaderContainer: {
       borderBottomWidth: BorderWidth.small1,
-      borderBottomColor: Color.aquaMarine1,
+      borderBottomColor: theme.colors.deviderLine,
     },
     userNameStyle: {
       width: Percentages.percent50,
@@ -164,10 +173,18 @@ export const createKotcMatchesStyles = (
     groupCreatedMatchesText: {
       padding: Spacing.medium4,
       borderRadius: BorderRadius.medium4,
-      backgroundColor: Color.greyDark,
+      backgroundColor: theme.colors.cardBackground,
       marginTop: Spacing.medium4,
     },
     startMatchesButton: {
       marginTop: Spacing.large3,
+    },
+    outPlayerStyles: {
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.tomatoRed,
+    },
+    inPlayerStyle: {
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.deepGreen,
     },
   });

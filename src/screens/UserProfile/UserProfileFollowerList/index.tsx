@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, SafeAreaView, StatusBar } from 'react-native';
+import { View, StatusBar } from 'react-native';
 import { Color } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { styles } from './styles';
@@ -8,6 +8,7 @@ import { goBack } from '@utils/navUtils';
 import { checkIsLoginUser } from '@utils/commonUtils';
 import { useRoute } from '@react-navigation/native';
 import UserTopTab from './UserTopTab';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const UserProfileFollowerList = ({}) => {
   const { t } = useTranslation();
@@ -15,7 +16,7 @@ const UserProfileFollowerList = ({}) => {
   const { userId, initialTab, userName } = route.params;
 
   return (
-    <SafeAreaView style={styles.safeAreaContianer}>
+    <CommonSafeAreaView>
       <StatusBar backgroundColor={Color.chineseBlack} />
       <View style={styles.container}>
         <Header
@@ -28,7 +29,7 @@ const UserProfileFollowerList = ({}) => {
         />
         <UserTopTab initialTab={initialTab} userId={userId} />
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

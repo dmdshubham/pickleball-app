@@ -19,7 +19,7 @@ const SelectFormat = () => {
   const route = useRoute<SelectFormatRoutProps>();
   const { theme } = useTheme();
   const selectFormatStyles = createStyle(theme);
-  const { pickupGameOption, listFormatData } = route.params;
+  const { pickupGameOption, listFormatData, gameId, gameDayId } = route.params;
   const [showComingSoonModal, setShowComingSoonModal] =
     useState<boolean>(false);
 
@@ -72,35 +72,31 @@ const SelectFormat = () => {
   const __handleSchedulePickupOptions = (val: string, id: number | string) => {
     switch (val) {
       case BracketFormatEnum.SCRAMBLE:
-        navigate(screens.SCRAMBLE_BASIC_INFO, {
-          isEdit: false,
+        navigate(screens.ORGANIZE_PLAY_SETTING, {
+          gameId: gameId,
+          gameDayId: gameDayId,
           gameFormatId: id,
-          routeFrom: screens.BRACKET_BUILDER,
-          bracket_format_id: CountInt.count4,
         });
         break;
       case BracketFormatEnum.ROUND_ROBIN:
-        navigate(screens.SCRAMBLE_BASIC_INFO, {
-          isEdit: false,
+        navigate(screens.ORGANIZE_PLAY_SETTING, {
+          gameId: gameId,
+          gameDayId: gameDayId,
           gameFormatId: id,
-          routeFrom: screens.BRACKET_BUILDER,
-          bracket_format_id: CountInt.count4,
         });
         break;
       case BracketFormatEnum.KING_OF_THE_COURT:
-        navigate(screens.SCRAMBLE_BASIC_INFO, {
-          isEdit: false,
+        navigate(screens.ORGANIZE_PLAY_SETTING, {
+          gameId: gameId,
+          gameDayId: gameDayId,
           gameFormatId: id,
-          routeFrom: screens.BRACKET_BUILDER,
-          bracket_format_id: CountInt.count8,
         });
         break;
       case BracketFormatEnum.DUPR_RATING_SESSION:
-        navigate(screens.SCRAMBLE_BASIC_INFO, {
-          isEdit: false,
+        navigate(screens.ORGANIZE_PLAY_SETTING, {
+          gameId: gameId,
+          gameDayId: gameDayId,
           gameFormatId: id,
-          routeFrom: screens.BRACKET_BUILDER,
-          bracket_format_id: CountInt.count9,
         });
         break;
       case BracketFormatEnum.TEAM:
