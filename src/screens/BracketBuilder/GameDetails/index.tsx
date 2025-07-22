@@ -744,7 +744,7 @@ const GameDetails = () => {
                     </View>
                   </View>
                   <View style={GameInfoStyles.gameDayDateWrapper}>
-                    {!isRepeatedGame && (
+                    {isRepeatedGame && (
                       <TouchableOpacity
                         onPress={() => switchGameDay(DirectionEnum.PREV)}
                         disabled={
@@ -790,7 +790,7 @@ const GameDetails = () => {
                       titleStyle={GameInfoStyles.gameDayTextTitleStyle}
                       disabled={!isRepeatedGame}
                     />
-                    {!isRepeatedGame && (
+                    {isRepeatedGame && (
                       <TouchableOpacity
                         onPress={() => switchGameDay(DirectionEnum.NEXT)}
                         disabled={

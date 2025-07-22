@@ -54,4 +54,5 @@ export interface HeaderProps {
   poolsCreated?: boolean;
   isOrganiser?: boolean;
   playerCount?: number;
+  hideTabs?: boolean;
 }
