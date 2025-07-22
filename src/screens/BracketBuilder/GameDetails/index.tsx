@@ -693,7 +693,11 @@ const GameDetails = () => {
         disabledHeaderRight={false}
         activeOpacity={Opacity.opacity8}
         onPressRightText={() => setShowDetailsModal(true)}
-        otherElement={<VerticalDotsIcon pathFill={theme.colors.text} />}
+        otherElement={
+          isAdminOrganizer ? (
+            <VerticalDotsIcon pathFill={theme.colors.text} />
+          ) : null
+        }
         onPressOtherElement={() => setShowAbsoluteOptions(!showAbsoluteOptions)}
         disableOtherElement={false}
       />

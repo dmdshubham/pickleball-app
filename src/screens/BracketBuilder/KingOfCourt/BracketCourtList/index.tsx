@@ -524,7 +524,7 @@ const BracketCourtList = ({
   };
 
   return (
-    <CommonSafeAreaView>
+    <View style={globalStyles.flex1}>
       {loading || getDataLoading || gameDayLoading || saveSettingLoading ? (
         <ActivityIndicatorComponent
           withModal={false}
@@ -679,7 +679,7 @@ const BracketCourtList = ({
           setOptOutPlayerInfo(null);
         }}
       />
-    </CommonSafeAreaView>
+    </View>
   );
 };
 
