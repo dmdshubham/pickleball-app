@@ -20,9 +20,8 @@ import {
   ArrowCircleRight,
   ArrowRight,
   CalendarYellow,
-  LinkIcon,
+  InviteLinkIcon,
   PlusWhite,
-  ShareIcon,
   VerticalDotsIcon,
 } from '@assets/images';
 import {
@@ -360,7 +359,7 @@ const GameDetails = () => {
       _handleSingleGameDayDetails(
         allGameDays[newIndex].uuid,
         pickupGameInfo?.uuid,
-        true
+        true,
       );
     }
   };
@@ -476,7 +475,7 @@ const GameDetails = () => {
                 _handleSingleGameDayDetails(
                   currentGameDay?.UUID,
                   pickupGameInfo?.uuid,
-                  true
+                  true,
                 );
                 _handleGamePlayerCount(currentGameDay?.UUID);
                 _handleGamePlayerList(
@@ -587,8 +586,8 @@ const GameDetails = () => {
             !isGameDayStarted &&
             !isGameOptInOrCreated &&
             !isGameDayCompleted &&
-            !isPastGameDay && 
-             isGameCreated
+            !isPastGameDay &&
+            isGameCreated
           }
         />
       );
@@ -852,9 +851,7 @@ const GameDetails = () => {
                           title="Buttons.INVITE_LINK"
                           role={ButtonRole.transparentContainerYellow}
                           width={Percentages.percent48}
-                          sideImageComponent={
-                            <LinkIcon color={theme.colors.text} />
-                          }
+                          sideImageComponent={<InviteLinkIcon />}
                           titleStyle={GameInfoStyles.inviteTitleText}
                           style={GameInfoStyles.buttonStyle}
                         />
@@ -934,6 +931,7 @@ const GameDetails = () => {
                   playerListInfo={gamePlayerListInfo}
                   playerListLoading={playerListLoading}
                   currentTabSelected={val => setSelectedPlayerListTab(val)}
+                  isAdminOrganizer={isAdminOrganizer}
                 />
               </>
             </ScrollView>
