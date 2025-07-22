@@ -38,6 +38,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   poolsCreated,
   isOrganiser,
   playerCount,
+  hideTabs = false,
 }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -99,67 +100,72 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
             )}
           </View>
         )}
-        <View
-          style={[
-            styles.tabsContainer,
-            tabs?.length === CountInt.count1 && styles.singleTabContainer,
-          ]}>
-          {tabs?.map(tab => (
-            <TouchableOpacity
-              activeOpacity={Opacity.opacity8}
-              key={tab.id}
-              style={[
-                styles.tab,
-                activeTabId === tab.id && styles.activeTab,
-                tab.id === BracketBuilderEnum.INVITE && styles.inviteTabButton,
-                {
-                  width:
-                    tab.id === BracketBuilderEnum.INVITE
-                      ? null
-                      : `${Height.height95 / tabsLength}%`,
-                },
-              ]}
-              onPress={() => {
-                if (tab.id === BracketBuilderEnum.INVITE) {
-                  onPressInvite && onPressInvite();
-                } else {
-                  onTabPress(tab?.id as TabId);
-                }
-              }}>
-              {tab.icon && (
-                <View
-                  style={
-                    tab.id === BracketBuilderEnum.INVITE
-                      ? styles.plusIconBackground
-                      : {}
-                  }>
-                  {React.cloneElement(tab.icon, {
-                    height: Height.height24,
-                    width: Width.width26,
-                    color:
-                      activeTabId === tab.id ? Color.white : Color.chineseBlack,
-                  })}
-                </View>
-              )}
-              <Text
-                content={
-                  tab.label == BracketBuilderEnum.POOLS_TAB
-                    ? gameFormatId == CountInt.count2 ||
-                      gameFormatId == CountInt.count1
-                      ? tab.label
-                      : BracketBuilderEnum.COURTS_TAB
-                    : tab.label
-                }
+        {!hideTabs && (
+          <View
+            style={[
+              styles.tabsContainer,
+              tabs?.length === CountInt.count1 && styles.singleTabContainer,
+            ]}>
+            {tabs?.map(tab => (
+              <TouchableOpacity
+                activeOpacity={Opacity.opacity8}
+                key={tab.id}
                 style={[
-                  styles.tabLabel,
-                  activeTabId === tab.id && styles.activeTabLabel,
+                  styles.tab,
+                  activeTabId === tab.id && styles.activeTab,
                   tab.id === BracketBuilderEnum.INVITE &&
-                    styles.inviteTextLabel,
+                    styles.inviteTabButton,
+                  {
+                    width:
+                      tab.id === BracketBuilderEnum.INVITE
+                        ? null
+                        : `${Height.height95 / tabsLength}%`,
+                  },
                 ]}
-              />
-            </TouchableOpacity>
-          ))}
-        </View>
+                onPress={() => {
+                  if (tab.id === BracketBuilderEnum.INVITE) {
+                    onPressInvite && onPressInvite();
+                  } else {
+                    onTabPress(tab?.id as TabId);
+                  }
+                }}>
+                {tab.icon && (
+                  <View
+                    style={
+                      tab.id === BracketBuilderEnum.INVITE
+                        ? styles.plusIconBackground
+                        : {}
+                    }>
+                    {React.cloneElement(tab.icon, {
+                      height: Height.height24,
+                      width: Width.width26,
+                      color:
+                        activeTabId === tab.id
+                          ? Color.white
+                          : Color.chineseBlack,
+                    })}
+                  </View>
+                )}
+                <Text
+                  content={
+                    tab.label == BracketBuilderEnum.POOLS_TAB
+                      ? gameFormatId == CountInt.count2 ||
+                        gameFormatId == CountInt.count1
+                        ? tab.label
+                        : BracketBuilderEnum.COURTS_TAB
+                      : tab.label
+                  }
+                  style={[
+                    styles.tabLabel,
+                    activeTabId === tab.id && styles.activeTabLabel,
+                    tab.id === BracketBuilderEnum.INVITE &&
+                      styles.inviteTextLabel,
+                  ]}
+                />
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
         {activeTabId === BracketBuilderEnum.POOLS && poolsCreated && (
           <TouchableOpacity
             style={styles.rowFlex}
