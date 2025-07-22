@@ -55,6 +55,7 @@ const InviteList: React.FC<InviteListProps> = ({
     loading,
     loadInvited,
     clearInvitedData,
+    isLoading,
   } = getGetInvitedList();
 
   const EventTourneyStyles = createStyles(theme);
@@ -216,7 +217,7 @@ const InviteList: React.FC<InviteListProps> = ({
         keyExtractor={item => item.uuid}
         renderItem={renderInviteItem}
         ListEmptyComponent={
-          loading ? (
+          isLoading ? (
             <View
               style={[
                 EventTourneyStyles.container,
@@ -235,7 +236,7 @@ const InviteList: React.FC<InviteListProps> = ({
         }
         onEndReachedThreshold={PointValue.point2}
         onEndReached={() =>
-          !loading && !onEndReached && invitedList?.length > CountInt.count0
+          !isLoading && !onEndReached && invitedList?.length > CountInt.count0
             ? loadInvited({
                 page: page,
                 limit: PAGE_LIMIT,
