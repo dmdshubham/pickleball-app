@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { useSelector } from 'react-redux';
@@ -24,7 +24,7 @@ import { subscribeToInterest } from '@utils/pushNotificationUtils';
 import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 import {
   displayLocalNotification,
-  handleNotification,
+  handleNavigationFromData,
   setupNotificationChannel,
 } from '@utils/notificationHandler';
 import { NotificationEvents } from '@constants/common';
@@ -42,7 +42,10 @@ const RootNavigator = () => {
   // TODO: connect to sendbird User and fetch the data from API
   const userProps = useUserTrackingProps();
   const appState = useAppState();
+  const wasHandledInBackground = useRef(false); // Shared ref
 
+  useNotifeeForegroundHandler(wasHandledInBackground.current);
+  
   useEffect(() => {
     setupNotificationChannel(); // this is required for andrpid
   }, []);
@@ -67,38 +70,35 @@ const RootNavigator = () => {
   }, [userData]);
 
   useDeepLinkHandler(); // NOTE : ADD DEEP LINKS INSIDE THIS HOOK ONLY DO NOT CREATE NEW HOOK AND CALL IT HERE.
-
-  useNotifeeForegroundHandler();
-
- useEffect(() => {
-  if (!userData?.uuid) return;
-
-  RNPusherPushNotifications.setInstanceId(Config.BEAM_INSTANCE_ID);
-
-  RNPusherPushNotifications.on(NotificationEvents.REGISTERED, () => {
-    subscribeToInterest(userData.uuid);
-  });
-
-  RNPusherPushNotifications.on(
-  NotificationEvents.NOTIFICATION,
-  notification => {
-    const data = isiOS ? notification?.userInfo?.data : notification?.data;
-    if (!data) return;
-
-    if (appState === AppStateEnum.BACKGROUND) {
-      //here do not displayLocalNotification — OS will show push
-      handleNotification(data, appState);
-    } else if (appState === AppStateEnum.ACTIVE || appState === AppStateEnum.INACTIVE) {
-      // here manually show it via Notifee wen app is in foreground
-      displayLocalNotification(notification, data);
-    }
-  },
-);
-
-  return () => {
-    RNPusherPushNotifications.setOnSubscriptionsChangedListener(null);
-  };
-}, [userData?.uuid, appState]);
+  useEffect(() => {
+    if (!userData?.uuid) return;
+    RNPusherPushNotifications.setInstanceId(Config.BEAM_INSTANCE_ID);
+    RNPusherPushNotifications.on(NotificationEvents.REGISTERED, () => {
+      subscribeToInterest(userData.uuid);
+    });
+    RNPusherPushNotifications.on(
+      NotificationEvents.NOTIFICATION,
+      notification => {
+        const data = isiOS ? notification?.userInfo?.data : notification?.data;
+        if (!data) return;
+        // Handle notification based on app state
+        if (appState === AppStateEnum.BACKGROUND) {
+          // Directly navigate to the appropriate screen without generating a local notification
+          handleNavigationFromData(data);
+          wasHandledInBackground.current = true; // Set the flag to true
+        } 
+        // else if (
+        //   appState === AppStateEnum.ACTIVE ||
+        //   appState === AppStateEnum.INACTIVE
+        // ) {
+        //     displayLocalNotification(notification, data);
+        // }
+      },
+    );
+    return () => {
+      RNPusherPushNotifications.setOnSubscriptionsChangedListener(null);
+    };
+  }, [userData?.uuid, appState]);
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {
