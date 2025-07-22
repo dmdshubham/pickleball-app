@@ -360,7 +360,7 @@ const GameDetails = () => {
       _handleSingleGameDayDetails(
         allGameDays[newIndex].uuid,
         pickupGameInfo?.uuid,
-        true
+        true,
       );
     }
   };
@@ -476,7 +476,7 @@ const GameDetails = () => {
                 _handleSingleGameDayDetails(
                   currentGameDay?.UUID,
                   pickupGameInfo?.uuid,
-                  true
+                  true,
                 );
                 _handleGamePlayerCount(currentGameDay?.UUID);
                 _handleGamePlayerList(
@@ -587,8 +587,8 @@ const GameDetails = () => {
             !isGameDayStarted &&
             !isGameOptInOrCreated &&
             !isGameDayCompleted &&
-            !isPastGameDay && 
-             isGameCreated
+            !isPastGameDay &&
+            isGameCreated
           }
         />
       );
@@ -824,6 +824,7 @@ const GameDetails = () => {
                                 initialTab: screens.INVITE_FRIENDS_TAB,
                                 heading: '',
                                 tierId: CountInt.count1, // Tier id 1
+                                gameId: pickupGameInfo?.uuid,
                               });
                             }
                           }}
