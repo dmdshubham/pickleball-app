@@ -1,4 +1,4 @@
-import { getTierGroupListApi } from '@apis/Services/userProfileService';
+import { getTierGroupListApi, removeGroupApi } from '@apis/Services/userProfileService';
 import { CountInt, SliceNames } from '@constants/common';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
@@ -18,6 +18,18 @@ export const getTierGroupList = createAsyncThunk(
     }
   },
 );
+export const deleteGroup = createAsyncThunk(
+  `${SliceNames.tierGroupList}/deleteGroup`,
+  async (params: any, { rejectWithValue }) => {
+    try {
+      const response = await removeGroupApi(params);
+      return { response: response, params: params };
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.DELETE_GROUP_LIST);
+      return rejectWithValue(error);
+    }
+  },
+);
 
 const initialState: TierGroupListState = {
   groupList: [],
@@ -26,6 +38,7 @@ const initialState: TierGroupListState = {
   onEndReached: false,
   page: CountInt.count1,
   totalCount: CountInt.count0,
+  deleteGroupData: { success: false },
 };
 
 const groupsListSlice = createSlice({
@@ -42,6 +55,9 @@ const groupsListSlice = createSlice({
       state.onEndReached = false;
       state.page = CountInt.count1;
     },
+    resetDeleteData: state => {
+      state.deleteGroupData = { success: false };
+    },
   },
   extraReducers: builder => {
     builder
@@ -57,17 +73,35 @@ const groupsListSlice = createSlice({
           action?.payload?.response?.data?.length <
           action?.payload?.params?.limit;
         state.page = state.page + CountInt.count1;
-        state.groupList = [
-          ...state.groupList,
-          ...(action?.payload?.response?.data || []),
-        ];
+        if (action?.payload?.params?.page === 1) {
+          // Replace the list on first page
+          state.groupList = action?.payload?.response?.data || [];
+        } else {
+          // Append for subsequent pages
+          state.groupList = [
+            ...state.groupList,
+            ...(action?.payload?.response?.data || []),
+          ];
+        }
       })
       .addCase(getTierGroupList.rejected, (state, action) => {
         state.loading = false;
         state.error = action?.payload || null;
+      })
+      .addCase(deleteGroup.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(deleteGroup.fulfilled, state => {
+        state.loading = false;
+        state.deleteGroupData = { success: true };
+      })
+      .addCase(deleteGroup.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
       });
   },
 });
 
-export const { setGroupList, clearGroupList } = groupsListSlice.actions;
+export const { setGroupList, clearGroupList,resetDeleteData } = groupsListSlice.actions;
 export default groupsListSlice.reducer;
