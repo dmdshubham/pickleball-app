@@ -631,7 +631,7 @@ const BracketPools = ({
   };
 
   return (
-    <CommonSafeAreaView>
+    <View style={globalStyles.flex1}>
       {loading || getDataLoading || gameDayLoading || saveSettingLoading ? (
         <ActivityIndicatorComponent
           withModal={false}
@@ -815,7 +815,7 @@ const BracketPools = ({
           setOptOutPlayerInfo(null);
         }}
       />
-    </CommonSafeAreaView>
+    </View>
   );
 };
 
