@@ -20,9 +20,8 @@ import {
   ArrowCircleRight,
   ArrowRight,
   CalendarYellow,
-  LinkIcon,
+  InviteLinkIcon,
   PlusWhite,
-  ShareIcon,
   VerticalDotsIcon,
 } from '@assets/images';
 import {
@@ -859,9 +858,7 @@ const GameDetails = () => {
                           title="Buttons.INVITE_LINK"
                           role={ButtonRole.transparentContainerYellow}
                           width={Percentages.percent48}
-                          sideImageComponent={
-                            <LinkIcon color={theme.colors.text} />
-                          }
+                          sideImageComponent={<InviteLinkIcon />}
                           titleStyle={GameInfoStyles.inviteTitleText}
                           style={GameInfoStyles.buttonStyle}
                         />
@@ -941,6 +938,7 @@ const GameDetails = () => {
                   playerListInfo={gamePlayerListInfo}
                   playerListLoading={playerListLoading}
                   currentTabSelected={val => setSelectedPlayerListTab(val)}
+                  isAdminOrganizer={isAdminOrganizer}
                 />
               </>
             </ScrollView>

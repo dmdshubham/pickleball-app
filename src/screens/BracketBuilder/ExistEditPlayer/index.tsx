@@ -17,26 +17,33 @@ import {
   ToastEnumType,
 } from '@constants/common';
 import Button from '@components/Button';
-import { useRoute } from '@react-navigation/native';
+import { RouteProp, useRoute } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
 import InputBox from '@screens/HomeFeed/YourProfile/PersonalDetails/InputBox';
 import { regex } from '@utils/commonUtils';
 import globalStyles from '@styles/globalStyles';
 import InputPhone from '@screens/HomeFeed/YourProfile/PersonalDetails/InputPhone';
-import { CountryCodeListProps } from '@types/common';
+import { CountryCodeListProps } from '../../../types/common';
 import { useAuth } from '@redux/hooks/useAuth';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
 import { statusList } from '../../../data/DummyDataList';
 import DynamicRadioButton from '@components/RadioButton';
+import { RootStackParamList } from '../../../types/navigationTypes';
+import { startCase } from 'lodash';
+import { ScrollableTabsEnum } from '@enums/ENUM';
+
+type ExistEditPlayerRouteProps = RouteProp<
+  RootStackParamList,
+  'ExistPlayerEdit'
+>;
 
 const ExistEditPlayer = () => {
-  const route = useRoute();
+  const route = useRoute<ExistEditPlayerRouteProps>();
   const { theme } = useTheme();
   const styles = createStyles(theme);
-  const { item = null } = route.params as {
-    item: any;
-  };
+  const { item } = route.params;
+  const { CountryCodeList, fetchCountryCodeList } = useAuth();
 
   const [firstName, setFirstName] = useState<string>('');
   const [lastName, setLastName] = useState<string>('');
@@ -94,8 +101,6 @@ const ExistEditPlayer = () => {
     }
   };
 
-  const { CountryCodeList, fetchCountryCodeList } = useAuth();
-
   useEffect(() => {
     fetchCountryCodeList();
   }, []);
@@ -136,6 +141,10 @@ const ExistEditPlayer = () => {
       }
     }
   }, [CountryCodeList, item]);
+  const filterStatusArray =
+    status === ScrollableTabsEnum.NO_REPLY
+      ? statusList.filter(val => val.id === ScrollableTabsEnum.NO_REPLY)
+      : statusList.filter(val => val.id !== ScrollableTabsEnum.NO_REPLY);
 
   const handleContinue = () => {};
 
@@ -162,8 +171,8 @@ const ExistEditPlayer = () => {
           />
           <DynamicRadioButton
             isRow={true}
-            data={statusList}
-            selected={{ type: status }}
+            data={filterStatusArray}
+            selected={{ type: startCase(status) }}
             onSelectionChange={item => setStatus(item?.id)}
             style={styles.skillContainer}
             activeIconColor={theme.colors.primary}

@@ -97,7 +97,7 @@ export const StatusUpdateSheet = ({
             fontSize={FontSizes.fontMedium1}
             lineHeight={Spacing.large3}
             content={t('Labels.brackets.selectStatusBelowAndClickSave', {
-              status: t(statusButtonTitle),
+              status: startCase(t(statusButtonTitle)),
             })}
             style={styles.selectYourStatusText}
           />
@@ -109,7 +109,7 @@ export const StatusUpdateSheet = ({
                 ? ButtonRole.primary
                 : ButtonRole.transparentContainerYellow
             }
-            title={statusButtonTitle}
+            title={startCase(t(statusButtonTitle))}
             style={styles.statusUpdateOption}
           />
           <View style={styles.sheetButtonRowContainer}>
