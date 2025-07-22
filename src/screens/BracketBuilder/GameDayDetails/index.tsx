@@ -164,7 +164,7 @@ const GameDayDetails = () => {
   const deviceTimezone = moment.tz.guess();
 
   return (
-    <CommonSafeAreaView style={gameDayInfoStyles.safeAreaContainer}>
+    <CommonSafeAreaView>
       <Header
         isShowLeftArrow={false}
         containerStyle={gameDayInfoStyles.headerContainer}

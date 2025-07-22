@@ -179,7 +179,7 @@ const RecordGame = () => {
   }, [eventName, location, countInDupr, date, time, dispatch]);
 
   return (
-    <CommonSafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       {loading && <ActivityIndicatorComponent visible={loading} />}
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.container}>

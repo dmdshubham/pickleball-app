@@ -89,7 +89,7 @@ const CreateGroup = () => {
   }, [groupObj]);
 
   return (
-    <CommonSafeAreaView style={styles.container}>
+    <CommonSafeAreaView>
       <Header
         title={'Buttons.BACK'}
         goBack={goBack}

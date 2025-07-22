@@ -293,7 +293,7 @@ const PreviewGame = ({ route }) => {
   };
 
   return (
-    <CommonSafeAreaView style={styles.container}>
+    <CommonSafeAreaView>
       {renderStepContent()}
     </CommonSafeAreaView>
   );

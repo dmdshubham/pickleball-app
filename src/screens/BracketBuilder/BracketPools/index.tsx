@@ -631,7 +631,7 @@ const BracketPools = ({
   };
 
   return (
-    <CommonSafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       {loading || getDataLoading || gameDayLoading || saveSettingLoading ? (
         <ActivityIndicatorComponent
           withModal={false}

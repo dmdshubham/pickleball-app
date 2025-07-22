@@ -227,7 +227,7 @@ const InviteFriends: React.FC<InviteProps> = ({
     );
   };
   return (
-    <CommonSafeAreaView style={friendListStyles.safeAreaContainer}>
+    <CommonSafeAreaView>
       {loading ||
         (playerIdLoading && (
           <ActivityIndicatorComponent visible={loading || playerIdLoading} />

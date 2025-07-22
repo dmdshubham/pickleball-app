@@ -156,7 +156,7 @@ const Subscription = () => {
 
   if (loading || purchaseInProgress) {
     return (
-      <CommonSafeAreaView style={globalStyles.backgroundColorChineseBlack}>
+      <CommonSafeAreaView>
         <Header title={'Buttons.BACK'} goBack={goBack} />
         <View style={styles.loader}>
           <ActivityIndicatorComponent visible={true} />
@@ -166,7 +166,7 @@ const Subscription = () => {
   }
 
   return (
-    <CommonSafeAreaView style={{ backgroundColor: Color.chineseBlack }}>
+    <CommonSafeAreaView>
       <Header title={'Buttons.BACK'} goBack={goBack} />
       <View style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
         <ScrollView 

@@ -170,7 +170,7 @@ const InvitePhone = () => {
   );
 
   return (
-    <CommonSafeAreaView style={[globalStyles.flex1, styles.mainContainer]}>
+    <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={loading} />
       <View style={styles.searchContainer}>
         <View style={styles.inputContainer}>

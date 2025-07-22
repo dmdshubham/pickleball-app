@@ -345,7 +345,7 @@ const YourProfile = () => {
   };
 
   return (
-    <CommonSafeAreaView style={globalStyles.backgroundColorChineseBlack}>
+    <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={loading} />
       <Header
         title={t('Buttons.BACK')}

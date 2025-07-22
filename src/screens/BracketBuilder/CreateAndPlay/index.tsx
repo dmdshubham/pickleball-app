@@ -308,7 +308,7 @@ const CreateAndPlay = () => {
   };
 
   return (
-    <CommonSafeAreaView style={createAndPlayStyles.safeArea}>
+    <CommonSafeAreaView>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={createAndPlayStyles.container}>
           {isEdit ? (

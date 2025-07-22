@@ -47,7 +47,7 @@ const SelectLanguage = () => {
 
   return (
     <View style={EventTourneyStyles.container}>
-      <CommonSafeAreaView style={EventTourneyStyles.container}>
+      <CommonSafeAreaView>
         <Header
           title={'Buttons.BACK'}
           goBack={goBack}

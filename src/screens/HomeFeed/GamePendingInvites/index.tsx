@@ -38,7 +38,7 @@ const GamePendingInvites = () => {
   );
 
   return (
-    <CommonSafeAreaView style={styles.safeAreaStyle}>
+    <CommonSafeAreaView>
       <TitleWithShowAll
         title={'Labels.homeFeed.MyPendingInvites'}
         onShowAllPress={onShowAllPress}
