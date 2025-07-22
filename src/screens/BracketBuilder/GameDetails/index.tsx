@@ -360,7 +360,7 @@ const GameDetails = () => {
       _handleSingleGameDayDetails(
         allGameDays[newIndex].uuid,
         pickupGameInfo?.uuid,
-        true
+        true,
       );
     }
   };
@@ -476,7 +476,7 @@ const GameDetails = () => {
                 _handleSingleGameDayDetails(
                   currentGameDay?.UUID,
                   pickupGameInfo?.uuid,
-                  true
+                  true,
                 );
                 _handleGamePlayerCount(currentGameDay?.UUID);
                 _handleGamePlayerList(
@@ -587,8 +587,8 @@ const GameDetails = () => {
             !isGameDayStarted &&
             !isGameOptInOrCreated &&
             !isGameDayCompleted &&
-            !isPastGameDay && 
-             isGameCreated
+            !isPastGameDay &&
+            isGameCreated
           }
         />
       );
@@ -744,9 +744,8 @@ const GameDetails = () => {
                       )}
                     </View>
                   </View>
-                  {pickupGameInfo?.repeated ===
-                  BracketBuilderEnum.REPEAT_NEVER ? null : (
-                    <View style={GameInfoStyles.gameDayDateWrapper}>
+                  <View style={GameInfoStyles.gameDayDateWrapper}>
+                    {!isRepeatedGame && (
                       <TouchableOpacity
                         onPress={() => switchGameDay(DirectionEnum.PREV)}
                         disabled={
@@ -765,27 +764,34 @@ const GameDetails = () => {
                           pathFill={Color.black}
                         />
                       </TouchableOpacity>
-                      <Button
-                        width={Percentages.percent73}
-                        sideImageComponent={
-                          <CalendarYellow pathFill={Color.black} />
-                        }
-                        style={GameInfoStyles.gameDayDateButton}
-                        title={moment(currentGameDay?.StartTime).format(
-                          DateFormat.ddd_MMM_DD,
-                        )}
-                        role={ButtonRole.transparentContainerYellow}
-                        onPress={() => {
-                          push(screens.GAME_DAY_DETAILS, {
-                            gameName: pickupGameInfo?.name,
-                            gameId: pickupGameInfo?.uuid,
-                            isOrganizer: isOrganizer,
-                            gameFormatId: pickupGameInfo?.game_format_id,
-                          });
-                        }}
-                        activeOpacity={Opacity.opacity8}
-                        titleStyle={GameInfoStyles.gameDayTextTitleStyle}
-                      />
+                    )}
+                    <Button
+                      width={
+                        isRepeatedGame
+                          ? Percentages.percent73
+                          : Percentages.hundred
+                      }
+                      sideImageComponent={
+                        <CalendarYellow pathFill={Color.black} />
+                      }
+                      style={GameInfoStyles.gameDayDateButton}
+                      title={moment(currentGameDay?.StartTime).format(
+                        DateFormat.ddd_MMM_DD_h_MM_A,
+                      )}
+                      role={ButtonRole.transparentContainerYellow}
+                      onPress={() => {
+                        push(screens.GAME_DAY_DETAILS, {
+                          gameName: pickupGameInfo?.name,
+                          gameId: pickupGameInfo?.uuid,
+                          isOrganizer: isOrganizer,
+                          gameFormatId: pickupGameInfo?.game_format_id,
+                        });
+                      }}
+                      activeOpacity={Opacity.opacity8}
+                      titleStyle={GameInfoStyles.gameDayTextTitleStyle}
+                      disabled={!isRepeatedGame}
+                    />
+                    {!isRepeatedGame && (
                       <TouchableOpacity
                         onPress={() => switchGameDay(DirectionEnum.NEXT)}
                         disabled={
@@ -807,8 +813,8 @@ const GameDetails = () => {
                           pathFill={Color.black}
                         />
                       </TouchableOpacity>
-                    </View>
-                  )}
+                    )}
+                  </View>
                   {isShowButtons && (
                     <View style={GameInfoStyles.rowButtonContainer}>
                       {showAddPlayerButton && (
