@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { InvitedListParams } from '@apis/Types';
 import { AppDispatch, RootState } from '@redux/store';
-import { clearGroupList, getTierGroupList } from '../reducers/groupsListSlice';
+import { clearGroupList, getTierGroupList ,deleteGroup,resetDeleteData} from '../reducers/groupsListSlice';
 
 export const getGetGroupsList = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -17,10 +17,19 @@ export const getGetGroupsList = () => {
   const loadGroups = (params: InvitedListParams) => {
     dispatch(getTierGroupList(params));
   };
+  const deleteGroupAction = (params: any) => {
+    dispatch(deleteGroup(params));
+  };
+
+  const resetGroupDeleteData = () => {
+    dispatch(resetDeleteData());
+  };
 
   return {
     ...groups,
     loadGroups,
     clearGroupsData,
+    deleteGroupAction,
+    resetGroupDeleteData
   };
 };

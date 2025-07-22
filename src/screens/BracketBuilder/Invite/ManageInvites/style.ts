@@ -162,4 +162,14 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: rh(Spacing.large2),
       marginBottom: rh(Spacing.small4),
     },
+    moreOptions: {
+      borderRadius: Spacing.medium4,
+      alignItems: Alignment.flex_end,
+      height: Percentages.hundred,
+      paddingTop: Spacing.small2,
+    },
+    groupContainerStyle: {
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+    },
   });

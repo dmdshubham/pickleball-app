@@ -32,6 +32,7 @@ export interface TierGroupListState {
   onEndReached: boolean;
   page: number;
   totalCount: number;
+  deleteGroupData: { success: boolean };
 }
 
 export interface MyGroupsState {
