@@ -251,9 +251,7 @@ const BracketCourtList = ({
         })) || [];
 
       setPoolsCourtList(transformedCourts);
-      if (pickupOptimalGroupData?.courts.length === CountInt.count1) {
-        changeCourtValue(parseInt(pickupOptimalGroupData?.courts[0]), true);
-      }
+      changeCourtValue(parseInt(pickupOptimalGroupData?.courts[0]), true);
     }
   }, [pickupOptimalGroupData]);
 
