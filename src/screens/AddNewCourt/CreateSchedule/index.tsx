@@ -341,7 +341,7 @@ const CourtSchedule: React.FC = () => {
   };
 
   return (
-    <CommonSafeAreaView style={styles.container}>
+    <CommonSafeAreaView>
       {(loading || isLoading) && (
         <ActivityIndicatorComponent visible={loading || isLoading} />
       )}

@@ -99,7 +99,7 @@ const ChangePassword = () => {
 
   return (
     <View style={EventTourneyStyles.container}>
-      <CommonSafeAreaView style={EventTourneyStyles.container}>
+      <CommonSafeAreaView>
         <Header
           goBack={goBack}
           title={t('Buttons.BACK')}

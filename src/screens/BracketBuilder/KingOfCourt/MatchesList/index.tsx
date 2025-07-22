@@ -561,7 +561,7 @@ const MatchesList = ({
   };
 
   return (
-    <CommonSafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       {loading || isLoading || gameDayLoading || poolMatchLoading ? (
         <ActivityIndicatorComponent
           style={styles.indicatorBackground}

@@ -149,7 +149,7 @@ const InviteFriendsGroupContact = () => {
     });
   };
   return (
-    <CommonSafeAreaView style={styles.safeAreaContianer}>
+    <CommonSafeAreaView>
       {inviteLoading && (
         <ActivityIndicatorComponent withModal={true} visible={inviteLoading} />
       )}

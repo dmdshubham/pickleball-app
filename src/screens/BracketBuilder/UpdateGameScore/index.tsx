@@ -237,7 +237,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     _handleUpdateScore(selectedOption);
   };
   return (
-    <CommonSafeAreaView style={updateScoreStyles.safeAreaStyles}>
+    <CommonSafeAreaView>
       {isLoading ? (
         <ActivityIndicatorComponent visible={isLoading} />
       ) : (

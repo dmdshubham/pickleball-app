@@ -668,7 +668,7 @@ const GameDetails = () => {
     : isAdminOrganizer;
 
   return (
-    <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
+    <CommonSafeAreaView>
       <Header
         goBack={() => {
           if (routeFrom === BracketFormatEnum.BASIC_INFO) {

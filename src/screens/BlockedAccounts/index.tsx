@@ -68,7 +68,7 @@ const BlockedList = () => {
   };
 
   return (
-    <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
+    <CommonSafeAreaView>
       <Header
         goBack={() => goBack()}
         title={t('Buttons.BACK')}

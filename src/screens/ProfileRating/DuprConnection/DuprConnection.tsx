@@ -29,7 +29,7 @@ const DuprConnection = ({ route }) => {
   };
 
   return (
-    <CommonSafeAreaView style={styles.container}>
+    <CommonSafeAreaView>
       <Header
         title={title}
         goBack={goBack}

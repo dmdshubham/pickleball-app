@@ -485,7 +485,7 @@ const GameInfo = ({ route }) => {
   };
 
   return (
-    <CommonSafeAreaView style={styles.container}>
+    <CommonSafeAreaView>
       {renderStepContent()}
     </CommonSafeAreaView>
   );

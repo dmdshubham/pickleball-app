@@ -79,7 +79,7 @@ const AddPlayers = () => {
   };
 
   return (
-    <CommonSafeAreaView style={styles.safeAreaContainer}>
+    <CommonSafeAreaView>
       <View style={styles.container}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <Text

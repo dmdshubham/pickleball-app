@@ -134,7 +134,7 @@ const CourtSchedule: FC<CourtScheduleProps> = ({
   };
 
   return (
-    <CommonSafeAreaView style={styles.container}>
+    <CommonSafeAreaView>
       {isLoading ? (
         <ActivityIndicatorComponent
           visible={isLoading}
