@@ -1,11 +1,9 @@
 import React from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, View } from 'react-native';
 import GamePendingInvitesCard from './components/GamePendingInvitesCard';
-import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { Length } from '@constants/common';
 import { createStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 import NoGameComponent from '@components/NoGameComponent';
 import { NoPendingGames } from '@assets/images';
 import TitleWithShowAll from '../NearbyTab/components/TitleWithShowAll';
@@ -13,8 +11,7 @@ import { navigate } from '@utils/navUtils';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import * as screen from '@constants/screens';
 
-const GamePendingInvites = () => {
-  const { invitedList } = usePickupInvites();
+const GamePendingInvites = ({invitedList}) => {
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -38,7 +35,7 @@ const GamePendingInvites = () => {
   );
 
   return (
-    <CommonSafeAreaView>
+    <View>
       <TitleWithShowAll
         title={'Labels.homeFeed.MyPendingInvites'}
         onShowAllPress={onShowAllPress}
@@ -60,7 +57,7 @@ const GamePendingInvites = () => {
           />
         }
       />
-    </CommonSafeAreaView>
+    </View>
   );
 };
 

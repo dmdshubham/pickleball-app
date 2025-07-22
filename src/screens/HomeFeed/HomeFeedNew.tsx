@@ -69,8 +69,8 @@ const HomeFeedNew = () => {
   const isGuestLogin = isGuestUser();
   const role = useUserRole();
   const userProps = useUserTrackingProps();
-  const { fetchMyGames, myPickupGames, loading } = useGetMyPickupGames();
-  const { fetchPickupInvitations } = usePickupInvites();
+  const { fetchMyGames, myPickupGames, loading } = useGetMyPickupGames(false);
+  const { fetchPickupInvitations, invitedList } = usePickupInvites();
 
   const upcomingPickupParams = {
     page: CountInt.count1,
@@ -226,7 +226,7 @@ const HomeFeedNew = () => {
         <MyHostedGames hostedGamesData={hostedGamesData} loading={loading} />
         <AdView imageStyle={globalStyles.homeBannerAd} />
         <AdvertiseView />
-        <GamePendingInvites />
+        <GamePendingInvites invitedList={invitedList} />
         <View style={styles.bottomView} />
       </View>
     );
