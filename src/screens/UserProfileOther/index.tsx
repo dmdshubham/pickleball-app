@@ -479,7 +479,7 @@ const UserProfileOther = ({}) => {
     </>
   );
   return (
-    <CommonSafeAreaView style={styles.container}>
+    <CommonSafeAreaView>
       {
         <ActivityIndicatorComponent
           withModal={true}

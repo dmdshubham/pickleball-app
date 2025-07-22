@@ -131,7 +131,7 @@ const ManageCourt = () => {
     onEndReachedCalledDuringMomentum.current = false;
   };
   return (
-    <CommonSafeAreaView style={styles.mainContainer}>
+    <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={loading || isCourtCountChecking} />
       <Header goBack={handleBack} title={'Buttons.BACK'} />
       <View style={[globalStyles.flex1]}>

@@ -148,7 +148,7 @@ const Notifications = () => {
   };
 
   return (
-    <CommonSafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       <Header
         containerStyle={styles.headerStyle}
         isShowLeftArrow

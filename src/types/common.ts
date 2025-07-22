@@ -789,6 +789,8 @@ export interface SystemMatchesInfoProps {
   team_two_player_two_picture: string;
   team_one_uuid: string;
   team_two_uuid: string;
+  team_one_b_uuid: string;
+  team_two_b_uuid: string;
   match_number: number;
 }
 
@@ -827,6 +829,8 @@ export interface UpdatedMatchesType {
   score_format_uuid: string;
   team_one_uuid: string;
   team_two_uuid: string;
+  team_one_b_uuid: string;
+  team_two_b_uuid: string;
   player_one_info: {
     name: string;
     profile: string;

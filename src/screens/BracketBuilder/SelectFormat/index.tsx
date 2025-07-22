@@ -113,7 +113,7 @@ const SelectFormat = () => {
     }
   };
   return (
-    <CommonSafeAreaView style={selectFormatStyles.safeAreaContainer}>
+    <CommonSafeAreaView>
       <Header
         titleStyle={selectFormatStyles.headerTitleStyle}
         goBack={goBack}

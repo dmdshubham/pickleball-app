@@ -121,7 +121,7 @@ const InviteFriends = () => {
 
   return (
     <TouchableWithoutFeedback accessible={false} onPress={Keyboard.dismiss}>
-      <CommonSafeAreaView style={inviteFriendsStyles.safeAreaContainer}>
+      <CommonSafeAreaView>
         <View style={inviteFriendsStyles.container}>
           <View>
             <Text

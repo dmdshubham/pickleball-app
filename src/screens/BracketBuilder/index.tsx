@@ -89,7 +89,7 @@ const BracketBuilder = () => {
   };
 
   return (
-    <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
+    <CommonSafeAreaView>
       <View style={bracketBuilderStyles.wrapper}>
         <View>
           <TouchableOpacity

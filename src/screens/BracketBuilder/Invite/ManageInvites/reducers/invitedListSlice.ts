@@ -50,17 +50,25 @@ const invitedListSlice = createSlice({
         state.error = null;
       })
       .addCase(getInvitedList.fulfilled, (state, action) => {
-        state.totalCount =
-          action?.payload?.response?.total_records || CountInt.count0;
-        state.loading = false;
-        state.onEndReached =
-          action?.payload?.response?.results?.users?.length <
-          action?.payload?.params?.limit;
-        state.page = state.page + CountInt.count1;
-        state.invitedList = [
-          ...state.invitedList,
-          ...(action?.payload?.response?.results?.users || []),
-        ];
+        if (action?.payload?.response?.current_page === 1) {
+          state.invitedList = action.payload.response?.results?.users;
+          state.loading = false;
+          state.totalCount =
+            action?.payload?.response?.total_records || CountInt.count0;
+        } else {
+          state.invitedList = action.payload.response?.results?.users;
+          state.totalCount =
+            action?.payload?.response?.total_records || CountInt.count0;
+          state.loading = false;
+          state.onEndReached =
+            action?.payload?.response?.results?.users?.length <
+            action?.payload?.params?.limit;
+          state.page = state.page + CountInt.count1;
+          state.invitedList = [
+            ...state.invitedList,
+            ...(action?.payload?.response?.results?.users || []),
+          ];
+        }
       })
       .addCase(getInvitedList.rejected, (state, action) => {
         state.loading = false;

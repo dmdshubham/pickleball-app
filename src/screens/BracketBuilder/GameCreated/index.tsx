@@ -270,7 +270,7 @@ const GamesCreated = ({
   };
 
   return (
-    <CommonSafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       {isPlayerListLoading ? (
         <ActivityIndicatorComponent
           visible={isPlayerListLoading}

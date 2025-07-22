@@ -442,7 +442,7 @@ const MyGames = () => {
   };
 
   return (
-    <CommonSafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       <Header goBack={goBack} title={'Buttons.BACK'} />
       <View
         style={[
@@ -506,17 +506,15 @@ const MyGames = () => {
               />
             </View>
           ) : null}
-          <View
-            style={styles.checkBox}>
-          
+          <View style={styles.checkBox}>
             <CheckBox
               content={'Labels.scramble.showOnlyHostedGames'}
               editProfile={true}
               isChecked={isHosted}
               setIsChecked={val => {
-                handleHostedGames(val, selectedGameTab)
-                setIsHosted(val)}
-              }
+                handleHostedGames(val, selectedGameTab);
+                setIsHosted(val);
+              }}
             />
           </View>
           {selectedTab === BracketBuilderEnum.MY_GAMES ? (
@@ -685,8 +683,8 @@ const MyGames = () => {
                     );
                   }}
                   declineInvitedGame={() => {
-                    (setDeclineInvitedGameId(item?.uuid),
-                      setShowDeclineModal(true));
+                    setDeclineInvitedGameId(item?.uuid),
+                      setShowDeclineModal(true);
                   }}
                   onPressInviteCard={() =>
                     onPressInviteCard(

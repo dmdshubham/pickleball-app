@@ -138,7 +138,7 @@ const ManageInvites = () => {
     }
   };
   return (
-    <CommonSafeAreaView style={styles.safeAreaContainer}>
+    <CommonSafeAreaView>
       {inviteLoading && (
         <ActivityIndicatorComponent withModal={true} visible={inviteLoading} />
       )}

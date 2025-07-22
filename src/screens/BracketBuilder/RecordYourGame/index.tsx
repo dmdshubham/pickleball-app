@@ -662,7 +662,7 @@ const RecordYourGames = () => {
   };
 
   return (
-    <CommonSafeAreaView style={recordYourGameStyles.safeArea}>
+    <CommonSafeAreaView>
       <Header
         goBack={() => {
           if (routeFrom === screens.RECORD_GAME_SCREEN) {

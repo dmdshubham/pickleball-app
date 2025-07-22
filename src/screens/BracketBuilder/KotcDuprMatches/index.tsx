@@ -775,7 +775,7 @@ const KotcDuprMatches = ({
   );
 
   return (
-    <CommonSafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       {loading || isLoading || gameDayLoading || kotcDuprLoading ? (
         <ActivityIndicatorComponent
           style={styles.indicatorBackground}

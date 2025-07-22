@@ -83,7 +83,7 @@ const FriendList = () => {
   };
 
   return (
-    <CommonSafeAreaView style={friendListStyles.safeAreaContainer}>
+    <CommonSafeAreaView>
       <Header
         goBack={() => goBack()}
         title={'Labels.chatFeed.friends'}

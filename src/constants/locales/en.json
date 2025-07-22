@@ -106,8 +106,8 @@
     "CHAT": "Chat",
     "CONFIRMED": "Confirmed",
     "PENDING": "Pending",
-    "I_WANT_TO_PLAY": "I want to Play",
-    "GO_TO_WAITING_LIST": "Go on Waiting List",
+    "I_WANT_TO_PLAY": "I Want To Play",
+    "GO_TO_WAITING_LIST": "Go On Waiting List",
     "I_WANT_TO_PLAYING": "I want to Playing",
     "SAVE_AND_COMPLETE": "Save and complete the match",
     "SAVE_AND_NOT_COMPLETE": "Save the score but do not complete the match",
@@ -1246,7 +1246,8 @@
       "publicGameDesc": "This game can be seen and joined by anyone",
       "membersListUpdated": "Members list has been updated",
       "errorLaunchingMaps": "Error launching maps",
-      "noPlayersThisList":"No players for this list yet."
+      "noPlayersThisList":"No players for this list yet.",
+      "gameNotOrganized": "There’s no game organized for this day. Return to the game details to create one."
     },
     "toast": {
       "success": "Success",

@@ -68,7 +68,7 @@ const GameTierEdit = () => {
   }, [timeInviteData]);
 
   return (
-    <CommonSafeAreaView style={styles.safeAreaStyles}>
+    <CommonSafeAreaView>
       {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
       <Header title="Buttons.BACK" goBack={goBack} />
       <ActivityIndicatorComponent visible={loading} />

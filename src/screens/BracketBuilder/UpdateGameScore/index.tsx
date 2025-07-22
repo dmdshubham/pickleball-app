@@ -111,6 +111,20 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
         ? matchInfo.team_two_uuid
         : matchInfo.team_one_uuid;
 
+  const winnerTeamBId =
+    results.teamAWins === results.teamBWins
+      ? ''
+      : results.teamAWins > results.teamBWins
+        ? matchInfo.team_one_b_uuid
+        : matchInfo.team_two_b_uuid;
+
+  const loserTeamBId =
+    results.teamAWins === results.teamBWins
+      ? ''
+      : results.teamAWins > results.teamBWins
+        ? matchInfo.team_two_b_uuid
+        : matchInfo.team_one_b_uuid;
+
   const isButtonDisabled = matchScores?.some(
     ({ teamA, teamB }) => teamA === 0 && teamB === 0,
   );
@@ -155,6 +169,8 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
       if (allRoundsHaveScores) {
         scoreUpdateParams.team_winner_uuid = winnerTeamId;
         scoreUpdateParams.team_loser_uuid = loserTeamId;
+        scoreUpdateParams.team_winner_b_uuid = winnerTeamBId;
+        scoreUpdateParams.team_loser_b_uuid = loserTeamBId;
       }
       setLoading(true);
       dispatch(patchUpdateScoreForMatches(scoreUpdateParams))
@@ -237,13 +253,15 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     _handleUpdateScore(selectedOption);
   };
   return (
-    <CommonSafeAreaView style={updateScoreStyles.safeAreaStyles}>
+    <CommonSafeAreaView>
       {isLoading ? (
         <ActivityIndicatorComponent visible={isLoading} />
       ) : (
         <KeyboardAvoidingView
           style={globalStyles.flex1}
-          keyboardVerticalOffset={isAndroid ? Spacing.xxLarge3 : Spacing.xxSmall}
+          keyboardVerticalOffset={
+            isAndroid ? Spacing.xxLarge3 : Spacing.xxSmall
+          }
           behavior={isAndroid ? BehaviourType.HEIGHT : BehaviourType.HEIGHT}>
           <ActivityIndicatorComponent visible={loading} />
           <TouchableWithoutFeedback onPress={Keyboard.dismiss}>

@@ -3,8 +3,7 @@ import notifee, { EventType } from '@notifee/react-native';
 import { handleNavigationFromData } from '@utils/notificationHandler';
 import useAppState from '@hooks/useAppState';
 import { Timeout } from '@constants/common';
-
-export const useNotifeeForegroundHandler = () => {
+export const useNotifeeForegroundHandler = (wasHandledInBackground: boolean) => {
   const handledNotificationIds = useRef(new Set());
   const appState = useAppState();
 
@@ -12,16 +11,25 @@ export const useNotifeeForegroundHandler = () => {
     const unsubscribe = notifee.onForegroundEvent(({ type, detail }) => {
       if (type === EventType.PRESS && detail?.pressAction?.id === 'USER_TAP') {
         const notificationId = detail?.notification?.id;
-        if (!notificationId || handledNotificationIds.current.has(notificationId)) return;
 
+        if (!notificationId) return;
+        // If it was already handled in background
+        if (wasHandledInBackground) {
+          wasHandledInBackground = false; // Reset the flag
+          return;
+        }
+        if (handledNotificationIds.current.has(notificationId)) {
+          return;
+        }
         handledNotificationIds.current.add(notificationId);
 
         const notificationData = detail?.notification?.data;
         if (!notificationData) return;
-
-        //Navigate on user tap
+        
+        //handleNavigationFromData(notificationData);
+        // Clean up after a delay
         setTimeout(() => {
-          handleNavigationFromData(notificationData);
+          handledNotificationIds.current.delete(notificationId);
         }, Timeout.timeoutHalfSec);
       }
     });

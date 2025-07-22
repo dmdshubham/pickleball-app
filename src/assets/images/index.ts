@@ -161,6 +161,7 @@ import NoHostedGmaes from './noHostedGmaes';
 import NoScheduledGame from './noScheduledGame';
 import NoPendingGames from './noPendingGames';
 import { PencilIcon } from './pencilIcon';
+import { InviteLinkIcon } from './inviteLinkIcon';
 
 export {
   ProfileEdit,
@@ -326,6 +327,7 @@ export {
   NoScheduledGame,
   NoPendingGames,
   PencilIcon,
+  InviteLinkIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

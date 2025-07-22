@@ -380,7 +380,7 @@ const UserProfile = ({}) => {
     setShowSuccessModal(false);
   };
   return (
-    <CommonSafeAreaView style={styles.container}>
+    <CommonSafeAreaView>
       <Header
         goBack={() => goBack()}
         title={t('Buttons.BACK')}

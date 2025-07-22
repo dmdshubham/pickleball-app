@@ -1980,12 +1980,6 @@ export const SuffixList = [
 ];
 export const statusList = [
   {
-    id: 'No Reply',
-    label: 'No Reply',
-    isSelected: false,
-    description: '',
-  },
-  {
     id: 'Playing',
     label: 'Playing',
     isSelected: false,
@@ -2000,6 +1994,12 @@ export const statusList = [
   {
     id: 'Waitlist',
     label: 'Waitlist',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'No Reply',
+    label: 'No Reply',
     isSelected: false,
     description: '',
   },

@@ -4,41 +4,29 @@ import { AppStateEnum } from '@enums/ENUM';
 import { isiOS } from '@constants/platform';
 import * as screen from '@constants/screens';
 import notifee, { AndroidImportance } from '@notifee/react-native';
-
 // for foreground notifications
+export const shownNotificationIds = new Set();
 export const displayLocalNotification = async (notification, data) => {
-  await notifee.cancelAllNotifications();
-
-  await notifee.displayNotification({
-    id: Date.now().toString(),
-    title: isiOS
-      ? notification?.userInfo?.aps?.alert?.title
-      : notification?.title || data?.title,
-    body: isiOS
-      ? notification?.userInfo?.aps?.alert?.body
-      : notification?.body || data?.body,
-    android: {
-      channelId: 'default',
-      smallIcon: 'ic_launcher',
-      pressAction: {
-        id: 'USER_TAP',
-      },
-    },
-    data: {
-      ...data,
-    },
-  });
-};
-
-
-export const handleNotification = (data, appState) => {
-  if (!data) return;
-
-  if (appState === AppStateEnum.BACKGROUND) {
-    handleNavigationFromData(data);
-  } else {
-    displayLocalNotification(data);
+  if (!data?.id) return;
+  if (shownNotificationIds.has(data.id)) {
+    return;
   }
+  //shownNotificationIds.add(data.id);
+  
+  await notifee.cancelAllNotifications(); // Cancel previous notifications
+  // await notifee.displayNotification({
+  //   id: data.id,
+  //   title: isiOS ? notification?.userInfo?.aps?.alert?.title : notification?.title || data?.title,
+  //   body: isiOS ? notification?.userInfo?.aps?.alert?.body : notification?.body || data?.body,
+  //   android: {
+  //     channelId: 'default',
+  //     smallIcon: 'ic_launcher',
+  //     pressAction: {
+  //       id: 'USER_TAP',
+  //     },
+  //   },
+  //   data,
+  // });
 };
 
 export const handleNavigationFromData = (data) => {

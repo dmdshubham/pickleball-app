@@ -182,7 +182,7 @@ const UpdateRecordGameScore = () => {
     _handleUpdateScore();
   };
   return (
-    <CommonSafeAreaView style={styles.safeAreaStyles}>
+    <CommonSafeAreaView>
       {isLoading ? (
         <ActivityIndicatorComponent visible={isLoading} />
       ) : (

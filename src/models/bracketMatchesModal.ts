@@ -5,7 +5,7 @@ export const updatePoolsMatches = (data: SystemMatchesInfoProps[]) => {
     ? data.map(item => {
         return {
           match_uuid: item?.match_uuid,
-          pool_id:item?.pool_uuid,
+          pool_id: item?.pool_uuid,
           server: item.server,
           match_status: item.match_status,
           match_completed_type: item.match_completed_type,
@@ -39,6 +39,8 @@ export const updatePoolsMatches = (data: SystemMatchesInfoProps[]) => {
           score_format_uuid: item.score_format_uuid,
           team_one_uuid: item.team_one_uuid,
           team_two_uuid: item.team_two_uuid,
+          team_one_b_uuid: item?.team_one_b_uuid,
+          team_two_b_uuid: item?.team_two_b_uuid,
           player_one_info: {
             name:
               item.team_one_player_one_first_name +
