@@ -133,4 +133,12 @@ export const createRecordYourGameStyles = (
     addButtonStyle: {
       marginBottom: Spacing.large3,
     },
+    outPlayerStyles: {
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.tomatoRed,
+    },
+    inPlayerStyle: {
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.deepGreen,
+    },
   });

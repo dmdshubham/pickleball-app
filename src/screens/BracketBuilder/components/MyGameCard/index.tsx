@@ -177,30 +177,28 @@ const GameCard = ({
           />
         </View>
       </View>
-      {(location || isPrivet) && (
-        <View style={styles.cardBottom}>
-          {location && (
-            <View style={styles.inviterUserWrapper}>
-              <Location_marker
-                color={theme.colors.locationIconColor}
-                height={Spacing.large3}
-                width={Spacing.large3}
-              />
-              <Text
-                fontSize={FontSizes.fontSmall4}
-                fontFamily={Fonts.interRegular}
-                content={location?.trim()}
-                style={{ marginLeft: Spacing.small3 }}
-              />
-            </View>
-          )}
-          {isPrivet ? (
-            <View style={styles.leftAuto}>
-              <PrivetGameIcon pathFill={theme.colors.locationIconColor} />
-            </View>
-          ) : null}
-        </View>
-      )}
+      <View style={styles.cardBottom}>
+        {location && (
+          <View style={styles.inviterUserWrapper}>
+            <Location_marker
+              color={theme.colors.locationIconColor}
+              height={Spacing.large3}
+              width={Spacing.large3}
+            />
+            <Text
+              fontSize={FontSizes.fontSmall4}
+              fontFamily={Fonts.interRegular}
+              content={location?.trim()}
+              style={styles.locationName}
+            />
+          </View>
+        )}
+        {isPrivet ? (
+          <View style={styles.leftAuto}>
+            <PrivetGameIcon pathFill={theme.colors.locationIconColor} />
+          </View>
+        ) : null}
+      </View>
     </TouchableOpacity>
   );
 };

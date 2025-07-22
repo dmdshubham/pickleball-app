@@ -110,7 +110,7 @@ const CalendarDateSelectModal = ({
                     <CrossIcon
                       height={Dimension.xSmall1}
                       width={Dimension.xSmall1}
-                      color={Color.white}
+                      color={theme.colors.iconColor}
                     />
                   </TouchableOpacity>
                   <View style={calendarDateStyles.calendarStyle}>

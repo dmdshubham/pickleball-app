@@ -151,6 +151,8 @@ export interface UpdateScoreForMatesApiParams {
   team_one_game_three_score?: number;
   team_two_game_three_score?: number;
   game_three_status?: number;
+  team_winner_b_uuid?: string;
+  team_loser_b_uuid?: string;
 }
 
 export interface UpdateScoreFormatParams {
@@ -166,7 +168,7 @@ export interface CreateRecordGameApiParams {
   count_in_dupr_ratings: boolean;
   format_id: number;
   score_format_id: number;
-  location_description: string
+  location_description: string;
 }
 
 export interface RecordGameSwapPlayerApiParams {

@@ -20,6 +20,7 @@ import { createInviteAcceptSheetStyles } from './styles';
 import { BracketBuilderEnum, updateStatusApiEnum } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { rw } from '@utils/commonUtils';
+import { startCase } from 'lodash';
 
 interface InviteAcceptedSheetProps {
   onClose: () => void;
@@ -177,7 +178,7 @@ export const InviteAcceptedSheet = ({
                     ? ButtonRole.primary
                     : ButtonRole.transparentContainerYellow
                 }
-                title={'Buttons.NOT_PLAYING'}
+                title={startCase(t('Buttons.NOT_PLAYING'))}
               />
               <Button
                 onPress={onPressPlaying}
@@ -190,8 +191,8 @@ export const InviteAcceptedSheet = ({
                 }
                 title={
                   gameDayInfo?.isWaiting
-                    ? 'Buttons.WAITING_LIST'
-                    : 'Buttons.PLAYING'
+                    ? startCase(t('Buttons.WAITING_LIST'))
+                    : startCase(t('Buttons.PLAYING'))
                 }
               />
             </View>

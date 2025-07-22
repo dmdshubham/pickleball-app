@@ -20,9 +20,8 @@ import {
   ArrowCircleRight,
   ArrowRight,
   CalendarYellow,
-  LinkIcon,
+  InviteLinkIcon,
   PlusWhite,
-  ShareIcon,
   VerticalDotsIcon,
 } from '@assets/images';
 import {
@@ -167,7 +166,7 @@ const GameDetails = () => {
     useState<PickupGamePlayerListProps>();
   const [playerListLoading, setPlayerListLoading] = useState<boolean>(false);
   const [selectedPlayerListTab, setSelectedPlayerListTab] = useState<string>(
-    BracketBuilderEnum.PLAYING,
+    updateStatusApiEnum.playing,
   );
   const [showDetailsModal, setShowDetailsModal] = useState<boolean>(false);
   const { lookupTimezone } = useLookupTimezones();
@@ -177,7 +176,7 @@ const GameDetails = () => {
 
   useEffect(() => {
     if (gameDayId && gameId) {
-      _handleSingleGameDayDetails(gameDayId, gameId);
+      _handleSingleGameDayDetails(gameDayId, gameId, false);
       _handleGamePlayerCount(gameDayId);
     }
   }, [gameDayId, gameId, isFocused]);
@@ -186,20 +185,24 @@ const GameDetails = () => {
     if (gameId) {
       _handlePickupGameInfo(gameId, true);
     }
-  }, [gameId]);
+  }, [gameId, isFocused]);
 
   useEffect(() => {
-    if (isFocused && selectedPlayerListTab) {
+    if (isFocused && selectedPlayerListTab && currentGameDay?.UUID) {
+      _handleGamePlayerList(
+        currentGameDay?.UUID,
+        selectedPlayerListTab,
+        CountInt.count1,
+      );
     }
-    _handleGamePlayerList(selectedPlayerListTab, CountInt.count1);
-  }, [selectedPlayerListTab, isFocused]);
+  }, [selectedPlayerListTab, isFocused, currentGameDay?.UUID]);
 
   const _handleSingleGameDayDetails = useCallback(
-    (gameDayId: string, gameId: string) => {
+    (game_Day_Id: string, gameId: string, isTriggerApi?: boolean) => {
       setIsLoading(true);
       dispatch(
         getSingleGameDayDetails({
-          gameDayId: gameDayId,
+          gameDayId: game_Day_Id,
           gameId: gameId,
         }),
       )
@@ -209,9 +212,19 @@ const GameDetails = () => {
             setCurrentGameDay(response);
           }
         })
-        .finally(() => setIsLoading(false));
+        .finally(() => {
+          setIsLoading(false);
+          _handleGamePlayerCount(game_Day_Id);
+          if (isTriggerApi) {
+            _handleGamePlayerList(
+              game_Day_Id,
+              selectedPlayerListTab,
+              CountInt.count1,
+            );
+          }
+        });
     },
-    [dispatch],
+    [dispatch, selectedPlayerListTab],
   );
 
   const _handleGamePlayerCount = useCallback(
@@ -245,11 +258,11 @@ const GameDetails = () => {
   );
 
   const _handleGamePlayerList = useCallback(
-    (tab_status: string, offset: number) => {
+    (game_day_id: string, tab_status: string, offset: number) => {
       setPlayerListLoading(true);
       dispatch(
         fetchPickupGamePlayerList({
-          game_day_id: gameDayId,
+          game_day_id: game_day_id,
           status: tab_status,
           page: offset,
         }),
@@ -257,7 +270,7 @@ const GameDetails = () => {
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             setGamePlayerListInfo(res.payload as PickupGamePlayerListProps);
-            _handleGamePlayerCount(gameDayId);
+            _handleGamePlayerCount(game_day_id);
           }
         })
         .finally(() => setPlayerListLoading(false));
@@ -346,6 +359,7 @@ const GameDetails = () => {
       _handleSingleGameDayDetails(
         allGameDays[newIndex].uuid,
         pickupGameInfo?.uuid,
+        true,
       );
     }
   };
@@ -408,14 +422,18 @@ const GameDetails = () => {
       )
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
-            _handleSingleGameDayDetails(gameDayId, pickupGameInfo?.uuid);
+            _handleSingleGameDayDetails(gameDayId, pickupGameInfo?.uuid, true);
             _handlePickupGameInfo(pickupGameInfo?.uuid, false);
             getPickupGameInvitations(
               pickupGameInfo?.uuid,
               gameDayStatusInfo?.gameDayId,
             );
             _handleGamePlayerCount(gameDayId);
-            _handleGamePlayerList(selectedPlayerListTab, CountInt.count1);
+            _handleGamePlayerList(
+              gameDayStatusInfo?.gameDayId,
+              selectedPlayerListTab,
+              CountInt.count1,
+            );
           }
         })
         .finally(() => {
@@ -457,9 +475,14 @@ const GameDetails = () => {
                 _handleSingleGameDayDetails(
                   currentGameDay?.UUID,
                   pickupGameInfo?.uuid,
+                  true,
                 );
                 _handleGamePlayerCount(currentGameDay?.UUID);
-                _handleGamePlayerList(selectedPlayerListTab, CountInt.count1);
+                _handleGamePlayerList(
+                  currentGameDay?.UUID,
+                  selectedPlayerListTab,
+                  CountInt.count1,
+                );
                 setGameDayStatusInfo({
                   gameDayId: currentGameDay?.UUID,
                   gameDayStartDate: resData?.next_game_day?.StartTime,
@@ -563,7 +586,8 @@ const GameDetails = () => {
             !isGameDayStarted &&
             !isGameOptInOrCreated &&
             !isGameDayCompleted &&
-            !isPastGameDay
+            !isPastGameDay &&
+            isGameCreated
           }
         />
       );
@@ -572,10 +596,11 @@ const GameDetails = () => {
 
   const onRefresh = () => {
     setRefreshing(true);
-    _handlePickupGameInfo(gameId, true);
-    _handleSingleGameDayDetails(gameDayId, gameId);
-    _handleGamePlayerCount(gameDayId);
-    _handleGamePlayerList(selectedPlayerListTab, CountInt.count1);
+    setSelectedPlayerListTab(updateStatusApiEnum.playing);
+    setTimeout(() => {
+      _handlePickupGameInfo(gameId, true);
+      _handleSingleGameDayDetails(gameDayId, gameId, false);
+    }, Timeout.timeout1Sec);
   };
 
   const _handleGameShareClick = async () => {
@@ -600,7 +625,8 @@ const GameDetails = () => {
     !isGameDayCompleted &&
     !isGameDayStarted &&
     !isGameOptInOrCreated &&
-    !is24HoursPassed;
+    !is24HoursPassed &&
+    !isGameCreated;
 
   const isShowButtons =
     !is24HoursPassed &&
@@ -614,7 +640,7 @@ const GameDetails = () => {
     } else if (value == BracketFormatEnum.DELETE) {
       setShowDeleteAlert(true);
     } else if (value == BracketFormatEnum.EDIT) {
-      navigate(screens.SCRAMBLE_BASIC_INFO, {
+      push(screens.SCRAMBLE_BASIC_INFO, {
         isEdit: true,
         gameId: gameId,
       });
@@ -633,8 +659,16 @@ const GameDetails = () => {
     return formatedTime;
   };
 
+  const filteredAbsoluteOptions = gameDetailsAbsoluteOptions.filter(val =>
+    isEditEnabled ? t(val.title) !== BracketBuilderEnum.EDIT : val,
+  );
+
+  const showAddPlayerButton = pickupGameInfo?.set_private
+    ? true
+    : isAdminOrganizer;
+
   return (
-    <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
+    <CommonSafeAreaView>
       <Header
         goBack={() => {
           if (routeFrom === BracketFormatEnum.BASIC_INFO) {
@@ -709,9 +743,8 @@ const GameDetails = () => {
                       )}
                     </View>
                   </View>
-                  {pickupGameInfo?.repeated ===
-                  BracketBuilderEnum.REPEAT_NEVER ? null : (
-                    <View style={GameInfoStyles.gameDayDateWrapper}>
+                  <View style={GameInfoStyles.gameDayDateWrapper}>
+                    {isRepeatedGame && (
                       <TouchableOpacity
                         onPress={() => switchGameDay(DirectionEnum.PREV)}
                         disabled={
@@ -730,27 +763,34 @@ const GameDetails = () => {
                           pathFill={Color.black}
                         />
                       </TouchableOpacity>
-                      <Button
-                        width={Percentages.percent73}
-                        sideImageComponent={
-                          <CalendarYellow pathFill={Color.black} />
-                        }
-                        style={GameInfoStyles.gameDayDateButton}
-                        title={moment(currentGameDay?.StartTime).format(
-                          DateFormat.ddd_MMM_DD,
-                        )}
-                        role={ButtonRole.transparentContainerYellow}
-                        onPress={() => {
-                          push(screens.GAME_DAY_DETAILS, {
-                            gameName: pickupGameInfo?.name,
-                            gameId: pickupGameInfo?.uuid,
-                            isOrganizer: isOrganizer,
-                            gameFormatId: pickupGameInfo?.game_format_id,
-                          });
-                        }}
-                        activeOpacity={Opacity.opacity8}
-                        titleStyle={GameInfoStyles.gameDayTextTitleStyle}
-                      />
+                    )}
+                    <Button
+                      width={
+                        isRepeatedGame
+                          ? Percentages.percent73
+                          : Percentages.hundred
+                      }
+                      sideImageComponent={
+                        <CalendarYellow pathFill={Color.black} />
+                      }
+                      style={GameInfoStyles.gameDayDateButton}
+                      title={moment(currentGameDay?.StartTime).format(
+                        DateFormat.ddd_MMM_DD_h_MM_A,
+                      )}
+                      role={ButtonRole.transparentContainerYellow}
+                      onPress={() => {
+                        push(screens.GAME_DAY_DETAILS, {
+                          gameName: pickupGameInfo?.name,
+                          gameId: pickupGameInfo?.uuid,
+                          isOrganizer: isOrganizer,
+                          gameFormatId: pickupGameInfo?.game_format_id,
+                        });
+                      }}
+                      activeOpacity={Opacity.opacity8}
+                      titleStyle={GameInfoStyles.gameDayTextTitleStyle}
+                      disabled={!isRepeatedGame}
+                    />
+                    {isRepeatedGame && (
                       <TouchableOpacity
                         onPress={() => switchGameDay(DirectionEnum.NEXT)}
                         disabled={
@@ -772,44 +812,45 @@ const GameDetails = () => {
                           pathFill={Color.black}
                         />
                       </TouchableOpacity>
-                    </View>
-                  )}
+                    )}
+                  </View>
                   {isShowButtons && (
                     <View style={GameInfoStyles.rowButtonContainer}>
-                      <Button
-                        onPress={() => {
-                          if (pickupGameInfo?.set_private) {
-                            navigate(screens.GAME_TIER, {
-                              name: pickupGameInfo?.name,
-                              gameId: pickupGameInfo?.uuid,
-                            });
-                          } else {
-                            navigate(screens.MANAGE_INVITES, {
-                              initialTab: screens.INVITE_FRIENDS_TAB,
-                              heading: '',
-                              tierId: CountInt.count1,  // Tier id 1
-                              routeFrom: screens.GAME_DETAILS,
-                              gameId: pickupGameInfo?.uuid,
-                            });
+                      {showAddPlayerButton && (
+                        <Button
+                          onPress={() => {
+                            if (pickupGameInfo?.set_private) {
+                              navigate(screens.GAME_TIER, {
+                                name: pickupGameInfo?.name,
+                                gameId: pickupGameInfo?.uuid,
+                              });
+                            } else {
+                              navigate(screens.MANAGE_INVITES, {
+                                initialTab: screens.INVITE_FRIENDS_TAB,
+                                heading: '',
+                                tierId: CountInt.count1, // Tier id 1
+                                gameId: pickupGameInfo?.uuid,
+                              });
+                            }
+                          }}
+                          title="Buttons.ADD_PLAYER"
+                          role={ButtonRole.primary}
+                          width={
+                            isAdminOrganizer ||
+                            currentGameDay?.AllowPlayersToInviteOthers
+                              ? Percentages.percent48
+                              : Percentages.hundred
                           }
-                        }}
-                        title="Buttons.ADD_PLAYER"
-                        role={ButtonRole.primary}
-                        width={
-                          isAdminOrganizer ||
-                          currentGameDay?.AllowPlayersToInviteOthers
-                            ? Percentages.percent48
-                            : Percentages.hundred
-                        }
-                        sideImageComponent={<PlusWhite />}
-                        titleStyle={GameInfoStyles.addButtonTitleStyle}
-                        style={
-                          isAdminOrganizer ||
-                          currentGameDay?.AllowPlayersToInviteOthers
-                            ? GameInfoStyles.buttonStyle
-                            : GameInfoStyles.addButtonStyle
-                        }
-                      />
+                          sideImageComponent={<PlusWhite />}
+                          titleStyle={GameInfoStyles.addButtonTitleStyle}
+                          style={
+                            isAdminOrganizer ||
+                            currentGameDay?.AllowPlayersToInviteOthers
+                              ? GameInfoStyles.buttonStyle
+                              : GameInfoStyles.addButtonStyle
+                          }
+                        />
+                      )}
                       {(isAdminOrganizer ||
                         currentGameDay?.AllowPlayersToInviteOthers) && (
                         <Button
@@ -817,9 +858,7 @@ const GameDetails = () => {
                           title="Buttons.INVITE_LINK"
                           role={ButtonRole.transparentContainerYellow}
                           width={Percentages.percent48}
-                          sideImageComponent={
-                            <LinkIcon color={theme.colors.text} />
-                          }
+                          sideImageComponent={<InviteLinkIcon />}
                           titleStyle={GameInfoStyles.inviteTitleText}
                           style={GameInfoStyles.buttonStyle}
                         />
@@ -899,6 +938,7 @@ const GameDetails = () => {
                   playerListInfo={gamePlayerListInfo}
                   playerListLoading={playerListLoading}
                   currentTabSelected={val => setSelectedPlayerListTab(val)}
+                  isAdminOrganizer={isAdminOrganizer}
                 />
               </>
             </ScrollView>
@@ -912,7 +952,7 @@ const GameDetails = () => {
               <View>
                 <AbsoluteOptions
                   style={GameInfoStyles.absoluteOptions}
-                  data={gameDetailsAbsoluteOptions}
+                  data={filteredAbsoluteOptions}
                   isVisible={showAbsoluteOptions}
                   onClickMenuItem={id => {
                     setShowAbsoluteOptions(false);

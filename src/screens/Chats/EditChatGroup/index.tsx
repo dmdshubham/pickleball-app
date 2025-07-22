@@ -204,7 +204,7 @@ const EditChatGroup = () => {
   };
 
   return (
-    <CommonSafeAreaView style={styles.safeAreaStyle}>
+    <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={visible} />
       <ScrollView
         showsVerticalScrollIndicator={false}

@@ -25,7 +25,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     container: {
       flex: Spacing.xSmall1,
       paddingHorizontal: rw(Spacing.large3),
-      marginTop: rh(Spacing.small2),
+      marginTop: Spacing.large2,
     },
     setLoc: {
       marginBottom: Spacing.small4,

@@ -233,7 +233,7 @@ const BracketCourtList = ({
   useFocusEffect(
     useCallback(() => {
       return () => {
-        (resetPoolGameDay(), ResetCreatePoolGameDay());
+        resetPoolGameDay(), ResetCreatePoolGameDay();
       };
     }, []),
   );
@@ -251,9 +251,7 @@ const BracketCourtList = ({
         })) || [];
 
       setPoolsCourtList(transformedCourts);
-      if (pickupOptimalGroupData?.courts.length === CountInt.count1) {
-        changeCourtValue(parseInt(pickupOptimalGroupData?.courts[0]), true);
-      }
+      changeCourtValue(parseInt(pickupOptimalGroupData?.courts[0]), true);
     }
   }, [pickupOptimalGroupData]);
 
@@ -526,7 +524,7 @@ const BracketCourtList = ({
   };
 
   return (
-    <CommonSafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       {loading || getDataLoading || gameDayLoading || saveSettingLoading ? (
         <ActivityIndicatorComponent
           withModal={false}
@@ -546,7 +544,11 @@ const BracketCourtList = ({
             <View style={[styles.toggleContainer, styles.marginTopLarge]}>
               <Text
                 style={styles.normalText}
-                content={'Labels.brackets.lockOtp'}
+                content={
+                  checkLockSwitch
+                    ? 'Labels.brackets.unlocakToStartOver'
+                    : 'Labels.brackets.lockOtp'
+                }
                 lineHeight={Spacing.large3}
               />
               <ToggleSwitch

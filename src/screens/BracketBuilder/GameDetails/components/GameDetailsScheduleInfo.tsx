@@ -61,6 +61,9 @@ import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import EmptyListComponent from '@screens/BracketBuilder/Invite/components/EmptyComponent';
+import { t } from 'i18next';
+
 interface GameDetailsScheduleInfoProps {
   gameDetails: GetPickupGameTypes | null;
   currentGameDayInfo?: GameDayTypeProps;
@@ -79,6 +82,7 @@ interface GameDetailsScheduleInfoProps {
   currentTabSelected?: (val: string) => void;
   playerListInfo?: PickupGamePlayerListProps;
   playerListLoading?: boolean;
+  isAdminOrganizer?: boolean;
 }
 interface PlayerStatusRowProps {
   title: string;
@@ -155,6 +159,7 @@ const GameDetailsScheduleInfo = ({
   currentTabSelected,
   playerListInfo,
   playerListLoading,
+  isAdminOrganizer,
 }: GameDetailsScheduleInfoProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -236,33 +241,31 @@ const GameDetailsScheduleInfo = ({
     drag: SharedValue<number>,
     item: PlayerListItemProps,
   ) => {
-    const isDisabled = currentUser?.userId === item.uuid;
+    const showChatIcon = currentUser?.userId !== item.uuid;
+    const showEditIcon = isAdminOrganizer || currentUser?.userId === item.uuid;
     const styleAnimation = useAnimatedStyle(() => {
       return {
         transform: [
           {
             translateX:
               drag.value +
-              Width.width87 * (isDisabled ? CountInt.count1 : CountInt.count2),
+              Width.width87 *
+                (showChatIcon && showEditIcon
+                  ? CountInt.count2
+                  : showChatIcon || showEditIcon
+                    ? CountInt.count1
+                    : CountInt.count1),
           },
         ],
       };
     });
+
     return (
       <Reanimated.View style={[styles.swipeRowWrapper, styleAnimation]}>
-        {!isDisabled && (
+        {showChatIcon && (
           <TouchableOpacity
             onPress={() => {
-              if (!isDisabled) {
-                createChatRoom(item.uuid);
-              } else {
-                ShowGlobalToast(
-                  'Labels.toast.youCannotChat',
-                  ToastEnumType.notice,
-                  Durations.Low,
-                  ToastEnumType.modal,
-                );
-              }
+              createChatRoom(item.uuid);
             }}
             activeOpacity={Opacity.opacity7}
             style={styles.swipeRightButton}>
@@ -273,12 +276,14 @@ const GameDetailsScheduleInfo = ({
             />
           </TouchableOpacity>
         )}
-        <TouchableOpacity
-          onPress={() => handleEditTier(item)}
-          activeOpacity={Opacity.opacity7}
-          style={styles.swipeRightEditButton}>
-          <PencilIcon />
-        </TouchableOpacity>
+        {showEditIcon && (
+          <TouchableOpacity
+            onPress={() => handleEditTier(item)}
+            activeOpacity={Opacity.opacity7}
+            style={styles.swipeRightEditButton}>
+            <PencilIcon />
+          </TouchableOpacity>
+        )}
       </Reanimated.View>
     );
   };
@@ -338,6 +343,13 @@ const GameDetailsScheduleInfo = ({
           keyExtractor={(_, index) => index.toString()}
           style={styles.playerListStyle}
           ItemSeparatorComponent={itemSeparatorComponent}
+          ListEmptyComponent={() => {
+            return (
+              <EmptyListComponent
+                text={`${t('Labels.brackets.noPlayersThisList')}`}
+              />
+            );
+          }}
           renderItem={({ item, index }) => {
             return (
               <GestureHandlerRootView>

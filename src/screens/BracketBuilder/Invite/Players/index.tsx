@@ -312,7 +312,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
     setSearchText('');
   };
   return (
-    <CommonSafeAreaView style={friendListStyles.safeAreaContainer}>
+    <CommonSafeAreaView>
       {(loading || playerIdLoading) && isFocused && (
         <ActivityIndicatorComponent
           visible={(loading || playerIdLoading) && isFocused}

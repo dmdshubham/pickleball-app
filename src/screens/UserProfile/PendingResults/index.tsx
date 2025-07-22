@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
 import { FlatList } from 'react-native-gesture-handler';
@@ -25,6 +25,7 @@ import { CountInt, DateFormat } from '@constants/common';
 import { DATE_FORMATS } from '@constants/formats';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const PendingResults = () => {
   const { theme } = useTheme();
@@ -83,7 +84,7 @@ const PendingResults = () => {
   };
 
   return (
-    <SafeAreaView style={styles.safeAreaStyle}>
+    <CommonSafeAreaView>
       <Header
         goBack={goBack}
         titleStyle={globalStyles.headerTitle}
@@ -162,7 +163,7 @@ const PendingResults = () => {
           }
         />
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

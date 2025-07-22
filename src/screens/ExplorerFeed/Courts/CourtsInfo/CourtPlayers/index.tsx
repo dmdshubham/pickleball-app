@@ -26,7 +26,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import { goBack, navigate } from '@utils/navUtils';
 import { t } from 'i18next';
 import { useEffect, useState } from 'react';
-import { FlatList, Image, SafeAreaView, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import { createStyles } from './styles';
 import { Player, CourtsInfoRouteParams } from './types';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
@@ -39,6 +39,7 @@ import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useFollowUser from '@redux/hooks/useFollowUser';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const CourtPlayers = () => {
   const { theme } = useTheme();
@@ -112,7 +113,7 @@ const CourtPlayers = () => {
     followUser(id);
   };
   return (
-    <SafeAreaView style={styles.mainContainer}>
+    <CommonSafeAreaView>
       {isLoading && <ActivityIndicatorComponent visible={isLoading} />}
       <Header
         goBack={handleBack}
@@ -160,7 +161,7 @@ const CourtPlayers = () => {
           onFollow(selectedItem?.userId);
         }}
       />
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

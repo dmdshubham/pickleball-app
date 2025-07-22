@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 import Button from '@components/Button';
 import {
@@ -28,6 +28,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { Status } from '@enums/ENUM';
 import { useGetUserGroups } from '@redux/hooks/useGetUserGroups';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const GameInvite = ({
   isGroupCreate,
@@ -211,7 +212,7 @@ const GameInvite = ({
   );
 
   return (
-    <SafeAreaView style={styles.safeView}>
+    <CommonSafeAreaView>
       <View style={styles.container}>
         <Text
           content={'Labels.gameInvite.Invite'}
@@ -236,7 +237,7 @@ const GameInvite = ({
         </View>
         {renderButtons()}
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

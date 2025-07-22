@@ -99,7 +99,7 @@ const GroupChannelSettings = () => {
   }
 
   return (
-    <CommonSafeAreaView style={styles.safeAreaStyle}>
+    <CommonSafeAreaView>
       <GroupChannelSettingsFragment2
         channel={channel}
         onPressHeaderLeft={() => navigation.goBack()}

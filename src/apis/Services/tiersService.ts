@@ -35,3 +35,10 @@ export const getInvitePlayerAndGroupApi = async (tierId: string) => {
   const response = await getData(`${API_ENDPOINTS.GET_TIERS}/${tierId}`);
   return response;
 };
+
+export const intiveTier1Api = async (gameId: string) => {
+  const response = await putData(
+    API_ENDPOINTS.INVITE_TIER1.replace('{{gameId}}', gameId),
+  );
+  return response;
+};

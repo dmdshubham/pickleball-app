@@ -26,14 +26,14 @@ export type RootStackParamList = {
     recordGameType: string;
     recordGameId: string;
     routeFrom: string;
-    isOrganizer?: boolean
+    isOrganizer?: boolean;
   };
   GameDetails: {
     gameId: string;
     isOrganizer: boolean;
     gameDayId: string;
     routeFrom: string;
-    isGameDayInvite: boolean
+    isGameDayInvite: boolean;
   };
   UpdateGameScore: {
     matchInfo: UpdatedMatchesType;
@@ -84,6 +84,26 @@ export type RootStackParamList = {
   UpdateRecordGameScore: {
     matchInfo: RecordMatchUpdateProps;
     gameType?: string;
+  };
+  ExistPlayerEdit: {
+    item: {
+      dupr_id: string;
+      email: string;
+      first_name: string;
+      last_name: string;
+      name_suffix: string;
+      profile_image: string;
+      rating_doubles: number;
+      rating_singles: number;
+      rating_skinny_singles: number;
+      status: string;
+      uuid: string;
+      viewable: boolean;
+      city: string;
+      state_abbreviation: string;
+      country_abbreviation: string;
+      phone: string;
+    };
   };
 };
 

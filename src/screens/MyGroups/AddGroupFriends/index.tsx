@@ -87,7 +87,7 @@ const AddGroupsFriends = () => {
 
   return (
     <View style={MyGroupsStyles.container}>
-      <CommonSafeAreaView style={MyGroupsStyles.container}>
+      <CommonSafeAreaView>
         <Header
           goBack={goBack}
           title={t('Buttons.BACK')}

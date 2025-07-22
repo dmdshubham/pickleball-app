@@ -24,6 +24,7 @@ const PlayerStatusBadge = ({
   playerRowContainer,
   isSelected,
   buttonColor,
+  address,
 }: PlayerStatusBadgeProps) => {
   const isProfilePic = profileUrl ? { uri: profileUrl } : CHAT_USER_DEFAULT_PIC;
   const playerName = title ? title : 'Labels.brackets.unnamed';
@@ -76,9 +77,18 @@ const PlayerStatusBadge = ({
                 fontSize={
                   ratings ? FontSizes.fontSmall4 : FontSizes.fontMedium1
                 }
-                fontFamily={Fonts.workSansMedium}
+                fontFamily={Fonts.interRegular}
                 lineHeight={Spacing.large2}
                 content={subTitle}
+                color={isSelected ? theme.colors.buttonText : theme.colors.text}
+              />
+            ) : null}
+            {!isBlankSubstitution && address ? (
+              <Text
+                fontSize={FontSizes.fontSmall4}
+                fontFamily={Fonts.interRegular}
+                lineHeight={Spacing.large2}
+                content={address}
                 color={isSelected ? theme.colors.buttonText : theme.colors.text}
               />
             ) : null}

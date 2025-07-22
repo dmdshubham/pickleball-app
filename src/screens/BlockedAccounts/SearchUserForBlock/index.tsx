@@ -103,7 +103,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
       visible={true}
       animationType="fade"
       onRequestClose={() => setSheetVisible(false)}>
-      <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
+      <CommonSafeAreaView>
         <Header
           goBack={() => setSheetVisible(false)}
           title={t('Buttons.BACK')}

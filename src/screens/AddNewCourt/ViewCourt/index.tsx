@@ -109,7 +109,7 @@ const ViewCourt = () => {
   }, [favCourtData, courtDetails]);
 
   return (
-    <CommonSafeAreaView style={styles.mainContainer}>
+    <CommonSafeAreaView>
       <View style={styles.container}>
         {courtPicData?.url ? (
           <ImageBackground

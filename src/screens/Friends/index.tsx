@@ -1,7 +1,6 @@
 import {
   FlatList,
   Image,
-  SafeAreaView,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -54,6 +53,7 @@ import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { useGetRequest } from './hooks/useGetRequest';
 import { usePendingInvite } from './hooks/usePendingInvite';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -276,11 +276,10 @@ const Friends = () => {
   );
 
   return (
-    <View style={styles.container}>
+    <CommonSafeAreaView>
       <ActivityIndicatorComponent
         visible={friendsLoading || removeFriendLoading}
       />
-      <SafeAreaView />
       <Header
         goBack={() => goBack()}
         title={t('Buttons.BACK')}
@@ -387,7 +386,7 @@ const Friends = () => {
           title={Labels.contacts.shareYourProfile}
         />
       </View>
-    </View>
+    </CommonSafeAreaView>
   );
 };
 

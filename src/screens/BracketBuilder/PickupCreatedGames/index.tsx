@@ -58,6 +58,8 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import KotcDuprMatches from '../KotcDuprMatches';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import EmptyListComponent from '../Invite/components/EmptyComponent';
+import { t } from 'i18next';
 
 const PickupCreatedGames = () => {
   const navigation = useNavigation();
@@ -568,7 +570,7 @@ const PickupCreatedGames = () => {
   ]);
 
   return (
-    <CommonSafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       {isLoading || !filterRoundRobinTabs ? (
         <ActivityIndicatorComponent
           visible={isLoading || !filterRoundRobinTabs}
@@ -652,8 +654,17 @@ const PickupCreatedGames = () => {
                 isOrganiser || userData?.role_permissions?.PBGO_ADMIN
               }
               playerCount={activeGameDayData?.player_count}
+              hideTabs={
+                activeGameDayData?.Status === PickupGameStatusType.gameCreated
+              }
             />
-            {renderTabContent()}
+            {activeGameDayData?.Status === PickupGameStatusType.gameCreated ? (
+              <EmptyListComponent
+                text={`${t('Labels.brackets.gameNotOrganized')}`}
+              />
+            ) : (
+              renderTabContent()
+            )}
           </View>
         </View>
       )}

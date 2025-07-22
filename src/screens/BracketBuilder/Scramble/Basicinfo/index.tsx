@@ -3,7 +3,6 @@ import {
   View,
   ScrollView,
   TouchableOpacity,
-  SafeAreaView,
   KeyboardAvoidingView,
 } from 'react-native';
 import {
@@ -44,6 +43,7 @@ import {
   INVITE_FRIENDS_TAB,
   MANAGE_INVITES,
   EXPLORE_FEED,
+  GAME_DETAILS,
 } from '@constants/screens';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
@@ -90,6 +90,7 @@ import globalStyles from '@styles/globalStyles';
 import { isiOS } from '@constants/platform';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 import { Labels } from '@constants/labels';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -182,7 +183,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   useEffect(() => {
     if (editGameResponse) {
       resetEditGameDetail();
-      goBack();
+      // goBack();
+      navigate(GAME_DETAILS, {
+        gameId: gameId,
+        isOrganizer:
+          editGameResponse?.results.organizer?.organizer_uuid ===
+          userData?.uuid,
+        gameDayId: editGameResponse?.results?.upcoming_game_days?.[
+          CountInt.count0
+        ]?.uuid
+          ? editGameResponse?.results?.upcoming_game_days?.[CountInt.count0]
+              ?.uuid
+          : editGameResponse?.results?.past_game_days?.[CountInt.count0]?.uuid,
+        categoryId: editGameResponse?.results?.pickup_game?.category_id,
+      });
     }
   }, [editGameResponse]);
 
@@ -528,7 +542,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={loading || editLoading} />
       <View style={styles.container}>
         <KeyboardAvoidingView
@@ -934,7 +948,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           />
         </View>
       </CustomBottomSheet>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

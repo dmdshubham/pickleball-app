@@ -179,7 +179,7 @@ const RecordGame = () => {
   }, [eventName, location, countInDupr, date, time, dispatch]);
 
   return (
-    <CommonSafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       {loading && <ActivityIndicatorComponent visible={loading} />}
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.container}>
@@ -207,7 +207,7 @@ const RecordGame = () => {
             inputStyle={styles.eventNameInputStyle}
             multiline
             rightImageComponent={
-              eventName.length > CountInt.count0 ? <LimeGreenCrossIcon /> : null
+              eventName.length > CountInt.count0 ? <LimeGreenCrossIcon color={theme.colors.iconColor} /> : null
             }
             handleOnPress={() => setEventName('')}
           />

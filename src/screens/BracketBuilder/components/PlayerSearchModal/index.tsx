@@ -15,6 +15,7 @@ import {
   CrossIcon,
   RadioSelected,
   RadioUnseleted,
+  Search,
 } from '@assets/images';
 import Button from '@components/Button';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -53,6 +54,8 @@ import { Status } from '@enums/ENUM';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import Header from '@components/Header';
+import { goBack } from '@utils/navUtils';
 
 interface SearchPlayersApiParams {
   currentPage: number;
@@ -226,12 +229,15 @@ const PlayerSearchModal = ({
               item?.first_name + ' ' + item?.last_name + ' ' + item?.name_suffix
             }
             style={playerSearchModalStyles.searchUsername}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={Spacing.large3}
           />
           {item?.phone && (
             <Text
               content={item?.phone}
               lineHeight={Spacing.large2}
-              fontFamily={Fonts.interRegular}
+              fontFamily={Fonts.sfProRegular}
               fontSize={FontSizes.fontSmall4}
             />
           )}
@@ -281,7 +287,6 @@ const PlayerSearchModal = ({
             }
             style={playerSearchModalStyles.addButtonStyle}
             titleStyle={playerSearchModalStyles.addButtonText}
-            color={Color.white}
           />
         )}
         {!isShowAddButton && playersAdded && (
@@ -307,6 +312,9 @@ const PlayerSearchModal = ({
   };
 
   let subPlayerName = subPlayerDetails?.name?.split(' ') ?? '';
+  const itemSeparatorComponent = () => (
+    <View style={playerSearchModalStyles.itemSeparatorStyle} />
+  );
 
   return (
     <ModalView
@@ -322,7 +330,13 @@ const PlayerSearchModal = ({
           />
         </View>
       )}
-      <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
+      <Header
+        goBack={handleBack}
+        title={t('Buttons.BACK')}
+        titleStyle={playerSearchModalStyles.headerTitle}
+        containerStyle={playerSearchModalStyles.headerContainer}
+      />
+      <CommonSafeAreaView>
         {subPlayerDetails && (
           <PlayerStatusBadge
             profileUrl={subPlayerDetails.profile}
@@ -338,34 +352,31 @@ const PlayerSearchModal = ({
           />
         )}
         <View style={playerSearchModalStyles.searchContainer}>
-          <TouchableOpacity onPress={handleBack}>
-            <ArrowLeft
-              color={theme.colors.primary}
-              style={globalStyles.marginRight12}
-            />
-          </TouchableOpacity>
           <View style={playerSearchModalStyles.inputContainer}>
             <TextInput
               allowFontScaling={false}
               onChangeText={onChangeText}
               value={searchText}
-              placeholder={`${t('Labels.contacts.searchByName')}`}
+              placeholder={`${t('Labels.addCourt.search')}`}
               placeholderTextColor={Color.aquaMarine1}
               style={playerSearchModalStyles.searchInput}
               autoFocus={true}
             />
           </View>
-          {searchText?.length > Length.length0 && (
-            <TouchableOpacity
-              onPress={() => {
-                setSearchText('');
-                if (subPlayerDetails) {
-                  setFilteredList([]);
-                }
-              }}>
+          <TouchableOpacity
+            disabled={searchText?.length === Length.length0}
+            onPress={() => {
+              setSearchText('');
+              if (subPlayerDetails) {
+                setFilteredList([]);
+              }
+            }}>
+            {searchText?.length > Length.length0 ? (
               <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-            </TouchableOpacity>
-          )}
+            ) : (
+              <Search />
+            )}
+          </TouchableOpacity>
         </View>
         <View style={playerSearchModalStyles.friendsContainer}>
           {isShowUnnamedSub && subPlayerDetails ? (
@@ -408,7 +419,10 @@ const PlayerSearchModal = ({
             }
             onEndReachedThreshold={PointValue.point9}
             onEndReached={() => {
-              if (filteredList) {
+              if (
+                (subPlayerDetails && searchText?.length > Length.length0) ||
+                (!subPlayerDetails && filteredList)
+              ) {
                 handleLoadMore();
               }
             }}
@@ -416,6 +430,7 @@ const PlayerSearchModal = ({
             ListFooterComponent={() =>
               isLoadingMore ? <PaginationFooter /> : null
             }
+            ItemSeparatorComponent={itemSeparatorComponent}
           />
           {isMultiSelect && (
             <Button

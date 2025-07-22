@@ -89,7 +89,7 @@ const HelpAndSupport = () => {
   };
 
   return (
-    <CommonSafeAreaView style={styles.outerContainer}>
+    <CommonSafeAreaView>
       <Header title={'Buttons.BACK'} goBack={goBack} />
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <ScrollView style={styles.innerContainer}>

@@ -487,10 +487,15 @@ const KotcDuprMatches = ({
           subTitle={player_name[CountInt.count1]}
           title={player_name[CountInt.count0]}
           buttonTitle="Labels.brackets.out"
+          backgroundColor={Color.lightRose}
+          style={styles.outPlayerStyles}
+          buttonColor={Color.tomatoRed}
         />
         <Text
-          fontSize={rf(FontSizes.fontMedium5)}
+          fontSize={FontSizes.fontMedium3}
           style={createAndPlayStyles.willBeReplacedText}
+          lineHeight={Spacing.large3}
+          fontFamily={Fonts.workSansSemiBold}
           content={'Labels.brackets.willBeReplacedBy'}
         />
         <PlayerStatusBadge
@@ -501,8 +506,12 @@ const KotcDuprMatches = ({
             inPlayerDetails?.first_name ?? 'Labels.brackets.unnamedSubstitution'
           }
           buttonTitle="Labels.brackets.in"
-          backgroundColor={Color.dimGray}
+          backgroundColor={Color.paleMintGreen}
           isBlankSubstitution={!inPlayerDetails}
+          buttonColor={Color.deepGreen}
+          style={styles.inPlayerStyle}
+          ratings={`D: ${inPlayerDetails?.rating_doubles} S: ${inPlayerDetails?.rating_singles} SS: ${inPlayerDetails?.rating_skinny_singles}`}
+          address={`${inPlayerDetails?.city ? inPlayerDetails?.city + ', ' : ''}${[inPlayerDetails?.state_abbreviation, inPlayerDetails?.country_abbreviation].filter(Boolean).join(' ')}`}
         />
       </View>
     );
@@ -677,7 +686,7 @@ const KotcDuprMatches = ({
           <View style={styles.benchPlayerViewStyle}>
             <PlayerDragIcon />
             <Text
-              color={Color.white}
+              color={theme.colors.text}
               fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontSmall4}
               lineHeight={Spacing.large2}
@@ -693,8 +702,8 @@ const KotcDuprMatches = ({
               style={styles.benchPlayerProfile}
             />
             <Text
-              color={Color.white}
-              fontFamily={Fonts.interRegular}
+              color={theme.colors.text}
+              fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontSmall4}
               lineHeight={Spacing.large2}
               content={
@@ -720,7 +729,7 @@ const KotcDuprMatches = ({
                     fontFamily={Fonts.workSansMedium}
                     fontSize={FontSizes.fontSmall4}
                     content={'Buttons.OPT_OUT'}
-                    color={Color.arcticLime}
+                    color={theme.colors.primary}
                   />
                 </TouchableOpacity>
               )}
@@ -766,7 +775,7 @@ const KotcDuprMatches = ({
   );
 
   return (
-    <CommonSafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       {loading || isLoading || gameDayLoading || kotcDuprLoading ? (
         <ActivityIndicatorComponent
           style={styles.indicatorBackground}
@@ -802,8 +811,6 @@ const KotcDuprMatches = ({
                             content={t('Labels.brackets.matchesRemaining', {
                               totalMatches: kotcDuprMatches?.remaining_matches,
                             })}
-                            fontFamily={Fonts.workSansMedium}
-                            fontSize={FontSizes.fontMedium1}
                             style={styles.remainMatch}
                           />
                           <TouchableOpacity
@@ -813,10 +820,10 @@ const KotcDuprMatches = ({
                               content={'Labels.brackets.startOver'}
                               fontFamily={Fonts.workSansMedium}
                               fontSize={FontSizes.fontMedium1}
-                              style={styles.remainMatch}
+                              style={styles.startOverText}
                             />
                             <View style={styles.refreshIconView}>
-                              <RefreshIcon />
+                              <RefreshIcon color={theme.colors.iconColor} />
                             </View>
                           </TouchableOpacity>
                         </View>
@@ -836,7 +843,7 @@ const KotcDuprMatches = ({
                           })}
                           fontFamily={Fonts.workSansMedium}
                           fontSize={FontSizes.fontMedium1}
-                          style={styles.remainMatch}
+                          style={styles.startOverText}
                         />
                       </TouchableOpacity>
                     )}
@@ -893,15 +900,15 @@ const KotcDuprMatches = ({
               {gameDayData && (
                 <View style={styles.groupCreatedMatchesText}>
                   <Text
-                    fontFamily={Fonts.sfProRegular}
+                    fontFamily={Fonts.interRegular}
                     fontSize={FontSizes.fontMedium1}
-                    color={Color.white}
                     content={
                       isOrganizer &&
                       gameDayData?.Status === PickupGameStatusType.PoolsCreated
-                        ? 'Labels.brackets.groupCreatedClickToStart'
+                        ? 'Labels.brackets.courtsCreatedClickToStart'
                         : 'Labels.brackets.matchesNotStarted'
                     }
+                    lineHeight={Spacing.large2}
                   />
                 </View>
               )}
@@ -930,7 +937,7 @@ const KotcDuprMatches = ({
                 title={'Buttons.COMPLETE'}
                 role={ButtonRole.primary}
                 style={styles.completeButtonStyle}
-                width={Percentages.percent90}
+                width={Percentages.hundred}
               />
             )}
         </View>

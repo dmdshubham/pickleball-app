@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { RefreshControl, ScrollView, View } from 'react-native';
+import { RefreshControl, ScrollView, StatusBar, View } from 'react-native';
 import { createStyles } from './styles';
 import TopBar from '@components/TopBar';
 import { navigate } from '@utils/navUtils';
@@ -69,8 +69,8 @@ const HomeFeedNew = () => {
   const isGuestLogin = isGuestUser();
   const role = useUserRole();
   const userProps = useUserTrackingProps();
-  const { fetchMyGames, myPickupGames, loading } = useGetMyPickupGames();
-  const { fetchPickupInvitations } = usePickupInvites();
+  const { fetchMyGames, myPickupGames, loading } = useGetMyPickupGames(false);
+  const { fetchPickupInvitations, invitedList } = usePickupInvites();
 
   const upcomingPickupParams = {
     page: CountInt.count1,
@@ -226,7 +226,7 @@ const HomeFeedNew = () => {
         <MyHostedGames hostedGamesData={hostedGamesData} loading={loading} />
         <AdView imageStyle={globalStyles.homeBannerAd} />
         <AdvertiseView />
-        <GamePendingInvites />
+        <GamePendingInvites invitedList={invitedList} />
         <View style={styles.bottomView} />
       </View>
     );

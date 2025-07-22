@@ -94,7 +94,7 @@ const CreateGroup = () => {
   };
 
   return (
-    <CommonSafeAreaView style={createGroupStyles.safeAreaContainer}>
+    <CommonSafeAreaView>
       <View style={createGroupStyles.container}>{renderStepContent()}</View>
       <ActivityIndicatorComponent visible={loading} />
     </CommonSafeAreaView>

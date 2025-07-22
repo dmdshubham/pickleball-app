@@ -21,7 +21,7 @@ import { ChatEnum, Fonts, FontSizes, Spacing } from '@constants/common';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import { createStyles } from '../styles';
 import Header from '@components/Header';
 import Text from '@components/Text';
@@ -30,6 +30,7 @@ import SearchBar from '@components/NewSearchBar';
 import useGetMyFriendsName from '@redux/hooks/useGetMyFriendsName';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -77,7 +78,7 @@ const PrivateChannelList = () => {
   };
 
   return (
-    <SafeAreaView style={styles.safeAreaContianer}>
+    <CommonSafeAreaView>
       <Header goBack={() => goBack()} title={'Buttons.BACK'} />
       <View style={globalStyles.backgroundColorJetBlack}>
         <Text
@@ -194,7 +195,7 @@ const PrivateChannelList = () => {
         selectedChannel={selectedChannel}
         muteStatus={muteStatus}
       />
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

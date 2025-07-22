@@ -275,6 +275,20 @@ const BracketPools = ({
       setPoolsCourtList(transformedCourts);
       if (pickupOptimalGroupData?.courts.length === 1) {
         selectAnyCourt(parseInt(pickupOptimalGroupData?.courts[0]));
+      } else {
+        selectAnyCourt(parseInt(transformedCourts[0].value));
+      }
+
+      setSelectedPoolsValue(
+        pickupOptimalGroupData.optimal_groups[0].display_text,
+      );
+      const selectedPool = tempPoolsSizesList.find(
+        pool =>
+          pool.value === pickupOptimalGroupData.optimal_groups[0].display_text,
+      );
+      if (selectedPool) {
+        const poolConfig = `${selectedPool.groups_x},${selectedPool.groups_y},${selectedPool.group_size_x},${selectedPool.group_size_y}`;
+        setPoolConfig(poolConfig);
       }
     }
   }, [pickupOptimalGroupData]);
@@ -617,7 +631,7 @@ const BracketPools = ({
   };
 
   return (
-    <CommonSafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       {loading || getDataLoading || gameDayLoading || saveSettingLoading ? (
         <ActivityIndicatorComponent
           withModal={false}
@@ -637,7 +651,11 @@ const BracketPools = ({
             <View style={[styles.toggleContainer, styles.marginTopLarge]}>
               <Text
                 style={styles.normalText}
-                content={'Labels.brackets.lockOtp'}
+                content={
+                  checkLockSwitch
+                    ? 'Labels.brackets.unlocakToStartOver'
+                    : 'Labels.brackets.lockOtp'
+                }
               />
               <ToggleSwitch
                 isToggled={checkLockSwitch}
