@@ -23,7 +23,7 @@ const CreateNewGameView = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <TouchableOpacity onPress={createNewGame} style={styles.container}>
       <View style={styles.textContainer}>
         <Text content={'Labels.common.createNewGame'} style={styles.title} />
         <Text
@@ -31,16 +31,14 @@ const CreateNewGameView = () => {
           style={styles.subtitle}
         />
       </View>
-      <TouchableOpacity
-        onPress={() => createNewGame()}
-        style={styles.iconContainer}>
+      <View style={styles.iconContainer}>
         <PluCircleIcon
           height={Height.height28}
           width={Width.width28}
           color={Color.purpleLogo}
         />
-      </TouchableOpacity>
-    </View>
+      </View>
+    </TouchableOpacity>
   );
 };
 
