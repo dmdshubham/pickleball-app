@@ -438,8 +438,7 @@ const CourtDetail = ({
           )}
           <View style={styles.wheatherContainer}>
             <View style={styles.iconDegree}>
-              //TODO wheather image is not getting, ocne updated will correct
-              this condition
+              {/* TODO weather icon is not valid */}
               {false ? (
                 <Image source={{ uri: courtDetails?.weather?.icon + '.svg' }} />
               ) : (
