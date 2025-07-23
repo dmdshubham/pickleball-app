@@ -10,8 +10,9 @@ import TitleWithShowAll from '../NearbyTab/components/TitleWithShowAll';
 import { navigate } from '@utils/navUtils';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import * as screen from '@constants/screens';
+import { GamePendingInvitesProps } from './types';
 
-const GamePendingInvites = ({invitedList}) => {
+const GamePendingInvites = ({invitedList}: GamePendingInvitesProps) => {
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -24,6 +25,7 @@ const GamePendingInvites = ({invitedList}) => {
     <GamePendingInvitesCard
       uuid={item.uuid}
       name={item.name}
+      gameDetails={item}
       dateTimeStart={item.date_time_start}
       ratingRangeFrom={item.rating_range_from}
       ratingRangeTo={item.rating_range_to}

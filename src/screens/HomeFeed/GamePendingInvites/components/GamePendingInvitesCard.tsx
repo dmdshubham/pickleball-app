@@ -11,6 +11,7 @@ import { commonStyles } from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
 import { GAME_DETAILS } from '@constants/screens';
 import TouchableOpacity from '@components/Touchable';
+import { BracketBuilderEnum } from '@enums/ENUM';
 
 const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
   uuid,
@@ -22,6 +23,7 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
   organizerLastName,
   organizerProfileImage,
   locationDescription,
+  gameDetails,
 }) => {
   const { theme } = useTheme();
 
@@ -31,6 +33,10 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
   const openGameDetails = () => {
     navigate(GAME_DETAILS, {
       gameId: uuid,
+      isOrganizer: false, 
+      gameDayId: gameDetails?.game_day_id || '',
+      routeFrom: BracketBuilderEnum.InviteCard,
+      isGameDayInvite: gameDetails?.is_game_day_invite,
     });
   };
   return (
