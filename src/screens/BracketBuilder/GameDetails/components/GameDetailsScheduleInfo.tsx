@@ -388,7 +388,13 @@ const GameDetailsScheduleInfo = ({
                           lineHeight={Spacing.large3}
                           fontFamily={Fonts.workSansMedium}
                           fontSize={FontSizes.fontMedium1}
-                          content={item.first_name}
+                          content={[
+                            item.first_name,
+                            item.name_suffix,
+                            item.last_name,
+                          ]
+                            .filter(Boolean)
+                            .join(' ')}
                         />
                         <Text
                           lineHeight={Spacing.large2}
