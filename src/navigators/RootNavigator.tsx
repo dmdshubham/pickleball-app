@@ -25,6 +25,7 @@ import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 import {
   displayLocalNotification,
   handleNavigationFromData,
+  requestNotificationPermission,
   setupNotificationChannel,
 } from '@utils/notificationHandler';
 import { NotificationEvents } from '@constants/common';
@@ -44,10 +45,11 @@ const RootNavigator = () => {
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
 
-  useNotifeeForegroundHandler(wasHandledInBackground.current);
-  
+  useNotifeeForegroundHandler();
+
   useEffect(() => {
     setupNotificationChannel(); // this is required for andrpid
+    requestNotificationPermission();
   }, []);
 
   useEffect(() => {
@@ -81,24 +83,33 @@ const RootNavigator = () => {
       notification => {
         const data = isiOS ? notification?.userInfo?.data : notification?.data;
         if (!data) return;
-        // Handle notification based on app state
-        if (appState === AppStateEnum.BACKGROUND) {
-          // Directly navigate to the appropriate screen without generating a local notification
-          handleNavigationFromData(data);
-          wasHandledInBackground.current = true; // Set the flag to true
-        } 
-        // else if (
-        //   appState === AppStateEnum.ACTIVE ||
-        //   appState === AppStateEnum.INACTIVE
-        // ) {
-        //     displayLocalNotification(notification, data);
-        // }
+
+        if (isiOS) {
+          switch (notification.appState) {
+            case 'inactive':
+            case 'background':
+              // App is in background or inactive and notification is received.
+              handleNavigationFromData(data);
+              break;
+            case 'active':
+              // App is foreground and notification is received. Show a alert or something.
+              displayLocalNotification(notification, data);
+              break;
+            default:
+              break;
+          }
+        } else {
+          if (appState === AppStateEnum.BACKGROUND) {
+            handleNavigationFromData(data);
+          } else displayLocalNotification(notification, data);
+        }
       },
     );
+
     return () => {
       RNPusherPushNotifications.setOnSubscriptionsChangedListener(null);
     };
-  }, [userData?.uuid, appState]);
+  }, [userData?.uuid]);
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {

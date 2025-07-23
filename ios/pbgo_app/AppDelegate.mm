@@ -18,7 +18,7 @@
   [FIRApp configure];
   
   [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
-
+  
   UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
       center.delegate = self;
 
@@ -36,6 +36,14 @@
       return [super application:application didFinishLaunchingWithOptions:launchOptions];
 
 }
+
+ //This is for iOS 10+
+ - (void)userNotificationCenter:(UNUserNotificationCenter *)center
+        willPresentNotification:(UNNotification *)notification
+          withCompletionHandler:(void (^)(UNNotificationPresentationOptions options))completionHandler
+ {
+   completionHandler(UNNotificationPresentationOptionAlert + UNNotificationPresentationOptionSound + UNNotificationPresentationOptionBadge);
+ }
 
 - (NSURL *)sourceURLForBridge:(RCTBridge *)bridge
 {
