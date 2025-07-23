@@ -8,4 +8,5 @@ export interface GamePendingInvitesCardProps {
     organizerLastName?: string;
     organizerProfileImage?: string;
     locationDescription?: string;
+    gameDetails?: any;
   }

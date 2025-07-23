@@ -24,6 +24,7 @@ const GamePendingInvites = ({invitedList}) => {
     <GamePendingInvitesCard
       uuid={item.uuid}
       name={item.name}
+      gameDetails={item}
       dateTimeStart={item.date_time_start}
       ratingRangeFrom={item.rating_range_from}
       ratingRangeTo={item.rating_range_to}
