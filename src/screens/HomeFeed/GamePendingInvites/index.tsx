@@ -10,8 +10,9 @@ import TitleWithShowAll from '../NearbyTab/components/TitleWithShowAll';
 import { navigate } from '@utils/navUtils';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import * as screen from '@constants/screens';
+import { GamePendingInvitesProps } from './types';
 
-const GamePendingInvites = ({invitedList}) => {
+const GamePendingInvites = ({invitedList}: GamePendingInvitesProps) => {
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
