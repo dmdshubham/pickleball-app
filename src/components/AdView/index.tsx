@@ -9,7 +9,14 @@ import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
 import { styles } from './styles';
-import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { getAdvertise } from '@redux/reducers/getAdvertiseSlice';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
@@ -33,10 +40,10 @@ const AdView = memo(
       viewableURLCalled: false,
       eligibleURLCalled: false,
     });
-    const intervalRef = useRef(null);
+    var intervalRef = useRef(null);
     const hasInitializedRef = useRef(false);
     const [focused, setFocused] = useState(false);
-
+    console.log('>>>Ad rerendered');
     useEffect(() => {
       // if (hasInitializedRef.current) return;
       // hasInitializedRef.current = true;
@@ -71,27 +78,6 @@ const AdView = memo(
         // console.log(">>>ref rect", rect);
         // return rect.top < windowHeight && rect.bottom > 0;
         return false;
-      };
-
-      const fetchImage = async () => {
-        const response = await dispatch(
-          getAdvertise({ zoneId, place: adInfo.place }),
-        );
-        if (response?.meta?.requestStatus === Status.FULLFILLED) {
-          const adDetails = response?.payload?.placements?.placement_1 ?? null;
-          if (adDetails?.image_url) {
-            setAdInfo(prevAdInfo => ({
-              ...prevAdInfo,
-              image: adDetails,
-              place: prevAdInfo.place + 1,
-              viewableURLCalled: false,
-              eligibleURLCalled: false,
-            }));
-            setImageUrl(adDetails.image_url);
-            return true;
-          }
-          return false;
-        } else return false;
       };
 
       if (isInViewport()) {
@@ -138,6 +124,30 @@ const AdView = memo(
       // }
     }, []);
 
+    useEffect(() => {
+      console.log('>>>AdView useEffect imageUrl', imageUrl);
+    }, [imageUrl]);
+
+    const fetchImage = async () => {
+      const response = await dispatch(
+        getAdvertise({ zoneId, place: adInfo.place }),
+      );
+      if (response?.meta?.requestStatus === Status.FULLFILLED) {
+        const adDetails = response?.payload?.placements?.placement_1 ?? null;
+        if (adDetails?.image_url) {
+          console.log('>>>Ad Details', adDetails.image_url);
+          setImageUrl(adDetails?.image_url);
+          setAdInfo(prevAdInfo => ({
+            ...prevAdInfo,
+            image: adDetails,
+            place: prevAdInfo.place + 1,
+            viewableURLCalled: false,
+            eligibleURLCalled: false,
+          }));
+        }
+      }
+    };
+
     const openAdWeb = () => {
       navigate(WEBVIEW, {
         url: url,
@@ -146,9 +156,29 @@ const AdView = memo(
       trackAdRevenue(); // TODO: Need to discuss, what all keys needs to be passed.
     };
 
-    const handleChange = useCallback((isVisible: boolean) => {
+    const handleChange = (isVisible: boolean) => {
       setFocused(isVisible);
-    }, []);
+      if (isVisible && !imageUrl) {
+        // Fetch for 1st time
+        console.log('>>>Ad Fetch for 1st time');
+        fetchImage();
+      } else if (isVisible) {
+        // Already fetched Ad, check for refresh_time
+        console.log(
+          '>>>Ad Already fetched Ad, check for refresh_time',
+          adInfo?.image?.refresh_time,
+        );
+        if (adInfo.image && adInfo.image?.refresh_time && !intervalRef) {
+          intervalRef = setInterval(() => {
+            fetchImage();
+          }, +adInfo.image.refresh_time * 1000);
+        }
+      } else {
+        // Ad is not visible, clear the interval
+        console.log('>>> Ad is not visible, clear the interval', adInfo?.image);
+        clearInterval(intervalRef);
+      }
+    };
 
     const backgroundColor = focused ? 'red' : '#ccc';
 
@@ -174,7 +204,7 @@ const AdView = memo(
             />
           ) : (
             <Text
-              content={`${Labels.homeFeed.Advertisement}: ${focused ? "focused" : zoneId}`}
+              content={`${Labels.homeFeed.Advertisement}: ${focused ? 'focused' : zoneId}`}
             />
           )}
         </InViewport>
