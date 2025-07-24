@@ -3,18 +3,22 @@ import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
 import TouchableOpacity from '@components/Touchable';
 import {
+  Color,
   CountInt,
   Fonts,
   FontSizes,
   FontWeight,
+  Height,
   Opacity,
   PointValue,
+  Timeout,
+  Width,
 } from '@constants/common';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
 import { GroupProps } from '@screens/GameInvite/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { t } from 'i18next';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { dummyManageInvites } from '../../../../data/DummyDataList';
 import EmptyListComponent from '../components/EmptyComponent';
@@ -26,14 +30,23 @@ import { getGetGroupsList } from './hooks/getGetGroupsList';
 import { useFocusEffect } from '@react-navigation/native';
 import { createStyles as createEventStyles } from '@screens/EventsTourney/styles';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
+import Reanimated, { useAnimatedStyle } from 'react-native-reanimated';
+import { EditOutlined } from '@assets/images/editOutlined';
+import { DeleteOutlined } from '@assets/images/deleteOurlined';
+import { useRef } from 'react';
+import { useDispatch } from 'react-redux';
+import { resetDeleteData } from './reducers/groupsListSlice';
+import CommonAlertModal from '@components/CommonAlertModal';
 
 const PAGE_LIMIT = CountInt.count10;
 export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
-
+  const [deleteVisible, setDeleteVisible] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
-
+  const [groupDataToDelete, setGroupDataToDelete] = useState<any>(null);
+  const dispatch = useDispatch();
   const {
     groupList,
     page,
@@ -41,6 +54,8 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
     loading,
     loadGroups,
     clearGroupsData,
+    deleteGroupAction,
+    deleteGroupData,
   } = getGetGroupsList();
 
   const EventTourneyStyles = createEventStyles(theme);
@@ -58,17 +73,114 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
     }, []),
   );
 
-  const handlePlayersClick = (item: GroupProps) => {
+  useEffect(() => {
+    if (deleteGroupData?.success) {
+      loadGroups({
+        page: CountInt.count1,
+        limit: PAGE_LIMIT,
+        id: tierId,
+      });
+      dispatch(resetDeleteData());
+    }
+  }, [deleteGroupData?.success]);
+
+  const handlePlayersClick = () => {
     setShowLocations(true);
   };
+
+  const swipeableRefs = useRef<{ [key: string]: any }>({});
+  const handleEditGroup = (item: GroupProps) => {
+    if (swipeableRefs.current[item.id]) {
+      swipeableRefs.current[item.id].reset();
+    }
+  };
+
+  const handleDeleteGroup = (item: GroupProps) => {
+    if (swipeableRefs.current[item.id]) {
+      swipeableRefs.current[item.id].reset();
+    }
+    setGroupDataToDelete({
+      groupId: item.id,
+      tierId: tierId,
+    });
+    setDeleteVisible(true);
+  };
+
+  const deleteGroup = () => {
+    deleteGroupAction(groupDataToDelete);
+    setDeleteVisible(false);
+  };
+
+  const RightAction = (_prog: any, drag: any, item: GroupProps) => {
+    const styleAnimation = useAnimatedStyle(() => ({
+      transform: [{ translateX: drag.value + 160 }],
+    }));
+    return (
+      <Reanimated.View style={[styleAnimation, styles.animatedContainer]}>
+        <TouchableOpacity
+          onPress={() => handleEditGroup(item)}
+          style={styles.deleteContainer}>
+          <EditOutlined
+            width={Width.width24}
+            height={Height.height24}
+            color={theme.colors.primary}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => handleDeleteGroup(item)}
+          style={styles.editContainer}>
+          <DeleteOutlined
+            width={Width.width24}
+            height={Height.height24}
+            pathFill={Color.swipeRed}
+          />
+        </TouchableOpacity>
+      </Reanimated.View>
+    );
+  };
+
   return (
     <View>
+      <CommonAlertModal
+        isSheetVisible={deleteVisible}
+        setSheetVisible={setDeleteVisible}
+        content={'Labels.newGroup.groupDelete'}
+        filledButtonTitle={'Buttons.DELETE'}
+        onPressFilledButton={deleteGroup}
+        onPressTransparentButton={() => setDeleteVisible(false)}
+        showBlurBackground
+      />
+
       <FlatList
         data={groupList}
         keyExtractor={(_, index) => index.toString()}
         scrollEnabled={true}
         renderItem={({ item }) => (
-          <RenderGroups item={item} handlePlayersClick={handlePlayersClick} />
+          <ReanimatedSwipeable
+            ref={ref => {
+              swipeableRefs.current[item.id] = ref;
+            }}
+            key={item.id}
+            friction={CountInt?.count2}
+            enableTrackpadTwoFingerGesture
+            rightThreshold={Height.height40}
+            renderRightActions={(_prog: any, drag: any) =>
+              RightAction(_prog, drag, item)
+            }>
+            <RenderGroups
+              item={item}
+              handlePlayersClick={handlePlayersClick}
+              handleThreeDotPress={() => {
+                if (swipeableRefs.current[item.id]) {
+                  swipeableRefs.current[item.id].openRight();
+                } else {
+                  setTimeout(() => {
+                    swipeableRefs.current[item.id]?.openRight();
+                  }, Timeout.timeout100);
+                }
+              }}
+            />
+          </ReanimatedSwipeable>
         )}
         contentContainerStyle={styles.marginTop16}
         ListEmptyComponent={

@@ -27,6 +27,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     setLoc: {
       color: theme.colors.text,
       marginBottom: Spacing.large2,
+      marginTop: Spacing.large3,
     },
     footerBg: {
       height: Spacing.xxxxLarge3,

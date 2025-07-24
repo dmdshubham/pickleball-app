@@ -45,6 +45,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Image,
   ImageBackground,
   Pressable,
   ScrollView,
@@ -95,7 +96,6 @@ const CourtDetail = ({
     longitude: 0,
   });
   const [distance, setDistance] = useState<number | null>(0);
-
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
@@ -438,12 +438,20 @@ const CourtDetail = ({
           )}
           <View style={styles.wheatherContainer}>
             <View style={styles.iconDegree}>
-              <SunIcon color={theme.colors.primary} />
-              <Text style={styles.degreeTitle} content={'12'} />
+              {/* TODO weather icon is not valid */}
+              {false ? (
+                <Image source={{ uri: courtDetails?.weather?.icon + '.svg' }} />
+              ) : (
+                <SunIcon color={theme.colors.primary} />
+              )}
+              <Text
+                style={styles.degreeTitle}
+                content={courtDetails?.weather?.temperature_apparent}
+              />
             </View>
             <View style={styles.padding12}>
               <Text
-                content={'Patchy rain nearby'}
+                content={courtDetails?.weather?.condition}
                 fontSize={FontSizes.fontMedium1}
                 fontWeight={FontWeight.medium}
                 lineHeight={Spacing.large3}

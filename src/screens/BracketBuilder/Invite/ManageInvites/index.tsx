@@ -24,12 +24,13 @@ import InviteList from './InviteList';
 import { createStyles } from './style';
 import { ButtonRole, CountInt } from '@constants/common';
 import ManageGroupList from './ManageGroupList';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { getGetInvitedList } from './hooks/getGetInvitedList';
 import { getGetGroupsList } from './hooks/getGetGroupsList';
 import Button from '@components/Button';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import { intiveTier1 } from '@screens/BracketBuilder/GameTier/reducers/intiveTierSlice';
 
 const ManageInvites = () => {
   const route = useRoute();
@@ -63,7 +64,12 @@ const ManageInvites = () => {
   };
 
   const { loading: inviteLoading } = useGameInvite();
-  const { pickupGameData, getPickupGameData } = useGetPickupGameDetails();
+  const {
+    pickupGameData,
+    getPickupGameData,
+    loading: isLoading,
+  } = useGetPickupGameDetails();
+  const dispatch = useDispatch();
   useEffect(() => {
     getPickupGameData(route?.params?.gameId);
   }, []);
@@ -72,16 +78,20 @@ const ManageInvites = () => {
     setChipsData([
       {
         id: CountInt.count1,
-        label: `Invited (${totalCountInvite || CountInt.count0})`,
+        label: isLoading
+          ? 'Invited'
+          : `Invited (${totalCountInvite || CountInt.count0})`,
         route: 'Selected',
       },
       {
         id: CountInt.count2,
-        label: `Private Groups (${totalCountGroups || CountInt.count0})`,
+        label: isLoading
+          ? 'Private Groups'
+          : `Private Groups (${totalCountGroups || CountInt.count0})`,
         route: 'Private Groups',
       },
     ]);
-  }, [totalCountInvite, totalCountGroups]);
+  }, [totalCountInvite, totalCountGroups, isLoading]);
   const handleClickTab = (item: { id: number }) => {
     setSelectedTab(item?.id);
   };
@@ -94,10 +104,10 @@ const ManageInvites = () => {
   };
 
   const handleContinue = () => {
-    if(isPrivet || routeFrom === screens.GAME_DETAILS){
+    if (isPrivet || routeFrom === screens.GAME_DETAILS) {
       goBack();
-    }
-    else{
+    } else {
+      dispatch(intiveTier1(route?.params?.gameId));
       push(screens.INVITE_SUCCESS, {
         gameId: route?.params?.gameId,
         gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
@@ -124,6 +134,7 @@ const ManageInvites = () => {
             heading={heading}
             tierId={tierId}
             deleteData={deleteData}
+            inviteLoading={inviteLoading}
           />
         );
       case String(CountInt.count2):

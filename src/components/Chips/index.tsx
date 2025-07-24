@@ -46,7 +46,7 @@ const Chips = ({ data, activeTab, handleClick }: ChipsProps) => {
         ...(activeTab === item?.id && styles.activeTab),
       }}
       onPress={() => handleChipPress(item, index)}>
-      <Text style={styles.cardText} content={item.label}></Text>
+      <Text style={styles.cardText} content={item.label} />
     </TouchableOpacity>
   );
 

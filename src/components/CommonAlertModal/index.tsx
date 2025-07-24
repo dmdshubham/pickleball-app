@@ -79,7 +79,7 @@ const CommonAlertModal = ({
                       backgroundColor: blurBackgroundColor,
                     },
                   ]}
-                  blurType={BlurTypeEnum.DARK}
+                  blurType={BlurTypeEnum.LIGHT}
                   blurAmount={Radius.radius5}
                   reducedTransparencyFallbackColor={Color.white}
                 />

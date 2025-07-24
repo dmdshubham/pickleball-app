@@ -100,7 +100,7 @@
     "OPT_OUT": "Opt out",
     "OPT_IN": "Opt in",
     "WAIT_LIST": "Waitlist",
-    "COMPLETE_AND_START_PLAYOFF": "Complete",
+    "COMPLETE_AND_START_PLAYOFF": "Complete the game day",
     "FRIEND": "Friend",
     "UNFRIEND": "Unfriend",
     "CHAT": "Chat",
@@ -123,7 +123,7 @@
     "ADD_PLAYER": "Add Player",
     "INVITE_LINK": "Invite Link",
     "WAIT": "Wait",
-    "NO_REPLAY": "No Replay",
+    "NO_REPLAY": "No Reply",
     "EDIT_GAME": "Edit a game"
   },
 

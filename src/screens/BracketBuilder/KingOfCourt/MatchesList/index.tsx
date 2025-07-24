@@ -222,7 +222,7 @@ const MatchesList = ({
   const _handleCancelGame = () => {
     setOpenCancelGameModal(false);
     if (matchIdRef.current) {
-      setCancelMatchLoading(true);
+      setCancelMatchLoading(false);
       dispatch(CancelMatch(matchIdRef.current))
         .then(cancelRes => {
           if (cancelRes.meta?.requestStatus === Status.FULLFILLED) {
@@ -250,7 +250,7 @@ const MatchesList = ({
   const _handleUnCancelGame = () => {
     setShowUnCancelGameModal(false);
     if (matchIdRef.current) {
-      setCancelMatchLoading(true);
+      setCancelMatchLoading(false);
       dispatch(UnCancelMatch(matchIdRef.current))
         .then(uncancelRes => {
           if (uncancelRes.meta?.requestStatus === Status.FULLFILLED) {
@@ -263,7 +263,6 @@ const MatchesList = ({
                 ToastEnumType.modal,
               );
             }, Timeout.timeoutHalfSec);
-
             matchIdRef.current = '';
             matchesPools &&
               _handlePoolTabChange({
@@ -561,7 +560,7 @@ const MatchesList = ({
   };
 
   return (
-    <CommonSafeAreaView>
+    <View style={styles.safeArea}>
       {loading || isLoading || gameDayLoading || poolMatchLoading ? (
         <ActivityIndicatorComponent
           style={styles.indicatorBackground}
@@ -751,7 +750,7 @@ const MatchesList = ({
         filledButtonTitle={'Buttons.COMPLETE_AND_START_PLAYOFF'}
         buttonDirection={FlexDirection.column}
         hideTransparentButton
-        blurBackgroundColor={Color.transparentGrey90Per}
+        blurBackgroundColor={Color.rgbaBlack}
         contentStyle={styles.whatWouldYouTextStyle}
         filledButtonStyle={styles.completeAndPlayOffBtn}
       />
@@ -768,7 +767,7 @@ const MatchesList = ({
         }}
         contentStyle={styles.whatWouldYouTextStyle}
         onPressTransparentButton={() => setOpenCompleteGameModal(false)}
-        blurBackgroundColor={Color.transparentGrey90Per}
+        blurBackgroundColor={Color.rgbaBlack}
       />
       <SubPlayerModal
         data={allGamePlayers}
@@ -822,7 +821,7 @@ const MatchesList = ({
         }}>
         <SubstitutePlayerComponent />
       </CommonAlertModal>
-    </CommonSafeAreaView>
+    </View>
   );
 };
 

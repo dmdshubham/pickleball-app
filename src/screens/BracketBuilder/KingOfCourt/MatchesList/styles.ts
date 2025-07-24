@@ -21,7 +21,7 @@ export const createScrambleMatchStyles = (
 ) =>
   StyleSheet.create({
     safeArea: {
-      paddingTop: Spacing.xxSmall,
+      flex: Flex.flex1,
       backgroundColor: theme.colors.background,
     },
     remainMatch: {
@@ -37,6 +37,7 @@ export const createScrambleMatchStyles = (
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       justifyContent: Alignment.flex_end,
+      marginBottom:Spacing.medium4
     },
     startOverContainer: {
       borderWidth: BorderWidth.small1,
@@ -60,7 +61,6 @@ export const createScrambleMatchStyles = (
     },
     roundsRow: {
       flexDirection: FlexDirection.row,
-      marginTop: Spacing.xLarge2,
     },
     roundText: {
       fontFamily: Fonts.workSansMedium,
@@ -70,7 +70,7 @@ export const createScrambleMatchStyles = (
       color: Color.aquaMarine1,
     },
     roundActive: {
-      color:  theme.colors.activeBorderColor
+      color: theme.colors.activeBorderColor,
     },
     bottomBorder: {
       borderBottomWidth: BorderWidth.extraSmall3,
