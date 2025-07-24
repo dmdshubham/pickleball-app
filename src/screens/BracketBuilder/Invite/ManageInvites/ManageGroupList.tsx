@@ -38,13 +38,14 @@ import { useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { resetDeleteData } from './reducers/groupsListSlice';
 import CommonAlertModal from '@components/CommonAlertModal';
+import { useGroupMembersList } from './hooks/useGroupMembersList';
 
 const PAGE_LIMIT = CountInt.count10;
 export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const [deleteVisible, setDeleteVisible] = useState<boolean>(false);
-  const [showLocations, setShowLocations] = useState<boolean>(false);
+  const [showGroupMembers, setShowGroupMembers] = useState<boolean>(false);
   const [groupDataToDelete, setGroupDataToDelete] = useState<any>(null);
   const dispatch = useDispatch();
   const {
@@ -59,6 +60,11 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
   } = getGetGroupsList();
 
   const EventTourneyStyles = createEventStyles(theme);
+  const {
+    members,
+    loading: membersLoading,
+    fetchGroupMembers,
+  } = useGroupMembersList();
 
   useFocusEffect(
     useCallback(() => {
@@ -84,8 +90,9 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
     }
   }, [deleteGroupData?.success]);
 
-  const handlePlayersClick = () => {
-    setShowLocations(true);
+  const handlePlayersClick = async (item: GroupProps) => {
+    setShowGroupMembers(true);
+    await fetchGroupMembers(item.id);
   };
 
   const swipeableRefs = useRef<{ [key: string]: any }>({});
@@ -214,31 +221,47 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
       />
       <CustomBottomSheet
         containerStyle={createAndPlayStyles.locationBottomSheet}
-        onClose={() => setShowLocations(false)}
-        visible={showLocations}>
+        onClose={() => setShowGroupMembers(false)}
+        visible={showGroupMembers}>
         <View style={styles.listHeaderContainerStyle}>
           <Text
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
-            content={'Advanced Friends (12)'} // To will update it with api data
+            content={
+              !membersLoading
+                ? `${members?.group_name} (${members?.members?.length})`
+                : ''
+            }
             fontWeight={FontWeight.semiBold}
           />
           <TouchableOpacity
             style={styles.popupHeaderCrossIcon}
             activeOpacity={Opacity.opacity7}
-            onPress={() => setShowLocations(false)}>
+            onPress={() => setShowGroupMembers(false)}>
             <CrossIcon />
           </TouchableOpacity>
         </View>
-        <View>
-          <FlatList
-            data={dummyManageInvites.results.invited_players}
-            keyExtractor={(_, index) => index.toString()}
-            renderItem={({ item }) => <RenderPlayers item={item} />}
-            ListEmptyComponent={
-              <EmptyListComponent text={t('Labels.brackets.noPlayersFound')} />
-            }
-          />
+        <View style={styles.flexFull}>
+          {membersLoading ? (
+            <ActivityIndicatorComponent
+              visible
+              withModal={false}
+              style={styles.groupMembersLoaderContainer}
+            />
+          ) : (
+            <FlatList
+              data={members?.members}
+              keyExtractor={(_, index) => index.toString()}
+              renderItem={({ item }) => <RenderPlayers item={item} />}
+              ListEmptyComponent={
+                !membersLoading ? (
+                  <EmptyListComponent
+                    text={t('Labels.brackets.noPlayersFound')}
+                  />
+                ) : null
+              }
+            />
+          )}
         </View>
       </CustomBottomSheet>
     </View>
