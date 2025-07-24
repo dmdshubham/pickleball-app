@@ -24,8 +24,10 @@ export const requestNotificationPermission = async () => {
 };
 
 export const displayLocalNotification = async (notification, data) => {
+
   const isAppInForeground = AppState.currentState === AppStateEnum.ACTIVE;
-  if (!data?.title && !data?.body) {
+
+  if (!notification.click_action) {
     handleNavigationFromData(data);
     return;
   }
@@ -57,6 +59,7 @@ export const displayLocalNotification = async (notification, data) => {
       pressAction: {
         id: 'USER_TAP',
       },
+      importance: AndroidImportance.HIGH,
     },
     ios: {
       foregroundPresentationOptions: {
@@ -69,15 +72,16 @@ export const displayLocalNotification = async (notification, data) => {
       sound: 'default',
     },
   });
-  const unsubscribeNotifee = notifee.onForegroundEvent(({ type, detail }) => {
-    if (detail.notification?.data?.route) {
-      const notificationData = detail?.notification?.data;
-      handleNavigationFromData(notificationData);
-    }
-  });
-  return () => {
-    unsubscribeNotifee();
-  };
+  // TODO: Added seperate hook, if required will uncomment 
+  // const unsubscribeNotifee = notifee.onForegroundEvent(({ type, detail }) => {
+  //   if (detail.notification?.data?.route) {
+  //     const notificationData = detail?.notification?.data;
+  //     handleNavigationFromData(notificationData);
+  //   }
+  // });
+  // return () => {
+  //   unsubscribeNotifee();
+  // };
 };
 
 export const handleNavigationFromData = data => {
