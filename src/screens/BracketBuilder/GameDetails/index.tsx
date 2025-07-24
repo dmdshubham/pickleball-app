@@ -170,6 +170,7 @@ const GameDetails = () => {
     updateStatusApiEnum.playing,
   );
   const [showDetailsModal, setShowDetailsModal] = useState<boolean>(false);
+  const [scrollPositionY, setScrollPositionY] = useState<number>(0);
   const { lookupTimezone } = useLookupTimezones();
 
   const { theme } = useTheme();
@@ -177,6 +178,7 @@ const GameDetails = () => {
 
   useEffect(() => {
     if (gameDayId && gameId) {
+      setSelectedPlayerListTab(updateStatusApiEnum.playing);
       _handleSingleGameDayDetails(gameDayId, gameId, false);
       _handleGamePlayerCount(gameDayId);
     }
@@ -272,6 +274,14 @@ const GameDetails = () => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             setGamePlayerListInfo(res.payload as PickupGamePlayerListProps);
             _handleGamePlayerCount(game_day_id);
+            setTimeout(() => {
+              scrollViewRef.current?.scrollTo?.({
+                y: Math.max(
+                  CountInt.count0,
+                  scrollPositionY + CountInt.count200,
+                ),
+              });
+            }, Timeout.timeout300);
           }
         })
         .finally(() => setPlayerListLoading(false));
@@ -661,7 +671,7 @@ const GameDetails = () => {
   };
 
   const filteredAbsoluteOptions = gameDetailsAbsoluteOptions.filter(val =>
-    isEditEnabled ? t(val.title) !== BracketBuilderEnum.EDIT : val,
+    isEditEnabled ? val : t(val.title) !== BracketBuilderEnum.EDIT,
   );
 
   const showAddPlayerButton = pickupGameInfo?.set_private
@@ -724,6 +734,10 @@ const GameDetails = () => {
                 <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
               }
               showsVerticalScrollIndicator={false}
+              onScroll={event => {
+                const currentOffset = event.nativeEvent.contentOffset.y;
+                setScrollPositionY(currentOffset);
+              }}
               contentContainerStyle={GameInfoStyles.scrollContainerStyle}>
               <>
                 <View style={GameInfoStyles.userAndGameNameContainer}>

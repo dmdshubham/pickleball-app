@@ -29,8 +29,10 @@ import {
   setupNotificationChannel,
 } from '@utils/notificationHandler';
 import { NotificationEvents } from '@constants/common';
-import { useNotifeeForegroundHandler } from '@hooks/useNotifeeForegroundHandler';
+import useNotifeeEvents from '@hooks/useNotifeeForegroundHandler';
 import { isiOS } from '@constants/platform';
+import notifee, { EventType } from '@notifee/react-native';
+import { AppState } from 'react-native';
 
 const RootStack = createStackNavigator();
 
@@ -45,10 +47,15 @@ const RootNavigator = () => {
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
 
-  useNotifeeForegroundHandler();
+
+    // Background events (tap/dismiss)
+notifee.onBackgroundEvent(async ({ type, detail }) => {
+  if (type === EventType.PRESS && detail.notification?.data) {
+    handleNavigationFromData(detail.notification.data);
+  }
+});
 
   useEffect(() => {
-    setupNotificationChannel(); // this is required for andrpid
     requestNotificationPermission();
   }, []);
 
@@ -72,6 +79,7 @@ const RootNavigator = () => {
   }, [userData]);
 
   useDeepLinkHandler(); // NOTE : ADD DEEP LINKS INSIDE THIS HOOK ONLY DO NOT CREATE NEW HOOK AND CALL IT HERE.
+  useNotifeeEvents();
   useEffect(() => {
     if (!userData?.uuid) return;
     RNPusherPushNotifications.setInstanceId(Config.BEAM_INSTANCE_ID);
@@ -100,8 +108,10 @@ const RootNavigator = () => {
           }
         } else {
           if (appState === AppStateEnum.BACKGROUND) {
-            handleNavigationFromData(data);
-          } else displayLocalNotification(notification, data);
+            return;
+          } else if (AppState.currentState === 'active') {
+            displayLocalNotification(notification, data);
+          }
         }
       },
     );
