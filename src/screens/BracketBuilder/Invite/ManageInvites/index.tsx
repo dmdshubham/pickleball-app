@@ -107,7 +107,7 @@ const ManageInvites = () => {
     if (isPrivet || routeFrom === screens.GAME_DETAILS) {
       goBack();
     } else {
-      dispatch(intiveTier1(route?.params?.gameId));
+      // dispatch(intiveTier1(route?.params?.gameId)); Uncomment after discussion
       push(screens.INVITE_SUCCESS, {
         gameId: route?.params?.gameId,
         gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
