@@ -42,6 +42,7 @@ import {
   ToastEnumType,
   Durations,
   TimeInSeconds,
+  AdFullWidthWithPadding,
 } from '@constants/common';
 import {
   AlertBoxProps,
@@ -86,7 +87,7 @@ if (isAndroid) {
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
-const deviceTimeZone = moment.tz.guess();
+const deviceTimeZone = moment?.tz?.guess() ?? "";
 
 export const dayAbbreviations = {
   monday: 'Mon',
@@ -1376,3 +1377,7 @@ export const convertUTCtoTimezoneTime = (timezone: any, time: string) => {
 export const getTimeInCurrentTimeZone = (timeUtc?: string) => {
   return moment(timeUtc).tz(moment.tz.guess()).format(DateFormat.H_MM_A_Z);
 };
+
+export const calculateAdHeight = (dimension: {height: number, width: number}) => {
+  return dimension.height * (AdFullWidthWithPadding / dimension.width);
+} 

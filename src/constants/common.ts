@@ -1190,5 +1190,18 @@ export const ErrorProfileAccess =
   'This profile you are trying to view has requested to not be seen';
 export const RecordNotFound = 'record not found';
 
-export const NewsAdZoneId = 946048;
-export const HomeAdZoneId = 679331;
+export const AdFullWidthWithPadding = windowWidth - 2 * Spacing.medium4;
+export const NewsAdZoneId = 708488;
+export const NewsAdDimention=  {
+  height: 50,
+  width: 320,
+}
+export const HomeAdZoneId = 708484;
+export const HomeAdDimention=  {
+  height: 150,  // Todo: Need to confirm with Jason
+  width: 320,
+}
+
+// Game Maker 	Mobile 300x250	https://admin.adbutler.com/?ID=186107&p=zone.view&zoneID=708484&tab=0	708484
+// 	Mobile 320x50	https://admin.adbutler.com/?ID=186107&p=zone.view&zoneID=708488&tab=0	708488
+// 	Mobile 320x100	https://admin.adbutler.com/?ID=186107&p=zone.view&zoneID=708486&tab=0	708486
