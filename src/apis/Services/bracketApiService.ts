@@ -61,14 +61,22 @@ export const editPickupGameDetailsCall = async (
 export const getMyPickupGameCall = async (
   page: number,
   gameListType: string,
+  isHosted?: boolean,
 ) => {
   const response = await getData(
-    API_ENDPOINTS.GET_MY_PICKUP_GAMES +
-      `page=${page}&limit=${CountInt.count10}&view=${
-        gameListType === BracketBuilderEnum.ACTIVE
-          ? pickupGameViewType.myGames
-          : pickupGameViewType.myGamesPast
-      }`,
+    !isHosted
+      ? API_ENDPOINTS.GET_MY_PICKUP_GAMES +
+          `page=${page}&limit=${CountInt.count10}&view=${
+            gameListType === BracketBuilderEnum.ACTIVE
+              ? pickupGameViewType.myGames
+              : pickupGameViewType.myGamesPast
+          }`
+      : API_ENDPOINTS.GET_MY_PICKUP_GAMES +
+          `page=${page}&limit=${CountInt.count10}&view=${
+            gameListType === BracketBuilderEnum.ACTIVE
+              ? pickupGameViewType.myGames
+              : pickupGameViewType.myGamesPast
+          }&only_hosted=${isHosted}`,
   );
   return response;
 };
@@ -417,7 +425,7 @@ export const getPickupGamePlayerList = async (
   status: string,
   page: number,
 ) => {
-  let url = `${game_day_id}&status=${status}&page=${page}&limit=15%27`;
+  let url = `${game_day_id}&status=${status}&page=${page}&limit=25`;
   const response = await getData(API_ENDPOINTS.PICKUP_GAME_PLAYERS + url);
   return response;
 };

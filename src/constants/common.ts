@@ -985,6 +985,7 @@ export const CountInt = {
   count100: 100,
   count133: 133,
   count145: 145,
+  count200: 200,
   count999: 999,
   count20: 20,
 };
@@ -1010,6 +1011,7 @@ export const Timeout = {
   timeout50: 50,
   timeout100: 100,
   timeout200: 200,
+  timeout300: 300,
   timeout150: 150,
   timeoutHalfSec: 500,
   timeout600: 600,

@@ -25,11 +25,14 @@ import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 import {
   displayLocalNotification,
   handleNavigationFromData,
+  requestNotificationPermission,
   setupNotificationChannel,
 } from '@utils/notificationHandler';
 import { NotificationEvents } from '@constants/common';
-import { useNotifeeForegroundHandler } from '@hooks/useNotifeeForegroundHandler';
+import useNotifeeEvents from '@hooks/useNotifeeForegroundHandler';
 import { isiOS } from '@constants/platform';
+import notifee, { EventType } from '@notifee/react-native';
+import { AppState } from 'react-native';
 
 const RootStack = createStackNavigator();
 
@@ -44,10 +47,16 @@ const RootNavigator = () => {
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
 
-  useNotifeeForegroundHandler(wasHandledInBackground.current);
-  
+
+    // Background events (tap/dismiss)
+notifee.onBackgroundEvent(async ({ type, detail }) => {
+  if (type === EventType.PRESS && detail.notification?.data) {
+    handleNavigationFromData(detail.notification.data);
+  }
+});
+
   useEffect(() => {
-    setupNotificationChannel(); // this is required for andrpid
+    requestNotificationPermission();
   }, []);
 
   useEffect(() => {
@@ -70,6 +79,7 @@ const RootNavigator = () => {
   }, [userData]);
 
   useDeepLinkHandler(); // NOTE : ADD DEEP LINKS INSIDE THIS HOOK ONLY DO NOT CREATE NEW HOOK AND CALL IT HERE.
+  useNotifeeEvents();
   useEffect(() => {
     if (!userData?.uuid) return;
     RNPusherPushNotifications.setInstanceId(Config.BEAM_INSTANCE_ID);
@@ -81,24 +91,35 @@ const RootNavigator = () => {
       notification => {
         const data = isiOS ? notification?.userInfo?.data : notification?.data;
         if (!data) return;
-        // Handle notification based on app state
-        if (appState === AppStateEnum.BACKGROUND) {
-          // Directly navigate to the appropriate screen without generating a local notification
-          handleNavigationFromData(data);
-          wasHandledInBackground.current = true; // Set the flag to true
-        } 
-        // else if (
-        //   appState === AppStateEnum.ACTIVE ||
-        //   appState === AppStateEnum.INACTIVE
-        // ) {
-        //     displayLocalNotification(notification, data);
-        // }
+
+        if (isiOS) {
+          switch (notification.appState) {
+            case 'inactive':
+            case 'background':
+              // App is in background or inactive and notification is received.
+              handleNavigationFromData(data);
+              break;
+            case 'active':
+              // App is foreground and notification is received. Show a alert or something.
+              displayLocalNotification(notification, data);
+              break;
+            default:
+              break;
+          }
+        } else {
+          if (appState === AppStateEnum.BACKGROUND) {
+            return;
+          } else if (AppState.currentState === 'active') {
+            displayLocalNotification(notification, data);
+          }
+        }
       },
     );
+
     return () => {
       RNPusherPushNotifications.setOnSubscriptionsChangedListener(null);
     };
-  }, [userData?.uuid, appState]);
+  }, [userData?.uuid]);
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {

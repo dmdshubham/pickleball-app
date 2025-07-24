@@ -227,6 +227,7 @@ const HomeFeedNew = () => {
         <AdView imageStyle={globalStyles.homeBannerAd} />
         <AdvertiseView />
         <GamePendingInvites invitedList={invitedList} />
+        <AdView imageStyle={globalStyles.newsStripAd} />
         <View style={styles.bottomView} />
       </View>
     );

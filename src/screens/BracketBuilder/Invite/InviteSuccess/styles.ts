@@ -1,6 +1,8 @@
 import {
   Alignment,
   FlexDirection,
+  FontSizes,
+  Position,
   Spacing,
   windowHeight
 } from '@constants/common';
@@ -37,5 +39,13 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     subContainer: {
       paddingHorizontal: Spacing.medium2,
       paddingVertical: Spacing.medium1,
-    }
+    },
+    buttonTitle: {
+      fontSize: FontSizes.fontMedium1,
+    },
+    BottomAd: {
+      position: Position.absolute,
+      bottom: Spacing.xxLarge1,
+      marginHorizontal: Spacing.medium4,
+    },
   });

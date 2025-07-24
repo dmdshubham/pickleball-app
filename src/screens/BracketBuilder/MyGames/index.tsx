@@ -185,13 +185,13 @@ const MyGames = () => {
 
   useEffect(() => {
     if (page > CountInt.count1) {
-      fetchMyGames(page, selectedGameTab);
+      fetchMyGames(page, selectedGameTab, false, isHosted);
     }
   }, [page]);
 
   useFocusEffect(
     useCallback(() => {
-      fetchMyGames(CountInt.count1, selectedGameTab, true);
+      fetchMyGames(CountInt.count1, selectedGameTab, true, isShowhostedGames);
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
     }, [
       selectedTab,
@@ -506,113 +506,119 @@ const MyGames = () => {
               />
             </View>
           ) : null}
-          <View style={styles.checkBox}>
-            <CheckBox
-              content={'Labels.scramble.showOnlyHostedGames'}
-              editProfile={true}
-              isChecked={isHosted}
-              setIsChecked={val => {
-                handleHostedGames(val, selectedGameTab);
-                setIsHosted(val);
-              }}
-            />
-          </View>
+
           {selectedTab === BracketBuilderEnum.MY_GAMES ? (
-            <FlatList
-              ref={flatListRef}
-              data={myPickupGames?.data}
-              extraData={myPickupGames?.data}
-              refreshControl={
-                <RefreshControl
-                  refreshing={refreshing}
-                  onRefresh={onRefresh}
-                  tintColor={Color.white}
-                  colors={[Color.white]}
+            <View>
+              <View style={styles.checkBox}>
+                <CheckBox
+                  content={'Labels.scramble.showOnlyHostedGames'}
+                  editProfile={true}
+                  isChecked={isHosted}
+                  setIsChecked={val => {
+                    handleHostedGames(val, selectedGameTab);
+                    setIsHosted(val);
+                  }}
                 />
-              }
-              showsVerticalScrollIndicator={false}
-              onEndReachedThreshold={PointValue.point5}
-              onEndReached={handleLoadMore}
-              onMomentumScrollBegin={resetMomentumFlag}
-              windowSize={1} // This is for not render again
-              ListEmptyComponent={() => {
-                return loading || isLoading ? null : gameEmptyList();
-              }}
-              CellRendererComponent={gameCardCellRenderer}
-              contentContainerStyle={styles.paddingBottomLarge2}
-              renderItem={({ item }) => (
-                <GameCard
-                  gameTitle={item?.name}
-                  isOrganizer={
-                    item?.is_organizer || userData?.role_permissions?.PBGO_ADMIN
-                  }
-                  organizerName={
-                    item?.organizer_first_name
-                      ? item?.organizer_first_name +
-                        ' ' +
-                        item.organizer_last_name
-                      : ''
-                  }
-                  gameLevel={
-                    item?.rating_range_from === CountInt.countMinus1 ||
-                    item?.rating_range_to === CountInt.countMinus1
-                      ? t('Labels.scramble.any')
-                      : item?.rating_range_from + ' - ' + item?.rating_range_to
-                  }
-                  players={item?.players_count}
-                  age={
-                    item?.age_range_from === CountInt.countMinus1
-                      ? t('Labels.scramble.any')
-                      : item?.age_range_from + ' - ' + item?.age_range_to
-                  }
-                  formatIcon={checkIcon(
-                    item?.game_format_id,
-                    item?.category_id,
-                    item?.format_id,
-                    theme.colors.primary,
-                  )}
-                  date={convertTimezone(
-                    item?.timezone_id,
-                    item?.upcoming_game_days?.[0]?.start_time,
-                  )}
-                  gameStatus={
-                    item?.upcoming_game_days?.[CountInt.count0]?.status
-                      ? item?.upcoming_game_days?.[CountInt.count0]?.status
-                      : item?.past_game_days?.[CountInt.count0]?.status
-                  }
-                  location={item?.location_details?.court_name}
-                  onPressOptions={val =>
-                    _handleOptionSelect(
-                      val,
-                      item?.uuid,
+              </View>
+              <FlatList
+                ref={flatListRef}
+                data={myPickupGames?.data}
+                extraData={myPickupGames?.data}
+                refreshControl={
+                  <RefreshControl
+                    refreshing={refreshing}
+                    onRefresh={onRefresh}
+                    tintColor={Color.white}
+                    colors={[Color.white]}
+                  />
+                }
+                showsVerticalScrollIndicator={false}
+                onEndReachedThreshold={PointValue.point5}
+                onEndReached={handleLoadMore}
+                onMomentumScrollBegin={resetMomentumFlag}
+                windowSize={1} // This is for not render again
+                ListEmptyComponent={() => {
+                  return loading || isLoading ? null : gameEmptyList();
+                }}
+                CellRendererComponent={gameCardCellRenderer}
+                contentContainerStyle={styles.paddingBottomLarge2}
+                renderItem={({ item }) => (
+                  <GameCard
+                    gameTitle={item?.name}
+                    isOrganizer={
+                      item?.is_organizer ||
+                      userData?.role_permissions?.PBGO_ADMIN
+                    }
+                    organizerName={
+                      item?.organizer_first_name
+                        ? item?.organizer_first_name +
+                          ' ' +
+                          item.organizer_last_name
+                        : ''
+                    }
+                    gameLevel={
+                      item?.rating_range_from === CountInt.countMinus1 ||
+                      item?.rating_range_to === CountInt.countMinus1
+                        ? t('Labels.scramble.any')
+                        : item?.rating_range_from +
+                          ' - ' +
+                          item?.rating_range_to
+                    }
+                    players={item?.players_count}
+                    age={
+                      item?.age_range_from === CountInt.countMinus1
+                        ? t('Labels.scramble.any')
+                        : item?.age_range_from + ' - ' + item?.age_range_to
+                    }
+                    formatIcon={checkIcon(
                       item?.game_format_id,
-                      item,
-                    )
-                  }
-                  onPressGame={() =>
-                    onPressGameCard(
-                      item?.uuid,
-                      item?.is_organizer,
-                      item?.upcoming_game_days?.[0]?.uuid
-                        ? item?.upcoming_game_days?.[0]?.uuid
-                        : item?.past_game_days?.[0]?.uuid,
                       item?.category_id,
                       item?.format_id,
-                    )
-                  }
-                  isNeverRepeated={
-                    item.repeated === BracketBuilderEnum.REPEAT_NEVER
-                  }
-                  is_Delete_enabled={item?.is_Delete_enabled}
-                  isShowOptions={item?.category_id === CountInt.count3}
-                  isPrivet={item.set_private}
-                  selectedGameTab={selectedGameTab}
-                />
-              )}
-              ListFooterComponent={() =>
-                loadingMore ? <PaginationFooter /> : null
-              }
-            />
+                      theme.colors.primary,
+                    )}
+                    date={convertTimezone(
+                      item?.timezone_id,
+                      item?.upcoming_game_days?.[0]?.start_time,
+                    )}
+                    gameStatus={
+                      item?.upcoming_game_days?.[CountInt.count0]?.status
+                        ? item?.upcoming_game_days?.[CountInt.count0]?.status
+                        : item?.past_game_days?.[CountInt.count0]?.status
+                    }
+                    location={item?.location_details?.court_name}
+                    onPressOptions={val =>
+                      _handleOptionSelect(
+                        val,
+                        item?.uuid,
+                        item?.game_format_id,
+                        item,
+                      )
+                    }
+                    onPressGame={() =>
+                      onPressGameCard(
+                        item?.uuid,
+                        item?.is_organizer,
+                        item?.upcoming_game_days?.[0]?.uuid
+                          ? item?.upcoming_game_days?.[0]?.uuid
+                          : item?.past_game_days?.[0]?.uuid,
+                        item?.category_id,
+                        item?.format_id,
+                      )
+                    }
+                    isNeverRepeated={
+                      item.repeated === BracketBuilderEnum.REPEAT_NEVER
+                    }
+                    is_Delete_enabled={item?.is_Delete_enabled}
+                    isShowOptions={item?.category_id === CountInt.count3}
+                    isPrivet={item.set_private}
+                    selectedGameTab={selectedGameTab}
+                  />
+                )}
+                ListFooterComponent={() =>
+                  loadingMore ? <PaginationFooter /> : null
+                }
+              />
+            </View>
           ) : (
             <FlatList
               data={invitedList?.data}
@@ -683,8 +689,8 @@ const MyGames = () => {
                     );
                   }}
                   declineInvitedGame={() => {
-                    setDeclineInvitedGameId(item?.uuid),
-                      setShowDeclineModal(true);
+                    (setDeclineInvitedGameId(item?.uuid),
+                      setShowDeclineModal(true));
                   }}
                   onPressInviteCard={() =>
                     onPressInviteCard(

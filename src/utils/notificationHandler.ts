@@ -1,35 +1,90 @@
 import { navigate } from './navUtils';
-import { GAME_DETAILS, NOTIFICATIONS, FRIENDS, REQUEST_LIST } from '@constants/screens';
+import {
+  GAME_DETAILS,
+  NOTIFICATIONS,
+  FRIENDS,
+  REQUEST_LIST,
+} from '@constants/screens';
 import { AppStateEnum } from '@enums/ENUM';
 import { isiOS } from '@constants/platform';
 import * as screen from '@constants/screens';
-import notifee, { AndroidImportance } from '@notifee/react-native';
+import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
+import { AppState } from 'react-native';
+import { ShowGlobalToast } from './toastProvider';
+import { Durations, ToastEnumType } from '@constants/common';
 // for foreground notifications
 export const shownNotificationIds = new Set();
-export const displayLocalNotification = async (notification, data) => {
-  if (!data?.id) return;
-  if (shownNotificationIds.has(data.id)) {
-    return;
-  }
-  //shownNotificationIds.add(data.id);
-  
-  await notifee.cancelAllNotifications(); // Cancel previous notifications
-  // await notifee.displayNotification({
-  //   id: data.id,
-  //   title: isiOS ? notification?.userInfo?.aps?.alert?.title : notification?.title || data?.title,
-  //   body: isiOS ? notification?.userInfo?.aps?.alert?.body : notification?.body || data?.body,
-  //   android: {
-  //     channelId: 'default',
-  //     smallIcon: 'ic_launcher',
-  //     pressAction: {
-  //       id: 'USER_TAP',
-  //     },
-  //   },
-  //   data,
-  // });
+
+export const requestNotificationPermission = async () => {
+  const settings = await notifee.requestPermission({
+    alert: true,
+    sound: true,
+    badge: true,
+  });
 };
 
-export const handleNavigationFromData = (data) => {
+export const displayLocalNotification = async (notification, data) => {
+
+  const isAppInForeground = AppState.currentState === AppStateEnum.ACTIVE;
+
+  if (!notification.click_action) {
+    handleNavigationFromData(data);
+    return;
+  }
+  // iOS foreground: show custom in-app banner instead of system notification
+  if (isiOS && isAppInForeground) {
+    // how in-app notification banner
+    ShowGlobalToast(
+      notification?.userInfo?.aps?.alert?.body,
+      ToastEnumType.info,
+      Durations.Intermidiate,
+      ToastEnumType.modal,
+    );
+    handleNavigationFromData(data);
+    return;
+  }
+
+  await notifee.displayNotification({
+    id: data.id,
+    title: isiOS
+      ? notification?.userInfo?.aps?.alert?.title
+      : notification?.title || data?.title,
+    body: isiOS
+      ? notification?.userInfo?.aps?.alert?.body
+      : notification?.body || data?.body,
+    data,
+    android: {
+      channelId: 'default',
+      smallIcon: 'ic_launcher',
+      pressAction: {
+        id: 'USER_TAP',
+      },
+      importance: AndroidImportance.HIGH,
+    },
+    ios: {
+      foregroundPresentationOptions: {
+        alert: true,
+        badge: true,
+        sound: true,
+        banner: true,
+        list: true,
+      },
+      sound: 'default',
+    },
+  });
+  // TODO: Added seperate hook, if required will uncomment 
+  // const unsubscribeNotifee = notifee.onForegroundEvent(({ type, detail }) => {
+  //   if (detail.notification?.data?.route) {
+  //     const notificationData = detail?.notification?.data;
+  //     handleNavigationFromData(notificationData);
+  //   }
+  // });
+  // return () => {
+  //   unsubscribeNotifee();
+  // };
+};
+
+export const handleNavigationFromData = data => {
   const eventType = Number(data?.event_type);
   const gameId = data?.game_id;
   const allowedGameEventTypes = [1, 2, 3, 6, 7, 9];

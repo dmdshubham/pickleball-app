@@ -12,36 +12,30 @@ const useGetMyPickupGames = (isShowhostedGames: boolean) => {
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
   const [page, setPage] = useState<number>(CountInt.count1);
   const [hasMoreData, setHasMoreData] = useState<boolean>(false);
-  const [isOrganized, setIsOrganized] = useState(false);
   const fetchMyGames = async (
     currentPage: number,
     gameListType: string,
     isMainLoading = false,
+    isHosted = false,
   ) => {
     setLoading(isMainLoading);
     setPage(currentPage);
     try {
-      const response = await getMyPickupGameCall(currentPage, gameListType);
+      const response = await getMyPickupGameCall(
+        currentPage,
+        gameListType,
+        isHosted,
+      );
       const isFirstPage = currentPage === CountInt.count1;
-      if (isShowhostedGames || isOrganized) {
-        const filteredData = response.data.filter(item => item?.is_organizer);
 
-        setMyPickupGames(prevData => ({
-          ...response,
-          data: isFirstPage
-            ? filteredData
-            : [...(prevData?.data || []), ...filteredData],
-        }));
-      } else {
-        setMyPickupGames(prevData => ({
-          ...response,
-          data: 1
-            ? response?.data
-            : [...(prevData?.data || []), ...response?.data],
-        }));
+      setMyPickupGames(prevData => ({
+        ...response,
+        data: isFirstPage
+          ? response?.data
+          : [...(prevData?.data || []), ...response?.data],
+      }));
 
-        setHasMoreData(currentPage < response?.total_pages);
-      }
+      setHasMoreData(currentPage < response?.total_pages);
     } catch (err) {
       sentryCaptureException(err, sentryEvents.GET_MY_PICKUP_GAMES);
     } finally {
@@ -57,8 +51,7 @@ const useGetMyPickupGames = (isShowhostedGames: boolean) => {
     }
   };
   const handleHostedGames = (isHosted, selectedGameTab) => {
-    setIsOrganized(isHosted);
-    fetchMyGames(page, selectedGameTab);
+    fetchMyGames(CountInt.count1, selectedGameTab, true, isHosted);
   };
 
   return {
