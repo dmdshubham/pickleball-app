@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp, CheckCircle } from '@assets/images';
 import { Dropdown } from 'react-native-element-dropdown';
 import { createStyles } from './styles';
 import { CustomDropDownProps, DropDownDataProps } from './types';
-import { Color, IconSize } from '@constants/common';
+import { Color, IconSize, Spacing } from '@constants/common';
 import InfoCircle from '@assets/images/info-circle';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -47,7 +47,14 @@ const CustomeDropDown = ({
     <>
       <Dropdown
         style={[styles.dropDownMainStyle, dropDownStyle]}
-        containerStyle={[styles.dropDownContainerStyle, containerStyle]}
+        containerStyle={[
+          styles.dropDownContainerStyle,
+          containerStyle,
+          {
+            marginBottom: Spacing.small2, // adjust this to align dropdown with field
+            zIndex: 9999,
+          },
+        ]}
         placeholderStyle={[styles.placeHolderTextStyle, placeholderStyle]}
         selectedTextStyle={[styles.selectedTextStyle, selectedTextStyle]}
         iconStyle={styles.iconStyle}
