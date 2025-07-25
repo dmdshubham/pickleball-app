@@ -193,6 +193,7 @@ const API_ENDPOINTS = {
   //Tiers
   GET_TIERS: '/v1/tiers',
   INVITE_TIER1: '/v1/pickup-games/invitation/game/{{gameId}}/top-tier',
+  FREQUENT_FRIEND: '/v1/pickup-games/frequently-played-with',
 };
 
 export const getEventsTourneyEndpoint = ({

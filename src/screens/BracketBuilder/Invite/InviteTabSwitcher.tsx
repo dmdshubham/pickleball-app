@@ -5,12 +5,12 @@ import InvitePlayers from './Players';
 import { CountInt, Durations, ToastEnumType } from '@constants/common';
 import InvitePhone from './Phone';
 import InviteSelected from './Selected';
-import EmptyListComponent from './components/EmptyComponent';
 import { useDispatch, useSelector } from 'react-redux';
 import { getInvitePlayerAndGroup } from './reducers/getInvitePlayerAndGroupsSlice';
 import { RootState } from '@redux/store';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { resetData } from './reducers/inviteMembersSlice';
+import FrequentPlayers from './FrequentPlayers';
 
 export interface InviteTabSwitcherProps {
   selectedTab: string;
@@ -84,7 +84,13 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
       );
     case String(CountInt.count4):
       return (
-        <EmptyListComponent text={'Labels.brackets.noPlayersFoundForYouYet'} />
+        <FrequentPlayers
+          gameId={gameId}
+          gameDayId={gameDayId}
+          tierId={tierId}
+          data={data}
+          playerIdLoading={loading}
+        />
       );
 
     case String(CountInt.count5):
