@@ -48,7 +48,6 @@ const useFrequentFriendList = () => {
       setPage(prevPage => prevPage + CountInt.count1);
     }
   };
-  console.log('frequentFriendData inside', frequentFriendData);
 
   return {
     frequentFriendData,
