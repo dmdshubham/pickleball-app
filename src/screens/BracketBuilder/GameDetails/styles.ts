@@ -212,6 +212,9 @@ export const createGameInfoStyles = (
     currentGameDayFullText: {
       marginTop: Spacing.medium4,
     },
+    marginTopLarge2: {
+      marginTop: Spacing.large2,
+    },
     statusUpdateOption: {
       marginTop: Spacing.large3,
     },

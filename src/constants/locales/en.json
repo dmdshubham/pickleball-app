@@ -1247,7 +1247,10 @@
       "membersListUpdated": "Members list has been updated",
       "errorLaunchingMaps": "Error launching maps",
       "noPlayersThisList":"No players for this list yet.",
-      "gameNotOrganized": "There’s no game organized for this day. Return to the game details to create one."
+      "gameNotOrganized": "There’s no game organized for this day. Return to the game details to create one.",
+      "sureWantToCopy":"Are you sure you want to copy?",
+      "settingPlayers":"Yes, settings and players",
+      "settingOnly":"Yes, settings only"
     },
     "toast": {
       "success": "Success",
