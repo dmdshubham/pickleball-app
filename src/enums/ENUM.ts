@@ -348,6 +348,7 @@ export enum BracketFormatEnum {
   SUBSTITUTE_PLAYER_COMPONENT = 'Substitute player component',
   BASIC_INFO = 'BasicInfo',
   EDIT = 'Edit',
+  COPY = 'Copy',
 }
 
 export enum BlurTypeEnum {
@@ -490,7 +491,7 @@ export enum updateStatusApiEnum {
   notPlaying = 'not_playing',
   no_replay = 'no_reply',
   waitlist = 'waitlist',
-  pending_invites = 'pending_invites'
+  pending_invites = 'pending_invites',
 }
 
 export enum GameRequestStatus {

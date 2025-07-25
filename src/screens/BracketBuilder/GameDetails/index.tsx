@@ -149,6 +149,7 @@ const GameDetails = () => {
   const [updateStatus, setUpdateStatus] = useState<string>('');
   const [statusSelected, setStatusSelected] = useState<boolean>(false);
   const [showDeleteAlert, setShowDeleteAlert] = useState<boolean>(false);
+  const [showCopyAlert, setShowCopyAlert] = useState<boolean>(false);
   const [showAbsoluteOptions, setShowAbsoluteOptions] =
     useState<boolean>(false);
   const [showGameDayPassedAlert, setShowGameDayPassedAlert] =
@@ -655,6 +656,8 @@ const GameDetails = () => {
         isEdit: true,
         gameId: gameId,
       });
+    } else if (value == BracketFormatEnum.COPY) {
+      setShowCopyAlert(true);
     }
   };
 
@@ -1160,6 +1163,36 @@ const GameDetails = () => {
           fontFamily={Fonts.interRegular}
           content="Alert.deleteDescription"
           lineHeight={Spacing.large2}
+        />
+      </CommonAlertModal>
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={showCopyAlert}
+        setSheetVisible={setShowCopyAlert}
+        onPressFilledButton={() => setShowCopyAlert(false)}
+        filledButtonTitle={'Labels.brackets.settingPlayers'}
+        buttonDirection={FlexDirection.column}
+        content="Labels.brackets.sureWantToCopy"
+        contentStyle={GameInfoStyles.contentTextStyle}
+        modalContainerStyle={GameInfoStyles.alertBoxContainer}
+        hideTransparentButton>
+        <View style={GameInfoStyles.currentGameDayFullText} />
+        <Button
+          activeOpacity={Opacity.opacity7}
+          onPress={() => setShowCopyAlert(false)}
+          width={Percentages.hundred}
+          title={'Buttons.CANCEL'}
+          role={ButtonRole.transparentContainerYellow}
+          color={theme.colors.textActive}
+        />
+        <Button
+          activeOpacity={Opacity.opacity7}
+          onPress={() => setShowCopyAlert(false)}
+          width={Percentages.hundred}
+          color={Color.chineseBlack}
+          title={'Labels.brackets.settingOnly'}
+          role={ButtonRole.primary}
+          style={GameInfoStyles.marginTopLarge2}
         />
       </CommonAlertModal>
       <CommonAlertModal
