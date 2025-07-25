@@ -104,6 +104,9 @@ export type RootStackParamList = {
       country_abbreviation: string;
       phone: string;
     };
+    isWaiting: boolean;
+    isAdminOrganizer?: boolean
+    gameDayId: string
   };
 };
 

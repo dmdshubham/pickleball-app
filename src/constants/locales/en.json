@@ -1301,7 +1301,8 @@
       "enterScoreWarning": "You can only enter scores for matches you’re playing. Only the organizer can update all scores.",
       "enterScoreNotGivenAccess": "The organizer turned off the ability for players to enter their own scores.",
       "tiedMatchWarning": "Tied matches cannot be saved. Please enter a valid score that includes a winner.",
-      "youCannotChat": "You cannot start a chat with yourself."
+      "youCannotChat": "You cannot start a chat with yourself.",
+      "statusUpdateSuccess":"Status changed successfully."
     },
     "notification": {
       "notificationSettings": "Notification settings",

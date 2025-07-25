@@ -563,6 +563,13 @@ const GameDetails = () => {
     ? 'Labels.addCourt.Private'
     : 'Labels.addCourt.Public';
 
+  const isAllowUpdateButton =
+    !isGameDayStarted &&
+    !isGameOptInOrCreated &&
+    !isGameDayCompleted &&
+    !isPastGameDay &&
+    isGameCreated;
+
   const renderStatusComponent = () => {
     if (
       routeFrom === BracketBuilderEnum.InviteCard ||
@@ -592,13 +599,7 @@ const GameDetails = () => {
           onPressUpdate={() => {
             _handleOnPressUpdate(false);
           }}
-          isShowUpdateButton={
-            !isGameDayStarted &&
-            !isGameOptInOrCreated &&
-            !isGameDayCompleted &&
-            !isPastGameDay &&
-            isGameCreated
-          }
+          isShowUpdateButton={isAllowUpdateButton}
         />
       );
     }
@@ -636,7 +637,7 @@ const GameDetails = () => {
     !isGameDayStarted &&
     !isGameOptInOrCreated &&
     !is24HoursPassed &&
-    !isGameCreated;
+    isGameCreated;
 
   const isShowButtons =
     !is24HoursPassed &&
@@ -673,9 +674,7 @@ const GameDetails = () => {
     isEditEnabled ? val : t(val.title) !== BracketBuilderEnum.EDIT,
   );
 
-  const showAddPlayerButton = pickupGameInfo?.set_private
-    ? true
-    : isAdminOrganizer;
+  const showAddPlayerButton = isAdminOrganizer;
 
   return (
     <CommonSafeAreaView>
@@ -957,6 +956,9 @@ const GameDetails = () => {
                   playerListLoading={playerListLoading}
                   currentTabSelected={val => setSelectedPlayerListTab(val)}
                   isAdminOrganizer={isAdminOrganizer}
+                  isWaiting={currentGameDay?.is_waiting}
+                  currentGameDayInfo={currentGameDay}
+                  isAllowUpdateOption={isAllowUpdateButton}
                 />
               </>
             </ScrollView>

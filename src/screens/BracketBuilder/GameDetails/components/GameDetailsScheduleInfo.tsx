@@ -83,6 +83,8 @@ interface GameDetailsScheduleInfoProps {
   playerListInfo?: PickupGamePlayerListProps;
   playerListLoading?: boolean;
   isAdminOrganizer?: boolean;
+  isWaiting?: boolean;
+  isAllowUpdateOption?: boolean;
 }
 interface PlayerStatusRowProps {
   title: string;
@@ -91,6 +93,7 @@ interface PlayerStatusRowProps {
   disabled: boolean;
   selected?: boolean;
   maxPlayers?: number;
+  isWaiting?: boolean;
 }
 
 interface PlayerListItemProps {
@@ -160,6 +163,9 @@ const GameDetailsScheduleInfo = ({
   playerListInfo,
   playerListLoading,
   isAdminOrganizer,
+  isWaiting,
+  currentGameDayInfo,
+  isAllowUpdateOption,
 }: GameDetailsScheduleInfoProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -211,6 +217,10 @@ const GameDetailsScheduleInfo = ({
   const handleEditTier = (item: any) => {
     navigate(EXIST_PLAYER_EDIT, {
       item: item,
+      isWaiting: isWaiting,
+      isAdminOrganizer: isAdminOrganizer,
+      gameDayId: currentGameDayInfo?.UUID,
+      isAllowUpdateOption: isAllowUpdateOption,
     });
   };
 
