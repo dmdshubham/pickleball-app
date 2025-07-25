@@ -67,6 +67,7 @@ let toastRef:
       type?: ToastType,
       duration?: number,
       renderAs?: ToastRenderType,
+      isGoBack?: boolean,
     ) => void)
   | null = null;
 
@@ -82,8 +83,12 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
       type: ToastType = ToastEnumType.info,
       duration: number = Timeout.timeout2Sec,
       renderAs: ToastRenderType = 'toast',
+      isGoBack: boolean = false,
     ) => {
-      setToastQueue(prev => [...prev, { message, type, duration, renderAs }]);
+      setToastQueue(prev => [
+        ...prev,
+        { message, type, duration, renderAs, isGoBack },
+      ]);
     },
     [],
   );
@@ -158,9 +163,10 @@ export const ShowGlobalToast = (
   type: ToastType = ToastEnumType.info,
   duration: number = Timeout.timeout3Sec,
   renderAs: ToastRenderType = 'toast',
+  isGoBack?: boolean,
 ): void => {
   if (toastRef) {
-    toastRef(message, type, duration, renderAs);
+    toastRef(message, type, duration, renderAs, isGoBack);
   }
 };
 
@@ -291,7 +297,12 @@ export const ToastModal: React.FC<{
   }, []);
 
   const checkIfPageAccessible = () => {
-    if(message.message === ErrorProfileAccess || message.message === RecordNotFound){  // For Ghost user profile
+    if (
+      message.message === ErrorProfileAccess ||
+      message.message === RecordNotFound ||
+      message.isGoBack
+    ) {
+      // For Ghost user profile
       onHide();
       goBack();
     }

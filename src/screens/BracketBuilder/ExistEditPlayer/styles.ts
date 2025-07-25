@@ -12,8 +12,10 @@ import {
   FontSizes,
   FontWeight,
   Height,
+  Position,
   Spacing,
   windowWidth,
+  zIndex,
 } from '@constants/common';
 import { isiOS } from '@constants/platform';
 
@@ -42,6 +44,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: theme.colors.buttonText,
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
+    },
+    buttonDisableText: {
+      color: theme.colors.dimGray,
     },
     marginBottomSmall: {
       marginBottom: Spacing.small5,
@@ -83,5 +88,14 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     separatorView: {
       height: Height.height1,
       backgroundColor: theme.colors.scheduleSeparator,
+    },
+    loadingIndicatorStyle: {
+      top: Spacing.xxSmall,
+      left: Spacing.xxSmall,
+      right: Spacing.xxSmall,
+      bottom: Spacing.xxSmall,
+      position: Position.absolute,
+      backgroundColor: theme.colors.popupBgColor,
+      zIndex: zIndex.zIndex1,
     },
   });

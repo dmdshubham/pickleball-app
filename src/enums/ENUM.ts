@@ -406,6 +406,8 @@ export enum UserStatus {
   DELETED = 'Deleted',
   WAITING_LISTED = 'Waitlisted',
   PENDING = 'Pending',
+  NOT_PLAYING = 'NotPlaying',
+  PLAYING = 'playing',
 }
 
 export enum DeepLinkType {
@@ -514,8 +516,10 @@ export enum CourtDetailTabsEnum {
 }
 
 export enum ScrollableTabsEnum {
-  NO_REPLY = 'No Reply',
-  NOT_PLAYING = 'Not Playing',
+  NO_REPLY = 'Pending',
+  NOT_PLAYING = 'NotPlaying',
+  WAIT_LIST = 'Waitlisted',
+  PLAYING = 'playing',
 }
 
 export enum RecordGameStatusEnum {
