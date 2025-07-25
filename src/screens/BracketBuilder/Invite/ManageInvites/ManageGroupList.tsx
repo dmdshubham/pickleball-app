@@ -39,6 +39,8 @@ import { useDispatch } from 'react-redux';
 import { resetDeleteData } from './reducers/groupsListSlice';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { useGroupMembersList } from './hooks/useGroupMembersList';
+import { navigate } from '@utils/navUtils';
+import { MY_GROUPS } from '@constants/screens';
 
 const PAGE_LIMIT = CountInt.count10;
 export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
@@ -97,6 +99,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
 
   const swipeableRefs = useRef<{ [key: string]: any }>({});
   const handleEditGroup = (item: GroupProps) => {
+    navigate(MY_GROUPS);
     if (swipeableRefs.current[item.id]) {
       swipeableRefs.current[item.id].reset();
     }
