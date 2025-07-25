@@ -101,6 +101,7 @@ import inviteMembersSlice from '@screens/BracketBuilder/Invite/reducers/inviteMe
 import deleteMemberSlice from '@screens/BracketBuilder/Invite/reducers/deleteMemberSlice';
 import getInvitePlayerAndGroupSlice from '@screens/BracketBuilder/Invite/reducers/getInvitePlayerAndGroupsSlice';
 import intiveTier1Slice from '@screens/BracketBuilder/GameTier/reducers/intiveTierSlice';
+import getFrequentFriendListSlice from '@screens/BracketBuilder/Invite/reducers/getFrequentFriendList';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -203,6 +204,7 @@ const appReducer = combineReducers({
   deleteMemberSlice: deleteMemberSlice,
   getInvitePlayerAndGroupSlice: getInvitePlayerAndGroupSlice,
   intiveTier1Slice: intiveTier1Slice,
+  getFrequentFriendListSlice: getFrequentFriendListSlice,
 });
 
 const rootReducer = (state, action) => {

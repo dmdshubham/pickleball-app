@@ -42,3 +42,13 @@ export const intiveTier1Api = async (gameId: string) => {
   );
   return response;
 };
+
+export const getFrequentFriendListApi = async (params: {
+  pageNo: Number;
+  limit: Number;
+}) => {
+  const response = await getData(
+    `${API_ENDPOINTS.FREQUENT_FRIEND}?page=${params?.pageNo}&limit=${params?.limit}`,
+  );
+  return response;
+};

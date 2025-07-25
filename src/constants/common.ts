@@ -768,6 +768,7 @@ export enum SliceNames {
   deleteMember = 'deleteMember',
   getInvitePlayerAndGroup = 'getInvitePlayerAndGroup',
   intiveTier1Slice = 'intiveTier1Slice',
+  getFrequentFriendList = 'getFrequentFriendList',
 }
 
 export enum GameType {
