@@ -3,6 +3,7 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  CountInt,
   Dimension,
   FlexDirection,
   Fonts,
@@ -10,6 +11,7 @@ import {
   FontWeight,
   Height,
   Percentages,
+  Position,
   Spacing,
   Thickness,
   Width,
@@ -171,5 +173,16 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     groupContainerStyle: {
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
+    },
+    groupMembersLoaderContainer: {
+      flex: Dimension.xxxxSmall2,
+      position: Position.absolute,
+      top: Percentages.percent40,
+      left: Spacing.small2,
+      right: Spacing.small2,
+      zIndex: CountInt.count1,
+    },
+    flexFull: {
+      flex: Dimension.xxxxSmall2,
     },
   });

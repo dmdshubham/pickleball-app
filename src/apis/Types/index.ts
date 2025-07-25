@@ -137,12 +137,14 @@ export interface ScheduleListParams {
   limit: number;
   view?: number;
 }
-
 export interface InvitedListParams {
-  page: number;
-  limit: number;
-  id?: number | string;
-}
+    page: number;
+    limit: number;
+    id?: number | string;
+  }
+export interface GroupMemberListParams {
+    groupId: number | string;
+  }
 export interface NearByGameParams {
   page: Number;
   limit: Number;

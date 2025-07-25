@@ -1,7 +1,6 @@
 import React from 'react';
 import { Text as RNText, TextProps as RNTextProps } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { Color } from '../../constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface TextProps extends RNTextProps {
