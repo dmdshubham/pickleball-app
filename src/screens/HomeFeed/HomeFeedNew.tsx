@@ -33,6 +33,7 @@ import DealsTab from './DealsTab';
 import {
   CountInt,
   HomeAdZoneId,
+  NewsAdZoneId,
   pickupGameViewType,
   Timeout,
 } from '@constants/common';
@@ -237,7 +238,7 @@ const HomeFeedNew = () => {
         ) : null}
         <AdvertiseView />
         <GamePendingInvites invitedList={invitedList} />
-        <AdView imageStyle={globalStyles.newsStripAd} />
+        <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
         <View style={styles.bottomView} />
       </View>
     );

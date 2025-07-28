@@ -1194,15 +1194,15 @@ export const ErrorProfileAccess =
 export const RecordNotFound = 'record not found';
 
 export const AdFullWidthWithPadding = windowWidth - 2 * Spacing.medium4;
-export const NewsAdZoneId = 708488;
+export const NewsAdZoneId = 962494;  // TODO: Will change 
 export const NewsAdDimention=  {
+  width: 320,
   height: 50,
-  width: 320,
 }
-export const HomeAdZoneId = 708484;
+export const HomeAdZoneId = 679331;
 export const HomeAdDimention=  {
-  height: 150,  // Todo: Need to confirm with Jason
-  width: 320,
+  width: 300,
+  height: 250,  // Todo: Need to confirm with Jason
 }
 
 // Game Maker 	Mobile 300x250	https://admin.adbutler.com/?ID=186107&p=zone.view&zoneID=708484&tab=0	708484

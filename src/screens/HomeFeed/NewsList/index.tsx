@@ -62,7 +62,6 @@ const NewsList = ({ newsData, handleLoadMore }) => {
         <AdView
           zoneId={NewsAdZoneId}
           imageStyle={globalStyles.newsStripAd}
-          adRef={adRefs.current[index]}
         />
       </View>
     );

@@ -12,7 +12,10 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
   const { theme } = useTheme();
   return (
-    <ScrollView style={globalStyles.flex1}>
+    <ScrollView 
+      style={globalStyles.flex1}
+      showsVerticalScrollIndicator={false}
+    >
       <View style={styles.notPlaying}>
         <NotPlaying />
         <Text
