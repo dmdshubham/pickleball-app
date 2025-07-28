@@ -265,14 +265,20 @@ const HomeFeedNew = () => {
       default:
         return (
           <View>
-            <TopBar
-              title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
-              bellIconPress={_handleBellPress}
-              availabilityText={userStatus}
-              navigateToMyAccount={navigateMyAccount}
-              imageUrl={userData?.profile_image}
-              handleChatPress={_handleChatPress}
-            />
+            {selectedTab === HomeFeedTabs.DEALS ||
+            selectedTab === HomeFeedTabs.NEWS ||
+            selectedTab === HomeFeedTabs.EVENTS ? null : (
+              <TopBar
+                title={
+                  !isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'
+                }
+                bellIconPress={_handleBellPress}
+                availabilityText={userStatus}
+                navigateToMyAccount={navigateMyAccount}
+                imageUrl={userData?.profile_image}
+                handleChatPress={_handleChatPress}
+              />
+            )}
             <ScrollView
               style={globalStyles.flexGrow}
               showsVerticalScrollIndicator={false}

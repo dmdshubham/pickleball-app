@@ -36,6 +36,7 @@ import { putUpdateGameDayStatus } from '@redux/reducers/bracketsSlice';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { isEmailValid } from '@utils/authUtils';
 
 type ExistEditPlayerRouteProps = RouteProp<
   RootStackParamList,
@@ -99,6 +100,22 @@ const ExistEditPlayer = () => {
         break;
       case lastName?.length < CountInt.count3:
         setLastNameError('InputFieldError.VALID_LAST_NAME');
+        completeAllFields();
+        break;
+      case email?.trim() === '':
+        setEmailError('InputFieldError.EMPTY_EMAIL_ERROR');
+        completeAllFields();
+        break;
+      case !isEmailValid(email):
+        setEmailError('InputFieldError.VALID_EMAIL');
+        completeAllFields();
+        break;
+      case phone?.trim() === '':
+        setPhoneError('InputFieldError.EMPTY_PHONE_ERROR');
+        completeAllFields();
+        break;
+      case phone?.length < CountInt.count6:
+        setPhoneError('InputFieldError.VALID_PHONE_ERROR');
         completeAllFields();
         break;
       default:
