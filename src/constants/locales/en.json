@@ -1251,7 +1251,8 @@
       "sureWantToCopy": "Are you sure you want to copy?",
       "settingPlayers": "Yes, settings and players",
       "settingOnly": "Yes, settings only",
-      "selectPlayer": "Please select player"
+      "selectPlayer": "Please select player",
+      "bye": "BYE"
     },
     "toast": {
       "success": "Success",
