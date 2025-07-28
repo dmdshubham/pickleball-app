@@ -348,6 +348,7 @@ export enum BracketFormatEnum {
   SUBSTITUTE_PLAYER_COMPONENT = 'Substitute player component',
   BASIC_INFO = 'BasicInfo',
   EDIT = 'Edit',
+  COPY = 'Copy',
 }
 
 export enum BlurTypeEnum {
@@ -406,6 +407,8 @@ export enum UserStatus {
   DELETED = 'Deleted',
   WAITING_LISTED = 'Waitlisted',
   PENDING = 'Pending',
+  NOT_PLAYING = 'NotPlaying',
+  PLAYING = 'playing',
 }
 
 export enum DeepLinkType {
@@ -488,7 +491,7 @@ export enum updateStatusApiEnum {
   notPlaying = 'not_playing',
   no_replay = 'no_reply',
   waitlist = 'waitlist',
-  pending_invites = 'pending_invites'
+  pending_invites = 'pending_invites',
 }
 
 export enum GameRequestStatus {
@@ -514,8 +517,10 @@ export enum CourtDetailTabsEnum {
 }
 
 export enum ScrollableTabsEnum {
-  NO_REPLY = 'No Reply',
-  NOT_PLAYING = 'Not Playing',
+  NO_REPLY = 'Pending',
+  NOT_PLAYING = 'NotPlaying',
+  WAIT_LIST = 'Waitlisted',
+  PLAYING = 'playing',
 }
 
 export enum RecordGameStatusEnum {

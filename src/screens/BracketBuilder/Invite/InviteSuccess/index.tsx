@@ -13,11 +13,13 @@ import {
   Fonts,
   FontSizes,
   FontWeight,
+  NewsAdZoneId,
   Percentages,
 } from '../../../../constants/common';
 import * as screens from '../../../../constants/screens';
 import globalStyles from '../../../../styles/globalStyles';
 import { createStyles } from './styles';
+import AdView from '@components/AdView';
 
 const InviteSuccess = ({ route }) => {
   const handleViewGame = () => {
@@ -44,7 +46,7 @@ const InviteSuccess = ({ route }) => {
       <View style={styles.container}>
         <Text
           content={'Labels.gameInvite.NiceWork'}
-          fontFamily={Fonts.workSansMedium}
+          fontFamily={Fonts.workSansSemiBold}
           fontSize={FontSizes.fontLarge2}
           fontWeight={FontWeight.semiBold}
         />
@@ -60,9 +62,13 @@ const InviteSuccess = ({ route }) => {
             title={Buttons.GO_TO_YOUR_GAME}
             role={ButtonRole.primary}
             rightImageComponent={<ArrowRight />}
+            titleStyle={styles.buttonTitle}
           />
         </View>
       </View>
+      <View style={styles.BottomAd}>
+          <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
+        </View>
     </CommonSafeAreaView>
   );
 };

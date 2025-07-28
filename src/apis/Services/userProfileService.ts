@@ -1,6 +1,7 @@
 import API_ENDPOINTS, {
   getInvitedList,
   getTierGroupList,
+  GROUP_ENDPOINT,
 } from '@apis/Config/apiEndpoints';
 import {
   deleteData,
@@ -8,7 +9,7 @@ import {
   patchData,
   postData,
 } from '@apis/Config/commonRequests';
-import { InvitedListParams } from '@apis/Types';
+import { GroupMemberListParams, InvitedListParams } from '@apis/Types';
 import { CountInt } from '@constants/common';
 
 export const userProfileService = async (id: string) => {
@@ -183,6 +184,10 @@ export const getInvitedListApi = async (params: InvitedListParams) => {
 
 export const getTierGroupListApi = async (params: InvitedListParams) => {
   const response = await getData(getTierGroupList(params));
+  return response;
+};
+export const getGroupMemberListApi = async (params:GroupMemberListParams) => {
+  const response = await getData(`${GROUP_ENDPOINT}/${params?.groupId}`,);
   return response;
 };
 export const removeGroupApi = async (params: any) => {

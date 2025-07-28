@@ -30,20 +30,38 @@ import {
 } from './reducers/AddTimeInviteSlice';
 import { RootState } from '@redux/store';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { convertSeconds } from '@utils/commonUtils';
 
 const GameTierEdit = () => {
   const route = useRoute();
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const dispatch = useDispatch();
-  const [selectedHour, setSelectedHour] = useState();
-  const [selectedMinute, setSelectedMinute] = useState();
+  const [selectedHour, setSelectedHour] = useState<string>();
+  const [selectedMinute, setSelectedMinute] = useState<string>();
   const { loading, timeInviteData } = useSelector(
     (state: RootState) => state?.reducer?.addTimeInviteSlice,
   );
-  const { heading = Labels.common.tier1, tierId = '' } = route.params as {
+  const {
+    heading = Labels.common.tier1,
+    tierId = '',
+    name,
+    selectedTime,
+  } = route.params as {
     heading: string;
   };
+  useEffect(() => {
+    const timeString = convertSeconds(selectedTime);
+
+    const hoursMatch = timeString.match(/(\d+)\s*hours?/i);
+    const minutesMatch = timeString.match(/(\d+)\s*minutes?/i);
+
+    const hours = hoursMatch ? parseInt(hoursMatch[1], 10) : 0;
+    const minutes = minutesMatch ? parseInt(minutesMatch[1], 10) : 0;
+
+    setSelectedHour(hours.toString());
+    setSelectedMinute(minutes.toString());
+  }, [selectedTime]);
 
   const handleContinue = () => {
     if (!selectedHour || !selectedMinute) {
@@ -77,7 +95,7 @@ const GameTierEdit = () => {
           <Text
             fontFamily={Fonts.workSansSemiBold}
             fontSize={FontSizes.fontMedium3}
-            content="Sat, Nov 15"
+            content={name}
             style={styles.eventNametext}
           />
           <Text

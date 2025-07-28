@@ -8,7 +8,13 @@ import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
-import { GAME_DETAILS } from '@constants/screens';
+import {
+  GAME_DETAILS,
+  GAME_TIER,
+  INVITE_FRIENDS_TAB,
+  MANAGE_INVITES,
+} from '@constants/screens';
+import { CountInt } from '@constants/common';
 
 const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
   uuid,
@@ -19,17 +25,26 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
   waitlistCount = 0,
   noReplyCount = 0,
   gameDayId,
+  isPrivate,
 }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
 
   const openGameDetails = () => {
-    navigate(GAME_DETAILS, {
-      gameId: uuid,
-      isOrganizer: true,
-      gameDayId: gameDayId,
-    });
+    if (isPrivate) {
+      navigate(GAME_TIER, {
+        name: name,
+        gameId: uuid,
+      });
+    } else {
+      navigate(MANAGE_INVITES, {
+        initialTab: INVITE_FRIENDS_TAB,
+        heading: '',
+        tierId: CountInt.count1,
+        gameId: uuid,
+      });
+    }
   };
 
   const playerCountView = (playerCount: any, playingStatus: string) => {
