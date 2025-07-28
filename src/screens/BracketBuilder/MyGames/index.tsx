@@ -76,6 +76,8 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import { createMyGamesStyles } from './styles';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 import CheckBox from '@screens/HomeFeed/YourProfile/PersonalDetails/checkBox';
+import NoGameComponent from '@components/NoGameComponent';
+import { NoPendingGames, NoScheduledGame } from '@assets/images';
 
 interface GameDayItemProps {
   uuid: string;
@@ -537,9 +539,14 @@ const MyGames = () => {
                 onEndReached={handleLoadMore}
                 onMomentumScrollBegin={resetMomentumFlag}
                 windowSize={1} // This is for not render again
-                ListEmptyComponent={() => {
-                  return loading || isLoading ? null : gameEmptyList();
-                }}
+                ListEmptyComponent={
+                  loading ? null : (
+                    <NoGameComponent
+                      noDataText="Labels.homeFeed.NoScheduledGames"
+                      noDataIcon={<NoScheduledGame />}
+                    />
+                  )
+                }
                 CellRendererComponent={gameCardCellRenderer}
                 contentContainerStyle={styles.paddingBottomLarge2}
                 renderItem={({ item }) => (
@@ -627,9 +634,15 @@ const MyGames = () => {
               onEndReached={handleLoadMoreInvited}
               onMomentumScrollBegin={resetMomentumInvited}
               contentContainerStyle={styles.paddingBottomLarge2}
-              ListEmptyComponent={() => {
-                return loading || isLoading ? null : gameEmptyList();
-              }}
+              // ListEmptyComponent={() => {
+              //   return loading || isLoading ? null : gameEmptyList();
+              // }}
+              ListEmptyComponent={
+                <NoGameComponent
+                  noDataText="Labels.homeFeed.NoPandingInvites"
+                  noDataIcon={<NoPendingGames />}
+                />
+              }
               refreshControl={
                 <RefreshControl
                   refreshing={refreshing}
@@ -689,8 +702,8 @@ const MyGames = () => {
                     );
                   }}
                   declineInvitedGame={() => {
-                    (setDeclineInvitedGameId(item?.uuid),
-                      setShowDeclineModal(true));
+                    setDeclineInvitedGameId(item?.uuid),
+                      setShowDeclineModal(true);
                   }}
                   onPressInviteCard={() =>
                     onPressInviteCard(
