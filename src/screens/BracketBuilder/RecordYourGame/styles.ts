@@ -141,4 +141,7 @@ export const createRecordYourGameStyles = (
       borderWidth: BorderWidth.small1,
       borderColor: Color.deepGreen,
     },
+    flexFull: {
+      flex: Flex.flex1,
+    },
   });
