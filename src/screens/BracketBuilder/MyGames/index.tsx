@@ -634,9 +634,6 @@ const MyGames = () => {
               onEndReached={handleLoadMoreInvited}
               onMomentumScrollBegin={resetMomentumInvited}
               contentContainerStyle={styles.paddingBottomLarge2}
-              // ListEmptyComponent={() => {
-              //   return loading || isLoading ? null : gameEmptyList();
-              // }}
               ListEmptyComponent={
                 <NoGameComponent
                   noDataText="Labels.homeFeed.NoPandingInvites"
