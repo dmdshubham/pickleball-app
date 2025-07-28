@@ -7,7 +7,6 @@ import {
   TouchableWithoutFeedback,
 } from 'react-native';
 import {
-  Color,
   CountInt,
   Fonts,
   FontSizes,
@@ -40,6 +39,7 @@ import AbsoluteOptions from '../AbsoluteOptions';
 import { DropDownDataProps } from '@components/CustomeDropDown/types';
 import { isAndroid, isiOS } from '@constants/platform';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import globalStyles from '@styles/globalStyles';
 
 const AddPlayer = ({
   onPress,
@@ -146,6 +146,8 @@ const EditableScoreCard = React.forwardRef(
       isGameCancelled,
       onPressUnCancel,
       showScoreFormat,
+      showByePlayers,
+      byePlayersData,
     }: EditableScoreCardProp,
     ref,
   ) => {
@@ -619,6 +621,55 @@ const EditableScoreCard = React.forwardRef(
             )}
           </View>
         </View>
+        {showByePlayers && byePlayersData && (
+          <>
+            <View style={editableScoreCardStyles.itemLineSeparator} />
+            <FlatList
+              keyExtractor={(_, byeIdx) => byeIdx?.toString()}
+              data={byePlayersData}
+              extraData={byePlayersData}
+              renderItem={({ item: byePlayerItem, index }) => (
+                <View style={editableScoreCardStyles.byePlayerRowContainer}>
+                  <View
+                    style={[
+                      editableScoreCardStyles.rowContainer,
+                      globalStyles.flex1,
+                    ]}>
+                    <Text
+                      content={String(byePlayerItem.serial_number)}
+                      fontFamily={Fonts.workSansMedium}
+                      fontSize={FontSizes.fontSmall4}
+                      lineHeight={Spacing.medium4}
+                      style={editableScoreCardStyles.byePlayerSerialText}
+                    />
+                    <View style={editableScoreCardStyles.playerProfileWrapper}>
+                      <Image
+                        source={
+                          byePlayerItem.profile_image
+                            ? { uri: byePlayerItem.profile_image }
+                            : CHAT_USER_DEFAULT_PIC
+                        }
+                        style={editableScoreCardStyles.playerProfileStyle}
+                      />
+                    </View>
+                    <Text
+                      content={byePlayerItem.name}
+                      fontFamily={Fonts.workSansMedium}
+                      fontSize={FontSizes.fontSmall4}
+                      lineHeight={Spacing.medium4}
+                    />
+                  </View>
+                  <Text
+                    content={'Labels.brackets.bye'}
+                    fontFamily={Fonts.workSansMedium}
+                    fontSize={FontSizes.fontSmall4}
+                    lineHeight={Spacing.medium4}
+                  />
+                </View>
+              )}
+            />
+          </>
+        )}
       </View>
     );
   },

@@ -12,6 +12,7 @@ export const updatePoolsMatches = (data: SystemMatchesInfoProps[]) => {
           winner: item.winner,
           current_game: item.current_game,
           match_number: item?.match_number,
+          display_match_number: item.display_match_number,
           scores: {
             team_one_game_1_score: item.team_one_game_one_score,
             team_one_game_2_score: item.team_one_game_two_score,
@@ -83,6 +84,7 @@ export const updatePoolsMatches = (data: SystemMatchesInfoProps[]) => {
             item.team_two_player_one_uuid,
             item.team_two_player_two_uuid,
           ],
+          bye_players: item.bye_players,
         };
       })
     : [];
