@@ -241,6 +241,15 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         pickupGameData?.pickup_game?.timezone_id,
         pickupGameData?.pickup_game?.date_time_start,
       );
+      if (pickupGameData?.pickup_game?.stop_automation_prior_to_start != null) {
+        const totalSeconds =
+          pickupGameData?.pickup_game?.stop_automation_prior_to_start;
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+
+        setSelectedHour(String(hours));
+        setSelectedMinute(String(minutes));
+      }
       setRepeatValue(pickupGameData?.pickup_game?.repeated);
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
       setSelectedEndRepeatDate(
