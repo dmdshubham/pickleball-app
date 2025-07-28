@@ -33,7 +33,7 @@ const AdView = memo(
     const [imageUrl, setImageUrl] = useState<string>('');
     const dispatch = useDispatch<AppDispatch>();
     const [adInfo, setAdInfo] = useState<AdvertisementInfo>({
-      place: 0,
+      place: CountInt.count0,
       viewableURLCalled: false,
       eligibleURLCalled: false,
     });
@@ -107,7 +107,7 @@ const AdView = memo(
             />
           ) : (
             <Text
-              content={`${Labels.homeFeed.Advertisement}: ${focused ? 'focused' : zoneId}`}
+              content={`${Labels.homeFeed.Advertisement}: ${zoneId}`}
             />
           )}
         </InViewport>

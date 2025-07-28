@@ -1194,7 +1194,7 @@ export const ErrorProfileAccess =
 export const RecordNotFound = 'record not found';
 
 export const AdFullWidthWithPadding = windowWidth - 2 * Spacing.medium4;
-export const NewsAdZoneId = 962494;  // TODO: Will change 
+export const NewsAdZoneId = 962494;  // TODO: Will change to 708488, NO_ADS as of now.
 export const NewsAdDimention=  {
   width: 320,
   height: 50,
@@ -1204,7 +1204,3 @@ export const HomeAdDimention=  {
   width: 300,
   height: 250,  // Todo: Need to confirm with Jason
 }
-
-// Game Maker 	Mobile 300x250	https://admin.adbutler.com/?ID=186107&p=zone.view&zoneID=708484&tab=0	708484
-// 	Mobile 320x50	https://admin.adbutler.com/?ID=186107&p=zone.view&zoneID=708488&tab=0	708488
-// 	Mobile 320x100	https://admin.adbutler.com/?ID=186107&p=zone.view&zoneID=708486&tab=0	708486
