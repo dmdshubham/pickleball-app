@@ -9,7 +9,13 @@ import { createStyles } from './style';
 import { getGetInvitedList } from '../ManageInvites/hooks/getGetInvitedList';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import PickleballUser from '../components/PickleballUser';
-import { ButtonRole, CountInt, Percentages } from '@constants/common';
+import {
+  ButtonRole,
+  CountInt,
+  Percentages,
+  TimeInSeconds,
+  ToastEnumType,
+} from '@constants/common';
 import { InvitedListItemProps } from '../ManageInvites/Types';
 import { friendListStyles } from '@screens/Chats/FriendList/styles';
 import Button from '@components/Button';
@@ -17,9 +23,15 @@ import { Buttons } from '@constants/labels';
 import { useDispatch } from 'react-redux';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 import { getGetGroupsList } from '../ManageInvites/hooks/getGetGroupsList';
+import { ShowGlobalToast } from '@utils/toastProvider';
 const PAGE_LIMIT = CountInt.count10;
 
-const InviteSelected: React.FC<InviteProps> = ({ tierId, data }) => {
+const InviteSelected: React.FC<InviteProps> = ({
+  tierId,
+  data,
+  isChanged,
+  setIsChanged,
+}) => {
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -48,6 +60,7 @@ const InviteSelected: React.FC<InviteProps> = ({ tierId, data }) => {
 
   const dispatch = useDispatch();
   const handleCheckBoxToggle = (item: { id?: string; uuid?: string }) => {
+    setIsChanged(true);
     const itemId = item?.uuid || item?.id;
 
     setSelectedItems(prevSelectedItems => {
@@ -60,15 +73,24 @@ const InviteSelected: React.FC<InviteProps> = ({ tierId, data }) => {
   };
 
   const saveInviteItems = () => {
-    const member_ids = selectedItems.filter(id => typeof id === 'string');
-    const group_ids = selectedItems.filter(id => typeof id !== 'string');
+    if (isChanged) {
+      const member_ids = selectedItems.filter(id => typeof id === 'string');
+      const group_ids = selectedItems.filter(id => typeof id !== 'string');
 
-    const params = {
-      tierId: tierId,
-      group_ids: group_ids,
-      member_ids: member_ids,
-    };
-    dispatch(inviteMembers(params));
+      const params = {
+        tierId: tierId,
+        group_ids: group_ids,
+        member_ids: member_ids,
+      };
+      dispatch(inviteMembers(params));
+    } else {
+      ShowGlobalToast(
+        'Labels.brackets.selectPlayer',
+        ToastEnumType.info,
+        TimeInSeconds.TIME_1000,
+        ToastEnumType.modal,
+      );
+    }
   };
   useEffect(() => {
     const ids = invitedList?.map(item => item?.uuid).filter(Boolean) || [];
