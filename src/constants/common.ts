@@ -1196,5 +1196,14 @@ export const ErrorProfileAccess =
   'This profile you are trying to view has requested to not be seen';
 export const RecordNotFound = 'record not found';
 
-export const NewsAdZoneId = 946048;
-export const HomeAdZoneId = 946049;
+export const AdFullWidthWithPadding = windowWidth - 2 * Spacing.medium4;
+export const NewsAdZoneId = 962494;  // TODO: Will change to 708488, NO_ADS as of now.
+export const NewsAdDimention=  {
+  width: 320,
+  height: 50,
+}
+export const HomeAdZoneId = 679331;
+export const HomeAdDimention=  {
+  width: 300,
+  height: 250,  // Todo: Need to confirm with Jason
+}

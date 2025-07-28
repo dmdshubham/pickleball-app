@@ -43,11 +43,6 @@ const NewsList = ({ newsData, handleLoadMore }) => {
     });
   };
 
-  useEffect(() => {
-    setListData(oldNews => {
-      return [...oldNews, ...newsData];
-    });
-  }, []);
 
   // Repeat ad in list
   const lesserAdCheck = (index: number) => {
@@ -67,7 +62,6 @@ const NewsList = ({ newsData, handleLoadMore }) => {
         <AdView
           zoneId={NewsAdZoneId}
           imageStyle={globalStyles.newsStripAd}
-          adRef={adRefs.current[index]}
         />
       </View>
     );
