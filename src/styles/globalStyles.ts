@@ -338,7 +338,9 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: BorderRadius.small4,
       zIndex: zIndex.zIndex1000,
       elevation: CountInt.count4,
-      backgroundColor: theme.colors.emptyListBackground,
+      backgroundColor: theme.colors.toastBackground,
+      borderColor: theme?.dark ? Color.greyDark : Color.textLight,
+      borderWidth: BorderWidth.small1,
     },
     toastTitleWrapper: {
       flexDirection: FlexDirection.row,
