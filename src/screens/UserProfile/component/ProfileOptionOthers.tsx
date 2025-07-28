@@ -7,12 +7,11 @@ import { ChatEnum, ProfileEnum } from '@constants/common';
 import { ProfileOptionModalProps } from './types';
 import { useTranslation } from 'react-i18next';
 import { Labels } from '@constants/labels';
-import { CrossIcon } from '@assets/images';
+import { BellIcon, CrossIcon } from '@assets/images';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import ReportIcon from '@assets/images/reportIcon';
 import BlockIcon from '@assets/images/blockIcon';
 import ShareYellowIcon from '@assets/images/ShareYellowIcon';
-import YellowBellIcon from '@assets/images/yellow_bellIcon';
 
 const ProfileOptionOthers = ({
   isSheetVisible,
@@ -36,19 +35,19 @@ const ProfileOptionOthers = ({
     },
     {
       id: '2',
-      icon: <BlockIcon color={theme.colors.primary}  />,
+      icon: <BlockIcon color={theme.colors.primary} />,
       label: Labels.contacts.blockAccount,
       key: ProfileEnum.block,
     },
     {
       id: '3',
-      icon: <ShareYellowIcon color={theme.colors.primary}  />,
+      icon: <ShareYellowIcon color={theme.colors.primary} />,
       label: Labels.contacts.share,
       key: ProfileEnum.share,
     },
     {
       id: '4',
-      icon: <YellowBellIcon color={theme.colors.primary}  />,
+      icon: <BellIcon color={theme.colors.primary} />,
       label: Labels.chatFeed.Mute,
       key: ChatEnum.mute,
     },
@@ -97,8 +96,7 @@ const ProfileOptionOthers = ({
       closeActionSheet
       showBlurBackground
       visible={isSheetVisible}
-      onClose={() => setSheetVisible(false)}
-    >
+      onClose={() => setSheetVisible(false)}>
       <View style={styles.bottomsheetView}>
         <FlatList
           data={profileMoreOptionData}

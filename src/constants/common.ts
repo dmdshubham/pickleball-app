@@ -570,6 +570,9 @@ export enum Durations {
 
 export enum Percentages {
   zero = '0%',
+  percent5 = '5%',
+  percent6 = '6%',
+  percent7 = '7%',
   hundred = '100%',
   percent45 = '45%',
   percent48 = '48%',

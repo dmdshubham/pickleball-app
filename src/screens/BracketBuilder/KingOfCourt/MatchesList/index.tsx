@@ -312,7 +312,7 @@ const MatchesList = ({
     return (
       <EditableScoreCard
         topLeftText={t('Labels.brackets.match', {
-          number: item?.match_number,
+          number: item?.display_match_number,
         })}
         ref={cardRefs}
         matchesScoreCard
@@ -383,6 +383,8 @@ const MatchesList = ({
           matchIdRef.current = item?.match_uuid;
         }}
         showScoreFormat
+        showByePlayers
+        byePlayersData={item?.bye_players}
       />
     );
   };
