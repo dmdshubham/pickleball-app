@@ -56,7 +56,7 @@ const ChatFeed = () => {
           onPress={() => navigate(screens.PRIVATE_CHAT)}
           style={styles.chatTypeView}>
           <View style={styles.rowFlex}>
-            <DirectChatIcon color={theme.colors.primary} />
+            <DirectChatIcon />
             <Text
               content={'Labels.chatFeed.directChats'}
               fontFamily={Fonts.workSansMedium}
