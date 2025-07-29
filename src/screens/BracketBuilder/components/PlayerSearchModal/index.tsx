@@ -336,7 +336,7 @@ const PlayerSearchModal = ({
         titleStyle={playerSearchModalStyles.headerTitle}
         containerStyle={playerSearchModalStyles.headerContainer}
       />
-      <CommonSafeAreaView>
+      <View style={playerSearchModalStyles.flexFull}>
         {subPlayerDetails && (
           <PlayerStatusBadge
             profileUrl={subPlayerDetails.profile}
@@ -450,7 +450,7 @@ const PlayerSearchModal = ({
             />
           )}
         </View>
-      </CommonSafeAreaView>
+      </View>
     </ModalView>
   );
 };

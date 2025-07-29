@@ -18,7 +18,9 @@ import {
   Percentages,
   PointValue,
   Spacing,
+  TimeInSeconds,
   Timeout,
+  ToastEnumType,
 } from '@constants/common';
 
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -38,7 +40,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { t } from 'i18next';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import EmptyListComponent from '../components/EmptyComponent';
 import PickleballUser from '../components/PickleballUser';
 import { createStyles } from '../Players/styles';
@@ -47,6 +49,7 @@ import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 import useFrequentFriendList from '@redux/hooks/useFrequentPlayer';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const FrequentPlayers: React.FC<InviteProps> = ({
   gameId,
@@ -54,6 +57,8 @@ const FrequentPlayers: React.FC<InviteProps> = ({
   tierId,
   data,
   playerIdLoading,
+  isChanged,
+  setIsChanged,
 }) => {
   const { getPickupGameData } = useGetPickupGameDetails();
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
@@ -90,13 +95,22 @@ const FrequentPlayers: React.FC<InviteProps> = ({
     }
   }, [gameInviteData, invitedFriendData]);
   const saveInvitePlayer = () => {
-    const params = {
-      tierId: tierId,
-      group_ids: data?.group_ids ? data?.group_ids : [],
-      member_ids: [...new Set([...selectedFriends])],
-      gameId: gameId,
-    };
-    dispatch(inviteMembers(params));
+    if (isChanged) {
+      const params = {
+        tierId: tierId,
+        group_ids: data?.group_ids ? data?.group_ids : [],
+        member_ids: [...new Set([...selectedFriends])],
+        gameId: gameId,
+      };
+      dispatch(inviteMembers(params));
+    } else {
+      ShowGlobalToast(
+        'Labels.brackets.selectPlayer',
+        ToastEnumType.info,
+        TimeInSeconds.TIME_1000,
+        ToastEnumType.modal,
+      );
+    }
   };
 
   useEffect(() => {
@@ -183,6 +197,7 @@ const FrequentPlayers: React.FC<InviteProps> = ({
     }
   };
   const handleCheckBoxToggle = (uuid: string) => {
+    setIsChanged(true);
     setSelectedFriends(
       prev =>
         prev.includes(uuid)

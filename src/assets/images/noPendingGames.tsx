@@ -1,81 +1,44 @@
-import * as React from "react"
-import Svg, { Path, Ellipse, Rect } from "react-native-svg"
+import * as React from 'react';
+import Svg, { Path, Ellipse, Rect } from 'react-native-svg';
 
 function NoPendingGames(props) {
   return (
     <Svg
-      width={138}
-      height={107}
-      viewBox="0 0 138 107"
+      width="138"
+      height="105"
+      viewBox="0 0 138 105"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      {...props}
-    >
+      xmlns="http://www.w3.org/2000/svg">
       <Path
-        d="M46.432 35.082v30.729a6 6 0 006 6h42.853a6 6 0 006-6V35.082m-54.853 0l24.382 14.36a6 6 0 006.09 0l24.381-14.36m-54.853 0h54.853"
-        stroke="#959499"
-        strokeWidth={4}
-        strokeLinecap="round"
-      />
-      <Path
-        d="M46.105 37.847h-4.31V70.55a6 6 0 006 6H93.28a4.542 4.542 0 004.542-4.541v0"
-        stroke="#959499"
-        strokeWidth={4}
-        strokeLinecap="round"
+        d="M78.5837 25.375H59.276C46.2285 25.375 35.6282 35.9438 35.6282 49.179V51.8559C35.6282 57.7826 37.764 63.2024 41.2757 67.3827L35.6453 79.625L49.4321 73.5907C52.4271 74.9864 55.7608 75.719 59.2726 75.719H78.5803C91.6278 75.719 102.372 65.0912 102.372 51.8559V49.179C102.372 35.9438 91.6278 25.375 78.5803 25.375H78.5837Z"
+        stroke="#A4A7AE"
+        strokeWidth="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
       />
       <Ellipse
-        cx={79.8}
-        cy={61.5422}
-        rx={1.95904}
-        ry={1.97466}
-        fill="#959499"
+        cx="58.4325"
+        cy="51.4209"
+        rx="2.78098"
+        ry="2.77083"
+        fill="#A4A7AE"
       />
       <Ellipse
-        cx={86.853}
-        cy={61.5422}
-        rx={1.95904}
-        ry={1.97466}
-        fill="#959499"
+        cx="68.4438"
+        cy="51.4208"
+        rx="2.78098"
+        ry="2.77083"
+        fill="#A4A7AE"
       />
       <Ellipse
-        cx={93.905}
-        cy={61.5422}
-        rx={1.95904}
-        ry={1.97466}
-        fill="#959499"
-      />
-      <Rect
-        opacity={0.21}
-        x={25.555}
-        y={24.6292}
-        width={10.9297}
-        height={15.7719}
-        rx={5}
-        stroke="#959499"
-        strokeWidth={2}
-      />
-      <Rect
-        opacity={0.21}
-        x={107.051}
-        y={66.4922}
-        width={10.9297}
-        height={15.7719}
-        rx={5}
-        stroke="#959499"
-        strokeWidth={2}
-      />
-      <Rect
-        opacity={0.21}
-        x={20.4615}
-        y={47.1402}
-        width={14.4559}
-        height={17.3516}
-        rx={5}
-        stroke="#959499"
-        strokeWidth={2}
+        cx="78.4553"
+        cy="51.4208"
+        rx="2.78098"
+        ry="2.77083"
+        fill="#A4A7AE"
       />
     </Svg>
-  )
+  );
 }
 
 export default NoPendingGames;

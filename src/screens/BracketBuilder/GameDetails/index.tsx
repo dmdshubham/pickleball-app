@@ -34,6 +34,7 @@ import {
   FontSizes,
   IconSize,
   LoaderSize,
+  NewsAdZoneId,
   Opacity,
   Percentages,
   Spacing,
@@ -943,6 +944,7 @@ const GameDetails = () => {
                     globalStyles.newsStripAd,
                     globalStyles.marginTop16,
                   ]}
+                  zoneId={NewsAdZoneId}
                 />
                 <GameDetailsScheduleInfo
                   gameDetails={pickupGameInfo}

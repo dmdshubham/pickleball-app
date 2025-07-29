@@ -28,6 +28,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
   tierId,
 }) => {
   const dispatch = useDispatch();
+  const [isChanged, setIsChanged] = useState<boolean>(false);
   const { data } = useSelector(
     (state: RootState) => state?.reducer?.getInvitePlayerAndGroupSlice,
   );
@@ -48,6 +49,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
         ToastEnumType.modal,
       );
       dispatch(resetData());
+      setIsChanged(false);
     }
   }, [updateData]);
 
@@ -61,6 +63,8 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           tierId={tierId}
           data={data}
           playerIdLoading={loading}
+          isChanged={isChanged}
+          setIsChanged={setIsChanged}
         />
       );
 
@@ -73,6 +77,8 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           tierId={tierId}
           data={data}
           playerIdLoading={loading}
+          isChanged={isChanged}
+          setIsChanged={setIsChanged}
         />
       );
 
@@ -94,6 +100,8 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           tierId={tierId}
           data={data}
           playerIdLoading={loading}
+          isChanged={isChanged}
+          setIsChanged={setIsChanged}
         />
       );
 
@@ -106,6 +114,8 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           tierId={tierId}
           data={data}
           playerIdLoading={loading}
+          isChanged={isChanged}
+          setIsChanged={setIsChanged}
         />
       );
 
@@ -118,6 +128,8 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           tierId={tierId}
           data={data}
           playerIdLoading={loading}
+          isChanged={isChanged}
+          setIsChanged={setIsChanged}
         />
       );
 

@@ -190,6 +190,13 @@ export interface EditableScoreCardProp {
   isGameCancelled?: boolean;
   onPressUnCancel?: () => void;
   showScoreFormat?: boolean;
+  showByePlayers?: boolean;
+  byePlayersData?: {
+    uuid: string;
+    name: string;
+    profile_image: string;
+    serial_number: number;
+  }[];
 }
 
 export interface RoundScoresFormatProps {
@@ -316,7 +323,7 @@ export interface PlayerStatusBadgeProps {
   playerRowContainer?: ViewProps['style'];
   isSelected?: boolean;
   buttonColor?: string;
-  address?:string;
+  address?: string;
 }
 export interface GamesCreatedProps {
   isGameAccepted: boolean;

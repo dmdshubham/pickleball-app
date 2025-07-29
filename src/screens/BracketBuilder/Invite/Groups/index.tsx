@@ -19,6 +19,8 @@ import {
   Dimension,
   Length,
   Percentages,
+  TimeInSeconds,
+  ToastEnumType,
 } from '@constants/common';
 import { Buttons } from '@constants/labels';
 import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
@@ -27,6 +29,7 @@ import { CrossIcon, Search } from '@assets/images';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { t } from 'i18next';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const InviteGroups: React.FC<InviteProps> = ({
   gameId,
@@ -34,6 +37,8 @@ const InviteGroups: React.FC<InviteProps> = ({
   tierId,
   data,
   playerIdLoading,
+  isChanged,
+  setIsChanged,
 }) => {
   const dispatch = useDispatch();
   const [groupData, setGroupData] = useState<GroupsState>({ groups: [] });
@@ -75,15 +80,24 @@ const InviteGroups: React.FC<InviteProps> = ({
   };
 
   const saveInviteGroups = () => {
-    const params = {
-      tierId,
-      member_ids: Array.isArray(data?.member_ids) ? [...data.member_ids] : [],
-      group_ids: Array.isArray(data?.group_ids)
-        ? [...new Set([...selectedGroups])]
-        : [...selectedGroups],
-      gameId: gameId,
-    };
-    dispatch(inviteMembers(params));
+    if (isChanged) {
+      const params = {
+        tierId,
+        member_ids: Array.isArray(data?.member_ids) ? [...data.member_ids] : [],
+        group_ids: Array.isArray(data?.group_ids)
+          ? [...new Set([...selectedGroups])]
+          : [...selectedGroups],
+        gameId: gameId,
+      };
+      dispatch(inviteMembers(params));
+    } else {
+      ShowGlobalToast(
+        'Labels.brackets.selectPlayer',
+        ToastEnumType.info,
+        TimeInSeconds.TIME_1000,
+        ToastEnumType.modal,
+      );
+    }
   };
 
   useEffect(() => {
@@ -102,6 +116,7 @@ const InviteGroups: React.FC<InviteProps> = ({
   }, [pickupGameInviteData, isFocused]);
 
   const handleCheckBoxToggle = (groupId: string) => {
+    setIsChanged(true);
     setSelectedGroups(
       prev =>
         prev.includes(groupId)

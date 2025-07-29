@@ -471,7 +471,7 @@ export interface ToastMessage {
   type?: ToastType;
   duration?: number;
   renderAs?: 'toast' | 'modal';
-  isGoBack?:boolean
+  isGoBack?: boolean;
 }
 
 export interface ToastContextType {
@@ -794,6 +794,13 @@ export interface SystemMatchesInfoProps {
   team_one_b_uuid: string;
   team_two_b_uuid: string;
   match_number: number;
+  display_match_number: number;
+  bye_players: {
+    uuid: string;
+    name: string;
+    profile_image: string;
+    serial_number: number;
+  }[];
 }
 
 export interface UpdatedMatchesType {
@@ -858,7 +865,14 @@ export interface UpdatedMatchesType {
     uuid: string;
   };
   match_number: number;
+  display_match_number: number;
   playersIds: string[];
+  bye_players: {
+    uuid: string;
+    name: string;
+    profile_image: string;
+    serial_number: number;
+  }[];
 }
 
 export interface JWTIdTokenPayload {

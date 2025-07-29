@@ -47,6 +47,7 @@
     "@fortawesome/pro-light-svg-icons": "^6.5.2",
     "@fortawesome/pro-regular-svg-icons": "^6.5.2",
     "@fortawesome/react-native-fontawesome": "^0.3.2",
+    "@herberthtk/react-native-viewport": "^0.1.15",
     "@notifee/react-native": "^9.1.8",
     "@ptomasroos/react-native-multi-slider": "^2.2.2",
     "@react-native-async-storage/async-storage": "^1.24.0",

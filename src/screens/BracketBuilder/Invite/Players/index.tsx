@@ -20,7 +20,9 @@ import {
   FontSizes,
   Length,
   Percentages,
+  TimeInSeconds,
   Timeout,
+  ToastEnumType,
 } from '@constants/common';
 import PaginationFooter from '@components/PaginationFooter';
 import { Status } from '@enums/ENUM';
@@ -52,6 +54,7 @@ import PickleballUser from '../components/PickleballUser';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const InvitePlayers: React.FC<InviteProps> = ({
   userId,
@@ -60,6 +63,8 @@ const InvitePlayers: React.FC<InviteProps> = ({
   tierId,
   data,
   playerIdLoading,
+  isChanged,
+  setIsChanged,
 }) => {
   const isFocused = useIsFocused();
   const { getPickupGameData } = useGetPickupGameDetails();
@@ -208,13 +213,22 @@ const InvitePlayers: React.FC<InviteProps> = ({
     }
   };
   const saveInvitePlayer = () => {
-    const params = {
-      tierId: tierId,
-      group_ids: data?.group_ids ? [...data?.group_ids] : [],
-      member_ids: [...new Set([...selectedPlayers])],
-      gameId: gameId,
-    };
-    dispatch(inviteMembers(params));
+    if (isChanged) {
+      const params = {
+        tierId: tierId,
+        group_ids: data?.group_ids ? [...data?.group_ids] : [],
+        member_ids: [...new Set([...selectedPlayers])],
+        gameId: gameId,
+      };
+      dispatch(inviteMembers(params));
+    } else {
+      ShowGlobalToast(
+        'Labels.brackets.selectPlayer',
+        ToastEnumType.info,
+        TimeInSeconds.TIME_1000,
+        ToastEnumType.modal,
+      );
+    }
   };
 
   const handleInvite = item => {
@@ -250,6 +264,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
   }, [data]);
 
   const handleCheckBoxToggle = (uuid: string) => {
+    setIsChanged(false);
     setSelectedPlayers(
       prev =>
         prev.includes(uuid)

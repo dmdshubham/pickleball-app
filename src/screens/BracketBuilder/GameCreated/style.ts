@@ -2,6 +2,7 @@ import {
   Alignment,
   BorderRadius,
   Color,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -23,6 +24,10 @@ export const createGameCreatedStyles = (
     safeArea: {
       backgroundColor: theme.colors.background,
     },
+    container: {
+      paddingTop: Spacing.medium1,
+      flex: Flex.flex1,
+    },
     buttonContainer: {
       marginTop: Spacing.large3,
       marginBottom: Spacing.medium4,
@@ -33,7 +38,6 @@ export const createGameCreatedStyles = (
     },
     playerList: {
       gap: Spacing.medium4,
-      paddingTop: Spacing.medium4,
       paddingBottom: Spacing.medium1,
       marginTop: Spacing.medium2,
     },

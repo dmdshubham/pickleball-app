@@ -832,6 +832,7 @@ export const createEditableScoreCardStyles = (
       borderWidth: BorderWidth.extraSmall1,
       borderColor: Color.iris,
       overflow: Overflow.HIDDEN,
+      marginRight: rw(Spacing.small4),
     },
     gameCancelledStyle: {
       backgroundColor: Color.lightSilver,
@@ -848,6 +849,20 @@ export const createEditableScoreCardStyles = (
       color: Color.dimGray,
       fontFamily: Fonts.workSansMedium,
       lineHeight: Spacing.large3,
+    },
+    itemLineSeparator: {
+      height: Height.height2,
+      width: Percentages.hundred,
+      backgroundColor: theme.colors.deviderLine,
+      marginTop: Spacing.medium2,
+    },
+    byePlayerRowContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      marginVertical: Spacing.small4,
+    },
+    byePlayerSerialText: {
+      width: Percentages.percent7,
     },
   });
 
@@ -1025,6 +1040,9 @@ export const createPlayerSearchModalStyles = (
       height: Spacing.xSmall1,
       width: Percentages.hundred,
       backgroundColor: theme.colors.borderLine,
+    },
+    flexFull: {
+      flex: Flex.flex1,
     },
   });
 

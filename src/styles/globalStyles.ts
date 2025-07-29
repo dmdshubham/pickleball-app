@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import {
+  AdFullWidthWithPadding,
   Alignment,
   BorderRadius,
   BorderWidth,
@@ -15,6 +16,8 @@ import {
   HOME_CARD_FULL_WIDTH,
   HOME_CARD_WIDTH,
   Height,
+  HomeAdDimention,
+  NewsAdDimention,
   Opacity,
   Percentages,
   PointValue,
@@ -29,6 +32,7 @@ import {
 import { isAndroid } from '../constants/platform';
 import { DarkTheme, LightTheme } from './theme/theme';
 import { Overflow } from '@enums/ENUM';
+import { calculateAdHeight } from '@utils/commonUtils';
 
 const globalStyles = StyleSheet.create({
   primaryText: {
@@ -312,15 +316,15 @@ const globalStyles = StyleSheet.create({
   },
   homeBannerAd: {
     marginHorizontal: Spacing.medium4,
-    width: windowWidth - 2 * Spacing.medium4,
-    height: Height.height192,
+    width: AdFullWidthWithPadding,
+    height: calculateAdHeight(HomeAdDimention),
     borderRadius: Spacing.medium4,
     marginVertical: Spacing.small4,
   },
   newsStripAd: {
     alignSelf: Alignment.center,
-    width: windowWidth - 2 * Spacing.medium4,
-    height: Height.height56,
+    width: AdFullWidthWithPadding,
+    height: calculateAdHeight(NewsAdDimention),
     borderRadius: BorderRadius.small4,
   },
 });
@@ -338,7 +342,9 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: BorderRadius.small4,
       zIndex: zIndex.zIndex1000,
       elevation: CountInt.count4,
-      backgroundColor: theme.colors.emptyListBackground,
+      backgroundColor: theme.colors.toastBackground,
+      borderColor: theme?.dark ? Color.greyDark : Color.textLight,
+      borderWidth: BorderWidth.small1,
     },
     toastTitleWrapper: {
       flexDirection: FlexDirection.row,
@@ -666,15 +672,15 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     homeBannerAd: {
       marginHorizontal: Spacing.medium4,
-      width: windowWidth - 2 * Spacing.medium4,
-      height: Height.height192,
+      width: AdFullWidthWithPadding,
+      height: calculateAdHeight(HomeAdDimention),
       borderRadius: Spacing.medium4,
       marginVertical: Spacing.small4,
     },
     newsStripAd: {
       alignSelf: Alignment.center,
-      width: windowWidth - 2 * Spacing.medium4,
-      height: Height.height56,
+      width: AdFullWidthWithPadding,
+      height: calculateAdHeight(NewsAdDimention),
       borderRadius: BorderRadius.small4,
     },
   });
