@@ -4,7 +4,6 @@ import { FlatList, RefreshControl, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { EmptyFriendsIcon } from '@assets/images';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import { Color, CountInt, Fonts, FontSizes, Timeout } from '@constants/common';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
@@ -270,7 +269,7 @@ const GamesCreated = ({
   };
 
   return (
-    <CommonSafeAreaView>
+    <View style={styles.container}>
       {isPlayerListLoading ? (
         <ActivityIndicatorComponent
           visible={isPlayerListLoading}
@@ -314,7 +313,7 @@ const GamesCreated = ({
           undoJoin={undoJoinGame}
         />
       )}
-    </CommonSafeAreaView>
+    </View>
   );
 };
 
