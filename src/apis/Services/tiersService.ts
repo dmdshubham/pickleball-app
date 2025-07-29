@@ -7,32 +7,44 @@ import {
 } from '@apis/Config/commonRequests';
 import { AddTimeInviteProps } from '@screens/BracketBuilder/types';
 
-export const getTierListApi = async () => {
-  const response = await getData(API_ENDPOINTS.GET_TIERS);
+export const getTierListApi = async params => {
+  const response = await getData(
+    `${API_ENDPOINTS.GET_TIERS}/game/${params?.gameId}`,
+  );
   return response;
 };
 
 export const addTimeInviteApi = async (params: AddTimeInviteProps) => {
-  const response = await putData(API_ENDPOINTS.GET_TIERS, params);
+  const response = await putData(
+    `${API_ENDPOINTS.GET_TIERS}/game/${params?.gameId}`,
+    params,
+  );
   return response;
 };
 
 export const inviteMembersApi = async (params: string) => {
+  const param = {
+    group_ids: params?.group_ids,
+    member_ids: params?.member_ids,
+    game_id: params?.gameId,
+  };
   const response = await postData(
     `${API_ENDPOINTS.GET_TIERS}/${params?.tierId}/members`,
-    params,
+    param,
   );
   return response;
 };
 export const deleteMembersApi = async (params: string) => {
   const response = await deleteData(
-    `${API_ENDPOINTS.GET_TIERS}/${params?.tierId}/members/${params.memberId}`,
+    `${API_ENDPOINTS.GET_TIERS}/${params?.tierId}/game/${params?.gameId}/members/${params.memberId}`,
   );
   return response;
 };
 
-export const getInvitePlayerAndGroupApi = async (tierId: string) => {
-  const response = await getData(`${API_ENDPOINTS.GET_TIERS}/${tierId}`);
+export const getInvitePlayerAndGroupApi = async params => {
+  const response = await getData(
+    `${API_ENDPOINTS.GET_TIERS}/${params?.tierId}/game/${params?.gameId}`,
+  );
   return response;
 };
 

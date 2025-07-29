@@ -35,7 +35,11 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
     (state: RootState) => state?.reducer?.inviteMembersSlice,
   );
   useEffect(() => {
-    dispatch(getInvitePlayerAndGroup(tierId));
+    const params = {
+      tierId: tierId,
+      gameId: gameId,
+    };
+    dispatch(getInvitePlayerAndGroup(params));
     if (updateData) {
       ShowGlobalToast(
         'Labels.brackets.membersListUpdated',

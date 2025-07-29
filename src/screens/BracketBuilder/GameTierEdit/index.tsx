@@ -41,7 +41,11 @@ const GameTierEdit = () => {
   const { loading, timeInviteData } = useSelector(
     (state: RootState) => state?.reducer?.addTimeInviteSlice,
   );
-  const { heading = Labels.common.tier1, tierId = '' } = route.params as {
+  const {
+    heading = Labels.common.tier1,
+    tierId = '',
+    gameId = '',
+  } = route.params as {
     heading: string;
   };
 
@@ -56,6 +60,7 @@ const GameTierEdit = () => {
     const params = {
       tier_id: tier,
       invitation_window: totalSeconds,
+      gameId: gameId,
     };
     dispatch(AddTimeInvite(params));
   };

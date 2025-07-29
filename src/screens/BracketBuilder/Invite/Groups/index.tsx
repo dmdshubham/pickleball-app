@@ -81,6 +81,7 @@ const InviteGroups: React.FC<InviteProps> = ({
       group_ids: Array.isArray(data?.group_ids)
         ? [...new Set([...selectedGroups])]
         : [...selectedGroups],
+      gameId: gameId,
     };
     dispatch(inviteMembers(params));
   };

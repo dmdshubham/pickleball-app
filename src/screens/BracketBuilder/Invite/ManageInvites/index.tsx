@@ -100,6 +100,7 @@ const ManageInvites = () => {
       initialTab: CountInt.count3,
       heading: heading,
       tierId: tierId,
+      gameId: route?.params?.gameId,
     });
   };
 
@@ -135,6 +136,7 @@ const ManageInvites = () => {
             tierId={tierId}
             deleteData={deleteData}
             inviteLoading={inviteLoading}
+            gameId={route?.params?.gameId}
           />
         );
       case String(CountInt.count2):
@@ -142,6 +144,7 @@ const ManageInvites = () => {
           <ManageGroupList
             groupData={dummyManageInvitesGroups}
             tierId={tierId}
+            gameId={route?.params?.gameId}
           />
         );
       default:

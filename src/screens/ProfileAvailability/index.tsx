@@ -14,7 +14,7 @@ import Card from '@components/Card';
 import Text from '@components/Text';
 import { t } from 'i18next';
 import { commonStyles } from '@styles/globalStyles';
-import { ButtonRole, Timeout, ToastEnumType } from '@constants/common';
+import { ButtonRole, Spacing, Timeout, ToastEnumType } from '@constants/common';
 import TrashIcon from '@assets/images/trashIcon';
 import TimePicker from '@screens/AddNewCourt/TimePicker';
 import OnboardingFooter from '@components/Footer/Onboarding';
@@ -302,6 +302,7 @@ const ProfileAvailability = ({
 
         <FlatList
           data={days}
+          style={{ marginBottom: Spacing.spacing70 }}
           renderItem={({ item, index }) => (
             <RenderDays item={item} index={index} />
           )}

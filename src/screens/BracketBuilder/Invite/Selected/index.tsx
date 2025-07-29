@@ -19,7 +19,7 @@ import { inviteMembers } from '../reducers/inviteMembersSlice';
 import { getGetGroupsList } from '../ManageInvites/hooks/getGetGroupsList';
 const PAGE_LIMIT = CountInt.count10;
 
-const InviteSelected: React.FC<InviteProps> = ({ tierId, data }) => {
+const InviteSelected: React.FC<InviteProps> = ({ tierId, data, gameId }) => {
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -37,7 +37,12 @@ const InviteSelected: React.FC<InviteProps> = ({ tierId, data }) => {
     clearInvitedData,
   } = getGetInvitedList();
   useEffect(() => {
-    const params = { page: CountInt.count1, limit: PAGE_LIMIT, id: tierId };
+    const params = {
+      page: CountInt.count1,
+      limit: PAGE_LIMIT,
+      id: tierId,
+      gameId: gameId,
+    };
     loadInvited(params);
     loadGroups(params);
     return () => {
@@ -67,6 +72,7 @@ const InviteSelected: React.FC<InviteProps> = ({ tierId, data }) => {
       tierId: tierId,
       group_ids: group_ids,
       member_ids: member_ids,
+      gameId: gameId,
     };
     dispatch(inviteMembers(params));
   };
