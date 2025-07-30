@@ -759,13 +759,13 @@ const GameDetails = () => {
                           numberOfLines={CountInt.count2}
                         />
                         <Text
-                          fontSize={rw(FontSizes.fontMedium1)}
-                          fontFamily={Fonts.workSansSemiBold}
+                          fontSize={rw(FontSizes.fontSmall4)}
+                          fontFamily={Fonts.workSansMedium}
                           content={isPublicOrPrivate}
                           lineHeight={Spacing.large3}
+                          color={theme.colors.primary}
                         />
                       </View>
-
                       {pickupGameData?.location_details?.court_name && (
                         <Text
                           fontSize={rw(FontSizes.fontSmall5)}
