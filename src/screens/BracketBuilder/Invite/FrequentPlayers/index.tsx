@@ -100,6 +100,7 @@ const FrequentPlayers: React.FC<InviteProps> = ({
         tierId: tierId,
         group_ids: data?.group_ids ? data?.group_ids : [],
         member_ids: [...new Set([...selectedFriends])],
+        gameId: gameId,
       };
       dispatch(inviteMembers(params));
     } else {

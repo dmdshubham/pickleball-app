@@ -43,7 +43,7 @@ import { navigate } from '@utils/navUtils';
 import { MY_GROUPS } from '@constants/screens';
 
 const PAGE_LIMIT = CountInt.count10;
-export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
+export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const [deleteVisible, setDeleteVisible] = useState<boolean>(false);
@@ -74,6 +74,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
         page: CountInt.count1,
         limit: PAGE_LIMIT,
         id: tierId,
+        gameId: gameId,
       });
       return () => {
         clearGroupsData();
@@ -87,6 +88,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
         page: CountInt.count1,
         limit: PAGE_LIMIT,
         id: tierId,
+        gameId: gameId,
       });
       dispatch(resetDeleteData());
     }
@@ -218,6 +220,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
                 page: page,
                 limit: PAGE_LIMIT,
                 id: tierId,
+                gameId: gameId,
               })
             : null
         }

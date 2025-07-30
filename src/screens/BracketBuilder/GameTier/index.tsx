@@ -45,7 +45,8 @@ const GameTier = ({ route }) => {
   }, [isFocused]);
 
   useEffect(() => {
-    dispatch(getTierList());
+    const params = { gameId: route?.params?.gameId };
+    dispatch(getTierList(params));
   }, [isFocused]);
 
   const handleManageInvites = (tierNumber: string) => {
@@ -66,6 +67,7 @@ const GameTier = ({ route }) => {
       }),
       name: route?.params?.name || '',
       selectedTime: item?.invitation_window,
+      gameId: route?.params?.gameId,
     });
   };
 

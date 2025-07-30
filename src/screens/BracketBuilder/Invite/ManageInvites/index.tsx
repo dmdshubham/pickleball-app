@@ -100,6 +100,7 @@ const ManageInvites = () => {
       initialTab: CountInt.count3,
       heading: heading,
       tierId: tierId,
+      gameId: route?.params?.gameId,
     });
   };
 
@@ -107,7 +108,7 @@ const ManageInvites = () => {
     if (isPrivet || routeFrom === screens.GAME_DETAILS) {
       goBack();
     } else {
-      // dispatch(intiveTier1(route?.params?.gameId)); Uncomment after discussion
+      dispatch(intiveTier1(route?.params?.gameId));
       push(screens.INVITE_SUCCESS, {
         gameId: route?.params?.gameId,
         gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
@@ -135,6 +136,7 @@ const ManageInvites = () => {
             tierId={tierId}
             deleteData={deleteData}
             inviteLoading={inviteLoading}
+            gameId={route?.params?.gameId}
           />
         );
       case String(CountInt.count2):
@@ -142,6 +144,7 @@ const ManageInvites = () => {
           <ManageGroupList
             groupData={dummyManageInvitesGroups}
             tierId={tierId}
+            gameId={route?.params?.gameId}
           />
         );
       default:
