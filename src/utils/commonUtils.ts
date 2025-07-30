@@ -87,7 +87,7 @@ if (isAndroid) {
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
-const deviceTimeZone = moment?.tz?.guess() ?? "";
+const deviceTimeZone = moment?.tz?.guess() ?? '';
 
 export const dayAbbreviations = {
   monday: 'Mon',
@@ -1104,7 +1104,9 @@ export function decodeJWTPayload(
   }
 }
 
-export const fixUserDuprRating = (rating: number | string | undefined | null) => {
+export const fixUserDuprRating = (
+  rating: number | string | undefined | null,
+) => {
   const numRating = Number(rating);
   if (
     rating === undefined ||
@@ -1319,26 +1321,10 @@ export const isDateFuture = (date: string) => {
   const today = new Date();
   const oneYearLater = new Date();
 
-  selectedDate.setHours(
-    CountInt.count0,
-    CountInt.count0,
-    CountInt.count0,
-    CountInt.count0,
-  );
-  today.setHours(
-    CountInt.count0,
-    CountInt.count0,
-    CountInt.count0,
-    CountInt.count0,
-  );
-
-  oneYearLater.setFullYear(today.getFullYear() + 1);
-  oneYearLater.setHours(
-    CountInt.count0,
-    CountInt.count0,
-    CountInt.count0,
-    CountInt.count0,
-  );
+  selectedDate.setUTCHours(0, 0, 0, 0);
+  today.setUTCHours(0, 0, 0, 0);
+  oneYearLater.setFullYear(today.getUTCFullYear() + 1);
+  oneYearLater.setUTCHours(0, 0, 0, 0);
 
   if (selectedDate < today) {
     return false;
@@ -1378,6 +1364,9 @@ export const getTimeInCurrentTimeZone = (timeUtc?: string) => {
   return moment(timeUtc).tz(moment.tz.guess()).format(DateFormat.H_MM_A_Z);
 };
 
-export const calculateAdHeight = (dimension: {height: number, width: number}) => {
+export const calculateAdHeight = (dimension: {
+  height: number;
+  width: number;
+}) => {
   return dimension.height * (AdFullWidthWithPadding / dimension.width);
-} 
+};

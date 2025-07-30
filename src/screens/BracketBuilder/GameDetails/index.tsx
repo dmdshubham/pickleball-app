@@ -1171,7 +1171,15 @@ const GameDetails = () => {
         showBlurBackground
         isSheetVisible={showCopyAlert}
         setSheetVisible={setShowCopyAlert}
-        onPressFilledButton={() => setShowCopyAlert(false)}
+        onPressFilledButton={() => {
+          push(screens.SCRAMBLE_BASIC_INFO, {
+            isEdit: false,
+            gameId: gameId,
+            isCopy: true,
+            isCopySetting: true,
+          });
+          setShowCopyAlert(false);
+        }}
         filledButtonTitle={'Labels.brackets.settingPlayers'}
         buttonDirection={FlexDirection.column}
         content="Labels.brackets.sureWantToCopy"
@@ -1189,7 +1197,15 @@ const GameDetails = () => {
         />
         <Button
           activeOpacity={Opacity.opacity7}
-          onPress={() => setShowCopyAlert(false)}
+          onPress={() => {
+            push(screens.SCRAMBLE_BASIC_INFO, {
+              isEdit: false,
+              gameId: gameId,
+              isCopy: true,
+              isCopySetting: false,
+            });
+            setShowCopyAlert(false);
+          }}
           width={Percentages.hundred}
           color={Color.chineseBlack}
           title={'Labels.brackets.settingOnly'}
