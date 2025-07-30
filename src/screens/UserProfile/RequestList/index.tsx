@@ -67,7 +67,7 @@ const RequestList = () => {
       setFilteredData(requestList?.data);
     } else {
       const filtered = requestList?.data?.filter(item =>
-        item?.first_name.toLowerCase().includes(searchText.toLowerCase()),
+        item?.first_name?.toLowerCase().includes(searchText?.toLowerCase()),
       );
       setFilteredData(filtered);
     }

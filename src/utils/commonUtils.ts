@@ -224,7 +224,7 @@ export const profilePicUtil = path => {
 export const getCourtAvailabilityMessage = (court: Court) => {
   const currentDay = getCurrentDay();
   const availability = court.courts_availabilities?.find(
-    availability => availability.day.toLowerCase() === currentDay.toLowerCase(),
+    availability => availability?.day?.toLowerCase() === currentDay?.toLowerCase(),
   );
 
   if (availability) {
@@ -812,7 +812,7 @@ export const checkIsLoginUser = (id: string) => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
-  if (userData?.uuid.toLowerCase() === id.toLowerCase()) {
+  if (userData?.uuid?.toLowerCase() === id?.toLowerCase()) {
     return true;
   } else {
     return false;
@@ -1212,7 +1212,7 @@ export const convertTo24HourFormat = (time12h: string | null): string => {
     return '00:00';
   }
 
-  const [timePart, modifier] = time12h.toLowerCase().split(' ');
+  const [timePart, modifier] = time12h?.toLowerCase().split(' ');
   let [hours, minutes] = timePart.split(':').map(num => parseInt(num, 10));
 
   if (modifier === 'pm' && hours < 12) {
