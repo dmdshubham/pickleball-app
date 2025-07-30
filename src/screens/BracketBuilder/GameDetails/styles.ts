@@ -78,7 +78,7 @@ export const createGameInfoStyles = (
       marginRight: rw(Spacing.medium2),
     },
     inviterNameText: {
-      width: Percentages.percent95,
+      width: Percentages.percent75,
     },
     goToGameDayButton: {
       marginTop: Spacing.large3,
@@ -194,7 +194,8 @@ export const createGameInfoStyles = (
     },
     rowContainer: {
       flexDirection: FlexDirection.row,
-      alignItems: Alignment.center,
+      alignItems: Alignment.flex_start,
+      justifyContent:Alignment.space_between
     },
     statusButtonRowContainer: {
       flexDirection: FlexDirection.row,

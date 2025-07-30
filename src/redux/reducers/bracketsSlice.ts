@@ -34,6 +34,7 @@ import {
   optOutMatchBenchPlayer,
   getPickupGamePlayerList,
   getPickupGamePlayerCount,
+  getPickupGameRemovePlayerList,
 } from '@apis/Services/bracketApiService';
 import {
   UpdateScoreForMatesApiParams,
@@ -249,7 +250,7 @@ export const postUpdateGameStatus = createAsyncThunk(
       status: string;
       player_id: string;
       game_day_id: string;
-      is_game_day_invite: boolean
+      is_game_day_invite: boolean;
     },
     { rejectWithValue },
   ) => {
@@ -259,7 +260,7 @@ export const postUpdateGameStatus = createAsyncThunk(
         options.status,
         options?.player_id,
         options?.game_day_id,
-        options.is_game_day_invite
+        options.is_game_day_invite,
       );
       return response;
     } catch (error) {
@@ -568,6 +569,19 @@ export const fetchPickupGamePlayerCount = createAsyncThunk(
   async (game_day_id: string, { rejectWithValue }) => {
     try {
       const response = await getPickupGamePlayerCount(game_day_id);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.PICKUP_GAME_PLAYER_COUNT);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const fetchPickupGameRemovePlayerList = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/fetchPickupGameRemovePlayerList`,
+  async (game_day_id: string, { rejectWithValue }) => {
+    try {
+      const response = await getPickupGameRemovePlayerList(game_day_id);
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.PICKUP_GAME_PLAYER_COUNT);

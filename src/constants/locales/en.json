@@ -124,7 +124,8 @@
     "INVITE_LINK": "Invite Link",
     "WAIT": "Wait",
     "NO_REPLAY": "No Reply",
-    "EDIT_GAME": "Edit a game"
+    "EDIT_GAME": "Edit a game",
+    "REMOVE_PLAYER": "Remove Player"
   },
 
   "Placeholders": {
@@ -1438,7 +1439,8 @@
     "locationAlertTitle": "Location Saved! ",
     "validFutureDate": "Please select a valid date. The date must be today or a future date within one year.",
     "invalidDate": "Please select a valid date.",
-    "minimumPlayersRequired": "Minimum 4 players required"
+    "minimumPlayersRequired": "Minimum 4 players required",
+    "removePlayer": "Remove a Player"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

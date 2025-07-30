@@ -1372,6 +1372,7 @@ export interface KotcDuprBenchPlayerProps {
   player_two_first_name: string;
   player_two_last_name: string;
   player_two_handle: string;
+  is_opt_out: boolean
 }
 
 export interface PickupGamePlayerListProps {
@@ -1400,4 +1401,38 @@ export interface PickupGamePlayerCountProps {
   pending_invites: number;
   playing: number;
   waitlisted: number;
+}
+
+export interface RemovePlayerInfoProps {
+  uuid: string;
+  player_one_uuid: string;
+  player_two_uuid: string;
+  ranking: number;
+  rating: number;
+  seed: number;
+  player_one_rank: number | null;
+  player_one_rating: number | null;
+  player_two_rank: number | null;
+  player_two_rating: number | null;
+  event_uuid: string | null;
+  tournament_uuid: string | null;
+  platform_id: string | null;
+  player_one_number_of_played_games: number | null;
+  player_two_number_of_played_games: number | null;
+  rating_games_played: null | number;
+  attendee_event_id_1: string | null;
+  attendee_event_id_2: string | null;
+  override_display_seed_number: number | null;
+  league_session_uuid: string | null;
+  pickup_games_game_day_uuid: string;
+  team_league_team_uuid: null | string;
+  player_one_profile_image: string;
+  player_one_first_name: string;
+  player_one_last_name: string;
+  player_one_handle: string;
+  player_two_profile_image: string;
+  player_two_first_name: string;
+  player_two_last_name: string;
+  player_two_handle: string;
+  is_opt_out: boolean;
 }
