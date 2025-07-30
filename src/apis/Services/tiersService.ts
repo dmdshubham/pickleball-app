@@ -15,10 +15,7 @@ export const getTierListApi = async params => {
 };
 
 export const addTimeInviteApi = async (params: AddTimeInviteProps) => {
-  const response = await putData(
-    `${API_ENDPOINTS.GET_TIERS}/game/${params?.gameId}`,
-    params,
-  );
+  const response = await putData(`${API_ENDPOINTS.GET_TIERS}`, params);
   return response;
 };
 

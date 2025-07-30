@@ -75,7 +75,7 @@ const GameTierEdit = () => {
     const params = {
       tier_id: tier,
       invitation_window: totalSeconds,
-      gameId: gameId,
+      game_id: gameId,
     };
     dispatch(AddTimeInvite(params));
   };
