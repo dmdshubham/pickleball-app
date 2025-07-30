@@ -221,11 +221,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
         .format(DateFormat.HH_MM_A);
       setSelectedStartTime(convertedTime);
 
-      // TODO: Comment temp (default edit time set date)
-      // const localMoment = moment.utc(time).tz(selected.iana_tz_identifier);
-      // setDate(localMoment.date());
-      // setMonth(localMoment.month() + CountInt.count1);
-      // setYear(localMoment.year());
+      const localMoment = moment.utc(time).tz(selected.iana_tz_identifier);
+      setDate(localMoment.date());
+      setMonth(localMoment.month() + CountInt.count1);
+      setYear(localMoment.year());
     }
   };
 
