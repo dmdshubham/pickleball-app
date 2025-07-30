@@ -133,29 +133,48 @@ const GameTier = ({ route }) => {
                 );
               }
               const numOfGroupsAndMembers = parts.join(' | ');
-
-              return (
-                <TierInviteCard
-                  tierNumber={item?.tier_id}
-                  onPressManageInvites={() =>
-                    handleManageInvites(item?.tier_id)
-                  }
-                  onPressInviteTime={() => handleInviteTime(item)}
-                  timeToStart={
-                    item?.num_of_groups > 0 || item?.num_of_members > 0
-                      ? `${convertSeconds(item?.invitation_window)} ${t('Labels.gameScreen.priorToStart')}`
-                      : 'Labels.gameScreen.editThisList'
-                  }
-                  isShowInviteTimeButton={
-                    item?.num_of_groups > 0 || item?.num_of_members > 0
-                  }
-                  numOfGroupsAndMembers={numOfGroupsAndMembers}
-                  isMultipleButtons={
-                    item?.num_of_groups > CountInt.count0 ||
-                    item?.num_of_members > CountInt.count0
-                  }
-                />
-              );
+              if (item?.tier_id === CountInt.count1) {
+                return (
+                  <TierInviteCard
+                    tierNumber={item?.tier_id}
+                    onPressManageInvites={() =>
+                      handleManageInvites(item?.tier_id)
+                    }
+                    onPressInviteTime={() => handleInviteTime(item?.tier_id)}
+                    isMultipleButtons={false}
+                    numOfGroupsAndMembers={numOfGroupsAndMembers}
+                    withIcon={false}
+                    timeToStart={
+                      item?.tier_id === getList().length
+                        ? 'Labels.gameScreen.editThisList'
+                        : ''
+                    }
+                  />
+                );
+              } else {
+                return (
+                  <TierInviteCard
+                    tierNumber={item?.tier_id}
+                    onPressManageInvites={() =>
+                      handleManageInvites(item?.tier_id)
+                    }
+                    onPressInviteTime={() => handleInviteTime(item)}
+                    timeToStart={
+                      item?.num_of_groups > 0 || item?.num_of_members > 0
+                        ? `${convertSeconds(item?.invitation_window)} ${t('Labels.gameScreen.priorToStart')}`
+                        : 'Labels.gameScreen.editThisList'
+                    }
+                    isShowInviteTimeButton={
+                      item?.num_of_groups > 0 || item?.num_of_members > 0
+                    }
+                    numOfGroupsAndMembers={numOfGroupsAndMembers}
+                    isMultipleButtons={
+                      item?.num_of_groups > CountInt.count0 ||
+                      item?.num_of_members > CountInt.count0
+                    }
+                  />
+                );
+              }
             }}
           />
         </View>
