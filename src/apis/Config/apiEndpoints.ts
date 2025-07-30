@@ -168,6 +168,7 @@ const API_ENDPOINTS = {
   CREATE_ORGANIZE_SETTING: `${PICKUP_GAME_ENDPOINT}/game-day/organized-fields/`,
   PICKUP_GAME_PLAYERS: `${PICKUP_GAME_ENDPOINT}/invitation/players?game_day_id=`,
   PICKUP_GAME_PLAYER_COUNT: `${PICKUP_GAME_ENDPOINT}/invitation/players/count?game_day_id=`,
+  PICKUP_GAME_REMOVE_PLAYER_LIST: `${PICKUP_GAME_ENDPOINT}/teams/game-day/`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

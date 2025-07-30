@@ -10,6 +10,7 @@ import {
   startAnotherKotcRound,
   deletePreviousKotcRound,
   getKotcDuprMatchList,
+  fetchPickupGameRemovePlayerList
 } from '@redux/reducers/bracketsSlice';
 import {
   KotcAndDuprMatchesResponseProps,
@@ -103,5 +104,6 @@ export const usePickupGames = () => {
     kotcDuprLoading,
     setCurrentRoundIndex,
     currentRoundIndex,
+    fetchPickupGameRemovePlayerList
   };
 };

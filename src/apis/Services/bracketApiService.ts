@@ -436,3 +436,10 @@ export const getPickupGamePlayerCount = async (game_day_id: string) => {
   );
   return response;
 };
+
+export const getPickupGameRemovePlayerList = async (game_day_id: string) => {
+  const response = await getData(
+    API_ENDPOINTS.PICKUP_GAME_REMOVE_PLAYER_LIST + game_day_id,
+  );
+  return response;
+};
