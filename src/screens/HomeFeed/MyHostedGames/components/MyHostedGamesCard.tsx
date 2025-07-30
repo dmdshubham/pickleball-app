@@ -32,6 +32,15 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
   const globalStyles = commonStyles(theme);
 
   const openGameDetails = () => {
+    navigate(GAME_DETAILS, {
+      gameId: uuid,
+      isOrganizer: true,
+      gameDayId: gameDayId,
+    });
+  };
+
+  const addPlayerToGame = () => {
+    openGameDetails();
     if (isPrivate) {
       navigate(GAME_TIER, {
         name: name,
@@ -45,7 +54,7 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
         gameId: uuid,
       });
     }
-  };
+  }
 
   const playerCountView = (playerCount: any, playingStatus: string) => {
     return (
@@ -79,13 +88,13 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
           <CrownHostIcon color={theme.colors.primary} />
           <Text content={'Labels.homeFeed.Host'} style={styles.host} />
         </View>
-        <View style={styles.addPlayerView}>
+        <TouchableOpacity style={styles.addPlayerView} onPress={addPlayerToGame}>
           <PlusWhite color={theme.colors.textInActive} />
           <Text
             content={'Labels.brackets.addPlayer'}
             style={styles.addPlayer}
           />
-        </View>
+        </TouchableOpacity>
       </View>
     </TouchableOpacity>
   );
