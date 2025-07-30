@@ -179,8 +179,9 @@ const AddCourt = ({
           )}
 
           {!loading &&
-            filteredData.length === CountInt.count0 &&
-            listData?.length > CountInt.count0 && (
+            (listData?.length === 0 ||
+              (filteredData.length === CountInt.count0 &&
+                listData?.length > CountInt.count0)) && (
               <NoCourtData addCourtPress={addCourtPress} />
             )}
           <FlatList

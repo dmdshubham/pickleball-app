@@ -100,7 +100,8 @@ const SetStatusPlaying = ({
       setfilteredData(listData);
     } else {
       const filtered = listData?.filter(court => {
-        return court?.court_name?.toLowerCase()
+        return court?.court_name
+          ?.toLowerCase()
           .includes(searchText?.toLowerCase());
       });
       setfilteredData(filtered);
@@ -233,8 +234,9 @@ const SetStatusPlaying = ({
               />
             ) : null}
             {!loading &&
-              filteredData.length === CountInt.count0 &&
-              listData?.length > CountInt.count0 && (
+              (courtsData?.locations.length === 0 ||
+                (filteredData.length === CountInt.count0 &&
+                  listData?.length > CountInt.count0)) && (
                 <NoCourtData addCourtPress={addCourtPress} />
               )}
             {loading && !isLoadMore ? (
