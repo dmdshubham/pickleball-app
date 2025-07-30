@@ -221,14 +221,16 @@ export const getInvitedList = ({
   id,
   page = CountInt.count1,
   limit = CountInt.count10,
+  gameId = '',
 }: InvitedListParams) =>
-  `${API_ENDPOINTS.GET_TIERS}/${id}/members?page=${page}&limit=${limit}`;
+  `${API_ENDPOINTS.GET_TIERS}/${id}/game/${gameId}/members?page=${page}&limit=${limit}`;
 
 export const getTierGroupList = ({
   id,
   page = CountInt.count1,
   limit = CountInt.count10,
+  gameId = '',
 }: InvitedListParams) =>
-  `${API_ENDPOINTS.GET_TIERS}/${id}/groups?page=${page}&limit=${limit}`;
+  `${API_ENDPOINTS.GET_TIERS}/${id}/game/${gameId}/groups?page=${page}&limit=${limit}`;
 
 export default API_ENDPOINTS;

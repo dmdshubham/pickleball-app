@@ -7,9 +7,9 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const getInvitePlayerAndGroup = createAsyncThunk(
   `${SliceNames.getInvitePlayerAndGroup}/getInvitePlayerAndGroup`,
-  async (tierId: string, { rejectWithValue }) => {
+  async (params, { rejectWithValue }) => {
     try {
-      const response = await getInvitePlayerAndGroupApi(tierId);
+      const response = await getInvitePlayerAndGroupApi(params);
       return response?.data ?? response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_HOME_FEED_DEALS);

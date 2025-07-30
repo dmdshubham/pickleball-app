@@ -1041,6 +1041,9 @@ export const createPlayerSearchModalStyles = (
       width: Percentages.hundred,
       backgroundColor: theme.colors.borderLine,
     },
+    flexFull: {
+      flex: Flex.flex1,
+    },
   });
 
 export const gameDayPopupStyles = StyleSheet.create({

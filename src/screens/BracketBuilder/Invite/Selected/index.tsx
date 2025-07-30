@@ -31,6 +31,7 @@ const InviteSelected: React.FC<InviteProps> = ({
   data,
   isChanged,
   setIsChanged,
+  gameId,
 }) => {
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
@@ -49,7 +50,12 @@ const InviteSelected: React.FC<InviteProps> = ({
     clearInvitedData,
   } = getGetInvitedList();
   useEffect(() => {
-    const params = { page: CountInt.count1, limit: PAGE_LIMIT, id: tierId };
+    const params = {
+      page: CountInt.count1,
+      limit: PAGE_LIMIT,
+      id: tierId,
+      gameId: gameId,
+    };
     loadInvited(params);
     loadGroups(params);
     return () => {
@@ -81,6 +87,7 @@ const InviteSelected: React.FC<InviteProps> = ({
         tierId: tierId,
         group_ids: group_ids,
         member_ids: member_ids,
+        gameId: gameId,
       };
       dispatch(inviteMembers(params));
     } else {

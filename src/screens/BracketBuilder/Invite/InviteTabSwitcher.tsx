@@ -32,11 +32,17 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
   const { data } = useSelector(
     (state: RootState) => state?.reducer?.getInvitePlayerAndGroupSlice,
   );
-  const { data: updateData, loading } = useSelector(
-    (state: RootState) => state?.reducer?.inviteMembersSlice,
-  );
+  const {
+    data: updateData,
+    loading,
+    error,
+  } = useSelector((state: RootState) => state?.reducer?.inviteMembersSlice);
   useEffect(() => {
-    dispatch(getInvitePlayerAndGroup(tierId));
+    const params = {
+      tierId: tierId,
+      gameId: gameId,
+    };
+    dispatch(getInvitePlayerAndGroup(params));
     if (updateData) {
       ShowGlobalToast(
         'Labels.brackets.membersListUpdated',
@@ -47,7 +53,10 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
       dispatch(resetData());
       setIsChanged(false);
     }
-  }, [updateData]);
+    if (error) {
+      setIsChanged(false);
+    }
+  }, [updateData, error]);
 
   switch (String(selectedTab)) {
     case String(CountInt.count1):

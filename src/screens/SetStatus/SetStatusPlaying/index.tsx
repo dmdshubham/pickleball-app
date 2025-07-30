@@ -205,64 +205,64 @@ const SetStatusPlaying = ({
   return (
     <View style={styles.mainContainer}>
       <KeyboardAvoidView>
-        {loading && !isLoadMore ? (
-          <View style={styles.loadingView}>
-            <ActivityIndicatorComponent visible={loading} withModal={false} />
-          </View>
-        ) : (
-          <View style={styles.locationContainer}>
-            <>
-              <SetStatusToggle
-                setVisibility={setVisibility}
-                visibility={visibility}
+        <View style={styles.locationContainer}>
+          <>
+            <SetStatusToggle
+              setVisibility={setVisibility}
+              visibility={visibility}
+            />
+            <View style={globalStyles.marginTop24} />
+            <Text
+              content="Labels.setStatus.Select_Courts"
+              fontFamily={Fonts.workSansSemiBold}
+              fontSize={FontSizes.fontMedium3}
+              color={theme.colors.text}
+              lineHeight={Spacing.large3}
+              style={globalStyles.marginBottom11}
+            />
+            <SearchBar
+              searchText={searchText}
+              handleSearch={handleSearch}
+              placeHolder={'Placeholders.SEARCH_COURT'}
+            />
+            {!location?.latitude && !isLocationFetching ? (
+              <LocationDeniedView
+                customStyle={styles.margin0}
+                handleGoToSetting={handleGoToSetting}
+                buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+                title={t('Labels.exploreScreen.NoLocationCourtText')}
               />
-              <View style={globalStyles.marginTop24} />
-              <Text
-                content="Labels.setStatus.Select_Courts"
-                fontFamily={Fonts.workSansSemiBold}
-                fontSize={FontSizes.fontMedium3}
-                color={theme.colors.text}
-                lineHeight={Spacing.large3}
-                style={globalStyles.marginBottom11}
-              />
-              <SearchBar
-                searchText={searchText}
-                handleSearch={handleSearch}
-                placeHolder={'Placeholders.SEARCH_COURT'}
-              />
-              {!location?.latitude && !isLocationFetching ? (
-                <LocationDeniedView
-                  customStyle={styles.margin0}
-                  handleGoToSetting={handleGoToSetting}
-                  buttonLabel={t('Labels.exploreScreen.AllowAccess')}
-                  title={t('Labels.exploreScreen.NoLocationCourtText')}
+            ) : null}
+            {!loading &&
+              filteredData.length === CountInt.count0 &&
+              listData?.length > CountInt.count0 && (
+                <NoCourtData addCourtPress={addCourtPress} />
+              )}
+            {loading && !isLoadMore ? (
+              <View style={styles.loadingView}>
+                <ActivityIndicatorComponent
+                  visible={loading}
+                  withModal={false}
                 />
-              ) : null}
-              {!loading &&
-                filteredData.length === CountInt.count0 &&
-                listData?.length > CountInt.count0 && (
-                  <NoCourtData addCourtPress={addCourtPress} />
-                )}
-              <FlatList
-                data={searchText ? filteredData : listData}
-                keyExtractor={(item, index) => `${item.location_id}_${index}`}
-                renderItem={renderCourtTimeListItem}
-                contentContainerStyle={styles.flatlistStyle}
-                onEndReachedThreshold={PointValue.point5}
-                showsVerticalScrollIndicator={false}
-                scrollEnabled
-                scrollEventThrottle={
-                  isiOS ? Timeout.Timeout700 : CountInt.count0
-                }
-                onMomentumScrollBegin={resetMomentumInvited}
-                onEndReached={() => handleLoadMoreInvited()}
-                ListFooterComponent={() =>
-                  loadingMore ? <PaginationFooter /> : null
-                }
-              />
-            </>
-          </View>
-        )}
+              </View>
+            ) : null}
+            <FlatList
+              data={searchText ? filteredData : listData}
+              keyExtractor={(item, index) => `${item.location_id}_${index}`}
+              renderItem={renderCourtTimeListItem}
+              contentContainerStyle={styles.flatlistStyle}
+              onEndReachedThreshold={PointValue.point5}
+              showsVerticalScrollIndicator={false}
+              scrollEnabled
+              scrollEventThrottle={isiOS ? Timeout.Timeout700 : CountInt.count0}
+              onMomentumScrollBegin={resetMomentumInvited}
+              onEndReached={() => handleLoadMoreInvited()}
+              ListFooterComponent={() =>
+                loadingMore ? <PaginationFooter /> : null
+              }
+            />
+          </>
+        </View>
       </KeyboardAvoidView>
     </View>
   );

@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Image, View } from 'react-native';
 import { RouteProp, useIsFocused, useRoute } from '@react-navigation/native';
@@ -680,7 +681,7 @@ const RecordYourGames = () => {
       {loading ? (
         <ActivityIndicatorComponent visible={loading} />
       ) : (
-        <>
+        <View style={recordYourGameStyles.flexFull}>
           {isLoading && <ActivityIndicatorComponent visible={isLoading} />}
           <View style={recordYourGameStyles.container}>
             <Text
@@ -935,7 +936,7 @@ const RecordYourGames = () => {
               isShowUnnamedSub={false}
             />
           )}
-        </>
+        </View>
       )}
     </CommonSafeAreaView>
   );

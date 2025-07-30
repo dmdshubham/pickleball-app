@@ -45,6 +45,7 @@ const GameTierEdit = () => {
   const {
     heading = Labels.common.tier1,
     tierId = '',
+    gameId = '',
     name,
     selectedTime,
   } = route.params as {
@@ -74,6 +75,7 @@ const GameTierEdit = () => {
     const params = {
       tier_id: tier,
       invitation_window: totalSeconds,
+      gameId: gameId,
     };
     dispatch(AddTimeInvite(params));
   };
