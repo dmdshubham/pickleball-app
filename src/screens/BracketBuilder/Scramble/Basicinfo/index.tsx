@@ -92,11 +92,7 @@ import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLooku
 import { Labels } from '@constants/labels';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 
-const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
-  isEdit: propIsEdit,
-  gameId: propGameId,
-  routeFrom: propRouteFrom,
-}) => {
+const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const { t } = useTranslation();
 
   const scrollViewRef = useRef<ScrollView>(null);
@@ -108,10 +104,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     isEdit: routeIsEdit,
     gameId: routeGameId,
     routeFrom: routeRouteFrom,
+    isCopy: routeIsCopy,
+    isCopySetting: routeIsCopySetting,
   } = route.params || {};
-  const isEdit = propIsEdit ? propIsEdit : routeIsEdit;
-  const gameId = propGameId ? propGameId : routeGameId;
-  const routeFromName = propRouteFrom ? propRouteFrom : routeRouteFrom;
+  const isEdit = routeIsEdit;
+  const gameId = routeGameId;
+  const routeFromName = routeRouteFrom;
+  const isCopy = routeIsCopy;
+  const isCopySetting = routeIsCopySetting;
 
   const [eventName, setEventName] = useState<string>(
     moment().format(DateFormat.MMM_DD_YYYY),
@@ -175,10 +175,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   }, []);
 
   useEffect(() => {
-    if (isEdit) {
+    if (isEdit || isCopy) {
       getPickupGameData(gameId);
     }
-  }, [isEdit]);
+  }, [isEdit, isCopy]);
 
   useEffect(() => {
     if (editGameResponse) {
@@ -222,7 +222,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       setSelectedStartTime(convertedTime);
 
       const localMoment = moment.utc(time).tz(selected.iana_tz_identifier);
-
       setDate(localMoment.date());
       setMonth(localMoment.month() + CountInt.count1);
       setYear(localMoment.year());
@@ -230,7 +229,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   useEffect(() => {
-    if (pickupGameData?.pickup_game && isEdit) {
+    if (pickupGameData?.pickup_game && (isEdit || isCopy)) {
       setEventName(pickupGameData?.pickup_game?.name);
       setMaxPlayer(
         pickupGameData?.pickup_game?.max_players == -1
@@ -288,7 +287,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   useEffect(() => {
     if (repeatValue == BracketBuilderEnum.REPEAT_NEVER) {
       setRepeatEndValue(BracketBuilderEnum.REPEAT_NEVER);
-    } else if (isEdit) {
+    } else if (isEdit || isCopy) {
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
     } else {
       // Remove blank option for now as JSON suggest.
@@ -374,6 +373,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         : '',
       allow_players_to_invite_others: allowInvite,
       category_id: CountInt.count1,
+      is_copy_player_setting: isCopySetting,
+      copy_game_id: gameId ? gameId : '',
     };
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
