@@ -67,6 +67,11 @@ const GameEditPlayer = () => {
       setLastName(item.last_name || '');
       setEmail(item.contact_email || '');
       setPhone(item.contact_phone || '');
+    } else {
+      setFirstName(item.first_name || '');
+      setLastName(item.last_name || '');
+      setEmail(item.email || '');
+      setPhone(item.phone || '');
     }
   }, [item]);
 
