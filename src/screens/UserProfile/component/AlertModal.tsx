@@ -56,7 +56,7 @@ const AlertModal = ({
                       ? title
                       : t('Labels.contacts.confirmAction').replace(
                           '{action}',
-                          alertFor.toLowerCase(),
+                          alertFor?.toLowerCase(),
                         )
                   }
                   style={[styles.alertText, titleStyle]}

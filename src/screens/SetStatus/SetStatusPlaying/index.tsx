@@ -100,9 +100,8 @@ const SetStatusPlaying = ({
       setfilteredData(listData);
     } else {
       const filtered = listData?.filter(court => {
-        return court?.court_name
-          .toLowerCase()
-          .includes(searchText.toLowerCase());
+        return court?.court_name?.toLowerCase()
+          .includes(searchText?.toLowerCase());
       });
       setfilteredData(filtered);
     }
