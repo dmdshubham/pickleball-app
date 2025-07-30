@@ -1321,10 +1321,25 @@ export const isDateFuture = (date: string) => {
   const today = new Date();
   const oneYearLater = new Date();
 
-  selectedDate.setUTCHours(0, 0, 0, 0);
-  today.setUTCHours(0, 0, 0, 0);
-  oneYearLater.setFullYear(today.getUTCFullYear() + 1);
-  oneYearLater.setUTCHours(0, 0, 0, 0);
+  selectedDate.setUTCHours(
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+  );
+  today.setUTCHours(
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+  );
+  oneYearLater.setFullYear(today.getUTCFullYear() + CountInt.count1);
+  oneYearLater.setUTCHours(
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+    CountInt.count0,
+  );
 
   if (selectedDate < today) {
     return false;
