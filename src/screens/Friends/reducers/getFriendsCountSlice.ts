@@ -37,7 +37,6 @@ const getFriendsCountSlice = createSlice({
       .addCase(getFriendsCount.pending, state => {
         state.loading = true;
         state.error = null;
-        state.friendsCountData = null;
       })
       .addCase(getFriendsCount.fulfilled, (state, action) => {
         state.loading = false;

@@ -1,6 +1,7 @@
 import {
   FlatList,
   Image,
+  RefreshControl,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -67,6 +68,7 @@ const Friends = () => {
   const [shareModal, setShareModal] = useState<boolean>(false);
   const [profileImages, setProfileImages] = useState([]);
   const [inviteProfileImages, setInviteProfileImages] = useState([]);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const onEndReachedFriendsList = useRef(false);
   const { theme } = useTheme();
@@ -237,6 +239,52 @@ const Friends = () => {
     });
   };
 
+  const onRefresh = async () => {
+    setIsRefreshing(true);
+    fetchFriends(CountInt.count1, CountInt.count10);
+    dispatch(getFriendsCount());
+    setIsRefreshing(false);
+  };
+  const renderPendingCount = () => {
+    return (
+      <View>
+        {friendsCountData?.friend_request_count ? (
+          <TouchableOpacity
+            onPress={() => navigate(REQUEST_LIST)}
+            style={styles.notificationItem}>
+            <View style={styles.flexDirectionRow}>
+              <OverlappingProfileCircles
+                images={profileImages}
+                imageDimension={Dimension.xSmall3}
+              />
+              <Text
+                style={[styles.notificationText, styles.marginLeft16]}
+                content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.friend_request_count ?? CountInt.count0} ${t('Labels.myAccount.friendRequests')}`}
+              />
+            </View>
+            <RightArrow color={theme.colors.borderWhite} />
+          </TouchableOpacity>
+        ) : null}
+        {friendsCountData?.pending_invites_count ? (
+          <TouchableOpacity
+            onPress={() => navigate(PENDING_INVITE)}
+            style={styles.notificationItem}>
+            <View style={styles.flexDirectionRow}>
+              <OverlappingProfileCircles
+                images={inviteProfileImages}
+                imageDimension={Dimension.xSmall3}
+              />
+              <Text
+                style={[styles.notificationText, { marginLeft: 16 }]}
+                content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.pending_invites_count ?? CountInt.count0} ${t('Labels.myAccount.pendingInvites')}`}
+              />
+            </View>
+            <RightArrow color={theme.colors.borderWhite} />
+          </TouchableOpacity>
+        ) : null}
+      </View>
+    );
+  };
   const renderItem = ({ item }) => (
     <TouchableOpacity
       onPress={() => openUserDetails(item)}
@@ -304,47 +352,13 @@ const Friends = () => {
               isNumberAccept={true}
             />
           )}
-
-          {friendsCountData?.friend_request_count ? (
-            <TouchableOpacity
-              onPress={() => navigate(REQUEST_LIST)}
-              style={styles.notificationItem}>
-              <View style={styles.flexDirectionRow}>
-                <OverlappingProfileCircles
-                  images={profileImages}
-                  imageDimension={Dimension.xSmall3}
-                />
-                <Text
-                  style={[styles.notificationText, styles.marginLeft16]}
-                  content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.friend_request_count ?? CountInt.count0} ${t('Labels.myAccount.friendRequests')}`}
-                />
-              </View>
-              <RightArrow color={theme.colors.borderWhite} />
-            </TouchableOpacity>
-          ) : null}
-          {friendsCountData?.pending_invites_count ? (
-            <TouchableOpacity
-              onPress={() => navigate(PENDING_INVITE)}
-              style={styles.notificationItem}>
-              <View style={styles.flexDirectionRow}>
-                <OverlappingProfileCircles
-                  images={inviteProfileImages}
-                  imageDimension={Dimension.xSmall3}
-                />
-                <Text
-                  style={[styles.notificationText, { marginLeft: 16 }]}
-                  content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.pending_invites_count ?? CountInt.count0} ${t('Labels.myAccount.pendingInvites')}`}
-                />
-              </View>
-              <RightArrow color={theme.colors.borderWhite} />
-            </TouchableOpacity>
-          ) : null}
         </View>
 
         <FlatList
           style={styles.listView}
           data={filteredData}
           renderItem={renderItem}
+          ListHeaderComponent={() => renderPendingCount()}
           keyExtractor={item => item.name}
           onMomentumScrollBegin={resetMomentumFriends}
           ListEmptyComponent={() => (
@@ -354,6 +368,14 @@ const Friends = () => {
           ListFooterComponent={() => {
             friendsLoadMore ? <PaginationFooter /> : null;
           }}
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefreshing}
+              onRefresh={onRefresh}
+              tintColor={theme.colors.primary}
+              colors={theme.colors.primary}
+            />
+          }
         />
 
         <ProfileOptionModal

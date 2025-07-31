@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 import { FlatList } from 'react-native-gesture-handler';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -15,7 +15,7 @@ import { createStyles } from './styles';
 import { resendInvite } from '../reducers/handlePendingInviteSlice';
 import { deletePendingInvite } from '../reducers/deletePendingInviteSlice';
 
-import { CountInt, Durations, Flex } from '@constants/common';
+import { Color, CountInt, Durations, Flex } from '@constants/common';
 import { RootState } from '@redux/store';
 import PaginationFooter from '@components/PaginationFooter';
 import { usePendingInvite } from '@screens/Friends/hooks/usePendingInvite';
@@ -31,6 +31,7 @@ const PendingInvite = () => {
   const styles = createStyles(theme);
 
   const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const onEndReachedInvitedList = useRef(false);
 
@@ -76,6 +77,12 @@ const PendingInvite = () => {
       onEndReachedInvitedList.current = true;
       loadMoreInvitedList();
     }
+  };
+
+  const onRefresh = async () => {
+    setIsRefreshing(true);
+    fetchPendingInvite(CountInt.count1, CountInt.count10);
+    setIsRefreshing(false);
   };
 
   return (
@@ -127,6 +134,15 @@ const PendingInvite = () => {
           ListFooterComponent={() =>
             inviteLoadMore ? <PaginationFooter /> : null
           }
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefreshing}
+              onRefresh={onRefresh}
+              tintColor={theme.colors.primary}
+              colors={theme.colors.primary}
+            />
+          }
+          nestedScrollEnabled
           showsVerticalScrollIndicator={false}
         />
 

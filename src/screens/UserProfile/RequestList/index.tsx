@@ -1,6 +1,6 @@
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 import { createStyles } from './styles';
 import { FlatList } from 'react-native-gesture-handler';
 import ListComponent from '../component/ListComponent';
@@ -30,7 +30,9 @@ const RequestList = () => {
   const [filteredData, setFilteredData] = useState([]);
   const [isVisible, setIsVisible] = useState(false);
   const [declineFriendId, setDeclineFriendId] = useState(null);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const onEndReachedRequestList = useRef(false);
+
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
@@ -100,6 +102,12 @@ const RequestList = () => {
     }
   };
 
+  const onRefresh = async () => {
+    setIsRefreshing(true);
+    fetchrequest(CountInt.count1, CountInt.count10);
+    setIsRefreshing(false);
+  };
+
   return (
     <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={requestLoading || loading} />
@@ -143,6 +151,14 @@ const RequestList = () => {
           onEndReached={() => handleLoadMoreInvited()}
           ListFooterComponent={() =>
             requestLoadMore ? <PaginationFooter /> : null
+          }
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefreshing}
+              onRefresh={onRefresh}
+              tintColor={theme.colors.primary}
+              colors={theme.colors.primary}
+            />
           }
         />
         <CommonAlertModal
