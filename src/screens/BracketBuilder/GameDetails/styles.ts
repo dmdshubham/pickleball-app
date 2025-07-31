@@ -195,7 +195,7 @@ export const createGameInfoStyles = (
     rowContainer: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.flex_start,
-      justifyContent:Alignment.space_between
+      justifyContent: Alignment.space_between,
     },
     statusButtonRowContainer: {
       flexDirection: FlexDirection.row,
@@ -286,9 +286,6 @@ export const createGameInfoStyles = (
       padding: Spacing.medium2,
       backgroundColor: theme.colors.background,
       marginHorizontal: Spacing.medium4,
-      flexDirection: FlexDirection.row,
-      alignItems: Alignment.center,
-      justifyContent: Alignment.space_between,
     },
     organizePlayTextWrapper: {
       width: Percentages.percent80,
@@ -324,5 +321,10 @@ export const createGameInfoStyles = (
     },
     addButtonStyle: {
       height: rw(Spacing.xxLarge1),
+    },
+    rowFlex: {
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      alignItems: Alignment.center,
     },
   });
