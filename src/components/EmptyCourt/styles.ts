@@ -10,6 +10,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) => Styl
   },
   textStyle:{
     marginTop: Spacing.medium1,
+    textAlign: Alignment.center,
   },
   subContainer: {
     alignItems: Alignment.center,

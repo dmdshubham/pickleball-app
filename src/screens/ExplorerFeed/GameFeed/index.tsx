@@ -278,7 +278,9 @@ const GameFeed = () => {
   const noGameNearby = () =>
     location?.latitude ? (
       <EmptyCourt
-        title={`No games found within ${sliderValue} miles and based on your other filters.`}
+        title={t('Labels.addCourt.noGamesMode', {
+          miles: sliderValue,
+        })}
         noCourtsMode={true}
         onChangeFilters={() => setIsVisibleGamesFilter(true)}
       />

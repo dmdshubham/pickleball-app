@@ -812,7 +812,10 @@
       "noChatAccess": "You can't access the chat, please check-in to the court.",
       "errorText": "Please expand the section to validate the required fields.",
       "address1Placeholder": "Enter street address",
-      "noCourtsMode": "No clubs or courts found within {miles} miles and based on your other filters.",
+      "noCourtsMode": "No clubs or courts found within {{miles}} miles and based on your other filters.",
+      "noGamesMode": "No games found within {{miles}} miles and based on your other filters.",
+      "noPlayersMode": "No players available for a game right now within {{miles}} miles and based on your other filters.",
+      "findNewFriends": "No players available near by within {{miles}} miles and based on your other filters.",
       "changeFilters": "Click here to change filters"
     },
     "exploreCourtScreen": {

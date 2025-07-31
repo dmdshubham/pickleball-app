@@ -39,6 +39,7 @@ import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import EmptyCourt from '@components/EmptyCourt';
+import { t } from 'i18next';
 
 const FriendsFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -86,7 +87,9 @@ const FriendsFeed = () => {
   const noFriends = () => {
     return (
       <EmptyCourt
-        title={`No Players available for a game right now within ${sliderValue} miles and based on your other filters.`}
+        title={t('Labels.addCourt.findNewFriends', {
+          miles: sliderValue,
+        })}
         noCourtsMode={true}
         onChangeFilters={() => setIsVisiblePlayerFilter(true)}
       />

@@ -206,7 +206,9 @@ const LookingToPlay = ({
   const noFriends = () => {
     return (
       <EmptyCourt
-        title={`No Players available for a game right now within ${sliderValue} miles and based on your other filters.`}
+        title={t('Labels.addCourt.noPlayersMode', {
+          miles: sliderValue,
+        })}
         noCourtsMode={true}
         onChangeFilters={() => setIsVisiblePlayerFilter(true)}
       />

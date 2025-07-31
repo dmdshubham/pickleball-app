@@ -5,6 +5,7 @@ import globalStyles from '@styles/globalStyles';
 import { FlatList, FlatListProps, View } from 'react-native';
 import { Court } from '../../types/common';
 import ListItem from './ListItem';
+import { t } from 'i18next';
 
 interface CourtsListProps {
   filteredData: Court[] | null;
@@ -75,7 +76,9 @@ const CourtsList = ({
         <View>
           {!loading && (
             <EmptyCourt
-              title={`No clubs or courts found within ${courtSliderValue} miles and based on your other filters.`}
+              title={t('Labels.addCourt.noCourtsMode', {
+                miles: courtSliderValue,
+              })}
               noCourtsMode={noCourtsMode}
               miles={courtSliderValue}
               onChangeFilters={onChangeFilters}
