@@ -1,10 +1,10 @@
-import { FlatList, FlatListProps, View } from 'react-native';
-import ListItem from './ListItem';
-import { Court } from '../../types/common';
 import EmptyCourt from '@components/EmptyCourt';
-import { t } from 'i18next';
 import { CountInt } from '@constants/common';
+import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 import globalStyles from '@styles/globalStyles';
+import { FlatList, FlatListProps, View } from 'react-native';
+import { Court } from '../../types/common';
+import ListItem from './ListItem';
 
 interface CourtsListProps {
   filteredData: Court[] | null;
@@ -23,6 +23,9 @@ interface CourtsListProps {
   scrollEventThrottle?: FlatListProps<FlatList>['scrollEventThrottle'];
   hideDistance?: boolean;
   loading?: boolean;
+  noCourtsMode?: boolean;
+  miles?: number;
+  onChangeFilters?: () => void;
 }
 
 const CourtsList = ({
@@ -41,10 +44,18 @@ const CourtsList = ({
   scrollEventThrottle,
   hideDistance,
   loading,
+  noCourtsMode = true,
+  onChangeFilters,
 }: CourtsListProps) => {
-  const handleEndReached = () => {
-    if (filteredData && filteredData.length > 0) {
-      onEndReached();
+  const { sliderValue: courtSliderValue } = useCourtsFilters();
+
+  const handleEndReached = (event: any) => {
+    if (
+      filteredData &&
+      filteredData.length > 0 &&
+      typeof onEndReached === 'function'
+    ) {
+      onEndReached(event);
     }
   };
 
@@ -63,7 +74,12 @@ const CourtsList = ({
       ListEmptyComponent={
         <View>
           {!loading && (
-            <EmptyCourt title={t('Labels.exploreScreen.EmptyCourt')} />
+            <EmptyCourt
+              title={`No clubs or courts found within ${courtSliderValue} miles and based on your other filters.`}
+              noCourtsMode={noCourtsMode}
+              miles={courtSliderValue}
+              onChangeFilters={onChangeFilters}
+            />
           )}
         </View>
       }

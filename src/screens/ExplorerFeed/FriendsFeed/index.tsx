@@ -38,6 +38,7 @@ import { SearchPlayerParams } from '@apis/Services/userProfileService';
 import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import EmptyCourt from '@components/EmptyCourt';
 
 const FriendsFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -83,7 +84,13 @@ const FriendsFeed = () => {
   const { handleManualInvite, manualInviteData, clearManualInviteStateData } =
     useManualInvite();
   const noFriends = () => {
-    return <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />;
+    return (
+      <EmptyCourt
+        title={`No Players available for a game right now within ${sliderValue} miles and based on your other filters.`}
+        noCourtsMode={true}
+        onChangeFilters={() => setIsVisiblePlayerFilter(true)}
+      />
+    );
   };
 
   useEffect(() => {
@@ -201,7 +208,11 @@ const FriendsFeed = () => {
         />
       </TouchableOpacity>
       {loading ? (
-        <ActivityIndicatorComponent visible={loading} withModal={false} color={theme.colors.primary}/>
+        <ActivityIndicatorComponent
+          visible={loading}
+          withModal={false}
+          color={theme.colors.primary}
+        />
       ) : (
         <FlatList
           style={globalStyles.marginTop16}

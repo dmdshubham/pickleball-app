@@ -49,7 +49,9 @@ import GameFilters from '@components/Filters/GameFilters';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import EmptyCourt from '@components/EmptyCourt';
 
+// eslint-disable-next-line complexity
 const GameFeed = () => {
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
@@ -275,10 +277,10 @@ const GameFeed = () => {
 
   const noGameNearby = () =>
     location?.latitude ? (
-      <TextButtonRow
-        note={'Labels.exploreScreen.NoGame'}
-        buttonName={'Labels.exploreScreen.CreateGame'}
-        onButtonPress={createGame}
+      <EmptyCourt
+        title={`No games found within ${sliderValue} miles and based on your other filters.`}
+        noCourtsMode={true}
+        onChangeFilters={() => setIsVisibleGamesFilter(true)}
       />
     ) : null;
 
