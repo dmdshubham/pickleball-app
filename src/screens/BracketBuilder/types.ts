@@ -197,6 +197,7 @@ export interface EditableScoreCardProp {
     profile_image: string;
     serial_number: number;
   }[];
+  teamOneScoreAutoFocus?: boolean;
 }
 
 export interface RoundScoresFormatProps {
@@ -242,6 +243,7 @@ export interface ScoreInputTypeProps {
   isGameCancelled?: boolean;
   selectTextOnFocus?: boolean;
   scoreAchieved?: boolean;
+  autoFocus?: boolean;
 }
 
 export interface AlertModalDataTypes {

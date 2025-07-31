@@ -45,14 +45,16 @@ export const LeaderBoardPlayer = ({
               playerProfile1 ? { uri: playerProfile1 } : CHAT_USER_DEFAULT_PIC
             }
           />
-          <Text
-            style={leaderBoardStyles.playerNameTextStyle}
-            content={formatPlayerName(playerName1, isDoubles)}
-            numberOfLines={isDoubles ? CountInt.count1 : CountInt.count2}
-            fontSize={FontSizes.fontSmall2}
-            fontFamily={Fonts.workSansMedium}
-            lineHeight={Spacing.medium4}
-          />
+          <View style={leaderBoardStyles.nameWrapperWidth}>
+            <Text
+              style={leaderBoardStyles.playerNameTextStyle}
+              content={formatPlayerName(playerName1, isDoubles)}
+              numberOfLines={isDoubles ? CountInt.count1 : CountInt.count2}
+              fontSize={FontSizes.fontSmall2}
+              fontFamily={Fonts.workSansMedium}
+              lineHeight={Spacing.medium4}
+            />
+          </View>
         </View>
         {isDoubles && playerName2 && (
           <View style={leaderBoardStyles.partnerImageNameContainer}>

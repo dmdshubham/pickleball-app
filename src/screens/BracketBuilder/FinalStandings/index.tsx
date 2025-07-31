@@ -89,7 +89,12 @@ const FinalStandings = ({
 }: FinalStandingsPropTypes) => {
   const dispatch = useDispatch<AppDispatch>();
   const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
-  const { startAnotherKotcRound, fetchKotcDuprMatches } = usePickupGames();
+  const {
+    startAnotherKotcRound,
+    fetchKotcDuprMatches,
+    fetchPoolIdAndSize,
+    matchesPools,
+  } = usePickupGames();
   const { patchGameCompleteCall } = useGameComplete();
   const isFocused = useIsFocused();
   const [finalStandingsData, setFinalStandingsData] =
@@ -111,6 +116,7 @@ const FinalStandings = ({
   useEffect(() => {
     if (gameDayId && isFocused) {
       _handleFinalStandings(gameDayId);
+      fetchPoolIdAndSize(gameDayId);
     }
   }, [gameDayId && isFocused]);
 
@@ -272,6 +278,7 @@ const FinalStandings = ({
     },
     [dispatch],
   );
+  const numberOfPools = matchesPools?.pools?.length;
 
   return (
     <View style={leaderBoardStyles.container}>
@@ -300,6 +307,7 @@ const FinalStandings = ({
                   setShowTitleDescription(true);
                 }}
                 isKotcDupr={isKotcDuprMatch}
+                hidePoolColumn={numberOfPools === CountInt.count1}
               />
             </View>
           )}

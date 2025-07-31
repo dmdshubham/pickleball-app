@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   View,
   Image,
@@ -148,18 +148,12 @@ const EditableScoreCard = React.forwardRef(
       showScoreFormat,
       showByePlayers,
       byePlayersData,
+      teamOneScoreAutoFocus,
     }: EditableScoreCardProp,
     ref,
   ) => {
     const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
     const scoreFormatList = updateScoreFormatList(scoreFormat);
-
-    const [totalRounds, setTotalRounds] = useState<number>(CountInt.count1);
-    const [optionValue, setOptionValue] = useState<string | number>(
-      String(CountInt.count9),
-    );
-    const [maxScore, setMaxScore] = useState<number | string>(CountInt.count25);
-    const [winBy, setWinBy] = useState<number | string>(CountInt.count1);
     const [showOptions, setShowOptions] = useState<boolean>(false);
     const [scoreFormatInfo, setScoreFormatInfo] = useState<DropDownDataProps>();
     const { theme } = useTheme();
@@ -181,13 +175,13 @@ const EditableScoreCard = React.forwardRef(
       }
     }, [scoreFormatId, scoreFormatList]);
 
-    useEffect(() => {
-      if (scoreFormatInfo) {
-        setOptionValue(scoreFormatInfo?.value);
-        setTotalRounds(scoreFormatInfo.max_games || CountInt.count0);
-        setMaxScore(scoreFormatInfo.max_score || CountInt.count0);
-        setWinBy(scoreFormatInfo.win_difference || CountInt.count1);
-      }
+    const { optionValue, totalRounds, maxScore, winBy } = useMemo(() => {
+      return {
+        optionValue: scoreFormatInfo?.value ?? '',
+        totalRounds: scoreFormatInfo?.max_games ?? CountInt.count0,
+        maxScore: scoreFormatInfo?.max_score ?? CountInt.count0,
+        winBy: scoreFormatInfo?.win_difference ?? CountInt.count1,
+      };
     }, [scoreFormatInfo]);
 
     useEffect(() => {
@@ -540,6 +534,7 @@ const EditableScoreCard = React.forwardRef(
                           (teamAScore === maxScore && teamBScore < maxScore) ||
                           teamAScore > teamBScore
                         }
+                        autoFocus={teamOneScoreAutoFocus}
                       />
                     </TouchableOpacity>
 
@@ -588,6 +583,7 @@ const EditableScoreCard = React.forwardRef(
                           (teamBScore === maxScore && teamAScore < maxScore) ||
                           teamBScore > teamAScore
                         }
+                        autoFocus={false}
                       />
                     </TouchableOpacity>
                   </View>
@@ -642,7 +638,13 @@ const EditableScoreCard = React.forwardRef(
                       lineHeight={Spacing.medium4}
                       style={editableScoreCardStyles.byePlayerSerialText}
                     />
-                    <View style={editableScoreCardStyles.playerProfileWrapper}>
+                    <View
+                      style={[
+                        editableScoreCardStyles.playerProfileWrapper,
+                        {
+                          marginRight: rw(Spacing.small4),
+                        },
+                      ]}>
                       <Image
                         source={
                           byePlayerItem.profile_image

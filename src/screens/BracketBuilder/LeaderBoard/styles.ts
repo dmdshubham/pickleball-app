@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
   },
   emptyView: { marginTop: Spacing.large3, marginHorizontal: Spacing.medium4 },
   whatWouldYouTextStyle: {
-    fontFamily: Fonts.workSansSemiBold,
+    fontFamily: Fonts.workSansRegular,
     fontSize: FontSizes.fontMedium3,
     lineHeight: Spacing.large3,
   },

@@ -203,9 +203,25 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     const scoreConfig = filterScoreFormat?.[CountInt.count0];
     const { max_score, win_difference, game_best, max_games } = scoreConfig;
 
-    const isScoreExceeded = matchScores.some(
-      ({ teamA, teamB }) => teamA > max_score || teamB > max_score,
-    );
+    const isScoreExceeded = matchScores.some(({ teamA, teamB }) => {
+      const scoreDiff = Math.abs(teamA - teamB);
+      const winningScore = Math.max(teamA, teamB);
+
+      // If nobody scored, skip
+      if (teamA === CountInt.count0 && teamB === CountInt.count0) return false;
+
+      if (win_difference === CountInt.count1) {
+        if (winningScore !== max_score) return true; 
+        if (scoreDiff < CountInt.count1) return true; 
+      } else {
+        if (scoreDiff < win_difference) return true;
+        if (teamA > max_score && scoreDiff > win_difference) return true;
+        if (teamB > max_score && scoreDiff > win_difference) return true;
+        if (winningScore < max_score) return true;
+        return false;
+      }
+    });
+
     if (isScoreExceeded) {
       max_games > CountInt.count1
         ? setShowMultiGameWarning(true)
@@ -296,6 +312,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                   topLeftText={t('Labels.brackets.match', {
                     number: matchInfo?.match_number,
                   })}
+                  teamOneScoreAutoFocus={true}
                 />
               </View>
               <View style={updateScoreStyles.buttonRowWrapper}>

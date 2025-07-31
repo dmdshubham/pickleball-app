@@ -21,14 +21,24 @@ const ScoreInput = ({
   selectTextOnFocus,
   isError,
   scoreAchieved,
+  autoFocus,
 }: ScoreInputTypeProps) => {
-  const [scoreValue, setScoreValue] = useState<string>('');
   const { theme } = useTheme();
   const editableScoreCardStyles = createEditableScoreCardStyles(theme);
+  const inputRef = useRef<TextInput>(null);
+  const [scoreValue, setScoreValue] = useState<string>('');
+  const shouldShowError = !!scoreValue && isError;
 
   useEffect(() => {
     setScoreValue(value || ''); // Initialize based on value
   }, [value]);
+
+  useEffect(() => {
+    // Focus the input when the component mounts or when a specific condition is met
+    if (inputRef.current && autoFocus) {
+      setTimeout(() => inputRef.current?.focus(), Timeout.timeout300);
+    }
+  }, [autoFocus]);
 
   useEffect(() => {
     // Avoid resetting scoreValue to empty if not necessary
@@ -40,7 +50,7 @@ const ScoreInput = ({
   useEffect(() => {
     onChangeValue(scoreValue);
   }, [scoreValue]);
-  const inputRef = useRef<TextInput>(null);
+
   const handleFocus = () => {
     setTimeout(() => {
       if (inputRef?.current) {
@@ -60,7 +70,7 @@ const ScoreInput = ({
     <View
       style={[
         editableScoreCardStyles.singleRoundInputWrapper,
-        isError && editableScoreCardStyles.inCorrectScore,
+        shouldShowError && editableScoreCardStyles.inCorrectScore,
         roundType === BracketBuilderEnum.MULTIPLE &&
           editableScoreCardStyles.multipleRoundInputWrapper,
         isGameCancelled && editableScoreCardStyles.gameCancelledStyle,
@@ -73,18 +83,18 @@ const ScoreInput = ({
         selectTextOnFocus={selectTextOnFocus}
         style={[
           editableScoreCardStyles.singleRoundInputStyle,
-          isError && editableScoreCardStyles.inCorrectInputScore,
+          shouldShowError && editableScoreCardStyles.inCorrectInputScore,
           roundType === BracketBuilderEnum.MULTIPLE &&
             editableScoreCardStyles.multipleRoundInputStyle,
           roundType === BracketBuilderEnum.MULTIPLE &&
-            isError &&
+            shouldShowError &&
             editableScoreCardStyles.multipleScoreInputError,
           roundType === BracketBuilderEnum.MULTIPLE &&
             scoreAchieved &&
             editableScoreCardStyles.multipleScoreInputAchieved,
           roundType === BracketBuilderEnum.MULTIPLE &&
             scoreAchieved &&
-            isError &&
+            shouldShowError &&
             editableScoreCardStyles.multipleScoreInputAchieveError,
         ]}
         maxLength={maxLength}
@@ -96,9 +106,9 @@ const ScoreInput = ({
         }
         placeholder={''}
         placeholderTextColor={
-          isError && roundType == BracketBuilderEnum.MULTIPLE
+          shouldShowError && roundType == BracketBuilderEnum.MULTIPLE
             ? Color.errorRed
-            : isError && roundType === BracketBuilderEnum.SINGLE
+            : shouldShowError && roundType === BracketBuilderEnum.SINGLE
               ? Color.white
               : roundType === BracketBuilderEnum.MULTIPLE
                 ? Color.white

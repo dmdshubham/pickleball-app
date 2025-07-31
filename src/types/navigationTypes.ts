@@ -107,6 +107,8 @@ export type RootStackParamList = {
     isWaiting: boolean;
     isAdminOrganizer?: boolean
     gameDayId: string
+    isGameComplete?: boolean
+    disableUpdateStatus?: boolean
   };
 };
 

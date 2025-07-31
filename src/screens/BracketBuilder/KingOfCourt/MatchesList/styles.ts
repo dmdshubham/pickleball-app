@@ -97,7 +97,7 @@ export const createScrambleMatchStyles = (
       alignSelf: Alignment.center,
     },
     whatWouldYouTextStyle: {
-      fontFamily: Fonts.workSansSemiBold,
+      fontFamily: Fonts.workSansRegular,
       fontSize: FontSizes.fontMedium3,
       lineHeight: Spacing.large3,
     },
