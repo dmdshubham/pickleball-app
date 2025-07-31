@@ -192,7 +192,7 @@ export const getGroupMemberListApi = async (params: GroupMemberListParams) => {
 };
 export const removeGroupApi = async (params: any) => {
   const response = await deleteData(
-    `${API_ENDPOINTS.GET_TIERS}/${params.tierId}/groups/${params.groupId}`,
+    `${API_ENDPOINTS.GET_TIERS}/${params.tierId}/game/${params?.gameId}/groups/${params.groupId}`,
   );
   return response;
 };

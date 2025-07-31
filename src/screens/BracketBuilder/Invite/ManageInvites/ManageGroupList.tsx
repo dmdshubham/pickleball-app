@@ -114,6 +114,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
     setGroupDataToDelete({
       groupId: item.id,
       tierId: tierId,
+      gameId: gameId,
     });
     setDeleteVisible(true);
   };
