@@ -38,6 +38,8 @@ import { SearchPlayerParams } from '@apis/Services/userProfileService';
 import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import EmptyCourt from '@components/EmptyCourt';
+import { t } from 'i18next';
 
 const FriendsFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -83,7 +85,15 @@ const FriendsFeed = () => {
   const { handleManualInvite, manualInviteData, clearManualInviteStateData } =
     useManualInvite();
   const noFriends = () => {
-    return <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />;
+    return (
+      <EmptyCourt
+        title={t('Labels.addCourt.findNewFriends', {
+          miles: sliderValue,
+        })}
+        noCourtsMode={true}
+        onChangeFilters={() => setIsVisiblePlayerFilter(true)}
+      />
+    );
   };
 
   useEffect(() => {
@@ -201,7 +211,11 @@ const FriendsFeed = () => {
         />
       </TouchableOpacity>
       {loading ? (
-        <ActivityIndicatorComponent visible={loading} withModal={false} color={theme.colors.primary}/>
+        <ActivityIndicatorComponent
+          visible={loading}
+          withModal={false}
+          color={theme.colors.primary}
+        />
       ) : (
         <FlatList
           style={globalStyles.marginTop16}

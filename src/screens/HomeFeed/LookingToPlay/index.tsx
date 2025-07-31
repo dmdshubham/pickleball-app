@@ -29,6 +29,7 @@ import CustomMap from '@components/CustomMap';
 import { useFriendsFilters } from '@redux/hooks/useFriendsFilters';
 import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters';
 import useLocationPermission from '@hooks/useLocationPermission';
+import EmptyCourt from '@components/EmptyCourt';
 
 // eslint-disable-next-line complexity
 const LookingToPlay = ({
@@ -203,7 +204,15 @@ const LookingToPlay = ({
   };
 
   const noFriends = () => {
-    return <NoDataComponent noDataText={'Labels.homeFeed.NoPlayer'} />;
+    return (
+      <EmptyCourt
+        title={t('Labels.addCourt.noPlayersMode', {
+          miles: sliderValue,
+        })}
+        noCourtsMode={true}
+        onChangeFilters={() => setIsVisiblePlayerFilter(true)}
+      />
+    );
   };
 
   return (
