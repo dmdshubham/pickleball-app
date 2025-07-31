@@ -494,14 +494,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     }
   };
 
-  const selectPlayerFun = (val: number) => {
+  const selectPlayerFun = (val: string) => {
     setMaxPlayer(val);
     if (isSubscribed) {
       return;
     }
     // Admins can go up to 24
     if (userData?.role_permissions?.PBGO_ADMIN) {
-      if (val > CountInt.count24) {
+      if (parseInt(val) > CountInt.count24) {
         setTimeout(() => {
           triggerPaywall({
             offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
@@ -509,26 +509,27 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
               setMaxPlayer(val);
             },
             onClose: () => {
-              setMaxPlayer(CountInt.count24);
+              setMaxPlayer(CountString.count24);
             },
           });
         }, Timeout.Timeout700);
       }
       return;
-    }
-    // Regular non-subscribed users can only go up to 6
-    if (val > CountInt.count6) {
-      setTimeout(() => {
-        triggerPaywall({
-          offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-          onAlreadySubscribed: () => {
-            setMaxPlayer(val);
-          },
-          onClose: () => {
-            setMaxPlayer(CountInt.count6);
-          },
-        });
-      }, Timeout.Timeout700);
+    } else {
+      // Regular non-subscribed users can only go up to 6
+      if (parseInt(val) > CountInt.count6) {
+        setTimeout(() => {
+          triggerPaywall({
+            offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+            onAlreadySubscribed: () => {
+              setMaxPlayer(val);
+            },
+            onClose: () => {
+              setMaxPlayer(CountString.count6);
+            },
+          });
+        }, Timeout.Timeout700);
+      }
     }
   };
 
@@ -812,7 +813,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
             <View style={[styles.inputContainerStyle, styles.marginTopLarge2]}>
               <Input
                 value={maxPlayer}
-                onChangeText={value => setMaxPlayer(value)}
+                onChangeText={value => selectPlayerFun(value)}
                 placeholder={'Labels.scramble.leaveBlankUnlimited'}
                 keyboardType={InputMode.numeric}
                 label={'Labels.scramble.maxPlayersOnList'}
