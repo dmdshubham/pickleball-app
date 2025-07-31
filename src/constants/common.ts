@@ -1002,6 +1002,7 @@ export const CountString = {
   count4: '4',
   count5: '5',
   count6: '6',
+  count24: '24',
 };
 
 export const OpenEmailLink = {
@@ -1197,13 +1198,13 @@ export const ErrorProfileAccess =
 export const RecordNotFound = 'record not found';
 
 export const AdFullWidthWithPadding = windowWidth - 2 * Spacing.medium4;
-export const NewsAdZoneId = 962494;  // TODO: Will change to 708488, NO_ADS as of now.
-export const NewsAdDimention=  {
+export const NewsAdZoneId = 962494; // TODO: Will change to 708488, NO_ADS as of now.
+export const NewsAdDimention = {
   width: 320,
   height: 50,
-}
+};
 export const HomeAdZoneId = 679331;
-export const HomeAdDimention=  {
+export const HomeAdDimention = {
   width: 300,
-  height: 250,  // Todo: Need to confirm with Jason
-}
+  height: 250, // Todo: Need to confirm with Jason
+};
