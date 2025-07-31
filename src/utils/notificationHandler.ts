@@ -87,7 +87,7 @@ export const displayLocalNotification = async (notification, data) => {
 export const handleNavigationFromData = data => {
   const eventType = Number(data?.event_type);
   const gameId = data?.game_id;
-  const allowedGameEventTypes = [1, 2, 3, 6, 7];
+  const allowedGameEventTypes = [1, 2, 3, 6];
 
   if (allowedGameEventTypes.includes(eventType) && gameId) {
     navigate(GAME_DETAILS, {
@@ -100,7 +100,9 @@ export const handleNavigationFromData = data => {
     navigate(screen.USER_PROFILE_NAVIGATOR, { screen: REQUEST_LIST });
   } else if (eventType === 5) {
     navigate(screen.USER_PROFILE_NAVIGATOR, { screen: FRIENDS });
-  }  else if (eventType === 9) {
+  }  else if (eventType === 7) {
+     navigate(screen.MY_GAMES);
+  } else if (eventType === 9) {
       navigate(screen.PICKUP_CREATED_GAMES, {
         gameId,
         isOrganiser: data?.is_organizer === 'true' || data?.is_organizer === true,
