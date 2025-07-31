@@ -27,7 +27,7 @@ const RenderGroups = ({
   return (
     <View style={styles.groupContainer}>
       <View style={styles.groupContainerStyle}>
-        <View style={styles.groupDescriptionContainer}>
+        <View style={styles.groupItemsContainer}>
           <View>
             <Image source={groupImage || undefined} style={styles.avatar} />
           </View>
