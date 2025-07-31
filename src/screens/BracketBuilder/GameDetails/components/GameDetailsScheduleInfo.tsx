@@ -32,7 +32,11 @@ import {
   ToastEnumType,
   Width,
 } from '@constants/common';
-import { BracketBuilderEnum, updateStatusApiEnum } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  PickupGameStatusType,
+  updateStatusApiEnum,
+} from '@enums/ENUM';
 import { GameDayTypeProps } from '@screens/BracketBuilder/types';
 import {
   GetPickupGameTypes,
@@ -221,6 +225,15 @@ const GameDetailsScheduleInfo = ({
       isAdminOrganizer: isAdminOrganizer,
       gameDayId: currentGameDayInfo?.UUID,
       isAllowUpdateOption: isAllowUpdateOption,
+      isGameComplete:
+        currentGameDayInfo?.Status === PickupGameStatusType.GameComplete
+          ? true
+          : false,
+      disableUpdateStatus:
+        currentGameDayInfo?.Status === PickupGameStatusType.GameComplete ||
+        currentGameDayInfo?.Status === PickupGameStatusType.MatchStarted ||
+        currentGameDayInfo?.Status === PickupGameStatusType.OptIn ||
+        currentGameDayInfo?.Status === PickupGameStatusType.PoolsCreated,
     });
   };
 
@@ -400,8 +413,8 @@ const GameDetailsScheduleInfo = ({
                           fontSize={FontSizes.fontMedium1}
                           content={[
                             item.first_name,
-                            item.name_suffix,
                             item.last_name,
+                            item.name_suffix,
                           ]
                             .filter(Boolean)
                             .join(' ')}

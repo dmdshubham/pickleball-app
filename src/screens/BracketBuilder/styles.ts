@@ -832,7 +832,6 @@ export const createEditableScoreCardStyles = (
       borderWidth: BorderWidth.extraSmall1,
       borderColor: Color.iris,
       overflow: Overflow.HIDDEN,
-      marginRight: rw(Spacing.small4),
     },
     gameCancelledStyle: {
       backgroundColor: Color.lightSilver,
@@ -1222,9 +1221,9 @@ export const leaderBoardStyles = StyleSheet.create({
     textAlign: Alignment.center,
   },
   borderStyle: {
-    borderBottomWidth: BorderWidth.small1,
-    borderRightWidth: BorderWidth.small1,
-    borderColor: Color.aquaMarine1,
+    borderBottomWidth: BorderWidth.extraSmall2,
+    borderRightWidth: BorderWidth.extraSmall2,
+    borderColor: Color.textLight,
   },
   playerNameWrapper: {
     width: Dimension.dimension164,
@@ -1241,9 +1240,9 @@ export const leaderBoardStyles = StyleSheet.create({
     marginRight: Spacing.medium2,
   },
   profileStyle: {
-    height: Dimension.xSmall3,
-    width: Dimension.xSmall3,
-    borderRadius: Dimension.xSmall3 / CountInt.count2,
+    height: rw(Dimension.xSmall3),
+    width: rw(Dimension.xSmall3),
+    borderRadius: rw(Dimension.xSmall3) / CountInt.count2,
     borderWidth: BorderWidth.small1,
     borderColor: Color.iris,
     marginRight: Spacing.small4,
@@ -1283,7 +1282,10 @@ export const leaderBoardStyles = StyleSheet.create({
     top: -Spacing.small1,
   },
   playerNameTextStyle: {
-    width: Percentages.percent70,
+    width: Percentages.percent55,
+  },
+  nameWrapperWidth: {
+    width: Dimension.dimension164,
   },
   completeButtonStyle: {
     position: Position.absolute,

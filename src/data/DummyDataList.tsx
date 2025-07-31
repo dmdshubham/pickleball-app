@@ -2004,6 +2004,33 @@ export const statusList = [
     description: '',
   },
 ];
+export const gameCompletedStatusList = [
+  {
+    id: 'playing',
+    label: 'Played',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'NotPlaying',
+    label: 'Not Played',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'Waitlisted',
+    label: 'Waitlisted',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'Pending',
+    label: 'Not Replied',
+    isSelected: false,
+    description: '',
+  },
+];
+
 export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
 
 export const tabsForCourtInfo = [

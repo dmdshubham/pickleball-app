@@ -28,7 +28,10 @@ import { CountryCodeListProps } from '../../../types/common';
 import { useAuth } from '@redux/hooks/useAuth';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
-import { statusList } from '../../../data/DummyDataList';
+import {
+  gameCompletedStatusList,
+  statusList,
+} from '../../../data/DummyDataList';
 import DynamicRadioButton from '@components/RadioButton';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { Status, updateStatusApiEnum, UserStatus } from '@enums/ENUM';
@@ -48,7 +51,14 @@ const ExistEditPlayer = () => {
   const route = useRoute<ExistEditPlayerRouteProps>();
   const { theme } = useTheme();
   const styles = createStyles(theme);
-  const { item, isWaiting, isAdminOrganizer, gameDayId } = route.params;
+  const {
+    item,
+    isWaiting,
+    isAdminOrganizer,
+    gameDayId,
+    isGameComplete,
+    disableUpdateStatus,
+  } = route.params;
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
 
   const [firstName, setFirstName] = useState<string>('');
@@ -163,10 +173,13 @@ const ExistEditPlayer = () => {
       }
     }
   }, [CountryCodeList, item]);
+  const playerStatusArr = isGameComplete ? gameCompletedStatusList : statusList;
 
-  const filterStatusArray = statusList.filter(val => {
+  const filterStatusArray = playerStatusArr.filter(val => {
     if (isAdminOrganizer) {
-      if (status === UserStatus.PENDING) {
+      if (disableUpdateStatus) {
+        return val.id === status;
+      } else if (status === UserStatus.PENDING) {
         return val.id === UserStatus.PENDING;
       } else if (isWaiting && status === UserStatus.NOT_PLAYING) {
         return val.id === status || val.id === UserStatus.WAITING_LISTED;
@@ -176,7 +189,9 @@ const ExistEditPlayer = () => {
         return val.id === status || val.id === UserStatus.NOT_PLAYING;
       }
     } else {
-      if (status === UserStatus.NOT_PLAYING && isWaiting) {
+      if (disableUpdateStatus) {
+        return val.id === status;
+      } else if (status === UserStatus.NOT_PLAYING && isWaiting) {
         return val.id === status || val.id === UserStatus.WAITING_LISTED;
       } else if (status === UserStatus.NOT_PLAYING && !isWaiting) {
         return (
@@ -227,6 +242,8 @@ const ExistEditPlayer = () => {
   }, []);
 
   const disabledButton =
+    isGameComplete ||
+    disableUpdateStatus ||
     (isAdminOrganizer && status === UserStatus.PENDING) ||
     item.status === status
       ? true

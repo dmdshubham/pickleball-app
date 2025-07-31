@@ -706,7 +706,7 @@ const KotcDuprMatches = ({
     isOrganizer;
 
   const isShowRemovePlayer =
-    gameDayData?.Status !== PickupGameStatusType.GameComplete;
+    isOrganizer && gameDayData?.Status !== PickupGameStatusType.GameComplete;
 
   const isAllScoresEmpty = updateCurrentMatchesData.every(match => {
     return Object.values(match.scores).every(
