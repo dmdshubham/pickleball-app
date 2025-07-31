@@ -165,6 +165,7 @@ const MyGames = () => {
   const { lookupTimezone, getTimeZones } = useLookupTimezones();
   const isShowhostedGames = route?.params?.showHostedGames || false;
   const [isHosted, setIsHosted] = useState(isShowhostedGames ?? false);
+
   const {
     myPickupGames,
     loading,
@@ -174,7 +175,7 @@ const MyGames = () => {
     page,
     fetchMyGames,
     handleHostedGames,
-  } = useGetMyPickupGames(isShowhostedGames);
+  } = useGetMyPickupGames(isHosted);
   useEffect(() => {
     getTimeZones();
   }, []);
@@ -193,7 +194,7 @@ const MyGames = () => {
 
   useFocusEffect(
     useCallback(() => {
-      fetchMyGames(CountInt.count1, selectedGameTab, true, isShowhostedGames);
+      fetchMyGames(CountInt.count1, selectedGameTab, true, isHosted);
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
     }, [
       selectedTab,
@@ -408,8 +409,8 @@ const MyGames = () => {
   const onRefresh = () => {
     setRefreshing(true);
     if (selectedTab === BracketBuilderEnum.MY_GAMES) {
-      fetchMyGames(CountInt.count1, selectedGameTab).finally(() =>
-        setRefreshing(false),
+      fetchMyGames(CountInt.count1, selectedGameTab, false, isHosted).finally(
+        () => setRefreshing(false),
       );
     } else {
       fetchPickupInvitations(CountInt.count1, CountInt.count10).finally(() =>
@@ -530,8 +531,8 @@ const MyGames = () => {
                   <RefreshControl
                     refreshing={refreshing}
                     onRefresh={onRefresh}
-                    tintColor={Color.white}
-                    colors={[Color.white]}
+                    tintColor={theme.colors.primary}
+                    colors={[theme.colors.primary]}
                   />
                 }
                 showsVerticalScrollIndicator={false}
@@ -644,8 +645,8 @@ const MyGames = () => {
                 <RefreshControl
                   refreshing={refreshing}
                   onRefresh={onRefresh}
-                  tintColor={Color.white}
-                  colors={[Color.white]}
+                  tintColor={theme.colors.primary}
+                  colors={theme.colors.primary}
                 />
               }
               renderItem={({ item }) => (
@@ -699,8 +700,8 @@ const MyGames = () => {
                     );
                   }}
                   declineInvitedGame={() => {
-                    setDeclineInvitedGameId(item?.uuid),
-                      setShowDeclineModal(true);
+                    (setDeclineInvitedGameId(item?.uuid),
+                      setShowDeclineModal(true));
                   }}
                   onPressInviteCard={() =>
                     onPressInviteCard(
