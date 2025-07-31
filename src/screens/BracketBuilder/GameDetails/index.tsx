@@ -107,6 +107,7 @@ import {
   rw,
 } from '@utils/commonUtils';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
+import DuprIcon from '@assets/images/duprIcon';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -918,40 +919,57 @@ const GameDetails = () => {
                   }}
                   activeOpacity={Opacity.opacity8}
                   style={GameInfoStyles.organizePlayContainer}>
-                  <View style={GameInfoStyles.organizePlayTextWrapper}>
-                    <Text
-                      fontFamily={Fonts.workSansMedium}
-                      fontSize={rw(FontSizes.fontSmall5)}
-                      lineHeight={Spacing.large3}
-                      content={
-                        isAdminOrganizer && isGameCreated
-                          ? 'Labels.brackets.createOrganizedPlay'
-                          : 'Labels.brackets.goToMatches'
-                      }
-                    />
-                    <Text
-                      fontFamily={Fonts.interRegular}
-                      fontSize={rw(FontSizes.fontSmall3)}
-                      lineHeight={Spacing.large2}
-                      content={
-                        isAdminOrganizer && isGameCreated
-                          ? 'Labels.brackets.createOrganizedPlayDescription'
-                          : 'Labels.brackets.goToMatchesDescription'
-                      }
-                      color={theme.colors.subTitle}
-                    />
-                  </View>
-                  {isAdminOrganizer && isGameCreated ? (
-                    <PluCircleIcon
-                      width={IconSize.iconSize30}
-                      height={IconSize.iconSize30}
-                      color={theme.colors.primary}
-                    />
-                  ) : (
-                    <View style={GameInfoStyles.rightArrowBackground}>
-                      <ArrowRight />
+                  <View style={GameInfoStyles.rowFlex}>
+                    <View style={GameInfoStyles.organizePlayTextWrapper}>
+                      <Text
+                        fontFamily={Fonts.workSansMedium}
+                        fontSize={rw(FontSizes.fontSmall5)}
+                        lineHeight={Spacing.large3}
+                        content={
+                          isAdminOrganizer && isGameCreated
+                            ? 'Labels.brackets.createOrganizedPlay'
+                            : 'Labels.brackets.goToMatches'
+                        }
+                      />
+                      <Text
+                        fontFamily={Fonts.interRegular}
+                        fontSize={rw(FontSizes.fontSmall3)}
+                        lineHeight={Spacing.large2}
+                        content={
+                          isAdminOrganizer && isGameCreated
+                            ? 'Labels.brackets.createOrganizedPlayDescription'
+                            : 'Labels.brackets.goToMatchesDescription'
+                        }
+                        color={theme.colors.subTitle}
+                      />
                     </View>
-                  )}
+                    {isAdminOrganizer && isGameCreated ? (
+                      <PluCircleIcon
+                        width={IconSize.iconSize30}
+                        height={IconSize.iconSize30}
+                        color={theme.colors.primary}
+                      />
+                    ) : (
+                      <View style={GameInfoStyles.rightArrowBackground}>
+                        <ArrowRight />
+                      </View>
+                    )}
+                  </View>
+                  {currentGameDay?.CountInDuprRatings ? (
+                    <View
+                      style={[
+                        GameInfoStyles.rowFlex,
+                        GameInfoStyles.currentGameDayFullText,
+                      ]}>
+                      <Text
+                        fontFamily={Fonts.interRegular}
+                        fontSize={rw(FontSizes.fontSmall3)}
+                        lineHeight={Spacing.large3}
+                        content={'Labels.brackets.matchResultsDUPR'}
+                      />
+                      <DuprIcon />
+                    </View>
+                  ) : null}
                 </TouchableOpacity>
                 <AdView
                   imageStyle={[

@@ -1004,7 +1004,7 @@
       "to": "To",
       "any": "Any",
       "ratingRange": "Rating range",
-      "scoreFormat": "Score format",
+      "scoreFormat": "Score format *",
       "scoreFormatPlaceholder": "1 to 11 by 2",
       "maxPlayers": "Max players",
       "maxTeams": "Max Teams",
@@ -1235,7 +1235,7 @@
       "createOrganizedPlayDescription": "Take your Playing list and create a scramble, round robin, King of the Court, or DUPR Rating Session.🏆",
       "noPlayersFoundForYouYet": "No players found for you yet.",
       "detailsOrganizedPlay": "Enter the details of your organized play.",
-      "bracketFormat": "Bracket Format",
+      "bracketFormat": "Bracket Format *",
       "privateGame": "Private Game",
       "privetGameDesc": "This game is only viewable by people that are invited",
       "recurringStatus": "Recurring Status",
@@ -1253,7 +1253,8 @@
       "settingPlayers": "Yes, settings and players",
       "settingOnly": "Yes, settings only",
       "selectPlayer": "Please select player",
-      "bye": "BYE"
+      "bye": "BYE",
+      "matchResultsDUPR":"Match results count for DUPR."
     },
     "toast": {
       "success": "Success",
