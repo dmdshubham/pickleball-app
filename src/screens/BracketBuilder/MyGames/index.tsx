@@ -24,7 +24,11 @@ import {
   Timeout,
 } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { convertUTCtoTimezone, rf } from '@utils/commonUtils';
+import {
+  convertUTCtoTimezone,
+  getTimeWithCurrentTimeZone,
+  rf,
+} from '@utils/commonUtils';
 import Button from '@components/Button';
 import {
   CellRendererProps,
@@ -433,11 +437,13 @@ const MyGames = () => {
 
   const convertTimezone = (timezoneId, time) => {
     if (timezoneId == CountInt.count0) {
-      return;
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
     }
     const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
     if (!timezone) {
-      return;
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
     }
     const formatedTime = convertUTCtoTimezone(timezone, time);
     return formatedTime;
