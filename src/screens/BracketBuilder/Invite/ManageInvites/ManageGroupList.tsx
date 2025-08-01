@@ -40,7 +40,8 @@ import { resetDeleteData } from './reducers/groupsListSlice';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { useGroupMembersList } from './hooks/useGroupMembersList';
 import { navigate } from '@utils/navUtils';
-import { MY_GROUPS } from '@constants/screens';
+import { GROUP_FRIENDS, MY_GROUPS } from '@constants/screens';
+import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 
 const PAGE_LIMIT = CountInt.count10;
 export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
@@ -50,6 +51,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
   const [showGroupMembers, setShowGroupMembers] = useState<boolean>(false);
   const [groupDataToDelete, setGroupDataToDelete] = useState<any>(null);
   const dispatch = useDispatch();
+  const { setGroupInfo } = useCreateNewGroup();
   const {
     groupList,
     page,
@@ -101,7 +103,8 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
 
   const swipeableRefs = useRef<{ [key: string]: any }>({});
   const handleEditGroup = (item: GroupProps) => {
-    navigate(MY_GROUPS);
+    setGroupInfo(item);
+    navigate(MY_GROUPS, { screen: GROUP_FRIENDS });
     if (swipeableRefs.current[item.id]) {
       swipeableRefs.current[item.id].reset();
     }
