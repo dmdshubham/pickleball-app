@@ -679,10 +679,19 @@ const GameDetails = () => {
     const formatedTime = convertUTCtoTimezoneTime(timezone, time);
     return formatedTime;
   };
-
-  const filteredAbsoluteOptions = gameDetailsAbsoluteOptions.filter(val =>
-    isEditEnabled ? val : t(val.title) !== BracketBuilderEnum.EDIT,
-  );
+  const filteredAbsoluteOptions = gameDetailsAbsoluteOptions.filter(val => {
+    const title = t(val.title);
+    if (title === BracketBuilderEnum.EDIT && !isEditEnabled) {
+      return false;
+    }
+    if (
+      title === BracketBuilderEnum.DELETE &&
+      !pickupGameData?.is_Delete_enabled
+    ) {
+      return false;
+    }
+    return true; 
+  });
 
   const showAddPlayerButton = isAdminOrganizer;
 
