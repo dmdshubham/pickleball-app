@@ -154,3 +154,4 @@ export const THREE_DAY_SCHEDULE = 'ThreeDaySchedule';
 export const EXPLORE_NEARBY = 'ExploreNearby';
 export const MANAGE_INVITES = 'ManageInvites';
 export const ORGANIZE_PLAY_SETTING = 'OrganizePlaySetting';
+export const SEARCH_USER_FOR_BLOCK = 'SearchUserForBlock';

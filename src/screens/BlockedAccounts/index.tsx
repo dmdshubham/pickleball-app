@@ -1,8 +1,6 @@
-import PlusYellowHeader from '@assets/images/plusYellowHeader';
 import Header from '@components/Header';
 import Text from '@components/Text';
-import globalStyles from '@styles/globalStyles';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
@@ -14,13 +12,13 @@ import RenderUser from './renderUser';
 import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
-import SearchUserForBlock from './SearchUserForBlock';
 import { Color } from '@constants/common';
 import { clearBlockUserState } from '@screens/UserProfile/reducers/blockUserSlice';
 import { clearUnblockUserState } from '@screens/UserProfile/reducers/unblockUserSlice';
 import PlusBlackHeader from '@assets/images/plusBlackHeader';
 import NoDataComponent from '@components/NoDataComponent';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { SEARCH_USER_FOR_BLOCK } from '@constants/screens';
 
 const BlockedList = () => {
   const { t } = useTranslation();
@@ -33,7 +31,6 @@ const BlockedList = () => {
   const [alertFor, setAlertFor] = useState('');
   const [alertModal, setAlertModal] = useState(false);
   const [unblockUserId, setUnblockUserId] = useState(null);
-  const [sheetVisible, setSheetVisible] = useState(false);
   const dispatch = useDispatch();
   useEffect(() => {
     getBlockList();
@@ -59,7 +56,8 @@ const BlockedList = () => {
   };
 
   const handlePlusButton = () => {
-    setSheetVisible(true);
+    navigate(SEARCH_USER_FOR_BLOCK);
+    // setSheetVisible(true);
   };
 
   const blockUser = () => {
@@ -76,7 +74,9 @@ const BlockedList = () => {
         containerStyle={styles.headerContainer}
         rightElement={
           <View style={styles.headerRightView}>
-            <PlusBlackHeader stroke={theme.dark ? Color.chineseBlack : Color.white}/>
+            <PlusBlackHeader
+              stroke={theme.dark ? Color.chineseBlack : Color.white}
+            />
           </View>
         }
         onPressRightText={handlePlusButton}
@@ -121,9 +121,6 @@ const BlockedList = () => {
         blockUser={blockUser}
         titleStyle={styles.alertText}
       />
-      {sheetVisible ? (
-        <SearchUserForBlock setSheetVisible={setSheetVisible} />
-      ) : null}
       <ActivityIndicatorComponent
         style={{
           ...StyleSheet.absoluteFillObject,

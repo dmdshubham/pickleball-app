@@ -81,6 +81,7 @@ import GamePendingInvites from '@screens/HomeFeed/GamePendingInvites';
 import ManageInvites from '@screens/BracketBuilder/Invite/ManageInvites';
 import OrganizePlaySetting from '@screens/BracketBuilder/OrganizePlaySetting';
 import ExistEditPlayer from '@screens/BracketBuilder/ExistEditPlayer';
+import SearchUserForBlock from '@screens/BlockedAccounts/SearchUserForBlock';
 
 const AppStack = createStackNavigator();
 
@@ -201,6 +202,11 @@ const AppNavigator = () => {
       />
       <AppStack.Screen name={screens.HELP_SUPPORT} component={HelpAndSupport} />
       <AppStack.Screen name={screens.BLOCKED_LIST} component={BlockedList} />
+      <AppStack.Screen
+        name={screens.SEARCH_USER_FOR_BLOCK}
+        component={SearchUserForBlock}
+      />
+
       <AppStack.Screen
         name={screens.USER_PROFILE_FOLLOWER_LIST}
         component={UserProfileFollowerList}

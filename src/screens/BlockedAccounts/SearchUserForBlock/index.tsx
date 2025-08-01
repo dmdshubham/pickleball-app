@@ -18,6 +18,7 @@ import RenderUser from '../renderUser';
 import NoDataComponent from '@components/NoDataComponent';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import Text from '@components/Text';
+import { goBack } from '@utils/navUtils';
 
 const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
   const { t } = useTranslation();
@@ -56,7 +57,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
   }, []);
 
   const onPressBlock = (is_friend: boolean) => {
-    setIsFriend(is_friend)
+    setIsFriend(is_friend);
     setAlertFor(t('Labels.contacts.block'));
     setAlertModal(true);
   };
@@ -98,76 +99,72 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
   };
 
   return (
-    <Modal
-      transparent
-      visible={true}
-      animationType="fade"
-      onRequestClose={() => setSheetVisible(false)}>
-      <CommonSafeAreaView>
-        <Header
-          goBack={() => setSheetVisible(false)}
-          title={t('Buttons.BACK')}
-          titleStyle={styles.headerTitle}
-          containerStyle={styles.headerContainer}
-        />
-        <View style={styles.subContainer}>
-          <Text
+    <CommonSafeAreaView>
+      <Header
+        goBack={() => goBack()}
+        title={t('Buttons.BACK')}
+        titleStyle={styles.headerTitle}
+        containerStyle={styles.headerContainer}
+      />
+      <View style={styles.subContainer}>
+        <Text
           content="Labels.myAccount.blockMoreAccountsHeading"
           style={styles.headerStyle}
         />
-          <View style={styles.searchContainer}>
-            <SearchBar
-              searchText={searchText}
-              handleSearch={val => setCurrentSearchText(val)}
-              placeHolder={`${t('Labels.contacts.searchByName')}`}
-              autoFocus={true}
-              isNumberAccept={true}
-              style={styles.searchBox}
-              titleStyle={styles.searchTitle}
-            />
-          </View>
-
-          <FlatList
-            data={others}
-            extraData={others}
-            renderItem={renderContactItem}
-            keyExtractor={item => item?.uuid}
-            contentContainerStyle={styles.listContainer}
-            ItemSeparatorComponent={() => <View style={styles.sepreterView} />}
-            onEndReachedThreshold={0.5}
-            onEndReached={handleLoadMore}
-            ListEmptyComponent={() =>
-              loadingSearch || loading || loadingMore ? null : (
-                <NoDataComponent
-                  noDataText={'Labels.homeFeed.NoUserForBlock'}
-                />
-              )
-            }
-            onMomentumScrollBegin={resetMomentumFlag}
-            style={styles.innerContainer}
-            ListFooterComponent={() =>
-              loadingMore ? <PaginationFooter /> : null
-            }
-          />
-          <AlertModal
-            isSheetVisible={alertModal}
-            setSheetVisible={setAlertModal}
-            alertFor={alertFor}
-            blockUser={blockUser}
-            titleStyle={styles.alertText}
-            subTitle={(alertFor === t('Labels.contacts.block') && isFriend) ? t('Labels.myAccount.userWillUnfriended') : ''}
-          />
-          <ActivityIndicatorComponent
-            style={{
-              ...StyleSheet.absoluteFillObject,
-              backgroundColor: Color.transparentBlack80Percent,
-            }}
-            visible={loading || loadingSearch || loadingMore}
-            withModal={false}
+        <View style={styles.searchContainer}>
+          <SearchBar
+            searchText={searchText}
+            handleSearch={val => setCurrentSearchText(val)}
+            placeHolder={`${t('Labels.contacts.searchByName')}`}
+            autoFocus={true}
+            isNumberAccept={true}
+            style={styles.searchBox}
+            titleStyle={styles.searchTitle}
           />
         </View>
-      </CommonSafeAreaView>
-    </Modal>
+
+        <FlatList
+          data={others}
+          extraData={others}
+          renderItem={renderContactItem}
+          keyExtractor={item => item?.uuid}
+          contentContainerStyle={styles.listContainer}
+          ItemSeparatorComponent={() => <View style={styles.sepreterView} />}
+          onEndReachedThreshold={0.5}
+          onEndReached={handleLoadMore}
+          ListEmptyComponent={() =>
+            loadingSearch || loading || loadingMore ? null : (
+              <NoDataComponent noDataText={'Labels.homeFeed.NoUserForBlock'} />
+            )
+          }
+          onMomentumScrollBegin={resetMomentumFlag}
+          style={styles.innerContainer}
+          ListFooterComponent={() =>
+            loadingMore ? <PaginationFooter /> : null
+          }
+        />
+        <AlertModal
+          isSheetVisible={alertModal}
+          setSheetVisible={setAlertModal}
+          alertFor={alertFor}
+          blockUser={blockUser}
+          titleStyle={styles.alertText}
+          subTitle={
+            alertFor === t('Labels.contacts.block') && isFriend
+              ? t('Labels.myAccount.userWillUnfriended')
+              : ''
+          }
+        />
+        <ActivityIndicatorComponent
+          style={{
+            ...StyleSheet.absoluteFillObject,
+            backgroundColor: Color.transparentBlack80Percent,
+          }}
+          visible={loading || loadingSearch}
+          withModal={false}
+        />
+      </View>
+    </CommonSafeAreaView>
   );
 };
 
