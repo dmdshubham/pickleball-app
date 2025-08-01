@@ -240,6 +240,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
                 : ''
             }
             fontWeight={FontWeight.semiBold}
+            style={styles.width90}
           />
           <TouchableOpacity
             style={styles.popupHeaderCrossIcon}

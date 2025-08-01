@@ -18,7 +18,7 @@ import { StyleSheet } from 'react-native';
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     header: {
-      backgroundColor: theme.colors.courtCardBG,
+      backgroundColor: theme.colors.background,
       height: Height.height80,
       padding: Spacing.xSmall1,
       justifyContent: Alignment.center,
