@@ -517,7 +517,7 @@ const MyGames = () => {
           ) : null}
 
           {selectedTab === BracketBuilderEnum.MY_GAMES ? (
-            <View>
+            <View style={styles.flex1}>
               <View style={styles.checkBox}>
                 <CheckBox
                   content={'Labels.scramble.showOnlyHostedGames'}
@@ -706,8 +706,8 @@ const MyGames = () => {
                     );
                   }}
                   declineInvitedGame={() => {
-                    (setDeclineInvitedGameId(item?.uuid),
-                      setShowDeclineModal(true));
+                    setDeclineInvitedGameId(item?.uuid),
+                      setShowDeclineModal(true);
                   }}
                   onPressInviteCard={() =>
                     onPressInviteCard(
