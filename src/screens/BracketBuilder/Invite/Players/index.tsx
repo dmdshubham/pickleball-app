@@ -264,7 +264,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
   }, [data]);
 
   const handleCheckBoxToggle = (uuid: string) => {
-    setIsChanged(false);
+    setIsChanged(true);
     setSelectedPlayers(
       prev =>
         prev.includes(uuid)
