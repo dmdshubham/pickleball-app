@@ -866,6 +866,7 @@ const GameDetails = () => {
                                 heading: '',
                                 tierId: CountInt.count1, // Tier id 1
                                 gameId: pickupGameInfo?.uuid,
+                                routeFrom: screens.GAME_DETAILS,
                               });
                             }
                           }}
