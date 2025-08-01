@@ -31,6 +31,9 @@ export async function presentPaywall(
     case PAYWALL_OFFERINGS.BANNER_ADS:
       selectedOffering = offerings.all?.banner_ads;
       break;
+    case PAYWALL_OFFERINGS.PLAYOFFS:
+      selectedOffering = offerings.all?.playoffs;
+      break;
     case PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES:
       selectedOffering = offerings.all?.annual;
       break;

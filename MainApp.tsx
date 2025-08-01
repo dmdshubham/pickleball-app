@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { Platform } from 'react-native';
+import {
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
+import { Platform, StatusBar, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { SendbirdUIKitContainer } from '@sendbird/uikit-react-native';
 import Config from 'react-native-config';
@@ -15,7 +17,7 @@ import { firebaseConfig } from './firebaseConfig';
 import LightUIKitTheme from './src/screens/Chats/theme/LightUIKitTheme';
 import { initializeSDKs } from './src/config/sdkManager';
 import { unregisterAdjust } from './src/analytics/analytics';
-import { ChatEnum } from './src/constants/common';
+import { ChatEnum, Color, Dimension } from './src/constants/common';
 import { navigate } from './src/utils/navUtils';
 import * as screens from './src/constants/screens';
 import { ToastProvider } from './src/utils/toastProvider';
@@ -37,6 +39,7 @@ const MainApp = () => {
 
   const { updateLocationPermission } = useLocationPermission();
   const appState = useAppState();
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     const loadStoredPreferences = async () => {
@@ -58,7 +61,6 @@ const MainApp = () => {
   }, [setThemeMode]);
 
   useEffect(() => {
-    console.log('userData?.uuid', userData?.uuid);
     firebase.initializeApp(firebaseConfig);
     initializeSDKs(userData);
 
@@ -115,18 +117,25 @@ const MainApp = () => {
   };
 
   return (
-    <SendbirdUIKitContainer
-      appId={`${Config.APP_ID}`}
-      chatOptions={{ localCacheStorage: mmkv }}
-      platformServices={platformServices}
-      userProfile={{ onCreateChannel: handleCreateChannel }}
-      styles={{ theme: LightUIKitTheme }}>  
+    <View style={{ 
+      flex: Dimension.xxxxSmall2, 
+      paddingTop: insets.top, 
+      backgroundColor: Color.white
+    }}>
+      <StatusBar translucent/>
+      <SendbirdUIKitContainer
+        appId={`${Config.APP_ID}`}
+        chatOptions={{ localCacheStorage: mmkv }}
+        platformServices={platformServices}
+        userProfile={{ onCreateChannel: handleCreateChannel }}
+        styles={{ theme: LightUIKitTheme }}>
         <PersistGate loading={null} persistor={persistor}>
           <ToastProvider>
             <RootNavigator />
           </ToastProvider>
         </PersistGate>
-    </SendbirdUIKitContainer>
+      </SendbirdUIKitContainer>
+    </View>
   );
 };
 
