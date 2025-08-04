@@ -5,12 +5,16 @@ import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { isHomeFeedAd, isNewsFeedAd } from '@utils/commonUtils';
 
+export interface AdvertiseParams {
+  zoneId: number;
+  place: number;
+}
 // Async thunk for handling user login
 export const getAdvertise = createAsyncThunk(
   `${SliceNames.advertise}/getAdvertise`,
-  async (zoneId, { rejectWithValue }) => {
+  async (params: AdvertiseParams, { rejectWithValue }) => {
     try {
-      const response = await getAdvertiseApi(zoneId);
+      const response = await getAdvertiseApi(params);
       return response; // Adjust according to your API response structure
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_ADVERTISE);

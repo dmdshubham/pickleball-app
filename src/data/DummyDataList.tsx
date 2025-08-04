@@ -1980,30 +1980,57 @@ export const SuffixList = [
 ];
 export const statusList = [
   {
-    id: 'Playing',
+    id: 'playing',
     label: 'Playing',
     isSelected: false,
     description: '',
   },
   {
-    id: 'Not Playing',
+    id: 'NotPlaying',
     label: 'Not Playing',
     isSelected: false,
     description: '',
   },
   {
-    id: 'Waitlist',
+    id: 'Waitlisted',
     label: 'Waitlist',
     isSelected: false,
     description: '',
   },
   {
-    id: 'No Reply',
+    id: 'Pending',
     label: 'No Reply',
     isSelected: false,
     description: '',
   },
 ];
+export const gameCompletedStatusList = [
+  {
+    id: 'playing',
+    label: 'Played',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'NotPlaying',
+    label: 'Not Played',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'Waitlisted',
+    label: 'Waitlisted',
+    isSelected: false,
+    description: '',
+  },
+  {
+    id: 'Pending',
+    label: 'Not Replied',
+    isSelected: false,
+    description: '',
+  },
+];
+
 export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
 
 export const tabsForCourtInfo = [

@@ -132,6 +132,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
     },
+    groupItemsContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      width: Percentages.percent80,
+    },
     avatar: {
       width: Width.width32,
       height: Height.height32,
@@ -184,5 +189,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     flexFull: {
       flex: Dimension.xxxxSmall2,
+    },
+    width90: {
+      width: Percentages.percent90,
     },
   });

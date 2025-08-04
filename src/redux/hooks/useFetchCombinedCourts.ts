@@ -25,7 +25,9 @@ export const useFetchCombinedCourts = () => {
     }
 
     try {
-      if (currentPage === CountInt.count1) setLoading(true);
+      if (currentPage === CountInt.count1) {
+        setLoading(true);
+      }
       const params = { county, lat, long, willing_to_travel_miles };
       const data = await getCombinedCourts(params, currentPage);
       const validatedData = validationDataLocations(data);

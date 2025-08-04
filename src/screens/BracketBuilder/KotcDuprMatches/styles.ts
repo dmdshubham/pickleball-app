@@ -36,9 +36,21 @@ export const createKotcMatchesStyles = (
       color: theme.colors.text,
       lineHeight: Spacing.large2,
     },
+    removePlayerButton: {
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.primary,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      paddingHorizontal: Spacing.medium3,
+      borderRadius: Spacing.large3,
+      paddingVertical: Spacing.small2,
+      alignSelf: Alignment.flex_end,
+      marginTop: Spacing.large2,
+      marginLeft: Spacing.small4,
+    },
     container: {
       flex: Spacing.xSmall1,
-      marginTop: Spacing.xLarge2,
+      paddingTop: Spacing.large3,
       flexGrow: Flex.flex1,
     },
     startMatchContainer: {
@@ -67,7 +79,7 @@ export const createKotcMatchesStyles = (
     },
     roundsRow: {
       flexDirection: FlexDirection.row,
-      marginTop: Spacing.xLarge2,
+      marginTop: Spacing.large3,
     },
     roundText: {
       fontFamily: Fonts.workSansMedium,
@@ -113,7 +125,6 @@ export const createKotcMatchesStyles = (
       paddingBottom: rh(Spacing.large4),
       paddingTop: Spacing.large3,
     },
-
     indicatorBackground: {
       backgroundColor: theme.colors.background,
     },
@@ -186,5 +197,24 @@ export const createKotcMatchesStyles = (
     inPlayerStyle: {
       borderWidth: BorderWidth.small1,
       borderColor: Color.deepGreen,
+    },
+    removePlayerRowContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      marginBottom: Spacing.medium4,
+    },
+    removePlayerTextStyle: {
+      marginBottom: Spacing.large3,
+      fontSize: FontSizes.fontMedium5,
+      fontFamily: Fonts.workSansSemiBold,
+    },
+    playerNameTextStyle: {
+      width: Percentages.percent80,
+    },
+    buttonRowContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.flex_end,
     },
   });

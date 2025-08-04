@@ -426,6 +426,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
                     />
                   }
                   hideDistance={hideDistance}
+                  onChangeFilters={setIsVisibleGamesNear}
                 />
               </View>
             ) : (

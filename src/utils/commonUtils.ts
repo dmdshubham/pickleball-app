@@ -42,6 +42,7 @@ import {
   ToastEnumType,
   Durations,
   TimeInSeconds,
+  AdFullWidthWithPadding,
 } from '@constants/common';
 import {
   AlertBoxProps,
@@ -86,7 +87,7 @@ if (isAndroid) {
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
-const deviceTimeZone = moment.tz.guess();
+const deviceTimeZone = moment?.tz?.guess() ?? '';
 
 export const dayAbbreviations = {
   monday: 'Mon',
@@ -223,7 +224,8 @@ export const profilePicUtil = path => {
 export const getCourtAvailabilityMessage = (court: Court) => {
   const currentDay = getCurrentDay();
   const availability = court.courts_availabilities?.find(
-    availability => availability.day.toLowerCase() === currentDay.toLowerCase(),
+    availability =>
+      availability?.day?.toLowerCase() === currentDay?.toLowerCase(),
   );
 
   if (availability) {
@@ -273,7 +275,6 @@ export const calculateDistance = (
   const distance = R * c; // Distance in kilometers
   return distance.toFixed(2); // Returning the distance rounded to two decimal places
 };
-
 export const checkValidField = ({
   emailVal,
   setEmailError,
@@ -307,66 +308,96 @@ export const checkValidField = ({
       ToastEnumType.modal,
     );
   };
-  switch (true) {
-    case emailVal?.trim() === '':
-      setEmailError('InputFieldError.EMPTY_EMAIL_ERROR');
+
+  const checkField = (
+    condition: boolean,
+    setError: (msg: string) => void,
+    message: string,
+  ) => {
+    if (condition) {
+      setError(message);
       completeAllFields();
-      break;
-    case !isEmailValid(emailVal):
-      setEmailError('InputFieldError.VALID_EMAIL');
-      completeAllFields();
-      break;
-    case firstNameVal?.trim() === '':
-      setFirstNameError('InputFieldError.EMPTY_NAME');
-      completeAllFields();
-      break;
-    case firstNameVal?.length < CountInt.count3:
-      setFirstNameError('InputFieldError.VALID_FIRST_NAME');
-      completeAllFields();
-      break;
-    case lastNameVal?.trim() === '':
-      setLastNameError('InputFieldError.EMPTY_SURNAME');
-      completeAllFields();
-      break;
-    case lastNameVal?.length < CountInt.count3:
-      setLastNameError('InputFieldError.VALID_LAST_NAME');
-      completeAllFields();
-      break;
-    case phoneVal?.trim() === '':
-      setPhoneError('InputFieldError.EMPTY_PHONE_ERROR');
-      completeAllFields();
-      break;
-    case genderVal?.trim() === '':
-      setGenderError('InputFieldError.EMPTY_GENDER_ERROR');
-      completeAllFields();
-      break;
-    case birthdateVal?.trim() === '':
-      setBirthdateError('InputFieldError.EMPTY_BIRTHDAY_ERROR');
-      completeAllFields();
-      break;
-    case timezoneVal?.trim() === '':
-      setTimezoneError('InputFieldError.EMPTY_TIMEZONE_ERROR');
-      completeAllFields();
-      break;
-    case countyVal?.trim() === '':
-      setCountyError('InputFieldError.EMPTY_COUNTRY_ERROR');
-      completeAllFields();
-      break;
-    case stateVal?.trim() === '':
-      setStateError('InputFieldError.EMPTY_STATE_ERROR');
-      completeAllFields();
-      break;
-    case zipVal?.trim() === '':
-      setZipError('InputFieldError.EMPTY_ZIP_ERROR');
-      completeAllFields();
-      break;
-    case selfRatingVal?.trim() === '':
-      setselfRatingError('InputFieldError.EMPTY_SELF_RATING');
-      completeAllFields();
-      break;
-    default:
-      updateUserDetails();
+      return true;
+    }
+    return false;
+  };
+
+  if (
+    checkField(
+      emailVal?.trim() === '',
+      setEmailError,
+      'InputFieldError.EMPTY_EMAIL_ERROR',
+    ) ||
+    checkField(
+      !isEmailValid(emailVal),
+      setEmailError,
+      'InputFieldError.VALID_EMAIL',
+    ) ||
+    checkField(
+      firstNameVal?.trim() === '',
+      setFirstNameError,
+      'InputFieldError.EMPTY_NAME',
+    ) ||
+    checkField(
+      firstNameVal?.length < CountInt.count3,
+      setFirstNameError,
+      'InputFieldError.VALID_FIRST_NAME',
+    ) ||
+    checkField(
+      lastNameVal?.trim() === '',
+      setLastNameError,
+      'InputFieldError.EMPTY_SURNAME',
+    ) ||
+    checkField(
+      lastNameVal?.length < CountInt.count3,
+      setLastNameError,
+      'InputFieldError.VALID_LAST_NAME',
+    ) ||
+    checkField(
+      phoneVal?.trim() === '',
+      setPhoneError,
+      'InputFieldError.EMPTY_PHONE_ERROR',
+    ) ||
+    checkField(
+      genderVal?.trim() === '',
+      setGenderError,
+      'InputFieldError.EMPTY_GENDER_ERROR',
+    ) ||
+    checkField(
+      birthdateVal?.trim() === '',
+      setBirthdateError,
+      'InputFieldError.EMPTY_BIRTHDAY_ERROR',
+    ) ||
+    checkField(
+      timezoneVal?.trim() === '',
+      setTimezoneError,
+      'InputFieldError.EMPTY_TIMEZONE_ERROR',
+    ) ||
+    checkField(
+      countyVal?.trim() === '',
+      setCountyError,
+      'InputFieldError.EMPTY_COUNTRY_ERROR',
+    ) ||
+    checkField(
+      stateVal?.trim() === '',
+      setStateError,
+      'InputFieldError.EMPTY_STATE_ERROR',
+    ) ||
+    checkField(
+      zipVal?.trim() === '',
+      setZipError,
+      'InputFieldError.EMPTY_ZIP_ERROR',
+    ) ||
+    checkField(
+      selfRatingVal?.trim() === '',
+      setselfRatingError,
+      'InputFieldError.EMPTY_SELF_RATING',
+    )
+  ) {
+    return;
   }
+
+  updateUserDetails();
 };
 
 export const alertBox = ({
@@ -811,7 +842,7 @@ export const checkIsLoginUser = (id: string) => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
-  if (userData?.uuid.toLowerCase() === id.toLowerCase()) {
+  if (userData?.uuid?.toLowerCase() === id?.toLowerCase()) {
     return true;
   } else {
     return false;
@@ -1103,7 +1134,9 @@ export function decodeJWTPayload(
   }
 }
 
-export const fixUserDuprRating = (rating: number | string | undefined | null) => {
+export const fixUserDuprRating = (
+  rating: number | string | undefined | null,
+) => {
   const numRating = Number(rating);
   if (
     rating === undefined ||
@@ -1211,7 +1244,7 @@ export const convertTo24HourFormat = (time12h: string | null): string => {
     return '00:00';
   }
 
-  const [timePart, modifier] = time12h.toLowerCase().split(' ');
+  const [timePart, modifier] = time12h?.toLowerCase().split(' ');
   let [hours, minutes] = timePart.split(':').map(num => parseInt(num, 10));
 
   if (modifier === 'pm' && hours < 12) {
@@ -1318,21 +1351,20 @@ export const isDateFuture = (date: string) => {
   const today = new Date();
   const oneYearLater = new Date();
 
-  selectedDate.setHours(
+  selectedDate.setUTCHours(
     CountInt.count0,
     CountInt.count0,
     CountInt.count0,
     CountInt.count0,
   );
-  today.setHours(
+  today.setUTCHours(
     CountInt.count0,
     CountInt.count0,
     CountInt.count0,
     CountInt.count0,
   );
-
-  oneYearLater.setFullYear(today.getFullYear() + 1);
-  oneYearLater.setHours(
+  oneYearLater.setFullYear(today.getUTCFullYear() + CountInt.count1);
+  oneYearLater.setUTCHours(
     CountInt.count0,
     CountInt.count0,
     CountInt.count0,
@@ -1375,4 +1407,11 @@ export const convertUTCtoTimezoneTime = (timezone: any, time: string) => {
 
 export const getTimeInCurrentTimeZone = (timeUtc?: string) => {
   return moment(timeUtc).tz(moment.tz.guess()).format(DateFormat.H_MM_A_Z);
+};
+
+export const calculateAdHeight = (dimension: {
+  height: number;
+  width: number;
+}) => {
+  return dimension.height * (AdFullWidthWithPadding / dimension.width);
 };

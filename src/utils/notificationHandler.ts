@@ -88,7 +88,7 @@ export const handleNavigationFromData = data => {
   const channelUrl = sendbirdData?.channel?.channel_url;
   const eventType = Number(data?.event_type);
   const gameId = data?.game_id;
-  const allowedGameEventTypes = [1, 2, 3, 6, 7, 9];
+  const allowedGameEventTypes = [1, 2, 3, 6];
 
   if (allowedGameEventTypes.includes(eventType) && gameId) {
     navigate(GAME_DETAILS, {
@@ -101,9 +101,19 @@ export const handleNavigationFromData = data => {
     navigate(screen.USER_PROFILE_NAVIGATOR, { screen: REQUEST_LIST });
   } else if (eventType === 5) {
     navigate(screen.USER_PROFILE_NAVIGATOR, { screen: FRIENDS });
-  } else if (channelUrl) {
+  }  else if (eventType === 7) {
+     navigate(screen.MY_GAMES);
+  } else if (eventType === 9) {
+      navigate(screen.PICKUP_CREATED_GAMES, {
+        gameId,
+        isOrganiser: data?.is_organizer === 'true' || data?.is_organizer === true,
+        gameFormatId: data?.game_format_id,
+        gameDayId: data?.game_day_id || '',
+    });
+  }else if (channelUrl) {
     navigate(screen.GROUP_CHANNEL, { channelUrl: channelUrl });
-  } else {
+  }
+   else {
     navigate(NOTIFICATIONS);
   }
 };

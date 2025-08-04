@@ -186,13 +186,13 @@ export const getTierGroupListApi = async (params: InvitedListParams) => {
   const response = await getData(getTierGroupList(params));
   return response;
 };
-export const getGroupMemberListApi = async (params:GroupMemberListParams) => {
-  const response = await getData(`${GROUP_ENDPOINT}/${params?.groupId}`,);
+export const getGroupMemberListApi = async (params: GroupMemberListParams) => {
+  const response = await getData(`${GROUP_ENDPOINT}/${params?.groupId}`);
   return response;
 };
 export const removeGroupApi = async (params: any) => {
   const response = await deleteData(
-    `${API_ENDPOINTS.GET_TIERS}/${params.tierId}/groups/${params.groupId}`,
+    `${API_ENDPOINTS.GET_TIERS}/${params.tierId}/game/${params?.gameId}/groups/${params.groupId}`,
   );
   return response;
 };

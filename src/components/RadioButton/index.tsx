@@ -50,19 +50,18 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
   reverse = false,
   textStyle = {},
 }) => {
-  const [radioData, setRadioData] = useState<RadioButtonData[]>(
-    data.map(item => ({ ...item, isSelected: item.isSelected || false })),
-  );
+  
+  const [radioData, setRadioData] = useState<RadioButtonData[]>([]);
 
   useEffect(() => {
-    if (selected?.type) {
-      const updatedData = radioData?.map(item => ({
+    if (data?.length) {
+      const initial = data.map(item => ({
         ...item,
         isSelected: item.id === selected.type ? true : false,
       }));
-      setRadioData(updatedData);
+      setRadioData(initial);
     }
-  }, [selected]);
+  }, [data]);
 
   useEffect(() => {
     if (selected.isClub !== undefined) {

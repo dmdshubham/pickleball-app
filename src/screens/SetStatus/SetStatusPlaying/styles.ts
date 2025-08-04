@@ -96,8 +96,6 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.xxSmall,
   },
   loadingView: {
-    height: Percentages.hundred,
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
+    top: Spacing.xxxxLarge2,
   },
 });

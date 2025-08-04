@@ -44,8 +44,8 @@ export const createFinalStandingStyles = (
       textAlign: Alignment.center,
     },
     borderStyle: {
-      borderBottomWidth: BorderWidth.small1,
-      borderRightWidth: BorderWidth.small1,
+      borderBottomWidth: BorderWidth.extraSmall2,
+      borderRightWidth: BorderWidth.extraSmall2,
       borderColor: Color.textLight,
     },
     playerNameWrapper: {
@@ -83,6 +83,7 @@ export const createFinalStandingStyles = (
       alignItems: Alignment.center,
       minWidth: rw(Dimension.xSmall3),
       paddingHorizontal: Spacing.medium2,
+      height: Spacing.xxxxLarge2,
     },
     playerDoublesProfileImage: {
       height: Dimension.xSmall1,

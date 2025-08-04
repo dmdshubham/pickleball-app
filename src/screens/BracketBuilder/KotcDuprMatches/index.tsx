@@ -29,7 +29,6 @@ import {
 } from '@constants/common';
 import Text from '@components/Text';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { createKotcMatchesStyles } from './styles';
 import RefreshIcon from '@assets/images/refreshIcon';
 import {
@@ -43,7 +42,7 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import SubPlayerModal from '@screens/BracketBuilder/components/SubPlayerModal';
 import PlayerSearchModal from '@screens/BracketBuilder/components/PlayerSearchModal';
 import PlayerStatusBadge from '@screens/BracketBuilder/components/PlayerStatusBadge';
-import { formatNumber, rf } from '@utils/commonUtils';
+import { formatNumber } from '@utils/commonUtils';
 import EditableScoreCard from '@screens/BracketBuilder/components/EditableScoreCard';
 import {
   BracketBuilderEnum,
@@ -76,6 +75,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import {
   KotcDuprBenchPlayerProps,
   KotcDuprPoolItemProps,
+  RemovePlayerInfoProps,
   UpdatedMatchesType,
 } from '../../../types/common';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
@@ -89,6 +89,8 @@ import { OptOutBodyDataType, OptOutBodyTypes } from '../BracketPools/types';
 import useOptOutPlayerPool from '@redux/hooks/useOptOutPlayerPool';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import globalStyles from '@styles/globalStyles';
+import RemovePlayerModal from './components/RemovePlayerModal';
 
 export interface GameCardItemProps {
   item: UpdatedMatchesType;
@@ -124,6 +126,7 @@ const KotcDuprMatches = ({
     kotcDuprMatches,
     setCurrentRoundIndex,
     currentRoundIndex,
+    fetchPickupGameRemovePlayerList,
   } = usePickupGames();
 
   const { t } = useTranslation();
@@ -178,11 +181,20 @@ const KotcDuprMatches = ({
   const [benchPlayerArray, setBenchPlayerArray] = useState<
     KotcDuprBenchPlayerProps[]
   >([]);
+  const [showRemovePlayerModal, setShowRemovePlayerModal] =
+    useState<boolean>(false);
+  const [removePlayerList, setRemovePlayerList] = useState<
+    RemovePlayerInfoProps[]
+  >([]);
+  const [originalPlayerList, setOriginalPlayerList] = useState<
+    RemovePlayerInfoProps[]
+  >([]);
 
   useFocusEffect(
     useCallback(() => {
       if (gameId && gameDayId) {
         getGameDayDetails(gameId, gameDayId);
+        _handlePickupGameRemovePlayerList(gameDayId);
       }
     }, [gameId, gameDayId]),
   );
@@ -230,6 +242,26 @@ const KotcDuprMatches = ({
         fetchKotcDuprMatches(gameDayData?.UUID, true);
       }
     }, [matchesPools?.pools, gameDayData?.Status]),
+  );
+
+  const _handlePickupGameRemovePlayerList = useCallback(
+    (game_day_id: string) => {
+      dispatch(fetchPickupGameRemovePlayerList(game_day_id))
+        .then(playerRes => {
+          if (playerRes.meta.requestStatus === Status.FULLFILLED) {
+            setRemovePlayerList(
+              playerRes.payload?.results
+                ?.system_teams as RemovePlayerInfoProps[],
+            );
+            setOriginalPlayerList(
+              playerRes.payload?.results
+                ?.system_teams as RemovePlayerInfoProps[],
+            );
+          }
+        })
+        .finally(() => {});
+    },
+    [dispatch],
   );
 
   const roundMatches = useMemo(() => {
@@ -673,6 +705,15 @@ const KotcDuprMatches = ({
     gameDayData?.Status !== PickupGameStatusType.GameComplete &&
     isOrganizer;
 
+  const isShowRemovePlayer =
+    isOrganizer && gameDayData?.Status !== PickupGameStatusType.GameComplete;
+
+  const isAllScoresEmpty = updateCurrentMatchesData.every(match => {
+    return Object.values(match.scores).every(
+      score => score === CountInt.count0,
+    );
+  });
+
   const benchRenderItem = ({
     item,
     getIndex,
@@ -711,7 +752,9 @@ const KotcDuprMatches = ({
               }
               style={styles.userNameStyle}
             />
-            {gameDayData?.Status !== PickupGameStatusType.GameComplete &&
+            {!item?.is_opt_out &&
+              isAllScoresEmpty &&
+              gameDayData?.Status !== PickupGameStatusType.GameComplete &&
               matchesTabs?.length - CountInt.count1 === currentRoundIndex && (
                 <TouchableOpacity
                   activeOpacity={Opacity.opacity7}
@@ -774,8 +817,35 @@ const KotcDuprMatches = ({
     [dispatch],
   );
 
+  const updateRemovePlayerData = (item: RemovePlayerInfoProps) => {
+    let updateData = removePlayerList.map(val =>
+      val.player_one_uuid === item.player_one_uuid
+        ? { ...val, is_opt_out: item?.is_opt_out ? false : true }
+        : val,
+    );
+    setRemovePlayerList(updateData);
+  };
+
+  const _handleRemovePlayerSaveButton = useCallback(() => {
+    let paramData = {
+      game_day_id: gameDayId,
+      teams: removePlayerList
+        .filter(player => {
+          const original = originalPlayerList.find(
+            p => p.player_one_uuid === player.player_one_uuid,
+          );
+          return original && original.is_opt_out !== player.is_opt_out; // only if flipped
+        })
+        .map(player => ({
+          team_id: player.uuid,
+          is_opt_out: player.is_opt_out,
+        })),
+    };
+    _handleOptOutBenchPlayer(paramData);
+  }, [dispatch, removePlayerList, originalPlayerList]);
+
   return (
-    <CommonSafeAreaView>
+    <View style={globalStyles.flex1}>
       {loading || isLoading || gameDayLoading || kotcDuprLoading ? (
         <ActivityIndicatorComponent
           style={styles.indicatorBackground}
@@ -828,25 +898,38 @@ const KotcDuprMatches = ({
                           </TouchableOpacity>
                         </View>
                       )}
-
-                    {isShowBackToRound && (
-                      <TouchableOpacity
-                        onPress={() => setBackToRoundModal(true)}
-                        style={[
-                          styles.startOverContainer,
-                          styles.backRoundButton,
-                        ]}>
-                        <Text
-                          content={t('Labels.brackets.backRound', {
-                            previousRound:
-                              matchesTabs?.length - CountInt.count1,
-                          })}
-                          fontFamily={Fonts.workSansMedium}
-                          fontSize={FontSizes.fontMedium1}
-                          style={styles.startOverText}
-                        />
-                      </TouchableOpacity>
-                    )}
+                    <View style={styles.buttonRowContainer}>
+                      {isShowBackToRound && (
+                        <TouchableOpacity
+                          onPress={() => setBackToRoundModal(true)}
+                          style={[
+                            styles.startOverContainer,
+                            styles.backRoundButton,
+                          ]}>
+                          <Text
+                            content={t('Labels.brackets.backRound', {
+                              previousRound:
+                                matchesTabs?.length - CountInt.count1,
+                            })}
+                            fontFamily={Fonts.workSansMedium}
+                            fontSize={FontSizes.fontMedium1}
+                            style={styles.startOverText}
+                          />
+                        </TouchableOpacity>
+                      )}
+                      {isShowRemovePlayer && isAllScoresEmpty && (
+                        <TouchableOpacity
+                          onPress={() => setShowRemovePlayerModal(true)}
+                          style={styles.removePlayerButton}>
+                          <Text
+                            content={'Buttons.REMOVE_PLAYER'}
+                            fontFamily={Fonts.workSansMedium}
+                            fontSize={FontSizes.fontMedium1}
+                            style={styles.startOverText}
+                          />
+                        </TouchableOpacity>
+                      )}
+                    </View>
 
                     {matchesTabs && (
                       <View style={styles.roundHeaderContainer}>
@@ -1111,9 +1194,12 @@ const KotcDuprMatches = ({
           setTimeout(() => {
             if (optOutPlayerInfo && gameDayId) {
               const data = {
-                user_id: optOutPlayerInfo?.id,
-                pool_id: optOutPlayerInfo?.poolId,
-                team_id: optOutPlayerInfo?.teamId,
+                teams: [
+                  {
+                    team_id: optOutPlayerInfo?.teamId,
+                    is_opt_out: true,
+                  },
+                ],
                 game_day_id: gameDayId,
               };
               _handleOptOutBenchPlayer(data);
@@ -1125,7 +1211,23 @@ const KotcDuprMatches = ({
           setOptOutPlayerInfo(null);
         }}
       />
-    </CommonSafeAreaView>
+      <RemovePlayerModal
+        showBlurBackground
+        onRequestClose={() => setShowRemovePlayerModal(false)}
+        isVisible={showRemovePlayerModal}
+        data={removePlayerList}
+        onPressCancelButton={() => setShowRemovePlayerModal(false)}
+        onPressSaveButton={() => {
+          setShowRemovePlayerModal(false);
+          setTimeout(() => {
+            _handleRemovePlayerSaveButton();
+          }, Timeout.timeout150);
+        }}
+        onPressToggle={toggleVal => {
+          updateRemovePlayerData(toggleVal);
+        }}
+      />
+    </View>
   );
 };
 

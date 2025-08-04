@@ -47,6 +47,7 @@ const InviteList: React.FC<InviteListProps> = ({
   heading,
   tierId,
   deleteData,
+  gameId,
 }) => {
   const {
     invitedList,
@@ -66,6 +67,7 @@ const InviteList: React.FC<InviteListProps> = ({
         page: CountInt.count1,
         limit: PAGE_LIMIT,
         id: tierId,
+        gameId: gameId,
       });
       return () => {
         clearInvitedData();
@@ -90,6 +92,7 @@ const InviteList: React.FC<InviteListProps> = ({
     const params = {
       memberId: memberId,
       tierId: heading ? heading.match(/\d+/)?.[0] : tierId,
+      gameId: gameId,
     };
 
     dispatch(deleteMember(params));
@@ -241,6 +244,7 @@ const InviteList: React.FC<InviteListProps> = ({
                 page: page,
                 limit: PAGE_LIMIT,
                 id: tierId,
+                gameId: gameId,
               })
             : null
         }

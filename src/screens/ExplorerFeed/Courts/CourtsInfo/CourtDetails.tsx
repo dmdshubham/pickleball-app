@@ -334,7 +334,7 @@ const CourtDetail = ({
   );
 
   return (
-    <CommonSafeAreaView>
+    <>
       <ScrollView style={styles.container}>
         {courtDetails?.photos_videos?.[0]?.photo_link && (
           <ImageBackground
@@ -497,7 +497,7 @@ const CourtDetail = ({
           {renderAmenitiesSection()}
         </View>
       </ScrollView>
-    </CommonSafeAreaView>
+    </>
   );
 };
 

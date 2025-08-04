@@ -5,5 +5,5 @@ export interface AdViewProps {
     width?: number,
     imageStyle?: object,
     adRef?: React.RefObject<any>
-    zoneId?: number
+    zoneId: number
 }

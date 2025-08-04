@@ -66,7 +66,8 @@ export const LightTheme = {
     pendingCardBackground: Color.whiteSmoke,
     errorBorderColor: Color.red,
     scoreAchieve: Color.greenPrimary,
-    textBackground: Color.utilGray
+    textBackground: Color.utilGray,
+    toastBackground: Color.white,
   },
 };
 
@@ -130,6 +131,7 @@ export const DarkTheme = {
     pendingCardBackground: Color.chineseBlack,
     errorBorderColor: Color.red,
     scoreAchieve: Color.arcticLime,
-    textBackground: Color.greyDark
+    textBackground: Color.greyDark,
+    toastBackground: Color.borderColor,
   },
 };

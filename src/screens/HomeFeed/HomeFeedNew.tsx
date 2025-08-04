@@ -30,7 +30,13 @@ import GameList from './UpcomingGames';
 import MyHostedGames from './MyHostedGames';
 import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
-import { CountInt, pickupGameViewType, Timeout } from '@constants/common';
+import {
+  CountInt,
+  HomeAdZoneId,
+  NewsAdZoneId,
+  pickupGameViewType,
+  Timeout,
+} from '@constants/common';
 import Header from '@components/Header';
 import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
 import useUpcomingGame from './NewsTab/hooks/useUpcomingGame';
@@ -42,6 +48,7 @@ import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import AdView from '@components/AdView';
 import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
+import { useNetInfo } from '@react-native-community/netinfo';
 
 const HomeFeedNew = () => {
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
@@ -71,6 +78,7 @@ const HomeFeedNew = () => {
   const userProps = useUserTrackingProps();
   const { fetchMyGames, myPickupGames, loading } = useGetMyPickupGames(false);
   const { fetchPickupInvitations, invitedList } = usePickupInvites();
+  const netInfo = useNetInfo();
 
   const upcomingPickupParams = {
     page: CountInt.count1,
@@ -82,24 +90,28 @@ const HomeFeedNew = () => {
   const { hostedGamesData } = useSelector(
     (state: RootState) => state?.reducer?.hostedGamesSlice,
   );
+
   useEffect(() => {
-    clearScheduleData();
-    if (!isGuestLogin && isFocused) {
-      getStatus();
-      getData();
-      getPickupUpcomingGameData(upcomingPickupParams);
-      fetchMyGames(
-        CountInt.count1,
-        BracketBuilderEnum.ACTIVE,
-        myPickupGames ? false : true,
-      ); // If myPickupGames is already fetched, do not show loader
-      fetchPickupInvitations(CountInt.count1, CountInt.count10);
-      getUserDetailAPI();
-    }
-  }, [isFocused]);
-  useEffect(() => {
+  const fetchInitialData = () => {
     dispatch(getHostedGames());
-  }, [isFocused]);
+    getStatus();
+    getData();
+    getPickupUpcomingGameData(upcomingPickupParams);
+
+    const shouldShowLoader = !myPickupGames; // If myPickupGames is already fetched, do not show loader
+    fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE, shouldShowLoader);
+    
+    fetchPickupInvitations(CountInt.count1, CountInt.count10);
+    getUserDetailAPI();
+  };
+
+  clearScheduleData();
+
+  if (netInfo?.isConnected && !isGuestLogin && isFocused) {
+    const timeoutId = setTimeout(fetchInitialData, Timeout.timeout1Sec);
+    return () => clearTimeout(timeoutId);
+  }
+}, [isFocused, netInfo?.isConnected]);
 
   useEffect(() => {
     setUserStatus(getStatusNameById(status));
@@ -224,10 +236,15 @@ const HomeFeedNew = () => {
         <FreeGameView />
         <GameList />
         <MyHostedGames hostedGamesData={hostedGamesData} loading={loading} />
-        <AdView imageStyle={globalStyles.homeBannerAd} />
+        {!loading ? (
+          <AdView
+            imageStyle={globalStyles.homeBannerAd}
+            zoneId={HomeAdZoneId}
+          />
+        ) : null}
         <AdvertiseView />
         <GamePendingInvites invitedList={invitedList} />
-        <AdView imageStyle={globalStyles.newsStripAd} />
+        <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
         <View style={styles.bottomView} />
       </View>
     );
@@ -255,14 +272,20 @@ const HomeFeedNew = () => {
       default:
         return (
           <View>
-            <TopBar
-              title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
-              bellIconPress={_handleBellPress}
-              availabilityText={userStatus}
-              navigateToMyAccount={navigateMyAccount}
-              imageUrl={userData?.profile_image}
-              handleChatPress={_handleChatPress}
-            />
+            {selectedTab === HomeFeedTabs.DEALS ||
+            selectedTab === HomeFeedTabs.NEWS ||
+            selectedTab === HomeFeedTabs.EVENTS ? null : (
+              <TopBar
+                title={
+                  !isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'
+                }
+                bellIconPress={_handleBellPress}
+                availabilityText={userStatus}
+                navigateToMyAccount={navigateMyAccount}
+                imageUrl={userData?.profile_image}
+                handleChatPress={_handleChatPress}
+              />
+            )}
             <ScrollView
               style={globalStyles.flexGrow}
               showsVerticalScrollIndicator={false}

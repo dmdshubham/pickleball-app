@@ -1,4 +1,4 @@
-import { ScrollView, View } from 'react-native';
+import { ActivityIndicator, ScrollView, View } from 'react-native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
@@ -9,6 +9,7 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  Durations,
   Fonts,
   FontSizes,
   Opacity,
@@ -18,7 +19,7 @@ import {
 } from '@constants/common';
 import Button from '@components/Button';
 import { RouteProp, useRoute } from '@react-navigation/native';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import InputBox from '@screens/HomeFeed/YourProfile/PersonalDetails/InputBox';
 import { regex } from '@utils/commonUtils';
 import globalStyles from '@styles/globalStyles';
@@ -27,11 +28,18 @@ import { CountryCodeListProps } from '../../../types/common';
 import { useAuth } from '@redux/hooks/useAuth';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
-import { statusList } from '../../../data/DummyDataList';
+import {
+  gameCompletedStatusList,
+  statusList,
+} from '../../../data/DummyDataList';
 import DynamicRadioButton from '@components/RadioButton';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { startCase } from 'lodash';
-import { ScrollableTabsEnum } from '@enums/ENUM';
+import { Status, updateStatusApiEnum, UserStatus } from '@enums/ENUM';
+import { putUpdateGameDayStatus } from '@redux/reducers/bracketsSlice';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@redux/store';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { isEmailValid } from '@utils/authUtils';
 
 type ExistEditPlayerRouteProps = RouteProp<
   RootStackParamList,
@@ -39,10 +47,18 @@ type ExistEditPlayerRouteProps = RouteProp<
 >;
 
 const ExistEditPlayer = () => {
+  const dispatch = useDispatch<AppDispatch>();
   const route = useRoute<ExistEditPlayerRouteProps>();
   const { theme } = useTheme();
   const styles = createStyles(theme);
-  const { item } = route.params;
+  const {
+    item,
+    isWaiting,
+    isAdminOrganizer,
+    gameDayId,
+    isGameComplete,
+    disableUpdateStatus,
+  } = route.params;
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
 
   const [firstName, setFirstName] = useState<string>('');
@@ -57,7 +73,7 @@ const ExistEditPlayer = () => {
   const [lastNameError, setLastNameError] = useState('');
   const [emailError, setEmailError] = useState('');
   const [phoneError, setPhoneError] = useState('');
-
+  const [showLoader, setShowLoader] = useState<boolean>(false);
   useEffect(() => {
     if (!item) {
       return;
@@ -96,8 +112,24 @@ const ExistEditPlayer = () => {
         setLastNameError('InputFieldError.VALID_LAST_NAME');
         completeAllFields();
         break;
+      case email?.trim() === '':
+        setEmailError('InputFieldError.EMPTY_EMAIL_ERROR');
+        completeAllFields();
+        break;
+      case !isEmailValid(email):
+        setEmailError('InputFieldError.VALID_EMAIL');
+        completeAllFields();
+        break;
+      case phone?.trim() === '':
+        setPhoneError('InputFieldError.EMPTY_PHONE_ERROR');
+        completeAllFields();
+        break;
+      case phone?.length < CountInt.count6:
+        setPhoneError('InputFieldError.VALID_PHONE_ERROR');
+        completeAllFields();
+        break;
       default:
-        handleContinue();
+        handleContinue(status);
     }
   };
 
@@ -141,16 +173,89 @@ const ExistEditPlayer = () => {
       }
     }
   }, [CountryCodeList, item]);
-  const filterStatusArray =
-    status === ScrollableTabsEnum.NO_REPLY
-      ? statusList.filter(val => val.id === ScrollableTabsEnum.NO_REPLY)
-      : statusList.filter(val => val.id !== ScrollableTabsEnum.NO_REPLY);
+  const playerStatusArr = isGameComplete ? gameCompletedStatusList : statusList;
 
-  const handleContinue = () => {};
+  const filterStatusArray = playerStatusArr.filter(val => {
+    if (isAdminOrganizer) {
+      if (disableUpdateStatus) {
+        return val.id === status;
+      } else if (status === UserStatus.PENDING) {
+        return val.id === UserStatus.PENDING;
+      } else if (isWaiting && status === UserStatus.NOT_PLAYING) {
+        return val.id === status || val.id === UserStatus.WAITING_LISTED;
+      } else if (status === UserStatus.NOT_PLAYING && !isWaiting) {
+        return val.id === status || val.id === UserStatus.PLAYING;
+      } else if (!isWaiting && status === UserStatus.PLAYING) {
+        return val.id === status || val.id === UserStatus.NOT_PLAYING;
+      }
+    } else {
+      if (disableUpdateStatus) {
+        return val.id === status;
+      } else if (status === UserStatus.NOT_PLAYING && isWaiting) {
+        return val.id === status || val.id === UserStatus.WAITING_LISTED;
+      } else if (status === UserStatus.NOT_PLAYING && !isWaiting) {
+        return (
+          val.id === UserStatus.NOT_PLAYING || val.id === UserStatus.PLAYING
+        );
+      } else if (status === UserStatus.WAITING_LISTED && isWaiting) {
+        return val.id === UserStatus.NOT_PLAYING || val.id === status;
+      }
+    }
+  });
+
+  const renderTabTitle = (status: string) => {
+    switch (status) {
+      case UserStatus.PLAYING:
+        return updateStatusApiEnum.playing;
+      case UserStatus.NOT_PLAYING:
+        return updateStatusApiEnum.not_paying;
+      case UserStatus.WAITING_LISTED:
+        return updateStatusApiEnum.waitlisted;
+      default:
+        return '';
+    }
+  };
+
+  const handleContinue = useCallback((updateStatus: string) => {
+    if (item && gameDayId) {
+      setShowLoader(true);
+      dispatch(
+        putUpdateGameDayStatus({
+          game_day_id: gameDayId,
+          status: renderTabTitle(updateStatus),
+          player_id: item?.uuid,
+        }),
+      )
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            ShowGlobalToast(
+              'Labels.toast.statusUpdateSuccess',
+              ToastEnumType.success,
+              Durations.Low,
+              ToastEnumType.modal,
+              true,
+            );
+          }
+        })
+        .finally(() => setShowLoader(false));
+    }
+  }, []);
+
+  const disabledButton =
+    isGameComplete ||
+    disableUpdateStatus ||
+    (isAdminOrganizer && status === UserStatus.PENDING) ||
+    item.status === status
+      ? true
+      : false;
 
   return (
     <CommonSafeAreaView>
-      {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
+      {showLoader && (
+        <View style={styles.loadingIndicatorStyle}>
+          <ActivityIndicatorComponent withModal={false} visible={showLoader} />
+        </View>
+      )}
       <Header
         title={'Buttons.BACK'}
         titleStyle={styles.headerTitleStyle}
@@ -172,7 +277,7 @@ const ExistEditPlayer = () => {
           <DynamicRadioButton
             isRow={true}
             data={filterStatusArray}
-            selected={{ type: startCase(status) }}
+            selected={{ type: status }}
             onSelectionChange={item => setStatus(item?.id)}
             style={styles.skillContainer}
             activeIconColor={theme.colors.primary}
@@ -310,9 +415,12 @@ const ExistEditPlayer = () => {
           activeOpacity={Opacity.opacity7}
           width={Percentages.percent48}
           onPress={checkValidField}
-          role={ButtonRole.primary}
+          disabled={disabledButton}
+          role={disabledButton ? ButtonRole.default : ButtonRole.primary}
           title={'Buttons.SAVE'}
-          titleStyle={styles.buttonText}
+          titleStyle={
+            !disabledButton ? styles.buttonText : styles.buttonDisableText
+          }
         />
       </View>
     </CommonSafeAreaView>

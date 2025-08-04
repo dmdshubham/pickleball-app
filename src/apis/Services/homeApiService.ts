@@ -9,6 +9,7 @@ import {
 import { EventsTourneyEndpointParams, HomeStateParams } from '@apis/Types';
 import { SliderValues } from '@enums/ENUM';
 import { CountInt } from '@constants/common';
+import { AdvertiseParams } from '@redux/reducers/getAdvertiseSlice';
 
 export const homeFeedNewsApi = async (pageNum: number) => {
   try {
@@ -26,9 +27,10 @@ export const homeFeedDealsApi = async (pageNum: number) => {
   } catch (errror) {}
 };
 
-export const getAdvertiseApi = async (zoneId: number) => {
+export const getAdvertiseApi = async (advertiseData: AdvertiseParams) => {
   try {
-    const url = API_ENDPOINTS.GET_ADVERTISE + zoneId;
+    let url = API_ENDPOINTS.GET_ADVERTISE + advertiseData.zoneId;
+    url = `${url}?place=${advertiseData.place}`;
     const response = await getData(url);
     return response;
   } catch (errror) {}

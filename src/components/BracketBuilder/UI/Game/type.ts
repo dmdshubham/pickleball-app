@@ -55,4 +55,5 @@ export interface HeaderProps {
   isOrganiser?: boolean;
   playerCount?: number;
   hideTabs?: boolean;
+  isCountInDuprRatings?: boolean;
 }

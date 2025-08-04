@@ -45,7 +45,8 @@ const GameTier = ({ route }) => {
   }, [isFocused]);
 
   useEffect(() => {
-    dispatch(getTierList());
+    const params = { gameId: route?.params?.gameId };
+    dispatch(getTierList(params));
   }, [isFocused]);
 
   const handleManageInvites = (tierNumber: string) => {
@@ -55,17 +56,21 @@ const GameTier = ({ route }) => {
         tierNumber: tierNumber,
       }),
       tierId: tierNumber,
-      isPrivet: true,  // Only come to this screen from private game
+      isPrivet: true, // Only come to this screen from private game
       gameId: route?.params?.gameId,
     });
   };
-  const handleInviteTime = (tierNumber: string) => {
+  const handleInviteTime = (item: string) => {
     push(screens.GAME_TIER_EDIT, {
       heading: t('Labels.brackets.tierNumber', {
-        tierNumber: tierNumber,
+        tierNumber: item?.tier_id,
       }),
+      name: route?.params?.name || '',
+      selectedTime: item?.invitation_window,
+      gameId: route?.params?.gameId,
     });
   };
+
   const handleContinue = () => {
     dispatch(intiveTier1(route?.params?.gameId));
     if (route?.params?.isShowSuccessScreen) {
@@ -128,10 +133,7 @@ const GameTier = ({ route }) => {
                 );
               }
               const numOfGroupsAndMembers = parts.join(' | ');
-              if (
-                item?.tier_id === CountInt.count1 ||
-                item?.tier_id === getList().length
-              ) {
+              if (item?.tier_id === CountInt.count1) {
                 return (
                   <TierInviteCard
                     tierNumber={item?.tier_id}
@@ -156,7 +158,7 @@ const GameTier = ({ route }) => {
                     onPressManageInvites={() =>
                       handleManageInvites(item?.tier_id)
                     }
-                    onPressInviteTime={() => handleInviteTime(item?.tier_id)}
+                    onPressInviteTime={() => handleInviteTime(item)}
                     timeToStart={
                       item?.num_of_groups > 0 || item?.num_of_members > 0
                         ? `${convertSeconds(item?.invitation_window)} ${t('Labels.gameScreen.priorToStart')}`

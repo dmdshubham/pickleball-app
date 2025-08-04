@@ -48,7 +48,7 @@ export const createMyGamesStyles = (
       marginLeft: rw(Spacing.medium1),
     },
     paddingBottomLarge2: {
-      paddingBottom: rh(Spacing.large2),
+      paddingBottom: rh(Spacing.xxxLarge4),
       paddingHorizontal: Spacing.medium4,
     },
     checkBox: {

@@ -40,16 +40,18 @@ import { resetDeleteData } from './reducers/groupsListSlice';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { useGroupMembersList } from './hooks/useGroupMembersList';
 import { navigate } from '@utils/navUtils';
-import { MY_GROUPS } from '@constants/screens';
+import { GROUP_FRIENDS, MY_GROUPS } from '@constants/screens';
+import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 
 const PAGE_LIMIT = CountInt.count10;
-export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
+export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const [deleteVisible, setDeleteVisible] = useState<boolean>(false);
   const [showGroupMembers, setShowGroupMembers] = useState<boolean>(false);
   const [groupDataToDelete, setGroupDataToDelete] = useState<any>(null);
   const dispatch = useDispatch();
+  const { setGroupInfo } = useCreateNewGroup();
   const {
     groupList,
     page,
@@ -74,6 +76,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
         page: CountInt.count1,
         limit: PAGE_LIMIT,
         id: tierId,
+        gameId: gameId,
       });
       return () => {
         clearGroupsData();
@@ -87,6 +90,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
         page: CountInt.count1,
         limit: PAGE_LIMIT,
         id: tierId,
+        gameId: gameId,
       });
       dispatch(resetDeleteData());
     }
@@ -99,7 +103,8 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
 
   const swipeableRefs = useRef<{ [key: string]: any }>({});
   const handleEditGroup = (item: GroupProps) => {
-    navigate(MY_GROUPS);
+    setGroupInfo(item);
+    navigate(MY_GROUPS, { screen: GROUP_FRIENDS });
     if (swipeableRefs.current[item.id]) {
       swipeableRefs.current[item.id].reset();
     }
@@ -112,6 +117,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
     setGroupDataToDelete({
       groupId: item.id,
       tierId: tierId,
+      gameId: gameId,
     });
     setDeleteVisible(true);
   };
@@ -218,6 +224,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
                 page: page,
                 limit: PAGE_LIMIT,
                 id: tierId,
+                gameId: gameId,
               })
             : null
         }
@@ -236,6 +243,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId }) => {
                 : ''
             }
             fontWeight={FontWeight.semiBold}
+            style={styles.width90}
           />
           <TouchableOpacity
             style={styles.popupHeaderCrossIcon}

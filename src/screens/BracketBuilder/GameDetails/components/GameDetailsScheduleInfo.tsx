@@ -32,7 +32,11 @@ import {
   ToastEnumType,
   Width,
 } from '@constants/common';
-import { BracketBuilderEnum, updateStatusApiEnum } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  PickupGameStatusType,
+  updateStatusApiEnum,
+} from '@enums/ENUM';
 import { GameDayTypeProps } from '@screens/BracketBuilder/types';
 import {
   GetPickupGameTypes,
@@ -83,6 +87,8 @@ interface GameDetailsScheduleInfoProps {
   playerListInfo?: PickupGamePlayerListProps;
   playerListLoading?: boolean;
   isAdminOrganizer?: boolean;
+  isWaiting?: boolean;
+  isAllowUpdateOption?: boolean;
 }
 interface PlayerStatusRowProps {
   title: string;
@@ -91,6 +97,7 @@ interface PlayerStatusRowProps {
   disabled: boolean;
   selected?: boolean;
   maxPlayers?: number;
+  isWaiting?: boolean;
 }
 
 interface PlayerListItemProps {
@@ -160,6 +167,9 @@ const GameDetailsScheduleInfo = ({
   playerListInfo,
   playerListLoading,
   isAdminOrganizer,
+  isWaiting,
+  currentGameDayInfo,
+  isAllowUpdateOption,
 }: GameDetailsScheduleInfoProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -211,6 +221,19 @@ const GameDetailsScheduleInfo = ({
   const handleEditTier = (item: any) => {
     navigate(EXIST_PLAYER_EDIT, {
       item: item,
+      isWaiting: isWaiting,
+      isAdminOrganizer: isAdminOrganizer,
+      gameDayId: currentGameDayInfo?.UUID,
+      isAllowUpdateOption: isAllowUpdateOption,
+      isGameComplete:
+        currentGameDayInfo?.Status === PickupGameStatusType.GameComplete
+          ? true
+          : false,
+      disableUpdateStatus:
+        currentGameDayInfo?.Status === PickupGameStatusType.GameComplete ||
+        currentGameDayInfo?.Status === PickupGameStatusType.MatchStarted ||
+        currentGameDayInfo?.Status === PickupGameStatusType.OptIn ||
+        currentGameDayInfo?.Status === PickupGameStatusType.PoolsCreated,
     });
   };
 
@@ -390,8 +413,8 @@ const GameDetailsScheduleInfo = ({
                           fontSize={FontSizes.fontMedium1}
                           content={[
                             item.first_name,
-                            item.name_suffix,
                             item.last_name,
+                            item.name_suffix,
                           ]
                             .filter(Boolean)
                             .join(' ')}

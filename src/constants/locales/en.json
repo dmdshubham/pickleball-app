@@ -124,7 +124,8 @@
     "INVITE_LINK": "Invite Link",
     "WAIT": "Wait",
     "NO_REPLAY": "No Reply",
-    "EDIT_GAME": "Edit a game"
+    "EDIT_GAME": "Edit a game",
+    "REMOVE_PLAYER": "Remove Player"
   },
 
   "Placeholders": {
@@ -810,7 +811,12 @@
       "search": "Search",
       "noChatAccess": "You can't access the chat, please check-in to the court.",
       "errorText": "Please expand the section to validate the required fields.",
-      "address1Placeholder": "Enter street address"
+      "address1Placeholder": "Enter street address",
+      "noCourtsMode": "No clubs or courts found within {{miles}} miles and based on your other filters.",
+      "noGamesMode": "No games found within {{miles}} miles and based on your other filters.",
+      "noPlayersMode": "No players available for a game right now within {{miles}} miles and based on your other filters.",
+      "findNewFriends": "No players available near by within {{miles}} miles and based on your other filters.",
+      "changeFilters": "Click here to change filters"
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
@@ -1003,7 +1009,7 @@
       "to": "To",
       "any": "Any",
       "ratingRange": "Rating range",
-      "scoreFormat": "Score format",
+      "scoreFormat": "Score format *",
       "scoreFormatPlaceholder": "1 to 11 by 2",
       "maxPlayers": "Max players",
       "maxTeams": "Max Teams",
@@ -1234,7 +1240,7 @@
       "createOrganizedPlayDescription": "Take your Playing list and create a scramble, round robin, King of the Court, or DUPR Rating Session.🏆",
       "noPlayersFoundForYouYet": "No players found for you yet.",
       "detailsOrganizedPlay": "Enter the details of your organized play.",
-      "bracketFormat": "Bracket Format",
+      "bracketFormat": "Bracket Format *",
       "privateGame": "Private Game",
       "privetGameDesc": "This game is only viewable by people that are invited",
       "recurringStatus": "Recurring Status",
@@ -1246,8 +1252,14 @@
       "publicGameDesc": "This game can be seen and joined by anyone",
       "membersListUpdated": "Members list has been updated",
       "errorLaunchingMaps": "Error launching maps",
-      "noPlayersThisList":"No players for this list yet.",
-      "gameNotOrganized": "There’s no game organized for this day. Return to the game details to create one."
+      "noPlayersThisList": "No players for this list yet.",
+      "gameNotOrganized": "There’s no game organized for this day. Return to the game details to create one.",
+      "sureWantToCopy": "Are you sure you want to copy?",
+      "settingPlayers": "Yes, settings and players",
+      "settingOnly": "Yes, settings only",
+      "selectPlayer": "Please select player",
+      "bye": "BYE",
+      "matchResultsDUPR":"Match results count for DUPR."
     },
     "toast": {
       "success": "Success",
@@ -1301,7 +1313,8 @@
       "enterScoreWarning": "You can only enter scores for matches you’re playing. Only the organizer can update all scores.",
       "enterScoreNotGivenAccess": "The organizer turned off the ability for players to enter their own scores.",
       "tiedMatchWarning": "Tied matches cannot be saved. Please enter a valid score that includes a winner.",
-      "youCannotChat": "You cannot start a chat with yourself."
+      "youCannotChat": "You cannot start a chat with yourself.",
+      "statusUpdateSuccess": "Status changed successfully."
     },
     "notification": {
       "notificationSettings": "Notification settings",
@@ -1432,7 +1445,8 @@
     "locationAlertTitle": "Location Saved! ",
     "validFutureDate": "Please select a valid date. The date must be today or a future date within one year.",
     "invalidDate": "Please select a valid date.",
-    "minimumPlayersRequired":"Minimum 4 players required"
+    "minimumPlayersRequired": "Minimum 4 players required",
+    "removePlayer": "Remove a Player"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

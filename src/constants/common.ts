@@ -570,6 +570,9 @@ export enum Durations {
 
 export enum Percentages {
   zero = '0%',
+  percent5 = '5%',
+  percent6 = '6%',
+  percent7 = '7%',
   hundred = '100%',
   percent45 = '45%',
   percent48 = '48%',
@@ -768,6 +771,7 @@ export enum SliceNames {
   deleteMember = 'deleteMember',
   getInvitePlayerAndGroup = 'getInvitePlayerAndGroup',
   intiveTier1Slice = 'intiveTier1Slice',
+  getFrequentFriendList = 'getFrequentFriendList',
 }
 
 export enum GameType {
@@ -998,6 +1002,7 @@ export const CountString = {
   count4: '4',
   count5: '5',
   count6: '6',
+  count24: '24',
 };
 
 export const OpenEmailLink = {
@@ -1192,5 +1197,14 @@ export const ErrorProfileAccess =
   'This profile you are trying to view has requested to not be seen';
 export const RecordNotFound = 'record not found';
 
-export const NewsAdZoneId = 946048;
-export const HomeAdZoneId = 946049;
+export const AdFullWidthWithPadding = windowWidth - 2 * Spacing.medium4;
+export const NewsAdZoneId = 962494; // TODO: Will change to 708488, NO_ADS as of now.
+export const NewsAdDimention = {
+  width: 320,
+  height: 50,
+};
+export const HomeAdZoneId = 679331;
+export const HomeAdDimention = {
+  width: 300,
+  height: 250, // Todo: Need to confirm with Jason
+};

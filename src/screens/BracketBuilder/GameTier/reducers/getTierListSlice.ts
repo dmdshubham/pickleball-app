@@ -7,9 +7,9 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 // Async thunk for handling user login
 export const getTierList = createAsyncThunk(
   `${SliceNames.getTierList}/getTierList`,
-  async (_, { rejectWithValue }) => {
+  async (params, { rejectWithValue }) => {
     try {
-      const response = await getTierListApi();
+      const response = await getTierListApi(params);
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_HOME_FEED_DEALS);

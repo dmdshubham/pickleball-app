@@ -11,6 +11,7 @@ import {
   FontSizes,
   PointValue,
   Spacing,
+  windowHeight,
 } from '@constants/common';
 import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
 import { navigate } from '@utils/navUtils';
@@ -28,6 +29,7 @@ import { useFetchLocation } from '@hooks/useFetchLocation';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { handleGoToSetting } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 const AddCourt = ({
   handleClose,
   onSaveCourts,
@@ -160,6 +162,11 @@ const AddCourt = ({
             handleSearch={handleSearch}
             placeHolder={t('Placeholders.SEARCH_COURT')}
           />
+          {loading ? (
+            <View style={{ top: windowHeight / 2 }}>
+              <ActivityIndicatorComponent visible={isLocationFetching} />
+            </View>
+          ) : null}
           {!location?.latitude && !isLocationFetching && (
             <View style={styles.accessLocationContainer}>
               <LocationDeniedView
@@ -172,8 +179,9 @@ const AddCourt = ({
           )}
 
           {!loading &&
-            filteredData.length === CountInt.count0 &&
-            listData?.length > CountInt.count0 && (
+            (listData?.length === 0 ||
+              (filteredData.length === CountInt.count0 &&
+                listData?.length > CountInt.count0)) && (
               <NoCourtData addCourtPress={addCourtPress} />
             )}
           <FlatList

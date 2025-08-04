@@ -9,6 +9,7 @@ import SplashScreen from './src/components/SplashScreen';
 import { Platform } from 'react-native';
 import messaging from '@react-native-firebase/messaging';
 import notifee, { AndroidImportance } from '@notifee/react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 initializeSentry();
 
@@ -72,11 +73,13 @@ const App = () => {
       {!animationCompleted ? (
         <SplashScreen onFinish={changeAnimationStatus} />
       ) : (
-        <ThemeProvider>
-          <Provider store={store}>
-            <MainApp />
-          </Provider>
-        </ThemeProvider>
+        <SafeAreaProvider>
+          <ThemeProvider>
+            <Provider store={store}>
+              <MainApp />
+            </Provider>
+          </ThemeProvider>
+        </SafeAreaProvider>
       )}
     </>
   );

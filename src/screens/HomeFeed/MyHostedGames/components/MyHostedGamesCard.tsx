@@ -8,7 +8,13 @@ import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
-import { GAME_DETAILS } from '@constants/screens';
+import {
+  GAME_DETAILS,
+  GAME_TIER,
+  INVITE_FRIENDS_TAB,
+  MANAGE_INVITES,
+} from '@constants/screens';
+import { CountInt } from '@constants/common';
 
 const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
   uuid,
@@ -19,6 +25,7 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
   waitlistCount = 0,
   noReplyCount = 0,
   gameDayId,
+  isPrivate,
 }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -31,6 +38,23 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
       gameDayId: gameDayId,
     });
   };
+
+  const addPlayerToGame = () => {
+    openGameDetails();
+    if (isPrivate) {
+      navigate(GAME_TIER, {
+        name: name,
+        gameId: uuid,
+      });
+    } else {
+      navigate(MANAGE_INVITES, {
+        initialTab: INVITE_FRIENDS_TAB,
+        heading: '',
+        tierId: CountInt.count1,
+        gameId: uuid,
+      });
+    }
+  }
 
   const playerCountView = (playerCount: any, playingStatus: string) => {
     return (
@@ -64,13 +88,13 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
           <CrownHostIcon color={theme.colors.primary} />
           <Text content={'Labels.homeFeed.Host'} style={styles.host} />
         </View>
-        <View style={styles.addPlayerView}>
+        <TouchableOpacity style={styles.addPlayerView} onPress={addPlayerToGame}>
           <PlusWhite color={theme.colors.textInActive} />
           <Text
             content={'Labels.brackets.addPlayer'}
             style={styles.addPlayer}
           />
-        </View>
+        </TouchableOpacity>
       </View>
     </TouchableOpacity>
   );
