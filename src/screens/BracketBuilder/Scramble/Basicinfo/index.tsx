@@ -134,12 +134,29 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const [date, setDate] = useState('');
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
+  const [previousDate, setPreviousDate] = useState('');
+  const [previousMonth, setPreviousMonth] = useState('');
+  const [previousYear, setPreviousYear] = useState('');
   const [birthdateError, setBirthdateError] = useState<string>('');
   const [isChecked, setIsChecked] = useState(true);
   const [selectedHour, setSelectedHour] = useState(CountString.count6);
   const [selectedMinute, setSelectedMinute] = useState(CountString.count0);
   const [selectedTimezoneId, setSelectedTimezoneId] = useState('');
+  const [selectedPreviousTimezoneId, setSelectedPreviousTimezoneId] =
+    useState('');
   const [timezoneIdentifier, setTimezoneIdentifier] = useState('');
+  const [repeatPreviousValue, setRepeatPreviousValue] = useState<
+    string | number
+  >('');
+  const [repeatPreviousEndValue, setRepeatPreviousEndValue] = useState<
+    string | number
+  >('');
+  const [selectedPreviousEndRepeatDate, setSelectedPreviousEndRepeatDate] =
+    useState<string>('');
+  const [selectedPreviousStartTime, setSelectedPreviousStartTime] =
+    useState<string>('');
+  const [selectedPreviousStartDate, setSelectedPreviousStartDate] =
+    useState<string>('');
   const { sendNewPickupGameDetails, loading } = useCreateNewPickupGame();
   const { recentLocationData, getRecentLocation } = useGetRecentLocation();
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
@@ -213,6 +230,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
 
   const setDateAndTime = (timezoneId: number, time: string) => {
     setSelectedTimezoneId(String(timezoneId));
+    setSelectedPreviousTimezoneId(String(timezoneId));
     const selected = lookupTimezone?.find(item => item?.id == timezoneId);
     if (selected) {
       const convertedTime = moment
@@ -220,11 +238,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
         .tz(selected.iana_tz_identifier)
         .format(DateFormat.HH_MM_A);
       setSelectedStartTime(convertedTime);
-
+      setSelectedPreviousStartTime(convertedTime);
       const localMoment = moment.utc(time).tz(selected.iana_tz_identifier);
       setDate(localMoment.date());
       setMonth(localMoment.month() + CountInt.count1);
       setYear(localMoment.year());
+      setPreviousDate(localMoment.date());
+      setPreviousMonth(localMoment.month() + CountInt.count1);
+      setPreviousYear(localMoment.year());
     }
   };
 
@@ -250,8 +271,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
         setSelectedMinute(String(minutes));
       }
       setRepeatValue(pickupGameData?.pickup_game?.repeated);
+      setRepeatPreviousValue(pickupGameData?.pickup_game?.repeated);
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
+      setRepeatPreviousEndValue(pickupGameData?.pickup_game?.end_repeated);
       setSelectedEndRepeatDate(
+        pickupGameData?.pickup_game?.end_repeated_time
+          ? moment(pickupGameData?.pickup_game?.end_repeated_time)
+              .local()
+              .format(DATE_FORMATS.YYYYMMDD)
+          : '',
+      );
+      setSelectedPreviousEndRepeatDate(
         pickupGameData?.pickup_game?.end_repeated_time
           ? moment(pickupGameData?.pickup_game?.end_repeated_time)
               .local()
@@ -347,6 +377,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
       );
     }
 
+    let isChangeDateTime = false;
+    if (
+      previousDate !== date ||
+      selectedPreviousTimezoneId !== selectedTimezoneId ||
+      previousMonth !== month ||
+      previousYear !== year ||
+      selectedPreviousStartTime !== selectedStartTime ||
+      repeatPreviousValue !== repeatValue ||
+      repeatPreviousEndValue !== repeatEndValue ||
+      selectedPreviousEndRepeatDate !== selectedEndRepeatDate
+    ) {
+      isChangeDateTime = true;
+    }
+
     const data = {
       name: eventName,
       max_players: maxPlayer != '' ? parseInt(maxPlayer) : CountInt.countMinus1,
@@ -426,7 +470,26 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
         allow_players_to_invite_others: allowInvite,
       };
 
-      editPickupGame(editGameData, gameId);
+      const editNoChangeGameData = {
+        uuid: gameId,
+        name: eventName,
+        max_players:
+          maxPlayer != '' ? parseInt(maxPlayer) : CountInt.countMinus1,
+        category_id: CountInt.count1,
+        system_location_id: location?.location_id
+          ? location?.location_id
+          : CountInt.countMinus1,
+        location_description: location?.court_name
+          ? location?.court_name?.trim()
+          : '',
+        stop_automation_prior_to_start: totalSeconds,
+        set_private: isPrivet,
+        allow_players_to_invite_others: allowInvite,
+      };
+      editPickupGame(
+        isChangeDateTime ? editGameData : editNoChangeGameData,
+        gameId,
+      );
     }
   };
 
