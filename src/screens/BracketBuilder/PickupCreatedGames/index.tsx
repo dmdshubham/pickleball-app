@@ -609,6 +609,7 @@ const PickupCreatedGames = () => {
                   gameDayId: gameDayId,
                 })
               }
+              isCountInDuprRatings={activeGameDayData?.CountInDuprRatings}
               containerStyle={[
                 styles.tabContainer,
                 (activeTabId === BracketBuilderEnum.STATS ||
