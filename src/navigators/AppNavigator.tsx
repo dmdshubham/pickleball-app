@@ -42,7 +42,6 @@ import UserProfileFollowerList from '@screens/UserProfile/UserProfileFollowerLis
 import GameResults from '@screens/SetStatus/GameResults';
 import SavedGames from '@screens/SetStatus/SavedGames';
 import AddPlayers from '@screens/BracketBuilder/Scramble/AddPlayers';
-import MyGames from '@screens/BracketBuilder/MyGames';
 import CreateAndPlay from '@screens/BracketBuilder/CreateAndPlay';
 import PreviewGame from '@screens/BracketBuilder/PreviewGame';
 import MatchesList from '@screens/BracketBuilder/KingOfCourt/MatchesList';
@@ -230,7 +229,6 @@ const AppNavigator = () => {
         component={ScrambleBasicInfo}
       />
       <AppStack.Screen name={screens.ADD_PLAYEERS} component={AddPlayers} />
-      <AppStack.Screen name={screens.MY_GAMES} component={MyGames} />
       <AppStack.Screen
         name={screens.CREATE_AND_PLAY}
         component={CreateAndPlay}
