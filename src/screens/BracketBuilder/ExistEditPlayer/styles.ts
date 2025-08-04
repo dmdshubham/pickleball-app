@@ -37,8 +37,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignItems: Alignment.center,
       justifyContent: Alignment.space_between,
       paddingHorizontal: Spacing.large3,
-      marginTop: Spacing.large3,
-      marginBottom: isiOS ? Spacing.xxSmall : Spacing.large3,
+      paddingTop: Spacing.large3,
+      paddingBottom: isiOS ? Spacing.xxSmall : Spacing.large3,
+      backgroundColor: theme.colors.background,
     },
     buttonText: {
       color: theme.colors.buttonText,

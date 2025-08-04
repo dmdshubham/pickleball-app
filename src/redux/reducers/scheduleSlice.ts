@@ -23,7 +23,7 @@ const initialState: ScheduleState = {
   onEndReachedTop: false,
   pageUp: CountInt.count1,
   pageDown: CountInt.count1,
-  loading: false,
+  loading: true,
   error: null,
 };
 
@@ -50,7 +50,7 @@ const scheduleSlice = createSlice({
       state.onEndReachedTop = false;
       state.pageUp = CountInt.count1;
       state.pageDown = CountInt.count1;
-      state.loading = false;
+      state.loading = true;
       state.error = null;
     },
   },

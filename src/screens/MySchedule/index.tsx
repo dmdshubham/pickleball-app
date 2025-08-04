@@ -34,6 +34,7 @@ import {
 } from '@redux/reducers/bottomTabActionSlice';
 import moment from 'moment';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
@@ -121,7 +122,7 @@ const MyScheduleScreen = () => {
   };
 
   const showLoaderToLoad = () =>
-    loading ? (
+    loading && data?.length > COUNT_ZERO ? (
       <ActivityIndicator size={LoaderSize.Large} color={theme.colors.primary} />
     ) : null;
 
@@ -351,6 +352,11 @@ const MyScheduleScreen = () => {
           showSignupModal={() => dispatch(setShowSignupModal(true))}
         />
       )}
+      <ActivityIndicatorComponent
+        size={LoaderSize.Large}
+        color={theme.colors.primary}
+        visible={loading && data?.length === COUNT_ZERO}
+      />
     </View>
   );
 };
