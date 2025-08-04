@@ -113,6 +113,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     rowFlex: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
-      marginTop: Spacing.large2,
+      justifyContent: Alignment.space_between,
+      marginBottom: Spacing.medium3,
+    },
+    currentGameDayFullText: {
+      marginTop: Spacing.medium4,
     },
   });
