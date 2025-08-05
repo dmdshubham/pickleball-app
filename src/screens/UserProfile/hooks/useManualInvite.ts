@@ -1,6 +1,9 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
-import { clearManualInviteState, ManualInvite } from '../reducers/manualInviteSlice';
+import {
+  clearManualInviteState,
+  ManualInvite,
+} from '../reducers/manualInviteSlice';
 import { ManualInviteApiProps } from '../types';
 
 const useManualInvite = () => {
@@ -10,7 +13,14 @@ const useManualInvite = () => {
     (state: RootState) => state?.reducer?.manualInviteSlice,
   );
   const handleManualInvite = (params: ManualInviteApiProps) => {
-    dispatch(ManualInvite(params));
+    const defaultUserData = {
+      first_name: '',
+      last_name: '',
+      phone: '',
+      phone_country_id: '',
+      email: params?.email || '',
+    };
+    dispatch(ManualInvite(defaultUserData));
   };
 
   const clearManualInviteStateData = () => {
