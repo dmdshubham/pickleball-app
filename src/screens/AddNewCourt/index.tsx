@@ -27,7 +27,7 @@ import { isValidUrl } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { FontSizes } from '../../constants/common';
@@ -38,10 +38,11 @@ import {
 import AddCourtAddress from './AddCourtAddress';
 import AddCourtDetails from './AddCourtDetails';
 import { CourtDetails } from './AddCourtDetails/Types';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { getCountryStateZip } from './utils';
 import { resetCourtImageData } from '@redux/reducers/courtImageSlice';
 import { defaultCountryObj } from '../../data/DummyDataList';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const initialCourtDetails: CourtDetails = {
   location_availabilities: [
@@ -92,6 +93,9 @@ const AddNewCourt: React.FC = () => {
   const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(
     null,
   );
+
+  const { theme } = useTheme();
+  const styles = useMemo(() => createStyles(theme), [theme]);
   const dispatch = useDispatch();
   const { getAmenitiesData } = useAmenities();
   const { getNetlinesAndSurfaceData, getCourtType, getCourtSurface } =
@@ -253,7 +257,7 @@ const AddNewCourt: React.FC = () => {
 
   useEffect(() => {
     getAmenitiesData();
-    getCourtType(), getCourtSurface();
+    (getCourtType(), getCourtSurface());
   }, []);
 
   useEffect(() => {
