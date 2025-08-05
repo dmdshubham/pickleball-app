@@ -1,9 +1,11 @@
 import { StyleSheet } from 'react-native';
 import { Color, Dimension, Fonts, FontSizes, Percentages, Spacing } from '@constants/common';
+import { LightTheme,DarkTheme } from '@styles/theme/theme';
 
-export const styles = StyleSheet.create({
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) => StyleSheet.create({
   container: {
     flexGrow: Spacing.xSmall1,
+    backgroundColor: theme.colors.background,
   },
   subContainer: {
     paddingHorizontal: Spacing.medium4,
