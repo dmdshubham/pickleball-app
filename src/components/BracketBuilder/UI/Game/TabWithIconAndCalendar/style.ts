@@ -119,4 +119,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     currentGameDayFullText: {
       marginTop: Spacing.medium4,
     },
+    goToTextStyle: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      marginTop: Spacing.medium3,
+    },
   });

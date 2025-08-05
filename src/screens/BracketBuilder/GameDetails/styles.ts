@@ -220,7 +220,7 @@ export const createGameInfoStyles = (
       marginTop: Spacing.large3,
     },
     scrollContainerStyle: {
-      paddingBottom: Spacing.spacing100,
+      paddingBottom: rh(Spacing.xxxxLarge2),
     },
     goToGameDayTextStyle: {
       fontSize: FontSizes.fontMedium1,
@@ -300,7 +300,7 @@ export const createGameInfoStyles = (
     },
     absoluteOptions: {
       right: rw(Spacing.large1),
-      top: isiOS ? rw(Spacing.spacing90) : rw(Spacing.xxxLarge4),
+      top: isiOS ? Spacing.xxxLarge5 : Spacing.xxxLarge4,
       width: rw(Width.width180),
     },
     addButtonTitleStyle: {

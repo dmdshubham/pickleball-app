@@ -631,13 +631,6 @@ const EditableScoreCard = React.forwardRef(
                       editableScoreCardStyles.rowContainer,
                       globalStyles.flex1,
                     ]}>
-                    <Text
-                      content={String(byePlayerItem.serial_number)}
-                      fontFamily={Fonts.workSansMedium}
-                      fontSize={FontSizes.fontSmall4}
-                      lineHeight={Spacing.medium4}
-                      style={editableScoreCardStyles.byePlayerSerialText}
-                    />
                     <View
                       style={[
                         editableScoreCardStyles.playerProfileWrapper,

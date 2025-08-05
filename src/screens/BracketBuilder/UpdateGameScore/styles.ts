@@ -26,12 +26,10 @@ export const createUpdateScoreStyles = (
       paddingHorizontal: rw(Spacing.medium4),
     },
     buttonRowWrapper: {
-      flex: Flex.flexPoint2,
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       width: Percentages.hundred,
       justifyContent: Alignment.space_between,
-      paddingHorizontal: rw(Spacing.medium4),
     },
     scoreListContainerStyle: {
       justifyContent: Alignment.center,
