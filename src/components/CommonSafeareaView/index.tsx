@@ -22,7 +22,7 @@ const CommonSafeAreaView = ({ children, style }: CommonSafeAreaViewProps) => {
   const paddingBottom = insets.bottom > CountInt.count0 ? insets.bottom : Spacing.small4;
 
   return (
-    <View style={{flex: Dimension.xxxxSmall2,}}>
+    <View style={{flex: Dimension.xxxxSmall2, backgroundColor: theme.colors.background}}>
       {children}
     </View>
   );
