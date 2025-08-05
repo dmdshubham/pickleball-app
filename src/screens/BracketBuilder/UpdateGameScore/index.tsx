@@ -211,8 +211,8 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
       if (teamA === CountInt.count0 && teamB === CountInt.count0) return false;
 
       if (win_difference === CountInt.count1) {
-        if (winningScore !== max_score) return true; 
-        if (scoreDiff < CountInt.count1) return true; 
+        if (winningScore !== max_score) return true;
+        if (scoreDiff < CountInt.count1) return true;
       } else {
         if (scoreDiff < win_difference) return true;
         if (teamA > max_score && scoreDiff > win_difference) return true;
@@ -314,27 +314,27 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
                   })}
                   teamOneScoreAutoFocus={true}
                 />
-              </View>
-              <View style={updateScoreStyles.buttonRowWrapper}>
-                <Button
-                  onPress={goBack}
-                  activeOpacity={Opacity.opacity7}
-                  width={Percentages.percent48}
-                  role={ButtonRole.transparentContainerYellow}
-                  title="Buttons.CANCEL"
-                  titleStyle={updateScoreStyles.cancelStyle}
-                />
-                <Button
-                  disabled={isButtonDisabled}
-                  onPress={_handleSaveButton}
-                  activeOpacity={Opacity.opacity7}
-                  role={
-                    isButtonDisabled ? ButtonRole.default : ButtonRole.primary
-                  }
-                  width={Percentages.percent48}
-                  color={Color.black}
-                  title="Buttons.SAVE"
-                />
+                <View style={updateScoreStyles.buttonRowWrapper}>
+                  <Button
+                    onPress={goBack}
+                    activeOpacity={Opacity.opacity7}
+                    width={Percentages.percent48}
+                    role={ButtonRole.transparentContainerYellow}
+                    title="Buttons.CANCEL"
+                    titleStyle={updateScoreStyles.cancelStyle}
+                  />
+                  <Button
+                    disabled={isButtonDisabled}
+                    onPress={_handleSaveButton}
+                    activeOpacity={Opacity.opacity7}
+                    role={
+                      isButtonDisabled ? ButtonRole.default : ButtonRole.primary
+                    }
+                    width={Percentages.percent48}
+                    color={Color.black}
+                    title="Buttons.SAVE"
+                  />
+                </View>
               </View>
               <CommonAlertModal
                 showBlurBackground

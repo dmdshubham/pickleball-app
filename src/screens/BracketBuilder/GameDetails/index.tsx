@@ -280,7 +280,7 @@ const GameDetails = () => {
               scrollViewRef.current?.scrollTo?.({
                 y: Math.max(
                   CountInt.count0,
-                  scrollPositionY + CountInt.count200,
+                  scrollPositionY + CountInt.count100,
                 ),
               });
             }, Timeout.timeout300);
@@ -570,8 +570,7 @@ const GameDetails = () => {
     !isGameDayStarted &&
     !isGameOptInOrCreated &&
     !isGameDayCompleted &&
-    !isPastGameDay &&
-    isGameCreated;
+    !isPastGameDay;
 
   const renderStatusComponent = () => {
     if (
@@ -690,7 +689,7 @@ const GameDetails = () => {
     ) {
       return false;
     }
-    return true; 
+    return true;
   });
 
   const showAddPlayerButton = isAdminOrganizer;
@@ -701,12 +700,6 @@ const GameDetails = () => {
         goBack={() => {
           if (routeFrom === BracketFormatEnum.BASIC_INFO) {
             pop(CountInt.count3);
-          } else if (routeFrom === Labels.exploreScreen.nearByGames) {
-            setTimeout(() => {
-              navigate(screens.EXPLORE_FEED, {
-                tabName: Labels.exploreScreen.Games,
-              });
-            }, Timeout.timeout0);
           } else {
             goBack();
           }
@@ -1032,7 +1025,6 @@ const GameDetails = () => {
           </View>
         </TouchableWithoutFeedback>
       )}
-
       <StatusUpdateSheet
         onClose={() => {
           setShowUpdateStatusSheet(false);

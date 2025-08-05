@@ -302,7 +302,7 @@ const ExistEditPlayer = () => {
           ) : (
             <>
               <Text
-                content={t('Labels.onboarding.firstName') + '*'}
+                content={t('Labels.onboarding.firstName')}
                 style={globalStyles.header2}
               />
               <View style={styles.marginBottomSmall} />
@@ -331,7 +331,7 @@ const ExistEditPlayer = () => {
           ) : (
             <>
               <Text
-                content={t('Labels.onboarding.lastName') + '*'}
+                content={t('Labels.onboarding.lastName')}
                 style={globalStyles.header2}
               />
               <View style={styles.marginBottomSmall} />

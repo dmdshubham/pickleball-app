@@ -236,26 +236,26 @@ const UpdateRecordGameScore = () => {
                   showScoreFormat
                   matchResults={result => setResults(result)}
                 />
-              </View>
-              <View style={styles.buttonRowWrapper}>
-                <Button
-                  onPress={goBack}
-                  activeOpacity={Opacity.opacity7}
-                  width={Percentages.percent48}
-                  role={ButtonRole.transparentContainerYellow}
-                  title="Buttons.CANCEL"
-                  color={theme.colors.text}
-                />
-                <Button
-                  disabled={isButtonDisabled}
-                  onPress={_handleSaveButton}
-                  activeOpacity={Opacity.opacity7}
-                  role={
-                    isButtonDisabled ? ButtonRole.default : ButtonRole.primary
-                  }
-                  width={Percentages.percent48}
-                  title="Buttons.SAVE"
-                />
+                <View style={styles.buttonRowWrapper}>
+                  <Button
+                    onPress={goBack}
+                    activeOpacity={Opacity.opacity7}
+                    width={Percentages.percent48}
+                    role={ButtonRole.transparentContainerYellow}
+                    title="Buttons.CANCEL"
+                    color={theme.colors.text}
+                  />
+                  <Button
+                    disabled={isButtonDisabled}
+                    onPress={_handleSaveButton}
+                    activeOpacity={Opacity.opacity7}
+                    role={
+                      isButtonDisabled ? ButtonRole.default : ButtonRole.primary
+                    }
+                    width={Percentages.percent48}
+                    title="Buttons.SAVE"
+                  />
+                </View>
               </View>
               <CommonAlertModal
                 showBlurBackground

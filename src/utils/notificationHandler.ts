@@ -24,7 +24,6 @@ export const requestNotificationPermission = async () => {
 };
 
 export const displayLocalNotification = async (notification, data) => {
-
   const isAppInForeground = AppState.currentState === AppStateEnum.ACTIVE;
 
   if (!notification.click_action) {
@@ -72,7 +71,7 @@ export const displayLocalNotification = async (notification, data) => {
       sound: 'default',
     },
   });
-  // TODO: Added seperate hook, if required will uncomment 
+  // TODO: Added seperate hook, if required will uncomment
   // const unsubscribeNotifee = notifee.onForegroundEvent(({ type, detail }) => {
   //   if (detail.notification?.data?.route) {
   //     const notificationData = detail?.notification?.data;
@@ -85,6 +84,8 @@ export const displayLocalNotification = async (notification, data) => {
 };
 
 export const handleNavigationFromData = data => {
+  const sendbirdData = data?.sendbird ? JSON.parse(data?.sendbird) : null;
+  const channelUrl = sendbirdData?.channel?.channel_url;
   const eventType = Number(data?.event_type);
   const gameId = data?.game_id;
   const allowedGameEventTypes = [1, 2, 3, 6];
@@ -109,7 +110,10 @@ export const handleNavigationFromData = data => {
         gameFormatId: data?.game_format_id,
         gameDayId: data?.game_day_id || '',
     });
-  } else {
+  }else if (channelUrl) {
+    navigate(screen.GROUP_CHANNEL, { channelUrl: channelUrl });
+  }
+   else {
     navigate(NOTIFICATIONS);
   }
 };

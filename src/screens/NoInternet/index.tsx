@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from 'react';
+import React, { memo, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useNetInfo } from '@react-native-community/netinfo';
 import ModalView from '@components/ModalView';
@@ -17,26 +17,23 @@ const NoInternet = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const { theme } = useTheme();
   const noInternetStyles = createStyles(theme);
-  useEffect(() => {
-    _handleCheckInternet();
-  }, []);
 
   const _handleCheckInternet = async () => {
     setLoading(true);
     try {
       const response = await fetch('https://www.google.com', {
         method: RequestMethodsEnum.HEAD,
+        cache: 'no-store',
       });
       if (response.ok) {
-        setLoading(false);
         setHasInternet(true);
       } else {
-        setLoading(false);
         setHasInternet(false);
       }
-    } catch {
-      setLoading(false);
+    } catch (error) {
       setHasInternet(false);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -44,7 +41,15 @@ const NoInternet = () => {
     _handleCheckInternet();
   };
 
-  return !hasInternet || !netInfo.isConnected ? (
+  useEffect(() => {
+    if (netInfo.isConnected === false || netInfo.isConnected === null) {
+      _handleCheckInternet();
+    } else {
+      setHasInternet(true);
+    }
+  }, [netInfo?.isConnected]);
+
+  return !hasInternet || netInfo.isConnected === false ? (
     <GestureHandlerRootView style={noInternetStyles.container}>
       <ModalView>
         <View style={noInternetStyles.modalWrapper}>

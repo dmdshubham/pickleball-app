@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Provider } from 'react-redux';
 import * as Sentry from '@sentry/react-native';
 import store from './src/redux/store';
@@ -6,7 +6,11 @@ import { initializeSentry } from './src/analytics/sentryAnalytics';
 import { ThemeProvider } from './src/styles/theme/ThemeProvider';
 import MainApp from './MainApp';
 import SplashScreen from './src/components/SplashScreen';
+import { Platform } from 'react-native';
+import messaging from '@react-native-firebase/messaging';
+import notifee, { AndroidImportance } from '@notifee/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { isAndroid } from './src/constants/platform';
 
 initializeSentry();
 
@@ -15,6 +19,56 @@ const App = () => {
   const changeAnimationStatus = (param: boolean) => {
     setAnimationComplete(param);
   };
+
+  const createNotificationChannel = async () => {
+    if (isAndroid) {
+      await notifee.createChannel({
+        id: 'default',
+        name: 'Default Channel',
+        importance: AndroidImportance.HIGH,
+      });
+    }
+  };
+
+  // Display the Notification
+  const displayNotification = async message => {
+    const sendbirdData = JSON.parse(message.data.sendbird); // Parse the sendbird JSON string
+    const senderName = sendbirdData.sender?.name || 'Unknown Sender';
+    const messageContent = sendbirdData.message || 'No message content';
+
+    await notifee.displayNotification({
+      title: `${senderName}`,
+      body: messageContent || 'Group Channel',
+      data: message.data,
+      android: {
+        channelId: 'default',
+        pressAction: {
+          id: 'default', // You can assign an ID for handling specific actions
+          launchActivity: 'default', // Ensure the app launches on press
+        },
+      },
+    });
+  };
+
+  useEffect(() => {
+    createNotificationChannel();
+    // Foreground message handler
+    const unsubscribeForeground = messaging().onMessage(async remoteMessage => {
+      console.log('Foreground message:', remoteMessage);
+      displayNotification(remoteMessage);
+    });
+
+    // Background and terminated message handler
+    messaging().setBackgroundMessageHandler(async remoteMessage => {
+      console.log('Background message:', remoteMessage);
+      displayNotification(remoteMessage);
+    });
+
+    return () => {
+      unsubscribeForeground();
+    };
+  }, []);
+
   return (
     <>
       {!animationCompleted ? (

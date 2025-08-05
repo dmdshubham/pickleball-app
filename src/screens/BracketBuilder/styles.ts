@@ -858,7 +858,7 @@ export const createEditableScoreCardStyles = (
     byePlayerRowContainer: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
-      marginVertical: Spacing.small4,
+      marginTop: Spacing.small4,
     },
     byePlayerSerialText: {
       width: Percentages.percent7,
@@ -1289,7 +1289,7 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   completeButtonStyle: {
     position: Position.absolute,
-    bottom: Spacing.small5,
+    bottom: Spacing.large2,
     alignSelf: Alignment.center,
   },
   pointsListStyle: {

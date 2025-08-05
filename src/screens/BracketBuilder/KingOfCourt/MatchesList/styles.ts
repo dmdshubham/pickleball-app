@@ -93,7 +93,7 @@ export const createScrambleMatchStyles = (
     },
     completeButtonStyle: {
       position: Position.absolute,
-      bottom: Spacing.small2,
+      bottom: rh(Spacing.medium1),
       alignSelf: Alignment.center,
     },
     whatWouldYouTextStyle: {
