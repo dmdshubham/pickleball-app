@@ -268,15 +268,16 @@ export const DummyUserImage =
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
 
-const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';
+const envDomen = Config.ENV === 'stage' ? 'pickleballstage.go.link' : 'pickleball.go.link';
+// const envDomen = Config.ENV === 'stage' ? 'pbgmio.dev' : 'pbgmio.dev';  // TODO: uncoomment once new url will work
 
-export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=`;
-export const GroupInviteLink = `https://${envDomen}.go.link/joinGroup/joiningcode=`;
-export const CourtInviteLink = `https://${envDomen}.go.link/joinCourt/joiningcode=`;
-export const UserProfileLink = `https://${envDomen}.go.link/userProfile/id=`;
-export const PickupGameLink = `https://${envDomen}.go.link?adj_t=1mty2kjf&adj_label=joinPickupGame/gameId=`;
-export const CourtDetailLink = `https://${envDomen}.go.link/courtDetail/id=`;
-export const FriendRequestLink = `https://${envDomen}.go.link/friendRequest/id={userid}&isAccepted=true`;
+export const GameInviteLink = `https://${envDomen}/joingame/joiningcode=`;
+export const GroupInviteLink = `https://${envDomen}/joinGroup/joiningcode=`;
+export const CourtInviteLink = `https://${envDomen}/joinCourt/joiningcode=`;
+export const UserProfileLink = `https://${envDomen}/userProfile/id=`;
+export const PickupGameLink = `https://${envDomen}?adj_t=1mty2kjf&adj_label=joinPickupGame/gameId=`;
+export const CourtDetailLink = `https://${envDomen}/courtDetail/id=`;
+export const ManualFriendRequestLink = `https://${envDomen}/friendRequest/id={userid}&secret={secret}`;
 
 export const CourtInfo = {
   location_id: 12057,

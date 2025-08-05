@@ -772,6 +772,7 @@ export enum SliceNames {
   getInvitePlayerAndGroup = 'getInvitePlayerAndGroup',
   intiveTier1Slice = 'intiveTier1Slice',
   getFrequentFriendList = 'getFrequentFriendList',
+  manualFriendInviteLink = 'manualFriendInviteLink'
 }
 
 export enum GameType {

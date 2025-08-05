@@ -25,7 +25,7 @@ import { SIGNUP_EMAIL } from '@constants/screens';
 import { joinCourtById } from '@redux/reducers/courtsSlice';
 import useJoinGameViaLink from './useJoinGameViaLink';
 import { connectByFriendsRequest } from '@redux/reducers/connectByFriendRequestSlice';
-import { clearhandleRequestState, handleRequest } from '@screens/UserProfile/reducers/handleRequestSlice';
+import { ManualFriendInviteLink } from '@screens/UserProfile/reducers/manualFriendInviteLinkSlice';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -131,7 +131,10 @@ export const useDeepLinkHandler = () => {
     } else if (url.includes(DeepLinkType.courtDetail)) {
       const idMatch = url.match(/id=([^&]+)/);
       if (idMatch && idMatch[CountInt.count1]) {
-        navigate(screens.COURT_INFO, { courtId: idMatch[CountInt.count1], isFavorite:true });
+        navigate(screens.COURT_INFO, {
+          courtId: idMatch[CountInt.count1],
+          isFavorite: true,
+        });
       }
     } else if (url.includes(DeepLinkType.userProfile)) {
       const idMatch = url.match(/id=([^&]+)/);
@@ -192,27 +195,23 @@ export const useDeepLinkHandler = () => {
           );
         }
       });
-    } else if (url.includes(DeepLinkType.friendRequest)) {
+    } else if (url.includes(DeepLinkType.manualFriendRequest)) { // Manual Friend Invite Link
       const playerIdMatch = url.match(/id=([^&]+)/);
-      const isAcceptedMatch = url.match(/isAccepted=([^&]+)/);
       const playerId = playerIdMatch?.[CountInt.count1];
-      const isAccepted = isAcceptedMatch?.[CountInt.count1];
-      if (playerId && isAccepted) {
-        const params = {
-          friend_user_id: playerId,
-          approve: isAccepted === 'true' ? true : false,
-        };
-        dispatch(clearhandleRequestState());
-        setTimeout(() => {
-          dispatch(handleRequest(params)).then(response => {
-            if (response?.meta?.requestStatus === Status.FULLFILLED) {
-              navigate(screens.USER_PROFILE_OTHER, {
-                userId: playerId,
-              });
-            }
-        })
-        }, Durations.Low);
-      }
+      const shareSecretMatch = url.match(/secret=([^&]+)/);
+      const shareSecret = shareSecretMatch?.[CountInt.count1] ?? '';
+      const params = {
+        secret: shareSecret,
+      };
+      dispatch(ManualFriendInviteLink(params)).then(response => {
+        if (response?.meta?.requestStatus === Status.FULLFILLED) {
+          if (playerId) {
+            navigate(screens.USER_PROFILE_OTHER, {
+              userId: playerId,
+            });
+          }
+        }
+      });
     }
   };
 

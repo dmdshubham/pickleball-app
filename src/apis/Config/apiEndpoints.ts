@@ -70,6 +70,7 @@ const API_ENDPOINTS = {
   GET_FRIEND_NAME: `${USERS_FRIENDS_ENDPOINT}/names`,
   CONNECT_BY_FRIEND_REQUEST: '/v1/users/join-friend-by-token/',
   MANUAL_INVITE: `${USERS_FRIENDS_ENDPOINT}/invite`,
+  MANUAL_FRIEND_INVITE_LINK: `${USERS_FRIENDS_ENDPOINT}/invite-link`,
   TINY_URL: 'v1/tiny-url',
   NOTIFICATIONS_LIST: '/v1/notifications',
 
