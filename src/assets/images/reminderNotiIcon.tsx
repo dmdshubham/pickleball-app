@@ -1,0 +1,112 @@
+import * as React from 'react';
+import Svg, { Path, Rect } from 'react-native-svg';
+
+function ReminderNotiIcon(props) {
+  return (
+    <Svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={22}
+      height={19}
+      viewBox="0 0 22 19"
+      fill="none"
+      {...props}>
+      <Path
+        d="M4 1h14a3 3 0 012.964 2.533H1.036A3 3 0 014 1z"
+        fill="#181D27"
+        stroke="#181D27"
+        strokeWidth={2}
+      />
+      <Rect
+        x={4}
+        y={10}
+        width={2.31579}
+        height={2.26667}
+        rx={1.13333}
+        fill="#181D27"
+      />
+      <Rect
+        x={8.10522}
+        y={10.0667}
+        width={2.31579}
+        height={2.26667}
+        rx={1.13333}
+        fill="#181D27"
+      />
+      <Rect
+        x={8}
+        y={7}
+        width={2.31579}
+        height={2.26667}
+        rx={1.13333}
+        fill="#181D27"
+      />
+      <Rect
+        x={12}
+        y={7}
+        width={2.31579}
+        height={2.26667}
+        rx={1.13333}
+        fill="#181D27"
+      />
+      <Rect
+        x={12}
+        y={10}
+        width={2.31579}
+        height={2.26667}
+        rx={1.13333}
+        fill="#181D27"
+      />
+      <Rect
+        x={12}
+        y={13}
+        width={2.31579}
+        height={2.26667}
+        rx={1.13333}
+        fill="#181D27"
+      />
+      <Rect
+        x={16}
+        y={7}
+        width={2.31579}
+        height={2.26667}
+        rx={1.13333}
+        fill="#181D27"
+      />
+      <Rect
+        x={16}
+        y={10}
+        width={2.31579}
+        height={2.26667}
+        rx={1.13333}
+        fill="#181D27"
+      />
+      <Rect
+        x={4}
+        y={13}
+        width={2.31579}
+        height={2.26667}
+        rx={1.13333}
+        fill="#181D27"
+      />
+      <Rect
+        x={8}
+        y={13}
+        width={2.31579}
+        height={2.26667}
+        rx={1.13333}
+        fill="#181D27"
+      />
+      <Rect
+        x={1}
+        y={1}
+        width={20}
+        height={17}
+        rx={3}
+        stroke="#181D27"
+        strokeWidth={2}
+      />
+    </Svg>
+  );
+}
+
+export default ReminderNotiIcon;
