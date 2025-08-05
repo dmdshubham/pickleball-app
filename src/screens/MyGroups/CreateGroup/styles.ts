@@ -72,4 +72,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     headerContainer: {
       backgroundColor: theme.colors.headerBackground,
     },
+    buttonContainer: { backgroundColor: theme.colors.background },
+    acceptButtonContainer: { backgroundColor: theme.colors.primary },
+    cancelText: { color: theme.colors.background },
+    acceptText: { color: theme.colors.text },
   });

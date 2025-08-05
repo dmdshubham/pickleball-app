@@ -92,26 +92,30 @@ const HomeFeedNew = () => {
   );
 
   useEffect(() => {
-  const fetchInitialData = () => {
-    dispatch(getHostedGames());
-    getStatus();
-    getData();
-    getPickupUpcomingGameData(upcomingPickupParams);
+    const fetchInitialData = () => {
+      dispatch(getHostedGames());
+      getStatus();
+      getData();
+      getPickupUpcomingGameData(upcomingPickupParams);
 
-    const shouldShowLoader = !myPickupGames; // If myPickupGames is already fetched, do not show loader
-    fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE, shouldShowLoader);
-    
-    fetchPickupInvitations(CountInt.count1, CountInt.count10);
-    getUserDetailAPI();
-  };
+      const shouldShowLoader = !myPickupGames; // If myPickupGames is already fetched, do not show loader
+      fetchMyGames(
+        CountInt.count1,
+        BracketBuilderEnum.ACTIVE,
+        shouldShowLoader,
+      );
 
-  clearScheduleData();
+      fetchPickupInvitations(CountInt.count1, CountInt.count10);
+      getUserDetailAPI();
+    };
 
-  if (netInfo?.isConnected && !isGuestLogin && isFocused) {
-    const timeoutId = setTimeout(fetchInitialData, Timeout.timeout1Sec);
-    return () => clearTimeout(timeoutId);
-  }
-}, [isFocused, netInfo?.isConnected]);
+    clearScheduleData();
+
+    if (netInfo?.isConnected && !isGuestLogin && isFocused) {
+      const timeoutId = setTimeout(fetchInitialData, Timeout.timeout1Sec);
+      return () => clearTimeout(timeoutId);
+    }
+  }, [isFocused, netInfo?.isConnected]);
 
   useEffect(() => {
     setUserStatus(getStatusNameById(status));
@@ -286,6 +290,24 @@ const HomeFeedNew = () => {
                 handleChatPress={_handleChatPress}
               />
             )}
+            {selectedTab === HomeFeedTabs.DEALS ||
+            selectedTab === HomeFeedTabs.NEWS ||
+            selectedTab === HomeFeedTabs.EVENTS ? (
+              <Header
+                goBack={() => setSelectedTab(0)}
+                title={'Buttons.BACK'}
+                titleStyle={EventTourneyStyles.headerTitle}
+                containerStyle={EventTourneyStyles.headerContainer}
+              />
+            ) : (
+              <View style={styles.headerStyle}>
+                <Chips
+                  data={homeFeedTabs}
+                  handleClick={handleClick}
+                  activeTab={selectedTab}
+                />
+              </View>
+            )}
             <ScrollView
               style={globalStyles.flexGrow}
               showsVerticalScrollIndicator={false}
@@ -298,24 +320,6 @@ const HomeFeedNew = () => {
                   colors={[theme.colors.loaderColor]}
                 />
               }>
-              {selectedTab === HomeFeedTabs.DEALS ||
-              selectedTab === HomeFeedTabs.NEWS ||
-              selectedTab === HomeFeedTabs.EVENTS ? (
-                <Header
-                  goBack={() => setSelectedTab(0)}
-                  title={'Buttons.BACK'}
-                  titleStyle={EventTourneyStyles.headerTitle}
-                  containerStyle={EventTourneyStyles.headerContainer}
-                />
-              ) : (
-                <View style={styles.headerStyle}>
-                  <Chips
-                    data={homeFeedTabs}
-                    handleClick={handleClick}
-                    activeTab={selectedTab}
-                  />
-                </View>
-              )}
               {renderHomeFeedTabs()}
             </ScrollView>
           </View>

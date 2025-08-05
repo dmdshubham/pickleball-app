@@ -24,6 +24,7 @@ import { GROUP_FRIENDS } from '@constants/screens';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { Labels } from '@constants/labels';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import GameAcceptButton from '@components/BracketBuilder/UI/Game/GameAcceptButton';
 
 const CreateGroup = () => {
   const [groupVal, setGroupVal] = useState('');
@@ -126,18 +127,21 @@ const CreateGroup = () => {
           />
         </KeyboardAvoidView>
       </View>
-      <View style={styles.saveStyle}>
-        <Button
-          title={groupObj ? 'Buttons.UPDATE' : 'Buttons.CREATE'}
-          role={ButtonRole.primary}
-          color={Color.black}
-          onPress={() =>
-            groupVal?.trim()?.length > CountInt.count1
-              ? handleSubmit()
-              : setGroupError(t('Labels.myAccount.createGroupError'))
-          }
-        />
-      </View>
+      <GameAcceptButton
+        onBackPress={goBack}
+        acceptTitle={groupObj ? 'Buttons.UPDATE' : 'Buttons.CREATE'}
+        cancelTitle={'Buttons.CANCEL'}
+        customStyle={styles.buttonContainer}
+        acceptButtonStyle={styles.acceptButtonContainer}
+        acceptButtonTitleStyle={styles.cancelText}
+        cancelButtonStyle={styles.buttonContainer}
+        cancelButtonTitleStyle={styles.acceptText}
+        handleInviteFriend={() =>
+          groupVal?.trim()?.length > CountInt.count1
+            ? handleSubmit()
+            : setGroupError(t('Labels.myAccount.createGroupError'))
+        }
+      />
       {loading ? (
         <View style={StyleSheet.absoluteFill}>
           <ActivityIndicatorComponent visible withModal={false} />
