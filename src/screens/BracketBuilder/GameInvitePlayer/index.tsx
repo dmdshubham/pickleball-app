@@ -266,12 +266,13 @@ const GameInvitePlayer = () => {
           )}
         </View>
       </ScrollView>
-      <View style={styles.bottomButtonsWrapper}>
+      <View style={styles.continueButtonWrapper}>
         <Button
           activeOpacity={Opacity.opacity7}
           width={Percentages.hundred}
           onPress={checkValidField}
           role={ButtonRole.primary}
+          style={styles.continueButton}
           title="Buttons.ADD"
           titleStyle={styles.buttonText}
         />

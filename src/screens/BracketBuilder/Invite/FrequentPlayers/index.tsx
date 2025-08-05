@@ -287,9 +287,10 @@ const FrequentPlayers: React.FC<InviteProps> = ({
           />
         </View>
       </View>
-      <View style={friendListStyles.enableBtnContainer}>
+      <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
+          style={friendListStyles.continueButton}
           title={Buttons.SAVE}
           role={ButtonRole.primary}
           onPress={() => saveInvitePlayer()}

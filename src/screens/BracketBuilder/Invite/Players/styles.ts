@@ -143,4 +143,13 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     textColor: {
       color: theme.colors.background,
     },
+    continueButtonWrapper: {
+      width: Percentages.percent90,
+      alignSelf: Alignment.center,
+      justifyContent: Alignment.center,
+    },
+    continueButton: {
+      height: rh(Spacing.large2),
+      marginBottom: rh(Spacing.small4),
+    },
   });

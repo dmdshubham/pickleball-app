@@ -18,16 +18,14 @@ import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
 import { GroupProps } from '@screens/GameInvite/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { t } from 'i18next';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
-import { dummyManageInvites } from '../../../../data/DummyDataList';
 import EmptyListComponent from '../components/EmptyComponent';
 import { InviteProps } from '../types';
 import RenderGroups from './renderGroups';
 import RenderPlayers from './renderPlayers';
 import { createStyles } from './style';
 import { getGetGroupsList } from './hooks/getGetGroupsList';
-import { useFocusEffect } from '@react-navigation/native';
 import { createStyles as createEventStyles } from '@screens/EventsTourney/styles';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
@@ -58,7 +56,6 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
     onEndReached,
     loading,
     loadGroups,
-    clearGroupsData,
     deleteGroupAction,
     deleteGroupData,
   } = getGetGroupsList();
@@ -69,20 +66,6 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
     loading: membersLoading,
     fetchGroupMembers,
   } = useGroupMembersList();
-
-  useFocusEffect(
-    useCallback(() => {
-      loadGroups({
-        page: CountInt.count1,
-        limit: PAGE_LIMIT,
-        id: tierId,
-        gameId: gameId,
-      });
-      return () => {
-        clearGroupsData();
-      };
-    }, []),
-  );
 
   useEffect(() => {
     if (deleteGroupData?.success) {

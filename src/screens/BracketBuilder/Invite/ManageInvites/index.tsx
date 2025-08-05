@@ -5,12 +5,12 @@ import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import { isiOS } from '@constants/platform';
 import { BehaviourType } from '@enums/ENUM';
-import { useRoute } from '@react-navigation/native';
+import { useFocusEffect, useRoute } from '@react-navigation/native';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { goBack, push } from '@utils/navUtils';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Pressable, View } from 'react-native';
 
 import Header from '@components/Header';
@@ -31,7 +31,9 @@ import { getGetGroupsList } from './hooks/getGetGroupsList';
 import Button from '@components/Button';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { intiveTier1 } from '@screens/BracketBuilder/GameTier/reducers/intiveTierSlice';
+import { resetData } from '../reducers/deleteMemberSlice';
 
+const PAGE_LIMIT = CountInt.count10;
 const ManageInvites = () => {
   const route = useRoute();
   const swipeableRefs = useRef<{ [key: string]: any }>({});
@@ -42,8 +44,16 @@ const ManageInvites = () => {
   const onChangeText = (text: string) => {
     setSearchText(text);
   };
-  const { totalCount: totalCountInvite } = getGetInvitedList();
-  const { totalCount: totalCountGroups } = getGetGroupsList();
+  const {
+    totalCount: totalCountInvite,
+    loadInvited,
+    clearInvitedData,
+  } = getGetInvitedList();
+  const {
+    totalCount: totalCountGroups,
+    loadGroups,
+    clearGroupsData,
+  } = getGetGroupsList();
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
@@ -73,6 +83,35 @@ const ManageInvites = () => {
   useEffect(() => {
     getPickupGameData(route?.params?.gameId);
   }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      loadInvited({
+        page: CountInt.count1,
+        limit: PAGE_LIMIT,
+        id: tierId,
+        gameId: route?.params?.gameId,
+      });
+      return () => {
+        clearInvitedData();
+        dispatch(resetData());
+      };
+    }, [deleteData]),
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      loadGroups({
+        page: CountInt.count1,
+        limit: PAGE_LIMIT,
+        id: tierId,
+        gameId: route?.params?.gameId,
+      });
+      return () => {
+        clearGroupsData();
+      };
+    }, []),
+  );
 
   useEffect(() => {
     setChipsData([

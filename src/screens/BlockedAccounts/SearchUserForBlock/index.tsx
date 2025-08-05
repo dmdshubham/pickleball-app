@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, FlatList, Modal, StyleSheet } from 'react-native';
-import globalStyles from '@styles/globalStyles';
+import { View, FlatList, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import useSuggestedFollow from '@redux/hooks/useSuggestedFollow';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -11,7 +10,6 @@ import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
 import { ItemProps, SearchUserForBlockProps } from '../types';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { Color } from '@constants/common';
 import Header from '@components/Header';
 import SearchBar from '@components/NewSearchBar';
 import RenderUser from '../renderUser';
@@ -158,7 +156,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
         <ActivityIndicatorComponent
           style={{
             ...StyleSheet.absoluteFillObject,
-            backgroundColor: Color.transparentBlack80Percent,
+            backgroundColor: theme.colors.transparentBlack80Percent,
           }}
           visible={loading || loadingSearch}
           withModal={false}

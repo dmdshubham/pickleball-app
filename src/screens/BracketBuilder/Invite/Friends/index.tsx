@@ -296,10 +296,11 @@ const InviteFriends: React.FC<InviteProps> = ({
           />
         </View>
       </View>
-      <View style={friendListStyles.enableBtnContainer}>
+      <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
           title={Buttons.SAVE}
+          style={friendListStyles.continueButton}
           role={ButtonRole.primary}
           onPress={() => saveInvitePlayer()}
           titleStyle={friendListStyles.textColor}
