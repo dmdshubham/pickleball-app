@@ -14,7 +14,6 @@ import Header from '@components/Header';
 import { goBack, navigate } from '@utils/navUtils';
 import { NotificationsType } from '@enums/ENUM';
 import { SwitchHeaderButton } from '@screens/BracketBuilder/components/SwitchHeaderButton';
-import { data } from '../../data/DummyDataList';
 import NotificationTile from './components/NotificationTile';
 import {
   Color,
@@ -58,8 +57,7 @@ const Notifications = () => {
     data?.forEach(item => {
       const itemDate = moment(item.created_at);
       const isToday = itemDate.isSame(moment(), DateFormat.day);
-
-      if (!item.is_viewed) {
+      if (item.read_at === '') {
         unread.push(item);
       } else if (isToday) {
         today.push(item);
@@ -93,7 +91,9 @@ const Notifications = () => {
 
   useEffect(() => {}, [notificationData]);
 
-  const sectionNotificationData = groupNotificationsForSectionList(data.data);
+  const sectionNotificationData = groupNotificationsForSectionList(
+    notificationData?.results?.up_notifications,
+  );
   const unreadCount =
     sectionNotificationData.find(item => item.title === 'Unread')?.data
       .length || 0;
@@ -198,26 +198,29 @@ const Notifications = () => {
                   </View>
                 );
               }}
-              renderItem={({ item, index }) => (
-                <GestureHandlerRootView>
-                  <ReanimatedSwipeable
-                    friction={CountInt.count2}
-                    enableTrackpadTwoFingerGesture
-                    rightThreshold={40}
-                    leftThreshold={40}
-                    renderLeftActions={LeftAction}
-                    renderRightActions={RightAction}>
-                    <NotificationTile
-                      userImage={item.userImage}
-                      title={item.metadata.user_name}
-                      date={item.created_at}
-                      type={item.notification_type}
-                      isOpened={item.is_viewed}
-                      onPressNotification={() => {}}
-                    />
-                  </ReanimatedSwipeable>
-                </GestureHandlerRootView>
-              )}
+              renderItem={({ item, index }) => {
+                const parsedMetadata = JSON.parse(item?.metadata);
+                return (
+                  <GestureHandlerRootView>
+                    <ReanimatedSwipeable
+                      friction={CountInt.count2}
+                      enableTrackpadTwoFingerGesture
+                      rightThreshold={40}
+                      leftThreshold={40}
+                      renderLeftActions={LeftAction}
+                      renderRightActions={RightAction}>
+                      <NotificationTile
+                        userImage={item.userImage}
+                        title={item.content}
+                        date={item.created_at}
+                        type={parsedMetadata.event_type}
+                        isOpened={item.read_at !== ''}
+                        onPressNotification={() => {}}
+                      />
+                    </ReanimatedSwipeable>
+                  </GestureHandlerRootView>
+                );
+              }}
             />
           </>
         )}
