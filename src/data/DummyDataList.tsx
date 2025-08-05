@@ -277,7 +277,7 @@ export const CourtInviteLink = `https://${envDomen}/joinCourt/joiningcode=`;
 export const UserProfileLink = `https://${envDomen}/userProfile/id=`;
 export const PickupGameLink = `https://${envDomen}?adj_t=1mty2kjf&adj_label=joinPickupGame/gameId=`;
 export const CourtDetailLink = `https://${envDomen}/courtDetail/id=`;
-export const ManualFriendRequestLink = `https://${envDomen}/friendRequest/id={userid}&secret={secret}`;
+export const ManualFriendRequestLink = `https://${envDomen}/manualFriendRequest?id={userid}&secret={secret}`;
 
 export const CourtInfo = {
   location_id: 12057,
