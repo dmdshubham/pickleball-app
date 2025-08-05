@@ -184,7 +184,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
         )}
         {activeTabId === BracketBuilderEnum.POOLS && poolsCreated && (
           <TouchableOpacity
-            style={styles.rowFlex}
+            style={styles.goToTextStyle}
             onPress={() => onTabPress(BracketBuilderEnum.MATCHES)}>
             <Text
               content={'Labels.brackets.goToMatches'}

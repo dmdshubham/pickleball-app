@@ -51,7 +51,6 @@ export const createKotcMatchesStyles = (
     container: {
       flex: Spacing.xSmall1,
       paddingTop: Spacing.large3,
-      flexGrow: Flex.flex1,
     },
     startMatchContainer: {
       flexDirection: FlexDirection.row,
