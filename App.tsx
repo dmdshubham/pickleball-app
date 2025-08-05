@@ -10,6 +10,7 @@ import { Platform } from 'react-native';
 import messaging from '@react-native-firebase/messaging';
 import notifee, { AndroidImportance } from '@notifee/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { isAndroid } from './src/constants/platform';
 
 initializeSentry();
 
@@ -20,7 +21,7 @@ const App = () => {
   };
 
   const createNotificationChannel = async () => {
-    if (Platform.OS === 'android') {
+    if (isAndroid) {
       await notifee.createChannel({
         id: 'default',
         name: 'Default Channel',

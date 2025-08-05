@@ -11,8 +11,8 @@ import GuestNavigator from './GuestNavigator';
 import NoInternet from '@screens/NoInternet';
 
 import { useConnection } from '@sendbird/uikit-react-native';
-import { navigationRef } from '../utils/navUtils';
-import { APP, AUTH, GUEST } from '@constants/screens';
+import { navigate, navigationRef } from '../utils/navUtils';
+import { APP, AUTH, GROUP_CHANNEL, GUEST } from '@constants/screens';
 import { AppStateEnum, AuthRoles } from '@enums/ENUM';
 import { getUserRole } from '@utils/authRoles';
 import { RootState } from '@redux/store';
@@ -33,6 +33,7 @@ import useNotifeeEvents from '@hooks/useNotifeeForegroundHandler';
 import { isiOS } from '@constants/platform';
 import notifee, { EventType } from '@notifee/react-native';
 import { AppState } from 'react-native';
+import PushNotificationIOS from '@react-native-community/push-notification-ios';
 
 const RootStack = createStackNavigator();
 
@@ -54,6 +55,29 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
     handleNavigationFromData(detail.notification.data);
   }
 });
+
+  useEffect(() => {
+    if (isiOS) {
+      PushNotificationIOS.getInitialNotification().then(onNotificationIOS);
+      PushNotificationIOS.addEventListener('localNotification', onNotificationIOS);
+      return () => {
+        PushNotificationIOS.removeEventListener('localNotification');
+      };
+    }
+  }, []);
+
+  const onNotificationIOS = (notification) => {
+    const data = notification?.getData();
+    if (data && data.userInteraction === 1 && Boolean(data.sendbird)) {
+      handleNotificationIosTap(data.sendbird.channel.channel_url);
+    }
+  };
+
+  const handleNotificationIosTap = (channelUrl) => {
+    if (channelUrl) {
+      navigate(GROUP_CHANNEL, { channelUrl: channelUrl });
+    }
+  };
 
   useEffect(() => {
     requestNotificationPermission();
