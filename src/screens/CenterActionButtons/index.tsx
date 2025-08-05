@@ -95,7 +95,7 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      navigate(screens.MY_GROUPS);
+      navigate(screens.MY_GROUPS, { screen: screens.ADD_NEW_GROUP });
     }
   };
   const findFriend = () => {

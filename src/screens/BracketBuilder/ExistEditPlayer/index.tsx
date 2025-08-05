@@ -261,7 +261,7 @@ const ExistEditPlayer = () => {
         titleStyle={styles.headerTitleStyle}
         goBack={goBack}
       />
-      <ScrollView>
+      <ScrollView style={styles.safeAreaStyles}>
         <View style={styles.parentContainerStyle}>
           <Text
             fontFamily={Fonts.workSansSemiBold}
@@ -391,7 +391,7 @@ const ExistEditPlayer = () => {
               <Text
                 content={
                   phone
-                    ? `${typeof selectedCountry === 'string' ? selectedCountry?.split(' ')[1] : selectedCountry?.international_country_calling_code} ${phone}`
+                    ? `${typeof selectedCountry === 'string' ? selectedCountry?.split(' ')[1] : selectedCountry?.international_country_calling_code} ${phone?.slice(1)}`
                     : '--'
                 }
                 style={[styles.placeholderStyle, { color: theme.colors.text }]}
