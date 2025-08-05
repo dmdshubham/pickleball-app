@@ -91,6 +91,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) => Sty
   description: {
     fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.sfProRegular,
+    color: theme.colors.text,
   },
   row: {
     backgroundColor: theme.colors.background,

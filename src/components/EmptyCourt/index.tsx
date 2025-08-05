@@ -31,7 +31,7 @@ const EmptyCourt = ({
             content={title}
             style={styles.textStyle}
             fontFamily={Fonts.sfProRegular}
-            fontSize={rf(FontSizes.fontSmall4)}
+            fontSize={FontSizes.fontSmall4}
             color={theme.colors.text}
           />
           <TouchableOpacity onPress={onChangeFilters}>
@@ -39,7 +39,7 @@ const EmptyCourt = ({
               content={'Labels.addCourt.changeFilters'}
               style={styles.textStyle2}
               fontFamily={Fonts.sfProRegular}
-              fontSize={rf(FontSizes.fontSmall4)}
+              fontSize={FontSizes.fontSmall4}
               fontWeight={FontWeight.medium}
             />
           </TouchableOpacity>
