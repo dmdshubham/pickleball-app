@@ -305,7 +305,17 @@ const MyScheduleScreen = () => {
           }
           renderItem={renderScheduleItem}
           ListEmptyComponent={() =>
-            loading ? null : (
+            loading ? (
+              <View style={EventTourneyStyles.container}>
+                <ActivityIndicatorComponent
+                  size={LoaderSize.Large}
+                  visible
+                  withModal={false}
+                  style={EventTourneyStyles.loaderStyle}
+                  color={theme.colors.loaderColor}
+                />
+              </View>
+            ) : (
               <NoDataComponent noDataText={'Labels.homeFeed.NoGamesRightNow'} />
             )
           }
@@ -352,11 +362,6 @@ const MyScheduleScreen = () => {
           showSignupModal={() => dispatch(setShowSignupModal(true))}
         />
       )}
-      <ActivityIndicatorComponent
-        size={LoaderSize.Large}
-        color={theme.colors.primary}
-        visible={loading && data?.length === COUNT_ZERO}
-      />
     </View>
   );
 };
