@@ -232,7 +232,7 @@ export const createGameInfoStyles = (
       width: Percentages.hundred,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
-      backgroundColor: Color.transparentLightBlack,
+      backgroundColor: Color.rgbaBlack,
       zIndex: CountInt.count1,
     },
     trashIconBg: {
@@ -300,7 +300,7 @@ export const createGameInfoStyles = (
     },
     absoluteOptions: {
       right: rw(Spacing.large1),
-      top: isiOS ? Spacing.xxxLarge5 : Spacing.xxxLarge4,
+      top: isiOS ? Spacing.xxxxLarge2 : Spacing.xxxLarge4,
       width: rw(Width.width180),
     },
     addButtonTitleStyle: {

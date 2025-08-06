@@ -296,6 +296,14 @@ const RecordYourGames = () => {
             _handleRecordMatchList(game_id, true);
           }
         })
+        .catch(() => {
+          ShowGlobalToast(
+            'Alert.failedToCompleteRecordGame',
+            ToastEnumType.error,
+            Timeout.timeout0,
+            ToastEnumType.modal,
+          );
+        })
         .finally(() => setIsLoading(false));
     },
     [dispatch],

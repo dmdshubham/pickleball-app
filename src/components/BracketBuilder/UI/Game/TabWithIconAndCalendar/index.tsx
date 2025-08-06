@@ -206,7 +206,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
           ) ? null : (
             <TouchableOpacity
               key={playerCount}
-              style={styles.rowFlex}
+              style={styles.goToTextStyle}
               onPress={() => onTabPress(BracketBuilderEnum.POOLS)}>
               <Text
                 content={t('Labels.brackets.startPlaySetting', {

@@ -15,5 +15,5 @@ export const useTinyUrl = () => {
     dispatch(getTinyUrl(tinyUrlParam));
   };
 
-  return { shareUrl, loading, error, generateTinyUrl };
+  return { shareUrl, loading, error, generateTinyUrl, getTinyUrl };
 };

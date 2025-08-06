@@ -1259,7 +1259,8 @@
       "settingOnly": "Yes, settings only",
       "selectPlayer": "Please select player",
       "bye": "BYE",
-      "matchResultsDUPR":"Match results count for DUPR."
+      "matchResultsDUPR":"Match results count for DUPR.",
+      "canNotJoinThisGame": "You cannot join this game because it’s no longer available to join."
     },
     "toast": {
       "success": "Success",
@@ -1314,7 +1315,8 @@
       "enterScoreNotGivenAccess": "The organizer turned off the ability for players to enter their own scores.",
       "tiedMatchWarning": "Tied matches cannot be saved. Please enter a valid score that includes a winner.",
       "youCannotChat": "You cannot start a chat with yourself.",
-      "statusUpdateSuccess": "Status changed successfully."
+      "statusUpdateSuccess": "Status changed successfully.",
+      "shareGameMessage": "{{userName}} shared a Game Maker pickup game with you. Don’t miss it!"
     },
     "notification": {
       "notificationSettings": "Notification settings",
@@ -1446,7 +1448,8 @@
     "validFutureDate": "Please select a valid date. The date must be today or a future date within one year.",
     "invalidDate": "Please select a valid date.",
     "minimumPlayersRequired": "Minimum 4 players required",
-    "removePlayer": "Remove a Player"
+    "removePlayer": "Remove a Player",
+    "failedToCompleteRecordGame": "Failed to complete record game match"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

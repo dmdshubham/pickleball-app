@@ -195,7 +195,8 @@ export const useDeepLinkHandler = () => {
           );
         }
       });
-    } else if (url.includes(DeepLinkType.manualFriendRequest)) { // Manual Friend Invite Link
+    } else if (url.includes(DeepLinkType.manualFriendRequest)) {
+      // Manual Friend Invite Link
       const playerIdMatch = url.match(/id=([^&]+)/);
       const playerId = playerIdMatch?.[CountInt.count1];
       const shareSecretMatch = url.match(/secret=([^&]+)/);
@@ -212,6 +213,22 @@ export const useDeepLinkHandler = () => {
           }
         }
       });
+    } else if (url.includes(DeepLinkType.gameShare)) {
+      const gameIdMatch = url.match(/game_id=&?([^&]+)/);
+      const gameDayIdMatch = url.match(/game_day_id=([^&]+)/);
+      const invitedByMatch = url.match(/invited_by=([^&]+)/);
+
+      const gameId = gameIdMatch?.[CountInt.count1];
+      const gameDayId = gameDayIdMatch?.[CountInt.count1];
+      const invitedBy = invitedByMatch?.[CountInt.count1];
+
+      if (gameId && gameDayId && invitedBy) {
+        navigate(screens.GAME_DETAILS, {
+          gameId: gameId,
+          isOrganiser: false,
+          gameDayId: gameDayId,
+        });
+      }
     }
   };
 
