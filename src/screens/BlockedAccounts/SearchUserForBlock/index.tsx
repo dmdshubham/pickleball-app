@@ -18,7 +18,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import Text from '@components/Text';
 import { goBack } from '@utils/navUtils';
 
-const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
+const SearchUserForBlock = () => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -81,7 +81,6 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
       handleUnblock={() => handleBlock(item)}
       title={t('Labels.contacts.block')}
       style={styles.listItemContainer}
-      onPressUser={() => setSheetVisible(false)}
     />
   );
 

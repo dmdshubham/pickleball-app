@@ -652,7 +652,7 @@ const MyGames = () => {
                   refreshing={refreshing}
                   onRefresh={onRefresh}
                   tintColor={theme.colors.primary}
-                  colors={theme.colors.primary}
+                  colors={[theme.colors.primary]}
                 />
               }
               renderItem={({ item }) => (
@@ -706,8 +706,8 @@ const MyGames = () => {
                     );
                   }}
                   declineInvitedGame={() => {
-                    setDeclineInvitedGameId(item?.uuid),
-                      setShowDeclineModal(true);
+                    (setDeclineInvitedGameId(item?.uuid),
+                      setShowDeclineModal(true));
                   }}
                   onPressInviteCard={() =>
                     onPressInviteCard(
