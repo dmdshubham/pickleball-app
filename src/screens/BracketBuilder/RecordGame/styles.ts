@@ -81,6 +81,7 @@ export const createRecordGameStyles = (
       justifyContent: Alignment.space_between,
       paddingHorizontal: rw(Spacing.large3),
       paddingVertical: rw(Spacing.small2),
+      marginBottom: Spacing.xxLarge3,
     },
     addLocationWrapper: {
       backgroundColor: Color.utilGray,
