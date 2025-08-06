@@ -929,7 +929,8 @@ export const createPlayerSearchModalStyles = (
     },
     safeAreaStyles: {
       flex: Flex.flex1,
-      paddingHorizontal: Spacing.small4,
+      marginHorizontal: Spacing.small4,
+      marginVertical: Spacing.small4,
     },
     headerTitle: {
       fontFamily: Fonts.workSansMedium,

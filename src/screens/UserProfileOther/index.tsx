@@ -131,6 +131,7 @@ const UserProfileOther = ({}) => {
   const [openAlreadyMuteModal, setOpenAlreadyMuteModal] = useState(false);
   const [openMuteModal, setOpenMuteModal] = useState(false);
   const [myChatChannel, setMyChatChannel] = useState(null);
+  const [isMute, setIsMute] = useState(false);
   const [userStatus, setUserStatus] = useState<string>('');
   const { generateTinyUrl, shareUrl } = useTinyUrl();
 
@@ -269,21 +270,9 @@ const UserProfileOther = ({}) => {
 
   const onPressMute = async () => {
     setSheetVisible(false);
-    const params: SendbirdGroupChannelCreateParams = {
-      invitedUserIds: [currentUser?.userId, userId],
-      name: ChatEnum.PrivateChat,
-      isDistinct: true,
-      isDiscoverable: false,
-      isPublic: false,
-      isStrict: true,
-      operatorUserIds: [userId],
-      customType: ChatEnum.PrivateChat,
-    };
-    const channel = await sdk.groupChannel.createChannel(params);
-    setMyChatChannel(channel);
-    if (channel?.myPushTriggerOption === ChatEnum.off) {
+    if(isMute){
       setOpenAlreadyMuteModal(true);
-    } else {
+    }else{
       setOpenMuteModal(true);
     }
   };
@@ -478,6 +467,30 @@ const UserProfileOther = ({}) => {
       )}
     </>
   );
+
+  const onClickMore = async() => {
+     setSheetVisible(false);
+    const params: SendbirdGroupChannelCreateParams = {
+      invitedUserIds: [currentUser?.userId, userId],
+      name: ChatEnum.PrivateChat,
+      isDistinct: true,
+      isDiscoverable: false,
+      isPublic: false,
+      isStrict: true,
+      operatorUserIds: [userId],
+      customType: ChatEnum.PrivateChat,
+    };
+    const channel = await sdk.groupChannel.createChannel(params);
+    setMyChatChannel(channel);
+    if (channel?.myPushTriggerOption === ChatEnum.off) {
+      setIsMute(true)
+    } else {
+      setIsMute(false)
+    }
+    setSheetVisible(true)
+  }
+
+
   return (
     <CommonSafeAreaView>
       {
@@ -602,7 +615,7 @@ const UserProfileOther = ({}) => {
                 <Text content={t('Buttons.CHAT')} style={styles.buttonText} />
               </TouchableOpacity>
               <TouchableOpacity
-                onPress={() => setSheetVisible(true)}
+                onPress={() => onClickMore()}
                 style={styles.moreButton}>
                 <Text content="•••" />
               </TouchableOpacity>
@@ -745,6 +758,7 @@ const UserProfileOther = ({}) => {
           onPressBlock={onPressBlock}
           isBlocked={isBlocked}
           onPressMute={onPressMute}
+          isMute={isMute}
         />
         <FullScreenImageModal
           visible={isOpenProfilePic}

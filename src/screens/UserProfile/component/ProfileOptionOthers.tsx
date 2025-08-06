@@ -12,6 +12,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import ReportIcon from '@assets/images/reportIcon';
 import BlockIcon from '@assets/images/blockIcon';
 import ShareYellowIcon from '@assets/images/ShareYellowIcon';
+import MuteBellIcon from '@assets/images/muteBellIcon';
 
 const ProfileOptionOthers = ({
   isSheetVisible,
@@ -21,6 +22,7 @@ const ProfileOptionOthers = ({
   onPressReport,
   isBlocked,
   onPressMute,
+  isMute
 }: ProfileOptionModalProps) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
@@ -47,9 +49,9 @@ const ProfileOptionOthers = ({
     },
     {
       id: '4',
-      icon: <BellIcon color={theme.colors.primary} />,
-      label: Labels.chatFeed.Mute,
-      key: ChatEnum.mute,
+      icon: isMute ? <BellIcon color={theme.colors.primary} /> : <MuteBellIcon color={theme.colors.primary} /> ,
+      label: isMute ? Labels.chatFeed.unMute : Labels.chatFeed.Mute,
+      key: ChatEnum.mute || ChatEnum.unmute,
     },
   ];
 

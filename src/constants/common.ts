@@ -923,6 +923,7 @@ export enum ChatEnum {
   oparator = 'operator',
   games = 'games',
   mute = 'mute',
+  unmute = 'unmute',
   default = 'default',
 }
 
