@@ -1,10 +1,5 @@
-import React, { useState } from 'react';
-import {
-  Dimensions,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
-} from 'react-native';
+import React from 'react';
+import { TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
 import { createStyles } from './styles';
 import { Labels } from '@constants/labels';
 import ActionButtonCard from './ActionButtonCard';
@@ -19,16 +14,15 @@ import {
   Trophy,
 } from '@assets/images';
 import {
-  Color,
   Dimension,
+  Durations,
   Height,
   IconSize,
   Opacity,
-  Radius,
   Timeout,
   windowWidth,
 } from '@constants/common';
-import { navigate, push } from '@utils/navUtils';
+import { navigate } from '@utils/navUtils';
 import * as screens from '../../constants/screens';
 import { ActionButtonSheetProps } from './types';
 import { isGuestUser } from '@utils/authRoles';
@@ -37,8 +31,7 @@ import { useTranslation } from 'react-i18next';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { SET_STATUS_NAVIGATOR } from '../../constants/screens';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { BlurTypeEnum, BracketBuilderEnum, ChatType } from '@enums/ENUM';
-import { BlurView } from '@react-native-community/blur';
+import { BracketBuilderEnum } from '@enums/ENUM';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { setShowActionSheet } from '@redux/reducers/bottomTabActionSlice';
@@ -46,6 +39,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import { recordGameFormats } from '../../data/DummyDataList';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Svg, { Path } from 'react-native-svg';
+import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 
 const CenterActionButtons = ({
   hideCenterActionButtons,
@@ -57,6 +51,7 @@ const CenterActionButtons = ({
   const isGuestLogin = isGuestUser();
   const dispatch = useDispatch<AppDispatch>();
   const tabHeight = Dimension.xLarge3;
+  const { clearGroupInfo } = useCreateNewGroup();
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -90,12 +85,16 @@ const CenterActionButtons = ({
       });
     }, Timeout.timeout0);
   };
+
   const createGroup = () => {
     hideCenterActionButtons();
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      navigate(screens.MY_GROUPS, { screen: screens.ADD_NEW_GROUP });
+      clearGroupInfo();
+      setTimeout(() => {
+        navigate(screens.MY_GROUPS, { screen: screens.ADD_NEW_GROUP });
+      }, Durations.Low);
     }
   };
   const findFriend = () => {
