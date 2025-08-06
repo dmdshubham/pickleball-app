@@ -67,11 +67,12 @@ const CourtsList = ({
       contentContainerStyle={globalStyles.paddingBottom64}
       onEndReached={handleEndReached}
       showsVerticalScrollIndicator={false}
-      keyExtractor={(item, index) => `${item?.court_id}-${index}`}
+      keyExtractor={(item, index) => `${item?.location_id}-${index}`}
       scrollEnabled={scrollEnabled}
       nestedScrollEnabled
       refreshControl={refreshControl}
       scrollEventThrottle={scrollEventThrottle}
+      initialNumToRender={CountInt.count20}
       ListEmptyComponent={
         <View>
           {!loading && (
