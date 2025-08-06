@@ -26,6 +26,8 @@ const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
       noReplyCount={item?.pending_invites}
       gameDayId={item?.game_day_id}
       isPrivate={item?.is_private}
+      format_id={item?.format_id ?? CountInt.count0}
+      category_id={item?.category_id ?? CountInt.count0}
     />
   );
 

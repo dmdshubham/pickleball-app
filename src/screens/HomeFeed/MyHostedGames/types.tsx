@@ -6,9 +6,12 @@ export interface itemProps {
   game_day_id: string;
   game_id: string;
   game_name: string;
-  not_playing?: Number;
-  pending_invites?: Number;
-  playing?: Number;
+  not_playing?: number;
+  pending_invites?: number;
+  playing?: number;
   start_time: string;
-  waitlisted?: Number;
+  waitlisted?: number;
+  format_id?: number;
+  category_id?: number;
+  is_private?: boolean;
 }
