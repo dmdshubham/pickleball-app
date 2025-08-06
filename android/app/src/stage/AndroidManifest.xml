@@ -17,8 +17,6 @@
         android:allowBackup="false"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
-        <meta-data android:name="io.branch.sdk.BranchKey" android:value="@string/branch_key" />
-        <meta-data android:name="io.branch.sdk.TestMode" android:value="true" />
         <activity
             android:name=".MainActivity"
             android:label="@string/app_name"
@@ -36,6 +34,14 @@
                 <category android:name="android.intent.category.BROWSABLE" /> -->
                 <data android:scheme="pickleballgo" android:host="auth" />
             </intent-filter>
+             <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" android:host="pbgmio.dev" />
+                <data android:scheme="https" android:host="pbgmio.dev" />
+            </intent-filter>
+
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -43,13 +49,7 @@
                 <data android:scheme="http" android:host="pickleballstage.go.link" />
                 <data android:scheme="https" android:host="pickleballstage.go.link" />
             </intent-filter>
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" android:host="pbgmio.dev" />
-                <data android:scheme="https" android:host="pbgmio.dev" />
-            </intent-filter>
+           
         </activity>
     </application>
 </manifest>

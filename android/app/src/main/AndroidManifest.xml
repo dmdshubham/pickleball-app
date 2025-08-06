@@ -27,13 +27,11 @@ xmlns:tools="http://schemas.android.com/tools">
       android:theme="@style/AppTheme"
       android:usesCleartextTraffic="true"
     >
-      <meta-data android:name="io.branch.sdk.BranchKey" android:value="@string/branch_key" />
       <meta-data
         android:name="com.google.firebase.messaging.default_notification_icon"
         android:resource="@drawable/ic_notification" />
       <meta-data android:name="com.google.firebase.messaging.default_notification_color" tools:replace="android:resource"
         android:resource="@color/blue"  />
-      <meta-data android:name="io.branch.sdk.TestMode" android:value="true" />
         <meta-data android:name="com.transistorsoft.locationmanager.license" android:value="59d161cd13763a6f81d59621cd3140934e63514bd3acbcf83f0838ad92e46157" />
         <activity
         android:name=".MainActivity"
@@ -50,6 +48,13 @@ xmlns:tools="http://schemas.android.com/tools">
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
+         <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="http" android:host="pbgmio.dev" />
+            <data android:scheme="https" android:host="pbgmio.dev" />
+        </intent-filter>
         <intent-filter android:autoVerify="true">
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.DEFAULT" />
@@ -57,13 +62,7 @@ xmlns:tools="http://schemas.android.com/tools">
             <data android:scheme="http" android:host="pickleball.go.link" />
             <data android:scheme="https" android:host="pickleball.go.link" />
         </intent-filter>
-        <intent-filter android:autoVerify="true">
-            <action android:name="android.intent.action.VIEW" />
-            <category android:name="android.intent.category.DEFAULT" />
-            <category android:name="android.intent.category.BROWSABLE" />
-            <data android:scheme="http" android:host="pbgmio.dev" />
-            <data android:scheme="https" android:host="pbgmio.dev" />
-        </intent-filter>
+       
       </activity>
       <service
         android:name="com.pusher.pushnotifications.fcm.MessagingService"
@@ -76,7 +75,4 @@ xmlns:tools="http://schemas.android.com/tools">
         android:name="com.google.android.maps.v2.API_KEY"
         android:value="AIzaSyBW8mseeEiVYWZWS0_y56IgWYOZuDDBOhA"/>
     </application>
-    <meta-data
-        android:name="io.branch.sdk.BranchKey"
-        android:value="key_test_greO6GwV9e6ku70fCbUQCbloDzaNVfe7" />  
 </manifest>
