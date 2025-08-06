@@ -235,6 +235,7 @@ const UpdateRecordGameScore = () => {
                   onScoreChange={score => setMatchScores(score)}
                   showScoreFormat
                   matchResults={result => setResults(result)}
+                  teamOneScoreAutoFocus
                 />
                 <View style={styles.buttonRowWrapper}>
                   <Button

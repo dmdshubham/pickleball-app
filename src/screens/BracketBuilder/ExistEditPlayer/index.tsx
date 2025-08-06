@@ -199,6 +199,8 @@ const ExistEditPlayer = () => {
         );
       } else if (status === UserStatus.WAITING_LISTED && isWaiting) {
         return val.id === UserStatus.NOT_PLAYING || val.id === status;
+      } else if (!isWaiting && status === UserStatus.PLAYING) {
+        return val.id === status || val.id === UserStatus.NOT_PLAYING;
       }
     }
   });
