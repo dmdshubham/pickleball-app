@@ -278,6 +278,8 @@ export const UserProfileLink = `https://${envDomen}/userProfile/id=`;
 export const PickupGameLink = `https://${envDomen}?adj_t=1mty2kjf&adj_label=joinPickupGame/gameId=`;
 export const CourtDetailLink = `https://${envDomen}/courtDetail/id=`;
 export const ManualFriendRequestLink = `https://${envDomen}/manualFriendRequest?id={userid}&secret={secret}`;
+export const FriendRequestLink = `https://${envDomen}/friendRequest/id={userid}&isAccepted=true`;
+export const gameDayShareLink = `https://${envDomen}/gameShare/`
 
 export const CourtInfo = {
   location_id: 12057,

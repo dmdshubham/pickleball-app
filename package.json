@@ -38,7 +38,8 @@
     "build:android-prod-release-bundle": "yarn android:clean && yarn setProduction && yarn android:bundle:assets && yarn android:remove:assets && cd android && ./gradlew bundleProdRelease && killall -9 java",
     "fastlane:android-stage": "rm -rf /Users/lovebehl/Desktop/pbgo_app/android/app/build/outputs/apk/stage && cd android && fastlane android stage && cd ..",
     "fastlane:android-dev": "rm -rf /Users/lovebehl/Desktop/pbgo_app/android/app/build/outputs/apk/dev && cd android && fastlane android dev && cd ..",
-    "fastlane:android-production": "rm -rf /Users/lovebehl/Desktop/pbgo_app/android/app/build/outputs/apk/prod && cd android && fastlane android production && cd .."
+    "fastlane:android-production": "rm -rf /Users/lovebehl/Desktop/pbgo_app/android/app/build/outputs/apk/prod && cd android && fastlane android production && cd ..",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@amplitude/analytics-react-native": "^1.4.11",

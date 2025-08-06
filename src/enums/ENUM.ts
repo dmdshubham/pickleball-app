@@ -422,6 +422,7 @@ export enum DeepLinkType {
   connectFriendByToken = 'connect-friend-by-token',
   courtDetail = 'courtDetail',
   manualFriendRequest = 'manualFriendRequest', // For manual invite
+  gameShare = 'gameShare',
 }
 
 export enum PickupGameStatusType {

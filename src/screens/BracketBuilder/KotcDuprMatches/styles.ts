@@ -112,7 +112,7 @@ export const createKotcMatchesStyles = (
     },
     completeButtonStyle: {
       position: Position.absolute,
-      bottom: Spacing.small2,
+      bottom: Spacing.large2,
       alignSelf: Alignment.center,
     },
     whatWouldYouTextStyle: {

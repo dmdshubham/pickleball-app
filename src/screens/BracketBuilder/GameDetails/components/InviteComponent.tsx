@@ -86,5 +86,24 @@ const PublicInviteComponent = ({
     </View>
   );
 };
+const GameStartedComponent = () => {
+  const { theme } = useTheme();
+  const GameInfoStyles = createGameInfoStyles(theme);
+  const styles = createStyles(theme);
+  return (
+    <View style={GameInfoStyles.inviteContainer}>
+      <Text
+        lineHeight={Spacing.large3}
+        fontFamily={Fonts.workSansMedium}
+        fontSize={FontSizes.fontMedium1}
+        content="Labels.brackets.canNotJoinThisGame"
+      />
+    </View>
+  );
+};
 
-export { InvitationRequestComponent, PublicInviteComponent };
+export {
+  InvitationRequestComponent,
+  PublicInviteComponent,
+  GameStartedComponent,
+};
