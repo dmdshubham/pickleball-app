@@ -1043,6 +1043,15 @@ export const createPlayerSearchModalStyles = (
     flexFull: {
       flex: Flex.flex1,
     },
+    continueButtonWrapper: {
+      width: Percentages.hundred,
+      alignSelf: Alignment.center,
+      justifyContent: Alignment.center,
+    },
+    continueButton: {
+      height: rh(Spacing.large2),
+      marginBottom: rh(Spacing.small4),
+    },
   });
 
 export const gameDayPopupStyles = StyleSheet.create({

@@ -10,9 +10,8 @@ import {
   PointValue,
   Width,
 } from '@constants/common';
-// import { MANAGE_INVITES_TABS } from '@constants/enum';
 import { t } from 'i18next';
-import React, { useCallback, useEffect } from 'react';
+import React from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import {
   GestureHandlerRootView,
@@ -21,17 +20,14 @@ import {
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import Reanimated, { useAnimatedStyle } from 'react-native-reanimated';
 import EmptyListComponent from '../components/EmptyComponent';
-// import PhoneUser from '../components/PhoneUser';
 import PickleballUser from '../components/PickleballUser';
 import { InviteListProps } from './type';
 import { navigate } from '@utils/navUtils';
 import { GAME_PLAYER_EDIT } from '@constants/screens';
 import { useDispatch } from 'react-redux';
-import { deleteMember, resetData } from '../reducers/deleteMemberSlice';
-
+import { deleteMember } from '../reducers/deleteMemberSlice';
 import { getGetInvitedList } from './hooks/getGetInvitedList';
 import { InvitedListItemProps } from './Types';
-import { useFocusEffect } from '@react-navigation/native';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { createStyles } from '@screens/EventsTourney/styles';
 import { fixUserDuprRating } from '@utils/commonUtils';
@@ -46,35 +42,12 @@ const InviteList: React.FC<InviteListProps> = ({
   theme,
   heading,
   tierId,
-  deleteData,
   gameId,
 }) => {
-  const {
-    invitedList,
-    page,
-    onEndReached,
-    loading,
-    loadInvited,
-    clearInvitedData,
-    isLoading,
-  } = getGetInvitedList();
+  const { invitedList, page, onEndReached, loadInvited, isLoading } =
+    getGetInvitedList();
 
   const EventTourneyStyles = createStyles(theme);
-
-  useFocusEffect(
-    useCallback(() => {
-      loadInvited({
-        page: CountInt.count1,
-        limit: PAGE_LIMIT,
-        id: tierId,
-        gameId: gameId,
-      });
-      return () => {
-        clearInvitedData();
-        dispatch(resetData());
-      };
-    }, [deleteData]),
-  );
 
   const handleThreeDotPress = (uuid: string) => {
     swipeableRefs.current[uuid]?.openRight();

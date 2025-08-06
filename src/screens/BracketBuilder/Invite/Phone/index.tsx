@@ -238,10 +238,11 @@ const InvitePhone = () => {
         />
       </View>
       {!loading && contacts?.length > 0 && (
-        <View style={styles.enableBtnContainer}>
+        <View style={styles.continueButtonWrapper}>
           <Button
             width={Percentages.hundred}
             title={Buttons.SAVE}
+            style={styles.continueButton}
             role={ButtonRole.primary}
             onPress={() => {}}
             titleStyle={styles.textColor}

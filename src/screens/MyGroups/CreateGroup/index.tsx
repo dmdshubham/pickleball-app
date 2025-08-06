@@ -1,16 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 import { createStyles } from './styles';
 import { useEffect, useState } from 'react';
-import {
-  ButtonRole,
-  Color,
-  CountInt,
-  Durations,
-  Timeout,
-  ToastEnumType,
-} from '@constants/common';
+import { CountInt, Durations, Timeout, ToastEnumType } from '@constants/common';
 import Header from '@components/Header';
-import Button from '@components/Button';
 import { goBack, replace } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
@@ -134,7 +126,7 @@ const CreateGroup = () => {
         customStyle={styles.buttonContainer}
         acceptButtonStyle={styles.acceptButtonContainer}
         acceptButtonTitleStyle={styles.cancelText}
-        cancelButtonStyle={styles.buttonContainer}
+        cancelButtonStyle={styles.cancelButtonContainer}
         cancelButtonTitleStyle={styles.acceptText}
         handleInviteFriend={() =>
           groupVal?.trim()?.length > CountInt.count1

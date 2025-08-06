@@ -1039,6 +1039,7 @@ export const PointValue = {
   point5: 0.5,
   point8: 0.8,
   point9: 0.9,
+  point11_5: 11.5,
 };
 export enum UnitOfTime {
   day = 'day',

@@ -1,30 +1,32 @@
 import { View } from 'react-native';
-import globalStyles from '../../styles/globalStyles';
 import Text from '../Text';
-import { Buttons, Labels } from '../../constants/labels';
 import Button from '@components/Button';
-import { ButtonRole, Color } from '@constants/common';
+import { ButtonRole } from '@constants/common';
 import ModalView from '@components/ModalView';
+import { createStyles } from '../LocationModal/styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface LocationModalProps {
   handleContinue: () => void;
 }
 
 const LocationGrantedPopup = ({ handleContinue }: LocationModalProps) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <ModalView>
-      <View style={globalStyles.centeredView}>
-        <View style={[globalStyles.modalView, globalStyles.largePadding]}>
+      <View style={styles.centeredView}>
+        <View style={[styles.modalView, styles.largePadding]}>
           <Text
             content={'Labels.onboarding.Location_Grated'}
-            style={[globalStyles.primaryText, globalStyles.extraStyle]}
+            style={[styles.primaryText, styles.extraStyle]}
           />
           <Text
             content={'Labels.onboarding.Location_Grated_Desc'}
-            style={[globalStyles.subHeading, globalStyles.marginBottom16]}
+            style={[styles.subHeading, styles.marginBottom16]}
           />
           <Button
-            color={Color.chineseBlack}
+            color={theme.colors.iconColor}
             title={'Buttons.CONTINUE'}
             role={ButtonRole.primary}
             onPress={handleContinue}

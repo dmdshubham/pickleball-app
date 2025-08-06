@@ -162,11 +162,12 @@ const InviteSelected: React.FC<InviteProps> = ({
         }
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
-      <View style={friendListStyles.enableBtnContainer}>
+      <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
           title={Buttons.SAVE}
           role={ButtonRole.primary}
+          style={friendListStyles.continueButton}
           onPress={() => saveInviteItems()}
           titleStyle={friendListStyles.textColor}
         />

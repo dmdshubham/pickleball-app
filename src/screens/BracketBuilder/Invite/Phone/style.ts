@@ -13,7 +13,7 @@ import {
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { Overflow } from '@enums/ENUM';
-import { rw } from '@utils/commonUtils';
+import { rh, rw } from '@utils/commonUtils';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -147,5 +147,14 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     buttonStyle: {
       width: Percentages.percent50,
       color: Color.white,
+    },
+    continueButtonWrapper: {
+      width: Percentages.percent90,
+      alignSelf: Alignment.center,
+      justifyContent: Alignment.center,
+    },
+    continueButton: {
+      height: rh(Spacing.large2),
+      marginBottom: rh(Spacing.small4),
     },
   });
