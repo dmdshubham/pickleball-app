@@ -56,6 +56,7 @@ const SetStatusPlaying = ({
   const [isLoadMore, setIsLoadMore] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [filteredData, setfilteredData] = useState([]);
+  const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
 
   const [location, setLocation] = useState(null);
   const { hasPermission } = useLocationPermission();
@@ -119,6 +120,15 @@ const SetStatusPlaying = ({
       loadMoreCourts();
     }
   };
+  useEffect(() => {
+    if (
+      !loading &&
+      courtsData?.locations?.length > 0 &&
+      (filteredData?.length > 0 || listData?.length > 0)
+    ) {
+      setHasLoadedOnce(true);
+    }
+  }, [loading, courtsData, filteredData, listData]);
   const renderCourtTimeListItem = ({ item, index }) => {
     const isSelected = selectedCourt?.location_id === item?.location_id;
     const isFavorite = item?.flags?.includes('favorite');
@@ -233,9 +243,9 @@ const SetStatusPlaying = ({
                 title={t('Labels.exploreScreen.NoLocationCourtText')}
               />
             ) : null}
-            {!loading &&
-              (courtsData?.locations.length === 0 ||
-                (filteredData.length === CountInt.count0 &&
+            {hasLoadedOnce &&
+              (courtsData?.locations?.length === 0 ||
+                (filteredData?.length === CountInt.count0 &&
                   listData?.length > CountInt.count0)) && (
                 <NoCourtData addCourtPress={addCourtPress} />
               )}
