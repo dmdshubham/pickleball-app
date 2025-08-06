@@ -14,7 +14,7 @@ import { BracketFormatEnum } from '@enums/ENUM';
 import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
 import { getTimeWithCurrentTimeZone, getUserAddress } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
-import { GAME_DETAILS } from '@constants/screens';
+import { GAME_DETAILS, RECORD_YOUR_GAMES } from '@constants/screens';
 import Text from '@components/Text';
 import { GameItemProps } from '../types';
 import { commonStyles } from '@styles/globalStyles';
@@ -60,20 +60,29 @@ const GameItem: React.FC<GameItemProps> = ({
   const locationString = getUserAddress(location_details);
   const { theme } = useTheme();
 
-  // const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
+
+  const onPressGameCard = () => {
+    if (category_id === CountInt.count3) {  // Record game might not code in 3 day schedule 
+      navigate(RECORD_YOUR_GAMES, {
+        recordGameId: uuid,
+        recordGameType: format_id === CountInt.count1 ? 'Doubles' : 'Singles',
+        isOrganizer: is_organizer,
+      });
+    } else {
+      navigate(GAME_DETAILS, {
+        gameId: uuid,
+        isOrganizer: is_organizer,
+        gameDayId: upcoming_game_days?.[0]?.uuid
+          ? upcoming_game_days?.[0]?.uuid
+          : past_game_days?.[0]?.uuid,
+        categoryId: category_id,
+      });
+    }
+  };
+
   return (
-    <Pressable
-      onPress={() => {
-        navigate(GAME_DETAILS, {
-          gameId: uuid,
-          isOrganizer: is_organizer,
-          gameDayId: upcoming_game_days?.[0]?.uuid
-            ? upcoming_game_days?.[0]?.uuid
-            : past_game_days?.[0]?.uuid,
-          categoryId: category_id,
-        });
-      }}>
+    <Pressable onPress={onPressGameCard}>
       <View style={[globalStyles.cardBorder, globalStyles.cardStyle]}>
         <Text
           style={styles.name}

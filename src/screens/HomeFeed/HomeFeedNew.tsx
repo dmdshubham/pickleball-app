@@ -220,14 +220,10 @@ const HomeFeedNew = () => {
     });
   };
 
-  const shouldContentScroll = () => {
-    return true;
-  };
-
   const onRefresh = async () => {
     setIsRefreshing(true);
     getPickupUpcomingGameData(upcomingPickupParams);
-    fetchMyGames(CountInt.count1, BracketBuilderEnum.ACTIVE, false);
+    dispatch(getHostedGames());
     fetchPickupInvitations(CountInt.count1, CountInt.count10);
     setTimeout(() => {
       setIsRefreshing(false);
