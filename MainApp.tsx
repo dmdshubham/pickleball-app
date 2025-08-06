@@ -122,7 +122,7 @@ const MainApp = () => {
       paddingTop: insets.top, 
       backgroundColor: Color.white
     }}>
-      <StatusBar translucent/>
+      <StatusBar translucent barStyle="dark-content" backgroundColor={Color.white}/>
       <SendbirdUIKitContainer
         appId={`${Config.APP_ID}`}
         chatOptions={{ localCacheStorage: mmkv }}

@@ -139,7 +139,7 @@ const PendingInvite = () => {
               refreshing={isRefreshing}
               onRefresh={onRefresh}
               tintColor={theme.colors.primary}
-              colors={theme.colors.primary}
+              colors={[theme.colors.primary]}
             />
           }
           nestedScrollEnabled
