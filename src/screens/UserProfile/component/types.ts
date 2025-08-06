@@ -38,6 +38,7 @@ export interface ProfileOptionModalProps {
   is_followed?: boolean;
   isMyAccount?: boolean;
   isBlocked?: boolean;
+  isMute?: boolean;
 }
 
 export interface ReportUserModalProps {
