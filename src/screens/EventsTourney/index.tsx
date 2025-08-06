@@ -5,13 +5,15 @@ import { EventTourneyList } from './EventTourneyItem';
 import CustomDropdown from '@components/CustomDropdown';
 import { eventsDropdownOptions } from '@utils/commonUtils';
 import { EventLeagueList } from './EventLeagueItem';
-import { CountString } from '@constants/common';
+import { CountInt, CountString } from '@constants/common';
 import { DropdownItemProps } from '@components/CustomDropdown/Types';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 
 const EventsTourney = ({
   isRefreshing = false,
@@ -24,7 +26,8 @@ const EventsTourney = ({
   const [selectedOption, setSelectedOption] = useState<DropdownItemProps>(
     eventsDropdownOptions[0],
   );
-
+  const insets = useSafeAreaInsets();
+  const tabbarHeight = useBottomTabBarHeight();
   const { theme } = useTheme();
   const EventTourneyStyles = createStyles(theme);
 
@@ -49,6 +52,10 @@ const EventsTourney = ({
         ) : null}
         <FlatList
           style={EventTourneyStyles.container}
+          contentContainerStyle={{
+            paddingBottom:
+              insets.bottom * CountInt.count2 + tabbarHeight * CountInt.count2,
+          }}
           data={[selectedOption]}
           extraData={[selectedOption]}
           renderItem={renderList}

@@ -1,6 +1,7 @@
 import {
   Alignment,
   Color,
+  Flex,
   Fonts,
   FontSizes,
   Height,
@@ -45,5 +46,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     contentContainerStyle: {
       paddingBottom: Spacing.xxxxLarge3,
+      flex: Flex.flex1,
     },
   });
