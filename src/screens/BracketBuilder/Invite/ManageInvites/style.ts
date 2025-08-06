@@ -167,7 +167,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     continueButton: {
       height: rh(Spacing.large2),
-      marginBottom: rh(Spacing.small4),
+      marginBottom: rh(Spacing.medium3),
     },
     moreOptions: {
       borderRadius: Spacing.medium4,
