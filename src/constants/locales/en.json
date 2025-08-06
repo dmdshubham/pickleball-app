@@ -757,7 +757,7 @@
       "friends": "Friends",
       "searchFriends": "Search Friends",
       "myGroups": "My Groups",
-      "alreadyMuteUser": "This user is already mute do you want to unmute?",
+      "alreadyMuteUser": "Are you sure you want to unmute this user?",
       "muteUser": "Are you sure you want to mute this user?",
       "blockMoreAccountsHeading": "Block more accounts"
     },
