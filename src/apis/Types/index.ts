@@ -141,7 +141,7 @@ export interface InvitedListParams {
   page: number;
   limit: number;
   id?: number | string;
-  gameId?: string;
+  gameId?: string | number;
 }
 export interface GroupMemberListParams {
   groupId: number | string;

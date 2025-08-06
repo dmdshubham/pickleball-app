@@ -196,9 +196,10 @@ const InviteGroups: React.FC<InviteProps> = ({
           <View style={playerSearchModalStyles.separator} />
         )}
       />
-      <View style={playerSearchModalStyles.enableBtnContainer}>
+      <View style={playerSearchModalStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
+          style={playerSearchModalStyles.continueButton}
           title={Buttons.SAVE}
           role={ButtonRole.primary}
           onPress={() => saveInviteGroups()}

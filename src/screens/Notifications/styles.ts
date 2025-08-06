@@ -56,6 +56,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: Dimension.medium3 / CountInt.count2,
       overflow: Overflow.HIDDEN,
       marginRight: Spacing.medium2,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
     },
     imageStyle: {
       height: Percentages.hundred,
@@ -146,7 +148,7 @@ export const createNotificationSettingStyles = (
     titleStyle: {
       marginTop: Spacing.large3,
       marginBottom: Spacing.medium4,
-      color: theme.colors.title
+      color: theme.colors.title,
     },
     notificationToggleContainer: {
       flexDirection: FlexDirection.row,

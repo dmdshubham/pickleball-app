@@ -72,4 +72,13 @@ export const friendListStyles = StyleSheet.create({
   buttonTitle: {
     marginLeft: rw(Spacing.small3),
   },
+  continueButtonWrapper: {
+    width: Percentages.hundred,
+    alignSelf: Alignment.center,
+    justifyContent: Alignment.center,
+  },
+  continueButton: {
+    height: rh(Spacing.large2),
+    marginBottom: rh(Spacing.medium3),
+  },
 });

@@ -929,7 +929,8 @@ export const createPlayerSearchModalStyles = (
     },
     safeAreaStyles: {
       flex: Flex.flex1,
-      paddingHorizontal: Spacing.small4,
+      marginHorizontal: Spacing.small4,
+      marginVertical: Spacing.small4,
     },
     headerTitle: {
       fontFamily: Fonts.workSansMedium,
@@ -1042,6 +1043,15 @@ export const createPlayerSearchModalStyles = (
     },
     flexFull: {
       flex: Flex.flex1,
+    },
+    continueButtonWrapper: {
+      width: Percentages.hundred,
+      alignSelf: Alignment.center,
+      justifyContent: Alignment.center,
+    },
+    continueButton: {
+      height: rh(Spacing.large2),
+      marginBottom: rh(Spacing.medium3),
     },
   });
 
