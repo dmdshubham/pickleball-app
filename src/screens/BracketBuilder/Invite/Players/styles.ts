@@ -94,6 +94,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: Spacing.xxxLarge3,
       alignItems: Alignment.center,
       marginTop: Spacing.small3,
+      marginBottom: Spacing.medium1,
     },
     paddingBottom10: {
       marginHorizontal: Spacing.medium1,

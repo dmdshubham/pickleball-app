@@ -41,12 +41,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     inputContainer: {
       width: Percentages.percent80,
       justifyContent: Alignment.center,
-      height: Height.height30,
     },
     searchInput: {
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.interRegular,
       paddingVertical: Spacing.xxSmall,
+      color: theme.colors.text,
     },
     semiContainer: {
       justifyContent: Alignment.flex_end,
