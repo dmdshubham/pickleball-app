@@ -7,7 +7,6 @@ import {
   Fonts,
   FontSizes,
   Opacity,
-  Percentages,
   Spacing,
 } from '@constants/common';
 import { createStyles } from '../styles';
@@ -20,16 +19,17 @@ import ReminderNotiIcon from '@assets/images/reminderNotiIcon';
 import TimeUpdateNotiIcon from '@assets/images/timeUpdateNotiIcon';
 import UpdateLocationNotiIcon from '@assets/images/updateLocationNotiIcon';
 import CancelNotiIcon from '@assets/images/cancelNotiIcon';
-import { DefaultBoyImg, DefaultUserImg } from '@assets/images';
+import { DefaultUserImg } from '@assets/images';
 
 interface NotificationTileProps {
   title: string;
   date: string;
   userImage: string;
-  type: string;
+  type: number;
   isOpened: boolean;
   onPressNotification: () => void;
 }
+
 const NotificationTile = ({
   title,
   date,
@@ -37,6 +37,7 @@ const NotificationTile = ({
   type,
   isOpened,
   onPressNotification,
+  location,
 }: NotificationTileProps) => {
   const deviceTimezone = moment.tz.guess();
   const { theme } = useTheme();
@@ -50,15 +51,22 @@ const NotificationTile = ({
         return <UpdateLocationNotiIcon />;
       case NotificationTypes.GAME_DELETE_NOTIFICATION:
         return <CancelNotiIcon />;
-      case NotificationTypes.FRIEND_INVITATION_ACCEPTED_NOTIFICATION ||
-        NotificationTypes.FRIEND_INVITATION_NOTIFICATION ||
-        NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION ||
-        NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
-        <Image style={styles.imageStyle} source={{ uri: userImage }} />;
+      case NotificationTypes.FRIEND_INVITATION_ACCEPTED_NOTIFICATION:
+      case NotificationTypes.FRIEND_INVITATION_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
+        return (
+          <Image
+            style={styles.imageStyle}
+            source={{ uri: userImage }}
+            defaultSource={DefaultUserImg}
+          />
+        );
       default:
-        return <DefaultUserImg />; //
+        return <DefaultUserImg />;
     }
   };
+
   return (
     <TouchableOpacity
       activeOpacity={Opacity.opacity8}
@@ -77,28 +85,39 @@ const NotificationTile = ({
             content={title}
             style={styles.notificationTitleTextStyle}
           />
+
           {type === NotificationTypes.FRIEND_INVITATION_NOTIFICATION && (
-            <View style={styles.buttonRowContainer}>
-              <Button
-                role={ButtonRole.primary}
-                onPress={() => {}}
-                title="Buttons.CONFIRM"
-                titleStyle={styles.inviteButtonTextStyle}
-                style={styles.inviteContinueButtonStyle}
-                color={Color.black}
-                activeOpacity={Opacity.opacity7}
+            <>
+              <Text
+                fontFamily={Fonts.interRegular}
+                lineHeight={Spacing.large2}
+                fontSize={FontSizes.fontSmall4}
+                content={location}
+                style={styles.notificationTitleTextStyle}
               />
-              <Button
-                role={ButtonRole.transparentContainerYellow}
-                onPress={() => {}}
-                title="Buttons.DECLINE"
-                titleStyle={styles.inviteButtonTextStyle}
-                style={styles.inviteButtonStyle}
-                color={theme.colors.textActive}
-                activeOpacity={Opacity.opacity7}
-              />
-            </View>
+              <View style={styles.buttonRowContainer}>
+                <Button
+                  role={ButtonRole.primary}
+                  onPress={() => {}}
+                  title="Buttons.CONFIRM"
+                  titleStyle={styles.inviteButtonTextStyle}
+                  style={styles.inviteContinueButtonStyle}
+                  color={Color.black}
+                  activeOpacity={Opacity.opacity7}
+                />
+                <Button
+                  role={ButtonRole.transparentContainerYellow}
+                  onPress={() => {}}
+                  title="Buttons.DECLINE"
+                  titleStyle={styles.inviteButtonTextStyle}
+                  style={styles.inviteButtonStyle}
+                  color={theme.colors.textActive}
+                  activeOpacity={Opacity.opacity7}
+                />
+              </View>
+            </>
           )}
+
           <Text
             fontFamily={Fonts.interRegular}
             lineHeight={Spacing.large2}
