@@ -6,7 +6,6 @@ import { navigate } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
-import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
 import { AuthRoles, BracketBuilderEnum, HomeFeedTabs } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -49,9 +48,9 @@ import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import AdView from '@components/AdView';
 import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
 import { useNetInfo } from '@react-native-community/netinfo';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 const HomeFeedNew = () => {
-  const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
   const [selectedTab, setSelectedTab] = useState<string | number>(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -123,7 +122,7 @@ const HomeFeedNew = () => {
 
   const navigateMyAccount = () => {
     if (checkSetStatus()) {
-      setShowGuestModal(true);
+      ShowGlobalSignUpModal()
     } else {
       navigate(screen.USER_PROFILE_NAVIGATOR, {
         screen: screen.USER_PROFILE,
@@ -142,7 +141,7 @@ const HomeFeedNew = () => {
 
   const _handleBellPress = () => {
     if (checkSetStatus()) {
-      setShowGuestModal(true);
+      ShowGlobalSignUpModal()
     } else {
       navigate(screen.NOTIFICATIONS);
       amplitudeTrackEvent(amplitudeEvents.NOTIFICATIONS_CLICK, userProps, {
@@ -154,7 +153,7 @@ const HomeFeedNew = () => {
 
   const _handleChatPress = () => {
     if (checkSetStatus()) {
-      setShowGuestModal(true);
+      ShowGlobalSignUpModal()
     } else {
       navigate(screen.MESSAGE_FEED);
     }
@@ -266,10 +265,6 @@ const HomeFeedNew = () => {
   };
 
   const RenderUI = () => {
-    switch (true) {
-      case showGuestModal:
-        return <SignUpModal handleClose={() => setShowGuestModal(false)} />;
-      default:
         return (
           <View>
             {selectedTab === HomeFeedTabs.DEALS ||
@@ -320,7 +315,6 @@ const HomeFeedNew = () => {
             </ScrollView>
           </View>
         );
-    }
   };
 
   return (

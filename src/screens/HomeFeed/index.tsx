@@ -37,20 +37,11 @@ const HomeFeed = () => {
     }
   }, [isFocused]);
 
-  const RenderUI = () => {
-    switch (true) {
-      case showGuestModal:
-        return <SignUpModal handleClose={() => setShowGuestModal(false)} />;
-      default:
-        return (
-          <HomeFeedNew />
-        )
-    }
-  };
-
   return (
     <CommonSafeAreaView>
-      <View style={styles.container}>{RenderUI()}</View>
+      <View style={styles.container}>
+        <HomeFeedNew />
+      </View>
     </CommonSafeAreaView>
   );
 };
