@@ -268,8 +268,8 @@ export const DummyUserImage =
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
 
-const envDomen = Config.ENV === 'stage' ? 'pickleballstage.go.link' : 'pickleball.go.link';
-// const envDomen = Config.ENV === 'stage' ? 'pbgmio.dev' : 'pbgmio.dev';  // TODO: uncoomment once new url will work
+// const envDomen = Config.ENV === 'stage' ? 'pickleballstage.go.link' : 'pickleball.go.link';
+const envDomen = Config.ENV === 'stage' ? 'pbgmio.dev' : 'pbgmio.dev';  // TODO: uncoomment once new url will work
 
 export const GameInviteLink = `https://${envDomen}/joingame/joiningcode=`;
 export const GroupInviteLink = `https://${envDomen}/joinGroup/joiningcode=`;
