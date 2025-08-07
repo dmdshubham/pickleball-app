@@ -713,6 +713,7 @@
         "upgrade": "Upgrade",
         "forFirstYear": "for the first year",
         "subscriptionSuccess": "Subscribed successfully",
+        "subscriptionUpgradeSuccess": "Subscription upgraded successfully",
         "subscriptionCancelled": "Subscription Cancelled"
       },
       "qrCode": "QR Code",

@@ -12,31 +12,29 @@ import { useEffect, useState, useCallback } from 'react';
 import {
   getActiveEntitlements,
   getAvailablePackages,
+  handlePurchase, // centralized purchase function
 } from '@utils/presentPaywall';
 import Purchases from 'react-native-purchases';
 import { SubscriptionItem } from './types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { Color, SubscriptionType, Timeout } from '@constants/common';
+import { SubscriptionType, Timeout, ToastEnumType, Durations } from '@constants/common';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { useTranslation } from 'react-i18next';
+
 const Subscription = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
-  const [subscriptionList, setSubscriptionList] = useState<SubscriptionItem[]>(
-    [],
-  );
-  const [activeSubscriptionData, setActiveSubscriptionData] =
-    useState<SubscriptionItem | null>(null);
+  const { t } = useTranslation();
+
+  const [subscriptionList, setSubscriptionList] = useState<SubscriptionItem[]>([]);
+  const [activeSubscriptionData, setActiveSubscriptionData] = useState<SubscriptionItem | null>(null);
   const [activeProductId, setActiveProductId] = useState<string | null>(null);
-  const [activePackageType, setActivePackageType] = useState<string | null>(
-    null,
-  );
   const [loading, setLoading] = useState<boolean>(true);
-  const [purchaseInProgress, setPurchaseInProgress] = useState<boolean>(false);
-  const [subscriptionActive, setSubscriptionActive] = useState(false);
 
   const fetchSubscriptions = useCallback(async () => {
     try {
@@ -57,7 +55,6 @@ const Subscription = () => {
             : SubscriptionType.MONTHLY_SMALL;
 
         setActiveProductId(activePkg.product.identifier);
-        setActivePackageType(activePkg.packageType);
         currentActive = {
           label: label,
           monthly:
@@ -70,11 +67,9 @@ const Subscription = () => {
             activePkg.packageType === SubscriptionType.ANNUAL &&
             activePkg.product.introPrice?.priceString,
         };
-
         setActiveSubscriptionData(currentActive);
       } else {
         setActiveProductId(null);
-        setActivePackageType(null);
         setActiveSubscriptionData(null);
       }
 
@@ -116,11 +111,49 @@ const Subscription = () => {
     }
   }, []);
 
+  const handleSubscriptionPurchase = useCallback(async (selectedPackage) => {
+    setLoading(true);
+    try {
+      const { customerInfo, productIdentifier } = await handlePurchase(selectedPackage);
+      
+      await fetchSubscriptions();
+
+      const activeEntitlements = Object.values(customerInfo?.entitlements?.active || {});
+      const isUpgrade = activeEntitlements.some(ent => ent.productIdentifier === productIdentifier && ent.willRenew);
+
+      ShowGlobalToast(
+        isUpgrade
+          ? 'Labels.myAccount.subscriptionScreen.subscriptionUpgradeSuccess'
+          : 'Labels.myAccount.subscriptionScreen.subscriptionSuccess',
+        ToastEnumType.success,
+        Durations.High,
+        ToastEnumType.modal,
+      );
+    } catch (e: any) {
+      if (e.code === Purchases.PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) {
+        // User cancelled the purchase clicking cancel button, so we just reset the loading state.
+        // No toast message needed as this is expected user behavior.
+      } else {
+        sentryCaptureException(e, sentryEvents.PURCHASE_FAILED);
+        ShowGlobalToast(
+          `Something went wrong. Please check ${e}`,
+          ToastEnumType.error,
+          Durations.High,
+          ToastEnumType.modal,
+        );
+      }
+    } finally {
+      // finally block ensures the loader is always hidden,
+      // whether the purchase was successful, failed, or cancelled.
+      setLoading(false);
+    }
+  }, [fetchSubscriptions]);
+
+
   useEffect(() => {
     fetchSubscriptions();
-
     const listener = async () => {
-      await fetchSubscriptions(); // Fetch subscriptions when there is a customer info update
+      await fetchSubscriptions();
     };
 
     Purchases.addCustomerInfoUpdateListener(listener);
@@ -132,7 +165,7 @@ const Subscription = () => {
   useEffect(() => {
     const subscription = AppState.addEventListener('change', state => {
       if (state === 'active') {
-        fetchSubscriptions(); // Re-fetch subscriptions when the app comes to the foreground
+        fetchSubscriptions();
       }
     });
 
@@ -141,20 +174,7 @@ const Subscription = () => {
     };
   }, [fetchSubscriptions]);
 
-  const handleSubscribeSuccess = useCallback(async () => {
-    setPurchaseInProgress(true);
-
-    try {
-      await new Promise(res => setTimeout(res, Timeout.timeout2Sec));
-      await fetchSubscriptions(); // Refresh subscriptions after a successful purchase
-    } catch (e) {
-      sentryCaptureException(e, sentryEvents.PURCHASE_FAILED);
-    } finally {
-      setPurchaseInProgress(false);
-    }
-  }, [fetchSubscriptions]);
-
-  if (loading || purchaseInProgress) {
+  if (loading) {
     return (
       <CommonSafeAreaView>
         <Header title={'Buttons.BACK'} goBack={goBack} />
@@ -169,8 +189,8 @@ const Subscription = () => {
     <CommonSafeAreaView>
       <Header title={'Buttons.BACK'} goBack={goBack} />
       <View style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
-        <ScrollView 
-          nestedScrollEnabled 
+        <ScrollView
+          nestedScrollEnabled
           style={styles.subContainer}
           showsVerticalScrollIndicator={false}
         >
@@ -185,11 +205,10 @@ const Subscription = () => {
                 {...activeSubscriptionData}
                 isSubscribed
                 activeProductId={activeProductId}
-                onSubscribeSuccess={handleSubscribeSuccess}
+                onSubscribe={handleSubscriptionPurchase}
               />
             </>
           )}
-
           {subscriptionList.length > 0 && (
             <>
               <Text
@@ -203,7 +222,7 @@ const Subscription = () => {
                     key={`sub-${item.label}`}
                     {...item}
                     activeProductId={activeProductId}
-                    onSubscribeSuccess={handleSubscribeSuccess}
+                    onSubscribe={handleSubscriptionPurchase}
                   />
                 )}
                 keyExtractor={(item, index) => `${item.label}-${index}`}
@@ -218,9 +237,7 @@ const Subscription = () => {
           />
           <FlatList
             data={PlanList}
-            renderItem={({ item }) => 
-              <RenderPlanList item={item} />
-            }
+            renderItem={({ item }) => <RenderPlanList item={item} />}
             keyExtractor={(item, index) => index.toString()}
             scrollEnabled={false}
           />
