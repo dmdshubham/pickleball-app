@@ -30,10 +30,12 @@ import {
 } from '@utils/notificationHandler';
 import { NotificationEvents } from '@constants/common';
 import useNotifeeEvents from '@hooks/useNotifeeForegroundHandler';
-import { isiOS } from '@constants/platform';
+import { isAndroid, isiOS } from '@constants/platform';
 import notifee, { EventType } from '@notifee/react-native';
 import { AppState } from 'react-native';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
+import { getDeviceFingerprint } from '@utils/deepLinking';
+import ReactNativeReferrer from 'react-native-referrer';
 
 const RootStack = createStackNavigator();
 
@@ -79,8 +81,47 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
     }
   };
 
+  // Handle deferred deep link
+  // For iOS, it will use the device fingerprint to identify the user.
+  // For Android, it will use the referrer to get the linking token.
+  // Once the destination URL is fetched, it will navigate to the appropriate screen.
+  // If no deep link is found, it will do nothing.
+  const handleDeferredDeepLink = async () => {
+    try {
+      let identifier = null;
+      let endpoint = null;
+
+      if (isiOS) {
+        const fingerprint = await getDeviceFingerprint();
+        identifier = fingerprint;
+        endpoint = `v2/deep_link/fingerprint/${identifier}`;
+      } else if (isAndroid) {
+        const referrerString = await ReactNativeReferrer.getReferrer();
+        const params = new URLSearchParams(referrerString);
+        const linkingToken = params.get('linking_token');
+        if (linkingToken) {
+          identifier = linkingToken;
+          endpoint = `v2/deep_link/token/${identifier}`;
+        }
+      }
+
+      if (identifier && endpoint) {
+        const response = await fetch(`https://your-api.com/${endpoint}`);
+        if (response.ok) {
+          const data = await response.json();
+          const { destinationURL } = JSON.parse(data.payload);
+          // parse the data and navigate accordingly
+        }
+      }
+    } catch (error) {
+      console.error('Error handling deferred deep link:', error);
+      // Handle error or do nothing if no deep link is found
+    }
+  };
+
   useEffect(() => {
     requestNotificationPermission();
+    handleDeferredDeepLink();
   }, []);
 
   useEffect(() => {
