@@ -103,6 +103,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
     refetch,
     checkAlreadyCreatedCourt,
     isCourtCountChecking,
+    setCourtsData,
   } = useFetchCourts(
     radius,
     selectedLocation?.latitude,
@@ -302,8 +303,12 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
         radius: sliderValue,
       };
       const data = await getCourtAPI(params);
-      setFilteredData(data?.Data || []);
-      setOriginalData(data?.Data || []);
+      setCourtsData(data);
+      const filteredResults = data?.Data?.filter(court =>
+        court?.court_name?.toLowerCase()?.includes(searchText.toLowerCase()),
+      );
+      setFilteredData(filteredResults);
+      setOriginalData(filteredResults);
       setTotalCourts(data?.Total);
     } else {
       refetch(sliderValue);
