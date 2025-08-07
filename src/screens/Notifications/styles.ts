@@ -116,7 +116,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     swipeLeftButton: {
       width: Width.width87,
       height: Percentages.hundred,
-      backgroundColor: Color.swipeGreen,
+      backgroundColor: Color.lightGreen,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
       overflow: 'hidden',
@@ -124,7 +124,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     swipeRightButton: {
       width: Width.width87,
       height: Percentages.hundred,
-      backgroundColor: Color.swipeRed,
+      backgroundColor: Color.lightRed,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
     },

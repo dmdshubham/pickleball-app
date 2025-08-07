@@ -33,6 +33,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getNotification } from './reducers/getNotificationSlice';
 import { RootState } from '@redux/store';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { deleteNotification } from './reducers/deleteNotificationSlice';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { saveNotification } from './reducers/saveNotificationSlice';
 
 interface NotificationType {
   date: string;
@@ -77,17 +80,27 @@ const Notifications = () => {
     }
     return sections;
   };
-  const { notificationData } = useSelector(
+  const { notificationData, loading: getLoading } = useSelector(
     (state: RootState) => state?.reducer?.getNotificationSlice,
+  );
+
+  const { saveNotificationData, loading: saveLoading } = useSelector(
+    (state: RootState) => state?.reducer?.saveNotificationSlice,
+  );
+
+  const { deleteNotificationData, loading: deleteLoading } = useSelector(
+    (state: RootState) => state?.reducer?.deleteNotificationSlice,
   );
 
   useEffect(() => {
     const params = {
       limit: CountInt.count10,
       page: CountInt.count1,
+      is_saved: selectedTab === NotificationsType.SAVED,
+      status: 'all',
     };
     dispatch(getNotification(params));
-  }, []);
+  }, [saveNotificationData, deleteNotificationData, selectedTab]);
 
   useEffect(() => {}, [notificationData]);
 
@@ -101,6 +114,7 @@ const Notifications = () => {
   const RightAction = (
     prog: SharedValue<number>,
     drag: SharedValue<number>,
+    id: string,
   ) => {
     const styleAnimation = useAnimatedStyle(() => {
       return {
@@ -110,7 +124,7 @@ const Notifications = () => {
     return (
       <Reanimated.View style={styleAnimation}>
         <TouchableOpacity
-          onPress={() => {}}
+          onPress={() => dispatch(deleteNotification(id))}
           activeOpacity={Opacity.opacity7}
           style={styles.swipeRightButton}>
           <Text
@@ -118,13 +132,18 @@ const Notifications = () => {
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
             lineHeight={Spacing.large3}
+            color={Color.swipeRed}
           />
         </TouchableOpacity>
       </Reanimated.View>
     );
   };
   // Render right actions (Save)
-  const LeftAction = (prog: SharedValue<number>, drag: SharedValue<number>) => {
+  const LeftAction = (
+    prog: SharedValue<number>,
+    drag: SharedValue<number>,
+    id: string,
+  ) => {
     const styleAnimation = useAnimatedStyle(() => {
       return {
         transform: [{ translateX: drag.value - Width.width87 }],
@@ -133,7 +152,7 @@ const Notifications = () => {
     return (
       <Reanimated.View style={styleAnimation}>
         <TouchableOpacity
-          onPress={() => {}}
+          onPress={() => dispatch(saveNotification(id))}
           activeOpacity={Opacity.opacity7}
           style={styles.swipeLeftButton}>
           <Text
@@ -141,6 +160,7 @@ const Notifications = () => {
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
             lineHeight={Spacing.large3}
+            color={Color.swipeGreen}
           />
         </TouchableOpacity>
       </Reanimated.View>
@@ -161,6 +181,9 @@ const Notifications = () => {
             stroke={theme.colors.primary}
           />
         }
+      />
+      <ActivityIndicatorComponent
+        visible={getLoading || saveLoading || deleteLoading}
       />
       <View style={styles.container}>
         <View style={styles.switchHeaderTab}>
@@ -207,15 +230,26 @@ const Notifications = () => {
                       enableTrackpadTwoFingerGesture
                       rightThreshold={40}
                       leftThreshold={40}
-                      renderLeftActions={LeftAction}
-                      renderRightActions={RightAction}>
+                      renderLeftActions={(progress, dragX) =>
+                        LeftAction(progress, dragX, item?.id)
+                      }
+                      renderRightActions={(progress, dragX) =>
+                        RightAction(progress, dragX, item?.id)
+                      }>
                       <NotificationTile
-                        userImage={item.userImage}
+                        userImage={parsedMetadata.friend_user_image}
                         title={item.content}
                         date={item.created_at}
                         type={parsedMetadata.event_type}
                         isOpened={item.read_at !== ''}
                         onPressNotification={() => {}}
+                        location={[
+                          parsedMetadata?.friend_user_city,
+                          parsedMetadata?.friend_user_state,
+                          parsedMetadata?.friend_user_country,
+                        ]
+                          .filter(Boolean)
+                          .join(' ,')}
                       />
                     </ReanimatedSwipeable>
                   </GestureHandlerRootView>
@@ -224,7 +258,63 @@ const Notifications = () => {
             />
           </>
         )}
-        {selectedTab === NotificationsType.SAVED && <></>}
+        {selectedTab === NotificationsType.SAVED && (
+          <>
+            <SectionList
+              sections={sectionNotificationData}
+              keyExtractor={(_, index) => index.toString()}
+              showsVerticalScrollIndicator={false}
+              ItemSeparatorComponent={itemSeparatorComponent}
+              stickySectionHeadersEnabled={false}
+              renderSectionHeader={({ section: { metadata } }) => {
+                return (
+                  <View style={styles.sectionHeaderStyle}>
+                    <Text
+                      content={sectionNotificationData[0].title}
+                      lineHeight={Spacing.large3}
+                      fontFamily={Fonts.workSansMedium}
+                      fontSize={FontSizes.fontMedium1}
+                    />
+                  </View>
+                );
+              }}
+              renderItem={({ item, index }) => {
+                const parsedMetadata = JSON.parse(item?.metadata);
+                return (
+                  <GestureHandlerRootView>
+                    <ReanimatedSwipeable
+                      friction={CountInt.count2}
+                      enableTrackpadTwoFingerGesture
+                      rightThreshold={40}
+                      leftThreshold={40}
+                      renderLeftActions={(progress, dragX) =>
+                        LeftAction(progress, dragX, item?.id)
+                      }
+                      renderRightActions={(progress, dragX) =>
+                        RightAction(progress, dragX, item?.id)
+                      }>
+                      <NotificationTile
+                        userImage={parsedMetadata.friend_user_image}
+                        title={item.content}
+                        date={item.created_at}
+                        type={parsedMetadata.event_type}
+                        isOpened={item.read_at !== ''}
+                        onPressNotification={() => {}}
+                        location={[
+                          parsedMetadata?.friend_user_city,
+                          parsedMetadata?.friend_user_state,
+                          parsedMetadata?.friend_user_country,
+                        ]
+                          .filter(Boolean)
+                          .join(' ,')}
+                      />
+                    </ReanimatedSwipeable>
+                  </GestureHandlerRootView>
+                );
+              }}
+            />
+          </>
+        )}
       </View>
     </CommonSafeAreaView>
   );
