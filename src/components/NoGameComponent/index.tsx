@@ -1,6 +1,5 @@
 import {
   ButtonRole,
-  Color,
   CountInt,
   Fonts,
   FontSizes,
@@ -9,7 +8,7 @@ import {
 import { styles } from './styles';
 import { View } from 'react-native';
 import Text from '@components/Text';
-import { ReactNode, useState } from 'react';
+import { ReactNode } from 'react';
 import { NoScheduledGame, PlusWhite } from '@assets/images';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -17,7 +16,7 @@ import Button from '@components/Button';
 import { navigate } from '@utils/navUtils';
 import { SCRAMBLE_BASIC_INFO } from '@constants/screens';
 import { isGuestUser } from '@utils/authRoles';
-import SignUpModal from '@components/SignUpModal';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 const NoGameComponent = ({
   noDataText,
@@ -29,11 +28,10 @@ const NoGameComponent = ({
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const isGuestLogin = isGuestUser();
-  const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
 
   const createNewGame = () => {
     if (isGuestLogin) {
-      setShowGuestModal(true);
+      ShowGlobalSignUpModal();
       return;
     }
     navigate(SCRAMBLE_BASIC_INFO, {
@@ -60,9 +58,6 @@ const NoGameComponent = ({
         title={'Buttons.CREATE_GAME'}
         role={ButtonRole.primary}
       />
-      {!showGuestModal ? null : (
-        <SignUpModal handleClose={() => setShowGuestModal(false)} />
-      )}
     </View>
   );
 };

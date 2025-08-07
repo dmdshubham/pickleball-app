@@ -38,7 +38,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     padding: Spacing.medium4
   },
   crossIcon: {
-    alignItems: Alignment.flex_end
+    alignItems: Alignment.flex_end,
+    paddingLeft: Spacing.small4,
   },
   title: {
     marginBottom: Spacing.medium4,
