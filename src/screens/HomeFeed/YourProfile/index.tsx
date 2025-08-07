@@ -400,7 +400,7 @@ const YourProfile = () => {
               />
               <View style={globalStyles.marginBottom18} />
               <InputBox
-                value={nameVal.replace(regex.removeSpaces, '')}
+                value={nameVal?.replace(regex.removeSpaces, '')}
                 onChangeText={value =>
                   handleOnChange('Labels.onboarding.firstName', value)
                 }
@@ -412,7 +412,7 @@ const YourProfile = () => {
               <View style={globalStyles.marginBottom18} />
 
               <InputBox
-                value={middleName.replace(regex.removeSpaces, '')}
+                value={middleName?.replace(regex.removeSpaces, '')}
                 onChangeText={value =>
                   handleOnChange('Labels.onboarding.middleName', value)
                 }
@@ -424,7 +424,7 @@ const YourProfile = () => {
               <View style={globalStyles.marginBottom18} />
 
               <InputBox
-                value={surNameVal.replace(regex.removeSpaces, '')}
+                value={surNameVal?.replace(regex.removeSpaces, '')}
                 onChangeText={value =>
                   handleOnChange('Labels.onboarding.lastName', value)
                 }

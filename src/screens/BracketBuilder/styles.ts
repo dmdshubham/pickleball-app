@@ -882,7 +882,6 @@ export const createPlayerSearchModalStyles = (
     },
     inputContainer: {
       width: Percentages.percent80,
-      height: Height.height30,
     },
     userInfoContainer: {
       gap: Flex.flex1,
@@ -929,8 +928,7 @@ export const createPlayerSearchModalStyles = (
     },
     safeAreaStyles: {
       flex: Flex.flex1,
-      marginHorizontal: Spacing.small4,
-      marginVertical: Spacing.small4,
+      marginBottom: Spacing.small4,
     },
     headerTitle: {
       fontFamily: Fonts.workSansMedium,
@@ -949,7 +947,6 @@ export const createPlayerSearchModalStyles = (
     searchInput: {
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.interRegular,
-      paddingVertical: Spacing.xxSmall,
       color: theme.colors.text,
     },
     emptyListContainer: {
@@ -1033,7 +1030,7 @@ export const createPlayerSearchModalStyles = (
       borderColor: theme.colors.borderLine,
       height: Spacing.xxxLarge3,
       alignItems: Alignment.center,
-      marginTop: Spacing.large3,
+      marginTop: Spacing.small3,
       marginBottom: Spacing.medium4,
     },
     itemSeparatorStyle: {

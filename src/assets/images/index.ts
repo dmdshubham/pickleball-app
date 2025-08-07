@@ -96,7 +96,6 @@ import { ChatRoundIcon } from './chatRound';
 import { LocationCircleMarker } from './locationMarker';
 import PickleballGo from './pickleballLogo';
 import PickleballLogo from './pickleballIcon';
-import LoginButtonIcon from './loginButtonIcon';
 import { ToastSuccessIcon } from './toastSuccess';
 import { ToastInfoIcon } from './toastInfo';
 import { ToastErrorIcon } from './toastError';
@@ -262,7 +261,6 @@ export {
   LocationCircleMarker,
   PickleballLogo,
   PickleballGo,
-  LoginButtonIcon,
   ToastInfoIcon,
   ToastSuccessIcon,
   ToastErrorIcon,

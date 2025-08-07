@@ -72,10 +72,26 @@ const RenderSubscriptionList = ({
     }
   };
 
+    const checkExpiryStatus = useCallback(async () => {
+    try {
+      await Purchases.syncPurchases();
+      const customerInfo = await Purchases.getCustomerInfo();
+      const activeEntitlements = Object.values(
+        customerInfo?.entitlements?.active || {},
+      );
+      const entitlement = activeEntitlements?.[0];
+      setHasExpired(entitlement?.willRenew === false || !entitlement?.isActive);
+    } catch (e) {
+      sentryCaptureException(e, sentryEvents.PURCHASE_FAILED);
+    }
+  }, []);
+
   useFocusEffect(
     useCallback(() => {
-      fetchCustomerInfo();
-    }, []),
+      checkExpiryStatus();
+      const listener = Purchases.addCustomerInfoUpdateListener(checkExpiryStatus);
+      return () => Purchases.removeCustomerInfoUpdateListener(listener);
+    }, [checkExpiryStatus]),
   );
 
   const getCurrentProductId = async (): Promise<string | undefined> => {
@@ -148,14 +164,8 @@ const RenderSubscriptionList = ({
         const activeEntitlements = Object.values(customerInfo?.entitlements?.active || {});
         const entitlement = activeEntitlements?.[0];
         const isSandbox = entitlement?.isSandbox;
-  
         if (isSandbox) {
           await Purchases.showManageSubscriptions();
-  
-          // Start polling after modal is closed
-          setTimeout(() => {
-            checkSubscriptionChange(); // start checking
-          }, Timeout.timeout2Sec);
         } else {
           const url = Links.APPLE_STORE_SUBSCRIPTION;
           await Linking.openURL(url);
