@@ -23,7 +23,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 export const getGameIcon = (
   gameType: string,
   size?: number,
-  color?: string = Color.black,
+  color: string = Color.black,
 ) => {
   switch (gameType) {
     case BracketFormatEnum.SCRAMBLE:

@@ -42,19 +42,17 @@ const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
         }
       />
       <FlatList
-        data={hostedGamesData?.data ?? []}
+        data={hostedGamesData && hostedGamesData?.data ? hostedGamesData?.data : []}
         horizontal={true}
         renderItem={renderItem}
         keyExtractor={item => item.id}
         contentContainerStyle={styles.contentContainer}
         showsHorizontalScrollIndicator={false}
         ListEmptyComponent={
-          loading ? null : (
-            <NoGameComponent
-              noDataText="Labels.homeFeed.NoHostedGames"
-              noDataIcon={<NoHostedGmaes />}
-            />
-          )
+          <NoGameComponent
+            noDataText="Labels.homeFeed.NoHostedGames"
+            noDataIcon={<NoHostedGmaes />}
+          />
         }
       />
     </View>

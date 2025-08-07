@@ -9,24 +9,25 @@ import {
   Alignment,
   FlexDirection
 } from '@constants/common';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 
-export const styles = StyleSheet.create({
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+ StyleSheet.create({
   centeredView: {
     flex: Spacing.xSmall1,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    backgroundColor: Color.jetBlack,
   },
   modalView: {
     width: Percentages.percent90,
-    backgroundColor: Color.chineseBlack,
+    backgroundColor: theme.colors.background,
     borderRadius: BorderRadius.medium4,
     shadowColor: Color.black,
     shadowOffset: {
       width: Dimension.xxxxSmall1,
       height: Spacing.small1,
     },
-    shadowOpacity: 0.6,
+    shadowOpacity: 0.2,
     shadowRadius: BorderRadius.small2,
     elevation: Thickness.large1,
   },
@@ -40,21 +41,13 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.flex_end
   },
   title: {
-    textAlign: Alignment.center,
+    marginBottom: Spacing.medium4,
   },
   subHead: {
     marginVertical: Spacing.medium4,
-    textAlign: Alignment.center,
   },
   btnLogin: {
     flexDirection: FlexDirection.row,
     justifyContent:Alignment.space_between,
   },
-  spacing16: {
-    marginRight: Spacing.medium4,
-  },
-  LoginButtonIconStyle: { 
-    marginLeft: Spacing.medium1 
-  },
-
 });
