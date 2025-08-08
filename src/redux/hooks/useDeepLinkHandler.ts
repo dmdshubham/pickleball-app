@@ -26,12 +26,19 @@ import { joinCourtById } from '@redux/reducers/courtsSlice';
 import useJoinGameViaLink from './useJoinGameViaLink';
 import { connectByFriendsRequest } from '@redux/reducers/connectByFriendRequestSlice';
 import { ManualFriendInviteLink } from '@screens/UserProfile/reducers/manualFriendInviteLinkSlice';
+import {
+  setShowInviteAcceptModal,
+  setShowInvitedGameInfo,
+} from '@redux/reducers/bracketsSlice';
+import { useGetPickupGameDetails } from './useGetPickupGameDetails';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { userDetails, error } = useSelector(
     (state: RootState) => state.reducer.emailVerification,
   );
+  const { pickupGameDetails, setPickupGameDetailData } =
+    useGetPickupGameDetails();
   const [isDeepLinkTriggered, setIsDeepLinkTriggered] = useState(false);
   const [secretId, setSecretId] = useState<string | null>(null);
   const { joinPickupGame } = useJoinGameViaLink();
@@ -227,6 +234,32 @@ export const useDeepLinkHandler = () => {
           gameId: gameId,
           isOrganiser: false,
           gameDayId: gameDayId,
+        });
+      }
+    } else if (url.includes(DeepLinkType.gameInvite)) {
+      const gameIdMatch = url.match(/game_id=&?([^&]+)/);
+      const gameDayIdMatch = url.match(/game_day_id=([^&]+)/);
+      const invitedByMatch = url.match(/invited_by=([^&]+)/);
+      const inviterNameMatch = url.match(/inviter_name=([^&]+)/);
+
+      const gameId = gameIdMatch?.[CountInt.count1];
+      const gameDayId = gameDayIdMatch?.[CountInt.count1];
+      const invitedBy = invitedByMatch?.[CountInt.count1];
+      const inviterName = inviterNameMatch?.[CountInt.count1];
+
+      if (gameId && gameDayId && invitedBy) {
+        const inviteGameInfo = {
+          gameDayId: gameDayId,
+          gameId: gameId,
+          inviteBy: invitedBy,
+          inviterName: inviterName,
+        };
+        dispatch(pickupGameDetails(gameId)).then(gameResp => {
+          if (gameResp.meta.requestStatus === Status.FULLFILLED) {
+            setPickupGameDetailData(gameResp.payload);
+            dispatch(setShowInvitedGameInfo(inviteGameInfo));
+            dispatch(setShowInviteAcceptModal(true));
+          }
         });
       }
     }

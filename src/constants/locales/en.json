@@ -1260,7 +1260,8 @@
       "selectPlayer": "Please select player",
       "bye": "BYE",
       "matchResultsDUPR":"Match results count for DUPR.",
-      "canNotJoinThisGame": "You cannot join this game because it’s no longer available to join."
+      "canNotJoinThisGame": "You cannot join this game because it’s no longer available to join.",
+      "youAreInvitedBy": "You’re invited! {{inviteName}} wants you to join {{gameName}}."
     },
     "toast": {
       "success": "Success",
@@ -1316,7 +1317,8 @@
       "tiedMatchWarning": "Tied matches cannot be saved. Please enter a valid score that includes a winner.",
       "youCannotChat": "You cannot start a chat with yourself.",
       "statusUpdateSuccess": "Status changed successfully.",
-      "shareGameMessage": "{{userName}} shared a Game Maker pickup game with you. Don’t miss it!"
+      "shareGameMessage": "{{userName}} shared a Game Maker pickup game with you. Don’t miss it!",
+      "inviteGameMessage": "{{userName}} is sending you a Game Maker invitation to a pickup game."
     },
     "notification": {
       "notificationSettings": "Notification settings",
