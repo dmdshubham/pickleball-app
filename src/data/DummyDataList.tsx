@@ -280,6 +280,7 @@ export const CourtDetailLink = `https://${envDomen}/courtDetail/id=`;
 export const ManualFriendRequestLink = `https://${envDomen}/manualFriendRequest?id={userid}&secret={secret}`;
 export const FriendRequestLink = `https://${envDomen}/friendRequest/id={userid}&isAccepted=true`;
 export const gameDayShareLink = `https://${envDomen}/gameShare/`
+export const gameDayInviteLink = `https://${envDomen}/gameInvite/`
 
 export const CourtInfo = {
   location_id: 12057,

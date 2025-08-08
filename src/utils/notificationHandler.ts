@@ -5,7 +5,7 @@ import {
   FRIENDS,
   REQUEST_LIST,
 } from '@constants/screens';
-import { AppStateEnum } from '@enums/ENUM';
+import { AppStateEnum, BracketBuilderEnum } from '@enums/ENUM';
 import { isiOS } from '@constants/platform';
 import * as screen from '@constants/screens';
 import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
@@ -96,6 +96,7 @@ export const handleNavigationFromData = data => {
       isOrganizer: data?.is_organizer === 'true' || data?.is_organizer === true,
       gameDayId: data?.game_day_id || '',
       categoryId: data?.category_id || '',
+      routeFrom: BracketBuilderEnum.InviteCard,
     });
   } else if (eventType === 4) {
     navigate(screen.USER_PROFILE_NAVIGATOR, { screen: REQUEST_LIST });
