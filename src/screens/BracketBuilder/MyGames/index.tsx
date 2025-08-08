@@ -336,7 +336,7 @@ const MyGames = () => {
             status: status,
             player_id: userData?.uuid,
             game_day_id: item?.game_day_id,
-            is_game_day_invite: item.is_game_day_invite,
+            is_game_day_invite: item?.is_game_day_invite,
           }),
         )
           .then(res => {
