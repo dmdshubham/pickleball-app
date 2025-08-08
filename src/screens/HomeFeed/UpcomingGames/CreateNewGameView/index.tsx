@@ -1,19 +1,25 @@
-import Button from '@components/Button';
 import Text from '@components/Text';
 import { Color, CountInt, Height, Width } from '@constants/common';
 import React from 'react';
-import { View, Text as RNText, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import { createStyles } from './styles';
 import PluCircleIcon from '@assets/images/plusCircleIcon';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { navigate } from '@utils/navUtils';
-import { GAME_TIER, SCRAMBLE_BASIC_INFO } from '@constants/screens';
+import { SCRAMBLE_BASIC_INFO } from '@constants/screens';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
+import { isGuestUser } from '@utils/authRoles';
 
 const CreateNewGameView = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const isGuestLogin = isGuestUser();
 
   const createNewGame = () => {
+    if(isGuestLogin) {
+      ShowGlobalSignUpModal();
+      return;
+    }
     navigate(SCRAMBLE_BASIC_INFO, {
       isEdit: false,
       gameFormatId: '',

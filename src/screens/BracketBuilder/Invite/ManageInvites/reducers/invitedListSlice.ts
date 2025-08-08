@@ -1,9 +1,12 @@
-import { getInvitedListApi } from '@apis/Services/userProfileService';
+import {
+  getInvitedListApi,
+  inviteManuallyApi,
+} from '@apis/Services/userProfileService';
 import { CountInt, SliceNames } from '@constants/common';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { InvitedListParams } from '@apis/Types';
+import { InvitedListParams, InviteManuallyParams } from '@apis/Types';
 import { InvitedListState } from '@types/common';
 
 export const getInvitedList = createAsyncThunk(
@@ -14,6 +17,19 @@ export const getInvitedList = createAsyncThunk(
       return { response: response, params: params };
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_INVITED_LIST);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const inviteManuallyAction = createAsyncThunk(
+  `${SliceNames.inviteManually}/inviteManuallyAction`,
+  async (params: InviteManuallyParams, { rejectWithValue }) => {
+    try {
+      const response = await inviteManuallyApi(params);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.INVITE_MANUALLY);
       return rejectWithValue(error);
     }
   },
@@ -71,6 +87,20 @@ const invitedListSlice = createSlice({
         }
       })
       .addCase(getInvitedList.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action?.payload || null;
+      })
+      .addCase(inviteManuallyAction.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(inviteManuallyAction.fulfilled, (state, action) => {
+        if (action?.payload) {
+          state.loading = false;
+          state.error = null;
+        }
+      })
+      .addCase(inviteManuallyAction.rejected, (state, action) => {
         state.loading = false;
         state.error = action?.payload || null;
       });

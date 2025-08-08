@@ -21,6 +21,7 @@ import { ChatEnum, Color, Dimension } from './src/constants/common';
 import { navigate } from './src/utils/navUtils';
 import * as screens from './src/constants/screens';
 import { ToastProvider } from './src/utils/toastProvider';
+import { SignupPopupProvider } from './src/utils/SignupPopupProvider';
 import useLocationPermission from './src/hooks/useLocationPermission';
 import DeviceInfo from 'react-native-device-info';
 import { check, PERMISSIONS, RESULTS } from 'react-native-permissions';
@@ -131,7 +132,9 @@ const MainApp = () => {
         styles={{ theme: LightUIKitTheme }}>
         <PersistGate loading={null} persistor={persistor}>
           <ToastProvider>
+           <SignupPopupProvider>
             <RootNavigator />
+            </SignupPopupProvider>
           </ToastProvider>
         </PersistGate>
       </SendbirdUIKitContainer>

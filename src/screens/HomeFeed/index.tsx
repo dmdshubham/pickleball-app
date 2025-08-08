@@ -3,7 +3,6 @@ import { View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { useIsFocused } from '@react-navigation/native';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
-import SignUpModal from '@components/SignUpModal';
 import { isGuestUser } from '@utils/authRoles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
@@ -27,7 +26,6 @@ import { Timeout } from '@constants/common';
 
 const HomeFeed = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
   const { getStatus } = useUserStatus();
   const { getData } = useGetAvailableTime();
   const { theme } = useTheme();
@@ -54,15 +52,6 @@ const HomeFeed = () => {
       getUserDetailAPI();
     }
   }, [isFocused]);
-
-  const RenderUI = () => {
-    switch (true) {
-      case showGuestModal:
-        return <SignUpModal handleClose={() => setShowGuestModal(false)} />;
-      default:
-        return <HomeFeedNew />;
-    }
-  };
 
   const _handleAcceptInvite = useCallback(() => {
     if (inviteGameLinkInfo) {
@@ -95,7 +84,9 @@ const HomeFeed = () => {
 
   return (
     <CommonSafeAreaView>
-      <View style={styles.container}>{RenderUI()}</View>
+      <View style={styles.container}>
+        <HomeFeedNew />
+      </View>
       <InviteGameLinkModal
         showBlurBackground
         disableOutsideClick

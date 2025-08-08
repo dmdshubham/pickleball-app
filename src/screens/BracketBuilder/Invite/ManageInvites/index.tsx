@@ -144,7 +144,10 @@ const ManageInvites = () => {
   };
 
   const handleContinue = () => {
-    if (isPrivet || routeFrom === screens.GAME_DETAILS) {
+    if (isPrivet) {
+      goBack();
+    } else if (routeFrom === screens.GAME_DETAILS) {
+      dispatch(intiveTier1(route?.params?.gameId));
       goBack();
     } else {
       dispatch(intiveTier1(route?.params?.gameId));

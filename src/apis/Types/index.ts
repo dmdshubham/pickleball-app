@@ -132,6 +132,16 @@ export interface GroupFriendParams {
   friend: MyGroupFriendProps;
 }
 
+export interface InviteManuallyParams {
+  game_id?: number | string;
+  tier_id: number | string;
+  first_name?: string;
+  last_name?: string;
+  phone?: number | string;
+  phone_country_id?: number | string;
+  email?: string;
+}
+
 export interface ScheduleListParams {
   page: number;
   limit: number;

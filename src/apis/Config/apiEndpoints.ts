@@ -72,7 +72,6 @@ const API_ENDPOINTS = {
   MANUAL_INVITE: `${USERS_FRIENDS_ENDPOINT}/invite`,
   MANUAL_FRIEND_INVITE_LINK: `${USERS_FRIENDS_ENDPOINT}/invite-link`,
   TINY_URL: 'v1/tiny-url',
-  NOTIFICATIONS_LIST: '/v1/notifications',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -191,6 +190,9 @@ const API_ENDPOINTS = {
 
   // notifications
   NOTIFICATION_PREFERENCE: '/v1/notifications/preferences',
+  NOTIFICATIONS_LIST: '/v1/notifications',
+  SAVE_NOTIFICATION: 'v1/notifications/save',
+  READ_NOTIFICATION: 'v1/notifications/read',
 
   //Tiers
   GET_TIERS: '/v1/tiers',
@@ -234,5 +236,8 @@ export const getTierGroupList = ({
   gameId = '',
 }: InvitedListParams) =>
   `${API_ENDPOINTS.GET_TIERS}/${id}/game/${gameId}/groups?page=${page}&limit=${limit}`;
+
+export const inviteManually = (id: number | string) =>
+  `${API_ENDPOINTS.GET_TIERS}/${id}/manual-invite`;
 
 export default API_ENDPOINTS;

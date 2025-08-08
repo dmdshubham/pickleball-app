@@ -120,6 +120,8 @@ export enum Color {
   greenPrimary = '#17B26A',
   transparentBG = '#1C13334D',
   lightPink = '#EE46BC',
+  lightGreen = '#DAEAE3',
+  lightRed = '#F5DDDA',
 }
 
 export enum POSITION {
@@ -742,6 +744,7 @@ export enum SliceNames {
   stateAndCountry = 'stateAndCountry',
   friendList = 'friendList',
   invitedList = 'invitedList',
+  inviteManually = 'inviteManually',
   tierGroupList = 'tierGroupList',
   pendingInviteList = 'pendingInviteList',
   pendingRequestList = 'pendingRequestList',
@@ -774,6 +777,9 @@ export enum SliceNames {
   getFrequentFriendList = 'getFrequentFriendList',
   manualFriendInviteLink = 'manualFriendInviteLink',
   generateMyProfileLink = 'generateMyProfileLink',
+  saveNotification = 'saveNotification',
+  deleteNotification = 'deleteNotification',
+  readNotification = 'readNotification',
 }
 
 export enum GameType {
