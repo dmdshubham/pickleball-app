@@ -129,7 +129,7 @@ const CourtDetail = ({
 
   useEffect(() => {
     if (
-      userData?.uuid === courtDetails?.owner_uuid &&
+      userData && userData?.uuid === courtDetails?.owner_uuid &&
       activeTabId === CourtDetailTabsEnum.details
     ) {
       setIsEditEnable(true);
