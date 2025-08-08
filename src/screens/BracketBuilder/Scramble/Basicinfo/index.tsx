@@ -128,6 +128,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const [allowInvite, setAllowInvite] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [location, setLocation] = useState<BracketCourtTypeProps>();
+  const [previousLocation, setPreviousLocation] = useState<BracketCourtTypeProps>();
   const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
   const [age, setAge] = useState(null);
   const [selectedDate, setSelectedDate] = useState('');
@@ -303,6 +304,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
             }
           : {},
       );
+      setPreviousLocation(
+        pickupGameData?.pickup_game?.system_location_id != CountInt.countMinus1
+          ? {
+              location_id: pickupGameData?.pickup_game?.system_location_id,
+              court_name: pickupGameData?.pickup_game?.location_description,
+            }
+          : {},
+      );
       setIsPrivet(pickupGameData?.pickup_game?.set_private);
       setAllowInvite(
         pickupGameData?.pickup_game?.allow_players_to_invite_others,
@@ -459,9 +468,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
           selectedEndRepeatTime,
           timezoneIdentifier,
         ),
-        system_location_id: location?.location_id
-          ? location?.location_id
-          : CountInt.countMinus1,
         location_description: location?.court_name
           ? location?.court_name?.trim()
           : '',
@@ -476,9 +482,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
         max_players:
           maxPlayer != '' ? parseInt(maxPlayer) : CountInt.countMinus1,
         category_id: CountInt.count1,
-        system_location_id: location?.location_id
-          ? location?.location_id
-          : CountInt.countMinus1,
         location_description: location?.court_name
           ? location?.court_name?.trim()
           : '',
@@ -486,6 +489,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
         set_private: isPrivet,
         allow_players_to_invite_others: allowInvite,
       };
+
+      if (location.location_id !== previousLocation.location_id) {
+        editNoChangeGameData.system_location_id = location?.location_id
+        ? location?.location_id
+        : CountInt.countMinus1;
+        editGameData.system_location_id = location?.location_id
+        ? location?.location_id
+        : CountInt.countMinus1;
+      }
+
       editPickupGame(
         isChangeDateTime ? editGameData : editNoChangeGameData,
         gameId,
