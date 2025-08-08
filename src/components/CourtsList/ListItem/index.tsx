@@ -80,7 +80,6 @@ const ListItem = ({
           )
         : handleToggleFavourite(item?.location_id);
     } else {
-      if (!isGuestLogin) {
         navigate(screens.COURT_INFO, {
           courtId: item.location_id,
           isFavoriteCourt: checkIfFav(item),
@@ -90,10 +89,9 @@ const ListItem = ({
           isClub: item.is_club,
           isCourtPublic: item.type === CourtType.PUBLIC,
         });
-      }
-      if (isGuestLogin) {
-        handleToggleFavourite(item?.location_id);
-      }
+      // if (isGuestLogin) {
+      //   handleToggleFavourite(item?.location_id);  // No Marking Fav/unFav from card now.
+      // }
       amplitudeTrackEvent(`${item?.court_name} clicked`, userProps);
     }
   };
