@@ -147,7 +147,7 @@ const GameFeed = () => {
   }, [hasPermission]);
 
   useEffect(() => {
-    if (location && !isLocationSelected && location?.latitude) {
+    if (location && location?.latitude) {
       getFilteredGames(location);
     }
   }, [date, location, searchText]);

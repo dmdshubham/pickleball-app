@@ -105,7 +105,7 @@ const ProfileStatusCard = ({
             ) : null}
           </View>
           <View>
-            {item?.is_friend || item?.friend_to_user ? (
+            {item?.is_friend ? (
               <View style={[styles.favView, { backgroundColor: Color.pink }]}>
                 <WhiteHeart />
               </View>

@@ -128,7 +128,7 @@ export const changeFriendObj = (
     );
     playerObj.address = getUserAddress(apiFriendObj);
     playerObj.gender = apiFriendObj.gender;
-    playerObj.is_friend = apiFriendObj.is_friend;
+    playerObj.is_friend = apiFriendObj?.is_friend || apiFriendObj?.friend_to_user;
   }
   return playerObj;
 };
