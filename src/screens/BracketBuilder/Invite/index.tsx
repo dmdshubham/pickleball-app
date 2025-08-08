@@ -146,6 +146,8 @@ const InviteFriendsGroupContact = () => {
   const handleAddPlayer = () => {
     navigate(GAME_INVITE_PLAYER, {
       heading: heading,
+      tierId: tierId,
+      gameId: gameId,
     });
   };
   return (

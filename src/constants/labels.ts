@@ -139,7 +139,7 @@ export const Labels = {
       },
       ' Consent is not a condition for using any of Game Maker Inc products. Msg frequency varies. Msg and data rates may apply. You can reply type HELP for help and STOP to cancel.',
     ],
-    tier1:'Tier 1'
+    tier1: 'Tier 1',
   },
   authentication: {
     Get_Started: 'Let’s get started',
@@ -394,7 +394,7 @@ export const Labels = {
     PlayingPickleball: 'playing pickleball',
     newsError: 'Invalid Url',
     Advertise: 'Advertise',
-    Advertisement: "ADVERTISEMENT",
+    Advertisement: 'ADVERTISEMENT',
     CreateGameNow: 'Create a Game Now',
     ThreeDaySchedule: '3 Day Schedule',
     MyHostedGames: 'My Hosted Games',
@@ -402,7 +402,7 @@ export const Labels = {
     Host: 'Host',
     ShowAll: 'Show All',
     NoScheduledGames: 'No games scheduled yet.',
-    NoHostedGames: 'You haven\'t hosted any games yet.',
+    NoHostedGames: "You haven't hosted any games yet.",
     NoPandingInvites: 'No pending invites right now.',
   },
   availability: {
@@ -709,6 +709,7 @@ export const Labels = {
     InvitedLable: 'You invited:',
     createGroupSetup: 'Now that your group is set up you can:',
     groupCreated: 'group created, please add your friend now to the group',
+    inviteManually: 'user invited successfully.',
     groupUpdated: 'group updated, please add your friend now to the group',
     groupDelete: 'Are you sure you want to delete this group?',
     groupDeleted: 'group deleted successfully.',

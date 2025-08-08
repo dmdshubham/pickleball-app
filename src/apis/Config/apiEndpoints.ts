@@ -237,4 +237,7 @@ export const getTierGroupList = ({
 }: InvitedListParams) =>
   `${API_ENDPOINTS.GET_TIERS}/${id}/game/${gameId}/groups?page=${page}&limit=${limit}`;
 
+export const inviteManually = (id: number | string) =>
+  `${API_ENDPOINTS.GET_TIERS}/${id}/manual-invite`;
+
 export default API_ENDPOINTS;
