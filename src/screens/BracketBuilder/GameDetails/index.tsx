@@ -114,6 +114,8 @@ import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLooku
 import DuprIcon from '@assets/images/duprIcon';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { isiOS } from '@constants/platform';
+import { isGuestUser } from '@utils/authRoles';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -135,6 +137,7 @@ interface ScheduleGameDayInfoProps {
 const GameDetails = () => {
   const route = useRoute<GameDetailsRouteProps>();
   const scrollViewRef = useRef<ScrollView>(null);
+  const isGuestLogin = isGuestUser();
   const isFocused = useIsFocused();
   const {
     dispatch,
@@ -478,6 +481,10 @@ const GameDetails = () => {
   ]);
   const _handleUpdateRequestStatus = useCallback(
     (status: string) => {
+      if(isGuestLogin){
+        ShowGlobalSignUpModal()
+        return;
+      }
       if (currentGameDay && pickupGameInfo && userData?.uuid) {
         setIsLoading(true);
         dispatch(

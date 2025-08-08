@@ -7,7 +7,6 @@ import {
   ReplaceIcon,
   BracketBuilderIcon,
   MapBottomImg,
-  Trophy,
   CalendarImg,
   SinglesBat,
   DoublesBat,
@@ -19,8 +18,6 @@ import {
   SingleElimination,
   DoubleElimination,
   UndoYellowIcon,
-  Chat,
-  PlusBlack,
   SkinnySinglesBat,
   Camera,
   Upload,
@@ -31,16 +28,12 @@ import {
   GameType,
   GameTypeToShow,
   ProfileEnum,
-  SliceNames,
   Color,
   Length,
   CountInt,
   Height,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
-import MemberIcon from '@assets/images/members';
-import ChatGameIcon from '@assets/images/chatGameIcon';
-import ChatCourtsIcon from '@assets/images/chatCourtsIcon';
 import LeaveIcon from '@assets/images/leaveIcon';
 import { PaddleNewsCardProps } from '@screens/PaddlePassport/types';
 import ShareYellowIcon from '@assets/images/ShareYellowIcon';
@@ -53,6 +46,7 @@ import StatsIcon from '@assets/images/statsIcon';
 import {
   BracketBuilderEnum,
   BracketFormatEnum,
+  CourtDetailTabsEnum,
   HomeFeedTabs,
   SliderValues,
 } from '@enums/ENUM';
@@ -61,10 +55,8 @@ import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import CourtDetail from '@assets/images/court/courtDetail';
 import CourtChat from '@assets/images/court/courtChat';
 import CourtSchedule from '@assets/images/court/courtSchedule';
-import ReportIcon from '@assets/images/reportIcon';
 import { RenderSubscriptionListProps } from '@screens/HomeFeed/Subscription/types';
 import { NotificationSettingListProps } from '@screens/Notifications/NotificationSettings';
-import YellowBellIcon from '@assets/images/yellow_bellIcon';
 
 export const DUMMY_EVENT_LOGO =
   'https://s3-alpha-sig.figma.com/img/ea67/3cac/645a9f48d585221c3285807619575342?Expires=1742774400&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=rL3485b5O8uunjbzOsh3HtdSh0B5O4JSwO0qhmuMWGWKy0oIYzF5gcQy~ZagQlYJPdVe77pKS4ZgqGd8KOhnrFEgx1EGYR~m2dsvjiKjm1g2VRgCimRkOnAF4j6qr4Z-6fN917ZFfrIggnDrhkCBKwmAF9DPgmvF1jl6-JIDVHfP2ipRWWr4AYTopRBtgseA2xOG-fG3wk4H1t1gwWIv3SlYnSYoWAEqiQqFQjvKtiXtDPGr8~Kx5K7OyK1EXlTQshDn0Dwe2wskrb~CNGrxEL9vwR5dangpWyAmuki0Zkmjl0f7NmIiCSL9QqJeBW8pGuze3IAvPVF2MZA6qTpB6A__';
@@ -2038,9 +2030,9 @@ export const gameCompletedStatusList = [
 export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
 
 export const tabsForCourtInfo = [
-  { id: 'details', label: 'Details', icon: <CourtDetail /> },
-  { id: 'schedule', label: 'Schedule', icon: <CourtSchedule /> },
-  { id: 'chat', label: 'Chat', icon: <CourtChat /> },
+  { id: CourtDetailTabsEnum.details, label: 'Details', icon: <CourtDetail /> },
+  { id: CourtDetailTabsEnum.schedule, label: 'Schedule', icon: <CourtSchedule /> },
+  { id: CourtDetailTabsEnum.chat, label: 'Chat', icon: <CourtChat /> },
 ];
 
 export const scheduleCourt = [
