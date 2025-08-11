@@ -315,7 +315,7 @@ export const ToastModal: React.FC<{
       <Animated.View style={[toastStyles.modalBackdrop, { opacity: fadeAnim }]}>
         <BlurView
           style={toastStyles.blurViewStyle}
-          blurType={BlurTypeEnum.DARK}
+          blurType={BlurTypeEnum.LIGHT}
           blurAmount={Radius.radius5}
           reducedTransparencyFallbackColor={Color.white}
         />

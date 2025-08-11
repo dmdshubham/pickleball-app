@@ -362,13 +362,13 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     modalBackdrop: {
       flex: Flex.flex1,
-      backgroundColor: theme.colors.popupBgColor,
+      backgroundColor: Color.rgbaBlack,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
     },
     modalContainer: {
       width: Percentages.percent85,
-      backgroundColor: theme.colors.textInActive,
+      backgroundColor: theme.colors.background,
       borderRadius: BorderRadius.medium4,
       padding: Spacing.large3,
     },
@@ -387,7 +387,6 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       left: Spacing.xxSmall,
       bottom: Spacing.xxSmall,
       right: Spacing.xxSmall,
-      backgroundColor: theme.colors.duprRatingBackground,
     },
   });
 
