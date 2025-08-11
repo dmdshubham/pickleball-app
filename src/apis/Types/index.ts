@@ -181,6 +181,8 @@ export interface TinyUrlApiParams {
 export interface GetNotificationListProps {
   page: Number;
   limit: Number;
+  is_saved: boolean;
+  status: string;
 }
 export interface NotificationPreferenceProps {
   chats?: boolean;
