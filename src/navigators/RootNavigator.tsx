@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import RNPusherPushNotifications from 'react-native-pusher-push-notifications';
 import Config from 'react-native-config';
 
@@ -34,6 +34,7 @@ import { isiOS } from '@constants/platform';
 import notifee, { EventType } from '@notifee/react-native';
 import { AppState } from 'react-native';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
+import { guestUser } from '@redux/reducers/authRoles';
 
 const RootStack = createStackNavigator();
 
@@ -47,6 +48,7 @@ const RootNavigator = () => {
   const userProps = useUserTrackingProps();
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
+  const dispatch = useDispatch();
 
 
     // Background events (tap/dismiss)
@@ -81,6 +83,9 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
 
   useEffect(() => {
     requestNotificationPermission();
+    if(!role) {
+      dispatch(guestUser());  // Default Guest user flow.
+    }
   }, []);
 
   useEffect(() => {

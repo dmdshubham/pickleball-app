@@ -54,6 +54,10 @@ const useGetMyPickupGames = (isShowhostedGames: boolean) => {
     fetchMyGames(CountInt.count1, selectedGameTab, true, isHosted);
   };
 
+  const stopMainLoading = () => {
+    setLoading(false);
+  }
+
   return {
     myPickupGames,
     loading,
@@ -63,6 +67,7 @@ const useGetMyPickupGames = (isShowhostedGames: boolean) => {
     page,
     fetchMyGames,
     handleHostedGames,
+    stopMainLoading,
   };
 };
 
