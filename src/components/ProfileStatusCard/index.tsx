@@ -13,6 +13,7 @@ import Resting from '@components/Resting';
 import TouchableOpacity from '@components/Touchable';
 import WhiteHeart from '@assets/images/whiteHeart';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 const ProfileStatusCard = ({
   item,
@@ -22,6 +23,7 @@ const ProfileStatusCard = ({
   setIsShowConfirmation,
   isShowLocations = true,
   containerStyle,
+  isGuestLogin = false,
 }: FriendListProps) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
@@ -112,6 +114,10 @@ const ProfileStatusCard = ({
             ) : (
               <TouchableOpacity
                 onPress={() => {
+                  if(isGuestLogin){
+                    ShowGlobalSignUpModal();
+                    return;
+                  }
                   setSelectedItem && setSelectedItem(item);
                   setIsShowConfirmation && setIsShowConfirmation(true);
                 }}
