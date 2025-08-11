@@ -1092,6 +1092,7 @@ const GameDetails = () => {
                   isWaiting={currentGameDay?.is_waiting}
                   currentGameDayInfo={currentGameDay}
                   isAllowUpdateOption={isAllowUpdateButton}
+                  isGuestLogin={isGuestLogin}
                 />
               </>
             </ScrollView>
