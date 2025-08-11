@@ -82,6 +82,7 @@ import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLooku
 import CheckBox from '@screens/HomeFeed/YourProfile/PersonalDetails/checkBox';
 import NoGameComponent from '@components/NoGameComponent';
 import { NoPendingGames, NoScheduledGame } from '@assets/images';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 interface GameDayItemProps {
   uuid: string;
@@ -524,6 +525,10 @@ const MyGames = () => {
                   editProfile={true}
                   isChecked={isHosted}
                   setIsChecked={val => {
+                    if(isGuestLogin){
+                      ShowGlobalSignUpModal();
+                      return; 
+                    }
                     handleHostedGames(val, selectedGameTab);
                     setIsHosted(val);
                   }}

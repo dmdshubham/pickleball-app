@@ -1068,13 +1068,12 @@ const GameDetails = () => {
                     ) : null}
                   </TouchableOpacity>
                 )}
-                <AdView
-                  imageStyle={[
-                    globalStyles.newsStripAd,
-                    globalStyles.marginTop16,
-                  ]}
-                  zoneId={NewsAdZoneId}
-                />
+                <View style={globalStyles.marginTop16}>
+                  <AdView
+                    imageStyle={globalStyles.newsStripAd}
+                    zoneId={NewsAdZoneId}
+                  />
+                </View>
                 <GameDetailsScheduleInfo
                   gameDetails={pickupGameInfo}
                   disabled={
@@ -1093,6 +1092,7 @@ const GameDetails = () => {
                   isWaiting={currentGameDay?.is_waiting}
                   currentGameDayInfo={currentGameDay}
                   isAllowUpdateOption={isAllowUpdateButton}
+                  isGuestLogin={isGuestLogin}
                 />
               </>
             </ScrollView>

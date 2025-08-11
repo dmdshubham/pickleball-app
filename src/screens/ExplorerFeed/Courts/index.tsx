@@ -376,17 +376,22 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
         {isListView && (
           <View style={styles.TextRowWrapper}>
             <View style={styles.checkItemContainer}>
-              <RNCheckBox
-                title=""
-                callBack={handleCheckBox}
-                value={isFavoriteChecked}
-              />
-              <Pressable onPress={handleCheckBox}>
-                <Text
-                  content={t('Labels.exploreScreen.ShowOnlyFavorites')}
-                  style={[globalStyles.header2, styles.marginLeft8]}
+              {isGuestLogin ? null : (
+                <RNCheckBox
+                  title=""
+                  callBack={handleCheckBox}
+                  value={isFavoriteChecked}
+                  intialState={isFavoriteChecked}
                 />
-              </Pressable>
+              )}
+              {isGuestLogin ? null : (
+                <Pressable onPress={handleCheckBox}>
+                  <Text
+                    content={t('Labels.exploreScreen.ShowOnlyFavorites')}
+                    style={[globalStyles.header2, styles.marginLeft8]}
+                  />
+                </Pressable>
+              )}
             </View>
             <Text
               content={t('Labels.exploreScreen.AddCourt')}

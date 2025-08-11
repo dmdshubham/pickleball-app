@@ -107,15 +107,9 @@ const ExploreFeed = ({ route }) => {
       gameTab(gameSliderValue ?? MapRadius),
       clubAndCourtsTab(courtSliderValue ?? MapRadius),
       lookingToPlayTab(friendsSliderValue ?? MapRadius),
+      friendsTab(friendsLookingSliderValue ?? MapRadius),
+      findFriendsTab(findFriendsSliderValue ?? MapRadius),
     ];
-    if (!isGuestLogin) {
-      exploreCourtDropdown.push(
-        friendsTab(friendsLookingSliderValue ?? MapRadius),
-      );
-      exploreCourtDropdown.push(
-        findFriendsTab(findFriendsSliderValue ?? MapRadius),
-      );
-    }
     setExploreCourtDropdownOptions(exploreCourtDropdown);
   }, [
     MapRadius,

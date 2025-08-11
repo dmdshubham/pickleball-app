@@ -30,6 +30,8 @@ const API_ERROR_RESPONSE = {
   ERROR_OPEN_URL: "Don't know how to open this URL: ",
   RECENT_LOCATION_ERROR: 'Error recent location',
   POST_CREATE_ORGANIZE_SETTINGS: 'Error on create organize play settings',
+  TOKEN_REQUIRED: 'Token required',
+  PLEASE_LOGIN: 'Login required to access this feature.',
 };
 
 const API_RESPONSE = {

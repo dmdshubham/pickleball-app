@@ -99,16 +99,12 @@ const CenterActionButtons = ({
   };
   const findFriend = () => {
     hideCenterActionButtons();
-    if (isGuestLogin) {
-      showSignupModal();
-    } else {
       navigate(screens.GAME_FEED);
       setTimeout(() => {
         navigate(screens.EXPLORE_FEED, {
           tabName: Labels.exploreScreen.FindNewFriends,
         });
       }, Timeout.timeout0);
-    }
   };
   const createGame = () => {
     hideCenterActionButtons();
