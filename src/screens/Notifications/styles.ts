@@ -26,6 +26,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     container: {
       backgroundColor: theme.colors.buttonText,
       flex: Flex.flex1,
+      marginBottom: Spacing.xxxLarge4,
     },
     headerStyle: {
       backgroundColor: theme.colors.background,
