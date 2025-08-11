@@ -108,7 +108,7 @@ const OrganizePlaySetting = ({}) => {
           : parseInt(bracketType),
       score_format_id: parseInt(selectedScoreFormat),
       playoff_format: isPlayOff,
-      allow_players_to_invite_others: allowToEditScore,
+      allow_players_to_enter_score: allowToEditScore,
       count_in_dupr_ratings: countRating,
     };
     const response = await organizePlaySettingCall(gameDayId, data);
