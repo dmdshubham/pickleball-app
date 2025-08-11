@@ -8,11 +8,14 @@ import Text from '@components/Text';
 import {
   ButtonRole,
   CountInt,
+  Durations,
   Fonts,
   FontSizes,
+  LoaderSize,
   Opacity,
   Percentages,
   TimeInSeconds,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import Button from '@components/Button';
@@ -32,6 +35,9 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { isEmailValid } from '@utils/authUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
+import { getGetInvitedList } from '../Invite/ManageInvites/hooks/getGetInvitedList';
+import { InviteManuallyParams } from '@apis/Types';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const GameInvitePlayer = () => {
   const route = useRoute();
@@ -50,6 +56,9 @@ const GameInvitePlayer = () => {
   const [lastNameError, setLastNameError] = useState('');
   const [emailError, setEmailError] = useState('');
   const [phoneError, setPhoneError] = useState('');
+
+  const { inviteManually, isLoading: loadingInviteManually } =
+    getGetInvitedList();
 
   const checkValidField = () => {
     const completeAllFields = () => {
@@ -165,11 +174,36 @@ const GameInvitePlayer = () => {
     setCountryCode(countryCodeList);
   }, [CountryCodeList, userData]);
 
-  const { heading = Labels.common.tier1 } = route.params as {
+  const {
+    gameId,
+    heading = Labels.common.tier1,
+    tierId,
+  } = route.params as {
+    gameId: string;
     heading: string;
+    tierId: string | number;
   };
 
-  const handleContinue = () => {};
+  const handleContinue = () => {
+    const params: InviteManuallyParams = {
+      tier_id: tierId,
+      game_id: gameId,
+      first_name: firstName?.trim(),
+      last_name: lastName?.trim(),
+      phone: phone?.trim(),
+      phone_country_id: Number(selectedCountry?.id),
+      email: email?.trim(),
+    };
+    inviteManually(params, () => {
+      ShowGlobalToast(
+        Labels.newGroup.inviteManually,
+        ToastEnumType.success,
+        Durations.High,
+        ToastEnumType.modal,
+      );
+      setTimeout(() => goBack(), Timeout.timeout1Sec);
+    });
+  };
 
   return (
     <CommonSafeAreaView>
@@ -277,6 +311,11 @@ const GameInvitePlayer = () => {
           titleStyle={styles.buttonText}
         />
       </View>
+      <ActivityIndicatorComponent
+        size={LoaderSize.Large}
+        color={theme.colors.primary}
+        visible={loadingInviteManually}
+      />
     </CommonSafeAreaView>
   );
 };

@@ -423,6 +423,7 @@ export enum DeepLinkType {
   courtDetail = 'courtDetail',
   manualFriendRequest = 'manualFriendRequest', // For manual invite
   gameShare = 'gameShare',
+  gameInvite = 'gameInvite'
 }
 
 export enum PickupGameStatusType {

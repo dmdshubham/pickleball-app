@@ -100,6 +100,7 @@ import {
   gameDetailsAbsoluteOptions,
   schedulePickupGames,
   gameDayShareLink,
+  gameDayInviteLink,
 } from '../../../data/DummyDataList';
 import globalStyles from '@styles/globalStyles';
 import BlueInfoIcon from '@assets/images/blueInfoIcon';
@@ -113,6 +114,8 @@ import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLooku
 import DuprIcon from '@assets/images/duprIcon';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { isiOS } from '@constants/platform';
+import { isGuestUser } from '@utils/authRoles';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -134,6 +137,7 @@ interface ScheduleGameDayInfoProps {
 const GameDetails = () => {
   const route = useRoute<GameDetailsRouteProps>();
   const scrollViewRef = useRef<ScrollView>(null);
+  const isGuestLogin = isGuestUser();
   const isFocused = useIsFocused();
   const {
     dispatch,
@@ -477,6 +481,10 @@ const GameDetails = () => {
   ]);
   const _handleUpdateRequestStatus = useCallback(
     (status: string) => {
+      if(isGuestLogin){
+        ShowGlobalSignUpModal()
+        return;
+      }
       if (currentGameDay && pickupGameInfo && userData?.uuid) {
         setIsLoading(true);
         dispatch(
@@ -526,7 +534,6 @@ const GameDetails = () => {
       pickupGameInfo?.uuid,
       userData?.uuid,
       currentGameDay?.UUID,
-      _handleSingleGameDayDetails,
       isGameDayInvite,
       selectedPlayerListTab,
     ],
@@ -580,8 +587,11 @@ const GameDetails = () => {
     !isPastGameDay;
 
   const renderStatusComponent = () => {
-    const isInviteCardCase = routeFrom === BracketBuilderEnum.InviteCard;
     const userStatus = currentGameDay?.user_status;
+
+    const isInviteCardCase =
+      routeFrom === BracketBuilderEnum.InviteCard &&
+      (!userStatus || userStatus === BracketBuilderEnum.PENDING);
 
     const isPrivateInviteCase =
       pickupGameInfo?.set_private &&
@@ -675,6 +685,29 @@ const GameDetails = () => {
         })
         .finally(() => setShowShareIndicator(false));
     }
+  };
+
+  const _handleGameInviteClick = async () => {
+    let shareLink =
+      gameDayInviteLink +
+      `game_id=&${currentGameDay?.PickupGameUUID}&game_day_id=${currentGameDay?.UUID}&invited_by=${userData?.uuid}&inviter_name=${userData?.first_name + ' ' + userData?.last_name}`;
+    setShowShareIndicator(true);
+    dispatch(
+      getTinyUrl({
+        url: shareLink,
+      }),
+    )
+      .then(res => {
+        setTimeout(async () => {
+          await Share.share({
+            message:
+              t('Labels.toast.inviteGameMessage', {
+                userName: `${userData?.first_name} ${userData?.last_name}`,
+              }) + ` ${res.payload?.url}`,
+          });
+        }, Timeout.timeout150);
+      })
+      .finally(() => setShowShareIndicator(false));
   };
 
   const deviceTimezone = moment.tz.guess();
@@ -952,7 +985,7 @@ const GameDetails = () => {
                       {(isAdminOrganizer ||
                         currentGameDay?.AllowPlayersToInviteOthers) && (
                         <Button
-                          onPress={() => {}}
+                          onPress={_handleGameInviteClick}
                           title="Buttons.INVITE_LINK"
                           role={ButtonRole.transparentContainerYellow}
                           width={Percentages.percent48}

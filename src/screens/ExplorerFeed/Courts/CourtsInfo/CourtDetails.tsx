@@ -64,6 +64,8 @@ import { RootState } from '@redux/store';
 import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { isGuestUser } from '@utils/authRoles';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
 const getRandomSVG = () => {
@@ -86,6 +88,7 @@ const CourtDetail = ({
     useRoute<RouteProp<{ params: CourtsInfoRouteParams }, 'params'>>();
   const { courtId, isFavoriteCourt = false } = route.params;
   const [isLoading, setIsLoading] = useState(true);
+  const isGuestLogin = isGuestUser();
   const [courtDetails, setCourtDetails] = useState<CourtDetails>();
   const [courtLocation, setCourtLocation] = useState<CourtLocation>();
   const [currentLocation, setLocation] = useState<{
@@ -126,7 +129,7 @@ const CourtDetail = ({
 
   useEffect(() => {
     if (
-      userData?.uuid === courtDetails?.owner_uuid &&
+      userData && userData?.uuid === courtDetails?.owner_uuid &&
       activeTabId === CourtDetailTabsEnum.details
     ) {
       setIsEditEnable(true);
@@ -180,6 +183,10 @@ const CourtDetail = ({
   const RandomSVG = useMemo(() => getRandomSVG(), [courtId]);
 
   const handleToggleFavourite = (id: any) => {
+    if (isGuestLogin) {
+      ShowGlobalSignUpModal();
+      return;
+    }
     setFavCourtIds(prevFavCourtIds => {
       const isFavourite = prevFavCourtIds.includes(id);
       const updatedFavCourtIds = isFavourite
@@ -214,6 +221,10 @@ const CourtDetail = ({
   };
 
   const handleCheckIn = async () => {
+    if (isGuestLogin) {
+      ShowGlobalSignUpModal();
+      return;
+    }
     let statusPayload = {
       status: CountInt.count3,
       playing_location_id: Number(courtId),
@@ -364,7 +375,7 @@ const CourtDetail = ({
                     <CheckIn color={theme.colors.text} />
                   </View>
                 }
-                onPress={() => handleUnCheck()}
+                onPress={handleUnCheck}
               />
             ) : (
               <Button
@@ -377,7 +388,7 @@ const CourtDetail = ({
                     <CheckIn color={theme.colors.text} />
                   </View>
                 }
-                onPress={() => handleCheckIn()}
+                onPress={handleCheckIn}
                 loading={loading}
                 showLoadingIndicator={loading}
               />

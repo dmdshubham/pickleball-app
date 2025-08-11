@@ -147,7 +147,7 @@ const GameFeed = () => {
   }, [hasPermission]);
 
   useEffect(() => {
-    if (location && !isLocationSelected && location?.latitude) {
+    if (location && location?.latitude) {
       getFilteredGames(location);
     }
   }, [date, location, searchText]);
@@ -291,16 +291,12 @@ const GameFeed = () => {
     isOrganizer: boolean,
     gameDayId: string,
   ) => {
-    if (isGuestLogin) {
-      setShowGuestModal(true);
-    } else {
-      navigate(GAME_DETAILS, {
-        gameId: gameId,
-        isOrganizer: isOrganizer,
-        gameDayId: gameDayId,
-        routeFrom: Labels.exploreScreen.nearByGames,
-      });
-    }
+    navigate(GAME_DETAILS, {
+      gameId: gameId,
+      isOrganizer: isOrganizer,
+      gameDayId: gameDayId,
+      routeFrom: Labels.exploreScreen.nearByGames,
+    });
   };
 
   const renderGame = ({ item }) => {
