@@ -111,8 +111,8 @@ const Notifications = () => {
   useEffect(() => {
     setPageCount(1);
     const params = {
-      limit: 10,
-      page: 1,
+      limit: CountInt.count10,
+      page: CountInt.count1,
       is_saved: selectedTab === NotificationsType.SAVED,
       status: 'all',
     };
@@ -141,8 +141,8 @@ const Notifications = () => {
       setIsLoadMore(true);
       dispatch(
         getNotification({
-          limit: 10,
-          page: pageCount + 1,
+          limit: CountInt.count10,
+          page: pageCount + CountInt.count1,
           is_saved: selectedTab === NotificationsType.SAVED,
           status: 'all',
         }),

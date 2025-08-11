@@ -42,7 +42,6 @@ const getNotificationSlice = createSlice({
       .addCase(getNotification.fulfilled, (state, action) => {
         state.loading = false;
         if (action.payload.current_page > Length.length1) {
-          console.log('inside', action.payload);
           if (action.payload?.results?.up_notifications.length === 0) {
             state.hasLoadMore = false;
           }
