@@ -421,19 +421,19 @@ const GameDetailsScheduleInfo = ({
                         />
                         <Text
                           lineHeight={Spacing.large2}
-                          fontFamily={Fonts.interRegular}
+                          fontFamily={Fonts.workSansRegular}
                           fontSize={FontSizes.fontSmall4}
                           content={item.phone}
                         />
                         <Text
                           lineHeight={Spacing.large2}
-                          fontFamily={Fonts.interRegular}
+                          fontFamily={Fonts.workSansRegular}
                           fontSize={FontSizes.fontSmall4}
                           content={`${item.city ? item.city + ', ' : ''}${[item.state_abbreviation, item.country_abbreviation].filter(Boolean).join(' ')}`}
                         />
                         <Text
                           lineHeight={Spacing.large2}
-                          fontFamily={Fonts.interRegular}
+                          fontFamily={Fonts.workSansRegular}
                           fontSize={FontSizes.fontSmall4}
                           content={`D: ${item?.rating_doubles} S: ${item?.rating_singles} SS: ${item?.rating_skinny_singles}`}
                         />
