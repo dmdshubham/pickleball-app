@@ -84,7 +84,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     placeholderStyle: {
       fontSize: FontSizes.fontMedium1,
-      fontFamily: Fonts.interRegular,
+      fontFamily: Fonts.workSansRegular,
     },
     separatorView: {
       height: Height.height1,
