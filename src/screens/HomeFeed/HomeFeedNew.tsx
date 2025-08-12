@@ -75,7 +75,8 @@ const HomeFeedNew = () => {
   const isGuestLogin = isGuestUser();
   const role = useUserRole();
   const userProps = useUserTrackingProps();
-  const { fetchMyGames, myPickupGames, loading } = useGetMyPickupGames(false);
+  const { fetchMyGames, myPickupGames, loading, stopMainLoading } =
+    useGetMyPickupGames(false);
   const { fetchPickupInvitations, invitedList } = usePickupInvites();
   const netInfo = useNetInfo();
 
@@ -113,14 +114,8 @@ const HomeFeedNew = () => {
     if (netInfo?.isConnected && !isGuestLogin && isFocused) {
       const timeoutId = setTimeout(fetchInitialData, Timeout.timeout1Sec);
       return () => clearTimeout(timeoutId);
-    }
-    else if(isGuestLogin){
-      const shouldShowLoader = !myPickupGames; // If myPickupGames is already fetched, do not show loader
-      fetchMyGames(
-        CountInt.count1,
-        BracketBuilderEnum.ACTIVE,
-        shouldShowLoader,
-      );
+    } else if (isGuestLogin) {
+      stopMainLoading();
     }
   }, [isFocused, netInfo?.isConnected]);
 
@@ -130,7 +125,7 @@ const HomeFeedNew = () => {
 
   const navigateMyAccount = () => {
     if (checkSetStatus()) {
-      ShowGlobalSignUpModal()
+      ShowGlobalSignUpModal();
     } else {
       navigate(screen.USER_PROFILE_NAVIGATOR, {
         screen: screen.USER_PROFILE,
@@ -149,7 +144,7 @@ const HomeFeedNew = () => {
 
   const _handleBellPress = () => {
     if (checkSetStatus()) {
-      ShowGlobalSignUpModal()
+      ShowGlobalSignUpModal();
     } else {
       navigate(screen.NOTIFICATIONS);
       amplitudeTrackEvent(amplitudeEvents.NOTIFICATIONS_CLICK, userProps, {
@@ -161,7 +156,7 @@ const HomeFeedNew = () => {
 
   const _handleChatPress = () => {
     if (checkSetStatus()) {
-      ShowGlobalSignUpModal()
+      ShowGlobalSignUpModal();
     } else {
       navigate(screen.MESSAGE_FEED);
     }
@@ -273,56 +268,54 @@ const HomeFeedNew = () => {
   };
 
   const RenderUI = () => {
-        return (
-          <View>
-            {selectedTab === HomeFeedTabs.DEALS ||
-            selectedTab === HomeFeedTabs.NEWS ||
-            selectedTab === HomeFeedTabs.EVENTS ? null : (
-              <TopBar
-                title={
-                  !isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'
-                }
-                bellIconPress={_handleBellPress}
-                availabilityText={userStatus}
-                navigateToMyAccount={navigateMyAccount}
-                imageUrl={userData?.profile_image}
-                handleChatPress={_handleChatPress}
-              />
-            )}
-            {selectedTab === HomeFeedTabs.DEALS ||
-            selectedTab === HomeFeedTabs.NEWS ||
-            selectedTab === HomeFeedTabs.EVENTS ? (
-              <Header
-                goBack={() => setSelectedTab(0)}
-                title={'Buttons.BACK'}
-                titleStyle={EventTourneyStyles.headerTitle}
-                containerStyle={EventTourneyStyles.headerContainer}
-              />
-            ) : (
-              <View style={styles.headerStyle}>
-                <Chips
-                  data={homeFeedTabs}
-                  handleClick={handleClick}
-                  activeTab={selectedTab}
-                />
-              </View>
-            )}
-            <ScrollView
-              style={globalStyles.flexGrow}
-              showsVerticalScrollIndicator={false}
-              // stickyHeaderIndices={[0]} // TODO: will enable if required
-              refreshControl={
-                <RefreshControl
-                  refreshing={isRefreshing}
-                  onRefresh={onRefresh}
-                  tintColor={theme.colors.loaderColor}
-                  colors={[theme.colors.loaderColor]}
-                />
-              }>
-              {renderHomeFeedTabs()}
-            </ScrollView>
+    return (
+      <View>
+        {selectedTab === HomeFeedTabs.DEALS ||
+        selectedTab === HomeFeedTabs.NEWS ||
+        selectedTab === HomeFeedTabs.EVENTS ? null : (
+          <TopBar
+            title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
+            bellIconPress={_handleBellPress}
+            availabilityText={userStatus}
+            navigateToMyAccount={navigateMyAccount}
+            imageUrl={userData?.profile_image}
+            handleChatPress={_handleChatPress}
+          />
+        )}
+        {selectedTab === HomeFeedTabs.DEALS ||
+        selectedTab === HomeFeedTabs.NEWS ||
+        selectedTab === HomeFeedTabs.EVENTS ? (
+          <Header
+            goBack={() => setSelectedTab(0)}
+            title={'Buttons.BACK'}
+            titleStyle={EventTourneyStyles.headerTitle}
+            containerStyle={EventTourneyStyles.headerContainer}
+          />
+        ) : (
+          <View style={styles.headerStyle}>
+            <Chips
+              data={homeFeedTabs}
+              handleClick={handleClick}
+              activeTab={selectedTab}
+            />
           </View>
-        );
+        )}
+        <ScrollView
+          style={globalStyles.flexGrow}
+          showsVerticalScrollIndicator={false}
+          // stickyHeaderIndices={[0]} // TODO: will enable if required
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefreshing}
+              onRefresh={onRefresh}
+              tintColor={theme.colors.loaderColor}
+              colors={[theme.colors.loaderColor]}
+            />
+          }>
+          {renderHomeFeedTabs()}
+        </ScrollView>
+      </View>
+    );
   };
 
   return (

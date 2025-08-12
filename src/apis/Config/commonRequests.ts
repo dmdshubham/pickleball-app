@@ -7,7 +7,12 @@ import { handleError, requestMethod } from '@apis/Utils/utils';
 import { API_ERROR_RESPONSE, API_RESPONSE } from '@constants/apiResponse';
 import { ErrorKey, RequestMethodsEnum } from '@enums/ENUM';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { CountInt, TimeInSeconds, ToastEnumType } from '@constants/common';
+import {
+  CountInt,
+  TimeInSeconds,
+  Timeout,
+  ToastEnumType,
+} from '@constants/common';
 export type RequestFunction = (
   url: string,
   data?: any,
@@ -72,15 +77,19 @@ const handleRequest = async (
           )
         : null;
     } else if (apiError) {
+      let toastErrorMesssage = apiError;
+      if (apiError === API_ERROR_RESPONSE.TOKEN_REQUIRED) {
+        toastErrorMesssage = API_ERROR_RESPONSE.PLEASE_LOGIN;
+      }
       count == CountInt.count1
         ? setTimeout(() => {
             ShowGlobalToast(
-              apiError,
+              toastErrorMesssage,
               ToastEnumType.error,
               TimeInSeconds.TIME_1000,
               ToastEnumType.modal,
             );
-          }, 500)
+          }, Timeout.timeout100)
         : null;
     } else {
       count === CountInt.count1 ? handleError(error) : null;

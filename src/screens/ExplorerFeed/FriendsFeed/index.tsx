@@ -198,9 +198,17 @@ const FriendsFeed = () => {
     onEndReachedCalledDuringMomentum.current = false;
   };
 
+  const inviteManually = () => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+      setSheetVisible(true);
+    }
+  };
+
   const listViewContent = () => (
     <View style={styles.listView}>
-      <TouchableOpacity onPress={() => setSheetVisible(true)}>
+      <TouchableOpacity onPress={inviteManually}>
         <Text
           content="Labels.exploreScreen.inviteManually"
           fontFamily={Fonts.workSansMedium}
@@ -233,6 +241,7 @@ const FriendsFeed = () => {
               fromFindNewFriend={true}
               setIsShowConfirmation={setIsShowConfirmation}
               setSelectedItem={setSelectedItem}
+              isGuestLogin={isGuestLogin}
             />
           )}
           ListEmptyComponent={
