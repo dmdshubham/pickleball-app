@@ -32,7 +32,6 @@ xmlns:tools="http://schemas.android.com/tools">
         android:resource="@drawable/ic_notification" />
       <meta-data android:name="com.google.firebase.messaging.default_notification_color" tools:replace="android:resource"
         android:resource="@color/blue"  />
-        <meta-data android:name="com.transistorsoft.locationmanager.license" android:value="59d161cd13763a6f81d59621cd3140934e63514bd3acbcf83f0838ad92e46157" />
         <activity
         android:name=".MainActivity"
         android:label="@string/app_name"
