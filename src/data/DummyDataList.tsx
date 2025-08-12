@@ -271,8 +271,8 @@ export const PickupGameLink = `https://${envDomen}?adj_t=1mty2kjf&adj_label=join
 export const CourtDetailLink = `https://${envDomen}/courtDetail/id=`;
 export const ManualFriendRequestLink = `https://${envDomen}/manualFriendRequest?id={userid}&secret={secret}`;
 export const FriendRequestLink = `https://${envDomen}/friendRequest/id={userid}&isAccepted=true`;
-export const gameDayShareLink = `https://${envDomen}/gameShare/`
-export const gameDayInviteLink = `https://${envDomen}/gameInvite/`
+export const gameDayShareLink = `https://${envDomen}/gameShare/`;
+export const gameDayInviteLink = `https://${envDomen}/gameInvite/`;
 
 export const CourtInfo = {
   location_id: 12057,
@@ -1067,11 +1067,6 @@ export const gameDetailsAbsoluteOptions = [
     title: 'Labels.myAccount.copy',
     icon: <DuplicateIcon color={Color.iris} />,
     value: 'Copy',
-  },
-  {
-    title: 'Labels.contacts.share',
-    icon: <ShareIcon color={Color.iris} />,
-    value: 'Share',
   },
   {
     title: 'Labels.brackets.delete',
