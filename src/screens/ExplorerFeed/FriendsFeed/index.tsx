@@ -249,7 +249,7 @@ const FriendsFeed = () => {
           }
           onMomentumScrollBegin={resetMomentumFlag}
           ListFooterComponent={() =>
-            loadingMore ? <PaginationFooter /> : null
+            loadingMore ? <PaginationFooter /> : <View style={globalStyles.listBottomView} />
           }
           keyExtractor={(_, index) => index?.toString()}
           onEndReached={handleLoadMore}
