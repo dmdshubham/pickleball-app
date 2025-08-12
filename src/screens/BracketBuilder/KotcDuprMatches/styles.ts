@@ -121,7 +121,7 @@ export const createKotcMatchesStyles = (
       lineHeight: Spacing.large3,
     },
     matchesListContentContainer: {
-      paddingBottom: rh(Spacing.large4),
+      paddingBottom: rh(Spacing.xxLarge3),
       paddingTop: Spacing.large3,
     },
     indicatorBackground: {

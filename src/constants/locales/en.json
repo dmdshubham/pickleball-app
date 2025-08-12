@@ -1262,7 +1262,8 @@
       "bye": "BYE",
       "matchResultsDUPR": "Match results count for DUPR.",
       "canNotJoinThisGame": "You cannot join this game because it’s no longer available to join.",
-      "youAreInvitedBy": "You’re invited! {{inviteName}} wants you to join {{gameName}}."
+      "youAreInvitedBy": "You’re invited! {{inviteName}} wants you to join {{gameName}}.",
+      "optedOut": "Opted out"
     },
     "toast": {
       "success": "Success",

@@ -67,4 +67,5 @@ export interface PickupGameDayType {
   CountInDuprRatings: boolean;
   SpecifyHowManyPerGroupMoveOn: null;
   GameFormatId: number;
+  allow_players_to_enter_score: boolean
 }
