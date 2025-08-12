@@ -209,7 +209,7 @@ const CourtsInfo = () => {
         goBack={handleBack}
         title={'Buttons.BACK'}
         rightElement={
-          isShareEnable && (
+          (isShareEnable || hasUnlimitedAccess) && (
             <View style={styles.iconBg}>
               <ShareIconNew
                 color={theme.colors.textInActive}

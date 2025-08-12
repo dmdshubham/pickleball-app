@@ -27,7 +27,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     editButtonAlign: {
       alignItems: Alignment.center,
       paddingTop: Spacing.medium1,
-      marginBottom: Spacing.medium1,
+      marginBottom: Spacing.large2,
     },
     buttonPadding: {
       paddingHorizontal: Spacing.xxLarge3,
