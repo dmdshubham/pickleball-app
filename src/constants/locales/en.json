@@ -228,7 +228,10 @@
       "Error_Message": "Your passwords don't match.",
       "Password_Length_Error": "Your password must be at least 8 characters long",
       "Welcome_Footer": "Game Maker is powered by Pickleball.com",
-      "Go_To_Login_Message": "We have sent a verification email to your email address. Please check your inbox, click on the verification link, and complete the login process."
+      "Go_To_Login_Message": "We have sent a verification email to your email address. Please check your inbox, click on the verification link, and complete the login process.",
+      "deletedAccountHeading": "You turned off Access to the Game Maker App",
+      "deletedAccountMessage": "This profile has turned off access to the Game Maker app on Jan 24, 2025. Tap Update to manage your access settings in your profile.",
+      "continueGuest": "Continue as a Guest"
     },
     "onboarding": {
       "Tell_Us_About_Yourself": "Tell us about yourself",

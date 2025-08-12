@@ -155,3 +155,4 @@ export const EXPLORE_NEARBY = 'ExploreNearby';
 export const MANAGE_INVITES = 'ManageInvites';
 export const ORGANIZE_PLAY_SETTING = 'OrganizePlaySetting';
 export const SEARCH_USER_FOR_BLOCK = 'SearchUserForBlock';
+export const DELETED_ACCOUNT = 'DeletedAccount';
