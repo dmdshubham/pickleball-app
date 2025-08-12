@@ -1,6 +1,6 @@
 import Text from '@components/Text';
 import { Image, View } from 'react-native';
-import { createStyles, styles } from './styles';
+import { createStyles } from './styles';
 import Card from '@components/Card';
 import { ArrowRight, CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
