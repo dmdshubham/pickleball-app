@@ -9,6 +9,7 @@ import DefaultCourt3 from '@assets/images/defaultCourt3';
 import EmptyHeart from '@assets/images/emptyHeart';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Button from '@components/Button';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -23,6 +24,8 @@ import {
   ToastEnumType,
   Width,
 } from '@constants/common';
+import { Labels } from '@constants/labels';
+import * as screens from '@constants/screens';
 import { CourtDetailTabsEnum, CourtType, LocationDeltas } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import Clipboard from '@react-native-clipboard/clipboard';
@@ -33,14 +36,19 @@ import {
   useRoute,
 } from '@react-navigation/native';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
+import { useUserStatus } from '@redux/hooks/useUserStatus';
+import { RootState } from '@redux/store';
 import { getFormattedDate } from '@screens/AddNewCourt/utils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { isGuestUser } from '@utils/authRoles';
 import {
   calculateDistance,
   getConvertedKmToMiles,
   getCourtAvailabilityMessage,
   openMap,
 } from '@utils/commonUtils';
+import { navigate } from '@utils/navUtils';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -51,21 +59,13 @@ import {
   ScrollView,
   View,
 } from 'react-native';
+import { useSelector } from 'react-redux';
 import { FontWeight } from '../../../../constants/common';
 import { CourtDetails, CourtLocation, CourtsInfoRouteParams } from '../types';
 import CourtAmenities from './CourtAmenities';
 import CourtContact from './CourtContact';
 import CourtFeatures from './CourtFeatures';
 import { createStyles } from './styles';
-import { Labels } from '@constants/labels';
-import { useUserStatus } from '@redux/hooks/useUserStatus';
-import { useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
-import { navigate } from '@utils/navUtils';
-import * as screens from '@constants/screens';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { isGuestUser } from '@utils/authRoles';
-import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
 const getRandomSVG = () => {
@@ -129,14 +129,16 @@ const CourtDetail = ({
 
   useEffect(() => {
     if (
-      userData && userData?.uuid === courtDetails?.owner_uuid &&
+      userData &&
+      userData?.uuid === courtDetails?.owner_uuid &&
       activeTabId === CourtDetailTabsEnum.details
     ) {
       setIsEditEnable(true);
+      setIsShareEnable(true);
     } else {
       setIsEditEnable(false);
+      setIsShareEnable(false);
     }
-    setIsShareEnable(true);
   }, [activeTabId]);
 
   useEffect(() => {
@@ -159,6 +161,7 @@ const CourtDetail = ({
           activeTabId === CourtDetailTabsEnum.details
         ) {
           setIsEditEnable(true);
+          setIsShareEnable(true);
         }
       } catch {
         // Handle error

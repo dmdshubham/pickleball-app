@@ -794,7 +794,7 @@
       "Surface": "Surface",
       "Access": "Access",
       "Show": "Show",
-      "CourtNumber": "Number",
+      "CourtNumber": "Total Courts",
       "AccessReservation": "This location accepts reservations",
       "GetDirections": "Get Directions",
       "CopyAddress": "Copy Address",
