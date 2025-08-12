@@ -20,7 +20,7 @@ import { LightTheme, DarkTheme } from '@styles/theme/theme';
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     container: {
-      flex: Flex.flex1,
+      flexGrow: Flex.flex1,
       backgroundColor: theme.colors.background,
     },
     innerView: {

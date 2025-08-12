@@ -1,7 +1,7 @@
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { MyGroupItemProps } from '@components/MyGroupCard/Types';
 import { NavigatorScreenParams } from '@react-navigation/native';
-import { InvitedListItemProps } from '@screens/BracketBuilder/Invite/ManageInvites/Types';
+import { InvitedListUserProps } from '@screens/BracketBuilder/Invite/ManageInvites/Types';
 import { GameDayTypeProps } from '@screens/BracketBuilder/types';
 import { GroupProps } from '@screens/GameInvite/types';
 import { ReactNode, RefObject } from 'react';
@@ -17,7 +17,7 @@ export interface TourneyState {
 }
 
 export interface InvitedListState {
-  invitedList: InvitedListItemProps[];
+  invitedList: InvitedListUserProps[];
   loading: boolean;
   error: object | null;
   onEndReached: boolean;
@@ -1372,7 +1372,7 @@ export interface KotcDuprBenchPlayerProps {
   player_two_first_name: string;
   player_two_last_name: string;
   player_two_handle: string;
-  is_opt_out: boolean
+  is_opt_out: boolean;
 }
 
 export interface PickupGamePlayerListProps {

@@ -10,24 +10,13 @@ import {
 import { LoginEndpointParams } from '@apis/Types';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { CountryCodeListProps } from '@types/common';
 
 interface AuthSliceInterface {
   loading: boolean;
   authData: null;
   error: string | undefined | null;
-  CountryCodeList: {
-    abbreviation: string;
-    id: string;
-    international_country_calling_code: string;
-    title: string;
-    state_title: string;
-    zip_code_title: string;
-    system_text_number_id: string;
-    abbreviation_2_digit: string;
-    display_order: string;
-    is_enabled: boolean;
-    region_type: string;
-  }[];
+  CountryCodeList: CountryCodeListProps[];
 }
 
 const AuthSliceInitialState: AuthSliceInterface = {

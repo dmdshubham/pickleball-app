@@ -3,11 +3,7 @@ import { useAuth } from '@redux/hooks/useAuth';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import { CountryCodeListProps } from '@types/common';
-import {
-  defaultCountryObj,
-  SuffixList,
-  TimeZones,
-} from '../../../../data/DummyDataList';
+import { SuffixList } from '../../../../data/DummyDataList';
 import { useEffect, useState } from 'react';
 import { useStateAndCountry } from '@redux/hooks/useStateAndCountry';
 import { useSelector } from 'react-redux';
@@ -15,7 +11,6 @@ import { RootState } from '@redux/store';
 import { useLookupRatings } from './useLookupRatings';
 import { useLookupTimezones } from './useLookupTimezones';
 import { getTimezoneString } from '@utils/commonUtils';
-import { values } from 'lodash';
 
 export const useSetTextData = () => {
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
@@ -37,7 +32,6 @@ export const useSetTextData = () => {
   const { country: countries, state: allState } = useSelector(
     (state: RootState) => state?.reducer?.stateAndCountry,
   );
-  const [countryCode, setCountryCode] = useState(null);
   const [currentTimeZone, setCurrentTimeZone] = useState<null | string>(null);
   const [allCountries, setAllcountries] = useState([]);
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
@@ -249,21 +243,14 @@ export const useSetTextData = () => {
     if (!CountryCodeList?.length) {
       return;
     }
-    const countryCodeList = [];
+
     let isUserCountrySet = false;
     CountryCodeList.forEach(code => {
-      const label = `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`;
-      const value = label;
-      countryCodeList.push({
-        id: Number(code?.id),
-        label,
-        value,
-      });
       if (
         userData?.phone_country_id === Number(code?.id) &&
         !isUserCountrySet
       ) {
-        setSelectedCountry(label);
+        setSelectedCountry(code);
         isUserCountrySet = true;
       }
     });
@@ -275,12 +262,9 @@ export const useSetTextData = () => {
         c => c?.abbreviation_2_digit === country,
       );
       if (usaCode) {
-        const fallbackLabel = `${usaCode.abbreviation_2_digit} ${usaCode.international_country_calling_code}`;
-        setSelectedCountry(fallbackLabel);
+        setSelectedCountry(usaCode);
       }
     }
-
-    setCountryCode(countryCodeList);
   }, [CountryCodeList, userData]);
 
   const handleOnChange = (field: string, value: string) => {
@@ -393,7 +377,6 @@ export const useSetTextData = () => {
     setNickname,
     showCountryModal,
     setShowCountryModal,
-    countryCode,
     selectedCountry,
     setSelectedCountry,
     setemailError,
