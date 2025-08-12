@@ -481,8 +481,8 @@ const GameDetails = () => {
   ]);
   const _handleUpdateRequestStatus = useCallback(
     (status: string) => {
-      if(isGuestLogin){
-        ShowGlobalSignUpModal()
+      if (isGuestLogin) {
+        ShowGlobalSignUpModal();
         return;
       }
       if (currentGameDay && pickupGameInfo && userData?.uuid) {
@@ -656,35 +656,26 @@ const GameDetails = () => {
   };
 
   const _handleGameShareClick = async () => {
-    if (pickupGameInfo?.set_private) {
-      ShowGlobalToast(
-        'Share option is disabled because its a private event',
-        ToastEnumType.info,
-        Timeout.timeout100,
-        ToastEnumType.modal,
-      );
-    } else {
-      let shareLink =
-        gameDayShareLink +
-        `game_id=&${currentGameDay?.PickupGameUUID}&game_day_id=${currentGameDay?.UUID}&invited_by=${userData?.uuid}`;
-      setShowShareIndicator(true);
-      dispatch(
-        getTinyUrl({
-          url: shareLink,
-        }),
-      )
-        .then(res => {
-          setTimeout(async () => {
-            await Share.share({
-              message:
-                t('Labels.toast.shareGameMessage', {
-                  userName: `${userData?.first_name} ${userData?.last_name}`,
-                }) + ` ${res.payload?.url}`,
-            });
-          }, Timeout.timeout150);
-        })
-        .finally(() => setShowShareIndicator(false));
-    }
+    let shareLink =
+      gameDayShareLink +
+      `game_id=&${currentGameDay?.PickupGameUUID}&game_day_id=${currentGameDay?.UUID}&invited_by=${userData?.uuid}`;
+    setShowShareIndicator(true);
+    dispatch(
+      getTinyUrl({
+        url: shareLink,
+      }),
+    )
+      .then(res => {
+        setTimeout(async () => {
+          await Share.share({
+            message:
+              t('Labels.toast.shareGameMessage', {
+                userName: `${userData?.first_name} ${userData?.last_name}`,
+              }) + ` ${res.payload?.url}`,
+          });
+        }, Timeout.timeout150);
+      })
+      .finally(() => setShowShareIndicator(false));
   };
 
   const _handleGameInviteClick = async () => {
@@ -968,7 +959,7 @@ const GameDetails = () => {
                           role={ButtonRole.primary}
                           width={
                             isAdminOrganizer ||
-                            currentGameDay?.AllowPlayersToInviteOthers
+                            pickupGameInfo?.allow_players_to_invite_others
                               ? Percentages.percent48
                               : Percentages.hundred
                           }
@@ -976,14 +967,14 @@ const GameDetails = () => {
                           titleStyle={GameInfoStyles.addButtonTitleStyle}
                           style={
                             isAdminOrganizer ||
-                            currentGameDay?.AllowPlayersToInviteOthers
+                            pickupGameInfo?.allow_players_to_invite_others
                               ? GameInfoStyles.buttonStyle
                               : GameInfoStyles.addButtonStyle
                           }
                         />
                       )}
                       {(isAdminOrganizer ||
-                        currentGameDay?.AllowPlayersToInviteOthers) && (
+                        pickupGameInfo?.allow_players_to_invite_others) && (
                         <Button
                           onPress={_handleGameInviteClick}
                           title="Buttons.INVITE_LINK"
@@ -1068,13 +1059,12 @@ const GameDetails = () => {
                     ) : null}
                   </TouchableOpacity>
                 )}
-                <AdView
-                  imageStyle={[
-                    globalStyles.newsStripAd,
-                    globalStyles.marginTop16,
-                  ]}
-                  zoneId={NewsAdZoneId}
-                />
+                <View style={globalStyles.marginTop16}>
+                  <AdView
+                    imageStyle={globalStyles.newsStripAd}
+                    zoneId={NewsAdZoneId}
+                  />
+                </View>
                 <GameDetailsScheduleInfo
                   gameDetails={pickupGameInfo}
                   disabled={
@@ -1093,6 +1083,7 @@ const GameDetails = () => {
                   isWaiting={currentGameDay?.is_waiting}
                   currentGameDayInfo={currentGameDay}
                   isAllowUpdateOption={isAllowUpdateButton}
+                  isGuestLogin={isGuestLogin}
                 />
               </>
             </ScrollView>
