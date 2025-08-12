@@ -1260,7 +1260,7 @@
       "settingOnly": "Yes, settings only",
       "selectPlayer": "Please select player",
       "bye": "BYE",
-      "matchResultsDUPR":"Match results count for DUPR.",
+      "matchResultsDUPR": "Match results count for DUPR.",
       "canNotJoinThisGame": "You cannot join this game because it’s no longer available to join.",
       "youAreInvitedBy": "You’re invited! {{inviteName}} wants you to join {{gameName}}."
     },
@@ -1329,7 +1329,10 @@
       "gameDayReminders": "Game day reminders",
       "gameDayUpdates": "Game day updates",
       "pendingScores": "Pending scores",
-      "scoreEntries": "Score entries"
+      "scoreEntries": "Score entries",
+      "reminder": "Reminder: ",
+      "updatedLocation": "Updated location: ",
+      "friendRequest": " Friend request "
     }
   },
 
