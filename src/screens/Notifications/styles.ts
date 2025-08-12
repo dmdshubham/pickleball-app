@@ -59,6 +59,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginRight: Spacing.medium2,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
+      backgroundColor: Color.lightGrey2,
     },
     imageStyle: {
       height: Percentages.hundred,

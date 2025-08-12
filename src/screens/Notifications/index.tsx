@@ -74,7 +74,6 @@ const Notifications = () => {
   const { readNotificationData, loading: readLoading } = useSelector(
     (state: RootState) => state.reducer.readNotificationSlice,
   );
-
   const itemSeparatorComponent = () => <View style={styles.itemSeparator} />;
 
   const groupNotificationsForSectionList = (data: any[]) => {
@@ -107,7 +106,6 @@ const Notifications = () => {
   const sectionNotificationData = groupNotificationsForSectionList(
     notificationData?.results?.up_notifications,
   );
-
   useEffect(() => {
     setPageCount(1);
     const params = {
@@ -123,7 +121,6 @@ const Notifications = () => {
     readNotificationData,
     selectedTab,
   ]);
-
   useEffect(() => {
     setIsLoadMore(false);
     if (selectedTab === NotificationsType.CURRENT) {
@@ -211,9 +208,9 @@ const Notifications = () => {
       renderItem={({ item }) => {
         const parsedMetadata = JSON.parse(item?.metadata || '{}');
         const location = [
-          parsedMetadata?.friend_user_city,
-          parsedMetadata?.friend_user_state,
-          parsedMetadata?.friend_user_country,
+          parsedMetadata?.user_city,
+          parsedMetadata?.user_state,
+          parsedMetadata?.user_country,
         ]
           .filter(Boolean)
           .join(', ');
@@ -232,7 +229,7 @@ const Notifications = () => {
                 RightAction(progress, dragX, item?.id)
               }>
               <NotificationTile
-                userImage={parsedMetadata?.friend_user_image}
+                userImage={parsedMetadata?.profile_image}
                 title={item?.content}
                 date={item?.created_at}
                 type={parsedMetadata?.event_type}
@@ -241,6 +238,8 @@ const Notifications = () => {
                   dispatch(readNotification(item?.id));
                 }}
                 location={location}
+                uuid={parsedMetadata?.uuid}
+                userName={parsedMetadata?.user_name}
               />
             </ReanimatedSwipeable>
           </GestureHandlerRootView>

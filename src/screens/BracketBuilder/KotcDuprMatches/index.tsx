@@ -416,8 +416,7 @@ const KotcDuprMatches = ({
         val => val.score_format_id === item.score_format_uuid,
       );
 
-    const warningMessage = !pickupGameInfo?.pickup_game
-      ?.allow_players_to_enter_score
+    const warningMessage = !gameDayData?.allow_players_to_enter_score
       ? 'Labels.toast.enterScoreNotGivenAccess'
       : 'Labels.toast.enterScoreWarning';
     return (
@@ -451,7 +450,7 @@ const KotcDuprMatches = ({
         onPressScore={() => {
           if (
             !isOrganizer &&
-            pickupGameInfo?.pickup_game?.allow_players_to_enter_score &&
+            gameDayData?.allow_players_to_enter_score &&
             userData?.uuid &&
             item?.playersIds.includes(userData?.uuid)
           ) {
@@ -757,29 +756,39 @@ const KotcDuprMatches = ({
                 style={styles.userNameStyle}
               />
               {!item?.is_opt_out &&
-                isAllScoresEmpty &&
-                gameDayData?.Status !== PickupGameStatusType.GameComplete &&
-                matchesTabs?.length - CountInt.count1 === currentRoundIndex && (
-                  <TouchableOpacity
-                    activeOpacity={Opacity.opacity7}
-                    onPress={() => {
-                      setShowOptOutWarning(true);
-                      setOptOutPlayerInfo({
-                        id: item.player_one_uuid,
-                        teamId: item.uuid,
-                        poolId: benchPlayerData?.uuid,
-                      });
-                    }}
-                    style={styles.optOutButton}>
-                    <Text
-                      lineHeight={Spacing.large2}
-                      fontFamily={Fonts.workSansMedium}
-                      fontSize={FontSizes.fontSmall4}
-                      content={'Buttons.OPT_OUT'}
-                      color={theme.colors.primary}
-                    />
-                  </TouchableOpacity>
-                )}
+              isAllScoresEmpty &&
+              gameDayData?.Status !== PickupGameStatusType.GameComplete &&
+              matchesTabs?.length - CountInt.count1 === currentRoundIndex ? (
+                <TouchableOpacity
+                  activeOpacity={Opacity.opacity7}
+                  onPress={() => {
+                    setShowOptOutWarning(true);
+                    setOptOutPlayerInfo({
+                      id: item.player_one_uuid,
+                      teamId: item.uuid,
+                      poolId: benchPlayerData?.uuid,
+                    });
+                  }}
+                  style={styles.optOutButton}>
+                  <Text
+                    lineHeight={Spacing.large2}
+                    fontFamily={Fonts.workSansMedium}
+                    fontSize={FontSizes.fontSmall4}
+                    content={'Buttons.OPT_OUT'}
+                    color={theme.colors.primary}
+                  />
+                </TouchableOpacity>
+              ) : (
+                <View style={styles.optOutButton}>
+                  <Text
+                    lineHeight={Spacing.large2}
+                    fontFamily={Fonts.workSansMedium}
+                    fontSize={FontSizes.fontSmall4}
+                    content={'Labels.brackets.optedOut'}
+                    color={Color.americanOrange}
+                  />
+                </View>
+              )}
             </View>
           </TouchableOpacity>
         </ScaleDecorator>

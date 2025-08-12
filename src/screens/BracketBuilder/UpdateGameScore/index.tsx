@@ -206,14 +206,15 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     const isScoreExceeded = matchScores.some(({ teamA, teamB }) => {
       const scoreDiff = Math.abs(teamA - teamB);
       const winningScore = Math.max(teamA, teamB);
-
       // If nobody scored, skip
       if (teamA === CountInt.count0 && teamB === CountInt.count0) return false;
 
       if (win_difference === CountInt.count1) {
+        if (teamA === teamB) return false;
         if (winningScore !== max_score) return true;
         if (scoreDiff < CountInt.count1) return true;
       } else {
+        if (teamA === teamB) return false;
         if (scoreDiff < win_difference) return true;
         if (teamA > max_score && scoreDiff > win_difference) return true;
         if (teamB > max_score && scoreDiff > win_difference) return true;
