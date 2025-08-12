@@ -177,7 +177,7 @@ export const getPickleBallSearchPlayerList = async (
 
 export const getFriendsApi = async params => {
   const response = await getData(
-    `${API_ENDPOINTS.FRIENDS}?page=${params?.page}&limit=${params?.limit}`,
+    `${API_ENDPOINTS.FRIENDS}?page=${params?.page}&limit=${params?.limit}&query=${params?.query}`,
   );
   return response;
 };

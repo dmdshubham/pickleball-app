@@ -6,7 +6,7 @@ import { initializeSentry } from './src/analytics/sentryAnalytics';
 import { ThemeProvider } from './src/styles/theme/ThemeProvider';
 import MainApp from './MainApp';
 import SplashScreen from './src/components/SplashScreen';
-import { Platform } from 'react-native';
+import { LogBox } from 'react-native';
 import messaging from '@react-native-firebase/messaging';
 import notifee, { AndroidImportance } from '@notifee/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -19,6 +19,7 @@ const App = () => {
   const changeAnimationStatus = (param: boolean) => {
     setAnimationComplete(param);
   };
+  // LogBox.ignoreAllLogs();  // Uncomment when neded
 
   const createNotificationChannel = async () => {
     if (isAndroid) {
