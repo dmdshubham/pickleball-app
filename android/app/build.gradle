@@ -151,7 +151,7 @@ android {
 allprojects {
     repositories {
         mavenLocal()
-        maven { url("${project(':react-native-background-geolocation').projectDir}/libs") }
+        // maven { url("${project(':react-native-background-geolocation').projectDir}/libs") }
         maven { url("${project(':react-native-background-fetch').projectDir}/libs") }
     }
 }
