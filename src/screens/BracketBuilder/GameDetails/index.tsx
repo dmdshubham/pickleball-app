@@ -40,7 +40,6 @@ import {
   Percentages,
   Spacing,
   Timeout,
-  ToastEnumType,
 } from '@constants/common';
 import Text from '@components/Text';
 import * as screens from '@constants/screens';
@@ -84,7 +83,6 @@ import {
   InviteAcceptedSheet,
   PublicInviteAcceptedSheet,
 } from '../components/InviteAcceptedSheet';
-import { Labels } from '@constants/labels';
 import {
   InvitationRequestComponent,
   PublicInviteComponent,
@@ -94,7 +92,6 @@ import { t } from 'i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import PluCircleIcon from '@assets/images/plusCircleIcon';
 import AdView from '@components/AdView';
-import { ShowGlobalToast } from '@utils/toastProvider';
 import AbsoluteOptions from '../components/AbsoluteOptions';
 import {
   gameDetailsAbsoluteOptions,
@@ -113,7 +110,6 @@ import {
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 import DuprIcon from '@assets/images/duprIcon';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
-import { isiOS } from '@constants/platform';
 import { isGuestUser } from '@utils/authRoles';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
@@ -190,7 +186,7 @@ const GameDetails = () => {
   const GameInfoStyles = createGameInfoStyles(theme);
 
   useEffect(() => {
-    if (gameDayId && gameId) {
+    if (gameDayId && gameId && isFocused) {
       setSelectedPlayerListTab(updateStatusApiEnum.playing);
       _handleSingleGameDayDetails(gameDayId, gameId, false);
       _handleGamePlayerCount(gameDayId);
@@ -198,7 +194,7 @@ const GameDetails = () => {
   }, [gameDayId, gameId, isFocused]);
 
   useEffect(() => {
-    if (gameId) {
+    if (isFocused && gameId) {
       _handlePickupGameInfo(gameId, true);
     }
   }, [gameId, isFocused]);
