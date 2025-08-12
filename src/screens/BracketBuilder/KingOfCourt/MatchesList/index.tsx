@@ -305,7 +305,7 @@ const MatchesList = ({
         val => val.score_format_id === item.score_format_uuid,
       );
 
-    const warningMessage = !pickupGameInfo?.pickup_game
+    const warningMessage = !gameDayData
       ?.allow_players_to_enter_score
       ? 'Labels.toast.enterScoreNotGivenAccess'
       : 'Labels.toast.enterScoreWarning';
@@ -339,7 +339,7 @@ const MatchesList = ({
         onPressScore={() => {
           if (
             !isOrganizer &&
-            pickupGameInfo?.pickup_game?.allow_players_to_enter_score &&
+            gameDayData?.allow_players_to_enter_score &&
             userData?.uuid &&
             item?.playersIds.includes(userData?.uuid)
           ) {
