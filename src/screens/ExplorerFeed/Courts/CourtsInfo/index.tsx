@@ -97,7 +97,7 @@ const CourtsInfo = () => {
   };
 
   const [isEditEnable, setIsEditEnable] = useState(false);
-  const [isShareEnable, setIsShareEnable] = useState(true);
+  const [isShareEnable, setIsShareEnable] = useState(false);
 
   const renderTabContent = () => {
     switch (activeTabId) {

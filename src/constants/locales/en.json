@@ -794,7 +794,7 @@
       "Surface": "Surface",
       "Access": "Access",
       "Show": "Show",
-      "CourtNumber": "Number",
+      "CourtNumber": "Total Courts",
       "AccessReservation": "This location accepts reservations",
       "GetDirections": "Get Directions",
       "CopyAddress": "Copy Address",
@@ -1260,7 +1260,7 @@
       "settingOnly": "Yes, settings only",
       "selectPlayer": "Please select player",
       "bye": "BYE",
-      "matchResultsDUPR":"Match results count for DUPR.",
+      "matchResultsDUPR": "Match results count for DUPR.",
       "canNotJoinThisGame": "You cannot join this game because it’s no longer available to join.",
       "youAreInvitedBy": "You’re invited! {{inviteName}} wants you to join {{gameName}}."
     },
