@@ -4,17 +4,13 @@ import { FlatList, View, TouchableOpacity, Image } from 'react-native';
 import { createStyles } from './styles';
 import Text from '@components/Text';
 import { FriendOption } from '../../../data/DummyDataList';
-import { Alignment, ProfileEnum } from '@constants/common';
+import { ProfileEnum } from '@constants/common';
 import { ProfileOptionModalProps } from './types';
 import { useTranslation } from 'react-i18next';
 import { CrossIcon, DefaultUserImg } from '@assets/images';
 import Palette from '@screens/Chats/theme/Palette';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
-import {
-  extractAddress,
-  getUserAddress,
-  timeAgoShort,
-} from '@utils/commonUtils';
+import { extractAddress } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ProfileOptionModal = ({
@@ -86,9 +82,14 @@ const ProfileOptionModal = ({
       visible={isSheetVisible}
       containerStyle={styles.sheetStyle}
       closeActionSheet={true}
+      showBlurBackground
       onClose={() => setSheetVisible(false)}>
-      <View
-        style={[styles.userItem, { justifyContent: Alignment.space_between }]}>
+      <TouchableOpacity
+        style={styles.headingView}
+        onPress={() => setSheetVisible(false)}>
+        <CrossIcon color={theme.colors.textActive} />
+      </TouchableOpacity>
+      <View style={styles.mainView}>
         <View style={styles.userItem}>
           {selectedItem?.profile_image ? (
             <Image
@@ -108,16 +109,13 @@ const ProfileOptionModal = ({
             <Text content={extractAddress(selectedItem)} />
           </View>
         </View>
-        <TouchableOpacity onPress={() => setSheetVisible(false)}>
-          <CrossIcon color={theme.colors.textActive} />
-        </TouchableOpacity>
-      </View>
-      <View style={styles.bottomsheetView}>
-        <FlatList
-          data={FriendOption}
-          renderItem={renderItem}
-          keyExtractor={item => item.id}
-        />
+        <View style={styles.bottomsheetView}>
+          <FlatList
+            data={FriendOption}
+            renderItem={renderItem}
+            keyExtractor={item => item.id}
+          />
+        </View>
       </View>
     </CustomBottomSheet>
   );
