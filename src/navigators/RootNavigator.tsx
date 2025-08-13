@@ -138,7 +138,10 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
         } else {
           if (appState === AppStateEnum.BACKGROUND) {
             return;
-          } else if (AppState.currentState === 'active') {
+          } else if (
+            AppState.currentState === 'active' &&
+            !notification?.data['android.intent.extra.REFERRER']
+          ) {
             displayLocalNotification(notification, data);
           }
         }
