@@ -171,11 +171,11 @@ const AddCourt = ({
             handleSearch={handleSearch}
             placeHolder={t('Placeholders.SEARCH_COURT')}
           />
-          {loading ? (
-            <View style={{ top: windowHeight / 2 }}>
-              <ActivityIndicatorComponent visible={isLocationFetching} />
-            </View>
-          ) : null}
+          <View style={{ top: windowHeight / 2 }}>
+            <ActivityIndicatorComponent
+              visible={loading || isLocationFetching}
+            />
+          </View>
           {!location?.latitude && !isLocationFetching && (
             <View style={styles.accessLocationContainer}>
               <LocationDeniedView
