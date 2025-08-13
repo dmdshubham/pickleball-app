@@ -38,6 +38,9 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { saveNotification } from './reducers/saveNotificationSlice';
 import PaginationFooter from '@components/PaginationFooter';
 import { readNotification } from './reducers/readNotificationSlice';
+import NoDataComponent from '@components/NoDataComponent';
+import { useGetRequest } from '@screens/Friends/hooks/useGetRequest';
+import { clearhandleRequestState } from '@screens/UserProfile/reducers/handleRequestSlice';
 
 interface NotificationType {
   date: string;
@@ -75,7 +78,11 @@ const Notifications = () => {
     (state: RootState) => state.reducer.readNotificationSlice,
   );
   const itemSeparatorComponent = () => <View style={styles.itemSeparator} />;
-
+  const { requestList, fetchrequest } = useGetRequest();
+  useEffect(() => {
+    fetchrequest(CountInt.count1, CountInt.count25);
+    return () => dispatch(clearhandleRequestState());
+  }, []);
   const groupNotificationsForSectionList = (data: any[]) => {
     const unread: any[] = [];
     const today: any[] = [];
@@ -148,25 +155,27 @@ const Notifications = () => {
     }
   };
 
-  const LeftAction = (progress, dragX, id) => (
-    <Reanimated.View
-      style={useAnimatedStyle(() => ({
-        transform: [{ translateX: dragX.value - Width.width87 }],
-      }))}>
-      <TouchableOpacity
-        onPress={() => dispatch(saveNotification(id))}
-        activeOpacity={Opacity.opacity7}
-        style={styles.swipeLeftButton}>
-        <Text
-          content="Buttons.SAVE"
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontMedium1}
-          lineHeight={Spacing.large3}
-          color={Color.swipeGreen}
-        />
-      </TouchableOpacity>
-    </Reanimated.View>
-  );
+  const LeftAction = (progress, dragX, id) => {
+    return (
+      <Reanimated.View
+        style={useAnimatedStyle(() => ({
+          transform: [{ translateX: dragX.value - Width.width87 }],
+        }))}>
+        <TouchableOpacity
+          onPress={() => dispatch(saveNotification(id))}
+          activeOpacity={Opacity.opacity7}
+          style={styles.swipeLeftButton}>
+          <Text
+            content="Buttons.SAVE"
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={Spacing.large3}
+            color={Color.swipeGreen}
+          />
+        </TouchableOpacity>
+      </Reanimated.View>
+    );
+  };
 
   const RightAction = (progress, dragX, id) => (
     <Reanimated.View
@@ -214,7 +223,10 @@ const Notifications = () => {
         ]
           .filter(Boolean)
           .join(', ');
-
+        let isPendingRequest = null;
+        requestList?.data.map(request => {
+          isPendingRequest = parsedMetadata?.uuid === request.uuid;
+        });
         return (
           <GestureHandlerRootView>
             <ReanimatedSwipeable
@@ -241,6 +253,7 @@ const Notifications = () => {
                 uuid={parsedMetadata?.uuid}
                 userName={parsedMetadata?.user_name}
                 parsedMetadata={parsedMetadata}
+                isPendingRequest={isPendingRequest}
               />
             </ReanimatedSwipeable>
           </GestureHandlerRootView>
@@ -250,6 +263,11 @@ const Notifications = () => {
       onEndReached={() => loadMore()}
       onMomentumScrollBegin={() => setHasScrolled(true)}
       ListFooterComponent={isLoadMore ? <PaginationFooter /> : null}
+      ListEmptyComponent={() =>
+        getLoading || saveLoading || deleteLoading || readLoading ? null : (
+          <NoDataComponent noDataText={'Labels.homeFeed.NoUserForBlock'} />
+        )
+      }
     />
   );
 
