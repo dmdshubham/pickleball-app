@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
-import { View, SectionList, TouchableOpacity } from 'react-native';
+import {
+  View,
+  SectionList,
+  TouchableOpacity,
+  RefreshControl,
+} from 'react-native';
 import moment from 'moment';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
@@ -61,6 +66,7 @@ const Notifications = () => {
   const [count, setCount] = useState(0);
   const [pageCount, setPageCount] = useState(1);
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   const {
     notificationData,
@@ -83,6 +89,15 @@ const Notifications = () => {
     fetchrequest(CountInt.count1, CountInt.count25);
     return () => dispatch(clearhandleRequestState());
   }, []);
+  const onRefresh = () => {
+    const params = {
+      limit: CountInt.count10,
+      page: CountInt.count1,
+      is_saved: selectedTab === NotificationsType.SAVED,
+      status: 'all',
+    };
+    dispatch(getNotification(params));
+  };
   const groupNotificationsForSectionList = (data: any[]) => {
     const unread: any[] = [];
     const today: any[] = [];
@@ -204,6 +219,9 @@ const Notifications = () => {
       showsVerticalScrollIndicator={false}
       ItemSeparatorComponent={itemSeparatorComponent}
       stickySectionHeadersEnabled={false}
+      refreshControl={
+        <RefreshControl onRefresh={onRefresh} refreshing={refreshing} />
+      }
       renderSectionHeader={({ section }) => (
         <View style={styles.sectionHeaderStyle}>
           <Text

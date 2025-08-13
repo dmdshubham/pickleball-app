@@ -204,8 +204,12 @@ const InvitePhone = () => {
               name={item?.first_name + ' ' + item?.last_name}
               email={item?.contact_email}
               phone={item?.contact_phone}
-              checked={selectedContacts.includes(item.contact_phone)}
-              onToggle={() => handleCheckBoxToggle(item.contact_phone)}
+              checked={selectedContacts.includes(
+                item.contact_phone || item?.contact_email,
+              )}
+              onToggle={() =>
+                handleCheckBoxToggle(item.contact_phone || item?.contact_email)
+              }
             />
           )}
           ListEmptyComponent={
