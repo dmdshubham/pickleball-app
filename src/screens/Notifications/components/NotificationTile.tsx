@@ -47,6 +47,7 @@ const NotificationTile = ({
   uuid,
   userName,
   parsedMetadata,
+  isPendingRequest
 }: NotificationTileProps) => {
   const deviceTimezone = moment.tz.guess();
 
@@ -123,6 +124,8 @@ const NotificationTile = ({
   const getType = () => {
     switch (type) {
       case NotificationTypes.GAME_REMINDER_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
       case NotificationTypes.GAME_TIME_LOCATION_UPDATE_NOTIFICATION:
         navigate(GAME_DETAILS, {
           gameId: parsedMetadata?.game_id,
@@ -133,8 +136,6 @@ const NotificationTile = ({
         break;
       case NotificationTypes.GAME_DELETE_NOTIFICATION:
         break;
-      case NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION:
-      case NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
       case NotificationTypes.GAME_INVITATION_NOTIFICATION:
         navigate(MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
         break;
@@ -195,6 +196,7 @@ const NotificationTile = ({
                 content={location}
                 style={styles.notificationTitleTextStyle}
               />
+              {isPendingRequest ? 
               <View style={styles.buttonRowContainer}>
                 <Button
                   role={ButtonRole.primary}
@@ -214,7 +216,7 @@ const NotificationTile = ({
                   color={theme.colors.textActive}
                   activeOpacity={Opacity.opacity7}
                 />
-              </View>
+              </View>: null}
             </>
           )}
 
