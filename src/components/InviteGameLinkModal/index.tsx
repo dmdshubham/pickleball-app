@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import {
   Modal,
-  Pressable,
   TouchableWithoutFeedback,
   View,
   ViewProps,
   Image,
+  TouchableOpacity,
 } from 'react-native';
 
 import {
@@ -128,9 +128,16 @@ const InviteGameLinkModal = ({
                 />
               ) : null}
               <View style={[styles.bottomSheet, modalContainerStyle]}>
-                <Pressable onPress={onPressDecline} style={styles.closeButton}>
-                  <CrossIcon color={theme.colors.text} />
-                </Pressable>
+                <TouchableOpacity
+                  activeOpacity={Opacity.opacity7}
+                  onPress={onPressDecline}
+                  style={styles.closeButton}>
+                  <CrossIcon
+                    width={IconSize.iconSize30}
+                    height={IconSize.iconSize30}
+                    color={theme.colors.text}
+                  />
+                </TouchableOpacity>
                 <View>
                   <Text
                     content={t('Labels.brackets.youAreInvitedBy', {
@@ -141,6 +148,7 @@ const InviteGameLinkModal = ({
                     fontSize={FontSizes.fontMedium1}
                     lineHeight={Spacing.large3}
                     color={theme.colors.textActive}
+                    style={styles.youAreInviteText}
                   />
                   <View style={styles.inviterUserWrapper}>
                     <Image

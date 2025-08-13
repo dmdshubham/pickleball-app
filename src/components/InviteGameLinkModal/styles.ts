@@ -85,4 +85,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       alignItems: Alignment.center,
       marginBottom: rw(Spacing.medium2),
     },
+    youAreInviteText: {
+      width: Percentages.percent90,
+    },
   });
