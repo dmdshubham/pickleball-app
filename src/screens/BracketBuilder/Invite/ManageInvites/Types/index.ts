@@ -14,6 +14,11 @@ export interface InvitedListItemProps {
   skinny_singles_rating?: number | string;
 }
 
+export interface InvitedListUserProps {
+  user?: InvitedListItemProps;
+  source?: 'phone' | 'manual';
+}
+
 export interface InvitedListCardProps extends InvitedListItemProps {
   imageViewStyle?: ViewStyle;
   logoStyle?: ImageStyle;

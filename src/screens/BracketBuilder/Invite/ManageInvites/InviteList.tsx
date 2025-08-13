@@ -27,7 +27,7 @@ import { GAME_PLAYER_EDIT } from '@constants/screens';
 import { useDispatch } from 'react-redux';
 import { deleteMember } from '../reducers/deleteMemberSlice';
 import { getGetInvitedList } from './hooks/getGetInvitedList';
-import { InvitedListItemProps } from './Types';
+import { InvitedListUserProps } from './Types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { createStyles } from '@screens/EventsTourney/styles';
 import { fixUserDuprRating } from '@utils/commonUtils';
@@ -99,32 +99,36 @@ const InviteList: React.FC<InviteListProps> = ({
     );
   };
 
-  const renderInviteItem = ({ item }: { item: InvitedListItemProps }) => {
+  const renderInviteItem = ({
+    item: { user },
+  }: {
+    item: InvitedListUserProps;
+  }) => {
     let content = null;
     // if (item.type === MANAGE_INVITES_TABS.PICKLEBALL) {
-    const profileUrl = item?.profile_picture_url
+    const profileUrl = user?.profile_picture_url
       ? {
-          uri: item?.profile_picture_url,
+          uri: user?.profile_picture_url,
         }
       : CHAT_USER_DEFAULT_PIC;
     content = (
       <View style={styles.userContainer}>
         <PickleballUser
           profileUrl={profileUrl}
-          name={`${item.first_name} ${item.last_name}`}
-          phone={item.phone}
-          city={item.city}
-          ratingDoubles={fixUserDuprRating(item.doubles_rating?.toString())}
-          ratingSingles={fixUserDuprRating(item.singles_rating?.toString())}
+          name={`${user?.first_name} ${user?.last_name}`}
+          phone={user?.phone}
+          city={user?.city}
+          ratingDoubles={fixUserDuprRating(user?.doubles_rating?.toString())}
+          ratingSingles={fixUserDuprRating(user?.singles_rating?.toString())}
           ratingSkinnySingles={fixUserDuprRating(
-            item.skinny_singles_rating?.toString(),
+            user?.skinny_singles_rating?.toString(),
           )}
           checked={false}
           onToggle={() => {}}
           isManageInvites={true}
           isShowCheck={false}
-          handleThreeDotPress={() => handleThreeDotPress(item.uuid)}
-          {...item}
+          handleThreeDotPress={() => handleThreeDotPress(`${user?.uuid}`)}
+          {...user}
         />
       </View>
     );
@@ -151,14 +155,14 @@ const InviteList: React.FC<InviteListProps> = ({
         <ReanimatedSwipeable
           ref={ref => {
             if (ref) {
-              swipeableRefs.current[item.uuid] = ref;
+              swipeableRefs.current[`${user?.uuid}`] = ref;
             }
           }}
           friction={2}
           enableTrackpadTwoFingerGesture
           rightThreshold={40}
           renderRightActions={(_prog: any, drag: any) =>
-            RightAction(_prog, drag, item)
+            RightAction(_prog, drag, user)
           }>
           {content}
         </ReanimatedSwipeable>
@@ -190,7 +194,7 @@ const InviteList: React.FC<InviteListProps> = ({
       </View>
       <FlatList
         data={invitedList}
-        keyExtractor={item => item.uuid}
+        keyExtractor={item => `${item?.uuid}`}
         renderItem={renderInviteItem}
         ListEmptyComponent={
           isLoading ? (

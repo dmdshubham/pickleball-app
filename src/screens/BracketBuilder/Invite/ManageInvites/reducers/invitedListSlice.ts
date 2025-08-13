@@ -24,7 +24,7 @@ export const getInvitedList = createAsyncThunk(
 
 export const inviteManuallyAction = createAsyncThunk(
   `${SliceNames.inviteManually}/inviteManuallyAction`,
-  async (params: InviteManuallyParams, { rejectWithValue }) => {
+  async (params: InviteManuallyParams[], { rejectWithValue }) => {
     try {
       const response = await inviteManuallyApi(params);
       return response;

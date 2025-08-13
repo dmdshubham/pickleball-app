@@ -111,7 +111,6 @@ const YourProfile = () => {
     setDOB,
     setName,
     setSurname,
-    countryCode,
     selectedCountry,
     setSelectedCountry,
     setemailError,
@@ -209,15 +208,11 @@ const YourProfile = () => {
   }, [userData]);
 
   const getCallingCode = () => {
-    return selectedCountry?.split(' ')[1];
+    return selectedCountry?.international_country_calling_code;
   };
 
   const getCallingId = () => {
-    const matchedCode = countryCode?.find(
-      code => selectedCountry === code?.value,
-    );
-
-    return matchedCode?.id;
+    return selectedCountry?.id;
   };
 
   const updateUserDetails = () => {
@@ -479,7 +474,6 @@ const YourProfile = () => {
                   setPhoneNumberError('');
                   setPhoneNumberVal(phone);
                 }}
-                countryCode={countryCode}
                 setSelectedCountry={setSelectedCountry}
                 error={phoneNumberError}
               />

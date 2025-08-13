@@ -198,6 +198,7 @@ const API_ENDPOINTS = {
   GET_TIERS: '/v1/tiers',
   INVITE_TIER1: '/v1/pickup-games/invitation/game/{{gameId}}/top-tier',
   FREQUENT_FRIEND: '/v1/pickup-games/frequently-played-with',
+  TIERS_MANUAL_INVITE: '/v1/tiers/manual-invite',
 };
 
 export const getEventsTourneyEndpoint = ({
@@ -236,8 +237,5 @@ export const getTierGroupList = ({
   gameId = '',
 }: InvitedListParams) =>
   `${API_ENDPOINTS.GET_TIERS}/${id}/game/${gameId}/groups?page=${page}&limit=${limit}`;
-
-export const inviteManually = (id: number | string) =>
-  `${API_ENDPOINTS.GET_TIERS}/${id}/manual-invite`;
 
 export default API_ENDPOINTS;

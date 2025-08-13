@@ -35,6 +35,8 @@ import {
 import moment from 'moment';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
@@ -68,6 +70,8 @@ const MyScheduleScreen = () => {
     (state: RootState) => state.reducer.bottomTabActions,
   );
 
+  const insets = useSafeAreaInsets();
+  const tabbarHeight = useBottomTabBarHeight();
   const hasScrolled = useRef(false);
   const isDetailsOpen = useRef(false);
   const today = new Date();
@@ -298,7 +302,12 @@ const MyScheduleScreen = () => {
           sections={sections}
           extraData={data}
           style={EventTourneyStyles.container}
-          contentContainerStyle={styles.contentContainerStyle}
+          contentContainerStyle={[
+            styles.contentContainerStyle,
+            {
+              paddingBottom: insets.bottom + tabbarHeight,
+            },
+          ]}
           ItemSeparatorComponent={() => <View style={styles.separatorView} />}
           keyExtractor={(item, index) =>
             `${item?.game_id}-${item?.game_day_id}-${item.format_id}-${index}`
