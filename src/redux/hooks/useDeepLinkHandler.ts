@@ -31,6 +31,7 @@ import {
   setShowInvitedGameInfo,
 } from '@redux/reducers/bracketsSlice';
 import { useGetPickupGameDetails } from './useGetPickupGameDetails';
+import { Labels } from '@constants/labels';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -223,13 +224,9 @@ export const useDeepLinkHandler = () => {
     } else if (url.includes(DeepLinkType.gameShare)) {
       const gameIdMatch = url.match(/game_id=&?([^&]+)/);
       const gameDayIdMatch = url.match(/game_day_id=([^&]+)/);
-      const invitedByMatch = url.match(/invited_by=([^&]+)/);
-
       const gameId = gameIdMatch?.[CountInt.count1];
       const gameDayId = gameDayIdMatch?.[CountInt.count1];
-      const invitedBy = invitedByMatch?.[CountInt.count1];
-
-      if (gameId && gameDayId && invitedBy) {
+      if (gameId && gameDayId) {
         navigate(screens.GAME_DETAILS, {
           gameId: gameId,
           isOrganiser: false,
@@ -263,6 +260,13 @@ export const useDeepLinkHandler = () => {
           }
         });
       }
+    } else if (url.includes(DeepLinkType.exploreGame)) {  // For delete game notification
+      navigate(screens.GAME_FEED);
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.Games,
+        });
+      }, Timeout.timeout0);
     }
   };
 

@@ -673,7 +673,7 @@ const GameDetails = () => {
   const _handleGameShareClick = async () => {
     let shareLink =
       gameDayShareLink +
-      `game_id=&${currentGameDay?.PickupGameUUID}&game_day_id=${currentGameDay?.UUID}&invited_by=${userData?.uuid}`;
+      `game_id=&${currentGameDay?.PickupGameUUID}&game_day_id=${currentGameDay?.UUID}`;
     setShowShareIndicator(true);
     dispatch(
       getTinyUrl({
