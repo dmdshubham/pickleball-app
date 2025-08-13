@@ -240,6 +240,7 @@ const Notifications = () => {
                 location={location}
                 uuid={parsedMetadata?.uuid}
                 userName={parsedMetadata?.user_name}
+                parsedMetadata={parsedMetadata}
               />
             </ReanimatedSwipeable>
           </GestureHandlerRootView>
