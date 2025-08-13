@@ -234,6 +234,7 @@ export const useDeepLinkHandler = () => {
           gameId: gameId,
           isOrganiser: false,
           gameDayId: gameDayId,
+          routeFrom: DeepLinkType.gameShare,
         });
       }
     } else if (url.includes(DeepLinkType.gameInvite)) {
