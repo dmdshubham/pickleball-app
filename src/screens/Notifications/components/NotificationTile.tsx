@@ -12,22 +12,20 @@ import {
 } from '@constants/common';
 import { createStyles } from '../styles';
 import moment from 'moment-timezone';
-import { NotificationTypes } from '@enums/ENUM';
+import { BracketBuilderEnum, NotificationTypes } from '@enums/ENUM';
 import Button from '@components/Button';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import PendingNotiIcon from '@assets/images/pendingNotiIcon';
 import ReminderNotiIcon from '@assets/images/reminderNotiIcon';
-import TimeUpdateNotiIcon from '@assets/images/timeUpdateNotiIcon';
 import UpdateLocationNotiIcon from '@assets/images/updateLocationNotiIcon';
 import CancelNotiIcon from '@assets/images/cancelNotiIcon';
 import { DefaultUserImg } from '@assets/images';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import {
   clearhandleRequestState,
   handleRequest,
 } from '@screens/UserProfile/reducers/handleRequestSlice';
-import { useState } from 'react';
-import TextWrapper from '@components/TextWrapper';
+import { navigate } from '@utils/navUtils';
+import { GAME_DETAILS, MY_GAMES } from '@constants/screens';
 
 interface NotificationTileProps {
   title: string;
@@ -48,6 +46,7 @@ const NotificationTile = ({
   location,
   uuid,
   userName,
+  parsedMetadata,
 }: NotificationTileProps) => {
   const deviceTimezone = moment.tz.guess();
 
@@ -121,10 +120,36 @@ const NotificationTile = ({
     }, Durations.Low);
   };
 
+  const getType = () => {
+    switch (type) {
+      case NotificationTypes.GAME_REMINDER_NOTIFICATION:
+      case NotificationTypes.GAME_TIME_LOCATION_UPDATE_NOTIFICATION:
+        navigate(GAME_DETAILS, {
+          gameId: parsedMetadata?.game_id,
+          isOrganizer: parsedMetadata?.is_organizer,
+          gameDayId: parsedMetadata?.game_day_id,
+          categoryId: parsedMetadata?.category_id,
+        });
+        break;
+      case NotificationTypes.GAME_DELETE_NOTIFICATION:
+        break;
+      case NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_NOTIFICATION:
+        navigate(MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+        break;
+    }
+  };
+
   return (
     <TouchableOpacity
       activeOpacity={Opacity.opacity8}
-      onPress={onPressNotification}>
+      onPress={() => {
+        getType();
+        setTimeout(() => {
+          onPressNotification();
+        }, 100);
+      }}>
       <View
         style={[
           styles.notificationTileContainer,
