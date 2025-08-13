@@ -7,6 +7,7 @@ import { persistReducer, persistStore } from 'redux-persist';
 const persistConfig = {
   key: 'root',
   storage: AsyncStorage,
+  blacklist: ['bracketGame'],
 };
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 const store = configureStore({
