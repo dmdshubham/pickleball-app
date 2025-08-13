@@ -206,6 +206,7 @@ const MyGames = () => {
       deleteGameResponse,
       duplicateGameResponse,
       selectedGameTab,
+      isHosted,
     ]),
   );
 
