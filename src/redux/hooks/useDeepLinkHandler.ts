@@ -245,12 +245,12 @@ export const useDeepLinkHandler = () => {
       const invitedBy = invitedByMatch?.[CountInt.count1];
       const inviterName = inviterNameMatch?.[CountInt.count1];
 
-      if (gameId && gameDayId && invitedBy) {
+      if (gameId && gameDayId && invitedBy && inviterName) {
         const inviteGameInfo = {
           gameDayId: gameDayId,
           gameId: gameId,
           inviteBy: invitedBy,
-          inviterName: inviterName,
+          inviterName: decodeURIComponent(inviterName),
         };
         dispatch(pickupGameDetails(gameId)).then(gameResp => {
           if (gameResp.meta.requestStatus === Status.FULLFILLED) {
