@@ -45,7 +45,13 @@ const LoginWelcome = () => {
   const userProps = useUserTrackingProps();
   const { theme } = useTheme();
 
-  const { ssoLogin, ssoLoading, loading: loginLoading, authData } = useAuth();
+  const {
+    ssoLogin,
+    ssoLoading,
+    loading: loginLoading,
+    authData,
+    status,
+  } = useAuth();
 
   useAuthNavigation(authData);
 

@@ -23,6 +23,7 @@ const AuthSliceInitialState: AuthSliceInterface = {
   loading: false,
   authData: null,
   error: null,
+  status: null,
   CountryCodeList: [],
 };
 
@@ -124,14 +125,17 @@ const authSlice = createSlice({
       .addCase(loginUser.pending, state => {
         state.loading = true;
         state.error = null;
+        state.status = null;
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.loading = false;
         authSlice.caseReducers.setAuthData(state, action);
+        state.status = null;
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
+        state.status = action?.payload?.status;
       });
     builder
       .addCase(getCoutryCodeList.pending, state => {

@@ -20,7 +20,7 @@ import { ssoLoginConfig } from '../../config/ssoConfig';
 
 export const useAuth = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { loading, error, authData, CountryCodeList } = useSelector(
+  const { loading, error, authData, CountryCodeList, status } = useSelector(
     (state: RootState) => state.reducer.login,
   );
   const userProps = useUserTrackingProps();
@@ -33,6 +33,8 @@ export const useAuth = () => {
     setCountryLoading(true);
     dispatch(getCoutryCodeList()).finally(() => setCountryLoading(false));
   };
+  console.log('authData~~~', authData);
+  console.log('error~~~', error);
 
   const ssoLogin = async () => {
     setSSOLoading(true);
@@ -44,7 +46,7 @@ export const useAuth = () => {
           authState.accessToken,
         );
         if (userData) {
-          console.log("pb_user_token", userData.accessToken.ext.pb_user_token)
+          console.log('pb_user_token', userData.accessToken.ext.pb_user_token);
           setAccessToken(authState.accessToken);
           await login(userData.accessToken.ext.pb_user_token);
           amplitudeTrackEvent(amplitudeEvents.CONTINUE, userProps, {
@@ -73,5 +75,6 @@ export const useAuth = () => {
     CountryCodeList,
     countryLoading,
     dispatch,
+    status,
   };
 };
