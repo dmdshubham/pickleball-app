@@ -277,10 +277,12 @@ const BracketPools = ({
         setSelectedPoolsValue(gameDayData?.PoolSize);
         setSelectedCourtPoolsValue(gameDayData?.PoolMaxCourt);
       }else{
-        if (pickupOptimalGroupData?.courts.length === 1) {
+        if(checkLockSwitch){
+        if (pickupOptimalGroupData?.courts.length === CountInt.count1) {
           selectAnyCourt(parseInt(pickupOptimalGroupData?.courts[0]));
         } else {
           selectAnyCourt(parseInt(transformedCourts[0].value));
+        }
         }
       }
     }
