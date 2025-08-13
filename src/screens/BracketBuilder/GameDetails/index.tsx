@@ -40,6 +40,7 @@ import {
   Percentages,
   Spacing,
   Timeout,
+  ToastEnumType,
 } from '@constants/common';
 import Text from '@components/Text';
 import * as screens from '@constants/screens';
@@ -47,6 +48,7 @@ import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import {
   BracketBuilderEnum,
   BracketFormatEnum,
+  DeepLinkType,
   DirectionEnum,
   GameRequestStatus,
   PickupGameStatusType,
@@ -112,6 +114,7 @@ import DuprIcon from '@assets/images/duprIcon';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { isGuestUser } from '@utils/authRoles';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -185,6 +188,19 @@ const GameDetails = () => {
   const { theme } = useTheme();
   const GameInfoStyles = createGameInfoStyles(theme);
 
+  const pastGameDays = pickupGameData?.past_game_days
+    ? [...pickupGameData.past_game_days].reverse()
+    : [];
+  const allGameDays = pickupGameData
+    ? [...pastGameDays, ...pickupGameData.upcoming_game_days]
+    : [];
+
+  const pickupGameInfo: GetPickupGameTypes | null = get(
+    pickupGameData,
+    'pickup_game',
+    null,
+  );
+
   useEffect(() => {
     if (gameDayId && gameId && isFocused) {
       setSelectedPlayerListTab(updateStatusApiEnum.playing);
@@ -208,6 +224,23 @@ const GameDetails = () => {
       );
     }
   }, [selectedPlayerListTab, isFocused, currentGameDay?.UUID]);
+
+  useEffect(() => {
+    if (
+      routeFrom === DeepLinkType.gameShare &&
+      pickupGameInfo?.set_private &&
+      !currentGameDay?.user_status &&
+      currentGameDay?.user_status === ''
+    ) {
+      ShowGlobalToast(
+        'Labels.toast.youAreNotInvited',
+        ToastEnumType.info,
+        Timeout.timeout0,
+        ToastEnumType.modal,
+        true,
+      );
+    }
+  }, [routeFrom, pickupGameInfo?.set_private, currentGameDay?.user_status]);
 
   const _handleSingleGameDayDetails = useCallback(
     (game_Day_Id: string, gameId: string, isTriggerApi?: boolean) => {
@@ -296,19 +329,6 @@ const GameDetails = () => {
         .finally(() => setPlayerListLoading(false));
     },
     [dispatch, gameDayId],
-  );
-
-  const pastGameDays = pickupGameData?.past_game_days
-    ? [...pickupGameData.past_game_days].reverse()
-    : [];
-  const allGameDays = pickupGameData
-    ? [...pastGameDays, ...pickupGameData.upcoming_game_days]
-    : [];
-
-  const pickupGameInfo: GetPickupGameTypes | null = get(
-    pickupGameData,
-    'pickup_game',
-    null,
   );
 
   const is24HoursPassed =
@@ -590,8 +610,7 @@ const GameDetails = () => {
       (!userStatus || userStatus === BracketBuilderEnum.PENDING);
 
     const isPrivateInviteCase =
-      pickupGameInfo?.set_private &&
-      (!userStatus || userStatus === BracketBuilderEnum.PENDING);
+      pickupGameInfo?.set_private && userStatus === BracketBuilderEnum.PENDING;
 
     const isPublicInviteCase =
       !pickupGameInfo?.set_private &&
@@ -708,6 +727,7 @@ const GameDetails = () => {
     isGameCreated;
 
   const isShowButtons =
+    isAdminOrganizer &&
     !is24HoursPassed &&
     !isGameDayCompleted &&
     !isGameDayStarted &&
@@ -938,58 +958,61 @@ const GameDetails = () => {
                       </TouchableOpacity>
                     )}
                   </View>
-                  {isShowButtons && (
-                    <View style={GameInfoStyles.rowButtonContainer}>
-                      {showAddPlayerButton && (
-                        <Button
-                          onPress={() => {
-                            if (pickupGameInfo?.set_private) {
-                              navigate(screens.GAME_TIER, {
-                                name: pickupGameInfo?.name,
-                                gameId: pickupGameInfo?.uuid,
-                              });
-                            } else {
-                              navigate(screens.MANAGE_INVITES, {
-                                initialTab: screens.INVITE_FRIENDS_TAB,
-                                heading: '',
-                                tierId: CountInt.count1, // Tier id 1
-                                gameId: pickupGameInfo?.uuid,
-                                routeFrom: screens.GAME_DETAILS,
-                              });
+                  {isShowButtons &&
+                    currentGameDay?.user_status &&
+                    currentGameDay?.user_status !==
+                      BracketBuilderEnum.PENDING && (
+                      <View style={GameInfoStyles.rowButtonContainer}>
+                        {showAddPlayerButton && (
+                          <Button
+                            onPress={() => {
+                              if (pickupGameInfo?.set_private) {
+                                navigate(screens.GAME_TIER, {
+                                  name: pickupGameInfo?.name,
+                                  gameId: pickupGameInfo?.uuid,
+                                });
+                              } else {
+                                navigate(screens.MANAGE_INVITES, {
+                                  initialTab: screens.INVITE_FRIENDS_TAB,
+                                  heading: '',
+                                  tierId: CountInt.count1, // Tier id 1
+                                  gameId: pickupGameInfo?.uuid,
+                                  routeFrom: screens.GAME_DETAILS,
+                                });
+                              }
+                            }}
+                            title="Buttons.ADD_PLAYER"
+                            role={ButtonRole.primary}
+                            width={
+                              isAdminOrganizer ||
+                              pickupGameInfo?.allow_players_to_invite_others
+                                ? Percentages.percent48
+                                : Percentages.hundred
                             }
-                          }}
-                          title="Buttons.ADD_PLAYER"
-                          role={ButtonRole.primary}
-                          width={
-                            isAdminOrganizer ||
-                            pickupGameInfo?.allow_players_to_invite_others
-                              ? Percentages.percent48
-                              : Percentages.hundred
-                          }
-                          sideImageComponent={<PlusWhite />}
-                          titleStyle={GameInfoStyles.addButtonTitleStyle}
-                          style={
-                            isAdminOrganizer ||
-                            pickupGameInfo?.allow_players_to_invite_others
-                              ? GameInfoStyles.buttonStyle
-                              : GameInfoStyles.addButtonStyle
-                          }
-                        />
-                      )}
-                      {(isAdminOrganizer ||
-                        pickupGameInfo?.allow_players_to_invite_others) && (
-                        <Button
-                          onPress={_handleGameInviteClick}
-                          title="Buttons.INVITE_LINK"
-                          role={ButtonRole.transparentContainerYellow}
-                          width={Percentages.percent48}
-                          sideImageComponent={<InviteLinkIcon />}
-                          titleStyle={GameInfoStyles.inviteTitleText}
-                          style={GameInfoStyles.buttonStyle}
-                        />
-                      )}
-                    </View>
-                  )}
+                            sideImageComponent={<PlusWhite />}
+                            titleStyle={GameInfoStyles.addButtonTitleStyle}
+                            style={
+                              isAdminOrganizer ||
+                              pickupGameInfo?.allow_players_to_invite_others
+                                ? GameInfoStyles.buttonStyle
+                                : GameInfoStyles.addButtonStyle
+                            }
+                          />
+                        )}
+                        {(isAdminOrganizer ||
+                          pickupGameInfo?.allow_players_to_invite_others) && (
+                          <Button
+                            onPress={_handleGameInviteClick}
+                            title="Buttons.INVITE_LINK"
+                            role={ButtonRole.transparentContainerYellow}
+                            width={Percentages.percent48}
+                            sideImageComponent={<InviteLinkIcon />}
+                            titleStyle={GameInfoStyles.inviteTitleText}
+                            style={GameInfoStyles.buttonStyle}
+                          />
+                        )}
+                      </View>
+                    )}
                   {renderStatusComponent()}
                 </View>
                 {!showGoToMatchesButton && (
