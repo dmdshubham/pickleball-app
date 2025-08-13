@@ -97,7 +97,7 @@ const CourtsInfo = () => {
   };
 
   const [isEditEnable, setIsEditEnable] = useState(false);
-  const [isShareEnable, setIsShareEnable] = useState(true);
+  const [isShareEnable, setIsShareEnable] = useState(false);
 
   const renderTabContent = () => {
     switch (activeTabId) {
@@ -209,7 +209,7 @@ const CourtsInfo = () => {
         goBack={handleBack}
         title={'Buttons.BACK'}
         rightElement={
-          isShareEnable && (
+          (isShareEnable || hasUnlimitedAccess) && (
             <View style={styles.iconBg}>
               <ShareIconNew
                 color={theme.colors.textInActive}

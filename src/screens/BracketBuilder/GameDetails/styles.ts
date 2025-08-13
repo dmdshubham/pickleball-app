@@ -327,4 +327,11 @@ export const createGameInfoStyles = (
       justifyContent: Alignment.space_between,
       alignItems: Alignment.center,
     },
+    headerLeftRowIconContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    verticalDotIconStyle: {
+      marginLeft: Spacing.medium2,
+    },
   });

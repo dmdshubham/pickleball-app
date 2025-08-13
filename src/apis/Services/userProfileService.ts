@@ -1,7 +1,6 @@
 import API_ENDPOINTS, {
   getInvitedList,
   getTierGroupList,
-  inviteManually,
   GROUP_ENDPOINT,
 } from '@apis/Config/apiEndpoints';
 import {
@@ -177,7 +176,7 @@ export const getPickleBallSearchPlayerList = async (
 
 export const getFriendsApi = async params => {
   const response = await getData(
-    `${API_ENDPOINTS.FRIENDS}?page=${params?.page}&limit=${params?.limit}`,
+    `${API_ENDPOINTS.FRIENDS}?page=${params?.page}&limit=${params?.limit}&query=${params?.query}`,
   );
   return response;
 };
@@ -191,8 +190,8 @@ export const getTierGroupListApi = async (params: InvitedListParams) => {
   const response = await getData(getTierGroupList(params));
   return response;
 };
-export const inviteManuallyApi = async (params: InviteManuallyParams) => {
-  const response = await postData(inviteManually(params?.tier_id), params);
+export const inviteManuallyApi = async (params: InviteManuallyParams[]) => {
+  const response = await postData(API_ENDPOINTS.TIERS_MANUAL_INVITE, params);
   return response;
 };
 export const getGroupMemberListApi = async (params: GroupMemberListParams) => {

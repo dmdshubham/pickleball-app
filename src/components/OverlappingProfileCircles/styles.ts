@@ -2,6 +2,7 @@ import {
   Alignment,
   BorderWidth,
   Color,
+  CountInt,
   Dimension,
   FlexDirection,
 } from '@constants/common';
@@ -26,5 +27,9 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       height: Dimension.xSmall3,
       width: Dimension.xSmall3,
       backgroundColor: Color.lightGrey,
+    },
+    smallImageWrapper: {
+      borderWidth: CountInt.count0,
+      backgroundColor: theme.colors.background,
     },
   });

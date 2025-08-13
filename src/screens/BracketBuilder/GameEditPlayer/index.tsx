@@ -50,7 +50,6 @@ const GameEditPlayer = () => {
   const [inputType, setInputType] = useState<string>('email');
   const [selectedCountry, setSelectedCountry] =
     useState<CountryCodeListProps | null>(null);
-  const [countryCode, setCountryCode] = useState(null);
   const [firstNameError, setFirstNameError] = useState('');
   const [lastNameError, setLastNameError] = useState('');
   const [emailError, setEmailError] = useState('');
@@ -155,21 +154,13 @@ const GameEditPlayer = () => {
     if (!CountryCodeList?.length) {
       return;
     }
-    const countryCodeList = [];
     let isUserCountrySet = false;
     CountryCodeList?.forEach(code => {
-      const label = `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`;
-      const value = label;
-      countryCodeList?.push({
-        id: Number(code?.id),
-        label,
-        value,
-      });
       if (
         userData?.phone_country_id === Number(code?.id) &&
         !isUserCountrySet
       ) {
-        setSelectedCountry(label);
+        setSelectedCountry(code);
         isUserCountrySet = true;
       }
     });
@@ -181,12 +172,9 @@ const GameEditPlayer = () => {
         c => c?.abbreviation_2_digit === country,
       );
       if (usaCode) {
-        const fallbackLabel = `${usaCode.abbreviation_2_digit} ${usaCode.international_country_calling_code}`;
-        setSelectedCountry(fallbackLabel);
+        setSelectedCountry(usaCode);
       }
     }
-
-    setCountryCode(countryCodeList);
   }, [CountryCodeList, userData]);
 
   const handleContinue = () => {};
@@ -278,7 +266,6 @@ const GameEditPlayer = () => {
                   setPhoneError('');
                   setPhone(text);
                 }}
-                countryCode={countryCode}
                 setSelectedCountry={setSelectedCountry}
                 error={phoneError}
               />

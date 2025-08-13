@@ -22,8 +22,7 @@ import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplet
 import { createStyles } from './style';
 import ListViewIcon from '@assets/images/listView';
 import { LocationFilterProps } from './types';
-import debounce from 'lodash.debounce';
-import SearchBar from '@components/NewSearchBar';
+import { debounce } from 'lodash';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 const CustomSearch = ({

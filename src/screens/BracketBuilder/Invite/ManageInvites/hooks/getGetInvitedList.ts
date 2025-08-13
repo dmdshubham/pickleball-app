@@ -26,13 +26,15 @@ export const getGetInvitedList = () => {
   };
 
   const inviteManually = (
-    params: InviteManuallyParams,
+    params: InviteManuallyParams[],
     callback = () => {},
   ) => {
     setIsLoading(true);
     dispatch(inviteManuallyAction(params))
-      .then(() => {
-        callback();
+      .then(res => {
+        if (!res?.error) {
+          callback();
+        }
       })
       .finally(() => {
         setIsLoading(false);

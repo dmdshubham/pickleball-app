@@ -1,4 +1,4 @@
-import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
@@ -141,22 +141,13 @@ const ExistEditPlayer = () => {
     if (!CountryCodeList?.length) {
       return;
     }
-    const countryCodeList = [];
     let isUserCountrySet = false;
     CountryCodeList?.forEach(code => {
-      const label = `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`;
-      const value = label;
-      countryCodeList?.push({
-        id: Number(code?.id),
-        label,
-        value,
-      });
-
       if (
         item?.country_abbreviation === code?.abbreviation &&
         !isUserCountrySet
       ) {
-        setSelectedCountry(label);
+        setSelectedCountry(code);
         isUserCountrySet = true;
       }
     });
@@ -168,8 +159,7 @@ const ExistEditPlayer = () => {
         c => c?.abbreviation_2_digit === country,
       );
       if (usaCode) {
-        const fallbackLabel = `${usaCode.abbreviation_2_digit} ${usaCode.international_country_calling_code}`;
-        setSelectedCountry(fallbackLabel);
+        setSelectedCountry(usaCode);
       }
     }
   }, [CountryCodeList, item]);

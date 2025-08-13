@@ -140,6 +140,7 @@ export interface InviteManuallyParams {
   phone?: number | string;
   phone_country_id?: number | string;
   email?: string;
+  source?: 'phone' | 'manual';
 }
 
 export interface ScheduleListParams {

@@ -762,6 +762,32 @@ const GameDetails = () => {
     currentGameDay?.user_status === BracketBuilderEnum.PENDING ||
     currentGameDay?.user_status === '';
 
+  const renderHeaderRightIcons = () => {
+    return (
+      <View style={GameInfoStyles.headerLeftRowIconContainer}>
+        {!showGoToMatchesButton && (
+          <TouchableOpacity
+            onPress={_handleGameShareClick}
+            activeOpacity={Opacity.opacity7}>
+            <ShareIcon
+              height={IconSize.iconSize30}
+              width={IconSize.iconSize30}
+              color={Color.iris}
+            />
+          </TouchableOpacity>
+        )}
+        {isAdminOrganizer && (
+          <TouchableOpacity
+            activeOpacity={Opacity.opacity7}
+            style={GameInfoStyles.verticalDotIconStyle}
+            onPress={() => setShowAbsoluteOptions(!showAbsoluteOptions)}>
+            <VerticalDotsIcon pathFill={theme.colors.text} />
+          </TouchableOpacity>
+        )}
+      </View>
+    );
+  };
+
   return (
     <CommonSafeAreaView>
       <Header
@@ -782,26 +808,7 @@ const GameDetails = () => {
         disabledHeaderRight={false}
         activeOpacity={Opacity.opacity8}
         onPressRightText={() => setShowDetailsModal(true)}
-        otherElement={
-          isAdminOrganizer ? (
-            <VerticalDotsIcon pathFill={theme.colors.text} />
-          ) : (
-            <>
-              {!showGoToMatchesButton && (
-                <TouchableOpacity
-                  onPress={_handleGameShareClick}
-                  activeOpacity={Opacity.opacity7}>
-                  <ShareIcon
-                    height={IconSize.iconSize30}
-                    width={IconSize.iconSize30}
-                    color={Color.iris}
-                  />
-                </TouchableOpacity>
-              )}
-            </>
-          )
-        }
-        onPressOtherElement={() => setShowAbsoluteOptions(!showAbsoluteOptions)}
+        otherElement={renderHeaderRightIcons()}
         disableOtherElement={false}
       />
       <View style={GameInfoStyles.parentContainer}>
