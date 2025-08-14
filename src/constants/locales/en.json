@@ -1243,7 +1243,7 @@
       "playerList": "Player list",
       "createOrganizedPlay": "Create Organized Play",
       "goToMatchesDescription": "Players, teams, and stats for all matches played 🏆",
-      "createOrganizedPlayDescription": "Take your Playing list and create a scramble, round robin, King of the Court, or DUPR Rating Session.🏆",
+      "createOrganizedPlayDescription": "Take your Playing list and create a Scramble, Round Robin, King of the Court, or DUPR Rating Session.🏆",
       "noPlayersFoundForYouYet": "No players found for you yet.",
       "detailsOrganizedPlay": "Enter the details of your organized play.",
       "bracketFormat": "Bracket Format *",
@@ -1382,12 +1382,12 @@
   },
 
   "ActionBottons": {
-    "SEND_MESSAGE": "Send message",
-    "CHECK_IN": "Check in",
-    "FIND_GAME": "Find games",
+    "SEND_MESSAGE": "Send Message",
+    "CHECK_IN": "Check In",
+    "FIND_GAME": "Find Games",
     "CREATE_GAROUP": "Create a Private Group",
-    "CREATE_GAME": "Create a pickup game",
-    "EXPLORE_FREINDS": "Find new friends",
+    "CREATE_GAME": "Create a Pickup Game",
+    "EXPLORE_FREINDS": "Find New Friends",
     "RECORD_GAME_RESULTS": "Record Game Results"
   },
   "Affirmatives": {

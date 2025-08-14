@@ -25,7 +25,8 @@ import {
   handleRequest,
 } from '@screens/UserProfile/reducers/handleRequestSlice';
 import { navigate } from '@utils/navUtils';
-import { GAME_DETAILS, MY_GAMES } from '@constants/screens';
+import { FRIENDS, GAME_DETAILS, MY_GAMES, USER_PROFILE_NAVIGATOR } from '@constants/screens';
+import Ball from '@assets/images/ball';
 
 interface NotificationTileProps {
   title: string;
@@ -75,6 +76,8 @@ const NotificationTile = ({
             defaultSource={DefaultUserImg}
           />
         );
+        case NotificationTypes.MATCH_RESULT_UPDATE_NOTIFICATION:
+          return <Ball/>
       default:
         return <DefaultUserImg />;
     }
@@ -147,6 +150,11 @@ const NotificationTile = ({
       activeOpacity={Opacity.opacity8}
       onPress={() => {
         getType();
+        if(type === NotificationTypes.FRIEND_INVITATION_NOTIFICATION){
+
+        
+          navigate(USER_PROFILE_NAVIGATOR,{screen: FRIENDS})
+      }
         setTimeout(() => {
           onPressNotification();
         }, 100);

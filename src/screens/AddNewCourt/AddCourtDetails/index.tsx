@@ -72,6 +72,7 @@ import {
 import { findCountryByTitle } from '../utils';
 import { AddCourtDetailsProps, CourtDetails } from './Types';
 import { isiOS } from '@constants/platform';
+import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 
 const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   onDetailsChange,
@@ -90,6 +91,8 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const { courtType, courtSurface } = useSelector(
     (state: RootState) => state?.reducer?.netlines,
   );
+
+  const { checkAlreadyCreatedCourt } = useFetchCourts();
 
   const { t } = useTranslation();
   const { getAllCountries, getAllState } = useStateAndCountry();
@@ -224,7 +227,8 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
 
   const handleCourtType = useCallback(
     async (item: Item) => {
-      if (isSubscribed) {
+      const courtCount = await checkAlreadyCreatedCourt();
+      if (courtCount?.owned_courts_count == CountInt.count0 || isSubscribed) {
         onDetailsChangeRef.current({ type: t(item?.id || '') });
       } else {
         if (!isPaywallReady) {

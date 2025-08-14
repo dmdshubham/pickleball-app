@@ -727,7 +727,6 @@ const GameDetails = () => {
     isGameCreated;
 
   const isShowButtons =
-    isAdminOrganizer &&
     !is24HoursPassed &&
     !isGameDayCompleted &&
     !isGameDayStarted &&
@@ -1005,7 +1004,11 @@ const GameDetails = () => {
                             onPress={_handleGameInviteClick}
                             title="Buttons.INVITE_LINK"
                             role={ButtonRole.transparentContainerYellow}
-                            width={Percentages.percent48}
+                            width={
+                              !showAddPlayerButton
+                                ? Percentages.hundred
+                                : Percentages.percent48
+                            }
                             sideImageComponent={<InviteLinkIcon />}
                             titleStyle={GameInfoStyles.inviteTitleText}
                             style={GameInfoStyles.buttonStyle}
