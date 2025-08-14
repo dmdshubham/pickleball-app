@@ -25,6 +25,7 @@ interface RadioButtonData {
   label: string;
   description?: string;
   isSelected?: boolean;
+  isClub?: boolean;
 }
 
 interface DynamicRadioButtonProps {
@@ -37,6 +38,8 @@ interface DynamicRadioButtonProps {
   textColor?: string;
   reverse?: boolean;
   textStyle?: TextStyle;
+  selected?: { type?: number | string; isClub?: boolean };
+  disabled?: boolean;
 }
 
 const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
@@ -50,6 +53,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
   reverse = false,
   textStyle = {},
 }) => {
+  const [isRadioDataUpdated, setIsRadioDataUpdated] = useState(false);
   const [radioData, setRadioData] = useState<RadioButtonData[]>(
     data.map(item => ({ ...item, isSelected: item.isSelected || false })),
   );
@@ -82,7 +86,18 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
 
     setRadioData(updatedData);
     onSelectionChange?.(selectedItem);
+    setIsRadioDataUpdated(!isRadioDataUpdated);
   };
+
+  useEffect(() => {
+    if (selected?.type !== undefined) {
+      const updatedData = radioData?.map(item => ({
+        ...item,
+        isSelected: item.id === selected?.type,
+      }));
+      setRadioData(updatedData);
+    }
+  }, [selected?.type, isRadioDataUpdated]);
 
   const containerStyle = isRow ? styles.rowContainer : styles.columnContainer;
 
