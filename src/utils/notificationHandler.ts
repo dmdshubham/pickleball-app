@@ -108,7 +108,7 @@ export const handleNavigationFromData = data => {
       navigate(screen.PICKUP_CREATED_GAMES, {
         gameId,
         isOrganiser: data?.is_organizer === 'true' || data?.is_organizer === true,
-        gameFormatId: data?.game_format_id,
+        gameFormatId: Number(data?.game_format_id),
         gameDayId: data?.game_day_id || '',
     });
   }else if (channelUrl) {
