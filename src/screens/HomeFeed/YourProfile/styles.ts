@@ -236,6 +236,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: Height.height120,
       justifyContent: Alignment.center,
       position: Position.absolute,
-      bottom: Spacing.xxSmall,
+      bottom: Spacing.medium4
     },
   });
