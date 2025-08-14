@@ -940,7 +940,9 @@
       "groupUpdated": "group updated, please add your friend now to the group",
       "groupDelete": "Are you sure you want to delete this group?",
       "groupDeleted": "group deleted successfully.",
-      "inviteManually": "user invited successfully."
+      "inviteManually": "user invited successfully.",
+      "inviteContactsManually": "contacts invited successfully.",
+      "selectContactsToInvite": "Select contacts to invite"
     },
     "contacts": {
       "findFriends": "Find your friends and follow to play",
@@ -1326,7 +1328,7 @@
       "statusUpdateSuccess": "Status changed successfully.",
       "shareGameMessage": "{{userName}} shared a Game Maker pickup game with you. Don’t miss it!",
       "inviteGameMessage": "{{userName}} is sending you a Game Maker invitation to a pickup game.",
-      "youAreNotInvited" : "This is a private game and you haven’t been invited."
+      "youAreNotInvited": "This is a private game and you haven’t been invited."
     },
     "notification": {
       "notificationSettings": "Notification settings",

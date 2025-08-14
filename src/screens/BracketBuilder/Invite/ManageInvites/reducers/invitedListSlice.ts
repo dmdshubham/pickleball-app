@@ -57,6 +57,7 @@ const invitedListSlice = createSlice({
       state.error = null;
       state.onEndReached = false;
       state.page = CountInt.count1;
+      state.totalCount = CountInt.count0;
     },
   },
   extraReducers: builder => {
@@ -66,20 +67,17 @@ const invitedListSlice = createSlice({
         state.error = null;
       })
       .addCase(getInvitedList.fulfilled, (state, action) => {
-        if (action?.payload?.response?.current_page === 1) {
-          state.invitedList = action.payload.response?.results?.users;
-          state.loading = false;
-          state.totalCount =
-            action?.payload?.response?.total_records || CountInt.count0;
+        state.loading = false;
+        state.totalCount =
+          action?.payload?.response?.total_records || CountInt.count0;
+        state.onEndReached =
+          action?.payload?.response?.results?.users?.length <
+          action?.payload?.params?.limit;
+        state.page = state.page + CountInt.count1;
+        state.error = null;
+        if (action?.payload?.params?.page === CountInt.count1) {
+          state.invitedList = action?.payload?.response?.results?.users || [];
         } else {
-          state.invitedList = action.payload.response?.results?.users;
-          state.totalCount =
-            action?.payload?.response?.total_records || CountInt.count0;
-          state.loading = false;
-          state.onEndReached =
-            action?.payload?.response?.results?.users?.length <
-            action?.payload?.params?.limit;
-          state.page = state.page + CountInt.count1;
           state.invitedList = [
             ...state.invitedList,
             ...(action?.payload?.response?.results?.users || []),

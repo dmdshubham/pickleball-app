@@ -117,6 +117,7 @@ const InviteList: React.FC<InviteListProps> = ({
           profileUrl={profileUrl}
           name={`${user?.first_name} ${user?.last_name}`}
           phone={user?.phone}
+          email={user?.email}
           city={user?.city}
           ratingDoubles={fixUserDuprRating(user?.doubles_rating?.toString())}
           ratingSingles={fixUserDuprRating(user?.singles_rating?.toString())}
@@ -194,7 +195,8 @@ const InviteList: React.FC<InviteListProps> = ({
       </View>
       <FlatList
         data={invitedList}
-        keyExtractor={item => `${item?.uuid}`}
+        extraData={invitedList}
+        keyExtractor={item => `${item?.user?.uuid}`}
         renderItem={renderInviteItem}
         ListEmptyComponent={
           isLoading ? (
