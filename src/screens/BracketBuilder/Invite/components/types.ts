@@ -17,11 +17,12 @@ export interface PhoneUserProps {
   isManageInvites?: boolean;
   isShowCheck?: boolean;
   handleThreeDotPress: (phone: string) => void;
-  }
+}
 export interface PickleBallUserProps {
   profileUrl: string;
   name: string;
   phone?: string;
+  email?: string;
   city?: string;
   ratingDoubles?: string;
   ratingSingles?: string;

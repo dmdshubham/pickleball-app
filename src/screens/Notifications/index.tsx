@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   View,
   SectionList,
@@ -6,7 +6,10 @@ import {
   RefreshControl,
 } from 'react-native';
 import moment from 'moment';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import {
+  GestureHandlerRootView,
+  Swipeable,
+} from 'react-native-gesture-handler';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import Reanimated, {
   SharedValue,
@@ -83,12 +86,18 @@ const Notifications = () => {
   const { readNotificationData, loading: readLoading } = useSelector(
     (state: RootState) => state.reducer.readNotificationSlice,
   );
+
+  const { state: requestData, loading: requestLoading } = useSelector(
+    (state: RootState) => state.reducer.handleRequestSlice,
+  );
+  const swipeableRef = useRef<Array<Swipeable | null>>([]);
+
   const itemSeparatorComponent = () => <View style={styles.itemSeparator} />;
   const { requestList, fetchrequest } = useGetRequest();
   useEffect(() => {
     fetchrequest(CountInt.count1, CountInt.count25);
     return () => dispatch(clearhandleRequestState());
-  }, []);
+  }, [requestData]);
   const onRefresh = () => {
     const params = {
       limit: CountInt.count10,
@@ -142,7 +151,9 @@ const Notifications = () => {
     deleteNotificationData,
     readNotificationData,
     selectedTab,
+    requestData,
   ]);
+
   useEffect(() => {
     setIsLoadMore(false);
     if (selectedTab === NotificationsType.CURRENT) {
@@ -170,24 +181,31 @@ const Notifications = () => {
     }
   };
 
-  const LeftAction = (progress, dragX, id) => {
+  const LeftAction = (progress, dragX, id, index) => {
+    const ref = swipeableRef.current[index];
+
     return (
       <Reanimated.View
         style={useAnimatedStyle(() => ({
           transform: [{ translateX: dragX.value - Width.width87 }],
         }))}>
-        <TouchableOpacity
-          onPress={() => dispatch(saveNotification(id))}
-          activeOpacity={Opacity.opacity7}
-          style={styles.swipeLeftButton}>
-          <Text
-            content="Buttons.SAVE"
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-            lineHeight={Spacing.large3}
-            color={Color.swipeGreen}
-          />
-        </TouchableOpacity>
+        {selectedTab !== NotificationsType.SAVED && (
+          <TouchableOpacity
+            onPress={() => {
+              dispatch(saveNotification(id));
+              ref?.close();
+            }}
+            activeOpacity={Opacity.opacity7}
+            style={styles.swipeLeftButton}>
+            <Text
+              content="Buttons.SAVE"
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              lineHeight={Spacing.large3}
+              color={Color.swipeGreen}
+            />
+          </TouchableOpacity>
+        )}
       </Reanimated.View>
     );
   };
@@ -232,7 +250,7 @@ const Notifications = () => {
           />
         </View>
       )}
-      renderItem={({ item }) => {
+      renderItem={({ item, index }) => {
         const parsedMetadata = JSON.parse(item?.metadata || '{}');
         const location = [
           parsedMetadata?.user_city,
@@ -243,7 +261,10 @@ const Notifications = () => {
           .join(', ');
         let isPendingRequest = null;
         requestList?.data.map(request => {
-          isPendingRequest = parsedMetadata?.uuid === request.uuid;
+          if (parsedMetadata?.uuid === request.uuid) {
+            isPendingRequest = true;
+            return;
+          }
         });
         return (
           <GestureHandlerRootView>
@@ -252,8 +273,11 @@ const Notifications = () => {
               enableTrackpadTwoFingerGesture
               rightThreshold={40}
               leftThreshold={40}
+              ref={ref => {
+                swipeableRef.current[index] = ref as Swipeable;
+              }}
               renderLeftActions={(progress, dragX) =>
-                LeftAction(progress, dragX, item?.id)
+                LeftAction(progress, dragX, item?.id, index)
               }
               renderRightActions={(progress, dragX) =>
                 RightAction(progress, dragX, item?.id)
@@ -306,7 +330,13 @@ const Notifications = () => {
       />
       {!isLoadMore && (
         <ActivityIndicatorComponent
-          visible={getLoading || saveLoading || deleteLoading || readLoading}
+          visible={
+            getLoading ||
+            saveLoading ||
+            deleteLoading ||
+            readLoading ||
+            requestLoading
+          }
         />
       )}
       <View style={styles.container}>

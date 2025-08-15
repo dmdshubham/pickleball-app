@@ -13,6 +13,7 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
   profileUrl,
   name,
   phone,
+  email,
   city,
   ratingDoubles,
   ratingSingles,
@@ -49,7 +50,9 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
             style={pickleballUserStyles.username}
             numberOfLines={CountInt.count1}
           />
-          {phone && <Text content={phone} fontSize={FontSizes.fontSmall4} />}
+          {phone || email ? (
+            <Text content={phone || email} fontSize={FontSizes.fontSmall4} />
+          ) : null}
           {city && (
             <Text
               content={city}
