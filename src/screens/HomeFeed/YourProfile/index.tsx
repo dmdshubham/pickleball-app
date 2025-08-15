@@ -47,6 +47,7 @@ import CopyYellow from '@assets/images/copyYellow';
 import InfoCircle from '@assets/images/info-circle';
 
 import { includes } from 'lodash';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const YourProfile = () => {
   const isFocused = useIsFocused();
@@ -161,6 +162,7 @@ const YourProfile = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
+  const insets = useSafeAreaInsets();
 
   const openPaywall = async (
     val: boolean,
@@ -212,7 +214,7 @@ const YourProfile = () => {
   };
 
   const getCallingId = () => {
-    return selectedCountry?.id;
+    return Number(selectedCountry?.id);
   };
 
   const updateUserDetails = () => {
@@ -787,7 +789,7 @@ const YourProfile = () => {
             <View style={styles.marginBottom90} />
           </ScrollView>
         </KeyboardAvoidView>
-        <View style={styles.bottomView}>
+        <View style={[styles.bottomView, { bottom: insets.bottom }]}>
           <View style={styles.saveStyle}>
             <Button
               title={'Buttons.SAVE'}
