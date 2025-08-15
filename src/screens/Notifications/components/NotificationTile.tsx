@@ -111,6 +111,7 @@ const NotificationTile = ({
     setTimeout(() => {
       dispatch(clearhandleRequestState());
       dispatch(handleRequest(params));
+      onPressNotification()
     }, Durations.Low);
   };
   const handleDeclineRequest = () => {
@@ -121,6 +122,7 @@ const NotificationTile = ({
     setTimeout(() => {
       dispatch(clearhandleRequestState());
       dispatch(handleRequest(params));
+      onPressNotification()
     }, Durations.Low);
   };
 

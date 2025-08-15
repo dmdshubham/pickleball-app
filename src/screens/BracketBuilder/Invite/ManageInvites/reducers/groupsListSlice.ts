@@ -1,4 +1,7 @@
-import { getTierGroupListApi, removeGroupApi } from '@apis/Services/userProfileService';
+import {
+  getTierGroupListApi,
+  removeGroupApi,
+} from '@apis/Services/userProfileService';
 import { CountInt, SliceNames } from '@constants/common';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
@@ -54,6 +57,7 @@ const groupsListSlice = createSlice({
       state.error = null;
       state.onEndReached = false;
       state.page = CountInt.count1;
+      state.totalCount = CountInt.count0;
     },
     resetDeleteData: state => {
       state.deleteGroupData = { success: false };
@@ -73,6 +77,7 @@ const groupsListSlice = createSlice({
           action?.payload?.response?.data?.length <
           action?.payload?.params?.limit;
         state.page = state.page + CountInt.count1;
+        state.error = null;
         if (action?.payload?.params?.page === 1) {
           // Replace the list on first page
           state.groupList = action?.payload?.response?.data || [];
@@ -103,5 +108,6 @@ const groupsListSlice = createSlice({
   },
 });
 
-export const { setGroupList, clearGroupList,resetDeleteData } = groupsListSlice.actions;
+export const { setGroupList, clearGroupList, resetDeleteData } =
+  groupsListSlice.actions;
 export default groupsListSlice.reducer;

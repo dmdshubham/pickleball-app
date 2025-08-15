@@ -37,6 +37,8 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import RefreshIcon from '@assets/images/refreshIcon';
+import TouchableOpacity from '@components/Touchable';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
@@ -128,7 +130,29 @@ const MyScheduleScreen = () => {
   const showLoaderToLoad = () =>
     loading && data?.length > COUNT_ZERO ? (
       <ActivityIndicator size={LoaderSize.Large} color={theme.colors.primary} />
-    ) : null;
+    ) : (
+      <TouchableOpacity
+        onPress={() => {
+          clearScheduleData();
+          hasScrolled.current = false;
+          isDetailsOpen.current = false;
+          setTimeout(
+            () =>
+              loadSchedule({
+                page: COUNT_ONE,
+                limit: PAGE_LIMIT,
+                view: COUNT_TWO,
+              }),
+            Timeout.timeout1Sec,
+          );
+        }}>
+        <RefreshIcon
+          color={theme.colors.primary}
+          height={CountInt.count24}
+          width={CountInt.count24}
+        />
+      </TouchableOpacity>
+    );
 
   const sections = useMemo(() => {
     return data?.map(section => ({

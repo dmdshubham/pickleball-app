@@ -189,21 +189,23 @@ const Notifications = () => {
         style={useAnimatedStyle(() => ({
           transform: [{ translateX: dragX.value - Width.width87 }],
         }))}>
-        <TouchableOpacity
-          onPress={() => {
-            dispatch(saveNotification(id));
-            ref?.close();
-          }}
-          activeOpacity={Opacity.opacity7}
-          style={styles.swipeLeftButton}>
-          <Text
-            content="Buttons.SAVE"
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-            lineHeight={Spacing.large3}
-            color={Color.swipeGreen}
-          />
-        </TouchableOpacity>
+        {selectedTab !== NotificationsType.SAVED && (
+          <TouchableOpacity
+            onPress={() => {
+              dispatch(saveNotification(id));
+              ref?.close();
+            }}
+            activeOpacity={Opacity.opacity7}
+            style={styles.swipeLeftButton}>
+            <Text
+              content="Buttons.SAVE"
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              lineHeight={Spacing.large3}
+              color={Color.swipeGreen}
+            />
+          </TouchableOpacity>
+        )}
       </Reanimated.View>
     );
   };

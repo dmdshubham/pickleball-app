@@ -134,12 +134,23 @@ const CourtDetail = ({
       activeTabId === CourtDetailTabsEnum.details
     ) {
       setIsEditEnable(true);
-      setIsShareEnable(true);
     } else {
       setIsEditEnable(false);
+    }
+  }, [activeTabId, courtDetails]);
+
+  useEffect(() => {
+    if (userData && courtDetails?.type === CourtType.PUBLIC) {
+      setIsShareEnable(true);
+    } else if (
+      courtDetails?.type === CourtType.PRIVATE &&
+      userData?.uuid === courtDetails?.owner_uuid
+    ) {
+      setIsShareEnable(true);
+    } else {
       setIsShareEnable(false);
     }
-  }, [activeTabId]);
+  }, [activeTabId, courtDetails]);
 
   useEffect(() => {
     const fetchLocationDetails = async () => {
@@ -161,7 +172,6 @@ const CourtDetail = ({
           activeTabId === CourtDetailTabsEnum.details
         ) {
           setIsEditEnable(true);
-          setIsShareEnable(true);
         }
       } catch {
         // Handle error
@@ -482,7 +492,6 @@ const CourtDetail = ({
           <View style={styles.marginTop24}>
             <CourtContact courtInfo={courtDetails} />
           </View>
-
           <View style={[styles.btnContainer, styles.marginTop24]}>
             <Button
               width={Percentages.percent48}
