@@ -95,10 +95,9 @@ const FriendsFilters = ({
   const prevIsSubscribedRef = useRef(isSubscribed);
 
   useEffect(() => {
-    // This effect runs only when a new subscription is detected.
+    //  runs only when a new subscription is detected.
     if (!prevIsSubscribedRef.current && isSubscribed) {
-      // If a new subscription is purchased, update the slider to the max value.
-      // The user now has access to the full range.
+      // if a new subscription is purchased, update the slider to the max value.
       handleSliderValue(SliderValues.MAX);
     }
     prevIsSubscribedRef.current = isSubscribed;
@@ -157,28 +156,23 @@ const FriendsFilters = ({
 
   const handleSliderChange = useCallback(async (value: number) => {
     if (value > SliderValues.PAYWALL_VALUE && !isSubscribed) {
-      // If the user tries to exceed the free limit and is not subscribed,
       // trigger the paywall.
       const didSubscribe = await triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
         onAlreadySubscribed: () => {
-          // This callback will be triggered by the usePaywall hook if the user is
-          // already subscribed or just subscribed. The useEffect above will handle the state update.
-          console.log('User just subscribed, updating slider to max.');
+          //  callback will be triggered by the usePaywall hook if the user is subscribed
         },
         onClose: () => {
-          // If the paywall is closed without a purchase, reset the slider
-          // to the maximum free value.
+          // paywall is closed without a purchase, reset the slider
           handleSliderValue(SliderValues.PAYWALL_VALUE);
         },
       });
-      // The useEffect listening to `isSubscribed` will handle the state change if `didSubscribe` is true.
+      // useEffect listening to `isSubscribed` will handle the state change if `didSubscribe` is true.
       if (!didSubscribe) {
         handleSliderValue(SliderValues.PAYWALL_VALUE);
       }
 
     } else {
-      // If the user is subscribed or the value is within the free range,
       // update the slider value normally.
       handleSliderValue(value);
     }
