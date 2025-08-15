@@ -175,13 +175,15 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     getRecentLocation();
   }, []);
 
-  const handlePaywall = (
+  const handlePaywall = async (
     offeringKey: string,
-    onAlreadySubscribed?: () => void,
+    onAlreadySubscribed: () => void,
+    onClose: () => void,
   ) => {
-    triggerPaywall({
+    const didSubscribe = await triggerPaywall({
       offeringKey,
       onAlreadySubscribed,
+      onClose,
     });
   };
 
@@ -532,7 +534,15 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     if (isSubscribed) {
       setIsPrivet(isEnabled);
     } else {
-      handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES);
+      const didSubscribe = await triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES,
+        onAlreadySubscribed: () => {
+          setIsPrivet(isEnabled);
+        },
+        onClose: () => {
+          setIsPrivet(false);
+        },
+      });
     }
   };
 
@@ -540,7 +550,15 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     if (isSubscribed) {
       setAllowInvite(isEnabled);
     } else {
-      handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES);
+      const didSubscribe = await triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES,
+        onAlreadySubscribed: () => {
+          setAllowInvite(isEnabled);
+        },
+        onClose: () => {
+          setAllowInvite(false);
+        },
+      });
     }
   };
 
@@ -552,25 +570,22 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const isFavorite = location?.flags?.includes('favorite');
 
   const handleRepeatValueChange = async (val: string) => {
-    setRepeatValue(val);
-    if (val !== 'Never') {
-      setTimeout(() => {
-        triggerPaywall({
-          offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
-          onAlreadySubscribed: () => {
-            setRepeatValue(val);
-          },
-          onClose: () => {
-            setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
-          },
-        });
-      }, Timeout.timeout200);
+    if (val !== 'Never' && !isSubscribed) {
+      const didSubscribe = await triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
+        onAlreadySubscribed: () => {
+          setRepeatValue(val);
+        },
+        onClose: () => {
+          setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
+        },
+      });
     } else {
       setRepeatValue(val);
     }
   };
 
-  const selectPlayerFun = (val: string) => {
+  const selectPlayerFun = async (val: string) => {
     setMaxPlayer(val);
     if (isSubscribed) {
       return;
@@ -578,8 +593,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     // Admins can go up to 24
     if (userData?.role_permissions?.PBGO_ADMIN) {
       if (parseInt(val) > CountInt.count24) {
-        setTimeout(() => {
-          triggerPaywall({
+        setTimeout(async () => {
+          await triggerPaywall({
             offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
             onAlreadySubscribed: () => {
               setMaxPlayer(val);
@@ -594,8 +609,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     } else {
       // Regular non-subscribed users can only go up to 6
       if (parseInt(val) > CountInt.count6) {
-        setTimeout(() => {
-          triggerPaywall({
+        setTimeout(async () => {
+          await triggerPaywall({
             offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
             onAlreadySubscribed: () => {
               setMaxPlayer(val);

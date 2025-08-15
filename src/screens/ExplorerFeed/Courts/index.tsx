@@ -124,17 +124,26 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
     !!userData?.role_permissions?.PBGO_ADMIN;
 
   const { triggerPaywall, isSubscribed, isPaywallReady } = usePaywall();
+  
+  const handleNavigationToAddCourt = () => {
+    navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+  };
+
   const openPaywall = async () => {
     if (!isPaywallReady) {
       return;
     }
-    await triggerPaywall({
+    const didSubscribe = await triggerPaywall({
       offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
       onAlreadySubscribed: () => {
-        navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+        handleNavigationToAddCourt();
       },
       onClose: () => {},
     });
+
+    if (didSubscribe) {
+      handleNavigationToAddCourt();
+    }
   };
 
   useEffect(() => {
@@ -227,16 +236,16 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   const addCourtPress = async () => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
-    } else if (hasUnlimitedAccess) {
-      navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+    } else if (hasUnlimitedAccess || isSubscribed) {
+      handleNavigationToAddCourt();
     } else {
       const courtCount = await checkAlreadyCreatedCourt();
-      if (courtCount?.owned_courts_count >= CountInt.count1 && !isSubscribed) {
-        setTimeout(() => {
-          openPaywall();
+      if (courtCount?.owned_courts_count >= CountInt.count1) {
+        setTimeout(async () => {
+          await openPaywall();
         }, Timeout.timeout100);
       } else {
-        navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+        handleNavigationToAddCourt();
       }
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {

@@ -1,4 +1,4 @@
-import React, { useCallback, memo } from 'react';
+import React, { useCallback, memo, useEffect, useRef } from 'react';
 import { View } from 'react-native';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
@@ -24,7 +24,7 @@ const FriendsFilters = ({
   handleClose,
   type = 'friends',
 }: FriendsFiltersProps) => {
-  const { triggerPaywall } = usePaywall();
+  const { triggerPaywall, isSubscribed } = usePaywall();
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
@@ -92,6 +92,18 @@ const FriendsFilters = ({
         ? findFriendsRatingRange
         : friendsRatingRange;
 
+  const prevIsSubscribedRef = useRef(isSubscribed);
+
+  useEffect(() => {
+    // This effect runs only when a new subscription is detected.
+    if (!prevIsSubscribedRef.current && isSubscribed) {
+      // If a new subscription is purchased, update the slider to the max value.
+      // The user now has access to the full range.
+      handleSliderValue(SliderValues.MAX);
+    }
+    prevIsSubscribedRef.current = isSubscribed;
+  }, [isSubscribed]);
+
   const clearSelections = () => {
     if (type === 'friends') {
       friendsClearAllFilters();
@@ -110,9 +122,9 @@ const FriendsFilters = ({
     } else if (type === 'lookingToPlay') {
       lookingFriendsUpdateSelectedGender(item);
     }
-  }, []);
+  }, [type, friendsUpdateSelectedGender, findFriendsUpdateSelectedGender, lookingFriendsUpdateSelectedGender]);
 
-  const handleSliderValue = value => {
+  const handleSliderValue = useCallback((value: number) => {
     if (type === 'friends') {
       friendsUpdateSliderValue(value);
     } else if (type === 'findFriends') {
@@ -120,9 +132,9 @@ const FriendsFilters = ({
     } else if (type === 'lookingToPlay') {
       lookingFriendsUpdateSliderValue(value);
     }
-  };
+  }, [type, friendsUpdateSliderValue, findFriendsUpdateSliderValue, lookingFriendsUpdateSliderValue]);
 
-  const handleAgeRange = value => {
+  const handleAgeRange = useCallback((value: number[]) => {
     if (type === 'friends') {
       friendsUpdateAgeRange(value);
     } else if (type === 'findFriends') {
@@ -130,9 +142,9 @@ const FriendsFilters = ({
     } else if (type === 'lookingToPlay') {
       lookingFriendsUpdateAgeRange(value);
     }
-  };
+  }, [type, friendsUpdateAgeRange, findFriendsUpdateAgeRange, lookingFriendsUpdateAgeRange]);
 
-  const handleRatingRange = value => {
+  const handleRatingRange = useCallback((value: number[]) => {
     if (type === 'friends') {
       friendsUpdateRatingRange(value);
     } else if (type === 'findFriends') {
@@ -140,20 +152,37 @@ const FriendsFilters = ({
     } else if (type === 'lookingToPlay') {
       lookingFriendsUpdateRatingRange(value);
     }
-  };
+  }, [type, friendsUpdateRatingRange, findFriendsUpdateRatingRange, lookingFriendsUpdateRatingRange]);
 
-  const handleSliderChange = async (value: number) => {
-    if (value > SliderValues.PAYWALL_VALUE) {
-      triggerPaywall({
+
+  const handleSliderChange = useCallback(async (value: number) => {
+    if (value > SliderValues.PAYWALL_VALUE && !isSubscribed) {
+      // If the user tries to exceed the free limit and is not subscribed,
+      // trigger the paywall.
+      const didSubscribe = await triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
         onAlreadySubscribed: () => {
-          handleSliderValue(value);
+          // This callback will be triggered by the usePaywall hook if the user is
+          // already subscribed or just subscribed. The useEffect above will handle the state update.
+          console.log('User just subscribed, updating slider to max.');
+        },
+        onClose: () => {
+          // If the paywall is closed without a purchase, reset the slider
+          // to the maximum free value.
+          handleSliderValue(SliderValues.PAYWALL_VALUE);
         },
       });
+      // The useEffect listening to `isSubscribed` will handle the state change if `didSubscribe` is true.
+      if (!didSubscribe) {
+        handleSliderValue(SliderValues.PAYWALL_VALUE);
+      }
+
     } else {
+      // If the user is subscribed or the value is within the free range,
+      // update the slider value normally.
       handleSliderValue(value);
     }
-  };
+  }, [isSubscribed, handleSliderValue, triggerPaywall]);
 
   return (
     <ModalView onRequestClose={handleClose}>
@@ -182,10 +211,10 @@ const FriendsFilters = ({
             <View style={styles.sliderContainer}>
               <Slider
                 min={SliderValues.MIN}
-                max={SliderValues.MAX}
+                max={isSubscribed ? SliderValues.MAX : SliderValues.PAYWALL_VALUE}
                 sliderValue={sliderValue}
                 onValueChange={handleSliderChange}
-                initialValue={SliderValues.DEFAULT}
+                initialValue={isSubscribed ? SliderValues.MAX : sliderValue}
                 step={SliderValues.STEP}
               />
             </View>
