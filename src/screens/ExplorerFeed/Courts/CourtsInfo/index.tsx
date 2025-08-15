@@ -83,7 +83,7 @@ const CourtsInfo = () => {
 
   const [activeTabId, setActiveTabId] = useState<courtTabId>('details');
   const handleTabPress = (tabId: CourtDetailTabsEnum) => {
-    if (tabId === CourtDetailTabsEnum.chat && isUserCheckedIn) {
+    if (tabId === CourtDetailTabsEnum.chat) {
       if (isSubscribed) {
         navigate(screens.GROUP_CHANNEL, {
           channelUrl: chatId,
