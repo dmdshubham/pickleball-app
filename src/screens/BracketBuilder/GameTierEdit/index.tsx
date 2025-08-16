@@ -51,6 +51,8 @@ const GameTierEdit = () => {
   } = route.params as {
     heading: string;
   };
+  const tier = parseInt(heading.replace(/\D/g, ''), 10);
+
   useEffect(() => {
     const timeString = convertSeconds(selectedTime);
 
@@ -71,7 +73,6 @@ const GameTierEdit = () => {
     const hour = parseInt(selectedHour, CountInt.count10);
     const minute = parseInt(selectedMinute, CountInt.count10);
     const totalSeconds = hour * 3600 + minute * 60;
-    const tier = parseInt(heading.replace(/\D/g, ''), 10);
     const params = {
       tier_id: tier,
       invitation_window: totalSeconds,
@@ -109,7 +110,7 @@ const GameTierEdit = () => {
           <View style={styles.gameInfoView}>
             <BlueInfoIcon color={theme.colors.scheduleTitle} />
             <Text
-              content={'Labels.scramble.editTierInfo'}
+              content={t('Labels.scramble.editTierInfo', {tierId: tier})}
               fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontSmall4}
               style={styles.infoText}
