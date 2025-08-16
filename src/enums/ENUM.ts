@@ -102,6 +102,8 @@ export enum AuthRoles {
   GUEST_USER = 'GuestUser',
   LOGGEDIN_USER = 'LoggedInUser',
   UNAUTH_USER = 'UnAuthUser',
+  GUEST_TOKEN_USER = 'GuestTokenUser',
+  LOGGEDIN_TOKEN_USER = 'LoggedInTokenUser',
 }
 
 export enum AuthStatus {

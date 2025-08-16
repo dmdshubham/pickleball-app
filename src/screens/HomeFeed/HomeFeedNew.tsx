@@ -247,7 +247,7 @@ const HomeFeedNew = () => {
         <AdvertiseView />
         <GamePendingInvites invitedList={invitedList} />
         <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
-        <View style={styles.bottomView} />
+        <View style={globalStyles.listBottomLargeView} />
       </View>
     );
   };
