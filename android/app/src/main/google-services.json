@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "340026948387",
-    "project_id": "pbgorn",
-    "storage_bucket": "pbgorn.appspot.com"
+    "project_number": "774793491800",
+    "project_id": "game-maker-d7ed9",
+    "storage_bucket": "game-maker-d7ed9.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:340026948387:android:d5cb8a0fdbd12c818d2a96",
+        "mobilesdk_app_id": "1:774793491800:android:e7ff418f12adc91caa212d",
         "android_client_info": {
-          "package_name": "com.pickleballgo"
+          "package_name": "com.gamemaker"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyC9G3yNAshuYYaWmNI0I0z1bVek7ZCj5Z0"
+          "current_key": "AIzaSyARL8oVcZugE7rfKD6kmr4mvjZzv7R0ZIw"
         }
       ],
       "services": {

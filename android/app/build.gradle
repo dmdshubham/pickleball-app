@@ -87,7 +87,7 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.pickleballgo"
+    namespace "com.gamemaker"
 
     flavorDimensions "default"
     productFlavors {
@@ -95,24 +95,24 @@ android {
             minSdkVersion rootProject.ext.minSdkVersion
             applicationId "com.pickleballgo.dev"
             targetSdkVersion rootProject.ext.targetSdkVersion
-            resValue "string", "build_config_package", "com.pickleballgo"
+            resValue "string", "build_config_package", "com.gamemaker"
         }
         stage {
             minSdkVersion rootProject.ext.minSdkVersion
             applicationId "com.pickleballgo.stage"
             targetSdkVersion rootProject.ext.targetSdkVersion
-            resValue "string", "build_config_package", "com.pickleballgo"
+            resValue "string", "build_config_package", "com.gamemaker"
         }
         prod {
             minSdkVersion rootProject.ext.minSdkVersion
-            applicationId "com.pickleballgo"
+            applicationId "com.gamemaker"
             targetSdkVersion rootProject.ext.targetSdkVersion
-            resValue "string", "build_config_package", "com.pickleballgo"
+            resValue "string", "build_config_package", "com.gamemaker"
         }
     }
 
     defaultConfig {
-        applicationId "com.pickleballgo"
+        applicationId "com.gamemaker"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 13
