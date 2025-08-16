@@ -61,7 +61,6 @@ const FriendsFeed = () => {
   const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
-  const [isNoApiCall, setIsNoApiCall] = useState(false);
   const [filterParams, setFilterParams] = useState<SearchPlayerParams>({});
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
@@ -172,7 +171,6 @@ const FriendsFeed = () => {
   };
 
   const handleClear = () => {
-    setIsNoApiCall(true);
     setSearchText('');
   };
 
@@ -181,7 +179,6 @@ const FriendsFeed = () => {
       setDebouncedSearchText('');
     } else {
       const q = sanitizeText(text);
-      setIsNoApiCall(false);
       setSearchText(q);
       setDebouncedSearchText(q);
     }
