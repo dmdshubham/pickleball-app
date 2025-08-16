@@ -56,6 +56,7 @@ const HomeFeed = () => {
   const _handleAcceptInvite = useCallback(() => {
     if (inviteGameLinkInfo) {
       setShowAcceptLoading(true);
+      dispatch(setShowInviteAcceptModal(false));
       dispatch(
         joinPickupGame({
           gameId: inviteGameLinkInfo?.gameId,
@@ -65,7 +66,6 @@ const HomeFeed = () => {
       )
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
-            dispatch(setShowInviteAcceptModal(false));
             dispatch(setShowInvitedGameInfo(null));
             dispatch(setPickupGameDetailData(null));
             setTimeout(() => {
