@@ -5,6 +5,7 @@ import {
   clearInvitedList,
   getInvitedList,
   inviteManuallyAction,
+  inviteGuestAction,
 } from '../reducers/invitedListSlice';
 import { useState } from 'react';
 
@@ -41,11 +42,25 @@ export const getGetInvitedList = () => {
       });
   };
 
+  const inviteGuest = (params: InviteManuallyParams, callback = () => {}) => {
+    setIsLoading(true);
+    dispatch(inviteGuestAction(params))
+      .then(res => {
+        if (!res?.error) {
+          callback();
+        }
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  };
+
   return {
     ...invited,
     loadInvited,
     clearInvitedData,
     inviteManually,
+    inviteGuest,
     isLoading,
   };
 };

@@ -134,7 +134,7 @@ export interface GroupFriendParams {
 
 export interface InviteManuallyParams {
   game_id?: number | string;
-  tier_id: number | string;
+  tier_id?: number | string;
   first_name?: string;
   last_name?: string;
   phone?: number | string;

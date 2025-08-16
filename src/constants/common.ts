@@ -745,6 +745,7 @@ export enum SliceNames {
   friendList = 'friendList',
   invitedList = 'invitedList',
   inviteManually = 'inviteManually',
+  inviteGuest = 'inviteGuest',
   tierGroupList = 'tierGroupList',
   pendingInviteList = 'pendingInviteList',
   pendingRequestList = 'pendingRequestList',

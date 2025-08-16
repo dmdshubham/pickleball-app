@@ -1008,9 +1008,11 @@
       "countDuprRating": "Count in DUPR Ratings",
       "duprCountMatch": "DUPR counting matches",
       "sendInvitationVia": "Send invitation via:",
+      "sendInviteGuestDesc": "Enter your email or mobile number to continue. At least one is required.",
       "editPlayer": "Edit Player",
       "playerInfo": "Player Information",
       "invitePlayerManually": "Invite player manually",
+      "gameInvitation": "Game Invitation",
       "gender": "Gender",
       "from": "From",
       "to": "To",
@@ -1270,6 +1272,8 @@
       "matchResultsDUPR": "Match results count for DUPR.",
       "canNotJoinThisGame": "You cannot join this game because it’s no longer available to join.",
       "youAreInvitedBy": "You’re invited! {{inviteName}} wants you to join {{gameName}}.",
+      "youAreInvitedByGuest": "You have been invited as a guest to participate in {{gameName}} game at {{gameLocation}}.",
+      "theOrganizerIs": "The organizer is: {{organizerName}}.",
       "optedOut": "Opted out"
     },
     "toast": {

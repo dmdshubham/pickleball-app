@@ -76,6 +76,7 @@ import GameTier from '@screens/BracketBuilder/GameTier';
 import GameTierEdit from '@screens/BracketBuilder/GameTierEdit';
 import GameEditPlayer from '@screens/BracketBuilder/GameEditPlayer';
 import GameInvitePlayer from '@screens/BracketBuilder/GameInvitePlayer';
+import GameInviteGuest from '@screens/BracketBuilder/GameInviteGuest';
 import GamePendingInvites from '@screens/HomeFeed/GamePendingInvites';
 import ManageInvites from '@screens/BracketBuilder/Invite/ManageInvites';
 import OrganizePlaySetting from '@screens/BracketBuilder/OrganizePlaySetting';
@@ -323,6 +324,10 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.GAME_INVITE_PLAYER}
         component={GameInvitePlayer}
+      />
+      <AppStack.Screen
+        name={screens.GAME_INVITE_GUEST}
+        component={GameInviteGuest}
       />
       <AppStack.Screen
         name={screens.THREE_DAY_SCHEDULE}
