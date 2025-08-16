@@ -305,11 +305,10 @@ export const ToastModal: React.FC<{
       // For Ghost user profile
       onHide();
       goBack();
-    }
-    else{
+    } else {
       onHide();
     }
-  }
+  };
   return (
     <Modal animationType="none" transparent visible>
       <Animated.View style={[toastStyles.modalBackdrop, { opacity: fadeAnim }]}>
@@ -359,7 +358,11 @@ const getToastIcon = (type: ToastType) => {
       return <ToastSuccessIcon stroke={Color.green} />;
     case ToastEnumType.error:
       return (
-        <ToastErrorIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+        <ToastErrorIcon
+          height={Dimension.xSmall1}
+          color={Color.white}
+          width={Dimension.xSmall1}
+        />
       );
     case ToastEnumType.info:
       return <ToastInfoIcon strokeWidth={Width.width2} />;
