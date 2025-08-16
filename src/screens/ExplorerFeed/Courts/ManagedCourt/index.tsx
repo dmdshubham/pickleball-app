@@ -1,7 +1,6 @@
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ListItem from '@components/CourtsList/ListItem';
 import EmptyCourt from '@components/EmptyCourt';
 import Header from '@components/Header';
@@ -26,14 +25,15 @@ import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { useFetchManageCourts } from '@redux/hooks/useFetchManageCourts';
 import globalStyles from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { Court } from '@types/common';
 import { goBack, navigate } from '@utils/navUtils';
 import { t } from 'i18next';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { FlatList, View } from 'react-native';
 import { createStyles } from './styles';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import { Court } from '@types/common';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ManageCourt = () => {
   const { theme } = useTheme();
@@ -59,20 +59,31 @@ const ManageCourt = () => {
   const onEndReachedCalledDuringMomentum = useRef(false);
 
   const { triggerPaywall, isSubscribed } = usePaywall();
-  const openPaywall = () => {
-    triggerPaywall({
-      offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
-      onAlreadySubscribed: () => {
-        navigate(screens.ADD_COURT_NAVIGATOR, {
-          screen: screens.ADD_NEW_COURT,
-          params: {
-            routeFrom: screens.MANAGE_COURT,
-          },
-        });
+
+  const handleNavigationToAddCourt = () => {
+    navigate(screens.ADD_COURT_NAVIGATOR, {
+      screen: screens.ADD_NEW_COURT,
+      params: {
+        routeFrom: screens.MANAGE_COURT,
       },
-      onClose: () => {},
     });
   };
+
+  const openPaywall = useCallback(async () => {
+    const didSubscribe = await triggerPaywall({
+      offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
+      onAlreadySubscribed: () => {
+        handleNavigationToAddCourt();
+      },
+      onClose: () => {
+        // logicwhen the user closes the paywall
+      },
+    });
+
+    if (didSubscribe) {
+      handleNavigationToAddCourt();
+    }
+  }, [triggerPaywall, handleNavigationToAddCourt]);
 
   const handleBack = () => {
     goBack();
@@ -93,27 +104,14 @@ const ManageCourt = () => {
 
   const addCourtPress = async () => {
     const courtCount = await checkAlreadyCreatedCourt();
-    if (hasUnlimitedAccess) {
-      navigate(screens.ADD_COURT_NAVIGATOR, {
-        screen: screens.ADD_NEW_COURT,
-        params: {
-          routeFrom: screens.MANAGE_COURT,
-        },
-      });
-    } else if (
-      courtCount?.owned_courts_count >= CountInt.count1 &&
-      !isSubscribed
-    ) {
+    if (hasUnlimitedAccess || isSubscribed) {
+      handleNavigationToAddCourt();
+    } else if (courtCount?.owned_courts_count >= CountInt.count1 && !isSubscribed) {
       setTimeout(() => {
         openPaywall();
       }, Timeout.timeout100);
     } else {
-      navigate(screens.ADD_COURT_NAVIGATOR, {
-        screen: screens.ADD_NEW_COURT,
-        params: {
-          routeFrom: screens.MANAGE_COURT,
-        },
-      });
+      handleNavigationToAddCourt();
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
       screenName: screens.EXPLORE_FEED,
@@ -130,6 +128,7 @@ const ManageCourt = () => {
   const resetMomentumFlag = () => {
     onEndReachedCalledDuringMomentum.current = false;
   };
+
   return (
     <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={loading || isCourtCountChecking} />

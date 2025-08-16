@@ -1,4 +1,4 @@
-import React, { useCallback, memo } from 'react';
+import React, { useCallback, memo, useEffect, useRef } from 'react';
 import { View } from 'react-native';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
@@ -24,7 +24,7 @@ const FriendsFilters = ({
   handleClose,
   type = 'friends',
 }: FriendsFiltersProps) => {
-  const { triggerPaywall } = usePaywall();
+  const { triggerPaywall, isSubscribed } = usePaywall();
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
@@ -92,6 +92,17 @@ const FriendsFilters = ({
         ? findFriendsRatingRange
         : friendsRatingRange;
 
+  const prevIsSubscribedRef = useRef(isSubscribed);
+
+  useEffect(() => {
+    //  runs only when a new subscription is detected.
+    if (!prevIsSubscribedRef.current && isSubscribed) {
+      // if a new subscription is purchased, update the slider to the max value.
+      handleSliderValue(SliderValues.MAX);
+    }
+    prevIsSubscribedRef.current = isSubscribed;
+  }, [isSubscribed]);
+
   const clearSelections = () => {
     if (type === 'friends') {
       friendsClearAllFilters();
@@ -110,9 +121,9 @@ const FriendsFilters = ({
     } else if (type === 'lookingToPlay') {
       lookingFriendsUpdateSelectedGender(item);
     }
-  }, []);
+  }, [type, friendsUpdateSelectedGender, findFriendsUpdateSelectedGender, lookingFriendsUpdateSelectedGender]);
 
-  const handleSliderValue = value => {
+  const handleSliderValue = useCallback((value: number) => {
     if (type === 'friends') {
       friendsUpdateSliderValue(value);
     } else if (type === 'findFriends') {
@@ -120,9 +131,9 @@ const FriendsFilters = ({
     } else if (type === 'lookingToPlay') {
       lookingFriendsUpdateSliderValue(value);
     }
-  };
+  }, [type, friendsUpdateSliderValue, findFriendsUpdateSliderValue, lookingFriendsUpdateSliderValue]);
 
-  const handleAgeRange = value => {
+  const handleAgeRange = useCallback((value: number[]) => {
     if (type === 'friends') {
       friendsUpdateAgeRange(value);
     } else if (type === 'findFriends') {
@@ -130,9 +141,9 @@ const FriendsFilters = ({
     } else if (type === 'lookingToPlay') {
       lookingFriendsUpdateAgeRange(value);
     }
-  };
+  }, [type, friendsUpdateAgeRange, findFriendsUpdateAgeRange, lookingFriendsUpdateAgeRange]);
 
-  const handleRatingRange = value => {
+  const handleRatingRange = useCallback((value: number[]) => {
     if (type === 'friends') {
       friendsUpdateRatingRange(value);
     } else if (type === 'findFriends') {
@@ -140,20 +151,32 @@ const FriendsFilters = ({
     } else if (type === 'lookingToPlay') {
       lookingFriendsUpdateRatingRange(value);
     }
-  };
+  }, [type, friendsUpdateRatingRange, findFriendsUpdateRatingRange, lookingFriendsUpdateRatingRange]);
 
-  const handleSliderChange = async (value: number) => {
-    if (value > SliderValues.PAYWALL_VALUE) {
-      triggerPaywall({
+
+  const handleSliderChange = useCallback(async (value: number) => {
+    if (value > SliderValues.PAYWALL_VALUE && !isSubscribed) {
+      // trigger the paywall.
+      const didSubscribe = await triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
         onAlreadySubscribed: () => {
-          handleSliderValue(value);
+          //  callback will be triggered by the usePaywall hook if the user is subscribed
+        },
+        onClose: () => {
+          // paywall is closed without a purchase, reset the slider
+          handleSliderValue(SliderValues.PAYWALL_VALUE);
         },
       });
+      // useEffect listening to `isSubscribed` will handle the state change if `didSubscribe` is true.
+      if (!didSubscribe) {
+        handleSliderValue(SliderValues.PAYWALL_VALUE);
+      }
+
     } else {
+      // update the slider value normally.
       handleSliderValue(value);
     }
-  };
+  }, [isSubscribed, handleSliderValue, triggerPaywall]);
 
   return (
     <ModalView onRequestClose={handleClose}>
@@ -182,10 +205,10 @@ const FriendsFilters = ({
             <View style={styles.sliderContainer}>
               <Slider
                 min={SliderValues.MIN}
-                max={SliderValues.MAX}
+                max={isSubscribed ? SliderValues.MAX : SliderValues.PAYWALL_VALUE}
                 sliderValue={sliderValue}
                 onValueChange={handleSliderChange}
-                initialValue={SliderValues.DEFAULT}
+                initialValue={isSubscribed ? SliderValues.MAX : sliderValue}
                 step={SliderValues.STEP}
               />
             </View>

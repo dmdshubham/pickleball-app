@@ -35,7 +35,7 @@ const MyGroups = () => {
     getMyGroupsList,
   } = useGetMyGroups();
   const [searchText, setSearchText] = useState('');
-  const { triggerPaywall } = usePaywall();
+  const { triggerPaywall, isSubscribed } = usePaywall();
   const isFocused = useIsFocused();
   const { clearGroupInfo } = useCreateNewGroup();
 
@@ -59,14 +59,19 @@ const MyGroups = () => {
     }
   };
 
-  const handlePlusButton = () => {
-    if (myGroupsList?.length > 1) {
-      triggerPaywall({
+  const handlePlusButton = async () => {
+    if (isSubscribed) {
+      navigate(ADD_NEW_GROUP);
+    } else if (myGroupsList?.length > 1) {
+      const didSubscribe = await triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.MORE_PRIVATE_GROUPS,
         onAlreadySubscribed: () => {
           navigate(ADD_NEW_GROUP);
         },
       });
+      if (didSubscribe) {
+        navigate(ADD_NEW_GROUP);
+      }
     } else {
       navigate(ADD_NEW_GROUP);
     }
@@ -81,9 +86,9 @@ const MyGroups = () => {
           titleStyle={MyGroupsStyles.headerTitle}
           containerStyle={MyGroupsStyles.headerContainer}
           rightElement={
-            <View style={MyGroupsStyles.headerRightView}>
-              <PlusBlackHeader stroke={theme.colors.background} />
-            </View>
+              <View style={MyGroupsStyles.headerRightView}>
+                <PlusBlackHeader stroke={theme.colors.background} />
+              </View>
           }
           onPressRightText={handlePlusButton}
         />

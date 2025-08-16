@@ -10,8 +10,6 @@ import {
   tabsForCourtInfo,
 } from '../../../../data/DummyDataList';
 import CourtDetail from './CourtDetails';
-import { createStyles } from './styles';
-import CourtSchedule from '../CourtSchedule';
 import { CourtDetailTabsEnum } from '@enums/ENUM';
 import Text from '@components/Text';
 import * as screens from '@constants/screens';
@@ -40,6 +38,7 @@ import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 import { t } from 'i18next';
 import { isAndroid } from '@constants/platform';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { createStyles } from './styles';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
@@ -69,16 +68,20 @@ const CourtsInfo = () => {
   const hasUnlimitedAccess = !!userData?.role_permissions?.PBGO_ADMIN;
   const userName = `${userData?.first_name} ${userData?.last_name}`;
 
-  const openPaywall = () => {
-    triggerPaywall({
+  const handlePaywallAndChat = async () => {
+    const didSubscribe = await triggerPaywall({
       offeringKey: PAYWALL_OFFERINGS.CHAT,
       onAlreadySubscribed: () => {
-        navigate(screens.GROUP_CHANNEL, {
-          channelUrl: chatId,
-        });
+        navigate(screens.GROUP_CHANNEL, { channelUrl: chatId });
       },
-      onClose: () => {},
+      onClose: () => {
+        // handle logic for when the usr closes the paywall
+      },
     });
+
+    if (didSubscribe) {
+      navigate(screens.GROUP_CHANNEL, { channelUrl: chatId });
+    }
   };
 
   const [activeTabId, setActiveTabId] = useState<courtTabId>('details');
@@ -89,7 +92,7 @@ const CourtsInfo = () => {
           channelUrl: chatId,
         });
       } else {
-        openPaywall(tabId);
+        handlePaywallAndChat();
       }
     } else {
       setActiveTabId(tabId);
