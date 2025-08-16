@@ -153,7 +153,7 @@ const CreateAndPlay = () => {
   const { theme } = useTheme();
   const GameInfoStyles = createGameInfoStyles(theme);
 
-  const { triggerPaywall } = usePaywall();
+  const { triggerPaywall, isSubscribed } = usePaywall();
 
   useEffect(() => {
     if (deleteGameResponse || editGameResponse) {
@@ -291,20 +291,20 @@ const CreateAndPlay = () => {
     setOpenDuplicateAlert(false);
   };
 
-  const handlePaywall = (
-    offeringKey: string,
-    onAlreadySubscribed: () => void,
-  ) => {
-    triggerPaywall({
-      offeringKey,
-      onAlreadySubscribed,
-    });
-  };
-
   const onPrivetToggle = async (isEnabled: boolean) => {
-    handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES, () => {
+    if (isEnabled && !isSubscribed) {
+      await triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES,
+        onAlreadySubscribed: () => {
+          setIsPrivate(true);
+        },
+        onClose: () => {
+          setIsPrivate(false);
+        },
+      });
+    } else {
       setIsPrivate(isEnabled);
-    });
+    }
   };
 
   return (

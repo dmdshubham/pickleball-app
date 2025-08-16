@@ -24,25 +24,45 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
     visibility === CountInt.count1,
   );
 
-  const { triggerPaywall } = usePaywall();
+  const { triggerPaywall, isSubscribed } = usePaywall();
 
   useEffect(() => {
     setCanAnyoneCanSee(visibility === CountInt.count0);
     setCanMyFriendsCanSee(visibility === CountInt.count1);
   }, [visibility]);
 
-  const checkSubscrption = () => {
-    if (canAnyoneCanSee) {
-      triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
-        onAlreadySubscribed: () => {
+  const checkSubscrption = async () => {
+    // If the user is already subscribed, let them toggle freely.
+    if (isSubscribed) {
+      setCanAnyoneCanSee(!canAnyoneCanSee);
+      setCanMyFriendsCanSee(!canMyFriendsCanSee);
+    } else {
+      // usr is not subscribed
+      if (canAnyoneCanSee) {
+        const didSubscribe = await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.SHOW_PUBLIC,
+          onAlreadySubscribed: () => {
+            // triggered if the usr already has a subscription.
+            setCanMyFriendsCanSee(true);
+            setCanAnyoneCanSee(false);
+          },
+          onClose: () => {
+            // if usr closes the paywall without a purchase,
+            setCanMyFriendsCanSee(false);
+            setCanAnyoneCanSee(true);
+          },
+        });
+        
+        // wen the subscription was made.
+        if (didSubscribe) {
           setCanMyFriendsCanSee(true);
           setCanAnyoneCanSee(false);
-        },
-      });
-    } else {
-      setCanAnyoneCanSee(true);
-      setCanMyFriendsCanSee(false);
+        }
+      } else {
+        // case where the usr is not subscribed
+        setCanAnyoneCanSee(true);
+        setCanMyFriendsCanSee(false);
+      }
     }
   };
 

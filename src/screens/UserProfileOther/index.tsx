@@ -55,7 +55,6 @@ import {
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useFollowUser from '@redux/hooks/useFollowUser';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useBlockUser from '../UserProfile/hooks/useBlockUser';
 import useUnblockUser from '../UserProfile/hooks/useUnblockUser';
 import { useDispatch, useSelector } from 'react-redux';
@@ -90,6 +89,7 @@ import { commonStyles } from '@styles/globalStyles';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -126,7 +126,7 @@ const UserProfileOther = ({}) => {
   const [declineFriendId, setDeclineFriendId] = useState<string | null>(null);
   const [shareModal, setShareModal] = useState<boolean>(false);
   const [isDuprConnected, setIsDuprConnected] = useState<boolean>(true);
-  const { triggerPaywall } = usePaywall();
+  const { triggerPaywall, isSubscribed } = usePaywall();
   const [isOpenProfilePic, setIsOpenProfilePic] = useState(false);
   const [openAlreadyMuteModal, setOpenAlreadyMuteModal] = useState(false);
   const [openMuteModal, setOpenMuteModal] = useState(false);
@@ -238,14 +238,20 @@ const UserProfileOther = ({}) => {
         ToastEnumType.modal,
       );
     } else if (userData?.is_friend) {
-      createChatRoom();
+      await createChatRoom();
     } else {
-      triggerPaywall({
+      const didSubscribe = await triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.CHAT,
         onAlreadySubscribed: () => {
+          // already has a subscription.
           createChatRoom();
         },
       });
+
+      if (didSubscribe) {
+        // a new subscription was purchased, create the chat room.
+        await createChatRoom();
+      }
     }
   };
 
@@ -758,7 +764,6 @@ const UserProfileOther = ({}) => {
           onPressBlock={onPressBlock}
           isBlocked={isBlocked}
           onPressMute={onPressMute}
-          isMute={isMute}
         />
         <FullScreenImageModal
           visible={isOpenProfilePic}
