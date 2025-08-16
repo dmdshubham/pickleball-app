@@ -40,8 +40,8 @@ const CourtContact = ({ courtInfo }) => {
             <Text
               content={
                 courtInfo?.country_code
-                  ? courtInfo?.country_code + ' ' + courtInfo.phone
-                  : courtInfo.phone
+                  ? courtInfo?.country_code + ' ' + courtInfo?.phone
+                  : courtInfo?.phone
               }
               style={styles.contactContent}
             />
@@ -52,7 +52,7 @@ const CourtContact = ({ courtInfo }) => {
         <TouchableOpacity onPress={() => openLink(courtInfo?.website)}>
           <View style={styles.contactRow}>
             <WebSite color={theme.colors.primary} />
-            <Text content={courtInfo.website} style={styles.contactContent} />
+            <Text content={courtInfo?.website} style={styles.contactContent} />
           </View>
         </TouchableOpacity>
       )}
@@ -64,7 +64,7 @@ const CourtContact = ({ courtInfo }) => {
         />
         <View>
           <Text
-            content={courtInfo.street_address}
+            content={courtInfo?.street_address}
             style={styles.contactContent}
             numberOfLines={1}
           />
