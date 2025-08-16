@@ -261,9 +261,9 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
     setIsRefreshing(true);
     refreshController();
     if (!isGuestLogin) {
-      getFavCourt();
-      fetchLocation();
-      pullToRefreshCourt();
+      await getFavCourt();
+      await fetchLocation();
+      await pullToRefreshCourt();
     }
     setIsRefreshing(false);
   };
@@ -301,6 +301,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
         surface_features: selectedSurfaceFeatures,
         page: CountInt.count1,
         radius: sliderValue,
+        fav: favCourtIds,
       };
       const data = await getCourtAPI(params);
       setCourtsData(data);
@@ -431,8 +432,8 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
                     <RefreshControl
                       refreshing={isRefreshing}
                       onRefresh={onRefresh}
-                      tintColor={Color.white}
-                      colors={[Color.white]}
+                      tintColor={Color.iris}
+                      colors={[Color.iris]}
                     />
                   }
                   hideDistance={hideDistance}

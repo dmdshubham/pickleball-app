@@ -1,3 +1,5 @@
+/* eslint-disable indent */
+/* eslint-disable complexity */
 import { Alert } from 'react-native';
 import { AxiosError } from 'axios';
 
@@ -15,13 +17,11 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
   if (error?.message === API_ERROR_RESPONSE.NO_INTERNET_CONNECTION) {
     return Promise.reject(error);
   }
-
   if (!error?.response) {
     ShowGlobalToast(
       API_ERROR_RESPONSE.SERVER_ERROR,
       ToastEnumType.error,
-      Timeout.timeout3Sec,
-      ToastEnumType.modal,
+      Timeout.timeout10Sec,
     );
   } else {
     const errorMessage = error?.response?.data?.error;

@@ -67,7 +67,7 @@ export const LightTheme = {
     errorBorderColor: Color.red,
     scoreAchieve: Color.greenPrimary,
     textBackground: Color.utilGray,
-    toastBackground: Color.white,
+    toastBackground: Color.red,
   },
 };
 
