@@ -6,7 +6,7 @@ import {
   REQUEST_LIST,
 } from '@constants/screens';
 import { AppStateEnum, BracketBuilderEnum } from '@enums/ENUM';
-import { isiOS } from '@constants/platform';
+import { isAndroid, isiOS } from '@constants/platform';
 import * as screen from '@constants/screens';
 import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
 import { AppState } from 'react-native';
@@ -26,10 +26,11 @@ export const requestNotificationPermission = async () => {
 export const displayLocalNotification = async (notification, data) => {
   const isAppInForeground = AppState.currentState === AppStateEnum.ACTIVE;
 
-  if (!notification.click_action) {
-    handleNavigationFromData(data);
-    return;
-  }
+  // timebeing commenting this since in iOS this gets triggered automatically
+  // if (isAndroid && !notification.click_action) {
+  //   handleNavigationFromData(data);
+  //   return;
+  // }
   // iOS foreground: show custom in-app banner instead of system notification
   if (isiOS && isAppInForeground) {
     // how in-app notification banner
