@@ -93,7 +93,7 @@ export const updateCourtImageApi = async params => {
 };
 
 export const getLocationByID = async params => {
-  const response = await getData(`${LOCATION_ENDPOINT}/${params}`);
+  const response = await getData(`${LOCATION_ENDPOINT}/getlocationbyid/${params}`);
   return response;
 };
 
