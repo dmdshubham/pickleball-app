@@ -23,11 +23,6 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
     );
   } else {
     const errorMessage = error?.response?.data?.error;
-    console.log(
-      'error?.response?.data?.error',
-      error.response.data.date_removed,
-    );
-
     if (errorMessage === API_ERROR_RESPONSE.FAV_COURT_SERVER_ERROR) {
       ShowGlobalToast(
         API_ERROR_RESPONSE.FAV_COURT_ERROR,
