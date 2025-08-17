@@ -101,7 +101,7 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
         );
         break;
       case 403:
-        if (error?.response?.status && error.response.data.date_removed) {
+        if (error?.response?.status && error?.response?.data?.date_removed) {
           break;
         }
       default:
