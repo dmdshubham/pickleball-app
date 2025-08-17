@@ -97,7 +97,7 @@ const Notifications = () => {
   useEffect(() => {
     fetchrequest(CountInt.count1, CountInt.count25);
     return () => dispatch(clearhandleRequestState());
-  }, [requestData]);
+  }, [requestData, selectedTab]);
   const onRefresh = () => {
     const params = {
       limit: CountInt.count10,
@@ -183,6 +183,8 @@ const Notifications = () => {
 
   const LeftAction = (progress, dragX, id, index) => {
     const ref = swipeableRef.current[index];
+    console.log('ref', ref);
+    ref?.close();
 
     return (
       <Reanimated.View
@@ -192,8 +194,8 @@ const Notifications = () => {
         {selectedTab !== NotificationsType.SAVED && (
           <TouchableOpacity
             onPress={() => {
-              dispatch(saveNotification(id));
               ref?.close();
+              dispatch(saveNotification(id));
             }}
             activeOpacity={Opacity.opacity7}
             style={styles.swipeLeftButton}>
