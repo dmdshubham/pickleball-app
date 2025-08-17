@@ -81,6 +81,7 @@ import ManageInvites from '@screens/BracketBuilder/Invite/ManageInvites';
 import OrganizePlaySetting from '@screens/BracketBuilder/OrganizePlaySetting';
 import ExistEditPlayer from '@screens/BracketBuilder/ExistEditPlayer';
 import SearchUserForBlock from '@screens/BlockedAccounts/SearchUserForBlock';
+import CourtGroupChannelMember from '@screens/Chats/CourtGroupChannelMember';
 
 const AppStack = createStackNavigator();
 
@@ -340,6 +341,10 @@ const AppNavigator = () => {
         name={screens.ORGANIZE_PLAY_SETTING}
         component={OrganizePlaySetting}
       />
+      <AppStack.Screen
+          name={screens.COURT_GROUP_CHANNEL_MEMBER}
+          component={CourtGroupChannelMember}
+        />
     </AppStack.Navigator>
   );
 };
