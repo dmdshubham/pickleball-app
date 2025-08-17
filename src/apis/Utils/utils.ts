@@ -1,5 +1,3 @@
-/* eslint-disable indent */
-/* eslint-disable complexity */
 import { Alert } from 'react-native';
 import { AxiosError } from 'axios';
 
@@ -25,7 +23,6 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
     );
   } else {
     const errorMessage = error?.response?.data?.error;
-
     if (errorMessage === API_ERROR_RESPONSE.FAV_COURT_SERVER_ERROR) {
       ShowGlobalToast(
         API_ERROR_RESPONSE.FAV_COURT_ERROR,
@@ -103,6 +100,10 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
           ToastEnumType.modal,
         );
         break;
+      case 403:
+        if (error?.response?.status && error.response.data.date_removed) {
+          break;
+        }
       default:
         ShowGlobalToast(
           API_ERROR_RESPONSE.DEFAULT_ERROR_MESSAGE,
