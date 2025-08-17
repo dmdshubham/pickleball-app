@@ -15,6 +15,7 @@ import { AppDispatch, RootState } from '@redux/store';
 import {
   joinPickupGame,
   setShowInviteAcceptModal,
+  setShowGuestInviteModal,
   setShowInvitedGameInfo,
 } from '@redux/reducers/bracketsSlice';
 import { createStyles } from './styles';
@@ -23,6 +24,7 @@ import { navigate } from '@utils/navUtils';
 import { BracketBuilderEnum, Status } from '@enums/ENUM';
 import { setPickupGameDetailData } from '@redux/reducers/getPickupGameDetailsSlice';
 import { Timeout } from '@constants/common';
+import GameInviteGuest from '@screens/BracketBuilder/GameInviteGuest';
 
 const HomeFeed = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -34,7 +36,7 @@ const HomeFeed = () => {
   const { clearScheduleData } = useSchedule();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
-  const { showInviteAcceptModal, inviteGameLinkInfo } = useSelector(
+  const { showInviteAcceptModal, showGuestInviteModal, inviteGameLinkInfo } = useSelector(
     (state: RootState) => state.reducer.bracketGame,
   );
   const [showAcceptLoading, setShowAcceptLoading] = useState<boolean>(false);
@@ -44,15 +46,6 @@ const HomeFeed = () => {
     if (!isGuestLogin) {
       getStatus();
       getData(); // get availability
-    } else {
-      setTimeout(() => {
-        navigate(GAME_INVITE_GUEST, {
-          gameId: inviteGameLinkInfo?.gameId,
-          gameDayId: inviteGameLinkInfo?.gameDayId,
-          inviteBy: inviteGameLinkInfo?.inviteBy,
-          inviterName: inviteGameLinkInfo?.inviterName,
-        });
-      }, Timeout.timeout1Sec);
     }
   }, []);
 
@@ -61,6 +54,10 @@ const HomeFeed = () => {
       getUserDetailAPI();
     }
   }, [isFocused]);
+
+  const _handleRegisterClose = useCallback(() => {
+    dispatch(setShowGuestInviteModal(false));
+  }, [dispatch]);
 
   const _handleAcceptInvite = useCallback(() => {
     if (inviteGameLinkInfo) {
@@ -114,6 +111,11 @@ const HomeFeed = () => {
         inviteGameLinkInfo={inviteGameLinkInfo}
         acceptLoading={showAcceptLoading}
       />
+      <GameInviteGuest
+        inviteGameLinkInfo={inviteGameLinkInfo}
+       isVisible={showGuestInviteModal} 
+       onRequestClose={_handleRegisterClose} 
+       />
     </CommonSafeAreaView>
   );
 };

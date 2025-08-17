@@ -27,11 +27,13 @@ import useJoinGameViaLink from './useJoinGameViaLink';
 import { connectByFriendsRequest } from '@redux/reducers/connectByFriendRequestSlice';
 import { ManualFriendInviteLink } from '@screens/UserProfile/reducers/manualFriendInviteLinkSlice';
 import {
+  setShowGuestInviteModal,
   setShowInviteAcceptModal,
   setShowInvitedGameInfo,
 } from '@redux/reducers/bracketsSlice';
 import { useGetPickupGameDetails } from './useGetPickupGameDetails';
 import { Labels } from '@constants/labels';
+import { isGuestUser } from '@utils/authRoles';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -43,7 +45,7 @@ export const useDeepLinkHandler = () => {
   const [isDeepLinkTriggered, setIsDeepLinkTriggered] = useState(false);
   const [secretId, setSecretId] = useState<string | null>(null);
   const { joinPickupGame } = useJoinGameViaLink();
-
+  const isGuestLogin = isGuestUser();
   const extractToken = (url: string): string | null => {
     try {
       const queryString = url.split('?')[CountInt.count1];
@@ -256,7 +258,12 @@ export const useDeepLinkHandler = () => {
           if (gameResp.meta.requestStatus === Status.FULLFILLED) {
             setPickupGameDetailData(gameResp.payload);
             dispatch(setShowInvitedGameInfo(inviteGameInfo));
-            dispatch(setShowInviteAcceptModal(true));
+            if( isGuestLogin) {
+              dispatch(setShowGuestInviteModal(true));
+            }
+            else{
+              dispatch(setShowInviteAcceptModal(true));
+            }
           }
         });
       }

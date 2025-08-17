@@ -33,8 +33,6 @@ export const useAuth = () => {
     setCountryLoading(true);
     dispatch(getCoutryCodeList()).finally(() => setCountryLoading(false));
   };
-  console.log('authData~~~', authData);
-  console.log('error~~~', error);
 
   const ssoLogin = async () => {
     setSSOLoading(true);
