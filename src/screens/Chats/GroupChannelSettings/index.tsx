@@ -8,7 +8,7 @@ import {
   useSendbirdChat,
 } from '@sendbird/uikit-react-native';
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
-import { GROUP_CHANNEL_MEMBERS } from '@constants/screens';
+import { COURT_GROUP_CHANNEL_MEMBER, GROUP_CHANNEL_MEMBERS } from '@constants/screens';
 import GroupInfoComponent from './components/GroupInfoComponent';
 import GroupSettingsMenu from './components/GroupSettingsMenu';
 import Header from '@components/Header';
@@ -36,7 +36,7 @@ const GroupChannelSettings = () => {
       const refreshChannelData = async () => {
         try {
           forceUpdate();
-        } catch (error) {}
+        } catch (error) { }
       };
       refreshChannelData();
     }, [channel]),
@@ -77,9 +77,15 @@ const GroupChannelSettings = () => {
       <GroupSettingsMenu
         onChangeMuteToggle={onChangeMuteToggle}
         onPressMember={() => {
-          navigation.push(GROUP_CHANNEL_MEMBERS, {
-            channelUrl: params.channelUrl,
-          });
+          if (channel?.customType === ChatEnum.court) {
+            navigation.push(COURT_GROUP_CHANNEL_MEMBER, {
+              channelUrl: params.channelUrl,
+            });
+          } else {
+            navigation.push(GROUP_CHANNEL_MEMBERS, {
+              channelUrl: params.channelUrl,
+            });
+          }
         }}
         channel={channel}
       />
@@ -103,11 +109,11 @@ const GroupChannelSettings = () => {
       <GroupChannelSettingsFragment2
         channel={channel}
         onPressHeaderLeft={() => navigation.goBack()}
-        onPressMenuLeaveChannel={() => {}}
-        onPressMenuMembers={() => {}}
-        onPressMenuModeration={() => {}}
-        onPressMenuNotification={() => {}}
-        onPressMenuSearchInChannel={() => {}}
+        onPressMenuLeaveChannel={() => { }}
+        onPressMenuMembers={() => { }}
+        onPressMenuModeration={() => { }}
+        onPressMenuNotification={() => { }}
+        onPressMenuSearchInChannel={() => { }}
       />
     </CommonSafeAreaView>
   );
