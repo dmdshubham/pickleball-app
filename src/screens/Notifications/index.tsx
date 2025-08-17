@@ -183,7 +183,6 @@ const Notifications = () => {
 
   const LeftAction = (progress, dragX, id, index) => {
     const ref = swipeableRef.current[index];
-    console.log('ref', ref);
     ref?.close();
 
     return (
