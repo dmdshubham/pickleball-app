@@ -194,6 +194,11 @@ export const inviteManuallyApi = async (params: InviteManuallyParams[]) => {
   const response = await postData(API_ENDPOINTS.TIERS_MANUAL_INVITE, params);
   return response;
 };
+
+export const inviteGuestApi = async (params: InviteManuallyParams) => {
+  const response = await postData(API_ENDPOINTS.INVITE_MANUAL_GUEST, params);
+  return response;
+};
 export const getGroupMemberListApi = async (params: GroupMemberListParams) => {
   const response = await getData(`${GROUP_ENDPOINT}/${params?.groupId}`);
   return response;

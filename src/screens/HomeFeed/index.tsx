@@ -18,7 +18,7 @@ import {
   setShowInvitedGameInfo,
 } from '@redux/reducers/bracketsSlice';
 import { createStyles } from './styles';
-import { GAME_DETAILS } from '@constants/screens';
+import { GAME_DETAILS, GAME_INVITE_GUEST } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { BracketBuilderEnum, Status } from '@enums/ENUM';
 import { setPickupGameDetailData } from '@redux/reducers/getPickupGameDetailsSlice';
@@ -44,6 +44,15 @@ const HomeFeed = () => {
     if (!isGuestLogin) {
       getStatus();
       getData(); // get availability
+    } else {
+      setTimeout(() => {
+        navigate(GAME_INVITE_GUEST, {
+          gameId: inviteGameLinkInfo?.gameId,
+          gameDayId: inviteGameLinkInfo?.gameDayId,
+          inviteBy: inviteGameLinkInfo?.inviteBy,
+          inviterName: inviteGameLinkInfo?.inviterName,
+        });
+      }, Timeout.timeout1Sec);
     }
   }, []);
 

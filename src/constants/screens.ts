@@ -148,6 +148,7 @@ export const GAME_TIER_EDIT = 'GameTierEdit';
 export const GAME_PLAYER_EDIT = 'GamePlayerEdit';
 export const EXIST_PLAYER_EDIT = 'ExistPlayerEdit';
 export const GAME_INVITE_PLAYER = 'GameInvitePlayer';
+export const GAME_INVITE_GUEST = 'GameInviteGuest';
 export const PENDING_GAME_INVITES = 'PendingGameInvites';
 export const HOSTED_GAMES = 'HostedGames';
 export const THREE_DAY_SCHEDULE = 'ThreeDaySchedule';
