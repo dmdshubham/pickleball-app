@@ -360,6 +360,8 @@ const MyGames = () => {
                   ? setShowInviteAcceptedSheet(true)
                   : setShowPublicInviteAcceptedSheet(true);
                 fetchPickupInvitations(CountInt.count1, CountInt.count10);
+              } else {
+                fetchPickupInvitations(CountInt.count1, CountInt.count10);
               }
             }
           })
@@ -526,9 +528,9 @@ const MyGames = () => {
                   editProfile={true}
                   isChecked={isHosted}
                   setIsChecked={val => {
-                    if(isGuestLogin){
+                    if (isGuestLogin) {
                       ShowGlobalSignUpModal();
-                      return; 
+                      return;
                     }
                     handleHostedGames(val, selectedGameTab);
                     setIsHosted(val);
@@ -572,17 +574,17 @@ const MyGames = () => {
                     organizerName={
                       item?.organizer_first_name
                         ? item?.organizer_first_name +
-                          ' ' +
-                          item.organizer_last_name
+                        ' ' +
+                        item.organizer_last_name
                         : ''
                     }
                     gameLevel={
                       item?.rating_range_from === CountInt.countMinus1 ||
-                      item?.rating_range_to === CountInt.countMinus1
+                        item?.rating_range_to === CountInt.countMinus1
                         ? t('Labels.scramble.any')
                         : item?.rating_range_from +
-                          ' - ' +
-                          item?.rating_range_to
+                        ' - ' +
+                        item?.rating_range_to
                     }
                     players={item?.players_count}
                     age={
@@ -673,7 +675,7 @@ const MyGames = () => {
                   }
                   ratingRange={
                     item?.rating_range_from === CountInt.countMinus1 ||
-                    item?.rating_range_to === CountInt.countMinus1
+                      item?.rating_range_to === CountInt.countMinus1
                       ? t('Labels.scramble.any')
                       : item?.rating_range_from + ' - ' + item?.rating_range_to
                   }
@@ -693,12 +695,12 @@ const MyGames = () => {
                   date={
                     item?.timezone_id
                       ? convertTimezone(
-                          item?.timezone_id,
-                          item?.game_day_start_time,
-                        )
+                        item?.timezone_id,
+                        item?.game_day_start_time,
+                      )
                       : moment(item.game_day_start_time).format(
-                          DateFormat.ddd_MMM_DD_h_MM_A,
-                        )
+                        DateFormat.ddd_MMM_DD_h_MM_A,
+                      )
                   }
                   invitedDate={
                     item?.timezone_id
