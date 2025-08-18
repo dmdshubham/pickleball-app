@@ -14,7 +14,6 @@ import {
   LoaderSize,
   Opacity,
   Percentages,
-  TimeInSeconds,
   Timeout,
   ToastEnumType,
 } from '@constants/common';
@@ -23,14 +22,13 @@ import { useRoute } from '@react-navigation/native';
 import { Labels } from '@constants/labels';
 import { useEffect, useState } from 'react';
 import InputBox from '@screens/HomeFeed/YourProfile/PersonalDetails/InputBox';
-import { regex } from '@utils/commonUtils';
+import { checkValidFieldInvite, regex } from '@utils/commonUtils';
 import globalStyles from '@styles/globalStyles';
 import DynamicRadioButton from '@components/RadioButton';
 import { editUserOptions } from '../../../data/DummyDataList';
 import { CrossIcon } from '@assets/images';
 import InputPhone from '@screens/HomeFeed/YourProfile/PersonalDetails/InputPhone';
 import { CountryCodeListProps } from '@types/common';
-import { isEmailValid } from '@utils/authUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
 import { getGetInvitedList } from '../Invite/ManageInvites/hooks/getGetInvitedList';
@@ -94,76 +92,6 @@ const GameInvitePlayer = () => {
   const { inviteManually, isLoading: loadingInviteManually } =
     getGetInvitedList();
 
-  const checkValidField = () => {
-    const completeAllFields = () => {
-      ShowGlobalToast(
-        'InputFieldError.ENTER_ALL_REQUIRED_FIELDS',
-        ToastEnumType.error,
-        TimeInSeconds.TIME_1000,
-        ToastEnumType.modal,
-      );
-    };
-    if (inputType === 'email') {
-      switch (true) {
-        case firstName?.trim() === '':
-          setFirstNameError('InputFieldError.EMPTY_NAME');
-          completeAllFields();
-          break;
-        case firstName?.length < CountInt.count3:
-          setFirstNameError('InputFieldError.VALID_FIRST_NAME');
-          completeAllFields();
-          break;
-        case lastName?.trim() === '':
-          setLastNameError('InputFieldError.EMPTY_SURNAME');
-          completeAllFields();
-          break;
-        case lastName?.length < CountInt.count3:
-          setLastNameError('InputFieldError.VALID_LAST_NAME');
-          completeAllFields();
-          break;
-        case email?.trim() === '':
-          setEmailError('InputFieldError.EMPTY_EMAIL_ERROR');
-          completeAllFields();
-          break;
-        case !isEmailValid(email):
-          setEmailError('InputFieldError.VALID_EMAIL');
-          completeAllFields();
-          break;
-        default:
-          handleContinue();
-      }
-    } else {
-      switch (true) {
-        case firstName?.trim() === '':
-          setFirstNameError('InputFieldError.EMPTY_NAME');
-          completeAllFields();
-          break;
-        case firstName?.length < CountInt.count3:
-          setFirstNameError('InputFieldError.VALID_FIRST_NAME');
-          completeAllFields();
-          break;
-        case lastName?.trim() === '':
-          setLastNameError('InputFieldError.EMPTY_SURNAME');
-          completeAllFields();
-          break;
-        case lastName?.length < CountInt.count3:
-          setLastNameError('InputFieldError.VALID_LAST_NAME');
-          completeAllFields();
-          break;
-        case phone?.trim() === '':
-          setPhoneError('InputFieldError.EMPTY_PHONE_ERROR');
-          completeAllFields();
-          break;
-        case phone?.length < CountInt.count6:
-          setPhoneError('InputFieldError.VALID_PHONE_ERROR');
-          completeAllFields();
-          break;
-        default:
-          handleContinue();
-      }
-    }
-  };
-
   const {
     gameId,
     heading = Labels.common.tier1,
@@ -175,30 +103,19 @@ const GameInvitePlayer = () => {
   };
 
   const handleContinue = () => {
-    const params: InviteManuallyParams[] = [];
-    if (inputType === 'email') {
-      params?.push({
-        tier_id: tierId,
-        game_id: gameId,
-        first_name: firstName?.trim(),
-        last_name: lastName?.trim(),
-        phone: '',
-        phone_country_id: Number(selectedCountry?.id),
-        email: email?.trim(),
-        source: 'manual',
-      });
-    } else {
-      params?.push({
+    const params: InviteManuallyParams[] = [
+      {
         tier_id: tierId,
         game_id: gameId,
         first_name: firstName?.trim(),
         last_name: lastName?.trim(),
         phone: phone?.trim(),
         phone_country_id: Number(selectedCountry?.id),
-        email: '',
+        email: email?.trim(),
         source: 'manual',
-      });
-    }
+      },
+    ];
+
     inviteManually(params, () => {
       ShowGlobalToast(
         t('Labels.newGroup.inviteManually'),
@@ -308,7 +225,19 @@ const GameInvitePlayer = () => {
         <Button
           activeOpacity={Opacity.opacity7}
           width={Percentages.hundred}
-          onPress={checkValidField}
+          onPress={() =>
+            checkValidFieldInvite({
+              firstName,
+              lastName,
+              email,
+              phone,
+              setFirstNameError,
+              setLastNameError,
+              setEmailError,
+              setPhoneError,
+              handleContinue,
+            })
+          }
           role={ButtonRole.primary}
           style={styles.continueButton}
           title="Buttons.ADD"
