@@ -1,9 +1,8 @@
 import { View } from 'react-native';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
 import Header from '@components/Header';
-import { goBack } from '@utils/navUtils';
+import { navigate } from '@utils/navUtils';
 import Text from '@components/Text';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import {
@@ -34,8 +33,12 @@ import { useAuth } from '@redux/hooks/useAuth';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import GameAcceptButton from '@components/BracketBuilder/UI/Game/GameAcceptButton';
+import ModalView from '@components/ModalView';
+import { ANIMATION_TYPE } from '@constants/enum';
+import { GAME_DETAILS } from '@constants/screens';
+import { BracketBuilderEnum } from '@enums/ENUM';
 
-const GameInviteGuest = () => {
+const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
   const route = useRoute();
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -161,13 +164,6 @@ const GameInviteGuest = () => {
     }
   };
 
-  const { gameId, gameDayId, inviteBy, inviterName } = route.params as {
-    gameId: string;
-    gameDayId: string;
-    inviteBy: string;
-    inviterName: string;
-  };
-
   const handleContinue = () => {
     let params: InviteManuallyParams;
     if (inputType === 'email') {
@@ -188,18 +184,25 @@ const GameInviteGuest = () => {
       };
     }
     inviteGuest(params, () => {
-      ShowGlobalToast(
-        t('Labels.newGroup.inviteManually'),
-        ToastEnumType.success,
-        Durations.High,
-        ToastEnumType.modal,
-      );
-      setTimeout(() => goBack(), Timeout.timeout1Sec);
+      onRequestClose();
+      setTimeout(() => {
+        navigate(GAME_DETAILS, {
+          gameId: inviteGameLinkInfo?.gameId,
+          isOrganizer: false,
+          gameDayId: inviteGameLinkInfo?.gameDayId,
+          routeFrom: BracketBuilderEnum.InviteCard,
+        });
+      }, Timeout.timeout1Sec);
     });
   };
 
   return (
-    <CommonSafeAreaView>
+    <ModalView
+      transparent
+      visible={isVisible}
+      animationType={ANIMATION_TYPE.FADE}
+      style={styles.safeAreaStyles}
+      onRequestClose={onRequestClose}>
       {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
       <Header
         title="Labels.scramble.gameInvitation"
@@ -207,7 +210,7 @@ const GameInviteGuest = () => {
         isShowLeftArrow={false}
         goBack={() => {}}
         rightElement={<CrossIcon color={theme.colors.text} />}
-        onPressRightText={goBack}
+        onPressRightText={onRequestClose}
       />
       <KeyboardAwareScrollView style={styles.conatiner}>
         <View style={styles.parentContainerStyle}>
@@ -215,11 +218,9 @@ const GameInviteGuest = () => {
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontSmall4}
             content={t('Labels.brackets.youAreInvitedByGuest', {
-              gameName:
-                pickupGameData?.pickup_game?.date_time_start || 'Jan 4, 2025',
+              gameName: pickupGameData?.pickup_game?.name,
               gameLocation:
-                pickupGameData?.pickup_game?.location_description ||
-                'Southtown Tennis Center',
+                pickupGameData?.pickup_game?.location_description || '',
             })}
             style={[styles.eventNametext, styles.marginBottomSmall]}
           />
@@ -227,7 +228,10 @@ const GameInviteGuest = () => {
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontSmall4}
             content={t('Labels.brackets.theOrganizerIs', {
-              organizerName: inviterName || 'Organizer Name',
+              organizerName:
+                pickupGameData?.organizer?.organizer_first_name +
+                ' ' +
+                pickupGameData?.organizer?.organizer_last_name,
             })}
             style={[styles.eventNametext, styles.marginBottomSmall]}
           />
@@ -293,7 +297,7 @@ const GameInviteGuest = () => {
         </View>
       </KeyboardAwareScrollView>
       <GameAcceptButton
-        onBackPress={goBack}
+        onBackPress={onRequestClose}
         acceptTitle={'Buttons.SAVE'}
         cancelTitle={'Buttons.CANCEL'}
         customStyle={styles.buttonContainer}
@@ -308,7 +312,7 @@ const GameInviteGuest = () => {
         color={theme.colors.primary}
         visible={loadingInviteManually}
       />
-    </CommonSafeAreaView>
+    </ModalView>
   );
 };
 
