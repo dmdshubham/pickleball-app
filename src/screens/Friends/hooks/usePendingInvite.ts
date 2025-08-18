@@ -20,6 +20,7 @@ export const usePendingInvite = () => {
       const params = { page: currentPage, limit: limit };
       const response = await getPendingInviteApi(params);
       const isFirstPage = currentPage === CountInt.count1;
+      setPage(currentPage);
       if (response?.data) {
         setInvitedList(prevData => ({
           ...response,

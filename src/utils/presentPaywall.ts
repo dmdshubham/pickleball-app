@@ -4,6 +4,8 @@ import Purchases from 'react-native-purchases';
 import RevenueCatUI, { PAYWALL_RESULT } from 'react-native-purchases-ui';
 import { PAYWALL_OFFERINGS, Timeout, ToastEnumType } from '@constants/common';
 import { ShowGlobalToast } from './toastProvider';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 export async function presentPaywall(
   offerings: Offerings | null,
@@ -30,6 +32,9 @@ export async function presentPaywall(
       break;
     case PAYWALL_OFFERINGS.BANNER_ADS:
       selectedOffering = offerings.all?.banner_ads;
+      break;
+    case PAYWALL_OFFERINGS.PLAYOFFS:
+      selectedOffering = offerings.all?.playoffs;
       break;
     case PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES:
       selectedOffering = offerings.all?.annual;
@@ -129,6 +134,7 @@ export const manageSubscriptions = async () => {
 
 export const getActiveEntitlements = async (): Promise<string[]> => {
   const customerInfo = await Purchases.getCustomerInfo();
+  console.log('Active entitlements:', customerInfo);
   return customerInfo.activeSubscriptions ?? [];
 };
 
@@ -147,5 +153,59 @@ export const checkSubscriptionStatus = async () => {
     return isCancelled;
   } else {
     return false;
+  }
+};
+
+export const handlePurchase = async (
+  selectedPackage: Purchases.Package,
+  propProductId?: string,
+) => {
+  if (!selectedPackage) throw new Error('No package selected.');
+
+  try {
+    // Wait for a short period to allow the UI to show the loader
+    await new Promise(resolve => setTimeout(resolve, Timeout.timeout100));
+
+    let currentProductId = propProductId || (await getCurrentProductId());
+    let upgradeInfo;
+
+    if (
+      currentProductId &&
+      currentProductId !== selectedPackage.product.identifier
+    ) {
+      upgradeInfo = {
+        oldSku: currentProductId,
+      };
+    }
+
+    // Purchase the package and return the result
+    const purchaseResult = await Purchases.purchasePackage(
+      selectedPackage,
+      upgradeInfo,
+    );
+
+    return purchaseResult;
+  } catch (e: any) {
+    if (e.code === Purchases.PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) {
+      // User canceled the purchase
+      // don't treat it as a critical error.
+      throw e;
+    }
+    // For any other error, loging it in the sentry
+    sentryCaptureException(e, sentryEvents.PURCHASE_FAILED);
+    throw e;
+  }
+};
+
+
+export const getCurrentProductId = async (): Promise<string | undefined> => {
+  try {
+    const customerInfo = await Purchases.getCustomerInfo();
+    const activeEntitlements = customerInfo.entitlements.active;
+    const firstEntitlement = Object.values(activeEntitlements)?.[0];
+    return firstEntitlement?.productIdentifier;
+  } catch (e) {
+    sentryCaptureException(e, sentryEvents.PURCHASE_FAILED);
+    return undefined;
   }
 };

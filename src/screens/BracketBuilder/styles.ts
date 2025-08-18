@@ -858,7 +858,7 @@ export const createEditableScoreCardStyles = (
     byePlayerRowContainer: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
-      marginVertical: Spacing.small4,
+      marginTop: Spacing.small4,
     },
     byePlayerSerialText: {
       width: Percentages.percent7,
@@ -882,7 +882,6 @@ export const createPlayerSearchModalStyles = (
     },
     inputContainer: {
       width: Percentages.percent80,
-      height: Height.height30,
     },
     userInfoContainer: {
       gap: Flex.flex1,
@@ -929,7 +928,7 @@ export const createPlayerSearchModalStyles = (
     },
     safeAreaStyles: {
       flex: Flex.flex1,
-      paddingHorizontal: Spacing.small4,
+      marginBottom: Spacing.small4,
     },
     headerTitle: {
       fontFamily: Fonts.workSansMedium,
@@ -948,7 +947,6 @@ export const createPlayerSearchModalStyles = (
     searchInput: {
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.interRegular,
-      paddingVertical: Spacing.xxSmall,
       color: theme.colors.text,
     },
     emptyListContainer: {
@@ -1032,7 +1030,7 @@ export const createPlayerSearchModalStyles = (
       borderColor: theme.colors.borderLine,
       height: Spacing.xxxLarge3,
       alignItems: Alignment.center,
-      marginTop: Spacing.large3,
+      marginTop: Spacing.small3,
       marginBottom: Spacing.medium4,
     },
     itemSeparatorStyle: {
@@ -1042,6 +1040,15 @@ export const createPlayerSearchModalStyles = (
     },
     flexFull: {
       flex: Flex.flex1,
+    },
+    continueButtonWrapper: {
+      width: Percentages.hundred,
+      alignSelf: Alignment.center,
+      justifyContent: Alignment.center,
+    },
+    continueButton: {
+      height: rh(Spacing.large2),
+      marginBottom: rh(Spacing.medium3),
     },
   });
 
@@ -1289,7 +1296,7 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   completeButtonStyle: {
     position: Position.absolute,
-    bottom: Spacing.small5,
+    bottom: Spacing.large2,
     alignSelf: Alignment.center,
   },
   pointsListStyle: {

@@ -19,7 +19,7 @@ import { DarkTheme } from '@react-navigation/native';
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     container: {
-      backgroundColor: theme.colors.courtCardBG,
+      backgroundColor: theme.colors.background,
       flexGrow: 1,
     },
     headerContainer: {

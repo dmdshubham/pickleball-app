@@ -15,17 +15,14 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
   if (error?.message === API_ERROR_RESPONSE.NO_INTERNET_CONNECTION) {
     return Promise.reject(error);
   }
-
   if (!error?.response) {
     ShowGlobalToast(
       API_ERROR_RESPONSE.SERVER_ERROR,
       ToastEnumType.error,
-      Timeout.timeout3Sec,
-      ToastEnumType.modal,
+      Timeout.timeout10Sec,
     );
   } else {
     const errorMessage = error?.response?.data?.error;
-
     if (errorMessage === API_ERROR_RESPONSE.FAV_COURT_SERVER_ERROR) {
       ShowGlobalToast(
         API_ERROR_RESPONSE.FAV_COURT_ERROR,
@@ -103,6 +100,10 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
           ToastEnumType.modal,
         );
         break;
+      case 403:
+        if (error?.response?.status && error?.response?.data?.date_removed) {
+          break;
+        }
       default:
         ShowGlobalToast(
           API_ERROR_RESPONSE.DEFAULT_ERROR_MESSAGE,

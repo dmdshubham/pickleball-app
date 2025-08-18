@@ -132,6 +132,17 @@ export interface GroupFriendParams {
   friend: MyGroupFriendProps;
 }
 
+export interface InviteManuallyParams {
+  game_id?: number | string;
+  tier_id?: number | string;
+  first_name?: string;
+  last_name?: string;
+  phone?: number | string;
+  phone_country_id?: number | string;
+  email?: string;
+  source?: 'phone' | 'manual';
+}
+
 export interface ScheduleListParams {
   page: number;
   limit: number;
@@ -141,7 +152,7 @@ export interface InvitedListParams {
   page: number;
   limit: number;
   id?: number | string;
-  gameId?: string;
+  gameId?: string | number;
 }
 export interface GroupMemberListParams {
   groupId: number | string;
@@ -171,6 +182,8 @@ export interface TinyUrlApiParams {
 export interface GetNotificationListProps {
   page: Number;
   limit: Number;
+  is_saved: boolean;
+  status: string;
 }
 export interface NotificationPreferenceProps {
   chats?: boolean;

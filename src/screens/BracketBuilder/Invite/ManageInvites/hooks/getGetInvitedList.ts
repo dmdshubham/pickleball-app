@@ -1,7 +1,12 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { InvitedListParams } from '@apis/Types';
+import { InvitedListParams, InviteManuallyParams } from '@apis/Types';
 import { AppDispatch, RootState } from '@redux/store';
-import { clearInvitedList, getInvitedList } from '../reducers/invitedListSlice';
+import {
+  clearInvitedList,
+  getInvitedList,
+  inviteManuallyAction,
+  inviteGuestAction,
+} from '../reducers/invitedListSlice';
 import { useState } from 'react';
 
 export const getGetInvitedList = () => {
@@ -21,10 +26,41 @@ export const getGetInvitedList = () => {
     dispatch(getInvitedList(params)).finally(() => setIsLoading(false));
   };
 
+  const inviteManually = (
+    params: InviteManuallyParams[],
+    callback = () => {},
+  ) => {
+    setIsLoading(true);
+    dispatch(inviteManuallyAction(params))
+      .then(res => {
+        if (!res?.error) {
+          callback();
+        }
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  };
+
+  const inviteGuest = (params: InviteManuallyParams, callback = () => {}) => {
+    setIsLoading(true);
+    dispatch(inviteGuestAction(params))
+      .then(res => {
+        if (!res?.error) {
+          callback();
+        }
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  };
+
   return {
     ...invited,
     loadInvited,
     clearInvitedData,
+    inviteManually,
+    inviteGuest,
     isLoading,
   };
 };

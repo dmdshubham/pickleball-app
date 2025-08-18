@@ -1,48 +1,53 @@
-import { ScrollView, TouchableOpacity, View } from 'react-native';
-import { createStyles } from './styles';
-import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
 import { useEffect } from 'react';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
+import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
+import { useIsFocused } from '@react-navigation/native';
+import { t } from 'i18next';
+
+import AddBirthday from '@screens/PersonalInfo/AddBirthday';
+import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
+import Button from '@components/Button';
+import CheckBox from './PersonalDetails/checkBox';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import CustomeDropDown from '@components/CustomeDropDown';
+import Header from '@components/Header';
+import InputBox from './PersonalDetails/InputBox';
+import InputPhone from './PersonalDetails/InputPhone';
+import KeyboardAvoidView from '@components/KeyboardAvoidingView';
+import Text from '@components/Text';
+import ToggleSwitch from '@components/ToggleSwitch';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+
+import { useSetTextData } from './hooks/useSetTextData';
+import { useTheme } from '@styles/theme/ThemeProvider';
+
+import { checkValidField, regex } from '@utils/commonUtils';
+import { goBack } from '@utils/navUtils';
+import { getCustomizeTxt, ShowGlobalToast } from '@utils/toastProvider';
+
 import {
   ButtonRole,
   Color,
   CountInt,
-  Dimension,
   Durations,
   GenderList,
   GenderPrefix,
-  PAYWALL_OFFERINGS,
   Spacing,
   ToastEnumType,
 } from '@constants/common';
-import { checkValidField, regex } from '@utils/commonUtils';
-import Header from '@components/Header';
-import Button from '@components/Button';
-import { goBack } from '@utils/navUtils';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
-import KeyboardAvoidView from '@components/KeyboardAvoidingView';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import Text from '@components/Text';
-import { commonStyles } from '@styles/globalStyles';
-import AddBirthday from '@screens/PersonalInfo/AddBirthday';
-import CheckBox from './PersonalDetails/checkBox';
-import InputPhone from './PersonalDetails/InputPhone';
-import InputBox from './PersonalDetails/InputBox';
-import CopyYellow from '@assets/images/copyYellow';
-import { SuffixList } from '../../../data/DummyDataList';
-import { useSetTextData } from './hooks/useSetTextData';
-import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
-import { getCustomizeTxt, ShowGlobalToast } from '@utils/toastProvider';
-import { t } from 'i18next';
-import { usePaywall } from '@hooks/usePaywall';
-import { includes } from 'lodash';
-import CustomeDropDown from '@components/CustomeDropDown';
-import { useIsFocused } from '@react-navigation/native';
 import { DROP_DOWN_POSITIONS } from '@constants/enum';
-import InfoCircle from '@assets/images/info-circle';
 import { Labels } from '@constants/labels';
-import ToggleSwitch from '@components/ToggleSwitch';
-import { useTheme } from '@styles/theme/ThemeProvider';
-import { isiOS } from '@constants/platform';
+
+import { SuffixList } from '../../../data/DummyDataList';
+
+import { createStyles } from './styles';
+import { commonStyles } from '@styles/globalStyles';
+
+import CopyYellow from '@assets/images/copyYellow';
+import InfoCircle from '@assets/images/info-circle';
+
+import { includes } from 'lodash';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const YourProfile = () => {
   const isFocused = useIsFocused();
@@ -107,7 +112,6 @@ const YourProfile = () => {
     setDOB,
     setName,
     setSurname,
-    countryCode,
     selectedCountry,
     setSelectedCountry,
     setemailError,
@@ -158,7 +162,7 @@ const YourProfile = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
-  const { triggerPaywall, isSubscribed } = usePaywall();
+  const insets = useSafeAreaInsets();
 
   const openPaywall = async (
     val: boolean,
@@ -206,15 +210,11 @@ const YourProfile = () => {
   }, [userData]);
 
   const getCallingCode = () => {
-    return selectedCountry?.split(' ')[1];
+    return selectedCountry?.international_country_calling_code;
   };
 
   const getCallingId = () => {
-    const matchedCode = countryCode?.find(
-      code => selectedCountry === code?.value,
-    );
-
-    return matchedCode?.id;
+    return Number(selectedCountry?.id);
   };
 
   const updateUserDetails = () => {
@@ -397,7 +397,7 @@ const YourProfile = () => {
               />
               <View style={globalStyles.marginBottom18} />
               <InputBox
-                value={nameVal.replace(regex.removeSpaces, '')}
+                value={nameVal?.replace(regex.removeSpaces, '')}
                 onChangeText={value =>
                   handleOnChange('Labels.onboarding.firstName', value)
                 }
@@ -409,7 +409,7 @@ const YourProfile = () => {
               <View style={globalStyles.marginBottom18} />
 
               <InputBox
-                value={middleName.replace(regex.removeSpaces, '')}
+                value={middleName?.replace(regex.removeSpaces, '')}
                 onChangeText={value =>
                   handleOnChange('Labels.onboarding.middleName', value)
                 }
@@ -421,7 +421,7 @@ const YourProfile = () => {
               <View style={globalStyles.marginBottom18} />
 
               <InputBox
-                value={surNameVal.replace(regex.removeSpaces, '')}
+                value={surNameVal?.replace(regex.removeSpaces, '')}
                 onChangeText={value =>
                   handleOnChange('Labels.onboarding.lastName', value)
                 }
@@ -476,7 +476,6 @@ const YourProfile = () => {
                   setPhoneNumberError('');
                   setPhoneNumberVal(phone);
                 }}
-                countryCode={countryCode}
                 setSelectedCountry={setSelectedCountry}
                 error={phoneNumberError}
               />
@@ -790,7 +789,7 @@ const YourProfile = () => {
             <View style={styles.marginBottom90} />
           </ScrollView>
         </KeyboardAvoidView>
-        <View style={styles.bottomView}>
+        <View style={[styles.bottomView, { bottom: insets.bottom }]}>
           <View style={styles.saveStyle}>
             <Button
               title={'Buttons.SAVE'}

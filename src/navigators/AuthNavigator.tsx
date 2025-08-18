@@ -13,6 +13,7 @@ import ResetPassword from '@screens/ResetPassword';
 import ResetPasswordEmailLink from '@screens/ResetPasswordEmailLink';
 import NewPassword from '@screens/NewPassword';
 import ResetPasswordSuccess from '@screens/ResetPasswordSuccess';
+import DeletedAccount from '@screens/Authentication/DeletedAccount';
 
 const AuthStack = createStackNavigator();
 
@@ -53,6 +54,10 @@ const AuthNavigator = () => {
       <AuthStack.Screen
         name={screens.RESET_PASSWORD_SUCCESS}
         component={ResetPasswordSuccess}
+      />
+      <AuthStack.Screen
+        name={screens.DELETED_ACCOUNT}
+        component={DeletedAccount}
       />
     </AuthStack.Navigator>
   );

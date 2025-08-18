@@ -51,14 +51,14 @@ const TopBar = ({
   useEffect(() => {
     setDuprSingles(
       fixUserDuprRating(
-        userData?.dupr_id
+        userData?.dupr_singles
           ? userData?.dupr_singles
           : userData?.self_skill_singles?.title,
       ),
     );
     setDuprDoubles(
       fixUserDuprRating(
-        userData?.dupr_id
+        userData?.dupr_doubles
           ? userData?.dupr_doubles
           : userData?.self_skill_doubles?.title,
       ),

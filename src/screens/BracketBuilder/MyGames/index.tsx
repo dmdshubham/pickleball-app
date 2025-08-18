@@ -82,6 +82,7 @@ import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLooku
 import CheckBox from '@screens/HomeFeed/YourProfile/PersonalDetails/checkBox';
 import NoGameComponent from '@components/NoGameComponent';
 import { NoPendingGames, NoScheduledGame } from '@assets/images';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 interface GameDayItemProps {
   uuid: string;
@@ -205,6 +206,7 @@ const MyGames = () => {
       deleteGameResponse,
       duplicateGameResponse,
       selectedGameTab,
+      isHosted,
     ]),
   );
 
@@ -336,7 +338,7 @@ const MyGames = () => {
             status: status,
             player_id: userData?.uuid,
             game_day_id: item?.game_day_id,
-            is_game_day_invite: item.is_game_day_invite,
+            is_game_day_invite: item?.is_game_day_invite,
           }),
         )
           .then(res => {
@@ -517,13 +519,17 @@ const MyGames = () => {
           ) : null}
 
           {selectedTab === BracketBuilderEnum.MY_GAMES ? (
-            <View>
+            <View style={styles.flex1}>
               <View style={styles.checkBox}>
                 <CheckBox
                   content={'Labels.scramble.showOnlyHostedGames'}
                   editProfile={true}
                   isChecked={isHosted}
                   setIsChecked={val => {
+                    if(isGuestLogin){
+                      ShowGlobalSignUpModal();
+                      return; 
+                    }
                     handleHostedGames(val, selectedGameTab);
                     setIsHosted(val);
                   }}
@@ -592,7 +598,9 @@ const MyGames = () => {
                     )}
                     date={convertTimezone(
                       item?.timezone_id,
-                      item?.upcoming_game_days?.[0]?.start_time,
+                      item?.upcoming_game_days?.[CountInt.count0]?.start_time
+                        ? item?.upcoming_game_days?.[CountInt.count0]?.start_time
+                        : item?.past_game_days?.[CountInt.count0]?.start_time,
                     )}
                     gameStatus={
                       item?.upcoming_game_days?.[CountInt.count0]?.status
@@ -652,7 +660,7 @@ const MyGames = () => {
                   refreshing={refreshing}
                   onRefresh={onRefresh}
                   tintColor={theme.colors.primary}
-                  colors={theme.colors.primary}
+                  colors={[theme.colors.primary]}
                 />
               }
               renderItem={({ item }) => (

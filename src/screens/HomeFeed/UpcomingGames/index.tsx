@@ -1,9 +1,5 @@
-import React, { useState } from 'react';
-import { View } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedScrollHandler,
-} from 'react-native-reanimated';
+import React from 'react';
+import { FlatList, View } from 'react-native';
 import GameItem from './GameItem/GameItem';
 import globalStyles from '@styles/globalStyles';
 import { CountInt, HOME_CARD_WIDTH } from '@constants/common';
@@ -21,15 +17,6 @@ export const CARD_WIDTH = HOME_CARD_WIDTH + SEPARATOR_WIDTH;
 
 const GameList: React.FC = () => {
   const { pickupUpcomingGameData, loading } = useUpcomingGame();
-  const scrollX = useSharedValue(0);
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const handleScroll = useAnimatedScrollHandler({
-    onScroll: event => {
-      scrollX.value = event.contentOffset.x;
-    },
-  });
-
   const onShowAllPress = () => {
     navigate(screen.SCHEDULE);
   };
@@ -44,16 +31,10 @@ const GameList: React.FC = () => {
           pickupUpcomingGameData?.data?.length > CountInt.count0
         }
       />
-      <Animated.FlatList
+      <FlatList
         data={pickupUpcomingGameData?.data ?? []}
         horizontal
-        scrollEnabled={pickupUpcomingGameData?.data?.length > CountInt.count1}
         showsHorizontalScrollIndicator={false}
-        pagingEnabled
-        bounces={false}
-        snapToInterval={CARD_WIDTH}
-        snapToAlignment="start"
-        decelerationRate="fast"
         contentContainerStyle={styles.contentContainer}
         ListEmptyComponent={
           loading ? null : (
@@ -63,13 +44,6 @@ const GameList: React.FC = () => {
             />
           )
         }
-        onScroll={handleScroll}
-        onMomentumScrollEnd={event => {
-          const newIndex = Math.round(
-            event.nativeEvent.contentOffset.x / CARD_WIDTH,
-          );
-          setActiveIndex(newIndex);
-        }}
         renderItem={({ item, index }) => <GameItem {...item} />}
         keyExtractor={(item, index) => index.toString()}
       />

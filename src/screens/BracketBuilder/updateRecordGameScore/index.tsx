@@ -141,9 +141,11 @@ const UpdateRecordGameScore = () => {
       if (teamA === CountInt.count0 && teamB === CountInt.count0) return false;
 
       if (win_difference === CountInt.count1) {
+        if (teamA === teamB) return false;
         if (winningScore !== max_score) return true;
         if (scoreDiff < CountInt.count1) return true;
       } else {
+        if (teamA === teamB) return false;
         if (scoreDiff < win_difference) return true;
         if (teamA > max_score && scoreDiff > win_difference) return true;
         if (teamB > max_score && scoreDiff > win_difference) return true;
@@ -235,27 +237,28 @@ const UpdateRecordGameScore = () => {
                   onScoreChange={score => setMatchScores(score)}
                   showScoreFormat
                   matchResults={result => setResults(result)}
+                  teamOneScoreAutoFocus
                 />
-              </View>
-              <View style={styles.buttonRowWrapper}>
-                <Button
-                  onPress={goBack}
-                  activeOpacity={Opacity.opacity7}
-                  width={Percentages.percent48}
-                  role={ButtonRole.transparentContainerYellow}
-                  title="Buttons.CANCEL"
-                  color={theme.colors.text}
-                />
-                <Button
-                  disabled={isButtonDisabled}
-                  onPress={_handleSaveButton}
-                  activeOpacity={Opacity.opacity7}
-                  role={
-                    isButtonDisabled ? ButtonRole.default : ButtonRole.primary
-                  }
-                  width={Percentages.percent48}
-                  title="Buttons.SAVE"
-                />
+                <View style={styles.buttonRowWrapper}>
+                  <Button
+                    onPress={goBack}
+                    activeOpacity={Opacity.opacity7}
+                    width={Percentages.percent48}
+                    role={ButtonRole.transparentContainerYellow}
+                    title="Buttons.CANCEL"
+                    color={theme.colors.text}
+                  />
+                  <Button
+                    disabled={isButtonDisabled}
+                    onPress={_handleSaveButton}
+                    activeOpacity={Opacity.opacity7}
+                    role={
+                      isButtonDisabled ? ButtonRole.default : ButtonRole.primary
+                    }
+                    width={Percentages.percent48}
+                    title="Buttons.SAVE"
+                  />
+                </View>
               </View>
               <CommonAlertModal
                 showBlurBackground

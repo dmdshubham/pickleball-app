@@ -264,7 +264,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
   }, [data]);
 
   const handleCheckBoxToggle = (uuid: string) => {
-    setIsChanged(false);
+    setIsChanged(true);
     setSelectedPlayers(
       prev =>
         prev.includes(uuid)
@@ -383,10 +383,11 @@ const InvitePlayers: React.FC<InviteProps> = ({
           />
         </View>
       </View>
-      <View style={friendListStyles.enableBtnContainer}>
+      <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
           title={Buttons.SAVE}
+          style={friendListStyles.continueButton}
           role={ButtonRole.primary}
           onPress={() => saveInvitePlayer()}
           titleStyle={friendListStyles.textColor}

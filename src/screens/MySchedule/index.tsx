@@ -34,6 +34,11 @@ import {
 } from '@redux/reducers/bottomTabActionSlice';
 import moment from 'moment';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import RefreshIcon from '@assets/images/refreshIcon';
+import TouchableOpacity from '@components/Touchable';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
@@ -67,6 +72,8 @@ const MyScheduleScreen = () => {
     (state: RootState) => state.reducer.bottomTabActions,
   );
 
+  const insets = useSafeAreaInsets();
+  const tabbarHeight = useBottomTabBarHeight();
   const hasScrolled = useRef(false);
   const isDetailsOpen = useRef(false);
   const today = new Date();
@@ -121,9 +128,31 @@ const MyScheduleScreen = () => {
   };
 
   const showLoaderToLoad = () =>
-    loading ? (
+    loading && data?.length > COUNT_ZERO ? (
       <ActivityIndicator size={LoaderSize.Large} color={theme.colors.primary} />
-    ) : null;
+    ) : (
+      <TouchableOpacity
+        onPress={() => {
+          clearScheduleData();
+          hasScrolled.current = false;
+          isDetailsOpen.current = false;
+          setTimeout(
+            () =>
+              loadSchedule({
+                page: COUNT_ONE,
+                limit: PAGE_LIMIT,
+                view: COUNT_TWO,
+              }),
+            Timeout.timeout1Sec,
+          );
+        }}>
+        <RefreshIcon
+          color={theme.colors.primary}
+          height={CountInt.count24}
+          width={CountInt.count24}
+        />
+      </TouchableOpacity>
+    );
 
   const sections = useMemo(() => {
     return data?.map(section => ({
@@ -297,14 +326,29 @@ const MyScheduleScreen = () => {
           sections={sections}
           extraData={data}
           style={EventTourneyStyles.container}
-          contentContainerStyle={styles.contentContainerStyle}
+          contentContainerStyle={[
+            styles.contentContainerStyle,
+            {
+              paddingBottom: insets.bottom + tabbarHeight,
+            },
+          ]}
           ItemSeparatorComponent={() => <View style={styles.separatorView} />}
           keyExtractor={(item, index) =>
             `${item?.game_id}-${item?.game_day_id}-${item.format_id}-${index}`
           }
           renderItem={renderScheduleItem}
           ListEmptyComponent={() =>
-            loading ? null : (
+            loading ? (
+              <View style={EventTourneyStyles.container}>
+                <ActivityIndicatorComponent
+                  size={LoaderSize.Large}
+                  visible
+                  withModal={false}
+                  style={EventTourneyStyles.loaderStyle}
+                  color={theme.colors.loaderColor}
+                />
+              </View>
+            ) : (
               <NoDataComponent noDataText={'Labels.homeFeed.NoGamesRightNow'} />
             )
           }

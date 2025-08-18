@@ -108,9 +108,9 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { ScanQrResponseTypes } from '../../types/common';
 import * as screens from '@constants/screens';
-import { useTinyUrl } from '@redux/hooks/useTinyUrl';
+import { useMyProfileLink } from './hooks/useProfileShareUrl';
 import globalStyles from '@styles/globalStyles';
-import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
+import { clearProfileLink } from './reducers/generateMyProfileLinkSlice';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 const UserProfile = ({}) => {
@@ -151,7 +151,7 @@ const UserProfile = ({}) => {
   const [successJoinGameContent, setSuccessJoinGameContent] =
     useState<string>('');
   const [joinedGameResponse, setJoinedGameResponse] = useState();
-  const { generateTinyUrl, shareUrl } = useTinyUrl();
+  const { getMyProfileLink, shareProfileUrl } = useMyProfileLink();
   const { customerInfo } = useRevenueCatHook();
   const activeSubscriptions = customerInfo?.activeSubscriptions || [];
   const isSubscribed = activeSubscriptions.length > 0;
@@ -227,20 +227,17 @@ const UserProfile = ({}) => {
   }, [isFocused, userId]);
 
   useEffect(() => {
-    if (shareUrl && isFocused) {
+    if (shareProfileUrl && isFocused) {
       setShareModal(true);
     }
-  }, [shareUrl]);
+  }, [shareProfileUrl]);
 
   const onPressShare = async () => {
-    generateTinyUrl({
-      url: `${UserProfileLink}${userId}`,
-      expire: ExpireLinkInTwoDays,
-    });
+    getMyProfileLink()
   };
 
   const onCloseShare = () => {
-    dispatch(clearShareUrl());
+    dispatch(clearProfileLink());
   };
 
   const onPressBlockedAccount = () => {
@@ -642,7 +639,7 @@ const UserProfile = ({}) => {
         <ShareLinkModal
           isSheetVisible={shareModal}
           setSheetVisible={setShareModal}
-          link={shareUrl}
+          link={shareProfileUrl}
           shareMessage={`${t('ShareTexts.myProfileShare', { userName: data?.first_name + ' ' + data?.last_name })}`}
           title={Labels.contacts.shareYourProfile}
           onCloseShare={onCloseShare}

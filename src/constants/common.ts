@@ -120,6 +120,8 @@ export enum Color {
   greenPrimary = '#17B26A',
   transparentBG = '#1C13334D',
   lightPink = '#EE46BC',
+  lightGreen = '#DAEAE3',
+  lightRed = '#F5DDDA',
 }
 
 export enum POSITION {
@@ -742,6 +744,8 @@ export enum SliceNames {
   stateAndCountry = 'stateAndCountry',
   friendList = 'friendList',
   invitedList = 'invitedList',
+  inviteManually = 'inviteManually',
+  inviteGuest = 'inviteGuest',
   tierGroupList = 'tierGroupList',
   pendingInviteList = 'pendingInviteList',
   pendingRequestList = 'pendingRequestList',
@@ -772,6 +776,11 @@ export enum SliceNames {
   getInvitePlayerAndGroup = 'getInvitePlayerAndGroup',
   intiveTier1Slice = 'intiveTier1Slice',
   getFrequentFriendList = 'getFrequentFriendList',
+  manualFriendInviteLink = 'manualFriendInviteLink',
+  generateMyProfileLink = 'generateMyProfileLink',
+  saveNotification = 'saveNotification',
+  deleteNotification = 'deleteNotification',
+  readNotification = 'readNotification',
 }
 
 export enum GameType {
@@ -921,6 +930,7 @@ export enum ChatEnum {
   oparator = 'operator',
   games = 'games',
   mute = 'mute',
+  unmute = 'unmute',
   default = 'default',
 }
 
@@ -985,6 +995,7 @@ export const CountInt = {
   count28: 28,
   count48: 48,
   count60: 60,
+  count80: 80,
   count91: 91,
   count100: 100,
   count133: 133,
@@ -1037,6 +1048,7 @@ export const PointValue = {
   point5: 0.5,
   point8: 0.8,
   point9: 0.9,
+  point11_5: 11.5,
 };
 export enum UnitOfTime {
   day = 'day',

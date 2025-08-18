@@ -4,26 +4,39 @@ import {
   ButtonRole,
   Color,
   DateFormat,
+  Durations,
   Fonts,
   FontSizes,
   Opacity,
-  Percentages,
   Spacing,
 } from '@constants/common';
 import { createStyles } from '../styles';
 import moment from 'moment-timezone';
-import { NotificationsType } from '@enums/ENUM';
+import { BracketBuilderEnum, NotificationTypes } from '@enums/ENUM';
 import Button from '@components/Button';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import ReminderNotiIcon from '@assets/images/reminderNotiIcon';
+import UpdateLocationNotiIcon from '@assets/images/updateLocationNotiIcon';
+import CancelNotiIcon from '@assets/images/cancelNotiIcon';
+import { DefaultUserImg } from '@assets/images';
+import { useDispatch } from 'react-redux';
+import {
+  clearhandleRequestState,
+  handleRequest,
+} from '@screens/UserProfile/reducers/handleRequestSlice';
+import { navigate } from '@utils/navUtils';
+import { FRIENDS, GAME_DETAILS, MY_GAMES, USER_PROFILE_NAVIGATOR } from '@constants/screens';
+import Ball from '@assets/images/ball';
 
 interface NotificationTileProps {
   title: string;
   date: string;
   userImage: string;
-  type: string;
+  type: number;
   isOpened: boolean;
   onPressNotification: () => void;
 }
+
 const NotificationTile = ({
   title,
   date,
@@ -31,53 +44,192 @@ const NotificationTile = ({
   type,
   isOpened,
   onPressNotification,
+  location,
+  uuid,
+  userName,
+  parsedMetadata,
+  isPendingRequest
 }: NotificationTileProps) => {
   const deviceTimezone = moment.tz.guess();
+
   const { theme } = useTheme();
+  const dispatch = useDispatch();
   const styles = createStyles(theme);
+
+  const getNotificationIcon = (type: number) => {
+    switch (type) {
+      case NotificationTypes.GAME_REMINDER_NOTIFICATION:
+        return <ReminderNotiIcon />;
+      case NotificationTypes.GAME_TIME_LOCATION_UPDATE_NOTIFICATION:
+        return <UpdateLocationNotiIcon />;
+      case NotificationTypes.GAME_DELETE_NOTIFICATION:
+        return <CancelNotiIcon />;
+      case NotificationTypes.FRIEND_INVITATION_ACCEPTED_NOTIFICATION:
+      case NotificationTypes.FRIEND_INVITATION_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_NOTIFICATION:
+        return (
+          <Image
+            style={styles.imageStyle}
+            source={{ uri: userImage }}
+            defaultSource={DefaultUserImg}
+          />
+        );
+        case NotificationTypes.MATCH_RESULT_UPDATE_NOTIFICATION:
+          return <Ball/>
+      default:
+        return <DefaultUserImg />;
+    }
+  };
+  const getTitle = (type: number) => {
+    switch (type) {
+      case NotificationTypes.GAME_REMINDER_NOTIFICATION:
+        return 'Labels.notification.reminder' + title;
+      case NotificationTypes.GAME_TIME_LOCATION_UPDATE_NOTIFICATION:
+        return 'Labels.notification.updatedLocation' + title;
+      case NotificationTypes.GAME_DELETE_NOTIFICATION:
+        return title;
+      case NotificationTypes.FRIEND_INVITATION_NOTIFICATION:
+        return 'You have a new Friend request from ' + userName;
+      case NotificationTypes.FRIEND_INVITATION_ACCEPTED_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_NOTIFICATION:
+        return title;
+
+      default:
+        return title;
+    }
+  };
+
+  const confirmFriendRequest = () => {
+    const params = {
+      friend_user_id: uuid,
+      approve: true,
+    };
+    setTimeout(() => {
+      dispatch(clearhandleRequestState());
+      dispatch(handleRequest(params));
+      onPressNotification()
+    }, Durations.Low);
+  };
+  const handleDeclineRequest = () => {
+    const params = {
+      friend_user_id: uuid,
+      approve: false,
+    };
+    setTimeout(() => {
+      dispatch(clearhandleRequestState());
+      dispatch(handleRequest(params));
+      onPressNotification()
+    }, Durations.Low);
+  };
+
+  const getType = () => {
+    switch (type) {
+      case NotificationTypes.GAME_REMINDER_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
+      case NotificationTypes.GAME_TIME_LOCATION_UPDATE_NOTIFICATION:
+        navigate(GAME_DETAILS, {
+          gameId: parsedMetadata?.game_id,
+          isOrganizer: parsedMetadata?.is_organizer,
+          gameDayId: parsedMetadata?.game_day_id,
+          categoryId: parsedMetadata?.category_id,
+        });
+        break;
+      case NotificationTypes.GAME_DELETE_NOTIFICATION:
+        break;
+      case NotificationTypes.GAME_INVITATION_NOTIFICATION:
+        navigate(MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+        break;
+    }
+  };
 
   return (
     <TouchableOpacity
       activeOpacity={Opacity.opacity8}
-      onPress={onPressNotification}>
+      onPress={() => {
+        getType();
+        if(type === NotificationTypes.FRIEND_INVITATION_NOTIFICATION){
+
+        
+          navigate(USER_PROFILE_NAVIGATOR,{screen: FRIENDS})
+      }
+        setTimeout(() => {
+          onPressNotification();
+        }, 100);
+      }}>
       <View
         style={[
           styles.notificationTileContainer,
           !isOpened ? styles.backgroundColor : { backgroundColor: Color.white },
         ]}>
-        <View style={styles.userImageStyle}>
-          <Image style={styles.imageStyle} source={{ uri: userImage }} />
-        </View>
+        <View style={styles.userImageStyle}>{getNotificationIcon(type)}</View>
         <View style={styles.NotificationTextWrapper}>
           <Text
-            fontFamily={Fonts.workSansMedium}
+            content={getTitle(type)}
+            fontFamily={Fonts.interRegular}
             lineHeight={Spacing.large2}
             fontSize={FontSizes.fontSmall4}
-            content={title}
             style={styles.notificationTitleTextStyle}
+            links={[
+              {
+                text: 'Labels.notification.updatedLocation',
+                onPress: {},
+                style: { fontFamily: Fonts.workSansMedium },
+              },
+              {
+                text: 'Labels.notification.reminder',
+                onPress: {},
+                style: { fontFamily: Fonts.workSansMedium },
+              },
+              {
+                text: 'Friend request',
+                onPress: {},
+                style: { fontFamily: Fonts.workSansMedium },
+              },
+              {
+                text: userName,
+                onPress: {},
+                style: { fontFamily: Fonts.workSansMedium },
+              },
+            ]}
           />
-          {type === NotificationsType.INVITE && (
-            <View style={styles.buttonRowContainer}>
-              <Button
-                role={ButtonRole.primary}
-                onPress={() => {}}
-                title="Buttons.CONTINUE"
-                titleStyle={styles.inviteButtonTextStyle}
-                style={styles.inviteContinueButtonStyle}
-                color={Color.black}
-                activeOpacity={Opacity.opacity7}
+          {type === NotificationTypes.FRIEND_INVITATION_NOTIFICATION && (
+            <>
+              <Text
+                fontFamily={Fonts.interRegular}
+                lineHeight={Spacing.large2}
+                fontSize={FontSizes.fontSmall4}
+                content={location}
+                style={styles.notificationTitleTextStyle}
               />
-              <Button
-                role={ButtonRole.transparentContainerYellow}
-                onPress={() => {}}
-                title="Buttons.DECLINE"
-                titleStyle={styles.inviteButtonTextStyle}
-                style={styles.inviteButtonStyle}
-                color={Color.white}
-                activeOpacity={Opacity.opacity7}
-              />
-            </View>
+              {isPendingRequest ? 
+              <View style={styles.buttonRowContainer}>
+                <Button
+                  role={ButtonRole.primary}
+                  onPress={() => confirmFriendRequest()}
+                  title="Buttons.CONFIRM"
+                  titleStyle={styles.inviteButtonTextStyle}
+                  style={styles.inviteContinueButtonStyle}
+                  color={Color.black}
+                  activeOpacity={Opacity.opacity7}
+                />
+                <Button
+                  role={ButtonRole.transparentContainerYellow}
+                  onPress={() => handleDeclineRequest()}
+                  title="Buttons.DECLINE"
+                  titleStyle={styles.inviteButtonTextStyle}
+                  style={styles.inviteButtonStyle}
+                  color={theme.colors.textActive}
+                  activeOpacity={Opacity.opacity7}
+                />
+              </View>: null}
+            </>
           )}
+
           <Text
             fontFamily={Fonts.interRegular}
             lineHeight={Spacing.large2}
@@ -85,7 +237,7 @@ const NotificationTile = ({
             content={moment(date)
               .tz(deviceTimezone)
               .format(`${DateFormat.MMM_D}, ${DateFormat.H_MM_A_Z}`)}
-            color={Color.lightWhite}
+            color={Color.lightBlack}
             style={styles.notificationDateTextStyle}
           />
         </View>

@@ -150,13 +150,13 @@ const GameFeed = () => {
     if (location && !isLocationSelected && location?.latitude) {
       getFilteredGames(location);
     }
-  }, [date, location, searchText]);
+  }, [date, location, searchText, dateForm]);
 
   useEffect(() => {
     if (selectedLocation && selectedLocation?.latitude) {
       getFilteredGames(selectedLocation);
     }
-  }, [selectedLocation]);
+  }, [selectedLocation, dateForm]);
 
   const getFilteredGames = (location, pageNum = CountInt.count1) => {
     const filterParams = getFilterParams();
@@ -164,8 +164,8 @@ const GameFeed = () => {
       page: pageNum,
       limit: CountInt.count10,
       date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
-      lat: location?.latitude,
-      long: location?.longitude,
+      lat: selectedLocation?.latitude || location?.latitude,
+      long: selectedLocation?.longitude || location?.longitude,
       filterParam: filterParams,
     };
     getNearByGame(params);
@@ -291,16 +291,12 @@ const GameFeed = () => {
     isOrganizer: boolean,
     gameDayId: string,
   ) => {
-    if (isGuestLogin) {
-      setShowGuestModal(true);
-    } else {
-      navigate(GAME_DETAILS, {
-        gameId: gameId,
-        isOrganizer: isOrganizer,
-        gameDayId: gameDayId,
-        routeFrom: Labels.exploreScreen.nearByGames,
-      });
-    }
+    navigate(GAME_DETAILS, {
+      gameId: gameId,
+      isOrganizer: isOrganizer,
+      gameDayId: gameDayId,
+      routeFrom: Labels.exploreScreen.nearByGames,
+    });
   };
 
   const renderGame = ({ item }) => {

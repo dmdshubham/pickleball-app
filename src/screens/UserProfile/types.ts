@@ -37,6 +37,14 @@ export interface ReportUserProps {
 
 export interface ManualInviteApiProps {
   email: string;
+  first_name?: string;
+  last_name?: string;
+  phone?: string;
+  phone_country_id?: string;
+}
+
+export interface ManualFriendInviteLinkApiProps {
+  secret: string;
 }
 
 export interface User {

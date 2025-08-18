@@ -37,8 +37,11 @@ const Slider = ({
   const thumbSize = Dimension.xxSmall4;
   const { theme } = useTheme();
   const styles = createStyles(theme);
-  const { triggerPaywall } = usePaywall();
-  const isResetting = useRef(false);
+  const { triggerPaywall, isSubscribed } = usePaywall();
+  
+  // ref to store the last value before the paywall is shown,
+  const lastValidValue = useRef(initialValue);
+  const isHandlingPaywall = useRef(false);
 
   const roundToStep = (val: number) => {
     return Math.round(val / step) * step;
@@ -46,58 +49,85 @@ const Slider = ({
 
   const debouncedUpdate = useCallback(
     debounce((newValue: number) => {
-      if (onValueChange) {
-        if (newValue > SliderValues.PAYWALL_VALUE) {
-          isResetting.current = true;
-          triggerPaywall({
-            offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
-            onAlreadySubscribed: () => {
-              onValueChange(newValue);
-              isResetting.current = false;
-            },
-            onClose: () => {
-              setValue(SliderValues.PAYWALL_VALUE);
-              onValueChange(SliderValues.PAYWALL_VALUE);
-              isResetting.current = false;
-            },
-          });
-        } else {
-          onValueChange(newValue);
-        }
-      }
+      onValueChange?.(newValue);
     }, Timeout.timeout100),
     [onValueChange],
   );
 
   useEffect(() => {
-    if (typeof sliderValue === 'number') {
+    if (typeof sliderValue === 'number' && !isHandlingPaywall.current) {
       setValue(sliderValue);
     }
   }, [sliderValue]);
 
-  const updateValueFromGesture = (dx: number) => {
+  const updateValueFromGesture = async (dx: number) => {
+    // if already handling a paywall, don't update the value
+    if (isHandlingPaywall.current) {
+      return;
+    }
+
     const newRawValue = value + (dx / trackWidth) * (max - min);
     const clamped = Math.max(min, Math.min(newRawValue, max));
     const steppedValue = roundToStep(clamped);
-    setValue(steppedValue);
-    debouncedUpdate(steppedValue);
+    
+    // if the usr attempts to move the slider beyond the paywall limit
+    if (steppedValue > SliderValues.PAYWALL_VALUE && !isSubscribed) {
+      isHandlingPaywall.current = true;
+      const didSubscribe = await triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
+        onAlreadySubscribed: () => {
+          // no state updates.
+        },
+        onClose: () => {
+          // if the user closes the paywall, reset the slider
+          setValue(SliderValues.PAYWALL_VALUE);
+          debouncedUpdate(SliderValues.PAYWALL_VALUE);
+          isHandlingPaywall.current = false;
+        },
+      });
+      if (didSubscribe) {
+        // ff user subscribed, update the slider to the new value
+        setValue(steppedValue);
+        debouncedUpdate(steppedValue);
+        isHandlingPaywall.current = false;
+      }
+    } else {
+      setValue(steppedValue);
+      debouncedUpdate(steppedValue);
+    }
   };
 
   const panResponder = PanResponder.create({
     onStartShouldSetPanResponder: () => true,
     onMoveShouldSetPanResponder: () => true,
     onPanResponderMove: (evt, gestureState) => {
-      if (isResetting.current) return;
       updateValueFromGesture(gestureState.dx);
     },
   });
 
   const handleTrackPress = (event: any) => {
+    if (isHandlingPaywall.current) return;
     const tapX = event.nativeEvent.locationX;
     const rawValue = min + (tapX / trackWidth) * (max - min);
     const steppedValue = roundToStep(Math.max(min, Math.min(rawValue, max)));
-    setValue(steppedValue);
-    debouncedUpdate(steppedValue);
+    
+    if (steppedValue > SliderValues.PAYWALL_VALUE && !isSubscribed) {
+      isHandlingPaywall.current = true;
+      triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
+        onAlreadySubscribed: () => {
+          // usePaywall hook handles updating the subscription
+        },
+        onClose: () => {
+          setValue(SliderValues.PAYWALL_VALUE);
+          debouncedUpdate(SliderValues.PAYWALL_VALUE);
+          isHandlingPaywall.current = false;
+        },
+      });
+    } else {
+      setValue(steppedValue);
+      debouncedUpdate(steppedValue);
+    }
   };
 
   const leftPos = () => {

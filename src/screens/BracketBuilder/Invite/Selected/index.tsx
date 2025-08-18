@@ -16,7 +16,7 @@ import {
   TimeInSeconds,
   ToastEnumType,
 } from '@constants/common';
-import { InvitedListItemProps } from '../ManageInvites/Types';
+import { InvitedListUserProps } from '../ManageInvites/Types';
 import { friendListStyles } from '@screens/Chats/FriendList/styles';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
@@ -108,35 +108,39 @@ const InviteSelected: React.FC<InviteProps> = ({
     setSelectedList([...invitedList, ...groupList]);
   }, [invitedList]);
 
-  const renderInviteItem = ({ item }: { item: InvitedListItemProps }) => {
+  const renderInviteItem = ({
+    item: { user },
+  }: {
+    item: InvitedListUserProps;
+  }) => {
     let content = null;
     // if (item.type === MANAGE_INVITES_TABS.PICKLEBALL) {
-    const profileUrl = item?.profile_picture_url
+    const profileUrl = user?.profile_picture_url
       ? {
-          uri: item?.profile_picture_url,
+          uri: user?.profile_picture_url,
         }
       : CHAT_USER_DEFAULT_PIC;
-    const isChecked = selectedItems.includes(item?.uuid);
+    const isChecked = selectedItems.includes(`${user?.uuid}`);
 
     content = (
       <View style={styles.userContainer}>
         <PickleballUser
           profileUrl={profileUrl}
-          name={item?.group_name ?? `${item.first_name} ${item.last_name}`}
-          phone={item.phone}
-          city={item.city}
-          ratingDoubles={item.doubles_rating?.toString()}
-          ratingSingles={item.singles_rating?.toString()}
-          ratingSkinnySingles={item.skinny_singles_rating?.toString()}
+          name={user?.group_name ?? `${user?.first_name} ${user?.last_name}`}
+          phone={user?.phone}
+          city={user?.city}
+          ratingDoubles={user?.doubles_rating?.toString()}
+          ratingSingles={user?.singles_rating?.toString()}
+          ratingSkinnySingles={user?.skinny_singles_rating?.toString()}
           checked={true}
           onToggle={() => {}}
           isManageInvites={false}
-          onToggle={() => handleCheckBoxToggle(item)}
+          onToggle={() => handleCheckBoxToggle(user)}
           isShowCheck={true}
-          isSelectedTab={item?.id}
-          playerCount={item?.member_images?.length || 0}
+          isSelectedTab={`${user?.id}`}
+          playerCount={user?.member_images?.length || 0}
           // handleThreeDotPress={() => handleThreeDotPress(item.uuid)}
-          {...item}
+          {...user}
         />
       </View>
     );
@@ -162,11 +166,12 @@ const InviteSelected: React.FC<InviteProps> = ({
         }
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
-      <View style={friendListStyles.enableBtnContainer}>
+      <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
           title={Buttons.SAVE}
           role={ButtonRole.primary}
+          style={friendListStyles.continueButton}
           onPress={() => saveInviteItems()}
           titleStyle={friendListStyles.textColor}
         />

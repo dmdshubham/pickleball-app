@@ -220,7 +220,7 @@ export const createGameInfoStyles = (
       marginTop: Spacing.large3,
     },
     scrollContainerStyle: {
-      paddingBottom: Spacing.spacing100,
+      paddingBottom: rh(Spacing.xxxxLarge2),
     },
     goToGameDayTextStyle: {
       fontSize: FontSizes.fontMedium1,
@@ -232,7 +232,7 @@ export const createGameInfoStyles = (
       width: Percentages.hundred,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
-      backgroundColor: Color.transparentLightBlack,
+      backgroundColor: Color.rgbaBlack,
       zIndex: CountInt.count1,
     },
     trashIconBg: {
@@ -300,7 +300,7 @@ export const createGameInfoStyles = (
     },
     absoluteOptions: {
       right: rw(Spacing.large1),
-      top: isiOS ? rw(Spacing.spacing90) : rw(Spacing.xxxLarge4),
+      top: isiOS ? Spacing.xxxxLarge2 : Spacing.xxxLarge4,
       width: rw(Width.width180),
     },
     addButtonTitleStyle: {
@@ -326,5 +326,12 @@ export const createGameInfoStyles = (
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       alignItems: Alignment.center,
+    },
+    headerLeftRowIconContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    verticalDotIconStyle: {
+      marginLeft: Spacing.medium2,
     },
   });

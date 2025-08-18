@@ -51,7 +51,6 @@ export const createKotcMatchesStyles = (
     container: {
       flex: Spacing.xSmall1,
       paddingTop: Spacing.large3,
-      flexGrow: Flex.flex1,
     },
     startMatchContainer: {
       flexDirection: FlexDirection.row,
@@ -113,7 +112,7 @@ export const createKotcMatchesStyles = (
     },
     completeButtonStyle: {
       position: Position.absolute,
-      bottom: Spacing.small2,
+      bottom: Spacing.large2,
       alignSelf: Alignment.center,
     },
     whatWouldYouTextStyle: {
@@ -122,7 +121,7 @@ export const createKotcMatchesStyles = (
       lineHeight: Spacing.large3,
     },
     matchesListContentContainer: {
-      paddingBottom: rh(Spacing.large4),
+      paddingBottom: rh(Spacing.xxLarge3),
       paddingTop: Spacing.large3,
     },
     indicatorBackground: {

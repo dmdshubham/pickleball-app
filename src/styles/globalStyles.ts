@@ -335,7 +335,7 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     toastContainer: {
       position: Position.absolute,
-      top: windowHeight * PointValue.point1,
+      top: Spacing.xLarge2,
       left: Spacing.large2,
       right: Spacing.large2,
       padding: Spacing.medium4,
@@ -355,20 +355,23 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     toastMessage: {
       marginTop: Spacing.small2,
+      color: theme.colors.buttonTitle,
     },
     toastTitle: {
       fontFamily: Fonts.workSansMedium,
       fontWeight: FontWeight.medium,
+      color: theme.colors.buttonTitle,
+      
     },
     modalBackdrop: {
       flex: Flex.flex1,
-      backgroundColor: theme.colors.popupBgColor,
+      backgroundColor: Color.rgbaBlack,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
     },
     modalContainer: {
       width: Percentages.percent85,
-      backgroundColor: theme.colors.textInActive,
+      backgroundColor: theme.colors.background,
       borderRadius: BorderRadius.medium4,
       padding: Spacing.large3,
     },
@@ -387,7 +390,6 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       left: Spacing.xxSmall,
       bottom: Spacing.xxSmall,
       right: Spacing.xxSmall,
-      backgroundColor: theme.colors.duprRatingBackground,
     },
   });
 

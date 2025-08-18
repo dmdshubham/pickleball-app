@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import RNPusherPushNotifications from 'react-native-pusher-push-notifications';
 import Config from 'react-native-config';
 
@@ -11,8 +11,8 @@ import GuestNavigator from './GuestNavigator';
 import NoInternet from '@screens/NoInternet';
 
 import { useConnection } from '@sendbird/uikit-react-native';
-import { navigationRef } from '../utils/navUtils';
-import { APP, AUTH, GUEST } from '@constants/screens';
+import { navigate, navigationRef } from '../utils/navUtils';
+import { APP, AUTH, GROUP_CHANNEL, GUEST } from '@constants/screens';
 import { AppStateEnum, AuthRoles } from '@enums/ENUM';
 import { getUserRole } from '@utils/authRoles';
 import { RootState } from '@redux/store';
@@ -33,6 +33,8 @@ import useNotifeeEvents from '@hooks/useNotifeeForegroundHandler';
 import { isiOS } from '@constants/platform';
 import notifee, { EventType } from '@notifee/react-native';
 import { AppState } from 'react-native';
+import PushNotificationIOS from '@react-native-community/push-notification-ios';
+import { guestUser } from '@redux/reducers/authRoles';
 
 const RootStack = createStackNavigator();
 
@@ -46,6 +48,7 @@ const RootNavigator = () => {
   const userProps = useUserTrackingProps();
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
+  const dispatch = useDispatch();
 
 
     // Background events (tap/dismiss)
@@ -56,7 +59,33 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
 });
 
   useEffect(() => {
+    if (isiOS) {
+      PushNotificationIOS.getInitialNotification().then(onNotificationIOS);
+      PushNotificationIOS.addEventListener('localNotification', onNotificationIOS);
+      return () => {
+        PushNotificationIOS.removeEventListener('localNotification');
+      };
+    }
+  }, []);
+
+  const onNotificationIOS = (notification) => {
+    const data = notification?.getData();
+    if (data && data.userInteraction === 1 && Boolean(data.sendbird)) {
+      handleNotificationIosTap(data.sendbird.channel.channel_url);
+    }
+  };
+
+  const handleNotificationIosTap = (channelUrl) => {
+    if (channelUrl) {
+      navigate(GROUP_CHANNEL, { channelUrl: channelUrl });
+    }
+  };
+
+  useEffect(() => {
     requestNotificationPermission();
+    if(!role) {
+      dispatch(guestUser());  // Default Guest user flow.
+    }
   }, []);
 
   useEffect(() => {
@@ -109,7 +138,10 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
         } else {
           if (appState === AppStateEnum.BACKGROUND) {
             return;
-          } else if (AppState.currentState === 'active') {
+          } else if (
+            AppState.currentState === 'active' &&
+            !notification?.data['android.intent.extra.REFERRER']
+          ) {
             displayLocalNotification(notification, data);
           }
         }

@@ -5,9 +5,11 @@ import {
   Color,
   CountInt,
   Fonts,
+  FontSizes,
   Height,
   IconSize,
   Opacity,
+  Spacing,
   Width,
 } from '@constants/common';
 import React from 'react';
@@ -19,6 +21,8 @@ import { BracketBuilderEnum } from '@enums/ENUM';
 import ArrowRightIcon from '@assets/images/ArrowRightIcon';
 import { t } from 'i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import DuprIcon from '@assets/images/duprIcon';
+import { rw } from '@utils/commonUtils';
 
 const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   datetime,
@@ -39,6 +43,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   isOrganiser,
   playerCount,
   hideTabs = false,
+  isCountInDuprRatings,
 }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -48,6 +53,17 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   return (
     <>
       <View style={containerStyle}>
+        {isCountInDuprRatings ? (
+          <View style={[styles.rowFlex]}>
+            <Text
+              fontFamily={Fonts.interRegular}
+              fontSize={rw(FontSizes.fontSmall3)}
+              lineHeight={Spacing.large3}
+              content={'Labels.brackets.matchResultsDUPR'}
+            />
+            <DuprIcon />
+          </View>
+        ) : null}
         {datetime && (
           <View style={styles.rowContainerStyle}>
             {!disabled && (
@@ -168,7 +184,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
         )}
         {activeTabId === BracketBuilderEnum.POOLS && poolsCreated && (
           <TouchableOpacity
-            style={styles.rowFlex}
+            style={styles.goToTextStyle}
             onPress={() => onTabPress(BracketBuilderEnum.MATCHES)}>
             <Text
               content={'Labels.brackets.goToMatches'}
@@ -190,7 +206,7 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
           ) ? null : (
             <TouchableOpacity
               key={playerCount}
-              style={styles.rowFlex}
+              style={styles.goToTextStyle}
               onPress={() => onTabPress(BracketBuilderEnum.POOLS)}>
               <Text
                 content={t('Labels.brackets.startPlaySetting', {

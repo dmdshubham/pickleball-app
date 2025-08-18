@@ -128,18 +128,36 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const [allowInvite, setAllowInvite] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [location, setLocation] = useState<BracketCourtTypeProps>();
+  const [previousLocation, setPreviousLocation] = useState<BracketCourtTypeProps>();
   const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
   const [age, setAge] = useState(null);
   const [selectedDate, setSelectedDate] = useState('');
   const [date, setDate] = useState('');
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
+  const [previousDate, setPreviousDate] = useState('');
+  const [previousMonth, setPreviousMonth] = useState('');
+  const [previousYear, setPreviousYear] = useState('');
   const [birthdateError, setBirthdateError] = useState<string>('');
   const [isChecked, setIsChecked] = useState(true);
   const [selectedHour, setSelectedHour] = useState(CountString.count6);
   const [selectedMinute, setSelectedMinute] = useState(CountString.count0);
   const [selectedTimezoneId, setSelectedTimezoneId] = useState('');
+  const [selectedPreviousTimezoneId, setSelectedPreviousTimezoneId] =
+    useState('');
   const [timezoneIdentifier, setTimezoneIdentifier] = useState('');
+  const [repeatPreviousValue, setRepeatPreviousValue] = useState<
+    string | number
+  >('');
+  const [repeatPreviousEndValue, setRepeatPreviousEndValue] = useState<
+    string | number
+  >('');
+  const [selectedPreviousEndRepeatDate, setSelectedPreviousEndRepeatDate] =
+    useState<string>('');
+  const [selectedPreviousStartTime, setSelectedPreviousStartTime] =
+    useState<string>('');
+  const [selectedPreviousStartDate, setSelectedPreviousStartDate] =
+    useState<string>('');
   const { sendNewPickupGameDetails, loading } = useCreateNewPickupGame();
   const { recentLocationData, getRecentLocation } = useGetRecentLocation();
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
@@ -157,13 +175,15 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     getRecentLocation();
   }, []);
 
-  const handlePaywall = (
+  const handlePaywall = async (
     offeringKey: string,
-    onAlreadySubscribed?: () => void,
+    onAlreadySubscribed: () => void,
+    onClose: () => void,
   ) => {
-    triggerPaywall({
+    const didSubscribe = await triggerPaywall({
       offeringKey,
       onAlreadySubscribed,
+      onClose,
     });
   };
 
@@ -213,6 +233,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
 
   const setDateAndTime = (timezoneId: number, time: string) => {
     setSelectedTimezoneId(String(timezoneId));
+    setSelectedPreviousTimezoneId(String(timezoneId));
     const selected = lookupTimezone?.find(item => item?.id == timezoneId);
     if (selected) {
       const convertedTime = moment
@@ -220,11 +241,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
         .tz(selected.iana_tz_identifier)
         .format(DateFormat.HH_MM_A);
       setSelectedStartTime(convertedTime);
-
+      setSelectedPreviousStartTime(convertedTime);
       const localMoment = moment.utc(time).tz(selected.iana_tz_identifier);
       setDate(localMoment.date());
       setMonth(localMoment.month() + CountInt.count1);
       setYear(localMoment.year());
+      setPreviousDate(localMoment.date());
+      setPreviousMonth(localMoment.month() + CountInt.count1);
+      setPreviousYear(localMoment.year());
     }
   };
 
@@ -250,8 +274,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
         setSelectedMinute(String(minutes));
       }
       setRepeatValue(pickupGameData?.pickup_game?.repeated);
+      setRepeatPreviousValue(pickupGameData?.pickup_game?.repeated);
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
+      setRepeatPreviousEndValue(pickupGameData?.pickup_game?.end_repeated);
       setSelectedEndRepeatDate(
+        pickupGameData?.pickup_game?.end_repeated_time
+          ? moment(pickupGameData?.pickup_game?.end_repeated_time)
+              .local()
+              .format(DATE_FORMATS.YYYYMMDD)
+          : '',
+      );
+      setSelectedPreviousEndRepeatDate(
         pickupGameData?.pickup_game?.end_repeated_time
           ? moment(pickupGameData?.pickup_game?.end_repeated_time)
               .local()
@@ -267,6 +300,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
       );
       setLocation(
         pickupGameData?.pickup_game?.system_location_id != -1
+          ? {
+              location_id: pickupGameData?.pickup_game?.system_location_id,
+              court_name: pickupGameData?.pickup_game?.location_description,
+            }
+          : {},
+      );
+      setPreviousLocation(
+        pickupGameData?.pickup_game?.system_location_id != CountInt.countMinus1
           ? {
               location_id: pickupGameData?.pickup_game?.system_location_id,
               court_name: pickupGameData?.pickup_game?.location_description,
@@ -347,6 +388,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
       );
     }
 
+    let isChangeDateTime = false;
+    if (
+      previousDate !== date ||
+      selectedPreviousTimezoneId !== selectedTimezoneId ||
+      previousMonth !== month ||
+      previousYear !== year ||
+      selectedPreviousStartTime !== selectedStartTime ||
+      repeatPreviousValue !== repeatValue ||
+      repeatPreviousEndValue !== repeatEndValue ||
+      selectedPreviousEndRepeatDate !== selectedEndRepeatDate
+    ) {
+      isChangeDateTime = true;
+    }
+
     const data = {
       name: eventName,
       max_players: maxPlayer != '' ? parseInt(maxPlayer) : CountInt.countMinus1,
@@ -415,9 +470,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
           selectedEndRepeatTime,
           timezoneIdentifier,
         ),
-        system_location_id: location?.location_id
-          ? location?.location_id
-          : CountInt.countMinus1,
         location_description: location?.court_name
           ? location?.court_name?.trim()
           : '',
@@ -426,7 +478,33 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
         allow_players_to_invite_others: allowInvite,
       };
 
-      editPickupGame(editGameData, gameId);
+      const editNoChangeGameData = {
+        uuid: gameId,
+        name: eventName,
+        max_players:
+          maxPlayer != '' ? parseInt(maxPlayer) : CountInt.countMinus1,
+        category_id: CountInt.count1,
+        location_description: location?.court_name
+          ? location?.court_name?.trim()
+          : '',
+        stop_automation_prior_to_start: totalSeconds,
+        set_private: isPrivet,
+        allow_players_to_invite_others: allowInvite,
+      };
+
+      if (location.location_id !== previousLocation.location_id) {
+        editNoChangeGameData.system_location_id = location?.location_id
+        ? location?.location_id
+        : CountInt.countMinus1;
+        editGameData.system_location_id = location?.location_id
+        ? location?.location_id
+        : CountInt.countMinus1;
+      }
+
+      editPickupGame(
+        isChangeDateTime ? editGameData : editNoChangeGameData,
+        gameId,
+      );
     }
   };
 
@@ -456,7 +534,15 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     if (isSubscribed) {
       setIsPrivet(isEnabled);
     } else {
-      handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES);
+      const didSubscribe = await triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES,
+        onAlreadySubscribed: () => {
+          setIsPrivet(isEnabled);
+        },
+        onClose: () => {
+          setIsPrivet(false);
+        },
+      });
     }
   };
 
@@ -464,7 +550,15 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     if (isSubscribed) {
       setAllowInvite(isEnabled);
     } else {
-      handlePaywall(PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES);
+      const didSubscribe = await triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES,
+        onAlreadySubscribed: () => {
+          setAllowInvite(isEnabled);
+        },
+        onClose: () => {
+          setAllowInvite(false);
+        },
+      });
     }
   };
 
@@ -476,25 +570,22 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const isFavorite = location?.flags?.includes('favorite');
 
   const handleRepeatValueChange = async (val: string) => {
-    setRepeatValue(val);
-    if (val !== 'Never') {
-      setTimeout(() => {
-        triggerPaywall({
-          offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
-          onAlreadySubscribed: () => {
-            setRepeatValue(val);
-          },
-          onClose: () => {
-            setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
-          },
-        });
-      }, Timeout.timeout200);
+    if (val !== 'Never' && !isSubscribed) {
+      const didSubscribe = await triggerPaywall({
+        offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
+        onAlreadySubscribed: () => {
+          setRepeatValue(val);
+        },
+        onClose: () => {
+          setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
+        },
+      });
     } else {
       setRepeatValue(val);
     }
   };
 
-  const selectPlayerFun = (val: string) => {
+  const selectPlayerFun = async (val: string) => {
     setMaxPlayer(val);
     if (isSubscribed) {
       return;
@@ -502,8 +593,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     // Admins can go up to 24
     if (userData?.role_permissions?.PBGO_ADMIN) {
       if (parseInt(val) > CountInt.count24) {
-        setTimeout(() => {
-          triggerPaywall({
+        setTimeout(async () => {
+          await triggerPaywall({
             offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
             onAlreadySubscribed: () => {
               setMaxPlayer(val);
@@ -518,8 +609,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     } else {
       // Regular non-subscribed users can only go up to 6
       if (parseInt(val) > CountInt.count6) {
-        setTimeout(() => {
-          triggerPaywall({
+        setTimeout(async () => {
+          await triggerPaywall({
             offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
             onAlreadySubscribed: () => {
               setMaxPlayer(val);

@@ -62,7 +62,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   const toggleExpand = () => {
     if (!expanded) {
       buttonRef.current?.measure((fx, fy, width, height, px, py) => {
-        const topPosition = py + height; // Calculate top position based on button's position and height
+        const topPosition = py + Spacing.large3; // Calculate top position based on button's position and height
         setDropdownPosition({
           top: isiOS ? topPosition : topPosition - Spacing.large3, // Adjust for Android
           left: px,

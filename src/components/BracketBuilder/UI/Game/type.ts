@@ -4,6 +4,13 @@ import { StyleProp, TextStyle, ViewProps, ViewStyle } from 'react-native';
 export interface GameAcceptButtonProps {
   onBackPress: () => void;
   handleInviteFriend: () => void;
+  acceptButtonStyle?: StyleProp<ViewStyle>;
+  acceptButtonTitleStyle?: StyleProp<TextStyle>;
+  cancelButtonStyle?: StyleProp<ViewStyle>;
+  cancelButtonTitleStyle?: StyleProp<TextStyle>;
+  customStyle?: StyleProp<ViewStyle>;
+  acceptTitle?: string;
+  cancelTitle?: string;
 }
 export interface GameNotAcceptedButtonProps {
   handlePressAccept: () => void;
@@ -55,4 +62,5 @@ export interface HeaderProps {
   isOrganiser?: boolean;
   playerCount?: number;
   hideTabs?: boolean;
+  isCountInDuprRatings?: boolean;
 }

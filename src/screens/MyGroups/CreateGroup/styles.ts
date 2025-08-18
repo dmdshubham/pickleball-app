@@ -1,6 +1,7 @@
 import {
   Alignment,
   Dimension,
+  FlexDirection,
   Fonts,
   FontSizes,
   Height,
@@ -20,7 +21,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     container: { backgroundColor: theme.colors.background },
     subView: {
-      flexGrow: Spacing.xSmall1,
       padding: Spacing.medium4,
       backgroundColor: theme.colors.safeAreaViewBackground,
     },
@@ -72,4 +72,23 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     headerContainer: {
       backgroundColor: theme.colors.headerBackground,
     },
+    buttonContainer: {
+      backgroundColor: theme.colors.background,
+      position: Position.relative,
+      justifyContent: Alignment.space_between,
+      padding: Spacing.medium4,
+      alignSelf: Alignment.stretch,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    cancelButtonContainer: {
+      backgroundColor: theme.colors.background,
+      width: Percentages.percent48,
+    },
+    acceptButtonContainer: {
+      backgroundColor: theme.colors.primary,
+      width: Percentages.percent48,
+    },
+    cancelText: { color: theme.colors.background },
+    acceptText: { color: theme.colors.text },
   });

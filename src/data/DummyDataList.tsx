@@ -7,7 +7,6 @@ import {
   ReplaceIcon,
   BracketBuilderIcon,
   MapBottomImg,
-  Trophy,
   CalendarImg,
   SinglesBat,
   DoublesBat,
@@ -19,8 +18,6 @@ import {
   SingleElimination,
   DoubleElimination,
   UndoYellowIcon,
-  Chat,
-  PlusBlack,
   SkinnySinglesBat,
   Camera,
   Upload,
@@ -31,16 +28,12 @@ import {
   GameType,
   GameTypeToShow,
   ProfileEnum,
-  SliceNames,
   Color,
   Length,
   CountInt,
   Height,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
-import MemberIcon from '@assets/images/members';
-import ChatGameIcon from '@assets/images/chatGameIcon';
-import ChatCourtsIcon from '@assets/images/chatCourtsIcon';
 import LeaveIcon from '@assets/images/leaveIcon';
 import { PaddleNewsCardProps } from '@screens/PaddlePassport/types';
 import ShareYellowIcon from '@assets/images/ShareYellowIcon';
@@ -53,6 +46,7 @@ import StatsIcon from '@assets/images/statsIcon';
 import {
   BracketBuilderEnum,
   BracketFormatEnum,
+  CourtDetailTabsEnum,
   HomeFeedTabs,
   SliderValues,
 } from '@enums/ENUM';
@@ -61,10 +55,8 @@ import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import CourtDetail from '@assets/images/court/courtDetail';
 import CourtChat from '@assets/images/court/courtChat';
 import CourtSchedule from '@assets/images/court/courtSchedule';
-import ReportIcon from '@assets/images/reportIcon';
 import { RenderSubscriptionListProps } from '@screens/HomeFeed/Subscription/types';
 import { NotificationSettingListProps } from '@screens/Notifications/NotificationSettings';
-import YellowBellIcon from '@assets/images/yellow_bellIcon';
 
 export const DUMMY_EVENT_LOGO =
   'https://s3-alpha-sig.figma.com/img/ea67/3cac/645a9f48d585221c3285807619575342?Expires=1742774400&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=rL3485b5O8uunjbzOsh3HtdSh0B5O4JSwO0qhmuMWGWKy0oIYzF5gcQy~ZagQlYJPdVe77pKS4ZgqGd8KOhnrFEgx1EGYR~m2dsvjiKjm1g2VRgCimRkOnAF4j6qr4Z-6fN917ZFfrIggnDrhkCBKwmAF9DPgmvF1jl6-JIDVHfP2ipRWWr4AYTopRBtgseA2xOG-fG3wk4H1t1gwWIv3SlYnSYoWAEqiQqFQjvKtiXtDPGr8~Kx5K7OyK1EXlTQshDn0Dwe2wskrb~CNGrxEL9vwR5dangpWyAmuki0Zkmjl0f7NmIiCSL9QqJeBW8pGuze3IAvPVF2MZA6qTpB6A__';
@@ -268,15 +260,23 @@ export const DummyUserImage =
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
 
-const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';
+// const envDomen = Config.ENV === 'stage' ? 'pickleballstage.go.link' : 'pickleball.go.link';
+const envDomen = 'pbgmio.dev?destination_url=https:/pickleball.com';
 
-export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=`;
-export const GroupInviteLink = `https://${envDomen}.go.link/joinGroup/joiningcode=`;
-export const CourtInviteLink = `https://${envDomen}.go.link/joinCourt/joiningcode=`;
-export const UserProfileLink = `https://${envDomen}.go.link/userProfile/id=`;
-export const PickupGameLink = `https://${envDomen}.go.link?adj_t=1mty2kjf&adj_label=joinPickupGame/gameId=`;
-export const CourtDetailLink = `https://${envDomen}.go.link/courtDetail/id=`;
-export const FriendRequestLink = `https://${envDomen}.go.link/friendRequest/id={userid}&isAccepted=true`;
+export const GameInviteLink = `https://${envDomen}/joingame/joiningcode=`;
+export const GroupInviteLink = `https://${envDomen}/joinGroup/joiningcode=`;
+export const CourtInviteLink = `https://${envDomen}/joinCourt/joiningcode=`;
+export const UserProfileLink = `https://${envDomen}/userProfile/id=`;
+export const PickupGameLink = `https://${envDomen}?adj_t=1mty2kjf&adj_label=joinPickupGame/gameId=`;
+export const CourtDetailLink = `https://${envDomen}/courtDetail/id=`;
+export const ManualFriendRequestLink = `https://${envDomen}/manualFriendRequest?id={userid}&secret={secret}`;
+export const FriendRequestLink = `https://${envDomen}/friendRequest/id={userid}&isAccepted=true`;
+export const gameDayShareLink = `https://${envDomen}/gameShare/`;
+export const gameDayInviteLink = `https://${envDomen}/gameInvite/`;
+export const ExploreGameLink = `https://${envDomen}/exploreGame`; // For deleted games, this link will be used to redirect to the explore game page.
+
+const workingUrl =  `https://pbgmio.dev?destination_url=https:/pickleball.com/gameShare/game_id=&86853779-cf75-4c3a-b8ba-ff93ba549c71&game_day_id=172ec951-cc37-47f8-a2ee-fedcd902f5b2&invited_by=d1a4e801-9ca8-4ed7-b650-839b40c8895c`
+const tinyUrl = `https://pkldev.net/17oVtu`; 
 
 export const CourtInfo = {
   location_id: 12057,
@@ -1071,11 +1071,6 @@ export const gameDetailsAbsoluteOptions = [
     title: 'Labels.myAccount.copy',
     icon: <DuplicateIcon color={Color.iris} />,
     value: 'Copy',
-  },
-  {
-    title: 'Labels.contacts.share',
-    icon: <ShareIcon color={Color.iris} />,
-    value: 'Share',
   },
   {
     title: 'Labels.brackets.delete',
@@ -2034,9 +2029,9 @@ export const gameCompletedStatusList = [
 export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
 
 export const tabsForCourtInfo = [
-  { id: 'details', label: 'Details', icon: <CourtDetail /> },
-  { id: 'schedule', label: 'Schedule', icon: <CourtSchedule /> },
-  { id: 'chat', label: 'Chat', icon: <CourtChat /> },
+  { id: CourtDetailTabsEnum.details, label: 'Details', icon: <CourtDetail /> },
+  { id: CourtDetailTabsEnum.schedule, label: 'Schedule', icon: <CourtSchedule /> },
+  { id: CourtDetailTabsEnum.chat, label: 'Chat', icon: <CourtChat /> },
 ];
 
 export const scheduleCourt = [

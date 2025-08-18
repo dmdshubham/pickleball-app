@@ -26,6 +26,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     container: {
       backgroundColor: theme.colors.buttonText,
       flex: Flex.flex1,
+      marginBottom: Spacing.xxxLarge4,
     },
     headerStyle: {
       backgroundColor: theme.colors.background,
@@ -56,6 +57,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: Dimension.medium3 / CountInt.count2,
       overflow: Overflow.HIDDEN,
       marginRight: Spacing.medium2,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      backgroundColor: Color.lightGrey2,
     },
     imageStyle: {
       height: Percentages.hundred,
@@ -114,7 +118,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     swipeLeftButton: {
       width: Width.width87,
       height: Percentages.hundred,
-      backgroundColor: Color.swipeGreen,
+      backgroundColor: Color.lightGreen,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
       overflow: 'hidden',
@@ -122,7 +126,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     swipeRightButton: {
       width: Width.width87,
       height: Percentages.hundred,
-      backgroundColor: Color.swipeRed,
+      backgroundColor: Color.lightRed,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
     },
@@ -146,7 +150,7 @@ export const createNotificationSettingStyles = (
     titleStyle: {
       marginTop: Spacing.large3,
       marginBottom: Spacing.medium4,
-      color: theme.colors.title
+      color: theme.colors.title,
     },
     notificationToggleContainer: {
       flexDirection: FlexDirection.row,

@@ -67,6 +67,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import EmptyListComponent from '@screens/BracketBuilder/Invite/components/EmptyComponent';
 import { t } from 'i18next';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 interface GameDetailsScheduleInfoProps {
   gameDetails: GetPickupGameTypes | null;
@@ -89,6 +90,7 @@ interface GameDetailsScheduleInfoProps {
   isAdminOrganizer?: boolean;
   isWaiting?: boolean;
   isAllowUpdateOption?: boolean;
+  isGuestLogin?: boolean;
 }
 interface PlayerStatusRowProps {
   title: string;
@@ -170,6 +172,7 @@ const GameDetailsScheduleInfo = ({
   isWaiting,
   currentGameDayInfo,
   isAllowUpdateOption,
+  isGuestLogin = false,
 }: GameDetailsScheduleInfoProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -288,6 +291,10 @@ const GameDetailsScheduleInfo = ({
         {showChatIcon && (
           <TouchableOpacity
             onPress={() => {
+              if(isGuestLogin) {
+                ShowGlobalSignUpModal()
+                return;
+              }
               createChatRoom(item.uuid);
             }}
             activeOpacity={Opacity.opacity7}
@@ -421,19 +428,19 @@ const GameDetailsScheduleInfo = ({
                         />
                         <Text
                           lineHeight={Spacing.large2}
-                          fontFamily={Fonts.interRegular}
+                          fontFamily={Fonts.workSansRegular}
                           fontSize={FontSizes.fontSmall4}
                           content={item.phone}
                         />
                         <Text
                           lineHeight={Spacing.large2}
-                          fontFamily={Fonts.interRegular}
+                          fontFamily={Fonts.workSansRegular}
                           fontSize={FontSizes.fontSmall4}
                           content={`${item.city ? item.city + ', ' : ''}${[item.state_abbreviation, item.country_abbreviation].filter(Boolean).join(' ')}`}
                         />
                         <Text
                           lineHeight={Spacing.large2}
-                          fontFamily={Fonts.interRegular}
+                          fontFamily={Fonts.workSansRegular}
                           fontSize={FontSizes.fontSmall4}
                           content={`D: ${item?.rating_doubles} S: ${item?.rating_singles} SS: ${item?.rating_skinny_singles}`}
                         />

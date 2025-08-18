@@ -70,8 +70,9 @@ const API_ENDPOINTS = {
   GET_FRIEND_NAME: `${USERS_FRIENDS_ENDPOINT}/names`,
   CONNECT_BY_FRIEND_REQUEST: '/v1/users/join-friend-by-token/',
   MANUAL_INVITE: `${USERS_FRIENDS_ENDPOINT}/invite`,
+  MANUAL_FRIEND_INVITE_LINK: `${USERS_FRIENDS_ENDPOINT}/invite-link`,
   TINY_URL: 'v1/tiny-url',
-  NOTIFICATIONS_LIST: '/v1/notifications',
+  INVITE_MANUAL_GUEST: '/v1/users/sso/guest',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -190,11 +191,15 @@ const API_ENDPOINTS = {
 
   // notifications
   NOTIFICATION_PREFERENCE: '/v1/notifications/preferences',
+  NOTIFICATIONS_LIST: '/v1/notifications',
+  SAVE_NOTIFICATION: 'v1/notifications/save',
+  READ_NOTIFICATION: 'v1/notifications/read',
 
   //Tiers
   GET_TIERS: '/v1/tiers',
   INVITE_TIER1: '/v1/pickup-games/invitation/game/{{gameId}}/top-tier',
   FREQUENT_FRIEND: '/v1/pickup-games/frequently-played-with',
+  TIERS_MANUAL_INVITE: '/v1/tiers/manual-invite',
 };
 
 export const getEventsTourneyEndpoint = ({

@@ -1,6 +1,7 @@
 import InputBox from './InputBox';
 import { TouchableOpacity, View } from 'react-native';
 import {
+  CountInt,
   Dimension,
   Fonts,
   FontSizes,
@@ -20,23 +21,25 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import CountryCodePicker from '@components/CountryCodePicker';
 import { useAuth } from '@redux/hooks/useAuth';
-import ChevronUp from '@assets/images/chevronUp';
 import ChevronDown from '@assets/images/chevronDown';
-import * as RNLocalize from 'react-native-localize';
+import { CountryCodeListProps } from '@types/common';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const InputPhone = ({
   phoneNumberVal,
   setPhoneNumberVal,
-  countryCode,
-  selectedCountry,
+  selectedCountry = null,
   setSelectedCountry,
   error,
 }: {
   phoneNumberVal: string;
   setPhoneNumberVal: (phoneNumberVal: string) => void;
   error: string | null;
+  selectedCountry: CountryCodeListProps | null;
+  setSelectedCountry: (selectedCountry: CountryCodeListProps) => void;
 }) => {
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
+  const { userData } = useGetUserDetails();
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
   const _handleToggleModal = () => {
     setShowCountryModal(false);
@@ -56,11 +59,39 @@ const InputPhone = ({
   );
 
   const maxNumberLength = getMaxNumberLength(
-    selectedCountry?.international_country_calling_code,
+    selectedCountry?.international_country_calling_code || '',
   );
   useEffect(() => {
     fetchCountryCodeList();
   }, []);
+
+  useEffect(() => {
+    if (!CountryCodeList?.length) {
+      return;
+    }
+
+    let isUserCountrySet = false;
+    CountryCodeList?.forEach(code => {
+      if (
+        userData?.phone_country_id === Number(code?.id) &&
+        !isUserCountrySet
+      ) {
+        setSelectedCountry(code);
+        isUserCountrySet = true;
+      }
+    });
+
+    if (!isUserCountrySet) {
+      const locale = Intl.DateTimeFormat().resolvedOptions().locale;
+      const country = locale.split('-')[CountInt.count1];
+      const usaCode = CountryCodeList.find(
+        c => c?.abbreviation_2_digit === country,
+      );
+      if (usaCode) {
+        setSelectedCountry(usaCode);
+      }
+    }
+  }, [CountryCodeList, userData]);
 
   return (
     <>
@@ -69,11 +100,7 @@ const InputPhone = ({
           {showCountryModal ? (
             <CountryCodePicker
               countryData={CountryCodeList}
-              selectedCountryCode={val =>
-                setSelectedCountry(
-                  `${val?.abbreviation_2_digit} ${val?.international_country_calling_code}`,
-                )
-              }
+              selectedCountryCode={val => setSelectedCountry(val)}
               onDismiss={_handleToggleModal}
               onRequestClose={_handleToggleModal}
               isVisible={showCountryModal}
@@ -84,7 +111,7 @@ const InputPhone = ({
             activeOpacity={Opacity.opacity8}>
             <View style={styles.countryCodeWrapper}>
               <Text
-                content={selectedCountry}
+                content={`${selectedCountry?.abbreviation_2_digit} ${selectedCountry?.international_country_calling_code}`}
                 fontFamily={Fonts.workSansRegular}
                 fontSize={FontSizes.fontMedium1}
               />

@@ -72,6 +72,7 @@ import {
 import { findCountryByTitle } from '../utils';
 import { AddCourtDetailsProps, CourtDetails } from './Types';
 import { isiOS } from '@constants/platform';
+import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 
 const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   onDetailsChange,
@@ -90,6 +91,8 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const { courtType, courtSurface } = useSelector(
     (state: RootState) => state?.reducer?.netlines,
   );
+
+  const { checkAlreadyCreatedCourt } = useFetchCourts();
 
   const { t } = useTranslation();
   const { getAllCountries, getAllState } = useStateAndCountry();
@@ -224,25 +227,33 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
 
   const handleCourtType = useCallback(
     async (item: Item) => {
-      if (isSubscribed) {
-        onDetailsChangeRef.current({ type: t(item?.id || '') });
+      const courtCount = await checkAlreadyCreatedCourt();
+      const courtTypeValue = t(item?.id || '');
+
+      if (courtCount?.owned_courts_count === CountInt.count0 || isSubscribed) {
+        onDetailsChangeRef.current({ type: courtTypeValue });
       } else {
         if (!isPaywallReady) {
           return;
         }
-        const result = await triggerPaywall({
+        const didSubscribe = await triggerPaywall({
           offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
+          onAlreadySubscribed: () => {
+            onDetailsChangeRef.current({ type: courtTypeValue });
+          },
           onClose: () => {
             onDetailsChangeRef.current({ type: t('Public') });
           },
         });
 
-        if (!result) {
+        if (didSubscribe) {
+          onDetailsChangeRef.current({ type: courtTypeValue });
+        } else {
           onDetailsChangeRef.current({ type: t('Public') });
         }
       }
     },
-    [onDetailsChangeRef, t, isSubscribed, isPaywallReady],
+    [onDetailsChangeRef, t, isSubscribed, isPaywallReady, checkAlreadyCreatedCourt, triggerPaywall],
   );
 
   const handleIsCourtOrClub = useCallback(

@@ -26,6 +26,8 @@ const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
       noReplyCount={item?.pending_invites}
       gameDayId={item?.game_day_id}
       isPrivate={item?.is_private}
+      format_id={item?.format_id ?? CountInt.count0}
+      category_id={item?.category_id ?? CountInt.count0}
     />
   );
 
@@ -40,19 +42,17 @@ const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
         }
       />
       <FlatList
-        data={hostedGamesData?.data ?? []}
+        data={hostedGamesData && hostedGamesData?.data ? hostedGamesData?.data : []}
         horizontal={true}
         renderItem={renderItem}
         keyExtractor={item => item.id}
         contentContainerStyle={styles.contentContainer}
         showsHorizontalScrollIndicator={false}
         ListEmptyComponent={
-          loading ? null : (
-            <NoGameComponent
-              noDataText="Labels.homeFeed.NoHostedGames"
-              noDataIcon={<NoHostedGmaes />}
-            />
-          )
+          <NoGameComponent
+            noDataText="Labels.homeFeed.NoHostedGames"
+            noDataIcon={<NoHostedGmaes />}
+          />
         }
       />
     </View>

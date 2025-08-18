@@ -22,6 +22,7 @@ import {
   CalendarYellow,
   InviteLinkIcon,
   PlusWhite,
+  ShareIcon,
   VerticalDotsIcon,
 } from '@assets/images';
 import {
@@ -47,6 +48,7 @@ import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import {
   BracketBuilderEnum,
   BracketFormatEnum,
+  DeepLinkType,
   DirectionEnum,
   GameRequestStatus,
   PickupGameStatusType,
@@ -83,20 +85,21 @@ import {
   InviteAcceptedSheet,
   PublicInviteAcceptedSheet,
 } from '../components/InviteAcceptedSheet';
-import { Labels } from '@constants/labels';
 import {
   InvitationRequestComponent,
   PublicInviteComponent,
+  GameStartedComponent,
 } from './components/InviteComponent';
 import { t } from 'i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import PluCircleIcon from '@assets/images/plusCircleIcon';
 import AdView from '@components/AdView';
-import { ShowGlobalToast } from '@utils/toastProvider';
 import AbsoluteOptions from '../components/AbsoluteOptions';
 import {
   gameDetailsAbsoluteOptions,
   schedulePickupGames,
+  gameDayShareLink,
+  gameDayInviteLink,
 } from '../../../data/DummyDataList';
 import globalStyles from '@styles/globalStyles';
 import BlueInfoIcon from '@assets/images/blueInfoIcon';
@@ -108,6 +111,10 @@ import {
 } from '@utils/commonUtils';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 import DuprIcon from '@assets/images/duprIcon';
+import { useTinyUrl } from '@redux/hooks/useTinyUrl';
+import { isGuestUser } from '@utils/authRoles';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -129,6 +136,7 @@ interface ScheduleGameDayInfoProps {
 const GameDetails = () => {
   const route = useRoute<GameDetailsRouteProps>();
   const scrollViewRef = useRef<ScrollView>(null);
+  const isGuestLogin = isGuestUser();
   const isFocused = useIsFocused();
   const {
     dispatch,
@@ -139,6 +147,7 @@ const GameDetails = () => {
   const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
   );
+  const { getTinyUrl } = useTinyUrl();
   const { getPickupGameInvitations } = useGameRequest();
   const { gameDayId, gameId, isOrganizer, routeFrom, isGameDayInvite } =
     route.params;
@@ -172,14 +181,28 @@ const GameDetails = () => {
     updateStatusApiEnum.playing,
   );
   const [showDetailsModal, setShowDetailsModal] = useState<boolean>(false);
+  const [showShareIndicator, setShowShareIndicator] = useState<boolean>(false);
   const [scrollPositionY, setScrollPositionY] = useState<number>(0);
   const { lookupTimezone } = useLookupTimezones();
 
   const { theme } = useTheme();
   const GameInfoStyles = createGameInfoStyles(theme);
 
+  const pastGameDays = pickupGameData?.past_game_days
+    ? [...pickupGameData.past_game_days].reverse()
+    : [];
+  const allGameDays = pickupGameData
+    ? [...pastGameDays, ...pickupGameData.upcoming_game_days]
+    : [];
+
+  const pickupGameInfo: GetPickupGameTypes | null = get(
+    pickupGameData,
+    'pickup_game',
+    null,
+  );
+
   useEffect(() => {
-    if (gameDayId && gameId) {
+    if (gameDayId && gameId && isFocused) {
       setSelectedPlayerListTab(updateStatusApiEnum.playing);
       _handleSingleGameDayDetails(gameDayId, gameId, false);
       _handleGamePlayerCount(gameDayId);
@@ -187,7 +210,7 @@ const GameDetails = () => {
   }, [gameDayId, gameId, isFocused]);
 
   useEffect(() => {
-    if (gameId) {
+    if (isFocused && gameId) {
       _handlePickupGameInfo(gameId, true);
     }
   }, [gameId, isFocused]);
@@ -201,6 +224,23 @@ const GameDetails = () => {
       );
     }
   }, [selectedPlayerListTab, isFocused, currentGameDay?.UUID]);
+
+  useEffect(() => {
+    if (
+      routeFrom === DeepLinkType.gameShare &&
+      pickupGameInfo?.set_private &&
+      !currentGameDay?.user_status &&
+      currentGameDay?.user_status === ''
+    ) {
+      ShowGlobalToast(
+        'Labels.toast.youAreNotInvited',
+        ToastEnumType.info,
+        Timeout.timeout0,
+        ToastEnumType.modal,
+        true,
+      );
+    }
+  }, [routeFrom, pickupGameInfo?.set_private, currentGameDay?.user_status]);
 
   const _handleSingleGameDayDetails = useCallback(
     (game_Day_Id: string, gameId: string, isTriggerApi?: boolean) => {
@@ -280,7 +320,7 @@ const GameDetails = () => {
               scrollViewRef.current?.scrollTo?.({
                 y: Math.max(
                   CountInt.count0,
-                  scrollPositionY + CountInt.count200,
+                  scrollPositionY + CountInt.count100,
                 ),
               });
             }, Timeout.timeout300);
@@ -289,19 +329,6 @@ const GameDetails = () => {
         .finally(() => setPlayerListLoading(false));
     },
     [dispatch, gameDayId],
-  );
-
-  const pastGameDays = pickupGameData?.past_game_days
-    ? [...pickupGameData.past_game_days].reverse()
-    : [];
-  const allGameDays = pickupGameData
-    ? [...pastGameDays, ...pickupGameData.upcoming_game_days]
-    : [];
-
-  const pickupGameInfo: GetPickupGameTypes | null = get(
-    pickupGameData,
-    'pickup_game',
-    null,
   );
 
   const is24HoursPassed =
@@ -470,6 +497,10 @@ const GameDetails = () => {
   ]);
   const _handleUpdateRequestStatus = useCallback(
     (status: string) => {
+      if (isGuestLogin) {
+        ShowGlobalSignUpModal();
+        return;
+      }
       if (currentGameDay && pickupGameInfo && userData?.uuid) {
         setIsLoading(true);
         dispatch(
@@ -519,7 +550,6 @@ const GameDetails = () => {
       pickupGameInfo?.uuid,
       userData?.uuid,
       currentGameDay?.UUID,
-      _handleSingleGameDayDetails,
       isGameDayInvite,
       selectedPlayerListTab,
     ],
@@ -570,15 +600,29 @@ const GameDetails = () => {
     !isGameDayStarted &&
     !isGameOptInOrCreated &&
     !isGameDayCompleted &&
-    !isPastGameDay &&
-    isGameCreated;
+    !isPastGameDay;
 
   const renderStatusComponent = () => {
-    if (
-      routeFrom === BracketBuilderEnum.InviteCard ||
-      currentGameDay?.user_status === BracketBuilderEnum.PENDING
-    ) {
-      return (
+    const userStatus = currentGameDay?.user_status;
+
+    const isInviteCardCase =
+      routeFrom === BracketBuilderEnum.InviteCard &&
+      (!userStatus || userStatus === BracketBuilderEnum.PENDING);
+
+    const isPrivateInviteCase =
+      pickupGameInfo?.set_private && userStatus === BracketBuilderEnum.PENDING;
+
+    const isPublicInviteCase =
+      !pickupGameInfo?.set_private &&
+      (!userStatus || userStatus === BracketBuilderEnum.PENDING);
+
+    const shouldShowUserStatus =
+      userStatus && userStatus !== BracketBuilderEnum.PENDING;
+
+    if (isInviteCardCase || isPrivateInviteCase) {
+      return !isAllowUpdateButton ? (
+        <GameStartedComponent />
+      ) : (
         <InvitationRequestComponent
           onPressDecline={() => setShowDeclineModal(true)}
           onPressAccept={() =>
@@ -586,26 +630,30 @@ const GameDetails = () => {
           }
         />
       );
-    } else if (!pickupGameInfo?.set_private && !currentGameDay?.user_status) {
-      return (
+    }
+    if (isPublicInviteCase) {
+      return !isAllowUpdateButton ? (
+        <GameStartedComponent />
+      ) : (
         <PublicInviteComponent
-          onPressAccept={() => {
-            _handleUpdateRequestStatus(GameRequestStatus.accepted);
-          }}
+          onPressAccept={() =>
+            _handleUpdateRequestStatus(GameRequestStatus.accepted)
+          }
         />
       );
-    } else {
+    }
+    if (shouldShowUserStatus) {
       return (
         <UserStatusComponent
-          userStatus={currentGameDay?.user_status}
+          userStatus={userStatus}
           userData={userData}
-          onPressUpdate={() => {
-            _handleOnPressUpdate(false);
-          }}
+          onPressUpdate={() => _handleOnPressUpdate(false)}
           isShowUpdateButton={isAllowUpdateButton}
         />
       );
     }
+
+    return null;
   };
 
   const onRefresh = () => {
@@ -623,18 +671,49 @@ const GameDetails = () => {
   };
 
   const _handleGameShareClick = async () => {
-    if (pickupGameInfo?.set_private) {
-      ShowGlobalToast(
-        'Share option is disabled because its a private event',
-        ToastEnumType.info,
-        Timeout.timeout100,
-        ToastEnumType.modal,
-      );
-    } else {
-      await Share.share({
-        message: 'Sharing the game link for public games only',
-      });
-    }
+    let shareLink =
+      gameDayShareLink +
+      `game_id=&${currentGameDay?.PickupGameUUID}&game_day_id=${currentGameDay?.UUID}`;
+    setShowShareIndicator(true);
+    dispatch(
+      getTinyUrl({
+        url: shareLink,
+      }),
+    )
+      .then(res => {
+        setTimeout(async () => {
+          await Share.share({
+            message:
+              t('Labels.toast.shareGameMessage', {
+                userName: `${userData?.first_name} ${userData?.last_name}`,
+              }) + ` ${res.payload?.url}`,
+          });
+        }, Timeout.timeout150);
+      })
+      .finally(() => setShowShareIndicator(false));
+  };
+
+  const _handleGameInviteClick = async () => {
+    let shareLink =
+      gameDayInviteLink +
+      `game_id=&${currentGameDay?.PickupGameUUID}&game_day_id=${currentGameDay?.UUID}&invited_by=${userData?.uuid}&inviter_name=${userData?.first_name + ' ' + userData?.last_name}`;
+    setShowShareIndicator(true);
+    dispatch(
+      getTinyUrl({
+        url: shareLink,
+      }),
+    )
+      .then(res => {
+        setTimeout(async () => {
+          await Share.share({
+            message:
+              t('Labels.toast.inviteGameMessage', {
+                userName: `${userData?.first_name} ${userData?.last_name}`,
+              }) + ` ${res.payload?.url}`,
+          });
+        }, Timeout.timeout150);
+      })
+      .finally(() => setShowShareIndicator(false));
   };
 
   const deviceTimezone = moment.tz.guess();
@@ -679,12 +758,50 @@ const GameDetails = () => {
     const formatedTime = convertUTCtoTimezoneTime(timezone, time);
     return formatedTime;
   };
-
-  const filteredAbsoluteOptions = gameDetailsAbsoluteOptions.filter(val =>
-    isEditEnabled ? val : t(val.title) !== BracketBuilderEnum.EDIT,
-  );
+  const filteredAbsoluteOptions = gameDetailsAbsoluteOptions.filter(val => {
+    const title = t(val.title);
+    if (title === BracketBuilderEnum.EDIT && !isEditEnabled) {
+      return false;
+    }
+    if (
+      title === BracketBuilderEnum.DELETE &&
+      !pickupGameData?.is_Delete_enabled
+    ) {
+      return false;
+    }
+    return true;
+  });
 
   const showAddPlayerButton = isAdminOrganizer;
+  const showGoToMatchesButton =
+    currentGameDay?.user_status === BracketBuilderEnum.PENDING ||
+    currentGameDay?.user_status === '';
+
+  const renderHeaderRightIcons = () => {
+    return (
+      <View style={GameInfoStyles.headerLeftRowIconContainer}>
+        {!showGoToMatchesButton && (
+          <TouchableOpacity
+            onPress={_handleGameShareClick}
+            activeOpacity={Opacity.opacity7}>
+            <ShareIcon
+              height={IconSize.iconSize30}
+              width={IconSize.iconSize30}
+              color={Color.iris}
+            />
+          </TouchableOpacity>
+        )}
+        {isAdminOrganizer && (
+          <TouchableOpacity
+            activeOpacity={Opacity.opacity7}
+            style={GameInfoStyles.verticalDotIconStyle}
+            onPress={() => setShowAbsoluteOptions(!showAbsoluteOptions)}>
+            <VerticalDotsIcon pathFill={theme.colors.text} />
+          </TouchableOpacity>
+        )}
+      </View>
+    );
+  };
 
   return (
     <CommonSafeAreaView>
@@ -692,12 +809,6 @@ const GameDetails = () => {
         goBack={() => {
           if (routeFrom === BracketFormatEnum.BASIC_INFO) {
             pop(CountInt.count3);
-          } else if (routeFrom === Labels.exploreScreen.nearByGames) {
-            setTimeout(() => {
-              navigate(screens.EXPLORE_FEED, {
-                tabName: Labels.exploreScreen.Games,
-              });
-            }, Timeout.timeout0);
           } else {
             goBack();
           }
@@ -712,12 +823,7 @@ const GameDetails = () => {
         disabledHeaderRight={false}
         activeOpacity={Opacity.opacity8}
         onPressRightText={() => setShowDetailsModal(true)}
-        otherElement={
-          isAdminOrganizer ? (
-            <VerticalDotsIcon pathFill={theme.colors.text} />
-          ) : null
-        }
-        onPressOtherElement={() => setShowAbsoluteOptions(!showAbsoluteOptions)}
+        otherElement={renderHeaderRightIcons()}
         disableOtherElement={false}
       />
       <View style={GameInfoStyles.parentContainer}>
@@ -728,14 +834,15 @@ const GameDetails = () => {
           />
         ) : (
           <>
-            {isLoading && (
-              <View style={GameInfoStyles.absoluteIndicator}>
-                <ActivityIndicator
-                  color={Color.white}
-                  size={LoaderSize.Large}
-                />
-              </View>
-            )}
+            {isLoading ||
+              (showShareIndicator && (
+                <View style={GameInfoStyles.absoluteIndicator}>
+                  <ActivityIndicator
+                    color={Color.white}
+                    size={LoaderSize.Large}
+                  />
+                </View>
+              ))}
             <ScrollView
               ref={scrollViewRef}
               refreshControl={
@@ -850,134 +957,143 @@ const GameDetails = () => {
                       </TouchableOpacity>
                     )}
                   </View>
-                  {isShowButtons && (
-                    <View style={GameInfoStyles.rowButtonContainer}>
-                      {showAddPlayerButton && (
-                        <Button
-                          onPress={() => {
-                            if (pickupGameInfo?.set_private) {
-                              navigate(screens.GAME_TIER, {
-                                name: pickupGameInfo?.name,
-                                gameId: pickupGameInfo?.uuid,
-                              });
-                            } else {
-                              navigate(screens.MANAGE_INVITES, {
-                                initialTab: screens.INVITE_FRIENDS_TAB,
-                                heading: '',
-                                tierId: CountInt.count1, // Tier id 1
-                                gameId: pickupGameInfo?.uuid,
-                              });
+                  {isShowButtons &&
+                    currentGameDay?.user_status &&
+                    currentGameDay?.user_status !==
+                      BracketBuilderEnum.PENDING && (
+                      <View style={GameInfoStyles.rowButtonContainer}>
+                        {showAddPlayerButton && (
+                          <Button
+                            onPress={() => {
+                              if (pickupGameInfo?.set_private) {
+                                navigate(screens.GAME_TIER, {
+                                  name: pickupGameInfo?.name,
+                                  gameId: pickupGameInfo?.uuid,
+                                });
+                              } else {
+                                navigate(screens.MANAGE_INVITES, {
+                                  initialTab: screens.INVITE_FRIENDS_TAB,
+                                  heading: '',
+                                  tierId: CountInt.count1, // Tier id 1
+                                  gameId: pickupGameInfo?.uuid,
+                                  routeFrom: screens.GAME_DETAILS,
+                                });
+                              }
+                            }}
+                            title="Buttons.ADD_PLAYER"
+                            role={ButtonRole.primary}
+                            width={
+                              isAdminOrganizer ||
+                              pickupGameInfo?.allow_players_to_invite_others
+                                ? Percentages.percent48
+                                : Percentages.hundred
                             }
-                          }}
-                          title="Buttons.ADD_PLAYER"
-                          role={ButtonRole.primary}
-                          width={
-                            isAdminOrganizer ||
-                            currentGameDay?.AllowPlayersToInviteOthers
-                              ? Percentages.percent48
-                              : Percentages.hundred
-                          }
-                          sideImageComponent={<PlusWhite />}
-                          titleStyle={GameInfoStyles.addButtonTitleStyle}
-                          style={
-                            isAdminOrganizer ||
-                            currentGameDay?.AllowPlayersToInviteOthers
-                              ? GameInfoStyles.buttonStyle
-                              : GameInfoStyles.addButtonStyle
-                          }
-                        />
-                      )}
-                      {(isAdminOrganizer ||
-                        currentGameDay?.AllowPlayersToInviteOthers) && (
-                        <Button
-                          onPress={() => {}}
-                          title="Buttons.INVITE_LINK"
-                          role={ButtonRole.transparentContainerYellow}
-                          width={Percentages.percent48}
-                          sideImageComponent={<InviteLinkIcon />}
-                          titleStyle={GameInfoStyles.inviteTitleText}
-                          style={GameInfoStyles.buttonStyle}
-                        />
-                      )}
-                    </View>
-                  )}
-                  {renderStatusComponent()}
-                </View>
-                <TouchableOpacity
-                  onPress={() => {
-                    if (!isGameCreated) {
-                      _handleGoToGameDay();
-                    } else if (isAdminOrganizer) {
-                      navigate(screens.SELECT_FORMAT, {
-                        pickupGameOption:
-                          BracketBuilderEnum.SCHEDULE_PICKUP_GAME,
-                        listFormatData: schedulePickupGames,
-                        gameId: pickupGameInfo?.uuid,
-                        gameDayId: currentGameDay?.UUID,
-                      });
-                    }
-                  }}
-                  activeOpacity={Opacity.opacity8}
-                  style={GameInfoStyles.organizePlayContainer}>
-                  <View style={GameInfoStyles.rowFlex}>
-                    <View style={GameInfoStyles.organizePlayTextWrapper}>
-                      <Text
-                        fontFamily={Fonts.workSansMedium}
-                        fontSize={rw(FontSizes.fontSmall5)}
-                        lineHeight={Spacing.large3}
-                        content={
-                          isAdminOrganizer && isGameCreated
-                            ? 'Labels.brackets.createOrganizedPlay'
-                            : 'Labels.brackets.goToMatches'
-                        }
-                      />
-                      <Text
-                        fontFamily={Fonts.interRegular}
-                        fontSize={rw(FontSizes.fontSmall3)}
-                        lineHeight={Spacing.large2}
-                        content={
-                          isAdminOrganizer && isGameCreated
-                            ? 'Labels.brackets.createOrganizedPlayDescription'
-                            : 'Labels.brackets.goToMatchesDescription'
-                        }
-                        color={theme.colors.subTitle}
-                      />
-                    </View>
-                    {isAdminOrganizer && isGameCreated ? (
-                      <PluCircleIcon
-                        width={IconSize.iconSize30}
-                        height={IconSize.iconSize30}
-                        color={theme.colors.primary}
-                      />
-                    ) : (
-                      <View style={GameInfoStyles.rightArrowBackground}>
-                        <ArrowRight />
+                            sideImageComponent={<PlusWhite />}
+                            titleStyle={GameInfoStyles.addButtonTitleStyle}
+                            style={
+                              isAdminOrganizer ||
+                              pickupGameInfo?.allow_players_to_invite_others
+                                ? GameInfoStyles.buttonStyle
+                                : GameInfoStyles.addButtonStyle
+                            }
+                          />
+                        )}
+                        {(isAdminOrganizer ||
+                          pickupGameInfo?.allow_players_to_invite_others) && (
+                          <Button
+                            onPress={_handleGameInviteClick}
+                            title="Buttons.INVITE_LINK"
+                            role={ButtonRole.transparentContainerYellow}
+                            width={
+                              !showAddPlayerButton
+                                ? Percentages.hundred
+                                : Percentages.percent48
+                            }
+                            sideImageComponent={<InviteLinkIcon />}
+                            titleStyle={GameInfoStyles.inviteTitleText}
+                            style={GameInfoStyles.buttonStyle}
+                          />
+                        )}
                       </View>
                     )}
-                  </View>
-                  {currentGameDay?.CountInDuprRatings ? (
-                    <View
-                      style={[
-                        GameInfoStyles.rowFlex,
-                        GameInfoStyles.currentGameDayFullText,
-                      ]}>
-                      <Text
-                        fontFamily={Fonts.interRegular}
-                        fontSize={rw(FontSizes.fontSmall3)}
-                        lineHeight={Spacing.large3}
-                        content={'Labels.brackets.matchResultsDUPR'}
-                      />
-                      <DuprIcon />
+                  {renderStatusComponent()}
+                </View>
+                {!showGoToMatchesButton && (
+                  <TouchableOpacity
+                    onPress={() => {
+                      if (!isGameCreated) {
+                        _handleGoToGameDay();
+                      } else if (isAdminOrganizer) {
+                        navigate(screens.SELECT_FORMAT, {
+                          pickupGameOption:
+                            BracketBuilderEnum.SCHEDULE_PICKUP_GAME,
+                          listFormatData: schedulePickupGames,
+                          gameId: pickupGameInfo?.uuid,
+                          gameDayId: currentGameDay?.UUID,
+                        });
+                      }
+                    }}
+                    activeOpacity={Opacity.opacity8}
+                    style={GameInfoStyles.organizePlayContainer}>
+                    <View style={GameInfoStyles.rowFlex}>
+                      <View style={GameInfoStyles.organizePlayTextWrapper}>
+                        <Text
+                          fontFamily={Fonts.workSansMedium}
+                          fontSize={rw(FontSizes.fontSmall5)}
+                          lineHeight={Spacing.large3}
+                          content={
+                            isAdminOrganizer && isGameCreated
+                              ? 'Labels.brackets.createOrganizedPlay'
+                              : 'Labels.brackets.goToMatches'
+                          }
+                        />
+                        <Text
+                          fontFamily={Fonts.interRegular}
+                          fontSize={rw(FontSizes.fontSmall3)}
+                          lineHeight={Spacing.large2}
+                          content={
+                            isAdminOrganizer && isGameCreated
+                              ? 'Labels.brackets.createOrganizedPlayDescription'
+                              : 'Labels.brackets.goToMatchesDescription'
+                          }
+                          color={theme.colors.subTitle}
+                        />
+                      </View>
+                      {isAdminOrganizer && isGameCreated ? (
+                        <PluCircleIcon
+                          width={IconSize.iconSize30}
+                          height={IconSize.iconSize30}
+                          color={theme.colors.primary}
+                        />
+                      ) : (
+                        <View style={GameInfoStyles.rightArrowBackground}>
+                          <ArrowRight />
+                        </View>
+                      )}
                     </View>
-                  ) : null}
-                </TouchableOpacity>
-                <AdView
-                  imageStyle={[
-                    globalStyles.newsStripAd,
-                    globalStyles.marginTop16,
-                  ]}
-                  zoneId={NewsAdZoneId}
-                />
+                    {currentGameDay?.CountInDuprRatings ? (
+                      <View
+                        style={[
+                          GameInfoStyles.rowFlex,
+                          GameInfoStyles.currentGameDayFullText,
+                        ]}>
+                        <Text
+                          fontFamily={Fonts.interRegular}
+                          fontSize={rw(FontSizes.fontSmall3)}
+                          lineHeight={Spacing.large3}
+                          content={'Labels.brackets.matchResultsDUPR'}
+                        />
+                        <DuprIcon />
+                      </View>
+                    ) : null}
+                  </TouchableOpacity>
+                )}
+                <View style={globalStyles.marginTop16}>
+                  <AdView
+                    imageStyle={globalStyles.newsStripAd}
+                    zoneId={NewsAdZoneId}
+                  />
+                </View>
                 <GameDetailsScheduleInfo
                   gameDetails={pickupGameInfo}
                   disabled={
@@ -996,6 +1112,7 @@ const GameDetails = () => {
                   isWaiting={currentGameDay?.is_waiting}
                   currentGameDayInfo={currentGameDay}
                   isAllowUpdateOption={isAllowUpdateButton}
+                  isGuestLogin={isGuestLogin}
                 />
               </>
             </ScrollView>
@@ -1022,7 +1139,6 @@ const GameDetails = () => {
           </View>
         </TouchableWithoutFeedback>
       )}
-
       <StatusUpdateSheet
         onClose={() => {
           setShowUpdateStatusSheet(false);

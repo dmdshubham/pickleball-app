@@ -8,11 +8,14 @@ import Text from '@components/Text';
 import {
   ButtonRole,
   CountInt,
+  Durations,
   Fonts,
   FontSizes,
+  LoaderSize,
   Opacity,
   Percentages,
   TimeInSeconds,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import Button from '@components/Button';
@@ -27,16 +30,22 @@ import { editUserOptions } from '../../../data/DummyDataList';
 import { CrossIcon } from '@assets/images';
 import InputPhone from '@screens/HomeFeed/YourProfile/PersonalDetails/InputPhone';
 import { CountryCodeListProps } from '@types/common';
-import { useAuth } from '@redux/hooks/useAuth';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { isEmailValid } from '@utils/authUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
+import { getGetInvitedList } from '../Invite/ManageInvites/hooks/getGetInvitedList';
+import { InviteManuallyParams } from '@apis/Types';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useAuth } from '@redux/hooks/useAuth';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const GameInvitePlayer = () => {
   const route = useRoute();
   const { theme } = useTheme();
   const styles = createStyles(theme);
+
+  const { CountryCodeList, fetchCountryCodeList } = useAuth();
+  const { userData } = useGetUserDetails();
 
   const [firstName, setFirstName] = useState<string>('');
   const [lastName, setLastName] = useState<string>('');
@@ -45,11 +54,45 @@ const GameInvitePlayer = () => {
   const [inputType, setInputType] = useState<string>('email');
   const [selectedCountry, setSelectedCountry] =
     useState<CountryCodeListProps | null>(null);
-  const [countryCode, setCountryCode] = useState(null);
   const [firstNameError, setFirstNameError] = useState('');
   const [lastNameError, setLastNameError] = useState('');
   const [emailError, setEmailError] = useState('');
   const [phoneError, setPhoneError] = useState('');
+
+  useEffect(() => {
+    fetchCountryCodeList();
+  }, []);
+
+  useEffect(() => {
+    if (!CountryCodeList?.length) {
+      return;
+    }
+
+    let isUserCountrySet = false;
+    CountryCodeList?.forEach(code => {
+      if (
+        userData?.phone_country_id === Number(code?.id) &&
+        !isUserCountrySet
+      ) {
+        setSelectedCountry(code);
+        isUserCountrySet = true;
+      }
+    });
+
+    if (!isUserCountrySet) {
+      const locale = Intl.DateTimeFormat().resolvedOptions().locale;
+      const country = locale.split('-')[CountInt.count1];
+      const usaCode = CountryCodeList.find(
+        c => c?.abbreviation_2_digit === country,
+      );
+      if (usaCode) {
+        setSelectedCountry(usaCode);
+      }
+    }
+  }, [CountryCodeList, userData]);
+
+  const { inviteManually, isLoading: loadingInviteManually } =
+    getGetInvitedList();
 
   const checkValidField = () => {
     const completeAllFields = () => {
@@ -121,55 +164,51 @@ const GameInvitePlayer = () => {
     }
   };
 
-  const { CountryCodeList, fetchCountryCodeList } = useAuth();
-  const { userData } = useGetUserDetails();
-  useEffect(() => {
-    fetchCountryCodeList();
-  }, []);
-
-  useEffect(() => {
-    if (!CountryCodeList?.length) {
-      return;
-    }
-    const countryCodeList = [];
-    let isUserCountrySet = false;
-    CountryCodeList?.forEach(code => {
-      const label = `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`;
-      const value = label;
-      countryCodeList?.push({
-        id: Number(code?.id),
-        label,
-        value,
-      });
-      if (
-        userData?.phone_country_id === Number(code?.id) &&
-        !isUserCountrySet
-      ) {
-        setSelectedCountry(label);
-        isUserCountrySet = true;
-      }
-    });
-
-    if (!isUserCountrySet) {
-      const locale = Intl.DateTimeFormat().resolvedOptions().locale;
-      const country = locale.split('-')[1];
-      const usaCode = CountryCodeList.find(
-        c => c?.abbreviation_2_digit === country,
-      );
-      if (usaCode) {
-        const fallbackLabel = `${usaCode.abbreviation_2_digit} ${usaCode.international_country_calling_code}`;
-        setSelectedCountry(fallbackLabel);
-      }
-    }
-
-    setCountryCode(countryCodeList);
-  }, [CountryCodeList, userData]);
-
-  const { heading = Labels.common.tier1 } = route.params as {
+  const {
+    gameId,
+    heading = Labels.common.tier1,
+    tierId,
+  } = route.params as {
+    gameId: string;
     heading: string;
+    tierId: string | number;
   };
 
-  const handleContinue = () => {};
+  const handleContinue = () => {
+    const params: InviteManuallyParams[] = [];
+    if (inputType === 'email') {
+      params?.push({
+        tier_id: tierId,
+        game_id: gameId,
+        first_name: firstName?.trim(),
+        last_name: lastName?.trim(),
+        phone: '',
+        phone_country_id: Number(selectedCountry?.id),
+        email: email?.trim(),
+        source: 'manual',
+      });
+    } else {
+      params?.push({
+        tier_id: tierId,
+        game_id: gameId,
+        first_name: firstName?.trim(),
+        last_name: lastName?.trim(),
+        phone: phone?.trim(),
+        phone_country_id: Number(selectedCountry?.id),
+        email: '',
+        source: 'manual',
+      });
+    }
+    inviteManually(params, () => {
+      ShowGlobalToast(
+        t('Labels.newGroup.inviteManually'),
+        ToastEnumType.success,
+        Durations.High,
+        ToastEnumType.modal,
+      );
+      setTimeout(() => goBack(), Timeout.timeout1Sec);
+    });
+  };
 
   return (
     <CommonSafeAreaView>
@@ -226,7 +265,7 @@ const GameInvitePlayer = () => {
               onSelectionChange={item => {
                 setEmailError('');
                 setPhoneError('');
-                setInputType(item.id);
+                setInputType(`${item.id}`);
               }}
               style={styles.skillContainer}
               activeIconColor={theme.colors.primary}
@@ -258,7 +297,6 @@ const GameInvitePlayer = () => {
                   setPhoneError('');
                   setPhone(text);
                 }}
-                countryCode={countryCode}
                 setSelectedCountry={setSelectedCountry}
                 error={phoneError}
               />
@@ -266,16 +304,22 @@ const GameInvitePlayer = () => {
           )}
         </View>
       </ScrollView>
-      <View style={styles.bottomButtonsWrapper}>
+      <View style={styles.continueButtonWrapper}>
         <Button
           activeOpacity={Opacity.opacity7}
           width={Percentages.hundred}
           onPress={checkValidField}
           role={ButtonRole.primary}
+          style={styles.continueButton}
           title="Buttons.ADD"
           titleStyle={styles.buttonText}
         />
       </View>
+      <ActivityIndicatorComponent
+        size={LoaderSize.Large}
+        color={theme.colors.primary}
+        visible={loadingInviteManually}
+      />
     </CommonSafeAreaView>
   );
 };

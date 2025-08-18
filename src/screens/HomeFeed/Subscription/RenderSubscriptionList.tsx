@@ -72,10 +72,27 @@ const RenderSubscriptionList = ({
     }
   };
 
+  const checkExpiryStatus = useCallback(async () => {
+    try {
+      await Purchases.syncPurchases();
+      const customerInfo = await Purchases.getCustomerInfo();
+      const activeEntitlements = Object.values(
+        customerInfo?.entitlements?.active || {},
+      );
+      const entitlement = activeEntitlements?.[0];
+      setHasExpired(entitlement?.willRenew === false || !entitlement?.isActive);
+    } catch (e) {
+      sentryCaptureException(e, sentryEvents.PURCHASE_FAILED);
+    }
+  }, []);
+
   useFocusEffect(
     useCallback(() => {
-      fetchCustomerInfo();
-    }, []),
+      checkExpiryStatus();
+      const listener =
+        Purchases.addCustomerInfoUpdateListener(checkExpiryStatus);
+      return () => Purchases.removeCustomerInfoUpdateListener(listener);
+    }, [checkExpiryStatus]),
   );
 
   const getCurrentProductId = async (): Promise<string | undefined> => {
@@ -145,17 +162,13 @@ const RenderSubscriptionList = ({
         await Linking.openURL(Links.PLAY_STORE_SUBSCRIPTION);
       } else {
         const customerInfo = await Purchases.getCustomerInfo();
-        const activeEntitlements = Object.values(customerInfo?.entitlements?.active || {});
+        const activeEntitlements = Object.values(
+          customerInfo?.entitlements?.active || {},
+        );
         const entitlement = activeEntitlements?.[0];
         const isSandbox = entitlement?.isSandbox;
-  
         if (isSandbox) {
           await Purchases.showManageSubscriptions();
-  
-          // Start polling after modal is closed
-          setTimeout(() => {
-            checkSubscriptionChange(); // start checking
-          }, Timeout.timeout2Sec);
         } else {
           const url = Links.APPLE_STORE_SUBSCRIPTION;
           await Linking.openURL(url);
@@ -169,24 +182,26 @@ const RenderSubscriptionList = ({
   const checkSubscriptionChange = async () => {
     let attempts = CountInt.count0;
     const maxAttempts = CountInt.count10;
-  
+
     const interval = setInterval(async () => {
       attempts += CountInt.count1;
-  
+
       try {
         await Purchases.syncPurchases();
         const customerInfo = await Purchases.getCustomerInfo();
-        const activeEntitlements = Object.values(customerInfo?.entitlements?.active || {});
+        const activeEntitlements = Object.values(
+          customerInfo?.entitlements?.active || {},
+        );
         const entitlement = activeEntitlements?.[0];
-  
+
         const willRenew = entitlement?.willRenew;
         const isActive = entitlement?.isActive;
-    
+
         if (willRenew === false || !isActive) {
           setHasExpired(true);
           clearInterval(interval);
         }
-  
+
         if (attempts >= maxAttempts) {
           clearInterval(interval);
         }
@@ -195,20 +210,14 @@ const RenderSubscriptionList = ({
       }
     }, Timeout.timeout4Sec); // check every 4 seconds
   };
-  
+
   return (
     <View style={[styles.container, globalStyles.marginBottom24]}>
       <View style={styles.priceContainer}>
         <Text content={label} style={styles.weeklyText} />
-        {introPrice && (
-          <Text
-            content={`${introPrice} ${t('Labels.myAccount.subscriptionScreen.forFirstYear')}`}
-            style={styles.firstYearPriceText}
-          />
-        )}
         <Text
           content={totalAmt}
-          style={[styles.secondaryText, introPrice && styles.introPriceText]}
+          style={[styles.secondaryText, styles.introPriceText]}
         />
         {hasExpired && isSubscribed && (
           <View>
@@ -220,26 +229,27 @@ const RenderSubscriptionList = ({
             />
           </View>
         )}
+        <Text content={`Free for 6 months`} style={styles.firstYearPriceText} />
       </View>
-      {hasExpired && isSubscribed ? null :
-      <Button
-        title={
-          isSubscribed && !hasExpired
-            ? 'Buttons.CANCEL'
-            : isUpgrade
-              ? 'Labels.myAccount.subscriptionScreen.upgrade'
-              : 'Labels.myAccount.subscriptionScreen.subscribe'
-        }
-        width={Width.width120}
-        role={ButtonRole.primarySmallHeight}
-        onPress={() =>
-          isSubscribed && !hasExpired
-            ? handleCancelSubscription()
-            : handleSubscribe(packageData, activeProductId)
-        }
-        titleStyle={styles.buttonStyles}
-      />
-    }
+      {hasExpired && isSubscribed ? null : (
+        <Button
+          title={
+            isSubscribed && !hasExpired
+              ? 'Buttons.CANCEL'
+              : isUpgrade
+                ? 'Labels.myAccount.subscriptionScreen.upgrade'
+                : 'Labels.myAccount.subscriptionScreen.subscribe'
+          }
+          width={Width.width120}
+          role={ButtonRole.primarySmallHeight}
+          onPress={() =>
+            isSubscribed && !hasExpired
+              ? handleCancelSubscription()
+              : handleSubscribe(packageData, activeProductId)
+          }
+          titleStyle={styles.buttonStyles}
+        />
+      )}
 
       {(purchasing || isCheckingExpiry) && (
         <View style={styles.loader}>

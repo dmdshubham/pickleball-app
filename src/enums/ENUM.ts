@@ -102,6 +102,8 @@ export enum AuthRoles {
   GUEST_USER = 'GuestUser',
   LOGGEDIN_USER = 'LoggedInUser',
   UNAUTH_USER = 'UnAuthUser',
+  GUEST_TOKEN_USER = 'GuestTokenUser',
+  LOGGEDIN_TOKEN_USER = 'LoggedInTokenUser',
 }
 
 export enum AuthStatus {
@@ -421,7 +423,10 @@ export enum DeepLinkType {
   pickupGame = 'joinPickupGame',
   connectFriendByToken = 'connect-friend-by-token',
   courtDetail = 'courtDetail',
-  friendRequest = 'friendRequest', // For manual invite
+  manualFriendRequest = 'manualFriendRequest', // For manual invite
+  gameShare = 'gameShare',
+  gameInvite = 'gameInvite',
+  exploreGame = 'exploreGame',
 }
 
 export enum PickupGameStatusType {
@@ -569,9 +574,10 @@ export enum NotificationTypes {
   GAME_INVITATION_DECLINED_NOTIFICATION = 3,
   FRIEND_INVITATION_NOTIFICATION = 4,
   FRIEND_INVITATION_ACCEPTED_NOTIFICATION = 5,
-  GAME_TIME_UPDATE_NOTIFICATION = 6,
-  GAME_LOCATION_UPDATE_NOTIFICATION = 7,
+  GAME_TIME_LOCATION_UPDATE_NOTIFICATION = 6,
+  GAME_DELETE_NOTIFICATION = 7,
   GAME_REMINDER_NOTIFICATION = 8,
+  MATCH_RESULT_UPDATE_NOTIFICATION = 9,
 }
 export enum CourtType {
   PUBLIC = 'Public',

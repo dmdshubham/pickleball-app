@@ -38,7 +38,8 @@
     "build:android-prod-release-bundle": "yarn android:clean && yarn setProduction && yarn android:bundle:assets && yarn android:remove:assets && cd android && ./gradlew bundleProdRelease && killall -9 java",
     "fastlane:android-stage": "rm -rf /Users/lovebehl/Desktop/pbgo_app/android/app/build/outputs/apk/stage && cd android && fastlane android stage && cd ..",
     "fastlane:android-dev": "rm -rf /Users/lovebehl/Desktop/pbgo_app/android/app/build/outputs/apk/dev && cd android && fastlane android dev && cd ..",
-    "fastlane:android-production": "rm -rf /Users/lovebehl/Desktop/pbgo_app/android/app/build/outputs/apk/prod && cd android && fastlane android production && cd .."
+    "fastlane:android-production": "rm -rf /Users/lovebehl/Desktop/pbgo_app/android/app/build/outputs/apk/prod && cd android && fastlane android production && cd ..",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@amplitude/analytics-react-native": "^1.4.11",
@@ -59,6 +60,7 @@
     "@react-native-community/datetimepicker": "^8.2.0",
     "@react-native-community/geolocation": "^3.4.0",
     "@react-native-community/netinfo": "^11.3.2",
+    "@react-native-community/push-notification-ios": "^1.11.0",
     "@react-native-firebase/app": "^20.3.0",
     "@react-native-firebase/messaging": "^20.3.0",
     "@react-native-picker/picker": "^2.7.7",
@@ -88,7 +90,6 @@
     "react-native-app-auth": "^8.0.2",
     "react-native-audio-recorder-player": "^3.6.10",
     "react-native-background-fetch": "^4.2.5",
-    "react-native-background-geolocation": "^4.17.2",
     "react-native-branch": "^6.2.2",
     "react-native-calendars": "^1.1307.0",
     "react-native-config": "^1.5.2",
@@ -103,8 +104,9 @@
     "react-native-gesture-handler": "2.20.2",
     "react-native-get-random-values": "^1.11.0",
     "react-native-google-places-autocomplete": "^2.5.7",
-    "react-native-image-crop-picker": "^0.41.2",
+    "react-native-image-crop-picker": "0.51.0",
     "react-native-image-picker": "^7.1.2",
+    "react-native-keyboard-aware-scroll-view": "^0.9.5",
     "react-native-linear-gradient": "^2.8.3",
     "react-native-localize": "^3.2.1",
     "react-native-map-clustering": "^3.4.2",
@@ -135,6 +137,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.24.7",
+    "@babel/plugin-transform-export-namespace-from": "^7.27.1",
     "@babel/preset-env": "^7.24.7",
     "@babel/preset-react": "^7.24.7",
     "@babel/preset-typescript": "^7.24.7",

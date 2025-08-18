@@ -17,20 +17,12 @@ const CommonSafeAreaView = ({ children, style }: CommonSafeAreaViewProps) => {
     ? insets.top > CountInt.count0
       ? insets.top
       : Spacing.medium4
-    : Spacing.xLarge2;
+    : insets.top;
 
   const paddingBottom = insets.bottom > CountInt.count0 ? insets.bottom : Spacing.small4;
 
   return (
-    <View
-      style={{
-        flex: Dimension.xxxxSmall2,
-        paddingTop,
-        paddingBottom,
-        backgroundColor: theme.colors.background,
-        ...(style || {}),
-      }}>
-      <StatusBar translucent backgroundColor="transparent" barStyle="dark-content" />
+    <View style={{flex: Dimension.xxxxSmall2, backgroundColor: theme.colors.background}}>
       {children}
     </View>
   );

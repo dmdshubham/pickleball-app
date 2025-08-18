@@ -251,7 +251,9 @@ const BracketCourtList = ({
         })) || [];
 
       setPoolsCourtList(transformedCourts);
-      changeCourtValue(parseInt(pickupOptimalGroupData?.courts[0]), true);
+      if (pickupOptimalGroupData?.courts.length === CountInt.count1) {
+        changeCourtValue(parseInt(pickupOptimalGroupData?.courts[0]), true);
+      }
     }
   }, [pickupOptimalGroupData]);
 
@@ -285,6 +287,8 @@ const BracketCourtList = ({
   useEffect(() => {
     if (gameDayData?.PoolMaxCourt > CountInt.count0) {
       changeCourtValue(gameDayData?.PoolMaxCourt, false);
+    } else {
+      changeCourtValue(parseInt(pickupOptimalGroupData?.courts[0]), true);
     }
   }, [gameDayData?.PoolMaxCourt]);
 

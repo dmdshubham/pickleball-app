@@ -42,7 +42,6 @@ import UserProfileFollowerList from '@screens/UserProfile/UserProfileFollowerLis
 import GameResults from '@screens/SetStatus/GameResults';
 import SavedGames from '@screens/SetStatus/SavedGames';
 import AddPlayers from '@screens/BracketBuilder/Scramble/AddPlayers';
-import MyGames from '@screens/BracketBuilder/MyGames';
 import CreateAndPlay from '@screens/BracketBuilder/CreateAndPlay';
 import PreviewGame from '@screens/BracketBuilder/PreviewGame';
 import MatchesList from '@screens/BracketBuilder/KingOfCourt/MatchesList';
@@ -77,10 +76,13 @@ import GameTier from '@screens/BracketBuilder/GameTier';
 import GameTierEdit from '@screens/BracketBuilder/GameTierEdit';
 import GameEditPlayer from '@screens/BracketBuilder/GameEditPlayer';
 import GameInvitePlayer from '@screens/BracketBuilder/GameInvitePlayer';
+import GameInviteGuest from '@screens/BracketBuilder/GameInviteGuest';
 import GamePendingInvites from '@screens/HomeFeed/GamePendingInvites';
 import ManageInvites from '@screens/BracketBuilder/Invite/ManageInvites';
 import OrganizePlaySetting from '@screens/BracketBuilder/OrganizePlaySetting';
 import ExistEditPlayer from '@screens/BracketBuilder/ExistEditPlayer';
+import SearchUserForBlock from '@screens/BlockedAccounts/SearchUserForBlock';
+import CourtGroupChannelMember from '@screens/Chats/CourtGroupChannelMember';
 
 const AppStack = createStackNavigator();
 
@@ -202,6 +204,11 @@ const AppNavigator = () => {
       <AppStack.Screen name={screens.HELP_SUPPORT} component={HelpAndSupport} />
       <AppStack.Screen name={screens.BLOCKED_LIST} component={BlockedList} />
       <AppStack.Screen
+        name={screens.SEARCH_USER_FOR_BLOCK}
+        component={SearchUserForBlock}
+      />
+
+      <AppStack.Screen
         name={screens.USER_PROFILE_FOLLOWER_LIST}
         component={UserProfileFollowerList}
       />
@@ -224,7 +231,6 @@ const AppNavigator = () => {
         component={ScrambleBasicInfo}
       />
       <AppStack.Screen name={screens.ADD_PLAYEERS} component={AddPlayers} />
-      <AppStack.Screen name={screens.MY_GAMES} component={MyGames} />
       <AppStack.Screen
         name={screens.CREATE_AND_PLAY}
         component={CreateAndPlay}
@@ -321,6 +327,10 @@ const AppNavigator = () => {
         component={GameInvitePlayer}
       />
       <AppStack.Screen
+        name={screens.GAME_INVITE_GUEST}
+        component={GameInviteGuest}
+      />
+      <AppStack.Screen
         name={screens.THREE_DAY_SCHEDULE}
         component={GamePendingInvites}
       />
@@ -336,6 +346,10 @@ const AppNavigator = () => {
         name={screens.ORGANIZE_PLAY_SETTING}
         component={OrganizePlaySetting}
       />
+      <AppStack.Screen
+          name={screens.COURT_GROUP_CHANNEL_MEMBER}
+          component={CourtGroupChannelMember}
+        />
     </AppStack.Navigator>
   );
 };

@@ -82,7 +82,7 @@ export const createRecordYourGameStyles = (
     },
     completeAllMatchesButton: {
       position: Position.absolute,
-      bottom: isiOS ? Spacing.xLarge2 : Spacing.small1,
+      bottom:  Spacing.xLarge2,
       alignSelf: Alignment.center,
     },
     scoreCardListContainer: {

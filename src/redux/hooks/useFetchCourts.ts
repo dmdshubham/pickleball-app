@@ -164,5 +164,6 @@ export const useFetchCourts = (
     fetchCourts,
     isCourtCountChecking,
     checkAlreadyCreatedCourt,
+    setCourtsData
   };
 };

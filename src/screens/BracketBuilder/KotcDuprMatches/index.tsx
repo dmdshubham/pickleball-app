@@ -83,6 +83,9 @@ import { get } from 'lodash';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import DraggableFlatList, {
   ScaleDecorator,
+  NestableScrollContainer,
+  NestableDraggableFlatList,
+  ShadowDecorator,
 } from 'react-native-draggable-flatlist';
 import PlayerDragIcon from '@assets/images/playerDragIcon';
 import { OptOutBodyDataType, OptOutBodyTypes } from '../BracketPools/types';
@@ -413,8 +416,7 @@ const KotcDuprMatches = ({
         val => val.score_format_id === item.score_format_uuid,
       );
 
-    const warningMessage = !pickupGameInfo?.pickup_game
-      ?.allow_players_to_enter_score
+    const warningMessage = !gameDayData?.allow_players_to_enter_score
       ? 'Labels.toast.enterScoreNotGivenAccess'
       : 'Labels.toast.enterScoreWarning';
     return (
@@ -448,7 +450,7 @@ const KotcDuprMatches = ({
         onPressScore={() => {
           if (
             !isOrganizer &&
-            pickupGameInfo?.pickup_game?.allow_players_to_enter_score &&
+            gameDayData?.allow_players_to_enter_score &&
             userData?.uuid &&
             item?.playersIds.includes(userData?.uuid)
           ) {
@@ -722,40 +724,41 @@ const KotcDuprMatches = ({
   }: BenchPlayerItemProps) => {
     const currentIndex = getIndex();
     return (
-      <ScaleDecorator>
-        <TouchableOpacity onLongPress={drag}>
-          <View style={styles.benchPlayerViewStyle}>
-            <PlayerDragIcon />
-            <Text
-              color={theme.colors.text}
-              fontFamily={Fonts.interRegular}
-              fontSize={FontSizes.fontSmall4}
-              lineHeight={Spacing.large2}
-              content={currentIndex + CountInt.count1}
-              style={styles.benchPlayerCountText}
-            />
-            <Image
-              source={
-                item.player_one_profile_image
-                  ? { uri: item.player_one_profile_image }
-                  : CHAT_USER_DEFAULT_PIC
-              }
-              style={styles.benchPlayerProfile}
-            />
-            <Text
-              color={theme.colors.text}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall4}
-              lineHeight={Spacing.large2}
-              content={
-                item.player_one_first_name + ' ' + item.player_one_last_name
-              }
-              style={styles.userNameStyle}
-            />
-            {!item?.is_opt_out &&
+      <ShadowDecorator>
+        <ScaleDecorator>
+          <TouchableOpacity onLongPress={drag}>
+            <View style={styles.benchPlayerViewStyle}>
+              <PlayerDragIcon />
+              <Text
+                color={theme.colors.text}
+                fontFamily={Fonts.interRegular}
+                fontSize={FontSizes.fontSmall4}
+                lineHeight={Spacing.large2}
+                content={currentIndex + CountInt.count1}
+                style={styles.benchPlayerCountText}
+              />
+              <Image
+                source={
+                  item.player_one_profile_image
+                    ? { uri: item.player_one_profile_image }
+                    : CHAT_USER_DEFAULT_PIC
+                }
+                style={styles.benchPlayerProfile}
+              />
+              <Text
+                color={theme.colors.text}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontSmall4}
+                lineHeight={Spacing.large2}
+                content={
+                  item.player_one_first_name + ' ' + item.player_one_last_name
+                }
+                style={styles.userNameStyle}
+              />
+              {!item?.is_opt_out &&
               isAllScoresEmpty &&
               gameDayData?.Status !== PickupGameStatusType.GameComplete &&
-              matchesTabs?.length - CountInt.count1 === currentRoundIndex && (
+              matchesTabs?.length - CountInt.count1 === currentRoundIndex ? (
                 <TouchableOpacity
                   activeOpacity={Opacity.opacity7}
                   onPress={() => {
@@ -775,16 +778,27 @@ const KotcDuprMatches = ({
                     color={theme.colors.primary}
                   />
                 </TouchableOpacity>
+              ) : (
+                <View style={styles.optOutButton}>
+                  <Text
+                    lineHeight={Spacing.large2}
+                    fontFamily={Fonts.workSansMedium}
+                    fontSize={FontSizes.fontSmall4}
+                    content={'Labels.brackets.optedOut'}
+                    color={Color.americanOrange}
+                  />
+                </View>
               )}
-          </View>
-        </TouchableOpacity>
-      </ScaleDecorator>
+            </View>
+          </TouchableOpacity>
+        </ScaleDecorator>
+      </ShadowDecorator>
     );
   };
 
   const listFooterComponent = () => {
     return benchPlayerData?.system_teams ? (
-      <DraggableFlatList
+      <NestableDraggableFlatList
         ListHeaderComponent={() => (
           <Text
             fontSize={FontSizes.fontMedium3}
@@ -795,10 +809,11 @@ const KotcDuprMatches = ({
           />
         )}
         data={benchPlayerArray}
-        onDragEnd={({ data }) => setBenchPlayerArray(data)}
+        onDragEnd={({ data }) => {
+          setBenchPlayerArray(data);
+        }}
         keyExtractor={item => item.uuid}
         renderItem={benchRenderItem}
-        scrollEnabled={false}
       />
     ) : null;
   };
@@ -862,15 +877,15 @@ const KotcDuprMatches = ({
           {gameDayData?.Status === PickupGameStatusType.MatchStarted ||
           gameDayData?.Status === PickupGameStatusType.GameComplete ? (
             <>
-              <ScrollView
+              <NestableScrollContainer
+                style={styles.container}
+                showsVerticalScrollIndicator={false}
                 refreshControl={
                   <RefreshControl
                     refreshing={refreshing}
                     onRefresh={onRefresh}
                   />
-                }
-                showsVerticalScrollIndicator={false}
-                style={styles.container}>
+                }>
                 <TouchableWithoutFeedback onPress={handleClickOutside}>
                   <View>
                     {isOrganizer &&
@@ -976,7 +991,7 @@ const KotcDuprMatches = ({
                     />
                   </View>
                 </TouchableWithoutFeedback>
-              </ScrollView>
+              </NestableScrollContainer>
             </>
           ) : (
             <>

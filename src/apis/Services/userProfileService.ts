@@ -9,7 +9,11 @@ import {
   patchData,
   postData,
 } from '@apis/Config/commonRequests';
-import { GroupMemberListParams, InvitedListParams } from '@apis/Types';
+import {
+  GroupMemberListParams,
+  InvitedListParams,
+  InviteManuallyParams,
+} from '@apis/Types';
 import { CountInt } from '@constants/common';
 
 export const userProfileService = async (id: string) => {
@@ -172,7 +176,7 @@ export const getPickleBallSearchPlayerList = async (
 
 export const getFriendsApi = async params => {
   const response = await getData(
-    `${API_ENDPOINTS.FRIENDS}?page=${params?.page}&limit=${params?.limit}`,
+    `${API_ENDPOINTS.FRIENDS}?page=${params?.page}&limit=${params?.limit}&query=${params?.query}`,
   );
   return response;
 };
@@ -184,6 +188,15 @@ export const getInvitedListApi = async (params: InvitedListParams) => {
 
 export const getTierGroupListApi = async (params: InvitedListParams) => {
   const response = await getData(getTierGroupList(params));
+  return response;
+};
+export const inviteManuallyApi = async (params: InviteManuallyParams[]) => {
+  const response = await postData(API_ENDPOINTS.TIERS_MANUAL_INVITE, params);
+  return response;
+};
+
+export const inviteGuestApi = async (params: InviteManuallyParams) => {
+  const response = await postData(API_ENDPOINTS.INVITE_MANUAL_GUEST, params);
   return response;
 };
 export const getGroupMemberListApi = async (params: GroupMemberListParams) => {

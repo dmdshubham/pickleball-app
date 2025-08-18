@@ -5,8 +5,8 @@ import {
   FRIENDS,
   REQUEST_LIST,
 } from '@constants/screens';
-import { AppStateEnum } from '@enums/ENUM';
-import { isiOS } from '@constants/platform';
+import { AppStateEnum, BracketBuilderEnum } from '@enums/ENUM';
+import { isAndroid, isiOS } from '@constants/platform';
 import * as screen from '@constants/screens';
 import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
 import { AppState } from 'react-native';
@@ -24,13 +24,13 @@ export const requestNotificationPermission = async () => {
 };
 
 export const displayLocalNotification = async (notification, data) => {
-
   const isAppInForeground = AppState.currentState === AppStateEnum.ACTIVE;
 
-  if (!notification.click_action) {
-    handleNavigationFromData(data);
-    return;
-  }
+  // timebeing commenting this since in iOS this gets triggered automatically
+  // if (isAndroid && !notification.click_action) {
+  //   handleNavigationFromData(data);
+  //   return;
+  // }
   // iOS foreground: show custom in-app banner instead of system notification
   if (isiOS && isAppInForeground) {
     // how in-app notification banner
@@ -72,7 +72,7 @@ export const displayLocalNotification = async (notification, data) => {
       sound: 'default',
     },
   });
-  // TODO: Added seperate hook, if required will uncomment 
+  // TODO: Added seperate hook, if required will uncomment
   // const unsubscribeNotifee = notifee.onForegroundEvent(({ type, detail }) => {
   //   if (detail.notification?.data?.route) {
   //     const notificationData = detail?.notification?.data;
@@ -85,9 +85,11 @@ export const displayLocalNotification = async (notification, data) => {
 };
 
 export const handleNavigationFromData = data => {
+  const sendbirdData = data?.sendbird ? JSON.parse(data?.sendbird) : null;
+  const channelUrl = sendbirdData?.channel?.channel_url;
   const eventType = Number(data?.event_type);
   const gameId = data?.game_id;
-  const allowedGameEventTypes = [1, 2, 3, 6, 7];
+  const allowedGameEventTypes = [1, 2, 3, 6];
 
   if (allowedGameEventTypes.includes(eventType) && gameId) {
     navigate(GAME_DETAILS, {
@@ -95,19 +97,25 @@ export const handleNavigationFromData = data => {
       isOrganizer: data?.is_organizer === 'true' || data?.is_organizer === true,
       gameDayId: data?.game_day_id || '',
       categoryId: data?.category_id || '',
+      routeFrom: BracketBuilderEnum.InviteCard,
     });
   } else if (eventType === 4) {
     navigate(screen.USER_PROFILE_NAVIGATOR, { screen: REQUEST_LIST });
   } else if (eventType === 5) {
     navigate(screen.USER_PROFILE_NAVIGATOR, { screen: FRIENDS });
-  }  else if (eventType === 9) {
+  }  else if (eventType === 7) {
+     navigate(screen.MY_GAMES);
+  } else if (eventType === 9) {
       navigate(screen.PICKUP_CREATED_GAMES, {
         gameId,
         isOrganiser: data?.is_organizer === 'true' || data?.is_organizer === true,
-        gameFormatId: data?.game_format_id,
+        gameFormatId: Number(data?.game_format_id),
         gameDayId: data?.game_day_id || '',
     });
-  } else {
+  }else if (channelUrl) {
+    navigate(screen.GROUP_CHANNEL, { channelUrl: channelUrl });
+  }
+   else {
     navigate(NOTIFICATIONS);
   }
 };

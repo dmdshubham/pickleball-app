@@ -1,7 +1,15 @@
-import { useEffect, useState } from 'react';
-import { View, SectionList, TouchableOpacity } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import {
+  View,
+  SectionList,
+  TouchableOpacity,
+  RefreshControl,
+} from 'react-native';
 import moment from 'moment';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import {
+  GestureHandlerRootView,
+  Swipeable,
+} from 'react-native-gesture-handler';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import Reanimated, {
   SharedValue,
@@ -14,7 +22,6 @@ import Header from '@components/Header';
 import { goBack, navigate } from '@utils/navUtils';
 import { NotificationsType } from '@enums/ENUM';
 import { SwitchHeaderButton } from '@screens/BracketBuilder/components/SwitchHeaderButton';
-import { data } from '../../data/DummyDataList';
 import NotificationTile from './components/NotificationTile';
 import {
   Color,
@@ -34,6 +41,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getNotification } from './reducers/getNotificationSlice';
 import { RootState } from '@redux/store';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { deleteNotification } from './reducers/deleteNotificationSlice';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { saveNotification } from './reducers/saveNotificationSlice';
+import PaginationFooter from '@components/PaginationFooter';
+import { readNotification } from './reducers/readNotificationSlice';
+import NoDataComponent from '@components/NoDataComponent';
+import { useGetRequest } from '@screens/Friends/hooks/useGetRequest';
+import { clearhandleRequestState } from '@screens/UserProfile/reducers/handleRequestSlice';
 
 interface NotificationType {
   date: string;
@@ -42,110 +57,262 @@ interface NotificationType {
   type: string;
   isOpened: boolean;
 }
-
 const Notifications = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const dispatch = useDispatch();
+
   const [selectedTab, setSelectedTab] = useState<string>(
     NotificationsType.CURRENT,
   );
+  const [isLoadMore, setIsLoadMore] = useState(false);
+  const [count, setCount] = useState(0);
+  const [pageCount, setPageCount] = useState(1);
+  const [hasScrolled, setHasScrolled] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+
+  const {
+    notificationData,
+    loading: getLoading,
+    hasLoadMore,
+  } = useSelector((state: RootState) => state.reducer.getNotificationSlice);
+  const { saveNotificationData, loading: saveLoading } = useSelector(
+    (state: RootState) => state.reducer.saveNotificationSlice,
+  );
+  const { deleteNotificationData, loading: deleteLoading } = useSelector(
+    (state: RootState) => state.reducer.deleteNotificationSlice,
+  );
+
+  const { readNotificationData, loading: readLoading } = useSelector(
+    (state: RootState) => state.reducer.readNotificationSlice,
+  );
+
+  const { state: requestData, loading: requestLoading } = useSelector(
+    (state: RootState) => state.reducer.handleRequestSlice,
+  );
+  const swipeableRef = useRef<Array<Swipeable | null>>([]);
+
   const itemSeparatorComponent = () => <View style={styles.itemSeparator} />;
-  const groupNotificationsForSectionList = (data?: NotificationType[]) => {
-    const unread: NotificationType[] = [];
-    const today: NotificationType[] = [];
-    const past: NotificationType[] = [];
+  const { requestList, fetchrequest } = useGetRequest();
+  useEffect(() => {
+    fetchrequest(CountInt.count1, CountInt.count25);
+    return () => dispatch(clearhandleRequestState());
+  }, [requestData, selectedTab]);
+  const onRefresh = () => {
+    const params = {
+      limit: CountInt.count10,
+      page: CountInt.count1,
+      is_saved: selectedTab === NotificationsType.SAVED,
+      status: 'all',
+    };
+    dispatch(getNotification(params));
+  };
+  const groupNotificationsForSectionList = (data: any[]) => {
+    const unread: any[] = [];
+    const today: any[] = [];
+    const past: any[] = [];
+
     data?.forEach(item => {
       const itemDate = moment(item.created_at);
-      const isToday = itemDate.isSame(moment(), DateFormat.day);
-
-      if (!item.is_viewed) {
+      if (!item.read_at) {
         unread.push(item);
-      } else if (isToday) {
+      } else if (itemDate.isSame(moment(), 'day')) {
         today.push(item);
       } else {
         past.push(item);
       }
     });
-    const sections = [];
-    if (unread?.length > Length.length0) {
-      sections.push({ title: NotificationsType.UNREAD, data: unread });
-    }
-    if (today?.length > Length.length0) {
-      sections.push({ title: NotificationsType.TODAY, data: today });
-    }
-    if (past?.length > Length.length0) {
-      sections.push({ title: NotificationsType.PAST, data: past });
-    }
-    return sections;
-  };
-  const { notificationData } = useSelector(
-    (state: RootState) => state?.reducer?.getNotificationSlice,
-  );
 
+    return [
+      ...(unread.length
+        ? [{ title: NotificationsType.UNREAD, data: unread }]
+        : []),
+      ...(today.length
+        ? [{ title: NotificationsType.TODAY, data: today }]
+        : []),
+      ...(past.length ? [{ title: NotificationsType.PAST, data: past }] : []),
+    ];
+  };
+
+  const sectionNotificationData = groupNotificationsForSectionList(
+    notificationData?.results?.up_notifications,
+  );
   useEffect(() => {
+    setPageCount(1);
     const params = {
       limit: CountInt.count10,
       page: CountInt.count1,
+      is_saved: selectedTab === NotificationsType.SAVED,
+      status: 'all',
     };
     dispatch(getNotification(params));
-  }, []);
+  }, [
+    saveNotificationData,
+    deleteNotificationData,
+    readNotificationData,
+    selectedTab,
+    requestData,
+  ]);
 
-  useEffect(() => {}, [notificationData]);
+  useEffect(() => {
+    setIsLoadMore(false);
+    if (selectedTab === NotificationsType.CURRENT) {
+      setCount(
+        sectionNotificationData.find(s => s.title === NotificationsType.UNREAD)
+          ?.data.length || 0,
+      );
+    }
+  }, [notificationData]);
+  const loadMore = () => {
+    if (!hasScrolled) {
+      return;
+    }
+    if (hasLoadMore) {
+      setIsLoadMore(true);
+      dispatch(
+        getNotification({
+          limit: CountInt.count10,
+          page: pageCount + CountInt.count1,
+          is_saved: selectedTab === NotificationsType.SAVED,
+          status: 'all',
+        }),
+      );
+      setPageCount(prev => prev + 1);
+    }
+  };
 
-  const sectionNotificationData = groupNotificationsForSectionList(data.data);
-  const unreadCount =
-    sectionNotificationData.find(item => item.title === 'Unread')?.data
-      .length || 0;
-  // Render right actions (Delete)
-  const RightAction = (
-    prog: SharedValue<number>,
-    drag: SharedValue<number>,
-  ) => {
-    const styleAnimation = useAnimatedStyle(() => {
-      return {
-        transform: [{ translateX: drag.value + Width.width87 }],
-      };
-    });
+  const LeftAction = (progress, dragX, id, index) => {
+    const ref = swipeableRef.current[index];
+    ref?.close();
+
     return (
-      <Reanimated.View style={styleAnimation}>
-        <TouchableOpacity
-          onPress={() => {}}
-          activeOpacity={Opacity.opacity7}
-          style={styles.swipeRightButton}>
-          <Text
-            content="Buttons.DELETE"
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-            lineHeight={Spacing.large3}
-          />
-        </TouchableOpacity>
+      <Reanimated.View
+        style={useAnimatedStyle(() => ({
+          transform: [{ translateX: dragX.value - Width.width87 }],
+        }))}>
+        {selectedTab !== NotificationsType.SAVED && (
+          <TouchableOpacity
+            onPress={() => {
+              ref?.close();
+              dispatch(saveNotification(id));
+            }}
+            activeOpacity={Opacity.opacity7}
+            style={styles.swipeLeftButton}>
+            <Text
+              content="Buttons.SAVE"
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              lineHeight={Spacing.large3}
+              color={Color.swipeGreen}
+            />
+          </TouchableOpacity>
+        )}
       </Reanimated.View>
     );
   };
-  // Render right actions (Save)
-  const LeftAction = (prog: SharedValue<number>, drag: SharedValue<number>) => {
-    const styleAnimation = useAnimatedStyle(() => {
-      return {
-        transform: [{ translateX: drag.value - Width.width87 }],
-      };
-    });
-    return (
-      <Reanimated.View style={styleAnimation}>
-        <TouchableOpacity
-          onPress={() => {}}
-          activeOpacity={Opacity.opacity7}
-          style={styles.swipeLeftButton}>
+
+  const RightAction = (progress, dragX, id) => (
+    <Reanimated.View
+      style={useAnimatedStyle(() => ({
+        transform: [{ translateX: dragX.value + Width.width87 }],
+      }))}>
+      <TouchableOpacity
+        onPress={() => dispatch(deleteNotification(id))}
+        activeOpacity={Opacity.opacity7}
+        style={styles.swipeRightButton}>
+        <Text
+          content="Buttons.DELETE"
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontMedium1}
+          lineHeight={Spacing.large3}
+          color={Color.swipeRed}
+        />
+      </TouchableOpacity>
+    </Reanimated.View>
+  );
+
+  const renderSectionList = () => (
+    <SectionList
+      sections={sectionNotificationData}
+      keyExtractor={(item, index) => item?.id?.toString() || index.toString()}
+      showsVerticalScrollIndicator={false}
+      ItemSeparatorComponent={itemSeparatorComponent}
+      stickySectionHeadersEnabled={false}
+      refreshControl={
+        <RefreshControl onRefresh={onRefresh} refreshing={refreshing} />
+      }
+      renderSectionHeader={({ section }) => (
+        <View style={styles.sectionHeaderStyle}>
           <Text
-            content="Buttons.SAVE"
+            content={section.title}
+            lineHeight={Spacing.large3}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
-            lineHeight={Spacing.large3}
           />
-        </TouchableOpacity>
-      </Reanimated.View>
-    );
-  };
+        </View>
+      )}
+      renderItem={({ item, index }) => {
+        const parsedMetadata = JSON.parse(item?.metadata || '{}');
+        const location = [
+          parsedMetadata?.user_city,
+          parsedMetadata?.user_state,
+          parsedMetadata?.user_country,
+        ]
+          .filter(Boolean)
+          .join(', ');
+        let isPendingRequest = null;
+        requestList?.data.map(request => {
+          if (parsedMetadata?.uuid === request.uuid) {
+            isPendingRequest = true;
+            return;
+          }
+        });
+        return (
+          <GestureHandlerRootView>
+            <ReanimatedSwipeable
+              friction={CountInt.count2}
+              enableTrackpadTwoFingerGesture
+              rightThreshold={40}
+              leftThreshold={40}
+              ref={ref => {
+                swipeableRef.current[index] = ref as Swipeable;
+              }}
+              renderLeftActions={(progress, dragX) =>
+                LeftAction(progress, dragX, item?.id, index)
+              }
+              renderRightActions={(progress, dragX) =>
+                RightAction(progress, dragX, item?.id)
+              }>
+              <NotificationTile
+                userImage={parsedMetadata?.profile_image}
+                title={item?.content}
+                date={item?.created_at}
+                type={parsedMetadata?.event_type}
+                isOpened={!!item?.read_at}
+                onPressNotification={() => {
+                  dispatch(readNotification(item?.id));
+                }}
+                location={location}
+                uuid={parsedMetadata?.uuid}
+                userName={parsedMetadata?.user_name}
+                parsedMetadata={parsedMetadata}
+                isPendingRequest={isPendingRequest}
+              />
+            </ReanimatedSwipeable>
+          </GestureHandlerRootView>
+        );
+      }}
+      onEndReachedThreshold={0.1}
+      onEndReached={() => loadMore()}
+      onMomentumScrollBegin={() => setHasScrolled(true)}
+      ListFooterComponent={isLoadMore ? <PaginationFooter /> : null}
+      ListEmptyComponent={() =>
+        getLoading || saveLoading || deleteLoading || readLoading ? null : (
+          <NoDataComponent noDataText={'Labels.homeFeed.NoUserForBlock'} />
+        )
+      }
+    />
+  );
 
   return (
     <CommonSafeAreaView>
@@ -162,66 +329,34 @@ const Notifications = () => {
           />
         }
       />
+      {!isLoadMore && (
+        <ActivityIndicatorComponent
+          visible={
+            getLoading ||
+            saveLoading ||
+            deleteLoading ||
+            readLoading ||
+            requestLoading
+          }
+        />
+      )}
       <View style={styles.container}>
         <View style={styles.switchHeaderTab}>
           <SwitchHeaderButton
             selected={selectedTab === NotificationsType.CURRENT}
-            title={'Buttons.CURRENT'}
+            title="Buttons.CURRENT"
             onPress={() => setSelectedTab(NotificationsType.CURRENT)}
             containerStyle={styles.tabContainerStyle}
-            count={unreadCount}
+            count={count}
           />
           <SwitchHeaderButton
             selected={selectedTab === NotificationsType.SAVED}
-            title={'Buttons.SAVED'}
+            title="Buttons.SAVED"
             onPress={() => setSelectedTab(NotificationsType.SAVED)}
             containerStyle={styles.tabContainerStyle}
           />
         </View>
-        {selectedTab === NotificationsType.CURRENT && (
-          <>
-            <SectionList
-              sections={sectionNotificationData}
-              keyExtractor={(_, index) => index.toString()}
-              showsVerticalScrollIndicator={false}
-              ItemSeparatorComponent={itemSeparatorComponent}
-              stickySectionHeadersEnabled={false}
-              renderSectionHeader={({ section: { metadata } }) => {
-                return (
-                  <View style={styles.sectionHeaderStyle}>
-                    <Text
-                      content={sectionNotificationData[0].title}
-                      lineHeight={Spacing.large3}
-                      fontFamily={Fonts.workSansMedium}
-                      fontSize={FontSizes.fontMedium1}
-                    />
-                  </View>
-                );
-              }}
-              renderItem={({ item, index }) => (
-                <GestureHandlerRootView>
-                  <ReanimatedSwipeable
-                    friction={CountInt.count2}
-                    enableTrackpadTwoFingerGesture
-                    rightThreshold={40}
-                    leftThreshold={40}
-                    renderLeftActions={LeftAction}
-                    renderRightActions={RightAction}>
-                    <NotificationTile
-                      userImage={item.userImage}
-                      title={item.metadata.user_name}
-                      date={item.created_at}
-                      type={item.notification_type}
-                      isOpened={item.is_viewed}
-                      onPressNotification={() => {}}
-                    />
-                  </ReanimatedSwipeable>
-                </GestureHandlerRootView>
-              )}
-            />
-          </>
-        )}
-        {selectedTab === NotificationsType.SAVED && <></>}
+        {renderSectionList()}
       </View>
     </CommonSafeAreaView>
   );

@@ -10,12 +10,14 @@ export const useGetFriends = () => {
   const [friendsLoading, setfriendsLoading] = useState<boolean>(true);
   const [friendsLoadMore, setfriendsLoadMore] = useState<boolean>(false);
   const [page, setPage] = useState<number>(CountInt.count1);
-  const [limit, setLimit] = useState<number>(CountInt.count10);
+  const [query, setQuery] = useState<string>("");
   const [friendsHasMoreData, setfriendsHasMoreData] = useState<boolean>(false);
 
-  const fetchFriends = async (currentPage: number, limit: number) => {
+  const fetchFriends = async (currentPage: number, query?: string) => {
+    const pageLimit = CountInt.count10
     try {
-      const params = { page: currentPage, limit: limit };
+      const params = { page: currentPage, limit: pageLimit, query: query || '' };
+      setQuery(query || '');
       const response = await getFriendsApi(params);
       const isFirstPage = currentPage === CountInt.count1;
       if (response?.data) {
@@ -47,7 +49,7 @@ export const useGetFriends = () => {
 
   useEffect(() => {
     if (page > CountInt.count1) {
-      fetchFriends(page, limit);
+      fetchFriends(page, query);
     }
   }, [page]);
 

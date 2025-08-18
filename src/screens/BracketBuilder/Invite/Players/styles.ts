@@ -94,6 +94,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: Spacing.xxxLarge3,
       alignItems: Alignment.center,
       marginTop: Spacing.small3,
+      marginBottom: Spacing.medium1,
     },
     paddingBottom10: {
       marginHorizontal: Spacing.medium1,
@@ -142,5 +143,14 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     textColor: {
       color: theme.colors.background,
+    },
+    continueButtonWrapper: {
+      width: Percentages.percent90,
+      alignSelf: Alignment.center,
+      justifyContent: Alignment.center,
+    },
+    continueButton: {
+      height: rh(Spacing.large2),
+      marginBottom: rh(Spacing.medium3),
     },
   });

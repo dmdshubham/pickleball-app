@@ -12,7 +12,7 @@ import Header from '@components/Header';
 import { goBack, navigate, push } from '@utils/navUtils';
 import { t } from 'i18next';
 import SearchBar from '@components/NewSearchBar';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Color,
   CountInt,
@@ -55,9 +55,11 @@ import { useGetRequest } from './hooks/useGetRequest';
 import { usePendingInvite } from './hooks/usePendingInvite';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { debounce } from 'lodash';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
+  const [apiSearchText, setApiSearchText] = useState('');
   const [filteredData, setFilteredData] = useState([]);
   const [sheetVisible, setSheetVisible] = useState(false);
   const [selectedItem, setSelectedItem] = useState(null);
@@ -104,7 +106,7 @@ const Friends = () => {
 
   useEffect(() => {
     if (isFocused || state?.success) {
-      fetchFriends(CountInt.count1, CountInt.count10);
+      fetchFriends(CountInt.count1);
       dispatch(getFriendsCount());
     }
 
@@ -127,7 +129,7 @@ const Friends = () => {
         ToastEnumType.modal,
       );
     }
-    fetchFriends(CountInt.count1, CountInt.count10);
+    fetchFriends(CountInt.count1);
     return () => {
       setProfileImages([]);
       setInviteProfileImages([]);
@@ -174,17 +176,21 @@ const Friends = () => {
   }, [friendsList?.data]);
 
   useEffect(() => {
-    if (currentSearchText.trim() === '') {
-      setFilteredData(friendsList?.data);
-    } else {
-      const filtered = friendsList?.data?.filter(item =>
-        item?.first_name
-          .toLowerCase()
-          .includes(currentSearchText.toLowerCase()),
-      );
-      setFilteredData(filtered);
-    }
-  }, [currentSearchText]);
+    fetchFriends(CountInt.count1, apiSearchText);
+  }, [apiSearchText]);
+
+  const onChangeSearch = (text: string) => {
+    setCurrentSearchText(text);
+    debouncedSearchUpdate(text);
+  }
+  const debouncedSearchUpdate = useCallback(
+    debounce(async (newValue: string) => {
+      if (setApiSearchText) {
+        setApiSearchText(newValue);
+      }
+    }, Timeout.timeoutHalfSec),
+    [setApiSearchText],
+  );
 
   const onPressUnFriend = () => {
     setSheetVisible(false);
@@ -241,7 +247,7 @@ const Friends = () => {
 
   const onRefresh = async () => {
     setIsRefreshing(true);
-    fetchFriends(CountInt.count1, CountInt.count10);
+    fetchFriends(CountInt.count1);
     dispatch(getFriendsCount());
     setIsRefreshing(false);
   };
@@ -343,15 +349,13 @@ const Friends = () => {
       <View style={[globalStyles.backgroundColorJetBlack, { flex: 1 }]}>
         <Text content="Labels.myAccount.friends" style={styles.headerStyle} />
         <View style={styles.subContainer}>
-          {friendsList?.data?.length > CountInt.count0 && (
-            <SearchBar
-              searchText={currentSearchText}
-              handleSearch={setCurrentSearchText}
-              placeHolder={t('Labels.myAccount.searchFriends')}
-              autoFocus={false}
-              isNumberAccept={true}
-            />
-          )}
+          <SearchBar
+            searchText={currentSearchText}
+            handleSearch={onChangeSearch}
+            placeHolder={t('Labels.myAccount.searchFriends')}
+            autoFocus={false}
+            isNumberAccept={true}
+          />
         </View>
 
         <FlatList
@@ -373,7 +377,7 @@ const Friends = () => {
               refreshing={isRefreshing}
               onRefresh={onRefresh}
               tintColor={theme.colors.primary}
-              colors={theme.colors.primary}
+              colors={[theme.colors.primary]}
             />
           }
         />

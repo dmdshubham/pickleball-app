@@ -42,6 +42,7 @@ const AddCourt = ({
   const [filteredData, setFilteredData] = useState([]);
   const isGuestLogin = isGuestUser();
   const [selectedCourts, setSelectedCourts] = useState([]);
+  const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
   const { t } = useTranslation();
   const preferred_locations =
     useSelector(
@@ -59,7 +60,15 @@ const AddCourt = ({
   });
 
   const onEndReachedCalledDuringMomentum = useRef(false);
-
+  useEffect(() => {
+    if (
+      !loading &&
+      courtsData?.locations?.length > 0 &&
+      (filteredData?.length > 0 || listData?.length > 0)
+    ) {
+      setHasLoadedOnce(true);
+    }
+  }, [loading, courtsData, filteredData, listData]);
   useEffect(() => {
     if (selectedLocation && selectedLocation?.length > 0) {
       setSelectedCourts(selectedLocation);
@@ -162,11 +171,11 @@ const AddCourt = ({
             handleSearch={handleSearch}
             placeHolder={t('Placeholders.SEARCH_COURT')}
           />
-          {loading ? (
-            <View style={{ top: windowHeight / 2 }}>
-              <ActivityIndicatorComponent visible={isLocationFetching} />
-            </View>
-          ) : null}
+          <View style={{ top: windowHeight / 2 }}>
+            <ActivityIndicatorComponent
+              visible={loading || isLocationFetching}
+            />
+          </View>
           {!location?.latitude && !isLocationFetching && (
             <View style={styles.accessLocationContainer}>
               <LocationDeniedView
@@ -177,13 +186,13 @@ const AddCourt = ({
               />
             </View>
           )}
-
-          {!loading &&
-            (listData?.length === 0 ||
-              (filteredData.length === CountInt.count0 &&
+          {hasLoadedOnce &&
+            (courtsData?.locations?.length === 0 ||
+              (filteredData?.length === CountInt.count0 &&
                 listData?.length > CountInt.count0)) && (
               <NoCourtData addCourtPress={addCourtPress} />
             )}
+
           <FlatList
             data={filteredData}
             contentContainerStyle={styles.courtListContainerStyle}

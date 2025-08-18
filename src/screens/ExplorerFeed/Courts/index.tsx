@@ -103,6 +103,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
     refetch,
     checkAlreadyCreatedCourt,
     isCourtCountChecking,
+    setCourtsData,
   } = useFetchCourts(
     radius,
     selectedLocation?.latitude,
@@ -123,17 +124,26 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
     !!userData?.role_permissions?.PBGO_ADMIN;
 
   const { triggerPaywall, isSubscribed, isPaywallReady } = usePaywall();
+  
+  const handleNavigationToAddCourt = () => {
+    navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+  };
+
   const openPaywall = async () => {
     if (!isPaywallReady) {
       return;
     }
-    await triggerPaywall({
+    const didSubscribe = await triggerPaywall({
       offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
       onAlreadySubscribed: () => {
-        navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+        handleNavigationToAddCourt();
       },
       onClose: () => {},
     });
+
+    if (didSubscribe) {
+      handleNavigationToAddCourt();
+    }
   };
 
   useEffect(() => {
@@ -226,16 +236,16 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   const addCourtPress = async () => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
-    } else if (hasUnlimitedAccess) {
-      navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+    } else if (hasUnlimitedAccess || isSubscribed) {
+      handleNavigationToAddCourt();
     } else {
       const courtCount = await checkAlreadyCreatedCourt();
-      if (courtCount?.owned_courts_count >= CountInt.count1 && !isSubscribed) {
-        setTimeout(() => {
-          openPaywall();
+      if (courtCount?.owned_courts_count >= CountInt.count1) {
+        setTimeout(async () => {
+          await openPaywall();
         }, Timeout.timeout100);
       } else {
-        navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+        handleNavigationToAddCourt();
       }
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
@@ -260,9 +270,9 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
     setIsRefreshing(true);
     refreshController();
     if (!isGuestLogin) {
-      getFavCourt();
-      fetchLocation();
-      pullToRefreshCourt();
+      await getFavCourt();
+      await fetchLocation();
+      await pullToRefreshCourt();
     }
     setIsRefreshing(false);
   };
@@ -300,10 +310,15 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
         surface_features: selectedSurfaceFeatures,
         page: CountInt.count1,
         radius: sliderValue,
+        fav: favCourtIds,
       };
       const data = await getCourtAPI(params);
-      setFilteredData(data?.Data || []);
-      setOriginalData(data?.Data || []);
+      setCourtsData(data);
+      const filteredResults = data?.Data?.filter(court =>
+        court?.court_name?.toLowerCase()?.includes(searchText.toLowerCase()),
+      );
+      setFilteredData(filteredResults);
+      setOriginalData(filteredResults);
       setTotalCourts(data?.Total);
     } else {
       refetch(sliderValue);
@@ -371,17 +386,22 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
         {isListView && (
           <View style={styles.TextRowWrapper}>
             <View style={styles.checkItemContainer}>
-              <RNCheckBox
-                title=""
-                callBack={handleCheckBox}
-                value={isFavoriteChecked}
-              />
-              <Pressable onPress={handleCheckBox}>
-                <Text
-                  content={t('Labels.exploreScreen.ShowOnlyFavorites')}
-                  style={[globalStyles.header2, styles.marginLeft8]}
+              {isGuestLogin ? null : (
+                <RNCheckBox
+                  title=""
+                  callBack={handleCheckBox}
+                  value={isFavoriteChecked}
+                  intialState={isFavoriteChecked}
                 />
-              </Pressable>
+              )}
+              {isGuestLogin ? null : (
+                <Pressable onPress={handleCheckBox}>
+                  <Text
+                    content={t('Labels.exploreScreen.ShowOnlyFavorites')}
+                    style={[globalStyles.header2, styles.marginLeft8]}
+                  />
+                </Pressable>
+              )}
             </View>
             <Text
               content={t('Labels.exploreScreen.AddCourt')}
@@ -421,8 +441,8 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
                     <RefreshControl
                       refreshing={isRefreshing}
                       onRefresh={onRefresh}
-                      tintColor={Color.white}
-                      colors={[Color.white]}
+                      tintColor={Color.iris}
+                      colors={[Color.iris]}
                     />
                   }
                   hideDistance={hideDistance}

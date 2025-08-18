@@ -228,7 +228,10 @@
       "Error_Message": "Your passwords don't match.",
       "Password_Length_Error": "Your password must be at least 8 characters long",
       "Welcome_Footer": "Game Maker is powered by Pickleball.com",
-      "Go_To_Login_Message": "We have sent a verification email to your email address. Please check your inbox, click on the verification link, and complete the login process."
+      "Go_To_Login_Message": "We have sent a verification email to your email address. Please check your inbox, click on the verification link, and complete the login process.",
+      "deletedAccountHeading": "You turned off Access to the Game Maker App",
+      "deletedAccountMessage": "This profile has turned off access to the Game Maker app on Jan 24, 2025. Tap Update to manage your access settings in your profile.",
+      "continueGuest": "Continue as a Guest"
     },
     "onboarding": {
       "Tell_Us_About_Yourself": "Tell us about yourself",
@@ -488,8 +491,8 @@
       "Open_play": "Open play",
       "Sign_Up_To_Access": "Sign up to access all features",
       "Sign_Up_To_Get_Access_To": "Sign up to get access to:",
-      "Login_To_Continue": "Please log in or register to\ncontinue.",
-      "Login_To_Access": "Log in and access more features",
+      "Login_To_Continue": "Please login or signup to\ncontinue.",
+      "Login_To_Access": "Would you like to login or signup",
       "Complete_Your_Profile": "Complete your profile",
       "Guest_User": "Guest",
       "Login_Discover": "Login and discover the app!",
@@ -713,6 +716,7 @@
         "upgrade": "Upgrade",
         "forFirstYear": "for the first year",
         "subscriptionSuccess": "Subscribed successfully",
+        "subscriptionUpgradeSuccess": "Subscription upgraded successfully",
         "subscriptionCancelled": "Subscription Cancelled"
       },
       "qrCode": "QR Code",
@@ -757,7 +761,7 @@
       "friends": "Friends",
       "searchFriends": "Search Friends",
       "myGroups": "My Groups",
-      "alreadyMuteUser": "This user is already mute do you want to unmute?",
+      "alreadyMuteUser": "Are you sure you want to unmute this user?",
       "muteUser": "Are you sure you want to mute this user?",
       "blockMoreAccountsHeading": "Block more accounts"
     },
@@ -793,7 +797,7 @@
       "Surface": "Surface",
       "Access": "Access",
       "Show": "Show",
-      "CourtNumber": "Number",
+      "CourtNumber": "Total Courts",
       "AccessReservation": "This location accepts reservations",
       "GetDirections": "Get Directions",
       "CopyAddress": "Copy Address",
@@ -935,7 +939,10 @@
       "groupCreated": "group created, please add your friend now to the group",
       "groupUpdated": "group updated, please add your friend now to the group",
       "groupDelete": "Are you sure you want to delete this group?",
-      "groupDeleted": "group deleted successfully."
+      "groupDeleted": "group deleted successfully.",
+      "inviteManually": "user invited successfully.",
+      "inviteContactsManually": "contacts invited successfully.",
+      "selectContactsToInvite": "Select contacts to invite"
     },
     "contacts": {
       "findFriends": "Find your friends and follow to play",
@@ -1001,9 +1008,11 @@
       "countDuprRating": "Count in DUPR Ratings",
       "duprCountMatch": "DUPR counting matches",
       "sendInvitationVia": "Send invitation via:",
+      "sendInviteGuestDesc": "Enter your email or mobile number to continue. At least one is required.",
       "editPlayer": "Edit Player",
       "playerInfo": "Player Information",
       "invitePlayerManually": "Invite player manually",
+      "gameInvitation": "Game Invitation",
       "gender": "Gender",
       "from": "From",
       "to": "To",
@@ -1066,7 +1075,7 @@
       "maxPlayersOnList": "Max players on playing list",
       "StopAutomationPriorDesc": "How many hours and minutes do you want to STOP automatically moving players from the wait list to the playing list prior to start time.",
       "gameInfoText": "Event details appear below your invitation. Information added here will not show on the actual invitation.",
-      "editTierInfo": "Select the number of hours and minutes before game time starts that Tier 2 players get an invite. Tier 2 players will only get an automated invitation if there are open spots in the Playing list.",
+      "editTierInfo": "Select the number of hours and minutes before game time starts that Tier {{tierId}} players get an invite. Tier {{tierId}} players will only get an automated invitation if there are open spots in the Playing list.",
       "showOnlyHostedGames": "Show Only Hosted Games"
     },
     "brackets": {
@@ -1157,6 +1166,7 @@
       "gameCompleted": "Game Completed",
       "uncancelGame": "Uncancel game",
       "uncancelGameDes": "Are you sure you want to uncancel this game?",
+      "unfriendUserDesc": "Are you sure you want to remove this friend?",
       "letterC": "C",
       "any": "any",
       "completeEntireMatch": "Complete entire match",
@@ -1237,7 +1247,7 @@
       "playerList": "Player list",
       "createOrganizedPlay": "Create Organized Play",
       "goToMatchesDescription": "Players, teams, and stats for all matches played 🏆",
-      "createOrganizedPlayDescription": "Take your Playing list and create a scramble, round robin, King of the Court, or DUPR Rating Session.🏆",
+      "createOrganizedPlayDescription": "Take your Playing list and create a Scramble, Round Robin, King of the Court, or DUPR Rating Session.🏆",
       "noPlayersFoundForYouYet": "No players found for you yet.",
       "detailsOrganizedPlay": "Enter the details of your organized play.",
       "bracketFormat": "Bracket Format *",
@@ -1259,7 +1269,12 @@
       "settingOnly": "Yes, settings only",
       "selectPlayer": "Please select player",
       "bye": "BYE",
-      "matchResultsDUPR":"Match results count for DUPR."
+      "matchResultsDUPR": "Match results count for DUPR.",
+      "canNotJoinThisGame": "You cannot join this game because it’s no longer available to join.",
+      "youAreInvitedBy": "You’re invited! {{inviteName}} wants you to join {{gameName}}.",
+      "youAreInvitedByGuest": "You have been invited as a guest to participate in {{gameName}} game at {{gameLocation}}.",
+      "theOrganizerIs": "The organizer is: {{organizerName}}.",
+      "optedOut": "Opted out"
     },
     "toast": {
       "success": "Success",
@@ -1314,7 +1329,10 @@
       "enterScoreNotGivenAccess": "The organizer turned off the ability for players to enter their own scores.",
       "tiedMatchWarning": "Tied matches cannot be saved. Please enter a valid score that includes a winner.",
       "youCannotChat": "You cannot start a chat with yourself.",
-      "statusUpdateSuccess": "Status changed successfully."
+      "statusUpdateSuccess": "Status changed successfully.",
+      "shareGameMessage": "{{userName}} shared a Game Maker pickup game with you. Don’t miss it!",
+      "inviteGameMessage": "{{userName}} is sending you a Game Maker invitation to a pickup game.",
+      "youAreNotInvited": "This is a private game and you haven’t been invited."
     },
     "notification": {
       "notificationSettings": "Notification settings",
@@ -1324,7 +1342,10 @@
       "gameDayReminders": "Game day reminders",
       "gameDayUpdates": "Game day updates",
       "pendingScores": "Pending scores",
-      "scoreEntries": "Score entries"
+      "scoreEntries": "Score entries",
+      "reminder": "Reminder: ",
+      "updatedLocation": "Updated location: ",
+      "friendRequest": " Friend request "
     }
   },
 
@@ -1367,12 +1388,12 @@
   },
 
   "ActionBottons": {
-    "SEND_MESSAGE": "Send message",
-    "CHECK_IN": "Check in",
-    "FIND_GAME": "Find games",
+    "SEND_MESSAGE": "Send Message",
+    "CHECK_IN": "Check In",
+    "FIND_GAME": "Find Games",
     "CREATE_GAROUP": "Create a Private Group",
-    "CREATE_GAME": "Create a pickup game",
-    "EXPLORE_FREINDS": "Find new friends",
+    "CREATE_GAME": "Create a Pickup Game",
+    "EXPLORE_FREINDS": "Find New Friends",
     "RECORD_GAME_RESULTS": "Record Game Results"
   },
   "Affirmatives": {
@@ -1446,7 +1467,8 @@
     "validFutureDate": "Please select a valid date. The date must be today or a future date within one year.",
     "invalidDate": "Please select a valid date.",
     "minimumPlayersRequired": "Minimum 4 players required",
-    "removePlayer": "Remove a Player"
+    "removePlayer": "Remove a Player",
+    "failedToCompleteRecordGame": "Failed to complete record game match"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

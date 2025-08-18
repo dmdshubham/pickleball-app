@@ -7,4 +7,7 @@ export interface MyHostedGamesCardProps {
   waitlistCount?: number;
   noReplyCount?: number;
   gameDayId: string;
+  isPrivate?: boolean;
+  category_id?: number;
+  format_id?: number;
 }

@@ -6,6 +6,8 @@ import {
   ButtonRole,
   Fonts,
   FontSizes,
+  IconSize,
+  Opacity,
   Percentages,
   Spacing,
   ToastEnumType,
@@ -18,6 +20,7 @@ import { t } from 'i18next';
 import Button from '@components/Button';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { rw } from '@utils/commonUtils';
 
 interface GameDetailsInfoSheetProps {
   onClose: () => void;
@@ -91,6 +94,7 @@ export const GameDetailsInfoSheet = ({
       animationType={ANIMATION_TYPE.SLIDE}
       onClose={onClose}
       showBlurBackground
+      closeActionSheet
       containerStyle={styles.updateSheetContainer}
       visible={visible}>
       <>
@@ -102,8 +106,12 @@ export const GameDetailsInfoSheet = ({
             lineHeight={Spacing.large3}
             style={styles.eventName}
           />
-          <TouchableOpacity onPress={onClose}>
-            <CrossIcon color={theme.colors.text} />
+          <TouchableOpacity activeOpacity={Opacity.opacity7} onPress={onClose}>
+            <CrossIcon
+              width={rw(IconSize.large4)}
+              height={rw(IconSize.large4)}
+              color={theme.colors.iconColor}
+            />
           </TouchableOpacity>
         </View>
         <View style={styles.sheetContentWrapper}>

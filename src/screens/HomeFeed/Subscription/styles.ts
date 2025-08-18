@@ -84,7 +84,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     introPriceText: {
       color: theme.colors.text,
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansSemiBold,
       textDecorationLine: textDecorationLine.lineThrough,
+      marginVertical: Spacing.small2,
     },
     priceContainer: {
       width: Percentages.percent60,
@@ -101,10 +104,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     firstYearPriceText: {
       color: theme.colors.text,
-      fontSize: FontSizes.fontLarge2,
-      lineHeight: Spacing.xLarge3,
-      fontFamily: Fonts.workSansMedium,
-      fontWeight: FontWeight.medium,
+      fontSize: FontSizes.fontSmall4,
+      lineHeight: Spacing.large2,
+      fontFamily: Fonts.interRegular,
     },
     buttonStyles: {
       color:theme.colors.textInActive

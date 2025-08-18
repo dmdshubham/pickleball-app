@@ -8,9 +8,11 @@ import {
   FontSizes,
   FontWeight,
   Height,
+  Percentages,
   Spacing,
 } from '@constants/common';
 import { isiOS } from '@constants/platform';
+import { rh } from '@utils/commonUtils';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -59,5 +61,14 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontSize: FontSizes.fontMedium3,
       color: theme.colors.text,
       lineHeight: Height.height24,
+    },
+    continueButtonWrapper: {
+      width: Percentages.percent90,
+      alignSelf: Alignment.center,
+      justifyContent: Alignment.center,
+    },
+    continueButton: {
+      height: rh(Spacing.large2),
+      marginBottom: rh(Spacing.small4),
     },
   });

@@ -8,16 +8,19 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import {
   ButtonRole,
   Color,
+  CountInt,
   Dimension,
+  Durations,
   FlexDirection,
   Length,
   Percentages,
+  Timeout,
+  ToastEnumType,
 } from '@constants/common';
 import { Buttons } from '@constants/labels';
 import { isiOS } from '@constants/platform';
 import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 import useUpdateContacts from '@redux/hooks/useUpdateContacts';
-import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -37,22 +40,60 @@ import { ContactListType } from './types';
 import { CrossIcon, Search } from '@assets/images';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { regex } from '@utils/commonUtils';
+import { InviteManuallyParams } from '@apis/Types';
+import { InviteProps } from '../types';
+import { getGetInvitedList } from '../ManageInvites/hooks/getGetInvitedList';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { goBack } from '@utils/navUtils';
+import { CountryCodeListProps } from '@types/common';
+import { useAuth } from '@redux/hooks/useAuth';
 
-const InvitePhone = () => {
+const InvitePhone: React.FC<InviteProps> = ({
+  userId,
+  gameId,
+  gameDayId,
+  tierId,
+}) => {
   const { t } = useTranslation();
   const [contacts, setContacts] = useState<ContactListType[]>([]);
-  const [selectedContacts, setSelectedContacts] = useState<string[]>([]);
-  const { data, loading, error, sendContactsDetails } = useUpdateContacts();
+  const [selectedContacts, setSelectedContacts] = useState<ContactListType[]>(
+    [],
+  );
+  const [selectedCountry, setSelectedCountry] =
+    useState<CountryCodeListProps | null>(null);
+  const { loading } = useUpdateContacts();
   const { theme } = useTheme();
   const [showContactPermissionAlert, setShowContactPermissionAlert] =
     useState(false);
-  const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
   const [searchText, setSearchText] = useState<string>('');
+
+  const { inviteManually, isLoading: loadingInviteManually } =
+    getGetInvitedList();
+  const { CountryCodeList, fetchCountryCodeList } = useAuth();
 
   useEffect(() => {
     requestContactPermission();
   }, []);
+
+  useEffect(() => {
+    fetchCountryCodeList();
+  }, []);
+
+  useEffect(() => {
+    if (!CountryCodeList?.length) {
+      return;
+    }
+
+    const locale = Intl.DateTimeFormat().resolvedOptions().locale;
+    const country = locale.split('-')[1];
+    const usaCode = CountryCodeList.find(
+      c => c?.abbreviation_2_digit === country,
+    );
+    if (usaCode) {
+      setSelectedCountry(usaCode);
+    }
+  }, [CountryCodeList]);
 
   const openAppSettings = () => {
     if (isiOS) {
@@ -131,12 +172,37 @@ const InvitePhone = () => {
       });
   };
 
-  const handleCheckBoxToggle = (contactPhone: string) => {
-    setSelectedContacts(prev =>
-      prev.includes(contactPhone)
-        ? prev.filter(id => id !== contactPhone)
-        : [...prev, contactPhone],
-    );
+  const handleCheckBoxToggle = (item: ContactListType) => {
+    const filteredEmails = selectedContacts?.map(val => val?.contact_email);
+    const filteredPhones = selectedContacts?.map(val => val?.contact_phone);
+    if (item?.contact_email && filteredEmails?.includes(item?.contact_email)) {
+      setSelectedContacts(prev =>
+        prev.filter(val => val?.contact_email !== item?.contact_email),
+      );
+    } else if (
+      item?.contact_phone &&
+      filteredPhones?.includes(item?.contact_phone)
+    ) {
+      setSelectedContacts(prev =>
+        prev.filter(val => val?.contact_phone !== item?.contact_phone),
+      );
+    } else {
+      setSelectedContacts(prev => [...prev, item]);
+    }
+  };
+
+  const ifExistContact = (item: ContactListType) => {
+    const filteredEmails = selectedContacts?.map(val => val?.contact_email);
+    const filteredPhones = selectedContacts?.map(val => val?.contact_phone);
+    if (item?.contact_email && filteredEmails?.includes(item?.contact_email)) {
+      return true;
+    } else if (
+      item?.contact_phone &&
+      filteredPhones?.includes(item?.contact_phone)
+    ) {
+      return true;
+    }
+    return false;
   };
 
   const handleAllowAccess = () => {
@@ -169,9 +235,64 @@ const InvitePhone = () => {
       .localeCompare((b.last_name || '').toLowerCase()),
   );
 
+  const handleContinue = () => {
+    if (selectedContacts?.length === CountInt.count0) {
+      ShowGlobalToast(
+        t('Labels.newGroup.selectContactsToInvite'),
+        ToastEnumType.error,
+        Durations.High,
+        ToastEnumType.modal,
+      );
+      return;
+    }
+    const mergedMap = new Map();
+
+    selectedContacts.forEach(
+      ({ uuid, first_name, last_name, contact_phone, contact_email }) => {
+        const existing = mergedMap.get(uuid) || {
+          uuid,
+          first_name,
+          last_name,
+          contact_email: '',
+          contact_phone: '',
+        };
+
+        if (contact_phone) existing.contact_phone = contact_phone;
+        if (contact_email) existing.contact_email = contact_email;
+
+        mergedMap.set(uuid, existing);
+      },
+    );
+
+    const records = Array.from(mergedMap.values());
+
+    const params: InviteManuallyParams[] = [];
+    records?.forEach(contact => {
+      params?.push({
+        tier_id: Number(`${tierId}`),
+        game_id: gameId,
+        first_name: contact?.first_name?.trim(),
+        last_name: contact?.last_name?.trim(),
+        phone: contact?.contact_phone?.trim(),
+        phone_country_id: Number(selectedCountry?.id),
+        email: contact?.contact_email?.trim(),
+        source: 'phone',
+      });
+    });
+    inviteManually(params, () => {
+      ShowGlobalToast(
+        t('Labels.newGroup.inviteContactsManually'),
+        ToastEnumType.success,
+        Durations.High,
+        ToastEnumType.modal,
+      );
+      setTimeout(() => goBack(), Timeout.timeout1Sec);
+    });
+  };
+
   return (
     <CommonSafeAreaView>
-      <ActivityIndicatorComponent visible={loading} />
+      <ActivityIndicatorComponent visible={loading || loadingInviteManually} />
       <View style={styles.searchContainer}>
         <View style={styles.inputContainer}>
           <TextInput
@@ -204,8 +325,8 @@ const InvitePhone = () => {
               name={item?.first_name + ' ' + item?.last_name}
               email={item?.contact_email}
               phone={item?.contact_phone}
-              checked={selectedContacts.includes(item.contact_phone)}
-              onToggle={() => handleCheckBoxToggle(item.contact_phone)}
+              checked={ifExistContact(item)}
+              onToggle={() => handleCheckBoxToggle(item)}
             />
           )}
           ListEmptyComponent={
@@ -238,12 +359,13 @@ const InvitePhone = () => {
         />
       </View>
       {!loading && contacts?.length > 0 && (
-        <View style={styles.enableBtnContainer}>
+        <View style={styles.continueButtonWrapper}>
           <Button
             width={Percentages.hundred}
             title={Buttons.SAVE}
+            style={styles.continueButton}
             role={ButtonRole.primary}
-            onPress={() => {}}
+            onPress={handleContinue}
             titleStyle={styles.textColor}
           />
         </View>
