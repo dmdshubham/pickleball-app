@@ -37,11 +37,17 @@ import ModalView from '@components/ModalView';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { GAME_DETAILS } from '@constants/screens';
 import { BracketBuilderEnum } from '@enums/ENUM';
+import { setToken } from '@utils/storageUtils';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@redux/store';
+import { setUserToken } from '@redux/reducers/authStackSlice';
+import { guestWithTokenUser } from '@redux/reducers/authRoles';
 
 const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
   const route = useRoute();
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const dispatch = useDispatch<AppDispatch>();
 
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
   const { userData } = useGetUserDetails();
@@ -183,8 +189,14 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
         email: '',
       };
     }
-    inviteGuest(params, () => {
+    inviteGuest(params, async(userData) => {
       onRequestClose();
+      console.log(">>>token", userData)
+      if(!userData?.token) {
+        await setToken(userData?.token);
+        dispatch(setUserToken(userData?.token));
+        dispatch(guestWithTokenUser());
+      }
       setTimeout(() => {
         navigate(GAME_DETAILS, {
           gameId: inviteGameLinkInfo?.gameId,

@@ -29,5 +29,5 @@ const authRolesSlice = createSlice({
   },
 });
 
-export const { guestUser, authUser, unAuthUser } = authRolesSlice.actions;
+export const { guestUser, authUser, unAuthUser, guestWithTokenUser } = authRolesSlice.actions;
 export default authRolesSlice.reducer;
