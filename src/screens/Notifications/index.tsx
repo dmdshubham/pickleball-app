@@ -290,7 +290,9 @@ const Notifications = () => {
                 type={parsedMetadata?.event_type}
                 isOpened={!!item?.read_at}
                 onPressNotification={() => {
-                  dispatch(readNotification(item?.id));
+                  if (item?.read_at == '') {
+                    dispatch(readNotification(item?.id));
+                  }
                 }}
                 location={location}
                 uuid={parsedMetadata?.uuid}
