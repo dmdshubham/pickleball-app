@@ -24,7 +24,9 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
     bottomSheet: {
       backgroundColor: theme.colors.background,
       borderRadius: BorderRadius.large2,
-      padding: rw(Spacing.large3),
+      paddingHorizontal: Spacing.large3,
+      paddingTop: Spacing.large1,
+      paddingBottom: Spacing.large3,
       width: Percentages.percent90,
       alignSelf: Alignment.center,
     },
@@ -32,9 +34,6 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       marginTop: Spacing.medium4,
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
-    },
-    spacing16: {
-      marginRight: Spacing.medium4,
     },
     blurViewStyle: {
       position: Position.absolute,
@@ -48,18 +47,13 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       flex: Flex.flex1,
       justifyContent: Alignment.center,
     },
-    buttonColumnContainer: {
-      flexDirection: FlexDirection.columnReverse,
+    topRowContainer: {
+      flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
-      alignItems: Alignment.center,
+      alignItems: Alignment.flex_start,
     },
     filledButtonStyle: {
       marginBottom: Spacing.medium4,
-    },
-    closeButton: {
-      position: Position.absolute,
-      right: Spacing.medium4,
-      top: Spacing.medium4,
     },
     inviterUserWrapper: {
       flexDirection: FlexDirection.row,
@@ -86,6 +80,6 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       marginBottom: rw(Spacing.medium2),
     },
     youAreInviteText: {
-      width: Percentages.percent90,
+      width: Percentages.percent85,
     },
   });

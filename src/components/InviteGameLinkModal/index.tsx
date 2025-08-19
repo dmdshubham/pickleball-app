@@ -128,17 +128,7 @@ const InviteGameLinkModal = ({
                 />
               ) : null}
               <View style={[styles.bottomSheet, modalContainerStyle]}>
-                <TouchableOpacity
-                  activeOpacity={Opacity.opacity7}
-                  onPress={onPressDecline}
-                  style={styles.closeButton}>
-                  <CrossIcon
-                    width={IconSize.iconSize30}
-                    height={IconSize.iconSize30}
-                    color={theme.colors.text}
-                  />
-                </TouchableOpacity>
-                <View>
+                <View style={styles.topRowContainer}>
                   <Text
                     content={t('Labels.brackets.youAreInvitedBy', {
                       inviteName: inviteGameLinkInfo?.inviterName,
@@ -150,6 +140,17 @@ const InviteGameLinkModal = ({
                     color={theme.colors.textActive}
                     style={styles.youAreInviteText}
                   />
+                  <TouchableOpacity
+                    activeOpacity={Opacity.opacity7}
+                    onPress={onPressDecline}>
+                    <CrossIcon
+                      width={IconSize.iconSize30}
+                      height={IconSize.iconSize30}
+                      color={theme.colors.text}
+                    />
+                  </TouchableOpacity>
+                </View>
+                <View>
                   <View style={styles.inviterUserWrapper}>
                     <Image
                       resizeMode={ResizeMode.contain}
