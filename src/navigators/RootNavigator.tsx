@@ -1,21 +1,24 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { useDispatch, useSelector } from 'react-redux';
 import RNPusherPushNotifications from 'react-native-pusher-push-notifications';
 import Config from 'react-native-config';
+import { useConnection } from '@sendbird/uikit-react-native';
+import notifee, { EventType } from '@notifee/react-native';
+import PushNotificationIOS from '@react-native-community/push-notification-ios';
 
 import AuthNavigator from './AuthNavigator';
 import AppNavigator from './AppNavigator';
 import GuestNavigator from './GuestNavigator';
 import NoInternet from '@screens/NoInternet';
 
-import { useConnection } from '@sendbird/uikit-react-native';
 import { navigate, navigationRef } from '../utils/navUtils';
 import { APP, AUTH, GROUP_CHANNEL, GUEST } from '@constants/screens';
 import { AppStateEnum, AuthRoles } from '@enums/ENUM';
 import { getUserRole } from '@utils/authRoles';
-import { RootState } from '@redux/store';
+import { AppDispatch, RootState } from '@redux/store';
 import { sentrySetUser } from '@analytics/sentryAnalytics';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -26,15 +29,23 @@ import {
   displayLocalNotification,
   handleNavigationFromData,
   requestNotificationPermission,
-  setupNotificationChannel,
 } from '@utils/notificationHandler';
 import { NotificationEvents } from '@constants/common';
 import useNotifeeEvents from '@hooks/useNotifeeForegroundHandler';
 import { isiOS } from '@constants/platform';
-import notifee, { EventType } from '@notifee/react-native';
-import { AppState } from 'react-native';
-import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import { guestUser } from '@redux/reducers/authRoles';
+import { GAME_DETAILS } from '@constants/screens';
+import { BracketBuilderEnum, Status } from '@enums/ENUM';
+import { setPickupGameDetailData } from '@redux/reducers/getPickupGameDetailsSlice';
+import { Timeout } from '@constants/common';
+import InviteGameLinkModal from '@components/InviteGameLinkModal';
+import GameInviteGuest from '@screens/BracketBuilder/GameInviteGuest';
+import {
+  joinPickupGame,
+  setShowInviteAcceptModal,
+  setShowGuestInviteModal,
+  setInvitedGameInfo,
+} from '@redux/reducers/bracketsSlice';
 
 const RootStack = createStackNavigator();
 
@@ -48,34 +59,39 @@ const RootNavigator = () => {
   const userProps = useUserTrackingProps();
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
+  const { showInviteAcceptModal, showGuestInviteModal, inviteGameLinkInfo } =
+    useSelector((state: RootState) => state.reducer.bracketGame);
+  const [showAcceptLoading, setShowAcceptLoading] = useState<boolean>(false);
 
-
-    // Background events (tap/dismiss)
-notifee.onBackgroundEvent(async ({ type, detail }) => {
-  if (type === EventType.PRESS && detail.notification?.data) {
-    handleNavigationFromData(detail.notification.data);
-  }
-});
+  // Background events (tap/dismiss)
+  notifee.onBackgroundEvent(async ({ type, detail }) => {
+    if (type === EventType.PRESS && detail.notification?.data) {
+      handleNavigationFromData(detail.notification.data);
+    }
+  });
 
   useEffect(() => {
     if (isiOS) {
       PushNotificationIOS.getInitialNotification().then(onNotificationIOS);
-      PushNotificationIOS.addEventListener('localNotification', onNotificationIOS);
+      PushNotificationIOS.addEventListener(
+        'localNotification',
+        onNotificationIOS,
+      );
       return () => {
         PushNotificationIOS.removeEventListener('localNotification');
       };
     }
   }, []);
 
-  const onNotificationIOS = (notification) => {
+  const onNotificationIOS = notification => {
     const data = notification?.getData();
     if (data && data.userInteraction === 1 && Boolean(data.sendbird)) {
       handleNotificationIosTap(data.sendbird.channel.channel_url);
     }
   };
 
-  const handleNotificationIosTap = (channelUrl) => {
+  const handleNotificationIosTap = channelUrl => {
     if (channelUrl) {
       navigate(GROUP_CHANNEL, { channelUrl: channelUrl });
     }
@@ -83,8 +99,8 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
 
   useEffect(() => {
     requestNotificationPermission();
-    if(!role) {
-      dispatch(guestUser());  // Default Guest user flow.
+    if (!role) {
+      dispatch(guestUser()); // Default Guest user flow.
     }
   }, []);
 
@@ -166,6 +182,39 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
     }
   };
 
+  const _handleRegisterClose = useCallback(() => {
+    dispatch(setShowGuestInviteModal(false));
+  }, [dispatch]);
+
+  const _handleAcceptInvite = useCallback(() => {
+    if (inviteGameLinkInfo) {
+      setShowAcceptLoading(true);
+      dispatch(setShowInviteAcceptModal(false));
+      dispatch(
+        joinPickupGame({
+          gameId: inviteGameLinkInfo?.gameId,
+          gameDayId: inviteGameLinkInfo?.gameDayId,
+          invitedBy: inviteGameLinkInfo?.inviteBy,
+        }),
+      )
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            dispatch(setInvitedGameInfo(null));
+            dispatch(setPickupGameDetailData(null));
+            setTimeout(() => {
+              navigate(GAME_DETAILS, {
+                gameId: inviteGameLinkInfo?.gameId,
+                isOrganizer: false,
+                gameDayId: inviteGameLinkInfo?.gameDayId,
+                routeFrom: BracketBuilderEnum.InviteCard,
+              });
+            }, Timeout.timeout150);
+          }
+        })
+        .finally(() => setShowAcceptLoading(false));
+    }
+  }, [dispatch, inviteGameLinkInfo]);
+
   return (
     <NavigationContainer
       ref={navigationRef}
@@ -180,6 +229,29 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
         {renderScreensBasedOnRole(role)}
       </RootStack.Navigator>
       <NoInternet />
+      <InviteGameLinkModal
+        showBlurBackground
+        disableOutsideClick
+        onRequestClose={() => {
+          dispatch(setShowInviteAcceptModal(false));
+          dispatch(setInvitedGameInfo(null));
+          dispatch(setPickupGameDetailData(null));
+        }}
+        isVisible={showInviteAcceptModal}
+        onPressAccept={_handleAcceptInvite}
+        onPressDecline={() => {
+          dispatch(setShowInviteAcceptModal(false));
+          dispatch(setInvitedGameInfo(null));
+          dispatch(setPickupGameDetailData(null));
+        }}
+        inviteGameLinkInfo={inviteGameLinkInfo}
+        acceptLoading={showAcceptLoading}
+      />
+      <GameInviteGuest
+        inviteGameLinkInfo={inviteGameLinkInfo}
+        isVisible={showGuestInviteModal}
+        onRequestClose={_handleRegisterClose}
+      />
     </NavigationContainer>
   );
 };
