@@ -51,14 +51,12 @@ const TitleInfoComponent = ({
         fontSize={FontSizes.fontMedium3}
         lineHeight={Spacing.large3}
         content={titleFullForm}
-        color={Color.white}
       />
       <Text
         fontFamily={Fonts.interRegular}
         fontSize={FontSizes.fontMedium1}
         lineHeight={Spacing.large3}
         content={titleDescription}
-        color={Color.white}
         style={isPoolDescription ? {} : styles.columnDesTextInfo}
       />
     </View>
