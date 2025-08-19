@@ -272,7 +272,8 @@ const InvitePhone: React.FC<InviteProps> = ({
         tier_id: Number(`${tierId}`),
         game_id: gameId,
         first_name: contact?.first_name?.trim(),
-        last_name: contact?.last_name?.trim(),
+        last_name:
+          contact?.last_name?.trim() === '' ? ' ' : contact?.last_name?.trim(),
         phone: contact?.contact_phone?.trim(),
         phone_country_id: Number(selectedCountry?.id),
         email: contact?.contact_email?.trim(),

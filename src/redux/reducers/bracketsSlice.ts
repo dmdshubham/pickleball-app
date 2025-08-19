@@ -619,7 +619,7 @@ const bracketsSlice = createSlice({
     setShowGuestInviteModal: (state, action) => {
       state.showGuestInviteModal = action.payload;
     },
-    setShowInvitedGameInfo: (state, action) => {
+    setInvitedGameInfo: (state, action) => {
       state.inviteGameLinkInfo = action.payload;
     },
   },
@@ -641,7 +641,7 @@ const bracketsSlice = createSlice({
 export const {
   setActiveMatchPoolIndex,
   setShowInviteAcceptModal,
-  setShowInvitedGameInfo,
+  setInvitedGameInfo,
   setShowGuestInviteModal,
 } = bracketsSlice.actions;
 export default bracketsSlice.reducer;

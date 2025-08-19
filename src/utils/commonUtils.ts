@@ -1415,3 +1415,86 @@ export const calculateAdHeight = (dimension: {
 }) => {
   return dimension.height * (AdFullWidthWithPadding / dimension.width);
 };
+
+export const checkValidFieldInvite = ({
+  firstName = '',
+  lastName = '',
+  phone = '',
+  email = '',
+  setFirstNameError = () => {},
+  setLastNameError = () => {},
+  setPhoneError = () => {},
+  setEmailError = () => {},
+  handleContinue = () => {},
+}: {
+  firstName?: string;
+  lastName?: string;
+  phone?: string;
+  email?: string;
+  setFirstNameError?: (error: string) => void;
+  setLastNameError?: (error: string) => void;
+  setPhoneError?: (error: string) => void;
+  setEmailError?: (error: string) => void;
+  handleContinue?: () => void;
+}) => {
+  const completeAllFields = () => {
+    ShowGlobalToast(
+      'InputFieldError.ENTER_ALL_REQUIRED_FIELDS',
+      ToastEnumType.error,
+      TimeInSeconds.TIME_1000,
+      ToastEnumType.modal,
+    );
+  };
+
+  if (firstName?.trim() === '') {
+    setFirstNameError('InputFieldError.EMPTY_FIRST_NAME');
+    completeAllFields();
+    return;
+  }
+
+  if (firstName?.length < CountInt.count3) {
+    setFirstNameError('InputFieldError.VALID_FIRST_NAME');
+    completeAllFields();
+    return;
+  }
+
+  if (lastName?.trim() === '') {
+    setLastNameError('InputFieldError.EMPTY_LAST_NAME');
+    completeAllFields();
+    return;
+  }
+
+  if (lastName?.length < CountInt.count3) {
+    setLastNameError('InputFieldError.VALID_LAST_NAME');
+    completeAllFields();
+    return;
+  }
+
+  if ((!phone || phone.trim() === '') && (!email || email.trim() === '')) {
+    ShowGlobalToast(
+      'InputFieldError.PHONE_OR_EMAIL_REQUIRED',
+      ToastEnumType.error,
+      TimeInSeconds.TIME_1000,
+      ToastEnumType.modal,
+    );
+    return;
+  }
+
+  if (email?.trim()) {
+    if (!isEmailValid(email)) {
+      setEmailError('InputFieldError.VALID_EMAIL');
+      completeAllFields();
+      return;
+    }
+  }
+
+  if (phone?.trim()) {
+    if (phone.length < CountInt.count6) {
+      setPhoneError('InputFieldError.VALID_PHONE_ERROR');
+      completeAllFields();
+      return;
+    }
+  }
+
+  handleContinue();
+};

@@ -17,6 +17,7 @@ import { useSchedule } from '@redux/hooks/useSchedule';
 import {
   CountInt,
   DateFormat,
+  Height,
   LoaderSize,
   PointValue,
   Timeout,
@@ -329,7 +330,7 @@ const MyScheduleScreen = () => {
           contentContainerStyle={[
             styles.contentContainerStyle,
             {
-              paddingBottom: insets.bottom + tabbarHeight,
+              paddingBottom: insets.bottom + tabbarHeight + Height.height40,
             },
           ]}
           ItemSeparatorComponent={() => <View style={styles.separatorView} />}
