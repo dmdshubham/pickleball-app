@@ -41,6 +41,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.space_between,
       paddingHorizontal: Spacing.large3,
       marginTop: Spacing.large3,
+      marginBottom: Spacing.large3,
     },
     buttonText: {
       color: theme.colors.buttonText,

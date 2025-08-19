@@ -57,6 +57,7 @@ export interface BracketInitialStateProps {
   activeMatchPoolIndex: number;
   recordGameMatchList: RecordResultMatchListPropsTypes | null;
   showInviteAcceptModal: boolean;
+  showGuestInviteModal?: boolean;
   inviteGameLinkInfo: {
     gameId: string;
     gameDayId: string;
@@ -71,6 +72,7 @@ const bracketInitialState: BracketInitialStateProps = {
   activeMatchPoolIndex: 0,
   recordGameMatchList: null,
   showInviteAcceptModal: false,
+  showGuestInviteModal: false,
   inviteGameLinkInfo: {
     gameDayId: '',
     gameId: '',
@@ -614,7 +616,10 @@ const bracketsSlice = createSlice({
     setShowInviteAcceptModal: (state, action) => {
       state.showInviteAcceptModal = action.payload;
     },
-    setShowInvitedGameInfo: (state, action) => {
+    setShowGuestInviteModal: (state, action) => {
+      state.showGuestInviteModal = action.payload;
+    },
+    setInvitedGameInfo: (state, action) => {
       state.inviteGameLinkInfo = action.payload;
     },
   },
@@ -636,6 +641,7 @@ const bracketsSlice = createSlice({
 export const {
   setActiveMatchPoolIndex,
   setShowInviteAcceptModal,
-  setShowInvitedGameInfo,
+  setInvitedGameInfo,
+  setShowGuestInviteModal,
 } = bracketsSlice.actions;
 export default bracketsSlice.reducer;

@@ -14,7 +14,7 @@ import { setUserToken } from '@redux/reducers/authStackSlice';
 import { emailVerification } from '@redux/reducers/emailVerificationSlice';
 import { joinGame } from '@redux/reducers/joinGameSlice';
 import { joinGroup } from '@redux/reducers/joinGroupSlice';
-import { DeepLinkType, Status } from '@enums/ENUM';
+import { BracketBuilderEnum, DeepLinkType, Status } from '@enums/ENUM';
 import { changeApiGameObj } from '../../models/gameModel';
 import {
   CourtInviteLink,
@@ -27,11 +27,13 @@ import useJoinGameViaLink from './useJoinGameViaLink';
 import { connectByFriendsRequest } from '@redux/reducers/connectByFriendRequestSlice';
 import { ManualFriendInviteLink } from '@screens/UserProfile/reducers/manualFriendInviteLinkSlice';
 import {
+  setShowGuestInviteModal,
   setShowInviteAcceptModal,
-  setShowInvitedGameInfo,
+  setInvitedGameInfo,
 } from '@redux/reducers/bracketsSlice';
 import { useGetPickupGameDetails } from './useGetPickupGameDetails';
 import { Labels } from '@constants/labels';
+import { isGuestUser } from '@utils/authRoles';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -43,7 +45,7 @@ export const useDeepLinkHandler = () => {
   const [isDeepLinkTriggered, setIsDeepLinkTriggered] = useState(false);
   const [secretId, setSecretId] = useState<string | null>(null);
   const { joinPickupGame } = useJoinGameViaLink();
-
+  const isGuestLogin = isGuestUser();
   const extractToken = (url: string): string | null => {
     try {
       const queryString = url.split('?')[CountInt.count1];
@@ -254,13 +256,36 @@ export const useDeepLinkHandler = () => {
         };
         dispatch(pickupGameDetails(gameId)).then(gameResp => {
           if (gameResp.meta.requestStatus === Status.FULLFILLED) {
-            setPickupGameDetailData(gameResp.payload);
-            dispatch(setShowInvitedGameInfo(inviteGameInfo));
-            dispatch(setShowInviteAcceptModal(true));
+            const upcomingDay =
+              gameResp.payload?.upcoming_game_days?.[CountInt.count0];
+            const pastDay = gameResp.payload?.past_game_days?.[CountInt.count0];
+            // whichever is not empty
+            const currentDay = upcomingDay || pastDay;
+            const userStatus = currentDay?.user_status;
+            if (
+              userStatus === '' ||
+              userStatus === BracketBuilderEnum.PENDING
+            ) {
+              setPickupGameDetailData(gameResp.payload);
+              dispatch(setInvitedGameInfo(inviteGameInfo));
+              if (isGuestLogin) {
+                dispatch(setShowGuestInviteModal(true));
+              } else {
+                dispatch(setShowInviteAcceptModal(true));
+              }
+            } else {
+              navigate(screens.GAME_DETAILS, {
+                gameId: gameId,
+                isOrganiser: false,
+                gameDayId: gameDayId,
+                routeFrom: DeepLinkType.gameShare,
+              });
+            }
           }
         });
       }
-    } else if (url.includes(DeepLinkType.exploreGame)) {  // For delete game notification
+    } else if (url.includes(DeepLinkType.exploreGame)) {
+      // For delete game notification
       navigate(screens.GAME_FEED);
       setTimeout(() => {
         navigate(screens.EXPLORE_FEED, {

@@ -1,31 +1,25 @@
 import { View } from 'react-native';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
 import Header from '@components/Header';
-import { goBack } from '@utils/navUtils';
+import { navigate } from '@utils/navUtils';
 import Text from '@components/Text';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import {
   CountInt,
-  Durations,
   Fonts,
   FontSizes,
+  Height,
   LoaderSize,
-  TimeInSeconds,
   Timeout,
-  ToastEnumType,
 } from '@constants/common';
-import { useRoute } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
 import InputBox from '@screens/HomeFeed/YourProfile/PersonalDetails/InputBox';
-import { regex } from '@utils/commonUtils';
+import { checkValidFieldInvite, regex } from '@utils/commonUtils';
 import globalStyles from '@styles/globalStyles';
 import { CrossIcon } from '@assets/images';
 import InputPhone from '@screens/HomeFeed/YourProfile/PersonalDetails/InputPhone';
 import { CountryCodeListProps } from '@types/common';
-import { isEmailValid } from '@utils/authUtils';
-import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
 import { getGetInvitedList } from '../Invite/ManageInvites/hooks/getGetInvitedList';
 import { InviteManuallyParams } from '@apis/Types';
@@ -34,9 +28,12 @@ import { useAuth } from '@redux/hooks/useAuth';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import GameAcceptButton from '@components/BracketBuilder/UI/Game/GameAcceptButton';
+import ModalView from '@components/ModalView';
+import { ANIMATION_TYPE } from '@constants/enum';
+import { GAME_DETAILS } from '@constants/screens';
+import { BracketBuilderEnum } from '@enums/ENUM';
 
-const GameInviteGuest = () => {
-  const route = useRoute();
+const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
@@ -47,7 +44,6 @@ const GameInviteGuest = () => {
   const [lastName, setLastName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const [phone, setPhone] = useState<string>('');
-  const [inputType, setInputType] = useState<'email' | 'phone'>('email');
   const [selectedCountry, setSelectedCountry] =
     useState<CountryCodeListProps | null>(null);
   const [firstNameError, setFirstNameError] = useState('');
@@ -91,115 +87,47 @@ const GameInviteGuest = () => {
 
   const { pickupGameData } = useGetPickupGameDetails();
 
-  const checkValidField = () => {
-    const completeAllFields = () => {
-      ShowGlobalToast(
-        'InputFieldError.ENTER_ALL_REQUIRED_FIELDS',
-        ToastEnumType.error,
-        TimeInSeconds.TIME_1000,
-        ToastEnumType.modal,
-      );
-    };
-    if (inputType === 'email') {
-      switch (true) {
-        case firstName?.trim() === '':
-          setFirstNameError('InputFieldError.EMPTY_NAME');
-          completeAllFields();
-          break;
-        case firstName?.length < CountInt.count3:
-          setFirstNameError('InputFieldError.VALID_FIRST_NAME');
-          completeAllFields();
-          break;
-        case lastName?.trim() === '':
-          setLastNameError('InputFieldError.EMPTY_SURNAME');
-          completeAllFields();
-          break;
-        case lastName?.length < CountInt.count3:
-          setLastNameError('InputFieldError.VALID_LAST_NAME');
-          completeAllFields();
-          break;
-        case email?.trim() === '':
-          setEmailError('InputFieldError.EMPTY_EMAIL_ERROR');
-          completeAllFields();
-          break;
-        case !isEmailValid(email):
-          setEmailError('InputFieldError.VALID_EMAIL');
-          completeAllFields();
-          break;
-        default:
-          handleContinue();
-      }
-    } else {
-      switch (true) {
-        case firstName?.trim() === '':
-          setFirstNameError('InputFieldError.EMPTY_NAME');
-          completeAllFields();
-          break;
-        case firstName?.length < CountInt.count3:
-          setFirstNameError('InputFieldError.VALID_FIRST_NAME');
-          completeAllFields();
-          break;
-        case lastName?.trim() === '':
-          setLastNameError('InputFieldError.EMPTY_SURNAME');
-          completeAllFields();
-          break;
-        case lastName?.length < CountInt.count3:
-          setLastNameError('InputFieldError.VALID_LAST_NAME');
-          completeAllFields();
-          break;
-        case phone?.trim() === '':
-          setPhoneError('InputFieldError.EMPTY_PHONE_ERROR');
-          completeAllFields();
-          break;
-        case phone?.length < CountInt.count6:
-          setPhoneError('InputFieldError.VALID_PHONE_ERROR');
-          completeAllFields();
-          break;
-        default:
-          handleContinue();
-      }
-    }
-  };
-
-  const { gameId, gameDayId, inviteBy, inviterName } = route.params as {
-    gameId: string;
-    gameDayId: string;
-    inviteBy: string;
-    inviterName: string;
+  const clearFormData = () => {
+    setFirstName('');
+    setLastName('');
+    setEmail('');
+    setPhone('');
+    setFirstNameError('');
+    setLastNameError('');
+    setEmailError('');
+    setPhoneError('');
   };
 
   const handleContinue = () => {
-    let params: InviteManuallyParams;
-    if (inputType === 'email') {
-      params = {
-        first_name: firstName?.trim(),
-        last_name: lastName?.trim(),
-        phone: '',
-        phone_country_id: Number(selectedCountry?.id),
-        email: email?.trim(),
-      };
-    } else {
-      params = {
-        first_name: firstName?.trim(),
-        last_name: lastName?.trim(),
-        phone: phone?.trim(),
-        phone_country_id: Number(selectedCountry?.id),
-        email: '',
-      };
-    }
+    const params: InviteManuallyParams = {
+      first_name: firstName?.trim(),
+      last_name: lastName?.trim(),
+      phone: phone?.trim(),
+      phone_country_id: Number(selectedCountry?.id),
+      email: email?.trim(),
+    };
+
     inviteGuest(params, () => {
-      ShowGlobalToast(
-        t('Labels.newGroup.inviteManually'),
-        ToastEnumType.success,
-        Durations.High,
-        ToastEnumType.modal,
-      );
-      setTimeout(() => goBack(), Timeout.timeout1Sec);
+      onRequestClose();
+      setTimeout(() => {
+        clearFormData();
+        navigate(GAME_DETAILS, {
+          gameId: inviteGameLinkInfo?.gameId,
+          isOrganizer: false,
+          gameDayId: inviteGameLinkInfo?.gameDayId,
+          routeFrom: BracketBuilderEnum.InviteCard,
+        });
+      }, Timeout.timeout1Sec);
     });
   };
 
   return (
-    <CommonSafeAreaView>
+    <ModalView
+      transparent
+      visible={isVisible}
+      animationType={ANIMATION_TYPE.FADE}
+      style={styles.safeAreaStyles}
+      onRequestClose={onRequestClose}>
       {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
       <Header
         title="Labels.scramble.gameInvitation"
@@ -207,29 +135,63 @@ const GameInviteGuest = () => {
         isShowLeftArrow={false}
         goBack={() => {}}
         rightElement={<CrossIcon color={theme.colors.text} />}
-        onPressRightText={goBack}
+        onPressRightText={onRequestClose}
       />
       <KeyboardAwareScrollView style={styles.conatiner}>
         <View style={styles.parentContainerStyle}>
           <Text
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontSmall4}
             content={t('Labels.brackets.youAreInvitedByGuest', {
-              gameName:
-                pickupGameData?.pickup_game?.date_time_start || 'Jan 4, 2025',
+              gameName: pickupGameData?.pickup_game?.name || '',
               gameLocation:
-                pickupGameData?.pickup_game?.location_description ||
-                'Southtown Tennis Center',
+                pickupGameData?.pickup_game?.location_description || '',
             })}
-            style={[styles.eventNametext, styles.marginBottomSmall]}
-          />
-          <Text
-            fontFamily={Fonts.workSansMedium}
+            fontFamily={Fonts.interRegular}
             fontSize={FontSizes.fontSmall4}
-            content={t('Labels.brackets.theOrganizerIs', {
-              organizerName: inviterName || 'Organizer Name',
-            })}
+            lineHeight={Height.height20}
             style={[styles.eventNametext, styles.marginBottomSmall]}
+            links={[
+              {
+                text: pickupGameData?.pickup_game?.name || '',
+                onPress: () => {},
+                style: {
+                  fontFamily: Fonts.workSansMedium,
+                  fontSize: FontSizes.fontSmall4,
+                },
+              },
+              {
+                text: pickupGameData?.pickup_game?.location_description || '',
+                onPress: () => {},
+                style: {
+                  fontFamily: Fonts.workSansMedium,
+                  fontSize: FontSizes.fontSmall4,
+                },
+              },
+            ]}
+          />
+
+          <Text
+            content={t('Labels.brackets.theOrganizerIs', {
+              organizerName:
+                pickupGameData?.organizer?.organizer_first_name +
+                ' ' +
+                pickupGameData?.organizer?.organizer_last_name,
+            })}
+            fontFamily={Fonts.interRegular}
+            fontSize={FontSizes.fontSmall4}
+            lineHeight={Height.height20}
+            links={[
+              {
+                text:
+                  pickupGameData?.organizer?.organizer_first_name +
+                  ' ' +
+                  pickupGameData?.organizer?.organizer_last_name,
+                onPress: () => {},
+                style: {
+                  fontFamily: Fonts.workSansMedium,
+                  fontSize: FontSizes.fontSmall4,
+                },
+              },
+            ]}
           />
           <View style={globalStyles.marginBottom18} />
           <InputBox
@@ -264,8 +226,6 @@ const GameInviteGuest = () => {
               value={email}
               onChangeText={text => {
                 setEmailError('');
-                setPhoneError('');
-                setInputType('email');
                 setEmail(text);
               }}
               placeholder={'Placeholders.ENTER_EMAIL'}
@@ -281,9 +241,7 @@ const GameInviteGuest = () => {
               selectedCountry={selectedCountry}
               phoneNumberVal={phone}
               setPhoneNumberVal={text => {
-                setEmailError('');
                 setPhoneError('');
-                setInputType('phone');
                 setPhone(text);
               }}
               setSelectedCountry={setSelectedCountry}
@@ -293,7 +251,7 @@ const GameInviteGuest = () => {
         </View>
       </KeyboardAwareScrollView>
       <GameAcceptButton
-        onBackPress={goBack}
+        onBackPress={onRequestClose}
         acceptTitle={'Buttons.SAVE'}
         cancelTitle={'Buttons.CANCEL'}
         customStyle={styles.buttonContainer}
@@ -301,14 +259,26 @@ const GameInviteGuest = () => {
         acceptButtonTitleStyle={styles.cancelText}
         cancelButtonStyle={styles.cancelButtonContainer}
         cancelButtonTitleStyle={styles.acceptText}
-        handleInviteFriend={checkValidField}
+        handleInviteFriend={() =>
+          checkValidFieldInvite({
+            firstName,
+            lastName,
+            email,
+            phone,
+            setFirstNameError,
+            setLastNameError,
+            setEmailError,
+            setPhoneError,
+            handleContinue,
+          })
+        }
       />
       <ActivityIndicatorComponent
         size={LoaderSize.Large}
         color={theme.colors.primary}
         visible={loadingInviteManually}
       />
-    </CommonSafeAreaView>
+    </ModalView>
   );
 };
 
