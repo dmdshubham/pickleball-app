@@ -11,19 +11,15 @@ import {
   FontSizes,
   Height,
   LoaderSize,
-  TimeInSeconds,
   Timeout,
-  ToastEnumType,
 } from '@constants/common';
 import { useEffect, useState } from 'react';
 import InputBox from '@screens/HomeFeed/YourProfile/PersonalDetails/InputBox';
-import { regex } from '@utils/commonUtils';
+import { checkValidFieldInvite, regex } from '@utils/commonUtils';
 import globalStyles from '@styles/globalStyles';
 import { CrossIcon } from '@assets/images';
 import InputPhone from '@screens/HomeFeed/YourProfile/PersonalDetails/InputPhone';
 import { CountryCodeListProps } from '@types/common';
-import { isEmailValid } from '@utils/authUtils';
-import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
 import { getGetInvitedList } from '../Invite/ManageInvites/hooks/getGetInvitedList';
 import { InviteManuallyParams } from '@apis/Types';
@@ -91,67 +87,15 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
 
   const { pickupGameData } = useGetPickupGameDetails();
 
-  const checkValidField = () => {
-    const completeAllFields = () => {
-      ShowGlobalToast(
-        'InputFieldError.ENTER_ALL_REQUIRED_FIELDS',
-        ToastEnumType.error,
-        TimeInSeconds.TIME_1000,
-        ToastEnumType.modal,
-      );
-    };
-
-    if (firstName?.trim() === '') {
-      setFirstNameError('InputFieldError.EMPTY_FIRST_NAME');
-      completeAllFields();
-      return;
-    }
-
-    if (firstName?.length < CountInt.count3) {
-      setFirstNameError('InputFieldError.VALID_FIRST_NAME');
-      completeAllFields();
-      return;
-    }
-
-    if (lastName?.trim() === '') {
-      setLastNameError('InputFieldError.EMPTY_LAST_NAME');
-      completeAllFields();
-      return;
-    }
-
-    if (lastName?.length < CountInt.count3) {
-      setLastNameError('InputFieldError.VALID_LAST_NAME');
-      completeAllFields();
-      return;
-    }
-
-    if ((!phone || phone.trim() === '') && (!email || email.trim() === '')) {
-      ShowGlobalToast(
-        'InputFieldError.PHONE_OR_EMAIL_REQUIRED',
-        ToastEnumType.error,
-        TimeInSeconds.TIME_1000,
-        ToastEnumType.modal,
-      );
-      return;
-    }
-
-    if (email?.trim()) {
-      if (!isEmailValid(email)) {
-        setEmailError('InputFieldError.VALID_EMAIL');
-        completeAllFields();
-        return;
-      }
-    }
-
-    if (phone?.trim()) {
-      if (phone.length < CountInt.count6) {
-        setPhoneError('InputFieldError.VALID_PHONE_ERROR');
-        completeAllFields();
-        return;
-      }
-    }
-
-    handleContinue();
+  const clearFormData = () => {
+    setFirstName('');
+    setLastName('');
+    setEmail('');
+    setPhone('');
+    setFirstNameError('');
+    setLastNameError('');
+    setEmailError('');
+    setPhoneError('');
   };
 
   const handleContinue = () => {
@@ -166,6 +110,7 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
     inviteGuest(params, () => {
       onRequestClose();
       setTimeout(() => {
+        clearFormData();
         navigate(GAME_DETAILS, {
           gameId: inviteGameLinkInfo?.gameId,
           isOrganizer: false,
@@ -314,7 +259,19 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
         acceptButtonTitleStyle={styles.cancelText}
         cancelButtonStyle={styles.cancelButtonContainer}
         cancelButtonTitleStyle={styles.acceptText}
-        handleInviteFriend={checkValidField}
+        handleInviteFriend={() =>
+          checkValidFieldInvite({
+            firstName,
+            lastName,
+            email,
+            phone,
+            setFirstNameError,
+            setLastNameError,
+            setEmailError,
+            setPhoneError,
+            handleContinue,
+          })
+        }
       />
       <ActivityIndicatorComponent
         size={LoaderSize.Large}
