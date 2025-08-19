@@ -950,8 +950,8 @@ const GameDetails = () => {
                               ? theme.colors.deviderLine
                               : theme.colors.primary
                           }
-                          width={IconSize.iconSize40}
-                          height={IconSize.iconSize40}
+                          width={IconSize.iconSize36}
+                          height={IconSize.iconSize36}
                           pathFill={Color.black}
                         />
                       </TouchableOpacity>
