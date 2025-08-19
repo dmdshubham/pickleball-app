@@ -132,6 +132,7 @@ const NotificationTile = ({
       case NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION:
       case NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
       case NotificationTypes.GAME_TIME_LOCATION_UPDATE_NOTIFICATION:
+      case NotificationTypes.MATCH_RESULT_UPDATE_NOTIFICATION:
         navigate(GAME_DETAILS, {
           gameId: parsedMetadata?.game_id,
           isOrganizer: parsedMetadata?.is_organizer,
@@ -139,10 +140,14 @@ const NotificationTile = ({
           categoryId: parsedMetadata?.category_id,
         });
         break;
+
       case NotificationTypes.GAME_DELETE_NOTIFICATION:
         break;
       case NotificationTypes.GAME_INVITATION_NOTIFICATION:
         navigate(MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+        break;
+        case NotificationTypes.FRIEND_INVITATION_NOTIFICATION:
+        navigate(USER_PROFILE_NAVIGATOR,{screen: FRIENDS})
         break;
     }
   };
@@ -152,11 +157,6 @@ const NotificationTile = ({
       activeOpacity={Opacity.opacity8}
       onPress={() => {
         getType();
-        if(type === NotificationTypes.FRIEND_INVITATION_NOTIFICATION){
-
-        
-          navigate(USER_PROFILE_NAVIGATOR,{screen: FRIENDS})
-      }
         setTimeout(() => {
           onPressNotification();
         }, 100);
