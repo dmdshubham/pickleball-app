@@ -10,7 +10,8 @@ import { LogBox } from 'react-native';
 import messaging from '@react-native-firebase/messaging';
 import notifee, { AndroidImportance } from '@notifee/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { isAndroid } from './src/constants/platform';
+import { isAndroid, isiOS } from './src/constants/platform';
+import PushNotificationIOS from '@react-native-community/push-notification-ios';
 
 initializeSentry();
 
@@ -64,12 +65,18 @@ const App = () => {
       console.log('Background message:', remoteMessage);
       displayNotification(remoteMessage);
     });
-
+    setAppBadge(0); // Temprary setting it to 0 , it will change once unread notification count will handle
     return () => {
       unsubscribeForeground();
     };
   }, []);
-
+  const setAppBadge = async (count: number) => {
+    if (isiOS) {
+      PushNotificationIOS.setApplicationIconBadgeNumber(count);
+    } else {
+      await notifee.setBadgeCount(count);
+    }
+  };
   return (
     <>
       {!animationCompleted ? (
