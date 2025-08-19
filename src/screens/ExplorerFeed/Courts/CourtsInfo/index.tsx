@@ -39,6 +39,7 @@ import { t } from 'i18next';
 import { isAndroid } from '@constants/platform';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { createStyles } from './styles';
+import CourtSchedule from '../CourtSchedule';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
