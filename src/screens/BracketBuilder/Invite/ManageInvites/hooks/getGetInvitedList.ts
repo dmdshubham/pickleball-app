@@ -42,7 +42,7 @@ export const getGetInvitedList = () => {
       });
   };
 
-  const inviteGuest = (params: InviteManuallyParams, callback = (res: any) => {}) => {
+  const inviteGuest = (params: InviteManuallyParams, callback = (userData: any) => {}) => {
     setIsLoading(true);
     dispatch(inviteGuestAction(params))
       .then(res => {

@@ -159,6 +159,8 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
         return <RootStack.Screen name={AUTH} component={AuthNavigator} />;
       case AuthRoles.GUEST_USER:
         return <RootStack.Screen name={GUEST} component={GuestNavigator} />;
+      case AuthRoles.GUEST_TOKEN_USER:
+          return <RootStack.Screen name={GUEST} component={GuestNavigator} />;
       case AuthRoles.LOGGEDIN_USER:
         return <RootStack.Screen name={APP} component={AppNavigator} />;
       default:
