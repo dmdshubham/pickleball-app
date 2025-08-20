@@ -393,9 +393,22 @@ const MatchesList = ({
   };
 
   const _handleSelectPlayer = (val: FriendsDataPropType) => {
-    setInPlayerDetails(val);
-    setShowSearchPlayerModal(false);
-    setShowSubstituteAlert(true);
+    if (allGamePlayers?.playersList?.some(player => player.uuid === val.uuid)) {
+      setShowSearchPlayerModal(false);
+      setOutPlayerDetails(undefined);
+      setTimeout(() => {
+        ShowGlobalToast(
+          'Labels.brackets.cannotSubstitutePlayer',
+          ToastEnumType.warning,
+          Timeout.timeout0,
+          ToastEnumType.modal,
+        );
+      }, Timeout.timeout100);
+    } else {
+      setInPlayerDetails(val);
+      setShowSearchPlayerModal(false);
+      setShowSubstituteAlert(true);
+    }
   };
 
   const _handleBlankSubstitution = () => {
@@ -534,10 +547,12 @@ const MatchesList = ({
                 isLoading: false,
               });
             }
-            setOutPlayerDetails(undefined);
           }
         })
-        .finally(() => setCancelMatchLoading(false));
+        .finally(() => {
+          setCancelMatchLoading(false);
+          setOutPlayerDetails(undefined);
+        });
     } else {
       setShowErrorToast(true);
     }

@@ -573,7 +573,7 @@ export interface SwitchTabPropsTypes {
     team_size: number;
   };
   idx: number;
-  isLoading: boolean
+  isLoading?: boolean
 }
 export interface InvitationComponentTypeProps {
   onPressAccept: () => void;

@@ -1193,7 +1193,7 @@ export const createSubPlayerModalStyles = (
     },
     container: {
       paddingHorizontal: Spacing.xxSmall,
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
       flex: Flex.flex0,
       flexGrow: Flex.flex0,
       borderTopLeftRadius: BorderRadius.large4,
