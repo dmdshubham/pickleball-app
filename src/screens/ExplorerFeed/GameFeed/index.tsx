@@ -173,9 +173,8 @@ const GameFeed = () => {
 
   useFocusEffect(
     useCallback(() => {
-      return () => {
-        clearData();
-      };
+      clearData();
+      return () => {};
     }, []),
   );
 
