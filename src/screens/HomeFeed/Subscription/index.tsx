@@ -91,7 +91,7 @@ const Subscription = () => {
             totalAmt:
               pkg.packageType === SubscriptionType.ANNUAL
                 ? `${priceString}/year`
-                : `${priceString}/mo`,
+                : `${priceString}/month`,
             isSubscribed: false,
             isUpgrade:
               activePkg?.packageType === SubscriptionType.MONTHLY &&

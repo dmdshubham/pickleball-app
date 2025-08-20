@@ -169,6 +169,10 @@ const RenderSubscriptionList = ({
         const isSandbox = entitlement?.isSandbox;
         if (isSandbox) {
           await Purchases.showManageSubscriptions();
+          // Start polling after modal is closed
+          setTimeout(() => {
+            checkSubscriptionChange(); // start checking
+          }, Timeout.timeout2Sec);
         } else {
           const url = Links.APPLE_STORE_SUBSCRIPTION;
           await Linking.openURL(url);
@@ -229,7 +233,9 @@ const RenderSubscriptionList = ({
             />
           </View>
         )}
-        <Text content={`Free for 6 months`} style={styles.firstYearPriceText} />
+        {!isSubscribed && (
+          <Text content="Free for 6 months" style={styles.firstYearPriceText} />
+        )}
       </View>
       {hasExpired && isSubscribed ? null : (
         <Button

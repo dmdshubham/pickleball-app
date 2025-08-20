@@ -70,6 +70,12 @@ const GhostMode = ({ route }: GhostModeProps) => {
     }
   }, [isFirstRun, isGhostMode]);
 
+   useEffect(() => {
+      if (isSubscribed) {
+        setIsGhostMode(true);
+      }
+    }, [isSubscribed]);
+
   useEffect(() => {
     const handleToggle = async () => {
       if (toggleState) {
@@ -88,9 +94,6 @@ const GhostMode = ({ route }: GhostModeProps) => {
               setToggleState(false);
             },
           });
-          if (didSubscribe) {
-            setIsGhostMode(true);
-          }
         }
       } else {
         setIsGhostMode(false);
