@@ -73,7 +73,7 @@ const CourtGroupChannelMember = ({ route: { params } }: any) => {
                 <Text
                     style={styles.name}
                     content={
-                        Labels.exploreScreen.Friends +
+                        Labels.chatFeed.members +
                         ` (${(channel?.members.length - CountInt.count1) ?? CountInt.count0})`
                     }
                     numberOfLines={CountInt.count2}
