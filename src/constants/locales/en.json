@@ -495,7 +495,7 @@
       "Login_To_Access": "Would you like to login or signup",
       "Complete_Your_Profile": "Complete your profile",
       "Guest_User": "Guest",
-      "Login_Discover": "Login and discover the app!",
+      "Login_Discover": "Login or Sign up!",
       "MinutesRead": "min read",
       "Friends": "friends",
       "SearchFriends": "Search friends",
@@ -851,7 +851,9 @@
       "Invite": "Invite",
       "InviteSent": "Your invites\nhave been sent!",
       "NiceWork": "Nice work!",
-      "YourGameHasBeenCreated": "Your game has been created."
+      "YourGameHasBeenCreated": "Your game has been created.",
+      "cancelGuestGameRequest": "Are you sure you want to cancel this game request?",
+      "lostGameRequest": "Game request will lost, if you cancel it."
     },
     "chatFeed": {
       "Chats": "Chats",

@@ -37,6 +37,7 @@ import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { setUserToken } from '@redux/reducers/authStackSlice';
 import { guestWithTokenUser } from '@redux/reducers/authRoles';
+import CommonAlertModal from '@components/CommonAlertModal';
 
 const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
   const { theme } = useTheme();
@@ -56,6 +57,7 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
   const [lastNameError, setLastNameError] = useState('');
   const [emailError, setEmailError] = useState('');
   const [phoneError, setPhoneError] = useState('');
+  const [isCancelInvite, setIsCancelInvite] = useState<boolean>(false);
 
   useEffect(() => {
     fetchCountryCodeList();
@@ -131,6 +133,11 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
       }, Timeout.timeout1Sec);
     });
   };
+
+  const confirmCancelInvite = () => {
+    setIsCancelInvite(false)
+    onRequestClose();
+  }
 
   return (
     <ModalView
@@ -262,7 +269,7 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
         </View>
       </KeyboardAwareScrollView>
       <GameAcceptButton
-        onBackPress={onRequestClose}
+        onBackPress={()=>setIsCancelInvite(true)}
         acceptTitle={'Buttons.SAVE'}
         cancelTitle={'Buttons.CANCEL'}
         customStyle={styles.buttonContainer}
@@ -289,6 +296,22 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
         color={theme.colors.primary}
         visible={loadingInviteManually}
       />
+       <CommonAlertModal
+          showBlurBackground
+          isSheetVisible={isCancelInvite}
+          setSheetVisible={setIsCancelInvite}
+          onPressFilledButton={confirmCancelInvite}
+          onPressTransparentButton={() => setIsCancelInvite(false)}
+          content="Labels.gameInvite.cancelGuestGameRequest"
+          children={
+            <Text
+              content="Labels.gameInvite.lostGameRequest"
+              style={styles.subContentStyle}
+            />
+          }
+          transparentButtonTitle="Buttons.NO"
+          filledButtonTitle="Buttons.CONFIRM"
+        />
     </ModalView>
   );
 };
