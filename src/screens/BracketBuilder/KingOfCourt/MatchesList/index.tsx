@@ -38,7 +38,7 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import SubPlayerModal from '@screens/BracketBuilder/components/SubPlayerModal';
 import PlayerSearchModal from '@screens/BracketBuilder/components/PlayerSearchModal';
 import PlayerStatusBadge from '@screens/BracketBuilder/components/PlayerStatusBadge';
-import { alertBox, formatNumber, rf } from '@utils/commonUtils';
+import { formatNumber } from '@utils/commonUtils';
 import EditableScoreCard from '@screens/BracketBuilder/components/EditableScoreCard';
 import {
   BracketBuilderEnum,
@@ -68,7 +68,7 @@ import { startOverMatchesThunk } from '@redux/reducers/startOverMatchesSlice';
 import { useGameComplete } from '@screens/BracketBuilder/LeaderBoard/hooks/useGameComplete';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
-import { ShowGlobalToast, Toast } from '@utils/toastProvider';
+import { ShowGlobalToast } from '@utils/toastProvider';
 import { UpdatedMatchesType } from '../../../../types/common';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -138,8 +138,13 @@ const MatchesList = ({
       }
       if (activeMatchPoolIndex) {
         setActiveRound(activeMatchPoolIndex);
+        fetchPoolIdAndSize(gameDayId);
       }
-    }, [gameId, gameDayId, activeMatchPoolIndex]),
+    }, [
+      gameId,
+      gameDayId,
+      activeMatchPoolIndex
+    ]),
   );
 
   useEffect(() => {
@@ -614,6 +619,13 @@ const MatchesList = ({
                       gameDayData?.Status !==
                         PickupGameStatusType.GameComplete && (
                         <View style={styles.startMatchContainer}>
+                          <Text
+                            content={t('Labels.brackets.matchesRemaining', {
+                              totalMatches:
+                                matchesPools?.total_remaining_matches,
+                            })}
+                            style={styles.remainMatch}
+                          />
                           <TouchableOpacity
                             onPress={() => setStartOverModal(true)}
                             style={styles.startOverContainer}>
@@ -621,7 +633,7 @@ const MatchesList = ({
                               content={'Labels.brackets.startOver'}
                               fontFamily={Fonts.workSansMedium}
                               fontSize={FontSizes.fontMedium1}
-                              style={styles.remainMatch}
+                              style={styles.startOverTextStyle}
                             />
                             <View style={styles.refreshIconView}>
                               <RefreshIcon color={theme.colors.iconColor} />
