@@ -101,4 +101,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     cancelText: { color: theme.colors.background },
     acceptText: { color: theme.colors.text },
+    subContentStyle: {
+      fontFamily: Fonts.workSansRegular,
+      fontSize: FontSizes.fontSmall4,
+      color: theme.colors.text,
+      lineHeight: Spacing.medium4,
+      marginTop: Spacing.small2,
+    },
   });

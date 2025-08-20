@@ -386,7 +386,7 @@ export const Labels = {
     Login_To_Access: 'Would you like to login or signup',
     Complete_Your_Profile: 'Complete your profile',
     Guest_User: 'Guest',
-    Login_Discover: 'Login and discover the app!',
+    Login_Discover: 'Login or Sign up!',
     MinutesRead: 'min read',
     Friends: 'friends',
     SearchFriends: 'Search friends',
