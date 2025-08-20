@@ -875,7 +875,7 @@ export const createPlayerSearchModalStyles = (
       fontFamily: Fonts.workSansMedium,
     },
     friendsContainer: {
-      paddingHorizontal: Spacing.large2,
+      paddingHorizontal: Spacing.medium4,
       flex: Dimension.xxxxSmall2,
       flexDirection: FlexDirection.column,
       justifyContent: Alignment.space_between,
@@ -943,6 +943,7 @@ export const createPlayerSearchModalStyles = (
       paddingLeft: rw(Spacing.medium2),
       borderRadius: BorderRadius.medium4,
       marginVertical: rw(Spacing.medium2),
+      marginHorizontal: Spacing.medium4,
     },
     searchInput: {
       fontSize: FontSizes.fontMedium1,
@@ -1032,6 +1033,7 @@ export const createPlayerSearchModalStyles = (
       alignItems: Alignment.center,
       marginTop: Spacing.small3,
       marginBottom: Spacing.medium4,
+      marginHorizontal: Spacing.medium4,
     },
     itemSeparatorStyle: {
       height: Spacing.xSmall1,

@@ -187,6 +187,7 @@ const MatchesList = ({
         _handlePoolTabChange({
           tabItem: matchesPools.pools[activeRound],
           idx: activeRound,
+          isLoading: true,
         });
       }
     }, [matchesPools?.pools, gameDayData?.Status, activeRound]),
@@ -214,6 +215,7 @@ const MatchesList = ({
           _handlePoolTabChange({
             tabItem: matchesPools?.pools[activeRound],
             idx: activeRound,
+            isLoading: true,
           });
       }
     });
@@ -240,6 +242,7 @@ const MatchesList = ({
               _handlePoolTabChange({
                 tabItem: matchesPools?.pools[activeRound],
                 idx: activeRound,
+                isLoading: true,
               });
           }
         })
@@ -268,6 +271,7 @@ const MatchesList = ({
               _handlePoolTabChange({
                 tabItem: matchesPools?.pools[activeRound],
                 idx: activeRound,
+                isLoading: true,
               });
           }
         })
@@ -305,8 +309,7 @@ const MatchesList = ({
         val => val.score_format_id === item.score_format_uuid,
       );
 
-    const warningMessage = !gameDayData
-      ?.allow_players_to_enter_score
+    const warningMessage = !gameDayData?.allow_players_to_enter_score
       ? 'Labels.toast.enterScoreNotGivenAccess'
       : 'Labels.toast.enterScoreWarning';
     return (
@@ -441,9 +444,13 @@ const MatchesList = ({
     );
   };
 
-  const _handlePoolTabChange = ({ tabItem, idx }: SwitchTabPropsTypes) => {
+  const _handlePoolTabChange = ({
+    tabItem,
+    idx,
+    isLoading,
+  }: SwitchTabPropsTypes) => {
     setActiveRound(idx);
-    getMatchesFromPool(tabItem.pool_id);
+    getMatchesFromPool(tabItem.pool_id, isLoading);
     setPlayerCount(tabItem.team_size);
     dispatch(setActiveMatchPoolIndex(idx));
   };
@@ -507,28 +514,29 @@ const MatchesList = ({
         uuid_out: outPlayerDetails?.uuid,
         pool_id: matchesPools?.pools[activeRound].pool_id,
       };
-      setShowSubstituteAlert(false);
       setCancelMatchLoading(true);
       dispatch(patchSubstitutePlayer(subPlayerParams))
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             let successMessage = res.payload?.message;
-            ShowGlobalToast(
-              successMessage,
-              ToastEnumType.success,
-              Durations.VeryHigh,
-              ToastEnumType.modal,
-            );
+            setTimeout(() => {
+              ShowGlobalToast(
+                successMessage,
+                ToastEnumType.success,
+                Durations.VeryHigh,
+                ToastEnumType.modal,
+              );
+            }, Timeout.timeoutHalfSec);
             if (matchesPools) {
               _handlePoolTabChange({
                 tabItem: matchesPools?.pools[activeRound],
                 idx: activeRound,
+                isLoading: false,
               });
             }
             setOutPlayerDetails(undefined);
           }
         })
-        .catch(() => setCancelMatchLoading(false))
         .finally(() => setCancelMatchLoading(false));
     } else {
       setShowErrorToast(true);
@@ -556,6 +564,7 @@ const MatchesList = ({
       _handlePoolTabChange({
         tabItem: matchesPools?.pools[activeRound],
         idx: activeRound,
+        isLoading: true,
       });
       setRefreshing(false);
     }, Timeout.timeout1Sec);
@@ -622,6 +631,7 @@ const MatchesList = ({
                                 _handlePoolTabChange({
                                   tabItem: round,
                                   idx: index,
+                                  isLoading: true,
                                 })
                               }>
                               <Text
@@ -805,7 +815,12 @@ const MatchesList = ({
         }}
         isSheetVisible={showSubstituteAlert}
         showBlurBackground
-        onPressFilledButton={_handleSubstituteButton}
+        onPressFilledButton={() => {
+          setShowSubstituteAlert(false);
+          setTimeout(() => {
+            _handleSubstituteButton();
+          }, Timeout.timeout100);
+        }}
         onPressTransparentButton={() => {
           setShowSubstituteAlert(false);
           setOutPlayerDetails(undefined);

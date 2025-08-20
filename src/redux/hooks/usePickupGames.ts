@@ -51,8 +51,8 @@ export const usePickupGames = () => {
       setLoading(false);
     }
   };
-  const getMatchesFromPool = async (pool_id: string) => {
-    setPoolMatchLoading(true);
+  const getMatchesFromPool = async (pool_id: string, isLoading: boolean) => {
+    setPoolMatchLoading(isLoading);
     try {
       await dispatch(fetchMatchesFromPoolId(pool_id))
         .then(res => {
