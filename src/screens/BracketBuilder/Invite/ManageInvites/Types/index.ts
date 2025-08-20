@@ -17,6 +17,10 @@ export interface InvitedListItemProps {
 export interface InvitedListUserProps {
   user?: InvitedListItemProps;
   source?: 'phone' | 'manual';
+  group_name?: string | null;
+  group_image?: string;
+  id?: string;
+  total_members?: number;
 }
 
 export interface InvitedListCardProps extends InvitedListItemProps {
