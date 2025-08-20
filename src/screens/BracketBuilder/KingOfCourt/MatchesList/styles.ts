@@ -25,8 +25,10 @@ export const createScrambleMatchStyles = (
       backgroundColor: theme.colors.background,
     },
     remainMatch: {
-      fontFamily: Fonts.workSansMedium,
-      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansSemiBold,
+      fontSize: FontSizes.fontMedium3,
+      color: theme.colors.text,
+      lineHeight: Spacing.large3,
     },
     container: {
       flex: Spacing.xSmall1,
@@ -36,8 +38,8 @@ export const createScrambleMatchStyles = (
     startMatchContainer: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
-      justifyContent: Alignment.flex_end,
-      marginBottom:Spacing.medium4
+      justifyContent: Alignment.space_between,
+      marginBottom: Spacing.medium4,
     },
     startOverContainer: {
       borderWidth: BorderWidth.small1,
@@ -133,5 +135,11 @@ export const createScrambleMatchStyles = (
     inPlayerStyle: {
       borderWidth: BorderWidth.small1,
       borderColor: Color.deepGreen,
+    },
+    startOverTextStyle: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontSmall4,
+      color: theme.colors.text,
+      lineHeight: Spacing.large2,
     },
   });
