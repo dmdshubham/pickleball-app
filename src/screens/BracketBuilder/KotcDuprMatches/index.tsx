@@ -500,6 +500,18 @@ const KotcDuprMatches = ({
   };
 
   const _handleSelectPlayer = (val: FriendsDataPropType) => {
+    if (allGamePlayers?.playersList?.some(player => player.uuid === val.uuid)) {
+      setShowSearchPlayerModal(false);
+      setOutPlayerDetails(undefined);
+      setTimeout(() => {
+        ShowGlobalToast(
+          'Labels.brackets.cannotSubstitutePlayer',
+          ToastEnumType.warning,
+          Timeout.timeout0,
+          ToastEnumType.modal,
+        );
+      }, Timeout.timeout100);
+    }
     setInPlayerDetails(val);
     setShowSearchPlayerModal(false);
     setShowSubstituteAlert(true);
@@ -616,18 +628,19 @@ const KotcDuprMatches = ({
         uuid_out: outPlayerDetails?.uuid,
         pool_id: allGamePlayers?.pool_id,
       };
-      setShowSubstituteAlert(false);
       setCancelMatchLoading(true);
       dispatch(patchSubstitutePlayer(subPlayerParams))
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             let successMessage = res.payload?.message;
-            ShowGlobalToast(
-              successMessage,
-              ToastEnumType.success,
-              Durations.VeryHigh,
-              ToastEnumType.modal,
-            );
+            setTimeout(() => {
+              ShowGlobalToast(
+                successMessage,
+                ToastEnumType.success,
+                Durations.VeryHigh,
+                ToastEnumType.modal,
+              );
+            }, Timeout.timeoutHalfSec);
             if (matchesPools) {
               _handleRoundTabChange({
                 tabItem: matchesPools?.pools.filter(
@@ -1179,7 +1192,12 @@ const KotcDuprMatches = ({
         }}
         isSheetVisible={showSubstituteAlert}
         showBlurBackground
-        onPressFilledButton={_handleSubstituteButton}
+        onPressFilledButton={() => {
+          setShowSubstituteAlert(false);
+          setTimeout(() => {
+            _handleSubstituteButton();
+          }, Timeout.timeout100);
+        }}
         onPressTransparentButton={() => {
           setShowSubstituteAlert(false);
           setOutPlayerDetails(undefined);

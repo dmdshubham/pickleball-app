@@ -2,7 +2,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useIsFocused } from '@react-navigation/native';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import React, { useEffect, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, Keyboard, View } from 'react-native';
 import EmptyListComponent from '../components/EmptyComponent';
 import { InviteProps } from '../types';
 import { createStyles } from './style';
@@ -20,10 +20,15 @@ import { InvitedListUserProps } from '../ManageInvites/Types';
 import { friendListStyles } from '@screens/Chats/FriendList/styles';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 import { getGetGroupsList } from '../ManageInvites/hooks/getGetGroupsList';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
+import { navigate } from '@utils/navUtils';
+import { USER_PROFILE } from '@constants/screens';
+import GroupList from '../components/Groups';
+import { RootState } from '@redux/store';
 const PAGE_LIMIT = CountInt.count10;
 
 const InviteSelected: React.FC<InviteProps> = ({
@@ -32,6 +37,7 @@ const InviteSelected: React.FC<InviteProps> = ({
   isChanged,
   setIsChanged,
   gameId,
+  playerIdLoading
 }) => {
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
@@ -41,6 +47,9 @@ const InviteSelected: React.FC<InviteProps> = ({
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const { groupList, loadGroups, clearGroupsData } = getGetGroupsList();
+   const { data: inviteListUpdatedData } = useSelector(
+    (state: RootState) => state?.reducer?.inviteMembersSlice,
+  );
   const {
     invitedList,
     page,
@@ -62,12 +71,12 @@ const InviteSelected: React.FC<InviteProps> = ({
       clearInvitedData();
       clearGroupsData();
     };
-  }, [isFocused]);
-
+  }, [isFocused,inviteListUpdatedData]);
+ 
   const dispatch = useDispatch();
   const handleCheckBoxToggle = (item: { id?: string; uuid?: string }) => {
     setIsChanged(true);
-    const itemId = item?.uuid || item?.id;
+    const itemId = item?.uuid || item?.id || item ;
 
     setSelectedItems(prevSelectedItems => {
       if (prevSelectedItems.includes(itemId)) {
@@ -99,58 +108,73 @@ const InviteSelected: React.FC<InviteProps> = ({
       );
     }
   };
+  
   useEffect(() => {
-    const ids = invitedList?.map(item => item?.uuid).filter(Boolean) || [];
+    const ids = invitedList?.map(item => item?.user?.uuid).filter(Boolean) || [];
     const gIds = groupList?.map(item => item?.id).filter(Boolean) || [];
     setSelectedItems([...ids, ...gIds]);
+    
   }, [invitedList, groupList]);
   useEffect(() => {
     setSelectedList([...invitedList, ...groupList]);
   }, [invitedList]);
 
   const renderInviteItem = ({
-    item: { user },
+    item: { user, group_name = null, group_image='', id, total_members=0 },
   }: {
     item: InvitedListUserProps;
   }) => {
     let content = null;
-    // if (item.type === MANAGE_INVITES_TABS.PICKLEBALL) {
     const profileUrl = user?.profile_picture_url
       ? {
           uri: user?.profile_picture_url,
         }
       : CHAT_USER_DEFAULT_PIC;
-    const isChecked = selectedItems.includes(`${user?.uuid}`);
+    const isChecked = selectedItems.includes(user?.uuid ?`${user?.uuid}`: id);
 
-    content = (
-      <View style={styles.userContainer}>
+    content = 
+   ( <View style={styles.userContainer}>
+        {group_name ? 
+    
         <PickleballUser
-          profileUrl={profileUrl}
-          name={user?.group_name ?? `${user?.first_name} ${user?.last_name}`}
-          phone={user?.phone}
-          city={user?.city}
-          ratingDoubles={user?.doubles_rating?.toString()}
-          ratingSingles={user?.singles_rating?.toString()}
-          ratingSkinnySingles={user?.skinny_singles_rating?.toString()}
-          checked={true}
+          profileUrl={group_image?{uri: group_image}:CHAT_USER_DEFAULT_PIC}
+          name={group_name}
+          checked={isChecked}
           onToggle={() => {}}
           isManageInvites={false}
-          onToggle={() => handleCheckBoxToggle(user)}
+          onToggle={() => handleCheckBoxToggle(id)}
           isShowCheck={true}
-          isSelectedTab={`${user?.id}`}
-          playerCount={user?.member_images?.length || 0}
+          isSelectedTab={id}
+          playerCount={total_members || 0}
           // handleThreeDotPress={() => handleThreeDotPress(item.uuid)}
           {...user}
         />
+:    <PickleballUser
+        profileUrl={profileUrl}
+        name={user?.first_name + ' ' + user?.last_name}
+        phone={user?.phone}
+        city={getUserAddress(user)}
+        ratingDoubles={fixUserDuprRating(user?.rating_doubles)}
+        ratingSingles={fixUserDuprRating(user?.rating_singles)}
+        ratingSkinnySingles={fixUserDuprRating(user?.rating_skinny_singles)}
+        checked={isChecked}
+        disabled={!!user?.is_invited}
+        onToggle={() => handleCheckBoxToggle(user?.uuid)}
+        onPress={() => {
+          Keyboard.dismiss();
+          navigate(USER_PROFILE, { userId: user?.uuid });
+        }}
+      />
+  }
       </View>
-    );
+    )
     return content;
   };
 
   return (
     <View style={styles.friendsContainer}>
-      {loading && isFocused ? (
-        <ActivityIndicatorComponent visible={loading && isFocused} />
+      { isFocused ? (
+        <ActivityIndicatorComponent visible={loading || playerIdLoading} />
       ) : null}
       <FlatList
         data={selectedList}
@@ -160,7 +184,7 @@ const InviteSelected: React.FC<InviteProps> = ({
         renderItem={renderInviteItem}
         contentContainerStyle={styles.playerList}
         ListEmptyComponent={
-          !loading && (
+          !loading  &&(
             <EmptyListComponent text={'Labels.brackets.noSelectedToShowYet'} />
           )
         }
