@@ -2,10 +2,10 @@ import React, { createContext, useCallback, useContext, useState } from 'react';
 import { Modal } from 'react-native';
 import SignUpModal from '@components/SignUpModal'; // Your actual modal component
 
-type SignUpModalContextType = {
+interface SignUpModalContextType {
   showSignUpModal: () => void;
   hideSignUpModal: () => void;
-};
+}
 
 const SignUpModalContext = createContext<SignUpModalContextType | undefined>(
   undefined,
@@ -35,9 +35,12 @@ export const SignupPopupProvider: React.FC<{ children: React.ReactNode }> = ({
       <Modal
         visible={visible}
         transparent
-        animationType='fade'
+        animationType="fade"
         onRequestClose={hideSignUpModal}>
-        <SignUpModal handleClose={hideSignUpModal} />
+        <SignUpModal
+          handleClose={hideSignUpModal}
+          handleSignUp={hideSignUpModal}
+        />
       </Modal>
     </SignUpModalContext.Provider>
   );
