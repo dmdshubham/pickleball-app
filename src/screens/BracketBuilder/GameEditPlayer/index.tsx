@@ -199,7 +199,7 @@ const GameEditPlayer = () => {
           )}
         </View>
       </ScrollView>
-      <View style={styles.bottomButtonsWrapper}>
+      <View style={styles.continueButtonWrapper}>
         <Button
           activeOpacity={Opacity.opacity7}
           width={Percentages.hundred}
@@ -216,6 +216,7 @@ const GameEditPlayer = () => {
               handleContinue,
             })
           }
+          style={styles.continueButton}
           role={ButtonRole.primary}
           title="Buttons.SAVE"
           titleStyle={styles.buttonText}

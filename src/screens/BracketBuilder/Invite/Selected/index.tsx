@@ -37,7 +37,7 @@ const InviteSelected: React.FC<InviteProps> = ({
   isChanged,
   setIsChanged,
   gameId,
-  playerIdLoading
+  playerIdLoading,
 }) => {
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
@@ -47,7 +47,7 @@ const InviteSelected: React.FC<InviteProps> = ({
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const { groupList, loadGroups, clearGroupsData } = getGetGroupsList();
-   const { data: inviteListUpdatedData } = useSelector(
+  const { data: inviteListUpdatedData } = useSelector(
     (state: RootState) => state?.reducer?.inviteMembersSlice,
   );
   const {
@@ -71,12 +71,12 @@ const InviteSelected: React.FC<InviteProps> = ({
       clearInvitedData();
       clearGroupsData();
     };
-  }, [isFocused,inviteListUpdatedData]);
- 
+  }, [isFocused, inviteListUpdatedData]);
+
   const dispatch = useDispatch();
   const handleCheckBoxToggle = (item: { id?: string; uuid?: string }) => {
     setIsChanged(true);
-    const itemId = item?.uuid || item?.id || item ;
+    const itemId = item?.uuid || item?.id || item;
 
     setSelectedItems(prevSelectedItems => {
       if (prevSelectedItems.includes(itemId)) {
@@ -108,19 +108,26 @@ const InviteSelected: React.FC<InviteProps> = ({
       );
     }
   };
-  
+
   useEffect(() => {
-    const ids = invitedList?.map(item => item?.user?.uuid).filter(Boolean) || [];
+    const ids =
+      invitedList?.map(item => item?.user?.uuid).filter(Boolean) || [];
     const gIds = groupList?.map(item => item?.id).filter(Boolean) || [];
     setSelectedItems([...ids, ...gIds]);
-    
   }, [invitedList, groupList]);
   useEffect(() => {
     setSelectedList([...invitedList, ...groupList]);
   }, [invitedList]);
 
   const renderInviteItem = ({
-    item: { user, group_name = null, group_image='', id, total_members=0 },
+    item: {
+      user,
+      group_name = null,
+      group_image = '',
+      id,
+      total_members = 0,
+      source,
+    },
   }: {
     item: InvitedListUserProps;
   }) => {
@@ -130,50 +137,54 @@ const InviteSelected: React.FC<InviteProps> = ({
           uri: user?.profile_picture_url,
         }
       : CHAT_USER_DEFAULT_PIC;
-    const isChecked = selectedItems.includes(user?.uuid ?`${user?.uuid}`: id);
+    const isChecked = selectedItems.includes(user?.uuid ? `${user?.uuid}` : id);
 
-    content = 
-   ( <View style={styles.userContainer}>
-        {group_name ? 
-    
-        <PickleballUser
-          profileUrl={group_image?{uri: group_image}:CHAT_USER_DEFAULT_PIC}
-          name={group_name}
-          checked={isChecked}
-          onToggle={() => {}}
-          isManageInvites={false}
-          onToggle={() => handleCheckBoxToggle(id)}
-          isShowCheck={true}
-          isSelectedTab={id}
-          playerCount={total_members || 0}
-          // handleThreeDotPress={() => handleThreeDotPress(item.uuid)}
-          {...user}
-        />
-:    <PickleballUser
-        profileUrl={profileUrl}
-        name={user?.first_name + ' ' + user?.last_name}
-        phone={user?.phone}
-        city={getUserAddress(user)}
-        ratingDoubles={fixUserDuprRating(user?.rating_doubles)}
-        ratingSingles={fixUserDuprRating(user?.rating_singles)}
-        ratingSkinnySingles={fixUserDuprRating(user?.rating_skinny_singles)}
-        checked={isChecked}
-        disabled={!!user?.is_invited}
-        onToggle={() => handleCheckBoxToggle(user?.uuid)}
-        onPress={() => {
-          Keyboard.dismiss();
-          navigate(USER_PROFILE, { userId: user?.uuid });
-        }}
-      />
-  }
+    content = (
+      <View style={styles.userContainer}>
+        {group_name ? (
+          <PickleballUser
+            profileUrl={
+              group_image ? { uri: group_image } : CHAT_USER_DEFAULT_PIC
+            }
+            name={group_name}
+            checked={isChecked}
+            onToggle={() => {}}
+            isManageInvites={false}
+            source={source}
+            onToggle={() => handleCheckBoxToggle(id)}
+            isShowCheck={true}
+            isSelectedTab={id}
+            playerCount={total_members || 0}
+            // handleThreeDotPress={() => handleThreeDotPress(item.uuid)}
+            {...user}
+          />
+        ) : (
+          <PickleballUser
+            profileUrl={profileUrl}
+            name={user?.first_name + ' ' + user?.last_name}
+            phone={user?.phone}
+            source={source}
+            city={getUserAddress(user)}
+            ratingDoubles={fixUserDuprRating(user?.rating_doubles)}
+            ratingSingles={fixUserDuprRating(user?.rating_singles)}
+            ratingSkinnySingles={fixUserDuprRating(user?.rating_skinny_singles)}
+            checked={isChecked}
+            disabled={!!user?.is_invited}
+            onToggle={() => handleCheckBoxToggle(user?.uuid)}
+            onPress={() => {
+              Keyboard.dismiss();
+              navigate(USER_PROFILE, { userId: user?.uuid });
+            }}
+          />
+        )}
       </View>
-    )
+    );
     return content;
   };
 
   return (
     <View style={styles.friendsContainer}>
-      { isFocused ? (
+      {isFocused ? (
         <ActivityIndicatorComponent visible={loading || playerIdLoading} />
       ) : null}
       <FlatList
@@ -184,7 +195,7 @@ const InviteSelected: React.FC<InviteProps> = ({
         renderItem={renderInviteItem}
         contentContainerStyle={styles.playerList}
         ListEmptyComponent={
-          !loading  &&(
+          !loading && (
             <EmptyListComponent text={'Labels.brackets.noSelectedToShowYet'} />
           )
         }

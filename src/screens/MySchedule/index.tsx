@@ -85,7 +85,12 @@ const MyScheduleScreen = () => {
 
   useFocusEffect(
     useCallback(() => {
-      isDetailsOpen.current = false;
+      if (isDetailsOpen.current) {
+        isDetailsOpen.current = false;
+      }
+      if (hasScrolled.current) {
+        hasScrolled.current = false;
+      }
       if (!isDetailsOpen.current && !hasScrolled.current) {
         loadMore();
       }

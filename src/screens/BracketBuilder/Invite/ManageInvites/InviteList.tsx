@@ -100,7 +100,7 @@ const InviteList: React.FC<InviteListProps> = ({
   };
 
   const renderInviteItem = ({
-    item: { user },
+    item: { user, source },
   }: {
     item: InvitedListUserProps;
   }) => {
@@ -117,6 +117,7 @@ const InviteList: React.FC<InviteListProps> = ({
           profileUrl={profileUrl}
           name={`${user?.first_name} ${user?.last_name}`}
           phone={user?.phone}
+          source={source}
           email={user?.email}
           city={user?.city}
           ratingDoubles={fixUserDuprRating(user?.doubles_rating?.toString())}
