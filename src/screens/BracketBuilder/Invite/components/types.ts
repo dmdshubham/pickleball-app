@@ -34,4 +34,5 @@ export interface PickleBallUserProps {
   isManageInvites?: boolean;
   isShowCheck?: boolean;
   handleThreeDotPress: () => void;
+  source?: 'phone' | 'manual';
 }

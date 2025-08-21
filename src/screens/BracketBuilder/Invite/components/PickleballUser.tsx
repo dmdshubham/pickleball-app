@@ -27,6 +27,7 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
   handleThreeDotPress,
   playerCount,
   isSelectedTab = false,
+  source,
   ...props
 }) => {
   const ratingsText = `D: ${ratingDoubles ? fixUserDuprRating(Number(ratingDoubles)?.toFixed(1)) : '-'}  S: ${ratingSingles ? fixUserDuprRating(Number(ratingSingles).toFixed(1)) : '-'}  SS: ${ratingSkinnySingles ? fixUserDuprRating(Number(ratingSkinnySingles).toFixed(1)) : '-'}`;
@@ -74,6 +75,18 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
               fontFamily={Fonts.workSansRegular}
               fontSize={FontSizes.fontSmall4}
               style={pickleballUserStyles.rattingText}
+            />
+          )}
+
+          {source && (
+            <Text
+              content={
+                source === 'phone'
+                  ? 'Labels.brackets.PhoneContact'
+                  : 'Labels.brackets.ManualInvite'
+              }
+              fontFamily={Fonts.interRegular}
+              fontSize={FontSizes.fontSize10}
             />
           )}
         </View>

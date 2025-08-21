@@ -293,7 +293,7 @@ export const useDeepLinkHandler = () => {
             } else {
               navigate(screens.GAME_DETAILS, {
                 gameId: gameId,
-                isOrganiser: false,
+                isOrganizer: false,
                 gameDayId: gameDayId,
                 routeFrom: DeepLinkType.gameShare,
               });
@@ -309,6 +309,25 @@ export const useDeepLinkHandler = () => {
           tabName: Labels.exploreScreen.Games,
         });
       }, Timeout.timeout0);
+    } else if (url.includes(DeepLinkType.fullGameInvite)) {
+      const gameIdMatch = url.match(/game_id=&?([^&]+)/);
+      const gameDayIdMatch = url.match(/game_day_id=([^&]+)/);
+      const isGameDayInviteMatch = url.match(/is_game_day_invite=([^&]+)/);
+
+      const gameId = gameIdMatch?.[CountInt.count1];
+      const gameDayId = gameDayIdMatch?.[CountInt.count1];
+      const isGameDayInvite = isGameDayInviteMatch?.[CountInt.count1];
+      if (gameId && gameDayId && isGameDayInvite) {
+        const isGameDayInviteBoolean =
+          isGameDayInvite === 'true' ? true : false;
+        navigate(screens.GAME_DETAILS, {
+          gameId: gameId,
+          isOrganizer: false,
+          gameDayId: gameDayId,
+          isGameDayInvite: isGameDayInviteBoolean,
+          routeFrom: BracketBuilderEnum.InviteCard,
+        });
+      }
     }
   };
 

@@ -25,7 +25,7 @@ import {
   handleRequest,
 } from '@screens/UserProfile/reducers/handleRequestSlice';
 import { navigate } from '@utils/navUtils';
-import { FRIENDS, GAME_DETAILS, MY_GAMES, USER_PROFILE_NAVIGATOR } from '@constants/screens';
+import { FRIENDS, GAME_DETAILS, MY_GAMES, PICKUP_CREATED_GAMES, REQUEST_LIST, USER_PROFILE, USER_PROFILE_NAVIGATOR } from '@constants/screens';
 import Ball from '@assets/images/ball';
 
 interface NotificationTileProps {
@@ -129,10 +129,10 @@ const NotificationTile = ({
   const getType = () => {
     switch (type) {
       case NotificationTypes.GAME_REMINDER_NOTIFICATION:
+      case NotificationTypes.GAME_INVITATION_NOTIFICATION:
       case NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION:
       case NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
       case NotificationTypes.GAME_TIME_LOCATION_UPDATE_NOTIFICATION:
-      case NotificationTypes.MATCH_RESULT_UPDATE_NOTIFICATION:
         navigate(GAME_DETAILS, {
           gameId: parsedMetadata?.game_id,
           isOrganizer: parsedMetadata?.is_organizer,
@@ -140,34 +140,47 @@ const NotificationTile = ({
           categoryId: parsedMetadata?.category_id,
         });
         break;
-
+      case NotificationTypes.MATCH_RESULT_UPDATE_NOTIFICATION:
+          navigate(PICKUP_CREATED_GAMES, {
+                gameId: parsedMetadata?.game_id,
+                isOrganiser: parsedMetadata?.is_organizer,
+                gameFormatId: Number(parsedMetadata?.game_format_id),
+                gameDayId:parsedMetadata?.game_day_id,
+            });
+      break;
       case NotificationTypes.GAME_DELETE_NOTIFICATION:
-        break;
-      case NotificationTypes.GAME_INVITATION_NOTIFICATION:
-        navigate(MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+          navigate(MY_GAMES);
         break;
         case NotificationTypes.FRIEND_INVITATION_NOTIFICATION:
-        navigate(USER_PROFILE_NAVIGATOR,{screen: FRIENDS})
+          if(isPendingRequest){
+            navigate(USER_PROFILE_NAVIGATOR, { screen: REQUEST_LIST });
+          }else {
+            navigate(USER_PROFILE_NAVIGATOR,{screen: FRIENDS})
+          }
         break;
+        case NotificationTypes.FRIEND_INVITATION_ACCEPTED_NOTIFICATION:
+            navigate(USER_PROFILE_NAVIGATOR, { screen: FRIENDS });
+            break;
+        
     }
   };
 
   return (
-    <TouchableOpacity
-      activeOpacity={Opacity.opacity8}
-      onPress={() => {
-        getType();
-        setTimeout(() => {
-          onPressNotification();
-        }, 100);
-      }}>
+    <View
+     >
       <View
         style={[
           styles.notificationTileContainer,
           !isOpened ? styles.backgroundColor : { backgroundColor: Color.white },
         ]}>
-        <View style={styles.userImageStyle}>{getNotificationIcon(type)}</View>
-        <View style={styles.NotificationTextWrapper}>
+        <TouchableOpacity onPress={() => navigate(USER_PROFILE_NAVIGATOR, {screen: USER_PROFILE, params: {userId: uuid}})} style={styles.userImageStyle}>{getNotificationIcon(type)}</TouchableOpacity>
+        <TouchableOpacity  activeOpacity={Opacity.opacity8}
+      onPress={() => {
+        getType();
+        setTimeout(() => {
+          onPressNotification();
+        }, 100);
+      }} style={styles.NotificationTextWrapper}>
           <Text
             content={getTitle(type)}
             fontFamily={Fonts.interRegular}
@@ -240,9 +253,9 @@ const NotificationTile = ({
             color={Color.lightBlack}
             style={styles.notificationDateTextStyle}
           />
-        </View>
+        </TouchableOpacity>
       </View>
-    </TouchableOpacity>
+    </View>
   );
 };
 

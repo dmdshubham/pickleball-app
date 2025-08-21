@@ -426,6 +426,7 @@ export enum DeepLinkType {
   gameShare = 'gameShare',
   gameInvite = 'gameInvite',
   exploreGame = 'exploreGame',
+  fullGameInvite = 'fullGameInvite',
 }
 
 export enum PickupGameStatusType {

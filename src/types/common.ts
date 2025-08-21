@@ -725,6 +725,7 @@ export interface MatchesPoolsIdPropsType {
     title: string;
     is_bench?: boolean;
   }[];
+  total_remaining_matches: number
 }
 export interface PoolMatchesPropTypes {
   total_records: number;

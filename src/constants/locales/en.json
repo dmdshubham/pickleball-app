@@ -516,7 +516,8 @@
       "NoScheduledGames": "No games scheduled yet.",
       "NoHostedGames": "You haven't hosted any games yet.",
       "NoPandingInvites": "No pending invites right now.",
-      "Advertisement": "ADVERTISEMENT"
+      "Advertisement": "ADVERTISEMENT",
+      "DeleteNotification": "Are you sure you want to delete notification"
     },
     "availability": {
       "Availability_Header": "When do you play?",
@@ -1244,6 +1245,8 @@
       "twoPlayerRequired": "Each court must have 2 players for this game.",
       "tierNumber": "Tier {{tierNumber}}",
       "addPlayers": "Add players +",
+      "PhoneContact": "Phone Contact",
+      "ManualInvite": "Manual Invite",
       "invitePlayerManually": "Invite Manually",
       "noPlayersFound": "No Invited Players for this Tier yet.",
       "playerList": "Player list",
