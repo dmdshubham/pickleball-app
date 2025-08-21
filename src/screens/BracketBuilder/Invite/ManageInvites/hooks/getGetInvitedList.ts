@@ -6,6 +6,7 @@ import {
   getInvitedList,
   inviteManuallyAction,
   inviteGuestAction,
+  manualInvitedGuestLoginAction,
 } from '../reducers/invitedListSlice';
 import { useState } from 'react';
 
@@ -55,12 +56,27 @@ export const getGetInvitedList = () => {
       });
   };
 
+  // Login guest, which is invited manaully. (User is already created on invite)
+  const manualInvitedGuestLogin = (uuid: string, callback: () => void) => {
+    setIsLoading(true);
+    dispatch(manualInvitedGuestLoginAction(uuid))
+      .then(res => {
+        if (!res?.error) {
+          callback(res.payload);
+        }
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  };
+
   return {
     ...invited,
     loadInvited,
     clearInvitedData,
     inviteManually,
     inviteGuest,
+    manualInvitedGuestLogin,
     isLoading,
   };
 };

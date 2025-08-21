@@ -72,7 +72,8 @@ const API_ENDPOINTS = {
   MANUAL_INVITE: `${USERS_FRIENDS_ENDPOINT}/invite`,
   MANUAL_FRIEND_INVITE_LINK: `${USERS_FRIENDS_ENDPOINT}/invite-link`,
   TINY_URL: 'v1/tiny-url',
-  INVITE_MANUAL_GUEST: '/v1/users/sso/guest',
+  INVITE_MANUAL_GUEST: '/v1/users/sso/guest', // Register Guest
+  INVITE_MANUAL_GUEST_LOGIN: '/v1/users/sso/auth-guest', // Login Guest
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
