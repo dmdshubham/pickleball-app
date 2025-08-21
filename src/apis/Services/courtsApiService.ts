@@ -145,3 +145,8 @@ export const getMyCourt = async (currentPage:number) => {
   const response = await getData(`${API_ENDPOINTS.COURT_LOCATION_SEARCH}?centre_at_lat=0&centre_at_long=0&radius_in_meters=50000000&limit=25&is_user_flag=true&page=${currentPage}`);
   return response;
 };
+
+export const getCourtMembersApi = async (channel_id:string) => {
+  const response = await getData(`${API_ENDPOINTS.COURT_MEMBERS_LIST + channel_id}`);
+  return response;
+};

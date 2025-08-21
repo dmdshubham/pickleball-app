@@ -188,6 +188,7 @@ const API_ENDPOINTS = {
   MY_GROUPS: '/v1/groups/user',
   USER_LOCATIONS: '/v1/locations/fetch-locations-csv',
   OWNED_COURT_COUNT: '/v1/locations/owned-courts/count',
+  COURT_MEMBERS_LIST: '/v1/users/channel/members?',
 
   // notifications
   NOTIFICATION_PREFERENCE: '/v1/notifications/preferences',

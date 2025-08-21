@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Image, FlatList } from 'react-native';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
@@ -15,6 +15,9 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import SearchBar from '@components/NewSearchBar';
 import NoDataComponent from '@components/NoDataComponent';
+import useGetCourtGroupMembers from '@redux/hooks/useGetCourtGroupMembers';
+import { getUserCountyAddress } from '@utils/commonUtils';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const CourtGroupChannelMember = ({ route: { params } }: any) => {
     const { sdk, currentUser } = useSendbirdChat();
@@ -23,21 +26,29 @@ const CourtGroupChannelMember = ({ route: { params } }: any) => {
     const { theme } = useTheme();
     const styles = createStyles(theme);
     const [searchText, setSearchText] = useState<string>('');
+    const { membersData, loading, getCourtGroupMember } =
+        useGetCourtGroupMembers();
+
+    useEffect(() => {
+        if (channel?.url) {
+            getCourtGroupMember(`channel_id=${channel?.url}`)
+        }
+    }, [channel?.url])
 
     const navigateToBack = () => goBack();
 
     const members = channel?.members ?? [];
-    const filteredMembers = members.filter(
+    const filteredMembers = membersData?.filter(
         (user) =>
-            user.userId !== currentUser?.userId &&
+            user.user_id !== currentUser?.userId &&
             user.nickname?.toLowerCase().includes(searchText.toLowerCase())
     );
 
-    const renderAllUser = (user: SendbirdUser) => {
+    const renderAllUser = (user: any) => {
         const profilePic =
-            user?.plainProfileUrl === ''
+            user?.profile_image === ''
                 ? CHAT_USER_DEFAULT_PIC
-                : { uri: user?.plainProfileUrl };
+                : { uri: user?.profile_image };
         return (
             <>
                 <View style={styles.userItemContainer}>
@@ -45,11 +56,22 @@ const CourtGroupChannelMember = ({ route: { params } }: any) => {
                     <View style={styles.userInfoContainer}>
                         <Text
                             content={
-                                user?.nickname === '' || user?.nickname === ' '
+                                user?.first_name === '' || user?.first_name === ' '
                                     ? t('Labels.chatFeed.NoNameWithBrackets')
-                                    : user?.nickname
+                                    : user?.first_name + " " + user?.last_name
                             }
                             style={styles.username}
+                        />
+                        {getUserCountyAddress(user) ? (
+                            <Text
+                                content={getUserCountyAddress(user)}
+                                style={styles.details}
+                                numberOfLines={CountInt.count1}
+                            />
+                        ) : null}
+                        <Text
+                            content={`D: ${user.rating_doubles}  S: ${user?.rating_doubles}  SS: ${user?.rating_skinny_singles}`}
+                            style={styles.ratings}
                         />
                     </View>
                     {user?.role === ChatEnum.operator && (
@@ -63,25 +85,28 @@ const CourtGroupChannelMember = ({ route: { params } }: any) => {
 
     return (
         <CommonSafeAreaView>
+            <ActivityIndicatorComponent visible={loading} />
             <Header
                 goBack={navigateToBack}
                 title={'Buttons.BACK'}
                 titleStyle={styles.title}
                 disabledHeaderRight={true}
             />
-            <View style={styles.userItem}>
-                <Text
-                    style={styles.name}
-                    content={
-                        Labels.chatFeed.members +
-                        ` (${(channel?.members.length - CountInt.count1) ?? CountInt.count0})`
-                    }
-                    numberOfLines={CountInt.count2}
-                    ellipsizeMode="tail"
-                />
-            </View>
+            {membersData?.length > CountInt.count0 ?
+                <View style={styles.userItem}>
+                    <Text
+                        style={styles.name}
+                        content={
+                            Labels.chatFeed.members +
+                            ` (${(membersData?.length - CountInt.count1) ?? CountInt.count0})`
+                        }
+                        numberOfLines={CountInt.count2}
+                        ellipsizeMode="tail"
+                    />
+                </View>
+                : null}
 
-            {((channel?.members.length - CountInt.count1) ?? CountInt.count0) > CountInt.count0 ? (
+            {((membersData?.length - CountInt.count1) ?? CountInt.count0) > CountInt.count0 ? (
                 <View style={styles.searchContainer}>
                     <SearchBar
                         searchText={searchText}
@@ -95,13 +120,12 @@ const CourtGroupChannelMember = ({ route: { params } }: any) => {
             ) : null}
             <FlatList
                 data={filteredMembers}
-                keyExtractor={(item) => item.userId}
+                keyExtractor={(item) => item.user_id}
                 renderItem={({ item }) => renderAllUser(item)}
                 ListEmptyComponent={() =>
                 (
                     <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />
-                )
-                }
+                )}
             />
         </CommonSafeAreaView>
     );
