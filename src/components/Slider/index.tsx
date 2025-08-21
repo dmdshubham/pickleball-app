@@ -14,6 +14,8 @@ import { createStyles } from './styles';
 import { SliderValues } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { usePaywall } from '@hooks/usePaywall';
+import { isGuestUser } from '@utils/authRoles';
+import SignUpModal from '@components/SignUpModal';
 
 interface SliderProps {
   min?: number;
@@ -38,7 +40,9 @@ const Slider = ({
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const { triggerPaywall, isSubscribed } = usePaywall();
-  
+  const isGuestLogin = isGuestUser();
+  const [showGuestModal, setShowGuestModal] = useState(false);
+
   // ref to store the last value before the paywall is shown,
   const lastValidValue = useRef(initialValue);
   const isHandlingPaywall = useRef(false);
@@ -69,9 +73,10 @@ const Slider = ({
     const newRawValue = value + (dx / trackWidth) * (max - min);
     const clamped = Math.max(min, Math.min(newRawValue, max));
     const steppedValue = roundToStep(clamped);
-    
-    // if the usr attempts to move the slider beyond the paywall limit
-    if (steppedValue > SliderValues.PAYWALL_VALUE && !isSubscribed) {
+
+    if (steppedValue > SliderValues.PAYWALL_VALUE && isGuestLogin) {
+      setShowGuestModal(true);
+    } else if (steppedValue > SliderValues.PAYWALL_VALUE && !isSubscribed) {
       isHandlingPaywall.current = true;
       const didSubscribe = await triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
@@ -106,12 +111,16 @@ const Slider = ({
   });
 
   const handleTrackPress = (event: any) => {
-    if (isHandlingPaywall.current) return;
+    if (isHandlingPaywall.current) {
+      return;
+    }
     const tapX = event.nativeEvent.locationX;
     const rawValue = min + (tapX / trackWidth) * (max - min);
     const steppedValue = roundToStep(Math.max(min, Math.min(rawValue, max)));
-    
-    if (steppedValue > SliderValues.PAYWALL_VALUE && !isSubscribed) {
+
+    if (steppedValue > SliderValues.PAYWALL_VALUE && isGuestLogin) {
+      setShowGuestModal(true);
+    } else if (steppedValue > SliderValues.PAYWALL_VALUE && !isSubscribed) {
       isHandlingPaywall.current = true;
       triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
@@ -144,7 +153,9 @@ const Slider = ({
   };
 
   const renderStepMarkers = () => {
-    if (step <= 10) return null;
+    if (step <= 10) {
+      return null;
+    }
 
     const markers = [];
     const numSteps = Math.floor((max - min) / step) + CountInt.count1;
@@ -191,6 +202,9 @@ const Slider = ({
           {...panResponder.panHandlers}
         />
       </Pressable>
+      {showGuestModal ? (
+        <SignUpModal handleClose={() => setShowGuestModal(false)} />
+      ) : null}
     </View>
   );
 };

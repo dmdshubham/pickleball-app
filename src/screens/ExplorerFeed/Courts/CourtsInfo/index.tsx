@@ -40,6 +40,8 @@ import { isAndroid } from '@constants/platform';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { createStyles } from './styles';
 import CourtSchedule from '../CourtSchedule';
+import { isGuestUser } from '@utils/authRoles';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
@@ -61,7 +63,7 @@ const CourtsInfo = () => {
 
   const dispatch = useDispatch();
   const { generateTinyUrl, shareUrl } = useTinyUrl();
-
+  const isGuestLogin = isGuestUser();
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
@@ -88,6 +90,10 @@ const CourtsInfo = () => {
   const [activeTabId, setActiveTabId] = useState<courtTabId>('details');
   const handleTabPress = (tabId: CourtDetailTabsEnum) => {
     if (tabId === CourtDetailTabsEnum.chat) {
+      if (isGuestLogin) {
+        ShowGlobalSignUpModal();
+        return;
+      }
       if (isSubscribed) {
         navigate(screens.GROUP_CHANNEL, {
           channelUrl: chatId,
