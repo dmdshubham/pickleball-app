@@ -425,7 +425,7 @@ export const getPickupGamePlayerList = async (
   status: string,
   page: number,
 ) => {
-  let url = `${game_day_id}&status=${status}&page=${page}&limit=25`;
+  let url = `${game_day_id}&status=${status}&page=${page}&limit=100`;
   const response = await getData(API_ENDPOINTS.PICKUP_GAME_PLAYERS + url);
   return response;
 };

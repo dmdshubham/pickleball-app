@@ -9,6 +9,7 @@ import {
   Height,
   IconSize,
   Opacity,
+  Percentages,
   Spacing,
   Width,
 } from '@constants/common';
@@ -135,7 +136,9 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
                     width:
                       tab.id === BracketBuilderEnum.INVITE
                         ? null
-                        : `${Height.height95 / tabsLength}%`,
+                        : tabs?.length === CountInt.count1
+                          ? Percentages.hundred
+                          : `${Height.height95 / tabsLength}%`,
                   },
                 ]}
                 onPress={() => {
