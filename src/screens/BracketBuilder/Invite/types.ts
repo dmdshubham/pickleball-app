@@ -104,4 +104,7 @@ export interface InviteProps {
   gameDayId?: string;
   groupData?: Group[];
   tierId?: string;
+  isChanged?: boolean;
+  setIsChanged?: () => void;
+  playerIdLoading?: boolean;
 }
