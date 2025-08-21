@@ -1031,6 +1031,13 @@ const GameDetails = () => {
                           gameId: pickupGameInfo?.uuid,
                           gameDayId: currentGameDay?.UUID,
                         });
+                      } else if (isGameCreated && !isAdminOrganizer) {
+                        ShowGlobalToast(
+                          'Alert.gameIsNotOrganized',
+                          ToastEnumType.info,
+                          Timeout.timeout0,
+                          ToastEnumType.modal,
+                        );
                       }
                     }}
                     activeOpacity={Opacity.opacity8}
