@@ -30,16 +30,16 @@ import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import GameAcceptButton from '@components/BracketBuilder/UI/Game/GameAcceptButton';
 import ModalView from '@components/ModalView';
 import { ANIMATION_TYPE } from '@constants/enum';
-import { GAME_DETAILS } from '@constants/screens';
-import { BracketBuilderEnum } from '@enums/ENUM';
 import { setToken } from '@utils/storageUtils';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { setUserToken } from '@redux/reducers/authStackSlice';
 import { guestWithTokenUser } from '@redux/reducers/authRoles';
 import CommonAlertModal from '@components/CommonAlertModal';
+import { GameInviteGuestProps } from './types';
+import { setShowInviteAcceptModal } from '@redux/reducers/bracketsSlice';
 
-const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
+const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo } : GameInviteGuestProps ) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const dispatch = useDispatch<AppDispatch>();
@@ -124,12 +124,7 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo }) => {
       }
       setTimeout(() => {
         clearFormData();
-        navigate(GAME_DETAILS, {
-          gameId: inviteGameLinkInfo?.gameId,
-          isOrganizer: false,
-          gameDayId: inviteGameLinkInfo?.gameDayId,
-          routeFrom: BracketBuilderEnum.InviteCard,
-        });
+        dispatch(setShowInviteAcceptModal(true));
       }, Timeout.timeout1Sec);
     });
   };
