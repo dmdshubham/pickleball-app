@@ -49,6 +49,7 @@ import { readNotification } from './reducers/readNotificationSlice';
 import NoDataComponent from '@components/NoDataComponent';
 import { useGetRequest } from '@screens/Friends/hooks/useGetRequest';
 import { clearhandleRequestState } from '@screens/UserProfile/reducers/handleRequestSlice';
+import AlertModal from '@screens/UserProfile/component/AlertModal';
 
 interface NotificationType {
   date: string;
@@ -70,6 +71,8 @@ const Notifications = () => {
   const [pageCount, setPageCount] = useState(1);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [isDeleteAlertShow, setIsDeleteAlertShow] = useState(false);
+  const [selectedId, setSelectedId] = useState(null);
 
   const {
     notificationData,
@@ -217,7 +220,10 @@ const Notifications = () => {
         transform: [{ translateX: dragX.value + Width.width87 }],
       }))}>
       <TouchableOpacity
-        onPress={() => dispatch(deleteNotification(id))}
+        onPress={() => {
+          setIsDeleteAlertShow(true);
+          setSelectedId(id);
+        }}
         activeOpacity={Opacity.opacity7}
         style={styles.swipeRightButton}>
         <Text
@@ -360,6 +366,17 @@ const Notifications = () => {
         </View>
         {renderSectionList()}
       </View>
+      <AlertModal
+        isSheetVisible={isDeleteAlertShow}
+        setSheetVisible={() => setIsDeleteAlertShow(false)}
+        title={'Labels.homeFeed.DeleteNotification'}
+        alertFor={'Buttons.YES'}
+        followUser={() => {
+          dispatch(deleteNotification(selectedId));
+          setIsDeleteAlertShow(false);
+          setSelectedId(null);
+        }}
+      />
     </CommonSafeAreaView>
   );
 };
