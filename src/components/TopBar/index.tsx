@@ -73,7 +73,6 @@ const TopBar = ({
       ),
     );
   }, [userData]);
-  console.log('unReadNotification', unReadNotification);
 
   return (
     <View>
