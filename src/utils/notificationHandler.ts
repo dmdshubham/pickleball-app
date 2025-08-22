@@ -11,7 +11,7 @@ import * as screen from '@constants/screens';
 import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
 import { AppState } from 'react-native';
 import { ShowGlobalToast } from './toastProvider';
-import { Durations, ToastEnumType } from '@constants/common';
+import { CountInt, Durations, ToastEnumType } from '@constants/common';
 // for foreground notifications
 export const shownNotificationIds = new Set();
 
@@ -103,19 +103,29 @@ export const handleNavigationFromData = data => {
     navigate(screen.USER_PROFILE_NAVIGATOR, { screen: REQUEST_LIST });
   } else if (eventType === 5) {
     navigate(screen.USER_PROFILE_NAVIGATOR, { screen: FRIENDS });
-  }  else if (eventType === 7) {
-     navigate(screen.MY_GAMES);
+  } else if (eventType === 7) {
+    navigate(screen.MY_GAMES);
   } else if (eventType === 9) {
+    if (Number(data?.category_id) === CountInt.count3) {
+      navigate(screen.RECORD_YOUR_GAMES, {
+        routeFrom: screen.NOTIFICATIONS,
+        recordGameId: gameId,
+        recordGameType: data?.format_id === CountInt.count1 ? 'Doubles' : 'Singles',
+        isOrganizer:
+          data?.is_organizer === 'true' || data?.is_organizer === true,
+      });
+    } else {
       navigate(screen.PICKUP_CREATED_GAMES, {
         gameId,
-        isOrganiser: data?.is_organizer === 'true' || data?.is_organizer === true,
+        isOrganiser:
+          data?.is_organizer === 'true' || data?.is_organizer === true,
         gameFormatId: Number(data?.game_format_id),
         gameDayId: data?.game_day_id || '',
-    });
-  }else if (channelUrl) {
+      });
+    }
+  } else if (channelUrl) {
     navigate(screen.GROUP_CHANNEL, { channelUrl: channelUrl });
-  }
-   else {
+  } else {
     navigate(NOTIFICATIONS);
   }
 };

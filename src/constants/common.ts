@@ -1003,6 +1003,7 @@ export const CountInt = {
   count200: 200,
   count999: 999,
   count20: 20,
+  count99: 99,
 };
 
 export const CountString = {

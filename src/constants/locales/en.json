@@ -1477,7 +1477,8 @@
     "invalidDate": "Please select a valid date.",
     "minimumPlayersRequired": "Minimum 4 players required",
     "removePlayer": "Remove a Player",
-    "failedToCompleteRecordGame": "Failed to complete record game match"
+    "failedToCompleteRecordGame": "Failed to complete record game match",
+    "gameIsNotOrganized": "This game has not been organized by the organizer yet. You cannot view matches at this time."
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

@@ -49,6 +49,7 @@ import AdView from '@components/AdView';
 import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
 import { useNetInfo } from '@react-native-community/netinfo';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
+import { getNotification } from '@screens/Notifications/reducers/getNotificationSlice';
 
 const HomeFeedNew = () => {
   const [userStatus, setUserStatus] = useState<string>('');
@@ -62,6 +63,9 @@ const HomeFeedNew = () => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
+  const { notificationData } = useSelector(
+    (state: RootState) => state.reducer.getNotificationSlice,
+  );
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const EventTourneyStyles = createStylesEvent(theme);
@@ -93,6 +97,13 @@ const HomeFeedNew = () => {
   );
 
   useEffect(() => {
+    const params = {
+      limit: CountInt.count100,
+      page: CountInt.count1,
+      is_saved: false,
+      status: 'unread',
+    };
+    dispatch(getNotification(params));
     const fetchInitialData = () => {
       dispatch(getHostedGames());
       getStatus();
@@ -212,12 +223,12 @@ const HomeFeedNew = () => {
         break;
 
       case HomeFeedTabs.ALL_GAMES:
-        navigate(screens.GAME_FEED);
-        setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, {
+        navigate(screens.GAME_FEED, {
+          screen: screens.EXPLORE_FEED,
+          params: {
             tabName: Labels.exploreScreen.Games,
-          });
-        }, Timeout.timeout0);
+          },
+        });
         break;
 
       default:
@@ -288,6 +299,9 @@ const HomeFeedNew = () => {
             navigateToMyAccount={navigateMyAccount}
             imageUrl={userData?.profile_image}
             handleChatPress={_handleChatPress}
+            unReadNotification={
+              notificationData?.results?.up_notifications.length
+            }
           />
         )}
         {selectedTab === HomeFeedTabs.DEALS ||

@@ -27,6 +27,7 @@ interface props {
   navigateToMyAccount: () => void;
   imageUrl?: string;
   handleChatPress: () => void;
+  unReadNotification?: number;
 }
 
 const TopBar = ({
@@ -36,6 +37,7 @@ const TopBar = ({
   navigateToMyAccount,
   imageUrl,
   handleChatPress,
+  unReadNotification,
 }: props) => {
   const isGuestLogin = isGuestUser();
   const [duprSingles, setDuprSingles] = useState<number | null>(null);
@@ -72,6 +74,7 @@ const TopBar = ({
       ),
     );
   }, [userData]);
+
   return (
     <View>
       <View style={styles.container}>
@@ -145,6 +148,15 @@ const TopBar = ({
           onPress={() => {
             bellIconPress();
           }}>
+          {unReadNotification > 0 ? (
+            <View style={styles.badges}>
+              <Text
+                content={unReadNotification > 99 ? '99+' : unReadNotification}
+                color={theme.colors.textInActive}
+                fontSize={FontSizes.fontSize10}
+              />
+            </View>
+          ) : null}
           <YellowBellIcon color={theme.colors.iconColor} />
         </TouchableOpacity>
       </View>
