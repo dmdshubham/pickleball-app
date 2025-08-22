@@ -25,12 +25,11 @@ export const requestNotificationPermission = async () => {
 
 export const displayLocalNotification = async (notification, data) => {
   const isAppInForeground = AppState.currentState === AppStateEnum.ACTIVE;
-
-  // timebeing commenting this since in iOS this gets triggered automatically
-  // if (isAndroid && !notification.click_action) {
-  //   handleNavigationFromData(data);
-  //   return;
-  // }
+  
+  if (isAndroid && !notification.click_action) {
+    handleNavigationFromData(data);
+    return;
+  }
   // iOS foreground: show custom in-app banner instead of system notification
   if (isiOS && isAppInForeground) {
     // how in-app notification banner
