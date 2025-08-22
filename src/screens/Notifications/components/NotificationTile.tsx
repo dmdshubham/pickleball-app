@@ -59,7 +59,7 @@ const NotificationTile = ({
   uuid,
   userName,
   parsedMetadata,
-  isPendingRequest
+  isPendingRequest,
 }: NotificationTileProps) => {
   const deviceTimezone = moment.tz.guess();
 
@@ -80,15 +80,16 @@ const NotificationTile = ({
       case NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION:
       case NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
       case NotificationTypes.GAME_INVITATION_NOTIFICATION:
-        return (
-          <Image
-            style={styles.imageStyle}
-            source={{ uri: userImage }}
-            defaultSource={DefaultUserImg}
-          />
-        );
-        case NotificationTypes.MATCH_RESULT_UPDATE_NOTIFICATION:
-          return <Ball/>
+        if (userImage) {
+          return (
+            <Image style={styles.imageStyle} source={{ uri: userImage }} />
+          );
+        } else {
+          return <DefaultUserImg />;
+        }
+
+      case NotificationTypes.MATCH_RESULT_UPDATE_NOTIFICATION:
+        return <Ball />;
       default:
         return <DefaultUserImg />;
     }
@@ -122,7 +123,7 @@ const NotificationTile = ({
     setTimeout(() => {
       dispatch(clearhandleRequestState());
       dispatch(handleRequest(params));
-      onPressNotification()
+      onPressNotification();
     }, Durations.Low);
   };
   const handleDeclineRequest = () => {
@@ -133,7 +134,7 @@ const NotificationTile = ({
     setTimeout(() => {
       dispatch(clearhandleRequestState());
       dispatch(handleRequest(params));
-      onPressNotification()
+      onPressNotification();
     }, Durations.Low);
   };
 
@@ -218,27 +219,40 @@ const NotificationTile = ({
             fontFamily={Fonts.interRegular}
             lineHeight={Spacing.large2}
             fontSize={FontSizes.fontSmall4}
+            color={Color.lightBlack}
             style={styles.notificationTitleTextStyle}
             links={[
               {
                 text: 'Labels.notification.updatedLocation',
                 onPress: {},
-                style: { fontFamily: Fonts.workSansMedium },
+                style: {
+                  fontFamily: Fonts.workSansMedium,
+                  color: Color.lightBlack,
+                },
               },
               {
                 text: 'Labels.notification.reminder',
                 onPress: {},
-                style: { fontFamily: Fonts.workSansMedium },
+                style: {
+                  fontFamily: Fonts.workSansMedium,
+                  color: Color.lightBlack,
+                },
               },
               {
                 text: 'Friend request',
                 onPress: {},
-                style: { fontFamily: Fonts.workSansMedium },
+                style: {
+                  fontFamily: Fonts.workSansMedium,
+                  color: Color.lightBlack,
+                },
               },
               {
                 text: userName,
                 onPress: {},
-                style: { fontFamily: Fonts.workSansMedium },
+                style: {
+                  fontFamily: Fonts.workSansMedium,
+                  color: Color.lightBlack,
+                },
               },
             ]}
           />
