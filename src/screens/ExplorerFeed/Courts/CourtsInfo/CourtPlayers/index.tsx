@@ -54,7 +54,6 @@ const CourtPlayers = () => {
   const [playerData, setPlayerData] = useState<Player[]>([]);
   const [filteredData, setFilteredData] = useState<Player[]>([]);
   const [currentSearchText, setCurrentSearchText] = useState('');
-  const isGuestLogin = isGuestUser();
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<boolean>(null);
   const { loading: loadingFriendRequest, followUser } = useFollowUser();

@@ -122,10 +122,7 @@ const HomeFeedNew = () => {
     };
 
     clearScheduleData();
-    if (netInfo?.isConnected && !isGuestLogin && isFocused) {
-      const timeoutId = setTimeout(fetchInitialData, Timeout.timeout1Sec);
-      return () => clearTimeout(timeoutId);
-    } else if(isGuestTokenLogin){
+    if(netInfo?.isConnected && isGuestTokenLogin && isFocused){
       const shouldShowLoader = !myPickupGames; // If myPickupGames is already fetched, do not show loader
       fetchMyGames(
         CountInt.count1,
@@ -133,7 +130,10 @@ const HomeFeedNew = () => {
         shouldShowLoader,
       );
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
-    } else if (isGuestLogin) {
+    }else if (netInfo?.isConnected && !isGuestLogin && isFocused) {
+      const timeoutId = setTimeout(fetchInitialData, Timeout.timeout1Sec);
+      return () => clearTimeout(timeoutId);
+    } else {
       stopMainLoading();
     }
   }, [isFocused, netInfo?.isConnected]);
