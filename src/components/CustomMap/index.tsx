@@ -184,27 +184,19 @@ const CustomMap = ({
     isOrganizer: boolean,
     gameDayId: string,
   ) => {
-    if (isGuestLogin) {
-      setShowGuestModal(true);
-    } else {
       navigate(GAME_DETAILS, {
         gameId: gameId,
         isOrganizer: isOrganizer,
         gameDayId: gameDayId,
         routeFrom: Labels.exploreScreen.nearByGames,
       });
-    }
   };
 
   const openUserDetails = item => {
-    if (isGuestLogin) {
-      setShowGuestModal(true);
-    } else {
-      push(USER_PROFILE_OTHER, {
-        userId: item?.uuid,
-        routeFrom: Labels.exploreScreen.LookingToPlay,
-      });
-    }
+    push(USER_PROFILE_OTHER, {
+      userId: item?.uuid,
+      routeFrom: Labels.exploreScreen.LookingToPlay,
+    });
   };
 
   const renderBottomSheetView = () => {

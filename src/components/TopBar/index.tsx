@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import { CHAT_USER_DEFAULT_PIC, MessageIcon } from '@assets/images';
-import { createStyles, styles } from './styles';
+import { createStyles } from './styles';
 import {
   Color,
   Fonts,
@@ -18,6 +18,7 @@ import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { RootState } from '@redux/store';
 
 interface props {
   title: string | undefined;
@@ -77,12 +78,11 @@ const TopBar = ({
         <TouchableOpacity
           onPress={navigateToMyAccount}
           style={styles.subContainer}>
+          {!isGuestLogin ?
           <View
             style={[
               styles.userImgView,
-              !isGuestLogin
-                ? { borderColor: getUserStatusColor(availabilityText, theme) }
-                : null,
+                { borderColor: getUserStatusColor(availabilityText, theme) }
             ]}>
             <Image
               source={imageUrl ? { uri: imageUrl } : CHAT_USER_DEFAULT_PIC}
@@ -90,6 +90,7 @@ const TopBar = ({
               style={styles.userImageUrl}
             />
           </View>
+          : null }
           <View style={styles.centerView}>
             <View style={styles.directionRow}>
               {!isGuestLogin ? (

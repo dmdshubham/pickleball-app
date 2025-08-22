@@ -143,14 +143,10 @@ const FriendsFeed = () => {
   };
 
   const openUserDetails = item => {
-    if (isGuestLogin) {
-      setShowGuestModal(true);
-    } else {
-      push(USER_PROFILE_OTHER, {
-        userId: item?.uuid,
-        routeFrom: Labels.exploreScreen.FindNewFriends,
-      });
-    }
+    push(USER_PROFILE_OTHER, {
+      userId: item?.uuid,
+      routeFrom: Labels.exploreScreen.FindNewFriends,
+    });
   };
 
   const getFilterParams = () => {

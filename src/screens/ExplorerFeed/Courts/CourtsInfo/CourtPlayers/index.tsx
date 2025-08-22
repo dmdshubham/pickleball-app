@@ -95,18 +95,14 @@ const CourtPlayers = () => {
   }, [courtId, playerIds]);
 
   const openUserDetails = item => {
-    if (isGuestLogin) {
-      setShowGuestModal(true);
+    if (userData?.uuid === item?.uuid) {
+      navigate(screens.USER_PROFILE, {
+        userId: item?.uuid,
+      });
     } else {
-      if (userData?.uuid === item?.uuid) {
-        navigate(screens.USER_PROFILE, {
-          userId: item?.uuid,
-        });
-      } else {
-        navigate(screens.USER_PROFILE_OTHER, {
-          userId: item?.uuid,
-        });
-      }
+      navigate(screens.USER_PROFILE_OTHER, {
+        userId: item?.uuid,
+      });
     }
   };
   const onFollow = (id: string) => {

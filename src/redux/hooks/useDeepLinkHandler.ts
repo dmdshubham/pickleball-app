@@ -33,8 +33,9 @@ import {
 } from '@redux/reducers/bracketsSlice';
 import { useGetPickupGameDetails } from './useGetPickupGameDetails';
 import { Labels } from '@constants/labels';
-import { isGuestUser } from '@utils/authRoles';
+import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
 import { getGetInvitedList } from '@screens/BracketBuilder/Invite/ManageInvites/hooks/getGetInvitedList';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -47,7 +48,9 @@ export const useDeepLinkHandler = () => {
   const [secretId, setSecretId] = useState<string | null>(null);
   const { joinPickupGame } = useJoinGameViaLink();
   const isGuestLogin = isGuestUser();
+  const isGuestTokenLogin = isGuestTokenUser();
   const { manualInvitedGuestLogin } = getGetInvitedList();
+  const { getUserDetailAPI } = useGetUserDetails();
   const extractToken = (url: string): string | null => {
     try {
       const queryString = url.split('?')[CountInt.count1];
@@ -252,18 +255,19 @@ export const useDeepLinkHandler = () => {
       const userId = userIdMatch?.[CountInt.count1];  // only for manual invite sms/mail link
 
       if(userId) {
-      manualInvitedGuestLogin(userId, async(userDetails) => {
+        manualInvitedGuestLogin(userId, async(userDetails) => {
         if(userDetails?.token) {
 
           await setToken(userDetails?.token ?? null);
           dispatch(setUserToken(userDetails?.token ?? null));
           dispatch(guestWithTokenUser());
+          getUserDetailAPI();
         }
         setTimeout(() => {
           dispatch(setShowInviteAcceptModal(true));
         }, Timeout.timeout1Sec);
       });
-    }
+      }
       if (gameId && gameDayId && invitedBy && inviterName) {
         const inviteGameInfo = {
           gameDayId: gameDayId,
@@ -285,7 +289,7 @@ export const useDeepLinkHandler = () => {
             ) {
               setPickupGameDetailData(gameResp.payload);
               dispatch(setInvitedGameInfo(inviteGameInfo));
-              if (isGuestLogin) {
+              if (isGuestLogin && !isGuestTokenLogin) {
                 dispatch(setShowGuestInviteModal(true));
               } else {
                 dispatch(setShowInviteAcceptModal(true));
