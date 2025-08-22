@@ -7,7 +7,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
-import { AuthRoles, BracketBuilderEnum, HomeFeedTabs } from '@enums/ENUM';
+import {
+  AuthRoles,
+  BracketBuilderEnum,
+  HomeFeedTabs,
+  NotificationsType,
+} from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
@@ -49,6 +54,7 @@ import AdView from '@components/AdView';
 import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
 import { useNetInfo } from '@react-native-community/netinfo';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
+import { getNotification } from '@screens/Notifications/reducers/getNotificationSlice';
 
 const HomeFeedNew = () => {
   const [userStatus, setUserStatus] = useState<string>('');
@@ -62,6 +68,9 @@ const HomeFeedNew = () => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
+  const { notificationData } = useSelector(
+    (state: RootState) => state.reducer.getNotificationSlice,
+  );
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const EventTourneyStyles = createStylesEvent(theme);
@@ -92,6 +101,13 @@ const HomeFeedNew = () => {
   );
 
   useEffect(() => {
+    const params = {
+      limit: CountInt.count100,
+      page: CountInt.count1,
+      is_saved: false,
+      status: 'unread',
+    };
+    dispatch(getNotification(params));
     const fetchInitialData = () => {
       dispatch(getHostedGames());
       getStatus();
@@ -280,6 +296,9 @@ const HomeFeedNew = () => {
             navigateToMyAccount={navigateMyAccount}
             imageUrl={userData?.profile_image}
             handleChatPress={_handleChatPress}
+            unReadNotification={
+              notificationData?.results?.up_notifications.length
+            }
           />
         )}
         {selectedTab === HomeFeedTabs.DEALS ||
