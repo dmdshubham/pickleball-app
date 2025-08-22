@@ -45,7 +45,7 @@ import * as screens from '@constants/screens';
 import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
 import { Labels } from '@constants/labels';
-import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
+import { getUserRole, isGuestTokenUser, isGuestUser, useUserRole } from '@utils/authRoles';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
@@ -76,7 +76,7 @@ const NearbyTab = () => {
 
   useFetchLocation({ setLocation });
   const isGuestLogin = isGuestUser();
-
+  const isGuestTokenLogin = isGuestTokenUser();
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
   const { getPickupUpcomingGameData, loading } = useUpcomingGame();
 
@@ -104,7 +104,7 @@ const NearbyTab = () => {
 
   useFocusEffect(
     useCallback(() => {
-      if (!isGuestLogin) {
+      if (!isGuestLogin || isGuestTokenLogin) {
         getPickupUpcomingGameData(pickupParams);
       }
       if (location) {
@@ -254,7 +254,7 @@ const NearbyTab = () => {
         });
         break;
       case PaddleCards.GAME:
-        if (isGuestLogin) {
+        if (isGuestLogin && !isGuestTokenLogin) {
           setShowGuestModal(true);
           return;
         }

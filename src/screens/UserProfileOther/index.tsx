@@ -90,6 +90,8 @@ import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { isGuestUser } from '@utils/authRoles';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -134,6 +136,7 @@ const UserProfileOther = ({}) => {
   const [isMute, setIsMute] = useState(false);
   const [userStatus, setUserStatus] = useState<string>('');
   const { generateTinyUrl, shareUrl } = useTinyUrl();
+  const isGuestLogin = isGuestUser();
 
   const loggedinUserData = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
@@ -230,6 +233,10 @@ const UserProfileOther = ({}) => {
   };
 
   const onClickMessage = async () => {
+    if (isGuestLogin) {
+      ShowGlobalSignUpModal();
+      return;
+    }
     if (isBlocked) {
       ShowGlobalToast(
         'Labels.toast.canNotChat',
@@ -298,6 +305,10 @@ const UserProfileOther = ({}) => {
   };
 
   const handleFollow = () => {
+     if (isGuestLogin) {
+      ShowGlobalSignUpModal();
+      return;
+    }
     if(!userData) return
     if (!userData?.is_friend) {
       if (isBlocked) {
@@ -475,7 +486,11 @@ const UserProfileOther = ({}) => {
   );
 
   const onClickMore = async() => {
-     setSheetVisible(false);
+    setSheetVisible(false);
+    if (isGuestLogin) {
+      ShowGlobalSignUpModal();
+      return;
+    }
     const params: SendbirdGroupChannelCreateParams = {
       invitedUserIds: [currentUser?.userId, userId],
       name: ChatEnum.PrivateChat,

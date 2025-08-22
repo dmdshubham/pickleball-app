@@ -45,7 +45,7 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo } : Gam
   const dispatch = useDispatch<AppDispatch>();
 
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
-  const { userData } = useGetUserDetails();
+  const { userData, getUserDetailAPI } = useGetUserDetails();
 
   const [firstName, setFirstName] = useState<string>('');
   const [lastName, setLastName] = useState<string>('');
@@ -121,6 +121,7 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo } : Gam
         await setToken(userDetails?.token ?? null);
         dispatch(setUserToken(userDetails?.token ?? null));
         dispatch(guestWithTokenUser());
+        getUserDetailAPI();
       }
       setTimeout(() => {
         clearFormData();

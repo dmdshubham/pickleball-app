@@ -6,13 +6,8 @@ import { navigate } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
-import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
-import {
-  AuthRoles,
-  BracketBuilderEnum,
-  HomeFeedTabs,
-  NotificationsType,
-} from '@enums/ENUM';
+import { getUserRole, isGuestTokenUser, isGuestUser, useUserRole } from '@utils/authRoles';
+import { AuthRoles, BracketBuilderEnum, HomeFeedTabs } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
@@ -82,6 +77,7 @@ const HomeFeedNew = () => {
   const { getPickupUpcomingGameData } = useUpcomingGame();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
+  const isGuestTokenLogin = isGuestTokenUser();
   const role = useUserRole();
   const userProps = useUserTrackingProps();
   const { fetchMyGames, myPickupGames, loading, stopMainLoading } =
@@ -126,11 +122,18 @@ const HomeFeedNew = () => {
     };
 
     clearScheduleData();
-
-    if (netInfo?.isConnected && !isGuestLogin && isFocused) {
+    if(netInfo?.isConnected && isGuestTokenLogin && isFocused){
+      const shouldShowLoader = !myPickupGames; // If myPickupGames is already fetched, do not show loader
+      fetchMyGames(
+        CountInt.count1,
+        BracketBuilderEnum.ACTIVE,
+        shouldShowLoader,
+      );
+      fetchPickupInvitations(CountInt.count1, CountInt.count10);
+    }else if (netInfo?.isConnected && !isGuestLogin && isFocused) {
       const timeoutId = setTimeout(fetchInitialData, Timeout.timeout1Sec);
       return () => clearTimeout(timeoutId);
-    } else if (isGuestLogin) {
+    } else {
       stopMainLoading();
     }
   }, [isFocused, netInfo?.isConnected]);

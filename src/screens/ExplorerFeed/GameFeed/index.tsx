@@ -17,7 +17,7 @@ import SignUpModal from '@components/SignUpModal';
 import { useTranslation } from 'react-i18next';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { navigate } from '@utils/navUtils';
-import { isGuestUser } from '@utils/authRoles';
+import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
 import {
   BRACKET_PICKUP_PICKLEBALL,
   EXPLORE_FEED,
@@ -72,6 +72,7 @@ const GameFeed = () => {
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const userProps = useUserTrackingProps();
   const isGuestLogin = isGuestUser();
+  const isGuestTokenLogin = isGuestTokenUser();
   const { hasPermission } = useLocationPermission();
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -217,7 +218,7 @@ const GameFeed = () => {
   };
 
   const openMySchedule = () => {
-    if (isGuestLogin) {
+    if (isGuestLogin && !isGuestTokenLogin) {
       setShowGuestModal(true);
     } else {
       navigate(SCHEDULE);
