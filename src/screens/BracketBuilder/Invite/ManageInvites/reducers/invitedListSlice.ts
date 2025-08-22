@@ -2,6 +2,7 @@ import {
   getInvitedListApi,
   inviteManuallyApi,
   inviteGuestApi,
+  manualInvitedGuestLoginApi,
 } from '@apis/Services/userProfileService';
 import { CountInt, SliceNames } from '@constants/common';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
@@ -41,6 +42,19 @@ export const inviteGuestAction = createAsyncThunk(
   async (params: InviteManuallyParams, { rejectWithValue }) => {
     try {
       const response = await inviteGuestApi(params);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.INVITE_MANUALLY);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const manualInvitedGuestLoginAction = createAsyncThunk(
+  `${SliceNames.inviteGuest}/manualInvitedGuestLoginAction`,
+  async (uuid: string, { rejectWithValue }) => {
+    try {
+      const response = await manualInvitedGuestLoginApi(uuid);
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.INVITE_MANUALLY);
@@ -127,6 +141,20 @@ const invitedListSlice = createSlice({
         }
       })
       .addCase(inviteGuestAction.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action?.payload || null;
+      })
+      .addCase(manualInvitedGuestLoginAction.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(manualInvitedGuestLoginAction.fulfilled, (state, action) => {
+        if (action?.payload) {
+          state.loading = false;
+          state.error = null;
+        }
+      })
+      .addCase(manualInvitedGuestLoginAction.rejected, (state, action) => {
         state.loading = false;
         state.error = action?.payload || null;
       });
