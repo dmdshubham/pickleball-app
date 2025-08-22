@@ -11,6 +11,7 @@ import {
   FontWeight,
   Opacity,
   Flex,
+  CountInt,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
@@ -96,4 +97,15 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginRight: Spacing.small4,
     },
     subContainer: { flexDirection: FlexDirection.row, flex: Flex.flex1 },
+    badges: {
+      minHeight: Spacing.spacing15,
+      minWidth: Spacing.spacing15,
+      backgroundColor: theme.colors.primary,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.center,
+      borderRadius: Spacing.spacing15 / CountInt.count2,
+      position: Position.absolute,
+      right: Spacing.small1,
+      zIndex: CountInt.count1,
+    },
   });
