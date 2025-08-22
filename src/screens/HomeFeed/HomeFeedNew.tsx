@@ -204,12 +204,12 @@ const HomeFeedNew = () => {
         break;
 
       case HomeFeedTabs.ALL_GAMES:
-        navigate(screens.GAME_FEED);
-        setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, {
+        navigate(screens.GAME_FEED, {
+          screen: screens.EXPLORE_FEED,
+          params: {
             tabName: Labels.exploreScreen.Games,
-          });
-        }, Timeout.timeout0);
+          },
+        });
         break;
 
       default:
