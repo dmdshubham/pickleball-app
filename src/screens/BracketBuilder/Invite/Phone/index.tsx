@@ -1,4 +1,3 @@
-/* eslint-disable indent */
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -257,8 +256,12 @@ const InvitePhone: React.FC<InviteProps> = ({
           contact_phone: '',
         };
 
-        if (contact_phone) existing.contact_phone = contact_phone;
-        if (contact_email) existing.contact_email = contact_email;
+        if (contact_phone) {
+          existing.contact_phone = contact_phone;
+        }
+        if (contact_email) {
+          existing.contact_email = contact_email;
+        }
 
         mergedMap.set(uuid, existing);
       },
@@ -360,7 +363,7 @@ const InvitePhone: React.FC<InviteProps> = ({
         />
       </View>
       {!loading && contacts?.length > 0 && (
-        <View style={styles.continueButtonWrapper}>
+        <View style={[styles.continueButtonWrapper, styles.continueButton]}>
           <Button
             width={Percentages.hundred}
             title={Buttons.SAVE}

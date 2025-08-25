@@ -8,10 +8,11 @@ import {
   Height,
   Length,
   PointValue,
+  Spacing,
   Width,
 } from '@constants/common';
 import { t } from 'i18next';
-import React from 'react';
+import React, { useRef } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import {
   GestureHandlerRootView,
@@ -31,6 +32,7 @@ import { InvitedListUserProps } from './Types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { createStyles } from '@screens/EventsTourney/styles';
 import { fixUserDuprRating } from '@utils/commonUtils';
+import PaginationFooter from '@components/PaginationFooter';
 
 const PAGE_LIMIT = CountInt.count10;
 const InviteList: React.FC<InviteListProps> = ({
@@ -48,6 +50,7 @@ const InviteList: React.FC<InviteListProps> = ({
     getGetInvitedList();
 
   const EventTourneyStyles = createStyles(theme);
+  const onEndReachedCalledDuringMomentum = useRef(false);
 
   const handleThreeDotPress = (uuid: string) => {
     swipeableRefs.current[uuid]?.openRight();
@@ -60,6 +63,10 @@ const InviteList: React.FC<InviteListProps> = ({
     });
   };
   const dispatch = useDispatch();
+
+  const resetMomentumFlag = () => {
+    onEndReachedCalledDuringMomentum.current = false;
+  };
 
   const handleDelete = memberId => {
     const params = {
@@ -197,6 +204,7 @@ const InviteList: React.FC<InviteListProps> = ({
       <FlatList
         data={invitedList}
         extraData={invitedList}
+        contentContainerStyle={{ paddingBottom: Spacing.xLarge2 }}
         keyExtractor={item => `${item?.user?.uuid}`}
         renderItem={renderInviteItem}
         ListEmptyComponent={
@@ -217,6 +225,7 @@ const InviteList: React.FC<InviteListProps> = ({
             <EmptyListComponent text={t('Labels.brackets.noPlayersFound')} />
           )
         }
+        onMomentumScrollBegin={resetMomentumFlag}
         onEndReachedThreshold={PointValue.point2}
         onEndReached={() =>
           !isLoading && !onEndReached && invitedList?.length > CountInt.count0
@@ -228,6 +237,7 @@ const InviteList: React.FC<InviteListProps> = ({
               })
             : null
         }
+        ListFooterComponent={() => (isLoading ? <PaginationFooter /> : null)}
       />
     </>
   );
