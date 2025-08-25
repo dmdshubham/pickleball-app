@@ -934,6 +934,7 @@ export enum ChatEnum {
   mute = 'mute',
   unmute = 'unmute',
   default = 'default',
+  file = 'file',
 }
 
 export enum LoaderSize {

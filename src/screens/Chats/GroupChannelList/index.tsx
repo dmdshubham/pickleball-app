@@ -110,7 +110,7 @@ const GroupChannelList = () => {
         renderGroupChannelPreview={({ channel }) => {
           const channelName = channel?.name || Labels.chatFeed.UnnamedGroup;
           const lastMessage =
-            channel?.lastMessage?.message || Labels.chatFeed.NoMessages;
+            channel?.lastMessage?.messageType == ChatEnum.file ? Labels.chatFeed.photoChat : channel?.lastMessage?.message || Labels.chatFeed.NoMessages;
           const unreadMessageCount = useIIFE(() =>
             channel.isEphemeral ? 0 : channel?.unreadMessageCount,
           );

@@ -668,6 +668,7 @@ export const Labels = {
     ChangeGroupImage: 'Change group image',
     EditGroup: 'Edit Group',
     leaveChat: 'Leave Chat',
+    photoChat: '📷 Photo',
   },
   resetPassword: {
     Reset_Password_Header: 'Great. You’ve got a couple of options.',
