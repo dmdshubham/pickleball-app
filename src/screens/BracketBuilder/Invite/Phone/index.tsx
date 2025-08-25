@@ -319,6 +319,7 @@ const InvitePhone: React.FC<InviteProps> = ({
       );
       setTimeout(() => goBack(), Timeout.timeout1Sec);
     });
+    setSearchText('');
   };
 
   return (

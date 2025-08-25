@@ -41,8 +41,9 @@ const RNCheckBox = (checkBox: CheckBoxProp) => {
         }}
         style={[styles.checkbox, checkBox.checkboxStyle]}
         tintColors={{ true: theme.colors.primary, false: Color.lightGrey }}
-        onCheckColor={theme.colors.primary}
+        onCheckColor={Color.white}
         onTintColor={theme.colors.primary}
+        onFillColor={theme.colors.primary}
       />
       {typeof checkBox?.title === 'string' ? (
         <View style={styles.label}>
