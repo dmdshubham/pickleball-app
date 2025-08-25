@@ -57,6 +57,7 @@ import Text from '@components/Text';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { goBack } from './navUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { isiOS } from '@constants/platform';
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 type ToastRenderType = 'toast' | 'modal';
@@ -314,7 +315,7 @@ export const ToastModal: React.FC<{
       <Animated.View style={[toastStyles.modalBackdrop, { opacity: fadeAnim }]}>
         <BlurView
           style={toastStyles.blurViewStyle}
-          blurType={BlurTypeEnum.LIGHT}
+          blurType={isiOS ? BlurTypeEnum.LIGHT : BlurTypeEnum.DARK}
           blurAmount={Radius.radius5}
           reducedTransparencyFallbackColor={Color.white}
         />

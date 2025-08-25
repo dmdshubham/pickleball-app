@@ -21,6 +21,7 @@ import {
   Length,
   Percentages,
   Spacing,
+  Timeout,
   ToastEnumType,
   Width,
 } from '@constants/common';
@@ -230,7 +231,12 @@ const CourtDetail = ({
 
   const handleCopyAddress = () => {
     Clipboard.setString(courtDetails?.full_address);
-    ShowGlobalToast('Address Copied!', ToastEnumType.success);
+    ShowGlobalToast(
+      'Address Copied!',
+      ToastEnumType.success,
+      Timeout.timeout0,
+      ToastEnumType.modal,
+    );
   };
 
   const handleCheckIn = async () => {
