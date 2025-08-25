@@ -10,6 +10,7 @@ import {
   Opacity,
   Percentages,
   Spacing,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import { CrossIcon } from '@assets/images';
@@ -68,7 +69,12 @@ export const GameDetailsInfoSheet = ({
   const copyLink = (locationAddress: string) => {
     const copyString = locationAddress;
     Clipboard.setString(copyString);
-    ShowGlobalToast('Alert.copiedToClipboard', ToastEnumType.success);
+    ShowGlobalToast(
+      'Alert.copiedToClipboard',
+      ToastEnumType.success,
+      Timeout.timeout0,
+      ToastEnumType.modal,
+    );
   };
 
   const getDirection = () => {

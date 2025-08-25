@@ -601,7 +601,9 @@
       "EndTime": "End time",
       "Select": "Select",
       "SelectStartTime": "Select start time",
-      "SelectEndTime": "Select end time"
+      "SelectEndTime": "Select end time",
+      "NotPlaying": "Not Playing",
+      "Waiting":"Waiting"
     },
     "savedGames": {
       "winnerNote": "Congrats, you won your game!",
