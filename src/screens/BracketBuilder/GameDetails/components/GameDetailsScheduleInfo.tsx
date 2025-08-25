@@ -183,6 +183,7 @@ const GameDetailsScheduleInfo = ({
   );
 
   const swipeableRef = useRef<Array<Swipeable | null>>([]);
+  const openedRow = useRef<number | null>(null);
 
   const renderTabTitle = (status: string) => {
     switch (status) {
@@ -291,8 +292,8 @@ const GameDetailsScheduleInfo = ({
         {showChatIcon && (
           <TouchableOpacity
             onPress={() => {
-              if(isGuestLogin) {
-                ShowGlobalSignUpModal()
+              if (isGuestLogin) {
+                ShowGlobalSignUpModal();
                 return;
               }
               createChatRoom(item.uuid);
@@ -321,15 +322,17 @@ const GameDetailsScheduleInfo = ({
   const itemSeparatorComponent = () => <View style={styles.itemSeparator} />;
 
   const openRightSwipe = (index: number) => {
+    // close previous row if it exists and is not the same
+    if (openedRow.current !== null && openedRow.current !== index) {
+      swipeableRef.current[openedRow.current]?.close();
+    }
+
     const ref = swipeableRef.current[index];
     if (ref) {
-      ref?.openRight();
-      setTimeout(() => {
-        ref?.openRight();
-      }, Timeout.timeout200);
+      ref.openRight();
+      openedRow.current = index; // track the currently opened row
     }
   };
-
   return (
     <View style={styles.container}>
       <View style={styles.titleButtonStyle}>
@@ -393,7 +396,21 @@ const GameDetailsScheduleInfo = ({
                     renderLeftActions={undefined}
                     renderRightActions={(_prog: any, drag: any) =>
                       RightAction(_prog, drag, item)
-                    }>
+                    }
+                    onSwipeableOpenStartDrag={() => {
+                      if (
+                        openedRow.current !== null &&
+                        openedRow.current !== index
+                      ) {
+                        swipeableRef.current[openedRow.current]?.close();
+                      }
+                      openedRow.current = index;
+                    }}
+                    onSwipeableCloseStartDrag={() => {
+                      if (openedRow.current === index) {
+                        openedRow.current = null;
+                      }
+                    }}>
                     <View style={styles.playerCardStyle}>
                       <View style={styles.playerCardImageWrapper}>
                         <Image

@@ -878,10 +878,10 @@ const GameDetails = () => {
                       </View>
                       {pickupGameData?.location_details?.court_name && (
                         <Text
-                          fontSize={rw(FontSizes.fontSmall5)}
+                          fontSize={FontSizes.fontSmall4}
                           fontFamily={Fonts.interRegular}
                           content={`${pickupGameData?.location_details?.court_name}`}
-                          lineHeight={Spacing.large3}
+                          lineHeight={Spacing.large2}
                           style={GameInfoStyles.locationNameText}
                         />
                       )}
