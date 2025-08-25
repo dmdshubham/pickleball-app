@@ -266,10 +266,10 @@ const GameDetailsScheduleInfo = ({
   const RightAction = (
     prog: SharedValue<number>,
     drag: SharedValue<number>,
-    item: PlayerListItemProps,
+    item: any,
   ) => {
-    const showChatIcon = currentUser?.userId !== item.uuid;
-    const showEditIcon = isAdminOrganizer || currentUser?.userId === item.uuid;
+    const showEditIcon = item?.source || currentUser?.userId === item.uuid;
+    const showChatIcon = !showEditIcon;
     const styleAnimation = useAnimatedStyle(() => {
       return {
         transform: [
@@ -459,8 +459,19 @@ const GameDetailsScheduleInfo = ({
                           lineHeight={Spacing.large2}
                           fontFamily={Fonts.workSansRegular}
                           fontSize={FontSizes.fontSmall4}
-                          content={`D: ${item?.rating_doubles} S: ${item?.rating_singles} SS: ${item?.rating_skinny_singles}`}
+                          content={`D: ${!item?.rating_doubles ? 'NR' : item?.rating_doubles} S: ${!item?.rating_singles ? 'NR' : item?.rating_singles} SS: ${!item?.rating_skinny_singles ? 'NR' : item?.rating_skinny_singles}`}
                         />
+                        {item?.source && (
+                          <Text
+                            content={
+                              item?.source === 'phone'
+                                ? 'Labels.brackets.PhoneContact'
+                                : 'Labels.brackets.ManualInvite'
+                            }
+                            fontFamily={Fonts.interRegular}
+                            fontSize={FontSizes.fontSize10}
+                          />
+                        )}
                       </View>
                       <TouchableOpacity
                         onPress={() => openRightSwipe(index)}

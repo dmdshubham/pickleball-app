@@ -18,7 +18,10 @@ import {
   TextInput,
 } from 'react-native-gesture-handler';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
-import Reanimated, { useAnimatedStyle } from 'react-native-reanimated';
+import Reanimated, {
+  SharedValue,
+  useAnimatedStyle,
+} from 'react-native-reanimated';
 import EmptyListComponent from '../components/EmptyComponent';
 import PickleballUser from '../components/PickleballUser';
 import { InviteListProps } from './type';
@@ -27,7 +30,7 @@ import { GAME_PLAYER_EDIT } from '@constants/screens';
 import { useDispatch } from 'react-redux';
 import { deleteMember } from '../reducers/deleteMemberSlice';
 import { getGetInvitedList } from './hooks/getGetInvitedList';
-import { InvitedListUserProps } from './Types';
+import { InvitedListItemProps, InvitedListUserProps } from './Types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { createStyles } from '@screens/EventsTourney/styles';
 import { fixUserDuprRating } from '@utils/commonUtils';
@@ -71,21 +74,38 @@ const InviteList: React.FC<InviteListProps> = ({
     dispatch(deleteMember(params));
   };
 
-  const RightAction = (_prog: any, drag: any, item: any) => {
-    const styleAnimation = useAnimatedStyle(() => ({
-      transform: [{ translateX: drag.value + 160 }],
-    }));
+  const RightAction = (
+    prog: SharedValue<number>,
+    drag: SharedValue<number>,
+    item: InvitedListItemProps,
+  ) => {
+    const showEditIcon = item?.source;
+    const styleAnimation = useAnimatedStyle(() => {
+      return {
+        transform: [
+          {
+            translateX:
+              drag.value +
+              Width.width87 *
+                (showEditIcon ? CountInt.count2 : CountInt.count1),
+          },
+        ],
+      };
+    });
+
     return (
-      <Reanimated.View style={[styleAnimation, styles.animatedContainer]}>
-        <TouchableOpacity
-          onPress={() => handleEditTier(item)}
-          style={styles.deleteContainer}>
-          <EditOutlined
-            width={Width.width24}
-            height={Height.height24}
-            color={theme.colors.primary}
-          />
-        </TouchableOpacity>
+      <Reanimated.View style={[styles.animatedContainer, styleAnimation]}>
+        {showEditIcon ? (
+          <TouchableOpacity
+            onPress={() => handleEditTier(item)}
+            style={styles.deleteContainer}>
+            <EditOutlined
+              width={Width.width24}
+              height={Height.height24}
+              color={theme.colors.primary}
+            />
+          </TouchableOpacity>
+        ) : null}
         <TouchableOpacity
           onPress={() => handleDelete(item?.uuid)}
           style={styles.editContainer}>
@@ -164,7 +184,7 @@ const InviteList: React.FC<InviteListProps> = ({
           enableTrackpadTwoFingerGesture
           rightThreshold={40}
           renderRightActions={(_prog: any, drag: any) =>
-            RightAction(_prog, drag, user)
+            RightAction(_prog, drag, { ...user, source })
           }>
           {content}
         </ReanimatedSwipeable>

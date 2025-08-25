@@ -93,7 +93,7 @@ import { Labels } from '@constants/labels';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
+const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const { t } = useTranslation();
 
   const scrollViewRef = useRef<ScrollView>(null);
@@ -118,7 +118,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
     moment().format(DateFormat.MMM_DD_YYYY),
   );
   const [maxPlayer, setMaxPlayer] = useState<string | number>('');
-  const [isPrivet, setIsPrivet] = useState(false);
+  const [isPrivet, setIsPrivet] = useState(true);
   const [repeatValue, setRepeatValue] = useState<string | number>('');
   const [repeatEndValue, setRepeatEndValue] = useState<string | number>('');
   const [selectedEndRepeatDate, setSelectedEndRepeatDate] =
@@ -129,7 +129,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   const [allowInvite, setAllowInvite] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [location, setLocation] = useState<BracketCourtTypeProps>();
-  const [previousLocation, setPreviousLocation] = useState<BracketCourtTypeProps>();
+  const [previousLocation, setPreviousLocation] =
+    useState<BracketCourtTypeProps>();
   const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
   const [age, setAge] = useState(null);
   const [selectedDate, setSelectedDate] = useState('');
@@ -215,7 +216,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           CountInt.count0
         ]?.uuid
           ? editGameResponse?.results?.upcoming_game_days?.[CountInt.count0]
-            ?.uuid
+              ?.uuid
           : editGameResponse?.results?.past_game_days?.[CountInt.count0]?.uuid,
         categoryId: editGameResponse?.results?.pickup_game?.category_id,
       });
@@ -282,38 +283,38 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
       setSelectedEndRepeatDate(
         pickupGameData?.pickup_game?.end_repeated_time
           ? moment(pickupGameData?.pickup_game?.end_repeated_time)
-            .local()
-            .format(DATE_FORMATS.YYYYMMDD)
+              .local()
+              .format(DATE_FORMATS.YYYYMMDD)
           : '',
       );
       setSelectedPreviousEndRepeatDate(
         pickupGameData?.pickup_game?.end_repeated_time
           ? moment(pickupGameData?.pickup_game?.end_repeated_time)
-            .local()
-            .format(DATE_FORMATS.YYYYMMDD)
+              .local()
+              .format(DATE_FORMATS.YYYYMMDD)
           : '',
       );
       setSelectedEndRepeatTime(
         pickupGameData?.pickup_game?.end_repeated_time
           ? moment(pickupGameData?.pickup_game?.end_repeated_time)
-            .local()
-            .format(DATE_FORMATS.hmma)
+              .local()
+              .format(DATE_FORMATS.hmma)
           : '',
       );
       setLocation(
         pickupGameData?.pickup_game?.system_location_id != -1
           ? {
-            location_id: pickupGameData?.pickup_game?.system_location_id,
-            court_name: pickupGameData?.pickup_game?.location_description,
-          }
+              location_id: pickupGameData?.pickup_game?.system_location_id,
+              court_name: pickupGameData?.pickup_game?.location_description,
+            }
           : {},
       );
       setPreviousLocation(
         pickupGameData?.pickup_game?.system_location_id != CountInt.countMinus1
           ? {
-            location_id: pickupGameData?.pickup_game?.system_location_id,
-            court_name: pickupGameData?.pickup_game?.location_description,
-          }
+              location_id: pickupGameData?.pickup_game?.system_location_id,
+              court_name: pickupGameData?.pickup_game?.location_description,
+            }
           : {},
       );
       setIsPrivet(pickupGameData?.pickup_game?.set_private);
@@ -523,7 +524,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   const resetAllTheState = async () => {
     setEventName(moment().format(DateFormat.MMM_DD_YYYY));
     setMaxPlayer('');
-    setIsPrivet(false);
+    setIsPrivet(true);
     setSelectedEndRepeatDate('');
     setSelectedEndRepeatTime('');
     setSelectedStartTime('');
@@ -806,7 +807,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                 )}
               </TouchableOpacity>
               {recentLocationData?.last_locations?.length > CountInt.count0 &&
-                !location?.court_name ? (
+              !location?.court_name ? (
                 <>
                   {recentLocationData?.last_locations?.map(i => {
                     return (
@@ -946,7 +947,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             />
 
             {repeatValue === BracketBuilderEnum.REPEAT_NEVER ||
-              repeatValue === '' ? null : (
+            repeatValue === '' ? null : (
               <>
                 <Text
                   content={'Labels.scramble.endRepeat'}
@@ -995,7 +996,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             ) : null}
           </ScrollView>
         </KeyboardAvoidingView>
-        <View style={[styles.footerBg, isAndroid ? { bottom: insets.bottom } : {}]}>
+        <View
+          style={[styles.footerBg, isAndroid ? { bottom: insets.bottom } : {}]}>
           <OnboardingFooter
             isNextDisable={!hasAllRequiredFields()}
             style={styles.footerStyle}
@@ -1043,7 +1045,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         <View style={createAndPlayStyles.locationListContainer}>
           <AddCourt
             handleClose={() => setShowLocations(false)}
-            onSaveCourts={() => { }}
+            onSaveCourts={() => {}}
             singleSelectCourt={val => {
               setLocation(val);
               setShowLocations(false);

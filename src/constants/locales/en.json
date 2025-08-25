@@ -1016,6 +1016,7 @@
       "sendInviteGuestDesc": "Enter your email or mobile number to continue. At least one is required.",
       "editPlayer": "Edit Player",
       "playerInfo": "Player Information",
+      "pendingStatusInfo": "Organizer can not change status of the player, as player did not responded yet.",
       "invitePlayerManually": "Invite player manually",
       "gameInvitation": "Game Invitation",
       "gender": "Gender",
