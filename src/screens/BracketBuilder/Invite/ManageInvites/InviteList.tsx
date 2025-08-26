@@ -79,7 +79,7 @@ const InviteList: React.FC<InviteListProps> = ({
       <Reanimated.View style={[styleAnimation, styles.animatedContainer]}>
         <TouchableOpacity
           onPress={() => handleEditTier(item)}
-          style={styles.deleteContainer}>
+          style={styles.editContainer}>
           <EditOutlined
             width={Width.width24}
             height={Height.height24}
@@ -88,7 +88,7 @@ const InviteList: React.FC<InviteListProps> = ({
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => handleDelete(item?.uuid)}
-          style={styles.editContainer}>
+          style={styles.deleteContainer}>
           <DeleteOutlined
             width={Width.width24}
             height={Height.height24}

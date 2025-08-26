@@ -342,8 +342,36 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: BorderRadius.small4,
       zIndex: zIndex.zIndex1000,
       elevation: CountInt.count4,
-      backgroundColor: theme.colors.toastBackground,
-      borderColor: theme?.dark ? Color.greyDark : Color.textLight,
+      borderWidth: BorderWidth.small1,
+    },
+    
+    // Success/Warning/Info Toast Styles
+    toastContainerSuccess: {
+      position: Position.absolute,
+      top: Spacing.xLarge2,
+      left: Spacing.large2,
+      right: Spacing.large2,
+      padding: Spacing.medium4,
+      borderRadius: BorderRadius.small4,
+      zIndex: zIndex.zIndex1000,
+      elevation: CountInt.count4,
+      backgroundColor: theme.colors.courtCardBG,
+      borderColor: theme.colors.borderLine,
+      borderWidth: BorderWidth.small1,
+    },
+    
+    // Error Toast Styles
+    toastContainerError: {
+      position: Position.absolute,
+      top: Spacing.xLarge2,
+      left: Spacing.large2,
+      right: Spacing.large2,
+      padding: Spacing.medium4,
+      borderRadius: BorderRadius.small4,
+      zIndex: zIndex.zIndex1000,
+      elevation: CountInt.count4,
+      backgroundColor: Color.red,
+      borderColor: Color.red,
       borderWidth: BorderWidth.small1,
     },
     toastTitleWrapper: {
@@ -357,11 +385,37 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.small2,
       color: theme.colors.buttonTitle,
     },
+    
+    // Success Toast Message
+    toastMessageSuccess: {
+      marginTop: Spacing.small2,
+      color: theme.colors.contactListText,
+    },
+    
+    // Error Toast Message
+    toastMessageError: {
+      marginTop: Spacing.small2,
+      color: Color.white,
+    },
+    // Base toast title style
     toastTitle: {
       fontFamily: Fonts.workSansMedium,
       fontWeight: FontWeight.medium,
       color: theme.colors.buttonTitle,
-      
+    },
+    
+    // Success Toast Title
+    toastTitleSuccess: {
+      fontFamily: Fonts.workSansMedium,
+      fontWeight: FontWeight.medium,
+      color: Color.black,
+    },
+    
+    // Error Toast Title
+    toastTitleError: {
+      fontFamily: Fonts.workSansMedium,
+      fontWeight: FontWeight.medium,
+      color: Color.white,
     },
     modalBackdrop: {
       flex: Flex.flex1,
