@@ -99,12 +99,12 @@ const CenterActionButtons = ({
   };
   const findFriend = () => {
     hideCenterActionButtons();
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.FindNewFriends,
-        });
-      }, Timeout.timeout0);
+    navigate(screens.GAME_FEED);
+    setTimeout(() => {
+      navigate(screens.EXPLORE_FEED, {
+        tabName: Labels.exploreScreen.FindNewFriends,
+      });
+    }, Timeout.timeout0);
   };
   const createGame = () => {
     hideCenterActionButtons();
@@ -130,7 +130,8 @@ const CenterActionButtons = ({
       <TouchableWithoutFeedback
         onPress={() => dispatch(setShowActionSheet(false))}>
         <View style={styles.container}>
-          <ActionButtonCard
+          {/* TODO: As per the ticket PG-4292 this need to be removed and replaced with create pickup game */}
+          {/* <ActionButtonCard
             buttonText={'ActionBottons.CHECK_IN'}
             buttonIcon={
               <Location_marker
@@ -143,6 +144,17 @@ const CenterActionButtons = ({
               checkIn();
               amplitudeTrackEvent(
                 `${t('ActionBottons.CHECK_IN')} clicked`,
+                userProps,
+              );
+            }}
+          /> */}
+          <ActionButtonCard
+            buttonText={'ActionBottons.CREATE_GAME'}
+            buttonIcon={<PickleballYellow color={theme.colors.background} />}
+            onButtonPress={() => {
+              createGame();
+              amplitudeTrackEvent(
+                `${t('ActionBottons.CREATE_GAME')} clicked`,
                 userProps,
               );
             }}
@@ -194,17 +206,6 @@ const CenterActionButtons = ({
               createGroup();
               amplitudeTrackEvent(
                 `${t('ActionBottons.CREATE_GAROUP')} clicked`,
-                userProps,
-              );
-            }}
-          />
-          <ActionButtonCard
-            buttonText={'ActionBottons.CREATE_GAME'}
-            buttonIcon={<PickleballYellow color={theme.colors.background} />}
-            onButtonPress={() => {
-              createGame();
-              amplitudeTrackEvent(
-                `${t('ActionBottons.CREATE_GAME')} clicked`,
                 userProps,
               );
             }}
