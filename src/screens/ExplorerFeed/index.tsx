@@ -32,6 +32,7 @@ import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters'
 import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -214,8 +215,15 @@ const ExploreFeed = ({ route }) => {
   };
 
   const onSelectDropdown = (item: DropdownItemProps) => {
-    setSelectedOption(item);
-    navigation.setParams({ tabName: item.label });
+    if(isGuestLogin && item.label === Labels.exploreScreen.FriendsLookingToPlay) {
+      setTimeout(() => {
+        ShowGlobalSignUpModal();
+      }, Timeout.timeout50);
+      return;
+    }else{
+      setSelectedOption(item);
+      navigation.setParams({ tabName: item.label });
+    }
   };
 
   return (

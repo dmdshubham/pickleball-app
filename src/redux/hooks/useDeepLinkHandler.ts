@@ -9,7 +9,11 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { CountInt, Durations, Timeout, ToastEnumType } from '@constants/common';
 import { errorMessage } from '@constants/errorMessage';
 import * as screens from '@constants/screens';
-import { authUser, unAuthUser } from '@redux/reducers/authRoles';
+import {
+  authUser,
+  guestWithTokenUser,
+  unAuthUser,
+} from '@redux/reducers/authRoles';
 import { setUserToken } from '@redux/reducers/authStackSlice';
 import { emailVerification } from '@redux/reducers/emailVerificationSlice';
 import { joinGame } from '@redux/reducers/joinGameSlice';
@@ -33,7 +37,9 @@ import {
 } from '@redux/reducers/bracketsSlice';
 import { useGetPickupGameDetails } from './useGetPickupGameDetails';
 import { Labels } from '@constants/labels';
-import { isGuestUser } from '@utils/authRoles';
+import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
+import { getGetInvitedList } from '@screens/BracketBuilder/Invite/ManageInvites/hooks/getGetInvitedList';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -46,6 +52,9 @@ export const useDeepLinkHandler = () => {
   const [secretId, setSecretId] = useState<string | null>(null);
   const { joinPickupGame } = useJoinGameViaLink();
   const isGuestLogin = isGuestUser();
+  const isGuestTokenLogin = isGuestTokenUser();
+  const { manualInvitedGuestLogin } = getGetInvitedList();
+  const { getUserDetailAPI } = useGetUserDetails();
   const extractToken = (url: string): string | null => {
     try {
       const queryString = url.split('?')[CountInt.count1];
@@ -180,10 +189,13 @@ export const useDeepLinkHandler = () => {
               ToastEnumType.success,
               Timeout.timeout2Sec,
             );
-            navigate(screens.GAME_DETAILS, {
-              gameId: gameId,
-              isOrganiser: false,
-              gameDayId: gameDayId,
+            navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+              screen: screens.GAME_DETAILS,
+              params: {
+                gameId: gameId,
+                isOrganiser: false,
+                gameDayId: gameDayId,
+              },
             });
           }
         });
@@ -229,11 +241,14 @@ export const useDeepLinkHandler = () => {
       const gameId = gameIdMatch?.[CountInt.count1];
       const gameDayId = gameDayIdMatch?.[CountInt.count1];
       if (gameId && gameDayId) {
-        navigate(screens.GAME_DETAILS, {
-          gameId: gameId,
-          isOrganiser: false,
-          gameDayId: gameDayId,
-          routeFrom: DeepLinkType.gameShare,
+        navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+          screen: screens.GAME_DETAILS,
+          params: {
+            gameId: gameId,
+            isOrganiser: false,
+            gameDayId: gameDayId,
+            routeFrom: DeepLinkType.gameShare,
+          },
         });
       }
     } else if (url.includes(DeepLinkType.gameInvite)) {
@@ -241,12 +256,27 @@ export const useDeepLinkHandler = () => {
       const gameDayIdMatch = url.match(/game_day_id=([^&]+)/);
       const invitedByMatch = url.match(/invited_by=([^&]+)/);
       const inviterNameMatch = url.match(/inviter_name=([^&]+)/);
+      const userIdMatch = url.match(/userid=([^&]+)/);
 
       const gameId = gameIdMatch?.[CountInt.count1];
       const gameDayId = gameDayIdMatch?.[CountInt.count1];
       const invitedBy = invitedByMatch?.[CountInt.count1];
       const inviterName = inviterNameMatch?.[CountInt.count1];
+      const userId = userIdMatch?.[CountInt.count1]; // only for manual invite sms/mail link
 
+      if (userId) {
+        manualInvitedGuestLogin(userId, async userDetails => {
+          if (userDetails?.token) {
+            await setToken(userDetails?.token ?? null);
+            dispatch(setUserToken(userDetails?.token ?? null));
+            dispatch(guestWithTokenUser());
+            getUserDetailAPI();
+          }
+          setTimeout(() => {
+            dispatch(setShowInviteAcceptModal(true));
+          }, Timeout.timeout1Sec);
+        });
+      }
       if (gameId && gameDayId && invitedBy && inviterName) {
         const inviteGameInfo = {
           gameDayId: gameDayId,
@@ -268,17 +298,20 @@ export const useDeepLinkHandler = () => {
             ) {
               setPickupGameDetailData(gameResp.payload);
               dispatch(setInvitedGameInfo(inviteGameInfo));
-              if (isGuestLogin) {
+              if (isGuestLogin && !isGuestTokenLogin) {
                 dispatch(setShowGuestInviteModal(true));
               } else {
                 dispatch(setShowInviteAcceptModal(true));
               }
             } else {
-              navigate(screens.GAME_DETAILS, {
-                gameId: gameId,
-                isOrganizer: false,
-                gameDayId: gameDayId,
-                routeFrom: DeepLinkType.gameShare,
+              navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+                screen: screens.GAME_DETAILS,
+                params: {
+                  gameId: gameId,
+                  isOrganizer: false,
+                  gameDayId: gameDayId,
+                  routeFrom: DeepLinkType.gameShare,
+                },
               });
             }
           }
@@ -303,12 +336,15 @@ export const useDeepLinkHandler = () => {
       if (gameId && gameDayId && isGameDayInvite) {
         const isGameDayInviteBoolean =
           isGameDayInvite === 'true' ? true : false;
-        navigate(screens.GAME_DETAILS, {
-          gameId: gameId,
-          isOrganizer: false,
-          gameDayId: gameDayId,
-          isGameDayInvite: isGameDayInviteBoolean,
-          routeFrom: BracketBuilderEnum.InviteCard,
+        navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+          screen: screens.GAME_DETAILS,
+          params: {
+            gameId: gameId,
+            isOrganizer: false,
+            gameDayId: gameDayId,
+            isGameDayInvite: isGameDayInviteBoolean,
+            routeFrom: BracketBuilderEnum.InviteCard,
+          },
         });
       }
     }

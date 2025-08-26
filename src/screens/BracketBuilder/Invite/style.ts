@@ -24,7 +24,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingHorizontal: Spacing.medium4,
       height: Height.height56,
       borderBottomWidth: Thickness.small1,
-      borderBottomColor: theme.colors.text,
+      borderBottomColor: theme.colors.borderLine,
     },
     container: {
       flex: Dimension.xxxxSmall2,

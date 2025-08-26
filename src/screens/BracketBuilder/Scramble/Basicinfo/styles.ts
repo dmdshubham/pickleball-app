@@ -55,7 +55,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.large1,
     },
     footerStyle: {
-      backgroundColor: Color.transparent,
+      backgroundColor: theme.colors.background,
     },
     label: {
       color: theme.colors.text,

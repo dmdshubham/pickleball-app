@@ -668,6 +668,7 @@ export const Labels = {
     ChangeGroupImage: 'Change group image',
     EditGroup: 'Edit Group',
     leaveChat: 'Leave Chat',
+    photoChat: '📷 Photo',
   },
   resetPassword: {
     Reset_Password_Header: 'Great. You’ve got a couple of options.',
@@ -770,6 +771,9 @@ export const Labels = {
     noUserFound: 'No user found',
     noBlockedListFound: 'Nobody is being blocked at this time',
     blockedAccounts: 'Blocked Accounts',
+    allowFullAccess: 'Allow Full Access',
+    youMayHaveAllowedAccessToOnlyAFewContacts: 'You may have allowed access to only a few contacts'
+    
   },
   scramble: {
     scrambleTitle: 'Scramble',

@@ -6,7 +6,12 @@ import { navigate } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
-import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
+import {
+  getUserRole,
+  isGuestTokenUser,
+  isGuestUser,
+  useUserRole,
+} from '@utils/authRoles';
 import { AuthRoles, BracketBuilderEnum, HomeFeedTabs } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
@@ -49,6 +54,7 @@ import AdView from '@components/AdView';
 import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
 import { useNetInfo } from '@react-native-community/netinfo';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
+import { getNotification } from '@screens/Notifications/reducers/getNotificationSlice';
 
 const HomeFeedNew = () => {
   const [userStatus, setUserStatus] = useState<string>('');
@@ -62,6 +68,9 @@ const HomeFeedNew = () => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
+  const { notificationData } = useSelector(
+    (state: RootState) => state.reducer.getNotificationSlice,
+  );
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const EventTourneyStyles = createStylesEvent(theme);
@@ -73,6 +82,7 @@ const HomeFeedNew = () => {
   const { getPickupUpcomingGameData } = useUpcomingGame();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
+  const isGuestTokenLogin = isGuestTokenUser();
   const role = useUserRole();
   const userProps = useUserTrackingProps();
   const { fetchMyGames, myPickupGames, loading, stopMainLoading } =
@@ -92,6 +102,13 @@ const HomeFeedNew = () => {
   );
 
   useEffect(() => {
+    const params = {
+      limit: CountInt.count100,
+      page: CountInt.count1,
+      is_saved: false,
+      status: 'unread',
+    };
+    dispatch(getNotification(params));
     const fetchInitialData = () => {
       dispatch(getHostedGames());
       getStatus();
@@ -110,11 +127,18 @@ const HomeFeedNew = () => {
     };
 
     clearScheduleData();
-
-    if (netInfo?.isConnected && !isGuestLogin && isFocused) {
+    if (netInfo?.isConnected && isGuestTokenLogin && isFocused) {
+      const shouldShowLoader = !myPickupGames; // If myPickupGames is already fetched, do not show loader
+      fetchMyGames(
+        CountInt.count1,
+        BracketBuilderEnum.ACTIVE,
+        shouldShowLoader,
+      );
+      fetchPickupInvitations(CountInt.count1, CountInt.count10);
+    } else if (netInfo?.isConnected && !isGuestLogin && isFocused) {
       const timeoutId = setTimeout(fetchInitialData, Timeout.timeout1Sec);
       return () => clearTimeout(timeoutId);
-    } else if (isGuestLogin) {
+    } else {
       stopMainLoading();
     }
   }, [isFocused, netInfo?.isConnected]);
@@ -165,11 +189,16 @@ const HomeFeedNew = () => {
   const handleClick = (item: CardItem) => {
     switch (item.label) {
       case HomeFeedTabs.MY_GAMES:
-        navigate(screens.MY_GAMES);
+        navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+          screen: screens.MY_GAMES, // target inside ExploreStack
+        });
         break;
 
       case HomeFeedTabs.MY_INVITES:
-        navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+        navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+          screen: screens.MY_GAMES,
+          params: { showTab: BracketBuilderEnum.INVITES }, // target inside ExploreStack
+        });
         break;
 
       case HomeFeedTabs.MY_SCHEDULE:
@@ -204,12 +233,12 @@ const HomeFeedNew = () => {
         break;
 
       case HomeFeedTabs.ALL_GAMES:
-        navigate(screens.GAME_FEED);
-        setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, {
+        navigate(screens.GAME_FEED, {
+          screen: screens.EXPLORE_FEED,
+          params: {
             tabName: Labels.exploreScreen.Games,
-          });
-        }, Timeout.timeout0);
+          },
+        });
         break;
 
       default:
@@ -280,6 +309,9 @@ const HomeFeedNew = () => {
             navigateToMyAccount={navigateMyAccount}
             imageUrl={userData?.profile_image}
             handleChatPress={_handleChatPress}
+            unReadNotification={
+              notificationData?.results?.up_notifications.length
+            }
           />
         )}
         {selectedTab === HomeFeedTabs.DEALS ||

@@ -1176,6 +1176,31 @@ export const getUserAddress = (userData: any) => {
   return completeAddress;
 };
 
+export const getUserCountyAddress = (userData: any) => {
+  var completeAddress = '';
+  if (userData) {
+    const {
+      city = '',
+      state = '',
+      country = '',
+    } = userData;
+    if (city) {
+      completeAddress += city;
+    }
+    if (state) {
+      completeAddress += completeAddress
+        ? `, ${state}`
+        : state;
+    }
+    if (country) {
+      completeAddress += completeAddress
+        ? ` ${country}`
+        : country;
+    }
+  }
+  return completeAddress;
+};
+
 export const getTimeWithCurrentTimeZone = (timeUtc: string) => {
   return moment(timeUtc)
     .tz(moment.tz.guess())

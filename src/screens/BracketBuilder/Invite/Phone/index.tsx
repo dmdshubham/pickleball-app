@@ -1,9 +1,14 @@
+
+/* eslint-disable complexity */
+/* eslint-disable indent */
+
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Button from '@components/Button';
 import CommonAlertModal from '@components/CommonAlertModal';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import Text from '@components/Text';
 import {
   ButtonRole,
   Color,
@@ -16,7 +21,7 @@ import {
   Timeout,
   ToastEnumType,
 } from '@constants/common';
-import { Buttons } from '@constants/labels';
+import { Buttons, Labels } from '@constants/labels';
 import { isiOS } from '@constants/platform';
 import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 import useUpdateContacts from '@redux/hooks/useUpdateContacts';
@@ -64,6 +69,7 @@ const InvitePhone: React.FC<InviteProps> = ({
   const { theme } = useTheme();
   const [showContactPermissionAlert, setShowContactPermissionAlert] =
     useState(false);
+  const [isLimitedContacts, setIsLimitedContacts] = useState(false);
   const styles = createStyles(theme);
   const [searchText, setSearchText] = useState<string>('');
 
@@ -72,7 +78,7 @@ const InvitePhone: React.FC<InviteProps> = ({
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
 
   useEffect(() => {
-    requestContactPermission();
+    checkAndRequestPermission();
   }, []);
 
   useEffect(() => {
@@ -102,14 +108,30 @@ const InvitePhone: React.FC<InviteProps> = ({
     }
   };
 
+  const checkAndRequestPermission = async () => {
+    try {
+      if (isiOS) {
+        try {
+          await syncContact();
+        } catch (error) {
+          await requestContactPermission();
+        }
+      } else {
+        await requestContactPermission();
+      }
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPLOAD_CONTACTS);
+    }
+  };
+
   const requestContactPermission = async () => {
     try {
       if (isiOS) {
         const permission = await Contacts.requestPermission();
         if (permission === 'authorized') {
           syncContact();
-        } else {
-          setShowContactPermissionAlert(true);
+        } else if (permission === 'limited') {
+          syncContact(true);
         }
       } else {
         const permission = await PermissionsAndroid.request(
@@ -118,7 +140,7 @@ const InvitePhone: React.FC<InviteProps> = ({
         if (permission === PermissionsAndroid.RESULTS.GRANTED) {
           syncContact();
         } else {
-          setShowContactPermissionAlert(true);
+          return permission;
         }
       }
     } catch (error) {
@@ -126,49 +148,53 @@ const InvitePhone: React.FC<InviteProps> = ({
     }
   };
 
-  const syncContact = () => {
-    Contacts.getAll()
-      .then(contacts => {
-        const formattedContacts = contacts.flatMap(contact => {
-          const phoneObj =
-            contact.phoneNumbers.find(phone => phone.label === 'mobile') ||
-            contact.phoneNumbers.find(phone => phone.label === 'home');
-          const phoneNumber = phoneObj?.number
-            ? phoneObj.number.replace(regex.formatContact, '')
-            : '';
+  const syncContact = async (): Promise<void> => {
+    try {
+      const contacts = await Contacts.getAll();
+      if (contacts.length < CountInt.count10) {
+        setIsLimitedContacts(true);
+      } else {
+        setIsLimitedContacts(false);
+      }
+      const formattedContacts = contacts.flatMap(contact => {
+        const phoneObj =
+          contact.phoneNumbers.find(phone => phone.label === 'mobile') ||
+          contact.phoneNumbers.find(phone => phone.label === 'home');
+        const phoneNumber = phoneObj?.number
+          ? phoneObj.number.replace(regex.formatContact, '')
+          : '';
 
-          const email = contact?.emailAddresses[0]?.email || '';
+        const email = contact?.emailAddresses[0]?.email || '';
+        const first_name = `${contact?.prefix ? contact.prefix + ' ' : ''}${contact?.givenName ?? ''}`;
+        const last_name = `${contact?.familyName ?? ''}${contact?.suffix ? ' ' + contact.suffix : ''}`;
+        const uuid = contact?.recordID;
 
-          const first_name = `${contact?.prefix ? contact.prefix + ' ' : ''}${contact?.givenName ?? ''}`;
-          const last_name = `${contact?.familyName ?? ''}${contact?.suffix ? ' ' + contact.suffix : ''}`;
-          const uuid = contact?.recordID;
-
-          const records = [];
-          if (phoneNumber) {
-            records.push({
-              uuid,
-              first_name,
-              last_name,
-              contact_email: '',
-              contact_phone: phoneNumber,
-            });
-          }
-          if (email) {
-            records.push({
-              uuid,
-              first_name,
-              last_name,
-              contact_email: email,
-              contact_phone: '',
-            });
-          }
-          return records;
-        });
-        setContacts(formattedContacts);
-      })
-      .catch(error => {
-        sentryCaptureException(error, sentryEvents.UPLOAD_CONTACTS);
+        const records = [];
+        if (phoneNumber) {
+          records.push({
+            uuid,
+            first_name,
+            last_name,
+            contact_email: '',
+            contact_phone: phoneNumber,
+          });
+        }
+        if (email) {
+          records.push({
+            uuid,
+            first_name,
+            last_name,
+            contact_email: email,
+            contact_phone: '',
+          });
+        }
+        return records;
       });
+      setContacts(formattedContacts);
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPLOAD_CONTACTS);
+      throw error; // Re-throw to be caught by the calling function
+    }
   };
 
   const handleCheckBoxToggle = (item: ContactListType) => {
@@ -204,8 +230,11 @@ const InvitePhone: React.FC<InviteProps> = ({
     return false;
   };
 
-  const handleAllowAccess = () => {
-    requestContactPermission();
+  const handleAllowAccess = async () => {
+    const permission = await requestContactPermission();
+    if (permission !== PermissionsAndroid.RESULTS.GRANTED) {
+      setShowContactPermissionAlert(true);
+    }
   };
 
   const onChangeText = (text: string) => {
@@ -292,6 +321,7 @@ const InvitePhone: React.FC<InviteProps> = ({
       );
       setTimeout(() => goBack(), Timeout.timeout1Sec);
     });
+    setSearchText('');
   };
 
   return (
@@ -334,7 +364,7 @@ const InvitePhone: React.FC<InviteProps> = ({
             />
           )}
           ListEmptyComponent={
-            !loading && contacts?.length === 0
+            !loading && contacts?.length === CountInt.count0
               ? () => (
                   <View>
                     <EmptyListComponent
@@ -362,19 +392,40 @@ const InvitePhone: React.FC<InviteProps> = ({
           ItemSeparatorComponent={() => <View style={styles.separator} />}
         />
       </View>
-      {!loading && contacts?.length > 0 && (
-        <View style={[styles.continueButtonWrapper, styles.continueButton]}>
-          <Button
-            width={Percentages.hundred}
-            title={Buttons.SAVE}
-            style={styles.continueButton}
-            role={ButtonRole.primary}
-            onPress={handleContinue}
-            titleStyle={styles.textColor}
-          />
-        </View>
-      )}
 
+      {!loading && contacts?.length > CountInt.count0 && (
+        <>
+          {/* TODO we would need this in future */}
+          {/* {isLimitedContacts && (
+            <View style={styles.limitedContactsHint}>
+              <Text
+                content={
+                  'Labels.contacts.youMayHaveAllowedAccessToOnlyAFewContacts'
+                }
+                style={styles.hintText}
+              />
+              <Button
+                width={Percentages.percent60}
+                title={Labels.contacts.allowFullAccess}
+                role={ButtonRole.secondary}
+                onPress={handleAllowAccess}
+                titleStyle={styles.hintButtonText}
+                style={styles.hintButton}
+              />
+            </View>
+          )} */}
+          <View style={[styles.continueButtonWrapper, styles.continueButton]}>
+            <Button
+              width={Percentages.hundred}
+              title={Buttons.SAVE}
+              style={styles.continueButton}
+              role={ButtonRole.primary}
+              onPress={handleContinue}
+              titleStyle={styles.textColor}
+            />
+          </View>
+        </>
+      )}
       <CommonAlertModal
         content={'Labels.common.allowAccessToContacts'}
         setSheetVisible={() => setShowContactPermissionAlert(false)}

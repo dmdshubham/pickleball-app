@@ -26,11 +26,10 @@ export const requestNotificationPermission = async () => {
 export const displayLocalNotification = async (notification, data) => {
   const isAppInForeground = AppState.currentState === AppStateEnum.ACTIVE;
 
-  // timebeing commenting this since in iOS this gets triggered automatically
-  // if (isAndroid && !notification.click_action) {
-  //   handleNavigationFromData(data);
-  //   return;
-  // }
+  if (isAndroid && !notification.click_action) {
+    handleNavigationFromData(data);
+    return;
+  }
   // iOS foreground: show custom in-app banner instead of system notification
   if (isiOS && isAppInForeground) {
     // how in-app notification banner
@@ -92,12 +91,16 @@ export const handleNavigationFromData = data => {
   const allowedGameEventTypes = [1, 2, 3, 6];
 
   if (allowedGameEventTypes.includes(eventType) && gameId) {
-    navigate(GAME_DETAILS, {
-      gameId,
-      isOrganizer: data?.is_organizer === 'true' || data?.is_organizer === true,
-      gameDayId: data?.game_day_id || '',
-      categoryId: data?.category_id || '',
-      routeFrom: BracketBuilderEnum.InviteCard,
+    navigate(screen.BRACKET_PICKUP_PICKLEBALL, {
+      screen: GAME_DETAILS,
+      params: {
+        gameId,
+        isOrganizer:
+          data?.is_organizer === 'true' || data?.is_organizer === true,
+        gameDayId: data?.game_day_id || '',
+        categoryId: data?.category_id || '',
+        routeFrom: BracketBuilderEnum.InviteCard,
+      },
     });
   } else if (eventType === 4) {
     navigate(screen.USER_PROFILE_NAVIGATOR, { screen: REQUEST_LIST });
@@ -110,7 +113,8 @@ export const handleNavigationFromData = data => {
       navigate(screen.RECORD_YOUR_GAMES, {
         routeFrom: screen.NOTIFICATIONS,
         recordGameId: gameId,
-        recordGameType: data?.format_id === CountInt.count1 ? 'Doubles' : 'Singles',
+        recordGameType:
+          data?.format_id === CountInt.count1 ? 'Doubles' : 'Singles',
         isOrganizer:
           data?.is_organizer === 'true' || data?.is_organizer === true,
       });

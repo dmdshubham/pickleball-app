@@ -276,8 +276,8 @@ export const gameDayInviteLink = `https://${envDomen}/gameInvite/`;
 export const ExploreGameLink = `https://${envDomen}/exploreGame`; // For deleted games, this link will be used to redirect to the explore game page.
 export const fullGameInviteLink = `https://${envDomen}/fullGameInvite/`;
 
-const workingUrl =  `https://pbgmio.dev?destination_url=https:/pickleball.com/gameShare/game_id=&86853779-cf75-4c3a-b8ba-ff93ba549c71&game_day_id=172ec951-cc37-47f8-a2ee-fedcd902f5b2&invited_by=d1a4e801-9ca8-4ed7-b650-839b40c8895c`
-const tinyUrl = `https://pkldev.net/17oVtu`; 
+const workingUrl = `https://pbgmio.dev?destination_url=https:/pickleball.com/gameShare/game_id=&86853779-cf75-4c3a-b8ba-ff93ba549c71&game_day_id=172ec951-cc37-47f8-a2ee-fedcd902f5b2&invited_by=d1a4e801-9ca8-4ed7-b650-839b40c8895c`
+const tinyUrl = `https://pkldev.net/17oVtu`;
 
 export const CourtInfo = {
   location_id: 12057,
@@ -2365,39 +2365,38 @@ export const notificationsData = [
 ];
 
 export const notificationSettingsListData: NotificationSettingListProps[] = [
-  { id: 1, key: 'chats', title: 'Labels.notification.Chats', isToggled: false },
   {
-    id: 2,
+    id: 1,
     key: 'game_requests',
     title: 'Labels.notification.friendRequests',
     isToggled: false,
   },
   {
-    id: 3,
+    id: 2,
     key: 'game_day_invites',
     title: 'Labels.notification.gameDayInvite',
     isToggled: false,
   },
   {
-    id: 4,
+    id: 3,
     key: 'game_day_reminders',
     title: 'Labels.notification.gameDayReminders',
     isToggled: false,
   },
   {
-    id: 5,
+    id: 4,
     key: 'game_day_updates',
     title: 'Labels.notification.gameDayUpdates',
     isToggled: false,
   },
   {
-    id: 6,
+    id: 5,
     key: 'pending_scores',
     title: 'Labels.notification.pendingScores',
     isToggled: false,
   },
   {
-    id: 7,
+    id: 6,
     key: 'score_entries',
     title: 'Labels.notification.scoreEntries',
     isToggled: false,
