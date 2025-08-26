@@ -12,6 +12,7 @@ import PickleballUser from '../components/PickleballUser';
 import {
   ButtonRole,
   CountInt,
+  Opacity,
   Percentages,
   TimeInSeconds,
   ToastEnumType,
@@ -24,7 +25,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 import { getGetGroupsList } from '../ManageInvites/hooks/getGetGroupsList';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
+import {
+  areArraysEqual,
+  fixUserDuprRating,
+  getUserAddress,
+} from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
 import GroupList from '../components/Groups';
@@ -42,8 +47,9 @@ const InviteSelected: React.FC<InviteProps> = ({
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
+  const [invitedIds, setInvitedIds] = useState<string[]>([]);
   const [selectedList, setSelectedList] = useState<string[]>([]);
-
+  const [isDisabled, setIsDisabled] = useState(true);
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const { groupList, loadGroups, clearGroupsData } = getGetGroupsList();
@@ -113,11 +119,21 @@ const InviteSelected: React.FC<InviteProps> = ({
     const gIds = groupList?.map(item => item?.id).filter(Boolean) || [];
     const ids =
       invitedList?.map(item => item?.user?.uuid).filter(Boolean) || [];
+    setInvitedIds([...gIds, ...ids]);
     setSelectedItems([...gIds, ...ids]);
   }, [invitedList, groupList]);
+
   useEffect(() => {
     setSelectedList([...invitedList, ...groupList]);
   }, [invitedList]);
+
+  useEffect(() => {
+    if (areArraysEqual(invitedIds, selectedItems)) {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [invitedIds, selectedItems]);
 
   const renderInviteItem = ({
     item: {
@@ -207,9 +223,13 @@ const InviteSelected: React.FC<InviteProps> = ({
           width={Percentages.hundred}
           title={Buttons.SAVE}
           role={ButtonRole.primary}
-          style={friendListStyles.continueButton}
+          style={[
+            friendListStyles.continueButton,
+            isDisabled && { opacity: Opacity.opacity5 },
+          ]}
           onPress={() => saveInviteItems()}
           titleStyle={friendListStyles.textColor}
+          disabled={isDisabled}
         />
       </View>
     </View>

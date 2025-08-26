@@ -103,10 +103,15 @@ const ManageCourt = () => {
   }, [currentSearchText, courtsData]);
 
   const addCourtPress = async () => {
+    handleNavigationToAddCourt();
+    return;
     const courtCount = await checkAlreadyCreatedCourt();
     if (hasUnlimitedAccess || isSubscribed) {
       handleNavigationToAddCourt();
-    } else if (courtCount?.owned_courts_count >= CountInt.count1 && !isSubscribed) {
+    } else if (
+      courtCount?.owned_courts_count >= CountInt.count1 &&
+      !isSubscribed
+    ) {
       setTimeout(() => {
         openPaywall();
       }, Timeout.timeout100);
