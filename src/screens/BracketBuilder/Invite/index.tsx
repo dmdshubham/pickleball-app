@@ -11,6 +11,8 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Height,
+  Width,
 } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import { BehaviourType, Status } from '@enums/ENUM';
@@ -167,7 +169,11 @@ const InviteFriendsGroupContact = () => {
               content={ScreenTitle}
             />
             <TouchableOpacity onPress={() => goBack()}>
-              <CrossIcon color={theme.colors.text} />
+              <CrossIcon
+                height={Height.height24}
+                width={Width.width24}
+                color={theme.colors.text}
+              />
             </TouchableOpacity>
           </View>
 

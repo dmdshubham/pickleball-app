@@ -63,6 +63,7 @@ import PendingResults from '@screens/UserProfile/PendingResults';
 import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
 import UpdateRecordGameScore from '@screens/BracketBuilder/updateRecordGameScore';
 import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
+import BracketsNavigator from './BracketsNavigator';
 import GroupChannelList from '@screens/Chats/GroupChannelList';
 import CourtChannelList from '@screens/Chats/CourtChannelList';
 import PrivateChannelList from '@screens/Chats/PrivateChannelList';
@@ -342,9 +343,9 @@ const AppNavigator = () => {
         component={OrganizePlaySetting}
       />
       <AppStack.Screen
-          name={screens.COURT_GROUP_CHANNEL_MEMBER}
-          component={CourtGroupChannelMember}
-        />
+        name={screens.COURT_GROUP_CHANNEL_MEMBER}
+        component={CourtGroupChannelMember}
+      />
     </AppStack.Navigator>
   );
 };
