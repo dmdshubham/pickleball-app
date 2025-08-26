@@ -34,12 +34,14 @@ import {
   setShowGuestInviteModal,
   setShowInviteAcceptModal,
   setInvitedGameInfo,
+  getSingleGameDayDetails,
 } from '@redux/reducers/bracketsSlice';
 import { useGetPickupGameDetails } from './useGetPickupGameDetails';
 import { Labels } from '@constants/labels';
 import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
 import { getGetInvitedList } from '@screens/BracketBuilder/Invite/ManageInvites/hooks/getGetInvitedList';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { GameDayTypeProps } from '@screens/BracketBuilder/types';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -248,6 +250,7 @@ export const useDeepLinkHandler = () => {
             isOrganiser: false,
             gameDayId: gameDayId,
             routeFrom: DeepLinkType.gameShare,
+            isGameDayInvite: true,
           },
         });
       }
@@ -283,20 +286,22 @@ export const useDeepLinkHandler = () => {
           gameId: gameId,
           inviteBy: invitedBy,
           inviterName: decodeURIComponent(inviterName),
+          isGameDayInvite: true,
         };
-        dispatch(pickupGameDetails(gameId)).then(gameResp => {
-          if (gameResp.meta.requestStatus === Status.FULLFILLED) {
-            const upcomingDay =
-              gameResp.payload?.upcoming_game_days?.[CountInt.count0];
-            const pastDay = gameResp.payload?.past_game_days?.[CountInt.count0];
-            // whichever is not empty
-            const currentDay = upcomingDay || pastDay;
-            const userStatus = currentDay?.user_status;
+        dispatch(
+          getSingleGameDayDetails({
+            gameDayId: gameDayId,
+            gameId: gameId,
+          }),
+        ).then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            let response = res.payload as GameDayTypeProps;
+            const userStatus = response?.user_status;
             if (
               userStatus === '' ||
               userStatus === BracketBuilderEnum.PENDING
             ) {
-              setPickupGameDetailData(gameResp.payload);
+              // setPickupGameDetailData(gameResp.payload);
               dispatch(setInvitedGameInfo(inviteGameInfo));
               if (isGuestLogin && !isGuestTokenLogin) {
                 dispatch(setShowGuestInviteModal(true));
@@ -316,6 +321,15 @@ export const useDeepLinkHandler = () => {
             }
           }
         });
+        // dispatch(pickupGameDetails(gameId)).then(gameResp => {
+        //   if (gameResp.meta.requestStatus === Status.FULLFILLED) {
+        //     const upcomingDay =
+        //       gameResp.payload?.upcoming_game_days?.[CountInt.count0];
+        //     const pastDay = gameResp.payload?.past_game_days?.[CountInt.count0];
+        //     // whichever is not empty
+        //     const currentDay = upcomingDay || pastDay;
+        //   }
+        // });
       }
     } else if (url.includes(DeepLinkType.exploreGame)) {
       // For delete game notification

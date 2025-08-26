@@ -63,6 +63,7 @@ export interface BracketInitialStateProps {
     gameDayId: string;
     inviteBy: string;
     inviterName: string;
+    isGameDayInvite: boolean
   } | null;
 }
 
@@ -78,6 +79,7 @@ const bracketInitialState: BracketInitialStateProps = {
     gameId: '',
     inviteBy: '',
     inviterName: '',
+    isGameDayInvite: true
   },
 };
 

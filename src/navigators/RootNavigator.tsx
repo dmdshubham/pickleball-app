@@ -217,6 +217,7 @@ const RootNavigator = () => {
                   isOrganizer: false,
                   gameDayId: inviteGameLinkInfo?.gameDayId,
                   routeFrom: BracketBuilderEnum.InviteCard,
+                  isGameDayInvite: inviteGameLinkInfo.isGameDayInvite
                 },
               });
             }, Timeout.timeout150);
