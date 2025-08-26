@@ -27,6 +27,7 @@ import {
 } from '@screens/UserProfile/reducers/handleRequestSlice';
 import { navigate } from '@utils/navUtils';
 import {
+  BRACKET_PICKUP_PICKLEBALL,
   FRIENDS,
   GAME_DETAILS,
   MY_GAMES,
@@ -145,11 +146,14 @@ const NotificationTile = ({
       case NotificationTypes.GAME_INVITATION_ACCEPTED_NOTIFICATION:
       case NotificationTypes.GAME_INVITATION_DECLINED_NOTIFICATION:
       case NotificationTypes.GAME_TIME_LOCATION_UPDATE_NOTIFICATION:
-        navigate(GAME_DETAILS, {
-          gameId: parsedMetadata?.game_id,
-          isOrganizer: parsedMetadata?.is_organizer,
-          gameDayId: parsedMetadata?.game_day_id,
-          categoryId: parsedMetadata?.category_id,
+        navigate(BRACKET_PICKUP_PICKLEBALL, {
+          screen: GAME_DETAILS,
+          params: {
+            gameId: parsedMetadata?.game_id,
+            isOrganizer: parsedMetadata?.is_organizer,
+            gameDayId: parsedMetadata?.game_day_id,
+            categoryId: parsedMetadata?.category_id,
+          },
         });
         break;
       case NotificationTypes.MATCH_RESULT_UPDATE_NOTIFICATION:

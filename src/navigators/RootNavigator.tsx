@@ -15,7 +15,13 @@ import GuestNavigator from './GuestNavigator';
 import NoInternet from '@screens/NoInternet';
 
 import { navigate, navigationRef } from '../utils/navUtils';
-import { APP, AUTH, GROUP_CHANNEL, GUEST } from '@constants/screens';
+import {
+  APP,
+  AUTH,
+  BRACKET_PICKUP_PICKLEBALL,
+  GROUP_CHANNEL,
+  GUEST,
+} from '@constants/screens';
 import { AppStateEnum, AuthRoles } from '@enums/ENUM';
 import { getUserRole } from '@utils/authRoles';
 import { AppDispatch, RootState } from '@redux/store';
@@ -176,7 +182,7 @@ const RootNavigator = () => {
       case AuthRoles.GUEST_USER:
         return <RootStack.Screen name={GUEST} component={GuestNavigator} />;
       case AuthRoles.GUEST_TOKEN_USER:
-          return <RootStack.Screen name={GUEST} component={GuestNavigator} />;
+        return <RootStack.Screen name={GUEST} component={GuestNavigator} />;
       case AuthRoles.LOGGEDIN_USER:
         return <RootStack.Screen name={APP} component={AppNavigator} />;
       default:
@@ -204,11 +210,14 @@ const RootNavigator = () => {
             dispatch(setInvitedGameInfo(null));
             dispatch(setPickupGameDetailData(null));
             setTimeout(() => {
-              navigate(GAME_DETAILS, {
-                gameId: inviteGameLinkInfo?.gameId,
-                isOrganizer: false,
-                gameDayId: inviteGameLinkInfo?.gameDayId,
-                routeFrom: BracketBuilderEnum.InviteCard,
+              navigate(BRACKET_PICKUP_PICKLEBALL, {
+                screen: GAME_DETAILS,
+                params: {
+                  gameId: inviteGameLinkInfo?.gameId,
+                  isOrganizer: false,
+                  gameDayId: inviteGameLinkInfo?.gameDayId,
+                  routeFrom: BracketBuilderEnum.InviteCard,
+                },
               });
             }, Timeout.timeout150);
           }
