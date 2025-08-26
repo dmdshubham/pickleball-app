@@ -106,7 +106,6 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({});
   const onDetailsChangeRef = useRef(onDetailsChange);
   const googlePlacesRef = useRef<any>(null);
-  console.log('fieldErrors', fieldErrors);
   useEffect(() => {
     onDetailsChangeRef.current = onDetailsChange;
   }, [onDetailsChange]);
@@ -199,7 +198,6 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
     }
   }, [courtDetails?.country]);
 
-  console.log('courtDetails', courtDetails);
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
   const _handleToggleModal = () => {
