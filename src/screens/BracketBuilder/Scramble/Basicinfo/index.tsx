@@ -118,7 +118,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     moment().format(DateFormat.MMM_DD_YYYY),
   );
   const [maxPlayer, setMaxPlayer] = useState<string | number>('');
-  const [isPrivet, setIsPrivet] = useState(true);
+  const [isPrivet, setIsPrivet] = useState(false);
   const [repeatValue, setRepeatValue] = useState<string | number>('');
   const [repeatEndValue, setRepeatEndValue] = useState<string | number>('');
   const [selectedEndRepeatDate, setSelectedEndRepeatDate] =
@@ -524,7 +524,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const resetAllTheState = async () => {
     setEventName(moment().format(DateFormat.MMM_DD_YYYY));
     setMaxPlayer('');
-    setIsPrivet(true);
+    setIsPrivet(false);
     setSelectedEndRepeatDate('');
     setSelectedEndRepeatTime('');
     setSelectedStartTime('');

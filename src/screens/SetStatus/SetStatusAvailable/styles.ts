@@ -27,7 +27,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       height: Dimension.xxxLarge1,
       backgroundColor: theme.colors.background,
       position: Position.absolute,
-      bottom: Dimension.xxxxSmall1,
+      bottom: Dimension.xxSmall3,
       width: Percentages.percent110,
     },
     viewContainer: {

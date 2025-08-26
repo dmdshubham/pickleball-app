@@ -95,8 +95,10 @@ const InviteFriends: React.FC<InviteProps> = ({
         member_ids: [...new Set([...selectedFriends])],
         gameId: gameId,
       };
+      setSearchText('');
       dispatch(inviteMembers(params));
     } else {
+      setSearchText('');
       ShowGlobalToast(
         'Labels.brackets.selectPlayer',
         ToastEnumType.info,

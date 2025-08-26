@@ -9,6 +9,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
 import {
+  BRACKET_PICKUP_PICKLEBALL,
   GAME_DETAILS,
   GAME_TIER,
   INVITE_FRIENDS_TAB,
@@ -42,11 +43,14 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
         isOrganizer: true,
       });
     } else {
-      navigate(GAME_DETAILS, {
-        gameId: uuid,
-        isOrganizer: true,
-        gameDayId: gameDayId,
-        categoryId: category_id,
+      navigate(BRACKET_PICKUP_PICKLEBALL, {
+        screen: GAME_DETAILS,
+        params: {
+          gameId: uuid,
+          isOrganizer: true,
+          gameDayId: gameDayId,
+          categoryId: category_id,
+        },
       });
     }
   };

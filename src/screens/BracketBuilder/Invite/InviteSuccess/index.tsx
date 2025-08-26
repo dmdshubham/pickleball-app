@@ -16,18 +16,24 @@ import {
   NewsAdZoneId,
   Percentages,
 } from '../../../../constants/common';
-import * as screens from '../../../../constants/screens';
+import {
+  GAME_DETAILS,
+  BRACKET_PICKUP_PICKLEBALL,
+} from '@constants/screens';
 import globalStyles from '../../../../styles/globalStyles';
 import { createStyles } from './styles';
 import AdView from '@components/AdView';
 
 const InviteSuccess = ({ route }) => {
   const handleViewGame = () => {
-    navigate(screens.GAME_DETAILS, {
-      gameId: route?.params?.gameId,
-      isOrganizer: true,
-      gameDayId: route?.params?.gameDayId,
-      categoryId: route?.params?.categoryId,
+    navigate(BRACKET_PICKUP_PICKLEBALL, {
+      screen: GAME_DETAILS,
+      params: {
+        gameId: route?.params?.gameId,
+        isOrganizer: true,
+        gameDayId: route?.params?.gameDayId,
+        categoryId: route?.params?.categoryId,
+      },
     });
   };
 
@@ -67,8 +73,8 @@ const InviteSuccess = ({ route }) => {
         </View>
       </View>
       <View style={styles.BottomAd}>
-          <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
-        </View>
+        <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
+      </View>
     </CommonSafeAreaView>
   );
 };
