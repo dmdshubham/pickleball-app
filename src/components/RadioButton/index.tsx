@@ -105,7 +105,9 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
     <View style={[containerStyle, style]}>
       {radioData?.map(item => (
         <View key={item.id}>
-          <View style={styles.rowRadioButtonContainer}>
+          <TouchableOpacity
+            onPress={() => handleSelection(item)}
+            style={styles.rowRadioButtonContainer}>
             {!reverse ? (
               <View style={styles.rowLabelContainer}>
                 <Text style={[styles.label, textStyle]} content={item.label} />
@@ -138,7 +140,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
                 <Text style={[styles.label, textStyle]} content={item.label} />
               </View>
             ) : null}
-          </View>
+          </TouchableOpacity>
 
           {item.description && (
             <Text style={styles.description} content={item.description}></Text>
