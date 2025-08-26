@@ -1,5 +1,7 @@
+
 /* eslint-disable complexity */
 /* eslint-disable indent */
+
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -390,6 +392,7 @@ const InvitePhone: React.FC<InviteProps> = ({
           ItemSeparatorComponent={() => <View style={styles.separator} />}
         />
       </View>
+
       {!loading && contacts?.length > CountInt.count0 && (
         <>
           {/* TODO we would need this in future */}
@@ -411,7 +414,7 @@ const InvitePhone: React.FC<InviteProps> = ({
               />
             </View>
           )} */}
-          <View style={styles.continueButtonWrapper}>
+          <View style={[styles.continueButtonWrapper, styles.continueButton]}>
             <Button
               width={Percentages.hundred}
               title={Buttons.SAVE}
@@ -423,7 +426,6 @@ const InvitePhone: React.FC<InviteProps> = ({
           </View>
         </>
       )}
-
       <CommonAlertModal
         content={'Labels.common.allowAccessToContacts'}
         setSheetVisible={() => setShowContactPermissionAlert(false)}

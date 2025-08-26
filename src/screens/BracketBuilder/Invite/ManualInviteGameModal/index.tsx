@@ -66,7 +66,7 @@ const ManualInviteGameModal = ({
               <View style={styles.linkView}>
                 <Text content={shareUrl} style={styles.link} />
                 <TouchableOpacity onPress={copyLink} style={styles.copyTxtView}>
-                  <CopyIcon color={Color.black}/>
+                  <CopyIcon color={Color.black} />
                 </TouchableOpacity>
               </View>
 

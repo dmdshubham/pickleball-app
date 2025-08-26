@@ -29,7 +29,7 @@ import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
 import GroupList from '../components/Groups';
 import { RootState } from '@redux/store';
-const PAGE_LIMIT = CountInt.count10;
+const PAGE_LIMIT = CountInt.count60;
 
 const InviteSelected: React.FC<InviteProps> = ({
   tierId,
@@ -110,10 +110,10 @@ const InviteSelected: React.FC<InviteProps> = ({
   };
 
   useEffect(() => {
+    const gIds = groupList?.map(item => item?.id).filter(Boolean) || [];
     const ids =
       invitedList?.map(item => item?.user?.uuid).filter(Boolean) || [];
-    const gIds = groupList?.map(item => item?.id).filter(Boolean) || [];
-    setSelectedItems([...ids, ...gIds]);
+    setSelectedItems([...gIds, ...ids]);
   }, [invitedList, groupList]);
   useEffect(() => {
     setSelectedList([...invitedList, ...groupList]);
@@ -189,10 +189,10 @@ const InviteSelected: React.FC<InviteProps> = ({
       ) : null}
       <FlatList
         data={selectedList}
+        renderItem={renderInviteItem}
         extraData={rerenderFlag}
         keyExtractor={(_, index) => index.toString()}
         scrollEnabled={true}
-        renderItem={renderInviteItem}
         contentContainerStyle={styles.playerList}
         ListEmptyComponent={
           !loading && (
@@ -200,6 +200,7 @@ const InviteSelected: React.FC<InviteProps> = ({
           )
         }
         ItemSeparatorComponent={() => <View style={styles.separator} />}
+        showsVerticalScrollIndicator={false}
       />
       <View style={friendListStyles.continueButtonWrapper}>
         <Button
