@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>BranchAppDomain</key>
+	<string>auv0c.app.link</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
@@ -20,32 +22,25 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.pickleballgo</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>pickleballgo</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>tel</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>$(PRODUCT_NAME) would like to access your Photo Library</string>
-	<key>NSCameraUsageDescription</key>
-	<string>$(PRODUCT_NAME) would like to use your camera</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>$(PRODUCT_NAME) would like to use your microphone</string>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>$(PRODUCT_NAME) would like to save photos to your photo library</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>$(PRODUCT_NAME) would like to access your location</string>
-	<key>NSLocationAlwaysUsageDescription</key>
-	<string>We need access to your location</string>
-	<key>NSMotionUsageDescription</key>
-	<string>$(PRODUCT_NAME) would like to access your device motion</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>$(PRODUCT_NAME) would like to access your location</string>
-  <key>com.apple.developer.associated-domains</key>
-  <array>
-      <string>applinks:pickleball.go.link</string>
-  </array>
-	<key>NSContactsUsageDescription</key>
-	<string>$(PRODUCT_NAME) need access to your contacts to help you find friends using the app.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
@@ -63,6 +58,24 @@
 			</dict>
 		</dict>
 	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>$(PRODUCT_NAME) would like to use your camera</string>
+	<key>NSContactsUsageDescription</key>
+	<string>$(PRODUCT_NAME) need access to your contacts to help you find friends using the app.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>$(PRODUCT_NAME) would like to access your location</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>We need access to your location</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>$(PRODUCT_NAME) would like to access your location</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>$(PRODUCT_NAME) would like to use your microphone</string>
+	<key>NSMotionUsageDescription</key>
+	<string>$(PRODUCT_NAME) would like to access your device motion</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>$(PRODUCT_NAME) would like to save photos to your photo library</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>$(PRODUCT_NAME) would like to access your Photo Library</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>SF-Pro.ttf</string>
@@ -118,31 +131,14 @@
 	</array>
 	<key>branch_key</key>
 	<dict>
-  		<key>live</key>
-  			<string>key_live_eDlJ9RDV1kXjEW9jtjLx9ckpyynKNkkO</string> <!-- live key -->
-  		<key>test</key>
-  			<string>key_test_greO6GwV9e6ku70fCbUQCbloDzaNVfe7</string> <!-- test key -->
+		<key>live</key>
+		<string>key_live_eDlJ9RDV1kXjEW9jtjLx9ckpyynKNkkO</string>
+		<key>test</key>
+		<string>key_test_greO6GwV9e6ku70fCbUQCbloDzaNVfe7</string>
 	</dict>
-	<key>CFBundleURLTypes</key>
+	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<dict>
-			<key>CFBundleURLName</key>
-			<string>com.pickleballgo</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>pickleballgo</string>
-			</array>
-		</dict>
-	</array>
-	<key>BranchAppDomain</key>
-	<string>auv0c.app.link</string>
-	<key>UISupportedInterfaceOrientations</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-	</array>
-	<key>LSApplicationQueriesSchemes</key>
-	<array>
-		<string>tel</string>
+		<string>applinks:pickleball.go.link</string>
 	</array>
 </dict>
 </plist>

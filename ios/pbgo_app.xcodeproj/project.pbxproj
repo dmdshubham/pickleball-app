@@ -877,7 +877,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gamemaker;
 				PRODUCT_NAME = "Game Maker";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -908,7 +908,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gamemaker;
 				PRODUCT_NAME = "Game Maker";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
