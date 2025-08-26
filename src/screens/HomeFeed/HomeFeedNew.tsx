@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { createStyles } from './styles';
 import TopBar from '@components/TopBar';
-import { navigate } from '@utils/navUtils';
+import { navigate, reset } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
@@ -55,6 +55,7 @@ import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
 import { useNetInfo } from '@react-native-community/netinfo';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { getNotification } from '@screens/Notifications/reducers/getNotificationSlice';
+import { unAuthUser } from '@redux/reducers/authRoles';
 
 const HomeFeedNew = () => {
   const [userStatus, setUserStatus] = useState<string>('');
@@ -102,13 +103,6 @@ const HomeFeedNew = () => {
   );
 
   useEffect(() => {
-    const params = {
-      limit: CountInt.count100,
-      page: CountInt.count1,
-      is_saved: false,
-      status: 'unread',
-    };
-    dispatch(getNotification(params));
     const fetchInitialData = () => {
       dispatch(getHostedGames());
       getStatus();
@@ -124,6 +118,14 @@ const HomeFeedNew = () => {
 
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
       getUserDetailAPI();
+
+      const params = {
+        limit: CountInt.count100,
+        page: CountInt.count1,
+        is_saved: false,
+        status: 'unread',
+      };
+      dispatch(getNotification(params));
     };
 
     clearScheduleData();
@@ -149,7 +151,8 @@ const HomeFeedNew = () => {
 
   const navigateMyAccount = () => {
     if (checkSetStatus()) {
-      ShowGlobalSignUpModal();
+      reset(screen.LOGIN_WELCOME);
+      dispatch(unAuthUser());
     } else {
       navigate(screen.USER_PROFILE_NAVIGATOR, {
         screen: screen.USER_PROFILE,
