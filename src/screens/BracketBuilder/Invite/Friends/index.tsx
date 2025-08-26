@@ -15,6 +15,7 @@ import {
   CountInt,
   Dimension,
   Length,
+  Opacity,
   Percentages,
   PointValue,
   Spacing,
@@ -37,7 +38,11 @@ import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
+import {
+  areArraysEqual,
+  fixUserDuprRating,
+  getUserAddress,
+} from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { t } from 'i18next';
 import { useDispatch } from 'react-redux';
@@ -64,6 +69,7 @@ const InviteFriends: React.FC<InviteProps> = ({
   const [invitedFriendData, setInvitedFriendData] = useState({});
   const dispatch = useDispatch();
   const [rerenderFlag, setRerenderFlag] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(true);
 
   const { theme } = useTheme();
   const friendListStyles = createStyles(theme);
@@ -208,6 +214,14 @@ const InviteFriends: React.FC<InviteProps> = ({
     });
   };
 
+  useEffect(() => {
+    if (areArraysEqual(data?.member_ids, selectedFriends)) {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [data?.member_ids, selectedFriends]);
+
   const handleCheckBoxToggle = (uuid: string) => {
     setIsChanged(true);
     setSelectedFriends(
@@ -302,9 +316,13 @@ const InviteFriends: React.FC<InviteProps> = ({
         <Button
           width={Percentages.hundred}
           title={Buttons.SAVE}
-          style={friendListStyles.continueButton}
+          style={[
+            friendListStyles.continueButton,
+            isDisabled && { opacity: Opacity.opacity5 },
+          ]}
           role={ButtonRole.primary}
           onPress={() => saveInvitePlayer()}
+          disabled={isDisabled}
           titleStyle={friendListStyles.textColor}
         />
       </View>

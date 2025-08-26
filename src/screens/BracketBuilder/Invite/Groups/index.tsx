@@ -18,13 +18,14 @@ import {
   Color,
   Dimension,
   Length,
+  Opacity,
   Percentages,
   TimeInSeconds,
   ToastEnumType,
 } from '@constants/common';
 import { Buttons } from '@constants/labels';
 import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
-import { rf } from '@utils/commonUtils';
+import { areArraysEqual, rf } from '@utils/commonUtils';
 import { CrossIcon, Search } from '@assets/images';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { t } from 'i18next';
@@ -47,6 +48,7 @@ const InviteGroups: React.FC<InviteProps> = ({
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
   const [selectedGroups, setSelectedGroups] = useState<string[]>([]);
+  const [isDisabled, setIsDisabled] = useState(true);
 
   const { myGroupsList, loading, getMyGroupsList } = useGetMyGroups();
   const { theme } = useTheme();
@@ -116,6 +118,14 @@ const InviteGroups: React.FC<InviteProps> = ({
       dispatch(resetPickupGameInviteData());
     };
   }, [pickupGameInviteData, isFocused]);
+
+  useEffect(() => {
+    if (areArraysEqual(data?.group_ids, selectedGroups)) {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [data?.group_ids, selectedGroups]);
 
   const handleCheckBoxToggle = (groupId: string) => {
     setIsChanged(true);
@@ -201,11 +211,15 @@ const InviteGroups: React.FC<InviteProps> = ({
       <View style={playerSearchModalStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
-          style={playerSearchModalStyles.continueButton}
+          style={[
+            playerSearchModalStyles.continueButton,
+            isDisabled && { opacity: Opacity.opacity5 },
+          ]}
           title={Buttons.SAVE}
           role={ButtonRole.primary}
           onPress={() => saveInviteGroups()}
           titleStyle={{ color: Color.white }}
+          disabled={isDisabled}
         />
       </View>
     </View>

@@ -19,6 +19,7 @@ import {
   Fonts,
   FontSizes,
   Length,
+  Opacity,
   Percentages,
   TimeInSeconds,
   Timeout,
@@ -39,7 +40,11 @@ import { useDispatch } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
+import {
+  areArraysEqual,
+  fixUserDuprRating,
+  getUserAddress,
+} from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
 import { useIsFocused } from '@react-navigation/native';
@@ -75,6 +80,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
 
   const [isNoApiCall, setIsNoApiCall] = useState(false);
   const [rerenderFlag, setRerenderFlag] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(true);
 
   const { theme } = useTheme();
   const friendListStyles = createStyles(theme);
@@ -267,6 +273,14 @@ const InvitePlayers: React.FC<InviteProps> = ({
     setSelectedPlayers([...data?.member_ids]);
   }, [data]);
 
+  useEffect(() => {
+    if (areArraysEqual(data?.member_ids, selectedPlayers)) {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [data?.member_ids, selectedPlayers]);
+
   const handleCheckBoxToggle = (uuid: string) => {
     setIsChanged(true);
     setSelectedPlayers(
@@ -391,9 +405,13 @@ const InvitePlayers: React.FC<InviteProps> = ({
         <Button
           width={Percentages.hundred}
           title={Buttons.SAVE}
-          style={friendListStyles.continueButton}
+          style={[
+            friendListStyles.continueButton,
+            isDisabled && { opacity: Opacity.opacity5 },
+          ]}
           role={ButtonRole.primary}
           onPress={() => saveInvitePlayer()}
+          disabled={isDisabled}
           titleStyle={friendListStyles.textColor}
         />
       </View>
