@@ -695,7 +695,7 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     cardBorder: {
       borderWidth: BorderWidth.extraSmall03,
-      borderColor: Color.aquaMarine1,
+      borderColor: theme.colors.borderLine,
       overflow: Overflow.HIDDEN,
       padding: BorderWidth.extraSmall03,
     },

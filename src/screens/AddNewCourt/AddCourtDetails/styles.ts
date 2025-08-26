@@ -153,7 +153,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: Percentages.hundred,
       height: Height.height1,
       marginVertical: Spacing.medium4,
-      backgroundColor: Color.tabUnselected,
+      backgroundColor: theme.colors.borderLine,
       zIndex:CountInt.countMinus1,
    
     },
