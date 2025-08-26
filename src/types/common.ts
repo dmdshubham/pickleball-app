@@ -725,7 +725,7 @@ export interface MatchesPoolsIdPropsType {
     title: string;
     is_bench?: boolean;
   }[];
-  total_remaining_matches: number
+  total_remaining_matches: number;
 }
 export interface PoolMatchesPropTypes {
   total_records: number;
@@ -1395,6 +1395,7 @@ export interface PickupGamePlayerListProps {
     state_abbreviation: string;
     country_abbreviation: string;
     phone: string;
+    source?: 'phone' | 'manual';
   }[];
 }
 export interface PickupGamePlayerCountProps {
