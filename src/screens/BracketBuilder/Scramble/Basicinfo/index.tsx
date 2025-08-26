@@ -554,7 +554,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
       setAllowInvite(isEnabled);
     } else {
       const didSubscribe = await triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES,
+        offeringKey: PAYWALL_OFFERINGS.PLAYOFFS, // TODO: need to change the offering key, temporary using the existing paywall
         onAlreadySubscribed: () => {
           setAllowInvite(isEnabled);
         },
