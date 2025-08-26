@@ -8,17 +8,21 @@ import {
   Height,
   Length,
   PointValue,
+  Spacing,
   Width,
 } from '@constants/common';
 import { t } from 'i18next';
-import React from 'react';
+import React, { useRef } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import {
   GestureHandlerRootView,
   TextInput,
 } from 'react-native-gesture-handler';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
-import Reanimated, { useAnimatedStyle } from 'react-native-reanimated';
+import Reanimated, {
+  SharedValue,
+  useAnimatedStyle,
+} from 'react-native-reanimated';
 import EmptyListComponent from '../components/EmptyComponent';
 import PickleballUser from '../components/PickleballUser';
 import { InviteListProps } from './type';
@@ -27,10 +31,11 @@ import { GAME_PLAYER_EDIT } from '@constants/screens';
 import { useDispatch } from 'react-redux';
 import { deleteMember } from '../reducers/deleteMemberSlice';
 import { getGetInvitedList } from './hooks/getGetInvitedList';
-import { InvitedListUserProps } from './Types';
+import { InvitedListItemProps, InvitedListUserProps } from './Types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { createStyles } from '@screens/EventsTourney/styles';
 import { fixUserDuprRating } from '@utils/commonUtils';
+import PaginationFooter from '@components/PaginationFooter';
 
 const PAGE_LIMIT = CountInt.count10;
 const InviteList: React.FC<InviteListProps> = ({
@@ -48,6 +53,7 @@ const InviteList: React.FC<InviteListProps> = ({
     getGetInvitedList();
 
   const EventTourneyStyles = createStyles(theme);
+  const onEndReachedCalledDuringMomentum = useRef(false);
 
   const handleThreeDotPress = (uuid: string) => {
     swipeableRefs.current[uuid]?.openRight();
@@ -61,6 +67,10 @@ const InviteList: React.FC<InviteListProps> = ({
   };
   const dispatch = useDispatch();
 
+  const resetMomentumFlag = () => {
+    onEndReachedCalledDuringMomentum.current = false;
+  };
+
   const handleDelete = memberId => {
     const params = {
       memberId: memberId,
@@ -71,24 +81,41 @@ const InviteList: React.FC<InviteListProps> = ({
     dispatch(deleteMember(params));
   };
 
-  const RightAction = (_prog: any, drag: any, item: any) => {
-    const styleAnimation = useAnimatedStyle(() => ({
-      transform: [{ translateX: drag.value + 160 }],
-    }));
+  const RightAction = (
+    prog: SharedValue<number>,
+    drag: SharedValue<number>,
+    item: InvitedListItemProps,
+  ) => {
+    const showEditIcon = item?.source;
+    const styleAnimation = useAnimatedStyle(() => {
+      return {
+        transform: [
+          {
+            translateX:
+              drag.value +
+              Width.width87 *
+                (showEditIcon ? CountInt.count2 : CountInt.count1),
+          },
+        ],
+      };
+    });
+
     return (
-      <Reanimated.View style={[styleAnimation, styles.animatedContainer]}>
-        <TouchableOpacity
-          onPress={() => handleEditTier(item)}
-          style={styles.deleteContainer}>
-          <EditOutlined
-            width={Width.width24}
-            height={Height.height24}
-            color={theme.colors.primary}
-          />
-        </TouchableOpacity>
+      <Reanimated.View style={[styles.animatedContainer, styleAnimation]}>
+        {showEditIcon ? (
+          <TouchableOpacity
+            onPress={() => handleEditTier(item)}
+            style={styles.deleteContainer}>
+            <EditOutlined
+              width={Width.width24}
+              height={Height.height24}
+              color={theme.colors.primary}
+            />
+          </TouchableOpacity>
+        ) : null}
         <TouchableOpacity
           onPress={() => handleDelete(item?.uuid)}
-          style={styles.editContainer}>
+          style={styles.deleteContainer}>
           <DeleteOutlined
             width={Width.width24}
             height={Height.height24}
@@ -164,7 +191,7 @@ const InviteList: React.FC<InviteListProps> = ({
           enableTrackpadTwoFingerGesture
           rightThreshold={40}
           renderRightActions={(_prog: any, drag: any) =>
-            RightAction(_prog, drag, user)
+            RightAction(_prog, drag, { ...user, source })
           }>
           {content}
         </ReanimatedSwipeable>
@@ -197,6 +224,7 @@ const InviteList: React.FC<InviteListProps> = ({
       <FlatList
         data={invitedList}
         extraData={invitedList}
+        contentContainerStyle={{ paddingBottom: Spacing.xLarge2 }}
         keyExtractor={item => `${item?.user?.uuid}`}
         renderItem={renderInviteItem}
         ListEmptyComponent={
@@ -217,6 +245,7 @@ const InviteList: React.FC<InviteListProps> = ({
             <EmptyListComponent text={t('Labels.brackets.noPlayersFound')} />
           )
         }
+        onMomentumScrollBegin={resetMomentumFlag}
         onEndReachedThreshold={PointValue.point2}
         onEndReached={() =>
           !isLoading && !onEndReached && invitedList?.length > CountInt.count0
@@ -228,6 +257,7 @@ const InviteList: React.FC<InviteListProps> = ({
               })
             : null
         }
+        ListFooterComponent={() => (isLoading ? <PaginationFooter /> : null)}
       />
     </>
   );

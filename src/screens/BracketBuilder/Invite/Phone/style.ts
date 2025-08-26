@@ -157,4 +157,32 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: rh(Spacing.large2),
       marginBottom: rh(Spacing.medium3),
     },
+    limitedContactsHint: {
+      width: Percentages.percent92,
+      flexDirection: FlexDirection.row,
+      backgroundColor: theme.colors.border,
+      padding: Spacing.medium2,
+      marginHorizontal: Spacing.medium3,
+      marginBottom: Spacing.medium2,
+      borderRadius: Spacing.small2,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+    },
+    hintText: {
+      width: Percentages.percent50,
+      color: theme.colors.text,
+      fontSize: FontSizes.fontSmall3,
+      fontFamily: Fonts.interRegular,
+      marginBottom: Spacing.small2,
+    },
+    hintButton: {
+      width: Percentages.percent45,
+      backgroundColor: 'transparent',
+      height: rh(Spacing.medium4),
+      alignSelf: Alignment.center,
+    },
+    hintButtonText: {
+      color: theme.colors.primary,
+      fontSize: FontSizes.fontSmall3,
+    },
   });

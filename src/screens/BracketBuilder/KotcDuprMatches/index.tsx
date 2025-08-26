@@ -511,10 +511,11 @@ const KotcDuprMatches = ({
           ToastEnumType.modal,
         );
       }, Timeout.timeout100);
+    } else {
+      setInPlayerDetails(val);
+      setShowSearchPlayerModal(false);
+      setShowSubstituteAlert(true);
     }
-    setInPlayerDetails(val);
-    setShowSearchPlayerModal(false);
-    setShowSubstituteAlert(true);
   };
 
   const _handleBlankSubstitution = () => {

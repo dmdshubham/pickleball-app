@@ -41,8 +41,9 @@ export const createGameDayInfoStyles = (
     gameDayDateContainer: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
-      padding: Spacing.medium2,
+      paddingHorizontal: Spacing.medium2,
       backgroundColor: theme.colors.background,
+      height: Dimension.medium4,
     },
     gameDayDateTextWrapper: {
       flex: Flex.flex1,
@@ -64,6 +65,14 @@ export const createGameDayInfoStyles = (
       width: Height.height32,
       backgroundColor: theme.colors.primary,
       borderRadius: Height.height32 / BorderRadius.small1,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+    },
+    statusTextStyle: {
+      paddingVertical: Spacing.small4,
+      paddingHorizontal: Spacing.medium2,
+      borderRadius: BorderRadius.small4,
+      width: Dimension.dimension129,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
     },

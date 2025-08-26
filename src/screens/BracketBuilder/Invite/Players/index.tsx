@@ -189,11 +189,13 @@ const InvitePlayers: React.FC<InviteProps> = ({
   useEffect(() => {
     if (!isLocationFetching && location?.latitude) {
       setPage(CountInt.count1);
-      getPickleballPlayerList(
-        CountInt.count1,
-        debouncedSearchText,
-        searchParams,
-      );
+      if (debouncedSearchText.length >= CountInt.count2) {
+        getPickleballPlayerList(
+          CountInt.count1,
+          debouncedSearchText,
+          searchParams,
+        );
+      }
     }
   }, [
     debouncedSearchText,
@@ -220,8 +222,10 @@ const InvitePlayers: React.FC<InviteProps> = ({
         member_ids: [...new Set([...selectedPlayers])],
         gameId: gameId,
       };
+      handleClear();
       dispatch(inviteMembers(params));
     } else {
+      handleClear();
       ShowGlobalToast(
         'Labels.brackets.selectPlayer',
         ToastEnumType.info,

@@ -57,6 +57,7 @@ import Text from '@components/Text';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { goBack } from './navUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { isiOS } from '@constants/platform';
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 type ToastRenderType = 'toast' | 'modal';
@@ -252,10 +253,43 @@ export const Toast: React.FC<{
 
   if (!visible || !message) return null;
 
+  const getToastStyle = (type: ToastType) => {
+    switch (type) {
+      case ToastEnumType.success || ToastEnumType.warning || ToastEnumType.info:
+        return toastStyles.toastContainerSuccess;
+      case ToastEnumType.error:
+        return toastStyles.toastContainerError;
+      default:
+        return toastStyles.toastContainerSuccess;
+    }
+  };
+
+  const getToastTitleStyle = (type: ToastType) => {
+    switch (type) {
+      case ToastEnumType.success || ToastEnumType.warning || ToastEnumType.info:
+        return toastStyles.toastTitleSuccess;
+      case ToastEnumType.error:
+        return toastStyles.toastTitleError;
+      default:
+        return toastStyles.toastTitleSuccess;
+    }
+  };
+
+  const getToastMessageStyle = (type: ToastType) => {
+    switch (type) {
+      case ToastEnumType.success || ToastEnumType.warning || ToastEnumType.info:
+        return toastStyles.toastMessageSuccess;
+      case ToastEnumType.error:
+        return toastStyles.toastMessageError;
+      default:
+        return toastStyles.toastMessageSuccess;
+    }
+  };
+
   return (
     <Animated.View
       style={[
-        toastStyles.toastContainer,
+        getToastStyle(message.type || ToastEnumType.info),
         {
           transform: [{ translateY: slideAnim }],
         },
@@ -266,13 +300,15 @@ export const Toast: React.FC<{
           <Text
             content={getToastTitle(message.type || ToastEnumType.info)}
             fontSize={rf(FontSizes.fontMedium1)}
-            style={toastStyles.toastTitle}
+            style={getToastTitleStyle(message.type || ToastEnumType.info)}
           />
           <Text
             content={message.message}
             fontSize={rf(FontSizes.fontSmall4)}
-            color={theme.colors.subTitle}
-            style={toastStyles.toastMessage}
+            color={
+              message.type === ToastEnumType.error ? Color.white : Color.black
+            }
+            style={getToastMessageStyle(message.type || ToastEnumType.info)}
           />
         </View>
       </View>
@@ -314,7 +350,7 @@ export const ToastModal: React.FC<{
       <Animated.View style={[toastStyles.modalBackdrop, { opacity: fadeAnim }]}>
         <BlurView
           style={toastStyles.blurViewStyle}
-          blurType={BlurTypeEnum.LIGHT}
+          blurType={isiOS ? BlurTypeEnum.LIGHT : BlurTypeEnum.DARK}
           blurAmount={Radius.radius5}
           reducedTransparencyFallbackColor={Color.white}
         />

@@ -122,6 +122,8 @@ export enum Color {
   lightPink = '#EE46BC',
   lightGreen = '#DAEAE3',
   lightRed = '#F5DDDA',
+  gameStatusRed = '#D92D20',
+  gameStatusOrange = '#EF6820'
 }
 
 export enum POSITION {
@@ -932,6 +934,7 @@ export enum ChatEnum {
   mute = 'mute',
   unmute = 'unmute',
   default = 'default',
+  file = 'file',
 }
 
 export enum LoaderSize {

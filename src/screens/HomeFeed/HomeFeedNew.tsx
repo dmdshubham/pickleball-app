@@ -6,7 +6,12 @@ import { navigate, reset } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
-import { getUserRole, isGuestTokenUser, isGuestUser, useUserRole } from '@utils/authRoles';
+import {
+  getUserRole,
+  isGuestTokenUser,
+  isGuestUser,
+  useUserRole,
+} from '@utils/authRoles';
 import { AuthRoles, BracketBuilderEnum, HomeFeedTabs } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
@@ -124,7 +129,7 @@ const HomeFeedNew = () => {
     };
 
     clearScheduleData();
-    if(netInfo?.isConnected && isGuestTokenLogin && isFocused){
+    if (netInfo?.isConnected && isGuestTokenLogin && isFocused) {
       const shouldShowLoader = !myPickupGames; // If myPickupGames is already fetched, do not show loader
       fetchMyGames(
         CountInt.count1,
@@ -132,7 +137,7 @@ const HomeFeedNew = () => {
         shouldShowLoader,
       );
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
-    }else if (netInfo?.isConnected && !isGuestLogin && isFocused) {
+    } else if (netInfo?.isConnected && !isGuestLogin && isFocused) {
       const timeoutId = setTimeout(fetchInitialData, Timeout.timeout1Sec);
       return () => clearTimeout(timeoutId);
     } else {
@@ -187,11 +192,16 @@ const HomeFeedNew = () => {
   const handleClick = (item: CardItem) => {
     switch (item.label) {
       case HomeFeedTabs.MY_GAMES:
-        navigate(screens.MY_GAMES);
+        navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+          screen: screens.MY_GAMES, // target inside ExploreStack
+        });
         break;
 
       case HomeFeedTabs.MY_INVITES:
-        navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+        navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+          screen: screens.MY_GAMES,
+          params: { showTab: BracketBuilderEnum.INVITES }, // target inside ExploreStack
+        });
         break;
 
       case HomeFeedTabs.MY_SCHEDULE:

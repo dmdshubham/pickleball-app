@@ -87,10 +87,11 @@ import {
   isDateValid,
 } from '@utils/commonUtils';
 import globalStyles from '@styles/globalStyles';
-import { isiOS } from '@constants/platform';
+import { isAndroid, isiOS } from '@constants/platform';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 import { Labels } from '@constants/labels';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const { t } = useTranslation();
@@ -128,7 +129,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const [allowInvite, setAllowInvite] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [location, setLocation] = useState<BracketCourtTypeProps>();
-  const [previousLocation, setPreviousLocation] = useState<BracketCourtTypeProps>();
+  const [previousLocation, setPreviousLocation] =
+    useState<BracketCourtTypeProps>();
   const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
   const [age, setAge] = useState(null);
   const [selectedDate, setSelectedDate] = useState('');
@@ -170,6 +172,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     (state: RootState) => state.reducer?.getUserDetails,
   );
   const { lookupTimezone, getTimeZones } = useLookupTimezones();
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     getRecentLocation();
@@ -494,11 +497,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
 
       if (location.location_id !== previousLocation.location_id) {
         editNoChangeGameData.system_location_id = location?.location_id
-        ? location?.location_id
-        : CountInt.countMinus1;
+          ? location?.location_id
+          : CountInt.countMinus1;
         editGameData.system_location_id = location?.location_id
-        ? location?.location_id
-        : CountInt.countMinus1;
+          ? location?.location_id
+          : CountInt.countMinus1;
       }
 
       editPickupGame(
@@ -993,7 +996,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
             ) : null}
           </ScrollView>
         </KeyboardAvoidingView>
-        <View style={styles.footerBg}>
+        <View
+          style={[styles.footerBg, isAndroid ? { bottom: insets.bottom } : {}]}>
           <OnboardingFooter
             isNextDisable={!hasAllRequiredFields()}
             style={styles.footerStyle}

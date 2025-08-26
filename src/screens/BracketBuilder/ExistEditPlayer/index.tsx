@@ -261,6 +261,13 @@ const ExistEditPlayer = () => {
             content={'Labels.scramble.playerInfo'}
             style={[styles.eventNametext, styles.marginBottomSmall]}
           />
+          {status === UserStatus.PENDING ? (
+            <Text
+              content="Labels.scramble.pendingStatusInfo"
+              fontFamily={Fonts.interRegular}
+              fontSize={FontSizes.fontSmall4}
+            />
+          ) : null}
           <View style={globalStyles.marginBottom18} />
           <Text
             content={'Labels.onboarding.status'}

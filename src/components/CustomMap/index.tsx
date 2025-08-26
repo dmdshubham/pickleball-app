@@ -29,7 +29,11 @@ import { Court, CustomMapProps, Location } from '../../types/common';
 import { styles } from './styles';
 import ListItem from '@components/CourtsList/ListItem';
 import PublicGameCard from '@screens/ExplorerFeed/GameFeed/PublicGameCard';
-import { GAME_DETAILS, USER_PROFILE_OTHER } from '@constants/screens';
+import {
+  BRACKET_PICKUP_PICKLEBALL,
+  GAME_DETAILS,
+  USER_PROFILE_OTHER,
+} from '@constants/screens';
 import { navigate, push } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
 import { changeFriendObj } from '../../models/friendsGameModel';
@@ -184,12 +188,15 @@ const CustomMap = ({
     isOrganizer: boolean,
     gameDayId: string,
   ) => {
-      navigate(GAME_DETAILS, {
+    navigate(BRACKET_PICKUP_PICKLEBALL, {
+      screen: GAME_DETAILS,
+      params: {
         gameId: gameId,
         isOrganizer: isOrganizer,
         gameDayId: gameDayId,
         routeFrom: Labels.exploreScreen.nearByGames,
-      });
+      },
+    });
   };
 
   const openUserDetails = item => {

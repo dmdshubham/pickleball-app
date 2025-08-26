@@ -291,11 +291,14 @@ const GameFeed = () => {
     isOrganizer: boolean,
     gameDayId: string,
   ) => {
-    navigate(GAME_DETAILS, {
-      gameId: gameId,
-      isOrganizer: isOrganizer,
-      gameDayId: gameDayId,
-      routeFrom: Labels.exploreScreen.nearByGames,
+    navigate(BRACKET_PICKUP_PICKLEBALL, {
+      screen: GAME_DETAILS,
+      params: {
+        gameId: gameId,
+        isOrganizer: isOrganizer,
+        gameDayId: gameDayId,
+        routeFrom: Labels.exploreScreen.nearByGames,
+      },
     });
   };
 
