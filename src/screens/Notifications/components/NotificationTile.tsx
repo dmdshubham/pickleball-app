@@ -153,6 +153,8 @@ const NotificationTile = ({
             isOrganizer: parsedMetadata?.is_organizer,
             gameDayId: parsedMetadata?.game_day_id,
             categoryId: parsedMetadata?.category_id,
+            routeFrom: BracketBuilderEnum.InviteCard,
+            isGameDayInvite: parsedMetadata?.is_game_day_invite,
           },
         });
         break;

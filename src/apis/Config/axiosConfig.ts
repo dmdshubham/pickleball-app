@@ -16,7 +16,7 @@ const alertVisibleRef = { current: false }; // Mimic useRef for alert visibility
 
 const client: AxiosInstance = axios.create({
   baseURL: `${Config.BASE_URL}`, //https://dev-api.pbgo.io
-  timeout: 15000,
+  timeout: 30000, // TODO : Reset it to the 15 sec once api request timeout reduced by be
   headers: {
     'Content-Type': 'application/json',
     //we can add more headers
