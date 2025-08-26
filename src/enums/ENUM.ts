@@ -427,6 +427,7 @@ export enum DeepLinkType {
   gameInvite = 'gameInvite',
   exploreGame = 'exploreGame',
   fullGameInvite = 'fullGameInvite',
+  newSignUp = 'login',  // From new sign up email, user should redurect to login page
 }
 
 export enum PickupGameStatusType {

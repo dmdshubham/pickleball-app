@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Linking } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
-import { navigate } from '@utils/navUtils';
+import { navigate, reset } from '@utils/navUtils';
 import { setToken } from '@utils/storageUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { CountInt, Durations, Timeout, ToastEnumType } from '@constants/common';
@@ -332,7 +332,10 @@ export const useDeepLinkHandler = () => {
           routeFrom: BracketBuilderEnum.InviteCard,
         });
       }
-    }
+   } else if (url.includes(DeepLinkType.newSignUp)) {
+    reset(screens.LOGIN_WELCOME);
+    dispatch(unAuthUser());
+  }
   };
 
   useEffect(() => {
