@@ -100,6 +100,9 @@ export const handleNavigationFromData = data => {
         gameDayId: data?.game_day_id || '',
         categoryId: data?.category_id || '',
         routeFrom: BracketBuilderEnum.InviteCard,
+        isGameDayInvite:
+          data?.is_game_day_invite === 'true' ||
+          data?.is_game_day_invite === true,
       },
     });
   } else if (eventType === 4) {
