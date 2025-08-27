@@ -13,6 +13,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     listContainer: {
       marginTop: Spacing.medium1,
       gap: Spacing.medium4,
+      paddingBottom: Spacing.spacing100,
     },
     header: {
       marginHorizontal: Spacing.large3,
