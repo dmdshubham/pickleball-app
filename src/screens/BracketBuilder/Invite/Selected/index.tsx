@@ -73,10 +73,11 @@ const InviteSelected: React.FC<InviteProps> = ({
     };
     loadInvited(params);
     loadGroups(params);
-    return () => {
-      clearInvitedData();
-      clearGroupsData();
-    };
+    //TODO: Uncomment this when we have a way to clear the data
+    // return () => {
+    //   clearInvitedData();
+    //   clearGroupsData();
+    // };
   }, [isFocused, inviteListUpdatedData]);
 
   const dispatch = useDispatch();
