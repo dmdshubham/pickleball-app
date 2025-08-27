@@ -13,6 +13,7 @@ import {
   Timeout,
   ToastEnumType,
 } from '@constants/common';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 export type RequestFunction = (
   url: string,
   data?: any,
@@ -83,12 +84,7 @@ const handleRequest = async (
       }
       count == CountInt.count1
         ? setTimeout(() => {
-            ShowGlobalToast(
-              toastErrorMesssage,
-              ToastEnumType.error,
-              TimeInSeconds.TIME_1000,
-              ToastEnumType.modal,
-            );
+            ShowGlobalSignUpModal();
           }, Timeout.timeout100)
         : null;
     } else {

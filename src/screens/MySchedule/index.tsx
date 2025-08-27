@@ -25,7 +25,7 @@ import {
 import NoDataComponent from '@components/NoDataComponent';
 import Text from '@components/Text';
 import { Game, Section } from './Types';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import CenterActionButtons from '@screens/CenterActionButtons';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
@@ -78,6 +78,7 @@ const MyScheduleScreen = () => {
   const hasScrolled = useRef(false);
   const isDetailsOpen = useRef(false);
   const today = new Date();
+  const isFocused = useIsFocused();
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -197,7 +198,8 @@ const MyScheduleScreen = () => {
       data?.length > COUNT_ZERO &&
       !hasScrolled.current &&
       !isDetailsOpen.current &&
-      listRef.current
+      listRef.current &&
+      isFocused
     ) {
       const todayStr = today.toISOString().split('T')[COUNT_ZERO];
       const todayMoment = moment(todayStr);
