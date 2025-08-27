@@ -342,7 +342,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
 
   const hasAllRequiredFields = () => {
     return (
-      eventName &&
+      eventName?.trim() &&
       selectedDate &&
       selectedStartTime &&
       selectedTimezoneId &&
@@ -594,33 +594,29 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
     // Admins can go up to 24
     if (userData?.role_permissions?.PBGO_ADMIN) {
       if (parseInt(val) > CountInt.count24) {
-        setTimeout(async () => {
-          await triggerPaywall({
-            offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-            onAlreadySubscribed: () => {
-              setMaxPlayer(val);
-            },
-            onClose: () => {
-              setMaxPlayer(CountString.count24);
-            },
-          });
-        }, Timeout.Timeout700);
+        await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+          onAlreadySubscribed: () => {
+            setMaxPlayer(val);
+          },
+          onClose: () => {
+            setMaxPlayer(CountString.count24);
+          },
+        });
       }
       return;
     } else {
       // Regular non-subscribed users can only go up to 6
       if (parseInt(val) > CountInt.count6) {
-        setTimeout(async () => {
-          await triggerPaywall({
-            offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-            onAlreadySubscribed: () => {
-              setMaxPlayer(val);
-            },
-            onClose: () => {
-              setMaxPlayer(CountString.count6);
-            },
-          });
-        }, Timeout.Timeout700);
+        await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+          onAlreadySubscribed: () => {
+            setMaxPlayer(val);
+          },
+          onClose: () => {
+            setMaxPlayer(CountString.count6);
+          },
+        });
       }
     }
   };
