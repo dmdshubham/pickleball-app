@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   View,
   SectionList,
@@ -40,6 +46,8 @@ import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import RefreshIcon from '@assets/images/refreshIcon';
 import TouchableOpacity from '@components/Touchable';
+import SignUpModal from '@components/SignUpModal';
+import { isGuestUser } from '@utils/authRoles';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
@@ -72,13 +80,14 @@ const MyScheduleScreen = () => {
   const { showActionSheet } = useSelector(
     (state: RootState) => state.reducer.bottomTabActions,
   );
-
+  const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
   const insets = useSafeAreaInsets();
   const tabbarHeight = useBottomTabBarHeight();
   const hasScrolled = useRef(false);
   const isDetailsOpen = useRef(false);
   const today = new Date();
   const isFocused = useIsFocused();
+  const isGuestLogin = isGuestUser();
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -105,6 +114,10 @@ const MyScheduleScreen = () => {
   );
 
   const loadMore = (view: number = COUNT_TWO) => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+      return;
+    }
     loadSchedule({
       page: view === COUNT_TWO ? pageDown : pageUp,
       limit: PAGE_LIMIT,
@@ -140,6 +153,10 @@ const MyScheduleScreen = () => {
     ) : (
       <TouchableOpacity
         onPress={() => {
+          if (isGuestLogin) {
+            setShowGuestModal(true);
+            return;
+          }
           clearScheduleData();
           hasScrolled.current = false;
           isDetailsOpen.current = false;
@@ -403,6 +420,9 @@ const MyScheduleScreen = () => {
           showSignupModal={() => dispatch(setShowSignupModal(true))}
         />
       )}
+      {showGuestModal ? (
+        <SignUpModal handleClose={() => setShowGuestModal(false)} />
+      ) : null}
     </View>
   );
 };
