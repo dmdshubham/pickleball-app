@@ -595,3 +595,11 @@ export enum CourtDetailField {
   TYPE = 'type',
   IS_CLUB = 'is_club',
 }
+export enum InviteTabs {
+  Selected = 'Selected',
+  Pickleballcom = 'Pickleball.com',
+  Phone = 'Phone',
+  FrequentPlayers = 'Frequent Players',
+  Friends = 'Friends',
+  PrivateGroups = 'Private Groups',
+}
