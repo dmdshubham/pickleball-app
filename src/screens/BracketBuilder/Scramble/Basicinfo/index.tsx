@@ -572,15 +572,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
 
   const handleRepeatValueChange = async (val: string) => {
     if (val !== 'Never' && !isSubscribed) {
-      const didSubscribe = await triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
-        onAlreadySubscribed: () => {
-          setRepeatValue(val);
-        },
-        onClose: () => {
-          setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
-        },
-      });
+      setTimeout(async () => {
+        const didSubscribe = await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
+          onAlreadySubscribed: () => {
+            setRepeatValue(val);
+          },
+          onClose: () => {
+            setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
+          },
+        });
+      }, Timeout.timeout200);
     } else {
       setRepeatValue(val);
     }
