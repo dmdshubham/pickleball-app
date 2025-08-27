@@ -572,15 +572,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
 
   const handleRepeatValueChange = async (val: string) => {
     if (val !== 'Never' && !isSubscribed) {
-      const didSubscribe = await triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
-        onAlreadySubscribed: () => {
-          setRepeatValue(val);
-        },
-        onClose: () => {
-          setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
-        },
-      });
+      setTimeout(async () => {
+        const didSubscribe = await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
+          onAlreadySubscribed: () => {
+            setRepeatValue(val);
+          },
+          onClose: () => {
+            setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
+          },
+        });
+      }, Timeout.timeout200);
     } else {
       setRepeatValue(val);
     }
@@ -901,7 +903,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             <View style={[styles.inputContainerStyle, styles.marginTopLarge2]}>
               <Input
                 value={maxPlayer}
-                onChangeText={value => selectPlayerFun(value)}
+                onChangeText={value => selectPlayerFun(value.replace(/[^0-9]/g, ''))}
                 placeholder={'Labels.scramble.leaveBlankUnlimited'}
                 keyboardType={InputMode.numeric}
                 label={'Labels.scramble.maxPlayersOnList'}
@@ -984,6 +986,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                     setSelectedTime={setSelectedEndRepeatTime}
                     selectedTime={selectedEndRepeatTime}
                     dateInputStyle={styles.paddingHMedium1}
+                    minimumDate={new Date(selectedDate)}
                   />
                 </View>
               </>

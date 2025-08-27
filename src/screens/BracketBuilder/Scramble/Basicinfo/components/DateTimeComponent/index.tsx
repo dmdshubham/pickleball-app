@@ -158,7 +158,7 @@ const DateTimeComponent = ({
             <TouchableWithoutFeedback accessible={false}>
               <View style={styles.calendarStyle}>
                 <Calendar
-                  minDate={moment().valueOf()}
+                  minDate={minimumDate}
                   onDayPress={(day: DateData) => {
                     setSelectedDate(day?.dateString);
                     setShowCalendar(false);
