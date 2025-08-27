@@ -12,7 +12,10 @@ import { itemProps, MyHostedGamesProps } from './types';
 
 const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
   const onShowAllPress = () => {
-    navigate(screen.MY_GAMES, { showHostedGames: true });
+    navigate(screen.BRACKET_PICKUP_PICKLEBALL, {
+      screen: screen.MY_GAMES,
+      params: { showHostedGames: true },
+    });
   };
 
   const renderItem = ({ item }: { item: itemProps }) => (
@@ -42,7 +45,9 @@ const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
         }
       />
       <FlatList
-        data={hostedGamesData && hostedGamesData?.data ? hostedGamesData?.data : []}
+        data={
+          hostedGamesData && hostedGamesData?.data ? hostedGamesData?.data : []
+        }
         horizontal={true}
         renderItem={renderItem}
         keyExtractor={item => item.id}

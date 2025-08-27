@@ -69,12 +69,15 @@ export const GameDetailsInfoSheet = ({
   const copyLink = (locationAddress: string) => {
     const copyString = locationAddress;
     Clipboard.setString(copyString);
-    ShowGlobalToast(
-      'Alert.copiedToClipboard',
-      ToastEnumType.success,
-      Timeout.timeout0,
-      ToastEnumType.modal,
-    );
+    onClose();
+    setTimeout(() => {
+      ShowGlobalToast(
+        'Alert.copiedToClipboard',
+        ToastEnumType.success,
+        Timeout.timeout0,
+        ToastEnumType.modal,
+      );
+    }, Timeout.timeout150);
   };
 
   const getDirection = () => {
@@ -123,8 +126,8 @@ export const GameDetailsInfoSheet = ({
         <View style={styles.sheetContentWrapper}>
           <View style={styles.headingText}>
             <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium1}
+              fontFamily={Fonts.workSansSemiBold}
+              fontSize={FontSizes.fontMedium3}
               lineHeight={Spacing.large3}
               content={'Labels.brackets.organizer'}
             />
@@ -139,8 +142,8 @@ export const GameDetailsInfoSheet = ({
           {locationName ? (
             <View style={styles.headingText}>
               <Text
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontMedium1}
+                fontFamily={Fonts.workSansSemiBold}
+                fontSize={FontSizes.fontMedium3}
                 lineHeight={Spacing.large3}
                 content={'Labels.brackets.location'}
               />
@@ -167,6 +170,7 @@ export const GameDetailsInfoSheet = ({
           {locationAddress ? (
             <View style={styles.buttonView}>
               <Button
+                activeOpacity={Opacity.opacity7}
                 width={Percentages.percent48}
                 title={'Labels.addCourt.GetDirections'}
                 role={ButtonRole.transparentContainerYellow}
@@ -176,6 +180,7 @@ export const GameDetailsInfoSheet = ({
                 titleStyle={styles.buttonTitleStyle}
               />
               <Button
+                activeOpacity={Opacity.opacity7}
                 width={Percentages.percent48}
                 title={'Labels.addCourt.CopyAddress'}
                 role={ButtonRole.transparentContainerYellow}
@@ -186,47 +191,33 @@ export const GameDetailsInfoSheet = ({
               />
             </View>
           ) : null}
-          {isPrivate ? (
-            <>
-              <View style={styles.headingText}>
-                <Text
-                  fontFamily={Fonts.workSansMedium}
-                  fontSize={FontSizes.fontMedium1}
-                  lineHeight={Spacing.large3}
-                  content={'Labels.brackets.privateGame'}
-                />
-              </View>
-              <Text
-                fontFamily={Fonts.sfProRegular}
-                fontSize={FontSizes.fontMedium1}
-                lineHeight={Spacing.large3}
-                content={'Labels.brackets.privetGameDesc'}
-                style={styles.marginTopSmall4}
-              />
-            </>
-          ) : (
-            <>
-              <View style={styles.headingText}>
-                <Text
-                  fontFamily={Fonts.workSansMedium}
-                  fontSize={FontSizes.fontMedium1}
-                  lineHeight={Spacing.large3}
-                  content={'Labels.brackets.publicGame'}
-                />
-              </View>
-              <Text
-                fontFamily={Fonts.sfProRegular}
-                fontSize={FontSizes.fontMedium1}
-                lineHeight={Spacing.large3}
-                content={'Labels.brackets.publicGameDesc'}
-                style={styles.marginTopSmall4}
-              />
-            </>
-          )}
           <View style={styles.headingText}>
             <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium1}
+              fontFamily={Fonts.workSansSemiBold}
+              fontSize={FontSizes.fontMedium3}
+              lineHeight={Spacing.large3}
+              content={
+                isPrivate
+                  ? 'Labels.brackets.privateGame'
+                  : 'Labels.brackets.publicGame'
+              }
+            />
+          </View>
+          <Text
+            fontFamily={Fonts.sfProRegular}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={Spacing.large3}
+            content={
+              isPrivate
+                ? 'Labels.brackets.privetGameDesc'
+                : 'Labels.brackets.publicGameDesc'
+            }
+            style={styles.marginTopSmall4}
+          />
+          <View style={styles.headingText}>
+            <Text
+              fontFamily={Fonts.workSansSemiBold}
+              fontSize={FontSizes.fontMedium3}
               lineHeight={Spacing.large3}
               content={'Labels.brackets.recurringStatus'}
             />

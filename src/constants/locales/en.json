@@ -603,7 +603,7 @@
       "SelectStartTime": "Select start time",
       "SelectEndTime": "Select end time",
       "NotPlaying": "Not Playing",
-      "Waiting":"Waiting"
+      "Waiting": "Waiting"
     },
     "savedGames": {
       "winnerNote": "Congrats, you won your game!",
@@ -1408,7 +1408,8 @@
     "CREATE_GAROUP": "Create a Private Group",
     "CREATE_GAME": "Create a Game",
     "EXPLORE_FREINDS": "Find New Friends",
-    "RECORD_GAME_RESULTS": "Record Game Results"
+    "RECORD_GAME_RESULTS": "Record Game Results",
+    "MY_PROFILE": "My Profile"
   },
   "Affirmatives": {
     "YES": "yes",
@@ -1483,7 +1484,7 @@
     "minimumPlayersRequired": "Minimum 4 players required",
     "removePlayer": "Remove a Player",
     "failedToCompleteRecordGame": "Failed to complete record game match",
-    "gameIsNotOrganized": "This game has not been organized by the organizer yet. You cannot view matches at this time."
+    "gameIsNotOrganized": "The organizer has not created matches yet."
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",
