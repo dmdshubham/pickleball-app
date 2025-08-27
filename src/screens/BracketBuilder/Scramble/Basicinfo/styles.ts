@@ -119,6 +119,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: Color.blue,
       marginLeft: Spacing.medium1,
       lineHeight: Spacing.large2,
+      flex: Flex.flex1
     },
     marginBottomMedium1: {
       marginBottom: Spacing.medium1,

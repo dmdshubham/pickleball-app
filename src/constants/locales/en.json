@@ -198,7 +198,7 @@
       "textAlerts": "Text Alerts",
       "createNewGame": "Create a new game",
       "getReadyForMatch": "Get ready for a pickleball match 🎉",
-      "allowAccessToContacts": "Allow access to your contacts to see your contacts.",
+      "allowAccessToContacts": "Grant access to your contacts to see your contacts.",
       "noPlayersOptedYet": "No players have opted in to play yet.",
       "noPlayersOptedInMessage": "No players have opted in to play yet. You can invite or update their status."
     },
@@ -378,7 +378,7 @@
       "friends": "friends",
       "friend": "friend",
       "Playing": "playing",
-      "AllowAccess": "Allow Access",
+      "AllowAccess": "Grant Access",
       "NoLocationGameText": "Allow access to your location to see all the games near you.",
       "NoLocationPlayerNearText": "Allow access to your location to see players near you.",
       "NoLocationFriendNearText": "Allow access to your location to see friends near you.",
@@ -603,7 +603,7 @@
       "SelectStartTime": "Select start time",
       "SelectEndTime": "Select end time",
       "NotPlaying": "Not Playing",
-      "Waiting":"Waiting"
+      "Waiting": "Waiting"
     },
     "savedGames": {
       "winnerNote": "Congrats, you won your game!",
@@ -1222,7 +1222,7 @@
       "minimumTwoPlayerRequired": "Each pool must have at least 2 players for this game.",
       "minimumFourPlayerRequired": "Each pool must have at least 4 players for this game.",
       "noGroupToShowYet": "No private groups available yet",
-      "noContactToShowYet": "No contacts found. To see your contacts, please allow access.",
+      "noContactToShowYet": "No contacts found. To see your contacts, please grant access.",
       "noSelectedToShowYet": "There is no selected players",
       "noFriendsToShowYet": "No friends here just yet",
       "invite": "Invite",
@@ -1270,7 +1270,7 @@
       "repeatEveryday": "This game repeats Everyday at",
       "publicGame": "Public Game",
       "publicGameDesc": "This game can be seen and joined by anyone",
-      "membersListUpdated": "Members list has been updated",
+      "membersListUpdated": "Invitation list has been updated",
       "errorLaunchingMaps": "Error launching maps",
       "noPlayersThisList": "No players for this list yet.",
       "gameNotOrganized": "There’s no game organized for this day. Return to the game details to create one.",
@@ -1408,7 +1408,8 @@
     "CREATE_GAROUP": "Create a Private Group",
     "CREATE_GAME": "Create a Game",
     "EXPLORE_FREINDS": "Find New Friends",
-    "RECORD_GAME_RESULTS": "Record Game Results"
+    "RECORD_GAME_RESULTS": "Record Game Results",
+    "MY_PROFILE": "My Profile"
   },
   "Affirmatives": {
     "YES": "yes",
@@ -1483,7 +1484,7 @@
     "minimumPlayersRequired": "Minimum 4 players required",
     "removePlayer": "Remove a Player",
     "failedToCompleteRecordGame": "Failed to complete record game match",
-    "gameIsNotOrganized": "This game has not been organized by the organizer yet. You cannot view matches at this time."
+    "gameIsNotOrganized": "The organizer has not created matches yet."
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

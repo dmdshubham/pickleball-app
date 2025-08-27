@@ -342,7 +342,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
 
   const hasAllRequiredFields = () => {
     return (
-      eventName &&
+      eventName?.trim() &&
       selectedDate &&
       selectedStartTime &&
       selectedTimezoneId &&
@@ -572,15 +572,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
 
   const handleRepeatValueChange = async (val: string) => {
     if (val !== 'Never' && !isSubscribed) {
-      const didSubscribe = await triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
-        onAlreadySubscribed: () => {
-          setRepeatValue(val);
-        },
-        onClose: () => {
-          setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
-        },
-      });
+      setTimeout(async () => {
+        const didSubscribe = await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
+          onAlreadySubscribed: () => {
+            setRepeatValue(val);
+          },
+          onClose: () => {
+            setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
+          },
+        });
+      }, Timeout.timeout200);
     } else {
       setRepeatValue(val);
     }
@@ -594,33 +596,29 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
     // Admins can go up to 24
     if (userData?.role_permissions?.PBGO_ADMIN) {
       if (parseInt(val) > CountInt.count24) {
-        setTimeout(async () => {
-          await triggerPaywall({
-            offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-            onAlreadySubscribed: () => {
-              setMaxPlayer(val);
-            },
-            onClose: () => {
-              setMaxPlayer(CountString.count24);
-            },
-          });
-        }, Timeout.Timeout700);
+        await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+          onAlreadySubscribed: () => {
+            setMaxPlayer(val);
+          },
+          onClose: () => {
+            setMaxPlayer(CountString.count24);
+          },
+        });
       }
       return;
     } else {
       // Regular non-subscribed users can only go up to 6
       if (parseInt(val) > CountInt.count6) {
-        setTimeout(async () => {
-          await triggerPaywall({
-            offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-            onAlreadySubscribed: () => {
-              setMaxPlayer(val);
-            },
-            onClose: () => {
-              setMaxPlayer(CountString.count6);
-            },
-          });
-        }, Timeout.Timeout700);
+        await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+          onAlreadySubscribed: () => {
+            setMaxPlayer(val);
+          },
+          onClose: () => {
+            setMaxPlayer(CountString.count6);
+          },
+        });
       }
     }
   };
@@ -905,7 +903,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             <View style={[styles.inputContainerStyle, styles.marginTopLarge2]}>
               <Input
                 value={maxPlayer}
-                onChangeText={value => selectPlayerFun(value)}
+                onChangeText={value => selectPlayerFun(value.replace(/[^0-9]/g, ''))}
                 placeholder={'Labels.scramble.leaveBlankUnlimited'}
                 keyboardType={InputMode.numeric}
                 label={'Labels.scramble.maxPlayersOnList'}
@@ -988,6 +986,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                     setSelectedTime={setSelectedEndRepeatTime}
                     selectedTime={selectedEndRepeatTime}
                     dateInputStyle={styles.paddingHMedium1}
+                    minimumDate={new Date(selectedDate)}
                   />
                 </View>
               </>

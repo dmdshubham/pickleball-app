@@ -124,7 +124,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
     !!userData?.role_permissions?.PBGO_ADMIN;
 
   const { triggerPaywall, isSubscribed, isPaywallReady } = usePaywall();
-  
+
   const handleNavigationToAddCourt = () => {
     navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
   };
@@ -398,7 +398,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
                 <Pressable onPress={handleCheckBox}>
                   <Text
                     content={t('Labels.exploreScreen.ShowOnlyFavorites')}
-                    style={[globalStyles.header2, styles.marginLeft8]}
+                    style={[globalStyles.header2]}
                   />
                 </Pressable>
               )}

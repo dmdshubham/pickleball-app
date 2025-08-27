@@ -64,10 +64,10 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { ShowGlobalToast } from '@utils/toastProvider';
 import EmptyListComponent from '@screens/BracketBuilder/Invite/components/EmptyComponent';
 import { t } from 'i18next';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
+import globalStyles from '@styles/globalStyles';
 
 interface GameDetailsScheduleInfoProps {
   gameDetails: GetPickupGameTypes | null;
@@ -430,7 +430,7 @@ const GameDetailsScheduleInfo = ({
                           </View>
                         )}
                       </View>
-                      <View>
+                      <View style={globalStyles.flex1}>
                         <Text
                           lineHeight={Spacing.large3}
                           fontFamily={Fonts.workSansMedium}
@@ -442,6 +442,7 @@ const GameDetailsScheduleInfo = ({
                           ]
                             .filter(Boolean)
                             .join(' ')}
+                          style={styles.playerCardNameTextStyles}
                         />
                         {item.phone ? (
                           <Text

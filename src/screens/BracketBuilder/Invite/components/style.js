@@ -31,8 +31,13 @@ export const groupListStyles = StyleSheet.create({
     borderRadius: BorderRadius.large4,
     marginRight: Spacing.medium2,
   },
+  groupAvatar: {
+    width: Width.width48,
+    height: Height.height48,
+    borderRadius: BorderRadius.large4,
+    marginRight: Spacing.medium2,
+  },
   groupName: {
-    marginLeft: Spacing.small1,
     lineHeight: Spacing.large3,
   },
 });

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
 import { createStyles } from './styles';
 import { Labels } from '@constants/labels';
@@ -32,14 +32,16 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { SET_STATUS_NAVIGATOR } from '../../constants/screens';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { BracketBuilderEnum } from '@enums/ENUM';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '@redux/store';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@redux/store';
 import { setShowActionSheet } from '@redux/reducers/bottomTabActionSlice';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { recordGameFormats } from '../../data/DummyDataList';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Svg, { Path } from 'react-native-svg';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
+import User from '@assets/images/user';
+import { getStatusNameById } from '@utils/commonUtils';
 
 const CenterActionButtons = ({
   hideCenterActionButtons,
@@ -52,6 +54,18 @@ const CenterActionButtons = ({
   const dispatch = useDispatch<AppDispatch>();
   const tabHeight = Dimension.xLarge3;
   const { clearGroupInfo } = useCreateNewGroup();
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+  const status = useSelector(
+    (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
+  );
+
+  const [userStatus, setUserStatus] = useState<string>('');
+
+  useEffect(() => {
+    setUserStatus(getStatusNameById(status));
+  }, [status]);
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -122,6 +136,20 @@ const CenterActionButtons = ({
       navigate(screens.SELECT_FORMAT, {
         pickupGameOption: BracketBuilderEnum.RECORD_A_GAME,
         listFormatData: recordGameFormats,
+      });
+    }
+  };
+  const myProfile = () => {
+    hideCenterActionButtons();
+    if (isGuestLogin) {
+      showSignupModal();
+    } else {
+      navigate(screens.USER_PROFILE_NAVIGATOR, {
+        screen: screens.USER_PROFILE,
+        params: {
+          userId: userData?.uuid,
+          userStatus,
+        },
       });
     }
   };
@@ -223,6 +251,23 @@ const CenterActionButtons = ({
               recordGameResults();
               amplitudeTrackEvent(
                 `${t('ActionBottons.RECORD_GAME_RESULTS')} clicked`,
+                userProps,
+              );
+            }}
+          />
+          <ActionButtonCard
+            buttonText={'ActionBottons.MY_PROFILE'}
+            buttonIcon={
+              <User
+                height={IconSize.xlarge1}
+                width={IconSize.xlarge1}
+                color={theme.colors.background}
+              />
+            }
+            onButtonPress={() => {
+              myProfile();
+              amplitudeTrackEvent(
+                `${t('ActionBottons.MY_PROFILE')} clicked`,
                 userProps,
               );
             }}

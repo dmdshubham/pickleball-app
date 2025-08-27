@@ -20,6 +20,7 @@ import {
   ArrowCircleRight,
   ArrowRight,
   CalendarYellow,
+  CreateOrganizePLusIcon,
   InviteLinkIcon,
   PlusWhite,
   ShareIcon,
@@ -137,7 +138,7 @@ const GameDetails = () => {
   const route = useRoute<GameDetailsRouteProps>();
   const scrollViewRef = useRef<ScrollView>(null);
   const isGuestLogin = isGuestUser();
-  const isGuestTokenLogin = isGuestTokenUser()
+  const isGuestTokenLogin = isGuestTokenUser();
   const isFocused = useIsFocused();
   const {
     dispatch,
@@ -861,7 +862,7 @@ const GameDetails = () => {
                     <View>
                       <View style={GameInfoStyles.rowContainer}>
                         <Text
-                          fontSize={rw(FontSizes.fontMedium2)}
+                          fontSize={FontSizes.fontMedium3}
                           fontFamily={Fonts.workSansSemiBold}
                           content={pickupGameInfo?.name ?? ''}
                           lineHeight={Spacing.large3}
@@ -869,10 +870,10 @@ const GameDetails = () => {
                           numberOfLines={CountInt.count2}
                         />
                         <Text
-                          fontSize={rw(FontSizes.fontSmall4)}
+                          fontSize={FontSizes.fontSmall4}
                           fontFamily={Fonts.workSansMedium}
                           content={isPublicOrPrivate}
-                          lineHeight={Spacing.large3}
+                          lineHeight={Spacing.large2}
                           color={theme.colors.primary}
                         />
                       </View>
@@ -1047,7 +1048,7 @@ const GameDetails = () => {
                       <View style={GameInfoStyles.organizePlayTextWrapper}>
                         <Text
                           fontFamily={Fonts.workSansMedium}
-                          fontSize={rw(FontSizes.fontSmall5)}
+                          fontSize={FontSizes.fontMedium1}
                           lineHeight={Spacing.large3}
                           content={
                             isAdminOrganizer && isGameCreated
@@ -1057,7 +1058,7 @@ const GameDetails = () => {
                         />
                         <Text
                           fontFamily={Fonts.interRegular}
-                          fontSize={rw(FontSizes.fontSmall3)}
+                          fontSize={FontSizes.fontSmall4}
                           lineHeight={Spacing.large2}
                           content={
                             isAdminOrganizer && isGameCreated
@@ -1068,11 +1069,7 @@ const GameDetails = () => {
                         />
                       </View>
                       {isAdminOrganizer && isGameCreated ? (
-                        <PluCircleIcon
-                          width={IconSize.iconSize30}
-                          height={IconSize.iconSize30}
-                          color={theme.colors.primary}
-                        />
+                        <CreateOrganizePLusIcon />
                       ) : (
                         <View style={GameInfoStyles.rightArrowBackground}>
                           <ArrowRight />
