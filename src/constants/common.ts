@@ -1018,6 +1018,7 @@ export const CountString = {
   count5: '5',
   count6: '6',
   count24: '24',
+  count72: '72',
 };
 
 export const OpenEmailLink = {

@@ -444,12 +444,14 @@ const GameDetailsScheduleInfo = ({
                             .join(' ')}
                           style={styles.playerCardNameTextStyles}
                         />
-                        <Text
-                          lineHeight={Spacing.large2}
-                          fontFamily={Fonts.workSansRegular}
-                          fontSize={FontSizes.fontSmall4}
-                          content={item.phone}
-                        />
+                        {item.phone ? (
+                          <Text
+                            lineHeight={Spacing.large2}
+                            fontFamily={Fonts.workSansRegular}
+                            fontSize={FontSizes.fontSmall4}
+                            content={item.phone}
+                          />
+                        ) : null}
                         <Text
                           lineHeight={Spacing.large2}
                           fontFamily={Fonts.workSansRegular}
@@ -462,7 +464,7 @@ const GameDetailsScheduleInfo = ({
                           fontSize={FontSizes.fontSmall4}
                           content={`D: ${!item?.rating_doubles ? 'NR' : item?.rating_doubles} S: ${!item?.rating_singles ? 'NR' : item?.rating_singles} SS: ${!item?.rating_skinny_singles ? 'NR' : item?.rating_skinny_singles}`}
                         />
-                        {item?.source && (
+                        {item?.source && isAdminOrganizer && (
                           <Text
                             content={
                               item?.source === 'phone'

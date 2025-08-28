@@ -43,6 +43,7 @@ import { Buttons, Labels } from '@constants/labels';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { GAME_INVITE_PLAYER } from '@constants/screens';
 import { getGetInvitedList } from './ManageInvites/hooks/getGetInvitedList';
+import { getGetGroupsList } from './ManageInvites/hooks/getGetGroupsList';
 
 const InviteFriendsGroupContact = () => {
   const { t } = useTranslation();
@@ -82,6 +83,13 @@ const InviteFriendsGroupContact = () => {
   const { generateTinyUrl, shareUrl } = useTinyUrl();
 
   const { totalCount: totalCountInvite } = getGetInvitedList();
+  const { totalCount: totalCountGroups } = getGetGroupsList();
+  const [totalSelectedCount, setTotalSelectedCount] = useState(0);
+
+  useEffect(() => {
+    setTotalSelectedCount(totalCountInvite + totalCountGroups);
+  }, [totalCountInvite, totalCountGroups]);
+
   const {
     joinGameStatus,
     loading: inviteLoading,
@@ -97,6 +105,7 @@ const InviteFriendsGroupContact = () => {
       }
     }, [joinGameStatus]),
   );
+
   useEffect(() => {
     setSelectedTab(initialTab);
   }, [initialTab]);
@@ -163,7 +172,7 @@ const InviteFriendsGroupContact = () => {
         id: CountInt.count1,
         label: inviteLoading
           ? InviteTabs.Selected
-          : `${InviteTabs.Selected} (${totalCountInvite || CountInt.count0})`,
+          : `${InviteTabs.Selected} (${totalSelectedCount || CountInt.count0})`,
         route: InviteTabs.Selected,
       },
       {
@@ -188,7 +197,7 @@ const InviteFriendsGroupContact = () => {
         route: InviteTabs.PrivateGroups,
       },
     ]);
-  }, [totalCountInvite, inviteLoading]);
+  }, [totalSelectedCount, inviteLoading]);
 
   return (
     <CommonSafeAreaView>

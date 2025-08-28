@@ -138,8 +138,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: Percentages.percent80,
     },
     avatar: {
-      width: Width.width32,
-      height: Height.height32,
+      width: Width.width48,
+      height: Height.height48,
       borderRadius: BorderRadius.large4,
       marginRight: Spacing.medium2,
     },
@@ -167,7 +167,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     continueButton: {
       height: rh(Spacing.large2),
-      marginBottom: rh(Spacing.medium3),
+      marginBottom: rh(Spacing.medium4),
     },
     moreOptions: {
       borderRadius: Spacing.medium4,

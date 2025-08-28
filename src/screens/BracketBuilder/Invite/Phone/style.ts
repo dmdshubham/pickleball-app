@@ -24,6 +24,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     container: {
       flex: Spacing.xSmall1,
       paddingRight: Spacing.medium3,
+      paddingBottom: Spacing.large4,
     },
     searchContainer: {
       paddingHorizontal: Spacing.medium4,
@@ -155,7 +156,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     continueButton: {
       height: rh(Spacing.large2),
-      marginBottom: rh(Spacing.medium3),
+      marginBottom: rh(Spacing.medium4),
     },
     limitedContactsHint: {
       width: Percentages.percent92,

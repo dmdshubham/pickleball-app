@@ -12,7 +12,7 @@ import {
   Width,
 } from '@constants/common';
 import { t } from 'i18next';
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import {
   GestureHandlerRootView,
@@ -36,6 +36,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { createStyles } from '@screens/EventsTourney/styles';
 import { fixUserDuprRating } from '@utils/commonUtils';
 import PaginationFooter from '@components/PaginationFooter';
+import { useFocusEffect } from '@react-navigation/native';
 
 const PAGE_LIMIT = CountInt.count10;
 const InviteList: React.FC<InviteListProps> = ({
@@ -58,6 +59,11 @@ const InviteList: React.FC<InviteListProps> = ({
   const [filteredIvitedList, setFilteredInvitedList] =
     React.useState<InvitedListUserProps[]>(invitedList);
 
+  useFocusEffect(
+    useCallback(() => {
+      setFilteredInvitedList(invitedList);
+    }, [invitedList]),
+  );
   useEffect(() => {
     if (searchText?.length > Length.length0) {
       const filteredData = invitedList.filter(item => {
