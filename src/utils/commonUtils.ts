@@ -1177,28 +1177,10 @@ export const getUserAddress = (userData: any) => {
 };
 
 export const getUserCountyAddress = (userData: any) => {
-  var completeAddress = '';
-  if (userData) {
-    const {
-      city = '',
-      state = '',
-      country = '',
-    } = userData;
-    if (city) {
-      completeAddress += city;
-    }
-    if (state) {
-      completeAddress += completeAddress
-        ? `, ${state}`
-        : state;
-    }
-    if (country) {
-      completeAddress += completeAddress
-        ? ` ${country}`
-        : country;
-    }
-  }
-  return completeAddress;
+  if (!userData) return '';
+  const { city = '', state = '', country = '' } = userData;
+  const parts = [city, state, country].filter(Boolean);
+  return parts.join(', ');
 };
 
 export const getTimeWithCurrentTimeZone = (timeUtc: string) => {
