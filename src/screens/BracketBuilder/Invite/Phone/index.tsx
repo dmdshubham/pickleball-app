@@ -15,6 +15,7 @@ import {
   Durations,
   FlexDirection,
   Length,
+  Opacity,
   Percentages,
   Timeout,
   ToastEnumType,
@@ -49,6 +50,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { goBack } from '@utils/navUtils';
 import { CountryCodeListProps } from '@types/common';
 import { useAuth } from '@redux/hooks/useAuth';
+import { areArraysEqual } from '@utils/commonUtils';
 
 const PAGE_LIMIT = CountInt.count60;
 const InvitePhone: React.FC<InviteProps> = ({
@@ -62,6 +64,9 @@ const InvitePhone: React.FC<InviteProps> = ({
   const [selectedContacts, setSelectedContacts] = useState<ContactListType[]>(
     [],
   );
+  const [originalInvitedContacts, setOriginalInvitedContacts] = useState<
+    ContactListType[]
+  >([]);
   const [selectedCountry, setSelectedCountry] =
     useState<CountryCodeListProps | null>(null);
   const { loading } = useUpdateContacts();
@@ -72,6 +77,7 @@ const InvitePhone: React.FC<InviteProps> = ({
   const [listChecked, setListChecked] = useState(false);
   const styles = createStyles(theme);
   const [searchText, setSearchText] = useState<string>('');
+  const [isDisabled, setIsDisabled] = useState(true);
 
   const {
     invitedList,
@@ -282,6 +288,8 @@ const InvitePhone: React.FC<InviteProps> = ({
     ) {
       const phoneInvites =
         invitedList?.filter(item => item?.source === 'phone') || [];
+      const originalInvited: ContactListType[] = [];
+
       phoneInvites?.forEach(item => {
         const newSelContact = contacts?.filter(
           contact =>
@@ -289,12 +297,40 @@ const InvitePhone: React.FC<InviteProps> = ({
             item?.user?.phone === contact?.contact_phone,
         );
         if (newSelContact?.length > Length.length0) {
-          handleCheckBoxToggle(newSelContact[Length.length0]);
+          const contact = newSelContact[Length.length0];
+          originalInvited.push(contact);
+          handleCheckBoxToggle(contact);
         }
       });
+
+      setOriginalInvitedContacts(originalInvited);
       setListChecked(true);
     }
   }, [invitedList, contacts]);
+
+  // Helper function to compare contact arrays
+  const areContactsEqual = (
+    contacts1: ContactListType[],
+    contacts2: ContactListType[],
+  ) => {
+    if (contacts1.length !== contacts2.length) return false;
+
+    const getContactKey = (contact: ContactListType) =>
+      contact.contact_email || contact.contact_phone;
+
+    const keys1 = contacts1.map(getContactKey).sort();
+    const keys2 = contacts2.map(getContactKey).sort();
+
+    return areArraysEqual(keys1, keys2);
+  };
+
+  useEffect(() => {
+    if (areContactsEqual(originalInvitedContacts, selectedContacts)) {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [originalInvitedContacts, selectedContacts]);
 
   const handleContinue = () => {
     if (selectedContacts?.length === CountInt.count0) {
@@ -451,10 +487,14 @@ const InvitePhone: React.FC<InviteProps> = ({
             <Button
               width={Percentages.hundred}
               title={Buttons.SAVE}
-              style={styles.continueButton}
+              style={[
+                styles.continueButton,
+                isDisabled && { opacity: Opacity.opacity5 },
+              ]}
               role={ButtonRole.primary}
               onPress={handleContinue}
               titleStyle={styles.textColor}
+              disabled={isDisabled}
             />
           </View>
         </>
