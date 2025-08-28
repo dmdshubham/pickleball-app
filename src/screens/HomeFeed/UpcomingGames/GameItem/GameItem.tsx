@@ -108,22 +108,20 @@ const GameItem: React.FC<GameItemProps> = ({
         />
         {location_description || locationString ? (
           <View style={globalStyles.divider} />
-        ) : null}
-        {location_description && (
-          <Text
-            numberOfLines={CountInt.count1}
-            content={location_description}
-            fontSize={FontSizes.fontSmall4}
-            fontFamily={Fonts.interRegular}
-          />
+        ) : (
+          <View style={styles.devider} />
         )}
-        {locationString && (
-          <Text
-            style={styles.info}
-            content={locationString}
-            numberOfLines={CountInt.count1}
-          />
-        )}
+        <Text
+          numberOfLines={CountInt.count1}
+          content={location_description ?? ''}
+          fontSize={FontSizes.fontSmall4}
+          fontFamily={Fonts.interRegular}
+        />
+        <Text
+          style={styles.info}
+          content={locationString ?? ''}
+          numberOfLines={CountInt.count1}
+        />
       </View>
     </Pressable>
   );

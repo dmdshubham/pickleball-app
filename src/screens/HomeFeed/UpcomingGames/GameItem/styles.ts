@@ -23,6 +23,10 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.interRegular,
     marginTop: Spacing.small2,
   },
+  devider: {
+    height: Spacing.small2,
+    marginVertical: Spacing.small4,
+  },
   dateContainer: {
     marginTop: Spacing.small3,
   },
