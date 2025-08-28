@@ -156,7 +156,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     continueButton: {
       height: rh(Spacing.large2),
-      marginBottom: rh(Spacing.medium3),
+      marginBottom: rh(Spacing.medium4),
     },
     limitedContactsHint: {
       width: Percentages.percent92,
