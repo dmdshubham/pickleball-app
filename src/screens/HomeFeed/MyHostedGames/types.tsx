@@ -14,4 +14,5 @@ export interface itemProps {
   format_id?: number;
   category_id?: number;
   is_private?: boolean;
+  timezone_id?: number;
 }

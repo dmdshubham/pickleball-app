@@ -12,7 +12,7 @@ import {
 import { styles } from './styles';
 import { BracketFormatEnum } from '@enums/ENUM';
 import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
-import { getTimeWithCurrentTimeZone, getUserAddress } from '@utils/commonUtils';
+import { convertUTCtoTimezone, getTimeWithCurrentTimeZone, getUserAddress } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import {
   BRACKET_PICKUP_PICKLEBALL,
@@ -23,6 +23,7 @@ import Text from '@components/Text';
 import { GameItemProps } from '../types';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 
 export const getGameIcon = (
   gameType: string,
@@ -60,11 +61,27 @@ const GameItem: React.FC<GameItemProps> = ({
   category_id,
   past_game_days,
   game_format_id,
+  timezone_id
 }) => {
   const locationString = getUserAddress(location_details);
   const { theme } = useTheme();
 
   const globalStyles = commonStyles(theme);
+  const { lookupTimezone } = useLookupTimezones();
+
+  const convertTimezone = (timezoneId: number, time: string) => {
+    if (timezoneId == CountInt.count0) {
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
+    }
+    const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
+    if (!timezone) {
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
+    }
+    const formatedTime = convertUTCtoTimezone(timezone, time);
+    return formatedTime;
+  };
 
   const onPressGameCard = () => {
     if (category_id === CountInt.count3) {
@@ -99,11 +116,7 @@ const GameItem: React.FC<GameItemProps> = ({
         />
         <Text
           style={[styles.info, styles.dateContainer]}
-          content={
-            upcoming_game_days?.[0]?.start_time
-              ? getTimeWithCurrentTimeZone(upcoming_game_days[0].start_time)
-              : null
-          }
+          content={convertTimezone(timezone_id, upcoming_game_days[0]?.start_time)}
           numberOfLines={CountInt.count1}
         />
         {location_description || locationString ? (
