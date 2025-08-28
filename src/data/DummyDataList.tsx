@@ -2426,6 +2426,7 @@ export const gameInviteTabs = [
   { id: 6, label: 'Private Groups', route: 'Private Groups' },
 ];
 
+// This is for hours 1 - 72 
 export const hoursData = Array.from({ length: 72 }, (_, i) => {
   const hour = i + 1;
   return {
@@ -2434,7 +2435,21 @@ export const hoursData = Array.from({ length: 72 }, (_, i) => {
   };
 });
 
+// This is for hours 0 - 72 
+export const threeDayHoursDropdown = Array.from({ length: 73 }, (_, i) => { 
+  const hour = i;
+  return {
+    label: `${hour} hours`,
+    value: `${hour}`,
+  };
+});
+
 export const minutesData = [0, 15, 30, 45].map(min => ({
+  label: `${min} minutes`,
+  value: `${min}`,
+}));
+
+export const zeroMinutesData = [0].map(min => ({
   label: `${min} minutes`,
   value: `${min}`,
 }));

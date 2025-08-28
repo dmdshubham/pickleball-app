@@ -6,7 +6,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     flatlistStyle: {
       gap: Spacing.medium4,
-      paddingBottom:Spacing.spacing100
     },
     header: {
       marginHorizontal: Spacing.large3,

@@ -8,6 +8,7 @@ import Text from '@components/Text';
 import {
   ButtonRole,
   CountInt,
+  CountString,
   Fonts,
   FontSizes,
   Opacity,
@@ -18,7 +19,7 @@ import { t } from 'i18next';
 import { useRoute } from '@react-navigation/native';
 import { Labels } from '@constants/labels';
 import CustomeDropDown from '@components/CustomeDropDown';
-import { hoursData, minutesData } from '../../../data/DummyDataList';
+import { threeDayHoursDropdown, minutesData, zeroMinutesData } from '../../../data/DummyDataList';
 import { useEffect, useState } from 'react';
 import BlueInfoIcon from '@assets/images/blueInfoIcon';
 import { PencilCircleIcon } from '@assets/images';
@@ -65,7 +66,8 @@ const GameTierEdit = () => {
     setSelectedHour(hours.toString());
     setSelectedMinute(minutes.toString());
   }, [selectedTime]);
-
+  const disabledButton = !selectedHour || !selectedMinute || (selectedHour === '0' && selectedMinute === '0');
+  
   const handleContinue = () => {
     if (!selectedHour || !selectedMinute) {
       return;
@@ -87,6 +89,17 @@ const GameTierEdit = () => {
       goBack();
     }
   }, [timeInviteData]);
+
+  const onHourChange = (hour: string) => {
+    setSelectedHour(hour)
+    if(hour === CountString.count72){
+      setSelectedMinute(CountString.count0)
+    }
+  }
+
+  const onMinuteChange = (min: string) => {
+      setSelectedMinute(min)
+  }
 
   return (
     <CommonSafeAreaView>
@@ -126,9 +139,9 @@ const GameTierEdit = () => {
               />
 
               <CustomeDropDown
-                data={hoursData}
+                data={threeDayHoursDropdown}
                 value={selectedHour}
-                setValue={setSelectedHour}
+                setValue={onHourChange}
                 placeholder={t('Labels.setStatus.Select')}
                 dropDownStyle={[styles.boxDropdown]}
                 placeholderStyle={styles.placeholderStyle}
@@ -143,9 +156,9 @@ const GameTierEdit = () => {
                 style={styles.marginBottomMedium1}
               />
               <CustomeDropDown
-                data={minutesData}
+                data={selectedHour === CountString.count72 ? zeroMinutesData : minutesData}
                 value={selectedMinute}
-                setValue={setSelectedMinute}
+                setValue={onMinuteChange}
                 placeholder={t('Labels.setStatus.Select')}
                 dropDownStyle={[styles.boxDropdown]}
                 placeholderStyle={styles.placeholderStyle}
@@ -159,9 +172,9 @@ const GameTierEdit = () => {
         <Button
           activeOpacity={Opacity.opacity7}
           width={Percentages.hundred}
-          onPress={handleContinue} // TODO: Implement API functionality later
-          role={ButtonRole.primary}
-          disabled={!selectedHour || !selectedMinute}
+          onPress={handleContinue}
+          role={disabledButton ? ButtonRole.default : ButtonRole.primary}
+          disabled={disabledButton}
           title="Buttons.SAVE"
           titleStyle={styles.buttonText}
         />
