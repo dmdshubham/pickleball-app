@@ -12,7 +12,7 @@ import {
   Width,
 } from '@constants/common';
 import { t } from 'i18next';
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import {
   GestureHandlerRootView,
@@ -54,6 +54,28 @@ const InviteList: React.FC<InviteListProps> = ({
 
   const EventTourneyStyles = createStyles(theme);
   const onEndReachedCalledDuringMomentum = useRef(false);
+
+  const [filteredIvitedList, setFilteredInvitedList] =
+    React.useState<InvitedListUserProps[]>(invitedList);
+
+  useEffect(() => {
+    if (searchText?.length > Length.length0) {
+      const filteredData = invitedList.filter(item => {
+        const fullName =
+          `${item.user?.first_name} ${item.user?.last_name}`.toLowerCase();
+        const email = item.user?.email?.toLowerCase() || '';
+        const phone = item.user?.phone?.toLowerCase() || '';
+        return (
+          fullName.includes(searchText.toLowerCase()) ||
+          email.includes(searchText.toLowerCase()) ||
+          phone.includes(searchText.toLowerCase())
+        );
+      });
+      setFilteredInvitedList(filteredData);
+    } else {
+      setFilteredInvitedList(invitedList);
+    }
+  }, [searchText]);
 
   const handleThreeDotPress = (uuid: string) => {
     swipeableRefs.current[uuid]?.openRight();
@@ -222,8 +244,8 @@ const InviteList: React.FC<InviteListProps> = ({
         )}
       </View>
       <FlatList
-        data={invitedList}
-        extraData={invitedList}
+        data={filteredIvitedList}
+        extraData={filteredIvitedList}
         contentContainerStyle={{ paddingBottom: Spacing.xLarge2 }}
         keyExtractor={item => `${item?.user?.uuid}`}
         renderItem={renderInviteItem}

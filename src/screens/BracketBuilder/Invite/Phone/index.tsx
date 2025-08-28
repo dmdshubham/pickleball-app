@@ -1,4 +1,3 @@
-
 /* eslint-disable complexity */
 /* eslint-disable indent */
 
@@ -8,7 +7,6 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Button from '@components/Button';
 import CommonAlertModal from '@components/CommonAlertModal';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import Text from '@components/Text';
 import {
   ButtonRole,
   Color,
@@ -21,7 +19,7 @@ import {
   Timeout,
   ToastEnumType,
 } from '@constants/common';
-import { Buttons, Labels } from '@constants/labels';
+import { Buttons } from '@constants/labels';
 import { isiOS } from '@constants/platform';
 import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 import useUpdateContacts from '@redux/hooks/useUpdateContacts';
@@ -52,6 +50,7 @@ import { goBack } from '@utils/navUtils';
 import { CountryCodeListProps } from '@types/common';
 import { useAuth } from '@redux/hooks/useAuth';
 
+const PAGE_LIMIT = CountInt.count60;
 const InvitePhone: React.FC<InviteProps> = ({
   userId,
   gameId,
@@ -70,15 +69,27 @@ const InvitePhone: React.FC<InviteProps> = ({
   const [showContactPermissionAlert, setShowContactPermissionAlert] =
     useState(false);
   const [isLimitedContacts, setIsLimitedContacts] = useState(false);
+  const [listChecked, setListChecked] = useState(false);
   const styles = createStyles(theme);
   const [searchText, setSearchText] = useState<string>('');
 
-  const { inviteManually, isLoading: loadingInviteManually } =
-    getGetInvitedList();
+  const {
+    invitedList,
+    loadInvited,
+    inviteManually,
+    isLoading: loadingInviteManually,
+  } = getGetInvitedList();
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
 
   useEffect(() => {
     checkAndRequestPermission();
+    const params = {
+      page: CountInt.count1,
+      limit: PAGE_LIMIT,
+      id: tierId,
+      gameId: gameId,
+    };
+    loadInvited(params);
   }, []);
 
   useEffect(() => {
@@ -262,6 +273,28 @@ const InvitePhone: React.FC<InviteProps> = ({
       .toLowerCase()
       .localeCompare((b.last_name || '').toLowerCase()),
   );
+
+  useEffect(() => {
+    if (
+      invitedList?.length > Length.length0 &&
+      contacts?.length > Length.length0 &&
+      !listChecked
+    ) {
+      const phoneInvites =
+        invitedList?.filter(item => item?.source === 'phone') || [];
+      phoneInvites?.forEach(item => {
+        const newSelContact = contacts?.filter(
+          contact =>
+            item?.user?.email === contact?.contact_email ||
+            item?.user?.phone === contact?.contact_phone,
+        );
+        if (newSelContact?.length > Length.length0) {
+          handleCheckBoxToggle(newSelContact[Length.length0]);
+        }
+      });
+      setListChecked(true);
+    }
+  }, [invitedList, contacts]);
 
   const handleContinue = () => {
     if (selectedContacts?.length === CountInt.count0) {

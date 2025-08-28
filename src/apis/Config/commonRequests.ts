@@ -13,6 +13,7 @@ import {
   Timeout,
   ToastEnumType,
 } from '@constants/common';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 export type RequestFunction = (
   url: string,
   data?: any,
@@ -59,7 +60,7 @@ const handleRequest = async (
     }
     count += CountInt.count1;
     if (apiError === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
-      count == CountInt.count1
+      count === CountInt.count1
         ? ShowGlobalToast(
             errorMessage.INCORRECT_PASSWORD,
             ToastEnumType.error,
@@ -68,7 +69,7 @@ const handleRequest = async (
           )
         : null;
     } else if (error?.error === ErrorKey.INVALID_INPUT) {
-      count == CountInt.count1
+      count === CountInt.count1
         ? ShowGlobalToast(
             API_ERROR_RESPONSE.INVALID_INPUT_MESSAGE,
             ToastEnumType.error,
@@ -80,17 +81,23 @@ const handleRequest = async (
       let toastErrorMesssage = apiError;
       if (apiError === API_ERROR_RESPONSE.TOKEN_REQUIRED) {
         toastErrorMesssage = API_ERROR_RESPONSE.PLEASE_LOGIN;
+        count === CountInt.count1
+          ? setTimeout(() => {
+              ShowGlobalSignUpModal();
+            }, Timeout.timeout100)
+          : null;
+      } else {
+        count === CountInt.count1
+          ? setTimeout(() => {
+              ShowGlobalToast(
+                toastErrorMesssage,
+                ToastEnumType.error,
+                TimeInSeconds.TIME_1000,
+                ToastEnumType.modal,
+              );
+            }, Timeout.timeout100)
+          : null;
       }
-      count == CountInt.count1
-        ? setTimeout(() => {
-            ShowGlobalToast(
-              toastErrorMesssage,
-              ToastEnumType.error,
-              TimeInSeconds.TIME_1000,
-              ToastEnumType.modal,
-            );
-          }, Timeout.timeout100)
-        : null;
     } else {
       count === CountInt.count1 ? handleError(error) : null;
     }
