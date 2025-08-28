@@ -66,7 +66,7 @@ const GameTierEdit = () => {
     setSelectedHour(hours.toString());
     setSelectedMinute(minutes.toString());
   }, [selectedTime]);
-  const disabledButton = !selectedHour || !selectedMinute || (selectedHour === '0' && selectedMinute === '0');
+  const disabledButton = !selectedHour || !selectedMinute || (selectedHour === CountString.count0 && selectedMinute === CountString.count0);
   
   const handleContinue = () => {
     if (!selectedHour || !selectedMinute) {
