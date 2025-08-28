@@ -31,6 +31,7 @@ const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
       isPrivate={item?.is_private}
       format_id={item?.format_id ?? CountInt.count0}
       category_id={item?.category_id ?? CountInt.count0}
+      timezone_id={item?.timezone_id}
     />
   );
 
