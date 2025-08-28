@@ -85,6 +85,7 @@ const MyScheduleScreen = () => {
   const tabbarHeight = useBottomTabBarHeight();
   const hasScrolled = useRef(false);
   const isDetailsOpen = useRef(false);
+  const isMounted = useRef(false);
   const today = new Date();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
@@ -95,6 +96,7 @@ const MyScheduleScreen = () => {
 
   useFocusEffect(
     useCallback(() => {
+      isMounted.current = true;
       if (isDetailsOpen.current) {
         isDetailsOpen.current = false;
       }
@@ -105,6 +107,7 @@ const MyScheduleScreen = () => {
         loadMore();
       }
       return () => {
+        isMounted.current = false;
         if (hasScrolled.current && !isDetailsOpen.current) {
           clearScheduleData();
           hasScrolled.current = false;
@@ -324,13 +327,15 @@ const MyScheduleScreen = () => {
 
   const scrollToTarget = (sectionIndex: number, itemIndex: number) => {
     setTimeout(() => {
-      listRef?.current?.scrollToLocation({
-        sectionIndex,
-        itemIndex,
-        animated: true,
-        viewOffset: ITEM_HEIGHT - SECTION_HEADER_HEIGHT,
-        viewPosition: COUNT_ZERO,
-      });
+      if (isMounted.current) {
+        listRef?.current?.scrollToLocation({
+          sectionIndex,
+          itemIndex,
+          animated: true,
+          viewOffset: ITEM_HEIGHT - SECTION_HEADER_HEIGHT,
+          viewPosition: COUNT_ZERO,
+        });
+      }
       hasScrolled.current = true;
     }, Timeout.timeoutHalfSec);
   };
