@@ -108,4 +108,5 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       borderTopWidth: BorderWidth.extraSmall,
       borderLeftWidth: BorderWidth.extraSmall,
     },
+    cameraWrapperStyle: { justifyContent: Alignment.center }
   });
