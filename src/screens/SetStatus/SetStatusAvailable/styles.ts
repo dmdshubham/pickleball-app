@@ -24,11 +24,14 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       paddingBottom: Spacing.xxxxLarge3,
     },
     bottomSpace: {
-      height: Dimension.xxxLarge1,
+      height: Dimension.dimension120,
       backgroundColor: theme.colors.background,
       position: Position.absolute,
-      bottom: Dimension.xxSmall3,
+      bottom: Dimension.xxxxSmall1,
       width: Percentages.percent110,
+    },
+    bottom34: {
+      marginBottom: Spacing.xLarge4,
     },
     viewContainer: {
       marginTop: Spacing.large3,
