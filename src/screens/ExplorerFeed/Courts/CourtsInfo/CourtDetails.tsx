@@ -243,6 +243,7 @@ const CourtDetail = ({
       'Address Copied!',
       ToastEnumType.success,
       Timeout.timeout3Sec,
+      ToastEnumType.modal,
     );
   };
 
