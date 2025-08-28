@@ -282,6 +282,7 @@ const RecordGame = () => {
         />
       </View>
       <CustomBottomSheet
+        showBlurBackground
         containerStyle={styles.locationBottomSheet}
         onClose={() => setShowLocations(false)}
         visible={showLocations}>

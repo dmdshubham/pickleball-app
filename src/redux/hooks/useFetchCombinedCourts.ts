@@ -8,14 +8,15 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 
 export const useFetchCombinedCourts = () => {
   const [courtsData, setCourtsData] = useState({ locations: [] });
-  const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [page, setPage] = useState(1);
-  const [hasMoreData, setHasMoreData] = useState(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [loadingMore, setLoadingMore] = useState<boolean>(false);
+  const [page, setPage] = useState<number>(1);
+  const [hasMoreData, setHasMoreData] = useState<boolean>(false);
   const { lat, long, county, loading: locationLoading } = useLocation();
 
   const { userData } = useGetUserDetails();
-  const { willing_to_travel_miles = MapRadius } = userData || {};
+  const willing_to_travel_miles =
+    userData?.willing_to_travel_miles ?? MapRadius;
 
   const fetchCourtsData = async (currentPage: number) => {
     if (!lat || !long || !county) {
