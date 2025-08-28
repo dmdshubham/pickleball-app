@@ -1222,7 +1222,7 @@
       "minimumTwoPlayerRequired": "Each pool must have at least 2 players for this game.",
       "minimumFourPlayerRequired": "Each pool must have at least 4 players for this game.",
       "noGroupToShowYet": "No private groups available yet",
-      "noContactToShowYet": "No contacts found. To see your contacts, please grant access.",
+      "noContactToShowYet": "Access to your contacts has not been granted.",
       "noSelectedToShowYet": "There is no selected players",
       "noFriendsToShowYet": "No friends here just yet",
       "invite": "Invite",
