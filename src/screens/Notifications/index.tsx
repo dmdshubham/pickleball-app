@@ -372,9 +372,11 @@ const Notifications = () => {
         title={'Labels.homeFeed.DeleteNotification'}
         alertFor={'Buttons.YES'}
         followUser={() => {
-          dispatch(deleteNotification(selectedId));
           setIsDeleteAlertShow(false);
-          setSelectedId(null);
+          setTimeout(() => {
+            dispatch(deleteNotification(selectedId));
+            setSelectedId(null);
+          }, 500);
         }}
       />
     </CommonSafeAreaView>
