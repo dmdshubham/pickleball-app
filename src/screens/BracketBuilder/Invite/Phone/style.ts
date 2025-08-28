@@ -24,6 +24,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     container: {
       flex: Spacing.xSmall1,
       paddingRight: Spacing.medium3,
+      paddingBottom: Spacing.large4,
     },
     searchContainer: {
       paddingHorizontal: Spacing.medium4,

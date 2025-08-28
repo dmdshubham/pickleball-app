@@ -48,6 +48,7 @@ const ManageInvites = () => {
     totalCount: totalCountInvite,
     loadInvited,
     clearInvitedData,
+    isLoading: isInviteLoading,
   } = getGetInvitedList();
   const {
     totalCount: totalCountGroups,
@@ -80,6 +81,7 @@ const ManageInvites = () => {
     loading: isLoading,
   } = useGetPickupGameDetails();
   const dispatch = useDispatch();
+
   useEffect(() => {
     getPickupGameData(route?.params?.gameId);
   }, []);
@@ -195,8 +197,11 @@ const ManageInvites = () => {
   };
   return (
     <CommonSafeAreaView>
-      {inviteLoading && (
-        <ActivityIndicatorComponent withModal={true} visible={inviteLoading} />
+      {isInviteLoading && (
+        <ActivityIndicatorComponent
+          withModal={true}
+          visible={isInviteLoading}
+        />
       )}
       <KeyboardAvoidingView
         style={globalStyles.flex1}

@@ -26,7 +26,7 @@ const GroupList: React.FC<GroupListProps> = ({
     <View style={groupListStyles.container}>
       <View style={groupListStyles.groupContainer}>
         <Image source={GroupImage} style={groupListStyles.groupAvatar} />
-        <View>
+        <Pressable onPress={onToggle}>
           <Text
             content={groupName}
             fontSize={FontSizes.fontMedium1}
@@ -40,13 +40,15 @@ const GroupList: React.FC<GroupListProps> = ({
             fontFamily={Fonts.interRegular}
             style={groupListStyles.groupName}
           />
-        </View>
+        </Pressable>
       </View>
       {isShowCheck && (
         <View style={{ width: Percentages.percent10 }}>
-          <Pressable onPress={onToggle} disabled={disabled}>
-            <RNCheckBox intialState={checked} value={checked} />
-          </Pressable>
+          <RNCheckBox
+            intialState={checked}
+            value={checked}
+            callBack={onToggle}
+          />
         </View>
       )}
     </View>
