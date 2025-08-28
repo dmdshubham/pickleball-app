@@ -27,6 +27,7 @@ import Header from '@components/Header';
 import { finalVersion } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { useConnection } from '@sendbird/uikit-react-native';
 
 const MyAccount = () => {
   const { t } = useTranslation();
@@ -34,13 +35,14 @@ const MyAccount = () => {
   const [logoutModalVisible, setLogoutModalVisible] = useState<boolean>(false);
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const { disconnect } = useConnection();
 
   const menuList = [
     { image: <User color={theme.colors.primary} />, label: 'Labels.myAccount.yourProfile' },
     { image: <Settings color={theme.colors.primary} />, label: 'Labels.myAccount.account' },
     { image: <Frame color={theme.colors.primary} />, label: 'Labels.myAccount.subscription' },
     { image: <PrivacyPolicy color={theme.colors.primary} />, label: 'Labels.myAccount.privacyPolicy' },
-    { image: <TermAndCondition color={theme.colors.primary} />, label: 'Labels.myAccount.termAndConditions',},
+    { image: <TermAndCondition color={theme.colors.primary} />, label: 'Labels.myAccount.termAndConditions', },
     { image: <TermAndCondition color={theme.colors.primary} />, label: 'Labels.myAccount.DMCA' },
     { image: <HelpAndSupport color={theme.colors.primary} />, label: 'Labels.myAccount.help&Support' },
     { image: <Logout color={theme.colors.primary} />, label: 'Labels.myAccount.logout' },
@@ -112,6 +114,7 @@ const MyAccount = () => {
 
   const handleLogOut = () => {
     setLogoutModalVisible(false);
+    disconnect();
     logoutUser();
   };
 
@@ -126,15 +129,15 @@ const MyAccount = () => {
         title={t('Buttons.BACK')}
         disabledHeaderRight={false}
       />
-      <Text content={'Settings'} style={styles.headerStyle}/>
+      <Text content={'Settings'} style={styles.headerStyle} />
 
       <View style={styles.pageContainer}>
         <FlatList
           contentContainerStyle={styles.listContent}
           data={menuList}
-          renderItem={({ item }) => 
+          renderItem={({ item }) =>
             <MenuList
-              item={item} 
+              item={item}
               handleItemClick={handleItemClick}
             />
           }

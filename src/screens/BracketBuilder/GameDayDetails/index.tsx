@@ -17,6 +17,7 @@ import {
   Color,
   CountInt,
   DateFormat,
+  Dimension,
   Fonts,
   FontSizes,
   Opacity,
@@ -129,6 +130,30 @@ const GameDayDetails = () => {
     <View style={gameDayInfoStyles.itemSeparator} />
   );
 
+  const GameStatusComponent = ({
+    status = '',
+    backgroundColor = '',
+  }: {
+    status: string;
+    backgroundColor: string;
+  }) => (
+    <View
+      style={[
+        gameDayInfoStyles.statusTextStyle,
+        {
+          backgroundColor: backgroundColor,
+        },
+      ]}>
+      <Text
+        content={status}
+        fontFamily={Fonts.workSansMedium}
+        fontSize={FontSizes.fontSmall4}
+        lineHeight={Spacing.large2}
+        color={theme.colors.background}
+      />
+    </View>
+  );
+
   const _HandleGameDayPress = (gameDayId: string) => {
     if (routeFrom === screens.PICKUP_CREATED_GAMES) {
       navigate(screens.PICKUP_CREATED_GAMES, {
@@ -148,14 +173,29 @@ const GameDayDetails = () => {
     }
   };
 
-  const getStatusIcon = (status: string) => {
+  const getStatusText = (status: string) => {
     switch (status) {
       case BracketBuilderEnum.PLAYING:
-        return <GameDayPlayingIcon />;
+        return (
+          <GameStatusComponent
+            status="Labels.setStatus.playing"
+            backgroundColor={Color.deepGreen}
+          />
+        );
       case BracketBuilderEnum.NOT_PLAYING:
-        return <GameNotPlayingIcon />;
+        return (
+          <GameStatusComponent
+            status="Labels.setStatus.NotPlaying"
+            backgroundColor={Color.gameStatusRed}
+          />
+        );
       case BracketBuilderEnum.WAITING:
-        return <GameDayWaitingIcon />;
+        return (
+          <GameStatusComponent
+            status="Labels.setStatus.Waiting"
+            backgroundColor={Color.gameStatusOrange}
+          />
+        );
       default:
         break;
     }
@@ -227,10 +267,23 @@ const GameDayDetails = () => {
                       fontSize={FontSizes.fontMedium1}
                       style={gameDayInfoStyles.gameDayTimeTextStyle}
                     />
-                    {getStatusIcon(item?.user_status)}
+                    {getStatusText(item?.user_status)}
                   </View>
                 </TouchableOpacity>
               );
+            }}
+            getItemLayout={(_, index) => ({
+              length: Dimension.medium4,
+              offset: Dimension.medium4 * index,
+              index,
+            })}
+            onScrollToIndexFailed={info => {
+              // Scroll to the closest possible offset
+              sectionListRef.current?.scrollToLocation({
+                sectionIndex: info.highestMeasuredFrameIndex ?? CountInt.count0,
+                itemIndex: CountInt.count0,
+                animated: false,
+              });
             }}
           />
         )}

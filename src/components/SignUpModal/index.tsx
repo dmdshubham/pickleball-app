@@ -48,12 +48,12 @@ const SignUpModal = ({ handleClose, handleSignUp }: SignUpModalListProps) => {
               fontSize={FontSizes.fontMedium1}
               style={styles.subHead}
             />
-              <Button
-                onPress={onPressSignup}
-                title={'Buttons.CONTINUE'}
-                role={ButtonRole.primary}
-                color={theme.colors.textActive}
-              />
+            <Button
+              onPress={onPressSignup}
+              title={'Buttons.CONTINUE'}
+              role={ButtonRole.primary}
+              color={theme.colors.textActive}
+            />
           </View>
         </View>
       </View>

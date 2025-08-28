@@ -112,7 +112,7 @@ import {
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 import DuprIcon from '@assets/images/duprIcon';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
-import { isGuestUser } from '@utils/authRoles';
+import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { ShowGlobalToast } from '@utils/toastProvider';
 
@@ -137,6 +137,7 @@ const GameDetails = () => {
   const route = useRoute<GameDetailsRouteProps>();
   const scrollViewRef = useRef<ScrollView>(null);
   const isGuestLogin = isGuestUser();
+  const isGuestTokenLogin = isGuestTokenUser()
   const isFocused = useIsFocused();
   const {
     dispatch,
@@ -497,7 +498,7 @@ const GameDetails = () => {
   ]);
   const _handleUpdateRequestStatus = useCallback(
     (status: string) => {
-      if (isGuestLogin) {
+      if (isGuestLogin && !isGuestTokenLogin) {
         ShowGlobalSignUpModal();
         return;
       }
@@ -877,10 +878,10 @@ const GameDetails = () => {
                       </View>
                       {pickupGameData?.location_details?.court_name && (
                         <Text
-                          fontSize={rw(FontSizes.fontSmall5)}
+                          fontSize={FontSizes.fontSmall4}
                           fontFamily={Fonts.interRegular}
                           content={`${pickupGameData?.location_details?.court_name}`}
-                          lineHeight={Spacing.large3}
+                          lineHeight={Spacing.large2}
                           style={GameInfoStyles.locationNameText}
                         />
                       )}

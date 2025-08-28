@@ -1,6 +1,7 @@
 import {
     Alignment,
     BorderRadius,
+    Color,
     FlexDirection,
     Fonts,
     FontSizes,
@@ -75,5 +76,17 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
             fontFamily: Fonts.interRegular,
             fontSize: FontSizes.fontMedium1,
             marginLeft: Spacing.large2,
+          },
+          details: {
+            color: theme.colors.textActive,
+            fontSize: FontSizes.fontSmall4,
+            fontFamily: Fonts.interRegular,
+            lineHeight: Height.height20,
+          },
+          ratings: {
+            color: Color.aquaMarine1,
+            fontSize: Spacing.medium3,
+            fontFamily: Fonts.interRegular,
+            lineHeight: Spacing.large3,
           },
     });

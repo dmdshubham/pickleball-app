@@ -4,14 +4,29 @@ import { styles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useLocationPermission from '@hooks/useLocationPermission';
-import { calculateRadiusInMeter, getCurrentPosition, getStatusNameById } from '@utils/commonUtils';
+import {
+  calculateRadiusInMeter,
+  getCurrentPosition,
+  getStatusNameById,
+} from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
 import { EVENTS_TOURNEY } from '@constants/screens';
 import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
-import { Affirmatives, AuthRoles, BracketBuilderEnum, PaddleCards } from '@enums/ENUM';
+import {
+  Affirmatives,
+  AuthRoles,
+  BracketBuilderEnum,
+  PaddleCards,
+} from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { CountInt, HomeAdZoneId, Keys, pickupGameViewType, Timeout } from '@constants/common';
+import {
+  CountInt,
+  HomeAdZoneId,
+  Keys,
+  pickupGameViewType,
+  Timeout,
+} from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -30,7 +45,7 @@ import * as screens from '@constants/screens';
 import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
 import { Labels } from '@constants/labels';
-import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
+import { getUserRole, isGuestTokenUser, isGuestUser, useUserRole } from '@utils/authRoles';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { useGameFilters } from '@redux/hooks/useGameFilters';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
@@ -61,7 +76,7 @@ const NearbyTab = () => {
 
   useFetchLocation({ setLocation });
   const isGuestLogin = isGuestUser();
-
+  const isGuestTokenLogin = isGuestTokenUser();
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
   const { getPickupUpcomingGameData, loading } = useUpcomingGame();
 
@@ -81,15 +96,15 @@ const NearbyTab = () => {
     (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
   );
   const { userData } = useSelector(
-      (state: RootState) => state?.reducer?.getUserDetails,
-    );
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
   const [userStatus, setUserStatus] = useState<string>('');
   const userProps = useUserTrackingProps();
   const role = useUserRole();
 
   useFocusEffect(
     useCallback(() => {
-      if (!isGuestLogin) {
+      if (!isGuestLogin || isGuestTokenLogin) {
         getPickupUpcomingGameData(pickupParams);
       }
       if (location) {
@@ -109,10 +124,9 @@ const NearbyTab = () => {
     ]),
   );
 
-
-    useEffect(() => {
-      setUserStatus(getStatusNameById(status));
-    }, [status]);
+  useEffect(() => {
+    setUserStatus(getStatusNameById(status));
+  }, [status]);
 
   const { hasPermission } = useLocationPermission();
 
@@ -223,27 +237,24 @@ const NearbyTab = () => {
   const handleOnPress = item => {
     switch (item?.heading) {
       case PaddleCards.GAMES:
-        navigate(screens.GAME_FEED);
-        setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, {
+        navigate(screens.GAME_FEED, {
+          screen: screens.EXPLORE_FEED,
+          params: {
             tabName: Labels.exploreScreen.Games,
-          });
-        }, Timeout.timeout0);
-
+          },
+        });
         break;
 
-      case PaddleCards.COURTS: {
-        navigate(screens.GAME_FEED);
-        setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, {
+      case PaddleCards.COURTS:
+        navigate(screens.GAME_FEED, {
+          screen: screens.EXPLORE_FEED,
+          params: {
             tabName: Labels.exploreScreen.CourtAndClub,
-          });
-        }, Timeout.timeout0);
-
+          },
+        });
         break;
-      }
       case PaddleCards.GAME:
-        if (isGuestLogin) {
+        if (isGuestLogin && !isGuestTokenLogin) {
           setShowGuestModal(true);
           return;
         }
@@ -253,68 +264,66 @@ const NearbyTab = () => {
         navigate(EVENTS_TOURNEY);
         break;
       case PaddleCards.LOOKING:
-        navigate(screens.GAME_FEED);
-        setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, {
+        navigate(screens.GAME_FEED, {
+          screen: screens.EXPLORE_FEED,
+          params: {
             tabName: Labels.exploreScreen.LookingToPlay,
-          });
-        }, Timeout.timeout0);
+          },
+        });
         break;
-      case PaddleCards.CLUBS: {
-        navigate(screens.GAME_FEED);
-        setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, {
+      case PaddleCards.CLUBS:
+        navigate(screens.GAME_FEED, {
+          screen: screens.EXPLORE_FEED,
+          params: {
             tabName: Labels.exploreScreen.CourtAndClub,
-          });
-        }, Timeout.timeout0);
-
+          },
+        });
         break;
-      }
       default:
         break;
     }
   };
 
   const _handleBellPress = () => {
-      if (checkSetStatus()) {
-        setShowGuestModal(true);
-      } else {
-        navigate(screen.NOTIFICATIONS);
-        amplitudeTrackEvent(amplitudeEvents.NOTIFICATIONS_CLICK, userProps, {
-          screenName: screen.NOTIFICATIONS,
-          status: status,
-        });
-      }
-    };
-  
-    const _handleChatPress = () => {
-      if (checkSetStatus()) {
-        setShowGuestModal(true);
-      } else {
-        navigate(screen.MESSAGE_FEED);
-      }
-    };
+    if (checkSetStatus()) {
+      setShowGuestModal(true);
+    } else {
+      navigate(screen.NOTIFICATIONS);
+      amplitudeTrackEvent(amplitudeEvents.NOTIFICATIONS_CLICK, userProps, {
+        screenName: screen.NOTIFICATIONS,
+        status: status,
+      });
+    }
+  };
 
-    const checkSetStatus = () => {
-        return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
-      };
+  const _handleChatPress = () => {
+    if (checkSetStatus()) {
+      setShowGuestModal(true);
+    } else {
+      navigate(screen.MESSAGE_FEED);
+    }
+  };
 
-      const navigateMyAccount = () => {
-          if (checkSetStatus()) {
-            setShowGuestModal(true);
-          } else {
-            navigate(screen.USER_PROFILE_NAVIGATOR, {
-              screen: screen.USER_PROFILE,
-              params: {
-                userId: userData?.uuid,
-                userStatus,
-              },
-            });
-          }
-          amplitudeTrackEvent(amplitudeEvents.USER_PROFILE, userProps, {
-            screenName: screen.USER_PROFILE,
-          });
-        };
+  const checkSetStatus = () => {
+    return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
+  };
+
+  const navigateMyAccount = () => {
+    if (checkSetStatus()) {
+      setShowGuestModal(true);
+    } else {
+      navigate(screen.USER_PROFILE_NAVIGATOR, {
+        screen: screen.USER_PROFILE,
+        params: {
+          userId: userData?.uuid,
+          userStatus,
+        },
+      });
+    }
+    amplitudeTrackEvent(amplitudeEvents.USER_PROFILE, userProps, {
+      screenName: screen.USER_PROFILE,
+    });
+  };
 
   return (
     <ScrollView style={styles.container}>
@@ -322,20 +331,23 @@ const NearbyTab = () => {
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : (
         <>
-         <TopBar
-              title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
-              bellIconPress={_handleBellPress}
-              availabilityText={userStatus}
-              navigateToMyAccount={navigateMyAccount}
-              imageUrl={userData?.profile_image}
-              handleChatPress={_handleChatPress}
-            />
+          <TopBar
+            title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
+            bellIconPress={_handleBellPress}
+            availabilityText={userStatus}
+            navigateToMyAccount={navigateMyAccount}
+            imageUrl={userData?.profile_image}
+            handleChatPress={_handleChatPress}
+          />
           <FreeGameView />
           <GameList />
           <View style={globalStyles.marginTop16} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
           {!isSubscribed && !isGuestLogin ? <AdvertiseView /> : null}
-          <AdView imageStyle={globalStyles.homeBannerAd} zoneId={HomeAdZoneId} />
+          <AdView
+            imageStyle={globalStyles.homeBannerAd}
+            zoneId={HomeAdZoneId}
+          />
 
           {/* <GameCarousel /> */}
           {showGuestModal ? (

@@ -89,8 +89,10 @@ const InviteGroups: React.FC<InviteProps> = ({
           : [...selectedGroups],
         gameId: gameId,
       };
+      setSearchText('');
       dispatch(inviteMembers(params));
     } else {
+      setSearchText('');
       ShowGlobalToast(
         'Labels.brackets.selectPlayer',
         ToastEnumType.info,
