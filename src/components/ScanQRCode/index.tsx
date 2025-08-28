@@ -116,7 +116,7 @@ const ScanQRCodeComponent = ({
         {device === null || !hasPermission || !canRenderCamera ? null : (
           <View style={scanQRStyles.scannerContainer}>
             <View style={[scanQRStyles.scannerContainer, { flex: Flex.flex0 }]}>
-              <View>
+              <View style={scanQRStyles.cameraWrapperStyle}>
                 <Camera
                   style={scanQRStyles.scanCameraStyle}
                   codeScanner={codeScanner}
