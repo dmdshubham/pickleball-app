@@ -133,6 +133,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     centerText: {
       margin: 'auto',
+      textAlign: Alignment.center,
     },
     enableBtnContainer: {
       paddingHorizontal: rw(Spacing.medium4),
