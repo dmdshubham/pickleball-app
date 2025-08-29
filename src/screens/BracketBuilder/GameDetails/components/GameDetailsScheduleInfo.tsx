@@ -268,8 +268,9 @@ const GameDetailsScheduleInfo = ({
     drag: SharedValue<number>,
     item: any,
   ) => {
-    const showEditIcon = item?.source || currentUser?.userId === item.uuid;
-    const showChatIcon = !showEditIcon;
+    const showEditIcon =
+      item?.source || currentUser?.userId === item.uuid || isAdminOrganizer;
+    const showChatIcon = !(item?.source || currentUser?.userId === item.uuid);
     const styleAnimation = useAnimatedStyle(() => {
       return {
         transform: [
