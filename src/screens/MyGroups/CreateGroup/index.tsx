@@ -116,6 +116,7 @@ const CreateGroup = () => {
             placeholder={'Labels.chatFeed.EnterName'}
             label={t('Labels.newGroup.GroupName')}
             error={groupError}
+            maxLength={CountInt.count50}
           />
         </KeyboardAvoidView>
       </View>

@@ -51,8 +51,8 @@ import { isGuestUser } from '@utils/authRoles';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
-const SCROLL_LIMIT = CountInt.count20;
-const MAX_SCROLL_LIMIT = CountInt.count20;
+const SCROLL_LIMIT = CountInt.count50;
+const MAX_SCROLL_LIMIT = CountInt.count50;
 const WINDOW_SIZE = CountInt.count24;
 const SCROLL_EVENT_THROTTLE = CountInt.count16;
 const COUNT_ZERO = CountInt.count0;
@@ -189,7 +189,8 @@ const MyScheduleScreen = () => {
   }, [data]);
 
   const onPressItem = () => {
-    isDetailsOpen.current = true;
+    // commented for now due to game details page is opend from another stack and we need to refresh list each time
+    // isDetailsOpen.current = true;
   };
 
   function renderScheduleItem({ item }: { item: Game }) {
@@ -332,8 +333,6 @@ const MyScheduleScreen = () => {
           sectionIndex,
           itemIndex,
           animated: true,
-          viewOffset: ITEM_HEIGHT - SECTION_HEADER_HEIGHT,
-          viewPosition: COUNT_ZERO,
         });
       }
       hasScrolled.current = true;
