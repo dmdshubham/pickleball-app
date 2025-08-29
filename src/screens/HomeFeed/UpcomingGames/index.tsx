@@ -37,12 +37,10 @@ const GameList: React.FC = () => {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.contentContainer}
         ListEmptyComponent={
-          loading ? null : (
-            <NoGameComponent
-              noDataText="Labels.homeFeed.NoScheduledGames"
-              noDataIcon={<NoScheduledGame />}
-            />
-          )
+          <NoGameComponent
+            noDataText="Labels.homeFeed.NoScheduledGames"
+            noDataIcon={<NoScheduledGame />}
+          />
         }
         renderItem={({ item, index }) => <GameItem {...item} />}
         keyExtractor={(item, index) => index.toString()}
