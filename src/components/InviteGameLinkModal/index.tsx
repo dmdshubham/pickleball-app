@@ -90,7 +90,9 @@ const InviteGameLinkModal = ({
       const formatTime = getTimeWithCurrentTimeZone(time);
       return formatTime;
     }
-    const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
+    const timezone = Array.isArray(lookupTimezone)
+      ? lookupTimezone?.find(tz => tz.id == timezoneId)
+      : null;
     if (!timezone) {
       const formatTime = getTimeWithCurrentTimeZone(time);
       return formatTime;
