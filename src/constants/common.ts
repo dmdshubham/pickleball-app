@@ -123,7 +123,7 @@ export enum Color {
   lightGreen = '#DAEAE3',
   lightRed = '#F5DDDA',
   gameStatusRed = '#D92D20',
-  gameStatusOrange = '#EF6820'
+  gameStatusOrange = '#EF6820',
 }
 
 export enum POSITION {
@@ -997,6 +997,7 @@ export const CountInt = {
   count25: 25,
   count28: 28,
   count48: 48,
+  count50: 50,
   count60: 60,
   count80: 80,
   count91: 91,
