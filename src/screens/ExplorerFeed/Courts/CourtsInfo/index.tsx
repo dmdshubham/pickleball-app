@@ -231,7 +231,7 @@ const CourtsInfo = () => {
         }
         onPressRightText={handleShare}
         otherElement={
-          (isEditEnable || hasUnlimitedAccess) && (
+          (!isGuestLogin && (isEditEnable || hasUnlimitedAccess)) && (
             <View style={[styles.editCourtIcon, styles.iconBg]}>
               <CourtEdit colors={theme.colors.textInActive} />
             </View>
