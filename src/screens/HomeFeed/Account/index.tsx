@@ -76,7 +76,7 @@ const Account = () => {
     if (buttonName === 'Labels.myAccount.OK') {
       setDeleteAccountAlertVisible(false);
       clearDataAfterDeleteAccount();
-      userData?.uuid && unsubscribeFromInterest(userData.uuid)
+      userData?.uuid && unsubscribeFromInterest(userData.uuid);
       logoutUser();
       disconnect();
       navigate(LOGIN_WELCOME);

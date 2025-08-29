@@ -123,7 +123,7 @@ export enum Color {
   lightGreen = '#DAEAE3',
   lightRed = '#F5DDDA',
   gameStatusRed = '#D92D20',
-  gameStatusOrange = '#EF6820'
+  gameStatusOrange = '#EF6820',
 }
 
 export enum POSITION {
@@ -783,6 +783,7 @@ export enum SliceNames {
   saveNotification = 'saveNotification',
   deleteNotification = 'deleteNotification',
   readNotification = 'readNotification',
+  getUnreadNotification = 'getUnreadNotification',
 }
 
 export enum GameType {

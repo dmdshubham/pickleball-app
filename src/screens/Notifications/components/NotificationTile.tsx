@@ -220,48 +220,70 @@ const NotificationTile = ({
             }, 100);
           }}
           style={styles.NotificationTextWrapper}>
-          <Text
-            content={getTitle(type)}
-            fontFamily={Fonts.interRegular}
-            lineHeight={Spacing.large2}
-            fontSize={FontSizes.fontSmall4}
-            color={Color.lightBlack}
-            style={styles.notificationTitleTextStyle}
-            links={[
-              {
-                text: 'Labels.notification.updatedLocation',
-                onPress: {},
-                style: {
-                  fontFamily: Fonts.workSansMedium,
-                  color: Color.lightBlack,
+          <View>
+            <Text
+              content={getTitle(type)}
+              fontFamily={Fonts.interRegular}
+              lineHeight={Spacing.large2}
+              fontSize={FontSizes.fontSmall4}
+              color={Color.lightBlack}
+              style={styles.notificationTitleTextStyle}
+              links={[
+                {
+                  text: 'Labels.notification.updatedLocation',
+                  onPress: () => {
+                    getType();
+                    setTimeout(() => {
+                      onPressNotification();
+                    }, 100);
+                  },
+                  style: {
+                    fontFamily: Fonts.workSansMedium,
+                    color: Color.lightBlack,
+                  },
                 },
-              },
-              {
-                text: 'Labels.notification.reminder',
-                onPress: {},
-                style: {
-                  fontFamily: Fonts.workSansMedium,
-                  color: Color.lightBlack,
+                {
+                  text: 'Labels.notification.reminder',
+                  onPress: () => {
+                    getType();
+                    setTimeout(() => {
+                      onPressNotification();
+                    }, 100);
+                  },
+                  style: {
+                    fontFamily: Fonts.workSansMedium,
+                    color: Color.lightBlack,
+                  },
                 },
-              },
-              {
-                text: 'Friend request',
-                onPress: {},
-                style: {
-                  fontFamily: Fonts.workSansMedium,
-                  color: Color.lightBlack,
+                {
+                  text: 'Friend request',
+                  onPress: () => {
+                    getType();
+                    setTimeout(() => {
+                      onPressNotification();
+                    }, 100);
+                  },
+                  style: {
+                    fontFamily: Fonts.workSansMedium,
+                    color: Color.lightBlack,
+                  },
                 },
-              },
-              {
-                text: userName,
-                onPress: {},
-                style: {
-                  fontFamily: Fonts.workSansMedium,
-                  color: Color.lightBlack,
+                {
+                  text: userName,
+                  onPress: () => {
+                    getType();
+                    setTimeout(() => {
+                      onPressNotification();
+                    }, 100);
+                  },
+                  style: {
+                    fontFamily: Fonts.workSansMedium,
+                    color: Color.lightBlack,
+                  },
                 },
-              },
-            ]}
-          />
+              ]}
+            />
+          </View>
           {type === NotificationTypes.FRIEND_INVITATION_NOTIFICATION && (
             <>
               <Text

@@ -106,6 +106,7 @@ import generateMyProfileLinkSlice from '@screens/UserProfile/reducers/generateMy
 import saveNotificationSlice from '@screens/Notifications/reducers/saveNotificationSlice';
 import deleteNotificationSlice from '@screens/Notifications/reducers/deleteNotificationSlice';
 import readNotificationSlice from '@screens/Notifications/reducers/readNotificationSlice';
+import getUnreadNotificationSlice from '@screens/Notifications/reducers/getUnreadNotificationSlice';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -213,6 +214,7 @@ const appReducer = combineReducers({
   saveNotificationSlice: saveNotificationSlice,
   deleteNotificationSlice: deleteNotificationSlice,
   readNotificationSlice: readNotificationSlice,
+  getUnreadNotificationSlice: getUnreadNotificationSlice,
 });
 
 const rootReducer = (state, action) => {
