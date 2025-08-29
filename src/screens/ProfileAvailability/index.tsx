@@ -37,6 +37,7 @@ const ProfileAvailability = ({
   } = useSaveAvailableTime();
   const { availableData, getData, loading } = useGetAvailableTime();
   const [isFormValid, setIsFormValid] = useState<boolean>(true);
+  const [isRemoved, setIsRemoved] = useState<boolean>(false);
 
   const userProps = useUserTrackingProps();
 
@@ -187,6 +188,7 @@ const ProfileAvailability = ({
   };
 
   const removeTimeSlot = (day: string, slotIndex: number, time) => {
+    setIsRemoved(true);
     const updatedDays = days.map(item => {
       if (item.day === day) {
         return {
@@ -318,7 +320,9 @@ const ProfileAvailability = ({
         />
         <View style={styles.bottomSpace}>
           <OnboardingFooter
-            role={isFormValid ? ButtonRole.primary : ButtonRole.default}
+            role={
+              isFormValid || isRemoved ? ButtonRole.primary : ButtonRole.default
+            }
             onBackPress={() => {
               fromAddAvailability ? handleClose && handleClose() : goBack();
             }}
