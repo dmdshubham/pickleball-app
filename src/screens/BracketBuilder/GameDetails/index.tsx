@@ -190,19 +190,6 @@ const GameDetails = () => {
   const { theme } = useTheme();
   const GameInfoStyles = createGameInfoStyles(theme);
 
-  const pastGameDays = pickupGameData?.past_game_days
-    ? [...pickupGameData.past_game_days].reverse()
-    : [];
-  const allGameDays = pickupGameData
-    ? [...pastGameDays, ...pickupGameData.upcoming_game_days]
-    : [];
-
-  const pickupGameInfo: GetPickupGameTypes | null = get(
-    pickupGameData,
-    'pickup_game',
-    null,
-  );
-
   useEffect(() => {
     if (gameDayId && gameId && isFocused) {
       setSelectedPlayerListTab(updateStatusApiEnum.playing);
@@ -226,7 +213,19 @@ const GameDetails = () => {
       );
     }
   }, [selectedPlayerListTab, isFocused, currentGameDay?.UUID]);
+  const pastGameDays = pickupGameData?.past_game_days
+    ? [...pickupGameData.past_game_days].reverse()
+    : [];
 
+  const allGameDays = pickupGameData
+    ? [...pastGameDays, ...pickupGameData.upcoming_game_days]
+    : [];
+
+  const pickupGameInfo: GetPickupGameTypes | null = get(
+    pickupGameData,
+    'pickup_game',
+    null,
+  );
   useEffect(() => {
     if (
       routeFrom === DeepLinkType.gameShare &&

@@ -230,7 +230,7 @@ const NotificationTile = ({
             links={[
               {
                 text: 'Labels.notification.updatedLocation',
-                onPress: {},
+                onPress: () => {},
                 style: {
                   fontFamily: Fonts.workSansMedium,
                   color: Color.lightBlack,
@@ -238,7 +238,7 @@ const NotificationTile = ({
               },
               {
                 text: 'Labels.notification.reminder',
-                onPress: {},
+                onPress: () => {},
                 style: {
                   fontFamily: Fonts.workSansMedium,
                   color: Color.lightBlack,
@@ -246,7 +246,7 @@ const NotificationTile = ({
               },
               {
                 text: 'Friend request',
-                onPress: {},
+                onPress: () => {},
                 style: {
                   fontFamily: Fonts.workSansMedium,
                   color: Color.lightBlack,
@@ -254,7 +254,7 @@ const NotificationTile = ({
               },
               {
                 text: userName,
-                onPress: {},
+                onPress: () => {},
                 style: {
                   fontFamily: Fonts.workSansMedium,
                   color: Color.lightBlack,
