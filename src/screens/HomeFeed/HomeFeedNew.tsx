@@ -56,6 +56,7 @@ import { useNetInfo } from '@react-native-community/netinfo';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { getNotification } from '@screens/Notifications/reducers/getNotificationSlice';
 import { unAuthUser } from '@redux/reducers/authRoles';
+import { getUnreadNotification } from '@screens/Notifications/reducers/getUnreadNotificationSlice';
 
 const HomeFeedNew = () => {
   const [userStatus, setUserStatus] = useState<string>('');
@@ -69,9 +70,10 @@ const HomeFeedNew = () => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
-  const { notificationData } = useSelector(
-    (state: RootState) => state.reducer.getNotificationSlice,
+  const { unreadNotificationData } = useSelector(
+    (state: RootState) => state.reducer.getUnreadNotificationSlice,
   );
+
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const EventTourneyStyles = createStylesEvent(theme);
@@ -125,7 +127,7 @@ const HomeFeedNew = () => {
         is_saved: false,
         status: 'unread',
       };
-      dispatch(getNotification(params));
+      dispatch(getUnreadNotification(params));
     };
 
     clearScheduleData();
@@ -313,7 +315,7 @@ const HomeFeedNew = () => {
             imageUrl={userData?.profile_image}
             handleChatPress={_handleChatPress}
             unReadNotification={
-              notificationData?.results?.up_notifications.length
+              unreadNotificationData?.results?.up_notifications.length
             }
           />
         )}

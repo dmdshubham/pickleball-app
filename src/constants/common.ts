@@ -783,6 +783,7 @@ export enum SliceNames {
   saveNotification = 'saveNotification',
   deleteNotification = 'deleteNotification',
   readNotification = 'readNotification',
+  getUnreadNotification = 'getUnreadNotification',
 }
 
 export enum GameType {
