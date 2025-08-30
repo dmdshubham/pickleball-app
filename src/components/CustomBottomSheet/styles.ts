@@ -32,6 +32,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       left: Spacing.xxSmall,
       bottom: Spacing.xxSmall,
       right: Spacing.xxSmall,
+      backgroundColor: Color.rgbaBlack,
     },
     gestureHandlerStyle: {
       flex: Flex.flex1,

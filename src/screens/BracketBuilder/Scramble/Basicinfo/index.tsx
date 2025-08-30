@@ -1028,15 +1028,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         visible={showLocations}>
         <View style={styles.listHeaderContainerStyle}>
           <Text
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontLarge2}
+            fontFamily={Fonts.workSansSemiBold}
+            fontSize={FontSizes.fontMedium3}
+            lineHeight={Spacing.large3}
             content={'Labels.brackets.selectLocation'}
           />
           <TouchableOpacity
             style={styles.popupHeaderCrossIcon}
             activeOpacity={Opacity.opacity7}
             onPress={() => setShowLocations(false)}>
-            <CrossIcon />
+            <CrossIcon color={theme.colors.contactListText} />
           </TouchableOpacity>
         </View>
         <View style={createAndPlayStyles.locationListContainer}>
