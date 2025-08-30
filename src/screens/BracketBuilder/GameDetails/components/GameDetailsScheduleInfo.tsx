@@ -331,6 +331,9 @@ const GameDetailsScheduleInfo = ({
     const ref = swipeableRef.current[index];
     if (ref) {
       ref.openRight();
+      setTimeout(() => {
+        ref.openRight();
+      }, Timeout.timeout100);
       openedRow.current = index; // track the currently opened row
     }
   };
