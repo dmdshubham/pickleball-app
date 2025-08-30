@@ -4,20 +4,20 @@ import {
   FlexDirection,
   Alignment,
   Dimension,
-  Color, BorderRadius, BorderWidth,
-  Percentages
+  Color,
+  BorderRadius,
+  BorderWidth,
+  Percentages,
+  Width,
+  Height,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
-  textStyle: {
-    marginLeft: Spacing.medium4,
-    width: Percentages.percent80
-  },
   listItemView: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
-    marginTop: Spacing.medium1
+    paddingVertical: Spacing.medium2,
   },
   checkButton: {
     height: Dimension.xxSmall3,
@@ -28,7 +28,33 @@ export const styles = StyleSheet.create({
   },
   listFirstItemView: {
     flexDirection: FlexDirection.row,
+    flex: Spacing.xSmall1,
+  },
+  locationTextWrapper: {
+    width: Percentages.percent80,
+    marginLeft: Spacing.medium4,
+  },
+  radioButtonOuter: {
+    width: Width.width24,
+    height: Height.height24,
+    borderRadius: 12,
+    borderWidth: BorderWidth.borderWidth2,
+    borderColor: '#666',
+    justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    flex: Spacing.xSmall1
+  },
+  radioButtonInner: {
+    width: Width.width10,
+    height: Height.height10,
+    borderRadius: BorderRadius.small3,
+    backgroundColor: Color.arcticLime,
+  },
+  radioButton: {
+    width: Width.width24,
+    height: Height.height24,
+    borderRadius: BorderRadius.extraLarge,
+    borderWidth: BorderWidth.small1,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
   },
 });

@@ -1,13 +1,15 @@
 import { View } from 'react-native';
 import { styles } from './styles';
-import {
-  FavouriteSelected,
-  LocBlack,
-  RadioSelected,
-  RadioUnseleted,
-} from '@assets/images';
+import { FavouriteSelected, LocBlack } from '@assets/images';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  Fonts,
+  FontSizes,
+  IconSize,
+  Spacing,
+} from '@constants/common';
 import { ListItemProps } from '../Types/types';
 import TouchableOpacity from '@components/Touchable';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -17,6 +19,9 @@ const ListItem = ({
   handleSelectCourt,
   selectedCourts,
 }: ListItemProps) => {
+  const isSelected = selectedCourts?.some(
+    court => court?.location_id === item?.location_id,
+  );
   const isFavorite = item?.flags?.includes('favorite');
   const { theme } = useTheme();
   return (
@@ -24,27 +29,53 @@ const ListItem = ({
       <View style={styles.listItemView}>
         <View style={styles.listFirstItemView}>
           {isFavorite ? (
-            <FavouriteSelected />
+            <FavouriteSelected
+              width={IconSize.iconSize48}
+              height={IconSize.iconSize48}
+            />
           ) : (
-            <LocBlack fill={Color.lightGrey} />
+            <LocBlack
+              width={IconSize.iconSize48}
+              height={IconSize.iconSize48}
+              fill={Color.lightGrey}
+            />
           )}
-          <Text
-            content={item?.court_name?.trim()}
-            fontFamily={Fonts.workSansSemiBold}
-            fontSize={FontSizes.fontMedium1}
-            style={styles.textStyle}
-          />
+          <View style={styles.locationTextWrapper}>
+            <Text
+              content={item?.court_name?.trim()}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              lineHeight={Spacing.large3}
+              numberOfLines={CountInt.count2}
+            />
+            <Text
+              content={`${item.city ? item.city + ', ' : ''}${[item.state_abbreviation, item.country_abbreviation].filter(Boolean).join(' ')}`}
+              fontFamily={Fonts.interRegular}
+              fontSize={FontSizes.fontSmall4}
+              lineHeight={Spacing.large2}
+            />
+          </View>
         </View>
-        {selectedCourts?.some(
-          court => court?.location_id === item?.location_id,
-        ) ? (
-          <RadioSelected
-            strokColor={theme.colors.background}
-            fillColor={theme.colors.primary}
-          />
-        ) : (
-          <RadioUnseleted fillColor={theme.colors.text} />
-        )}
+
+        <View
+          style={[
+            styles.radioButton,
+            {
+              borderColor: isSelected ? theme.colors.primary : Color.lightGrey,
+            },
+          ]}>
+          {isSelected && (
+            <View
+              style={[
+                styles.radioButtonInner,
+                {
+                  backgroundColor: theme.colors.primary,
+                  borderColor: Color.lightGrey,
+                },
+              ]}
+            />
+          )}
+        </View>
       </View>
     </TouchableOpacity>
   );

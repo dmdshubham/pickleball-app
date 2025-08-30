@@ -311,6 +311,7 @@ export enum IconSize {
   xlarge1 = 32,
   iconSize36 = 36,
   iconSize40 = 40,
+  iconSize48 = 48
 }
 
 export enum FlexDirection {
