@@ -12,6 +12,7 @@ export interface InviteListProps {
   tierId?: string | number;
   gameId?: string | number;
   deleteData?: any;
+  openRowRef: React.MutableRefObject<number | null>;
 }
 
 export interface GroupListProps {

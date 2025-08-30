@@ -37,7 +37,7 @@ const PAGE_LIMIT = CountInt.count10;
 const ManageInvites = () => {
   const route = useRoute();
   const swipeableRefs = useRef<{ [key: string]: any }>({});
-
+  const openedRowRefs = useRef<number | null>(null);
   const [searchText, setSearchText] = useState<string>('');
   const [chipsData, setChipsData] = useState(tierManageTabs);
   const [selectedTab, setSelectedTab] = useState(1);
@@ -175,6 +175,7 @@ const ManageInvites = () => {
             styles={styles}
             data={dummyManageInvites.results.invited_players}
             swipeableRefs={swipeableRefs}
+            openRowRef={openedRowRefs}
             theme={theme}
             heading={heading}
             tierId={tierId}
