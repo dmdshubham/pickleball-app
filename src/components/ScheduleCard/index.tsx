@@ -90,12 +90,13 @@ const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
               <PrivetGameIcon />
             </View>
           ) : null}
-          {checkIcon(
+          {/* remove the game icon for now because it's removed from my games list as well */}
+          {/* {checkIcon(
             item?.game_format_id,
             item?.category_id,
             item?.format_id ?? CountInt.count0,
             theme.colors.primary,
-          )}
+          )} */}
         </View>
       </View>
 

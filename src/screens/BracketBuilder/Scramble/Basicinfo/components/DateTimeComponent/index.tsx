@@ -153,7 +153,7 @@ const DateTimeComponent = ({
               style={styles.crossIconbutton}
               activeOpacity={Opacity.opacity7}
               onPress={() => setShowCalendar(false)}>
-              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+              <CrossIcon color={Color.white} height={Dimension.xSmall1} width={Dimension.xSmall1} />
             </TouchableOpacity>
             <TouchableWithoutFeedback accessible={false}>
               <View style={styles.calendarStyle}>

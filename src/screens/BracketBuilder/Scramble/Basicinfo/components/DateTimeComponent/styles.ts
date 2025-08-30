@@ -49,7 +49,6 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     calendarStyle: {
       borderRadius: BorderRadius.small4,
-      backgroundColor: Color.chineseBlack,
       padding: Spacing.small2,
       overflow: Overflow.HIDDEN,
     },
@@ -106,9 +105,9 @@ export const pickerDisabledStyles = StyleSheet.create({
 
 export const CalendarThemeStyle: CalendarProps['theme'] = {
   selectedDayBackgroundColor: Color.purpleBlue,
-  arrowColor: Color.white,
-  calendarBackground: Color.chineseBlack,
-  monthTextColor: Color.white,
+  arrowColor: Color.black,
+  calendarBackground: Color.white,
+  monthTextColor: Color.black,
   textMonthFontWeight: FontWeight.medium,
   contentStyle: {
     borderRadius: BorderRadius.medium2,
@@ -116,9 +115,9 @@ export const CalendarThemeStyle: CalendarProps['theme'] = {
   textDayStyle: {
     fontSize: rf(FontSizes.fontMedium1),
     fontWeight: FontWeight.medium,
-    color: Color.white,
+    color: Color.black,
   },
-  textDisabledColor: Color.dimGray,
-  textSectionTitleColor: Color.white,
+  textDisabledColor: Color.gray,
+  textSectionTitleColor: Color.lightGray,
   textDayHeaderFontWeight: FontWeight.medium,
 };

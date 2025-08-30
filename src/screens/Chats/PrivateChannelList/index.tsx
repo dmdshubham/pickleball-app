@@ -12,6 +12,7 @@ import {
   getChannelMetadata,
   getChannelName,
   getChannelProfileUrl,
+  getUserCountyAddress,
   leaveFromGroup,
 } from '@utils/commonUtils';
 import { GROUP_CHANNEL, PRIVATE_CHAT } from '@constants/screens';
@@ -153,14 +154,7 @@ const PrivateChannelList = () => {
                 channel={channel}
                 isPrivet={channel?._name == ChatEnum.PrivateChat}
                 channelName={privateChannelName}
-                address={
-                  privateChannelMetaData?.country &&
-                  privateChannelMetaData?.city +
-                    ' ' +
-                    privateChannelMetaData?.state +
-                    ', ' +
-                    privateChannelMetaData?.country
-                }
+                address={getUserCountyAddress(privateChannelMetaData)}
                 channelCoverUrl={privateChannelCover}
                 lastMessage={lastMessage}
                 unreadMessageCount={unreadMessageCount}
