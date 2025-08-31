@@ -1485,7 +1485,8 @@
     "minimumPlayersRequired": "Minimum 4 players required",
     "removePlayer": "Remove a Player",
     "failedToCompleteRecordGame": "Failed to complete record game match",
-    "gameIsNotOrganized": "The organizer has not created matches yet."
+    "gameIsNotOrganized": "The organizer has not created matches yet.",
+    "invalidQrScan": "This is not a valid Game Maker user QR code. Please scan a valid one."
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",
