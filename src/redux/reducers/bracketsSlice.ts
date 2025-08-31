@@ -63,8 +63,10 @@ export interface BracketInitialStateProps {
     gameDayId: string;
     inviteBy: string;
     inviterName: string;
-    isGameDayInvite: boolean
+    isGameDayInvite: boolean;
+    gameStartTime: string;
   } | null;
+  inviteLinkIndicator: boolean;
 }
 
 const bracketInitialState: BracketInitialStateProps = {
@@ -79,8 +81,10 @@ const bracketInitialState: BracketInitialStateProps = {
     gameId: '',
     inviteBy: '',
     inviterName: '',
-    isGameDayInvite: true
+    isGameDayInvite: true,
+    gameStartTime: '',
   },
+  inviteLinkIndicator: false,
 };
 
 export const postCreateMatchFromPools = createAsyncThunk(
@@ -624,6 +628,9 @@ const bracketsSlice = createSlice({
     setInvitedGameInfo: (state, action) => {
       state.inviteGameLinkInfo = action.payload;
     },
+    setShowInviteLinkIndicator: (state, action) => {
+      state.inviteLinkIndicator = action.payload;
+    },
   },
   extraReducers: builder => {
     builder.addCase(fetchRecordResultList.pending, state => {
@@ -645,5 +652,6 @@ export const {
   setShowInviteAcceptModal,
   setInvitedGameInfo,
   setShowGuestInviteModal,
+  setShowInviteLinkIndicator
 } = bracketsSlice.actions;
 export default bracketsSlice.reducer;

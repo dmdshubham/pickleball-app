@@ -52,6 +52,7 @@ import {
   setShowGuestInviteModal,
   setInvitedGameInfo,
 } from '@redux/reducers/bracketsSlice';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const RootStack = createStackNavigator();
 
@@ -66,8 +67,12 @@ const RootNavigator = () => {
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
   const dispatch = useDispatch<AppDispatch>();
-  const { showInviteAcceptModal, showGuestInviteModal, inviteGameLinkInfo } =
-    useSelector((state: RootState) => state.reducer.bracketGame);
+  const {
+    showInviteAcceptModal,
+    showGuestInviteModal,
+    inviteGameLinkInfo,
+    inviteLinkIndicator,
+  } = useSelector((state: RootState) => state.reducer.bracketGame);
   const [showAcceptLoading, setShowAcceptLoading] = useState<boolean>(false);
 
   // Background events (tap/dismiss)
@@ -217,7 +222,7 @@ const RootNavigator = () => {
                   isOrganizer: false,
                   gameDayId: inviteGameLinkInfo?.gameDayId,
                   routeFrom: BracketBuilderEnum.InviteCard,
-                  isGameDayInvite: inviteGameLinkInfo.isGameDayInvite
+                  isGameDayInvite: inviteGameLinkInfo.isGameDayInvite,
                 },
               });
             }, Timeout.timeout150);
@@ -241,6 +246,7 @@ const RootNavigator = () => {
         {renderScreensBasedOnRole(role)}
       </RootStack.Navigator>
       <NoInternet />
+      <ActivityIndicatorComponent withModal visible={inviteLinkIndicator} />
       <InviteGameLinkModal
         showBlurBackground
         disableOutsideClick

@@ -58,6 +58,8 @@ interface CommonAlertModalProps {
     gameId: string;
     inviteBy: string;
     inviterName: string;
+    isGameDayInvite: boolean;
+    gameStartTime: string;
   } | null;
   acceptLoading: boolean;
 }
@@ -195,13 +197,11 @@ const InviteGameLinkModal = ({
                         pickupGameData?.pickup_game?.timezone_id
                           ? convertTimezone(
                               pickupGameData?.pickup_game?.timezone_id,
-                              pickupGameData?.upcoming_game_days[
-                                CountInt.count0
-                              ]?.start_time,
+                              inviteGameLinkInfo?.gameStartTime ?? '',
                             )
-                          : moment(
-                              pickupGameData?.pickup_game?.date_time_start,
-                            ).format(DateFormat.ddd_MMM_DD_h_MM_A)
+                          : moment(inviteGameLinkInfo?.gameStartTime).format(
+                              DateFormat.ddd_MMM_DD_h_MM_A,
+                            )
                       }
                       style={{ marginLeft: Spacing.medium4 }}
                     />

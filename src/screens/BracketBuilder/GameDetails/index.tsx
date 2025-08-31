@@ -137,7 +137,7 @@ const GameDetails = () => {
   const route = useRoute<GameDetailsRouteProps>();
   const scrollViewRef = useRef<ScrollView>(null);
   const isGuestLogin = isGuestUser();
-  const isGuestTokenLogin = isGuestTokenUser()
+  const isGuestTokenLogin = isGuestTokenUser();
   const isFocused = useIsFocused();
   const {
     dispatch,
@@ -608,7 +608,7 @@ const GameDetails = () => {
 
     const isInviteCardCase =
       routeFrom === BracketBuilderEnum.InviteCard &&
-      (!userStatus || userStatus === BracketBuilderEnum.PENDING);
+      userStatus === BracketBuilderEnum.PENDING;
 
     const isPrivateInviteCase =
       pickupGameInfo?.set_private && userStatus === BracketBuilderEnum.PENDING;
