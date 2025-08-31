@@ -187,7 +187,8 @@ const CenterActionButtons = ({
               );
             }}
           />
-          <ActionButtonCard
+          {/* TODO: THIS ACTION IS REMOVED FROM FIGMA. ISSUE RAISED BY QA SO THAT IS WHY I HAVE COMMENTED THIS */}
+          {/* <ActionButtonCard
             buttonText={'ActionBottons.FIND_GAME'}
             buttonIcon={
               <Search
@@ -203,7 +204,7 @@ const CenterActionButtons = ({
                 userProps,
               );
             }}
-          />
+          /> */}
           <ActionButtonCard
             buttonText={'ActionBottons.EXPLORE_FREINDS'}
             buttonIcon={<FindFriendIcon color={theme.colors.background} />}

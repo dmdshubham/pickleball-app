@@ -89,4 +89,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       position: Position.absolute,
       bottom: Spacing.xxSmall,
     },
+    iconWrapper: {
+      marginLeft: Spacing.small2,
+    },
   });

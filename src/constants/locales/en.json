@@ -1403,7 +1403,7 @@
   },
 
   "ActionBottons": {
-    "SEND_MESSAGE": "Send Message",
+    "SEND_MESSAGE": "Messages",
     "CHECK_IN": "Check In",
     "FIND_GAME": "Find Games",
     "CREATE_GAROUP": "Create a Private Group",
