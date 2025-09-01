@@ -202,7 +202,7 @@ const InviteSelected: React.FC<InviteProps> = ({
   return (
     <View style={styles.friendsContainer}>
       {isFocused ? (
-        <ActivityIndicatorComponent visible={loading || playerIdLoading} />
+        <ActivityIndicatorComponent visible={playerIdLoading} />
       ) : null}
       <FlatList
         data={selectedList}
