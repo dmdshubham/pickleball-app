@@ -140,11 +140,7 @@ const MatchesList = ({
         setActiveRound(activeMatchPoolIndex);
         fetchPoolIdAndSize(gameDayId);
       }
-    }, [
-      gameId,
-      gameDayId,
-      activeMatchPoolIndex
-    ]),
+    }, [gameId, gameDayId, activeMatchPoolIndex]),
   );
 
   useEffect(() => {
@@ -383,7 +379,8 @@ const MatchesList = ({
         handleOnChangeScore={val => handleChangeScore(val, item.match_uuid)}
         isOrganizer={isOrganizer}
         isGameComplete={
-          gameDayData?.Status === PickupGameStatusType.GameComplete
+          gameDayData?.Status === PickupGameStatusType.GameComplete ||
+          (item?.match_status == '4' && item?.match_completed_type == '5')
         }
         isGameCancelled={isGameCancelled}
         onPressUnCancel={() => {
