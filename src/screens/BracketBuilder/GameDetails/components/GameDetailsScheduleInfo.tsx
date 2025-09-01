@@ -57,6 +57,7 @@ import {
   EXIST_PLAYER_EDIT,
   GAME_DETAILS,
   GROUP_CHANNEL,
+  USER_PROFILE,
 } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -68,6 +69,7 @@ import EmptyListComponent from '@screens/BracketBuilder/Invite/components/EmptyC
 import { t } from 'i18next';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import globalStyles from '@styles/globalStyles';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 interface GameDetailsScheduleInfoProps {
   gameDetails: GetPickupGameTypes | null;
@@ -416,7 +418,23 @@ const GameDetailsScheduleInfo = ({
                       }
                     }}>
                     <View style={styles.playerCardStyle}>
-                      <View style={styles.playerCardImageWrapper}>
+                      <TouchableOpacity
+                        onPress={() => {
+                          if (item?.viewable) {
+                            navigate(USER_PROFILE, {
+                              userId: item.uuid,
+                            });
+                          } else {
+                            ShowGlobalToast(
+                              'Alert.profileAccessDenied',
+                              ToastEnumType.info,
+                              Timeout.timeout0,
+                              ToastEnumType.modal,
+                            );
+                          }
+                        }}
+                        activeOpacity={Opacity.opacity8}
+                        style={styles.playerCardImageWrapper}>
                         <Image
                           style={styles.playerCardImageStyle}
                           source={
@@ -433,8 +451,24 @@ const GameDetailsScheduleInfo = ({
                             />
                           </View>
                         )}
-                      </View>
-                      <View style={globalStyles.flex1}>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        onPress={() => {
+                          if (item?.viewable) {
+                            navigate(USER_PROFILE, {
+                              userId: item.uuid,
+                            });
+                          } else {
+                            ShowGlobalToast(
+                              'Alert.profileAccessDenied',
+                              ToastEnumType.info,
+                              Timeout.timeout0,
+                              ToastEnumType.modal,
+                            );
+                          }
+                        }}
+                        activeOpacity={Opacity.opacity8}
+                        style={styles.playerTextWrapper}>
                         <Text
                           lineHeight={Spacing.large3}
                           fontFamily={Fonts.workSansMedium}
@@ -479,7 +513,7 @@ const GameDetailsScheduleInfo = ({
                             fontSize={FontSizes.fontSize10}
                           />
                         )}
-                      </View>
+                      </TouchableOpacity>
                       <TouchableOpacity
                         onPress={() => openRightSwipe(index)}
                         style={styles.threeDotsIconStyle}

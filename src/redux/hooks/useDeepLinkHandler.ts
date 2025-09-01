@@ -309,7 +309,6 @@ export const useDeepLinkHandler = () => {
                         isGameDayInvite: true,
                         gameStartTime: response.StartTime,
                       };
-                      // setPickupGameDetailData(gameResp.payload);
                       dispatch(setInvitedGameInfo(inviteGameInfo));
                       if (isGuestLogin && !isGuestTokenLogin) {
                         dispatch(setShowGuestInviteModal(true));
@@ -333,16 +332,6 @@ export const useDeepLinkHandler = () => {
             }
           })
           .finally(() => dispatch(setShowInviteLinkIndicator(false)));
-
-        // dispatch(pickupGameDetails(gameId)).then(gameResp => {
-        //   if (gameResp.meta.requestStatus === Status.FULLFILLED) {
-        //     const upcomingDay =
-        //       gameResp.payload?.upcoming_game_days?.[CountInt.count0];
-        //     const pastDay = gameResp.payload?.past_game_days?.[CountInt.count0];
-        //     // whichever is not empty
-        //     const currentDay = upcomingDay || pastDay;
-        //   }
-        // });
       }
     } else if (url.includes(DeepLinkType.exploreGame)) {
       // For delete game notification

@@ -202,4 +202,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     playerCardNameTextStyles: {
       width: Percentages.percent80,
     },
+    playerTextWrapper: {
+      width: Percentages.percent75,
+      height: Percentages.hundred,
+    },
   });

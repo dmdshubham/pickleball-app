@@ -192,11 +192,17 @@ const GameDetails = () => {
 
   useEffect(() => {
     if (gameDayId && gameId && isFocused) {
+      let isGameDayId = currentGameDay?.UUID || gameDayId;
       setSelectedPlayerListTab(updateStatusApiEnum.playing);
-      _handleSingleGameDayDetails(gameDayId, gameId, false);
+      _handleSingleGameDayDetails(isGameDayId, gameId, false);
       _handleGamePlayerCount(gameDayId);
+      _handleGamePlayerList(
+        gameDayId,
+        updateStatusApiEnum.playing,
+        CountInt.count1,
+      );
     }
-  }, [gameDayId, gameId, isFocused]);
+  }, [gameDayId, gameId, isFocused, currentGameDay?.UUID]);
 
   useEffect(() => {
     if (isFocused && gameId) {
@@ -205,14 +211,14 @@ const GameDetails = () => {
   }, [gameId, isFocused]);
 
   useEffect(() => {
-    if (isFocused && selectedPlayerListTab && currentGameDay?.UUID) {
+    if (selectedPlayerListTab && currentGameDay?.UUID) {
       _handleGamePlayerList(
         currentGameDay?.UUID,
         selectedPlayerListTab,
         CountInt.count1,
       );
     }
-  }, [selectedPlayerListTab, isFocused, currentGameDay?.UUID]);
+  }, [selectedPlayerListTab, currentGameDay?.UUID]);
   const pastGameDays = pickupGameData?.past_game_days
     ? [...pickupGameData.past_game_days].reverse()
     : [];
@@ -657,19 +663,19 @@ const GameDetails = () => {
     return null;
   };
 
-  const onRefresh = () => {
+  const onRefresh = useCallback(() => {
     setRefreshing(true);
     setSelectedPlayerListTab(updateStatusApiEnum.playing);
     setTimeout(() => {
       _handlePickupGameInfo(gameId, true);
-      _handleSingleGameDayDetails(gameDayId, gameId, false);
+      _handleSingleGameDayDetails(currentGameDay?.UUID, gameId, false);
       _handleGamePlayerList(
         currentGameDay?.UUID,
         updateStatusApiEnum.playing,
         CountInt.count1,
       );
     }, Timeout.timeout1Sec);
-  };
+  }, [currentGameDay?.UUID, gameId]);
 
   const _handleGameShareClick = async () => {
     let shareLink =
