@@ -39,7 +39,8 @@ export const displayLocalNotification = async (notification, data) => {
       Durations.Intermidiate,
       ToastEnumType.modal,
     );
-    handleNavigationFromData(data);
+    // TODO: COMMENTED THIS BECAUSE THIS REDIRECTION IS CAUSING THE STUCK SCREEN AFTER USER IS GETTING NOTIFICATION
+    // handleNavigationFromData(data);
     return;
   }
 
