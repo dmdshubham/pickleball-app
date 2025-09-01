@@ -608,7 +608,7 @@ const GameDetails = () => {
 
     const isInviteCardCase =
       routeFrom === BracketBuilderEnum.InviteCard &&
-      (!userStatus || userStatus === BracketBuilderEnum.PENDING);
+      userStatus === BracketBuilderEnum.PENDING;
 
     const isPrivateInviteCase =
       pickupGameInfo?.set_private && userStatus === BracketBuilderEnum.PENDING;
