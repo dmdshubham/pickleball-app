@@ -674,7 +674,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             <View style={styles.inputContainerStyle}>
               <Input
                 value={eventName}
-                onChangeText={value => setEventName(value)}
+                onChangeText={value => setEventName(value.trimStart())}
                 placeholder={'Labels.scramble.enterEventName'}
                 label={'Labels.scramble.eventName'}
                 additionalLabel={'*'}

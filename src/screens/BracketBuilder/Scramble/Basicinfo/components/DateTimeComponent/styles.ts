@@ -30,7 +30,6 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: Percentages.hundred,
     },
     calendarModal: {
-      backgroundColor: Color.transparentBlack80Percent,
       height: Percentages.hundred,
       width: Percentages.hundred,
       paddingHorizontal: Spacing.large2,
