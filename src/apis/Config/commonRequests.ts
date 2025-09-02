@@ -66,6 +66,10 @@ const handleRequest = async (
             ToastEnumType.error,
             TimeInSeconds.TIME_1000,
             ToastEnumType.modal,
+            false,
+            () => {
+              count = CountInt.count0;
+            }
           )
         : null;
     } else if (error?.error === ErrorKey.INVALID_INPUT) {
@@ -75,6 +79,10 @@ const handleRequest = async (
             ToastEnumType.error,
             TimeInSeconds.TIME_1000,
             ToastEnumType.modal,
+            false,
+            () => {
+              count = CountInt.count0;
+            }
           )
         : null;
     } else if (apiError) {
@@ -94,6 +102,10 @@ const handleRequest = async (
                 ToastEnumType.error,
                 TimeInSeconds.TIME_1000,
                 ToastEnumType.modal,
+                false,
+                () => {
+                  count = CountInt.count0;
+                }
               );
             }, Timeout.timeout100)
           : null;
