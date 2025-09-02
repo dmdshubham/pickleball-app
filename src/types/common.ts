@@ -474,6 +474,7 @@ export interface ToastMessage {
   duration?: number;
   renderAs?: 'toast' | 'modal';
   isGoBack?: boolean;
+  onHide?: () => void,
 }
 
 export interface ToastContextType {

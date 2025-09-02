@@ -64,12 +64,13 @@ type ToastRenderType = 'toast' | 'modal';
 
 let toastRef:
   | ((
-      message: string,
-      type?: ToastType,
-      duration?: number,
-      renderAs?: ToastRenderType,
-      isGoBack?: boolean,
-    ) => void)
+    message: string,
+    type?: ToastType,
+    duration?: number,
+    renderAs?: ToastRenderType,
+    isGoBack?: boolean,
+    onClose?: () => void,
+  ) => void)
   | null = null;
 
 export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
@@ -85,10 +86,15 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
       duration: number = Timeout.timeout2Sec,
       renderAs: ToastRenderType = 'toast',
       isGoBack: boolean = false,
+      onClose?: () => void,
     ) => {
       setToastQueue(prev => [
         ...prev,
-        { message, type, duration, renderAs, isGoBack },
+        {
+          message, type, duration, renderAs, isGoBack, onHide: () => {
+            if (onClose) onClose();
+          },
+        },
       ]);
     },
     [],
@@ -165,9 +171,10 @@ export const ShowGlobalToast = (
   duration: number = Timeout.timeout3Sec,
   renderAs: ToastRenderType = 'toast',
   isGoBack?: boolean,
+  onClose?: () => void,
 ): void => {
   if (toastRef) {
-    toastRef(message, type, duration, renderAs, isGoBack);
+    toastRef(message, type, duration, renderAs, isGoBack, onClose);
   }
 };
 
@@ -247,6 +254,7 @@ export const Toast: React.FC<{
       easing: Easing.ease,
     }).start(() => {
       setVisible(false);
+      if (message?.onHide) message.onHide();
       onHide();
     });
   };
@@ -339,9 +347,11 @@ export const ToastModal: React.FC<{
       message.isGoBack
     ) {
       // For Ghost user profile
+      if (message.onHide) message.onHide();
       onHide();
       goBack();
     } else {
+      if (message.onHide) message.onHide();
       onHide();
     }
   };
