@@ -48,7 +48,7 @@ const ProfileStatusCard = ({
     <TouchableOpacity
       onPress={onCardPress}
       style={{ ...styles.mainView, ...containerStyle }}>
-      <Card>
+      <Card cardStyle={styles.cardColor}>
         <View style={styles.cardContainer}>
           <View
             style={[
