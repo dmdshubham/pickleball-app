@@ -62,7 +62,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       position: Position.absolute,
       bottom: Height.height80,
       paddingTop: Spacing.medium1,
-      paddingBottom: Spacing.large3,
       backgroundColor: theme.colors.background,
       alignSelf: Alignment.center,
     },
