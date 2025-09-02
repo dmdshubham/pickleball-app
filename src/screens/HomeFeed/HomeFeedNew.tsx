@@ -57,6 +57,7 @@ import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { getNotification } from '@screens/Notifications/reducers/getNotificationSlice';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { getUnreadNotification } from '@screens/Notifications/reducers/getUnreadNotificationSlice';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
 const HomeFeedNew = () => {
   const [userStatus, setUserStatus] = useState<string>('');
@@ -103,6 +104,10 @@ const HomeFeedNew = () => {
   const { hostedGamesData } = useSelector(
     (state: RootState) => state?.reducer?.hostedGamesSlice,
   );
+
+  const { customerInfo } = useRevenueCatHook();
+  const activeSubscriptions = customerInfo?.activeSubscriptions || [];
+  const isSubscribed = activeSubscriptions.length > 0;
 
   useEffect(() => {
     const fetchInitialData = () => {
@@ -278,7 +283,7 @@ const HomeFeedNew = () => {
             zoneId={HomeAdZoneId}
           />
         ) : null}
-        <AdvertiseView />
+        {!isSubscribed ? <AdvertiseView /> : null}
         <GamePendingInvites invitedList={invitedList} />
         <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
         <View style={globalStyles.listBottomLargeView} />
