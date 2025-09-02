@@ -444,6 +444,7 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       left: Spacing.xxSmall,
       bottom: Spacing.xxSmall,
       right: Spacing.xxSmall,
+      backgroundColor: Color.blurBackground,
     },
   });
 

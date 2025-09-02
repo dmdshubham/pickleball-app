@@ -127,7 +127,7 @@ const InviteGameLinkModal = ({
                 <BlurView
                   style={styles.blurViewStyle}
                   blurType={BlurTypeEnum.LIGHT}
-                  blurAmount={Radius.radius5}
+                  blurAmount={Radius.radius15}
                   reducedTransparencyFallbackColor={Color.white}
                 />
               ) : null}

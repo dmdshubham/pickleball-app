@@ -74,7 +74,7 @@ const CustomBottomSheet = ({
             <BlurView
               style={styles.blurViewStyle}
               blurType={BlurTypeEnum.LIGHT}
-              blurAmount={Radius.radius2}
+              blurAmount={Radius.radius15}
               reducedTransparencyFallbackColor={Color.white}
             />
           ) : null}

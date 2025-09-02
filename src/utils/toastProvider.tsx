@@ -351,7 +351,7 @@ export const ToastModal: React.FC<{
         <BlurView
           style={toastStyles.blurViewStyle}
           blurType={isiOS ? BlurTypeEnum.LIGHT : BlurTypeEnum.DARK}
-          blurAmount={Radius.radius5}
+          blurAmount={Radius.radius15}
           reducedTransparencyFallbackColor={Color.white}
         />
         <View style={toastStyles.modalContainer}>

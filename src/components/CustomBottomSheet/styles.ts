@@ -14,8 +14,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     overlay: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: theme.colors.popupBgColor,
       justifyContent: Alignment.flex_end,
+      backgroundColor:Color.blurBackground,
     },
     whiteBg: {
       backgroundColor: Color.white,
@@ -32,7 +32,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       left: Spacing.xxSmall,
       bottom: Spacing.xxSmall,
       right: Spacing.xxSmall,
-      backgroundColor: Color.rgbaBlack,
     },
     gestureHandlerStyle: {
       flex: Flex.flex1,

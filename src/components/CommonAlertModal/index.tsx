@@ -38,7 +38,7 @@ const CommonAlertModal = ({
   contentStyle,
   modalContainerStyle,
   buttonContainerStyle,
-  blurBackgroundColor,
+  blurBackgroundColor = Color.blurBackground,
   filledButtonStyle,
   hideFilledButton,
   transparentButtonStyle,
@@ -80,7 +80,7 @@ const CommonAlertModal = ({
                     },
                   ]}
                   blurType={BlurTypeEnum.LIGHT}
-                  blurAmount={Radius.radius5}
+                  blurAmount={Radius.radius15}
                   reducedTransparencyFallbackColor={Color.white}
                 />
               ) : null}
