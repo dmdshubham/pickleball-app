@@ -111,7 +111,9 @@ export const handleNavigationFromData = data => {
   } else if (eventType === 5) {
     navigate(screen.USER_PROFILE_NAVIGATOR, { screen: FRIENDS });
   } else if (eventType === 7) {
-    navigate(screen.MY_GAMES);
+    navigate(screen.BRACKET_PICKUP_PICKLEBALL, {
+      screen: screen.MY_GAMES,
+    })
   } else if (eventType === 9) {
     if (Number(data?.category_id) === CountInt.count3) {
       navigate(screen.RECORD_YOUR_GAMES, {
