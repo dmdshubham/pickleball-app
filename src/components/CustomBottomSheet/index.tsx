@@ -31,6 +31,7 @@ interface CustomBottomSheetProps {
   animationType?: ModalProps['animationType'];
   closeActionSheet?: boolean;
   showWhiteBg?: boolean;
+  blurBackgroundColor?: string;
 }
 
 const CustomBottomSheet = ({
@@ -42,6 +43,7 @@ const CustomBottomSheet = ({
   animationType = ANIMATION_TYPE.FADE,
   closeActionSheet = false,
   showWhiteBg = false,
+  blurBackgroundColor = Color.rgbaBlack,
 }: CustomBottomSheetProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -72,7 +74,12 @@ const CustomBottomSheet = ({
         <View style={[styles.overlay, showWhiteBg && styles.whiteBg]}>
           {showBlurBackground ? (
             <BlurView
-              style={styles.blurViewStyle}
+              style={[
+                styles.blurViewStyle,
+                {
+                  backgroundColor: blurBackgroundColor,
+                },
+              ]}
               blurType={BlurTypeEnum.LIGHT}
               blurAmount={Radius.radius2}
               reducedTransparencyFallbackColor={Color.white}

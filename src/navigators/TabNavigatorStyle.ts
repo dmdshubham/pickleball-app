@@ -18,7 +18,10 @@ import {
 import { isiOS } from '@constants/platform';
 import { LightTheme, DarkTheme } from '@styles/theme/theme';
 
-export const createStyles = (theme: typeof LightTheme | typeof DarkTheme, hasButtonNavigation: boolean = false) =>
+export const createStyles = (
+  theme: typeof LightTheme | typeof DarkTheme,
+  hasButtonNavigation: boolean = false,
+) =>
   StyleSheet.create({
     container: {
       backgroundColor: Color.black,
@@ -106,5 +109,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme, hasBut
     },
     modalContainer: {
       paddingHorizontal: Spacing.xxSmall,
+      flex: Flex.flex1,
     },
   });
