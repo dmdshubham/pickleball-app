@@ -47,9 +47,12 @@ const ModalContent = ({
             ]}>
             {showBlurBackground && (
               <BlurView
-                style={[globalStyles.blurViewStyle, {
-                  backgroundColor:Color.rgbaBlack
-                }]}
+                style={[
+                  globalStyles.blurViewStyle,
+                  {
+                    backgroundColor: Color.blurBackground,
+                  },
+                ]}
                 blurType={BlurTypeEnum.LIGHT}
                 blurAmount={blurValue}
                 reducedTransparencyFallbackColor={Color.white}
@@ -73,7 +76,7 @@ const ModalView = ({
   showBlurBackground = false,
   style,
   containerStyle,
-  blurValue = Radius.radius5,
+  blurValue = Radius.radius15,
 }: ModalViewProps) => {
   let translationY = 0;
 

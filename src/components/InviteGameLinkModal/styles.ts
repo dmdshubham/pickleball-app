@@ -41,7 +41,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       left: Spacing.xxSmall,
       bottom: Spacing.xxSmall,
       right: Spacing.xxSmall,
-      backgroundColor: Color.rgbaBlack,
+      backgroundColor: Color.blurBackground,
     },
     blurContainer: {
       flex: Flex.flex1,

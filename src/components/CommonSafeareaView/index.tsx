@@ -12,7 +12,6 @@ interface CommonSafeAreaViewProps {
 
 const CommonSafeAreaView = ({
   children,
-  style,
   disableBottomPadding = false,
 }: CommonSafeAreaViewProps) => {
   const { theme } = useTheme();

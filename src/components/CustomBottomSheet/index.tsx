@@ -81,7 +81,8 @@ const CustomBottomSheet = ({
                 },
               ]}
               blurType={BlurTypeEnum.LIGHT}
-              blurAmount={Radius.radius2}
+              blurAmount={Radius.radius15}
+              overlayColor={Color.blurBackground}
               reducedTransparencyFallbackColor={Color.white}
             />
           ) : null}

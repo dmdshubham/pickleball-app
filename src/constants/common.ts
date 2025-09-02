@@ -124,6 +124,7 @@ export enum Color {
   lightRed = '#F5DDDA',
   gameStatusRed = '#D92D20',
   gameStatusOrange = '#EF6820',
+  blurBackground = 'rgba(28, 19, 51, 0.30)',
 }
 
 export enum POSITION {
@@ -1084,6 +1085,7 @@ export const Radius = {
   radius4: 4,
   radius5: 5,
   radius10: 10,
+  radius15: 15,
   radius20: 20,
   radius30: 30,
 };
