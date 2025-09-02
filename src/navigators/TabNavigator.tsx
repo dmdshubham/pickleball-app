@@ -34,6 +34,7 @@ import CustomBottomSheet from '@components/CustomBottomSheet';
 import DeviceInfo from 'react-native-device-info';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { check, PERMISSIONS, RESULTS } from 'react-native-permissions';
+import { useSafePadding } from '@hooks/useSafePadding';
 
 const Tab = createBottomTabNavigator();
 
@@ -42,6 +43,7 @@ const TabNavigator = () => {
     (state: RootState) => state.reducer?.getUserDetails,
   );
   const { updateLocationPermission } = useLocationPermission();
+  const { hasButtonNavigation } = useSafePadding();
   const [isKeyboardVisible, setKeyboardVisible] = useState<boolean>(false);
   const [showBottomSheet, setShowBottomSheet] = useState<boolean>(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
@@ -132,7 +134,7 @@ const TabNavigator = () => {
   );
 
   const { theme } = useTheme();
-  const styles = createStyles(theme);
+  const styles = createStyles(theme, hasButtonNavigation);
 
   return (
     <>
