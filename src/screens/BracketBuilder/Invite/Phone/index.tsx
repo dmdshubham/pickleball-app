@@ -1,6 +1,3 @@
-/* eslint-disable complexity */
-/* eslint-disable indent */
-
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -17,6 +14,7 @@ import {
   Length,
   Opacity,
   Percentages,
+  Spacing,
   Timeout,
   ToastEnumType,
 } from '@constants/common';
@@ -42,7 +40,7 @@ import { createStyles } from './style';
 import { ContactListType } from './types';
 import { CrossIcon, Search } from '@assets/images';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
-import { regex } from '@utils/commonUtils';
+import { regex, rh } from '@utils/commonUtils';
 import { InviteManuallyParams } from '@apis/Types';
 import { InviteProps } from '../types';
 import { getGetInvitedList } from '../ManageInvites/hooks/getGetInvitedList';
@@ -313,7 +311,9 @@ const InvitePhone: React.FC<InviteProps> = ({
     contacts1: ContactListType[],
     contacts2: ContactListType[],
   ) => {
-    if (contacts1.length !== contacts2.length) return false;
+    if (contacts1.length !== contacts2.length) {
+      return false;
+    }
 
     const getContactKey = (contact: ContactListType) =>
       contact.contact_email || contact.contact_phone;
@@ -488,7 +488,7 @@ const InvitePhone: React.FC<InviteProps> = ({
               width={Percentages.hundred}
               title={Buttons.SAVE}
               style={[
-                styles.continueButton,
+                { height: rh(Spacing.large2) },
                 isDisabled && { opacity: Opacity.opacity5 },
               ]}
               role={ButtonRole.primary}

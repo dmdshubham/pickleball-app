@@ -14,6 +14,7 @@ import {
   CountInt,
   Opacity,
   Percentages,
+  Spacing,
   TimeInSeconds,
   ToastEnumType,
 } from '@constants/common';
@@ -29,11 +30,13 @@ import {
   areArraysEqual,
   fixUserDuprRating,
   getUserAddress,
+  rh,
 } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
 import GroupList from '../components/Groups';
 import { RootState } from '@redux/store';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 const PAGE_LIMIT = CountInt.count60;
 
 const InviteSelected: React.FC<InviteProps> = ({
@@ -200,7 +203,7 @@ const InviteSelected: React.FC<InviteProps> = ({
   };
 
   return (
-    <View style={styles.friendsContainer}>
+    <CommonSafeAreaView>
       {isFocused ? (
         <ActivityIndicatorComponent visible={playerIdLoading} />
       ) : null}
@@ -225,7 +228,7 @@ const InviteSelected: React.FC<InviteProps> = ({
           title={Buttons.SAVE}
           role={ButtonRole.primary}
           style={[
-            friendListStyles.continueButton,
+            { height: rh(Spacing.large2) },
             isDisabled && { opacity: Opacity.opacity5 },
           ]}
           onPress={() => saveInviteItems()}
@@ -233,7 +236,7 @@ const InviteSelected: React.FC<InviteProps> = ({
           disabled={isDisabled}
         />
       </View>
-    </View>
+    </CommonSafeAreaView>
   );
 };
 

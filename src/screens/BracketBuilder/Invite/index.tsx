@@ -200,7 +200,7 @@ const InviteFriendsGroupContact = () => {
   }, [totalSelectedCount, inviteLoading]);
 
   return (
-    <CommonSafeAreaView>
+    <View style={[globalStyles.flex1, globalStyles.marginBottom16]}>
       {inviteLoading && (
         <ActivityIndicatorComponent withModal={true} visible={inviteLoading} />
       )}
@@ -286,7 +286,7 @@ const InviteFriendsGroupContact = () => {
           </CommonAlertModal>
         </View>
       </KeyboardAvoidingView>
-    </CommonSafeAreaView>
+    </View>
   );
 };
 
