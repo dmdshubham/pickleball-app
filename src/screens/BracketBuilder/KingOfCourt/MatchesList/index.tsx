@@ -5,9 +5,9 @@ import {
   TouchableOpacity,
   ScrollView,
   TouchableWithoutFeedback,
-  Alert,
   RefreshControl,
 } from 'react-native';
+import { NestableScrollContainer } from 'react-native-draggable-flatlist';
 import {
   ButtonRole,
   Color,
@@ -24,8 +24,7 @@ import {
 } from '@constants/common';
 import Text from '@components/Text';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { createScrambleMatchStyles, styles } from './styles';
+import { createScrambleMatchStyles } from './styles';
 import RefreshIcon from '@assets/images/refreshIcon';
 import {
   FriendsDataPropType,
@@ -640,7 +639,7 @@ const MatchesList = ({
                       )}
                     {matchesPools && (
                       <View style={styles.poolHeaderStyles}>
-                        <ScrollView
+                        <NestableScrollContainer
                           showsHorizontalScrollIndicator={false}
                           horizontal
                           style={styles.roundsRow}>
@@ -671,7 +670,7 @@ const MatchesList = ({
                               />
                             </TouchableOpacity>
                           ))}
-                        </ScrollView>
+                        </NestableScrollContainer>
                       </View>
                     )}
                     <Text
