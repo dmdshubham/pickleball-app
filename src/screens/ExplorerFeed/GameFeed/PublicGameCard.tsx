@@ -14,14 +14,30 @@ import {
 } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import { useTranslation } from 'react-i18next';
-import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
+import { convertUTCtoTimezone, getTimeWithCurrentTimeZone } from '@utils/commonUtils';
 import { EllipsizeMode } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 
 const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const { lookupTimezone } = useLookupTimezones();
+
+  const convertTimezone = (timezoneId, time) => {
+    if (timezoneId == CountInt.count0) {
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
+    }
+    const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
+    if (!timezone) {
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
+    }
+    const formatedTime = convertUTCtoTimezone(timezone, time);
+    return formatedTime;
+  };
 
   return (
     <TouchableOpacity onPress={onPressGameCard}>
@@ -43,7 +59,7 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
         <View style={styles.dateTimeContainer}>
           <CalendarWithClock pathFill={theme.colors.text} />
           <Text
-            content={getTimeWithCurrentTimeZone(item?.next_game_day)}
+            content={convertTimezone(item?.timezone_id, item?.next_game_day)}
             numberOfLines={Spacing.small1}
             color={theme.colors.text}
           />
@@ -53,7 +69,7 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
           <Text
             content={
               item?.rating_range_from === CountInt.countMinus1 ||
-              item?.rating_range_to === CountInt.countMinus1
+                item?.rating_range_to === CountInt.countMinus1
                 ? 'Labels.setStatus.any'
                 : item?.rating_range_from + ' - ' + item?.rating_range_to
             }
