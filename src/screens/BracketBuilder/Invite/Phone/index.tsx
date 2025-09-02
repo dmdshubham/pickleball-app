@@ -483,7 +483,7 @@ const InvitePhone: React.FC<InviteProps> = ({
               />
             </View>
           )} */}
-          <View style={[styles.continueButtonWrapper, styles.continueButton]}>
+          <View style={[styles.continueButtonWrapper]}>
             <Button
               width={Percentages.hundred}
               title={Buttons.SAVE}

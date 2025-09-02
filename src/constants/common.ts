@@ -311,7 +311,7 @@ export enum IconSize {
   xlarge1 = 32,
   iconSize36 = 36,
   iconSize40 = 40,
-  iconSize48 = 48
+  iconSize48 = 48,
 }
 
 export enum FlexDirection {
@@ -608,6 +608,7 @@ export enum Percentages {
   percent35 = '35%',
   percent27 = '27%',
   percent38 = '38%',
+  percent98 = '98%',
 }
 
 export enum Keys {
