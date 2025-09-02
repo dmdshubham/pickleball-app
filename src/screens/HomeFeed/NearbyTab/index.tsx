@@ -258,7 +258,10 @@ const NearbyTab = () => {
           setShowGuestModal(true);
           return;
         }
-        navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+        navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+          screen: screens.MY_GAMES,
+          params: { showTab: BracketBuilderEnum.INVITES }, 
+        });
         break;
       case PaddleCards.EVENTS:
         navigate(EVENTS_TOURNEY);

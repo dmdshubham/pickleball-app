@@ -498,7 +498,11 @@ const UserProfile = ({}) => {
                     data?.user_profile_counts?.num_of_games ?? CountInt.count0
                   }
                   label={Labels.myAccount.myGames}
-                  onPress={() => navigate(MY_GAMES)}
+                  onPress={() =>  {
+                    navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+                      screen: screens.MY_GAMES,
+                    })
+                  }}
                 />
                 <MenuItem
                   count={

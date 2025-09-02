@@ -179,7 +179,9 @@ const NotificationTile = ({
         }
         break;
       case NotificationTypes.GAME_DELETE_NOTIFICATION:
-        navigate(MY_GAMES);
+        navigate(BRACKET_PICKUP_PICKLEBALL, {
+          screen: MY_GAMES,
+        });
         break;
       case NotificationTypes.FRIEND_INVITATION_NOTIFICATION:
         if (isPendingRequest) {
