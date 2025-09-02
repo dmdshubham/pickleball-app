@@ -14,6 +14,7 @@ import GroupList from '../components/Groups';
 import { GroupsState, InviteProps } from '../types';
 import Button from '@components/Button';
 import {
+  Alignment,
   ButtonRole,
   Color,
   Dimension,
@@ -215,7 +216,7 @@ const InviteGroups: React.FC<InviteProps> = ({
           <Button
             width={Percentages.percent98}
             style={[
-              { height: rh(Spacing.large2), alignSelf: 'center' },
+              { height: rh(Spacing.large2), alignSelf: Alignment.center },
               isDisabled && { opacity: Opacity.opacity5 },
             ]}
             title={Buttons.SAVE}
