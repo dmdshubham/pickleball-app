@@ -14,6 +14,7 @@ import GroupList from '../components/Groups';
 import { GroupsState, InviteProps } from '../types';
 import Button from '@components/Button';
 import {
+  Alignment,
   ButtonRole,
   Color,
   Dimension,
@@ -167,62 +168,64 @@ const InviteGroups: React.FC<InviteProps> = ({
 
   return (
     <CommonSafeAreaView>
-      {(loading || playerIdLoading) && isFocused ? (
-        <ActivityIndicatorComponent
-          visible={(loading || playerIdLoading) && isFocused}
+      <View style={[playerSearchModalStyles.friendsContainer]}>
+        {(loading || playerIdLoading) && isFocused ? (
+          <ActivityIndicatorComponent
+            visible={(loading || playerIdLoading) && isFocused}
+          />
+        ) : null}
+        <View style={playerSearchModalStyles.searchContainer}>
+          <View style={playerSearchModalStyles.inputContainer}>
+            <TextInput
+              allowFontScaling={false}
+              onChangeText={onChangeText}
+              value={searchText}
+              placeholder={`${t('Placeholders.SEARCH')}`}
+              placeholderTextColor={Color.aquaMarine1}
+              style={playerSearchModalStyles.searchInput}
+              autoFocus={false}
+            />
+          </View>
+          {searchText?.length > Length.length0 ? (
+            <TouchableOpacity onPress={() => setSearchText('')}>
+              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+            </TouchableOpacity>
+          ) : (
+            <Search />
+          )}
+        </View>
+
+        <FlatList
+          data={filteredGroups}
+          extraData={rerenderFlag}
+          keyExtractor={(_, index) => index.toString()}
+          scrollEnabled={true}
+          renderItem={renderGroups}
+          contentContainerStyle={playerSearchModalStyles.playerList}
+          ListEmptyComponent={
+            !loading &&
+            filteredGroups?.length === 0 && (
+              <EmptyListComponent text={'Labels.brackets.noGroupToShowYet'} />
+            )
+          }
+          ItemSeparatorComponent={() => (
+            <View style={playerSearchModalStyles.separator} />
+          )}
         />
-      ) : null}
-      <View style={playerSearchModalStyles.searchContainer}>
-        <View style={playerSearchModalStyles.inputContainer}>
-          <TextInput
-            allowFontScaling={false}
-            onChangeText={onChangeText}
-            value={searchText}
-            placeholder={`${t('Placeholders.SEARCH')}`}
-            placeholderTextColor={Color.aquaMarine1}
-            style={playerSearchModalStyles.searchInput}
-            autoFocus={false}
+        <View style={playerSearchModalStyles.continueButtonWrapper}>
+          <Button
+            width={Percentages.percent98}
+            style={[
+              { height: rh(Spacing.large2), alignSelf: Alignment.center },
+              isDisabled && { opacity: Opacity.opacity5 },
+            ]}
+            title={Buttons.SAVE}
+            role={ButtonRole.primary}
+            onPress={() => saveInviteGroups()}
+            titleStyle={{ color: Color.white }}
+            disabled={isDisabled}
           />
         </View>
-        {searchText?.length > Length.length0 ? (
-          <TouchableOpacity onPress={() => setSearchText('')}>
-            <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-          </TouchableOpacity>
-        ) : (
-          <Search />
-        )}
-      </View>
-
-      <FlatList
-        data={filteredGroups}
-        extraData={rerenderFlag}
-        keyExtractor={(_, index) => index.toString()}
-        scrollEnabled={true}
-        renderItem={renderGroups}
-        contentContainerStyle={playerSearchModalStyles.playerList}
-        ListEmptyComponent={
-          !loading &&
-          filteredGroups?.length === 0 && (
-            <EmptyListComponent text={'Labels.brackets.noGroupToShowYet'} />
-          )
-        }
-        ItemSeparatorComponent={() => (
-          <View style={playerSearchModalStyles.separator} />
-        )}
-      />
-      <View style={playerSearchModalStyles.continueButtonWrapper}>
-        <Button
-          width={Percentages.hundred}
-          style={[
-            { height: rh(Spacing.large2) },
-            isDisabled && { opacity: Opacity.opacity5 },
-          ]}
-          title={Buttons.SAVE}
-          role={ButtonRole.primary}
-          onPress={() => saveInviteGroups()}
-          titleStyle={{ color: Color.white }}
-          disabled={isDisabled}
-        />
       </View>
     </CommonSafeAreaView>
   );

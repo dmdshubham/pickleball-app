@@ -1043,7 +1043,7 @@ export const createPlayerSearchModalStyles = (
       flex: Flex.flex1,
     },
     continueButtonWrapper: {
-      width: Percentages.percent90,
+      width: Percentages.hundred,
       alignSelf: Alignment.center,
       justifyContent: Alignment.center,
     },
