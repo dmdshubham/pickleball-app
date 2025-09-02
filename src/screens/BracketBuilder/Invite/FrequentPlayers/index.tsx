@@ -42,6 +42,7 @@ import {
   areArraysEqual,
   fixUserDuprRating,
   getUserAddress,
+  rh,
 } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { t } from 'i18next';
@@ -305,7 +306,7 @@ const FrequentPlayers: React.FC<InviteProps> = ({
         <Button
           width={Percentages.hundred}
           style={[
-            friendListStyles.continueButton,
+            { height: rh(Spacing.large2) },
             isDisabled && { opacity: Opacity.opacity5 },
           ]}
           title={Buttons.SAVE}

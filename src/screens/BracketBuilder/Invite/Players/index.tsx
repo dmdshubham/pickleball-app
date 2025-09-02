@@ -21,6 +21,7 @@ import {
   Length,
   Opacity,
   Percentages,
+  Spacing,
   TimeInSeconds,
   Timeout,
   ToastEnumType,
@@ -44,6 +45,7 @@ import {
   areArraysEqual,
   fixUserDuprRating,
   getUserAddress,
+  rh,
 } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
@@ -406,7 +408,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
           width={Percentages.hundred}
           title={Buttons.SAVE}
           style={[
-            friendListStyles.continueButton,
+            { height: rh(Spacing.large2) },
             isDisabled && { opacity: Opacity.opacity5 },
           ]}
           role={ButtonRole.primary}

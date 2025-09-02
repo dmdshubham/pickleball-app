@@ -181,7 +181,6 @@ const GameTier = ({ route }) => {
       </ScrollView>
       <View style={styles.bottomButtonsWrapper}>
         <Button
-          style={{ marginBottom: Spacing.large4 }}
           activeOpacity={Opacity.opacity7}
           width={Percentages.hundred}
           onPress={() => handleContinue()}

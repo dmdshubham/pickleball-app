@@ -33,7 +33,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.space_between,
       paddingHorizontal: Spacing.large3,
       marginTop: Spacing.large3,
-      marginBottom: Spacing.large3,
+      marginBottom: Spacing.medium1,
     },
     buttonText: {
       fontFamily: Fonts.workSansMedium,

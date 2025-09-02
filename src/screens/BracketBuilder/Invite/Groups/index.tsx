@@ -20,17 +20,19 @@ import {
   Length,
   Opacity,
   Percentages,
+  Spacing,
   TimeInSeconds,
   ToastEnumType,
 } from '@constants/common';
 import { Buttons } from '@constants/labels';
 import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
-import { areArraysEqual, rf } from '@utils/commonUtils';
+import { areArraysEqual, rf, rh } from '@utils/commonUtils';
 import { CrossIcon, Search } from '@assets/images';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { t } from 'i18next';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const InviteGroups: React.FC<InviteProps> = ({
   gameId,
@@ -164,7 +166,7 @@ const InviteGroups: React.FC<InviteProps> = ({
   }, [groupData, searchText]);
 
   return (
-    <View style={playerSearchModalStyles.friendsContainer}>
+    <CommonSafeAreaView>
       {(loading || playerIdLoading) && isFocused ? (
         <ActivityIndicatorComponent
           visible={(loading || playerIdLoading) && isFocused}
@@ -212,7 +214,7 @@ const InviteGroups: React.FC<InviteProps> = ({
         <Button
           width={Percentages.hundred}
           style={[
-            playerSearchModalStyles.continueButton,
+            { height: rh(Spacing.large2) },
             isDisabled && { opacity: Opacity.opacity5 },
           ]}
           title={Buttons.SAVE}
@@ -222,7 +224,7 @@ const InviteGroups: React.FC<InviteProps> = ({
           disabled={isDisabled}
         />
       </View>
-    </View>
+    </CommonSafeAreaView>
   );
 };
 

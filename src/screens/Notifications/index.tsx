@@ -51,6 +51,7 @@ import { useGetRequest } from '@screens/Friends/hooks/useGetRequest';
 import { clearhandleRequestState } from '@screens/UserProfile/reducers/handleRequestSlice';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import { getUnreadNotification } from './reducers/getUnreadNotificationSlice';
+import globalStyles from '@styles/globalStyles';
 
 interface NotificationType {
   date: string;
@@ -339,7 +340,9 @@ const Notifications = () => {
   );
 
   return (
-    <CommonSafeAreaView>
+    <CommonSafeAreaView
+      disableBottomPadding
+      style={globalStyles.marginBottom16}>
       <Header
         containerStyle={styles.headerStyle}
         isShowLeftArrow
