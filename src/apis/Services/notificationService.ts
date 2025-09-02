@@ -11,6 +11,15 @@ export const getNotificationApi = async (params: GetNotificationListProps) => {
   return response;
 };
 
+export const getUnreadNotificationApi = async (
+  params: GetNotificationListProps,
+) => {
+  const response = await getData(
+    `${API_ENDPOINTS.NOTIFICATIONS_LIST}?limit=${params?.limit}&page=${params?.page}&is_saved=${params?.is_saved}&status=${params?.status}`,
+  );
+  return response;
+};
+
 export const saveNotificationApi = async (id: string) => {
   const response = await putData(`${API_ENDPOINTS.SAVE_NOTIFICATION}/${id}`);
   return response;

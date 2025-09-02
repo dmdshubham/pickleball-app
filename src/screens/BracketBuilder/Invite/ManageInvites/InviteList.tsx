@@ -9,6 +9,7 @@ import {
   Length,
   PointValue,
   Spacing,
+  Timeout,
   Width,
 } from '@constants/common';
 import { t } from 'i18next';
@@ -49,6 +50,7 @@ const InviteList: React.FC<InviteListProps> = ({
   heading,
   tierId,
   gameId,
+  openRowRef,
 }) => {
   const { invitedList, page, onEndReached, loadInvited, isLoading } =
     getGetInvitedList();
@@ -83,8 +85,21 @@ const InviteList: React.FC<InviteListProps> = ({
     }
   }, [searchText]);
 
-  const handleThreeDotPress = (uuid: string) => {
-    swipeableRefs.current[uuid]?.openRight();
+  const handleThreeDotPress = (index: number) => {
+    swipeableRefs.current[index]?.openRight();
+    // close previous row if it exists and is not the same
+    if (openRowRef?.current !== null && openRowRef?.current !== index) {
+      swipeableRefs.current[openRowRef?.current]?.close();
+    }
+
+    const ref = swipeableRefs.current[index];
+    if (ref) {
+      ref.openRight();
+      setTimeout(() => {
+        ref.openRight();
+      }, Timeout.timeout100);
+      openRowRef.current = index; // track the currently opened row
+    }
   };
 
   const handleEditTier = (item: any) => {
@@ -156,8 +171,10 @@ const InviteList: React.FC<InviteListProps> = ({
 
   const renderInviteItem = ({
     item: { user, source },
+    index,
   }: {
     item: InvitedListUserProps;
+    index: number;
   }) => {
     let content = null;
     // if (item.type === MANAGE_INVITES_TABS.PICKLEBALL) {
@@ -184,7 +201,7 @@ const InviteList: React.FC<InviteListProps> = ({
           onToggle={() => {}}
           isManageInvites={true}
           isShowCheck={false}
-          handleThreeDotPress={() => handleThreeDotPress(`${user?.uuid}`)}
+          handleThreeDotPress={() => handleThreeDotPress(index)}
           {...user}
         />
       </View>
@@ -212,7 +229,7 @@ const InviteList: React.FC<InviteListProps> = ({
         <ReanimatedSwipeable
           ref={ref => {
             if (ref) {
-              swipeableRefs.current[`${user?.uuid}`] = ref;
+              swipeableRefs.current[`${index}`] = ref;
             }
           }}
           friction={2}
@@ -220,7 +237,18 @@ const InviteList: React.FC<InviteListProps> = ({
           rightThreshold={40}
           renderRightActions={(_prog: any, drag: any) =>
             RightAction(_prog, drag, { ...user, source })
-          }>
+          }
+          onSwipeableOpenStartDrag={() => {
+            if (openRowRef?.current !== null && openRowRef?.current !== index) {
+              swipeableRefs.current[openRowRef.current]?.close();
+            }
+            openRowRef.current = index;
+          }}
+          onSwipeableCloseStartDrag={() => {
+            if (openRowRef.current === index) {
+              openRowRef.current = null;
+            }
+          }}>
           {content}
         </ReanimatedSwipeable>
       </GestureHandlerRootView>

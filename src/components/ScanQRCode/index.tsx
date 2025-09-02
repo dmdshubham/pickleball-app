@@ -22,6 +22,7 @@ import { ANIMATION_TYPE } from '@constants/enum';
 import { createStyles } from './styles';
 import { CameraTypeEnum } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { isAndroid } from '@constants/platform';
 
 interface ScanQRCodeProps {
   isVisible: boolean;
@@ -115,15 +116,13 @@ const ScanQRCodeComponent = ({
         </View>
         {device === null || !hasPermission || !canRenderCamera ? null : (
           <View style={scanQRStyles.scannerContainer}>
-            <View style={[scanQRStyles.scannerContainer, { flex: Flex.flex0 }]}>
-              <View>
-                <Camera
-                  style={scanQRStyles.scanCameraStyle}
-                  codeScanner={codeScanner}
-                  device={device ?? {}}
-                  isActive={isVisible && !hasScanned}
-                />
-              </View>
+            <View style={scanQRStyles.cameraWrapper}>
+              <Camera
+                style={scanQRStyles.scanCameraStyle}
+                codeScanner={codeScanner}
+                device={device ?? {}}
+                isActive={isVisible && !hasScanned}
+              />
               <View style={scanQRStyles.overlayContainer}>
                 <View style={[scanQRStyles.corner, scanQRStyles.topLeft]} />
                 <View style={[scanQRStyles.corner, scanQRStyles.topRight]} />

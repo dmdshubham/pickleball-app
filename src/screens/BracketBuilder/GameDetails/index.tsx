@@ -190,9 +190,39 @@ const GameDetails = () => {
   const { theme } = useTheme();
   const GameInfoStyles = createGameInfoStyles(theme);
 
+  useEffect(() => {
+    if (gameDayId && gameId && isFocused) {
+      let isGameDayId = currentGameDay?.UUID || gameDayId;
+      setSelectedPlayerListTab(updateStatusApiEnum.playing);
+      _handleSingleGameDayDetails(isGameDayId, gameId, false);
+      _handleGamePlayerCount(gameDayId);
+      _handleGamePlayerList(
+        gameDayId,
+        updateStatusApiEnum.playing,
+        CountInt.count1,
+      );
+    }
+  }, [gameDayId, gameId, isFocused, currentGameDay?.UUID]);
+
+  useEffect(() => {
+    if (isFocused && gameId) {
+      _handlePickupGameInfo(gameId, true);
+    }
+  }, [gameId, isFocused]);
+
+  useEffect(() => {
+    if (selectedPlayerListTab && currentGameDay?.UUID) {
+      _handleGamePlayerList(
+        currentGameDay?.UUID,
+        selectedPlayerListTab,
+        CountInt.count1,
+      );
+    }
+  }, [selectedPlayerListTab, currentGameDay?.UUID]);
   const pastGameDays = pickupGameData?.past_game_days
     ? [...pickupGameData.past_game_days].reverse()
     : [];
+
   const allGameDays = pickupGameData
     ? [...pastGameDays, ...pickupGameData.upcoming_game_days]
     : [];
@@ -202,31 +232,6 @@ const GameDetails = () => {
     'pickup_game',
     null,
   );
-
-  useEffect(() => {
-    if (gameDayId && gameId && isFocused) {
-      setSelectedPlayerListTab(updateStatusApiEnum.playing);
-      _handleSingleGameDayDetails(gameDayId, gameId, false);
-      _handleGamePlayerCount(gameDayId);
-    }
-  }, [gameDayId, gameId, isFocused]);
-
-  useEffect(() => {
-    if (isFocused && gameId) {
-      _handlePickupGameInfo(gameId, true);
-    }
-  }, [gameId, isFocused]);
-
-  useEffect(() => {
-    if (isFocused && selectedPlayerListTab && currentGameDay?.UUID) {
-      _handleGamePlayerList(
-        currentGameDay?.UUID,
-        selectedPlayerListTab,
-        CountInt.count1,
-      );
-    }
-  }, [selectedPlayerListTab, isFocused, currentGameDay?.UUID]);
-
   useEffect(() => {
     if (
       routeFrom === DeepLinkType.gameShare &&
@@ -609,7 +614,7 @@ const GameDetails = () => {
 
     const isInviteCardCase =
       routeFrom === BracketBuilderEnum.InviteCard &&
-      (!userStatus || userStatus === BracketBuilderEnum.PENDING);
+      userStatus === BracketBuilderEnum.PENDING;
 
     const isPrivateInviteCase =
       pickupGameInfo?.set_private && userStatus === BracketBuilderEnum.PENDING;
@@ -658,19 +663,19 @@ const GameDetails = () => {
     return null;
   };
 
-  const onRefresh = () => {
+  const onRefresh = useCallback(() => {
     setRefreshing(true);
     setSelectedPlayerListTab(updateStatusApiEnum.playing);
     setTimeout(() => {
       _handlePickupGameInfo(gameId, true);
-      _handleSingleGameDayDetails(gameDayId, gameId, false);
+      _handleSingleGameDayDetails(currentGameDay?.UUID, gameId, false);
       _handleGamePlayerList(
         currentGameDay?.UUID,
         updateStatusApiEnum.playing,
         CountInt.count1,
       );
     }, Timeout.timeout1Sec);
-  };
+  }, [currentGameDay?.UUID, gameId]);
 
   const _handleGameShareClick = async () => {
     let shareLink =

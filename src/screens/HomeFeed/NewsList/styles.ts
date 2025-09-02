@@ -27,6 +27,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.medium4,
     },
     bottomHight: {
-      height: Height.height120,
+      height: Height.height180,
     },
   });

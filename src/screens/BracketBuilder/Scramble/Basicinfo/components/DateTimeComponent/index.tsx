@@ -144,7 +144,7 @@ const DateTimeComponent = ({
         />
       )}
 
-      <ModalView animationType={ANIMATION_TYPE.FADE} visible={showCalendar}>
+      <ModalView animationType={ANIMATION_TYPE.FADE} showBlurBackground={true} visible={showCalendar}>
         <TouchableWithoutFeedback
           accessible={false}
           onPress={() => setShowCalendar(false)}>
@@ -153,7 +153,7 @@ const DateTimeComponent = ({
               style={styles.crossIconbutton}
               activeOpacity={Opacity.opacity7}
               onPress={() => setShowCalendar(false)}>
-              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+              <CrossIcon color={Color.black} height={Dimension.xSmall1} width={Dimension.xSmall1} />
             </TouchableOpacity>
             <TouchableWithoutFeedback accessible={false}>
               <View style={styles.calendarStyle}>

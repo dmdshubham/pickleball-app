@@ -37,6 +37,7 @@ const ProfileAvailability = ({
   } = useSaveAvailableTime();
   const { availableData, getData, loading } = useGetAvailableTime();
   const [isFormValid, setIsFormValid] = useState<boolean>(true);
+  const [isRemoved, setIsRemoved] = useState<boolean>(false);
 
   const userProps = useUserTrackingProps();
 
@@ -187,6 +188,7 @@ const ProfileAvailability = ({
   };
 
   const removeTimeSlot = (day: string, slotIndex: number, time) => {
+    setIsRemoved(true);
     const updatedDays = days.map(item => {
       if (item.day === day) {
         return {
@@ -201,6 +203,27 @@ const ProfileAvailability = ({
     setDays(updatedDays);
   };
   const handleNextPress = () => {
+    const formattedAvailability: any[] = [];
+
+    days.forEach(dayItem => {
+      dayItem.availableTimes.forEach(time => {
+        if (time.time_from && time.time_to) {
+          formattedAvailability.push({
+            dow: dayItem.day,
+            time_from: `${convertTo24HourFormat(time.time_from)}:00`,
+            time_to: `${convertTo24HourFormat(time.time_to)}:00`,
+          });
+        }
+      });
+    });
+
+    // ✅ Case 1: No slots at all → allow API call with empty []
+    if (formattedAvailability.length === 0) {
+      saveAvailability([]);
+      return;
+    }
+
+    // ✅ Case 2: Slots exist but invalid → show warning
     if (!isFormValid) {
       ShowGlobalToast(
         'Labels.addCourt.warningFormSubmit',
@@ -208,22 +231,10 @@ const ProfileAvailability = ({
         Timeout.timeout3Sec,
       );
       return;
-    } else {
-      const formattedAvailability = [];
-
-      days.forEach(dayItem => {
-        dayItem.availableTimes.forEach(time => {
-          if (time.time_from && time.time_to) {
-            formattedAvailability.push({
-              dow: dayItem.day,
-              time_from: `${convertTo24HourFormat(time.time_from)}:00`,
-              time_to: `${convertTo24HourFormat(time.time_to)}:00`,
-            });
-          }
-        });
-      });
-      saveAvailability(formattedAvailability);
     }
+
+    // ✅ Case 3: Valid slots → save normally
+    saveAvailability(formattedAvailability);
   };
 
   const RenderDays = ({ item, index }) => {
@@ -309,7 +320,9 @@ const ProfileAvailability = ({
         />
         <View style={styles.bottomSpace}>
           <OnboardingFooter
-            role={isFormValid ? ButtonRole.primary : ButtonRole.default}
+            role={
+              isFormValid || isRemoved ? ButtonRole.primary : ButtonRole.default
+            }
             onBackPress={() => {
               fromAddAvailability ? handleClose && handleClose() : goBack();
             }}

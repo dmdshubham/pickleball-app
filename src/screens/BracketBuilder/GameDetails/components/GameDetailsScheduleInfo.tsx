@@ -57,6 +57,7 @@ import {
   EXIST_PLAYER_EDIT,
   GAME_DETAILS,
   GROUP_CHANNEL,
+  USER_PROFILE,
 } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -68,6 +69,7 @@ import EmptyListComponent from '@screens/BracketBuilder/Invite/components/EmptyC
 import { t } from 'i18next';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import globalStyles from '@styles/globalStyles';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 interface GameDetailsScheduleInfoProps {
   gameDetails: GetPickupGameTypes | null;
@@ -268,8 +270,9 @@ const GameDetailsScheduleInfo = ({
     drag: SharedValue<number>,
     item: any,
   ) => {
-    const showEditIcon = item?.source || currentUser?.userId === item.uuid;
-    const showChatIcon = !showEditIcon;
+    const showEditIcon =
+      item?.source || currentUser?.userId === item.uuid || isAdminOrganizer;
+    const showChatIcon = !(item?.source || currentUser?.userId === item.uuid);
     const styleAnimation = useAnimatedStyle(() => {
       return {
         transform: [
@@ -330,6 +333,9 @@ const GameDetailsScheduleInfo = ({
     const ref = swipeableRef.current[index];
     if (ref) {
       ref.openRight();
+      setTimeout(() => {
+        ref.openRight();
+      }, Timeout.timeout100);
       openedRow.current = index; // track the currently opened row
     }
   };
@@ -412,7 +418,23 @@ const GameDetailsScheduleInfo = ({
                       }
                     }}>
                     <View style={styles.playerCardStyle}>
-                      <View style={styles.playerCardImageWrapper}>
+                      <TouchableOpacity
+                        onPress={() => {
+                          if (item?.viewable) {
+                            navigate(USER_PROFILE, {
+                              userId: item.uuid,
+                            });
+                          } else {
+                            ShowGlobalToast(
+                              'Alert.profileAccessDenied',
+                              ToastEnumType.info,
+                              Timeout.timeout0,
+                              ToastEnumType.modal,
+                            );
+                          }
+                        }}
+                        activeOpacity={Opacity.opacity8}
+                        style={styles.playerCardImageWrapper}>
                         <Image
                           style={styles.playerCardImageStyle}
                           source={
@@ -429,8 +451,24 @@ const GameDetailsScheduleInfo = ({
                             />
                           </View>
                         )}
-                      </View>
-                      <View style={globalStyles.flex1}>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        onPress={() => {
+                          if (item?.viewable) {
+                            navigate(USER_PROFILE, {
+                              userId: item.uuid,
+                            });
+                          } else {
+                            ShowGlobalToast(
+                              'Alert.profileAccessDenied',
+                              ToastEnumType.info,
+                              Timeout.timeout0,
+                              ToastEnumType.modal,
+                            );
+                          }
+                        }}
+                        activeOpacity={Opacity.opacity8}
+                        style={styles.playerTextWrapper}>
                         <Text
                           lineHeight={Spacing.large3}
                           fontFamily={Fonts.workSansMedium}
@@ -444,12 +482,14 @@ const GameDetailsScheduleInfo = ({
                             .join(' ')}
                           style={styles.playerCardNameTextStyles}
                         />
-                        <Text
-                          lineHeight={Spacing.large2}
-                          fontFamily={Fonts.workSansRegular}
-                          fontSize={FontSizes.fontSmall4}
-                          content={item.phone}
-                        />
+                        {item.phone ? (
+                          <Text
+                            lineHeight={Spacing.large2}
+                            fontFamily={Fonts.workSansRegular}
+                            fontSize={FontSizes.fontSmall4}
+                            content={item.phone}
+                          />
+                        ) : null}
                         <Text
                           lineHeight={Spacing.large2}
                           fontFamily={Fonts.workSansRegular}
@@ -462,7 +502,7 @@ const GameDetailsScheduleInfo = ({
                           fontSize={FontSizes.fontSmall4}
                           content={`D: ${!item?.rating_doubles ? 'NR' : item?.rating_doubles} S: ${!item?.rating_singles ? 'NR' : item?.rating_singles} SS: ${!item?.rating_skinny_singles ? 'NR' : item?.rating_skinny_singles}`}
                         />
-                        {item?.source && (
+                        {item?.source && isAdminOrganizer && (
                           <Text
                             content={
                               item?.source === 'phone'
@@ -473,7 +513,7 @@ const GameDetailsScheduleInfo = ({
                             fontSize={FontSizes.fontSize10}
                           />
                         )}
-                      </View>
+                      </TouchableOpacity>
                       <TouchableOpacity
                         onPress={() => openRightSwipe(index)}
                         style={styles.threeDotsIconStyle}

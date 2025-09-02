@@ -36,7 +36,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginBottom: Spacing.large3,
     },
     buttonText: {
-      color: theme.colors.buttonText,
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
     },

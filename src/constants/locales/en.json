@@ -144,6 +144,7 @@
     "PLACEHOLDER_ZERO": "0",
     "SEARCH_ADDRESS": "Search address",
     "SEARCH": "Search...",
+    "SEARCH_PLACEHOLDER": "Search",
     "SUPPORT": "Enter description..",
     "ENTER_CURRENT_PASSWORD": "Enter your current password",
     "ENTER_CONFIRM_PASSWORD": "Confirm your new password",
@@ -275,7 +276,7 @@
       "Step_six_set_radius": "Set your travel radius",
       "Step_Seven_Heading": "Choose your favourite courts",
       "Step_Seven_Subeading": "Select the courts you play at the most.",
-      "Cant_Find_Court": "Can’t find your location? Add it now!",
+      "Cant_Find_Court": "Can’t find your location?",
       "Add_Court": "Add it now!",
       "No_Court_Note": "We don't have any courts listed in your area",
       "TOP": "top",
@@ -1402,7 +1403,7 @@
   },
 
   "ActionBottons": {
-    "SEND_MESSAGE": "Send Message",
+    "SEND_MESSAGE": "Messages",
     "CHECK_IN": "Check In",
     "FIND_GAME": "Find Games",
     "CREATE_GAROUP": "Create a Private Group",
@@ -1484,7 +1485,8 @@
     "minimumPlayersRequired": "Minimum 4 players required",
     "removePlayer": "Remove a Player",
     "failedToCompleteRecordGame": "Failed to complete record game match",
-    "gameIsNotOrganized": "The organizer has not created matches yet."
+    "gameIsNotOrganized": "The organizer has not created matches yet.",
+    "invalidQrScan": "This is not a valid Game Maker user QR code. Please scan a valid one."
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",
