@@ -1,7 +1,12 @@
 import Button from '@components/Button';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
-import { ButtonRole, Percentages } from '@constants/common';
+import {
+  ButtonRole,
+  DateFormat,
+  DeletedAccountDate,
+  Percentages,
+} from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { Linking, View } from 'react-native';
 import { createStyles } from './styles';
@@ -15,6 +20,8 @@ import { Links } from '@constants/links';
 import { useEffect, useState } from 'react';
 import { getSub } from '@utils/storageUtils';
 import Config from 'react-native-config';
+import { t } from 'i18next';
+import moment from 'moment';
 
 const DeletedAccount = () => {
   const { theme } = useTheme();
@@ -35,11 +42,16 @@ const DeletedAccount = () => {
       <View style={styles.container}>
         <Text
           style={styles.heading}
-          content="Labels.authentication.deletedAccountHeading"
+          content={'Labels.authentication.deletedAccountHeading'}
         />
         <Text
           style={styles.message}
-          content="Labels.authentication.deletedAccountMessage"
+          content={t('Labels.authentication.deletedAccountMessage').replace(
+            '{date}',
+            moment(DeletedAccountDate.date_removed).format(
+              DateFormat.MMM_DD_YYYY,
+            ),
+          )}
         />
         <Button
           title="Buttons.UPDATE"
@@ -47,6 +59,7 @@ const DeletedAccount = () => {
             Linking.openURL(
               `${Config.REVOKE_DELETED_ACCOUNT}/players/${subToken}/profile/app-access/`,
             );
+            goBack();
           }}
           role={ButtonRole.primary}
           width={Percentages.hundred}
