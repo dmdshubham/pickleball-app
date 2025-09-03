@@ -17,17 +17,24 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SplashLogo" translatesAutoresizingMaskIntoConstraints="NO" id="0Xo-7p-TuO">
-                                <rect key="frame" x="50" y="0.0" width="275" height="667"/>
+                                <rect key="frame" x="50" y="314.5" width="275" height="38"/>
+                            </imageView>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="bottomIcon" translatesAutoresizingMaskIntoConstraints="NO" id="uny-em-DKb">
+                                <rect key="frame" x="50" y="601.5" width="275" height="15.5"/>
                             </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="Zg1-je-jzv"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
+                            <constraint firstItem="0Xo-7p-TuO" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="7m7-Pg-cIO"/>
                             <constraint firstItem="0Xo-7p-TuO" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" constant="50" id="Kr5-iL-Oqt"/>
-                            <constraint firstAttribute="bottom" secondItem="0Xo-7p-TuO" secondAttribute="bottom" id="OEi-aI-OSN"/>
-                            <constraint firstItem="0Xo-7p-TuO" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="YBL-KK-l7B"/>
+                            <constraint firstAttribute="trailing" secondItem="uny-em-DKb" secondAttribute="trailing" constant="50" id="VDQ-So-EKp"/>
+                            <constraint firstItem="Zg1-je-jzv" firstAttribute="bottom" secondItem="uny-em-DKb" secondAttribute="bottom" constant="50" id="Y9C-pf-NFN"/>
                             <constraint firstAttribute="trailing" secondItem="0Xo-7p-TuO" secondAttribute="trailing" constant="50" id="YX9-2G-ybc"/>
+                            <constraint firstItem="uny-em-DKb" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" constant="50" id="b4Z-iv-iJE"/>
+                            <constraint firstItem="uny-em-DKb" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="hFy-wS-V4o"/>
+                            <constraint firstItem="0Xo-7p-TuO" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="tU5-cr-7aj"/>
                         </constraints>
                     </view>
                 </viewController>
@@ -38,5 +45,6 @@
     </scenes>
     <resources>
         <image name="SplashLogo" width="260.5" height="38"/>
+        <image name="bottomIcon" width="209" height="15.5"/>
     </resources>
 </document>
