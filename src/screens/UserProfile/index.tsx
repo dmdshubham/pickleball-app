@@ -274,7 +274,7 @@ const UserProfile = ({}) => {
         setTimeout(() => {
           ShowGlobalToast(
             'Alert.invalidQrScan',
-            ToastEnumType.info,
+            ToastEnumType.error,
             Timeout.timeout0,
             ToastEnumType.modal,
           );
