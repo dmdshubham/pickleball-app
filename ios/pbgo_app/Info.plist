@@ -26,10 +26,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.pickleballgo</string>
+			<string>gamemaker</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>pickleballgo</string>
+				<string>gamemaker</string>
 			</array>
 		</dict>
 	</array>
