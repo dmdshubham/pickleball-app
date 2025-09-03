@@ -27,6 +27,7 @@ import {
   Color,
   CountInt,
   DateFormat,
+  Durations,
   Fonts,
   FontSizes,
   Length,
@@ -52,6 +53,8 @@ import { clearhandleRequestState } from '@screens/UserProfile/reducers/handleReq
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import { getUnreadNotification } from './reducers/getUnreadNotificationSlice';
 import globalStyles from '@styles/globalStyles';
+import { readAllNotification } from './reducers/readAllNotificationSlice';
+import { deleteAllNotification } from './reducers/deleteAllNotificationSlice';
 
 interface NotificationType {
   date: string;
@@ -74,6 +77,8 @@ const Notifications = () => {
   const [hasScrolled, setHasScrolled] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [isDeleteAlertShow, setIsDeleteAlertShow] = useState(false);
+  const [isDeleteAllAlertShow, setIsDeleteAllAlertShow] = useState(false);
+  const [isReadAllAlertShow, setIsReadAllAlertShow] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
 
   const { unreadNotificationData } = useSelector(
@@ -97,6 +102,14 @@ const Notifications = () => {
 
   const { state: requestData, loading: requestLoading } = useSelector(
     (state: RootState) => state.reducer.handleRequestSlice,
+  );
+
+  const { deleteAllNotificationData, loading: deleteAllLoading } = useSelector(
+    (state: RootState) => state.reducer.deleteAllNotificationSlice,
+  );
+
+  const { readAllNotificationData, loading: readAllLoading } = useSelector(
+    (state: RootState) => state.reducer.readAllNotificationSlice,
   );
   const swipeableRef = useRef<Array<Swipeable | null>>([]);
 
@@ -175,6 +188,8 @@ const Notifications = () => {
     readNotificationData,
     selectedTab,
     requestData,
+    deleteAllNotificationData,
+    readAllNotificationData,
   ]);
 
   useEffect(() => {
@@ -199,6 +214,38 @@ const Notifications = () => {
       );
       setPageCount(prev => prev + 1);
     }
+  };
+
+  const getAlertMessage = () => {
+    switch (true) {
+      case isDeleteAlertShow:
+        return 'Labels.homeFeed.DeleteNotification';
+      case isDeleteAllAlertShow:
+        return 'Labels.homeFeed.DeleteAllMessage';
+      case isReadAllAlertShow:
+        return 'Labels.homeFeed.ReadAllMessage';
+    }
+  };
+
+  const handleYesPress = () => {
+    setIsDeleteAlertShow(false);
+    setIsDeleteAllAlertShow(false);
+    setIsReadAllAlertShow(false);
+    setTimeout(() => {
+      switch (true) {
+        case isDeleteAlertShow:
+          dispatch(deleteNotification(selectedId));
+          break;
+        case isDeleteAllAlertShow:
+          dispatch(deleteAllNotification());
+          break;
+
+        case isReadAllAlertShow:
+          dispatch(readAllNotification());
+          break;
+      }
+      setSelectedId(null);
+    }, Durations.Low);
   };
 
   const LeftAction = (progress, dragX, id, index) => {
@@ -271,7 +318,28 @@ const Notifications = () => {
             lineHeight={Spacing.large3}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
+            color={Color.mediumBlack}
           />
+          <TouchableOpacity
+            onPress={() => {
+              section.title === NotificationsType.UNREAD
+                ? setIsReadAllAlertShow(true)
+                : setIsDeleteAllAlertShow(true);
+              // ? dispatch(readAllNotification())
+              // : dispatch(deleteAllNotification());
+            }}>
+            <Text
+              content={
+                section.title === NotificationsType.UNREAD
+                  ? 'Labels.homeFeed.ReadAll'
+                  : 'Labels.homeFeed.DeleteAll'
+              }
+              lineHeight={Spacing.large3}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              color={Color.purpleLogo}
+            />
+          </TouchableOpacity>
         </View>
       )}
       renderItem={({ item, index }) => {
@@ -359,6 +427,8 @@ const Notifications = () => {
       {!isLoadMore && (
         <ActivityIndicatorComponent
           visible={
+            deleteAllLoading ||
+            readAllLoading ||
             getLoading ||
             saveLoading ||
             deleteLoading ||
@@ -374,7 +444,7 @@ const Notifications = () => {
             title="Buttons.CURRENT"
             onPress={() => setSelectedTab(NotificationsType.CURRENT)}
             containerStyle={styles.tabContainerStyle}
-            count={count}
+            count={count > 99 ? '99+' : count}
           />
           <SwitchHeaderButton
             selected={selectedTab === NotificationsType.SAVED}
@@ -386,17 +456,17 @@ const Notifications = () => {
         {renderSectionList()}
       </View>
       <AlertModal
-        isSheetVisible={isDeleteAlertShow}
-        setSheetVisible={() => setIsDeleteAlertShow(false)}
-        title={'Labels.homeFeed.DeleteNotification'}
-        alertFor={'Buttons.YES'}
-        followUser={() => {
+        isSheetVisible={
+          isDeleteAlertShow || isDeleteAllAlertShow || isReadAllAlertShow
+        }
+        setSheetVisible={() => {
           setIsDeleteAlertShow(false);
-          setTimeout(() => {
-            dispatch(deleteNotification(selectedId));
-            setSelectedId(null);
-          }, 500);
+          setIsDeleteAllAlertShow(false);
+          setIsReadAllAlertShow(false);
         }}
+        title={getAlertMessage()}
+        alertFor={'Buttons.YES'}
+        followUser={() => handleYesPress()}
       />
     </CommonSafeAreaView>
   );
