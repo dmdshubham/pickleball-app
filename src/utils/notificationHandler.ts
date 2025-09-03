@@ -30,19 +30,20 @@ export const displayLocalNotification = async (notification, data) => {
     handleNavigationFromData(data);
     return;
   }
-  // iOS foreground: show custom in-app banner instead of system notification
-  if (isiOS && isAppInForeground) {
-    // how in-app notification banner
-    ShowGlobalToast(
-      notification?.userInfo?.aps?.alert?.body,
-      ToastEnumType.info,
-      Durations.Intermidiate,
-      ToastEnumType.modal,
-    );
-    // TODO: COMMENTED THIS BECAUSE THIS REDIRECTION IS CAUSING THE STUCK SCREEN AFTER USER IS GETTING NOTIFICATION
-    // handleNavigationFromData(data);
-    return;
-  }
+
+  // TODO: COMMENTED THIS BECAUSE THIS REDIRECTION AND POPUP IS CAUSING THE STUCK SCREEN AFTER USER IS GETTING NOTIFICATION AND WE HAVE FIXED THE PUSH NOTIFICATION TAPPING
+  // // iOS foreground: show custom in-app banner instead of system notification
+  // if (isiOS && isAppInForeground) {
+  //   // how in-app notification banner
+  //   ShowGlobalToast(
+  //     notification?.userInfo?.aps?.alert?.body,
+  //     ToastEnumType.info,
+  //     Durations.Intermidiate,
+  //     ToastEnumType.modal,
+  //   );
+  //   // handleNavigationFromData(data);
+  //   return;
+  // }
 
   await notifee.displayNotification({
     id: data.id,
