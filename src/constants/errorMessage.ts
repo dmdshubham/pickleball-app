@@ -12,7 +12,10 @@ export const errorMessage = {
   THEME_ERROR: 'useTheme must be used within ThemeProvider',
   FAILED_TO_RETRIVE_LOCATION: 'Failed to get valid location',
   ERROR_START_MATCHES_FROM_POOLS: 'Error start matches from pools',
-  PLEASE_ENTER_ALL_THE_GAME_SCORES: 'Please enter all the game scores to complete a match.',
+  PLEASE_ENTER_ALL_THE_GAME_SCORES:
+    'Please enter all the game scores to complete a match.',
   PLEASE_ENTER_GAME_SCORE: 'Please enter the game score.',
-  SCORE_FORMAT_IS_INCORRECT:"Score format is incorrect."
+  SCORE_FORMAT_IS_INCORRECT: 'Score format is incorrect.',
+  FAILED_TO_SAVE_SUB_TOKEN: 'Failed to save sub token',
+  FAILED_TO_RETRIVE_SUB_TOKEN: 'Failed to retrieve sub token',
 };

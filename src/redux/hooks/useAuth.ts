@@ -10,7 +10,7 @@ import { AppDispatch, RootState } from '@redux/store';
 import { useState } from 'react';
 import { authorize } from 'react-native-app-auth';
 import { decodeJWTPayload } from '@utils/commonUtils';
-import { setAccessToken } from '@utils/storageUtils';
+import { setAccessToken, setSub } from '@utils/storageUtils';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -46,6 +46,7 @@ export const useAuth = () => {
         if (userData) {
           console.log('pb_user_token', userData.accessToken.ext.pb_user_token);
           setAccessToken(authState.accessToken);
+          setSub(userData.accessToken.sub);
           await login(userData.accessToken.ext.pb_user_token);
           amplitudeTrackEvent(amplitudeEvents.CONTINUE, userProps, {
             screenName: LOGIN_SSO,
