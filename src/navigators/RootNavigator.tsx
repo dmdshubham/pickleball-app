@@ -36,7 +36,7 @@ import {
   handleNavigationFromData,
   requestNotificationPermission,
 } from '@utils/notificationHandler';
-import { NotificationEvents } from '@constants/common';
+import { CountInt, NotificationEvents } from '@constants/common';
 import useNotifeeEvents from '@hooks/useNotifeeForegroundHandler';
 import { isiOS } from '@constants/platform';
 import { guestUser } from '@redux/reducers/authRoles';
@@ -53,6 +53,7 @@ import {
   setInvitedGameInfo,
 } from '@redux/reducers/bracketsSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { isObject } from 'lodash';
 
 const RootStack = createStackNavigator();
 
@@ -97,7 +98,18 @@ const RootNavigator = () => {
 
   const onNotificationIOS = notification => {
     const data = notification?.getData();
-    if (data && data.userInteraction === 1 && Boolean(data.sendbird)) {
+    if (
+      data &&
+      data.userInteraction === CountInt.count1 &&
+      isObject(data?.data?.pusher)
+    ) {
+      handleNavigationFromData(data?.data);
+    }
+    if (
+      data &&
+      data.userInteraction === CountInt.count1 &&
+      Boolean(data.sendbird)
+    ) {
       handleNotificationIosTap(data.sendbird.channel.channel_url);
     }
   };
