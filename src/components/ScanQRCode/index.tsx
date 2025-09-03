@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import {
   Camera,
   useCameraDevice,
@@ -117,12 +117,14 @@ const ScanQRCodeComponent = ({
         {device === null || !hasPermission || !canRenderCamera ? null : (
           <View style={scanQRStyles.scannerContainer}>
             <View style={scanQRStyles.cameraWrapper}>
-              <Camera
-                style={scanQRStyles.scanCameraStyle}
-                codeScanner={codeScanner}
-                device={device ?? {}}
-                isActive={isVisible && !hasScanned}
-              />
+              <View style={scanQRStyles.scanCameraStyle}>
+                <Camera
+                  style={StyleSheet.absoluteFill}
+                  codeScanner={codeScanner}
+                  device={device ?? {}}
+                  isActive={isVisible && !hasScanned}
+                />
+              </View>
               <View style={scanQRStyles.overlayContainer}>
                 <View style={[scanQRStyles.corner, scanQRStyles.topLeft]} />
                 <View style={[scanQRStyles.corner, scanQRStyles.topRight]} />
