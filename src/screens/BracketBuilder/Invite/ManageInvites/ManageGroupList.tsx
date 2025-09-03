@@ -40,6 +40,7 @@ import { useGroupMembersList } from './hooks/useGroupMembersList';
 import { navigate } from '@utils/navUtils';
 import { GROUP_FRIENDS, MY_GROUPS } from '@constants/screens';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
+import { Swipeable } from 'react-native-gesture-handler';
 
 const PAGE_LIMIT = CountInt.count10;
 export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
@@ -84,7 +85,9 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
     await fetchGroupMembers(item.id);
   };
 
-  const swipeableRefs = useRef<{ [key: string]: any }>({});
+  const swipeableRefs = useRef<Array<Swipeable | null>>([]);
+  const openedRow = useRef<number | null>(null);
+
   const handleEditGroup = (item: GroupProps) => {
     setGroupInfo(item);
     navigate(MY_GROUPS, { screen: GROUP_FRIENDS });
@@ -118,7 +121,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
       <Reanimated.View style={[styleAnimation, styles.animatedContainer]}>
         <TouchableOpacity
           onPress={() => handleEditGroup(item)}
-          style={styles.deleteContainer}>
+          style={styles.editContainer}>
           <EditOutlined
             width={Width.width24}
             height={Height.height24}
@@ -127,7 +130,7 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => handleDeleteGroup(item)}
-          style={styles.editContainer}>
+          style={styles.deleteContainer}>
           <DeleteOutlined
             width={Width.width24}
             height={Height.height24}
@@ -136,6 +139,22 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
         </TouchableOpacity>
       </Reanimated.View>
     );
+  };
+
+  const openRightSwipe = (index: number) => {
+    // close previous row if it exists and is not the same
+    if (openedRow.current !== null && openedRow.current !== index) {
+      swipeableRefs.current[openedRow.current]?.close();
+    }
+
+    const ref = swipeableRefs.current[index];
+    if (ref) {
+      ref.openRight();
+      setTimeout(() => {
+        ref.openRight();
+      }, Timeout.timeout100);
+      openedRow.current = index; // track the currently opened row
+    }
   };
 
   return (
@@ -154,10 +173,10 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
         data={groupList}
         keyExtractor={(_, index) => index.toString()}
         scrollEnabled={true}
-        renderItem={({ item }) => (
+        renderItem={({ item, index }) => (
           <ReanimatedSwipeable
             ref={ref => {
-              swipeableRefs.current[item.id] = ref;
+              swipeableRefs.current[index] = ref as Swipeable;
             }}
             key={item.id}
             friction={CountInt?.count2}
@@ -165,19 +184,22 @@ export const ManageGroupList: React.FC<InviteProps> = ({ tierId, gameId }) => {
             rightThreshold={Height.height40}
             renderRightActions={(_prog: any, drag: any) =>
               RightAction(_prog, drag, item)
-            }>
+            }
+            onSwipeableOpenStartDrag={() => {
+              if (openedRow.current !== null && openedRow.current !== index) {
+                swipeableRefs.current[openedRow.current]?.close();
+              }
+              openedRow.current = index;
+            }}
+            onSwipeableCloseStartDrag={() => {
+              if (openedRow.current === index) {
+                openedRow.current = null;
+              }
+            }}>
             <RenderGroups
               item={item}
               handlePlayersClick={handlePlayersClick}
-              handleThreeDotPress={() => {
-                if (swipeableRefs.current[item.id]) {
-                  swipeableRefs.current[item.id].openRight();
-                } else {
-                  setTimeout(() => {
-                    swipeableRefs.current[item.id]?.openRight();
-                  }, Timeout.timeout100);
-                }
-              }}
+              handleThreeDotPress={() => openRightSwipe(index)}
             />
           </ReanimatedSwipeable>
         )}
