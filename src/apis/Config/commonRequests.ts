@@ -82,7 +82,22 @@ const handleRequest = async (
             false,
             () => {
               count = CountInt.count0;
-            }
+            },
+          )
+        : null;
+    } else if (
+      error?.config?.url?.includes(API_ERROR_RESPONSE.GET_GAME_DETAILS_ERROR)
+    ) {
+      count === CountInt.count1
+        ? ShowGlobalToast(
+            apiError,
+            ToastEnumType.error,
+            TimeInSeconds.TIME_1000,
+            ToastEnumType.modal,
+            true,
+            () => {
+              count = CountInt.count0;
+            },
           )
         : null;
     } else if (apiError) {
