@@ -93,8 +93,6 @@ const AdvertiseView = ({
     });
   };
 
-  if (isSubscribed) return null;
-
   return (
     <Pressable onPress={openPaywall}>
       <View
