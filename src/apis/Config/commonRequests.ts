@@ -50,14 +50,9 @@ const handleRequest = async (
       response = await request(url, data, { headers });
     }
     count = CountInt.count0;
-    console.log('response++++++++', response);
-
     return response?.data;
   } catch (error: any) {
-    console.log('errorrrr', error);
     const apiError = error?.response?.data?.error;
-    console.log('apiError', error?.response?.data);
-
     const netState = await NetInfo.fetch();
     const isOffline = !netState.isConnected;
 
