@@ -9,6 +9,7 @@ import { ErrorKey, RequestMethodsEnum } from '@enums/ENUM';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import {
   CountInt,
+  DeletedAccountDate,
   TimeInSeconds,
   Timeout,
   ToastEnumType,
@@ -49,9 +50,14 @@ const handleRequest = async (
       response = await request(url, data, { headers });
     }
     count = CountInt.count0;
+    console.log('response++++++++', response);
+
     return response?.data;
   } catch (error: any) {
+    console.log('errorrrr', error);
     const apiError = error?.response?.data?.error;
+    console.log('apiError', error?.response?.data);
+
     const netState = await NetInfo.fetch();
     const isOffline = !netState.isConnected;
 
@@ -59,7 +65,9 @@ const handleRequest = async (
       return { data: null } as AxiosResponse<any, any>;
     }
     count += CountInt.count1;
-    if (apiError === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
+    if (error?.response?.data?.date_removed) {
+      DeletedAccountDate.date_removed = error?.response?.data?.date_removed;
+    } else if (apiError === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
       count === CountInt.count1
         ? ShowGlobalToast(
             errorMessage.INCORRECT_PASSWORD,

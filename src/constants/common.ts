@@ -311,7 +311,7 @@ export enum IconSize {
   xlarge1 = 32,
   iconSize36 = 36,
   iconSize40 = 40,
-  iconSize48 = 48
+  iconSize48 = 48,
 }
 
 export enum FlexDirection {
@@ -669,7 +669,9 @@ export enum StepsUI {
   enterCode = 'enterCode',
 }
 export const YourHandle = 'yourhandle'; // Temporary handle, when no nickname
-
+export const DeletedAccountDate = {
+  date_removed: '',
+};
 export enum SliceNames {
   authRoles = 'authRoles',
   authStack = 'authStack',
