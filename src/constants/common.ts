@@ -671,7 +671,9 @@ export enum StepsUI {
   enterCode = 'enterCode',
 }
 export const YourHandle = 'yourhandle'; // Temporary handle, when no nickname
-
+export const DeletedAccountDate = {
+  date_removed: '',
+};
 export enum SliceNames {
   authRoles = 'authRoles',
   authStack = 'authStack',
