@@ -23,7 +23,6 @@ import {
   CountInt,
   Dimension,
   Durations,
-  ErrorProfileAccess,
   Fonts,
   FontSizes,
   Length,
@@ -341,11 +340,7 @@ export const ToastModal: React.FC<{
   }, []);
 
   const checkIfPageAccessible = () => {
-    if (
-      message.message === ErrorProfileAccess ||
-      message.message === RecordNotFound ||
-      message.isGoBack
-    ) {
+    if (message.message === RecordNotFound || message.isGoBack) {
       // For Ghost user profile
       if (message.onHide) message.onHide();
       onHide();

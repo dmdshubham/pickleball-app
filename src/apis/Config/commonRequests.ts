@@ -89,7 +89,8 @@ const handleRequest = async (
           )
         : null;
     } else if (
-      error?.config?.url?.includes(API_ERROR_RESPONSE.GET_GAME_DETAILS_ERROR)
+      error?.config?.url?.includes(API_ERROR_RESPONSE.GET_GAME_DETAILS_ERROR) ||
+      error?.config?.url?.includes(API_ERROR_RESPONSE.PROFILE)
     ) {
       count === CountInt.count1
         ? ShowGlobalToast(
