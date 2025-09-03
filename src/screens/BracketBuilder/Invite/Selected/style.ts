@@ -1,8 +1,11 @@
 import {
   Alignment,
   BorderRadius,
+  BorderWidth,
   Dimension,
   FlexDirection,
+  Fonts,
+  FontSizes,
   Height,
   Percentages,
   Spacing,
@@ -23,8 +26,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingTop: Spacing.medium3,
     },
     userContainer: {
-      borderTopColor: theme.colors.border,
-      borderTopWidth: Thickness.small1,
       paddingLeft: Spacing.medium4,
     },
     container: {
@@ -59,5 +60,26 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.center,
       width: Percentages.hundred,
       alignItems: Alignment.center,
+    },
+    inputContainer: {
+      width: Percentages.percent80,
+    },
+    searchInput: {
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.interRegular,
+      color: theme.colors.text,
+    },
+    searchContainer: {
+      paddingHorizontal: Spacing.medium4,
+      borderRadius: Spacing.medium2,
+      marginHorizontal: Spacing.medium3,
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.borderLine,
+      height: Spacing.xxxLarge3,
+      alignItems: Alignment.center,
+      marginTop: Spacing.small3,
+      marginBottom: Spacing.medium1,
     },
   });

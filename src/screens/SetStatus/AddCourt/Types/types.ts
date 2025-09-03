@@ -44,6 +44,7 @@ export interface CourtListingProps {
   onSaveCourts?: () => void;
   singleSelectCourt?: (val: CourtTypeProps) => void;
   selectedLocation?: CourtTypeProps[];
+  routeFromName?: string;
 }
 
 export interface EmptyListComponentProps {

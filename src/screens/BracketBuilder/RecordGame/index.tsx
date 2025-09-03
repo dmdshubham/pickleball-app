@@ -311,6 +311,7 @@ const RecordGame = () => {
               setShowLocations(false);
             }}
             selectedLocation={[location]}
+            routeFromName={screens.RECORD_GAME_SCREEN}
           />
         </View>
       </CustomBottomSheet>

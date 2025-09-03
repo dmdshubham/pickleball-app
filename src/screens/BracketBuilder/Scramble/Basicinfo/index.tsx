@@ -92,6 +92,7 @@ import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLooku
 import { Labels } from '@constants/labels';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import * as screen from '@constants/screens';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const { t } = useTranslation();
@@ -1050,6 +1051,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
               setShowLocations(false);
             }}
             selectedLocation={[location]}
+            routeFromName={screen.SCRAMBLE_BASIC_INFO}
           />
         </View>
       </CustomBottomSheet>

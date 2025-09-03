@@ -304,6 +304,9 @@ const InviteFriends: React.FC<InviteProps> = ({
                 />
               )
             }
+            ItemSeparatorComponent={() => (
+              <View style={playerSearchModalStyles.separator} />
+            )}
             onEndReachedThreshold={PointValue.point5}
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}

@@ -358,10 +358,17 @@ const AddNewCourt: React.FC = () => {
   const handleNo = () => {
     setIsLocationSavedPopup(false);
     setTimeout(() => {
-      navigate(screens.COURT_INFO, {
-        courtId: locationId,
-        routeFrom: routeFrom,
-      });
+      if (
+        routeFrom === screens.RECORD_GAME_SCREEN ||
+        routeFrom === screens.SCRAMBLE_BASIC_INFO
+      ) {
+        navigation.goBack();
+      } else {
+        navigate(screens.COURT_INFO, {
+          courtId: locationId,
+          routeFrom: routeFrom,
+        });
+      }
     }, Timeout.timeout200);
   };
 

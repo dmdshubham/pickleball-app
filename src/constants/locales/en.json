@@ -1286,7 +1286,8 @@
       "youAreInvitedByGuest": "You have been invited as a guest to participate in {{gameName}} game at {{gameLocation}}.",
       "theOrganizerIs": "The organizer is: {{organizerName}}.",
       "optedOut": "Opted out",
-      "cannotSubstitutePlayer": "This player is already playing in the match and cannot be substituted."
+      "cannotSubstitutePlayer": "This player is already playing in the match and cannot be substituted.",
+      "noResultsFound": "No results found"
     },
     "toast": {
       "success": "Success",
