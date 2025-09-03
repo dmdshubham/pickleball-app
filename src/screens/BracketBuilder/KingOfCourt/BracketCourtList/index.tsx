@@ -526,7 +526,7 @@ const BracketCourtList = ({
       build_pool_list: findPoolSwitches(defaultUserData, userData),
     };
 
-    savePoolSetting(data, BracketBuilderEnum.COURTS);
+    savePoolSetting(data, BracketBuilderEnum.COURTS, gameDayId);
 
     const cleanedUserData = userData.map(({ number, ...rest }) => rest);
     setUserData(cleanedUserData);
