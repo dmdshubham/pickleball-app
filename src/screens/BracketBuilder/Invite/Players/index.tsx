@@ -394,6 +394,9 @@ const InvitePlayers: React.FC<InviteProps> = ({
                 /> */}
               </View>
             }
+            ItemSeparatorComponent={() => (
+              <View style={playerSearchModalStyles.separator} />
+            )}
             onEndReachedThreshold={CountInt.count2}
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}

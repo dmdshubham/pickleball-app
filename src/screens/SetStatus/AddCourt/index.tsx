@@ -54,6 +54,7 @@ const AddCourt = ({
   onSaveCourts,
   singleSelectCourt,
   selectedLocation,
+  routeFromName,
 }: CourtListingProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const { theme } = useTheme();
@@ -220,7 +221,10 @@ const AddCourt = ({
       setShowSignupModal(true);
     } else {
       handleClose ? handleClose() : null;
-      navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+      navigate(ADD_COURT_NAVIGATOR, {
+        screen: ADD_NEW_COURT,
+        params: { routeFrom: routeFromName },
+      });
     }
   };
   const handleLoadMore = () => {
