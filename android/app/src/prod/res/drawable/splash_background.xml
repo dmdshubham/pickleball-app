@@ -7,4 +7,10 @@
             android:gravity="center"
             android:tileMode="disabled" />
     </item>
+    <item android:bottom="@dimen/position_duration_width">
+        <bitmap
+            android:src="@mipmap/bottom_icon"
+            android:gravity="bottom|center_horizontal"
+            android:tileMode="disabled" />
+    </item>
 </layer-list>
