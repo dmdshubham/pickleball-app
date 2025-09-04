@@ -30,18 +30,20 @@ export const displayLocalNotification = async (notification, data) => {
     handleNavigationFromData(data);
     return;
   }
-  // iOS foreground: show custom in-app banner instead of system notification
-  if (isiOS && isAppInForeground) {
-    // how in-app notification banner
-    ShowGlobalToast(
-      notification?.userInfo?.aps?.alert?.body,
-      ToastEnumType.info,
-      Durations.Intermidiate,
-      ToastEnumType.modal,
-    );
-    handleNavigationFromData(data);
-    return;
-  }
+
+  // TODO: COMMENTED THIS BECAUSE THIS REDIRECTION AND POPUP IS CAUSING THE STUCK SCREEN AFTER USER IS GETTING NOTIFICATION AND WE HAVE FIXED THE PUSH NOTIFICATION TAPPING
+  // // iOS foreground: show custom in-app banner instead of system notification
+  // if (isiOS && isAppInForeground) {
+  //   // how in-app notification banner
+  //   ShowGlobalToast(
+  //     notification?.userInfo?.aps?.alert?.body,
+  //     ToastEnumType.info,
+  //     Durations.Intermidiate,
+  //     ToastEnumType.modal,
+  //   );
+  //   // handleNavigationFromData(data);
+  //   return;
+  // }
 
   await notifee.displayNotification({
     id: data.id,
@@ -100,6 +102,9 @@ export const handleNavigationFromData = data => {
         gameDayId: data?.game_day_id || '',
         categoryId: data?.category_id || '',
         routeFrom: BracketBuilderEnum.InviteCard,
+        isGameDayInvite:
+          data?.is_game_day_invite === 'true' ||
+          data?.is_game_day_invite === true,
       },
     });
   } else if (eventType === 4) {
@@ -107,7 +112,9 @@ export const handleNavigationFromData = data => {
   } else if (eventType === 5) {
     navigate(screen.USER_PROFILE_NAVIGATOR, { screen: FRIENDS });
   } else if (eventType === 7) {
-    navigate(screen.MY_GAMES);
+    navigate(screen.BRACKET_PICKUP_PICKLEBALL, {
+      screen: screen.MY_GAMES,
+    })
   } else if (eventType === 9) {
     if (Number(data?.category_id) === CountInt.count3) {
       navigate(screen.RECORD_YOUR_GAMES, {

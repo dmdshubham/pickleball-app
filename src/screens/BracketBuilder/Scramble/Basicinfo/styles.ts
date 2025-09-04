@@ -119,6 +119,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: Color.blue,
       marginLeft: Spacing.medium1,
       lineHeight: Spacing.large2,
+      flex: Flex.flex1,
     },
     marginBottomMedium1: {
       marginBottom: Spacing.medium1,
@@ -195,12 +196,12 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       justifyContent: Alignment.space_between,
-      paddingVertical: Spacing.large3,
-      paddingHorizontal: Spacing.medium4,
+      paddingHorizontal: Spacing.large3,
       backgroundColor: theme.colors.cardLocationBg,
       marginBottom: Spacing.large3,
-      borderTopLeftRadius: BorderRadius.large2,
-      borderTopRightRadius: BorderRadius.large2,
+      borderTopLeftRadius: BorderRadius.large4,
+      borderTopRightRadius: BorderRadius.large4,
+      height: Height.height64,
     },
     popupHeaderCrossIcon: {
       padding: Spacing.small2,
@@ -218,5 +219,11 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     flexRow: {
       flexDirection: FlexDirection.row,
+    },
+    locationBottomSheet: {
+      height: Percentages.percent90,
+      paddingHorizontal: Spacing.xxSmall,
+      borderTopLeftRadius: BorderRadius.large4,
+      borderTopRightRadius: BorderRadius.large4,
     },
   });

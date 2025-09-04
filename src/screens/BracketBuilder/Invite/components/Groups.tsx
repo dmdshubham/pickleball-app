@@ -3,9 +3,10 @@ import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import Text from '@components/Text';
 import { Fonts, FontSizes, Percentages } from '@constants/common';
 import React from 'react';
-import { Pressable, TouchableOpacity, View } from 'react-native';
+import { Image, Pressable, TouchableOpacity, View } from 'react-native';
 import { groupListStyles } from './style';
 import { GroupListProps } from './types';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 
 const GroupList: React.FC<GroupListProps> = ({
   groupImage,
@@ -16,11 +17,16 @@ const GroupList: React.FC<GroupListProps> = ({
   onToggle,
   isShowCheck = true,
 }) => {
+  const GroupImage = groupImage
+    ? {
+        uri: groupImage,
+      }
+    : CHAT_USER_DEFAULT_PIC;
   return (
     <View style={groupListStyles.container}>
       <View style={groupListStyles.groupContainer}>
-        <OverlappingProfileCircles images={[groupImage]} />
-        <View>
+        <Image source={GroupImage} style={groupListStyles.groupAvatar} />
+        <Pressable onPress={onToggle}>
           <Text
             content={groupName}
             fontSize={FontSizes.fontMedium1}
@@ -34,13 +40,15 @@ const GroupList: React.FC<GroupListProps> = ({
             fontFamily={Fonts.interRegular}
             style={groupListStyles.groupName}
           />
-        </View>
+        </Pressable>
       </View>
       {isShowCheck && (
         <View style={{ width: Percentages.percent10 }}>
-          <Pressable onPress={onToggle} disabled={disabled}>
-            <RNCheckBox intialState={checked} value={checked} />
-          </Pressable>
+          <RNCheckBox
+            intialState={checked}
+            value={checked}
+            callBack={onToggle}
+          />
         </View>
       )}
     </View>

@@ -15,4 +15,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.medium2,
       marginBottom: Spacing.small3,
     },
+    footerHeight: {
+      height: Spacing.xLarge4,
+    },
   });

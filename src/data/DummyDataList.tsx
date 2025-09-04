@@ -275,6 +275,7 @@ export const gameDayShareLink = `https://${envDomen}/gameShare/`;
 export const gameDayInviteLink = `https://${envDomen}/gameInvite/`;
 export const ExploreGameLink = `https://${envDomen}/exploreGame`; // For deleted games, this link will be used to redirect to the explore game page.
 export const fullGameInviteLink = `https://${envDomen}/fullGameInvite/`;
+export const SignupSuccessLink = `https://${envDomen}/login`;
 
 const workingUrl = `https://pbgmio.dev?destination_url=https:/pickleball.com/gameShare/game_id=&86853779-cf75-4c3a-b8ba-ff93ba549c71&game_day_id=172ec951-cc37-47f8-a2ee-fedcd902f5b2&invited_by=d1a4e801-9ca8-4ed7-b650-839b40c8895c`
 const tinyUrl = `https://pkldev.net/17oVtu`;
@@ -2425,6 +2426,7 @@ export const gameInviteTabs = [
   { id: 6, label: 'Private Groups', route: 'Private Groups' },
 ];
 
+// This is for hours 1 - 72 
 export const hoursData = Array.from({ length: 72 }, (_, i) => {
   const hour = i + 1;
   return {
@@ -2433,7 +2435,21 @@ export const hoursData = Array.from({ length: 72 }, (_, i) => {
   };
 });
 
+// This is for hours 0 - 72 
+export const threeDayHoursDropdown = Array.from({ length: 73 }, (_, i) => { 
+  const hour = i;
+  return {
+    label: `${hour} hours`,
+    value: `${hour}`,
+  };
+});
+
 export const minutesData = [0, 15, 30, 45].map(min => ({
+  label: `${min} minutes`,
+  value: `${min}`,
+}));
+
+export const zeroMinutesData = [0].map(min => ({
   label: `${min} minutes`,
   value: `${min}`,
 }));

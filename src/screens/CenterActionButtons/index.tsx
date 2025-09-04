@@ -1,5 +1,5 @@
-import React from 'react';
-import { TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { TouchableOpacity, View } from 'react-native';
 import { createStyles } from './styles';
 import { Labels } from '@constants/labels';
 import ActionButtonCard from './ActionButtonCard';
@@ -7,13 +7,12 @@ import {
   ActionCloseIcon,
   CreateGroup,
   FindFriendIcon,
-  Location_marker,
   MessageImg,
   PickleballYellow,
-  Search,
   Trophy,
 } from '@assets/images';
 import {
+  CountInt,
   Dimension,
   Durations,
   Height,
@@ -32,14 +31,16 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { SET_STATUS_NAVIGATOR } from '../../constants/screens';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { BracketBuilderEnum } from '@enums/ENUM';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '@redux/store';
-import { setShowActionSheet } from '@redux/reducers/bottomTabActionSlice';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { recordGameFormats } from '../../data/DummyDataList';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Svg, { Path } from 'react-native-svg';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
+import User from '@assets/images/user';
+import { getStatusNameById } from '@utils/commonUtils';
+import globalStyles from '@styles/globalStyles';
+import { isiOS } from '@constants/platform';
 
 const CenterActionButtons = ({
   hideCenterActionButtons,
@@ -49,9 +50,20 @@ const CenterActionButtons = ({
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
   const isGuestLogin = isGuestUser();
-  const dispatch = useDispatch<AppDispatch>();
   const tabHeight = Dimension.xLarge3;
   const { clearGroupInfo } = useCreateNewGroup();
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+  const status = useSelector(
+    (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
+  );
+
+  const [userStatus, setUserStatus] = useState<string>('');
+
+  useEffect(() => {
+    setUserStatus(getStatusNameById(status));
+  }, [status]);
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -99,12 +111,12 @@ const CenterActionButtons = ({
   };
   const findFriend = () => {
     hideCenterActionButtons();
-      navigate(screens.GAME_FEED);
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: Labels.exploreScreen.FindNewFriends,
-        });
-      }, Timeout.timeout0);
+    navigate(screens.GAME_FEED);
+    setTimeout(() => {
+      navigate(screens.EXPLORE_FEED, {
+        tabName: Labels.exploreScreen.FindNewFriends,
+      });
+    }, Timeout.timeout0);
   };
   const createGame = () => {
     hideCenterActionButtons();
@@ -125,12 +137,25 @@ const CenterActionButtons = ({
       });
     }
   };
+  const myProfile = () => {
+    hideCenterActionButtons();
+    if (isGuestLogin) {
+      showSignupModal();
+    } else {
+      navigate(screens.USER_PROFILE_NAVIGATOR, {
+        screen: screens.USER_PROFILE,
+        params: {
+          userId: userData?.uuid,
+          userStatus,
+        },
+      });
+    }
+  };
   return (
-    <CommonSafeAreaView>
-      <TouchableWithoutFeedback
-        onPress={() => dispatch(setShowActionSheet(false))}>
-        <View style={styles.container}>
-          <ActionButtonCard
+    <View style={globalStyles.flex1}>
+      <View style={styles.container}>
+        {/* TODO: As per the ticket PG-4292 this need to be removed and replaced with create pickup game */}
+        {/* <ActionButtonCard
             buttonText={'ActionBottons.CHECK_IN'}
             buttonIcon={
               <Location_marker
@@ -146,8 +171,20 @@ const CenterActionButtons = ({
                 userProps,
               );
             }}
-          />
-          <ActionButtonCard
+          /> */}
+        <ActionButtonCard
+          buttonText={'ActionBottons.CREATE_GAME'}
+          buttonIcon={<PickleballYellow color={theme.colors.background} />}
+          onButtonPress={() => {
+            createGame();
+            amplitudeTrackEvent(
+              `${t('ActionBottons.CREATE_GAME')} clicked`,
+              userProps,
+            );
+          }}
+        />
+        {/* TODO: THIS ACTION IS REMOVED FROM FIGMA. ISSUE RAISED BY QA SO THAT IS WHY I HAVE COMMENTED THIS */}
+        {/* <ActionButtonCard
             buttonText={'ActionBottons.FIND_GAME'}
             buttonIcon={
               <Search
@@ -163,95 +200,101 @@ const CenterActionButtons = ({
                 userProps,
               );
             }}
-          />
-          <ActionButtonCard
-            buttonText={'ActionBottons.EXPLORE_FREINDS'}
-            buttonIcon={<FindFriendIcon color={theme.colors.background} />}
-            onButtonPress={() => {
-              findFriend();
+          /> */}
+        <ActionButtonCard
+          buttonText={'ActionBottons.EXPLORE_FREINDS'}
+          buttonIcon={<FindFriendIcon color={theme.colors.background} />}
+          onButtonPress={() => {
+            findFriend();
 
-              amplitudeTrackEvent(
-                `${t('ActionBottons.EXPLORE_FREINDS')} clicked`,
-                userProps,
-              );
-            }}
-          />
-          <ActionButtonCard
-            buttonText={'ActionBottons.SEND_MESSAGE'}
-            buttonIcon={<MessageImg style={styles.messageIcon} />}
-            onButtonPress={() => {
-              sendMessage();
-              amplitudeTrackEvent(
-                `${t('ActionBottons.SEND_MESSAGE')} clicked`,
-                userProps,
-              );
-            }}
-          />
-          <ActionButtonCard
-            buttonText={'ActionBottons.CREATE_GAROUP'}
-            buttonIcon={<CreateGroup pathFill={theme.colors.background} />}
-            onButtonPress={() => {
-              createGroup();
-              amplitudeTrackEvent(
-                `${t('ActionBottons.CREATE_GAROUP')} clicked`,
-                userProps,
-              );
-            }}
-          />
-          <ActionButtonCard
-            buttonText={'ActionBottons.CREATE_GAME'}
-            buttonIcon={<PickleballYellow color={theme.colors.background} />}
-            onButtonPress={() => {
-              createGame();
-              amplitudeTrackEvent(
-                `${t('ActionBottons.CREATE_GAME')} clicked`,
-                userProps,
-              );
-            }}
-          />
-          <ActionButtonCard
-            buttonText={'ActionBottons.RECORD_GAME_RESULTS'}
-            buttonIcon={
-              <Trophy
-                height={IconSize.xlarge1}
-                width={IconSize.xlarge1}
-                color={theme.colors.background}
+            amplitudeTrackEvent(
+              `${t('ActionBottons.EXPLORE_FREINDS')} clicked`,
+              userProps,
+            );
+          }}
+        />
+        <ActionButtonCard
+          buttonText={'ActionBottons.SEND_MESSAGE'}
+          buttonIcon={<MessageImg style={styles.messageIcon} />}
+          onButtonPress={() => {
+            sendMessage();
+            amplitudeTrackEvent(
+              `${t('ActionBottons.SEND_MESSAGE')} clicked`,
+              userProps,
+            );
+          }}
+        />
+        <ActionButtonCard
+          buttonText={'ActionBottons.CREATE_GAROUP'}
+          buttonIcon={<CreateGroup pathFill={theme.colors.background} />}
+          onButtonPress={() => {
+            createGroup();
+            amplitudeTrackEvent(
+              `${t('ActionBottons.CREATE_GAROUP')} clicked`,
+              userProps,
+            );
+          }}
+        />
+        <ActionButtonCard
+          buttonText={'ActionBottons.RECORD_GAME_RESULTS'}
+          buttonIcon={
+            <Trophy
+              height={IconSize.xlarge1}
+              width={IconSize.xlarge1}
+              color={theme.colors.background}
+            />
+          }
+          onButtonPress={() => {
+            recordGameResults();
+            amplitudeTrackEvent(
+              `${t('ActionBottons.RECORD_GAME_RESULTS')} clicked`,
+              userProps,
+            );
+          }}
+        />
+        <ActionButtonCard
+          buttonText={'ActionBottons.MY_PROFILE'}
+          buttonIcon={
+            <User
+              height={IconSize.xlarge1}
+              width={IconSize.xlarge1}
+              color={theme.colors.background}
+            />
+          }
+          onButtonPress={() => {
+            myProfile();
+            amplitudeTrackEvent(
+              `${t('ActionBottons.MY_PROFILE')} clicked`,
+              userProps,
+            );
+          }}
+        />
+      </View>
+      <View style={styles.tabViewContainer}>
+        <View style={styles.tabContainer}>
+          <View style={styles.shadowWrapper}>
+            <Svg
+              width={windowWidth}
+              height={tabHeight + Height.height20}
+              viewBox="0 0 360 56"
+              preserveAspectRatio="none"
+              stroke={isiOS ? '' : 'lightgray'}
+              strokeWidth={CountInt.count1}>
+              <Path
+                d="M128 0C138.25 0 147.43 5 152.23 12C157.601 19 168.26 23 180.53 23H181.47C193.74 23 204.4 19 209.77 12C214.57 5 223.75 0 234 0H360V56H0V0H128Z"
+                fill={theme.colors.background}
               />
-            }
-            onButtonPress={() => {
-              recordGameResults();
-              amplitudeTrackEvent(
-                `${t('ActionBottons.RECORD_GAME_RESULTS')} clicked`,
-                userProps,
-              );
-            }}
-          />
-          <View style={styles.tabViewContainer}>
-            <View style={styles.tabContainer}>
-              <View style={styles.shadowWrapper}>
-                <Svg
-                  width={windowWidth}
-                  height={tabHeight + Height.height20}
-                  viewBox="0 0 360 56"
-                  preserveAspectRatio="none"
-                  style={styles.svgStyle}>
-                  <Path
-                    d="M128 0C138.25 0 147.43 5 152.23 12C157.601 19 168.26 23 180.53 23H181.47C193.74 23 204.4 19 209.77 12C214.57 5 223.75 0 234 0H360V56H0V0H128Z"
-                    fill={theme.colors.background}
-                  />
-                </Svg>
-              </View>
-              <TouchableOpacity
-                activeOpacity={Opacity.opacity7}
-                onPress={onPressClose}
-                style={styles.fabButton}>
-                <ActionCloseIcon pathFill={theme.colors.background} />
-              </TouchableOpacity>
-            </View>
+            </Svg>
           </View>
+          <TouchableOpacity
+            activeOpacity={Opacity.opacity7}
+            onPress={onPressClose}
+            style={styles.fabButton}>
+            <ActionCloseIcon pathFill={theme.colors.background} />
+          </TouchableOpacity>
         </View>
-      </TouchableWithoutFeedback>
-    </CommonSafeAreaView>
+      </View>
+    </View>
   );
 };
 export default CenterActionButtons;

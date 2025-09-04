@@ -58,6 +58,8 @@ interface CommonAlertModalProps {
     gameId: string;
     inviteBy: string;
     inviterName: string;
+    isGameDayInvite: boolean;
+    gameStartTime: string;
   } | null;
   acceptLoading: boolean;
 }
@@ -90,7 +92,9 @@ const InviteGameLinkModal = ({
       const formatTime = getTimeWithCurrentTimeZone(time);
       return formatTime;
     }
-    const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
+    const timezone = Array.isArray(lookupTimezone)
+      ? lookupTimezone?.find(tz => tz.id == timezoneId)
+      : null;
     if (!timezone) {
       const formatTime = getTimeWithCurrentTimeZone(time);
       return formatTime;
@@ -123,7 +127,7 @@ const InviteGameLinkModal = ({
                 <BlurView
                   style={styles.blurViewStyle}
                   blurType={BlurTypeEnum.LIGHT}
-                  blurAmount={Radius.radius5}
+                  blurAmount={Radius.radius15}
                   reducedTransparencyFallbackColor={Color.white}
                 />
               ) : null}
@@ -195,13 +199,11 @@ const InviteGameLinkModal = ({
                         pickupGameData?.pickup_game?.timezone_id
                           ? convertTimezone(
                               pickupGameData?.pickup_game?.timezone_id,
-                              pickupGameData?.upcoming_game_days[
-                                CountInt.count0
-                              ]?.start_time,
+                              inviteGameLinkInfo?.gameStartTime ?? '',
                             )
-                          : moment(
-                              pickupGameData?.pickup_game?.date_time_start,
-                            ).format(DateFormat.ddd_MMM_DD_h_MM_A)
+                          : moment(inviteGameLinkInfo?.gameStartTime).format(
+                              DateFormat.ddd_MMM_DD_h_MM_A,
+                            )
                       }
                       style={{ marginLeft: Spacing.medium4 }}
                     />

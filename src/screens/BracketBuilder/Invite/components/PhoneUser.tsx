@@ -1,7 +1,7 @@
 import RNCheckBox from '@components/Checkbox';
 import Text from '@components/Text';
 import React from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { phoneUserStyles } from './style';
 import { PhoneUserProps } from './types';
 import TouchableOpacity from '@components/Touchable';
@@ -23,7 +23,7 @@ const PhoneUser: React.FC<PhoneUserProps> = ({
   const { theme } = useTheme();
   return (
     <View style={phoneUserStyles.container}>
-      <View style={phoneUserStyles.infoSection}>
+      <Pressable onPress={onToggle} style={phoneUserStyles.infoSection}>
         <View style={phoneUserStyles.textSection}>
           <Text content={name} style={phoneUserStyles.nameText} />
           {phone && <Text content={phone} style={phoneUserStyles.emailText} />}
@@ -34,7 +34,7 @@ const PhoneUser: React.FC<PhoneUserProps> = ({
             <Text content={'Phone Contact'} style={phoneUserStyles.labelText} />
           )}
         </View>
-      </View>
+      </Pressable>
       {isManageInvites && (
         <TouchableOpacity
           onPress={() => handleThreeDotPress(props.uuid)}

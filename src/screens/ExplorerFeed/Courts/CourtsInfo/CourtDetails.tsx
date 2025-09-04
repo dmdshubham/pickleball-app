@@ -46,6 +46,7 @@ import {
   calculateDistance,
   getConvertedKmToMiles,
   getCourtAvailabilityMessage,
+  getUserAddress,
   openMap,
 } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
@@ -230,11 +231,18 @@ const CourtDetail = ({
   }
 
   const handleCopyAddress = () => {
-    Clipboard.setString(courtDetails?.full_address);
+    const address =
+      courtDetails?.street_address +
+      ', ' +
+      getUserAddress(courtDetails) +
+      ' ' +
+      courtDetails?.zipcode;
+    Clipboard.setString(address);
+
     ShowGlobalToast(
       'Address Copied!',
       ToastEnumType.success,
-      Timeout.timeout0,
+      Timeout.timeout3Sec,
       ToastEnumType.modal,
     );
   };

@@ -36,7 +36,7 @@ import {
   handleNavigationFromData,
   requestNotificationPermission,
 } from '@utils/notificationHandler';
-import { NotificationEvents } from '@constants/common';
+import { CountInt, NotificationEvents } from '@constants/common';
 import useNotifeeEvents from '@hooks/useNotifeeForegroundHandler';
 import { isiOS } from '@constants/platform';
 import { guestUser } from '@redux/reducers/authRoles';
@@ -52,6 +52,8 @@ import {
   setShowGuestInviteModal,
   setInvitedGameInfo,
 } from '@redux/reducers/bracketsSlice';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { isObject } from 'lodash';
 
 const RootStack = createStackNavigator();
 
@@ -66,8 +68,12 @@ const RootNavigator = () => {
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
   const dispatch = useDispatch<AppDispatch>();
-  const { showInviteAcceptModal, showGuestInviteModal, inviteGameLinkInfo } =
-    useSelector((state: RootState) => state.reducer.bracketGame);
+  const {
+    showInviteAcceptModal,
+    showGuestInviteModal,
+    inviteGameLinkInfo,
+    inviteLinkIndicator,
+  } = useSelector((state: RootState) => state.reducer.bracketGame);
   const [showAcceptLoading, setShowAcceptLoading] = useState<boolean>(false);
 
   // Background events (tap/dismiss)
@@ -92,7 +98,18 @@ const RootNavigator = () => {
 
   const onNotificationIOS = notification => {
     const data = notification?.getData();
-    if (data && data.userInteraction === 1 && Boolean(data.sendbird)) {
+    if (
+      data &&
+      data.userInteraction === CountInt.count1 &&
+      isObject(data?.data?.pusher)
+    ) {
+      handleNavigationFromData(data?.data);
+    }
+    if (
+      data &&
+      data.userInteraction === CountInt.count1 &&
+      Boolean(data.sendbird)
+    ) {
       handleNotificationIosTap(data.sendbird.channel.channel_url);
     }
   };
@@ -217,6 +234,7 @@ const RootNavigator = () => {
                   isOrganizer: false,
                   gameDayId: inviteGameLinkInfo?.gameDayId,
                   routeFrom: BracketBuilderEnum.InviteCard,
+                  isGameDayInvite: inviteGameLinkInfo.isGameDayInvite,
                 },
               });
             }, Timeout.timeout150);
@@ -240,6 +258,7 @@ const RootNavigator = () => {
         {renderScreensBasedOnRole(role)}
       </RootStack.Navigator>
       <NoInternet />
+      <ActivityIndicatorComponent withModal visible={inviteLinkIndicator} />
       <InviteGameLinkModal
         showBlurBackground
         disableOutsideClick

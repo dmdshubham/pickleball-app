@@ -6,14 +6,17 @@ import Chips from '@components/Chips';
 import CommonAlertModal from '@components/CommonAlertModal';
 import Text from '@components/Text';
 import {
+  CountInt,
   DateFormat,
   ExpireLinkInTwoDays,
   FlexDirection,
   Fonts,
   FontSizes,
+  Height,
+  Width,
 } from '@constants/common';
 import { isiOS } from '@constants/platform';
-import { BehaviourType, Status } from '@enums/ENUM';
+import { BehaviourType, InviteTabs, Status } from '@enums/ENUM';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
@@ -39,6 +42,8 @@ import TouchableOpacity from '@components/Touchable';
 import { Buttons, Labels } from '@constants/labels';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { GAME_INVITE_PLAYER } from '@constants/screens';
+import { getGetInvitedList } from './ManageInvites/hooks/getGetInvitedList';
+import { getGetGroupsList } from './ManageInvites/hooks/getGetGroupsList';
 
 const InviteFriendsGroupContact = () => {
   const { t } = useTranslation();
@@ -47,6 +52,7 @@ const InviteFriendsGroupContact = () => {
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
+  const [chipsData, setChipsData] = useState(gameInviteTabs);
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -76,6 +82,14 @@ const InviteFriendsGroupContact = () => {
   const [selectedTab, setSelectedTab] = useState(initialTab);
   const { generateTinyUrl, shareUrl } = useTinyUrl();
 
+  const { totalCount: totalCountInvite } = getGetInvitedList();
+  const { totalCount: totalCountGroups } = getGetGroupsList();
+  const [totalSelectedCount, setTotalSelectedCount] = useState(0);
+
+  useEffect(() => {
+    setTotalSelectedCount(totalCountInvite + totalCountGroups);
+  }, [totalCountInvite, totalCountGroups]);
+
   const {
     joinGameStatus,
     loading: inviteLoading,
@@ -91,6 +105,7 @@ const InviteFriendsGroupContact = () => {
       }
     }, [joinGameStatus]),
   );
+
   useEffect(() => {
     setSelectedTab(initialTab);
   }, [initialTab]);
@@ -150,8 +165,42 @@ const InviteFriendsGroupContact = () => {
       gameId: gameId,
     });
   };
+
+  useEffect(() => {
+    setChipsData([
+      {
+        id: CountInt.count1,
+        label: inviteLoading
+          ? InviteTabs.Selected
+          : `${InviteTabs.Selected} (${totalSelectedCount || CountInt.count0})`,
+        route: InviteTabs.Selected,
+      },
+      {
+        id: CountInt.count2,
+        label: InviteTabs.Pickleballcom,
+        route: InviteTabs.Pickleballcom,
+      },
+      { id: CountInt.count3, label: InviteTabs.Phone, route: InviteTabs.Phone },
+      {
+        id: CountInt.count4,
+        label: InviteTabs.FrequentPlayers,
+        route: InviteTabs.FrequentPlayers,
+      },
+      {
+        id: CountInt.count5,
+        label: InviteTabs.Friends,
+        route: InviteTabs.Friends,
+      },
+      {
+        id: CountInt.count6,
+        label: InviteTabs.PrivateGroups,
+        route: InviteTabs.PrivateGroups,
+      },
+    ]);
+  }, [totalSelectedCount, inviteLoading]);
+
   return (
-    <CommonSafeAreaView>
+    <View style={[globalStyles.flex1, globalStyles.marginBottom16]}>
       {inviteLoading && (
         <ActivityIndicatorComponent withModal={true} visible={inviteLoading} />
       )}
@@ -167,7 +216,11 @@ const InviteFriendsGroupContact = () => {
               content={ScreenTitle}
             />
             <TouchableOpacity onPress={() => goBack()}>
-              <CrossIcon color={theme.colors.text} />
+              <CrossIcon
+                height={Height.height24}
+                width={Width.width24}
+                color={theme.colors.text}
+              />
             </TouchableOpacity>
           </View>
 
@@ -185,7 +238,7 @@ const InviteFriendsGroupContact = () => {
             <Chips
               activeTab={selectedTab}
               handleClick={handleClickTab}
-              data={gameInviteTabs}
+              data={chipsData}
             />
           </View>
 
@@ -233,7 +286,7 @@ const InviteFriendsGroupContact = () => {
           </CommonAlertModal>
         </View>
       </KeyboardAvoidingView>
-    </CommonSafeAreaView>
+    </View>
   );
 };
 

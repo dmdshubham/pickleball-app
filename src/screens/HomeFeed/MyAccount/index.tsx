@@ -28,24 +28,50 @@ import { finalVersion } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useConnection } from '@sendbird/uikit-react-native';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const MyAccount = () => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
   const [logoutModalVisible, setLogoutModalVisible] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const { disconnect } = useConnection();
 
   const menuList = [
-    { image: <User color={theme.colors.primary} />, label: 'Labels.myAccount.yourProfile' },
-    { image: <Settings color={theme.colors.primary} />, label: 'Labels.myAccount.account' },
-    { image: <Frame color={theme.colors.primary} />, label: 'Labels.myAccount.subscription' },
-    { image: <PrivacyPolicy color={theme.colors.primary} />, label: 'Labels.myAccount.privacyPolicy' },
-    { image: <TermAndCondition color={theme.colors.primary} />, label: 'Labels.myAccount.termAndConditions', },
-    { image: <TermAndCondition color={theme.colors.primary} />, label: 'Labels.myAccount.DMCA' },
-    { image: <HelpAndSupport color={theme.colors.primary} />, label: 'Labels.myAccount.help&Support' },
-    { image: <Logout color={theme.colors.primary} />, label: 'Labels.myAccount.logout' },
+    {
+      image: <User color={theme.colors.primary} />,
+      label: 'Labels.myAccount.yourProfile',
+    },
+    {
+      image: <Settings color={theme.colors.primary} />,
+      label: 'Labels.myAccount.account',
+    },
+    {
+      image: <Frame color={theme.colors.primary} />,
+      label: 'Labels.myAccount.subscription',
+    },
+    {
+      image: <PrivacyPolicy color={theme.colors.primary} />,
+      label: 'Labels.myAccount.privacyPolicy',
+    },
+    {
+      image: <TermAndCondition color={theme.colors.primary} />,
+      label: 'Labels.myAccount.termAndConditions',
+    },
+    {
+      image: <TermAndCondition color={theme.colors.primary} />,
+      label: 'Labels.myAccount.DMCA',
+    },
+    {
+      image: <HelpAndSupport color={theme.colors.primary} />,
+      label: 'Labels.myAccount.help&Support',
+    },
+    {
+      image: <Logout color={theme.colors.primary} />,
+      label: 'Labels.myAccount.logout',
+    },
   ];
 
   const navigateToWebPage = ({ url, title }: WebPageComponentProps) => {
@@ -114,13 +140,19 @@ const MyAccount = () => {
 
   const handleLogOut = () => {
     setLogoutModalVisible(false);
-    disconnect();
-    logoutUser();
+    setTimeout(() => {
+      setIsLoading(true);
+      disconnect();
+      logoutUser();
+    }, 500);
   };
 
   useEffect(() => {
     userRatings?.dupr_id ? getUserRatings() : null;
+    return () => setIsLoading(false);
   }, []);
+
+  useEffect(() => {});
 
   return (
     <CommonSafeAreaView>
@@ -135,12 +167,9 @@ const MyAccount = () => {
         <FlatList
           contentContainerStyle={styles.listContent}
           data={menuList}
-          renderItem={({ item }) =>
-            <MenuList
-              item={item}
-              handleItemClick={handleItemClick}
-            />
-          }
+          renderItem={({ item }) => (
+            <MenuList item={item} handleItemClick={handleItemClick} />
+          )}
           keyExtractor={item => item.label}
           showsVerticalScrollIndicator={false}
         />
@@ -148,7 +177,7 @@ const MyAccount = () => {
         <View style={styles.versionContainer}>
           <Text content={finalVersion} style={styles.versionText} />
         </View>
-
+        <ActivityIndicatorComponent visible={isLoading} />
         <CommonAlertModal
           showBlurBackground
           filledButtonTitle={'Buttons.YES'}

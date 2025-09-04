@@ -2,7 +2,7 @@ import TabWithIconAndCalendar from '@components/BracketBuilder/UI/Game/TabWithIc
 import Header from '@components/Header';
 import { courtTabId, TabId } from '@screens/BracketBuilder/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, navigate, pop } from '@utils/navUtils';
 import { useEffect, useState } from 'react';
 import { BackHandler, Share, View } from 'react-native';
 import {
@@ -17,6 +17,7 @@ import { CourtsInfoRouteParams } from '../types';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import CourtEdit from '@assets/images/courtEdit';
 import {
+  CountInt,
   Fonts,
   FontSizes,
   FontWeight,
@@ -158,6 +159,15 @@ const CourtsInfo = () => {
         navigate(screens.ADD_COURT_NAVIGATOR, {
           screen: screens.MANAGE_COURT,
         });
+      } else if (routeFrom === screens.SCRAMBLE_BASIC_INFO) {
+        navigate(screens.SCRAMBLE_BASIC_INFO, {
+          isEdit: false,
+          gameFormatId: '',
+          routeFrom: '',
+          bracket_format_id: CountInt.count4,
+        });
+      } else if (routeFrom === screens.RECORD_GAME_SCREEN) {
+        pop(CountInt.count2);
       } else {
         navigate(screens.GAME_FEED);
         setTimeout(() => {
@@ -170,7 +180,6 @@ const CourtsInfo = () => {
       setActiveTabId(CourtDetailTabsEnum.details);
     }
   };
-
   const handleShare = async () => {
     generateTinyUrl({ url: `${CourtDetailLink}${courtId}` });
   };
@@ -231,6 +240,7 @@ const CourtsInfo = () => {
         }
         onPressRightText={handleShare}
         otherElement={
+          !isGuestLogin &&
           (isEditEnable || hasUnlimitedAccess) && (
             <View style={[styles.editCourtIcon, styles.iconBg]}>
               <CourtEdit colors={theme.colors.textInActive} />

@@ -92,6 +92,7 @@ import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLooku
 import { Labels } from '@constants/labels';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import * as screen from '@constants/screens';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const { t } = useTranslation();
@@ -114,9 +115,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const isCopy = routeIsCopy;
   const isCopySetting = routeIsCopySetting;
 
-  const [eventName, setEventName] = useState<string>(
-    moment().format(DateFormat.MMM_DD_YYYY),
-  );
+  const [eventName, setEventName] = useState<string>('');
   const [maxPlayer, setMaxPlayer] = useState<string | number>('');
   const [isPrivet, setIsPrivet] = useState(false);
   const [repeatValue, setRepeatValue] = useState<string | number>('');
@@ -344,7 +343,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
 
   const hasAllRequiredFields = () => {
     return (
-      eventName &&
+      eventName?.trim() &&
       selectedDate &&
       selectedStartTime &&
       selectedTimezoneId &&
@@ -522,7 +521,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   };
 
   const resetAllTheState = async () => {
-    setEventName(moment().format(DateFormat.MMM_DD_YYYY));
+    setEventName('');
     setMaxPlayer('');
     setIsPrivet(false);
     setSelectedEndRepeatDate('');
@@ -554,7 +553,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
       setAllowInvite(isEnabled);
     } else {
       const didSubscribe = await triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES,
+        offeringKey: PAYWALL_OFFERINGS.PLAYOFFS, // TODO: need to change the offering key, temporary using the existing paywall
         onAlreadySubscribed: () => {
           setAllowInvite(isEnabled);
         },
@@ -574,15 +573,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
 
   const handleRepeatValueChange = async (val: string) => {
     if (val !== 'Never' && !isSubscribed) {
-      const didSubscribe = await triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
-        onAlreadySubscribed: () => {
-          setRepeatValue(val);
-        },
-        onClose: () => {
-          setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
-        },
-      });
+      setTimeout(async () => {
+        const didSubscribe = await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
+          onAlreadySubscribed: () => {
+            setRepeatValue(val);
+          },
+          onClose: () => {
+            setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
+          },
+        });
+      }, Timeout.timeout200);
     } else {
       setRepeatValue(val);
     }
@@ -596,33 +597,29 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     // Admins can go up to 24
     if (userData?.role_permissions?.PBGO_ADMIN) {
       if (parseInt(val) > CountInt.count24) {
-        setTimeout(async () => {
-          await triggerPaywall({
-            offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-            onAlreadySubscribed: () => {
-              setMaxPlayer(val);
-            },
-            onClose: () => {
-              setMaxPlayer(CountString.count24);
-            },
-          });
-        }, Timeout.Timeout700);
+        await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+          onAlreadySubscribed: () => {
+            setMaxPlayer(val);
+          },
+          onClose: () => {
+            setMaxPlayer(CountString.count24);
+          },
+        });
       }
       return;
     } else {
       // Regular non-subscribed users can only go up to 6
       if (parseInt(val) > CountInt.count6) {
-        setTimeout(async () => {
-          await triggerPaywall({
-            offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-            onAlreadySubscribed: () => {
-              setMaxPlayer(val);
-            },
-            onClose: () => {
-              setMaxPlayer(CountString.count6);
-            },
-          });
-        }, Timeout.Timeout700);
+        await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+          onAlreadySubscribed: () => {
+            setMaxPlayer(val);
+          },
+          onClose: () => {
+            setMaxPlayer(CountString.count6);
+          },
+        });
       }
     }
   };
@@ -678,7 +675,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
             <View style={styles.inputContainerStyle}>
               <Input
                 value={eventName}
-                onChangeText={value => setEventName(value)}
+                onChangeText={value => setEventName(value.trimStart())}
                 placeholder={'Labels.scramble.enterEventName'}
                 label={'Labels.scramble.eventName'}
                 additionalLabel={'*'}
@@ -907,7 +904,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
             <View style={[styles.inputContainerStyle, styles.marginTopLarge2]}>
               <Input
                 value={maxPlayer}
-                onChangeText={value => selectPlayerFun(value)}
+                onChangeText={value =>
+                  selectPlayerFun(value.replace(/[^0-9]/g, ''))
+                }
                 placeholder={'Labels.scramble.leaveBlankUnlimited'}
                 keyboardType={InputMode.numeric}
                 label={'Labels.scramble.maxPlayersOnList'}
@@ -990,14 +989,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
                     setSelectedTime={setSelectedEndRepeatTime}
                     selectedTime={selectedEndRepeatTime}
                     dateInputStyle={styles.paddingHMedium1}
+                    minimumDate={new Date(selectedDate)}
                   />
                 </View>
               </>
             ) : null}
           </ScrollView>
         </KeyboardAvoidingView>
-        <View
-          style={[styles.footerBg, isAndroid ? { bottom: insets.bottom } : {}]}>
+        <View style={styles.footerBg}>
           <OnboardingFooter
             isNextDisable={!hasAllRequiredFields()}
             style={styles.footerStyle}
@@ -1031,15 +1030,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
         visible={showLocations}>
         <View style={styles.listHeaderContainerStyle}>
           <Text
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontLarge2}
+            fontFamily={Fonts.workSansSemiBold}
+            fontSize={FontSizes.fontMedium3}
+            lineHeight={Spacing.large3}
             content={'Labels.brackets.selectLocation'}
           />
           <TouchableOpacity
             style={styles.popupHeaderCrossIcon}
             activeOpacity={Opacity.opacity7}
             onPress={() => setShowLocations(false)}>
-            <CrossIcon />
+            <CrossIcon color={theme.colors.contactListText} />
           </TouchableOpacity>
         </View>
         <View style={createAndPlayStyles.locationListContainer}>
@@ -1051,6 +1051,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
               setShowLocations(false);
             }}
             selectedLocation={[location]}
+            routeFromName={screen.SCRAMBLE_BASIC_INFO}
           />
         </View>
       </CustomBottomSheet>

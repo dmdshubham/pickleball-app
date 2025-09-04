@@ -106,7 +106,6 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({});
   const onDetailsChangeRef = useRef(onDetailsChange);
   const googlePlacesRef = useRef<any>(null);
-
   useEffect(() => {
     onDetailsChangeRef.current = onDetailsChange;
   }, [onDetailsChange]);
@@ -253,7 +252,14 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         }
       }
     },
-    [onDetailsChangeRef, t, isSubscribed, isPaywallReady, checkAlreadyCreatedCourt, triggerPaywall],
+    [
+      onDetailsChangeRef,
+      t,
+      isSubscribed,
+      isPaywallReady,
+      checkAlreadyCreatedCourt,
+      triggerPaywall,
+    ],
   );
 
   const handleIsCourtOrClub = useCallback(
@@ -440,16 +446,20 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
             />
             <View style={styles.addressInputContainer}>
               <View>
-                <View
+                <Pressable
                   style={[
                     styles.addressInnerInputStyle,
                     getContainerStyle('street_address'),
-                  ]}>
+                  ]}
+                  onPress={() => {
+                    googlePlacesRef.current?.focus();
+                  }}>
                   <GooglePlacesAutocomplete
                     ref={googlePlacesRef}
                     placeholder={t('Labels.addCourt.AddressPlaceholder')}
                     onPress={handleAddressSelect}
                     query={query}
+                    autoFocus={false}
                     fetchDetails={true}
                     disableScroll={true}
                     textInputProps={{
@@ -480,7 +490,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                       poweredContainer: styles.poweredContainer,
                     }}
                   />
-                </View>
+                </Pressable>
               </View>
 
               <TouchableOpacity
@@ -542,11 +552,14 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                       id: item.id,
                     }))}
                     value={courtDetails?.country}
-                    onChange={item =>
+                    onChange={item => {
                       onDetailsChangeRef.current({
                         country: item.label,
-                      })
-                    }
+                      });
+                      onDetailsChangeRef.current({
+                        state: '',
+                      });
+                    }}
                     placeholder={t('Labels.scramble.select')}
                     dropDownStyle={[
                       styles.dropDownStyle,

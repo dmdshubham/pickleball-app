@@ -39,7 +39,11 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import { GameInviteGuestProps } from './types';
 import { setShowInviteAcceptModal } from '@redux/reducers/bracketsSlice';
 
-const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo } : GameInviteGuestProps ) => {
+const GameInviteGuest = ({
+  isVisible,
+  onRequestClose,
+  inviteGameLinkInfo,
+}: GameInviteGuestProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const dispatch = useDispatch<AppDispatch>();
@@ -115,9 +119,9 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo } : Gam
       email: email?.trim(),
     };
 
-    inviteGuest(params, async(userDetails) => {
+    inviteGuest(params, async userDetails => {
       onRequestClose();
-      if(userDetails?.token) {
+      if (userDetails?.token) {
         await setToken(userDetails?.token ?? null);
         dispatch(setUserToken(userDetails?.token ?? null));
         dispatch(guestWithTokenUser());
@@ -131,9 +135,9 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo } : Gam
   };
 
   const confirmCancelInvite = () => {
-    setIsCancelInvite(false)
+    setIsCancelInvite(false);
     onRequestClose();
-  }
+  };
 
   return (
     <ModalView
@@ -265,7 +269,7 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo } : Gam
         </View>
       </KeyboardAwareScrollView>
       <GameAcceptButton
-        onBackPress={()=>setIsCancelInvite(true)}
+        onBackPress={() => setIsCancelInvite(true)}
         acceptTitle={'Buttons.SAVE'}
         cancelTitle={'Buttons.CANCEL'}
         customStyle={styles.buttonContainer}
@@ -292,22 +296,22 @@ const GameInviteGuest = ({ isVisible, onRequestClose, inviteGameLinkInfo } : Gam
         color={theme.colors.primary}
         visible={loadingInviteManually}
       />
-       <CommonAlertModal
-          showBlurBackground
-          isSheetVisible={isCancelInvite}
-          setSheetVisible={setIsCancelInvite}
-          onPressFilledButton={confirmCancelInvite}
-          onPressTransparentButton={() => setIsCancelInvite(false)}
-          content="Labels.gameInvite.cancelGuestGameRequest"
-          children={
-            <Text
-              content="Labels.gameInvite.lostGameRequest"
-              style={styles.subContentStyle}
-            />
-          }
-          transparentButtonTitle="Buttons.NO"
-          filledButtonTitle="Buttons.CONFIRM"
-        />
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={isCancelInvite}
+        setSheetVisible={setIsCancelInvite}
+        onPressFilledButton={confirmCancelInvite}
+        onPressTransparentButton={() => setIsCancelInvite(false)}
+        content="Labels.gameInvite.cancelGuestGameRequest"
+        children={
+          <Text
+            content="Labels.gameInvite.lostGameRequest"
+            style={styles.subContentStyle}
+          />
+        }
+        transparentButtonTitle="Buttons.NO"
+        filledButtonTitle="Buttons.CONFIRM"
+      />
     </ModalView>
   );
 };

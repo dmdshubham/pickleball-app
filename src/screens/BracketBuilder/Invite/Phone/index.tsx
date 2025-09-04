@@ -1,14 +1,9 @@
-
-/* eslint-disable complexity */
-/* eslint-disable indent */
-
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Button from '@components/Button';
 import CommonAlertModal from '@components/CommonAlertModal';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import Text from '@components/Text';
 import {
   ButtonRole,
   Color,
@@ -17,11 +12,13 @@ import {
   Durations,
   FlexDirection,
   Length,
+  Opacity,
   Percentages,
+  Spacing,
   Timeout,
   ToastEnumType,
 } from '@constants/common';
-import { Buttons, Labels } from '@constants/labels';
+import { Buttons } from '@constants/labels';
 import { isiOS } from '@constants/platform';
 import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 import useUpdateContacts from '@redux/hooks/useUpdateContacts';
@@ -43,7 +40,7 @@ import { createStyles } from './style';
 import { ContactListType } from './types';
 import { CrossIcon, Search } from '@assets/images';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
-import { regex } from '@utils/commonUtils';
+import { regex, rh } from '@utils/commonUtils';
 import { InviteManuallyParams } from '@apis/Types';
 import { InviteProps } from '../types';
 import { getGetInvitedList } from '../ManageInvites/hooks/getGetInvitedList';
@@ -51,7 +48,9 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { goBack } from '@utils/navUtils';
 import { CountryCodeListProps } from '@types/common';
 import { useAuth } from '@redux/hooks/useAuth';
+import { areArraysEqual } from '@utils/commonUtils';
 
+const PAGE_LIMIT = CountInt.count60;
 const InvitePhone: React.FC<InviteProps> = ({
   userId,
   gameId,
@@ -63,6 +62,9 @@ const InvitePhone: React.FC<InviteProps> = ({
   const [selectedContacts, setSelectedContacts] = useState<ContactListType[]>(
     [],
   );
+  const [originalInvitedContacts, setOriginalInvitedContacts] = useState<
+    ContactListType[]
+  >([]);
   const [selectedCountry, setSelectedCountry] =
     useState<CountryCodeListProps | null>(null);
   const { loading } = useUpdateContacts();
@@ -70,15 +72,28 @@ const InvitePhone: React.FC<InviteProps> = ({
   const [showContactPermissionAlert, setShowContactPermissionAlert] =
     useState(false);
   const [isLimitedContacts, setIsLimitedContacts] = useState(false);
+  const [listChecked, setListChecked] = useState(false);
   const styles = createStyles(theme);
   const [searchText, setSearchText] = useState<string>('');
+  const [isDisabled, setIsDisabled] = useState(true);
 
-  const { inviteManually, isLoading: loadingInviteManually } =
-    getGetInvitedList();
+  const {
+    invitedList,
+    loadInvited,
+    inviteManually,
+    isLoading: loadingInviteManually,
+  } = getGetInvitedList();
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
 
   useEffect(() => {
     checkAndRequestPermission();
+    const params = {
+      page: CountInt.count1,
+      limit: PAGE_LIMIT,
+      id: tierId,
+      gameId: gameId,
+    };
+    loadInvited(params);
   }, []);
 
   useEffect(() => {
@@ -263,6 +278,60 @@ const InvitePhone: React.FC<InviteProps> = ({
       .localeCompare((b.last_name || '').toLowerCase()),
   );
 
+  useEffect(() => {
+    if (
+      invitedList?.length > Length.length0 &&
+      contacts?.length > Length.length0 &&
+      !listChecked
+    ) {
+      const phoneInvites =
+        invitedList?.filter(item => item?.source === 'phone') || [];
+      const originalInvited: ContactListType[] = [];
+
+      phoneInvites?.forEach(item => {
+        const newSelContact = contacts?.filter(
+          contact =>
+            item?.user?.email === contact?.contact_email ||
+            item?.user?.phone === contact?.contact_phone,
+        );
+        if (newSelContact?.length > Length.length0) {
+          const contact = newSelContact[Length.length0];
+          originalInvited.push(contact);
+          handleCheckBoxToggle(contact);
+        }
+      });
+
+      setOriginalInvitedContacts(originalInvited);
+      setListChecked(true);
+    }
+  }, [invitedList, contacts]);
+
+  // Helper function to compare contact arrays
+  const areContactsEqual = (
+    contacts1: ContactListType[],
+    contacts2: ContactListType[],
+  ) => {
+    if (contacts1.length !== contacts2.length) {
+      return false;
+    }
+
+    const getContactKey = (contact: ContactListType) =>
+      contact.contact_email || contact.contact_phone;
+
+    const keys1 = contacts1.map(getContactKey).sort();
+    const keys2 = contacts2.map(getContactKey).sort();
+
+    return areArraysEqual(keys1, keys2);
+  };
+
+  useEffect(() => {
+    if (areContactsEqual(originalInvitedContacts, selectedContacts)) {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [originalInvitedContacts, selectedContacts]);
+
   const handleContinue = () => {
     if (selectedContacts?.length === CountInt.count0) {
       ShowGlobalToast(
@@ -414,14 +483,18 @@ const InvitePhone: React.FC<InviteProps> = ({
               />
             </View>
           )} */}
-          <View style={[styles.continueButtonWrapper, styles.continueButton]}>
+          <View style={[styles.continueButtonWrapper]}>
             <Button
               width={Percentages.hundred}
               title={Buttons.SAVE}
-              style={styles.continueButton}
+              style={[
+                { height: rh(Spacing.large2) },
+                isDisabled && { opacity: Opacity.opacity5 },
+              ]}
               role={ButtonRole.primary}
               onPress={handleContinue}
               titleStyle={styles.textColor}
+              disabled={isDisabled}
             />
           </View>
         </>

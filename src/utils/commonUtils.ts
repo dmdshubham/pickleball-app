@@ -1177,28 +1177,10 @@ export const getUserAddress = (userData: any) => {
 };
 
 export const getUserCountyAddress = (userData: any) => {
-  var completeAddress = '';
-  if (userData) {
-    const {
-      city = '',
-      state = '',
-      country = '',
-    } = userData;
-    if (city) {
-      completeAddress += city;
-    }
-    if (state) {
-      completeAddress += completeAddress
-        ? `, ${state}`
-        : state;
-    }
-    if (country) {
-      completeAddress += completeAddress
-        ? ` ${country}`
-        : country;
-    }
-  }
-  return completeAddress;
+  if (!userData) return '';
+  const { city = '', state = '', country = '' } = userData;
+  const parts = [city, state, country].filter(Boolean);
+  return parts.join(', ');
 };
 
 export const getTimeWithCurrentTimeZone = (timeUtc: string) => {
@@ -1522,4 +1504,13 @@ export const checkValidFieldInvite = ({
   }
 
   handleContinue();
+};
+
+export const areArraysEqual = (arr1, arr2) => {
+  if (arr1.length !== arr2.length) return false;
+
+  const sorted1 = [...arr1].sort();
+  const sorted2 = [...arr2].sort();
+
+  return sorted1.every((value, index) => value === sorted2[index]);
 };

@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {
   View,
   SectionList,
@@ -25,7 +31,7 @@ import {
 import NoDataComponent from '@components/NoDataComponent';
 import Text from '@components/Text';
 import { Game, Section } from './Types';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import CenterActionButtons from '@screens/CenterActionButtons';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
@@ -40,11 +46,13 @@ import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import RefreshIcon from '@assets/images/refreshIcon';
 import TouchableOpacity from '@components/Touchable';
+import SignUpModal from '@components/SignUpModal';
+import { isGuestUser } from '@utils/authRoles';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
-const SCROLL_LIMIT = CountInt.count20;
-const MAX_SCROLL_LIMIT = CountInt.count20;
+const SCROLL_LIMIT = CountInt.count50;
+const MAX_SCROLL_LIMIT = CountInt.count50;
 const WINDOW_SIZE = CountInt.count24;
 const SCROLL_EVENT_THROTTLE = CountInt.count16;
 const COUNT_ZERO = CountInt.count0;
@@ -72,12 +80,15 @@ const MyScheduleScreen = () => {
   const { showActionSheet } = useSelector(
     (state: RootState) => state.reducer.bottomTabActions,
   );
-
+  const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
   const insets = useSafeAreaInsets();
   const tabbarHeight = useBottomTabBarHeight();
   const hasScrolled = useRef(false);
   const isDetailsOpen = useRef(false);
+  const isMounted = useRef(false);
   const today = new Date();
+  const isFocused = useIsFocused();
+  const isGuestLogin = isGuestUser();
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -85,6 +96,7 @@ const MyScheduleScreen = () => {
 
   useFocusEffect(
     useCallback(() => {
+      isMounted.current = true;
       if (isDetailsOpen.current) {
         isDetailsOpen.current = false;
       }
@@ -95,6 +107,7 @@ const MyScheduleScreen = () => {
         loadMore();
       }
       return () => {
+        isMounted.current = false;
         if (hasScrolled.current && !isDetailsOpen.current) {
           clearScheduleData();
           hasScrolled.current = false;
@@ -104,6 +117,10 @@ const MyScheduleScreen = () => {
   );
 
   const loadMore = (view: number = COUNT_TWO) => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+      return;
+    }
     loadSchedule({
       page: view === COUNT_TWO ? pageDown : pageUp,
       limit: PAGE_LIMIT,
@@ -139,6 +156,10 @@ const MyScheduleScreen = () => {
     ) : (
       <TouchableOpacity
         onPress={() => {
+          if (isGuestLogin) {
+            setShowGuestModal(true);
+            return;
+          }
           clearScheduleData();
           hasScrolled.current = false;
           isDetailsOpen.current = false;
@@ -168,7 +189,8 @@ const MyScheduleScreen = () => {
   }, [data]);
 
   const onPressItem = () => {
-    isDetailsOpen.current = true;
+    // commented for now due to game details page is opend from another stack and we need to refresh list each time
+    // isDetailsOpen.current = true;
   };
 
   function renderScheduleItem({ item }: { item: Game }) {
@@ -197,7 +219,8 @@ const MyScheduleScreen = () => {
       data?.length > COUNT_ZERO &&
       !hasScrolled.current &&
       !isDetailsOpen.current &&
-      listRef.current
+      listRef.current &&
+      isFocused
     ) {
       const todayStr = today.toISOString().split('T')[COUNT_ZERO];
       const todayMoment = moment(todayStr);
@@ -305,13 +328,13 @@ const MyScheduleScreen = () => {
 
   const scrollToTarget = (sectionIndex: number, itemIndex: number) => {
     setTimeout(() => {
-      listRef?.current?.scrollToLocation({
-        sectionIndex,
-        itemIndex,
-        animated: true,
-        viewOffset: ITEM_HEIGHT - SECTION_HEADER_HEIGHT,
-        viewPosition: COUNT_ZERO,
-      });
+      if (isMounted.current) {
+        listRef?.current?.scrollToLocation({
+          sectionIndex,
+          itemIndex,
+          animated: true,
+        });
+      }
       hasScrolled.current = true;
     }, Timeout.timeoutHalfSec);
   };
@@ -401,6 +424,9 @@ const MyScheduleScreen = () => {
           showSignupModal={() => dispatch(setShowSignupModal(true))}
         />
       )}
+      {showGuestModal ? (
+        <SignUpModal handleClose={() => setShowGuestModal(false)} />
+      ) : null}
     </View>
   );
 };

@@ -15,6 +15,7 @@ import {
   CountInt,
   Dimension,
   Length,
+  Opacity,
   Percentages,
   PointValue,
   Spacing,
@@ -37,7 +38,12 @@ import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
+import {
+  areArraysEqual,
+  fixUserDuprRating,
+  getUserAddress,
+  rh,
+} from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { t } from 'i18next';
 import { useDispatch } from 'react-redux';
@@ -66,6 +72,7 @@ const FrequentPlayers: React.FC<InviteProps> = ({
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(true);
 
   const { theme } = useTheme();
   const friendListStyles = createStyles(theme);
@@ -196,6 +203,14 @@ const FrequentPlayers: React.FC<InviteProps> = ({
       loadMoreUser();
     }
   };
+  useEffect(() => {
+    if (areArraysEqual(data?.member_ids, selectedFriends)) {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [data?.member_ids, selectedFriends]);
+
   const handleCheckBoxToggle = (uuid: string) => {
     setIsChanged(true);
     setSelectedFriends(
@@ -278,6 +293,9 @@ const FrequentPlayers: React.FC<InviteProps> = ({
                 />
               )
             }
+            ItemSeparatorComponent={() => (
+              <View style={playerSearchModalStyles.separator} />
+            )}
             onEndReachedThreshold={PointValue.point5}
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}
@@ -290,11 +308,15 @@ const FrequentPlayers: React.FC<InviteProps> = ({
       <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
-          style={friendListStyles.continueButton}
+          style={[
+            { height: rh(Spacing.large2) },
+            isDisabled && { opacity: Opacity.opacity5 },
+          ]}
           title={Buttons.SAVE}
           role={ButtonRole.primary}
           onPress={() => saveInvitePlayer()}
           titleStyle={friendListStyles.textColor}
+          disabled={isDisabled}
         />
       </View>
     </CommonSafeAreaView>

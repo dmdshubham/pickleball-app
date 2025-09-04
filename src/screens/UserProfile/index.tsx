@@ -270,87 +270,98 @@ const UserProfile = ({}) => {
           const id = idMatch[CountInt.count1];
           push(USER_PROFILE, { userId: id });
         }
-      } else if (val.includes(DeepLinkType.joinGame)) {
-        setShowIndicator(true);
-        const gameJoinCode = val.replace(GameInviteLink, '');
-        dispatch(joinGame(gameJoinCode))
-          .then(response => {
-            if (response?.meta?.requestStatus === Status.FULLFILLED) {
-              ShowGlobalToast(
-                response?.payload?.response?.message,
-                ToastEnumType.success,
-                Durations.High,
-                ToastEnumType.modal,
-              );
-            }
-          })
-          .finally(() => setShowIndicator(false));
-      } else if (val.includes(DeepLinkType.joinGroup)) {
-        const groupJoinCode = val.replace(GroupInviteLink, '');
-        setShowIndicator(true);
-        dispatch(joinGroup(groupJoinCode))
-          .then(response => {
-            if (response?.meta?.requestStatus === Status.FULLFILLED) {
-              ShowGlobalToast(
-                'Alert.groupJoinedMessage',
-                ToastEnumType.success,
-                Durations.High,
-                ToastEnumType.modal,
-              );
-            }
-          })
-          .finally(() => setShowIndicator(false));
-      } else if (val.includes(DeepLinkType.joinCourt)) {
-        const courtJoinCode = val.replace(CourtInviteLink, '');
-        setShowIndicator(true);
-        dispatch(joinCourtById(courtJoinCode))
-          .then(response => {
-            if (response?.meta?.requestStatus === Status.FULLFILLED) {
-              ShowGlobalToast(
-                response.payload?.message,
-                ToastEnumType.success,
-                Durations.High,
-                ToastEnumType.modal,
-              );
-            }
-          })
-          .finally(() => setShowIndicator(false));
-      } else if (val.includes(DeepLinkType.pickupGame)) {
-        const gameIdMatch = val.match(/gameId=([^&]+)/);
-        const gameDayIdMatch = val.match(/gameDayId=([^&]+)/);
-        const invitedByMatch = val.match(/invited_by=([^&]+)/);
-
-        const gameId = gameIdMatch?.[CountInt.count1];
-        const gameDayId = gameDayIdMatch?.[CountInt.count1];
-        const invitedBy = invitedByMatch?.[CountInt.count1];
-        if (gameId && gameDayId && invitedBy) {
-          setShowIndicator(true);
-          dispatch(
-            joinPickupGame({
-              gameId: gameId,
-              gameDayId: gameDayId,
-              invitedBy: invitedBy,
-            }),
-          )
-            .then(res => {
-              if (res.meta.requestStatus === Status.FULLFILLED) {
-                let ScanQRRes = res.payload as ScanQrResponseTypes;
-                setJoinedGameResponse(res.payload);
-                ScanQRRes.next_game_day.is_waiting
-                  ? setSuccessJoinGameContent(
-                      'Labels.brackets.playingListIsFull',
-                    )
-                  : setSuccessJoinGameContent(
-                      'Labels.brackets.addedToPlayingList',
-                    );
-                setTimeout(() => {
-                  setShowSuccessModal(true);
-                }, Timeout.timeout1Sec);
-              }
-            })
-            .finally(() => setShowIndicator(false));
-        }
+      } else {
+        setTimeout(() => {
+          ShowGlobalToast(
+            'Alert.invalidQrScan',
+            ToastEnumType.error,
+            Timeout.timeout0,
+            ToastEnumType.modal,
+          );
+        }, Timeout.timeout100);
       }
+      // TODO : THIS QR CODES HAS BEEN REMOVED FOR JOIN CHAT AND GAMES ITS ONLY AVAILABLE FOR ADD FRIEND. REMOVE THIS CODE ONE GET THE CONFIRMATION.
+      // else if (val.includes(DeepLinkType.joinGame)) {
+      //   setShowIndicator(true);
+      //   const gameJoinCode = val.replace(GameInviteLink, '');
+      //   dispatch(joinGame(gameJoinCode))
+      //     .then(response => {
+      //       if (response?.meta?.requestStatus === Status.FULLFILLED) {
+      //         ShowGlobalToast(
+      //           response?.payload?.response?.message,
+      //           ToastEnumType.success,
+      //           Durations.High,
+      //           ToastEnumType.modal,
+      //         );
+      //       }
+      //     })
+      //     .finally(() => setShowIndicator(false));
+      // } else if (val.includes(DeepLinkType.joinGroup)) {
+      //   const groupJoinCode = val.replace(GroupInviteLink, '');
+      //   setShowIndicator(true);
+      //   dispatch(joinGroup(groupJoinCode))
+      //     .then(response => {
+      //       if (response?.meta?.requestStatus === Status.FULLFILLED) {
+      //         ShowGlobalToast(
+      //           'Alert.groupJoinedMessage',
+      //           ToastEnumType.success,
+      //           Durations.High,
+      //           ToastEnumType.modal,
+      //         );
+      //       }
+      //     })
+      //     .finally(() => setShowIndicator(false));
+      // } else if (val.includes(DeepLinkType.joinCourt)) {
+      //   const courtJoinCode = val.replace(CourtInviteLink, '');
+      //   setShowIndicator(true);
+      //   dispatch(joinCourtById(courtJoinCode))
+      //     .then(response => {
+      //       if (response?.meta?.requestStatus === Status.FULLFILLED) {
+      //         ShowGlobalToast(
+      //           response.payload?.message,
+      //           ToastEnumType.success,
+      //           Durations.High,
+      //           ToastEnumType.modal,
+      //         );
+      //       }
+      //     })
+      //     .finally(() => setShowIndicator(false));
+      // } else if (val.includes(DeepLinkType.pickupGame)) {
+      //   const gameIdMatch = val.match(/gameId=([^&]+)/);
+      //   const gameDayIdMatch = val.match(/gameDayId=([^&]+)/);
+      //   const invitedByMatch = val.match(/invited_by=([^&]+)/);
+
+      //   const gameId = gameIdMatch?.[CountInt.count1];
+      //   const gameDayId = gameDayIdMatch?.[CountInt.count1];
+      //   const invitedBy = invitedByMatch?.[CountInt.count1];
+      //   if (gameId && gameDayId && invitedBy) {
+      //     setShowIndicator(true);
+      //     dispatch(
+      //       joinPickupGame({
+      //         gameId: gameId,
+      //         gameDayId: gameDayId,
+      //         invitedBy: invitedBy,
+      //       }),
+      //     )
+      //       .then(res => {
+      //         if (res.meta.requestStatus === Status.FULLFILLED) {
+      //           let ScanQRRes = res.payload as ScanQrResponseTypes;
+      //           setJoinedGameResponse(res.payload);
+      //           ScanQRRes.next_game_day.is_waiting
+      //             ? setSuccessJoinGameContent(
+      //                 'Labels.brackets.playingListIsFull',
+      //               )
+      //             : setSuccessJoinGameContent(
+      //                 'Labels.brackets.addedToPlayingList',
+      //               );
+      //           setTimeout(() => {
+      //             setShowSuccessModal(true);
+      //           }, Timeout.timeout1Sec);
+      //         }
+      //       })
+      //       .finally(() => setShowIndicator(false));
+      //   }
+      // }
     }
   };
 
@@ -487,7 +498,11 @@ const UserProfile = ({}) => {
                     data?.user_profile_counts?.num_of_games ?? CountInt.count0
                   }
                   label={Labels.myAccount.myGames}
-                  onPress={() => navigate(MY_GAMES)}
+                  onPress={() =>  {
+                    navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+                      screen: screens.MY_GAMES,
+                    })
+                  }}
                 />
                 <MenuItem
                   count={

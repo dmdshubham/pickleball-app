@@ -9,10 +9,11 @@ import {
   Length,
   PointValue,
   Spacing,
+  Timeout,
   Width,
 } from '@constants/common';
 import { t } from 'i18next';
-import React, { useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import {
   GestureHandlerRootView,
@@ -36,6 +37,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { createStyles } from '@screens/EventsTourney/styles';
 import { fixUserDuprRating } from '@utils/commonUtils';
 import PaginationFooter from '@components/PaginationFooter';
+import { useFocusEffect } from '@react-navigation/native';
 
 const PAGE_LIMIT = CountInt.count10;
 const InviteList: React.FC<InviteListProps> = ({
@@ -48,6 +50,7 @@ const InviteList: React.FC<InviteListProps> = ({
   heading,
   tierId,
   gameId,
+  openRowRef,
 }) => {
   const { invitedList, page, onEndReached, loadInvited, isLoading } =
     getGetInvitedList();
@@ -55,8 +58,48 @@ const InviteList: React.FC<InviteListProps> = ({
   const EventTourneyStyles = createStyles(theme);
   const onEndReachedCalledDuringMomentum = useRef(false);
 
-  const handleThreeDotPress = (uuid: string) => {
-    swipeableRefs.current[uuid]?.openRight();
+  const [filteredIvitedList, setFilteredInvitedList] =
+    React.useState<InvitedListUserProps[]>(invitedList);
+
+  useFocusEffect(
+    useCallback(() => {
+      setFilteredInvitedList(invitedList);
+    }, [invitedList]),
+  );
+  useEffect(() => {
+    if (searchText?.length > Length.length0) {
+      const filteredData = invitedList.filter(item => {
+        const fullName =
+          `${item.user?.first_name} ${item.user?.last_name}`.toLowerCase();
+        const email = item.user?.email?.toLowerCase() || '';
+        const phone = item.user?.phone?.toLowerCase() || '';
+        return (
+          fullName.includes(searchText.toLowerCase()) ||
+          email.includes(searchText.toLowerCase()) ||
+          phone.includes(searchText.toLowerCase())
+        );
+      });
+      setFilteredInvitedList(filteredData);
+    } else {
+      setFilteredInvitedList(invitedList);
+    }
+  }, [searchText]);
+
+  const handleThreeDotPress = (index: number) => {
+    swipeableRefs.current[index]?.openRight();
+    // close previous row if it exists and is not the same
+    if (openRowRef?.current !== null && openRowRef?.current !== index) {
+      swipeableRefs.current[openRowRef?.current]?.close();
+    }
+
+    const ref = swipeableRefs.current[index];
+    if (ref) {
+      ref.openRight();
+      setTimeout(() => {
+        ref.openRight();
+      }, Timeout.timeout100);
+      openRowRef.current = index; // track the currently opened row
+    }
   };
 
   const handleEditTier = (item: any) => {
@@ -128,8 +171,10 @@ const InviteList: React.FC<InviteListProps> = ({
 
   const renderInviteItem = ({
     item: { user, source },
+    index,
   }: {
     item: InvitedListUserProps;
+    index: number;
   }) => {
     let content = null;
     // if (item.type === MANAGE_INVITES_TABS.PICKLEBALL) {
@@ -156,7 +201,7 @@ const InviteList: React.FC<InviteListProps> = ({
           onToggle={() => {}}
           isManageInvites={true}
           isShowCheck={false}
-          handleThreeDotPress={() => handleThreeDotPress(`${user?.uuid}`)}
+          handleThreeDotPress={() => handleThreeDotPress(index)}
           {...user}
         />
       </View>
@@ -184,7 +229,7 @@ const InviteList: React.FC<InviteListProps> = ({
         <ReanimatedSwipeable
           ref={ref => {
             if (ref) {
-              swipeableRefs.current[`${user?.uuid}`] = ref;
+              swipeableRefs.current[`${index}`] = ref;
             }
           }}
           friction={2}
@@ -192,7 +237,18 @@ const InviteList: React.FC<InviteListProps> = ({
           rightThreshold={40}
           renderRightActions={(_prog: any, drag: any) =>
             RightAction(_prog, drag, { ...user, source })
-          }>
+          }
+          onSwipeableOpenStartDrag={() => {
+            if (openRowRef?.current !== null && openRowRef?.current !== index) {
+              swipeableRefs.current[openRowRef.current]?.close();
+            }
+            openRowRef.current = index;
+          }}
+          onSwipeableCloseStartDrag={() => {
+            if (openRowRef.current === index) {
+              openRowRef.current = null;
+            }
+          }}>
           {content}
         </ReanimatedSwipeable>
       </GestureHandlerRootView>
@@ -222,8 +278,8 @@ const InviteList: React.FC<InviteListProps> = ({
         )}
       </View>
       <FlatList
-        data={invitedList}
-        extraData={invitedList}
+        data={filteredIvitedList}
+        extraData={filteredIvitedList}
         contentContainerStyle={{ paddingBottom: Spacing.xLarge2 }}
         keyExtractor={item => `${item?.user?.uuid}`}
         renderItem={renderInviteItem}

@@ -1,6 +1,6 @@
 const API_ERROR_RESPONSE = {
   NO_INTERNET: 'No internet connection. Please check your network settings.',
-  SERVER_ERROR:'We had trouble connecting to the server.',
+  SERVER_ERROR: 'We had trouble connecting to the server.',
   ERROR_401: 'You are not authorized. Please log in again.',
   ERROR_404: 'Requested resource not found.',
   ERROR_500: 'Server error. Please try again later.',
@@ -31,6 +31,8 @@ const API_ERROR_RESPONSE = {
   POST_CREATE_ORGANIZE_SETTINGS: 'Error on create organize play settings',
   TOKEN_REQUIRED: 'Token required',
   PLEASE_LOGIN: 'Login required to access this feature.',
+  GET_GAME_DETAILS_ERROR: 'getgamedetails',
+  PROFILE: 'v1/users/profile'
 };
 
 const API_RESPONSE = {

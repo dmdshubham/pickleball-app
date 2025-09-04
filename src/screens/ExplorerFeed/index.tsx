@@ -185,7 +185,9 @@ const ExploreFeed = ({ route }) => {
 
   useEffect(() => {
     if (selectedOption?.label && isFocused) {
-      setIsSelectedOptionSet(false);
+      setTimeout(() => {
+        setIsSelectedOptionSet(false);
+      }, Timeout.timeout50);
     }
   }, [selectedOption?.label, isFocused]);
 
@@ -215,12 +217,15 @@ const ExploreFeed = ({ route }) => {
   };
 
   const onSelectDropdown = (item: DropdownItemProps) => {
-    if(isGuestLogin && item.label === Labels.exploreScreen.FriendsLookingToPlay) {
+    if (
+      isGuestLogin &&
+      item.label === Labels.exploreScreen.FriendsLookingToPlay
+    ) {
       setTimeout(() => {
         ShowGlobalSignUpModal();
       }, Timeout.timeout50);
       return;
-    }else{
+    } else {
       setSelectedOption(item);
       navigation.setParams({ tabName: item.label });
     }

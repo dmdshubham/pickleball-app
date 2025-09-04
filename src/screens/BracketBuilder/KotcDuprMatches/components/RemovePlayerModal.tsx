@@ -48,7 +48,7 @@ const RemovePlayerModal = ({
   onRequestClose,
   disableOutsideClick,
   showBlurBackground,
-  blurBackgroundColor,
+  blurBackgroundColor = Color.blurBackground,
   data,
   buttonContainerStyle,
   onPressCancelButton,
@@ -74,7 +74,7 @@ const RemovePlayerModal = ({
               },
             ]}
             blurType={BlurTypeEnum.LIGHT}
-            blurAmount={Radius.radius5}
+            blurAmount={Radius.radius15}
             reducedTransparencyFallbackColor={Color.white}
           />
         ) : null}

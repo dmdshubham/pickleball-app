@@ -207,7 +207,9 @@ const RecordGame = () => {
             inputStyle={styles.eventNameInputStyle}
             multiline
             rightImageComponent={
-              eventName.length > CountInt.count0 ? <LimeGreenCrossIcon color={theme.colors.iconColor} /> : null
+              eventName.length > CountInt.count0 ? (
+                <LimeGreenCrossIcon color={theme.colors.iconColor} />
+              ) : null
             }
             handleOnPress={() => setEventName('')}
           />
@@ -282,20 +284,22 @@ const RecordGame = () => {
         />
       </View>
       <CustomBottomSheet
+        showBlurBackground
         containerStyle={styles.locationBottomSheet}
         onClose={() => setShowLocations(false)}
         visible={showLocations}>
         <View style={styles.listHeaderContainerStyle}>
           <Text
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontLarge2}
+            fontFamily={Fonts.workSansSemiBold}
+            fontSize={FontSizes.fontMedium3}
+            lineHeight={Spacing.large3}
             content={'Labels.brackets.selectLocation'}
           />
           <TouchableOpacity
             style={styles.popupHeaderCrossIcon}
             activeOpacity={Opacity.opacity7}
             onPress={() => setShowLocations(false)}>
-            <CrossIcon />
+            <CrossIcon color={theme.colors.contactListText} />
           </TouchableOpacity>
         </View>
         <View style={styles.locationListContainer}>
@@ -307,6 +311,7 @@ const RecordGame = () => {
               setShowLocations(false);
             }}
             selectedLocation={[location]}
+            routeFromName={screens.RECORD_GAME_SCREEN}
           />
         </View>
       </CustomBottomSheet>

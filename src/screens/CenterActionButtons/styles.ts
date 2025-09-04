@@ -8,28 +8,24 @@ import {
   FlexDirection,
   Height,
   Position,
-  Percentages,
-  CountInt,
   windowWidth,
   BorderWidth,
   zIndex,
   Width,
   PointValue,
   Radius,
-  Elevation,
+  Flex,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { rw } from '@utils/commonUtils';
+import { isiOS } from '@constants/platform';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     container: {
       justifyContent: Alignment.flex_end,
-      width: Percentages.hundred,
-      height: Percentages.hundred,
-      zIndex: CountInt.count1,
-      position: Position.absolute,
-      bottom: rw(Spacing.spacing100),
+      flex: Flex.flex1,
+      backgroundColor: theme.colors.background,
     },
     buttonContainer: {
       flexDirection: FlexDirection.row,
@@ -49,24 +45,22 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginRight: Dimension.xxxSmall2,
     },
     tabViewContainer: {
-      position: Position.absolute,
+      flex: Flex.flexPoint2,
+      backgroundColor: Color.transparent,
       width: windowWidth,
       alignItems: Alignment.center,
-      bottom: -rw(Spacing.spacing100),
+      justifyContent: Alignment.flex_end,
     },
     tabContainer: {
       width: windowWidth,
-      height: Dimension.xxLarge2,
+      height: isiOS ? Dimension.xxLarge2 : Dimension.xLarge2,
       backgroundColor: Color.transparent,
-    },
-    svgStyle: {
       position: Position.absolute,
-      bottom: Spacing.xxSmall,
     },
     fabButton: {
       position: Position.absolute,
       alignSelf: Alignment.center,
-      bottom: Spacing.xxxLarge4,
+      bottom: isiOS ? Spacing.xxxLarge4 : Spacing.xLarge4,
       width: Dimension.xLarge1,
       height: Dimension.xLarge1,
       backgroundColor: theme.colors.primary,
@@ -85,8 +79,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       },
       shadowOpacity: PointValue.point2,
       shadowRadius: Radius.radius5,
-      elevation: Elevation.elevation5,
-      position: Position.absolute,
-      bottom: Spacing.xxSmall,
+    },
+    iconWrapper: {
+      marginLeft: Spacing.small2,
     },
   });

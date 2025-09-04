@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Keyboard, TouchableOpacity, View } from 'react-native';
+import { Keyboard, Platform, TouchableOpacity, View } from 'react-native';
 import {
   HOME_FEED,
   GAME_FEED,
@@ -31,6 +31,10 @@ import { KeyboardShowEnum } from '@enums/ENUM';
 import { isiOS } from '@constants/platform';
 import { BottomTabBarIconProps } from '../types/common';
 import CustomBottomSheet from '@components/CustomBottomSheet';
+import DeviceInfo from 'react-native-device-info';
+import useLocationPermission from '@hooks/useLocationPermission';
+import { check, PERMISSIONS, RESULTS } from 'react-native-permissions';
+import { useSafePadding } from '@hooks/useSafePadding';
 
 const Tab = createBottomTabNavigator();
 
@@ -38,6 +42,8 @@ const TabNavigator = () => {
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
+  const { updateLocationPermission } = useLocationPermission();
+  const { hasButtonNavigation } = useSafePadding();
   const [isKeyboardVisible, setKeyboardVisible] = useState<boolean>(false);
   const [showBottomSheet, setShowBottomSheet] = useState<boolean>(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
@@ -63,6 +69,32 @@ const TabNavigator = () => {
       keyboardWillShowListener.remove();
       keyboardWillHideListener.remove();
     };
+  }, []);
+
+  useEffect(() => {
+    const checkLocationPermission = async () => {
+      const gpsEnabled = await DeviceInfo.isLocationEnabled();
+
+      if (!gpsEnabled) {
+        updateLocationPermission(false);
+        return;
+      }
+      const permission = Platform.select({
+        ios: PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
+        android: PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
+      });
+
+      const result = await check(permission);
+
+      if (result === RESULTS.GRANTED) {
+        updateLocationPermission(true);
+      } else if (result === RESULTS.DENIED || result === RESULTS.BLOCKED) {
+        updateLocationPermission(false);
+      } else {
+        updateLocationPermission(false);
+      }
+    };
+    checkLocationPermission();
   }, []);
 
   const hideCenterActionButtons = () => {
@@ -102,7 +134,7 @@ const TabNavigator = () => {
   );
 
   const { theme } = useTheme();
-  const styles = createStyles(theme);
+  const styles = createStyles(theme, hasButtonNavigation);
 
   return (
     <>
@@ -189,11 +221,11 @@ const TabNavigator = () => {
         />
       </Tab.Navigator>
       <CustomBottomSheet
-        showBlurBackground
         showWhiteBg={true}
         visible={showBottomSheet}
         closeActionSheet
         containerStyle={styles.modalContainer}
+        blurBackgroundColor={Color.white}
         onClose={hideCenterActionButtons}>
         <CenterActionButtons
           hideCenterActionButtons={hideCenterActionButtons}

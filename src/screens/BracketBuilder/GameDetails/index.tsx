@@ -20,6 +20,7 @@ import {
   ArrowCircleRight,
   ArrowRight,
   CalendarYellow,
+  CreateOrganizePLusIcon,
   InviteLinkIcon,
   PlusWhite,
   ShareIcon,
@@ -137,7 +138,7 @@ const GameDetails = () => {
   const route = useRoute<GameDetailsRouteProps>();
   const scrollViewRef = useRef<ScrollView>(null);
   const isGuestLogin = isGuestUser();
-  const isGuestTokenLogin = isGuestTokenUser()
+  const isGuestTokenLogin = isGuestTokenUser();
   const isFocused = useIsFocused();
   const {
     dispatch,
@@ -189,9 +190,39 @@ const GameDetails = () => {
   const { theme } = useTheme();
   const GameInfoStyles = createGameInfoStyles(theme);
 
+  useEffect(() => {
+    if (gameDayId && gameId && isFocused) {
+      let isGameDayId = currentGameDay?.UUID || gameDayId;
+      setSelectedPlayerListTab(updateStatusApiEnum.playing);
+      _handleSingleGameDayDetails(isGameDayId, gameId, false);
+      _handleGamePlayerCount(gameDayId);
+      _handleGamePlayerList(
+        gameDayId,
+        updateStatusApiEnum.playing,
+        CountInt.count1,
+      );
+    }
+  }, [gameDayId, gameId, isFocused, currentGameDay?.UUID]);
+
+  useEffect(() => {
+    if (isFocused && gameId) {
+      _handlePickupGameInfo(gameId, true);
+    }
+  }, [gameId, isFocused]);
+
+  useEffect(() => {
+    if (selectedPlayerListTab && currentGameDay?.UUID) {
+      _handleGamePlayerList(
+        currentGameDay?.UUID,
+        selectedPlayerListTab,
+        CountInt.count1,
+      );
+    }
+  }, [selectedPlayerListTab, currentGameDay?.UUID]);
   const pastGameDays = pickupGameData?.past_game_days
     ? [...pickupGameData.past_game_days].reverse()
     : [];
+
   const allGameDays = pickupGameData
     ? [...pastGameDays, ...pickupGameData.upcoming_game_days]
     : [];
@@ -201,31 +232,6 @@ const GameDetails = () => {
     'pickup_game',
     null,
   );
-
-  useEffect(() => {
-    if (gameDayId && gameId && isFocused) {
-      setSelectedPlayerListTab(updateStatusApiEnum.playing);
-      _handleSingleGameDayDetails(gameDayId, gameId, false);
-      _handleGamePlayerCount(gameDayId);
-    }
-  }, [gameDayId, gameId, isFocused]);
-
-  useEffect(() => {
-    if (isFocused && gameId) {
-      _handlePickupGameInfo(gameId, true);
-    }
-  }, [gameId, isFocused]);
-
-  useEffect(() => {
-    if (isFocused && selectedPlayerListTab && currentGameDay?.UUID) {
-      _handleGamePlayerList(
-        currentGameDay?.UUID,
-        selectedPlayerListTab,
-        CountInt.count1,
-      );
-    }
-  }, [selectedPlayerListTab, isFocused, currentGameDay?.UUID]);
-
   useEffect(() => {
     if (
       routeFrom === DeepLinkType.gameShare &&
@@ -608,7 +614,7 @@ const GameDetails = () => {
 
     const isInviteCardCase =
       routeFrom === BracketBuilderEnum.InviteCard &&
-      (!userStatus || userStatus === BracketBuilderEnum.PENDING);
+      userStatus === BracketBuilderEnum.PENDING;
 
     const isPrivateInviteCase =
       pickupGameInfo?.set_private && userStatus === BracketBuilderEnum.PENDING;
@@ -657,19 +663,19 @@ const GameDetails = () => {
     return null;
   };
 
-  const onRefresh = () => {
+  const onRefresh = useCallback(() => {
     setRefreshing(true);
     setSelectedPlayerListTab(updateStatusApiEnum.playing);
     setTimeout(() => {
       _handlePickupGameInfo(gameId, true);
-      _handleSingleGameDayDetails(gameDayId, gameId, false);
+      _handleSingleGameDayDetails(currentGameDay?.UUID, gameId, false);
       _handleGamePlayerList(
         currentGameDay?.UUID,
         updateStatusApiEnum.playing,
         CountInt.count1,
       );
     }, Timeout.timeout1Sec);
-  };
+  }, [currentGameDay?.UUID, gameId]);
 
   const _handleGameShareClick = async () => {
     let shareLink =
@@ -861,7 +867,7 @@ const GameDetails = () => {
                     <View>
                       <View style={GameInfoStyles.rowContainer}>
                         <Text
-                          fontSize={rw(FontSizes.fontMedium2)}
+                          fontSize={FontSizes.fontMedium3}
                           fontFamily={Fonts.workSansSemiBold}
                           content={pickupGameInfo?.name ?? ''}
                           lineHeight={Spacing.large3}
@@ -869,10 +875,10 @@ const GameDetails = () => {
                           numberOfLines={CountInt.count2}
                         />
                         <Text
-                          fontSize={rw(FontSizes.fontSmall4)}
+                          fontSize={FontSizes.fontSmall4}
                           fontFamily={Fonts.workSansMedium}
                           content={isPublicOrPrivate}
-                          lineHeight={Spacing.large3}
+                          lineHeight={Spacing.large2}
                           color={theme.colors.primary}
                         />
                       </View>
@@ -1047,7 +1053,7 @@ const GameDetails = () => {
                       <View style={GameInfoStyles.organizePlayTextWrapper}>
                         <Text
                           fontFamily={Fonts.workSansMedium}
-                          fontSize={rw(FontSizes.fontSmall5)}
+                          fontSize={FontSizes.fontMedium1}
                           lineHeight={Spacing.large3}
                           content={
                             isAdminOrganizer && isGameCreated
@@ -1057,7 +1063,7 @@ const GameDetails = () => {
                         />
                         <Text
                           fontFamily={Fonts.interRegular}
-                          fontSize={rw(FontSizes.fontSmall3)}
+                          fontSize={FontSizes.fontSmall4}
                           lineHeight={Spacing.large2}
                           content={
                             isAdminOrganizer && isGameCreated
@@ -1068,11 +1074,7 @@ const GameDetails = () => {
                         />
                       </View>
                       {isAdminOrganizer && isGameCreated ? (
-                        <PluCircleIcon
-                          width={IconSize.iconSize30}
-                          height={IconSize.iconSize30}
-                          color={theme.colors.primary}
-                        />
+                        <CreateOrganizePLusIcon />
                       ) : (
                         <View style={GameInfoStyles.rightArrowBackground}>
                           <ArrowRight />

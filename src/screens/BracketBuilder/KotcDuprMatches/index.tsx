@@ -488,7 +488,8 @@ const KotcDuprMatches = ({
         showScoreFormat
         isGameComplete={
           gameDayData?.Status === PickupGameStatusType.GameComplete ||
-          currentRoundIndex !== matchesTabs?.length - CountInt.count1
+          currentRoundIndex !== matchesTabs?.length - CountInt.count1 ||
+          (item?.match_status == '4' && item?.match_completed_type == '5')
         }
         isGameCancelled={isGameCancelled}
         onPressUnCancel={() => {

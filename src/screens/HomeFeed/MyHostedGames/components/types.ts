@@ -10,4 +10,5 @@ export interface MyHostedGamesCardProps {
   isPrivate?: boolean;
   category_id?: number;
   format_id?: number;
+  timezone_id: number;
 }

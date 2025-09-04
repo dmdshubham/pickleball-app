@@ -349,6 +349,8 @@ export interface LocationValidation {
     zipcode?: string;
     flags?: Array<string>;
     count_friends_playing?: number;
+    state_abbreviation: string;
+    country_abbreviation: string;
   }>;
 }
 export interface UserDataTypeProps {
@@ -472,6 +474,7 @@ export interface ToastMessage {
   duration?: number;
   renderAs?: 'toast' | 'modal';
   isGoBack?: boolean;
+  onHide?: () => void,
 }
 
 export interface ToastContextType {

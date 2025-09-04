@@ -123,7 +123,8 @@ export enum Color {
   lightGreen = '#DAEAE3',
   lightRed = '#F5DDDA',
   gameStatusRed = '#D92D20',
-  gameStatusOrange = '#EF6820'
+  gameStatusOrange = '#EF6820',
+  blurBackground = 'rgba(28, 19, 51, 0.30)',
 }
 
 export enum POSITION {
@@ -311,6 +312,7 @@ export enum IconSize {
   xlarge1 = 32,
   iconSize36 = 36,
   iconSize40 = 40,
+  iconSize48 = 48,
 }
 
 export enum FlexDirection {
@@ -607,6 +609,7 @@ export enum Percentages {
   percent35 = '35%',
   percent27 = '27%',
   percent38 = '38%',
+  percent98 = '98%',
 }
 
 export enum Keys {
@@ -668,7 +671,9 @@ export enum StepsUI {
   enterCode = 'enterCode',
 }
 export const YourHandle = 'yourhandle'; // Temporary handle, when no nickname
-
+export const DeletedAccountDate = {
+  date_removed: '',
+};
 export enum SliceNames {
   authRoles = 'authRoles',
   authStack = 'authStack',
@@ -783,6 +788,7 @@ export enum SliceNames {
   saveNotification = 'saveNotification',
   deleteNotification = 'deleteNotification',
   readNotification = 'readNotification',
+  getUnreadNotification = 'getUnreadNotification',
 }
 
 export enum GameType {
@@ -997,6 +1003,7 @@ export const CountInt = {
   count25: 25,
   count28: 28,
   count48: 48,
+  count50: 50,
   count60: 60,
   count80: 80,
   count91: 91,
@@ -1018,6 +1025,7 @@ export const CountString = {
   count5: '5',
   count6: '6',
   count24: '24',
+  count72: '72',
 };
 
 export const OpenEmailLink = {
@@ -1079,6 +1087,7 @@ export const Radius = {
   radius4: 4,
   radius5: 5,
   radius10: 10,
+  radius15: 15,
   radius20: 20,
   radius30: 30,
 };
@@ -1210,7 +1219,7 @@ export const NotificationEvents = {
 };
 
 export const ErrorProfileAccess =
-  'This profile you are trying to view has requested to not be seen';
+  'this profile you are trying to view has requested to not be seen';
 export const RecordNotFound = 'record not found';
 
 export const AdFullWidthWithPadding = windowWidth - 2 * Spacing.medium4;

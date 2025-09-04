@@ -1033,7 +1033,6 @@ export const createPlayerSearchModalStyles = (
       alignItems: Alignment.center,
       marginTop: Spacing.small3,
       marginBottom: Spacing.medium4,
-      marginHorizontal: Spacing.medium4,
     },
     itemSeparatorStyle: {
       height: Spacing.xSmall1,
@@ -1051,6 +1050,10 @@ export const createPlayerSearchModalStyles = (
     continueButton: {
       height: rh(Spacing.large2),
       marginBottom: rh(Spacing.medium3),
+    },
+    separator: {
+      height: Spacing.xSmall1,
+      backgroundColor: theme.colors.borderLine,
     },
   });
 

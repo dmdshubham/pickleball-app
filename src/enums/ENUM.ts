@@ -427,6 +427,7 @@ export enum DeepLinkType {
   gameInvite = 'gameInvite',
   exploreGame = 'exploreGame',
   fullGameInvite = 'fullGameInvite',
+  newSignUp = 'login',  // From new sign up email, user should redurect to login page
 }
 
 export enum PickupGameStatusType {
@@ -593,4 +594,12 @@ export enum CourtDetailField {
   ZIPCODE = 'zipcode',
   TYPE = 'type',
   IS_CLUB = 'is_club',
+}
+export enum InviteTabs {
+  Selected = 'Selected',
+  Pickleballcom = 'Pickleball.com',
+  Phone = 'Phone',
+  FrequentPlayers = 'Frequent Players',
+  Friends = 'Friends',
+  PrivateGroups = 'Private Groups',
 }

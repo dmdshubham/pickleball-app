@@ -20,7 +20,6 @@ import { ssoLogoutConfig } from '../../src/config/ssoConfig';
 
 export const navigationRef = createNavigationContainerRef<ParamListBase>();
 const dispatch = useDispatch();
-
 export function navigate(name: string, params?: object) {
   if (navigationRef.isReady()) {
     navigationRef.navigate(name, params);
@@ -86,6 +85,7 @@ export async function logoutUser() {
   dispatch(clearfavCourtState());
   persistor.purge();
   dispatch({ type: ActionType.LOGOUT });
+  setIsLoading(false);
 }
 export default {
   navigate,

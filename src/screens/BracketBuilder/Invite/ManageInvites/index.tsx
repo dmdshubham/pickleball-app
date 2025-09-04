@@ -37,7 +37,7 @@ const PAGE_LIMIT = CountInt.count10;
 const ManageInvites = () => {
   const route = useRoute();
   const swipeableRefs = useRef<{ [key: string]: any }>({});
-
+  const openedRowRefs = useRef<number | null>(null);
   const [searchText, setSearchText] = useState<string>('');
   const [chipsData, setChipsData] = useState(tierManageTabs);
   const [selectedTab, setSelectedTab] = useState(1);
@@ -48,6 +48,7 @@ const ManageInvites = () => {
     totalCount: totalCountInvite,
     loadInvited,
     clearInvitedData,
+    isLoading: isInviteLoading,
   } = getGetInvitedList();
   const {
     totalCount: totalCountGroups,
@@ -80,6 +81,7 @@ const ManageInvites = () => {
     loading: isLoading,
   } = useGetPickupGameDetails();
   const dispatch = useDispatch();
+
   useEffect(() => {
     getPickupGameData(route?.params?.gameId);
   }, []);
@@ -173,6 +175,7 @@ const ManageInvites = () => {
             styles={styles}
             data={dummyManageInvites.results.invited_players}
             swipeableRefs={swipeableRefs}
+            openRowRef={openedRowRefs}
             theme={theme}
             heading={heading}
             tierId={tierId}
@@ -195,8 +198,11 @@ const ManageInvites = () => {
   };
   return (
     <CommonSafeAreaView>
-      {inviteLoading && (
-        <ActivityIndicatorComponent withModal={true} visible={inviteLoading} />
+      {isInviteLoading && (
+        <ActivityIndicatorComponent
+          withModal={true}
+          visible={isInviteLoading}
+        />
       )}
       <KeyboardAvoidingView
         style={globalStyles.flex1}

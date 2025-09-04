@@ -286,8 +286,8 @@ const globalStyles = StyleSheet.create({
     padding: Spacing.medium4,
   },
   cardBorder: {
-    borderWidth: BorderWidth.extraSmall03,
-    borderColor: Color.aquaMarine1,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.textLight,
     overflow: Overflow.HIDDEN,
     padding: BorderWidth.extraSmall03,
   },
@@ -444,6 +444,7 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       left: Spacing.xxSmall,
       bottom: Spacing.xxSmall,
       right: Spacing.xxSmall,
+      backgroundColor: Color.blurBackground,
     },
   });
 
@@ -694,10 +695,9 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: HOME_CARD_FULL_WIDTH,
     },
     cardBorder: {
-      borderWidth: BorderWidth.extraSmall03,
-      borderColor: Color.aquaMarine1,
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.borderLine,
       overflow: Overflow.HIDDEN,
-      padding: BorderWidth.extraSmall03,
     },
     bgBlack: {
       backgroundColor: Color.black,

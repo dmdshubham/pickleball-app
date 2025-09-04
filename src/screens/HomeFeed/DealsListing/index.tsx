@@ -1,5 +1,5 @@
 import React, { ReactNode, useState } from 'react';
-import { FlatList, Linking, TextStyle, ViewStyle } from 'react-native';
+import { FlatList, Linking, TextStyle, View, ViewStyle } from 'react-native';
 import { createStyles } from './styles';
 import PurchaseCard from './PurchaseCard/PurchaseCard';
 import { PickleballCentral } from '@assets/images';
@@ -69,6 +69,7 @@ const DealsListing = ({ deals, handleLoadMore }) => {
           titleStyle: EventTourneyStyles.bannerTitleStyle,
         })
       }
+      ListFooterComponent={() => <View style={styles.footerHeight} />}
       keyExtractor={(item, index) => index.toString()}
       onEndReached={handleLoadMore}
       onEndReachedThreshold={PointValue.point8}

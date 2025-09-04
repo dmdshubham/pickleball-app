@@ -21,8 +21,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   mainView: {
     marginHorizontal: Spacing.medium4,
   },
+  cardColor: {
+    backgroundColor: theme.colors.courtCardBG,
+  },
   cardContainer: {
     flexDirection: FlexDirection.row,
+    backgroundColor: theme.colors.courtCardBG,
   },
   statusContainer: {
     height: Spacing.large2,

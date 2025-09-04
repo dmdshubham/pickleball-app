@@ -2,11 +2,11 @@ import { Color } from '@constants/common';
 import * as React from 'react';
 import Svg, { G, Path, SvgProps } from 'react-native-svg';
 const CrossIcon = (props: SvgProps) => {
-  const { color = Color.iris } = props;
+  const { color = Color.iris, width = 20, height = 20 } = props;
   return (
     <Svg
-      width={20}
-      height={20}
+      width={width}
+      height={height}
       viewBox="0 0 20 20"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

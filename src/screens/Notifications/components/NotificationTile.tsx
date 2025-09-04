@@ -153,6 +153,8 @@ const NotificationTile = ({
             isOrganizer: parsedMetadata?.is_organizer,
             gameDayId: parsedMetadata?.game_day_id,
             categoryId: parsedMetadata?.category_id,
+            routeFrom: BracketBuilderEnum.InviteCard,
+            isGameDayInvite: parsedMetadata?.is_game_day_invite,
           },
         });
         break;
@@ -177,7 +179,9 @@ const NotificationTile = ({
         }
         break;
       case NotificationTypes.GAME_DELETE_NOTIFICATION:
-        navigate(MY_GAMES);
+        navigate(BRACKET_PICKUP_PICKLEBALL, {
+          screen: MY_GAMES,
+        });
         break;
       case NotificationTypes.FRIEND_INVITATION_NOTIFICATION:
         if (isPendingRequest) {
@@ -218,48 +222,70 @@ const NotificationTile = ({
             }, 100);
           }}
           style={styles.NotificationTextWrapper}>
-          <Text
-            content={getTitle(type)}
-            fontFamily={Fonts.interRegular}
-            lineHeight={Spacing.large2}
-            fontSize={FontSizes.fontSmall4}
-            color={Color.lightBlack}
-            style={styles.notificationTitleTextStyle}
-            links={[
-              {
-                text: 'Labels.notification.updatedLocation',
-                onPress: {},
-                style: {
-                  fontFamily: Fonts.workSansMedium,
-                  color: Color.lightBlack,
+          <View>
+            <Text
+              content={getTitle(type)}
+              fontFamily={Fonts.interRegular}
+              lineHeight={Spacing.large2}
+              fontSize={FontSizes.fontSmall4}
+              color={Color.lightBlack}
+              style={styles.notificationTitleTextStyle}
+              links={[
+                {
+                  text: 'Labels.notification.updatedLocation',
+                  onPress: () => {
+                    getType();
+                    setTimeout(() => {
+                      onPressNotification();
+                    }, 100);
+                  },
+                  style: {
+                    fontFamily: Fonts.workSansMedium,
+                    color: Color.lightBlack,
+                  },
                 },
-              },
-              {
-                text: 'Labels.notification.reminder',
-                onPress: {},
-                style: {
-                  fontFamily: Fonts.workSansMedium,
-                  color: Color.lightBlack,
+                {
+                  text: 'Labels.notification.reminder',
+                  onPress: () => {
+                    getType();
+                    setTimeout(() => {
+                      onPressNotification();
+                    }, 100);
+                  },
+                  style: {
+                    fontFamily: Fonts.workSansMedium,
+                    color: Color.lightBlack,
+                  },
                 },
-              },
-              {
-                text: 'Friend request',
-                onPress: {},
-                style: {
-                  fontFamily: Fonts.workSansMedium,
-                  color: Color.lightBlack,
+                {
+                  text: 'Friend request',
+                  onPress: () => {
+                    getType();
+                    setTimeout(() => {
+                      onPressNotification();
+                    }, 100);
+                  },
+                  style: {
+                    fontFamily: Fonts.workSansMedium,
+                    color: Color.lightBlack,
+                  },
                 },
-              },
-              {
-                text: userName,
-                onPress: {},
-                style: {
-                  fontFamily: Fonts.workSansMedium,
-                  color: Color.lightBlack,
+                {
+                  text: userName,
+                  onPress: () => {
+                    getType();
+                    setTimeout(() => {
+                      onPressNotification();
+                    }, 100);
+                  },
+                  style: {
+                    fontFamily: Fonts.workSansMedium,
+                    color: Color.lightBlack,
+                  },
                 },
-              },
-            ]}
-          />
+              ]}
+            />
+          </View>
           {type === NotificationTypes.FRIEND_INVITATION_NOTIFICATION && (
             <>
               <Text

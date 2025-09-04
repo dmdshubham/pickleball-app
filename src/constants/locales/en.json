@@ -144,6 +144,7 @@
     "PLACEHOLDER_ZERO": "0",
     "SEARCH_ADDRESS": "Search address",
     "SEARCH": "Search...",
+    "SEARCH_PLACEHOLDER": "Search",
     "SUPPORT": "Enter description..",
     "ENTER_CURRENT_PASSWORD": "Enter your current password",
     "ENTER_CONFIRM_PASSWORD": "Confirm your new password",
@@ -198,7 +199,7 @@
       "textAlerts": "Text Alerts",
       "createNewGame": "Create a new game",
       "getReadyForMatch": "Get ready for a pickleball match 🎉",
-      "allowAccessToContacts": "Allow access to your contacts to see your contacts.",
+      "allowAccessToContacts": "Grant access to your contacts to see your contacts.",
       "noPlayersOptedYet": "No players have opted in to play yet.",
       "noPlayersOptedInMessage": "No players have opted in to play yet. You can invite or update their status."
     },
@@ -230,7 +231,7 @@
       "Welcome_Footer": "Game Maker is powered by Pickleball.com",
       "Go_To_Login_Message": "We have sent a verification email to your email address. Please check your inbox, click on the verification link, and complete the login process.",
       "deletedAccountHeading": "You turned off Access to the Game Maker App",
-      "deletedAccountMessage": "This profile has turned off access to the Game Maker app on Jan 24, 2025. Tap Update to manage your access settings in your profile.",
+      "deletedAccountMessage": "This profile has turned off access to the Game Maker app on {date}. Tap Update to manage your access settings in your profile.",
       "continueGuest": "Continue as a Guest"
     },
     "onboarding": {
@@ -275,7 +276,7 @@
       "Step_six_set_radius": "Set your travel radius",
       "Step_Seven_Heading": "Choose your favourite courts",
       "Step_Seven_Subeading": "Select the courts you play at the most.",
-      "Cant_Find_Court": "Can’t find your location? Add it now!",
+      "Cant_Find_Court": "Can’t find your location?",
       "Add_Court": "Add it now!",
       "No_Court_Note": "We don't have any courts listed in your area",
       "TOP": "top",
@@ -378,7 +379,7 @@
       "friends": "friends",
       "friend": "friend",
       "Playing": "playing",
-      "AllowAccess": "Allow Access",
+      "AllowAccess": "Grant Access",
       "NoLocationGameText": "Allow access to your location to see all the games near you.",
       "NoLocationPlayerNearText": "Allow access to your location to see players near you.",
       "NoLocationFriendNearText": "Allow access to your location to see friends near you.",
@@ -603,7 +604,7 @@
       "SelectStartTime": "Select start time",
       "SelectEndTime": "Select end time",
       "NotPlaying": "Not Playing",
-      "Waiting":"Waiting"
+      "Waiting": "Waiting"
     },
     "savedGames": {
       "winnerNote": "Congrats, you won your game!",
@@ -1222,7 +1223,7 @@
       "minimumTwoPlayerRequired": "Each pool must have at least 2 players for this game.",
       "minimumFourPlayerRequired": "Each pool must have at least 4 players for this game.",
       "noGroupToShowYet": "No private groups available yet",
-      "noContactToShowYet": "No contacts found. To see your contacts, please allow access.",
+      "noContactToShowYet": "Access to your contacts has not been granted.",
       "noSelectedToShowYet": "There is no selected players",
       "noFriendsToShowYet": "No friends here just yet",
       "invite": "Invite",
@@ -1270,7 +1271,7 @@
       "repeatEveryday": "This game repeats Everyday at",
       "publicGame": "Public Game",
       "publicGameDesc": "This game can be seen and joined by anyone",
-      "membersListUpdated": "Members list has been updated",
+      "membersListUpdated": "Invitation list has been updated",
       "errorLaunchingMaps": "Error launching maps",
       "noPlayersThisList": "No players for this list yet.",
       "gameNotOrganized": "There’s no game organized for this day. Return to the game details to create one.",
@@ -1285,7 +1286,8 @@
       "youAreInvitedByGuest": "You have been invited as a guest to participate in {{gameName}} game at {{gameLocation}}.",
       "theOrganizerIs": "The organizer is: {{organizerName}}.",
       "optedOut": "Opted out",
-      "cannotSubstitutePlayer": "This player is already playing in the match and cannot be substituted."
+      "cannotSubstitutePlayer": "This player is already playing in the match and cannot be substituted.",
+      "noResultsFound": "No results found"
     },
     "toast": {
       "success": "Success",
@@ -1402,13 +1404,14 @@
   },
 
   "ActionBottons": {
-    "SEND_MESSAGE": "Send Message",
+    "SEND_MESSAGE": "Messages",
     "CHECK_IN": "Check In",
     "FIND_GAME": "Find Games",
     "CREATE_GAROUP": "Create a Private Group",
-    "CREATE_GAME": "Create a Pickup Game",
+    "CREATE_GAME": "Create a Game",
     "EXPLORE_FREINDS": "Find New Friends",
-    "RECORD_GAME_RESULTS": "Record Game Results"
+    "RECORD_GAME_RESULTS": "Record Game Results",
+    "MY_PROFILE": "My Profile"
   },
   "Affirmatives": {
     "YES": "yes",
@@ -1483,7 +1486,8 @@
     "minimumPlayersRequired": "Minimum 4 players required",
     "removePlayer": "Remove a Player",
     "failedToCompleteRecordGame": "Failed to complete record game match",
-    "gameIsNotOrganized": "This game has not been organized by the organizer yet. You cannot view matches at this time."
+    "gameIsNotOrganized": "The organizer has not created matches yet.",
+    "invalidQrScan": "This is not a valid Game Maker QR code. Please scan a valid one."
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

@@ -8,7 +8,6 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
-  FontWeight,
   Height,
   Percentages,
   Position,
@@ -59,9 +58,10 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
     scanCameraStyle: {
       height: rw(Dimension.dimension230),
       width: rw(Dimension.dimension230),
+      overflow: Overflow.HIDDEN,
+      alignSelf: Alignment.center,
     },
     alignTheCodeText: {
-      marginTop: rw(Spacing.xxLarge2),
       fontFamily: Fonts.workSansSemiBold,
       fontSize: FontSizes.fontLarge2,
       lineHeight: Height.height32,
@@ -107,5 +107,11 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       borderBottomRightRadius: Radius.radius20,
       borderTopWidth: BorderWidth.extraSmall,
       borderLeftWidth: BorderWidth.extraSmall,
+    },
+    cameraWrapper: {
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      position: Position.relative,
+      flex: Flex.flex1,
     },
   });

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { createStyles } from './styles';
 import TopBar from '@components/TopBar';
-import { navigate } from '@utils/navUtils';
+import { navigate, reset } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
@@ -55,6 +55,9 @@ import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
 import { useNetInfo } from '@react-native-community/netinfo';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { getNotification } from '@screens/Notifications/reducers/getNotificationSlice';
+import { unAuthUser } from '@redux/reducers/authRoles';
+import { getUnreadNotification } from '@screens/Notifications/reducers/getUnreadNotificationSlice';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
 const HomeFeedNew = () => {
   const [userStatus, setUserStatus] = useState<string>('');
@@ -68,9 +71,10 @@ const HomeFeedNew = () => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
-  const { notificationData } = useSelector(
-    (state: RootState) => state.reducer.getNotificationSlice,
+  const { unreadNotificationData } = useSelector(
+    (state: RootState) => state.reducer.getUnreadNotificationSlice,
   );
+
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const EventTourneyStyles = createStylesEvent(theme);
@@ -101,14 +105,11 @@ const HomeFeedNew = () => {
     (state: RootState) => state?.reducer?.hostedGamesSlice,
   );
 
+  const { customerInfo } = useRevenueCatHook();
+  const activeSubscriptions = customerInfo?.activeSubscriptions || [];
+  const isSubscribed = activeSubscriptions.length > 0;
+
   useEffect(() => {
-    const params = {
-      limit: CountInt.count100,
-      page: CountInt.count1,
-      is_saved: false,
-      status: 'unread',
-    };
-    dispatch(getNotification(params));
     const fetchInitialData = () => {
       dispatch(getHostedGames());
       getStatus();
@@ -124,6 +125,14 @@ const HomeFeedNew = () => {
 
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
       getUserDetailAPI();
+
+      const params = {
+        limit: CountInt.count100,
+        page: CountInt.count1,
+        is_saved: false,
+        status: 'unread',
+      };
+      dispatch(getUnreadNotification(params));
     };
 
     clearScheduleData();
@@ -149,7 +158,8 @@ const HomeFeedNew = () => {
 
   const navigateMyAccount = () => {
     if (checkSetStatus()) {
-      ShowGlobalSignUpModal();
+      reset(screen.LOGIN_WELCOME);
+      dispatch(unAuthUser());
     } else {
       navigate(screen.USER_PROFILE_NAVIGATOR, {
         screen: screen.USER_PROFILE,
@@ -273,7 +283,7 @@ const HomeFeedNew = () => {
             zoneId={HomeAdZoneId}
           />
         ) : null}
-        <AdvertiseView />
+        {!isSubscribed ? <AdvertiseView /> : null}
         <GamePendingInvites invitedList={invitedList} />
         <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
         <View style={globalStyles.listBottomLargeView} />
@@ -310,7 +320,7 @@ const HomeFeedNew = () => {
             imageUrl={userData?.profile_image}
             handleChatPress={_handleChatPress}
             unReadNotification={
-              notificationData?.results?.up_notifications.length
+              unreadNotificationData?.results?.up_notifications.length
             }
           />
         )}

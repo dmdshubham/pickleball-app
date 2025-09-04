@@ -50,6 +50,8 @@ import NoDataComponent from '@components/NoDataComponent';
 import { useGetRequest } from '@screens/Friends/hooks/useGetRequest';
 import { clearhandleRequestState } from '@screens/UserProfile/reducers/handleRequestSlice';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
+import { getUnreadNotification } from './reducers/getUnreadNotificationSlice';
+import globalStyles from '@styles/globalStyles';
 
 interface NotificationType {
   date: string;
@@ -74,6 +76,9 @@ const Notifications = () => {
   const [isDeleteAlertShow, setIsDeleteAlertShow] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
 
+  const { unreadNotificationData } = useSelector(
+    (state: RootState) => state.reducer.getUnreadNotificationSlice,
+  );
   const {
     notificationData,
     loading: getLoading,
@@ -102,13 +107,21 @@ const Notifications = () => {
     return () => dispatch(clearhandleRequestState());
   }, [requestData, selectedTab]);
   const onRefresh = () => {
-    const params = {
+    const params1 = {
       limit: CountInt.count10,
       page: CountInt.count1,
       is_saved: selectedTab === NotificationsType.SAVED,
       status: 'all',
     };
-    dispatch(getNotification(params));
+    dispatch(getNotification(params1));
+
+    const params2 = {
+      limit: CountInt.count100,
+      page: CountInt.count1,
+      is_saved: false,
+      status: 'unread',
+    };
+    dispatch(getUnreadNotification(params2));
   };
   const groupNotificationsForSectionList = (data: any[]) => {
     const unread: any[] = [];
@@ -149,6 +162,13 @@ const Notifications = () => {
       status: 'all',
     };
     dispatch(getNotification(params));
+    const params2 = {
+      limit: CountInt.count100,
+      page: CountInt.count1,
+      is_saved: false,
+      status: 'unread',
+    };
+    dispatch(getUnreadNotification(params2));
   }, [
     saveNotificationData,
     deleteNotificationData,
@@ -160,10 +180,7 @@ const Notifications = () => {
   useEffect(() => {
     setIsLoadMore(false);
     if (selectedTab === NotificationsType.CURRENT) {
-      setCount(
-        sectionNotificationData.find(s => s.title === NotificationsType.UNREAD)
-          ?.data.length || 0,
-      );
+      setCount(unreadNotificationData?.results?.up_notifications.length);
     }
   }, [notificationData]);
   const loadMore = () => {
@@ -323,7 +340,9 @@ const Notifications = () => {
   );
 
   return (
-    <CommonSafeAreaView>
+    <CommonSafeAreaView
+      disableBottomPadding
+      style={globalStyles.marginBottom16}>
       <Header
         containerStyle={styles.headerStyle}
         isShowLeftArrow
@@ -372,9 +391,11 @@ const Notifications = () => {
         title={'Labels.homeFeed.DeleteNotification'}
         alertFor={'Buttons.YES'}
         followUser={() => {
-          dispatch(deleteNotification(selectedId));
           setIsDeleteAlertShow(false);
-          setSelectedId(null);
+          setTimeout(() => {
+            dispatch(deleteNotification(selectedId));
+            setSelectedId(null);
+          }, 500);
         }}
       />
     </CommonSafeAreaView>
