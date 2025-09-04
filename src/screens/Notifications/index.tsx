@@ -300,7 +300,6 @@ const Notifications = () => {
       </TouchableOpacity>
     </Reanimated.View>
   );
-  console.log('sectionNotificationData', sectionNotificationData);
 
   const renderSectionList = () => (
     <SectionList
