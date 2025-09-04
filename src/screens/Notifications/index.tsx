@@ -301,110 +301,116 @@ const Notifications = () => {
     </Reanimated.View>
   );
 
-  const renderSectionList = () => (
-    <SectionList
-      sections={sectionNotificationData}
-      keyExtractor={(item, index) => item?.id?.toString() || index.toString()}
-      showsVerticalScrollIndicator={false}
-      ItemSeparatorComponent={itemSeparatorComponent}
-      stickySectionHeadersEnabled={false}
-      refreshControl={
-        <RefreshControl onRefresh={onRefresh} refreshing={refreshing} />
-      }
-      renderSectionHeader={({ section }) => (
-        <View style={styles.sectionHeaderStyle}>
-          <Text
-            content={section.title}
-            lineHeight={Spacing.large3}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-            color={Color.mediumBlack}
-          />
-          <TouchableOpacity
-            onPress={() => {
-              section.title === NotificationsType.UNREAD
-                ? setIsReadAllAlertShow(true)
-                : setIsDeleteAllAlertShow(true);
-            }}>
+  const renderSectionList = () => {
+    if (
+      !getLoading &&
+      !saveLoading &&
+      !deleteLoading &&
+      !readLoading &&
+      sectionNotificationData?.length === 0
+    ) {
+      return <NoDataComponent noDataText={'Labels.homeFeed.NoUserForBlock'} />;
+    }
+
+    return (
+      <SectionList
+        sections={sectionNotificationData}
+        keyExtractor={(item, index) => item?.id?.toString() || index.toString()}
+        showsVerticalScrollIndicator={false}
+        ItemSeparatorComponent={itemSeparatorComponent}
+        stickySectionHeadersEnabled={false}
+        refreshControl={
+          <RefreshControl onRefresh={onRefresh} refreshing={refreshing} />
+        }
+        renderSectionHeader={({ section }) => (
+          <View style={styles.sectionHeaderStyle}>
             <Text
-              content={
-                section.title === NotificationsType.UNREAD
-                  ? 'Labels.homeFeed.ReadAll'
-                  : 'Labels.homeFeed.DeleteAll'
-              }
+              content={section.title}
               lineHeight={Spacing.large3}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
-              color={Color.purpleLogo}
+              color={Color.mediumBlack}
             />
-          </TouchableOpacity>
-        </View>
-      )}
-      renderItem={({ item, index }) => {
-        const parsedMetadata = JSON.parse(item?.metadata || '{}');
-        const location = [
-          parsedMetadata?.user_city,
-          parsedMetadata?.user_state,
-          parsedMetadata?.user_country,
-        ]
-          .filter(Boolean)
-          .join(', ');
-        let isPendingRequest = null;
-        requestList?.data.map(request => {
-          if (parsedMetadata?.uuid === request.uuid) {
-            isPendingRequest = true;
-            return;
-          }
-        });
-        return (
-          <GestureHandlerRootView>
-            <ReanimatedSwipeable
-              friction={CountInt.count2}
-              enableTrackpadTwoFingerGesture
-              rightThreshold={40}
-              leftThreshold={40}
-              ref={ref => {
-                swipeableRef.current[index] = ref as Swipeable;
-              }}
-              renderLeftActions={(progress, dragX) =>
-                LeftAction(progress, dragX, item?.id, index)
-              }
-              renderRightActions={(progress, dragX) =>
-                RightAction(progress, dragX, item?.id)
-              }>
-              <NotificationTile
-                userImage={parsedMetadata?.profile_image}
-                title={item?.content}
-                date={item?.created_at}
-                type={parsedMetadata?.event_type}
-                isOpened={!!item?.read_at}
-                onPressNotification={() => {
-                  if (item?.read_at == '') {
-                    dispatch(readNotification(item?.id));
-                  }
-                }}
-                location={location}
-                uuid={parsedMetadata?.uuid}
-                userName={parsedMetadata?.user_name}
-                parsedMetadata={parsedMetadata}
-                isPendingRequest={isPendingRequest}
+            <TouchableOpacity
+              onPress={() => {
+                section.title === NotificationsType.UNREAD
+                  ? setIsReadAllAlertShow(true)
+                  : setIsDeleteAllAlertShow(true);
+              }}>
+              <Text
+                content={
+                  section.title === NotificationsType.UNREAD
+                    ? 'Labels.homeFeed.ReadAll'
+                    : 'Labels.homeFeed.DeleteAll'
+                }
+                lineHeight={Spacing.large3}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium1}
+                color={Color.purpleLogo}
               />
-            </ReanimatedSwipeable>
-          </GestureHandlerRootView>
-        );
-      }}
-      onEndReachedThreshold={0.1}
-      onEndReached={() => loadMore()}
-      onMomentumScrollBegin={() => setHasScrolled(true)}
-      ListFooterComponent={isLoadMore ? <PaginationFooter /> : null}
-      ListEmptyComponent={() =>
-        getLoading || saveLoading || deleteLoading || readLoading ? null : (
-          <NoDataComponent noDataText={'Labels.homeFeed.NoUserForBlock'} />
-        )
-      }
-    />
-  );
-
+            </TouchableOpacity>
+          </View>
+        )}
+        renderItem={({ item, index }) => {
+          const parsedMetadata = JSON.parse(item?.metadata || '{}');
+          const location = [
+            parsedMetadata?.user_city,
+            parsedMetadata?.user_state,
+            parsedMetadata?.user_country,
+          ]
+            .filter(Boolean)
+            .join(', ');
+          let isPendingRequest = null;
+          requestList?.data.map(request => {
+            if (parsedMetadata?.uuid === request.uuid) {
+              isPendingRequest = true;
+              return;
+            }
+          });
+          return (
+            <GestureHandlerRootView>
+              <ReanimatedSwipeable
+                friction={CountInt.count2}
+                enableTrackpadTwoFingerGesture
+                rightThreshold={40}
+                leftThreshold={40}
+                ref={ref => {
+                  swipeableRef.current[index] = ref as Swipeable;
+                }}
+                renderLeftActions={(progress, dragX) =>
+                  LeftAction(progress, dragX, item?.id, index)
+                }
+                renderRightActions={(progress, dragX) =>
+                  RightAction(progress, dragX, item?.id)
+                }>
+                <NotificationTile
+                  userImage={parsedMetadata?.profile_image}
+                  title={item?.content}
+                  date={item?.created_at}
+                  type={parsedMetadata?.event_type}
+                  isOpened={!!item?.read_at}
+                  onPressNotification={() => {
+                    if (item?.read_at == '') {
+                      dispatch(readNotification(item?.id));
+                    }
+                  }}
+                  location={location}
+                  uuid={parsedMetadata?.uuid}
+                  userName={parsedMetadata?.user_name}
+                  parsedMetadata={parsedMetadata}
+                  isPendingRequest={isPendingRequest}
+                />
+              </ReanimatedSwipeable>
+            </GestureHandlerRootView>
+          );
+        }}
+        onEndReachedThreshold={0.1}
+        onEndReached={() => loadMore()}
+        onMomentumScrollBegin={() => setHasScrolled(true)}
+        ListFooterComponent={isLoadMore ? <PaginationFooter /> : null}
+      />
+    );
+  };
   return (
     <CommonSafeAreaView
       disableBottomPadding
