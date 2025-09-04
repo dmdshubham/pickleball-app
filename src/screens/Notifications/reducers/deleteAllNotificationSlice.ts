@@ -4,7 +4,6 @@ import { deleteAllNotificationApi } from '@apis/Services/notificationService';
 import { Length, SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-// Async thunk for handling user login
 export const deleteAllNotification = createAsyncThunk(
   `${SliceNames.deleteAllNotification}/deleteAllNotification`,
   async (_, { rejectWithValue }) => {

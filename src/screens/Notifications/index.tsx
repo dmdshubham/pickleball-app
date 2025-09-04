@@ -300,6 +300,7 @@ const Notifications = () => {
       </TouchableOpacity>
     </Reanimated.View>
   );
+  console.log('sectionNotificationData', sectionNotificationData);
 
   const renderSectionList = () => (
     <SectionList
@@ -325,8 +326,6 @@ const Notifications = () => {
               section.title === NotificationsType.UNREAD
                 ? setIsReadAllAlertShow(true)
                 : setIsDeleteAllAlertShow(true);
-              // ? dispatch(readAllNotification())
-              // : dispatch(deleteAllNotification());
             }}>
             <Text
               content={
