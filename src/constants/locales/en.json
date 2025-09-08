@@ -518,7 +518,11 @@
       "NoHostedGames": "You haven't hosted any games yet.",
       "NoPandingInvites": "No pending invites right now.",
       "Advertisement": "ADVERTISEMENT",
-      "DeleteNotification": "Are you sure you want to delete notification"
+      "DeleteNotification": "Are you sure you want to delete notification",
+      "ReadAll": "Read all",
+      "DeleteAll": "Delete all",
+      "ReadAllMessage": "Are you sure you want to read all unread notifications ?",
+      "DeleteAllMessage": "Are you sure you want to delete all read notifications from today and earlier ?"
     },
     "availability": {
       "Availability_Header": "When do you play?",
