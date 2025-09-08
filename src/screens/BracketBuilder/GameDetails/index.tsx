@@ -116,6 +116,7 @@ import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { Labels } from '@constants/labels';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -816,6 +817,15 @@ const GameDetails = () => {
         goBack={() => {
           if (routeFrom === BracketFormatEnum.BASIC_INFO) {
             pop(CountInt.count3);
+          } else if (routeFrom === screens.SCHEDULE) {
+            navigate(screens.SCHEDULE);
+          } else if (routeFrom === screens.GAME_FEED) {
+            navigate(screens.GAME_FEED, {
+              screen: screens.EXPLORE_FEED,
+              params: {
+                tabName: Labels.exploreScreen.Games,
+              },
+            });
           } else {
             goBack();
           }
