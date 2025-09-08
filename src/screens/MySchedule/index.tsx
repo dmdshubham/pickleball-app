@@ -48,8 +48,8 @@ import { isGuestUser } from '@utils/authRoles';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
-const SCROLL_LIMIT = CountInt.count50;
-const MAX_SCROLL_LIMIT = CountInt.count50;
+const SCROLL_LIMIT = CountInt.count100;
+const MAX_SCROLL_LIMIT = CountInt.count100;
 const WINDOW_SIZE = CountInt.count24;
 const SCROLL_EVENT_THROTTLE = CountInt.count16;
 const COUNT_ZERO = CountInt.count0;
@@ -328,6 +328,7 @@ const MyScheduleScreen = () => {
           sectionIndex,
           itemIndex,
           animated: true,
+          viewOffset: -WINDOW_SIZE,
         });
       }
       hasScrolled.current = true;
