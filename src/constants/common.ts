@@ -789,6 +789,8 @@ export enum SliceNames {
   deleteNotification = 'deleteNotification',
   readNotification = 'readNotification',
   getUnreadNotification = 'getUnreadNotification',
+  readAllNotification = 'readAllNotification',
+  deleteAllNotification = 'deleteAllNotification',
 }
 
 export enum GameType {
@@ -1138,6 +1140,7 @@ export enum ToastEnumType {
   warning = 'warning',
   modal = 'modal',
   notice = 'notice',
+  empty = 'empty',
 }
 
 export const HitSlop = {
