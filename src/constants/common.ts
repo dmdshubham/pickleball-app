@@ -1056,6 +1056,7 @@ export const Timeout = {
 };
 
 export const PointValue = {
+  point05: 0.05,
   point1: 0.1,
   point2: 0.2,
   point3: 0.3,
@@ -1063,6 +1064,7 @@ export const PointValue = {
   point5: 0.5,
   point8: 0.8,
   point9: 0.9,
+  point2_5: 2.5,
   point11_5: 11.5,
 };
 export enum UnitOfTime {

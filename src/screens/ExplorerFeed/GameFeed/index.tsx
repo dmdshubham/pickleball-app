@@ -7,6 +7,7 @@ import {
   CountInt,
   DateFormat,
   MapRadius,
+  PointValue,
   Timeout,
 } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
@@ -342,7 +343,7 @@ const GameFeed = () => {
         keyExtractor={({ index }) => index + ''}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={noGameNearby}
-        onEndReachedThreshold={0.5}
+        onEndReachedThreshold={PointValue.point2_5}
         onEndReached={() => handleLoadMore()}
         ListFooterComponent={() =>
           isLoadingMore ? <PaginationFooter /> : null
