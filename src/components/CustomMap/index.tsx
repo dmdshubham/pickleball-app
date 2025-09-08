@@ -1,5 +1,5 @@
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import { BorderWidth, Color } from '@constants/common';
+import { BorderWidth, Color, PointValue, Timeout } from '@constants/common';
 import {
   CourtViewType,
   LocationDeltas,
@@ -13,7 +13,7 @@ import {
   calculateDistance,
   getCurrentPosition,
 } from '@utils/commonUtils';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
 import MapViewClustering from 'react-native-map-clustering';
@@ -75,7 +75,7 @@ const CustomMap = ({
   ...rest
 }: CustomMapProps) => {
   const { t } = useTranslation();
-  const [region, setRegion] = useState();
+  const [region, setRegion] = useState<any>();
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [selectedCourt, setSelectedCourt] = useState<Court | null>(null);
   const [distance, setDistance] = useState<string | null>(null);
@@ -88,6 +88,10 @@ const CustomMap = ({
   const { followUser } = useFollowUser();
   const { theme } = useTheme();
   const isGuestLogin = isGuestUser();
+
+  // Create local ref as backup if mapRef prop is not provided
+  const localMapRef = useRef<any>(null);
+  const activeMapRef = mapRef || localMapRef;
 
   useEffect(() => {
     const getUserLocation = async () => {
@@ -149,6 +153,45 @@ const CustomMap = ({
       ),
     );
     setSheetVisible(true);
+  };
+
+  const handleClusterPress = (latitude: number, longitude: number) => {
+    if (activeMapRef?.current) {
+      const currentRegion = region;
+      const zoomFactor = PointValue.point4;
+      const newLatitudeDelta = currentRegion?.latitudeDelta
+        ? currentRegion.latitudeDelta * zoomFactor
+        : PointValue.point1;
+      const newLongitudeDelta = currentRegion?.longitudeDelta
+        ? currentRegion.longitudeDelta * zoomFactor
+        : PointValue.point1;
+
+      activeMapRef.current.animateToRegion(
+        {
+          latitude,
+          longitude,
+          latitudeDelta: newLatitudeDelta,
+          longitudeDelta: newLongitudeDelta,
+        },
+        Timeout.timeout100,
+      );
+    } else {
+      const currentRegion = region;
+      const zoomFactor = PointValue.point4;
+      const newLatitudeDelta = currentRegion?.latitudeDelta
+        ? currentRegion.latitudeDelta * zoomFactor
+        : PointValue.point1;
+      const newLongitudeDelta = currentRegion?.longitudeDelta
+        ? currentRegion.longitudeDelta * zoomFactor
+        : PointValue.point1;
+
+      setRegion({
+        latitude,
+        longitude,
+        latitudeDelta: newLatitudeDelta,
+        longitudeDelta: newLongitudeDelta,
+      });
+    }
   };
 
   useEffect(() => {
@@ -258,7 +301,7 @@ const CustomMap = ({
       {region && (
         <MapViewClustering
           {...rest}
-          ref={mapRef}
+          ref={activeMapRef}
           style={[styles.mapView, mapStyle]}
           region={region}
           onRegionChangeComplete={handleRegionChangeComplete}
@@ -274,6 +317,12 @@ const CustomMap = ({
               coordinate={{
                 latitude: geometry.coordinates[1],
                 longitude: geometry.coordinates[0],
+              }}
+              onPress={e => {
+                handleClusterPress(
+                  geometry.coordinates[1],
+                  geometry.coordinates[0],
+                );
               }}>
               <CustomClusterMarker count={properties.point_count} />
             </Marker>
