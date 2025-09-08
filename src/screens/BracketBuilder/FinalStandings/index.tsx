@@ -153,6 +153,7 @@ const FinalStandings = ({
             !isKotcDuprMatch
               ? {
                   id: player?.id,
+                  uuid:player.player_one_uuid,
                   playerName: player?.player_one_name,
                   playerProfile: player?.player_one_pic,
                   stat1: player?.points,
@@ -165,6 +166,7 @@ const FinalStandings = ({
                 }
               : {
                   id: player?.id,
+                  uuid:player.player_one_uuid,
                   playerName: player?.player_one_name,
                   playerProfile: player?.player_one_pic,
                   stat1: player?.pool_name,
@@ -192,6 +194,13 @@ const FinalStandings = ({
           isPoolDescription
         />
       );
+    } else if (translateTitle === LeaderBoardTableEnums.C_PTS) {
+      return (
+        <TitleInfoComponent
+          titleFullForm="Labels.brackets.courtPoints"
+          titleDescription="Labels.brackets.cPointsDescription"
+        />
+      );
     } else if (translateTitle === LeaderBoardTableEnums.WIN_PERCENT) {
       return (
         <TitleInfoComponent
@@ -210,7 +219,11 @@ const FinalStandings = ({
       return (
         <TitleInfoComponent
           titleFullForm="Labels.brackets.headToHead"
-          titleDescription="Labels.brackets.headToHeadInfo"
+          titleDescription={
+            !isKotcDuprMatch
+              ? 'Labels.brackets.headToHeadKotcInfo'
+              : 'Labels.brackets.headToHeadInfo'
+          }
         />
       );
     } else if (translateTitle === LeaderBoardTableEnums.POINT_DIFF_PERCENT) {

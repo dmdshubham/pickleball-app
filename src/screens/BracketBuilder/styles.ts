@@ -1287,6 +1287,7 @@ export const leaderBoardStyles = StyleSheet.create({
   playerImageNameContainer: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
+    maxWidth: Dimension.dimension145
   },
   partnerImageNameContainer: {
     flexDirection: FlexDirection.row,
