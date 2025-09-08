@@ -789,6 +789,8 @@ export enum SliceNames {
   deleteNotification = 'deleteNotification',
   readNotification = 'readNotification',
   getUnreadNotification = 'getUnreadNotification',
+  readAllNotification = 'readAllNotification',
+  deleteAllNotification = 'deleteAllNotification',
 }
 
 export enum GameType {

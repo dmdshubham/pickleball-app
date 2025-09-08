@@ -89,7 +89,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: theme?.dark ? Color.borderColor : Color.textLight,
       paddingHorizontal: Spacing.medium1,
       height: Dimension.medium4,
-      justifyContent: Alignment.center,
+      justifyContent: Alignment.space_between,
+      alignItems: Alignment.center,
+      flexDirection: FlexDirection.row,
     },
     tabContainerStyle: {
       paddingBottom: Spacing.xxSmall,
