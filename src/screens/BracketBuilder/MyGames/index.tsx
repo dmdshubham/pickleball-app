@@ -569,7 +569,7 @@ const MyGames = () => {
                     gameTitle={item?.name}
                     isOrganizer={
                       item?.is_organizer ||
-                      userData?.role_permissions?.PBGO_ADMIN
+                      userData?.role_permissions?.GAME_MAKER_ADMIN
                     }
                     organizerName={
                       item?.organizer_first_name

@@ -204,7 +204,7 @@ const PickupCreatedGames = () => {
       (activeGameDayData?.Status === PickupGameStatusType.OptIn ||
         activeGameDayData?.Status === PickupGameStatusType.PoolsCreated) &&
       !isOrganiser &&
-      !userData?.role_permissions?.PBGO_ADMIN
+      !userData?.role_permissions?.GAME_MAKER_ADMIN
     ) {
       setActiveTabId(BracketBuilderEnum.PLAYERS);
     } else if (activeGameDayData?.Status === PickupGameStatusType.GameDefault) {
@@ -281,12 +281,12 @@ const PickupCreatedGames = () => {
               activeGameDayData?.user_status == UserStatus.ACCEPTED &&
               pickupGameData?.pickup_game?.allow_players_to_invite_others
             }
-            isOrganizer={isOrganiser || userData?.role_permissions?.PBGO_ADMIN}
+            isOrganizer={isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN}
             gameDayData={activeGameDayData}
             isPrivateGame={pickupGameData?.pickup_game.set_private}
             isRepeated={
               pickupGameData?.pickup_game.repeated ===
-              BracketBuilderEnum.REPEAT_NEVER
+                BracketBuilderEnum.REPEAT_NEVER
                 ? false
                 : true
             }
@@ -326,7 +326,7 @@ const PickupCreatedGames = () => {
             <MatchesList
               pickupGameInfo={pickupGameData}
               isOrganizer={
-                isOrganiser || userData?.role_permissions?.PBGO_ADMIN
+                isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN
               }
               gameDayId={activeGameDayData?.UUID}
               gameId={gameId}
@@ -339,7 +339,7 @@ const PickupCreatedGames = () => {
             <KotcDuprMatches
               pickupGameInfo={pickupGameData}
               isOrganizer={
-                isOrganiser || userData?.role_permissions?.PBGO_ADMIN
+                isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN
               }
               gameDayId={activeGameDayData?.UUID}
               gameId={gameId}
@@ -352,7 +352,7 @@ const PickupCreatedGames = () => {
         return (
           <LeaderBoard
             gameDayId={activeGameDayData?.UUID}
-            isOrganizer={isOrganiser || userData?.role_permissions?.PBGO_ADMIN}
+            isOrganizer={isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN}
             gameId={gameId}
             setActiveTabId={setActiveTabId}
           />
@@ -360,7 +360,7 @@ const PickupCreatedGames = () => {
       case BracketBuilderEnum.FINAL:
         return (
           <FinalStandings
-            isOrganizer={isOrganiser || userData?.role_permissions?.PBGO_ADMIN}
+            isOrganizer={isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN}
             gameDayId={activeGameDayData?.UUID}
             gameId={gameId}
             isKotcDuprMatch={isKotcDuprMatch}
@@ -376,7 +376,7 @@ const PickupCreatedGames = () => {
     push(GAME_DAY_DETAILS, {
       gameName: pickupGameData?.pickup_game.name,
       gameId: gameId,
-      isOrganizer: isOrganiser || userData?.role_permissions?.PBGO_ADMIN,
+      isOrganizer: isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN,
       gameFormatId: gameFormatId,
       routeFrom: PICKUP_CREATED_GAMES,
     });
@@ -385,7 +385,7 @@ const PickupCreatedGames = () => {
   const getFilteredTabs = (activeGameDayData?: GameDayTypeProps) => {
     if (!activeGameDayData?.Status) return;
 
-    const isAdmin = isOrganiser || userData?.role_permissions?.PBGO_ADMIN;
+    const isAdmin = isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN;
     let filteredTabs = [...tabsWithRoundRobin];
     const status = activeGameDayData.Status;
 
@@ -506,7 +506,7 @@ const PickupCreatedGames = () => {
 
   const renderHeaderIcon = () => {
     if (
-      (isOrganiser || userData?.role_permissions?.PBGO_ADMIN) &&
+      (isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN) &&
       isShowEditIcon &&
       !isGameDayCompleted &&
       !isGameDayStarted &&
@@ -533,12 +533,12 @@ const PickupCreatedGames = () => {
       navigate(GAME_DETAILS, {
         gameDayId: activeGameDayData?.UUID,
         gameId: activeGameDayData?.PickupGameUUID,
-        isOrganizer: isOrganiser || userData?.role_permissions?.PBGO_ADMIN,
+        isOrganizer: isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN,
         routeFrom: routeFrom,
       });
     } else {
       if (
-        (isOrganiser || userData?.role_permissions?.PBGO_ADMIN) &&
+        (isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN) &&
         isShowEditIcon &&
         !isGameDayCompleted &&
         !isGameDayStarted &&
@@ -554,7 +554,7 @@ const PickupCreatedGames = () => {
         navigate(GAME_DETAILS, {
           gameDayId: activeGameDayData?.UUID,
           gameId: activeGameDayData?.PickupGameUUID,
-          isOrganizer: isOrganiser || userData?.role_permissions?.PBGO_ADMIN,
+          isOrganizer: isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN,
           routeFrom: routeFrom,
         });
       }
@@ -585,7 +585,7 @@ const PickupCreatedGames = () => {
               styles.headerStyle,
               (activeTabId === BracketBuilderEnum.STATS ||
                 activeTabId === BracketBuilderEnum.FINAL) &&
-                styles.topHeaderContainer,
+              styles.topHeaderContainer,
             ]}
             titleStyle={GameInfoStyles.backTitleStyle}
             title="Buttons.BACK"
@@ -599,7 +599,7 @@ const PickupCreatedGames = () => {
               styles.myGameContainer,
               (activeTabId === BracketBuilderEnum.STATS ||
                 activeTabId === BracketBuilderEnum.FINAL) &&
-                styles.leaderBoardContainer,
+              styles.leaderBoardContainer,
             ]}>
             <TabWithIconAndCalendar
               onPressInvite={() =>
@@ -614,7 +614,7 @@ const PickupCreatedGames = () => {
                 styles.tabContainer,
                 (activeTabId === BracketBuilderEnum.STATS ||
                   activeTabId === BracketBuilderEnum.FINAL) &&
-                  styles.headerContainerStyle,
+                styles.headerContainerStyle,
               ]}
               datetime={moment(activeGameDayData?.StartTime).format(
                 DateFormat.ddd_MMM_DD_h_MM_A,
@@ -633,7 +633,7 @@ const PickupCreatedGames = () => {
               disabled={
                 pickupGameData
                   ? pickupGameData?.pickup_game?.repeated ===
-                    BracketBuilderEnum.REPEAT_NEVER
+                  BracketBuilderEnum.REPEAT_NEVER
                   : true
               }
               onPressLeftArrow={() => switchGameDay(DirectionEnum.PREV)}
@@ -652,7 +652,7 @@ const PickupCreatedGames = () => {
                 activeGameDayData?.Status == PickupGameStatusType.PoolsCreated
               }
               isOrganiser={
-                isOrganiser || userData?.role_permissions?.PBGO_ADMIN
+                isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN
               }
               playerCount={activeGameDayData?.player_count}
               hideTabs={

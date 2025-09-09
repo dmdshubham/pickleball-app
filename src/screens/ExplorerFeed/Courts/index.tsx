@@ -121,8 +121,8 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   const styles = createStyles(theme);
 
   const hasUnlimitedAccess =
-    !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
-    !!userData?.role_permissions?.PBGO_ADMIN;
+    !!userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.GAME_MAKER_ADMIN;
 
   const { triggerPaywall, isSubscribed, isPaywallReady } = usePaywall();
 
@@ -139,7 +139,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
       onAlreadySubscribed: () => {
         handleNavigationToAddCourt();
       },
-      onClose: () => {},
+      onClose: () => { },
     });
 
     if (didSubscribe) {
@@ -284,7 +284,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
     try {
       const position = await getCurrentPosition();
       setLocation(position);
-    } catch (error) {}
+    } catch (error) { }
   }, []);
 
   useEffect(() => {
