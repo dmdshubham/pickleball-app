@@ -2,7 +2,10 @@ import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { MyHostedGamesCardProps } from './types';
 import { createStyles } from './styles';
-import { convertUTCtoTimezone, getTimeWithCurrentTimeZone } from '@utils/commonUtils';
+import {
+  convertUTCtoTimezone,
+  getTimeWithCurrentTimeZone,
+} from '@utils/commonUtils';
 import { CrownHostIcon, PlusWhite } from '@assets/images';
 import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -31,7 +34,7 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
   isPrivate,
   category_id,
   format_id,
-  timezone_id
+  timezone_id,
 }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -89,7 +92,9 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
       const formatTime = getTimeWithCurrentTimeZone(time);
       return formatTime;
     }
-    const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
+    const timezone = Array.isArray(lookupTimezone)
+      ? lookupTimezone?.find(tz => tz.id == timezoneId)
+      : null;
     if (!timezone) {
       const formatTime = getTimeWithCurrentTimeZone(time);
       return formatTime;
