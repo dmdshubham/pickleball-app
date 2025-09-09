@@ -521,8 +521,8 @@
       "DeleteNotification": "Are you sure you want to delete notification",
       "ReadAll": "Read all",
       "DeleteAll": "Delete all",
-      "ReadAllMessage": "Are you sure you want to read all unread notifications ?",
-      "DeleteAllMessage": "Are you sure you want to delete all read notifications from today and earlier ?"
+      "ReadAllMessage": "Are you sure you want to read all unread notifications?",
+      "DeleteAllMessage": "Are you sure you want to delete all read notifications from today and earlier?"
     },
     "availability": {
       "Availability_Header": "When do you play?",
