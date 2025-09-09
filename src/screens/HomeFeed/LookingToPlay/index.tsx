@@ -280,7 +280,7 @@ const LookingToPlay = ({
                   }
                   keyExtractor={(item, index) => `${item?.uuid}-${index}`}
                   onEndReached={_handleLoadMore}
-                  onEndReachedThreshold={PointValue.point8}
+                  onEndReachedThreshold={CountInt.count1}
                 />
               ) : (
                 <CustomMap
