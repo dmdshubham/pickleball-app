@@ -491,17 +491,18 @@ export const timeAgo = (dateString: string) => {
   }
 };
 
-export function timeAgoShort(minutes: number) {
+export function timeAgoShort(seconds: number) {
+  const minutes = Math.floor(seconds / 60);
   if (minutes < 1) {
     return 'just now';
   }
   if (minutes < 60) {
     return `${minutes}m`;
   }
-  if (minutes < 1440) {
+  if (minutes < 1440) {  // 60*24
     return `${Math.floor(minutes / 60)}h`;
   }
-  if (minutes < 10080) {
+  if (minutes < 10080) {  // 60*24*7
     return `${Math.floor(minutes / 1440)}d`;
   }
   if (minutes < 43800) {
