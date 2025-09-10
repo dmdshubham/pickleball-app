@@ -12,7 +12,11 @@ import {
 import { styles } from './styles';
 import { BracketFormatEnum } from '@enums/ENUM';
 import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
-import { convertUTCtoTimezone, getTimeWithCurrentTimeZone, getUserAddress } from '@utils/commonUtils';
+import {
+  convertUTCtoTimezone,
+  getTimeWithCurrentTimeZone,
+  getUserAddress,
+} from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import {
   BRACKET_PICKUP_PICKLEBALL,
@@ -61,7 +65,7 @@ const GameItem: React.FC<GameItemProps> = ({
   category_id,
   past_game_days,
   game_format_id,
-  timezone_id
+  timezone_id,
 }) => {
   const locationString = getUserAddress(location_details);
   const { theme } = useTheme();
@@ -74,7 +78,9 @@ const GameItem: React.FC<GameItemProps> = ({
       const formatTime = getTimeWithCurrentTimeZone(time);
       return formatTime;
     }
-    const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
+    const timezone = Array.isArray(lookupTimezone)
+      ? lookupTimezone?.find(tz => tz.id == timezoneId)
+      : null;
     if (!timezone) {
       const formatTime = getTimeWithCurrentTimeZone(time);
       return formatTime;
@@ -116,7 +122,10 @@ const GameItem: React.FC<GameItemProps> = ({
         />
         <Text
           style={[styles.info, styles.dateContainer]}
-          content={convertTimezone(timezone_id, upcoming_game_days[0]?.start_time)}
+          content={convertTimezone(
+            timezone_id,
+            upcoming_game_days[0]?.start_time,
+          )}
           numberOfLines={CountInt.count1}
         />
         {location_description || locationString ? (

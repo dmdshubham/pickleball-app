@@ -94,7 +94,6 @@ const CustomMap = ({
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { followUser } = useFollowUser();
   const { theme } = useTheme();
-  const isGuestLogin = isGuestUser();
 
   // Create local ref as backup if mapRef prop is not provided
   const localMapRef = useRef<any>(null);
@@ -461,6 +460,8 @@ const CustomMap = ({
           closeActionSheet
           visible={isSheetVisible}
           containerStyle={styles.modalColor}
+          hasBackdrop={false}
+          showCloseIcon={true}
           onClose={() => setSheetVisible(false)}>
           <View style={styles.bottomsheetView}>{renderBottomSheetView()}</View>
         </CustomBottomSheet>
