@@ -396,6 +396,7 @@ export enum LeaderBoardTableEnums {
   POINTS_PERCENT = 'P%',
   WIN_PERCENT = 'W%',
   POOL = 'Pool',
+  C_PTS= 'C-Pts'
 }
 
 export enum TeamsEnum {

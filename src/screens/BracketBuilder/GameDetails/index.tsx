@@ -116,6 +116,7 @@ import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { Labels } from '@constants/labels';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -287,7 +288,7 @@ const GameDetails = () => {
             setGamePlayerStatusCount(res.payload as PickupGamePlayerCountProps);
           }
         })
-        .finally(() => {});
+        .finally(() => { });
     },
     [dispatch],
   );
@@ -346,7 +347,7 @@ const GameDetails = () => {
     pickupGameInfo?.repeated === BracketBuilderEnum.REPEAT_NEVER ? false : true;
 
   const isAdminOrganizer =
-    isOrganizer || userData?.role_permissions?.PBGO_ADMIN;
+    isOrganizer || userData?.role_permissions?.GAME_MAKER_ADMIN;
 
   const _handleGoToGameDay = useCallback(() => {
     if (is24HoursPassed && !isRepeatedGame && !isGameDayCompleted) {
@@ -413,13 +414,13 @@ const GameDetails = () => {
 
   const updateStatusTitle =
     gameDayStatusInfo?.userStatus === BracketBuilderEnum.PLAYING ||
-    gameDayStatusInfo?.userStatus === BracketBuilderEnum.WAITING
+      gameDayStatusInfo?.userStatus === BracketBuilderEnum.WAITING
       ? 'Buttons.NOT_PLAYING'
       : gameDayStatusInfo?.userStatus === BracketBuilderEnum.NOT_PLAYING &&
-          !gameDayStatusInfo.isWaiting
+        !gameDayStatusInfo.isWaiting
         ? 'Buttons.PLAYING'
         : gameDayStatusInfo?.userStatus === BracketBuilderEnum.NOT_PLAYING &&
-            gameDayStatusInfo.isWaiting
+          gameDayStatusInfo.isWaiting
           ? 'Buttons.WAITING_LIST'
           : 'Buttons.WAITING_LIST';
 
@@ -758,7 +759,9 @@ const GameDetails = () => {
     if (timezoneId == CountInt.count0) {
       return;
     }
-    const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
+    const timezone = Array.isArray(lookupTimezone)
+      ? lookupTimezone?.find(tz => tz.id == timezoneId)
+      : null;
     if (!timezone) {
       return;
     }
@@ -816,6 +819,15 @@ const GameDetails = () => {
         goBack={() => {
           if (routeFrom === BracketFormatEnum.BASIC_INFO) {
             pop(CountInt.count3);
+          } else if (routeFrom === screens.SCHEDULE) {
+            navigate(screens.SCHEDULE);
+          } else if (routeFrom === screens.GAME_FEED) {
+            navigate(screens.GAME_FEED, {
+              screen: screens.EXPLORE_FEED,
+              params: {
+                tabName: Labels.exploreScreen.Games,
+              },
+            });
           } else {
             goBack();
           }
@@ -904,7 +916,7 @@ const GameDetails = () => {
                         <ArrowCircleLeft
                           RectStroke={
                             currentGameDay?.UUID ===
-                            allGameDays[CountInt.count0]?.uuid
+                              allGameDays[CountInt.count0]?.uuid
                               ? theme.colors.deviderLine
                               : theme.colors.primary
                           }
@@ -952,8 +964,8 @@ const GameDetails = () => {
                         <ArrowCircleRight
                           RectStroke={
                             currentGameDay?.UUID ===
-                            allGameDays[allGameDays.length - CountInt.count1]
-                              ?.uuid
+                              allGameDays[allGameDays.length - CountInt.count1]
+                                ?.uuid
                               ? theme.colors.deviderLine
                               : theme.colors.primary
                           }
@@ -967,7 +979,7 @@ const GameDetails = () => {
                   {isShowButtons &&
                     currentGameDay?.user_status &&
                     currentGameDay?.user_status !==
-                      BracketBuilderEnum.PENDING && (
+                    BracketBuilderEnum.PENDING && (
                       <View style={GameInfoStyles.rowButtonContainer}>
                         {showAddPlayerButton && (
                           <Button
@@ -991,7 +1003,7 @@ const GameDetails = () => {
                             role={ButtonRole.primary}
                             width={
                               isAdminOrganizer ||
-                              pickupGameInfo?.allow_players_to_invite_others
+                                pickupGameInfo?.allow_players_to_invite_others
                                 ? Percentages.percent48
                                 : Percentages.hundred
                             }
@@ -999,7 +1011,7 @@ const GameDetails = () => {
                             titleStyle={GameInfoStyles.addButtonTitleStyle}
                             style={
                               isAdminOrganizer ||
-                              pickupGameInfo?.allow_players_to_invite_others
+                                pickupGameInfo?.allow_players_to_invite_others
                                 ? GameInfoStyles.buttonStyle
                                 : GameInfoStyles.addButtonStyle
                             }
@@ -1007,20 +1019,20 @@ const GameDetails = () => {
                         )}
                         {(isAdminOrganizer ||
                           pickupGameInfo?.allow_players_to_invite_others) && (
-                          <Button
-                            onPress={_handleGameInviteClick}
-                            title="Buttons.INVITE_LINK"
-                            role={ButtonRole.transparentContainerYellow}
-                            width={
-                              !showAddPlayerButton
-                                ? Percentages.hundred
-                                : Percentages.percent48
-                            }
-                            sideImageComponent={<InviteLinkIcon />}
-                            titleStyle={GameInfoStyles.inviteTitleText}
-                            style={GameInfoStyles.buttonStyle}
-                          />
-                        )}
+                            <Button
+                              onPress={_handleGameInviteClick}
+                              title="Buttons.INVITE_LINK"
+                              role={ButtonRole.transparentContainerYellow}
+                              width={
+                                !showAddPlayerButton
+                                  ? Percentages.hundred
+                                  : Percentages.percent48
+                              }
+                              sideImageComponent={<InviteLinkIcon />}
+                              titleStyle={GameInfoStyles.inviteTitleText}
+                              style={GameInfoStyles.buttonStyle}
+                            />
+                          )}
                       </View>
                     )}
                   {renderStatusComponent()}
@@ -1109,7 +1121,7 @@ const GameDetails = () => {
                   disabled={
                     (routeFrom === BracketBuilderEnum.InviteCard &&
                       currentGameDay?.user_status ===
-                        BracketBuilderEnum.PENDING) ||
+                      BracketBuilderEnum.PENDING) ||
                     (!pickupGameInfo?.set_private &&
                       !currentGameDay?.user_status)
                   }
@@ -1132,7 +1144,7 @@ const GameDetails = () => {
       {showAbsoluteOptions && (
         <TouchableWithoutFeedback onPress={() => setShowAbsoluteOptions(false)}>
           <View style={GameInfoStyles.absoluteModalView}>
-            <TouchableWithoutFeedback onPress={() => {}}>
+            <TouchableWithoutFeedback onPress={() => { }}>
               <View>
                 <AbsoluteOptions
                   style={GameInfoStyles.absoluteOptions}
@@ -1230,12 +1242,12 @@ const GameDetails = () => {
         startTime={
           pickupGameData?.pickup_game?.timezone_id
             ? convertTimezone(
-                pickupGameData?.pickup_game?.timezone_id,
-                pickupGameData?.pickup_game?.date_time_start,
-              )
+              pickupGameData?.pickup_game?.timezone_id,
+              pickupGameData?.pickup_game?.date_time_start,
+            )
             : getTimeInCurrentTimeZone(
-                pickupGameData?.pickup_game?.date_time_start,
-              )
+              pickupGameData?.pickup_game?.date_time_start,
+            )
         }
         locationLatitude={pickupGameData?.location_details?.latitude}
         locationLongitude={pickupGameData?.location_details?.longitude}

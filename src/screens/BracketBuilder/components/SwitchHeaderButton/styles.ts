@@ -45,7 +45,7 @@ export const createSwitchHeaderStyles = (
     },
     countText: {
       fontFamily: Fonts.interRegular,
-      fontSize: FontSizes.fontSmall4,
+      fontSize: FontSizes.fontSmall2,
     },
     countBackground: {
       borderRadius: rw(Spacing.large2) / Spacing.small1,

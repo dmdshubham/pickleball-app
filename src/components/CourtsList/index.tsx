@@ -1,5 +1,5 @@
 import EmptyCourt from '@components/EmptyCourt';
-import { CountInt } from '@constants/common';
+import { CountInt, PointValue } from '@constants/common';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 import globalStyles from '@styles/globalStyles';
 import { FlatList, FlatListProps, View } from 'react-native';

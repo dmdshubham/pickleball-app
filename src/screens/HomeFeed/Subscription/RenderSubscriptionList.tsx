@@ -146,8 +146,8 @@ const RenderSubscriptionList = ({
       if (onSubscribeSuccess) onSubscribeSuccess();
     } catch (e: any) {
       ShowGlobalToast(
-        `Something went wrong. Please check ${e}`,
-        ToastEnumType.error,
+        String(e).replace("Error: ", ""),
+        ToastEnumType.empty,
         Durations.High,
         ToastEnumType.modal,
       );

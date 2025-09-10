@@ -17,7 +17,12 @@ import {
 import Purchases from 'react-native-purchases';
 import { SubscriptionItem } from './types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { SubscriptionType, Timeout, ToastEnumType, Durations } from '@constants/common';
+import {
+  SubscriptionType,
+  Timeout,
+  ToastEnumType,
+  Durations,
+} from '@constants/common';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -31,8 +36,11 @@ const Subscription = () => {
   const globalStyles = commonStyles(theme);
   const { t } = useTranslation();
 
-  const [subscriptionList, setSubscriptionList] = useState<SubscriptionItem[]>([]);
-  const [activeSubscriptionData, setActiveSubscriptionData] = useState<SubscriptionItem | null>(null);
+  const [subscriptionList, setSubscriptionList] = useState<SubscriptionItem[]>(
+    [],
+  );
+  const [activeSubscriptionData, setActiveSubscriptionData] =
+    useState<SubscriptionItem | null>(null);
   const [activeProductId, setActiveProductId] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -111,44 +119,53 @@ const Subscription = () => {
     }
   }, []);
 
-  const handleSubscriptionPurchase = useCallback(async (selectedPackage) => {
-    setLoading(true);
-    try {
-      const { customerInfo, productIdentifier } = await handlePurchase(selectedPackage);
-      
-      await fetchSubscriptions();
+  const handleSubscriptionPurchase = useCallback(
+    async selectedPackage => {
+      setLoading(true);
+      try {
+        const { customerInfo, productIdentifier } =
+          await handlePurchase(selectedPackage);
 
-      const activeEntitlements = Object.values(customerInfo?.entitlements?.active || {});
-      const isUpgrade = activeEntitlements.some(ent => ent.productIdentifier === productIdentifier && ent.willRenew);
+        await fetchSubscriptions();
 
-      ShowGlobalToast(
-        isUpgrade
-          ? 'Labels.myAccount.subscriptionScreen.subscriptionUpgradeSuccess'
-          : 'Labels.myAccount.subscriptionScreen.subscriptionSuccess',
-        ToastEnumType.success,
-        Durations.High,
-        ToastEnumType.modal,
-      );
-    } catch (e: any) {
-      if (e.code === Purchases.PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) {
-        // User cancelled the purchase clicking cancel button, so we just reset the loading state.
-        // No toast message needed as this is expected user behavior.
-      } else {
-        sentryCaptureException(e, sentryEvents.PURCHASE_FAILED);
+        const activeEntitlements = Object.values(
+          customerInfo?.entitlements?.active || {},
+        );
+        const isUpgrade = activeEntitlements.some(
+          ent => ent.productIdentifier === productIdentifier && ent.willRenew,
+        );
+
         ShowGlobalToast(
-          `Something went wrong. Please check ${e}`,
-          ToastEnumType.error,
+          isUpgrade
+            ? 'Labels.myAccount.subscriptionScreen.subscriptionUpgradeSuccess'
+            : 'Labels.myAccount.subscriptionScreen.subscriptionSuccess',
+          ToastEnumType.success,
           Durations.High,
           ToastEnumType.modal,
         );
+      } catch (e: any) {
+        if (
+          e.code === Purchases.PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR
+        ) {
+          // User cancelled the purchase clicking cancel button, so we just reset the loading state.
+          // No toast message needed as this is expected user behavior.
+        } else {
+          sentryCaptureException(e, sentryEvents.PURCHASE_FAILED);
+          ShowGlobalToast(
+            String(e).replace('Error: ', ''),
+            ToastEnumType.empty,
+            Durations.High,
+            ToastEnumType.modal,
+          );
+        }
+      } finally {
+        // finally block ensures the loader is always hidden,
+        // whether the purchase was successful, failed, or cancelled.
+        setLoading(false);
       }
-    } finally {
-      // finally block ensures the loader is always hidden,
-      // whether the purchase was successful, failed, or cancelled.
-      setLoading(false);
-    }
-  }, [fetchSubscriptions]);
-
+    },
+    [fetchSubscriptions],
+  );
 
   useEffect(() => {
     fetchSubscriptions();
@@ -192,8 +209,7 @@ const Subscription = () => {
         <ScrollView
           nestedScrollEnabled
           style={styles.subContainer}
-          showsVerticalScrollIndicator={false}
-        >
+          showsVerticalScrollIndicator={false}>
           {activeSubscriptionData && (
             <>
               <Text

@@ -59,7 +59,9 @@ const DeletedAccount = () => {
             Linking.openURL(
               `${Config.REVOKE_DELETED_ACCOUNT}/players/${subToken}/profile/app-access/`,
             );
-            goBack();
+            setTimeout(() => {
+              goBack();
+            }, 2000);
           }}
           role={ButtonRole.primary}
           width={Percentages.hundred}
