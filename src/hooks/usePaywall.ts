@@ -16,8 +16,8 @@ export const usePaywall = () => {
   );
 
   const hasUnlimitedAccess =
-    !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
-    !!userData?.role_permissions?.PBGO_ADMIN;
+    !!userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.GAME_MAKER_ADMIN;
 
   const isSubscribed =
     (customerInfo?.activeSubscriptions || []).length > 0 || hasUnlimitedAccess;

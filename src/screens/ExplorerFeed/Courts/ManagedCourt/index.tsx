@@ -53,8 +53,8 @@ const ManageCourt = () => {
   );
 
   const hasUnlimitedAccess =
-    !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
-    !!userData?.role_permissions?.PBGO_ADMIN;
+    !!userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.GAME_MAKER_ADMIN;
 
   const onEndReachedCalledDuringMomentum = useRef(false);
 

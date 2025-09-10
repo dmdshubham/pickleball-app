@@ -285,6 +285,7 @@ export enum Dimension {
   dimension125 = 125,
   dimension129 = 129,
   dimension140 = 140,
+  dimension145 = 145,
   dimension164 = 164,
   dimension194 = 194,
   dimension200 = 200,
@@ -1056,12 +1057,15 @@ export const Timeout = {
 };
 
 export const PointValue = {
+  point05: 0.05,
   point1: 0.1,
   point2: 0.2,
   point3: 0.3,
+  point4: 0.4,
   point5: 0.5,
   point8: 0.8,
   point9: 0.9,
+  point2_5: 2.5,
   point11_5: 11.5,
 };
 export enum UnitOfTime {
@@ -1140,6 +1144,7 @@ export enum ToastEnumType {
   warning = 'warning',
   modal = 'modal',
   notice = 'notice',
+  empty = 'empty',
 }
 
 export const HitSlop = {

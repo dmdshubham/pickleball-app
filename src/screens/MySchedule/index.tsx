@@ -23,7 +23,6 @@ import { useSchedule } from '@redux/hooks/useSchedule';
 import {
   CountInt,
   DateFormat,
-  Height,
   LoaderSize,
   PointValue,
   Timeout,
@@ -42,8 +41,6 @@ import {
 import moment from 'moment';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import RefreshIcon from '@assets/images/refreshIcon';
 import TouchableOpacity from '@components/Touchable';
 import SignUpModal from '@components/SignUpModal';
@@ -51,8 +48,8 @@ import { isGuestUser } from '@utils/authRoles';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
-const SCROLL_LIMIT = CountInt.count50;
-const MAX_SCROLL_LIMIT = CountInt.count50;
+const SCROLL_LIMIT = CountInt.count100;
+const MAX_SCROLL_LIMIT = CountInt.count100;
 const WINDOW_SIZE = CountInt.count24;
 const SCROLL_EVENT_THROTTLE = CountInt.count16;
 const COUNT_ZERO = CountInt.count0;
@@ -81,8 +78,6 @@ const MyScheduleScreen = () => {
     (state: RootState) => state.reducer.bottomTabActions,
   );
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
-  const insets = useSafeAreaInsets();
-  const tabbarHeight = useBottomTabBarHeight();
   const hasScrolled = useRef(false);
   const isDetailsOpen = useRef(false);
   const isMounted = useRef(false);
@@ -333,6 +328,7 @@ const MyScheduleScreen = () => {
           sectionIndex,
           itemIndex,
           animated: true,
+          viewOffset: -WINDOW_SIZE,
         });
       }
       hasScrolled.current = true;
@@ -355,12 +351,10 @@ const MyScheduleScreen = () => {
           sections={sections}
           extraData={data}
           style={EventTourneyStyles.container}
-          contentContainerStyle={[
-            styles.contentContainerStyle,
-            {
-              paddingBottom: insets.bottom + tabbarHeight + Height.height40,
-            },
-          ]}
+          contentContainerStyle={styles.contentContainerStyle}
+          ListFooterComponent={
+            <View style={{ height: SECTION_HEADER_HEIGHT }} />
+          }
           ItemSeparatorComponent={() => <View style={styles.separatorView} />}
           keyExtractor={(item, index) =>
             `${item?.game_id}-${item?.game_day_id}-${item.format_id}-${index}`

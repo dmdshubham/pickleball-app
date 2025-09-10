@@ -4,8 +4,10 @@ import {
   Color,
   Dimension,
   Flex,
+  Height,
   Position,
   Spacing,
+  zIndex,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
@@ -25,6 +27,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderTopLeftRadius: BorderRadius.large2,
       borderTopRightRadius: BorderRadius.large2,
       paddingHorizontal: Spacing.medium4,
+      paddingTop: Spacing.large2,
     },
     blurViewStyle: {
       position: Position.absolute,
@@ -37,4 +40,17 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flex: Flex.flex1,
       justifyContent: Alignment.flex_end,
     },
+    closeIcon: {
+      position: Position.absolute,
+      top: Spacing.xxSmall,
+      right: Spacing.medium4,
+      zIndex: zIndex.zIndex1,
+      backgroundColor: Color.white,
+      borderRadius: BorderRadius.extraLarge,
+      padding: Spacing.small1,
+    },
+    container:{
+      bottom: Height.height300,
+    }
+    
   });
