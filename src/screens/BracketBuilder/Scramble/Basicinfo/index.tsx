@@ -595,7 +595,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
       return;
     }
     // Admins can go up to 24
-    if (userData?.role_permissions?.PBGO_ADMIN) {
+    if (userData?.role_permissions?.GAME_MAKER_ADMIN) {
       if (parseInt(val) > CountInt.count24) {
         await triggerPaywall({
           offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
