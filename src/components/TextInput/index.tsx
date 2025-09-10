@@ -25,7 +25,7 @@ import {
   Spacing,
 } from '../../constants/common';
 import Icon from '../Icon';
-import globalStyles from '../../styles/globalStyles';
+import { commonStyles } from '../../styles/globalStyles';
 import InfoCircle from '@assets/images/info-circle';
 import { useTranslation } from 'react-i18next';
 import { truncateText } from '@utils/commonUtils';
@@ -85,6 +85,7 @@ const Input = forwardRef<TextInput, InputProps>(
     const { t } = useTranslation();
     const { theme } = useTheme();
     const styles = createStyles(theme);
+    const globalStyles = commonStyles(theme);
     return (
       <View
         style={[
