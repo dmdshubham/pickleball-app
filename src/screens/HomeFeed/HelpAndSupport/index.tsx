@@ -98,11 +98,7 @@ const HelpAndSupport = () => {
             {!isForReportUser ? (
               <View>
                 <Text
-                  content={
-                    isForReportUser
-                      ? `${t('Labels.myAccount.report')} ${userDetail?.name} ${t('Labels.myAccount.forAbuse')} `
-                      : `${t('Labels.myAccount.help&Support')}`
-                  }
+                  content={`${t('Labels.myAccount.help&Support')}`}
                   style={styles.abuseTitle}
                 />
                 <Input
