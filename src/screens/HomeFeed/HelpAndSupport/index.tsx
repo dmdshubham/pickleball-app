@@ -24,6 +24,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useRoute } from '@react-navigation/native';
 import useReportUser from '@screens/UserProfile/hooks/useReportUser';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import globalStyles from '@styles/globalStyles';
 
 const HelpAndSupport = () => {
   const [supportVal, setSupportVal] = useState<string>('');
@@ -94,42 +95,51 @@ const HelpAndSupport = () => {
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <ScrollView style={styles.innerContainer}>
           <View style={styles.mainContainer}>
-            <Text
-              content={
-                isForReportUser
-                  ? `${t('Labels.myAccount.report')} ${userDetail?.name} ${t('Labels.myAccount.forAbuse')} `
-                  : `${t('Labels.myAccount.help&Support')}`
-              }
-              style={styles.abuseTitle}
-            />
-            <Input
-              value={emailVal}
-              onChangeText={setEmailVal}
-              label={'Labels.common.Email'}
-              containerStyle={[styles.containerStyle, styles.normalInput]}
-              style={[styles.inputConatiner, styles.normalInput]}
-              parentStyle={styles.normalInputParentStyle}
-            />
+            {!isForReportUser ? (
+              <View>
+                <Text
+                  content={
+                    isForReportUser
+                      ? `${t('Labels.myAccount.report')} ${userDetail?.name} ${t('Labels.myAccount.forAbuse')} `
+                      : `${t('Labels.myAccount.help&Support')}`
+                  }
+                  style={styles.abuseTitle}
+                />
+                <Input
+                  value={emailVal}
+                  onChangeText={setEmailVal}
+                  label={'Labels.common.Email'}
+                  containerStyle={[styles.containerStyle, styles.normalInput]}
+                  style={[styles.inputConatiner, styles.normalInput]}
+                  parentStyle={styles.normalInputParentStyle}
+                />
+              </View>
+            ) : (
+              <View style={globalStyles.marginTop24} />
+            )}
             <Input
               value={supportVal}
               onChangeText={value => handleOnChange(value)}
               placeholder={Placeholders.HELP_AND_SUPPORT}
               placeholderTextColor={Color.dimGray}
               label={'Labels.gameScreen.description'}
+              subLabel={isForReportUser ? Labels.myAccount.reportAbuse : null}
               multiline={true}
               containerStyle={styles.containerStyle}
               style={styles.inputConatiner}
               parentStyle={styles.inputParentStyle}
               error={supportError}
             />
-            <Text
-              style={styles.bottomLabel}
-              content={
-                isForReportUser
-                  ? Labels.myAccount.reportAbuse
-                  : Labels.myAccount.supportHandle
-              }
-            />
+            {isForReportUser ? null : (
+              <Text
+                style={styles.bottomLabel}
+                content={
+                  isForReportUser
+                    ? Labels.myAccount.reportAbuse
+                    : Labels.myAccount.supportHandle
+                }
+              />
+            )}
             <AlertModal
               isSheetVisible={alertModal}
               setSheetVisible={setAlertModal}
