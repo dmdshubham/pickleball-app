@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { useIsFocused } from '@react-navigation/native';
@@ -46,7 +46,7 @@ import { commonStyles } from '@styles/globalStyles';
 import CopyYellow from '@assets/images/copyYellow';
 import InfoCircle from '@assets/images/info-circle';
 
-import { includes } from 'lodash';
+import { includes, isObject } from 'lodash';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const YourProfile = () => {
@@ -163,6 +163,12 @@ const YourProfile = () => {
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
   const insets = useSafeAreaInsets();
+  const [fullAddress, setFullAddress] = useState('');
+  useEffect(() => {
+    setFullAddress(
+      `${address1}, ${city}, ${isObject(states) ? states?.value : states}, ${country}, ${zip}`,
+    );
+  }, [address1, city, states, zip, country]);
 
   const openPaywall = async (
     val: boolean,
@@ -571,17 +577,18 @@ const YourProfile = () => {
               <View style={globalStyles.marginBottom18} />
 
               <InputBox
-                value={address1}
-                onChangeText={value =>
-                  handleOnChange('Labels.onboarding.address1', value)
-                }
+                value={fullAddress}
+                onChangeText={value => {
+                  handleOnChange(
+                    'Labels.onboarding.address1',
+                    value.split(',')[0],
+                  );
+                }}
                 placeholder={'Placeholders.ENTER_ADDRESS1'}
                 label={'Labels.onboarding.address1'}
                 error={address1Error}
-                maxLength={CountInt.count20}
               />
               <View style={globalStyles.marginBottom18} />
-
               <InputBox
                 value={address2}
                 onChangeText={value =>
