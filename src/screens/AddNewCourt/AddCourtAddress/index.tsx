@@ -44,6 +44,7 @@ const AddCourtAddress = ({
   const [location, setLocation] = useState();
   const { t } = useTranslation();
   const [markerPosition, setMarkerPosition] = useState(null);
+  const [isFocused, setIsFocused] = useState(false);
 
   const { hasPermission } = useLocationPermission();
   const { theme } = useTheme();
@@ -165,6 +166,8 @@ const AddCourtAddress = ({
               }
             },
             clearButtonMode: ClearButtonMode.never,
+            onFocus: () => setIsFocused(true),
+            onBlur: () => setIsFocused(false),
           }}
           renderRightButton={() =>
             inputText ? (
@@ -176,7 +179,10 @@ const AddCourtAddress = ({
             )
           }
           styles={{
-            textInputContainer: autosuggestStyle.textInputContainer,
+            textInputContainer: [
+              autosuggestStyle.textInputContainer,
+              isFocused && { borderColor: theme.colors.focusBorderColor },
+            ],
             textInput: autosuggestStyle.textInput,
             listView: autosuggestStyle.listView,
             description: autosuggestStyle.description,
