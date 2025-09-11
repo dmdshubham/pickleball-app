@@ -69,7 +69,7 @@ const CourtsInfo = () => {
     (state: RootState) => state.reducer?.getUserDetails,
   );
 
-  const hasUnlimitedAccess = !!userData?.role_permissions?.PBGO_ADMIN;
+  const hasUnlimitedAccess = !!userData?.role_permissions?.GAME_MAKER_ADMIN;
   const userName = `${userData?.first_name} ${userData?.last_name}`;
 
   const handlePaywallAndChat = async () => {
@@ -201,7 +201,7 @@ const CourtsInfo = () => {
             url: shareUrl,
           });
           dispatch(clearShareUrl());
-        } catch {}
+        } catch { }
       }
     };
 

@@ -435,6 +435,7 @@ export const statKeys = [
 
 export interface PlayerData {
   id: string;
+  uuid:string;
   playerName1: string;
   playerName2: string;
   playerProfile1: string;
@@ -477,6 +478,7 @@ export interface LeaderBoardPlayerTypes {
   playerProfile1: string;
   playerProfile2?: string;
   hideProfile?: boolean;
+  onClickPlayerOne: () => void;
 }
 export interface PickupGamesDataType {
   age_range_from: number;
@@ -573,7 +575,7 @@ export interface SwitchTabPropsTypes {
     team_size: number;
   };
   idx: number;
-  isLoading?: boolean
+  isLoading?: boolean;
 }
 export interface InvitationComponentTypeProps {
   onPressAccept: () => void;

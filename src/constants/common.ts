@@ -285,6 +285,7 @@ export enum Dimension {
   dimension125 = 125,
   dimension129 = 129,
   dimension140 = 140,
+  dimension145 = 145,
   dimension164 = 164,
   dimension194 = 194,
   dimension200 = 200,

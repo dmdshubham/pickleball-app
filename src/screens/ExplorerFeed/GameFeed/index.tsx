@@ -10,7 +10,6 @@ import {
   PointValue,
   Timeout,
 } from '../../../constants/common';
-import TextButtonRow from '@components/TextButtonRow';
 import { ArrowRight } from '@assets/images';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
@@ -23,6 +22,7 @@ import {
   BRACKET_PICKUP_PICKLEBALL,
   EXPLORE_FEED,
   GAME_DETAILS,
+  GAME_FEED,
   SCHEDULE,
   SCRAMBLE_BASIC_INFO,
 } from '@constants/screens';
@@ -298,7 +298,7 @@ const GameFeed = () => {
         gameId: gameId,
         isOrganizer: isOrganizer,
         gameDayId: gameDayId,
-        routeFrom: Labels.exploreScreen.nearByGames,
+        routeFrom: GAME_FEED,
       },
     });
   };

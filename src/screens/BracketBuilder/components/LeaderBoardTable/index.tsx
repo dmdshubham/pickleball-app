@@ -28,6 +28,8 @@ import {
 import { LeaderBoardPlayer } from '../LeaderBoardPlayer';
 import { CellTextComponent } from '../LeaderBoardCellText';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { navigate } from '@utils/navUtils';
+import { USER_PROFILE } from '@constants/screens';
 
 const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
   data,
@@ -134,6 +136,27 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
           playerName1={item.playerName1}
           playerName2={item.playerName2}
           isDoubles={isDoubleTables}
+          onClickPlayerOne={() => {
+            if (item.uuid) {
+              navigate(USER_PROFILE, {
+                userId: item.uuid,
+              });
+            }
+            //TODO: THIS "viewable" KEY IS REQUIRED FROM BE IN THE DATA THEN ONLY WE CAN USE THAT UNTIL WE WILL DIRECTLY NAVIGATE TO ANY USER
+            // if (item?.viewable) {
+            //   navigate(USER_PROFILE, {
+            //     userId: item.uuid,
+            //   });
+            // }
+            // else {
+            //   ShowGlobalToast(
+            //     'Alert.profileAccessDenied',
+            //     ToastEnumType.info,
+            //     Timeout.timeout0,
+            //     ToastEnumType.modal,
+            //   );
+            // }
+          }}
           // hideProfile={hideProfile} //  TODO: COMMENTED AS OF NOW BECAUSE DUE TO STATIC WIDTH HIDING PROFILE WON'T AFFECT THE TABLE SIZES. NEED JASON REVIEW ON THAT.
         />
       </View>

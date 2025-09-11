@@ -29,6 +29,8 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useConnection } from '@sendbird/uikit-react-native';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { unsubscribeFromInterest } from '@utils/pushNotificationUtils';
+import { RootState } from '@redux/store';
 
 const MyAccount = () => {
   const { t } = useTranslation();
@@ -38,6 +40,9 @@ const MyAccount = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const { disconnect } = useConnection();
+  const { userData } = useSelector(
+      (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
   const menuList = [
     {
@@ -140,6 +145,7 @@ const MyAccount = () => {
 
   const handleLogOut = () => {
     setLogoutModalVisible(false);
+    unsubscribeFromInterest();
     setTimeout(() => {
       setIsLoading(true);
       disconnect();
