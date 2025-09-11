@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { ReactNode, useEffect, useState } from 'react';
 import { Keyboard, Platform, TouchableOpacity, View } from 'react-native';
 import {
   HOME_FEED,
@@ -8,7 +8,6 @@ import {
   CENTER_FEED,
 } from '@constants/screens';
 import { useSelector } from 'react-redux';
-import { BottomFabBar } from 'rn-wave-bottom-bar';
 import { RootState } from '@redux/store';
 import SignUpModal from '@components/SignUpModal';
 import { Color } from '../constants/common';
@@ -25,7 +24,10 @@ import HomeStackNavigator from './HomeStackNavigator';
 import MyScheduleScreen from '@screens/MySchedule';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import ExploreNavigator from './ExploreNavigator';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import {
+  BottomTabBarProps,
+  createBottomTabNavigator,
+} from '@react-navigation/bottom-tabs';
 import CenterActionButtons from '@screens/CenterActionButtons';
 import { KeyboardShowEnum } from '@enums/ENUM';
 import { isiOS } from '@constants/platform';
@@ -35,6 +37,8 @@ import DeviceInfo from 'react-native-device-info';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { check, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import { useSafePadding } from '@hooks/useSafePadding';
+import TabBarSvgItem from './TabBarSvgItem';
+import { CommonActions } from '@react-navigation/native';
 
 const Tab = createBottomTabNavigator();
 
@@ -136,27 +140,76 @@ const TabNavigator = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme, hasButtonNavigation);
 
+  const MyTabBarSvg = ({
+    state,
+    descriptors,
+    navigation,
+  }: BottomTabBarProps) => {
+    return (
+      <View style={styles.mainTabbarStyle}>
+        {state.routes.map((route, index) => {
+          const { options } = descriptors[route.key];
+          const label = (
+            options.tabBarLabel !== undefined
+              ? options.tabBarLabel
+              : options.title !== undefined
+                ? options.title
+                : route.name
+          ) as ReactNode;
+
+          const isFocused = state.index === index;
+
+          const onPress = () => {
+            const event = navigation.emit({
+              type: 'tabPress',
+              target: route.key,
+              canPreventDefault: true,
+            });
+            if (isFocused) {
+              navigation.dispatch(
+                CommonActions.reset({
+                  index: 0,
+                  routes: [{ name: route.name }],
+                }),
+              );
+            }
+            if (!isFocused && !event.defaultPrevented) {
+              navigation.navigate(route.name, route.params);
+            }
+          };
+
+          const onLongPress = () => {
+            navigation.emit({
+              type: 'tabLongPress',
+              target: route.key,
+            });
+          };
+
+          return (
+            <TabBarSvgItem
+              onLongPress={onLongPress}
+              onPress={onPress}
+              index={index}
+              currentIndex={state.index}
+              key={route.key}
+              icon={options.tabBarIcon}
+              label={label}
+            />
+          );
+        })}
+      </View>
+    );
+  };
+
   return (
     <>
       <Tab.Navigator
         initialRouteName={HOME_FEED}
-        screenOptions={({ route }) => ({
-          tabBarActiveBackgroundColor: theme.colors.background,
-          tabBarStyle: styles.mainTabbarStyle,
+        screenOptions={() => ({
           tabBarHideOnKeyboard: true,
           headerShown: false,
         })}
-        tabBar={props => (
-          <BottomFabBar
-            mode={'default'}
-            bottomBarContainerStyle={styles.bottomWaveBar}
-            springConfig={styles.springConfig}
-            focusedButtonStyle={{
-              backgroundColor: theme.colors.primary,
-            }}
-            {...props}
-          />
-        )}>
+        tabBar={MyTabBarSvg}>
         <Tab.Screen
           name={HOME_FEED}
           component={HomeStackNavigator}
