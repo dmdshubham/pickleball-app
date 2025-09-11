@@ -24,8 +24,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     bottomSheet: {
       backgroundColor: theme.colors.background,
-      borderTopLeftRadius: BorderRadius.large2,
-      borderTopRightRadius: BorderRadius.large2,
+      borderTopLeftRadius: BorderRadius.large4,
+      borderTopRightRadius: BorderRadius.large4,
       paddingHorizontal: Spacing.medium4,
     },
     blurViewStyle: {
