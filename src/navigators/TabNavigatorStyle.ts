@@ -7,7 +7,6 @@ import {
   Height,
   CountInt,
   Flex,
-  Timeout,
   Position,
   Width,
   Opacity,
@@ -32,7 +31,7 @@ export const createStyles = (
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       position: Position.absolute,
-      bottom: hasButtonNavigation ? Spacing.large3 : Spacing.xxSmall,
+      bottom: hasButtonNavigation ? Spacing.xxSmall : Spacing.xxSmall,
       left: Spacing.xxSmall,
       right: Spacing.xxSmall,
       backgroundColor: Color.transparent,
@@ -41,10 +40,6 @@ export const createStyles = (
       shadowOpacity: Opacity.opacity1,
       shadowRadius: Radius.radius4,
       elevation: Elevation.elevation6,
-    },
-    tabIconContainer: {
-      flex: Flex.flex1,
-      paddingTop: isiOS ? Spacing.large2 : Spacing.medium1,
     },
     centerTab: {
       alignSelf: Alignment.center,
@@ -68,43 +63,8 @@ export const createStyles = (
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
     },
-    focusedTab: {
-      color: Color.white,
-      alignItems: Alignment.center,
-      justifyContent: Alignment.center,
-    },
     displayNone: {
       display: InputMode.none,
-    },
-    springConfig: {
-      stiffness: Timeout.timeout2Sec,
-      damping: Spacing.xxxxLarge4,
-      mass: Spacing.small2,
-    },
-    bottomWaveBar: {
-      position: Position.absolute,
-      bottom: hasButtonNavigation ? Spacing.large3 : Spacing.xxSmall,
-      left: Spacing.xxSmall,
-      right: Spacing.xxSmall,
-    },
-    renderCircleStyle: {
-      flex: Flex.flex1,
-      justifyContent: Alignment.center,
-    },
-    shadowStyle: {
-      shadowColor: theme.colors.iconColor,
-      shadowOffset: {
-        width: Width.width0,
-        height: Spacing.xxSmall,
-      },
-      shadowOpacity: Opacity.opacity3,
-      shadowRadius: Radius.radius5,
-      elevation: CountInt.count4,
-    },
-    renderTabBarStyle: {
-      flex: Flex.flex1,
-      alignItems: Alignment.center,
-      justifyContent: Alignment.center,
     },
     dotViewStyle: {
       justifyContent: Alignment.center,

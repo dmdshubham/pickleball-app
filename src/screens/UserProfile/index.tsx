@@ -268,7 +268,10 @@ const UserProfile = ({}) => {
         const idMatch = val.match(/id=([^&]+)/);
         if (idMatch && idMatch[CountInt.count1]) {
           const id = idMatch[CountInt.count1];
-          push(USER_PROFILE, { userId: id });
+          //TODO: THIS IS TEMPORARY SOLUTION FOR THIS LOADER ISSUE ON IOS DEVICES
+          setTimeout(() => {
+            push(USER_PROFILE, { userId: id });
+          }, Timeout.timeout100);
         }
       } else {
         setTimeout(() => {

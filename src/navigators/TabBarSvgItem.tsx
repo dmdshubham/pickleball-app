@@ -6,8 +6,9 @@ import {
   Height,
   IconSize,
   Opacity,
+  PointValue,
   Position,
-  Timeout,
+  Spacing,
   Width,
 } from '@constants/common';
 import { isAndroid } from '@constants/platform';
@@ -23,8 +24,7 @@ import Animated, {
   useAnimatedProps,
   useAnimatedStyle,
   useDerivedValue,
-  withTiming,
-  Easing,
+  withSpring,
 } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 
@@ -55,13 +55,13 @@ const TabBarSvgItem = ({
   onPress,
   icon,
 }: TabBarSkiaItemProps) => {
-  // progress = animate towards this tab’s index when focused
+  // Shared progress value (drives both curve + icon)
   const progress = useDerivedValue(() => {
-    const timingConfig = {
-      duration: Timeout.timeout150,
-      easing: Easing.inOut(Easing.bounce),
-    };
-    return withTiming(currentIndex, timingConfig);
+    return withSpring(currentIndex, {
+      damping: Spacing.large1, // avoids too much bounce
+      stiffness: Height.height220, // snappy & quick
+      mass: PointValue.point3,
+    });
   }, [currentIndex]);
 
   // Animated background path
@@ -95,12 +95,17 @@ const TabBarSvgItem = ({
     return {
       transform: [
         {
-          translateY: withTiming(
+          translateY: withSpring(
             isFocused
               ? isAndroid
-                ? -CURVE_HEIGHT - CountInt.count3
+                ? -CURVE_HEIGHT - CountInt.count8
                 : -CURVE_HEIGHT + CountInt.count2
               : CountInt.count0,
+            {
+              damping: Spacing.large1, // avoids too much bounce
+              stiffness: Height.height220, // snappy & quick
+              mass: PointValue.point3,
+            },
           ),
         },
       ],
@@ -145,7 +150,7 @@ export default TabBarSvgItem;
 const styles = StyleSheet.create({
   container: {
     flex: Flex.flex1,
-    justifyContent: isAndroid ? Alignment.center : Alignment.flex_start,
+    justifyContent: isAndroid ? Alignment.flex_end : Alignment.flex_start,
   },
   item: {
     position: Position.absolute,
