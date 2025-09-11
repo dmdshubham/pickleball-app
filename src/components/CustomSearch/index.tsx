@@ -41,6 +41,7 @@ const CustomSearch = ({
   const googlePlacesRef = useRef(null);
   const [inputText, setInputText] = useState('');
   const [location, setLocation] = useState(null);
+  const [isFocused, setIsFocused] = useState(false);
   useFetchLocation({ setLocation });
 
   const { theme } = useTheme();
@@ -116,6 +117,8 @@ const CustomSearch = ({
             debouncedSearchUpdate(text);
           },
           clearButtonMode: ClearButtonMode.never,
+          onFocus: () => setIsFocused(true),
+          onBlur: () => setIsFocused(false),
         }}
         renderLeftButton={() => (
           <Pressable style={styles.marginRight10} onPress={handleClear}>
@@ -127,7 +130,7 @@ const CustomSearch = ({
           </Pressable>
         )}
         renderRightButton={() =>
-          inputText == '' ? (
+          inputText === '' ? (
             <Pressable onPress={handleFilter} style={styles.marginRight10}>
               <LimeFilter
                 height={rw(IconSize.large4)}
@@ -146,7 +149,10 @@ const CustomSearch = ({
           )
         }
         styles={{
-          textInputContainer: styles.textInputContainer,
+          textInputContainer: [
+            styles.textInputContainer,
+            isFocused && { borderColor: theme.colors.focusBorderColor },
+          ],
           textInput: styles.textInput,
           listView: styles.listView,
           description: styles.description,

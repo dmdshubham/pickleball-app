@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) => StyleSheet.create({
   textInputContainer: {
     borderWidth:Height.height1,
-    borderColor: Color.shadowGray,
+    borderColor: theme.colors.borderLine,
     borderRadius:Spacing.medium2,
     paddingLeft:Spacing.medium1,
     backgroundColor: Color.transparent,
