@@ -428,5 +428,6 @@ export const useSetTextData = () => {
     setStateError,
     selfRatingError,
     setSelfRatingError,
+    setAddress1Error,
   };
 };
