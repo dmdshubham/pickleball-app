@@ -10,10 +10,10 @@ import {
   Timeout,
   Position,
   Width,
-  PointValue,
   Opacity,
   Radius,
   Elevation,
+  FlexDirection,
 } from '../constants/common';
 import { isiOS } from '@constants/platform';
 import { LightTheme, DarkTheme } from '@styles/theme/theme';
@@ -28,16 +28,19 @@ export const createStyles = (
       flexGrow: Flex.flex1,
     },
     mainTabbarStyle: {
-      height: Height.height64,
-      paddingBottom: Spacing.medium1,
+      height: Height.height70,
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      position: Position.absolute,
+      bottom: hasButtonNavigation ? Spacing.large3 : Spacing.xxSmall,
+      left: Spacing.xxSmall,
+      right: Spacing.xxSmall,
+      backgroundColor: Color.transparent,
       shadowColor: Color.black,
-      shadowOffset: {
-        width: Width.width0,
-        height: Height.height1,
-      },
-      shadowOpacity: PointValue.point2,
-      shadowRadius: Radius.radius5,
-      elevation: Elevation.elevation5,
+      shadowOffset: { width: Width.width0, height: -Height.height5 },
+      shadowOpacity: Opacity.opacity1,
+      shadowRadius: Radius.radius4,
+      elevation: Elevation.elevation6,
     },
     tabIconContainer: {
       flex: Flex.flex1,
@@ -59,11 +62,11 @@ export const createStyles = (
       width: Spacing.xxxLarge5,
       height: Spacing.xxxLarge5,
       borderRadius: Spacing.xxxLarge5 / CountInt.count2,
-      alignItems: Alignment.center,
-      justifyContent: Alignment.center,
     },
     selectedTabColor: {
       backgroundColor: theme.colors.primary,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
     },
     focusedTab: {
       color: Color.white,
