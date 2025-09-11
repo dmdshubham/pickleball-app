@@ -1,4 +1,6 @@
-import React, { ReactNode, forwardRef } from 'react';
+/* eslint-disable react/display-name */
+/* eslint-disable complexity */
+import React, { ReactNode, forwardRef, useState } from 'react';
 import {
   View,
   TextInput,
@@ -85,6 +87,8 @@ const Input = forwardRef<TextInput, InputProps>(
     const { t } = useTranslation();
     const { theme } = useTheme();
     const styles = createStyles(theme);
+    const [isFocused, setIsFocused] = useState(false);
+
     return (
       <View
         style={[
@@ -124,7 +128,12 @@ const Input = forwardRef<TextInput, InputProps>(
             ]}
           />
         )}
-        <View style={[styles.subContainer, containerStyle]}>
+        <View
+          style={[
+            styles.subContainer,
+            containerStyle,
+            isFocused && { borderColor: theme.colors.focusBorderColor },
+          ]}>
           {leftImageComponent ? (
             <View style={styles.leftIcon}>{leftImageComponent}</View>
           ) : null}
@@ -142,6 +151,8 @@ const Input = forwardRef<TextInput, InputProps>(
             keyboardType={keyboardType}
             maxLength={Length.length200}
             multiline={props.multiline}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
             inputAccessoryViewID={
               Platform.OS === 'ios' && props.multiline
                 ? inputAccessoryViewID
