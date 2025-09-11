@@ -48,6 +48,7 @@ import InfoCircle from '@assets/images/info-circle';
 
 import { includes, isObject } from 'lodash';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { countryCodeList } from '@apis/Services/authApiService';
 
 const YourProfile = () => {
   const isFocused = useIsFocused();
@@ -158,17 +159,12 @@ const YourProfile = () => {
     setSinglesId,
     skinnyId,
     setSkinnyId,
+    setAddress1Error,
   } = useSetTextData();
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
   const insets = useSafeAreaInsets();
-  const [fullAddress, setFullAddress] = useState('');
-  useEffect(() => {
-    setFullAddress(
-      `${address1}, ${city}, ${isObject(states) ? states?.value : states}, ${country}, ${zip}`,
-    );
-  }, [address1, city, states, zip, country]);
 
   const openPaywall = async (
     val: boolean,
@@ -298,6 +294,8 @@ const YourProfile = () => {
       selfRatingVal: `${doubles} + ${singles} + ${skinny}`,
       setselfRatingError: setSelfRatingError,
       updateUserDetails,
+      address1: address1,
+      setAddress1Error: setAddress1Error,
     });
   };
 
@@ -349,6 +347,7 @@ const YourProfile = () => {
     };
     updateUserDetailAPI(params);
   };
+  console.log('countrycode', countryCodeList);
 
   return (
     <CommonSafeAreaView>
@@ -577,7 +576,7 @@ const YourProfile = () => {
               <View style={globalStyles.marginBottom18} />
 
               <InputBox
-                value={fullAddress}
+                value={address1}
                 onChangeText={value => {
                   handleOnChange(
                     'Labels.onboarding.address1',
