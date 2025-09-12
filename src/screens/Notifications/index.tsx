@@ -67,6 +67,7 @@ const Notifications = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const dispatch = useDispatch();
+  const openedRow = useRef<number | null>(null);
 
   const [selectedTab, setSelectedTab] = useState<string>(
     NotificationsType.CURRENT,
@@ -382,7 +383,21 @@ const Notifications = () => {
                 }
                 renderRightActions={(progress, dragX) =>
                   RightAction(progress, dragX, item?.id)
-                }>
+                }
+                onSwipeableOpenStartDrag={() => {
+                  if (
+                    openedRow.current !== null &&
+                    openedRow.current !== index
+                  ) {
+                    swipeableRef.current[openedRow.current]?.close();
+                  }
+                  openedRow.current = index;
+                }}
+                onSwipeableCloseStartDrag={() => {
+                  if (openedRow.current === index) {
+                    openedRow.current = null;
+                  }
+                }}>
                 <NotificationTile
                   userImage={parsedMetadata?.profile_image}
                   title={item?.content}
