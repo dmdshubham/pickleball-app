@@ -113,7 +113,7 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
           />
         </View>
 
-        {!isGameOnMap && item?.location_details?.court_name ? (
+        {!isGameOnMap && item?.location_details?.court_name || item?.custom_address ? (
           <View style={styles.cardBottom}>
             <View style={styles.footerView}>
               <Location_marker
@@ -122,7 +122,7 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
                 width={Spacing.large2}
               />
               <Text
-                content={item?.location_details?.court_name}
+                content={item?.location_details?.court_name || item?.custom_address}
                 style={[styles.text, { color: theme.colors.text }]}
               />
             </View>
