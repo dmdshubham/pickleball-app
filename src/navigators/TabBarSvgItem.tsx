@@ -10,11 +10,11 @@ import {
   Position,
   Spacing,
   Width,
+  windowWidth,
 } from '@constants/common';
 import { isAndroid } from '@constants/platform';
 import React from 'react';
 import {
-  Dimensions,
   StyleSheet,
   TouchableOpacity,
   TouchableOpacityProps,
@@ -28,7 +28,6 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 
-export const windowWidth = Dimensions.get('window').width;
 const BOTTOM_BAR_HEIGHT = Height.height70;
 const BOTTOM_BAR_ITEM_WIDTH = windowWidth / CountInt.count5;
 const CURVE_WIDTH_HALF = Width.width60;
