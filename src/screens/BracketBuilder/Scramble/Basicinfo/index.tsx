@@ -87,12 +87,13 @@ import {
   isDateValid,
 } from '@utils/commonUtils';
 import globalStyles from '@styles/globalStyles';
-import { isAndroid, isiOS } from '@constants/platform';
+import { isiOS } from '@constants/platform';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 import { Labels } from '@constants/labels';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as screen from '@constants/screens';
+import CustomLocation from './components/CustomLocation';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   const { t } = useTranslation();
@@ -172,6 +173,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   );
   const { lookupTimezone, getTimeZones } = useLookupTimezones();
   const insets = useSafeAreaInsets();
+  const [activeTab, setActiveTab] = useState<string>(BracketBuilderEnum.SEARCH);
+  const [customLatitude, setCustomLatitude] = useState(CountInt.count0);
+  const [customLongitude, setCustomLongitude] = useState(CountInt.count0);
+  const [customAddress, setCustomAddress] = useState("");
 
   useEffect(() => {
     getRecentLocation();
@@ -308,6 +313,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           }
           : {},
       );
+      setCustomLatitude(pickupGameData?.pickup_game?.custom_latitude)
+      setCustomLongitude(pickupGameData?.pickup_game?.custom_longitude)
+      setCustomAddress(pickupGameData?.pickup_game?.custom_address)
       setPreviousLocation(
         pickupGameData?.pickup_game?.system_location_id != CountInt.countMinus1
           ? {
@@ -374,7 +382,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         Durations.Intermidiate,
         ToastEnumType.modal,
       );
-    } else if (!isPrivet && !location?.court_name) {
+    } else if (!isPrivet && (!location?.court_name && customAddress?.length === CountInt.count0)) {
       return ShowGlobalToast(
         'Labels.toast.scheduledPickupGamesLocationRequire',
         ToastEnumType.error,
@@ -432,6 +440,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
       category_id: CountInt.count1,
       is_copy_player_setting: isCopySetting,
       copy_game_id: gameId ? gameId : '',
+      custom_address: customAddress,
+      custom_latitude: customLatitude,
+      custom_longitude: customLongitude
     };
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
@@ -478,6 +489,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         stop_automation_prior_to_start: totalSeconds,
         set_private: isPrivet,
         allow_players_to_invite_others: allowInvite,
+        custom_address: customAddress,
+        custom_latitude: customLatitude,
+        custom_longitude: customLongitude
       };
 
       const editNoChangeGameData = {
@@ -492,6 +506,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         stop_automation_prior_to_start: totalSeconds,
         set_private: isPrivet,
         allow_players_to_invite_others: allowInvite,
+        custom_address: customAddress,
+        custom_latitude: customLatitude,
+        custom_longitude: customLongitude
       };
 
       if (location.location_id !== previousLocation.location_id) {
@@ -788,11 +805,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                     content={
                       location?.court_name
                         ? location.court_name?.trim()
-                        : t('Labels.scramble.addLocation')
+                        : customAddress ? customAddress : t('Labels.scramble.addLocation')
                     }
                   />
                 </View>
-                {location?.court_name && (
+                {(location?.court_name || customAddress) && (
                   <TouchableOpacity
                     onPress={() => setShowLocations(true)}
                     style={styles.profileEdit}>
@@ -804,7 +821,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                 )}
               </TouchableOpacity>
               {recentLocationData?.last_locations?.length > CountInt.count0 &&
-                !location?.court_name ? (
+                !location?.court_name && customAddress?.length === CountInt.count0 ? (
                 <>
                   {recentLocationData?.last_locations?.map(i => {
                     return (
@@ -1042,18 +1059,75 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             <CrossIcon color={theme.colors.contactListText} />
           </TouchableOpacity>
         </View>
-        <View style={createAndPlayStyles.locationListContainer}>
-          <AddCourt
-            handleClose={() => setShowLocations(false)}
-            onSaveCourts={() => { }}
-            singleSelectCourt={val => {
-              setLocation(val);
-              setShowLocations(false);
-            }}
-            selectedLocation={[location]}
-            routeFromName={screen.SCRAMBLE_BASIC_INFO}
-          />
+        <View style={styles.tabContainer}>
+          <TouchableOpacity
+            style={[
+              styles.tabButton,
+              activeTab === BracketBuilderEnum.SEARCH && styles.activeTabButton,
+            ]}
+            onPress={() => {
+              setActiveTab(BracketBuilderEnum.SEARCH),
+                setCustomLatitude(CountInt.count0),
+                setCustomLongitude(CountInt.count0),
+                setCustomAddress("")
+            }}>
+            <Text
+              content="Labels.scramble.searchLocation"
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontSmall4}
+              color={activeTab === BracketBuilderEnum.SEARCH ? Color.black : Color.lightGray}
+            />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[
+              styles.tabButton,
+              activeTab === BracketBuilderEnum.CUSTOM && styles.activeTabButton,
+            ]}
+            onPress={() => { setActiveTab(BracketBuilderEnum.CUSTOM), setLocation({}) }}>
+            <Text
+              content="Labels.scramble.customLocation"
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontSmall4}
+              color={activeTab === BracketBuilderEnum.CUSTOM ? Color.black : Color.lightGray}
+            />
+          </TouchableOpacity>
         </View>
+
+        <Text
+          fontFamily={Fonts.interRegular}
+          fontSize={FontSizes.fontSmall4}
+          lineHeight={Spacing.large2}
+          color={Color.greyDim}
+          style={styles.locationModalDesc}
+          content={activeTab === BracketBuilderEnum.CUSTOM ? 'Labels.scramble.customLocationDesc' : 'Labels.scramble.selectLocationDesc'}
+        />
+
+        {activeTab === BracketBuilderEnum.SEARCH ?
+          <View style={createAndPlayStyles.locationListContainer}>
+            <AddCourt
+              handleClose={() => setShowLocations(false)}
+              onSaveCourts={() => { }}
+              singleSelectCourt={val => {
+                setLocation(val);
+                setShowLocations(false);
+              }}
+              selectedLocation={[location]}
+              routeFromName={screen.SCRAMBLE_BASIC_INFO}
+            />
+          </View>
+          :
+          <View style={createAndPlayStyles.locationListContainer}>
+            <CustomLocation
+              onClickCustomLocation={(latlong, address) => {
+                setCustomLatitude(latlong.lat),
+                  setCustomLongitude(latlong.long),
+                  setCustomAddress(address),
+                  setShowLocations(false)
+              }}
+            />
+          </View>
+        }
       </CustomBottomSheet>
     </CommonSafeAreaView>
   );

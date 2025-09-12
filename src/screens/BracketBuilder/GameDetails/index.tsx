@@ -894,11 +894,11 @@ const GameDetails = () => {
                           color={theme.colors.primary}
                         />
                       </View>
-                      {pickupGameData?.location_details?.court_name && (
+                      {(pickupGameData?.location_details?.court_name || pickupGameInfo?.custom_address) && (
                         <Text
                           fontSize={FontSizes.fontSmall4}
                           fontFamily={Fonts.interRegular}
-                          content={`${pickupGameData?.location_details?.court_name}`}
+                          content={`${pickupGameData?.location_details?.court_name || pickupGameInfo?.custom_address}`}
                           lineHeight={Spacing.large2}
                           style={GameInfoStyles.locationNameText}
                         />
