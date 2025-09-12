@@ -245,7 +245,7 @@ const Notifications = () => {
           break;
       }
       setSelectedId(null);
-    }, Durations.Low);
+    }, Durations.Intermidiate);
   };
 
   const LeftAction = (progress, dragX, id, index) => {
