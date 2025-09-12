@@ -155,7 +155,7 @@ const TabNavigator = () => {
     navigation,
   }: BottomTabBarProps) => {
     return (
-      <>
+      <View style={styles.navigationBarColor}>
         <SafeAreaView />
         <View style={styles.mainTabbarStyle}>
           {state.routes.map((route, index) => {
@@ -209,7 +209,7 @@ const TabNavigator = () => {
             );
           })}
         </View>
-      </>
+      </View>
     );
   };
 
