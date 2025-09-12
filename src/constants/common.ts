@@ -550,6 +550,7 @@ export enum Width {
   width77 = 77,
   width80 = 80,
   width87 = 87,
+  width106 = 106,
   width120 = 120,
   width180 = 180,
 }
