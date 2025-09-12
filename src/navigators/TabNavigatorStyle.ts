@@ -19,7 +19,7 @@ import { LightTheme, DarkTheme } from '@styles/theme/theme';
 
 export const createStyles = (
   theme: typeof LightTheme | typeof DarkTheme,
-  hasButtonNavigation: boolean = false,
+  bottomHeight: number,
 ) =>
   StyleSheet.create({
     container: {
@@ -31,7 +31,7 @@ export const createStyles = (
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       position: Position.absolute,
-      bottom: hasButtonNavigation ? Spacing.xxSmall : Spacing.xxSmall,
+      bottom: bottomHeight,
       left: Spacing.xxSmall,
       right: Spacing.xxSmall,
       backgroundColor: Color.transparent,

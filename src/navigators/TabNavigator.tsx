@@ -1,5 +1,11 @@
 import React, { ReactNode, useEffect, useState } from 'react';
-import { Keyboard, Platform, TouchableOpacity, View } from 'react-native';
+import {
+  Keyboard,
+  Platform,
+  SafeAreaView,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import {
   HOME_FEED,
   GAME_FEED,
@@ -10,7 +16,7 @@ import {
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import SignUpModal from '@components/SignUpModal';
-import { Color } from '../constants/common';
+import { Color, CountInt } from '../constants/common';
 import { createStyles } from './TabNavigatorStyle';
 import ExploreFeedNavigator from './ExploreFeedNavigator';
 import {
@@ -39,6 +45,7 @@ import { check, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import { useSafePadding } from '@hooks/useSafePadding';
 import TabBarSvgItem from './TabBarSvgItem';
 import { CommonActions } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const Tab = createBottomTabNavigator();
 
@@ -46,6 +53,8 @@ const TabNavigator = () => {
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
+  const insets = useSafeAreaInsets();
+  const bottomInset = isiOS ? CountInt.count15 : insets.bottom;
   const { updateLocationPermission } = useLocationPermission();
   const { hasButtonNavigation } = useSafePadding();
   const [isKeyboardVisible, setKeyboardVisible] = useState<boolean>(false);
@@ -138,7 +147,7 @@ const TabNavigator = () => {
   );
 
   const { theme } = useTheme();
-  const styles = createStyles(theme, hasButtonNavigation);
+  const styles = createStyles(theme, bottomInset);
 
   const MyTabBarSvg = ({
     state,
@@ -146,58 +155,61 @@ const TabNavigator = () => {
     navigation,
   }: BottomTabBarProps) => {
     return (
-      <View style={styles.mainTabbarStyle}>
-        {state.routes.map((route, index) => {
-          const { options } = descriptors[route.key];
-          const label = (
-            options.tabBarLabel !== undefined
-              ? options.tabBarLabel
-              : options.title !== undefined
-                ? options.title
-                : route.name
-          ) as ReactNode;
+      <>
+        <SafeAreaView />
+        <View style={styles.mainTabbarStyle}>
+          {state.routes.map((route, index) => {
+            const { options } = descriptors[route.key];
+            const label = (
+              options.tabBarLabel !== undefined
+                ? options.tabBarLabel
+                : options.title !== undefined
+                  ? options.title
+                  : route.name
+            ) as ReactNode;
 
-          const isFocused = state.index === index;
+            const isFocused = state.index === index;
 
-          const onPress = () => {
-            const event = navigation.emit({
-              type: 'tabPress',
-              target: route.key,
-              canPreventDefault: true,
-            });
-            if (isFocused) {
-              navigation.dispatch(
-                CommonActions.reset({
-                  index: 0,
-                  routes: [{ name: route.name }],
-                }),
-              );
-            }
-            if (!isFocused && !event.defaultPrevented) {
-              navigation.navigate(route.name, route.params);
-            }
-          };
+            const onPress = () => {
+              const event = navigation.emit({
+                type: 'tabPress',
+                target: route.key,
+                canPreventDefault: true,
+              });
+              if (isFocused) {
+                navigation.dispatch(
+                  CommonActions.reset({
+                    index: 0,
+                    routes: [{ name: route.name }],
+                  }),
+                );
+              }
+              if (!isFocused && !event.defaultPrevented) {
+                navigation.navigate(route.name, route.params);
+              }
+            };
 
-          const onLongPress = () => {
-            navigation.emit({
-              type: 'tabLongPress',
-              target: route.key,
-            });
-          };
+            const onLongPress = () => {
+              navigation.emit({
+                type: 'tabLongPress',
+                target: route.key,
+              });
+            };
 
-          return (
-            <TabBarSvgItem
-              onLongPress={onLongPress}
-              onPress={onPress}
-              index={index}
-              currentIndex={state.index}
-              key={route.key}
-              icon={options.tabBarIcon}
-              label={label}
-            />
-          );
-        })}
-      </View>
+            return (
+              <TabBarSvgItem
+                onLongPress={onLongPress}
+                onPress={onPress}
+                index={index}
+                currentIndex={state.index}
+                key={route.key}
+                icon={options.tabBarIcon}
+                label={label}
+              />
+            );
+          })}
+        </View>
+      </>
     );
   };
 
