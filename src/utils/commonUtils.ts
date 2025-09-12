@@ -299,6 +299,8 @@ export const checkValidField = ({
   selfRatingVal,
   setselfRatingError,
   updateUserDetails,
+  address1,
+  setAddress1Error,
 }: ValidationProps) => {
   const completeAllFields = () => {
     ShowGlobalToast(
@@ -392,6 +394,11 @@ export const checkValidField = ({
       selfRatingVal?.trim() === '',
       setselfRatingError,
       'InputFieldError.EMPTY_SELF_RATING',
+    ) ||
+    checkField(
+      address1.trim() === '',
+      setAddress1Error,
+      'InputFieldError.EMPTY_ADDRESS1_ERROR',
     )
   ) {
     return;
@@ -491,17 +498,18 @@ export const timeAgo = (dateString: string) => {
   }
 };
 
-export function timeAgoShort(minutes: number) {
+export function timeAgoShort(seconds: number) {
+  const minutes = Math.floor(seconds / 60);
   if (minutes < 1) {
     return 'just now';
   }
   if (minutes < 60) {
     return `${minutes}m`;
   }
-  if (minutes < 1440) {
+  if (minutes < 1440) {  // 60*24
     return `${Math.floor(minutes / 60)}h`;
   }
-  if (minutes < 10080) {
+  if (minutes < 10080) {  // 60*24*7
     return `${Math.floor(minutes / 1440)}d`;
   }
   if (minutes < 43800) {
@@ -1177,7 +1185,9 @@ export const getUserAddress = (userData: any) => {
 };
 
 export const getUserCountyAddress = (userData: any) => {
-  if (!userData) return '';
+  if (!userData) {
+    return '';
+  }
   const { city = '', state = '', country = '' } = userData;
   const parts = [city, state, country].filter(Boolean);
   return parts.join(', ');
@@ -1507,7 +1517,9 @@ export const checkValidFieldInvite = ({
 };
 
 export const areArraysEqual = (arr1, arr2) => {
-  if (arr1.length !== arr2.length) return false;
+  if (arr1.length !== arr2.length) {
+    return false;
+  }
 
   const sorted1 = [...arr1].sort();
   const sorted2 = [...arr2].sort();

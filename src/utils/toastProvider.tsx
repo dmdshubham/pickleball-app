@@ -54,7 +54,7 @@ import { BlurTypeEnum } from '@enums/ENUM';
 import { SuccessImageIcon } from '@assets/images/SuccessImageIcon';
 import Text from '@components/Text';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
-import { goBack } from './navUtils';
+import { goBack, navigationRef } from './navUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { isiOS } from '@constants/platform';
 
@@ -344,7 +344,7 @@ export const ToastModal: React.FC<{
       // For Ghost user profile
       if (message.onHide) message.onHide();
       onHide();
-      goBack();
+      navigationRef.canGoBack() && goBack();
     } else {
       if (message.onHide) message.onHide();
       onHide();

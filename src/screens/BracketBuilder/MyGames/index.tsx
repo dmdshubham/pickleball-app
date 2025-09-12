@@ -572,22 +572,22 @@ const MyGames = () => {
                     gameTitle={item?.name}
                     isOrganizer={
                       item?.is_organizer ||
-                      userData?.role_permissions?.PBGO_ADMIN
+                      userData?.role_permissions?.GAME_MAKER_ADMIN
                     }
                     organizerName={
                       item?.organizer_first_name
                         ? item?.organizer_first_name +
-                          ' ' +
-                          item.organizer_last_name
+                        ' ' +
+                        item.organizer_last_name
                         : ''
                     }
                     gameLevel={
                       item?.rating_range_from === CountInt.countMinus1 ||
-                      item?.rating_range_to === CountInt.countMinus1
+                        item?.rating_range_to === CountInt.countMinus1
                         ? t('Labels.scramble.any')
                         : item?.rating_range_from +
-                          ' - ' +
-                          item?.rating_range_to
+                        ' - ' +
+                        item?.rating_range_to
                     }
                     players={item?.players_count}
                     age={
@@ -605,7 +605,7 @@ const MyGames = () => {
                       item?.timezone_id,
                       item?.upcoming_game_days?.[CountInt.count0]?.start_time
                         ? item?.upcoming_game_days?.[CountInt.count0]
-                            ?.start_time
+                          ?.start_time
                         : item?.past_game_days?.[CountInt.count0]?.start_time,
                     )}
                     gameStatus={
@@ -613,7 +613,7 @@ const MyGames = () => {
                         ? item?.upcoming_game_days?.[CountInt.count0]?.status
                         : item?.past_game_days?.[CountInt.count0]?.status
                     }
-                    location={item?.location_details?.court_name}
+                    location={item?.location_details?.court_name || item?.custom_address}
                     onPressOptions={val =>
                       _handleOptionSelect(
                         val,
@@ -679,7 +679,7 @@ const MyGames = () => {
                   }
                   ratingRange={
                     item?.rating_range_from === CountInt.countMinus1 ||
-                    item?.rating_range_to === CountInt.countMinus1
+                      item?.rating_range_to === CountInt.countMinus1
                       ? t('Labels.scramble.any')
                       : item?.rating_range_from + ' - ' + item?.rating_range_to
                   }
@@ -699,19 +699,19 @@ const MyGames = () => {
                   date={
                     item?.timezone_id
                       ? convertTimezone(
-                          item?.timezone_id,
-                          item?.game_day_start_time,
-                        )
+                        item?.timezone_id,
+                        item?.game_day_start_time,
+                      )
                       : moment(item.game_day_start_time).format(
-                          DateFormat.ddd_MMM_DD_h_MM_A,
-                        )
+                        DateFormat.ddd_MMM_DD_h_MM_A,
+                      )
                   }
                   invitedDate={
                     item?.timezone_id
                       ? convertTimezone(item?.timezone_id, item.invited_on)
                       : moment(item.invited_on).format(DateFormat.MMM_DD_h_MM_A)
                   }
-                  location={item.location_description}
+                  location={item.location_description || item?.custom_address}
                   acceptInvitedGame={() => {
                     _handleUpdateRequestStatus(
                       GameRequestStatus.accepted,

@@ -474,7 +474,7 @@ export interface ToastMessage {
   duration?: number;
   renderAs?: 'toast' | 'modal';
   isGoBack?: boolean;
-  onHide?: () => void,
+  onHide?: () => void;
 }
 
 export interface ToastContextType {
@@ -580,6 +580,9 @@ export interface GetPickupGameTypes {
   allow_players_to_enter_score: boolean;
   category_id: number;
   timezone_id: number | string;
+  custom_latitude:number,
+  custom_longitude: number
+  custom_address: string
 }
 
 export interface PickupGameDaysTypes {
@@ -618,6 +621,9 @@ export interface GetPickupGameResponseTypes {
     is_waiting: boolean;
   }[];
   location_details: GroupLocation;
+  custom_latitude:number,
+  custom_longitude: number
+  custom_address: string
 }
 
 export interface EditPickupGameSuccessTypes {
@@ -1399,7 +1405,30 @@ export interface PickupGamePlayerListProps {
     country_abbreviation: string;
     phone: string;
     source?: 'phone' | 'manual';
+    is_friend: boolean;
+    is_blocker: boolean;
   }[];
+}
+export interface PlayerListPropsTypes {
+  dupr_id: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  name_suffix: string;
+  profile_image: string;
+  rating_doubles: number;
+  rating_singles: number;
+  rating_skinny_singles: number;
+  status: string;
+  uuid: string;
+  viewable: boolean;
+  city: string;
+  state_abbreviation: string;
+  country_abbreviation: string;
+  phone: string;
+  source?: 'phone' | 'manual';
+  is_friend: boolean;
+  is_blocker: boolean;
 }
 export interface PickupGamePlayerCountProps {
   not_playing: number;

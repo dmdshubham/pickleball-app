@@ -3,7 +3,7 @@ export const LOCATION_ENDPOINT = 'v1/locations';
 export const GAME_ENDPOINT = 'v1/games';
 export const GROUP_ENDPOINT = 'v1/groups';
 export const USER_ENDPOINT = 'v1/users';
-export const DATA_ENDPOINT = '/v2/data';
+export const DATA_ENDPOINT = '/v1/data';
 export const PICKUP_GAME_ENDPOINT = 'v1/pickup-games';
 export const USER_FEEDS_ENDPOINT = 'v1/users/feeds';
 export const USERS_FRIENDS_ENDPOINT = 'v1/users/friends';
@@ -99,7 +99,7 @@ const API_ENDPOINTS = {
   GAME_MATCHES: `${GROUP_ENDPOINT}/gamesMatches`,
 
   // Phone Verification :
-  COUNTRY_CODES: `${DATA_ENDPOINT}/lookup_countries?current_page=1&is_enabled=true&page_size=300`,
+  COUNTRY_CODES: `${DATA_ENDPOINT}/lookup/countries`,
   SEND_OTP: `${USER_ENDPOINT}/send-verification-code`,
   CONFRIM_OTP: `${USER_ENDPOINT}/check-verification-code`,
 

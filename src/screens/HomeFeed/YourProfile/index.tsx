@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { useIsFocused } from '@react-navigation/native';
@@ -46,8 +46,9 @@ import { commonStyles } from '@styles/globalStyles';
 import CopyYellow from '@assets/images/copyYellow';
 import InfoCircle from '@assets/images/info-circle';
 
-import { includes } from 'lodash';
+import { includes, isObject } from 'lodash';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { countryCodeList } from '@apis/Services/authApiService';
 
 const YourProfile = () => {
   const isFocused = useIsFocused();
@@ -158,6 +159,7 @@ const YourProfile = () => {
     setSinglesId,
     skinnyId,
     setSkinnyId,
+    setAddress1Error,
   } = useSetTextData();
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -292,6 +294,8 @@ const YourProfile = () => {
       selfRatingVal: `${doubles} + ${singles} + ${skinny}`,
       setselfRatingError: setSelfRatingError,
       updateUserDetails,
+      address1: address1,
+      setAddress1Error: setAddress1Error,
     });
   };
 
@@ -343,6 +347,7 @@ const YourProfile = () => {
     };
     updateUserDetailAPI(params);
   };
+  console.log('countrycode', countryCodeList);
 
   return (
     <CommonSafeAreaView>
@@ -572,16 +577,17 @@ const YourProfile = () => {
 
               <InputBox
                 value={address1}
-                onChangeText={value =>
-                  handleOnChange('Labels.onboarding.address1', value)
-                }
+                onChangeText={value => {
+                  handleOnChange(
+                    'Labels.onboarding.address1',
+                    value.split(',')[0],
+                  );
+                }}
                 placeholder={'Placeholders.ENTER_ADDRESS1'}
                 label={'Labels.onboarding.address1'}
                 error={address1Error}
-                maxLength={CountInt.count20}
               />
               <View style={globalStyles.marginBottom18} />
-
               <InputBox
                 value={address2}
                 onChangeText={value =>

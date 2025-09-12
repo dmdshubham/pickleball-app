@@ -52,6 +52,7 @@ const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
           isOrganizer: isUserOrganizer(item?.organizer_uuid),
           gameDayId: item?.game_day_id,
           categoryId: item?.category_id,
+          routeFrom: SCHEDULE,
         },
       });
     }

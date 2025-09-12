@@ -328,6 +328,8 @@ export enum BracketBuilderEnum {
   COURTS_TAB = 'Courts',
   BENCH = 'Bench',
   SHARE = 'Share',
+  SEARCH = "search",
+  CUSTOM = "custom"
 }
 
 export enum BracketFormatEnum {
@@ -396,6 +398,7 @@ export enum LeaderBoardTableEnums {
   POINTS_PERCENT = 'P%',
   WIN_PERCENT = 'W%',
   POOL = 'Pool',
+  C_PTS= 'C-Pts'
 }
 
 export enum TeamsEnum {
