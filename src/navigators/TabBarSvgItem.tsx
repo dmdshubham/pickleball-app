@@ -68,23 +68,33 @@ const TabBarSvgItem = ({
     const centerX =
       progress.value * BOTTOM_BAR_ITEM_WIDTH +
       BOTTOM_BAR_ITEM_WIDTH / CountInt.count2;
-    const curveStart = centerX - CURVE_WIDTH_HALF;
-    const curveEnd = centerX + CURVE_WIDTH_HALF;
 
+    const waveWidth = Width.width106;
+    const curveStart = centerX - waveWidth / CountInt.count2;
+    const curveEnd = centerX + waveWidth / CountInt.count2;
+
+    // TODO : THIS NUMBER ARE USED FOR BOTTOM TAB WAVE CURVE SO THAT IS WHY KEEPING THEM STATIC HERE NOT CREATING CONSTANT
     const d = `
-      M0 0
-      H${curveStart}
-      C${curveStart + CountInt.count25} 0,
-        ${centerX - CountInt.count25} ${CURVE_HEIGHT},
-        ${centerX} ${CURVE_HEIGHT}
-      C${centerX + CountInt.count25} ${CURVE_HEIGHT},
-        ${curveEnd - CountInt.count25} 0,
-        ${curveEnd} 0
-      H${windowWidth}
-      V${BOTTOM_BAR_HEIGHT}
-      H0
-      Z
-    `;
+    M0 0
+    H${curveStart}
+    C${curveStart + 10.25} 0,
+      ${curveStart + 19.43} 5.89,
+      ${curveStart + 24.23} 14.95
+    C${curveStart + 29.6} 25.09,
+      ${curveStart + 40.26} 32,
+      ${curveStart + 52.53} 32
+    H${curveStart + 53.47}
+    C${curveStart + 65.74} 32,
+      ${curveStart + 76.4} 25.09,
+      ${curveStart + 81.77} 14.95
+    C${curveStart + 86.57} 5.89,
+      ${curveStart + 95.75} 0,
+      ${curveEnd} 0
+    H${windowWidth}
+    V${BOTTOM_BAR_HEIGHT}
+    H0
+    Z
+  `;
     return { d };
   });
 
