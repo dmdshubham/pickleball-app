@@ -121,7 +121,7 @@ const handleRequest = async (
                 ToastEnumType.error,
                 TimeInSeconds.TIME_1000,
                 ToastEnumType.modal,
-                false,
+                true,
                 () => {
                   count = CountInt.count0;
                 }
