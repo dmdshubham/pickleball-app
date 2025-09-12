@@ -38,7 +38,7 @@ import EmptyListComponent from '../components/EmptyComponent';
 import PhoneUser from '../components/PhoneUser';
 import { createStyles } from './style';
 import { ContactListType } from './types';
-import { CrossIcon, Search } from '@assets/images';
+import InviteSearchBar from '../components/InviteSearchBar';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { regex, rh } from '@utils/commonUtils';
 import { InviteManuallyParams } from '@apis/Types';
@@ -396,26 +396,11 @@ const InvitePhone: React.FC<InviteProps> = ({
   return (
     <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={loading || loadingInviteManually} />
-      <View style={styles.searchContainer}>
-        <View style={styles.inputContainer}>
-          <TextInput
-            allowFontScaling={false}
-            onChangeText={onChangeText}
-            value={searchText}
-            placeholder={`${t('Placeholders.SEARCH')}`}
-            placeholderTextColor={Color.aquaMarine1}
-            style={styles.searchInput}
-            autoFocus={false}
-          />
-        </View>
-        {searchText?.length > Length.length0 ? (
-          <TouchableOpacity onPress={() => setSearchText('')}>
-            <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-          </TouchableOpacity>
-        ) : (
-          <Search />
-        )}
-      </View>
+      <InviteSearchBar
+        searchText={searchText}
+        onChangeText={onChangeText}
+        onClearSearch={() => setSearchText('')}
+      />
       <View style={styles.container}>
         <FlatList
           data={sortedContacts}
