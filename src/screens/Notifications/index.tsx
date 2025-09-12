@@ -247,6 +247,7 @@ const Notifications = () => {
       setSelectedId(null);
     }, Durations.Low);
   };
+  const deviceTimezone = moment.tz.guess();
 
   const LeftAction = (progress, dragX, id, index) => {
     const ref = swipeableRef.current[index];
@@ -385,7 +386,17 @@ const Notifications = () => {
                 }>
                 <NotificationTile
                   userImage={parsedMetadata?.profile_image}
-                  title={item?.content}
+                  title={
+                    parsedMetadata?.event_type == 7
+                      ? `${parsedMetadata?.game_name} on ${moment(
+                          parsedMetadata?.game_start_date,
+                        )
+                          .tz(deviceTimezone)
+                          .format(
+                            `${DateFormat.MMM_D}, ${DateFormat.H_MM_A_Z}`,
+                          )} has been deleted`
+                      : item?.content
+                  }
                   date={item?.created_at}
                   type={parsedMetadata?.event_type}
                   isOpened={!!item?.read_at}
