@@ -608,6 +608,7 @@ export interface GameDayTypeProps {
   CountInDuprRatings: boolean;
   SpecifyHowManyPerGroupMoveOn: null;
   GameFormatId: number;
+  is_game_day_invite: boolean
 }
 
 export interface InviteAcceptResponseTypes {

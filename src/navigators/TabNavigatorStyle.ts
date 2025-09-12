@@ -74,4 +74,8 @@ export const createStyles = (
       paddingHorizontal: Spacing.xxSmall,
       flex: Flex.flex1,
     },
+    navigationBarColor: {
+      backgroundColor: isiOS ? Color.white : Color.black,
+      height: bottomHeight,
+    },
   });
