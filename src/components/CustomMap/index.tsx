@@ -291,8 +291,14 @@ const CustomMap = ({
       <Marker
         key={`court-${court?.location_id || court?.latitude}-${index}`}
         coordinate={{
-          latitude: court?.latitude || court?.location_details?.latitude,
-          longitude: court?.longitude || court?.location_details?.longitude,
+          latitude:
+            court?.latitude ||
+            court?.location_details?.latitude ||
+            court?.custom_latitude,
+          longitude:
+            court?.longitude ||
+            court?.location_details?.longitude ||
+            court?.custom_longitude,
         }}
         onPress={() => handleMarkerPress(court)}
         tracksViewChanges={isAndroid ? false : true}
