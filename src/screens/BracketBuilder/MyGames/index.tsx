@@ -9,7 +9,7 @@ import {
   Status,
   updateStatusApiEnum,
 } from '@enums/ENUM';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, navigate, push } from '@utils/navUtils';
 import {
   ButtonRole,
   Color,
@@ -274,8 +274,15 @@ const MyGames = () => {
         }
         break;
       case BracketBuilderEnum.DUPLICATE:
-        setOpenDuplicateAlert(true);
-        setDuplicateGameId(gameId);
+        // TODO : Commented for now
+        // setOpenDuplicateAlert(true);
+        // setDuplicateGameId(gameId);
+        push(SCRAMBLE_BASIC_INFO, {
+          isEdit: false,
+          gameId: gameId,
+          isCopy: true,
+          isCopySetting: false,
+        });
         break;
       case BracketBuilderEnum.DELETE:
         setOpenDeleteAlert(true);
