@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native';
 
-import { CHAT_USER_DEFAULT_PIC, CrossIcon, Search } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import {
   ButtonRole,
@@ -55,6 +55,7 @@ import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import InviteSearchBar from '../components/InviteSearchBar';
 
 const InviteFriends: React.FC<InviteProps> = ({
   gameId,
@@ -266,26 +267,12 @@ const InviteFriends: React.FC<InviteProps> = ({
           <ActivityIndicatorComponent visible={loading || playerIdLoading} />
         ))}
       <View style={playerSearchModalStyles.safeAreaStyles}>
-        <View style={friendListStyles.searchContainer}>
-          <View style={playerSearchModalStyles.inputContainer}>
-            <TextInput
-              allowFontScaling={false}
-              onChangeText={onChangeText}
-              value={searchText}
-              placeholder={`${t('Labels.brackets.searchName')}`}
-              placeholderTextColor={Color.aquaMarine1}
-              style={playerSearchModalStyles.searchInput}
-              autoFocus={false}
-            />
-          </View>
-          {searchText?.length > Length.length0 ? (
-            <TouchableOpacity onPress={() => setSearchText('')}>
-              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-            </TouchableOpacity>
-          ) : (
-            <Search />
-          )}
-        </View>
+        <InviteSearchBar
+          searchText={searchText}
+          onChangeText={onChangeText}
+          onClearSearch={() => setSearchText('')}
+          placeholder={`${t('Labels.brackets.searchName')}`}
+        />
         <View style={playerSearchModalStyles.friendsContainer}>
           <FlatList
             data={filteredList}
