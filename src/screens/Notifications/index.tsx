@@ -200,8 +200,6 @@ const Notifications = () => {
     }
   }, [notificationData]);
   const loadMore = () => {
-    console.log('hasScrolled', hasScrolled);
-
     if (!hasScrolled) {
       return;
     }
