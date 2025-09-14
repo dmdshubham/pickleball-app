@@ -317,10 +317,12 @@ const Notifications = () => {
     return (
       <SectionList
         sections={sectionNotificationData}
+        contentContainerStyle={{ paddingBottom: Spacing.xxxxLarge2 }}
         keyExtractor={(item, index) => item?.id?.toString() || index.toString()}
         showsVerticalScrollIndicator={false}
         ItemSeparatorComponent={itemSeparatorComponent}
         stickySectionHeadersEnabled={false}
+        onScroll={() => setHasScrolled(true)}
         refreshControl={
           <RefreshControl onRefresh={onRefresh} refreshing={refreshing} />
         }
@@ -432,7 +434,6 @@ const Notifications = () => {
         }}
         onEndReachedThreshold={0.1}
         onEndReached={() => loadMore()}
-        onMomentumScrollBegin={() => setHasScrolled(true)}
         ListFooterComponent={isLoadMore ? <PaginationFooter /> : null}
       />
     );
@@ -472,14 +473,20 @@ const Notifications = () => {
           <SwitchHeaderButton
             selected={selectedTab === NotificationsType.CURRENT}
             title="Buttons.CURRENT"
-            onPress={() => setSelectedTab(NotificationsType.CURRENT)}
+            onPress={() => {
+              setHasScrolled(false);
+              setSelectedTab(NotificationsType.CURRENT);
+            }}
             containerStyle={styles.tabContainerStyle}
             count={count > 99 ? '99+' : count}
           />
           <SwitchHeaderButton
             selected={selectedTab === NotificationsType.SAVED}
             title="Buttons.SAVED"
-            onPress={() => setSelectedTab(NotificationsType.SAVED)}
+            onPress={() => {
+              setHasScrolled(false);
+              setSelectedTab(NotificationsType.SAVED);
+            }}
             containerStyle={styles.tabContainerStyle}
           />
         </View>
