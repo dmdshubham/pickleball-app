@@ -38,7 +38,7 @@ import {
 } from '@utils/notificationHandler';
 import { CountInt, NotificationEvents } from '@constants/common';
 import useNotifeeEvents from '@hooks/useNotifeeForegroundHandler';
-import { isiOS } from '@constants/platform';
+import { isAndroid, isiOS } from '@constants/platform';
 import { guestUser } from '@redux/reducers/authRoles';
 import { GAME_DETAILS } from '@constants/screens';
 import { BracketBuilderEnum, Status } from '@enums/ENUM';
@@ -54,6 +54,7 @@ import {
 } from '@redux/reducers/bracketsSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { isObject } from 'lodash';
+import { getUnreadNotification } from '@screens/Notifications/reducers/getUnreadNotificationSlice';
 
 const RootStack = createStackNavigator();
 
@@ -75,7 +76,9 @@ const RootNavigator = () => {
     inviteLinkIndicator,
   } = useSelector((state: RootState) => state.reducer.bracketGame);
   const [showAcceptLoading, setShowAcceptLoading] = useState<boolean>(false);
-
+  const { unreadNotificationData } = useSelector(
+    (state: RootState) => state.reducer.getUnreadNotificationSlice,
+  );
   // Background events (tap/dismiss)
   notifee.onBackgroundEvent(async ({ type, detail }) => {
     if (type === EventType.PRESS && detail.notification?.data) {
@@ -149,7 +152,9 @@ const RootNavigator = () => {
   useDeepLinkHandler(); // NOTE : ADD DEEP LINKS INSIDE THIS HOOK ONLY DO NOT CREATE NEW HOOK AND CALL IT HERE.
   useNotifeeEvents();
   useEffect(() => {
-    if (!userData?.uuid) return;
+    if (!userData?.uuid) {
+      return;
+    }
     RNPusherPushNotifications.setInstanceId(Config.BEAM_INSTANCE_ID);
     RNPusherPushNotifications.on(NotificationEvents.REGISTERED, () => {
       subscribeToInterest(userData.uuid);
@@ -158,7 +163,9 @@ const RootNavigator = () => {
       NotificationEvents.NOTIFICATION,
       notification => {
         const data = isiOS ? notification?.userInfo?.data : notification?.data;
-        if (!data) return;
+        if (!data) {
+          return;
+        }
 
         if (isiOS) {
           switch (notification.appState) {
@@ -191,6 +198,38 @@ const RootNavigator = () => {
       RNPusherPushNotifications.setOnSubscriptionsChangedListener(null);
     };
   }, [userData?.uuid]);
+
+  const createNotificationChannel = async () => {
+    if (isAndroid) {
+      await notifee.createChannel({
+        id: 'default',
+        name: 'Default Channel',
+        importance: AndroidImportance.HIGH,
+      });
+    }
+  };
+
+  useEffect(() => {
+    createNotificationChannel();
+
+    const params = {
+      limit: CountInt.count100,
+      page: CountInt.count1,
+      is_saved: false,
+      status: 'unread',
+    };
+    dispatch(getUnreadNotification(params));
+  }, []);
+  useEffect(() => {
+    setAppBadge(unreadNotificationData?.results?.up_notifications.length);
+  }, [unreadNotificationData]);
+  const setAppBadge = async (count: number) => {
+    if (isiOS) {
+      PushNotificationIOS.setApplicationIconBadgeNumber(count);
+    } else {
+      await notifee.setBadgeCount(count);
+    }
+  };
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {
