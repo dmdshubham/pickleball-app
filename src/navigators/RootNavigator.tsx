@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, useIsFocused } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { useDispatch, useSelector } from 'react-redux';
 import RNPusherPushNotifications from 'react-native-pusher-push-notifications';
@@ -69,6 +69,7 @@ const RootNavigator = () => {
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
   const dispatch = useDispatch<AppDispatch>();
+  const isFocused = useIsFocused();
   const {
     showInviteAcceptModal,
     showGuestInviteModal,
@@ -148,10 +149,12 @@ const RootNavigator = () => {
   useEffect(() => {
     sentrySetUser(userData);
   }, [userData]);
+
   useEffect(() => {
     createNotificationChannel();
     getNotificationCount();
-  }, []);
+  }, [isFocused]);
+
   const getNotificationCount = () => {
     const params = {
       limit: CountInt.count100,
