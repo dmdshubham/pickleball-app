@@ -153,7 +153,7 @@ const FinalStandings = ({
             !isKotcDuprMatch
               ? {
                   id: player?.id,
-                  uuid:player.player_one_uuid,
+                  uuid: player.player_one_uuid,
                   playerName: player?.player_one_name,
                   playerProfile: player?.player_one_pic,
                   stat1: player?.points,
@@ -163,10 +163,11 @@ const FinalStandings = ({
                   stat5: player.points_differential,
                   stat6: player.head_to_head_points_differential,
                   stat7: `${player.points_earned} - ${player.points_against}\n${player.ea}`,
+                  viewable: player.viewable,
                 }
               : {
                   id: player?.id,
-                  uuid:player.player_one_uuid,
+                  uuid: player.player_one_uuid,
                   playerName: player?.player_one_name,
                   playerProfile: player?.player_one_pic,
                   stat1: player?.pool_name,
@@ -176,6 +177,7 @@ const FinalStandings = ({
                   stat5: player.points_differential,
                   stat6: player.head_to_head_points_differential,
                   stat7: `${player.points_earned} - ${player.points_against}\n${player.ea}`,
+                  viewable: player.viewable,
                 },
         ),
       };
