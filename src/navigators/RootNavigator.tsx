@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import RNPusherPushNotifications from 'react-native-pusher-push-notifications';
 import Config from 'react-native-config';
 import { useConnection } from '@sendbird/uikit-react-native';
-import notifee, { EventType } from '@notifee/react-native';
+import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
 
 import AuthNavigator from './AuthNavigator';
@@ -55,6 +55,7 @@ import {
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { isObject } from 'lodash';
 import { getUnreadNotification } from '@screens/Notifications/reducers/getUnreadNotificationSlice';
+import { getToken } from '@utils/storageUtils';
 
 const RootStack = createStackNavigator();
 
@@ -154,14 +155,17 @@ const RootNavigator = () => {
     getNotificationCount();
   }, []);
 
-  const getNotificationCount = () => {
-    const params = {
-      limit: CountInt.count100,
-      page: CountInt.count1,
-      is_saved: false,
-      status: 'unread',
-    };
-    dispatch(getUnreadNotification(params));
+  const getNotificationCount = async () => {
+    const token = await getToken();
+    if (token) {
+      const params = {
+        limit: CountInt.count100,
+        page: CountInt.count1,
+        is_saved: false,
+        status: 'unread',
+      };
+      await dispatch(getUnreadNotification(params));
+    }
   };
   useDeepLinkHandler(); // NOTE : ADD DEEP LINKS INSIDE THIS HOOK ONLY DO NOT CREATE NEW HOOK AND CALL IT HERE.
   useNotifeeEvents();
@@ -226,7 +230,7 @@ const RootNavigator = () => {
   };
 
   useEffect(() => {
-    setAppBadge(unreadNotificationData?.results?.up_notifications.length);
+    setAppBadge(unreadNotificationData?.results?.up_notifications.length ?? 0);
   }, [unreadNotificationData]);
   const setAppBadge = async (count: number) => {
     if (isiOS) {

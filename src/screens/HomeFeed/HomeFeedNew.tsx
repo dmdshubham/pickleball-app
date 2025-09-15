@@ -124,7 +124,6 @@ const HomeFeedNew = () => {
 
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
       getUserDetailAPI();
-
       const params = {
         limit: CountInt.count100,
         page: CountInt.count1,
@@ -319,7 +318,9 @@ const HomeFeedNew = () => {
             imageUrl={userData?.profile_image}
             handleChatPress={_handleChatPress}
             unReadNotification={
-              unreadNotificationData?.results?.up_notifications.length
+              isGuestLogin
+                ? '0'
+                : unreadNotificationData?.results?.up_notifications.length
             }
           />
         )}
