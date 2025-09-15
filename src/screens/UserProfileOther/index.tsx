@@ -283,9 +283,9 @@ const UserProfileOther = ({}) => {
 
   const onPressMute = async () => {
     setSheetVisible(false);
-    if(isMute){
+    if (isMute) {
       setOpenAlreadyMuteModal(true);
-    }else{
+    } else {
       setOpenMuteModal(true);
     }
   };
@@ -305,11 +305,11 @@ const UserProfileOther = ({}) => {
   };
 
   const handleFollow = () => {
-     if (isGuestLogin) {
+    if (isGuestLogin) {
       ShowGlobalSignUpModal();
       return;
     }
-    if(!userData) return
+    if (!userData) return;
     if (!userData?.is_friend) {
       if (isBlocked) {
         ShowGlobalToast(
@@ -485,7 +485,7 @@ const UserProfileOther = ({}) => {
     </>
   );
 
-  const onClickMore = async() => {
+  const onClickMore = async () => {
     setSheetVisible(false);
     if (isGuestLogin) {
       ShowGlobalSignUpModal();
@@ -504,22 +504,15 @@ const UserProfileOther = ({}) => {
     const channel = await sdk.groupChannel.createChannel(params);
     setMyChatChannel(channel);
     if (channel?.myPushTriggerOption === ChatEnum.off) {
-      setIsMute(true)
+      setIsMute(true);
     } else {
-      setIsMute(false)
+      setIsMute(false);
     }
-    setSheetVisible(true)
-  }
-
+    setSheetVisible(true);
+  };
 
   return (
     <CommonSafeAreaView>
-      {
-        <ActivityIndicatorComponent
-          withModal={true}
-          visible={loading || showIndicator || isLocationLoading}
-        />
-      }
       <Header
         goBack={() => handleBack()}
         title={t('Buttons.BACK')}
@@ -700,7 +693,12 @@ const UserProfileOther = ({}) => {
               />
             </View>
           </View>
-        ) : null}
+        ) : (
+          <ActivityIndicatorComponent
+            withModal={false}
+            visible={loading || showIndicator || isLocationLoading}
+          />
+        )}
 
         <AlertModal
           isSheetVisible={alertModal}
