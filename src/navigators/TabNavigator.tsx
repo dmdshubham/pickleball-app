@@ -176,7 +176,7 @@ const TabNavigator = () => {
                 target: route.key,
                 canPreventDefault: true,
               });
-              if (isFocused) {
+              if (isFocused && route.name !== SCHEDULE) {
                 navigation.dispatch(
                   CommonActions.reset({
                     index: 0,
