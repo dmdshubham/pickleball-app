@@ -69,7 +69,6 @@ const RootNavigator = () => {
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
   const dispatch = useDispatch<AppDispatch>();
-  const isFocused = useIsFocused();
   const {
     showInviteAcceptModal,
     showGuestInviteModal,
@@ -153,7 +152,7 @@ const RootNavigator = () => {
   useEffect(() => {
     createNotificationChannel();
     getNotificationCount();
-  }, [isFocused]);
+  }, []);
 
   const getNotificationCount = () => {
     const params = {
