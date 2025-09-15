@@ -467,7 +467,13 @@ export interface CalendarDateSelectTypeProps {
   mode?: string;
   timeValue?: Date;
 }
-export type ToastType = 'success' | 'error' | 'info' | 'warning' | 'notice' | 'empty';
+export type ToastType =
+  | 'success'
+  | 'error'
+  | 'info'
+  | 'warning'
+  | 'notice'
+  | 'empty';
 export interface ToastMessage {
   message: string;
   type?: ToastType;
@@ -580,9 +586,9 @@ export interface GetPickupGameTypes {
   allow_players_to_enter_score: boolean;
   category_id: number;
   timezone_id: number | string;
-  custom_latitude:number,
-  custom_longitude: number
-  custom_address: string
+  custom_latitude: number;
+  custom_longitude: number;
+  custom_address: string;
 }
 
 export interface PickupGameDaysTypes {
@@ -621,9 +627,9 @@ export interface GetPickupGameResponseTypes {
     is_waiting: boolean;
   }[];
   location_details: GroupLocation;
-  custom_latitude:number,
-  custom_longitude: number
-  custom_address: string
+  custom_latitude: number;
+  custom_longitude: number;
+  custom_address: string;
 }
 
 export interface EditPickupGameSuccessTypes {
@@ -997,6 +1003,7 @@ export interface FinalStandingsDataProps {
       w_percent: number;
       ea: number;
       wl: number;
+      viewable: boolean;
     }[];
   };
 }
