@@ -520,7 +520,7 @@ const UserProfileOther = ({}) => {
         onPressRightText={() => onPressSetting()}
       />
       <View style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
-        {!showIndicator ? (
+        {!showIndicator && !loading && !isLocationLoading ? (
           <View style={styles.semiContainer}>
             <View style={styles.actionButtons}>
               <Pressable onPress={() => setIsOpenProfilePic(true)}>
