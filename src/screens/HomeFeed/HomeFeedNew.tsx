@@ -54,7 +54,6 @@ import AdView from '@components/AdView';
 import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
 import { useNetInfo } from '@react-native-community/netinfo';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
-import { getNotification } from '@screens/Notifications/reducers/getNotificationSlice';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { getUnreadNotification } from '@screens/Notifications/reducers/getUnreadNotificationSlice';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';

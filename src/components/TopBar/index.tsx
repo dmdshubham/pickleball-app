@@ -81,19 +81,19 @@ const TopBar = ({
         <TouchableOpacity
           onPress={navigateToMyAccount}
           style={styles.subContainer}>
-          {!isGuestLogin ?
-          <View
-            style={[
-              styles.userImgView,
-                { borderColor: getUserStatusColor(availabilityText, theme) }
-            ]}>
-            <Image
-              source={imageUrl ? { uri: imageUrl } : CHAT_USER_DEFAULT_PIC}
-              resizeMode={ResizeMode.cover}
-              style={styles.userImageUrl}
-            />
-          </View>
-          : null }
+          {!isGuestLogin ? (
+            <View
+              style={[
+                styles.userImgView,
+                { borderColor: getUserStatusColor(availabilityText, theme) },
+              ]}>
+              <Image
+                source={imageUrl ? { uri: imageUrl } : CHAT_USER_DEFAULT_PIC}
+                resizeMode={ResizeMode.cover}
+                style={styles.userImageUrl}
+              />
+            </View>
+          ) : null}
           <View style={styles.centerView}>
             <View style={styles.directionRow}>
               {!isGuestLogin ? (
@@ -149,7 +149,13 @@ const TopBar = ({
             bellIconPress();
           }}>
           {unReadNotification > 0 ? (
-            <View style={styles.badges}>
+            <View
+              style={[
+                styles.badges,
+                unReadNotification > 99
+                  ? { minWidth: Spacing.large4, right: -5 }
+                  : null,
+              ]}>
               <Text
                 content={unReadNotification > 99 ? '99+' : unReadNotification}
                 color={theme.colors.textInActive}
