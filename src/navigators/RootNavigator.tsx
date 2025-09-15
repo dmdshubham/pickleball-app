@@ -148,7 +148,19 @@ const RootNavigator = () => {
   useEffect(() => {
     sentrySetUser(userData);
   }, [userData]);
-
+  useEffect(() => {
+    createNotificationChannel();
+    getNotificationCount();
+  }, []);
+  const getNotificationCount = () => {
+    const params = {
+      limit: CountInt.count100,
+      page: CountInt.count1,
+      is_saved: false,
+      status: 'unread',
+    };
+    dispatch(getUnreadNotification(params));
+  };
   useDeepLinkHandler(); // NOTE : ADD DEEP LINKS INSIDE THIS HOOK ONLY DO NOT CREATE NEW HOOK AND CALL IT HERE.
   useNotifeeEvents();
   useEffect(() => {
@@ -177,6 +189,7 @@ const RootNavigator = () => {
             case 'active':
               // App is foreground and notification is received. Show a alert or something.
               displayLocalNotification(notification, data);
+              getNotificationCount();
               break;
             default:
               break;
@@ -189,6 +202,7 @@ const RootNavigator = () => {
             !notification?.data['android.intent.extra.REFERRER']
           ) {
             displayLocalNotification(notification, data);
+            getNotificationCount();
           }
         }
       },
@@ -209,17 +223,6 @@ const RootNavigator = () => {
     }
   };
 
-  useEffect(() => {
-    createNotificationChannel();
-
-    const params = {
-      limit: CountInt.count100,
-      page: CountInt.count1,
-      is_saved: false,
-      status: 'unread',
-    };
-    dispatch(getUnreadNotification(params));
-  }, []);
   useEffect(() => {
     setAppBadge(unreadNotificationData?.results?.up_notifications.length);
   }, [unreadNotificationData]);
