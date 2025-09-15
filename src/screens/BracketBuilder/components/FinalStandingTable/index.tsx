@@ -142,23 +142,18 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({
           playerProfile1={item?.playerProfile}
           playerName1={item.playerName}
           onClickPlayerOne={() => {
-            navigate(USER_PROFILE, {
-              userId: item.uuid,
-            });
-            //TODO: THIS "viewable" KEY IS REQUIRED FROM BE IN THE DATA THEN ONLY WE CAN USE THAT UNTIL WE WILL DIRECTLY NAVIGATE TO ANY USER 
-            // if (item?.viewable) {
-            //   navigate(USER_PROFILE, {
-            //     userId: item.uuid,
-            //   });
-            // }
-            // else {
-            //   ShowGlobalToast(
-            //     'Alert.profileAccessDenied',
-            //     ToastEnumType.info,
-            //     Timeout.timeout0,
-            //     ToastEnumType.modal,
-            //   );
-            // }
+            if (item?.viewable) {
+              navigate(USER_PROFILE, {
+                userId: item.uuid,
+              });
+            } else {
+              ShowGlobalToast(
+                'Alert.profileAccessDenied',
+                ToastEnumType.info,
+                Timeout.timeout0,
+                ToastEnumType.modal,
+              );
+            }
           }}
           // hideProfile={hideProfile} //  TODO: COMMENTED AS OF NOW BECAUSE DUE TO STATIC WIDTH HIDING PROFILE WON'T AFFECT THE TABLE SIZES. NEED JASON REVIEW ON THAT.
         />
