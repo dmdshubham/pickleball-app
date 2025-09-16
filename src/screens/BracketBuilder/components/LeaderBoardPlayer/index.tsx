@@ -5,6 +5,7 @@ import {
   CountInt,
   Fonts,
   FontSizes,
+  Opacity,
   ResizeMode,
   Spacing,
 } from '@constants/common';
@@ -12,6 +13,7 @@ import { leaderBoardStyles } from '@screens/BracketBuilder/styles';
 import { LeaderBoardPlayerTypes } from '@screens/BracketBuilder/types';
 import { formatPlayerName } from '@utils/commonUtils';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
+import TouchableOpacity from '@components/Touchable';
 
 export const LeaderBoardPlayer = ({
   style,
@@ -24,6 +26,7 @@ export const LeaderBoardPlayer = ({
   partnerProfile,
   partnerName,
   hideProfile,
+  onClickPlayerOne,
 }: LeaderBoardPlayerTypes) => {
   return (
     <View style={style}>
@@ -34,28 +37,33 @@ export const LeaderBoardPlayer = ({
         style={leaderBoardStyles.numberCountText}
       />
       <View>
-        <View style={leaderBoardStyles.playerImageNameContainer}>
-          <Image
-            resizeMode={ResizeMode.contain}
-            style={[
-              leaderBoardStyles.profileStyle,
-              isDoubles && leaderBoardStyles.playerDoublesProfileImage,
-            ]}
-            source={
-              playerProfile1 ? { uri: playerProfile1 } : CHAT_USER_DEFAULT_PIC
-            }
-          />
-          <View style={leaderBoardStyles.nameWrapperWidth}>
-            <Text
-              style={leaderBoardStyles.playerNameTextStyle}
-              content={formatPlayerName(playerName1, isDoubles)}
-              numberOfLines={isDoubles ? CountInt.count1 : CountInt.count2}
-              fontSize={FontSizes.fontSmall2}
-              fontFamily={Fonts.workSansMedium}
-              lineHeight={Spacing.medium4}
+        <TouchableOpacity
+          onPress={onClickPlayerOne}
+          activeOpacity={Opacity.opacity7}>
+          <View style={leaderBoardStyles.playerImageNameContainer}>
+            <Image
+              resizeMode={ResizeMode.contain}
+              style={[
+                leaderBoardStyles.profileStyle,
+                isDoubles && leaderBoardStyles.playerDoublesProfileImage,
+              ]}
+              source={
+                playerProfile1 ? { uri: playerProfile1 } : CHAT_USER_DEFAULT_PIC
+              }
             />
+            <View style={leaderBoardStyles.nameWrapperWidth}>
+              <Text
+                style={leaderBoardStyles.playerNameTextStyle}
+                content={formatPlayerName(playerName1, isDoubles)}
+                numberOfLines={isDoubles ? CountInt.count1 : CountInt.count2}
+                fontSize={FontSizes.fontSmall2}
+                fontFamily={Fonts.workSansMedium}
+                lineHeight={Spacing.medium4}
+              />
+            </View>
           </View>
-        </View>
+        </TouchableOpacity>
+
         {isDoubles && playerName2 && (
           <View style={leaderBoardStyles.partnerImageNameContainer}>
             <Image

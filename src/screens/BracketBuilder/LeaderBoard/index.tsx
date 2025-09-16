@@ -112,6 +112,7 @@ const LeaderBoard = ({
             title: pool.title,
             standing: pool.standing.map(player => ({
               id: player.rank.toString(),
+              uuid: player.player_one_uuid,
               playerName1: player.player_one,
               playerName2: player.player_two,
               playerProfile1: player.player_one_pic,

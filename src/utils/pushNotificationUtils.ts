@@ -23,6 +23,13 @@ export const subscribeToInterest = (interest: string) => {
   }, Timeout.timeout5Sec);
 };
 
-export const unsubscribeFromInterest = (interest: string) => {
-  RNPusherPushNotifications.unsubscribe(interest);
+export const unsubscribeFromInterest = async () => {
+  try {
+    RNPusherPushNotifications.clearAllState();
+  } catch (e) {
+    sentryCaptureException(
+      JSON.stringify(e),
+      sentryEvents.ADD_FAVORITE_COURT_LOCATION
+    );
+  }
 };

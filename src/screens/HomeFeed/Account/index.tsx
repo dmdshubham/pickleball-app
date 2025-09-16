@@ -72,11 +72,11 @@ const Account = () => {
     deleteMyAccount();
   };
 
-  const handleContinue = (buttonName: string) => {
+  const handleContinue = async(buttonName: string) => {
     if (buttonName === 'Labels.myAccount.OK') {
+      unsubscribeFromInterest();
       setDeleteAccountAlertVisible(false);
       clearDataAfterDeleteAccount();
-      userData?.uuid && unsubscribeFromInterest(userData.uuid);
       logoutUser();
       disconnect();
       navigate(LOGIN_WELCOME);

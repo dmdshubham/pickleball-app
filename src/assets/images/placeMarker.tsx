@@ -39,19 +39,19 @@ function PlaceMarker(props) {
         height="16"
         rx="2.3"
         stroke="white"
-        stroke-width="2"
+        strokeWidth="2"
         stroke-linejoin="round"
       />
       <Path
         d="M23 13L23 33"
         stroke="white"
-        stroke-width="2"
+        strokeWidth="2"
         stroke-linecap="round"
       />
-      <Path d="M27 15.0972V30.8277" stroke="white" stroke-width="2" />
-      <Path d="M19 15.0972L19 30.8277" stroke="white" stroke-width="2" />
-      <Path d="M34 23H27" stroke="white" stroke-width="2" />
-      <Path d="M20 23H13" stroke="white" stroke-width="2" />
+      <Path d="M27 15.0972V30.8277" stroke="white" strokeWidth="2" />
+      <Path d="M19 15.0972L19 30.8277" stroke="white" strokeWidth="2" />
+      <Path d="M34 23H27" stroke="white" strokeWidth="2" />
+      <Path d="M20 23H13" stroke="white" strokeWidth="2" />
     </Svg>
   );
 }

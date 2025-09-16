@@ -425,6 +425,8 @@ const getToastTitle = (type: ToastType): string => {
       return 'Labels.toast.warning';
     case ToastEnumType.notice:
       return 'Labels.toast.notice';
+    case ToastEnumType.empty:
+      return '';
     default:
       return 'Labels.toast.info';
   }

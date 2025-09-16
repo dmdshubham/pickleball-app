@@ -27,6 +27,7 @@ import {
   FontSizes,
   IconSize,
   Opacity,
+  PAYWALL_OFFERINGS,
   Spacing,
   Timeout,
   ToastEnumType,
@@ -42,6 +43,7 @@ import {
   GetPickupGameTypes,
   PickupGamePlayerCountProps,
   PickupGamePlayerListProps,
+  PlayerListPropsTypes,
 } from '../../../../types/common';
 import { createStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -70,6 +72,7 @@ import { t } from 'i18next';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import globalStyles from '@styles/globalStyles';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { usePaywall } from '@hooks/usePaywall';
 
 interface GameDetailsScheduleInfoProps {
   gameDetails: GetPickupGameTypes | null;
@@ -179,6 +182,7 @@ const GameDetailsScheduleInfo = ({
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const { sdk, currentUser } = useSendbirdChat();
+  const { triggerPaywall, isSubscribed } = usePaywall();
   const userProps = useUserTrackingProps();
   const [selectedTab, setSelectedTab] = useState<string>(
     updateStatusApiEnum.playing,
@@ -268,7 +272,7 @@ const GameDetailsScheduleInfo = ({
   const RightAction = (
     prog: SharedValue<number>,
     drag: SharedValue<number>,
-    item: any,
+    item: PlayerListPropsTypes,
   ) => {
     const showEditIcon =
       item?.source || currentUser?.userId === item.uuid || isAdminOrganizer;
@@ -294,12 +298,33 @@ const GameDetailsScheduleInfo = ({
       <Reanimated.View style={[styles.swipeRowWrapper, styleAnimation]}>
         {showChatIcon && (
           <TouchableOpacity
-            onPress={() => {
+            onPress={async () => {
               if (isGuestLogin) {
                 ShowGlobalSignUpModal();
                 return;
               }
-              createChatRoom(item.uuid);
+              if (item.is_blocker) {
+                ShowGlobalToast(
+                  'Labels.toast.canNotChat',
+                  ToastEnumType.error,
+                  Durations.High,
+                  ToastEnumType.modal,
+                );
+              } else if (item.is_friend) {
+                await createChatRoom(item.uuid);
+              } else {
+                const didSubscribe = await triggerPaywall({
+                  offeringKey: PAYWALL_OFFERINGS.CHAT,
+                  onAlreadySubscribed: () => {
+                    // already has a subscription.
+                    createChatRoom(item.uuid);
+                  },
+                });
+                if (didSubscribe) {
+                  // a new subscription was purchased, create the chat room.
+                  await createChatRoom(item.uuid);
+                }
+              }
             }}
             activeOpacity={Opacity.opacity7}
             style={styles.swipeRightButton}>

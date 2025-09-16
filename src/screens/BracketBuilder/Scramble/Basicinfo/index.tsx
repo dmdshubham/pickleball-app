@@ -94,7 +94,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as screen from '@constants/screens';
 
-const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
+const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   const { t } = useTranslation();
 
   const scrollViewRef = useRef<ScrollView>(null);
@@ -141,7 +141,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const [previousYear, setPreviousYear] = useState('');
   const [birthdateError, setBirthdateError] = useState<string>('');
   const [isChecked, setIsChecked] = useState(true);
-  const [selectedHour, setSelectedHour] = useState(CountString.count6);
+  const [selectedHour, setSelectedHour] = useState(CountString.count1);
   const [selectedMinute, setSelectedMinute] = useState(CountString.count0);
   const [selectedTimezoneId, setSelectedTimezoneId] = useState('');
   const [selectedPreviousTimezoneId, setSelectedPreviousTimezoneId] =
@@ -215,7 +215,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
           CountInt.count0
         ]?.uuid
           ? editGameResponse?.results?.upcoming_game_days?.[CountInt.count0]
-              ?.uuid
+            ?.uuid
           : editGameResponse?.results?.past_game_days?.[CountInt.count0]?.uuid,
         categoryId: editGameResponse?.results?.pickup_game?.category_id,
       });
@@ -282,38 +282,38 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
       setSelectedEndRepeatDate(
         pickupGameData?.pickup_game?.end_repeated_time
           ? moment(pickupGameData?.pickup_game?.end_repeated_time)
-              .local()
-              .format(DATE_FORMATS.YYYYMMDD)
+            .local()
+            .format(DATE_FORMATS.YYYYMMDD)
           : '',
       );
       setSelectedPreviousEndRepeatDate(
         pickupGameData?.pickup_game?.end_repeated_time
           ? moment(pickupGameData?.pickup_game?.end_repeated_time)
-              .local()
-              .format(DATE_FORMATS.YYYYMMDD)
+            .local()
+            .format(DATE_FORMATS.YYYYMMDD)
           : '',
       );
       setSelectedEndRepeatTime(
         pickupGameData?.pickup_game?.end_repeated_time
           ? moment(pickupGameData?.pickup_game?.end_repeated_time)
-              .local()
-              .format(DATE_FORMATS.hmma)
+            .local()
+            .format(DATE_FORMATS.hmma)
           : '',
       );
       setLocation(
         pickupGameData?.pickup_game?.system_location_id != -1
           ? {
-              location_id: pickupGameData?.pickup_game?.system_location_id,
-              court_name: pickupGameData?.pickup_game?.location_description,
-            }
+            location_id: pickupGameData?.pickup_game?.system_location_id,
+            court_name: pickupGameData?.pickup_game?.location_description,
+          }
           : {},
       );
       setPreviousLocation(
         pickupGameData?.pickup_game?.system_location_id != CountInt.countMinus1
           ? {
-              location_id: pickupGameData?.pickup_game?.system_location_id,
-              court_name: pickupGameData?.pickup_game?.location_description,
-            }
+            location_id: pickupGameData?.pickup_game?.system_location_id,
+            court_name: pickupGameData?.pickup_game?.location_description,
+          }
           : {},
       );
       setIsPrivet(pickupGameData?.pickup_game?.set_private);
@@ -595,7 +595,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
       return;
     }
     // Admins can go up to 24
-    if (userData?.role_permissions?.PBGO_ADMIN) {
+    if (userData?.role_permissions?.GAME_MAKER_ADMIN) {
       if (parseInt(val) > CountInt.count24) {
         await triggerPaywall({
           offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
@@ -804,7 +804,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
                 )}
               </TouchableOpacity>
               {recentLocationData?.last_locations?.length > CountInt.count0 &&
-              !location?.court_name ? (
+                !location?.court_name ? (
                 <>
                   {recentLocationData?.last_locations?.map(i => {
                     return (
@@ -946,7 +946,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
             />
 
             {repeatValue === BracketBuilderEnum.REPEAT_NEVER ||
-            repeatValue === '' ? null : (
+              repeatValue === '' ? null : (
               <>
                 <Text
                   content={'Labels.scramble.endRepeat'}
@@ -1045,7 +1045,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
         <View style={createAndPlayStyles.locationListContainer}>
           <AddCourt
             handleClose={() => setShowLocations(false)}
-            onSaveCourts={() => {}}
+            onSaveCourts={() => { }}
             singleSelectCourt={val => {
               setLocation(val);
               setShowLocations(false);
