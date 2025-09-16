@@ -8,7 +8,6 @@ import {
   Fonts,
   FontSizes,
   Opacity,
-  Percentages,
 } from '@constants/common';
 import { CalenderMode } from '@enums/ENUM';
 import { t } from 'i18next';
@@ -24,6 +23,8 @@ import CustomeDropDown from '@components/CustomeDropDown';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 import { getTimezoneString } from '@utils/commonUtils';
 import { includes } from 'lodash';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 interface DateMonthComponentTypes {
   selectedTime: string;
@@ -58,6 +59,9 @@ const GameTimeComponent = ({
   const [allTimeZones, setAllTimeZones] = useState([]);
   const [timezone, setTimezone] = useState<string>('');
   const { lookupTimezone, getTimeZones } = useLookupTimezones();
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer?.getUserDetails,
+  );
 
   useEffect(() => {
     if (!lookupTimezone?.length) {
@@ -82,11 +86,10 @@ const GameTimeComponent = ({
           setTimezoneIdentifier(selected.iana_tz_identifier);
         }
       } else {
-        const { ianaTimeZone, utcOffset } = getCurrentTimezoneInfo();
+        // Keep as it is commented this line for now.
+        // const { ianaTimeZone, utcOffset } = getCurrentTimezoneInfo();
         const matched = lookupTimezone?.find(
-          tz =>
-            tz.iana_tz_identifier === ianaTimeZone ||
-            tz.utc_offset === utcOffset,
+          tz => tz.id == userData?.timezone_id
         );
         if (matched) {
           setTimezone(getTimezoneString(matched));

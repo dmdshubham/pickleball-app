@@ -106,6 +106,8 @@ const gameRequestSlice = createSlice({
     actionGameId: 0,
     loading: false,
     error: null,
+    gameFormatId: null,
+    gameTitleName: null,
   },
   reducers: {
     removeGameRequest: (state, action) => {
@@ -129,6 +131,12 @@ const gameRequestSlice = createSlice({
     },
     setGameInvitationsData: (state, action) => {
       state.gameInvitations = action.payload;
+    },
+    setGameFormatId: (state, action) => {
+      state.gameFormatId = action.payload;
+    },
+    setGameTitleName: (state, action) => {
+      state.gameTitleName = action.payload;
     },
   },
   extraReducers: builder => {
@@ -258,5 +266,7 @@ export const {
   resetActionStatus,
   resetGameInvitationsData,
   setGameInvitationsData,
+  setGameFormatId,
+  setGameTitleName,
 } = gameRequestSlice.actions;
 export default gameRequestSlice.reducer;

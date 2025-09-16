@@ -32,6 +32,8 @@ export const SwitchHeaderButton = ({
         <View
           style={[
             styles.countBackground,
+            count === '99+' ? { width: Spacing.xLarge2 } : null,
+
             !count && styles.transparent,
             count && selected && { backgroundColor: theme.colors.primary },
           ]}>

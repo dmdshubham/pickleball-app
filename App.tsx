@@ -20,7 +20,7 @@ const App = () => {
   const changeAnimationStatus = (param: boolean) => {
     setAnimationComplete(param);
   };
-  // LogBox.ignoreAllLogs();  // Uncomment when neded
+  // LogBox.ignoreAllLogs(); // Uncomment when neded
 
   const createNotificationChannel = async () => {
     if (isAndroid) {
@@ -65,18 +65,11 @@ const App = () => {
       console.log('Background message:', remoteMessage);
       displayNotification(remoteMessage);
     });
-    setAppBadge(0); // Temprary setting it to 0 , it will change once unread notification count will handle
     return () => {
       unsubscribeForeground();
     };
   }, []);
-  const setAppBadge = async (count: number) => {
-    if (isiOS) {
-      PushNotificationIOS.setApplicationIconBadgeNumber(count);
-    } else {
-      await notifee.setBadgeCount(count);
-    }
-  };
+
   return (
     <>
       {!animationCompleted ? (

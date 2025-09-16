@@ -113,70 +113,103 @@ const FriendsFilters = ({
     }
   };
 
-  const handleSelectedGender = useCallback((item: string[]) => {
-    if (type === 'friends') {
-      friendsUpdateSelectedGender(item);
-    } else if (type === 'findFriends') {
-      findFriendsUpdateSelectedGender(item);
-    } else if (type === 'lookingToPlay') {
-      lookingFriendsUpdateSelectedGender(item);
-    }
-  }, [type, friendsUpdateSelectedGender, findFriendsUpdateSelectedGender, lookingFriendsUpdateSelectedGender]);
-
-  const handleSliderValue = useCallback((value: number) => {
-    if (type === 'friends') {
-      friendsUpdateSliderValue(value);
-    } else if (type === 'findFriends') {
-      findFriendsUpdateSliderValue(value);
-    } else if (type === 'lookingToPlay') {
-      lookingFriendsUpdateSliderValue(value);
-    }
-  }, [type, friendsUpdateSliderValue, findFriendsUpdateSliderValue, lookingFriendsUpdateSliderValue]);
-
-  const handleAgeRange = useCallback((value: number[]) => {
-    if (type === 'friends') {
-      friendsUpdateAgeRange(value);
-    } else if (type === 'findFriends') {
-      findFriendsUpdateAgeRange(value);
-    } else if (type === 'lookingToPlay') {
-      lookingFriendsUpdateAgeRange(value);
-    }
-  }, [type, friendsUpdateAgeRange, findFriendsUpdateAgeRange, lookingFriendsUpdateAgeRange]);
-
-  const handleRatingRange = useCallback((value: number[]) => {
-    if (type === 'friends') {
-      friendsUpdateRatingRange(value);
-    } else if (type === 'findFriends') {
-      findFriendsUpdateRatingRange(value);
-    } else if (type === 'lookingToPlay') {
-      lookingFriendsUpdateRatingRange(value);
-    }
-  }, [type, friendsUpdateRatingRange, findFriendsUpdateRatingRange, lookingFriendsUpdateRatingRange]);
-
-
-  const handleSliderChange = useCallback(async (value: number) => {
-    if (value > SliderValues.PAYWALL_VALUE && !isSubscribed) {
-      // trigger the paywall.
-      const didSubscribe = await triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
-        onAlreadySubscribed: () => {
-          //  callback will be triggered by the usePaywall hook if the user is subscribed
-        },
-        onClose: () => {
-          // paywall is closed without a purchase, reset the slider
-          handleSliderValue(SliderValues.PAYWALL_VALUE);
-        },
-      });
-      // useEffect listening to `isSubscribed` will handle the state change if `didSubscribe` is true.
-      if (!didSubscribe) {
-        handleSliderValue(SliderValues.PAYWALL_VALUE);
+  const handleSelectedGender = useCallback(
+    (item: string[]) => {
+      if (type === 'friends') {
+        friendsUpdateSelectedGender(item);
+      } else if (type === 'findFriends') {
+        findFriendsUpdateSelectedGender(item);
+      } else if (type === 'lookingToPlay') {
+        lookingFriendsUpdateSelectedGender(item);
       }
+    },
+    [
+      type,
+      friendsUpdateSelectedGender,
+      findFriendsUpdateSelectedGender,
+      lookingFriendsUpdateSelectedGender,
+    ],
+  );
 
-    } else {
-      // update the slider value normally.
-      handleSliderValue(value);
-    }
-  }, [isSubscribed, handleSliderValue, triggerPaywall]);
+  const handleSliderValue = useCallback(
+    (value: number) => {
+      if (type === 'friends') {
+        friendsUpdateSliderValue(value);
+      } else if (type === 'findFriends') {
+        findFriendsUpdateSliderValue(value);
+      } else if (type === 'lookingToPlay') {
+        lookingFriendsUpdateSliderValue(value);
+      }
+    },
+    [
+      type,
+      friendsUpdateSliderValue,
+      findFriendsUpdateSliderValue,
+      lookingFriendsUpdateSliderValue,
+    ],
+  );
+
+  const handleAgeRange = useCallback(
+    (value: number[]) => {
+      if (type === 'friends') {
+        friendsUpdateAgeRange(value);
+      } else if (type === 'findFriends') {
+        findFriendsUpdateAgeRange(value);
+      } else if (type === 'lookingToPlay') {
+        lookingFriendsUpdateAgeRange(value);
+      }
+    },
+    [
+      type,
+      friendsUpdateAgeRange,
+      findFriendsUpdateAgeRange,
+      lookingFriendsUpdateAgeRange,
+    ],
+  );
+
+  const handleRatingRange = useCallback(
+    (value: number[]) => {
+      if (type === 'friends') {
+        friendsUpdateRatingRange(value);
+      } else if (type === 'findFriends') {
+        findFriendsUpdateRatingRange(value);
+      } else if (type === 'lookingToPlay') {
+        lookingFriendsUpdateRatingRange(value);
+      }
+    },
+    [
+      type,
+      friendsUpdateRatingRange,
+      findFriendsUpdateRatingRange,
+      lookingFriendsUpdateRatingRange,
+    ],
+  );
+
+  const handleSliderChange = useCallback(
+    async (value: number) => {
+      if (value > SliderValues.PAYWALL_VALUE && !isSubscribed) {
+        // trigger the paywall.
+        const didSubscribe = await triggerPaywall({
+          offeringKey: PAYWALL_OFFERINGS.SEARCH_DISTANCE,
+          onAlreadySubscribed: () => {
+            //  callback will be triggered by the usePaywall hook if the user is subscribed
+          },
+          onClose: () => {
+            // paywall is closed without a purchase, reset the slider
+            handleSliderValue(SliderValues.PAYWALL_VALUE);
+          },
+        });
+        // useEffect listening to `isSubscribed` will handle the state change if `didSubscribe` is true.
+        if (!didSubscribe) {
+          handleSliderValue(SliderValues.PAYWALL_VALUE);
+        }
+      } else {
+        // update the slider value normally.
+        handleSliderValue(value);
+      }
+    },
+    [isSubscribed, handleSliderValue, triggerPaywall],
+  );
 
   return (
     <ModalView onRequestClose={handleClose}>
@@ -205,10 +238,10 @@ const FriendsFilters = ({
             <View style={styles.sliderContainer}>
               <Slider
                 min={SliderValues.MIN}
-                max={isSubscribed ? SliderValues.MAX : SliderValues.PAYWALL_VALUE}
+                max={SliderValues.MAX}
                 sliderValue={sliderValue}
                 onValueChange={handleSliderChange}
-                initialValue={isSubscribed ? SliderValues.MAX : sliderValue}
+                initialValue={sliderValue}
                 step={SliderValues.STEP}
               />
             </View>

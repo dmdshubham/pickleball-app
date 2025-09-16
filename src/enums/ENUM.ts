@@ -328,6 +328,8 @@ export enum BracketBuilderEnum {
   COURTS_TAB = 'Courts',
   BENCH = 'Bench',
   SHARE = 'Share',
+  SEARCH = "search",
+  CUSTOM = "custom"
 }
 
 export enum BracketFormatEnum {

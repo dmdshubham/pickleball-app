@@ -36,3 +36,10 @@ export interface PickleBallUserProps {
   handleThreeDotPress: () => void;
   source?: 'phone' | 'manual';
 }
+export interface InviteSearchBarProps {
+  searchText: string;
+  onChangeText: (text: string) => void;
+  onClearSearch: () => void;
+  placeholder?: string;
+  autoFocus?: boolean;
+}

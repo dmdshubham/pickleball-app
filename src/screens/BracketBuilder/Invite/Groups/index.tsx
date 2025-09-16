@@ -28,7 +28,7 @@ import {
 import { Buttons } from '@constants/labels';
 import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { areArraysEqual, rf, rh } from '@utils/commonUtils';
-import { CrossIcon, Search } from '@assets/images';
+import InviteSearchBar from '../components/InviteSearchBar';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { t } from 'i18next';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
@@ -168,32 +168,17 @@ const InviteGroups: React.FC<InviteProps> = ({
 
   return (
     <CommonSafeAreaView>
+      <InviteSearchBar
+        searchText={searchText}
+        onChangeText={onChangeText}
+        onClearSearch={() => setSearchText('')}
+      />
       <View style={[playerSearchModalStyles.friendsContainer]}>
         {(loading || playerIdLoading) && isFocused ? (
           <ActivityIndicatorComponent
             visible={(loading || playerIdLoading) && isFocused}
           />
         ) : null}
-        <View style={playerSearchModalStyles.searchContainer}>
-          <View style={playerSearchModalStyles.inputContainer}>
-            <TextInput
-              allowFontScaling={false}
-              onChangeText={onChangeText}
-              value={searchText}
-              placeholder={`${t('Placeholders.SEARCH')}`}
-              placeholderTextColor={Color.aquaMarine1}
-              style={playerSearchModalStyles.searchInput}
-              autoFocus={false}
-            />
-          </View>
-          {searchText?.length > Length.length0 ? (
-            <TouchableOpacity onPress={() => setSearchText('')}>
-              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-            </TouchableOpacity>
-          ) : (
-            <Search />
-          )}
-        </View>
 
         <FlatList
           data={filteredGroups}

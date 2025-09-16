@@ -435,7 +435,7 @@ export const statKeys = [
 
 export interface PlayerData {
   id: string;
-  uuid:string;
+  uuid: string;
   playerName1: string;
   playerName2: string;
   playerProfile1: string;
@@ -449,6 +449,7 @@ export interface PlayerData {
   stat5: number;
   stat6: number;
   stat7: number;
+  viewable: boolean;
 }
 export interface LeaderBoardTableProps {
   data: PlayerData[];
@@ -608,6 +609,7 @@ export interface GameDayTypeProps {
   CountInDuprRatings: boolean;
   SpecifyHowManyPerGroupMoveOn: null;
   GameFormatId: number;
+  is_game_day_invite: boolean;
 }
 
 export interface InviteAcceptResponseTypes {

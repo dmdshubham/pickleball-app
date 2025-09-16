@@ -89,7 +89,7 @@ const AddCourt = ({
   const [page, setPage] = useState<number>(CountInt.count1);
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
   const [hasMoreData, setHasMoreData] = useState<boolean>(true);
-
+  const [isFocused, setIsFocused] = useState(false);
   const willing_to_travel_miles =
     userData?.willing_to_travel_miles ?? MapRadius;
 
@@ -336,6 +336,8 @@ const AddCourt = ({
                           }
                         },
                         clearButtonMode: ClearButtonMode.never,
+                        onFocus: () => setIsFocused(true),
+                        onBlur: () => setIsFocused(false),
                       }}
                       renderRightButton={() =>
                         searchText ? (
@@ -349,7 +351,12 @@ const AddCourt = ({
                         )
                       }
                       styles={{
-                        textInputContainer: styles.textInputContainer,
+                        textInputContainer: [
+                          styles.textInputContainer,
+                          isFocused && {
+                            borderColor: theme.colors.focusBorderColor,
+                          },
+                        ],
                         textInput: styles.textInput,
                         listView: styles.listView,
                         description: styles.description,

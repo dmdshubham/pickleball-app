@@ -10,6 +10,7 @@ const useSuggestedFollow = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
+  // This API is deleted from BE.
   const getSuggestedFollowList = async () => {
     setLoading(true);
     try {

@@ -55,7 +55,6 @@ const SCROLL_EVENT_THROTTLE = CountInt.count16;
 const COUNT_ZERO = CountInt.count0;
 const COUNT_ONE = CountInt.count1;
 const COUNT_TWO = CountInt.count2;
-const ITEM_HEIGHT = CountInt.count133;
 const MINUS_ONE = CountInt.countMinus1;
 const SECTION_HEADER_HEIGHT = CountInt.count48;
 
@@ -88,6 +87,7 @@ const MyScheduleScreen = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const EventTourneyStyles = createStylesEvents(theme);
+  const [headerHeight, setHeaderHeight] = useState(COUNT_ZERO);
 
   useFocusEffect(
     useCallback(() => {
@@ -106,6 +106,7 @@ const MyScheduleScreen = () => {
         if (hasScrolled.current && !isDetailsOpen.current) {
           clearScheduleData();
           hasScrolled.current = false;
+          setHeaderHeight(COUNT_ZERO);
         }
       };
     }, []),
@@ -126,10 +127,9 @@ const MyScheduleScreen = () => {
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const offsetY = event.nativeEvent.contentOffset.y;
 
-    const direction = offsetY > scrollOffsetY?.current ? 'down' : 'up';
-    if (scrollOffsetY.current) {
-      scrollOffsetY.current = offsetY;
-    }
+    const prevOffset = scrollOffsetY.current;
+    const direction = offsetY > prevOffset ? 'down' : 'up';
+    scrollOffsetY.current = offsetY;
 
     if (
       loading ||
@@ -158,6 +158,7 @@ const MyScheduleScreen = () => {
           clearScheduleData();
           hasScrolled.current = false;
           isDetailsOpen.current = false;
+          setHeaderHeight(COUNT_ZERO);
           setTimeout(
             () =>
               loadSchedule({
@@ -194,15 +195,22 @@ const MyScheduleScreen = () => {
 
   const renderSectionHeader = useCallback(
     ({ section }: { section: Section }) => (
-      <Header
-        title={section?.title}
-        goBack={goBack}
-        isShowLeftArrow={false}
-        containerStyle={styles.sectionHeader}
-        key={section?.title}
-      />
+      <View
+        onLayout={e => {
+          if (headerHeight === COUNT_ZERO) {
+            setHeaderHeight(e.nativeEvent.layout.height);
+          }
+        }}>
+        <Header
+          title={section?.title}
+          goBack={goBack}
+          isShowLeftArrow={false}
+          containerStyle={styles.sectionHeader}
+          key={section?.title}
+        />
+      </View>
     ),
-    [],
+    [headerHeight],
   );
 
   useEffect(() => {
@@ -326,9 +334,9 @@ const MyScheduleScreen = () => {
       if (isMounted.current) {
         listRef?.current?.scrollToLocation({
           sectionIndex,
-          itemIndex,
+          itemIndex: itemIndex + COUNT_ONE,
           animated: true,
-          viewOffset: -WINDOW_SIZE,
+          viewOffset: headerHeight || COUNT_ZERO,
         });
       }
       hasScrolled.current = true;
@@ -349,15 +357,14 @@ const MyScheduleScreen = () => {
         <SectionList
           ref={listRef}
           sections={sections}
-          extraData={data}
           style={EventTourneyStyles.container}
           contentContainerStyle={styles.contentContainerStyle}
           ListFooterComponent={
             <View style={{ height: SECTION_HEADER_HEIGHT }} />
           }
           ItemSeparatorComponent={() => <View style={styles.separatorView} />}
-          keyExtractor={(item, index) =>
-            `${item?.game_id}-${item?.game_day_id}-${item.format_id}-${index}`
+          keyExtractor={item =>
+            `${item?.game_id}-${item?.game_day_id}-${item?.format_id}`
           }
           renderItem={renderScheduleItem}
           ListEmptyComponent={() =>
@@ -401,15 +408,10 @@ const MyScheduleScreen = () => {
           onScrollToIndexFailed={() => {
             scrollToCurrentDate();
           }}
-          getItemLayout={(data, index) => ({
-            length: ITEM_HEIGHT,
-            offset:
-              ITEM_HEIGHT * index + sections.length * SECTION_HEADER_HEIGHT,
-            index,
-          })}
           initialNumToRender={SCROLL_LIMIT}
           maxToRenderPerBatch={MAX_SCROLL_LIMIT}
           windowSize={WINDOW_SIZE}
+          // maintainVisibleContentPosition={{ minIndexForVisible: COUNT_ZERO }}
         />
       </CommonSafeAreaView>
       {showActionSheet && (

@@ -22,7 +22,7 @@ const useDuplicatePickupGame = () => {
           Durations.High,
           ToastEnumType.modal,
         );
-      }, Timeout.Timeout700);
+      }, Timeout.timeout1Sec);
       setData(response);
       return response;
     } catch (err) {

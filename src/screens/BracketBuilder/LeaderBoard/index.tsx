@@ -123,6 +123,7 @@ const LeaderBoard = ({
               stat4: player.PctP,
               stat5: player.PctH,
               stat6: `${player.E} - ${player.A}\n${player.ea}`,
+              viewable: player.viewable
             })),
           })),
       };

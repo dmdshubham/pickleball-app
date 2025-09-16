@@ -1,4 +1,4 @@
-import { CHAT_USER_DEFAULT_PIC, CrossIcon, Search } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import { DeleteOutlined } from '@assets/images/deleteOurlined';
 import { EditOutlined } from '@assets/images/editOutlined';
 import {
@@ -38,6 +38,7 @@ import { createStyles } from '@screens/EventsTourney/styles';
 import { fixUserDuprRating } from '@utils/commonUtils';
 import PaginationFooter from '@components/PaginationFooter';
 import { useFocusEffect } from '@react-navigation/native';
+import InviteSearchBar from '../components/InviteSearchBar';
 
 const PAGE_LIMIT = CountInt.count10;
 const InviteList: React.FC<InviteListProps> = ({
@@ -257,26 +258,11 @@ const InviteList: React.FC<InviteListProps> = ({
 
   return (
     <>
-      <View style={styles.searchContainer}>
-        <View style={styles.inputContainer}>
-          <TextInput
-            allowFontScaling={false}
-            onChangeText={onChangeText}
-            value={searchText}
-            placeholder={`${t('Placeholders.SEARCH')}`}
-            placeholderTextColor={Color.aquaMarine1}
-            style={styles.searchInput}
-            autoFocus={false}
-          />
-        </View>
-        {searchText?.length > Length.length0 ? (
-          <TouchableOpacity onPress={() => setSearchText('')}>
-            <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-          </TouchableOpacity>
-        ) : (
-          <Search />
-        )}
-      </View>
+      <InviteSearchBar
+        searchText={searchText}
+        onChangeText={onChangeText}
+        onClearSearch={() => setSearchText('')}
+      />
       <FlatList
         data={filteredIvitedList}
         extraData={filteredIvitedList}
