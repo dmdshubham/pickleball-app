@@ -43,10 +43,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     saveStyle: {
       alignSelf: Alignment.center,
-      position: Position.absolute,
+      width: Percentages.percent95,
       bottom: Spacing.xLarge1,
-      right: Spacing.medium4,
-      left: Spacing.medium4,
     },
     bottomLabel: {
       fontFamily: Fonts.interRegular,

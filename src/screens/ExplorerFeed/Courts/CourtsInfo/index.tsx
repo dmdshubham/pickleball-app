@@ -167,7 +167,7 @@ const CourtsInfo = () => {
           bracket_format_id: CountInt.count4,
         });
       } else if (routeFrom === screens.RECORD_GAME_SCREEN) {
-        pop(CountInt.count2);
+        navigate(screens.RECORD_GAME_SCREEN, {});
       } else {
         navigate(screens.GAME_FEED);
         setTimeout(() => {

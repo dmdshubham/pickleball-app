@@ -356,7 +356,7 @@ const GameFeed = () => {
     return (
       <View style={globalStyles.flex1}>
         <CustomMap
-          location={location}
+          location={selectedLocation || location}
           radius={MapRadius}
           courts={data || []}
           showBottomSheet={true}

@@ -4,7 +4,7 @@ import { GamePendingInvitesCardProps } from './types';
 import { createStyles } from './styles';
 import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
 import { CountInt, Spacing } from '@constants/common';
-import { Location_marker } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC, Location_marker } from '@assets/images';
 import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
@@ -60,14 +60,10 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
       )}
       {(organizerFirstName || organizerLastName) && (
         <View style={styles.organizerRow}>
-          {organizerProfileImage ? (
-            <Image
-              source={{ uri: organizerProfileImage }}
-              style={styles.avatar}
-            />
-          ) : (
-            <View style={styles.avatarPlaceholder} />
-          )}
+          <Image
+            source={organizerProfileImage ? { uri: organizerProfileImage } : CHAT_USER_DEFAULT_PIC}
+            style={styles.avatar}
+          />
           <Text
             style={styles.organizerName}
             content={`${organizerFirstName} ${organizerLastName}`}

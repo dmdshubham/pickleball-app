@@ -54,7 +54,6 @@ import AdView from '@components/AdView';
 import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
 import { useNetInfo } from '@react-native-community/netinfo';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
-import { getNotification } from '@screens/Notifications/reducers/getNotificationSlice';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { getUnreadNotification } from '@screens/Notifications/reducers/getUnreadNotificationSlice';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
@@ -125,7 +124,6 @@ const HomeFeedNew = () => {
 
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
       getUserDetailAPI();
-
       const params = {
         limit: CountInt.count100,
         page: CountInt.count1,
@@ -320,7 +318,9 @@ const HomeFeedNew = () => {
             imageUrl={userData?.profile_image}
             handleChatPress={_handleChatPress}
             unReadNotification={
-              unreadNotificationData?.results?.up_notifications.length
+              isGuestLogin
+                ? '0'
+                : unreadNotificationData?.results?.up_notifications.length
             }
           />
         )}

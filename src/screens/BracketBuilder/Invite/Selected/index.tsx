@@ -7,7 +7,7 @@ import EmptyListComponent from '../components/EmptyComponent';
 import { InviteProps } from '../types';
 import { createStyles } from './style';
 import { getGetInvitedList } from '../ManageInvites/hooks/getGetInvitedList';
-import { CHAT_USER_DEFAULT_PIC, CrossIcon, Search } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import PickleballUser from '../components/PickleballUser';
 import {
   ButtonRole,
@@ -45,6 +45,7 @@ import TouchableOpacity from '@components/Touchable';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { t } from 'i18next';
 import { useMemo, useCallback } from 'react';
+import InviteSearchBar from '../components/InviteSearchBar';
 const PAGE_LIMIT = CountInt.count60;
 
 const InviteSelected: React.FC<InviteProps> = ({
@@ -264,26 +265,12 @@ const InviteSelected: React.FC<InviteProps> = ({
       {isFocused ? (
         <ActivityIndicatorComponent visible={playerIdLoading} />
       ) : null}
-      <View style={styles.searchContainer}>
-        <View style={styles.inputContainer}>
-          <TextInput
-            allowFontScaling={false}
-            onChangeText={onChangeText}
-            value={searchText}
-            placeholder={`${t('Labels.brackets.searchName')}`}
-            placeholderTextColor={Color.aquaMarine1}
-            style={styles.searchInput}
-            autoFocus={false}
-          />
-        </View>
-        {searchText?.length > Length.length0 ? (
-          <TouchableOpacity onPress={clearSearch}>
-            <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-          </TouchableOpacity>
-        ) : (
-          <Search />
-        )}
-      </View>
+      <InviteSearchBar
+        searchText={searchText}
+        onChangeText={onChangeText}
+        onClearSearch={clearSearch}
+        placeholder={`${t('Labels.brackets.searchName')}`}
+      />
 
       <FlatList
         data={filteredSelectedList}

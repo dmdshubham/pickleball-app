@@ -118,7 +118,7 @@ android {
         versionCode 1
         versionName "1.0.0"
         missingDimensionStrategy 'react-native-camera', 'general', 'react-native-maps', 'maps'
-        manifestPlaceholders = [branch_key: "key_test_greO6GwV9e6ku70fCbUQCbloDzaNVfe7", appAuthRedirectScheme: "pickleballgo"]
+        manifestPlaceholders = [branch_key: "key_test_greO6GwV9e6ku70fCbUQCbloDzaNVfe7", appAuthRedirectScheme: project.env.get("APP_AUTH_REDIRECT_SCHEME")]
     }
     signingConfigs {
         debug {

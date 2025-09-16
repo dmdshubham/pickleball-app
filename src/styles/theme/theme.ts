@@ -68,6 +68,7 @@ export const LightTheme = {
     scoreAchieve: Color.greenPrimary,
     textBackground: Color.utilGray,
     toastBackground: Color.red,
+    focusBorderColor: Color.lightGray,
   },
 };
 
@@ -133,5 +134,6 @@ export const DarkTheme = {
     scoreAchieve: Color.arcticLime,
     textBackground: Color.greyDark,
     toastBackground: Color.borderColor,
+    focusBorderColor: Color.lightGray,
   },
 };

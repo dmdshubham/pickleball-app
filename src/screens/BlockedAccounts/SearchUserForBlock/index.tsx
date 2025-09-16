@@ -1,14 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, FlatList, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import useSuggestedFollow from '@redux/hooks/useSuggestedFollow';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useGlobalSearchUser from '@redux/hooks/useGlobalSearchUser';
 import PaginationFooter from '@components/PaginationFooter';
 import { createStyles } from './styles';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
-import { ItemProps, SearchUserForBlockProps } from '../types';
+import { ItemProps } from '../types';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
 import SearchBar from '@components/NewSearchBar';
@@ -25,7 +24,6 @@ const SearchUserForBlock = () => {
 
   const [searchText, setSearchText] = useState('');
   const [others, setOthers] = useState([]);
-  const { getSuggestedFollowList } = useSuggestedFollow();
   const [alertFor, setAlertFor] = useState('');
   const [alertModal, setAlertModal] = useState(false);
   const [isFriend, setIsFriend] = useState<boolean>(false);
@@ -49,10 +47,6 @@ const SearchUserForBlock = () => {
       setOthers([]);
     }
   }, [searchData]);
-
-  useEffect(() => {
-    getSuggestedFollowList();
-  }, []);
 
   const onPressBlock = (is_friend: boolean) => {
     setIsFriend(is_friend);

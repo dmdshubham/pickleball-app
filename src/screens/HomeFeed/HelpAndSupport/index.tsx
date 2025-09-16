@@ -25,6 +25,7 @@ import { useRoute } from '@react-navigation/native';
 import useReportUser from '@screens/UserProfile/hooks/useReportUser';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import globalStyles from '@styles/globalStyles';
+import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 
 const HelpAndSupport = () => {
   const [supportVal, setSupportVal] = useState<string>('');
@@ -91,93 +92,95 @@ const HelpAndSupport = () => {
 
   return (
     <CommonSafeAreaView>
-      <Header title={'Buttons.BACK'} goBack={goBack} />
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <ScrollView style={styles.innerContainer}>
-          <View style={styles.mainContainer}>
-            <View>
-              <Text
-                content={
-                  isForReportUser
-                    ? `${t('Labels.myAccount.report')} ${userDetail?.name} ${t('Labels.myAccount.forAbuse')} `
-                    : `${t('Labels.myAccount.help&Support')}`
-                }
-                style={styles.abuseTitle}
-              />
-              {!isForReportUser ? (
-                <Input
-                  value={emailVal}
-                  onChangeText={setEmailVal}
-                  label={'Labels.common.Email'}
-                  containerStyle={[styles.containerStyle, styles.normalInput]}
-                  style={[styles.inputConatiner, styles.normalInput]}
-                  parentStyle={styles.normalInputParentStyle}
+      <KeyboardAvoidView styles={globalStyles.flex1}>
+        <Header title={'Buttons.BACK'} goBack={goBack} />
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <ScrollView style={styles.innerContainer}>
+            <View style={styles.mainContainer}>
+              <View>
+                <Text
+                  content={
+                    isForReportUser
+                      ? `${t('Labels.myAccount.report')} ${userDetail?.name} ${t('Labels.myAccount.forAbuse')} `
+                      : `${t('Labels.myAccount.help&Support')}`
+                  }
+                  style={styles.abuseTitle}
                 />
-              ) : (
-                <View style={globalStyles.marginTop24} />
-              )}
-            </View>
-            <Input
-              value={supportVal}
-              onChangeText={value => handleOnChange(value)}
-              placeholder={Placeholders.HELP_AND_SUPPORT}
-              placeholderTextColor={Color.dimGray}
-              label={'Labels.gameScreen.description'}
-              subLabel={isForReportUser ? Labels.myAccount.reportAbuse : null}
-              multiline={true}
-              containerStyle={styles.containerStyle}
-              style={styles.inputConatiner}
-              parentStyle={styles.inputParentStyle}
-              error={supportError}
-            />
-            {isForReportUser ? null : (
-              <Text
-                style={styles.bottomLabel}
-                content={
-                  isForReportUser
-                    ? Labels.myAccount.reportAbuse
-                    : Labels.myAccount.supportHandle
-                }
+                {!isForReportUser ? (
+                  <Input
+                    value={emailVal}
+                    onChangeText={setEmailVal}
+                    label={'Labels.common.Email'}
+                    containerStyle={[styles.containerStyle, styles.normalInput]}
+                    style={[styles.inputConatiner, styles.normalInput]}
+                    parentStyle={styles.normalInputParentStyle}
+                  />
+                ) : (
+                  <View style={globalStyles.marginTop24} />
+                )}
+              </View>
+              <Input
+                value={supportVal}
+                onChangeText={value => handleOnChange(value)}
+                placeholder={Placeholders.HELP_AND_SUPPORT}
+                placeholderTextColor={Color.dimGray}
+                label={'Labels.gameScreen.description'}
+                subLabel={isForReportUser ? Labels.myAccount.reportAbuse : null}
+                multiline={true}
+                containerStyle={styles.containerStyle}
+                style={styles.inputConatiner}
+                parentStyle={styles.inputParentStyle}
+                error={supportError}
               />
-            )}
-            <AlertModal
-              isSheetVisible={alertModal}
-              setSheetVisible={setAlertModal}
-              title={Labels.myAccount.submissionSuccessful}
-              subTitle={Labels.myAccount.submissionSuccessfulDesc}
-              titleStyle={styles.alertTitle}
-              subTitleStyle={styles.alertDesc}
-              btnTitle={t('Buttons.OK')}
-              btnStyle={styles.btnConatiner}
-              onPressBtn={() => {
-                setAlertModal(false);
-                goBack();
-              }}
-              isCancel={false}
-            />
-          </View>
-        </ScrollView>
-      </TouchableWithoutFeedback>
-      <View style={styles.saveStyle}>
-        <Button
-          title={'Buttons.SUBMIT'}
-          role={ButtonRole.primary}
-          color={Color.white}
-          onPress={() =>
-            supportVal?.trim()?.length > CountInt.count1
-              ? handleSubmit()
-              : setSupportError(t('Labels.myAccount.supportError'))
-          }
+              {isForReportUser ? null : (
+                <Text
+                  style={styles.bottomLabel}
+                  content={
+                    isForReportUser
+                      ? Labels.myAccount.reportAbuse
+                      : Labels.myAccount.supportHandle
+                  }
+                />
+              )}
+              <AlertModal
+                isSheetVisible={alertModal}
+                setSheetVisible={setAlertModal}
+                title={Labels.myAccount.submissionSuccessful}
+                subTitle={Labels.myAccount.submissionSuccessfulDesc}
+                titleStyle={styles.alertTitle}
+                subTitleStyle={styles.alertDesc}
+                btnTitle={t('Buttons.OK')}
+                btnStyle={styles.btnConatiner}
+                onPressBtn={() => {
+                  setAlertModal(false);
+                  goBack();
+                }}
+                isCancel={false}
+              />
+            </View>
+          </ScrollView>
+        </TouchableWithoutFeedback>
+        <View style={styles.saveStyle}>
+          <Button
+            title={'Buttons.SUBMIT'}
+            role={ButtonRole.primary}
+            color={Color.white}
+            onPress={() =>
+              supportVal?.trim()?.length > CountInt.count1
+                ? handleSubmit()
+                : setSupportError(t('Labels.myAccount.supportError'))
+            }
+          />
+        </View>
+        <ActivityIndicatorComponent
+          style={{
+            ...StyleSheet.absoluteFillObject,
+            backgroundColor: Color.transparentGrey,
+          }}
+          visible={loading}
+          withModal={false}
         />
-      </View>
-      <ActivityIndicatorComponent
-        style={{
-          ...StyleSheet.absoluteFillObject,
-          backgroundColor: Color.transparentGrey,
-        }}
-        visible={loading}
-        withModal={false}
-      />
+      </KeyboardAvoidView>
     </CommonSafeAreaView>
   );
 };

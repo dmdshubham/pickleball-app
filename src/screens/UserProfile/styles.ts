@@ -71,6 +71,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
     userNameFont: {
       fontFamily: Fonts.workSansSemiBold,
       fontSize: FontSizes.fontMedium3,
+      width: Percentages.percent90,
     },
     userCountFont: {
       fontFamily: Fonts.workSansRegular,

@@ -12,6 +12,7 @@ import {
   Flex,
   Height,
   Percentages,
+  PointValue,
 } from '@constants/common';
 import { rh, rw } from '@utils/commonUtils';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
@@ -226,4 +227,32 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderTopLeftRadius: BorderRadius.large4,
       borderTopRightRadius: BorderRadius.large4,
     },
+    tabContainer: {
+      flexDirection: FlexDirection.row,
+      marginHorizontal: Spacing.large2,
+      borderRadius: BorderRadius.small4,
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.textLight,
+    },
+    tabButton: {
+      flex: Flex.flex1,
+      paddingVertical: Spacing.medium1,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      backgroundColor: Color.transparent,
+    },
+    activeTabButton: {
+      backgroundColor: Color.white,
+      borderColor: Color.textLight,
+      borderWidth: BorderWidth.small1,
+      borderRadius: BorderRadius.small4,
+      shadowColor: Color.black,
+      shadowOpacity: PointValue.point05,
+      shadowRadius: BorderRadius.small2,
+      elevation: Spacing.small1,
+    },
+    locationModalDesc:{
+      paddingHorizontal: Spacing.large2,
+       marginVertical: Spacing.medium4
+    }
   });

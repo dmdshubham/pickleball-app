@@ -244,16 +244,34 @@ export const useDeepLinkHandler = () => {
       const gameId = gameIdMatch?.[CountInt.count1];
       const gameDayId = gameDayIdMatch?.[CountInt.count1];
       if (gameId && gameDayId) {
-        navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
-          screen: screens.GAME_DETAILS,
-          params: {
-            gameId: gameId,
-            isOrganiser: false,
+        dispatch(setShowInviteLinkIndicator(true));
+        dispatch(
+          getSingleGameDayDetails({
             gameDayId: gameDayId,
-            routeFrom: DeepLinkType.gameShare,
-            isGameDayInvite: true,
-          },
-        });
+            gameId: gameId,
+          }),
+        )
+          .then(res => {
+            if (res.meta.requestStatus === Status.FULLFILLED) {
+              let response = res.payload as GameDayTypeProps;
+              const isGameDayInvite = response?.is_game_day_invite;
+              if (isGuestLogin && !isGuestTokenLogin) {
+                dispatch(setShowGuestInviteModal(true));
+              } else {
+                navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+                  screen: screens.GAME_DETAILS,
+                  params: {
+                    gameId: gameId,
+                    isOrganiser: false,
+                    gameDayId: gameDayId,
+                    routeFrom: DeepLinkType.gameShare,
+                    isGameDayInvite: isGameDayInvite,
+                  },
+                });
+              }
+            }
+          })
+          .finally(() => dispatch(setShowInviteLinkIndicator(false)));
       }
     } else if (url.includes(DeepLinkType.gameInvite)) {
       const gameIdMatch = url.match(/game_id=&?([^&]+)/);
