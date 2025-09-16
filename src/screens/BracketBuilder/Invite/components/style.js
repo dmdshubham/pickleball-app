@@ -40,6 +40,9 @@ export const groupListStyles = StyleSheet.create({
   groupName: {
     lineHeight: Spacing.large3,
   },
+  checkBoxContainer: {
+    marginRight: Spacing.small4,
+  },
 });
 
 export const phoneUserStyles = StyleSheet.create({

@@ -25,6 +25,7 @@ import {
   TimeInSeconds,
   Timeout,
   ToastEnumType,
+  Durations,
 } from '@constants/common';
 import PaginationFooter from '@components/PaginationFooter';
 import { Status } from '@enums/ENUM';
@@ -37,7 +38,7 @@ import { t } from 'i18next';
 import { FontWeight } from '@constants/common';
 import { createStyles } from './styles';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -63,6 +64,7 @@ import { Buttons } from '@constants/labels';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import InviteSearchBar from '../components/InviteSearchBar';
+import { RootState } from '@redux/store';
 
 const InvitePlayers: React.FC<InviteProps> = ({
   userId,
@@ -96,6 +98,8 @@ const InvitePlayers: React.FC<InviteProps> = ({
     }
   }, [gameId]);
   const { gameInviteData, pickupGameInviteFriends } = useGameInvite();
+  const { data: inviteMembersData, loading: inviteMembersLoading } =
+    useSelector((state: RootState) => state.reducer.inviteMembersSlice);
 
   const updateInvitationStatus = (newData: FriendsDataPropType) => {
     setFilteredList(prevList =>
@@ -112,6 +116,14 @@ const InvitePlayers: React.FC<InviteProps> = ({
       dispatch(resetGameInviteData());
     }
   }, [gameInviteData, invitedFriendData]);
+
+  useEffect(() => {
+    if (inviteMembersData && !inviteMembersLoading) {
+      setTimeout(() => {
+        handleClear();
+      }, Timeout.timeout100);
+    }
+  }, [inviteMembersData, inviteMembersLoading]);
 
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
@@ -224,6 +236,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
     }
   };
   const saveInvitePlayer = () => {
+    Keyboard?.dismiss();
     if (isChanged) {
       const params = {
         tierId: tierId,
@@ -231,10 +244,8 @@ const InvitePlayers: React.FC<InviteProps> = ({
         member_ids: [...new Set([...selectedPlayers])],
         gameId: gameId,
       };
-      handleClear();
       dispatch(inviteMembers(params));
     } else {
-      handleClear();
       ShowGlobalToast(
         'Labels.brackets.selectPlayer',
         ToastEnumType.info,
@@ -312,7 +323,10 @@ const InvitePlayers: React.FC<InviteProps> = ({
         ratingSkinnySingles={fixUserDuprRating(item?.rating_skinny_singles)}
         checked={isChecked}
         disabled={!!item?.is_invited}
-        onToggle={() => handleCheckBoxToggle(item.uuid)}
+        onToggle={() => {
+          Keyboard?.dismiss();
+          handleCheckBoxToggle(item.uuid);
+        }}
         onPress={() => {
           Keyboard.dismiss();
           navigate(USER_PROFILE, { userId: item.uuid });
@@ -347,6 +361,11 @@ const InvitePlayers: React.FC<InviteProps> = ({
   const handleClear = () => {
     setIsNoApiCall(true);
     setSearchText('');
+    setDebouncedSearchText('');
+    setPage(CountInt.count1);
+    if (!isLocationFetching && location?.latitude) {
+      getPickleballPlayerList(CountInt.count1, '', searchParams);
+    }
   };
   return (
     <CommonSafeAreaView>
@@ -366,7 +385,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
           <FlatList
             data={filteredList}
             extraData={rerenderFlag}
-            keyExtractor={item => item?.uuid}
+            keyExtractor={(item, index) => item?.uuid + index}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
             scrollEnabled={true}
