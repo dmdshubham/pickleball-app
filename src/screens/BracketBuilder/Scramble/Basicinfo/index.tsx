@@ -1064,7 +1064,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           <TouchableOpacity
             style={[
               styles.tabButton,
-              activeTab === BracketBuilderEnum.SEARCH && styles.activeTabButton,
+              activeTab === BracketBuilderEnum.SEARCH && styles.activeTabButton, styles.leftActiveTabButton,
             ]}
             onPress={() => {
               setActiveTab(BracketBuilderEnum.SEARCH),
@@ -1083,7 +1083,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           <TouchableOpacity
             style={[
               styles.tabButton,
-              activeTab === BracketBuilderEnum.CUSTOM && styles.activeTabButton,
+              activeTab === BracketBuilderEnum.CUSTOM && styles.activeTabButton, styles.rightActiveTabButton
             ]}
             onPress={() => { setActiveTab(BracketBuilderEnum.CUSTOM), setLocation({}) }}>
             <Text
