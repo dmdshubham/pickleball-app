@@ -1,29 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { createStyles } from './styles';
 import TopBar from '@components/TopBar';
 import { navigate, reset } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
-import {
-  getUserRole,
-  isGuestTokenUser,
-  isGuestUser,
-  useUserRole,
-} from '@utils/authRoles';
+import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
 import { AuthRoles, BracketBuilderEnum, HomeFeedTabs } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { useUserStatus } from '@redux/hooks/useUserStatus';
-import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
-import { useIsFocused } from '@react-navigation/native';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import * as screen from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
-import { getStatusNameById } from '@utils/commonUtils';
-import { useSchedule } from '@redux/hooks/useSchedule';
 import Chips, { CardItem } from '@components/Chips';
 import { homeFeedTabs } from '../../data/DummyDataList';
 import FreeGameView from './UpcomingGames/CreateNewGameView';
@@ -48,18 +37,20 @@ import * as screens from '@constants/screens';
 import { Labels } from '@constants/labels';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import EventsTourney from '@screens/EventsTourney';
-import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import AdView from '@components/AdView';
 import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
-import { useNetInfo } from '@react-native-community/netinfo';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { unAuthUser } from '@redux/reducers/authRoles';
-import { getUnreadNotification } from '@screens/Notifications/reducers/getUnreadNotificationSlice';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
-const HomeFeedNew = () => {
-  const [userStatus, setUserStatus] = useState<string>('');
+const HomeFeedNew = ({
+  userStatus,
+  loading,
+}: {
+  userStatus: string | null;
+  loading: boolean;
+}) => {
   const [selectedTab, setSelectedTab] = useState<string | number>(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -78,20 +69,13 @@ const HomeFeedNew = () => {
   const styles = createStyles(theme);
   const EventTourneyStyles = createStylesEvent(theme);
 
-  const { getStatus } = useUserStatus();
-  const { getData } = useGetAvailableTime();
-  const { getUserDetailAPI } = useGetUserDetails();
-  const { clearScheduleData } = useSchedule();
   const { getPickupUpcomingGameData } = useUpcomingGame();
-  const isFocused = useIsFocused();
+
   const isGuestLogin = isGuestUser();
-  const isGuestTokenLogin = isGuestTokenUser();
+
   const role = useUserRole();
   const userProps = useUserTrackingProps();
-  const { fetchMyGames, myPickupGames, loading, stopMainLoading } =
-    useGetMyPickupGames(false);
   const { fetchPickupInvitations, invitedList } = usePickupInvites();
-  const netInfo = useNetInfo();
 
   const upcomingPickupParams = {
     page: CountInt.count1,
@@ -107,52 +91,6 @@ const HomeFeedNew = () => {
   const { customerInfo } = useRevenueCatHook();
   const activeSubscriptions = customerInfo?.activeSubscriptions || [];
   const isSubscribed = activeSubscriptions.length > 0;
-
-  useEffect(() => {
-    const fetchInitialData = () => {
-      dispatch(getHostedGames());
-      getStatus();
-      getData();
-      getPickupUpcomingGameData(upcomingPickupParams);
-
-      const shouldShowLoader = !myPickupGames; // If myPickupGames is already fetched, do not show loader
-      fetchMyGames(
-        CountInt.count1,
-        BracketBuilderEnum.ACTIVE,
-        shouldShowLoader,
-      );
-
-      fetchPickupInvitations(CountInt.count1, CountInt.count10);
-      getUserDetailAPI();
-      const params = {
-        limit: CountInt.count100,
-        page: CountInt.count1,
-        is_saved: false,
-        status: 'unread',
-      };
-      dispatch(getUnreadNotification(params));
-    };
-
-    clearScheduleData();
-    if (netInfo?.isConnected && isGuestTokenLogin && isFocused) {
-      const shouldShowLoader = !myPickupGames; // If myPickupGames is already fetched, do not show loader
-      fetchMyGames(
-        CountInt.count1,
-        BracketBuilderEnum.ACTIVE,
-        shouldShowLoader,
-      );
-      fetchPickupInvitations(CountInt.count1, CountInt.count10);
-    } else if (netInfo?.isConnected && !isGuestLogin && isFocused) {
-      const timeoutId = setTimeout(fetchInitialData, Timeout.timeout1Sec);
-      return () => clearTimeout(timeoutId);
-    } else {
-      stopMainLoading();
-    }
-  }, [isFocused, netInfo?.isConnected]);
-
-  useEffect(() => {
-    setUserStatus(getStatusNameById(status));
-  }, [status]);
 
   const navigateMyAccount = () => {
     if (checkSetStatus()) {
