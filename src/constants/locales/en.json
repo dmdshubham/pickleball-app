@@ -1492,7 +1492,7 @@
     "locationSavedp1": "Would you like to add more detail information?",
     "locationSavedp2": "You can always edit details later.",
     "locationAlertTitle": "Location Saved! ",
-    "validFutureDate": "Please select a valid date. The date must be today or a future date within one year.",
+    "validFutureDate": "Please select a valid date. The date must be today or a future date within three months.",
     "invalidDate": "Please select a valid date.",
     "minimumPlayersRequired": "Minimum 4 players required",
     "removePlayer": "Remove a Player",

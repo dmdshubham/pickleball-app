@@ -85,6 +85,7 @@ import {
   convertTimezoneToUTCTime,
   isDateFuture,
   isDateValid,
+  isDateWithin3Months,
 } from '@utils/commonUtils';
 import globalStyles from '@styles/globalStyles';
 import { isiOS } from '@constants/platform';
@@ -382,6 +383,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         Durations.Intermidiate,
         ToastEnumType.modal,
       );
+    } else if (!isDateWithin3Months(selectedDate)) {
+      return ShowGlobalToast(
+        'Alert.validFutureDate',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     } else if (!isPrivet && (!location?.court_name && customAddress?.length === CountInt.count0)) {
       return ShowGlobalToast(
         'Labels.toast.scheduledPickupGamesLocationRequire',
@@ -644,21 +652,22 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
 
   const onChangeDate = (date: string) => {
     setSelectedDate(date);
-    if (!isDateFuture(date)) {
-      return ShowGlobalToast(
-        'Alert.validFutureDate',
-        ToastEnumType.error,
-        Durations.Intermidiate,
-        ToastEnumType.modal,
-      );
-    } else if (!isDateValid(date)) {
-      return ShowGlobalToast(
-        'Alert.invalidDate',
-        ToastEnumType.error,
-        Durations.Intermidiate,
-        ToastEnumType.modal,
-      );
-    }
+    // TODO : we have remove alert popup at select and by default first time for now.
+    // if (!isDateFuture(date)) {
+    //   return ShowGlobalToast(
+    //     'Alert.validFutureDate',
+    //     ToastEnumType.error,
+    //     Durations.Intermidiate,
+    //     ToastEnumType.modal,
+    //   );
+    // } else if (!isDateValid(date)) {
+    //   return ShowGlobalToast(
+    //     'Alert.invalidDate',
+    //     ToastEnumType.error,
+    //     Durations.Intermidiate,
+    //     ToastEnumType.modal,
+    //   );
+    // }
   };
 
   return (
