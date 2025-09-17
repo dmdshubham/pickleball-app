@@ -652,7 +652,7 @@ const YourProfile = () => {
                     value={states}
                     setValue={val => {
                       setStateError('');
-                      setStates(`${val}`);
+                      setStates(val);
                     }}
                     placeholder={t('Labels.scramble.select')}
                     dropDownStyle={styles.dropDownStyle}
