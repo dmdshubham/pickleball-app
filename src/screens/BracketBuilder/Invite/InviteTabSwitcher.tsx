@@ -11,6 +11,8 @@ import { RootState } from '@redux/store';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { resetData } from './reducers/inviteMembersSlice';
 import FrequentPlayers from './FrequentPlayers';
+import { getGetInvitedList } from './ManageInvites/hooks/getGetInvitedList';
+import { getGetGroupsList } from './ManageInvites/hooks/getGetGroupsList';
 
 export interface InviteTabSwitcherProps {
   selectedTab: string;
@@ -27,6 +29,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
   gameDayId,
   tierId,
 }) => {
+  const PAGE_LIMIT = CountInt.count60;
   const dispatch = useDispatch();
   const [isChanged, setIsChanged] = useState<boolean>(false);
   const { data } = useSelector(
@@ -37,6 +40,10 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
     loading,
     error,
   } = useSelector((state: RootState) => state?.reducer?.inviteMembersSlice);
+
+  const { loadInvited } = getGetInvitedList();
+  const { loadGroups } = getGetGroupsList();
+
   useEffect(() => {
     const params = {
       tierId: tierId,
@@ -52,6 +59,14 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
       );
       dispatch(resetData());
       setIsChanged(false);
+      const params = {
+        page: CountInt.count1,
+        limit: PAGE_LIMIT,
+        id: tierId,
+        gameId: gameId,
+      };
+      loadInvited(params);
+      loadGroups(params);
     }
     if (error) {
       setIsChanged(false);

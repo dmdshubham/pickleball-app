@@ -91,7 +91,7 @@ const InviteSelected: React.FC<InviteProps> = ({
     //   clearInvitedData();
     //   clearGroupsData();
     // };
-  }, [isFocused, inviteListUpdatedData]);
+  }, [tierId, gameId]);
 
   const dispatch = useDispatch();
   const handleCheckBoxToggle = (item: { id?: string; uuid?: string }) => {
