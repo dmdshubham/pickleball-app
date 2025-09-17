@@ -17,8 +17,10 @@ import {
   FontSizes,
   MapRadius,
   Opacity,
+  PAYWALL_OFFERINGS,
   PointValue,
   Spacing,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
@@ -48,6 +50,12 @@ import { fetchCombineCourts } from '@redux/reducers/courtsSlice';
 import { useLocation } from '@hooks/useLocation';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { validationDataLocations } from '../../../models/combinedCourtsModel';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import * as screens from '@constants/screens';
+import { usePaywall } from '@hooks/usePaywall';
+import { useFetchCourts } from '@redux/hooks/useFetchCourts';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const AddCourt = ({
   handleClose,
@@ -92,6 +100,40 @@ const AddCourt = ({
   const [isFocused, setIsFocused] = useState(false);
   const willing_to_travel_miles =
     userData?.willing_to_travel_miles ?? MapRadius;
+
+  const userProps = useUserTrackingProps();
+
+  const { checkAlreadyCreatedCourt, isCourtCountChecking } = useFetchCourts();
+
+  const hasUnlimitedAccess =
+    !!userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.GAME_MAKER_ADMIN;
+
+  const { triggerPaywall, isSubscribed } = usePaywall();
+
+  const handleNavigationToAddCourt = () => {
+    handleClose ? handleClose() : null;
+    navigate(ADD_COURT_NAVIGATOR, {
+      screen: ADD_NEW_COURT,
+      params: { routeFrom: routeFromName },
+    });
+  };
+
+  const openPaywall = useCallback(async () => {
+    const didSubscribe = await triggerPaywall({
+      offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
+      onAlreadySubscribed: () => {
+        handleNavigationToAddCourt();
+      },
+      onClose: () => {
+        // logicwhen the user closes the paywall
+      },
+    });
+
+    if (didSubscribe) {
+      handleNavigationToAddCourt();
+    }
+  }, [triggerPaywall, handleNavigationToAddCourt]);
 
   useEffect(() => {
     setLocation({
@@ -216,14 +258,25 @@ const AddCourt = ({
     onSaveCourts(selectedCourts);
   }, [selectedCourts, onSaveCourts]);
 
-  const addCourtPress = () => {
+  const addCourtPress = async () => {
     if (isGuestLogin) {
       setShowSignupModal(true);
     } else {
-      handleClose ? handleClose() : null;
-      navigate(ADD_COURT_NAVIGATOR, {
-        screen: ADD_NEW_COURT,
-        params: { routeFrom: routeFromName },
+      const courtCount = await checkAlreadyCreatedCourt();
+      if (hasUnlimitedAccess || isSubscribed) {
+        handleNavigationToAddCourt();
+      } else if (
+        courtCount?.owned_courts_count >= CountInt.count1 &&
+        !isSubscribed
+      ) {
+        setTimeout(() => {
+          openPaywall();
+        }, Timeout.timeout100);
+      } else {
+        handleNavigationToAddCourt();
+      }
+      amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
+        screenName: screens.EXPLORE_FEED,
       });
     }
   };
