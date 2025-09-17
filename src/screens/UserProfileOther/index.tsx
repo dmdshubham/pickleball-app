@@ -309,7 +309,9 @@ const UserProfileOther = ({}) => {
       ShowGlobalSignUpModal();
       return;
     }
-    if (!userData) return;
+    if (!userData) {
+      return;
+    }
     if (!userData?.is_friend) {
       if (isBlocked) {
         ShowGlobalToast(
@@ -717,7 +719,7 @@ const UserProfileOther = ({}) => {
           setSheetVisible={setShareModal}
           link={shareUrl}
           shareMessage={`${t('ShareTexts.otherUserProfileShare', { userName: userName, profileName: getUserFullName() })}`}
-          title={Labels.contacts.shareYourProfile}
+          title={'Labels.contacts.shareUserProfile'}
           onCloseShare={onCloseShare}
         />
         <ReportSuccessModal
