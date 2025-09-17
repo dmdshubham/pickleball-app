@@ -699,7 +699,7 @@
       "sentRequestOn": "You sent a friend request on",
       "receivedRequest": "You’ve received a friend request",
       "friendSince": "Friends since",
-      "blockedAccountDesc": "Anywhere you can search for a player in PBGO blocked accounts will not be able to search for you. In addition their accounts will not show when you search.",
+      "blockedAccountDesc": "Anywhere you can search for a player in Game Maker blocked accounts will not be able to search for you. In addition their accounts will not show when you search.",
       "userWillUnfriended": "Blocking will also remove them from your friends list",
       "managedCourt": "Managed Clubs & Courts",
       "subscriptionScreen": {
@@ -951,7 +951,7 @@
       "groupDelete": "Are you sure you want to delete this group?",
       "groupDeleted": "group deleted successfully.",
       "inviteManually": "user invited successfully.",
-      "inviteContactsManually": "contacts invited successfully.",
+      "inviteContactsManually": "Contacts invited successfully.",
       "selectContactsToInvite": "Select contacts to invite"
     },
     "contacts": {
@@ -1090,10 +1090,10 @@
       "gameInfoText": "Event details appear below your invitation. Information added here will not show on the actual invitation.",
       "editTierInfo": "Select the number of hours and minutes before game time starts that Tier {{tierId}} players get an invite. Tier {{tierId}} players will only get an automated invitation if there are open spots in the Playing list.",
       "showOnlyHostedGames": "Show Only Hosted Games",
-      "selectLocationDesc":"Search and select from one of the locations in our system. Can’t find what you’re looking for, click “Enter Custom Location” above.",
-      "customLocationDesc":"Don’t want to use the locations in our system. You can enter a custom address or the name of your location such as “My House”.",
-      "searchLocation":"Search a location",
-      "customLocation":"Custom Location"
+      "selectLocationDesc": "Search and select from one of the locations in our system. Can’t find what you’re looking for, click “Enter Custom Location” above.",
+      "customLocationDesc": "Don’t want to use the locations in our system. You can enter a custom address or the name of your location such as “My House”.",
+      "searchLocation": "Search a location",
+      "customLocation": "Custom Location"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
