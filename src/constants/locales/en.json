@@ -1299,7 +1299,8 @@
       "theOrganizerIs": "The organizer is: {{organizerName}}.",
       "optedOut": "Opted out",
       "cannotSubstitutePlayer": "This player is already playing in the match and cannot be substituted.",
-      "noResultsFound": "No results found"
+      "noResultsFound": "No results found",
+      "done": "Done"
     },
     "toast": {
       "success": "Success",
