@@ -149,6 +149,7 @@ const EditableScoreCard = React.forwardRef(
       showByePlayers,
       byePlayersData,
       teamOneScoreAutoFocus,
+      isMatchComplete,
     }: EditableScoreCardProp,
     ref,
   ) => {
@@ -406,7 +407,9 @@ const EditableScoreCard = React.forwardRef(
                 isVisible={showOptions}
                 onClickMenuItem={id => onClickMenuItem(id)}
                 listFooterComponent={
-                  isGameCancelled ? null : listFooterComponent
+                  isGameCancelled || isMatchComplete
+                    ? null
+                    : listFooterComponent
                 }
                 showItemSeparator={false}
               />

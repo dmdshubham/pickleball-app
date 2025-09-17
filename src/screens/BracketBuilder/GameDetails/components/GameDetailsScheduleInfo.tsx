@@ -422,6 +422,13 @@ const GameDetailsScheduleInfo = ({
                     ref={ref => {
                       swipeableRef.current[index] = ref as Swipeable;
                     }}
+                    enabled={
+                      !currentGameDayInfo?.user_status ||
+                      currentGameDayInfo?.user_status ===
+                        BracketBuilderEnum.PENDING
+                        ? false
+                        : true
+                    }
                     friction={CountInt.count2}
                     enableTrackpadTwoFingerGesture
                     renderLeftActions={undefined}
@@ -540,6 +547,13 @@ const GameDetailsScheduleInfo = ({
                         )}
                       </TouchableOpacity>
                       <TouchableOpacity
+                        disabled={
+                          !currentGameDayInfo?.user_status ||
+                          currentGameDayInfo?.user_status ===
+                            BracketBuilderEnum.PENDING
+                            ? true
+                            : false
+                        }
                         onPress={() => openRightSwipe(index)}
                         style={styles.threeDotsIconStyle}
                         activeOpacity={Opacity.opacity6}>

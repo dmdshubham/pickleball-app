@@ -1118,13 +1118,7 @@ const GameDetails = () => {
                 </View>
                 <GameDetailsScheduleInfo
                   gameDetails={pickupGameInfo}
-                  disabled={
-                    (routeFrom === BracketBuilderEnum.InviteCard &&
-                      currentGameDay?.user_status ===
-                      BracketBuilderEnum.PENDING) ||
-                    (!pickupGameInfo?.set_private &&
-                      !currentGameDay?.user_status)
-                  }
+                  disabled={!currentGameDay?.user_status}
                   organizerInfo={pickupGameData?.organizer}
                   playerCountInfo={gamePlayerStatusCount}
                   playerListInfo={gamePlayerListInfo}

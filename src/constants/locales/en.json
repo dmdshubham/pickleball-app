@@ -1358,7 +1358,8 @@
       "statusUpdateSuccess": "Status changed successfully.",
       "shareGameMessage": "{{userName}} shared a Game Maker pickup game with you. Don’t miss it!",
       "inviteGameMessage": "{{userName}} is sending you a Game Maker invitation to a pickup game.",
-      "youAreNotInvited": "This is a private game and you haven’t been invited."
+      "youAreNotInvited": "This is a private game and you haven’t been invited.",
+      "enterScoreGameDayComplete": "Score updates are locked. Only the organiser can update scores after the game day is completed."
     },
     "notification": {
       "notificationSettings": "Notification settings",
