@@ -595,6 +595,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
           onAlreadySubscribed: () => {
             setRepeatValue(val);
+            setTimeout(() => {
+              scrollViewRef.current?.scrollToEnd({ animated: true });
+            }, Timeout.timeout200);
           },
           onClose: () => {
             setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
@@ -978,7 +981,12 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                 <CustomeDropDown
                   data={scrambleEndRepeatDummyData}
                   value={repeatEndValue}
-                  setValue={val => setRepeatEndValue(val)}
+                  setValue={val => {
+                    setRepeatEndValue(val),
+                      setTimeout(() => {
+                        scrollViewRef.current?.scrollToEnd({ animated: true });
+                      }, Timeout.timeout200);
+                  }}
                   placeholder={t('Labels.scramble.select')}
                   dropDownStyle={[
                     styles.dropDownStyle,
