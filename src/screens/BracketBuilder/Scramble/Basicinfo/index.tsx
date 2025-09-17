@@ -608,37 +608,38 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
 
   const selectPlayerFun = async (val: string) => {
     setMaxPlayer(val);
-    if (isSubscribed) {
-      return;
-    }
-    // Admins can go up to 24
-    if (userData?.role_permissions?.GAME_MAKER_ADMIN) {
-      if (parseInt(val) > CountInt.count24) {
-        await triggerPaywall({
-          offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-          onAlreadySubscribed: () => {
-            setMaxPlayer(val);
-          },
-          onClose: () => {
-            setMaxPlayer(CountString.count24);
-          },
-        });
-      }
-      return;
-    } else {
-      // Regular non-subscribed users can only go up to 6
-      if (parseInt(val) > CountInt.count6) {
-        await triggerPaywall({
-          offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-          onAlreadySubscribed: () => {
-            setMaxPlayer(val);
-          },
-          onClose: () => {
-            setMaxPlayer(CountString.count6);
-          },
-        });
-      }
-    }
+    // TODO : Remove maxplayer paywall logic for now
+    // if (isSubscribed) {
+    //   return;
+    // }
+    // // Admins can go up to 24
+    // if (userData?.role_permissions?.GAME_MAKER_ADMIN) {
+    //   if (parseInt(val) > CountInt.count24) {
+    //     await triggerPaywall({
+    //       offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+    //       onAlreadySubscribed: () => {
+    //         setMaxPlayer(val);
+    //       },
+    //       onClose: () => {
+    //         setMaxPlayer(CountString.count24);
+    //       },
+    //     });
+    //   }
+    //   return;
+    // } else {
+    //   // Regular non-subscribed users can only go up to 6
+    //   if (parseInt(val) > CountInt.count6) {
+    //     await triggerPaywall({
+    //       offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
+    //       onAlreadySubscribed: () => {
+    //         setMaxPlayer(val);
+    //       },
+    //       onClose: () => {
+    //         setMaxPlayer(CountString.count6);
+    //       },
+    //     });
+    //   }
+    // }
   };
 
   const onChangeDate = (date: string) => {
