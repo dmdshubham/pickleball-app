@@ -1397,6 +1397,21 @@ export const isDateFuture = (date: string) => {
   }
 };
 
+export const isDateWithin3Months = (date: string) => {
+  const selectedDate = new Date(date);
+  const today = new Date();
+  const threeMonthsLater = new Date();
+
+  // Reset time to midnight UTC
+  selectedDate.setUTCHours(0, 0, 0, 0);
+  today.setUTCHours(0, 0, 0, 0);
+  threeMonthsLater.setMonth(today.getUTCMonth() + 3);
+  threeMonthsLater.setUTCHours(0, 0, 0, 0);
+
+  return selectedDate >= today && selectedDate <= threeMonthsLater;
+};
+
+
 export const convertUTCtoTimezone = (timezone: any, time: string) => {
   const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
   const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} | ${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
