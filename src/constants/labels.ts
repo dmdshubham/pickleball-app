@@ -542,7 +542,7 @@ export const Labels = {
     organizer: 'Organizer',
     unblock: 'Unblock',
     blockedAccountDesc:
-      'Anywhere you can search for a player in PBGO blocked accounts will not be able to search for you. In addition their accounts will not show when you search.',
+      'Anywhere you can search for a player in Game Maker blocked accounts will not be able to search for you. In addition their accounts will not show when you search.',
     userWillUnfriended: 'Blocking will also remove them from your friends list',
     tellUsAboutYourSelf: 'Tell us more about yourself...',
     gender: 'Gender',
@@ -772,8 +772,8 @@ export const Labels = {
     noBlockedListFound: 'Nobody is being blocked at this time',
     blockedAccounts: 'Blocked Accounts',
     allowFullAccess: 'Allow Full Access',
-    youMayHaveAllowedAccessToOnlyAFewContacts: 'You may have allowed access to only a few contacts'
-    
+    youMayHaveAllowedAccessToOnlyAFewContacts:
+      'You may have allowed access to only a few contacts',
   },
   scramble: {
     scrambleTitle: 'Scramble',

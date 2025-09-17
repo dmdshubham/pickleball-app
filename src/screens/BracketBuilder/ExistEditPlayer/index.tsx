@@ -95,6 +95,11 @@ const ExistEditPlayer = () => {
       );
     };
 
+    if (!isEditable) {
+      handleContinue(status);
+      return;
+    }
+
     switch (true) {
       case firstName?.trim() === '':
         setFirstNameError('InputFieldError.EMPTY_NAME');
