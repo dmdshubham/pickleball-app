@@ -699,7 +699,7 @@
       "sentRequestOn": "You sent a friend request on",
       "receivedRequest": "You’ve received a friend request",
       "friendSince": "Friends since",
-      "blockedAccountDesc": "Anywhere you can search for a player in PBGO blocked accounts will not be able to search for you. In addition their accounts will not show when you search.",
+      "blockedAccountDesc": "Anywhere you can search for a player in Game Maker blocked accounts will not be able to search for you. In addition their accounts will not show when you search.",
       "userWillUnfriended": "Blocking will also remove them from your friends list",
       "managedCourt": "Managed Clubs & Courts",
       "subscriptionScreen": {
@@ -951,7 +951,7 @@
       "groupDelete": "Are you sure you want to delete this group?",
       "groupDeleted": "group deleted successfully.",
       "inviteManually": "user invited successfully.",
-      "inviteContactsManually": "contacts invited successfully.",
+      "inviteContactsManually": "Contacts invited successfully.",
       "selectContactsToInvite": "Select contacts to invite"
     },
     "contacts": {
