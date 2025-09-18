@@ -35,7 +35,7 @@ import notifee, { EventType } from '@notifee/react-native';
 import { AppState } from 'react-native';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import { getDeviceFingerprint } from '@utils/deepLinking';
-import ReactNativeReferrer from 'react-native-referrer';
+import { v4 as uuidv4 } from 'uuid';
 
 const RootStack = createStackNavigator();
 
@@ -50,32 +50,34 @@ const RootNavigator = () => {
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
 
-
-    // Background events (tap/dismiss)
-notifee.onBackgroundEvent(async ({ type, detail }) => {
-  if (type === EventType.PRESS && detail.notification?.data) {
-    handleNavigationFromData(detail.notification.data);
-  }
-});
+  // Background events (tap/dismiss)
+  notifee.onBackgroundEvent(async ({ type, detail }) => {
+    if (type === EventType.PRESS && detail.notification?.data) {
+      handleNavigationFromData(detail.notification.data);
+    }
+  });
 
   useEffect(() => {
     if (isiOS) {
       PushNotificationIOS.getInitialNotification().then(onNotificationIOS);
-      PushNotificationIOS.addEventListener('localNotification', onNotificationIOS);
+      PushNotificationIOS.addEventListener(
+        'localNotification',
+        onNotificationIOS,
+      );
       return () => {
         PushNotificationIOS.removeEventListener('localNotification');
       };
     }
   }, []);
 
-  const onNotificationIOS = (notification) => {
+  const onNotificationIOS = notification => {
     const data = notification?.getData();
     if (data && data.userInteraction === 1 && Boolean(data.sendbird)) {
       handleNotificationIosTap(data.sendbird.channel.channel_url);
     }
   };
 
-  const handleNotificationIosTap = (channelUrl) => {
+  const handleNotificationIosTap = channelUrl => {
     if (channelUrl) {
       navigate(GROUP_CHANNEL, { channelUrl: channelUrl });
     }
@@ -96,9 +98,8 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
         identifier = fingerprint;
         endpoint = `v2/deep_link/fingerprint/${identifier}`;
       } else if (isAndroid) {
-        const referrerString = await ReactNativeReferrer.getReferrer();
-        const params = new URLSearchParams(referrerString);
-        const linkingToken = params.get('linking_token');
+        const linkingToken = uuidv4();
+
         if (linkingToken) {
           identifier = linkingToken;
           endpoint = `v2/deep_link/token/${identifier}`;
