@@ -9,12 +9,13 @@
   ],
   "compilerOptions": {
     "target": "ES6",
+    "lib": ["ESNext", "DOM"],
     "module": "commonjs",
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["jest", "react-native"],
+    "types": ["jest", "react-native", "node"],
     "baseUrl": "./src",
     "paths": {
       "@components/*": ["components/*"],
