@@ -1,4 +1,4 @@
-package com.gamemaker
+package com.pickleballgamemaker
 
 import android.content.Intent
 import android.os.Bundle
