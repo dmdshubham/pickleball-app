@@ -9,6 +9,7 @@ import {
   MapRadius,
   PointValue,
   Timeout,
+  UnitOfTime,
 } from '../../../constants/common';
 import { ArrowRight } from '@assets/images';
 import CustomMap from '@components/CustomMap';
@@ -165,7 +166,7 @@ const GameFeed = () => {
     const params = {
       page: pageNum,
       limit: CountInt.count10,
-      date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      date: moment(dateForm).startOf(UnitOfTime.day).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
       lat: selectedLocation?.latitude || location?.latitude,
       long: selectedLocation?.longitude || location?.longitude,
       filterParam: filterParams,
