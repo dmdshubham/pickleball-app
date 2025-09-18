@@ -795,6 +795,7 @@ export enum SliceNames {
   getUnreadNotification = 'getUnreadNotification',
   readAllNotification = 'readAllNotification',
   deleteAllNotification = 'deleteAllNotification',
+  putReplaceGameInvite = 'putReplaceGameInvite',
 }
 
 export enum GameType {
