@@ -89,6 +89,14 @@ const MyScheduleScreen = () => {
   const EventTourneyStyles = createStylesEvents(theme);
   const [headerHeight, setHeaderHeight] = useState(COUNT_ZERO);
 
+  const [hasScrolledState, setHasScrolledState] = useState(false);
+
+  // Whenever you set hasScrolled.current, also update state:
+  const updateHasScrolled = (value: boolean) => {
+    hasScrolled.current = value;
+    setHasScrolledState(value);
+  };
+
   useFocusEffect(
     useCallback(() => {
       isMounted.current = true;
@@ -96,7 +104,7 @@ const MyScheduleScreen = () => {
         isDetailsOpen.current = false;
       }
       if (hasScrolled.current) {
-        hasScrolled.current = false;
+        updateHasScrolled(false);
       }
       if (!isDetailsOpen.current && !hasScrolled.current) {
         loadMore();
@@ -105,7 +113,7 @@ const MyScheduleScreen = () => {
         isMounted.current = false;
         if (hasScrolled.current && !isDetailsOpen.current) {
           clearScheduleData();
-          hasScrolled.current = false;
+          updateHasScrolled(false);
           setHeaderHeight(COUNT_ZERO);
         }
       };
@@ -145,18 +153,32 @@ const MyScheduleScreen = () => {
     }
   };
 
-  const showLoaderToLoad = () =>
-    loading && data?.length > COUNT_ZERO ? (
-      <ActivityIndicator size={LoaderSize.Large} color={theme.colors.primary} />
-    ) : (
+  const showLoaderToLoad = () => {
+    const isDisabled = !hasScrolledState || loading;
+
+    if (loading && data?.length > COUNT_ZERO) {
+      return (
+        <ActivityIndicator
+          size={LoaderSize.Large}
+          color={theme.colors.primary}
+        />
+      );
+    }
+
+    return (
       <TouchableOpacity
+        disabled={isDisabled}
+        style={{ opacity: isDisabled ? 0.5 : 1 }}
         onPress={() => {
+          if (isDisabled) {
+            return;
+          }
           if (isGuestLogin) {
             setShowGuestModal(true);
             return;
           }
           clearScheduleData();
-          hasScrolled.current = false;
+          updateHasScrolled(false); // reset when refreshing
           isDetailsOpen.current = false;
           setHeaderHeight(COUNT_ZERO);
           setTimeout(
@@ -170,12 +192,13 @@ const MyScheduleScreen = () => {
           );
         }}>
         <RefreshIcon
-          color={theme.colors.primary}
+          color={isDisabled ? theme.colors.dimGray : theme.colors.primary}
           height={CountInt.count24}
           width={CountInt.count24}
         />
       </TouchableOpacity>
     );
+  };
 
   const sections = useMemo(() => {
     return data?.map(section => ({
@@ -240,7 +263,7 @@ const MyScheduleScreen = () => {
       ) {
         scrollToTarget(targetSectionIndex, targetItemIndex);
       } else {
-        hasScrolled.current = true;
+        updateHasScrolled(true);
       }
     }
   };
@@ -339,7 +362,7 @@ const MyScheduleScreen = () => {
           viewOffset: headerHeight || COUNT_ZERO,
         });
       }
-      hasScrolled.current = true;
+      updateHasScrolled(true);
     }, Timeout.timeoutHalfSec);
   };
 
