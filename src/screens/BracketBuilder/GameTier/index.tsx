@@ -26,7 +26,6 @@ import { FlatList } from 'react-native-gesture-handler';
 import { convertSeconds } from '@utils/commonUtils';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
-import { CommonActions } from '@react-navigation/native';
 import { intiveTier1 } from './reducers/intiveTierSlice';
 
 const GameTier = ({ route }) => {
@@ -42,6 +41,9 @@ const GameTier = ({ route }) => {
   const { pickupGameData, getPickupGameData } = useGetPickupGameDetails();
   useEffect(() => {
     getPickupGameData(route?.params?.gameId);
+    return () => {
+      dispatch(intiveTier1(route?.params?.gameId));
+    };
   }, [isFocused]);
 
   useEffect(() => {
