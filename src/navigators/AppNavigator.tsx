@@ -83,6 +83,9 @@ import OrganizePlaySetting from '@screens/BracketBuilder/OrganizePlaySetting';
 import ExistEditPlayer from '@screens/BracketBuilder/ExistEditPlayer';
 import SearchUserForBlock from '@screens/BlockedAccounts/SearchUserForBlock';
 import CourtGroupChannelMember from '@screens/Chats/CourtGroupChannelMember';
+import NewsTab from '@screens/HomeFeed/NewsTab';
+import EventsTourney from '@screens/EventsTourney';
+import DealsTab from '@screens/HomeFeed/DealsTab';
 
 const AppStack = createStackNavigator();
 
@@ -304,6 +307,12 @@ const AppNavigator = () => {
       />
       <AppStack.Screen name={screens.MY_GROUPS} component={MyGroupNavigator} />
       <AppStack.Screen name={screens.NOTIFICATIONS} component={Notifications} />
+      <AppStack.Screen name={screens.NEWS_TAB} component={NewsTab} />
+      <AppStack.Screen name={screens.DEALS_TAB} component={DealsTab} />
+      <AppStack.Screen
+        name={screens.EVENTS_TOURNEY}
+        component={EventsTourney}
+      />
       <AppStack.Screen
         name={screens.NOTIFICATIONS_SETTINGS}
         component={NotificationsSettings}

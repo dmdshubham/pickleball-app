@@ -301,6 +301,7 @@ export const checkValidField = ({
   updateUserDetails,
   address1,
   setAddress1Error,
+  age,
 }: ValidationProps) => {
   const completeAllFields = () => {
     ShowGlobalToast(
@@ -399,7 +400,8 @@ export const checkValidField = ({
       address1.trim() === '',
       setAddress1Error,
       'InputFieldError.EMPTY_ADDRESS1_ERROR',
-    )
+    ) ||
+    checkField(age < 17, setBirthdateError, 'Labels.common.ageValidation')
   ) {
     return;
   }
@@ -506,10 +508,12 @@ export function timeAgoShort(seconds: number) {
   if (minutes < 60) {
     return `${minutes}m`;
   }
-  if (minutes < 1440) {  // 60*24
+  if (minutes < 1440) {
+    // 60*24
     return `${Math.floor(minutes / 60)}h`;
   }
-  if (minutes < 10080) {  // 60*24*7
+  if (minutes < 10080) {
+    // 60*24*7
     return `${Math.floor(minutes / 1440)}d`;
   }
   if (minutes < 43800) {
@@ -1396,6 +1400,21 @@ export const isDateFuture = (date: string) => {
     return true;
   }
 };
+
+export const isDateWithin3Months = (date: string) => {
+  const selectedDate = new Date(date);
+  const today = new Date();
+  const threeMonthsLater = new Date();
+
+  // Reset time to midnight UTC
+  selectedDate.setUTCHours(0, 0, 0, 0);
+  today.setUTCHours(0, 0, 0, 0);
+  threeMonthsLater.setMonth(today.getUTCMonth() + 3);
+  threeMonthsLater.setUTCHours(0, 0, 0, 0);
+
+  return selectedDate >= today && selectedDate <= threeMonthsLater;
+};
+
 
 export const convertUTCtoTimezone = (timezone: any, time: string) => {
   const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);

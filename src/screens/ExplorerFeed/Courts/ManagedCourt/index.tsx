@@ -103,8 +103,6 @@ const ManageCourt = () => {
   }, [currentSearchText, courtsData]);
 
   const addCourtPress = async () => {
-    handleNavigationToAddCourt();
-    return;
     const courtCount = await checkAlreadyCreatedCourt();
     if (hasUnlimitedAccess || isSubscribed) {
       handleNavigationToAddCourt();

@@ -100,8 +100,8 @@ export const createGameCardStyles = (
       paddingHorizontal: Spacing.medium4,
       flexDirection: FlexDirection.row,
       paddingVertical: Spacing.small4,
-      borderBottomLeftRadius: Spacing.medium4,
-      borderBottomRightRadius: Spacing.medium4,
+      borderBottomLeftRadius: BorderRadius.medium3,
+      borderBottomRightRadius: BorderRadius.medium3,
       alignItems: Alignment.center,
     },
     inviterUserWrapper: {

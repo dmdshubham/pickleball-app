@@ -746,6 +746,7 @@ const GameDetails = () => {
     } else if (value == BracketFormatEnum.DELETE) {
       setShowDeleteAlert(true);
     } else if (value == BracketFormatEnum.EDIT) {
+      setCurrentGameDay(null)
       push(screens.SCRAMBLE_BASIC_INFO, {
         isEdit: true,
         gameId: gameId,
@@ -1118,13 +1119,7 @@ const GameDetails = () => {
                 </View>
                 <GameDetailsScheduleInfo
                   gameDetails={pickupGameInfo}
-                  disabled={
-                    (routeFrom === BracketBuilderEnum.InviteCard &&
-                      currentGameDay?.user_status ===
-                      BracketBuilderEnum.PENDING) ||
-                    (!pickupGameInfo?.set_private &&
-                      !currentGameDay?.user_status)
-                  }
+                  disabled={!currentGameDay?.user_status}
                   organizerInfo={pickupGameData?.organizer}
                   playerCountInfo={gamePlayerStatusCount}
                   playerListInfo={gamePlayerListInfo}

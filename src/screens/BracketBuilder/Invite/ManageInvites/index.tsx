@@ -138,7 +138,8 @@ const ManageInvites = () => {
   };
   const handleAddPlayer = () => {
     push(screens.BRACKET_INVITE_PLAYERS, {
-      initialTab: CountInt.count3,
+      initialTab:
+        totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
       heading: heading,
       tierId: tierId,
       gameId: route?.params?.gameId,

@@ -277,7 +277,7 @@ export const ExploreGameLink = `https://${envDomen}/exploreGame`; // For deleted
 export const fullGameInviteLink = `https://${envDomen}/fullGameInvite/`;
 export const SignupSuccessLink = `https://${envDomen}/login`;
 
-const workingUrl = `https://pbgmio.dev?destination_url=https:/pickleball.com/gameShare/game_id=&86853779-cf75-4c3a-b8ba-ff93ba549c71&game_day_id=172ec951-cc37-47f8-a2ee-fedcd902f5b2&invited_by=d1a4e801-9ca8-4ed7-b650-839b40c8895c`
+const workingUrl = `https://pbgmio.dev?destination_url=https:/pickleball.com/gameShare/game_id=&86853779-cf75-4c3a-b8ba-ff93ba549c71&game_day_id=172ec951-cc37-47f8-a2ee-fedcd902f5b2&invited_by=d1a4e801-9ca8-4ed7-b650-839b40c8895c`;
 const tinyUrl = `https://pkldev.net/17oVtu`;
 
 export const CourtInfo = {
@@ -1791,32 +1791,32 @@ export const filterClubOrCourtData = [
 export const filterCourtNumber = [
   {
     id: 2,
-    name: '+2',
+    name: '2+',
     isChecked: false,
   },
   {
     id: 4,
-    name: '+4',
+    name: '4+',
     isChecked: false,
   },
   {
     id: 6,
-    name: '+6',
+    name: '6+',
     isChecked: false,
   },
   {
     id: 8,
-    name: '+8',
+    name: '8+',
     isChecked: false,
   },
   {
     id: 10,
-    name: '+10',
+    name: '10+',
     isChecked: false,
   },
   {
     id: 12,
-    name: '+12',
+    name: '12+',
     isChecked: false,
   },
 ];
@@ -2032,7 +2032,11 @@ export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
 
 export const tabsForCourtInfo = [
   { id: CourtDetailTabsEnum.details, label: 'Details', icon: <CourtDetail /> },
-  { id: CourtDetailTabsEnum.schedule, label: 'Schedule', icon: <CourtSchedule /> },
+  {
+    id: CourtDetailTabsEnum.schedule,
+    label: 'Schedule',
+    icon: <CourtSchedule />,
+  },
   { id: CourtDetailTabsEnum.chat, label: 'Chat', icon: <CourtChat /> },
 ];
 
@@ -2426,7 +2430,7 @@ export const gameInviteTabs = [
   { id: 6, label: 'Private Groups', route: 'Private Groups' },
 ];
 
-// This is for hours 1 - 72 
+// This is for hours 1 - 72
 export const hoursData = Array.from({ length: 72 }, (_, i) => {
   const hour = i + 1;
   return {
@@ -2435,8 +2439,8 @@ export const hoursData = Array.from({ length: 72 }, (_, i) => {
   };
 });
 
-// This is for hours 0 - 72 
-export const threeDayHoursDropdown = Array.from({ length: 73 }, (_, i) => { 
+// This is for hours 0 - 72
+export const threeDayHoursDropdown = Array.from({ length: 73 }, (_, i) => {
   const hour = i;
   return {
     label: `${hour} hours`,

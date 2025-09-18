@@ -216,10 +216,9 @@ const InviteFriendsGroupContact = () => {
               content={ScreenTitle}
             />
             <TouchableOpacity onPress={() => goBack()}>
-              <CrossIcon
-                height={Height.height24}
-                width={Width.width24}
-                color={theme.colors.text}
+              <Text
+                style={styles.addPlayerText}
+                content={'Labels.brackets.done'}
               />
             </TouchableOpacity>
           </View>

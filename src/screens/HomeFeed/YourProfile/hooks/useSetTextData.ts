@@ -118,6 +118,9 @@ export const useSetTextData = () => {
   const [isTermAndConditionShow, setIsTermAndConditionShow] = useState<boolean>(
     userData?.send_text_alerts ?? false,
   );
+
+  const [isTermAndConditionShow2, setIsTermAndConditionShow2] =
+    useState<boolean>(userData?.unsubscribe_emarketing_pickleball_sms ?? false);
   const [promotionEmail, setPromotionEmail] = useState<boolean>(
     !(userData?.unsubscribe_emarketing_pickleball ?? true),
   );
@@ -220,10 +223,7 @@ export const useSetTextData = () => {
   useEffect(() => {
     setStates(
       allState?.states
-        ? {
-            label: allState?.states[0]?.title ?? allState?.states[0],
-            value: allState?.states[0]?.title ?? allState?.states[0],
-          }
+        ? (allState?.states[0]?.title ?? allState?.states[0])
         : '',
     );
     const setAllState = () => {
@@ -354,6 +354,8 @@ export const useSetTextData = () => {
     setIsLastNameShow,
     isTermAndConditionShow,
     setIsTermAndConditionShow,
+    isTermAndConditionShow2,
+    setIsTermAndConditionShow2,
     promotionEmail,
     setPromotionEmail,
     partnerEmail,

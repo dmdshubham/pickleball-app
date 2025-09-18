@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { createStyles } from './styles';
-import DatePicker from '@components/DatePicker';
 import Text from '@components/Text';
 import { AddBirthdayProps } from './types';
 import CheckYello from '@assets/images/checkYellow';

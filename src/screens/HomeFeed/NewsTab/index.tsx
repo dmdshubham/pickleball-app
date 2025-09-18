@@ -8,12 +8,18 @@ import NewsList from '../NewsList';
 import NoDataComponent from '@components/NoDataComponent';
 import { NoNewsIcon } from '@assets/images';
 import { CountInt, Timeout } from '@constants/common';
+import Header from '@components/Header';
+import { goBack } from '@utils/navUtils';
+import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
-const NewsTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
+const NewsTab = ({ isRefreshing }: { isRefreshing?: boolean }) => {
   const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const [pageNum, setPageNum] = useState<number>(1);
   const { hasPermission } = useLocationPermission();
+  const { theme } = useTheme();
+  const EventTourneyStyles = createStylesEvent(theme);
 
   useEffect(() => {
     fetchHomeFeedNews(CountInt.count1);
@@ -47,27 +53,39 @@ const NewsTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   };
 
   return (
-    <View style={globalStyles.flexGrow}>
-      {loading && !isRefreshing && !isLoadingMore ? (
-        <ActivityIndicatorComponent
-          visible={true}
-          style={globalStyles.indicatorOverlay}
-        />
-      ) : (
-        <>
-          {newsData?.results?.length ? (
-            <NewsList
-              newsData={newsData?.results ?? []}
-              handleLoadMore={_handleLoadMore}
+    <View>
+      <Header
+        goBack={goBack}
+        title={'Buttons.BACK'}
+        titleStyle={EventTourneyStyles.headerTitle}
+        containerStyle={EventTourneyStyles.headerContainer}
+      />
+      <ScrollView
+        style={globalStyles.flexGrow}
+        showsVerticalScrollIndicator={false}>
+        <View style={globalStyles.flexGrow}>
+          {loading && !isRefreshing && !isLoadingMore ? (
+            <ActivityIndicatorComponent
+              visible={true}
+              style={globalStyles.indicatorOverlay}
             />
           ) : (
-            <NoDataComponent
-              noDataIcon={<NoNewsIcon />}
-              noDataText={'Labels.homeFeed.NoNews'}
-            />
+            <>
+              {newsData?.results?.length ? (
+                <NewsList
+                  newsData={newsData?.results ?? []}
+                  handleLoadMore={_handleLoadMore}
+                />
+              ) : (
+                <NoDataComponent
+                  noDataIcon={<NoNewsIcon />}
+                  noDataText={'Labels.homeFeed.NoNews'}
+                />
+              )}
+            </>
           )}
-        </>
-      )}
+        </View>
+      </ScrollView>
     </View>
   );
 };

@@ -416,9 +416,15 @@ const KotcDuprMatches = ({
         val => val.score_format_id === item.score_format_uuid,
       );
 
+    const isGameComplete =
+      gameDayData?.Status === PickupGameStatusType.GameComplete;
+
     const warningMessage = !gameDayData?.allow_players_to_enter_score
       ? 'Labels.toast.enterScoreNotGivenAccess'
-      : 'Labels.toast.enterScoreWarning';
+      : isGameComplete
+        ? 'Labels.toast.enterScoreGameDayComplete'
+        : 'Labels.toast.enterScoreWarning';
+
     return (
       <EditableScoreCard
         topLeftText={t('Labels.brackets.courtNumber', {
@@ -452,7 +458,8 @@ const KotcDuprMatches = ({
             !isOrganizer &&
             gameDayData?.allow_players_to_enter_score &&
             userData?.uuid &&
-            item?.playersIds.includes(userData?.uuid)
+            item?.playersIds.includes(userData?.uuid) &&
+            !isGameComplete
           ) {
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
@@ -488,14 +495,16 @@ const KotcDuprMatches = ({
         showScoreFormat
         isGameComplete={
           gameDayData?.Status === PickupGameStatusType.GameComplete ||
-          currentRoundIndex !== matchesTabs?.length - CountInt.count1 ||
-          (item?.match_status == '4' && item?.match_completed_type == '5')
+          currentRoundIndex !== matchesTabs?.length - CountInt.count1
         }
         isGameCancelled={isGameCancelled}
         onPressUnCancel={() => {
           setShowUnCancelGameModal(true);
           matchIdRef.current = item?.match_uuid;
         }}
+        isMatchComplete={
+          item?.match_status == '4' && item?.match_completed_type == '5'
+        }
       />
     );
   };
