@@ -132,6 +132,11 @@ const ManageInvites = () => {
         route: 'Private Groups',
       },
     ]);
+    return () => {
+      if (!isPrivet) {
+        dispatch(intiveTier1(route?.params?.gameId));
+      }
+    };
   }, [totalCountInvite, totalCountGroups, isLoading]);
   const handleClickTab = (item: { id: number }) => {
     setSelectedTab(item?.id);
