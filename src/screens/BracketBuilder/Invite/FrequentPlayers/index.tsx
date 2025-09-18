@@ -110,6 +110,7 @@ const FrequentPlayers: React.FC<InviteProps> = ({
         member_ids: [...new Set([...selectedFriends])],
         gameId: gameId,
       };
+      setSearchText('');
       dispatch(inviteMembers(params));
     } else {
       ShowGlobalToast(
@@ -241,7 +242,10 @@ const FrequentPlayers: React.FC<InviteProps> = ({
         ratingSkinnySingles={fixUserDuprRating(item?.rating_skinny_singles)}
         checked={isChecked}
         disabled={!!item?.is_invited}
-        onToggle={() => handleCheckBoxToggle(item.uuid)}
+        onToggle={() => {
+          Keyboard?.dismiss();
+          handleCheckBoxToggle(item.uuid);
+        }}
         onPress={() => {
           Keyboard.dismiss();
           navigate(USER_PROFILE, { userId: item.uuid });

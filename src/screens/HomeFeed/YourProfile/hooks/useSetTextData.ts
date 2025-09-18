@@ -223,10 +223,7 @@ export const useSetTextData = () => {
   useEffect(() => {
     setStates(
       allState?.states
-        ? {
-            label: allState?.states[0]?.title ?? allState?.states[0],
-            value: allState?.states[0]?.title ?? allState?.states[0],
-          }
+        ? (allState?.states[0]?.title ?? allState?.states[0])
         : '',
     );
     const setAllState = () => {

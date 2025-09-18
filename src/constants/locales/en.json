@@ -1009,7 +1009,8 @@
       "noBlockedListFound": "Nobody is being blocked at this time",
       "blockedAccounts": "Blocked Accounts",
       "allowFullAccess": "Allow Full Access",
-      "youMayHaveAllowedAccessToOnlyAFewContacts": "You may have allowed access to only a few contacts"
+      "youMayHaveAllowedAccessToOnlyAFewContacts": "You may have allowed access to only a few contacts",
+      "shareUserProfile": "Share user profile"
     },
     "scramble": {
       "scrambleTitle": "Scramble",
@@ -1301,7 +1302,8 @@
       "theOrganizerIs": "The organizer is: {{organizerName}}.",
       "optedOut": "Opted out",
       "cannotSubstitutePlayer": "This player is already playing in the match and cannot be substituted.",
-      "noResultsFound": "No results found"
+      "noResultsFound": "No results found",
+      "done": "Done"
     },
     "toast": {
       "success": "Success",
@@ -1359,7 +1361,8 @@
       "statusUpdateSuccess": "Status changed successfully.",
       "shareGameMessage": "{{userName}} shared a Game Maker pickup game with you. Don’t miss it!",
       "inviteGameMessage": "{{userName}} is sending you a Game Maker invitation to a pickup game.",
-      "youAreNotInvited": "This is a private game and you haven’t been invited."
+      "youAreNotInvited": "This is a private game and you haven’t been invited.",
+      "enterScoreGameDayComplete": "Score updates are locked. Only the organiser can update scores after the game day is completed."
     },
     "notification": {
       "notificationSettings": "Notification settings",
@@ -1495,7 +1498,7 @@
     "locationSavedp1": "Would you like to add more detail information?",
     "locationSavedp2": "You can always edit details later.",
     "locationAlertTitle": "Location Saved! ",
-    "validFutureDate": "Please select a valid date. The date must be today or a future date within one year.",
+    "validFutureDate": "Please select a valid date. The date must be today or a future date within three months.",
     "invalidDate": "Please select a valid date.",
     "minimumPlayersRequired": "Minimum 4 players required",
     "removePlayer": "Remove a Player",

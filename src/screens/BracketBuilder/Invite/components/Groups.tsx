@@ -43,7 +43,7 @@ const GroupList: React.FC<GroupListProps> = ({
         </Pressable>
       </View>
       {isShowCheck && (
-        <View style={{ width: Percentages.percent10 }}>
+        <View style={groupListStyles.checkBoxContainer}>
           <RNCheckBox
             intialState={checked}
             value={checked}

@@ -187,6 +187,14 @@ const TabNavigator = () => {
               if (!isFocused && !event.defaultPrevented) {
                 navigation.navigate(route.name, route.params);
               }
+              if (!event.defaultPrevented) {
+                navigation.dispatch(
+                  CommonActions.reset({
+                    index: 0,
+                    routes: [{ name: route.name }],
+                  })
+                );
+              }
             };
 
             const onLongPress = () => {

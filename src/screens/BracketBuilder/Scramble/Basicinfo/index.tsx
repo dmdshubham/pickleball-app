@@ -85,6 +85,7 @@ import {
   convertTimezoneToUTCTime,
   isDateFuture,
   isDateValid,
+  isDateWithin3Months,
 } from '@utils/commonUtils';
 import globalStyles from '@styles/globalStyles';
 import { isiOS } from '@constants/platform';
@@ -382,6 +383,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         Durations.Intermidiate,
         ToastEnumType.modal,
       );
+    } else if (!isDateWithin3Months(selectedDate)) {
+      return ShowGlobalToast(
+        'Alert.validFutureDate',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     } else if (!isPrivet && (!location?.court_name && customAddress?.length === CountInt.count0)) {
       return ShowGlobalToast(
         'Labels.toast.scheduledPickupGamesLocationRequire',
@@ -595,6 +603,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           offeringKey: PAYWALL_OFFERINGS.RECURRING_GAME_DAY,
           onAlreadySubscribed: () => {
             setRepeatValue(val);
+            setTimeout(() => {
+              scrollViewRef.current?.scrollToEnd({ animated: true });
+            }, Timeout.timeout200);
           },
           onClose: () => {
             setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
@@ -644,21 +655,22 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
 
   const onChangeDate = (date: string) => {
     setSelectedDate(date);
-    if (!isDateFuture(date)) {
-      return ShowGlobalToast(
-        'Alert.validFutureDate',
-        ToastEnumType.error,
-        Durations.Intermidiate,
-        ToastEnumType.modal,
-      );
-    } else if (!isDateValid(date)) {
-      return ShowGlobalToast(
-        'Alert.invalidDate',
-        ToastEnumType.error,
-        Durations.Intermidiate,
-        ToastEnumType.modal,
-      );
-    }
+    // TODO : we have remove alert popup at select and by default first time for now.
+    // if (!isDateFuture(date)) {
+    //   return ShowGlobalToast(
+    //     'Alert.validFutureDate',
+    //     ToastEnumType.error,
+    //     Durations.Intermidiate,
+    //     ToastEnumType.modal,
+    //   );
+    // } else if (!isDateValid(date)) {
+    //   return ShowGlobalToast(
+    //     'Alert.invalidDate',
+    //     ToastEnumType.error,
+    //     Durations.Intermidiate,
+    //     ToastEnumType.modal,
+    //   );
+    // }
   };
 
   return (
@@ -978,7 +990,12 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                 <CustomeDropDown
                   data={scrambleEndRepeatDummyData}
                   value={repeatEndValue}
-                  setValue={val => setRepeatEndValue(val)}
+                  setValue={val => {
+                    setRepeatEndValue(val),
+                      setTimeout(() => {
+                        scrollViewRef.current?.scrollToEnd({ animated: true });
+                      }, Timeout.timeout200);
+                  }}
                   placeholder={t('Labels.scramble.select')}
                   dropDownStyle={[
                     styles.dropDownStyle,
@@ -1064,7 +1081,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           <TouchableOpacity
             style={[
               styles.tabButton,
-              activeTab === BracketBuilderEnum.SEARCH && styles.activeTabButton,
+              activeTab === BracketBuilderEnum.SEARCH && styles.activeTabButton, styles.leftActiveTabButton,
             ]}
             onPress={() => {
               setActiveTab(BracketBuilderEnum.SEARCH),
@@ -1083,7 +1100,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           <TouchableOpacity
             style={[
               styles.tabButton,
-              activeTab === BracketBuilderEnum.CUSTOM && styles.activeTabButton,
+              activeTab === BracketBuilderEnum.CUSTOM && styles.activeTabButton, styles.rightActiveTabButton
             ]}
             onPress={() => { setActiveTab(BracketBuilderEnum.CUSTOM), setLocation({}) }}>
             <Text

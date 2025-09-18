@@ -299,9 +299,11 @@ const MyGames = () => {
   };
 
   const handleLoadMore = () => {
-    if (hasMoreData && !loadingMore) {
+    if (!onEndReachedCalledDuringMomentum.current && hasMoreData && !loadingMore) {
       onEndReachedCalledDuringMomentum.current = true;
-      loadMoreUser();
+      setTimeout(() => {
+        loadMoreUser();
+      }, Timeout.timeout200);
     }
   };
   const handleLoadMoreInvited = () => {
@@ -551,6 +553,9 @@ const MyGames = () => {
                 ref={flatListRef}
                 data={myPickupGames?.data}
                 extraData={myPickupGames?.data}
+                maintainVisibleContentPosition={{
+                  minIndexForVisible: CountInt.count1,
+                }}
                 refreshControl={
                   <RefreshControl
                     refreshing={refreshing}
