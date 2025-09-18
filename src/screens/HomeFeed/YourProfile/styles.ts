@@ -3,6 +3,7 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  CountInt,
   Dimension,
   Flex,
   FlexDirection,
@@ -15,6 +16,7 @@ import {
   textDecorationLine,
   Thickness,
   windowHeight,
+  windowWidth,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
@@ -94,6 +96,13 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
       borderRadius: BorderRadius.small3,
+    },
+    editProfileCheck: {
+      marginLeft: Spacing.xxSmall,
+      marginTop: Spacing.xxSmall,
+      height: Spacing.large2,
+      width: Spacing.large2,
+      borderRadius: Spacing.small5,
     },
     checkBoxView: {
       flexDirection: FlexDirection.row,
@@ -215,11 +224,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginLeft: Spacing.medium4,
     },
     toggleContainer: {
-      flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
-      alignItems: Alignment.center,
       marginTop: Spacing.large2,
-      marginLeft: Spacing.medium4,
     },
     toggleTxt: {
       fontFamily: Fonts.workSansMedium,
@@ -236,6 +242,20 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: Height.height120,
       justifyContent: Alignment.center,
       position: Position.absolute,
-      bottom: Spacing.medium4
+      bottom: Spacing.medium4,
+    },
+    skillContainer: {
+      marginTop: Spacing.medium2,
+      flexWrap: FlexDirection.wrap,
+      marginRight: windowWidth / CountInt.count4,
+    },
+    subTermsTxt: {
+      flex: Flex.flex1,
+      fontFamily: Fonts.interRegular,
+      fontSize: FontSizes.fontSmall4,
+      marginLeft: Spacing.xLarge2,
+      color: Color.subGray,
+      lineHeight: Height.height20,
+      textAlign: Alignment.left,
     },
   });

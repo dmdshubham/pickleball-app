@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { useIsFocused } from '@react-navigation/native';
@@ -15,7 +15,6 @@ import InputBox from './PersonalDetails/InputBox';
 import InputPhone from './PersonalDetails/InputPhone';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import Text from '@components/Text';
-import ToggleSwitch from '@components/ToggleSwitch';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 import { useSetTextData } from './hooks/useSetTextData';
@@ -49,6 +48,8 @@ import InfoCircle from '@assets/images/info-circle';
 import { includes, isObject } from 'lodash';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { countryCodeList } from '@apis/Services/authApiService';
+import { RadioSelected } from '@assets/images';
+import DynamicRadioButton from '@components/RadioButton';
 
 const YourProfile = () => {
   const isFocused = useIsFocused();
@@ -92,7 +93,9 @@ const YourProfile = () => {
     isLastNameShow,
     setIsLastNameShow,
     isTermAndConditionShow,
+    isTermAndConditionShow2,
     setIsTermAndConditionShow,
+    setIsTermAndConditionShow2,
     promotionEmail,
     setPromotionEmail,
     partnerEmail,
@@ -199,6 +202,7 @@ const YourProfile = () => {
       setSkinny,
       setIsLastNameShow,
       setIsTermAndConditionShow,
+      setIsTermAndConditionShow2,
       setPromotionEmail,
       setPartnerEmail,
       setIsCityShow,
@@ -233,6 +237,7 @@ const YourProfile = () => {
       show_state_to_public: isStateShow,
       show_only_first_initial_of_last_name_to_public: !isLastNameShow,
       send_text_alerts: isTermAndConditionShow,
+      unsubscribe_emarketing_pickleball_sms: isTermAndConditionShow2,
       unsubscribe_emarketing_pickleball: !promotionEmail,
       unsubscribe_emarketing_3rdParty: !partnerEmail,
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
@@ -296,6 +301,7 @@ const YourProfile = () => {
       updateUserDetails,
       address1: address1,
       setAddress1Error: setAddress1Error,
+      age: age,
     });
   };
 
@@ -484,14 +490,12 @@ const YourProfile = () => {
                 setSelectedCountry={setSelectedCountry}
                 error={phoneNumberError}
               />
-              <Text
-                content={t('Labels.common.textAlerts')}
-                style={styles.textAlertStyle}
-              />
+
               <CheckBox
-                content={getCustomizeTxt(
+                content={'Labels.common.receiveImportantEvent'}
+                subContent={getCustomizeTxt(
                   Labels.common.termsAndCondition,
-                  styles.termsTxt,
+                  styles.subTermsTxt,
                   styles.linkTxt,
                 )}
                 editProfile={true}
@@ -501,6 +505,25 @@ const YourProfile = () => {
                     val,
                     setIsTermAndConditionShow,
                     isTermAndConditionShow,
+                  )
+                }
+                checkboxStyle={styles.checkboxStyle}
+              />
+              <View style={globalStyles.marginBottom16} />
+              <CheckBox
+                content={'Labels.common.receiveMarketing'}
+                subContent={getCustomizeTxt(
+                  Labels.common.termsAndCondition2,
+                  styles.subTermsTxt,
+                  styles.linkTxt,
+                )}
+                editProfile={true}
+                isChecked={isTermAndConditionShow2}
+                setIsChecked={val =>
+                  openPaywall(
+                    val,
+                    setIsTermAndConditionShow2,
+                    isTermAndConditionShow2,
                   )
                 }
                 checkboxStyle={styles.checkboxStyle}
@@ -553,6 +576,7 @@ const YourProfile = () => {
                 isChecked={isChecked}
                 setIsChecked={val => openPaywall(val, setIsChecked)}
                 editProfile={true}
+                setBirthdateError={setBirthdateError}
                 error={birthdateError}
               />
               <View style={globalStyles.marginBottom18} />
@@ -768,26 +792,69 @@ const YourProfile = () => {
               <View style={styles.marginTop24} />
               <Text
                 content={t('Labels.myAccount.communicationPreferences')}
-                style={styles.textAlertStyle}
+                style={[styles.textAlertStyle, globalStyles.marginBottom18]}
               />
-              <View style={styles.toggleContainer}>
-                <Text
-                  content={'Labels.myAccount.promotionEmail'}
-                  style={styles.toggleTxt}
-                />
-                <ToggleSwitch
-                  isToggled={promotionEmail}
-                  onChangeToggle={setPromotionEmail}
-                />
-              </View>
+              <Text
+                content={'Labels.myAccount.promotionEmail'}
+                style={styles.toggleTxt}
+              />
+              <DynamicRadioButton
+                isRow={true}
+                fromEditProfile={true}
+                data={[
+                  {
+                    id: 'no',
+                    label: 'No',
+                    isSelected: false,
+                    description: '',
+                  },
+                  {
+                    id: 'yes',
+                    label: 'Yes',
+                    isSelected: false,
+                    description: '',
+                  },
+                ]}
+                selected={{ type: promotionEmail ? 'yes' : 'no' }}
+                onSelectionChange={item =>
+                  item.id === 'yes'
+                    ? setPromotionEmail(true)
+                    : setPromotionEmail(false)
+                }
+                style={styles.skillContainer}
+                activeIconColor={theme.colors.primary}
+              />
+
               <View style={styles.toggleContainer}>
                 <Text
                   content={'Labels.myAccount.partnerEmail'}
                   style={styles.toggleTxt}
                 />
-                <ToggleSwitch
-                  isToggled={partnerEmail}
-                  onChangeToggle={setPartnerEmail}
+                <DynamicRadioButton
+                  isRow={true}
+                  fromEditProfile={true}
+                  data={[
+                    {
+                      id: 'no',
+                      label: 'No',
+                      isSelected: false,
+                      description: '',
+                    },
+                    {
+                      id: 'yes',
+                      label: 'Yes',
+                      isSelected: false,
+                      description: '',
+                    },
+                  ]}
+                  selected={{ type: partnerEmail ? 'yes' : 'no' }}
+                  onSelectionChange={item =>
+                    item.id === 'yes'
+                      ? setPartnerEmail(true)
+                      : setPartnerEmail(false)
+                  }
+                  style={styles.skillContainer}
+                  activeIconColor={theme.colors.primary}
                 />
               </View>
               <View style={styles.marginTop24} />
