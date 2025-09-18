@@ -238,41 +238,26 @@ const HomeFeedNew = ({
   const RenderUI = () => {
     return (
       <View>
-        {selectedTab === HomeFeedTabs.DEALS ||
-        selectedTab === HomeFeedTabs.NEWS ||
-        selectedTab === HomeFeedTabs.EVENTS ? null : (
-          <TopBar
-            title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
-            bellIconPress={_handleBellPress}
-            availabilityText={userStatus}
-            navigateToMyAccount={navigateMyAccount}
-            imageUrl={userData?.profile_image}
-            handleChatPress={_handleChatPress}
-            unReadNotification={
-              isGuestLogin
-                ? '0'
-                : unreadNotificationData?.results?.up_notifications.length
-            }
+        <TopBar
+          title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
+          bellIconPress={_handleBellPress}
+          availabilityText={userStatus}
+          navigateToMyAccount={navigateMyAccount}
+          imageUrl={userData?.profile_image}
+          handleChatPress={_handleChatPress}
+          unReadNotification={
+            isGuestLogin
+              ? '0'
+              : unreadNotificationData?.results?.up_notifications.length
+          }
+        />
+        <View style={styles.headerStyle}>
+          <Chips
+            data={homeFeedTabs}
+            handleClick={handleClick}
+            activeTab={selectedTab}
           />
-        )}
-        {selectedTab === HomeFeedTabs.DEALS ||
-        selectedTab === HomeFeedTabs.NEWS ||
-        selectedTab === HomeFeedTabs.EVENTS ? (
-          <Header
-            goBack={() => setSelectedTab(0)}
-            title={'Buttons.BACK'}
-            titleStyle={EventTourneyStyles.headerTitle}
-            containerStyle={EventTourneyStyles.headerContainer}
-          />
-        ) : (
-          <View style={styles.headerStyle}>
-            <Chips
-              data={homeFeedTabs}
-              handleClick={handleClick}
-              activeTab={selectedTab}
-            />
-          </View>
-        )}
+        </View>
         <ScrollView
           style={globalStyles.flexGrow}
           showsVerticalScrollIndicator={false}
