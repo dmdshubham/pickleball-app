@@ -186,7 +186,15 @@ const HomeFeedNew = ({
           },
         });
         break;
-
+      case HomeFeedTabs.NEWS:
+        navigate(screens.NEWS_TAB);
+        break;
+      case HomeFeedTabs.DEALS:
+        navigate(screens.DEALS_TAB);
+        break;
+      case HomeFeedTabs.EVENTS:
+        navigate(screens.EVENTS_TOURNEY);
+        break;
       default:
         setSelectedTab(item.label);
         break;
@@ -225,21 +233,6 @@ const HomeFeedNew = ({
         <View style={globalStyles.listBottomLargeView} />
       </View>
     );
-  };
-
-  const renderHomeFeedTabs = () => {
-    switch (selectedTab) {
-      case HomeFeedTabs.NEWS:
-        return <NewsTab isRefreshing={isRefreshing} />;
-      case HomeFeedTabs.DEALS:
-        return <DealsTab isRefreshing={isRefreshing} />;
-      case HomeFeedTabs.EVENTS:
-        return (
-          <EventsTourney isRefreshing={isRefreshing} isShownHeader={false} />
-        );
-      default:
-        return <HomeTab isRefreshing={isRefreshing} />;
-    }
   };
 
   const RenderUI = () => {
@@ -292,7 +285,7 @@ const HomeFeedNew = ({
               colors={[theme.colors.loaderColor]}
             />
           }>
-          {renderHomeFeedTabs()}
+          <HomeTab isRefreshing={isRefreshing} />
         </ScrollView>
       </View>
     );
