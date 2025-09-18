@@ -127,10 +127,10 @@ export const Labels = {
     goodAfternoon: 'Good afternoon',
     goodEvening: 'Good evening',
     termsAndCondition: [
-      'By checking this box, you agree to receive important event notifications from Pickleball.com via SMS. Message and data rates may apply. Message frequency varies. Reply STOP to cancel at any time. Reply HELP or Email',
+      'By checking this box, you agree to receive important event notifications from Pickleball.com via SMS. Message and data rates may apply. Message frequency varies. Reply STOP to cancel at any time. Reply HELP or Email ',
       {
         title: 'support@pickleball.com',
-        url: 'support@pickleball.com',
+        url: 'mailto:support@pickleball.com',
       },
       ' or help. View our ',
       {
@@ -145,10 +145,10 @@ export const Labels = {
       '.',
     ],
     termsAndCondition2: [
-      'By checking this box, you agree to receive promotional messages, special offers, and news from Pickleball.com via SMS. Message and data rates may apply. Message frequency varies. Reply STOP to cancel at any time. Reply HELP or Email',
+      'By checking this box, you agree to receive promotional messages, special offers, and news from Pickleball.com via SMS. Message and data rates may apply. Message frequency varies. Reply STOP to cancel at any time. Reply HELP or Email ',
       {
         title: 'support@pickleball.com',
-        url: 'support@pickleball.com',
+        url: 'mailto:support@pickleball.com',
       },
       ' or help. View our ',
       {
