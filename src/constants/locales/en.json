@@ -201,7 +201,10 @@
       "getReadyForMatch": "Get ready for a pickleball match 🎉",
       "allowAccessToContacts": "Grant access to your contacts to see your contacts.",
       "noPlayersOptedYet": "No players have opted in to play yet.",
-      "noPlayersOptedInMessage": "No players have opted in to play yet. You can invite or update their status."
+      "noPlayersOptedInMessage": "No players have opted in to play yet. You can invite or update their status.",
+      "receiveImportantEvent": "Receive important event notifications via text message.",
+      "receiveMarketing": "Receive marketing communications and special offers via text message.",
+      "ageValidation": "You must be at least 17 years old"
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -758,7 +761,7 @@
       "self": "Self",
       "noRatingInShort": "NR",
       "ghostMode": "Ghost Mode",
-      "promotionEmail": "Promotion Email",
+      "promotionEmail": "Pickleball.com Promotion Email",
       "partnerEmail": "Pickleball.com Partner Emails",
       "communicationPreferences": "Communication Preferences",
       "ghostModeMsg": "Stay hidden from searches. Connect via invite link. Visible only to friends and on game days.",

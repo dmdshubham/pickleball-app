@@ -5,12 +5,14 @@ import {
   BorderWidth,
   Color,
   FlexDirection,
+  Fonts,
   FontSizes,
   FontWeight,
   Height,
   Spacing,
   Width,
 } from '@constants/common';
+import globalStyles from '@styles/globalStyles';
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -52,6 +54,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
   selected = {},
   reverse = false,
   textStyle = {},
+  fromEditProfile = false,
 }) => {
   const [isRadioDataUpdated, setIsRadioDataUpdated] = useState(false);
   const [radioData, setRadioData] = useState<RadioButtonData[]>(
@@ -108,7 +111,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
           <TouchableOpacity
             onPress={() => handleSelection(item)}
             style={styles.rowRadioButtonContainer}>
-            {!reverse ? (
+            {!reverse && !fromEditProfile ? (
               <View style={styles.rowLabelContainer}>
                 <Text style={[styles.label, textStyle]} content={item.label} />
               </View>
@@ -121,7 +124,8 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
                   borderColor: item.isSelected
                     ? activeIconColor
                     : inactiveIconColor,
-                },
+                    
+                }, fromEditProfile ? {height:20,width:20}: null
               ]}>
               {item.isSelected && (
                 <View
@@ -135,6 +139,11 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
                 />
               )}
             </TouchableOpacity>
+            {!reverse && fromEditProfile ? (
+              <View style={[styles.rowLabelContainer, { marginLeft: 8 }]}>
+                <Text style={[styles.label, textStyle]} content={item.label} />
+              </View>
+            ) : null}
             {reverse ? (
               <View style={styles.rowLabelContainerReverse}>
                 <Text style={[styles.label, textStyle]} content={item.label} />
@@ -143,7 +152,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
           </TouchableOpacity>
 
           {item.description && (
-            <Text style={styles.description} content={item.description}></Text>
+            <Text style={styles.description} content={item.description} />
           )}
         </View>
       ))}
@@ -177,8 +186,9 @@ const styles = StyleSheet.create({
 
   // Shared Styles
   label: {
+    fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
-    fontWeight: FontWeight.medium,
+    color: Color.mediumBlack
   },
   description: {
     fontSize: FontSizes.fontSmall4,
