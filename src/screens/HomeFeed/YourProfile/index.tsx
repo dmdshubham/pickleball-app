@@ -168,7 +168,6 @@ const YourProfile = () => {
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
   const insets = useSafeAreaInsets();
-  console.log('unsubscribe_emarketing_pickleball_sms', isTermAndConditionShow2);
 
   const openPaywall = async (
     val: boolean,
