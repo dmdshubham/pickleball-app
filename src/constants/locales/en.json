@@ -262,7 +262,7 @@
       "Game_Category_Singles": "Singles",
       "Game_Category_Doubles": "Doubles",
       "Game_Category_Other": "Other",
-      "dialogContent": "A form of singles in pickleball that divides the playing court in half.", //TODO: this is dummy content and need to replace it with actual one
+      "dialogContent": "A form of singles in pickleball that divides the playing court in half.",
       "Allow_Access_To_Your_Location": "Allow access to your location",
       "Without_Location_Access": "Without location access the app will be very limited.",
       "We_Use_Your_Location": "We’ll use your location to:",
@@ -1214,7 +1214,7 @@
       "declineTheResults": "Decline the results",
       "declineResultDesc": "You are about to decline the results. Are you sure you want to decline?",
       "pendingResults": "Pending Results",
-      "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” and “Create and Play Now”  process in Game Maker.",
+      "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” process in Game Maker.",
       "noPendingResults": "No pending results at the moment.",
       "confirmScoreText": "The following games are not completed until ALL players in the match confirm the score.",
       "invitePLayers": "Invite players",
