@@ -252,7 +252,10 @@ const InviteFriends: React.FC<InviteProps> = ({
         ratingSkinnySingles={fixUserDuprRating(item?.rating_skinny_singles)}
         checked={isChecked}
         disabled={!!item?.is_invited}
-        onToggle={() => handleCheckBoxToggle(item.uuid)}
+        onToggle={() => {
+          Keyboard?.dismiss();
+          handleCheckBoxToggle(item.uuid);
+        }}
         onPress={() => {
           Keyboard.dismiss();
           navigate(USER_PROFILE, { userId: item.uuid });

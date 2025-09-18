@@ -45,6 +45,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     playerList: {
       marginBottom: Spacing.medium4,
+      paddingRight: Spacing.medium4,
     },
     listEmptyContainer: {
       justifyContent: Alignment.center,

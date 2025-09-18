@@ -16,10 +16,10 @@ const PurchaseCard = ({ item, onCardPress }: PurchaseCardPros) => {
     <TouchableOpacity
       onPress={onCardPress}
       style={[styles.purchaseCardMainView, globalStyles.cardBorder]}
-      disabled={item?.image?.length > 1 ? true : false}>
+      disabled={item?.image?.length > CountInt.count1 ? true : false}>
       {item?.image?.length > CountInt.count1 ? (
         <View style={styles.purchaseCardImgView}>
-          <ImageSlider images={item.image} />
+          <ImageSlider images={item.image} onCardPress={onCardPress} />
         </View>
       ) : (
         <View style={styles.purchaseCardImgView}>

@@ -13,6 +13,7 @@ const CheckBox = ({
   content,
   style,
   checkboxStyle,
+  subContent,
 }: {
   editProfile?: boolean;
   content?: string | JSX.Element;
@@ -24,33 +25,43 @@ const CheckBox = ({
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
+
   return (
-    <View style={[styles.checkBoxView, style]}>
-      <TouchableOpacity
-        activeOpacity={1}
-        onPress={() => setIsChecked(!isChecked)}
-        style={[
-          [
-            styles.check,
-            checkboxStyle,
-            editProfile ? { height: 20, width: 20, borderRadius: 5 } : null,
-          ],
-          {
-            borderColor: isChecked ? theme.colors.primary : Color.lightGrey,
-          },
-        ]}>
-        {isChecked ? (
-          <CheckYello editProfile color={theme.colors.primary} />
-        ) : null}
-      </TouchableOpacity>
-      {typeof content === 'string' ? (
-        <Text
-          content={content ?? 'Labels.onboarding.showCityToPublic'}
-          style={globalStyles.secondaryText}
-        />
-      ) : (
-        content
-      )}
+    <View>
+      <View style={[styles.checkBoxView, style]}>
+        <TouchableOpacity
+          activeOpacity={1}
+          onPress={() => setIsChecked(!isChecked)}
+          style={[
+            [
+              styles.check,
+              checkboxStyle,
+              editProfile ? styles.editProfileCheck : null,
+            ],
+            {
+              borderColor: isChecked ? theme.colors.primary : Color.lightGrey,
+            },
+          ]}>
+          {isChecked ? (
+            <CheckYello editProfile color={theme.colors.primary} />
+          ) : null}
+        </TouchableOpacity>
+        {typeof content === 'string' ? (
+          <Text
+            content={content ?? 'Labels.onboarding.showCityToPublic'}
+            style={globalStyles.secondaryText}
+          />
+        ) : (
+          content
+        )}
+      </View>
+      {subContent ? (
+        typeof subContent === 'string' ? (
+          <Text content={subContent} />
+        ) : (
+          subContent
+        )
+      ) : null}
     </View>
   );
 };

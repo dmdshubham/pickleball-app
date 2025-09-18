@@ -127,20 +127,44 @@ export const Labels = {
     goodAfternoon: 'Good afternoon',
     goodEvening: 'Good evening',
     termsAndCondition: [
-      'By checking this box, you agree to receive text messages for notifications, alerts, and general communication purposes including promotions from Game Maker Inc products. By checking this box you also agree to our ',
+      'By checking this box, you agree to receive important event notifications from Pickleball.com via SMS. Message and data rates may apply. Message frequency varies. Reply STOP to cancel at any time. Reply HELP or Email ',
       {
-        title: 'Terms of Use',
-        url: Links.Term_Condition_Url,
+        title: 'support@pickleball.com',
+        url: 'mailto:support@pickleball.com',
       },
-      ' and ',
+      ' or help. View our ',
       {
         title: 'Privacy Policy.',
         url: Links.Privacy_Policy_Url,
       },
-      ' Consent is not a condition for using any of Game Maker Inc products. Msg frequency varies. Msg and data rates may apply. You can reply type HELP for help and STOP to cancel.',
+      ' and ',
+      {
+        title: 'Terms of Use',
+        url: Links.Privacy_Policy_Url,
+      },
+      '.',
+    ],
+    termsAndCondition2: [
+      'By checking this box, you agree to receive promotional messages, special offers, and news from Pickleball.com via SMS. Message and data rates may apply. Message frequency varies. Reply STOP to cancel at any time. Reply HELP or Email ',
+      {
+        title: 'support@pickleball.com',
+        url: 'mailto:support@pickleball.com',
+      },
+      ' or help. View our ',
+      {
+        title: 'Privacy Policy.',
+        url: Links.Privacy_Policy_Url,
+      },
+      ' and ',
+      {
+        title: 'Terms of Use',
+        url: Links.Term_Condition_Url,
+      },
+      '.',
     ],
     tier1: 'Tier 1',
   },
+
   authentication: {
     Get_Started: 'Let’s get started',
     Signup_Email_Note:
@@ -542,7 +566,7 @@ export const Labels = {
     organizer: 'Organizer',
     unblock: 'Unblock',
     blockedAccountDesc:
-      'Anywhere you can search for a player in PBGO blocked accounts will not be able to search for you. In addition their accounts will not show when you search.',
+      'Anywhere you can search for a player in Game Maker blocked accounts will not be able to search for you. In addition their accounts will not show when you search.',
     userWillUnfriended: 'Blocking will also remove them from your friends list',
     tellUsAboutYourSelf: 'Tell us more about yourself...',
     gender: 'Gender',
@@ -772,8 +796,8 @@ export const Labels = {
     noBlockedListFound: 'Nobody is being blocked at this time',
     blockedAccounts: 'Blocked Accounts',
     allowFullAccess: 'Allow Full Access',
-    youMayHaveAllowedAccessToOnlyAFewContacts: 'You may have allowed access to only a few contacts'
-    
+    youMayHaveAllowedAccessToOnlyAFewContacts:
+      'You may have allowed access to only a few contacts',
   },
   scramble: {
     scrambleTitle: 'Scramble',
@@ -848,6 +872,7 @@ export const Labels = {
     waitlistedText: 'No players currently marked as Waitlisted.',
     invitedText: 'No players currently marked as Invited.',
     invited: 'Invited:',
+    done: 'Done',
   },
 };
 

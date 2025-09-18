@@ -45,7 +45,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       position: Position.absolute,
       width: Width.width1,
       height: Spacing.medium2,
-      backgroundColor: theme.colors.linkColor,
+      backgroundColor: theme.colors.borderLine,
       top: -CountInt.count2,
     },
   });

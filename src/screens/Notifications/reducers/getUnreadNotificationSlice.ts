@@ -1,14 +1,14 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { getUnreadNotificationApi } from '@apis/Services/notificationService';
-import { GetUnreadNotificationListProps } from '@apis/Types';
+import { GetNotificationListProps } from '@apis/Types';
 import { Length, SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 // Async thunk for handling user login
 export const getUnreadNotification = createAsyncThunk(
   `${SliceNames.getUnreadNotification}/getUnreadNotification`,
-  async (params: GetUnreadNotificationListProps, { rejectWithValue }) => {
+  async (params: GetNotificationListProps, { rejectWithValue }) => {
     try {
       const response = await getUnreadNotificationApi(params);
       return response;

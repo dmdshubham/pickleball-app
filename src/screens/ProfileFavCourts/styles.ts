@@ -140,8 +140,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingHorizontal: Spacing.medium4,
       flexDirection: FlexDirection.row,
       paddingVertical: Spacing.small4,
-      borderBottomLeftRadius: Spacing.medium4,
-      borderBottomRightRadius: Spacing.medium4,
       justifyContent: Alignment.space_between,
     },
     text: {

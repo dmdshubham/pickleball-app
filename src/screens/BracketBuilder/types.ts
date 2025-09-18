@@ -198,6 +198,7 @@ export interface EditableScoreCardProp {
     serial_number: number;
   }[];
   teamOneScoreAutoFocus?: boolean;
+  isMatchComplete?: boolean;
 }
 
 export interface RoundScoresFormatProps {
