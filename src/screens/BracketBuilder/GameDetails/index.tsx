@@ -746,6 +746,7 @@ const GameDetails = () => {
     } else if (value == BracketFormatEnum.DELETE) {
       setShowDeleteAlert(true);
     } else if (value == BracketFormatEnum.EDIT) {
+      setCurrentGameDay(null)
       push(screens.SCRAMBLE_BASIC_INFO, {
         isEdit: true,
         gameId: gameId,
