@@ -20,7 +20,7 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
     body: messageContent || 'Group Channel',
     android: {
       channelId: 'default',
-      smallIcon: 'ic_launcher', // Ensure you have this icon in Android's res/drawable
+      smallIcon: 'ic_notification', // Ensure you have this icon in Android's res/drawable
       pressAction: {
         id: 'default', // You can assign an ID for handling specific actions
         launchActivity: 'default', // Ensure the app launches on press
