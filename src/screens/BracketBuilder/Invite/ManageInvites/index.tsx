@@ -132,6 +132,11 @@ const ManageInvites = () => {
         route: 'Private Groups',
       },
     ]);
+    return () => {
+      if (!isPrivet) {
+        dispatch(intiveTier1(route?.params?.gameId));
+      }
+    };
   }, [totalCountInvite, totalCountGroups, isLoading]);
   const handleClickTab = (item: { id: number }) => {
     setSelectedTab(item?.id);
@@ -139,7 +144,7 @@ const ManageInvites = () => {
   const handleAddPlayer = () => {
     push(screens.BRACKET_INVITE_PLAYERS, {
       initialTab:
-        totalCountInvite > CountInt.count1 ? CountInt.count1 : CountInt.count3,
+        totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
       heading: heading,
       tierId: tierId,
       gameId: route?.params?.gameId,

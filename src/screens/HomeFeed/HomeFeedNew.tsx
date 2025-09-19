@@ -186,7 +186,15 @@ const HomeFeedNew = ({
           },
         });
         break;
-
+      case HomeFeedTabs.NEWS:
+        navigate(screens.NEWS_TAB);
+        break;
+      case HomeFeedTabs.DEALS:
+        navigate(screens.DEALS_TAB);
+        break;
+      case HomeFeedTabs.EVENTS:
+        navigate(screens.EVENTS_TOURNEY);
+        break;
       default:
         setSelectedTab(item.label);
         break;
@@ -227,59 +235,29 @@ const HomeFeedNew = ({
     );
   };
 
-  const renderHomeFeedTabs = () => {
-    switch (selectedTab) {
-      case HomeFeedTabs.NEWS:
-        return <NewsTab isRefreshing={isRefreshing} />;
-      case HomeFeedTabs.DEALS:
-        return <DealsTab isRefreshing={isRefreshing} />;
-      case HomeFeedTabs.EVENTS:
-        return (
-          <EventsTourney isRefreshing={isRefreshing} isShownHeader={false} />
-        );
-      default:
-        return <HomeTab isRefreshing={isRefreshing} />;
-    }
-  };
-
   const RenderUI = () => {
     return (
       <View>
-        {selectedTab === HomeFeedTabs.DEALS ||
-        selectedTab === HomeFeedTabs.NEWS ||
-        selectedTab === HomeFeedTabs.EVENTS ? null : (
-          <TopBar
-            title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
-            bellIconPress={_handleBellPress}
-            availabilityText={userStatus}
-            navigateToMyAccount={navigateMyAccount}
-            imageUrl={userData?.profile_image}
-            handleChatPress={_handleChatPress}
-            unReadNotification={
-              isGuestLogin
-                ? '0'
-                : unreadNotificationData?.results?.up_notifications.length
-            }
+        <TopBar
+          title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
+          bellIconPress={_handleBellPress}
+          availabilityText={userStatus}
+          navigateToMyAccount={navigateMyAccount}
+          imageUrl={userData?.profile_image}
+          handleChatPress={_handleChatPress}
+          unReadNotification={
+            isGuestLogin
+              ? '0'
+              : unreadNotificationData?.results?.up_notifications.length
+          }
+        />
+        <View style={styles.headerStyle}>
+          <Chips
+            data={homeFeedTabs}
+            handleClick={handleClick}
+            activeTab={selectedTab}
           />
-        )}
-        {selectedTab === HomeFeedTabs.DEALS ||
-        selectedTab === HomeFeedTabs.NEWS ||
-        selectedTab === HomeFeedTabs.EVENTS ? (
-          <Header
-            goBack={() => setSelectedTab(0)}
-            title={'Buttons.BACK'}
-            titleStyle={EventTourneyStyles.headerTitle}
-            containerStyle={EventTourneyStyles.headerContainer}
-          />
-        ) : (
-          <View style={styles.headerStyle}>
-            <Chips
-              data={homeFeedTabs}
-              handleClick={handleClick}
-              activeTab={selectedTab}
-            />
-          </View>
-        )}
+        </View>
         <ScrollView
           style={globalStyles.flexGrow}
           showsVerticalScrollIndicator={false}
@@ -292,7 +270,7 @@ const HomeFeedNew = ({
               colors={[theme.colors.loaderColor]}
             />
           }>
-          {renderHomeFeedTabs()}
+          <HomeTab isRefreshing={isRefreshing} />
         </ScrollView>
       </View>
     );

@@ -125,6 +125,7 @@ export enum Color {
   gameStatusRed = '#D92D20',
   gameStatusOrange = '#EF6820',
   blurBackground = 'rgba(28, 19, 51, 0.30)',
+  subGray = '#535862',
 }
 
 export enum POSITION {
