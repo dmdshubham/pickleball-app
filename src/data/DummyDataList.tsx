@@ -259,9 +259,8 @@ export const DummyUserImage =
   'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg';
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
-
-// const envDomen = Config.ENV === 'stage' ? 'pickleballstage.go.link' : 'pickleball.go.link';
-const envDomen = 'pbgmio.dev?destination_url=https:/pickleball.com';
+const envLink = Config.ENV === 'prod' ? 'pbgm.io' : 'pbgmio.dev';
+const envDomen = `${envLink}?destination_url=https:/pickleball.com`;
 
 export const GameInviteLink = `https://${envDomen}/joingame/joiningcode=`;
 export const GroupInviteLink = `https://${envDomen}/joinGroup/joiningcode=`;
@@ -277,8 +276,9 @@ export const ExploreGameLink = `https://${envDomen}/exploreGame`; // For deleted
 export const fullGameInviteLink = `https://${envDomen}/fullGameInvite/`;
 export const SignupSuccessLink = `https://${envDomen}/login`;
 
-const workingUrl = `https://pbgmio.dev?destination_url=https:/pickleball.com/gameShare/game_id=&86853779-cf75-4c3a-b8ba-ff93ba549c71&game_day_id=172ec951-cc37-47f8-a2ee-fedcd902f5b2&invited_by=d1a4e801-9ca8-4ed7-b650-839b40c8895c`;
-const tinyUrl = `https://pkldev.net/17oVtu`;
+const workingUrl =
+  'https://pbgmio.dev?destination_url=https:/pickleball.com/gameShare/game_id=&86853779-cf75-4c3a-b8ba-ff93ba549c71&game_day_id=172ec951-cc37-47f8-a2ee-fedcd902f5b2&invited_by=d1a4e801-9ca8-4ed7-b650-839b40c8895c';
+const tinyUrl = 'https://pkldev.net/17oVtu';
 
 export const CourtInfo = {
   location_id: 12057,
