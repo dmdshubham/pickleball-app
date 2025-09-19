@@ -12,8 +12,6 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
-  Height,
-  Width,
 } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import { BehaviourType, InviteTabs, Status } from '@enums/ENUM';
@@ -37,13 +35,12 @@ import {
 import InviteTabSwitcher from './InviteTabSwitcher';
 import { createStyles } from './style';
 import QrCodeModal from './QrCodeModal';
-import CrossIcon from '@assets/images/cross';
 import TouchableOpacity from '@components/Touchable';
 import { Buttons, Labels } from '@constants/labels';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { GAME_INVITE_PLAYER } from '@constants/screens';
 import { getGetInvitedList } from './ManageInvites/hooks/getGetInvitedList';
 import { getGetGroupsList } from './ManageInvites/hooks/getGetGroupsList';
+import { resetData } from './reducers/inviteMembersSlice';
 import Header from '@components/Header';
 
 const InviteFriendsGroupContact = () => {
@@ -54,6 +51,7 @@ const InviteFriendsGroupContact = () => {
   const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
   const [chipsData, setChipsData] = useState(gameInviteTabs);
+  const [alertModal, setAlertModal] = useState(false);
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -159,6 +157,13 @@ const InviteFriendsGroupContact = () => {
   const handleClickTab = item => {
     setSelectedTab(item?.id);
   };
+
+  const {
+    data: updateData,
+    loading,
+    error,
+  } = useSelector((state: RootState) => state?.reducer?.inviteMembersSlice);
+
   const handleAddPlayer = () => {
     navigate(GAME_INVITE_PLAYER, {
       heading: heading,
@@ -199,6 +204,19 @@ const InviteFriendsGroupContact = () => {
       },
     ]);
   }, [totalSelectedCount, inviteLoading]);
+
+  useEffect(() => {
+    if (updateData) {
+      setAlertModal(true);
+    }
+    return () => {
+      dispatch(resetData());
+    };
+  }, [updateData]);
+  const closeModal = () => {
+    setAlertModal(false);
+    dispatch(resetData());
+  };
 
   return (
     <View style={[globalStyles.flex1, globalStyles.marginBottom16]}>
@@ -246,7 +264,49 @@ const InviteFriendsGroupContact = () => {
             gameDayId={gameDayId}
             tierId={tierId}
           />
-
+          <CommonAlertModal
+            showBlurBackground
+            isSheetVisible={alertModal}
+            filledButtonTitle={'Buttons.YES_ADD_MORE'}
+            transparentButtonTitle={'Buttons.NO_IM_DONE'}
+            setSheetVisible={setAlertModal}
+            content={'Labels.gameInvite.playersAdded successfully'}
+            onPressFilledButton={() => {
+              closeModal();
+            }}
+            contentStyle={[
+              {
+                fontFamily: Fonts.workSansSemiBold,
+                fontSize: FontSizes.fontMedium3,
+              },
+            ]}
+            buttonTitleStyle={[
+              {
+                fontFamily: Fonts.workSansMedium,
+                fontSize: FontSizes.fontMedium1,
+              },
+            ]}
+            transparentButtonTitleStyle={[
+              {
+                fontFamily: Fonts.workSansMedium,
+                fontSize: FontSizes.fontMedium1,
+              },
+            ]}
+            onPressTransparentButton={() => {
+              closeModal();
+              goBack();
+            }}
+            isCloseButton={true}
+            children={
+              <Text
+                fontSize={FontSizes.fontMedium1}
+                fontFamily={Fonts.interRegular}
+                style={globalStyles.marginTop16}
+                content={'Labels.gameInvite.WouldYouLikeContinue'}
+              />
+            }
+            isInvitePlayer={true}
+          />
           {/* <View style={[globalStyles.flex1]}>
             <InviteTopTab
               initialTab={initialTab}

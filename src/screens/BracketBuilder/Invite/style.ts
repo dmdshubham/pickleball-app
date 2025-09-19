@@ -138,4 +138,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingVertical: Spacing.medium1,
       paddingHorizontal: Spacing.medium4,
     },
+    alertText: {
+      color: theme.colors.text,
+      fontFamily: Fonts.workSansSemiBold,
+      fontSize: FontSizes.fontMedium3,
+      lineHeight: Spacing.large3,
+    },
   });

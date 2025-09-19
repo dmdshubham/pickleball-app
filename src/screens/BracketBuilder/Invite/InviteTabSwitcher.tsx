@@ -2,14 +2,12 @@ import React, { useEffect, useState } from 'react';
 import InviteFriends from './Friends';
 import InviteGroups from './Groups';
 import InvitePlayers from './Players';
-import { CountInt, Durations, ToastEnumType } from '@constants/common';
+import { CountInt } from '@constants/common';
 import InvitePhone from './Phone';
 import InviteSelected from './Selected';
 import { useDispatch, useSelector } from 'react-redux';
 import { getInvitePlayerAndGroup } from './reducers/getInvitePlayerAndGroupsSlice';
 import { RootState } from '@redux/store';
-import { ShowGlobalToast } from '@utils/toastProvider';
-import { resetData } from './reducers/inviteMembersSlice';
 import FrequentPlayers from './FrequentPlayers';
 import { getGetInvitedList } from './ManageInvites/hooks/getGetInvitedList';
 import { getGetGroupsList } from './ManageInvites/hooks/getGetGroupsList';
@@ -51,13 +49,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
     };
     dispatch(getInvitePlayerAndGroup(params));
     if (updateData) {
-      ShowGlobalToast(
-        'Labels.brackets.membersListUpdated',
-        ToastEnumType.success,
-        Durations.High,
-        ToastEnumType.modal,
-      );
-      dispatch(resetData());
       setIsChanged(false);
       const params = {
         page: CountInt.count1,
