@@ -7,17 +7,12 @@ import {
   StyleSheet,
 } from 'react-native';
 import Text from '@components/Text';
-import { createStyles, styles } from './styles';
+import { createStyles } from './styles';
 import Header from '@components/Header';
 import { goBack, navigate, push, replace } from '@utils/navUtils';
 import { CHAT_USER_DEFAULT_PIC, QrScanIcon } from '@assets/images';
-import {
-  GameInviteLink,
-  GroupInviteLink,
-  UserProfileLink,
-  CourtInviteLink,
-} from '../../data/DummyDataList';
-import { DeepLinkType, Status } from '@enums/ENUM';
+import { UserProfileLink } from '../../data/DummyDataList';
+import { DeepLinkType } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import { useIsFocused, useRoute } from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
@@ -27,8 +22,6 @@ import {
   ChatEnum,
   Color,
   CountInt,
-  Durations,
-  ExpireLinkInTwoDays,
   FlexDirection,
   Height,
   Percentages,
@@ -38,14 +31,11 @@ import {
   ToastEnumType,
 } from '@constants/common';
 import {
-  COURT_INFO,
   MY_ACCOUNT,
   USER_PROFILE,
-  USER_PROFILE_FOLLOWER_LIST,
   SET_STATUS_NAVIGATOR,
   BLOCKED_LIST,
   DUPR_CONNECTION,
-  MY_GAMES,
   GAME_FEED,
   FRIENDS,
   PENDING_RESULTS,
@@ -66,19 +56,12 @@ import {
   getUserStatusColor,
 } from '@utils/commonUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import useBlockUser from './hooks/useBlockUser';
-import useUnblockUser from './hooks/useUnblockUser';
-import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 import { useDispatch, useSelector } from 'react-redux';
 import { ShareQRCode } from '@components/ShareQRCode';
 import { ScanQRCode } from '@components/ScanQRCode';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { AppDispatch, RootState } from '@redux/store';
-import { joinGame } from '@redux/reducers/joinGameSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { joinGroup } from '@redux/reducers/joinGroupSlice';
-import { joinCourtById } from '@redux/reducers/courtsSlice';
-import { joinPickupGame } from '@redux/reducers/bracketsSlice';
 import { Labels } from '@constants/labels';
 import RightChevron from '@assets/images/rightChevron';
 import Resting from '@components/Resting';
@@ -106,7 +89,6 @@ import ComingSoonModal from '@components/ComingSoonModal';
 import ShareLinkModal from './component/ShareLinkModal';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
-import { ScanQrResponseTypes } from '../../types/common';
 import * as screens from '@constants/screens';
 import { useMyProfileLink } from './hooks/useProfileShareUrl';
 import globalStyles from '@styles/globalStyles';
@@ -119,20 +101,13 @@ const UserProfile = ({}) => {
   const route = useRoute();
   const userId = route?.params?.userId || userData?.uuid;
   const isLoggedinUser = checkIsLoginUser(route?.params?.userId);
-  const { blockUserData } = useBlockUser();
-  const { unblockUserData } = useUnblockUser();
   const [showIndicator, setShowIndicator] = useState<boolean>(false);
 
   const { loading, userData, getUserProfileDetails } = useGetUserProfile();
   const [data, setData] = useState(userData);
-  const { getBlockList } = useBlockedAccounts();
-  const { blockUserList } = useSelector(
-    (state: RootState) => state?.reducer?.blockUserList,
-  );
   const status = useSelector(
     (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
   );
-  const [isBlocked, setIsBlocked] = useState(false);
 
   const [showMyQRCode, setShowMyQRCode] = useState<boolean>(false);
   const [showScanQRCode, setShowScanQRCode] = useState<boolean>(false);
@@ -203,13 +178,6 @@ const UserProfile = ({}) => {
       getUserDetailAPI();
     }
   }, [isFocused]);
-  useEffect(() => {
-    getBlockList();
-  }, [blockUserData, unblockUserData]);
-
-  useEffect(() => {
-    setIsBlocked(blockUserList?.some(item => item.uuid === userId));
-  }, [blockUserList]);
 
   useEffect(() => {
     if (JSON.stringify(userData) !== JSON.stringify(data)) {

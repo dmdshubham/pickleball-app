@@ -41,6 +41,7 @@ import { GAME_INVITE_PLAYER } from '@constants/screens';
 import { getGetInvitedList } from './ManageInvites/hooks/getGetInvitedList';
 import { getGetGroupsList } from './ManageInvites/hooks/getGetGroupsList';
 import { resetData } from './reducers/inviteMembersSlice';
+import Header from '@components/Header';
 
 const InviteFriendsGroupContact = () => {
   const { t } = useTranslation();
@@ -227,20 +228,17 @@ const InviteFriendsGroupContact = () => {
         behavior={isiOS ? BehaviourType.PADDING : BehaviourType.HEIGHT}>
         <StatusBar />
         <View style={styles.container}>
-          <View style={styles.headerContainer}>
-            <Text
-              style={styles.headerTitle}
-              numberOfLines={1}
-              content={ScreenTitle}
-            />
-            <TouchableOpacity onPress={() => goBack()}>
+          <Header
+            title="Buttons.BACK"
+            goBack={goBack}
+            rightElement={
               <Text
-                style={styles.addPlayerText}
-                content={'Labels.brackets.done'}
+                style={styles.headerTitle}
+                numberOfLines={CountInt.count1}
+                content={ScreenTitle}
               />
-            </TouchableOpacity>
-          </View>
-
+            }
+          />
           <View style={[styles.headingContainer, styles.rowWiseContainer]}>
             <Text style={styles.headerTitle} content={heading} />
             <Pressable onPress={() => handleAddPlayer()}>

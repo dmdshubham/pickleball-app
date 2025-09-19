@@ -1,12 +1,12 @@
 import Header from '@components/Header';
 import Text from '@components/Text';
 import { goBack, navigate } from '@utils/navUtils';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { createStyles } from './styles';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import RenderUser from './renderUser';
 import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
@@ -19,51 +19,72 @@ import PlusBlackHeader from '@assets/images/plusBlackHeader';
 import NoDataComponent from '@components/NoDataComponent';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { SEARCH_USER_FOR_BLOCK } from '@constants/screens';
+import type { AppDispatch } from '@redux/store';
+import { useFocusEffect } from '@react-navigation/native';
 
 const BlockedList = () => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
-  const { getBlockList } = useBlockedAccounts();
-  const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
-  const { handleUnblockUser, unblockUserData, loading } = useUnblockUser();
+  const dispatch = useDispatch<AppDispatch>();
+  const { getBlockList, blockUserList, loading: listLoading } = useBlockedAccounts();
+  const { handleUnblockUser, unblockUserData, loading: unblockLoading } = useUnblockUser();
+
   const [alertFor, setAlertFor] = useState('');
   const [alertModal, setAlertModal] = useState(false);
-  const [unblockUserId, setUnblockUserId] = useState(null);
-  const dispatch = useDispatch();
+  const [unblockUserId, setUnblockUserId] = useState<string | null>(null);
+
   useEffect(() => {
-    getBlockList();
     return () => {
       dispatch(clearBlockUserState());
       dispatch(clearUnblockUserState());
     };
-  }, [unblockUserData]);
+  }, [dispatch]);
 
-  const renderSeparator = () => {
-    return <View style={styles.seperator} />;
-  };
+  useFocusEffect(
+    useCallback(() => {
+      getBlockList();
+      return () => {};
+    }, [getBlockList]),
+  );
 
-  const onPressBlock = () => {
+  useEffect(() => {
+    if (unblockUserData?.success) {
+      getBlockList();
+      dispatch(clearUnblockUserState());
+    }
+  }, [unblockUserData?.success, getBlockList, dispatch]);
+
+  const renderSeparator = useCallback(() => {
+    return <View style={styles.seperator} />
+  }, [styles.seperator]);
+
+  const onPressBlock = useCallback(() => {
     setAlertFor(t('Labels.contacts.unBlock'));
     setAlertModal(true);
-  };
-  const handleUnblock = item => {
-    if (item?.uuid) {
-      onPressBlock();
-      setUnblockUserId(item?.uuid);
-    }
-  };
+  }, [t]);
 
-  const handlePlusButton = () => {
+  const handleUnblock = useCallback(
+    (item: { uuid?: string }) => {
+      if (item?.uuid) {
+        onPressBlock();
+        setUnblockUserId(item.uuid);
+      }
+    },
+    [onPressBlock],
+  );
+
+  const handlePlusButton = useCallback(() => {
     navigate(SEARCH_USER_FOR_BLOCK);
-    // setSheetVisible(true);
-  };
+  }, []);
 
-  const blockUser = () => {
-    handleUnblockUser(unblockUserId);
+  const confirmUnblock = useCallback(() => {
+    if (unblockUserId) {
+      handleUnblockUser(unblockUserId);
+    }
     setAlertModal(false);
-  };
+  }, [handleUnblockUser, unblockUserId]);
 
   return (
     <CommonSafeAreaView>
@@ -83,7 +104,7 @@ const BlockedList = () => {
       />
       <FlatList
         key="blockedList"
-        data={blockUserList}
+        data={blockUserList ?? []}
         extraData={blockUserList}
         renderItem={({ item }) => (
           <RenderUser
@@ -96,7 +117,7 @@ const BlockedList = () => {
         contentContainerStyle={styles.listContainer}
         ItemSeparatorComponent={renderSeparator}
         ListEmptyComponent={
-          loading ? null : (
+          listLoading ? null : (
             <NoDataComponent noDataText="Labels.contacts.noBlockedListFound" />
           )
         }
@@ -104,9 +125,9 @@ const BlockedList = () => {
           <View>
             <Text
               content={'Labels.contacts.blockedAccounts'}
-              style={styles.headText}
+              style={styles.headText} 
             />
-            <Text
+            <Text 
               content={'Labels.myAccount.blockedAccountDesc'}
               style={[styles.descText, styles.marginBtm]}
             />
@@ -118,7 +139,7 @@ const BlockedList = () => {
         isSheetVisible={alertModal}
         setSheetVisible={setAlertModal}
         alertFor={alertFor}
-        blockUser={blockUser}
+        blockUser={confirmUnblock}
         titleStyle={styles.alertText}
       />
       <ActivityIndicatorComponent
@@ -126,7 +147,7 @@ const BlockedList = () => {
           ...StyleSheet.absoluteFillObject,
           backgroundColor: Color.transparentBlack80Percent,
         }}
-        visible={loading}
+        visible={listLoading || unblockLoading}
         withModal={false}
       />
     </CommonSafeAreaView>
