@@ -29,4 +29,5 @@ export interface CommonAlertModalProps {
   disableOutsideClick?: boolean;
   isCloseButton?: boolean;
   buttonTitleStyle?: TextProps['style'];
+  isInvitePlayer?: boolean;
 }

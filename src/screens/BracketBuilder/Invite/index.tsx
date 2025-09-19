@@ -307,6 +307,7 @@ const InviteFriendsGroupContact = () => {
                 content={'Labels.gameInvite.WouldYouLikeContinue'}
               />
             }
+            isInvitePlayer={true}
           />
           {/* <View style={[globalStyles.flex1]}>
             <InviteTopTab
