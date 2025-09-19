@@ -65,25 +65,13 @@ const PickupCreatedGames = () => {
   const navigation = useNavigation();
   const route =
     useRoute<RouteProp<{ params: PickupCreatedGamesParams }, 'params'>>();
-  const {
-    gameId,
-    isOrganiser = false,
-    gameFormatId,
-    gameDayId,
-    routeFrom,
-  } = route.params;
+  const { gameId, isOrganiser = false, gameDayId, routeFrom } = route.params;
   const { getPickupGameData, pickupGameData, dispatch } =
     useGetPickupGameDetails();
 
   const { theme } = useTheme();
   const styles = createPickupGameStyles(theme);
   const GameInfoStyles = createGameInfoStyles(theme);
-
-  useEffect(() => {
-    if (gameId) {
-      getPickupGameData(gameId);
-    }
-  }, [gameId]);
 
   const [activeTabId, setActiveTabId] = useState<TabId>(
     BracketBuilderEnum.PLAYERS,
@@ -125,6 +113,13 @@ const PickupCreatedGames = () => {
   );
 
   useEffect(() => {
+    if (gameDayId && gameId) {
+      getPickupGameData(gameId);
+      _handleSingleGameDayDetails(gameDayId, gameId, true);
+    }
+  }, [gameDayId, gameId]);
+
+  useEffect(() => {
     if (activeTabId === BracketBuilderEnum.POOLS) {
       navigation.setParams({ gestureEnabled: false });
     } else {
@@ -133,22 +128,22 @@ const PickupCreatedGames = () => {
   }, [activeTabId]);
 
   useEffect(() => {
-    const gameDayId = activeGameDayData?.UUID;
-    const gameId = activeGameDayData?.PickupGameUUID;
+    const currentGameDayId = activeGameDayData?.UUID;
+    const pickupGameId = activeGameDayData?.PickupGameUUID;
     const shouldPoll =
       currentRouteName !== BRACKET_INVITE_PLAYERS &&
       currentRouteName !== UPDATE_GAME_SCORE &&
       activeGameDayData?.Status !== PickupGameStatusType.GameComplete &&
-      gameDayId &&
-      gameId;
+      currentGameDayId &&
+      pickupGameId;
     if (!shouldPoll) return;
     let isCancelled = false;
     const polling = async () => {
       try {
         const res = await dispatch(
           getSingleGameDayDetails({
-            gameDayId,
-            gameId,
+            gameDayId: currentGameDayId,
+            gameId: pickupGameId,
           }),
         );
         if (res.meta.requestStatus === Status.FULLFILLED && !isCancelled) {
@@ -162,6 +157,7 @@ const PickupCreatedGames = () => {
             prevStatusRef.current = newStatus;
             prevPlayerCountRef.current = newPlayerCount;
             setActiveGameDayData(response);
+            getFilteredTabs(response);
           }
         }
       } catch (error) {
@@ -180,18 +176,6 @@ const PickupCreatedGames = () => {
     activeGameDayData?.UUID,
     activeGameDayData?.PickupGameUUID,
   ]);
-
-  useEffect(() => {
-    if (activeGameDayData?.Status && pickupGameInfo !== undefined) {
-      getFilteredTabs(activeGameDayData);
-    }
-  }, [activeGameDayData?.Status, pickupGameInfo]);
-
-  useEffect(() => {
-    if (gameDayId && gameId) {
-      _handleSingleGameDayDetails(gameDayId, gameId, true);
-    }
-  }, [gameDayId, gameId]);
 
   useEffect(() => {
     if (activeGameDayData?.Status === PickupGameStatusType.GameComplete) {
@@ -213,12 +197,12 @@ const PickupCreatedGames = () => {
   }, [activeGameDayData?.Status]);
 
   const _handleSingleGameDayDetails = useCallback(
-    (gameDayId: string, gameId: string, showLoading: boolean) => {
+    (game_day_id: string, game_id: string, showLoading: boolean) => {
       setIsLoading(showLoading);
       dispatch(
         getSingleGameDayDetails({
-          gameDayId: gameDayId,
-          gameId: gameId,
+          gameDayId: game_day_id,
+          gameId: game_id,
         }),
       )
         .then(res => {
@@ -267,7 +251,8 @@ const PickupCreatedGames = () => {
   };
 
   const isKotcDuprMatch =
-    gameFormatId === CountInt.count2 || gameFormatId === CountInt.count1;
+    activeGameDayData?.GameFormatId === CountInt.count2 ||
+    activeGameDayData?.GameFormatId === CountInt.count1;
 
   const renderTabContent = () => {
     switch (activeTabId) {
@@ -281,12 +266,14 @@ const PickupCreatedGames = () => {
               activeGameDayData?.user_status == UserStatus.ACCEPTED &&
               pickupGameData?.pickup_game?.allow_players_to_invite_others
             }
-            isOrganizer={isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN}
+            isOrganizer={
+              isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN
+            }
             gameDayData={activeGameDayData}
             isPrivateGame={pickupGameData?.pickup_game.set_private}
             isRepeated={
               pickupGameData?.pickup_game.repeated ===
-                BracketBuilderEnum.REPEAT_NEVER
+              BracketBuilderEnum.REPEAT_NEVER
                 ? false
                 : true
             }
@@ -294,12 +281,12 @@ const PickupCreatedGames = () => {
         );
       case BracketBuilderEnum.POOLS:
         if (
-          gameFormatId === CountInt.count2 ||
-          gameFormatId === CountInt.count1
+          activeGameDayData?.GameFormatId === CountInt.count2 ||
+          activeGameDayData?.GameFormatId === CountInt.count1
         ) {
           return (
             <BracketPools
-              gameFormatId={gameFormatId}
+              gameFormatId={activeGameDayData?.GameFormatId}
               gameId={gameId}
               gameDayId={activeGameDayData?.UUID}
               setGameDayData={setActiveGameDayData}
@@ -309,7 +296,7 @@ const PickupCreatedGames = () => {
         } else {
           return (
             <BracketCourtList
-              gameFormatId={gameFormatId}
+              gameFormatId={activeGameDayData?.GameFormatId}
               gameId={gameId}
               gameDayId={activeGameDayData?.UUID}
               setGameDayData={setActiveGameDayData}
@@ -319,8 +306,8 @@ const PickupCreatedGames = () => {
         }
       case BracketBuilderEnum.MATCHES:
         if (
-          gameFormatId === CountInt.count2 ||
-          gameFormatId === CountInt.count1
+          activeGameDayData?.GameFormatId === CountInt.count2 ||
+          activeGameDayData?.GameFormatId === CountInt.count1
         ) {
           return (
             <MatchesList
@@ -352,7 +339,9 @@ const PickupCreatedGames = () => {
         return (
           <LeaderBoard
             gameDayId={activeGameDayData?.UUID}
-            isOrganizer={isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN}
+            isOrganizer={
+              isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN
+            }
             gameId={gameId}
             setActiveTabId={setActiveTabId}
           />
@@ -360,7 +349,9 @@ const PickupCreatedGames = () => {
       case BracketBuilderEnum.FINAL:
         return (
           <FinalStandings
-            isOrganizer={isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN}
+            isOrganizer={
+              isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN
+            }
             gameDayId={activeGameDayData?.UUID}
             gameId={gameId}
             isKotcDuprMatch={isKotcDuprMatch}
@@ -377,17 +368,19 @@ const PickupCreatedGames = () => {
       gameName: pickupGameData?.pickup_game.name,
       gameId: gameId,
       isOrganizer: isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN,
-      gameFormatId: gameFormatId,
       routeFrom: PICKUP_CREATED_GAMES,
     });
   };
 
-  const getFilteredTabs = (activeGameDayData?: GameDayTypeProps) => {
-    if (!activeGameDayData?.Status) return;
+  const getFilteredTabs = (currentGameDayInfo?: GameDayTypeProps) => {
+    if (!currentGameDayInfo?.Status) return;
 
     const isAdmin = isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN;
     let filteredTabs = [...tabsWithRoundRobin];
-    const status = activeGameDayData.Status;
+    const status = currentGameDayInfo.Status;
+    const isScrambleMatch =
+      currentGameDayInfo?.GameFormatId === CountInt.count2 ||
+      currentGameDayInfo?.GameFormatId === CountInt.count1;
 
     const excludeTabs = (tabsToRemove: string[]) => {
       filteredTabs = filteredTabs.filter(tab => !tabsToRemove.includes(tab.id));
@@ -413,7 +406,7 @@ const PickupCreatedGames = () => {
           excludeTabs([pickupGameTabs.stats, pickupGameTabs.final]);
           break;
         case PickupGameStatusType.MatchStarted:
-          if (!isKotcDuprMatch) {
+          if (!isScrambleMatch) {
             excludeTabs([
               pickupGameTabs.players,
               pickupGameTabs.pools,
@@ -429,7 +422,7 @@ const PickupCreatedGames = () => {
           }
           break;
         case PickupGameStatusType.GameComplete:
-          if (!isKotcDuprMatch) {
+          if (!isScrambleMatch) {
             excludeTabs([
               pickupGameTabs.pools,
               pickupGameTabs.players,
@@ -462,7 +455,7 @@ const PickupCreatedGames = () => {
         ]);
       }
       if (status === PickupGameStatusType.MatchStarted) {
-        if (!isKotcDuprMatch) {
+        if (!isScrambleMatch) {
           excludeTabs([
             pickupGameTabs.players,
             pickupGameTabs.pools,
@@ -479,7 +472,7 @@ const PickupCreatedGames = () => {
         }
       }
       if (status === PickupGameStatusType.GameComplete) {
-        if (!isKotcDuprMatch) {
+        if (!isScrambleMatch) {
           excludeTabs([
             pickupGameTabs.pools,
             pickupGameTabs.players,
@@ -533,7 +526,8 @@ const PickupCreatedGames = () => {
       navigate(GAME_DETAILS, {
         gameDayId: activeGameDayData?.UUID,
         gameId: activeGameDayData?.PickupGameUUID,
-        isOrganizer: isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN,
+        isOrganizer:
+          isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN,
         routeFrom: routeFrom,
       });
     } else {
@@ -547,14 +541,15 @@ const PickupCreatedGames = () => {
         navigate(CREATE_AND_PLAY, {
           isEdit: true,
           gameId: gameId,
-          gameFormatId: gameFormatId,
+          gameFormatId: activeGameDayData?.GameFormatId,
           routeFrom: routeFrom,
         });
       } else {
         navigate(GAME_DETAILS, {
           gameDayId: activeGameDayData?.UUID,
           gameId: activeGameDayData?.PickupGameUUID,
-          isOrganizer: isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN,
+          isOrganizer:
+            isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN,
           routeFrom: routeFrom,
         });
       }
@@ -585,7 +580,7 @@ const PickupCreatedGames = () => {
               styles.headerStyle,
               (activeTabId === BracketBuilderEnum.STATS ||
                 activeTabId === BracketBuilderEnum.FINAL) &&
-              styles.topHeaderContainer,
+                styles.topHeaderContainer,
             ]}
             titleStyle={GameInfoStyles.backTitleStyle}
             title="Buttons.BACK"
@@ -599,7 +594,7 @@ const PickupCreatedGames = () => {
               styles.myGameContainer,
               (activeTabId === BracketBuilderEnum.STATS ||
                 activeTabId === BracketBuilderEnum.FINAL) &&
-              styles.leaderBoardContainer,
+                styles.leaderBoardContainer,
             ]}>
             <TabWithIconAndCalendar
               onPressInvite={() =>
@@ -614,7 +609,7 @@ const PickupCreatedGames = () => {
                 styles.tabContainer,
                 (activeTabId === BracketBuilderEnum.STATS ||
                   activeTabId === BracketBuilderEnum.FINAL) &&
-                styles.headerContainerStyle,
+                  styles.headerContainerStyle,
               ]}
               datetime={moment(activeGameDayData?.StartTime).format(
                 DateFormat.ddd_MMM_DD_h_MM_A,
@@ -627,13 +622,13 @@ const PickupCreatedGames = () => {
               //     : tabsWithKingOfCourt
               // }
               tabs={filterRoundRobinTabs}
-              gameFormatId={gameFormatId}
+              gameFormatId={activeGameDayData?.GameFormatId}
               onTabPress={handleTabPress}
               activeTabId={activeTabId}
               disabled={
                 pickupGameData
                   ? pickupGameData?.pickup_game?.repeated ===
-                  BracketBuilderEnum.REPEAT_NEVER
+                    BracketBuilderEnum.REPEAT_NEVER
                   : true
               }
               onPressLeftArrow={() => switchGameDay(DirectionEnum.PREV)}
