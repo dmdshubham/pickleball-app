@@ -45,6 +45,8 @@ const CommonAlertModal = ({
   transparentButtonTitleStyle,
   disableOutsideClick = false,
   isCloseButton = false,
+  buttonTitleStyle,
+  isInvitePlayer,
 }: CommonAlertModalProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -89,7 +91,11 @@ const CommonAlertModal = ({
               <View style={[styles.bottomSheet, modalContainerStyle]}>
                 {isCloseButton && (
                   <Pressable
-                    onPress={onPressTransparentButton}
+                    onPress={() =>
+                      isInvitePlayer
+                        ? onPressFilledButton()
+                        : onPressTransparentButton()
+                    }
                     style={styles.closeButton}>
                     <CrossIcon color={theme.colors.text} />
                   </Pressable>
@@ -142,6 +148,7 @@ const CommonAlertModal = ({
                         onPress={() =>
                           onPressFilledButton && onPressFilledButton()
                         }
+                        titleStyle={buttonTitleStyle}
                         width={
                           buttonDirection === FlexDirection.column
                             ? Percentages.hundred
