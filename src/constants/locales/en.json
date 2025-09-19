@@ -125,7 +125,9 @@
     "WAIT": "Wait",
     "NO_REPLAY": "No Reply",
     "EDIT_GAME": "Edit a game",
-    "REMOVE_PLAYER": "Remove Player"
+    "REMOVE_PLAYER": "Remove Player",
+    "NO_IM_DONE": "No, I’m done",
+    "YES_ADD_MORE": "Yes, add more"
   },
 
   "Placeholders": {
@@ -864,7 +866,9 @@
       "NiceWork": "Nice work!",
       "YourGameHasBeenCreated": "Your game has been created.",
       "cancelGuestGameRequest": "Are you sure you want to cancel this game request?",
-      "lostGameRequest": "Game request will lost, if you cancel it."
+      "lostGameRequest": "Game request will lost, if you cancel it.",
+      "playersAdded successfully": "Players added successfully!",
+      "WouldYouLikeContinue": "Would you like to continue adding more players?"
     },
     "chatFeed": {
       "Chats": "Chats",
