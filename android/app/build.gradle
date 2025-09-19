@@ -87,7 +87,7 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.gamemaker"
+    namespace "com.pickleballgamemaker"
 
     flavorDimensions "default"
     productFlavors {
@@ -95,28 +95,28 @@ android {
             minSdkVersion rootProject.ext.minSdkVersion
             applicationId "com.pickleballgo.dev"
             targetSdkVersion rootProject.ext.targetSdkVersion
-            resValue "string", "build_config_package", "com.gamemaker"
+            resValue "string", "build_config_package", "com.pickleballgamemaker"
         }
         stage {
             minSdkVersion rootProject.ext.minSdkVersion
             applicationId "com.pickleballgo.stage"
             targetSdkVersion rootProject.ext.targetSdkVersion
-            resValue "string", "build_config_package", "com.gamemaker"
+            resValue "string", "build_config_package", "com.pickleballgamemaker"
         }
         prod {
             minSdkVersion rootProject.ext.minSdkVersion
-            applicationId "com.gamemaker"
+            applicationId "com.pickleballgamemaker"
             targetSdkVersion rootProject.ext.targetSdkVersion
-            resValue "string", "build_config_package", "com.gamemaker"
+            resValue "string", "build_config_package", "com.pickleballgamemaker"
         }
     }
 
     defaultConfig {
-        applicationId "com.gamemaker"
+        applicationId "com.pickleballgamemaker"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 13
-        versionName "1.0.14"
+        versionCode 1
+        versionName "1.0.0"
         missingDimensionStrategy 'react-native-camera', 'general', 'react-native-maps', 'maps'
         manifestPlaceholders = [branch_key: "key_test_greO6GwV9e6ku70fCbUQCbloDzaNVfe7", appAuthRedirectScheme: project.env.get("APP_AUTH_REDIRECT_SCHEME")]
     }

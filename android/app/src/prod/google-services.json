@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:774793491800:android:e7ff418f12adc91caa212d",
+        "mobilesdk_app_id": "1:774793491800:android:2f4709c6713c12c7aa212d",
         "android_client_info": {
-          "package_name": "com.gamemaker"
+          "package_name": "com.pickleballgamemaker"
         }
       },
       "oauth_client": [],

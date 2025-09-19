@@ -132,6 +132,11 @@ const UserProfile = ({}) => {
   const isSubscribed = activeSubscriptions.length > 0;
   const { theme } = useTheme();
   const styles = createStyles(theme);
+
+  const hasUnlimitedAccess =
+    !!userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.GAME_MAKER_ADMIN;
+
   useEffect(() => {
     if (userId && !isLoggedinUser) {
       replace(USER_PROFILE_OTHER, {
@@ -562,7 +567,7 @@ const UserProfile = ({}) => {
                     />
                   </View>
                 )}
-                {!isSubscribed ? (
+                {!isSubscribed || !hasUnlimitedAccess ? (
                   <AdvertiseView
                     customStyle={[
                       styles.adViewContainer,
