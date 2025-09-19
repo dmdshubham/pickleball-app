@@ -92,6 +92,10 @@ const HomeFeedNew = ({
   const activeSubscriptions = customerInfo?.activeSubscriptions || [];
   const isSubscribed = activeSubscriptions.length > 0;
 
+  const hasUnlimitedAccess =
+    !!userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.GAME_MAKER_ADMIN;
+
   const navigateMyAccount = () => {
     if (checkSetStatus()) {
       reset(screen.LOGIN_WELCOME);
@@ -227,7 +231,7 @@ const HomeFeedNew = ({
             zoneId={HomeAdZoneId}
           />
         ) : null}
-        {!isSubscribed ? <AdvertiseView /> : null}
+        {!isSubscribed || !hasUnlimitedAccess ? <AdvertiseView /> : null}
         <GamePendingInvites invitedList={invitedList} />
         <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
         <View style={globalStyles.listBottomLargeView} />

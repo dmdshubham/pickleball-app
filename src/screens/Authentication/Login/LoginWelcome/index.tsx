@@ -34,8 +34,6 @@ import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { useAuthNavigation } from '@redux/hooks/useAuthNavigation';
 import { useAuth } from '@redux/hooks/useAuth';
-import AdvertiseView from '@screens/HomeFeed/AdvertiseView';
-import GameMakerImage from '@assets/images/gameMakerImage';
 import GameMakerLogo from '@assets/images/gameMakerLogo';
 import { setSub } from '@utils/storageUtils';
 
