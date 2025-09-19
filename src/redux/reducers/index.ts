@@ -220,7 +220,7 @@ const appReducer = combineReducers({
   getUnreadNotificationSlice: getUnreadNotificationSlice,
   deleteAllNotificationSlice: deleteAllNotificationSlice,
   readAllNotificationSlice: readAllNotificationSlice,
-  replaceGameInviteSlice: replaceGameInviteSlice,
+  // replaceGameInviteSlice: replaceGameInviteSlice,
 });
 
 const rootReducer = (state, action) => {
