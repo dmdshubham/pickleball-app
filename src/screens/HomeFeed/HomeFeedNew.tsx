@@ -235,9 +235,9 @@ const HomeFeedNew = ({
     );
   };
 
-  const RenderUI = () => {
-    return (
-      <View>
+  return (
+    <CommonSafeAreaView>
+      <View style={styles.container}>
         <TopBar
           title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
           bellIconPress={_handleBellPress}
@@ -272,26 +272,19 @@ const HomeFeedNew = ({
           }>
           <HomeTab isRefreshing={isRefreshing} />
         </ScrollView>
+        {loading ? (
+          <View
+            style={[
+              styles.container,
+              { flex: 1, alignItems: 'center', justifyContent: 'center' },
+            ]}>
+            <ActivityIndicatorComponent
+              visible={loading}
+              color={theme.colors.primary}
+            />
+          </View>
+        ) : null}
       </View>
-    );
-  };
-
-  return (
-    <CommonSafeAreaView>
-      {loading ? (
-        <View
-          style={[
-            styles.container,
-            { flex: 1, alignItems: 'center', justifyContent: 'center' },
-          ]}>
-          <ActivityIndicatorComponent
-            visible={loading}
-            color={theme.colors.primary}
-          />
-        </View>
-      ) : (
-        <View style={styles.container}>{RenderUI()}</View>
-      )}
     </CommonSafeAreaView>
   );
 };
