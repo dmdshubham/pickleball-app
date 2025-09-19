@@ -90,6 +90,7 @@ const API_ENDPOINTS = {
   PICKUP_GAME_REQUEST_ACCEPT: 'invitation/accepted',
   PICKUP_GAME_REQUEST_REJECT: 'invitation/deleted',
   HOSTED_GAME_REQUEST: 'v1/pickup-games/hosted',
+  REPLACE_GAME_INVITE: 'v1/pickup-games/invitation/transfer',
 
   // Group Endpoints :
   UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,
