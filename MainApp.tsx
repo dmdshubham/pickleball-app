@@ -1,7 +1,5 @@
 import React, { useEffect } from 'react';
-import {
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Platform, StatusBar, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { SendbirdUIKitContainer } from '@sendbird/uikit-react-native';
@@ -38,7 +36,8 @@ const MainApp = () => {
   );
   const { setThemeMode } = useTheme();
 
-  const { updateLocationPermission } = useLocationPermission();
+  const { updateLocationPermission, updateLoadHomeFeed } =
+    useLocationPermission();
   const appState = useAppState();
   const insets = useSafeAreaInsets();
 
@@ -64,7 +63,7 @@ const MainApp = () => {
   useEffect(() => {
     firebase.initializeApp(firebaseConfig);
     initializeSDKs(userData);
-
+    updateLoadHomeFeed(false);
     return () => {
       unregisterAdjust();
     };
@@ -118,12 +117,17 @@ const MainApp = () => {
   };
 
   return (
-    <View style={{ 
-      flex: Dimension.xxxxSmall2, 
-      paddingTop: insets.top, 
-      backgroundColor: Color.white
-    }}>
-      <StatusBar translucent barStyle="dark-content" backgroundColor={Color.white}/>
+    <View
+      style={{
+        flex: Dimension.xxxxSmall2,
+        paddingTop: insets.top,
+        backgroundColor: Color.white,
+      }}>
+      <StatusBar
+        translucent
+        barStyle="dark-content"
+        backgroundColor={Color.white}
+      />
       <SendbirdUIKitContainer
         appId={`${Config.APP_ID}`}
         chatOptions={{ localCacheStorage: mmkv }}
@@ -132,8 +136,8 @@ const MainApp = () => {
         styles={{ theme: LightUIKitTheme }}>
         <PersistGate loading={null} persistor={persistor}>
           <ToastProvider>
-           <SignupPopupProvider>
-            <RootNavigator />
+            <SignupPopupProvider>
+              <RootNavigator />
             </SignupPopupProvider>
           </ToastProvider>
         </PersistGate>
