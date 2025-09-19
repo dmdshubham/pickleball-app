@@ -336,4 +336,10 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       paddingBottom: Spacing.medium2,
     },
     mainView: { backgroundColor: Color.white, padding: Spacing.large3 },
+    crossIcon: {
+      alignItems: Alignment.flex_end,
+      right: Spacing.xxSmall,
+      top: Spacing.xxSmall,
+      position: Position.absolute,
+    },
   });

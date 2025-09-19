@@ -8,11 +8,9 @@ import InviteSelected from './Selected';
 import { useDispatch, useSelector } from 'react-redux';
 import { getInvitePlayerAndGroup } from './reducers/getInvitePlayerAndGroupsSlice';
 import { RootState } from '@redux/store';
-import { resetData } from './reducers/inviteMembersSlice';
 import FrequentPlayers from './FrequentPlayers';
 import { getGetInvitedList } from './ManageInvites/hooks/getGetInvitedList';
 import { getGetGroupsList } from './ManageInvites/hooks/getGetGroupsList';
-import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 export interface InviteTabSwitcherProps {
   selectedTab: string;
@@ -51,9 +49,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
     };
     dispatch(getInvitePlayerAndGroup(params));
     if (updateData) {
-      ShowGlobalSignUpModal(true);
-
-      dispatch(resetData());
       setIsChanged(false);
       const params = {
         page: CountInt.count1,
