@@ -9,4 +9,5 @@ export interface LocationFilterProps {
   setIsLocationSelected: React.Dispatch<React.SetStateAction<boolean>>;
   isShowToggle?:boolean;
   onClearSearch?: () => void;
+  handleLocationClear?: () => void;
 }

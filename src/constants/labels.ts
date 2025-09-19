@@ -849,6 +849,7 @@ export const Labels = {
     invitedText: 'No players currently marked as Invited.',
     invited: 'Invited:',
     done: 'Done',
+    noLocationEntered: 'No location entered',
   },
 };
 

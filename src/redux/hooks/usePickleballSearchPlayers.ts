@@ -5,7 +5,8 @@ import {
     SearchPlayerParams
 } from '@apis/Services/userProfileService';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
-import { CountInt } from '@constants/common';
+import { CountInt, Length } from '@constants/common';
+import { PAGINATION_LIMIT } from '@enums/ENUM';
 import { pickleballUserDataProps } from '@screens/UserProfile/types';
 import { useState } from 'react';
 
@@ -22,6 +23,7 @@ const usePickleballSearchPlayer = () => {
     currentPage: number,
     searchQuery?: string,
     params?:SearchPlayerParams,
+    limit=PAGINATION_LIMIT.PAGINATION_LIMIT_25 
   ) => {
     try {
       const isFirstPage = currentPage === CountInt.count1;
@@ -30,7 +32,13 @@ const usePickleballSearchPlayer = () => {
       setPickleballPlayerData(prevData =>
         isFirstPage ? response?.results?.users : [...prevData, ...response?.results.users],
       );
-      setHasMoreData(currentPage < response?.total_records / response?.page_size);
+      if(response?.results?.users.length == Length.length0 || response?.results?.users.length < limit) {
+        setHasMoreData(false);
+      }
+      else{
+        setHasMoreData(true);
+      }
+
     } catch (err) {
       setError(API_ERROR_RESPONSE.SOMETHING_WENT_WRONG);
       sentryCaptureException(error, sentryEvents.GET_USER_PROFILE);
