@@ -1,3 +1,4 @@
 export interface ImageSliderProps {
-    images: string[];
-  }
+  images: string[];
+  onCardPress?: () => void;
+}

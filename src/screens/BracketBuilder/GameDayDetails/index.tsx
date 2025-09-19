@@ -2,10 +2,7 @@ import { SectionList, TouchableOpacity, View } from 'react-native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
 import {
-  CrossIcon,
-  GameDayPlayingIcon,
-  GameDayWaitingIcon,
-  GameNotPlayingIcon,
+  CrossIcon
 } from '@assets/images';
 import { goBack, navigate } from '@utils/navUtils';
 import { RouteProp, useRoute } from '@react-navigation/native';
@@ -50,8 +47,7 @@ const GameDayDetails = () => {
   } = useGetPickupGameDetails();
   const { theme } = useTheme();
   const gameDayInfoStyles = createGameDayInfoStyles(theme);
-  const { gameName, gameFormatId, gameId, isOrganizer, routeFrom } =
-    route.params;
+  const { gameName, gameId, isOrganizer, routeFrom } = route.params;
   const [loading, setLoading] = useState<boolean>();
 
   useEffect(() => {
@@ -159,7 +155,6 @@ const GameDayDetails = () => {
       navigate(screens.PICKUP_CREATED_GAMES, {
         gameId: gameId,
         isOrganiser: isOrganizer,
-        gameFormatId: gameFormatId,
         gameDayId: gameDayId,
         routeFrom: screens.GAME_DAY_DETAILS,
       });
@@ -167,7 +162,6 @@ const GameDayDetails = () => {
       navigate(screens.GAME_DETAILS, {
         gameId: gameId,
         isOrganizer: isOrganizer,
-        gameFormatId: gameFormatId,
         gameDayId: gameDayId,
       });
     }

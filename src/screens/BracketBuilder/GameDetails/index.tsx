@@ -192,24 +192,12 @@ const GameDetails = () => {
   const GameInfoStyles = createGameInfoStyles(theme);
 
   useEffect(() => {
-    if (gameDayId && gameId && isFocused) {
-      let isGameDayId = currentGameDay?.UUID || gameDayId;
-      setSelectedPlayerListTab(updateStatusApiEnum.playing);
-      _handleSingleGameDayDetails(isGameDayId, gameId, false);
-      _handleGamePlayerCount(gameDayId);
-      _handleGamePlayerList(
-        gameDayId,
-        updateStatusApiEnum.playing,
-        CountInt.count1,
-      );
-    }
-  }, [gameDayId, gameId, isFocused, currentGameDay?.UUID]);
-
-  useEffect(() => {
-    if (isFocused && gameId) {
+    if ((gameDayId && gameId) || isFocused) {
       _handlePickupGameInfo(gameId, true);
+      _handleSingleGameDayDetails(gameDayId, gameId, true);
+      setSelectedPlayerListTab(updateStatusApiEnum.playing);
     }
-  }, [gameId, isFocused]);
+  }, [gameDayId, gameId, isFocused]);
 
   useEffect(() => {
     if (selectedPlayerListTab && currentGameDay?.UUID) {
@@ -219,7 +207,8 @@ const GameDetails = () => {
         CountInt.count1,
       );
     }
-  }, [selectedPlayerListTab, currentGameDay?.UUID]);
+  }, [selectedPlayerListTab]);
+
   const pastGameDays = pickupGameData?.past_game_days
     ? [...pickupGameData.past_game_days].reverse()
     : [];
@@ -323,7 +312,6 @@ const GameDetails = () => {
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             setGamePlayerListInfo(res.payload as PickupGamePlayerListProps);
-            _handleGamePlayerCount(game_day_id);
             setTimeout(() => {
               scrollViewRef.current?.scrollTo?.({
                 y: Math.max(
@@ -356,7 +344,6 @@ const GameDetails = () => {
       push(screens.PICKUP_CREATED_GAMES, {
         gameId: pickupGameInfo?.uuid,
         isOrganiser: isOrganizer,
-        gameFormatId: currentGameDay?.GameFormatId,
         gameDayId: currentGameDay?.UUID,
         routeFrom: routeFrom,
       });
@@ -414,13 +401,13 @@ const GameDetails = () => {
 
   const updateStatusTitle =
     gameDayStatusInfo?.userStatus === BracketBuilderEnum.PLAYING ||
-      gameDayStatusInfo?.userStatus === BracketBuilderEnum.WAITING
+    gameDayStatusInfo?.userStatus === BracketBuilderEnum.WAITING
       ? 'Buttons.NOT_PLAYING'
       : gameDayStatusInfo?.userStatus === BracketBuilderEnum.NOT_PLAYING &&
-        !gameDayStatusInfo.isWaiting
+          !gameDayStatusInfo.isWaiting
         ? 'Buttons.PLAYING'
         : gameDayStatusInfo?.userStatus === BracketBuilderEnum.NOT_PLAYING &&
-          gameDayStatusInfo.isWaiting
+            gameDayStatusInfo.isWaiting
           ? 'Buttons.WAITING_LIST'
           : 'Buttons.WAITING_LIST';
 
@@ -476,12 +463,6 @@ const GameDetails = () => {
               pickupGameInfo?.uuid,
               gameDayStatusInfo?.gameDayId,
             );
-            _handleGamePlayerCount(gameDayId);
-            _handleGamePlayerList(
-              gameDayStatusInfo?.gameDayId,
-              selectedPlayerListTab,
-              CountInt.count1,
-            );
           }
         })
         .finally(() => {
@@ -529,12 +510,6 @@ const GameDetails = () => {
                   pickupGameInfo?.uuid,
                   true,
                 );
-                _handleGamePlayerCount(currentGameDay?.UUID);
-                _handleGamePlayerList(
-                  currentGameDay?.UUID,
-                  selectedPlayerListTab,
-                  CountInt.count1,
-                );
                 setGameDayStatusInfo({
                   gameDayId: currentGameDay?.UUID,
                   gameDayStartDate: resData?.next_game_day?.StartTime,
@@ -559,7 +534,6 @@ const GameDetails = () => {
       userData?.uuid,
       currentGameDay?.UUID,
       isGameDayInvite,
-      selectedPlayerListTab,
     ],
   );
   const _handleOnPressUpdate = (
@@ -669,12 +643,7 @@ const GameDetails = () => {
     setSelectedPlayerListTab(updateStatusApiEnum.playing);
     setTimeout(() => {
       _handlePickupGameInfo(gameId, true);
-      _handleSingleGameDayDetails(currentGameDay?.UUID, gameId, false);
-      _handleGamePlayerList(
-        currentGameDay?.UUID,
-        updateStatusApiEnum.playing,
-        CountInt.count1,
-      );
+      _handleSingleGameDayDetails(currentGameDay?.UUID, gameId, true);
     }, Timeout.timeout1Sec);
   }, [currentGameDay?.UUID, gameId]);
 
@@ -746,6 +715,7 @@ const GameDetails = () => {
     } else if (value == BracketFormatEnum.DELETE) {
       setShowDeleteAlert(true);
     } else if (value == BracketFormatEnum.EDIT) {
+      setCurrentGameDay(null)
       push(screens.SCRAMBLE_BASIC_INFO, {
         isEdit: true,
         gameId: gameId,
@@ -894,7 +864,8 @@ const GameDetails = () => {
                           color={theme.colors.primary}
                         />
                       </View>
-                      {(pickupGameData?.location_details?.court_name || pickupGameInfo?.custom_address) && (
+                      {(pickupGameData?.location_details?.court_name ||
+                        pickupGameInfo?.custom_address) && (
                         <Text
                           fontSize={FontSizes.fontSmall4}
                           fontFamily={Fonts.interRegular}
@@ -916,7 +887,7 @@ const GameDetails = () => {
                         <ArrowCircleLeft
                           RectStroke={
                             currentGameDay?.UUID ===
-                              allGameDays[CountInt.count0]?.uuid
+                            allGameDays[CountInt.count0]?.uuid
                               ? theme.colors.deviderLine
                               : theme.colors.primary
                           }
@@ -964,8 +935,8 @@ const GameDetails = () => {
                         <ArrowCircleRight
                           RectStroke={
                             currentGameDay?.UUID ===
-                              allGameDays[allGameDays.length - CountInt.count1]
-                                ?.uuid
+                            allGameDays[allGameDays.length - CountInt.count1]
+                              ?.uuid
                               ? theme.colors.deviderLine
                               : theme.colors.primary
                           }
@@ -979,7 +950,7 @@ const GameDetails = () => {
                   {isShowButtons &&
                     currentGameDay?.user_status &&
                     currentGameDay?.user_status !==
-                    BracketBuilderEnum.PENDING && (
+                      BracketBuilderEnum.PENDING && (
                       <View style={GameInfoStyles.rowButtonContainer}>
                         {showAddPlayerButton && (
                           <Button
@@ -1003,7 +974,7 @@ const GameDetails = () => {
                             role={ButtonRole.primary}
                             width={
                               isAdminOrganizer ||
-                                pickupGameInfo?.allow_players_to_invite_others
+                              pickupGameInfo?.allow_players_to_invite_others
                                 ? Percentages.percent48
                                 : Percentages.hundred
                             }
@@ -1011,7 +982,7 @@ const GameDetails = () => {
                             titleStyle={GameInfoStyles.addButtonTitleStyle}
                             style={
                               isAdminOrganizer ||
-                                pickupGameInfo?.allow_players_to_invite_others
+                              pickupGameInfo?.allow_players_to_invite_others
                                 ? GameInfoStyles.buttonStyle
                                 : GameInfoStyles.addButtonStyle
                             }
@@ -1019,20 +990,20 @@ const GameDetails = () => {
                         )}
                         {(isAdminOrganizer ||
                           pickupGameInfo?.allow_players_to_invite_others) && (
-                            <Button
-                              onPress={_handleGameInviteClick}
-                              title="Buttons.INVITE_LINK"
-                              role={ButtonRole.transparentContainerYellow}
-                              width={
-                                !showAddPlayerButton
-                                  ? Percentages.hundred
-                                  : Percentages.percent48
-                              }
-                              sideImageComponent={<InviteLinkIcon />}
-                              titleStyle={GameInfoStyles.inviteTitleText}
-                              style={GameInfoStyles.buttonStyle}
-                            />
-                          )}
+                          <Button
+                            onPress={_handleGameInviteClick}
+                            title="Buttons.INVITE_LINK"
+                            role={ButtonRole.transparentContainerYellow}
+                            width={
+                              !showAddPlayerButton
+                                ? Percentages.hundred
+                                : Percentages.percent48
+                            }
+                            sideImageComponent={<InviteLinkIcon />}
+                            titleStyle={GameInfoStyles.inviteTitleText}
+                            style={GameInfoStyles.buttonStyle}
+                          />
+                        )}
                       </View>
                     )}
                   {renderStatusComponent()}
@@ -1138,7 +1109,7 @@ const GameDetails = () => {
       {showAbsoluteOptions && (
         <TouchableWithoutFeedback onPress={() => setShowAbsoluteOptions(false)}>
           <View style={GameInfoStyles.absoluteModalView}>
-            <TouchableWithoutFeedback onPress={() => { }}>
+            <TouchableWithoutFeedback onPress={() => {}}>
               <View>
                 <AbsoluteOptions
                   style={GameInfoStyles.absoluteOptions}
@@ -1236,12 +1207,12 @@ const GameDetails = () => {
         startTime={
           pickupGameData?.pickup_game?.timezone_id
             ? convertTimezone(
-              pickupGameData?.pickup_game?.timezone_id,
-              pickupGameData?.pickup_game?.date_time_start,
-            )
+                pickupGameData?.pickup_game?.timezone_id,
+                pickupGameData?.pickup_game?.date_time_start,
+              )
             : getTimeInCurrentTimeZone(
-              pickupGameData?.pickup_game?.date_time_start,
-            )
+                pickupGameData?.pickup_game?.date_time_start,
+              )
         }
         locationLatitude={pickupGameData?.location_details?.latitude}
         locationLongitude={pickupGameData?.location_details?.longitude}

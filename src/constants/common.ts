@@ -125,6 +125,7 @@ export enum Color {
   gameStatusRed = '#D92D20',
   gameStatusOrange = '#EF6820',
   blurBackground = 'rgba(28, 19, 51, 0.30)',
+  subGray = '#535862',
 }
 
 export enum POSITION {
@@ -280,6 +281,7 @@ export enum Dimension {
   xxxLarge4 = 92,
   xxxxLarge1 = 96,
   xxxxLarge2 = 100,
+  dimension102 = 102,
   dimension110 = 110,
   dimension120 = 120,
   dimension125 = 125,
@@ -794,6 +796,7 @@ export enum SliceNames {
   getUnreadNotification = 'getUnreadNotification',
   readAllNotification = 'readAllNotification',
   deleteAllNotification = 'deleteAllNotification',
+  putReplaceGameInvite = 'putReplaceGameInvite',
 }
 
 export enum GameType {

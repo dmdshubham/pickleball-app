@@ -58,7 +58,7 @@ export const createGameDayInfoStyles = (
       backgroundColor: Color.aquaMarine1,
     },
     gameDayTimeTextStyle: {
-      marginRight: Spacing.medium1,
+      marginRight: Spacing.medium4,
     },
     closeIconBG: {
       height: Height.height32,
@@ -69,10 +69,9 @@ export const createGameDayInfoStyles = (
       alignItems: Alignment.center,
     },
     statusTextStyle: {
-      paddingVertical: Spacing.small4,
-      paddingHorizontal: Spacing.medium2,
       borderRadius: BorderRadius.small4,
-      width: Dimension.dimension129,
+      width: Dimension.dimension102,
+      height: Dimension.xSmall2,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
     },

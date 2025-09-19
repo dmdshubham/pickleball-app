@@ -109,6 +109,7 @@ import readNotificationSlice from '@screens/Notifications/reducers/readNotificat
 import getUnreadNotificationSlice from '@screens/Notifications/reducers/getUnreadNotificationSlice';
 import deleteAllNotificationSlice from '@screens/Notifications/reducers/deleteAllNotificationSlice';
 import readAllNotificationSlice from '@screens/Notifications/reducers/readAllNotificationSlice';
+import replaceGameInviteSlice from '@screens/GameInvite/reducers/replaceGameInviteSlice';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -219,6 +220,7 @@ const appReducer = combineReducers({
   getUnreadNotificationSlice: getUnreadNotificationSlice,
   deleteAllNotificationSlice: deleteAllNotificationSlice,
   readAllNotificationSlice: readAllNotificationSlice,
+  // replaceGameInviteSlice: replaceGameInviteSlice,
 });
 
 const rootReducer = (state, action) => {

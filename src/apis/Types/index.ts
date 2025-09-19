@@ -193,3 +193,10 @@ export interface NotificationPreferenceProps {
   pending_scores?: boolean;
   score_entries?: boolean;
 }
+
+export interface ReplaceGameInviteParams {
+  game_id: string;
+  game_day_id: string;
+  from_user_id: string;
+  is_game_day_invite: boolean;
+}

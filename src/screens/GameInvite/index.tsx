@@ -24,11 +24,12 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useGetUserFollowingList from '@redux/hooks/useGetUserFollowingList';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { Status } from '@enums/ENUM';
 import { useGetUserGroups } from '@redux/hooks/useGetUserGroups';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { putReplaceGameInvite } from './reducers/replaceGameInviteSlice';
 
 const GameInvite = ({
   isGroupCreate,
@@ -47,6 +48,7 @@ const GameInvite = ({
   const { getUserGroups, userGroupData } = useGetUserGroups();
   const { getUserFollowingList, followingData, loading } =
     useGetUserFollowingList();
+  const dispatch = useDispatch();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
@@ -96,6 +98,16 @@ const GameInvite = ({
       return invitedGroupsName;
     }
   };
+  // Function to call replace game invite fron guest user to logedin user
+  // const handleReplaceGameInvite = () => {
+  //   const params = {
+  //     game_id: gameId ,
+  //     game_day_id:  '028d21f6-0acf-4a5b-a49b-a7a851f89bba',
+  //     from_user_id: 'xx',
+  //     is_game_day_invite: false,
+  //   };
+  //   dispatch(putReplaceGameInvite(params));
+  // };
 
   const desectAllFriends = () => {
     const friendList = friendsList?.map(friendData => {

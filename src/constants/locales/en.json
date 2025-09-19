@@ -125,7 +125,9 @@
     "WAIT": "Wait",
     "NO_REPLAY": "No Reply",
     "EDIT_GAME": "Edit a game",
-    "REMOVE_PLAYER": "Remove Player"
+    "REMOVE_PLAYER": "Remove Player",
+    "NO_IM_DONE": "No, I’m done",
+    "YES_ADD_MORE": "Yes, add more"
   },
 
   "Placeholders": {
@@ -201,7 +203,10 @@
       "getReadyForMatch": "Get ready for a pickleball match 🎉",
       "allowAccessToContacts": "Grant access to your contacts to see your contacts.",
       "noPlayersOptedYet": "No players have opted in to play yet.",
-      "noPlayersOptedInMessage": "No players have opted in to play yet. You can invite or update their status."
+      "noPlayersOptedInMessage": "No players have opted in to play yet. You can invite or update their status.",
+      "receiveImportantEvent": "Receive important event notifications via text message.",
+      "receiveMarketing": "Receive marketing communications and special offers via text message.",
+      "ageValidation": "You must be at least 17 years old"
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -259,7 +264,7 @@
       "Game_Category_Singles": "Singles",
       "Game_Category_Doubles": "Doubles",
       "Game_Category_Other": "Other",
-      "dialogContent": "A form of singles in pickleball that divides the playing court in half.", //TODO: this is dummy content and need to replace it with actual one
+      "dialogContent": "A form of singles in pickleball that divides the playing court in half.",
       "Allow_Access_To_Your_Location": "Allow access to your location",
       "Without_Location_Access": "Without location access the app will be very limited.",
       "We_Use_Your_Location": "We’ll use your location to:",
@@ -758,7 +763,7 @@
       "self": "Self",
       "noRatingInShort": "NR",
       "ghostMode": "Ghost Mode",
-      "promotionEmail": "Promotion Email",
+      "promotionEmail": "Pickleball.com Promotion Email",
       "partnerEmail": "Pickleball.com Partner Emails",
       "communicationPreferences": "Communication Preferences",
       "ghostModeMsg": "Stay hidden from searches. Connect via invite link. Visible only to friends and on game days.",
@@ -861,7 +866,9 @@
       "NiceWork": "Nice work!",
       "YourGameHasBeenCreated": "Your game has been created.",
       "cancelGuestGameRequest": "Are you sure you want to cancel this game request?",
-      "lostGameRequest": "Game request will lost, if you cancel it."
+      "lostGameRequest": "Game request will lost, if you cancel it.",
+      "playersAdded successfully": "Players added successfully!",
+      "WouldYouLikeContinue": "Would you like to continue adding more players?"
     },
     "chatFeed": {
       "Chats": "Chats",
@@ -1211,7 +1218,7 @@
       "declineTheResults": "Decline the results",
       "declineResultDesc": "You are about to decline the results. Are you sure you want to decline?",
       "pendingResults": "Pending Results",
-      "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” and “Create and Play Now”  process in Game Maker.",
+      "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” process in Game Maker.",
       "noPendingResults": "No pending results at the moment.",
       "confirmScoreText": "The following games are not completed until ALL players in the match confirm the score.",
       "invitePLayers": "Invite players",

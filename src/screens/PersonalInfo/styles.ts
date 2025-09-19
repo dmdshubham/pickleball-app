@@ -191,6 +191,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     errorText: {
       marginLeft: Spacing.small3,
+      color: Color.lightSalmonPink,
+      fontSize: FontSizes.fontSmall2,
+      fontFamily: Fonts.sfProRegular,
     },
     codeArriveText: {
       textAlign: Alignment.center,
