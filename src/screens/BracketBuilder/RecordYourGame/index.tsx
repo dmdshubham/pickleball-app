@@ -56,6 +56,8 @@ import { get } from 'lodash';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { isiOS } from '@constants/platform';
 
 type RecordYourGameRouteProps = RouteProp<RootStackParamList, 'RecordYourGame'>;
 
@@ -80,7 +82,7 @@ const RecordYourGames = () => {
   );
   const { theme } = useTheme();
   const recordYourGameStyles = createRecordYourGameStyles(theme);
-
+  const insets = useSafeAreaInsets();
   const [showAddMatchAlert, setShowAddMatchAlert] = useState<boolean>(false);
   const [alertModalData, setAlertModalData] = useState<AlertModalDataTypes>({
     filledButtonText: '',
@@ -671,7 +673,7 @@ const RecordYourGames = () => {
   };
 
   return (
-    <CommonSafeAreaView>
+    <CommonSafeAreaView disableBottomPadding={true}>
       <Header
         goBack={() => {
           if (routeFrom === screens.RECORD_GAME_SCREEN) {
@@ -721,9 +723,6 @@ const RecordYourGames = () => {
             <FlatList
               data={recordResultMatches}
               extraData={recordResultMatches}
-              contentContainerStyle={
-                recordYourGameStyles.scoreCardListContainer
-              }
               renderItem={({ item, index }) => (
                 <EditableScoreCard
                   scoreError={false}
@@ -858,24 +857,35 @@ const RecordYourGames = () => {
                       item.match_uuid,
                     );
                   }}
+                  style={
+                    index === recordResultMatches?.length - CountInt.count1
+                      ? { marginBottom: Length.length0 }
+                      : {}
+                  }
                 />
               )}
               showsVerticalScrollIndicator={false}
               ListEmptyComponent={listEmptyComponent}
             />
+            {isOrganizer &&
+              !isRecordGameComplete &&
+              recordResultMatches?.length > Length.length0 && (
+                <Button
+                  title="Buttons.COMPLETE_ALL_MATCHES"
+                  role={ButtonRole.primary}
+                  onPress={() => setShowCompleteAlert(true)}
+                  activeOpacity={Opacity.opacity7}
+                  style={[
+                    recordYourGameStyles.completeAllMatchesButton,
+                    {
+                      marginBottom: isiOS
+                        ? insets.bottom
+                        : insets.bottom + Spacing.small3,
+                    },
+                  ]}
+                />
+              )}
           </View>
-          {isOrganizer &&
-            !isRecordGameComplete &&
-            recordResultMatches?.length > Length.length0 && (
-              <Button
-                title="Buttons.COMPLETE_ALL_MATCHES"
-                role={ButtonRole.primary}
-                onPress={() => setShowCompleteAlert(true)}
-                activeOpacity={Opacity.opacity7}
-                style={recordYourGameStyles.completeAllMatchesButton}
-                width={Percentages.percent90}
-              />
-            )}
           {/* TODO: COMMON ALERT MODAL BASED ON THE CONDITION LIKE - "DELETE", DRAG PLAYER OR SUBS PLAYER */}
           <CommonAlertModal
             content={alertModalData.alertTitle}
