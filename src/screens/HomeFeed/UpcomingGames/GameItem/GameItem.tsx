@@ -66,7 +66,7 @@ const GameItem: React.FC<GameItemProps> = ({
   past_game_days,
   game_format_id,
   timezone_id,
-  custom_address
+  custom_address,
 }) => {
   const locationString = getUserAddress(location_details);
   const { theme } = useTheme();
@@ -136,9 +136,16 @@ const GameItem: React.FC<GameItemProps> = ({
         )}
         <Text
           numberOfLines={CountInt.count1}
-          content={location_description || 'N/A'}
+          content={
+            location_description
+              ? location_description
+              : 'Labels.brackets.noLocationEntered'
+          }
           fontSize={FontSizes.fontSmall4}
           fontFamily={Fonts.interRegular}
+          style={{
+            transform: [{ skewX: location_description ? '0deg' : '-10deg' }],
+          }}
         />
         <Text
           style={styles.info}

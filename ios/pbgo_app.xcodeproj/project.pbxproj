@@ -57,7 +57,6 @@
 		51CC32EAE96A407B9750CE6D /* SF-Pro-Display-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 323D5FD1C9244ECBB0D97512 /* SF-Pro-Display-Regular.ttf */; };
 		53DC1D6602A54380B5056522 /* SF-Pro-Display-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84A43F1B70E24F179FE691FE /* SF-Pro-Display-Black.ttf */; };
 		61160A742E796C3A00449C41 /* GoogleService-Info-Prod.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1D0D1C7E2C6B0BAE00BA15CE /* GoogleService-Info-Prod.plist */; };
-		61160A752E796C4200449C41 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1D0D1C802C6B0BBA00BA15CE /* GoogleService-Info.plist */; };
 		698E969B2AF24E15AFBDCC7C /* WorkSans-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 24DCA03ADC94465BBA92C20F /* WorkSans-Black.ttf */; };
 		6CE281CB72DC4FC6B491C76A /* WorkSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F70771CD04034125A9F31CAC /* WorkSans-Regular.ttf */; };
 		6CE9759053064741AAFC27AF /* SF-Pro.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5CFFDFD58F7D460081400DCB /* SF-Pro.ttf */; };
@@ -409,7 +408,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				61160A752E796C4200449C41 /* GoogleService-Info.plist in Resources */,
 				61160A742E796C3A00449C41 /* GoogleService-Info-Prod.plist in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
@@ -866,7 +864,7 @@
 				CODE_SIGN_ENTITLEMENTS = pbgo_app/pbgo_app.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = A7FZ282VS8;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = pbgo_app/Info.plist;
@@ -899,7 +897,7 @@
 				CODE_SIGN_ENTITLEMENTS = pbgo_app/pbgo_app.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = A7FZ282VS8;
 				INFOPLIST_FILE = pbgo_app/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = PickleballGo;

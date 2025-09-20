@@ -15,7 +15,7 @@ import { useFetchLocation } from '@hooks/useFetchLocation';
 import { rw } from '@utils/commonUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, TouchableOpacity, View } from 'react-native';
 import Config from 'react-native-config';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
@@ -32,16 +32,21 @@ const CustomSearch = ({
   toggleListOrMapView,
   isListView,
   setSearchText,
-  searchData,
   setIsLocationSelected,
   isShowToggle = true,
   placeholder = 'Placeholders.SEARCH_LOOKING_TO_PLAY',
   onClearSearch,
+  handleLocationClear,
 }: LocationFilterProps) => {
   const googlePlacesRef = useRef(null);
   const [inputText, setInputText] = useState('');
   const [location, setLocation] = useState(null);
   const [isFocused, setIsFocused] = useState(false);
+
+  // Flag to track if text has actually changed
+  const previousTextRef = useRef('');
+  const isTextChangedRef = useRef(false);
+
   useFetchLocation({ setLocation });
 
   const { theme } = useTheme();
@@ -57,14 +62,17 @@ const CustomSearch = ({
 
   const debouncedSearchUpdate = useCallback(
     debounce(async (newValue: string) => {
-      if (setSearchText) {
+      if (setSearchText && isTextChangedRef.current) {
         setSearchText(newValue);
+        isTextChangedRef.current = false;
       }
     }, Timeout.timeoutHalfSec),
     [setSearchText],
   );
 
   const handleClear = async () => {
+    previousTextRef.current = '';
+    isTextChangedRef.current = true;
     setInputText('');
     setSearchText && setSearchText('');
     setIsLocationSelected(false);
@@ -81,8 +89,8 @@ const CustomSearch = ({
       handleLocationSelect(currentLocation);
     }
     onClearSearch && onClearSearch();
+    isTextChangedRef.current = false;
   };
-
   const renderHeaderSearch = () => {
     const googlePlacesAutocomplete = (
       <GooglePlacesAutocomplete
@@ -91,7 +99,14 @@ const CustomSearch = ({
         onPress={(data, details = null) => {
           if (details) {
             setIsLocationSelected(true);
+            previousTextRef.current = '';
+            isTextChangedRef.current = true; // Allow location change to clear search
+            setInputText('');
             handleLocationSelect(details);
+            if (setSearchText) {
+              setSearchText('');
+            }
+            isTextChangedRef.current = false;
           }
         }}
         onFail={error => {
@@ -113,8 +128,13 @@ const CustomSearch = ({
           allowFontScaling: false,
           value: inputText,
           onChangeText: text => {
-            setInputText(text);
-            debouncedSearchUpdate(text);
+            if (previousTextRef.current !== text) {
+              previousTextRef.current = text;
+              isTextChangedRef.current = true;
+              setInputText(text);
+              debouncedSearchUpdate(text);
+              handleLocationClear && handleLocationClear();
+            }
           },
           clearButtonMode: ClearButtonMode.never,
           onFocus: () => setIsFocused(true),
