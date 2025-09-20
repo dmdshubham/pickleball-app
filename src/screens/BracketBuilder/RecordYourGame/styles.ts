@@ -81,12 +81,7 @@ export const createRecordYourGameStyles = (
       padding: rw(Spacing.small2),
     },
     completeAllMatchesButton: {
-      position: Position.absolute,
-      bottom:  Spacing.xLarge2,
-      alignSelf: Alignment.center,
-    },
-    scoreCardListContainer: {
-      paddingBottom: Spacing.xxLarge3,
+      marginVertical: Spacing.large3,
     },
     willBeReplacedText: {
       textAlign: Alignment.center,

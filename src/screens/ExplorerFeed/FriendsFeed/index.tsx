@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, View, TouchableOpacity } from 'react-native';
 import { createStyles, styles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
@@ -124,6 +124,30 @@ const FriendsFeed = () => {
     }
   }, [selectedLocation, mapLocation]);
 
+  const handleClearResetCall = () => {
+    if (filterParams && filterParams.lat) {
+      if (isFilteredApplied) {
+        getPickleballPlayerList(1, debouncedSearchText, filterParams);
+      } else {
+        const filterParam = getFilterParams();
+        getPickleballPlayerList(1, debouncedSearchText, {
+          ...filterParam,
+          ...{ lat: location?.latitude, long: location?.longitude },
+        });
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (location?.latitude && location?.longitude && !isLocationFetching) {
+      const filterParam = getFilterParams();
+      getPickleballPlayerList(1, debouncedSearchText, {
+        ...filterParam,
+        ...{ lat: location?.latitude, long: location?.longitude },
+      });
+    }
+  }, [location, isLocationFetching]);
+
   useEffect(() => {
     if (filterParams && filterParams.lat) {
       if (isFilteredApplied) {
@@ -136,7 +160,7 @@ const FriendsFeed = () => {
         });
       }
     }
-  }, [filterParams, debouncedSearchText]);
+  }, [debouncedSearchText, page]);
 
   const onFollow = (id: string) => {
     followUser(id);
@@ -168,6 +192,8 @@ const FriendsFeed = () => {
 
   const handleClear = () => {
     setSearchText('');
+    setIsLocationSelected(false);
+    handleClearResetCall();
   };
 
   const onChangeText = (text: string) => {
@@ -178,6 +204,8 @@ const FriendsFeed = () => {
       setSearchText(q);
       setDebouncedSearchText(q);
     }
+    setPage(CountInt.count1);
+    setIsLocationSelected(false);
   };
 
   const handleLoadMore = () => {
@@ -256,13 +284,28 @@ const FriendsFeed = () => {
     </View>
   );
 
-  const handleClose = () => {
+  const handleFilterApply = () => {
+    if (location?.latitude && location?.longitude && !isLocationFetching) {
+      const filterParam = getFilterParams();
+      getPickleballPlayerList(1, debouncedSearchText, {
+        ...filterParam,
+        ...{ lat: location?.latitude, long: location?.longitude },
+      });
+    }
+  };
+
+  const handleClose = (hasFiltersChanged: boolean = false) => {
     setIsVisiblePlayerFilter(false);
     setIsFilteredApplied(true);
-    const filterParam = getFilterParams();
-    setFilterParams(prev => {
-      return { ...prev, ...filterParam };
-    });
+
+    // Only call handleFilterApply if filters have actually changed
+    if (hasFiltersChanged) {
+      handleFilterApply();
+      const filterParam = getFilterParams();
+      setFilterParams(prev => {
+        return { ...prev, ...filterParam };
+      });
+    }
   };
 
   const manualInvite = (email: string) => {

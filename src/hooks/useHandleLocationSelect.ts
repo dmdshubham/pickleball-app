@@ -28,6 +28,9 @@ export const useHandleLocationSelect = () => {
       });
     }
   };
+  const handleLocationClear = () => {
+    setSelectedLocation(null);
+  };
 
-  return { selectedLocation, handleLocationSelect };
+  return { selectedLocation, handleLocationSelect, handleLocationClear };
 };

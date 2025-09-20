@@ -1,4 +1,5 @@
-import React, { useCallback, memo, useEffect, useRef } from 'react';
+/* eslint-disable complexity */
+import React, { useCallback, memo, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
@@ -94,6 +95,28 @@ const FriendsFilters = ({
 
   const prevIsSubscribedRef = useRef(isSubscribed);
 
+  // Track initial filter values to detect changes
+  const initialFiltersRef = useRef({
+    sliderValue: null,
+    selectedGender: null,
+    ageRange: null,
+    ratingRange: null,
+  });
+
+  const [hasFiltersChanged, setHasFiltersChanged] = useState(false);
+
+  // Initialize filter values on component mount
+  useEffect(() => {
+    if (initialFiltersRef.current.sliderValue === null) {
+      initialFiltersRef.current = {
+        sliderValue: sliderValue,
+        selectedGender: selectedGender ? [...selectedGender] : [],
+        ageRange: ageRange ? [...ageRange] : null,
+        ratingRange: ratingRange ? [...ratingRange] : null,
+      };
+    }
+  }, [sliderValue, selectedGender, ageRange, ratingRange]);
+
   useEffect(() => {
     //  runs only when a new subscription is detected.
     if (!prevIsSubscribedRef.current && isSubscribed) {
@@ -102,6 +125,22 @@ const FriendsFilters = ({
     }
     prevIsSubscribedRef.current = isSubscribed;
   }, [isSubscribed]);
+
+  // Detect changes in filter values
+  useEffect(() => {
+    if (initialFiltersRef.current.sliderValue !== null) {
+      const hasChanged =
+        initialFiltersRef.current.sliderValue !== sliderValue ||
+        JSON.stringify(initialFiltersRef.current.selectedGender) !==
+          JSON.stringify(selectedGender || []) ||
+        JSON.stringify(initialFiltersRef.current.ageRange) !==
+          JSON.stringify(ageRange) ||
+        JSON.stringify(initialFiltersRef.current.ratingRange) !==
+          JSON.stringify(ratingRange);
+
+      setHasFiltersChanged(hasChanged);
+    }
+  }, [sliderValue, selectedGender, ageRange, ratingRange]);
 
   const clearSelections = () => {
     if (type === 'friends') {
@@ -221,7 +260,7 @@ const FriendsFilters = ({
             styles.popupBakcground,
           ]}>
           <FilterHeader
-            handleClose={handleClose}
+            handleClose={() => handleClose(hasFiltersChanged)}
             clearSelections={clearSelections}
           />
           <ScrollView style={styles.container}>

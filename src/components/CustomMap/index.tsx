@@ -109,39 +109,58 @@ const CustomMap = ({
   }, []);
 
   useEffect(() => {
-    if (location) setRegion(location);
-  }, [location]);
+    if (location?.latitude && location?.longitude) {
+      setRegion(location);
+    } else if (
+      !region &&
+      userCurrentLocation?.latitude &&
+      userCurrentLocation?.longitude
+    ) {
+      setRegion({
+        latitude: userCurrentLocation.latitude,
+        longitude: userCurrentLocation.longitude,
+        latitudeDelta: milesToLatitudeDelta(radius),
+        longitudeDelta: milesToLatitudeDelta(radius),
+      });
+    }
+  }, [location, userCurrentLocation, radius, region]);
 
   useEffect(() => {
     getUserDetailAPI();
   }, []);
 
   useEffect(() => {
-    const { latitudeDelta, longitudeDelta } = calculateDeltas(
-      radius,
-      location?.latitude,
-      2.5,
-    );
-    setRegion(prevRegion => ({
-      ...prevRegion,
-      latitudeDelta: latitudeDelta,
-      longitudeDelta: longitudeDelta,
-    }));
-  }, [radius]);
+    if (location?.latitude) {
+      const { latitudeDelta, longitudeDelta } = calculateDeltas(
+        radius,
+        location.latitude,
+        2.5,
+      );
+      setRegion((prevRegion: any) => ({
+        ...prevRegion,
+        latitudeDelta: latitudeDelta,
+        longitudeDelta: longitudeDelta,
+      }));
+    }
+  }, [radius, location]);
 
   const resetToUserLocation = () => {
+    if (!userCurrentLocation?.latitude || !userCurrentLocation?.longitude) {
+      return;
+    }
+
     if (resetToMaxZoom) {
       setRegion({
-        latitude: userCurrentLocation?.latitude ?? 0,
-        longitude: userCurrentLocation?.longitude ?? 0,
+        latitude: userCurrentLocation.latitude,
+        longitude: userCurrentLocation.longitude,
         latitudeDelta: LocationDeltas.MAX_LATITUDE_DELTA,
         longitudeDelta: LocationDeltas.MAX_LONGITUDE_DELTA,
       });
       resetSliderValue && resetSliderValue(SliderValues.DEFAULT);
     } else {
       setRegion({
-        latitude: userCurrentLocation?.latitude ?? 0,
-        longitude: userCurrentLocation?.longitude ?? 0,
+        latitude: userCurrentLocation.latitude,
+        longitude: userCurrentLocation.longitude,
         latitudeDelta: milesToLatitudeDelta(radius),
         longitudeDelta: milesToLatitudeDelta(radius),
       });
@@ -150,14 +169,18 @@ const CustomMap = ({
 
   const handleMarkerPress = (court: Court) => {
     setSelectedCourt(court);
-    setDistance(
-      calculateDistance(
-        location?.latitude,
-        location?.longitude,
-        court?.latitude,
-        court?.longitude,
-      ),
-    );
+    if (location?.latitude && location?.longitude) {
+      setDistance(
+        calculateDistance(
+          location.latitude,
+          location.longitude,
+          court?.latitude,
+          court?.longitude,
+        ),
+      );
+    } else {
+      setDistance(null);
+    }
     setSheetVisible(true);
   };
 
@@ -223,13 +246,19 @@ const CustomMap = ({
   };
 
   const handleRegionChangeComplete = useCallback(
-    newRegion => {
+    (newRegion: any) => {
+      if (!newRegion?.latitude || !newRegion?.longitude) {
+        return;
+      }
+
       const threshold = isAndroid ? 0.005 : 0.001;
       const isRegionChanged =
-        Math.abs(region?.latitude - newRegion.latitude) > threshold ||
-        Math.abs(region?.longitude - newRegion.longitude) > threshold ||
-        Math.abs(region?.latitudeDelta - newRegion.latitudeDelta) > threshold ||
-        Math.abs(region?.longitudeDelta - newRegion.longitudeDelta) > threshold;
+        !region ||
+        Math.abs(region.latitude - newRegion.latitude) > threshold ||
+        Math.abs(region.longitude - newRegion.longitude) > threshold ||
+        Math.abs(region.latitudeDelta - newRegion.latitudeDelta) > threshold ||
+        Math.abs(region.longitudeDelta - newRegion.longitudeDelta) > threshold;
+
       if (isRegionChanged) {
         setRegion(newRegion);
         setLocation && setLocation(newRegion);
@@ -312,7 +341,6 @@ const CustomMap = ({
   const userLocationMarker = useMemo(
     () => (
       <Marker
-        cluster={false}
         coordinate={{
           latitude: userCurrentLocation?.latitude ?? 0,
           longitude: userCurrentLocation?.longitude ?? 0,
@@ -428,11 +456,11 @@ const CustomMap = ({
           {userLocationMarker}
           {placeMarker}
 
-          {!showBottomSheet && (
+          {!showBottomSheet && location?.latitude && location?.longitude && (
             <Circle
               center={{
-                latitude: location?.latitude,
-                longitude: location?.longitude,
+                latitude: location.latitude,
+                longitude: location.longitude,
               }}
               radius={radiusInMeters}
               fillColor={Color.rgbaBlack}
