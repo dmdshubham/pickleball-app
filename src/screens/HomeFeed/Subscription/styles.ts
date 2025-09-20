@@ -86,7 +86,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: theme.colors.text,
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.workSansSemiBold,
-      textDecorationLine: textDecorationLine.lineThrough,
       marginVertical: Spacing.small2,
     },
     priceContainer: {

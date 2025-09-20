@@ -8,6 +8,7 @@ import usePostRatings from '@redux/hooks/usePostRatings';
 import { Labels } from '@constants/labels';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { Durations } from '@constants/common';
+import Config from 'react-native-config';
 
 interface CommonWebviewProps {
   navigateToDuprSuccess?: () => void;
@@ -21,7 +22,7 @@ const CommonWebView = ({ navigateToDuprSuccess, url }: CommonWebviewProps) => {
 
   const NO_RATING = 'NR';
 
-  const DUPR_URL = Links.Dupr_Web_Login;
+  const DUPR_URL = `${Links.Dupr_Web_Login}/${Config.DUPR_CLIENT_KEY}`;
   // Handler for receiving messages from WebView
   const onMessage = async event => {
     const { data } = event.nativeEvent;
