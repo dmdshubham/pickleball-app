@@ -606,3 +606,7 @@ export enum InviteTabs {
   Friends = 'Friends',
   PrivateGroups = 'Private Groups',
 }
+export enum PAGINATION_LIMIT {
+  PAGINATION_LIMIT_10 = 10,
+  PAGINATION_LIMIT_25 = 25,
+}
