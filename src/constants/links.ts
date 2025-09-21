@@ -5,8 +5,7 @@ export const Links = {
   PBGO_App: 'pbgo.app',
   EMAIL_OPEN_LINK:
     'mailto:support@example.com?subject=SendMail&body=Description',
-  Dupr_Web_Login:
-    'https://mydupr.com/login-external-app/Y2stMjQ0N2RkODQtZjg1MS00Y2NiLWZhMmEtNWZkOTg4ZjJkMmFi',
+  Dupr_Web_Login: 'https://mydupr.com/login-external-app',
   Pickleball_Go_Url: 'www.pickleballgo.com',
   Privacy_Policy_Url: 'https://pickleball.com/privacy-policy?iframe=true',
   Term_Condition_Url: 'https://pickleball.com/terms-of-use?iframe=true',

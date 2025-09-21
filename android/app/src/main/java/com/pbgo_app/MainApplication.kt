@@ -1,4 +1,4 @@
-package com.pickleballgo
+package com.pickleballgamemaker
 
 import android.app.Application
 import com.facebook.react.PackageList
