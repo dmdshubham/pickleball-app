@@ -4,6 +4,7 @@ import {
   Alignment,
   BorderRadius,
   BorderWidth,
+  Dimension,
   Flex,
   FlexDirection,
   Fonts,
@@ -40,7 +41,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignItems: Alignment.center,
       justifyContent: Alignment.space_between,
       paddingHorizontal: Spacing.large3,
-      marginTop: Spacing.large3,
+      height: Dimension.xLarge2,
     },
     buttonText: {
       color: theme.colors.buttonText,

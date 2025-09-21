@@ -1,26 +1,22 @@
 import * as React from 'react';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 function PluCircleIcon(props) {
   return (
     <Svg
-      width={props?.width ?? 48}
-      height={props?.height ?? 48}
-      viewBox="0 0 48 48"
+      width={28}
+      height={28}
+      viewBox="0 0 28 28"
       fill="none"
-      {...props}
-      xmlns="http://www.w3.org/2000/svg">
-      <Circle
-        cx="24"
-        cy="24"
-        r="22.8"
-        fill={props?.color ?? "black"}
-        stroke="#D9F518"
-        stroke-width="2.5"
-      />
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}>
+      <Rect width={28} height={28} rx={14} fill="#5925DC" />
       <Path
-        d="M21.3453 34.5V12H26.6547V34.5H21.3453ZM13.5 26.0943V20.4057H34.5V26.0943H13.5Z"
-        fill="white"
+        d="M14 8.75v10.5M8.75 14h10.5"
+        stroke="#fff"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </Svg>
   );

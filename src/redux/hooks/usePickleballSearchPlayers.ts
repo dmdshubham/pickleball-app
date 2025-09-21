@@ -30,7 +30,7 @@ const usePickleballSearchPlayer = () => {
       setPickleballPlayerData(prevData =>
         isFirstPage ? response?.results?.users : [...prevData, ...response?.results.users],
       );
-      setHasMoreData(currentPage < response?.total_records + CountInt.count1 / response?.page_size);
+      setHasMoreData(currentPage < response?.total_records / response?.page_size);
     } catch (err) {
       setError(API_ERROR_RESPONSE.SOMETHING_WENT_WRONG);
       sentryCaptureException(error, sentryEvents.GET_USER_PROFILE);

@@ -28,6 +28,9 @@ export interface ValidationProps {
   selfRatingVal: string;
   setselfRatingError: (val: string) => void;
   updateUserDetails: () => void;
+  address1: string;
+  setAddress1Error: (text: string) => void;
+  age: string;
 }
 export interface PersonalDetailsProps {
   personalDetailsParams: PersonalDetailsParams;

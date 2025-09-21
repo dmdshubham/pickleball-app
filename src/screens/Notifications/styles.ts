@@ -26,6 +26,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     container: {
       backgroundColor: theme.colors.buttonText,
       flex: Flex.flex1,
+      marginBottom: Spacing.xxxLarge4,
     },
     headerStyle: {
       backgroundColor: theme.colors.background,
@@ -58,6 +59,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginRight: Spacing.medium2,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
+      backgroundColor: Color.lightGrey2,
     },
     imageStyle: {
       height: Percentages.hundred,
@@ -87,7 +89,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: theme?.dark ? Color.borderColor : Color.textLight,
       paddingHorizontal: Spacing.medium1,
       height: Dimension.medium4,
-      justifyContent: Alignment.center,
+      justifyContent: Alignment.space_between,
+      alignItems: Alignment.center,
+      flexDirection: FlexDirection.row,
     },
     tabContainerStyle: {
       paddingBottom: Spacing.xxSmall,
@@ -116,7 +120,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     swipeLeftButton: {
       width: Width.width87,
       height: Percentages.hundred,
-      backgroundColor: Color.swipeGreen,
+      backgroundColor: Color.lightGreen,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
       overflow: 'hidden',
@@ -124,7 +128,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     swipeRightButton: {
       width: Width.width87,
       height: Percentages.hundred,
-      backgroundColor: Color.swipeRed,
+      backgroundColor: Color.lightRed,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
     },

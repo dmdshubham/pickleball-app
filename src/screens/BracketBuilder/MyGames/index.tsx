@@ -9,7 +9,7 @@ import {
   Status,
   updateStatusApiEnum,
 } from '@enums/ENUM';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, navigate, push } from '@utils/navUtils';
 import {
   ButtonRole,
   Color,
@@ -82,6 +82,7 @@ import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLooku
 import CheckBox from '@screens/HomeFeed/YourProfile/PersonalDetails/checkBox';
 import NoGameComponent from '@components/NoGameComponent';
 import { NoPendingGames, NoScheduledGame } from '@assets/images';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 interface GameDayItemProps {
   uuid: string;
@@ -205,6 +206,7 @@ const MyGames = () => {
       deleteGameResponse,
       duplicateGameResponse,
       selectedGameTab,
+      isHosted,
     ]),
   );
 
@@ -272,8 +274,15 @@ const MyGames = () => {
         }
         break;
       case BracketBuilderEnum.DUPLICATE:
-        setOpenDuplicateAlert(true);
-        setDuplicateGameId(gameId);
+        // TODO : Commented for now
+        // setOpenDuplicateAlert(true);
+        // setDuplicateGameId(gameId);
+        push(SCRAMBLE_BASIC_INFO, {
+          isEdit: false,
+          gameId: gameId,
+          isCopy: true,
+          isCopySetting: false,
+        });
         break;
       case BracketBuilderEnum.DELETE:
         setOpenDeleteAlert(true);
@@ -290,9 +299,11 @@ const MyGames = () => {
   };
 
   const handleLoadMore = () => {
-    if (hasMoreData && !loadingMore) {
+    if (!onEndReachedCalledDuringMomentum.current && hasMoreData && !loadingMore) {
       onEndReachedCalledDuringMomentum.current = true;
-      loadMoreUser();
+      setTimeout(() => {
+        loadMoreUser();
+      }, Timeout.timeout200);
     }
   };
   const handleLoadMoreInvited = () => {
@@ -336,7 +347,7 @@ const MyGames = () => {
             status: status,
             player_id: userData?.uuid,
             game_day_id: item?.game_day_id,
-            is_game_day_invite: item.is_game_day_invite,
+            is_game_day_invite: item?.is_game_day_invite,
           }),
         )
           .then(res => {
@@ -357,6 +368,8 @@ const MyGames = () => {
                 item.set_private
                   ? setShowInviteAcceptedSheet(true)
                   : setShowPublicInviteAcceptedSheet(true);
+                fetchPickupInvitations(CountInt.count1, CountInt.count10);
+              } else {
                 fetchPickupInvitations(CountInt.count1, CountInt.count10);
               }
             }
@@ -441,7 +454,10 @@ const MyGames = () => {
       const formatTime = getTimeWithCurrentTimeZone(time);
       return formatTime;
     }
-    const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
+    const timezone = Array.isArray(lookupTimezone)
+      ? lookupTimezone?.find(tz => tz.id == timezoneId)
+      : null;
+
     if (!timezone) {
       const formatTime = getTimeWithCurrentTimeZone(time);
       return formatTime;
@@ -524,6 +540,10 @@ const MyGames = () => {
                   editProfile={true}
                   isChecked={isHosted}
                   setIsChecked={val => {
+                    if (isGuestLogin) {
+                      ShowGlobalSignUpModal();
+                      return;
+                    }
                     handleHostedGames(val, selectedGameTab);
                     setIsHosted(val);
                   }}
@@ -533,6 +553,9 @@ const MyGames = () => {
                 ref={flatListRef}
                 data={myPickupGames?.data}
                 extraData={myPickupGames?.data}
+                maintainVisibleContentPosition={{
+                  minIndexForVisible: CountInt.count1,
+                }}
                 refreshControl={
                   <RefreshControl
                     refreshing={refreshing}
@@ -561,22 +584,22 @@ const MyGames = () => {
                     gameTitle={item?.name}
                     isOrganizer={
                       item?.is_organizer ||
-                      userData?.role_permissions?.PBGO_ADMIN
+                      userData?.role_permissions?.GAME_MAKER_ADMIN
                     }
                     organizerName={
                       item?.organizer_first_name
                         ? item?.organizer_first_name +
-                          ' ' +
-                          item.organizer_last_name
+                        ' ' +
+                        item.organizer_last_name
                         : ''
                     }
                     gameLevel={
                       item?.rating_range_from === CountInt.countMinus1 ||
-                      item?.rating_range_to === CountInt.countMinus1
+                        item?.rating_range_to === CountInt.countMinus1
                         ? t('Labels.scramble.any')
                         : item?.rating_range_from +
-                          ' - ' +
-                          item?.rating_range_to
+                        ' - ' +
+                        item?.rating_range_to
                     }
                     players={item?.players_count}
                     age={
@@ -592,14 +615,17 @@ const MyGames = () => {
                     )}
                     date={convertTimezone(
                       item?.timezone_id,
-                      item?.upcoming_game_days?.[0]?.start_time,
+                      item?.upcoming_game_days?.[CountInt.count0]?.start_time
+                        ? item?.upcoming_game_days?.[CountInt.count0]
+                          ?.start_time
+                        : item?.past_game_days?.[CountInt.count0]?.start_time,
                     )}
                     gameStatus={
                       item?.upcoming_game_days?.[CountInt.count0]?.status
                         ? item?.upcoming_game_days?.[CountInt.count0]?.status
                         : item?.past_game_days?.[CountInt.count0]?.status
                     }
-                    location={item?.location_details?.court_name}
+                    location={item?.location_details?.court_name || item?.custom_address}
                     onPressOptions={val =>
                       _handleOptionSelect(
                         val,
@@ -665,7 +691,7 @@ const MyGames = () => {
                   }
                   ratingRange={
                     item?.rating_range_from === CountInt.countMinus1 ||
-                    item?.rating_range_to === CountInt.countMinus1
+                      item?.rating_range_to === CountInt.countMinus1
                       ? t('Labels.scramble.any')
                       : item?.rating_range_from + ' - ' + item?.rating_range_to
                   }
@@ -685,19 +711,19 @@ const MyGames = () => {
                   date={
                     item?.timezone_id
                       ? convertTimezone(
-                          item?.timezone_id,
-                          item?.game_day_start_time,
-                        )
+                        item?.timezone_id,
+                        item?.game_day_start_time,
+                      )
                       : moment(item.game_day_start_time).format(
-                          DateFormat.ddd_MMM_DD_h_MM_A,
-                        )
+                        DateFormat.ddd_MMM_DD_h_MM_A,
+                      )
                   }
                   invitedDate={
                     item?.timezone_id
                       ? convertTimezone(item?.timezone_id, item.invited_on)
                       : moment(item.invited_on).format(DateFormat.MMM_DD_h_MM_A)
                   }
-                  location={item.location_description}
+                  location={item.location_description || item?.custom_address}
                   acceptInvitedGame={() => {
                     _handleUpdateRequestStatus(
                       GameRequestStatus.accepted,

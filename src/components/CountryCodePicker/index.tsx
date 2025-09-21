@@ -144,7 +144,11 @@ const CountryCodePicker = ({
                       color={theme.colors.text}
                       content={'Labels.onboarding.SearchCountry'}
                     />
-                    <View style={codePickerStyles.basedOnLocationWrapper}>
+                    <View
+                      style={[
+                        codePickerStyles.basedOnLocationWrapper,
+                        { marginBottom: CountInt.count0 },
+                      ]}>
                       <Input
                         value={searchText}
                         onChangeText={setSearchText}

@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   FlatList,
   TouchableWithoutFeedback,
+  StatusBar,
 } from 'react-native';
 import Animated, {
   useSharedValue,
@@ -19,9 +20,11 @@ import ModalView from '@components/ModalView';
 import { DropdownItemProps, DropdownProps } from './Types';
 import globalStyles from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { isiOS } from '@constants/platform';
+import { isAndroid, isiOS } from '@constants/platform';
 import { Spacing } from '@constants/common';
 import TennisBallIcon from '@assets/images/tennisBallIcon';
+import { Labels } from '@constants/labels';
+import { isGuestUser } from '@utils/authRoles';
 
 const CustomDropdown: React.FC<DropdownProps> = ({
   items,
@@ -46,6 +49,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const isGuestLogin = isGuestUser();
 
   const handleCloseModal = () => {
     setTimeout(() => {
@@ -60,28 +64,37 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   }, [selectedItem]);
 
   const toggleExpand = () => {
-    if (!expanded) {
-      buttonRef.current?.measure((fx, fy, width, height, px, py) => {
-        const topPosition = py + Spacing.large3; // Calculate top position based on button's position and height
-        setDropdownPosition({
-          top: isiOS ? topPosition : topPosition - Spacing.large3, // Adjust for Android
-          left: px,
-          width,
-        });
+  if (!expanded) {
+    buttonRef.current?.measure((fx, fy, width, height, px, py) => {
+      let topPosition = py + Spacing.large3;
+
+      if (isAndroid) {
+        // Adjust only for Android
+        const statusBarHeight = StatusBar.currentHeight || 0;
+        topPosition = py + Spacing.xxxxLarge3 - statusBarHeight;
+      }
+
+      setDropdownPosition({
+        top: topPosition,
+        left: px,
+        width,
       });
-    }
-    setExpanded(!expanded);
-    height.value = withTiming(expanded ? 0 : items.length * 80, {
-      duration: 300,
-      easing: Easing.inOut(Easing.ease),
     });
-  };
+  }
+  setExpanded(!expanded);
+  height.value = withTiming(expanded ? 0 : items.length * 80, {
+    duration: 300,
+    easing: Easing.inOut(Easing.ease),
+  });
+};
 
   const selectItem = (item: DropdownItemProps) => {
     if (onSelectItem) {
       onSelectItem(item);
     }
-    setSelectedOption(item);
+    if(!isGuestLogin && item.label !== Labels.exploreScreen.FriendsLookingToPlay) {  // Guest can not see FriendsLookingToPlay
+      setSelectedOption(item);
+    }
     handleCloseModal();
   };
 

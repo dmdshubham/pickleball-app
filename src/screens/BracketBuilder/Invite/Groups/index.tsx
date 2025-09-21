@@ -14,22 +14,26 @@ import GroupList from '../components/Groups';
 import { GroupsState, InviteProps } from '../types';
 import Button from '@components/Button';
 import {
+  Alignment,
   ButtonRole,
   Color,
   Dimension,
   Length,
+  Opacity,
   Percentages,
+  Spacing,
   TimeInSeconds,
   ToastEnumType,
 } from '@constants/common';
 import { Buttons } from '@constants/labels';
 import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
-import { rf } from '@utils/commonUtils';
-import { CrossIcon, Search } from '@assets/images';
+import { areArraysEqual, rf, rh } from '@utils/commonUtils';
+import InviteSearchBar from '../components/InviteSearchBar';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { t } from 'i18next';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const InviteGroups: React.FC<InviteProps> = ({
   gameId,
@@ -47,6 +51,7 @@ const InviteGroups: React.FC<InviteProps> = ({
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
   const [selectedGroups, setSelectedGroups] = useState<string[]>([]);
+  const [isDisabled, setIsDisabled] = useState(true);
 
   const { myGroupsList, loading, getMyGroupsList } = useGetMyGroups();
   const { theme } = useTheme();
@@ -89,8 +94,10 @@ const InviteGroups: React.FC<InviteProps> = ({
           : [...selectedGroups],
         gameId: gameId,
       };
+      setSearchText('');
       dispatch(inviteMembers(params));
     } else {
+      setSearchText('');
       ShowGlobalToast(
         'Labels.brackets.selectPlayer',
         ToastEnumType.info,
@@ -114,6 +121,14 @@ const InviteGroups: React.FC<InviteProps> = ({
       dispatch(resetPickupGameInviteData());
     };
   }, [pickupGameInviteData, isFocused]);
+
+  useEffect(() => {
+    if (areArraysEqual(data?.group_ids, selectedGroups)) {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [data?.group_ids, selectedGroups]);
 
   const handleCheckBoxToggle = (groupId: string) => {
     setIsChanged(true);
@@ -152,61 +167,52 @@ const InviteGroups: React.FC<InviteProps> = ({
   }, [groupData, searchText]);
 
   return (
-    <View style={playerSearchModalStyles.friendsContainer}>
-      {(loading || playerIdLoading) && isFocused ? (
-        <ActivityIndicatorComponent
-          visible={(loading || playerIdLoading) && isFocused}
+    <CommonSafeAreaView>
+      <InviteSearchBar
+        searchText={searchText}
+        onChangeText={onChangeText}
+        onClearSearch={() => setSearchText('')}
+      />
+      <View style={[playerSearchModalStyles.friendsContainer]}>
+        {(loading || playerIdLoading) && isFocused ? (
+          <ActivityIndicatorComponent
+            visible={(loading || playerIdLoading) && isFocused}
+          />
+        ) : null}
+
+        <FlatList
+          data={filteredGroups}
+          extraData={rerenderFlag}
+          keyExtractor={(_, index) => index.toString()}
+          scrollEnabled={true}
+          renderItem={renderGroups}
+          contentContainerStyle={playerSearchModalStyles.playerList}
+          ListEmptyComponent={
+            !loading &&
+            filteredGroups?.length === 0 && (
+              <EmptyListComponent text={'Labels.brackets.noGroupToShowYet'} />
+            )
+          }
+          ItemSeparatorComponent={() => (
+            <View style={playerSearchModalStyles.separator} />
+          )}
         />
-      ) : null}
-      <View style={playerSearchModalStyles.searchContainer}>
-        <View style={playerSearchModalStyles.inputContainer}>
-          <TextInput
-            allowFontScaling={false}
-            onChangeText={onChangeText}
-            value={searchText}
-            placeholder={`${t('Placeholders.SEARCH')}`}
-            placeholderTextColor={Color.aquaMarine1}
-            style={playerSearchModalStyles.searchInput}
-            autoFocus={false}
+        <View style={playerSearchModalStyles.continueButtonWrapper}>
+          <Button
+            width={Percentages.percent98}
+            style={[
+              { height: rh(Spacing.large2), alignSelf: Alignment.center },
+              isDisabled && { opacity: Opacity.opacity5 },
+            ]}
+            title={Buttons.SAVE}
+            role={ButtonRole.primary}
+            onPress={() => saveInviteGroups()}
+            titleStyle={{ color: Color.white }}
+            disabled={isDisabled}
           />
         </View>
-        {searchText?.length > Length.length0 ? (
-          <TouchableOpacity onPress={() => setSearchText('')}>
-            <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-          </TouchableOpacity>
-        ) : (
-          <Search />
-        )}
       </View>
-
-      <FlatList
-        data={filteredGroups}
-        extraData={rerenderFlag}
-        keyExtractor={(_, index) => index.toString()}
-        scrollEnabled={true}
-        renderItem={renderGroups}
-        contentContainerStyle={playerSearchModalStyles.playerList}
-        ListEmptyComponent={
-          !loading &&
-          filteredGroups?.length === 0 && (
-            <EmptyListComponent text={'Labels.brackets.noGroupToShowYet'} />
-          )
-        }
-        ItemSeparatorComponent={() => (
-          <View style={playerSearchModalStyles.separator} />
-        )}
-      />
-      <View style={playerSearchModalStyles.continueButtonWrapper}>
-        <Button
-          width={Percentages.hundred}
-          style={playerSearchModalStyles.continueButton}
-          title={Buttons.SAVE}
-          role={ButtonRole.primary}
-          onPress={() => saveInviteGroups()}
-          titleStyle={{ color: Color.white }}
-        />
-      </View>
-    </View>
+    </CommonSafeAreaView>
   );
 };
 

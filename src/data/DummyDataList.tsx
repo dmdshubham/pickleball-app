@@ -7,7 +7,6 @@ import {
   ReplaceIcon,
   BracketBuilderIcon,
   MapBottomImg,
-  Trophy,
   CalendarImg,
   SinglesBat,
   DoublesBat,
@@ -19,8 +18,6 @@ import {
   SingleElimination,
   DoubleElimination,
   UndoYellowIcon,
-  Chat,
-  PlusBlack,
   SkinnySinglesBat,
   Camera,
   Upload,
@@ -31,16 +28,12 @@ import {
   GameType,
   GameTypeToShow,
   ProfileEnum,
-  SliceNames,
   Color,
   Length,
   CountInt,
   Height,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
-import MemberIcon from '@assets/images/members';
-import ChatGameIcon from '@assets/images/chatGameIcon';
-import ChatCourtsIcon from '@assets/images/chatCourtsIcon';
 import LeaveIcon from '@assets/images/leaveIcon';
 import { PaddleNewsCardProps } from '@screens/PaddlePassport/types';
 import ShareYellowIcon from '@assets/images/ShareYellowIcon';
@@ -53,6 +46,7 @@ import StatsIcon from '@assets/images/statsIcon';
 import {
   BracketBuilderEnum,
   BracketFormatEnum,
+  CourtDetailTabsEnum,
   HomeFeedTabs,
   SliderValues,
 } from '@enums/ENUM';
@@ -61,10 +55,8 @@ import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import CourtDetail from '@assets/images/court/courtDetail';
 import CourtChat from '@assets/images/court/courtChat';
 import CourtSchedule from '@assets/images/court/courtSchedule';
-import ReportIcon from '@assets/images/reportIcon';
 import { RenderSubscriptionListProps } from '@screens/HomeFeed/Subscription/types';
 import { NotificationSettingListProps } from '@screens/Notifications/NotificationSettings';
-import YellowBellIcon from '@assets/images/yellow_bellIcon';
 
 export const DUMMY_EVENT_LOGO =
   'https://s3-alpha-sig.figma.com/img/ea67/3cac/645a9f48d585221c3285807619575342?Expires=1742774400&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=rL3485b5O8uunjbzOsh3HtdSh0B5O4JSwO0qhmuMWGWKy0oIYzF5gcQy~ZagQlYJPdVe77pKS4ZgqGd8KOhnrFEgx1EGYR~m2dsvjiKjm1g2VRgCimRkOnAF4j6qr4Z-6fN917ZFfrIggnDrhkCBKwmAF9DPgmvF1jl6-JIDVHfP2ipRWWr4AYTopRBtgseA2xOG-fG3wk4H1t1gwWIv3SlYnSYoWAEqiQqFQjvKtiXtDPGr8~Kx5K7OyK1EXlTQshDn0Dwe2wskrb~CNGrxEL9vwR5dangpWyAmuki0Zkmjl0f7NmIiCSL9QqJeBW8pGuze3IAvPVF2MZA6qTpB6A__';
@@ -268,8 +260,8 @@ export const DummyUserImage =
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
 
-const envDomen = Config.ENV === 'stage' ? 'pickleballstage.go.link' : 'pickleball.go.link';
-// const envDomen = Config.ENV === 'stage' ? 'pbgmio.dev' : 'pbgmio.dev';  // TODO: uncoomment once new url will work
+// const envDomen = Config.ENV === 'stage' ? 'pickleballstage.go.link' : 'pickleball.go.link';
+const envDomen = 'pbgmio.dev?destination_url=https:/pickleball.com';
 
 export const GameInviteLink = `https://${envDomen}/joingame/joiningcode=`;
 export const GroupInviteLink = `https://${envDomen}/joinGroup/joiningcode=`;
@@ -279,7 +271,14 @@ export const PickupGameLink = `https://${envDomen}?adj_t=1mty2kjf&adj_label=join
 export const CourtDetailLink = `https://${envDomen}/courtDetail/id=`;
 export const ManualFriendRequestLink = `https://${envDomen}/manualFriendRequest?id={userid}&secret={secret}`;
 export const FriendRequestLink = `https://${envDomen}/friendRequest/id={userid}&isAccepted=true`;
-export const gameDayShareLink = `https://${envDomen}/gameShare/`
+export const gameDayShareLink = `https://${envDomen}/gameShare/`;
+export const gameDayInviteLink = `https://${envDomen}/gameInvite/`;
+export const ExploreGameLink = `https://${envDomen}/exploreGame`; // For deleted games, this link will be used to redirect to the explore game page.
+export const fullGameInviteLink = `https://${envDomen}/fullGameInvite/`;
+export const SignupSuccessLink = `https://${envDomen}/login`;
+
+const workingUrl = `https://pbgmio.dev?destination_url=https:/pickleball.com/gameShare/game_id=&86853779-cf75-4c3a-b8ba-ff93ba549c71&game_day_id=172ec951-cc37-47f8-a2ee-fedcd902f5b2&invited_by=d1a4e801-9ca8-4ed7-b650-839b40c8895c`;
+const tinyUrl = `https://pkldev.net/17oVtu`;
 
 export const CourtInfo = {
   location_id: 12057,
@@ -1076,11 +1075,6 @@ export const gameDetailsAbsoluteOptions = [
     value: 'Copy',
   },
   {
-    title: 'Labels.contacts.share',
-    icon: <ShareIcon color={Color.iris} />,
-    value: 'Share',
-  },
-  {
     title: 'Labels.brackets.delete',
     icon: <DeleteTrashIcon pathFill={Color.iris} />,
     value: 'Delete',
@@ -1797,32 +1791,32 @@ export const filterClubOrCourtData = [
 export const filterCourtNumber = [
   {
     id: 2,
-    name: '+2',
+    name: '2+',
     isChecked: false,
   },
   {
     id: 4,
-    name: '+4',
+    name: '4+',
     isChecked: false,
   },
   {
     id: 6,
-    name: '+6',
+    name: '6+',
     isChecked: false,
   },
   {
     id: 8,
-    name: '+8',
+    name: '8+',
     isChecked: false,
   },
   {
     id: 10,
-    name: '+10',
+    name: '10+',
     isChecked: false,
   },
   {
     id: 12,
-    name: '+12',
+    name: '12+',
     isChecked: false,
   },
 ];
@@ -2037,9 +2031,13 @@ export const gameCompletedStatusList = [
 export const RatingRange = ['2.0', '3.0', '3.0', '4.0', '5.0', '5.5', '5.5+'];
 
 export const tabsForCourtInfo = [
-  { id: 'details', label: 'Details', icon: <CourtDetail /> },
-  { id: 'schedule', label: 'Schedule', icon: <CourtSchedule /> },
-  { id: 'chat', label: 'Chat', icon: <CourtChat /> },
+  { id: CourtDetailTabsEnum.details, label: 'Details', icon: <CourtDetail /> },
+  {
+    id: CourtDetailTabsEnum.schedule,
+    label: 'Schedule',
+    icon: <CourtSchedule />,
+  },
+  { id: CourtDetailTabsEnum.chat, label: 'Chat', icon: <CourtChat /> },
 ];
 
 export const scheduleCourt = [
@@ -2372,39 +2370,38 @@ export const notificationsData = [
 ];
 
 export const notificationSettingsListData: NotificationSettingListProps[] = [
-  { id: 1, key: 'chats', title: 'Labels.notification.Chats', isToggled: false },
   {
-    id: 2,
+    id: 1,
     key: 'game_requests',
     title: 'Labels.notification.friendRequests',
     isToggled: false,
   },
   {
-    id: 3,
+    id: 2,
     key: 'game_day_invites',
     title: 'Labels.notification.gameDayInvite',
     isToggled: false,
   },
   {
-    id: 4,
+    id: 3,
     key: 'game_day_reminders',
     title: 'Labels.notification.gameDayReminders',
     isToggled: false,
   },
   {
-    id: 5,
+    id: 4,
     key: 'game_day_updates',
     title: 'Labels.notification.gameDayUpdates',
     isToggled: false,
   },
   {
-    id: 6,
+    id: 5,
     key: 'pending_scores',
     title: 'Labels.notification.pendingScores',
     isToggled: false,
   },
   {
-    id: 7,
+    id: 6,
     key: 'score_entries',
     title: 'Labels.notification.scoreEntries',
     isToggled: false,
@@ -2433,6 +2430,7 @@ export const gameInviteTabs = [
   { id: 6, label: 'Private Groups', route: 'Private Groups' },
 ];
 
+// This is for hours 1 - 72
 export const hoursData = Array.from({ length: 72 }, (_, i) => {
   const hour = i + 1;
   return {
@@ -2441,7 +2439,21 @@ export const hoursData = Array.from({ length: 72 }, (_, i) => {
   };
 });
 
+// This is for hours 0 - 72
+export const threeDayHoursDropdown = Array.from({ length: 73 }, (_, i) => {
+  const hour = i;
+  return {
+    label: `${hour} hours`,
+    value: `${hour}`,
+  };
+});
+
 export const minutesData = [0, 15, 30, 45].map(min => ({
+  label: `${min} minutes`,
+  value: `${min}`,
+}));
+
+export const zeroMinutesData = [0].map(min => ({
   label: `${min} minutes`,
   value: `${min}`,
 }));

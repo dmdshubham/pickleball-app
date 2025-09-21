@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native';
 
-import { CHAT_USER_DEFAULT_PIC, CrossIcon, Search } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import {
   ButtonRole,
@@ -15,6 +15,7 @@ import {
   CountInt,
   Dimension,
   Length,
+  Opacity,
   Percentages,
   PointValue,
   Spacing,
@@ -37,7 +38,12 @@ import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
+import {
+  areArraysEqual,
+  fixUserDuprRating,
+  getUserAddress,
+  rh,
+} from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { t } from 'i18next';
 import { useDispatch } from 'react-redux';
@@ -50,6 +56,7 @@ import { Buttons } from '@constants/labels';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 import useFrequentFriendList from '@redux/hooks/useFrequentPlayer';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import InviteSearchBar from '../components/InviteSearchBar';
 
 const FrequentPlayers: React.FC<InviteProps> = ({
   gameId,
@@ -66,6 +73,7 @@ const FrequentPlayers: React.FC<InviteProps> = ({
   const dispatch = useDispatch();
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(true);
 
   const { theme } = useTheme();
   const friendListStyles = createStyles(theme);
@@ -102,6 +110,7 @@ const FrequentPlayers: React.FC<InviteProps> = ({
         member_ids: [...new Set([...selectedFriends])],
         gameId: gameId,
       };
+      setSearchText('');
       dispatch(inviteMembers(params));
     } else {
       ShowGlobalToast(
@@ -196,6 +205,14 @@ const FrequentPlayers: React.FC<InviteProps> = ({
       loadMoreUser();
     }
   };
+  useEffect(() => {
+    if (areArraysEqual(data?.member_ids, selectedFriends)) {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [data?.member_ids, selectedFriends]);
+
   const handleCheckBoxToggle = (uuid: string) => {
     setIsChanged(true);
     setSelectedFriends(
@@ -225,7 +242,10 @@ const FrequentPlayers: React.FC<InviteProps> = ({
         ratingSkinnySingles={fixUserDuprRating(item?.rating_skinny_singles)}
         checked={isChecked}
         disabled={!!item?.is_invited}
-        onToggle={() => handleCheckBoxToggle(item.uuid)}
+        onToggle={() => {
+          Keyboard?.dismiss();
+          handleCheckBoxToggle(item.uuid);
+        }}
         onPress={() => {
           Keyboard.dismiss();
           navigate(USER_PROFILE, { userId: item.uuid });
@@ -240,26 +260,12 @@ const FrequentPlayers: React.FC<InviteProps> = ({
           <ActivityIndicatorComponent visible={loading || playerIdLoading} />
         ))}
       <View style={playerSearchModalStyles.safeAreaStyles}>
-        <View style={friendListStyles.searchContainer}>
-          <View style={playerSearchModalStyles.inputContainer}>
-            <TextInput
-              allowFontScaling={false}
-              onChangeText={onChangeText}
-              value={searchText}
-              placeholder={`${t('Labels.brackets.searchName')}`}
-              placeholderTextColor={Color.aquaMarine1}
-              style={playerSearchModalStyles.searchInput}
-              autoFocus={false}
-            />
-          </View>
-          {searchText?.length > Length.length0 ? (
-            <TouchableOpacity onPress={() => setSearchText('')}>
-              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-            </TouchableOpacity>
-          ) : (
-            <Search />
-          )}
-        </View>
+        <InviteSearchBar
+          searchText={searchText}
+          onChangeText={onChangeText}
+          onClearSearch={() => setSearchText('')}
+          placeholder={`${t('Labels.brackets.searchName')}`}
+        />
         <View style={playerSearchModalStyles.friendsContainer}>
           <FlatList
             data={frequentFriendData}
@@ -278,6 +284,9 @@ const FrequentPlayers: React.FC<InviteProps> = ({
                 />
               )
             }
+            ItemSeparatorComponent={() => (
+              <View style={playerSearchModalStyles.separator} />
+            )}
             onEndReachedThreshold={PointValue.point5}
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}
@@ -290,11 +299,15 @@ const FrequentPlayers: React.FC<InviteProps> = ({
       <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
-          style={friendListStyles.continueButton}
+          style={[
+            { height: rh(Spacing.large2) },
+            isDisabled && { opacity: Opacity.opacity5 },
+          ]}
           title={Buttons.SAVE}
           role={ButtonRole.primary}
           onPress={() => saveInvitePlayer()}
           titleStyle={friendListStyles.textColor}
+          disabled={isDisabled}
         />
       </View>
     </CommonSafeAreaView>

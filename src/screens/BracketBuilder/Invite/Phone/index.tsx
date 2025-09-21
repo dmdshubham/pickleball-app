@@ -1,4 +1,3 @@
-/* eslint-disable indent */
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -8,16 +7,21 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import {
   ButtonRole,
   Color,
+  CountInt,
   Dimension,
+  Durations,
   FlexDirection,
   Length,
+  Opacity,
   Percentages,
+  Spacing,
+  Timeout,
+  ToastEnumType,
 } from '@constants/common';
 import { Buttons } from '@constants/labels';
 import { isiOS } from '@constants/platform';
 import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 import useUpdateContacts from '@redux/hooks/useUpdateContacts';
-import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -34,25 +38,82 @@ import EmptyListComponent from '../components/EmptyComponent';
 import PhoneUser from '../components/PhoneUser';
 import { createStyles } from './style';
 import { ContactListType } from './types';
-import { CrossIcon, Search } from '@assets/images';
+import InviteSearchBar from '../components/InviteSearchBar';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
-import { regex } from '@utils/commonUtils';
+import { regex, rh } from '@utils/commonUtils';
+import { InviteManuallyParams } from '@apis/Types';
+import { InviteProps } from '../types';
+import { getGetInvitedList } from '../ManageInvites/hooks/getGetInvitedList';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { goBack } from '@utils/navUtils';
+import { CountryCodeListProps } from '@types/common';
+import { useAuth } from '@redux/hooks/useAuth';
+import { areArraysEqual } from '@utils/commonUtils';
 
-const InvitePhone = () => {
+const PAGE_LIMIT = CountInt.count60;
+const InvitePhone: React.FC<InviteProps> = ({
+  userId,
+  gameId,
+  gameDayId,
+  tierId,
+}) => {
   const { t } = useTranslation();
   const [contacts, setContacts] = useState<ContactListType[]>([]);
-  const [selectedContacts, setSelectedContacts] = useState<string[]>([]);
-  const { data, loading, error, sendContactsDetails } = useUpdateContacts();
+  const [selectedContacts, setSelectedContacts] = useState<ContactListType[]>(
+    [],
+  );
+  const [originalInvitedContacts, setOriginalInvitedContacts] = useState<
+    ContactListType[]
+  >([]);
+  const [selectedCountry, setSelectedCountry] =
+    useState<CountryCodeListProps | null>(null);
+  const { loading } = useUpdateContacts();
   const { theme } = useTheme();
   const [showContactPermissionAlert, setShowContactPermissionAlert] =
     useState(false);
-  const globalStyles = commonStyles(theme);
+  const [isLimitedContacts, setIsLimitedContacts] = useState(false);
+  const [listChecked, setListChecked] = useState(false);
   const styles = createStyles(theme);
   const [searchText, setSearchText] = useState<string>('');
+  const [isDisabled, setIsDisabled] = useState(true);
+
+  const {
+    invitedList,
+    loadInvited,
+    inviteManually,
+    isLoading: loadingInviteManually,
+  } = getGetInvitedList();
+  const { CountryCodeList, fetchCountryCodeList } = useAuth();
 
   useEffect(() => {
-    requestContactPermission();
+    checkAndRequestPermission();
+    const params = {
+      page: CountInt.count1,
+      limit: PAGE_LIMIT,
+      id: tierId,
+      gameId: gameId,
+    };
+    loadInvited(params);
   }, []);
+
+  useEffect(() => {
+    fetchCountryCodeList();
+  }, []);
+
+  useEffect(() => {
+    if (!CountryCodeList?.length) {
+      return;
+    }
+
+    const locale = Intl.DateTimeFormat().resolvedOptions().locale;
+    const country = locale.split('-')[1];
+    const usaCode = CountryCodeList.find(
+      c => c?.abbreviation_2_digit === country,
+    );
+    if (usaCode) {
+      setSelectedCountry(usaCode);
+    }
+  }, [CountryCodeList]);
 
   const openAppSettings = () => {
     if (isiOS) {
@@ -62,14 +123,30 @@ const InvitePhone = () => {
     }
   };
 
+  const checkAndRequestPermission = async () => {
+    try {
+      if (isiOS) {
+        try {
+          await syncContact();
+        } catch (error) {
+          await requestContactPermission();
+        }
+      } else {
+        await requestContactPermission();
+      }
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPLOAD_CONTACTS);
+    }
+  };
+
   const requestContactPermission = async () => {
     try {
       if (isiOS) {
         const permission = await Contacts.requestPermission();
         if (permission === 'authorized') {
           syncContact();
-        } else {
-          setShowContactPermissionAlert(true);
+        } else if (permission === 'limited') {
+          syncContact(true);
         }
       } else {
         const permission = await PermissionsAndroid.request(
@@ -78,7 +155,7 @@ const InvitePhone = () => {
         if (permission === PermissionsAndroid.RESULTS.GRANTED) {
           syncContact();
         } else {
-          setShowContactPermissionAlert(true);
+          return permission;
         }
       }
     } catch (error) {
@@ -86,61 +163,93 @@ const InvitePhone = () => {
     }
   };
 
-  const syncContact = () => {
-    Contacts.getAll()
-      .then(contacts => {
-        const formattedContacts = contacts.flatMap(contact => {
-          const phoneObj =
-            contact.phoneNumbers.find(phone => phone.label === 'mobile') ||
-            contact.phoneNumbers.find(phone => phone.label === 'home');
-          const phoneNumber = phoneObj?.number
-            ? phoneObj.number.replace(regex.formatContact, '')
-            : '';
+  const syncContact = async (): Promise<void> => {
+    try {
+      const contacts = await Contacts.getAll();
+      if (contacts.length < CountInt.count10) {
+        setIsLimitedContacts(true);
+      } else {
+        setIsLimitedContacts(false);
+      }
+      const formattedContacts = contacts.flatMap(contact => {
+        const phoneObj =
+          contact.phoneNumbers.find(phone => phone.label === 'mobile') ||
+          contact.phoneNumbers.find(phone => phone.label === 'home');
+        const phoneNumber = phoneObj?.number
+          ? phoneObj.number.replace(regex.formatContact, '')
+          : '';
 
-          const email = contact?.emailAddresses[0]?.email || '';
+        const email = contact?.emailAddresses[0]?.email || '';
+        const first_name = `${contact?.prefix ? contact.prefix + ' ' : ''}${contact?.givenName ?? ''}`;
+        const last_name = `${contact?.familyName ?? ''}${contact?.suffix ? ' ' + contact.suffix : ''}`;
+        const uuid = contact?.recordID;
 
-          const first_name = `${contact?.prefix ? contact.prefix + ' ' : ''}${contact?.givenName ?? ''}`;
-          const last_name = `${contact?.familyName ?? ''}${contact?.suffix ? ' ' + contact.suffix : ''}`;
-          const uuid = contact?.recordID;
-
-          const records = [];
-          if (phoneNumber) {
-            records.push({
-              uuid,
-              first_name,
-              last_name,
-              contact_email: '',
-              contact_phone: phoneNumber,
-            });
-          }
-          if (email) {
-            records.push({
-              uuid,
-              first_name,
-              last_name,
-              contact_email: email,
-              contact_phone: '',
-            });
-          }
-          return records;
-        });
-        setContacts(formattedContacts);
-      })
-      .catch(error => {
-        sentryCaptureException(error, sentryEvents.UPLOAD_CONTACTS);
+        const records = [];
+        if (phoneNumber) {
+          records.push({
+            uuid,
+            first_name,
+            last_name,
+            contact_email: '',
+            contact_phone: phoneNumber,
+          });
+        }
+        if (email) {
+          records.push({
+            uuid,
+            first_name,
+            last_name,
+            contact_email: email,
+            contact_phone: '',
+          });
+        }
+        return records;
       });
+      setContacts(formattedContacts);
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPLOAD_CONTACTS);
+      throw error; // Re-throw to be caught by the calling function
+    }
   };
 
-  const handleCheckBoxToggle = (contactPhone: string) => {
-    setSelectedContacts(prev =>
-      prev.includes(contactPhone)
-        ? prev.filter(id => id !== contactPhone)
-        : [...prev, contactPhone],
-    );
+  const handleCheckBoxToggle = (item: ContactListType) => {
+    const filteredEmails = selectedContacts?.map(val => val?.contact_email);
+    const filteredPhones = selectedContacts?.map(val => val?.contact_phone);
+    if (item?.contact_email && filteredEmails?.includes(item?.contact_email)) {
+      setSelectedContacts(prev =>
+        prev.filter(val => val?.contact_email !== item?.contact_email),
+      );
+    } else if (
+      item?.contact_phone &&
+      filteredPhones?.includes(item?.contact_phone)
+    ) {
+      setSelectedContacts(prev =>
+        prev.filter(val => val?.contact_phone !== item?.contact_phone),
+      );
+    } else {
+      setSelectedContacts(prev => [...prev, item]);
+    }
   };
 
-  const handleAllowAccess = () => {
-    requestContactPermission();
+  const ifExistContact = (item: ContactListType) => {
+    const filteredEmails = selectedContacts?.map(val => val?.contact_email);
+    const filteredPhones = selectedContacts?.map(val => val?.contact_phone);
+    if (item?.contact_email && filteredEmails?.includes(item?.contact_email)) {
+      return true;
+    } else if (
+      item?.contact_phone &&
+      filteredPhones?.includes(item?.contact_phone)
+    ) {
+      return true;
+    }
+    return false;
+  };
+
+  const handleAllowAccess = async () => {
+    const permission = await requestContactPermission();
+    if (permission !== PermissionsAndroid.RESULTS.GRANTED) {
+      setShowContactPermissionAlert(true);
+    }
   };
 
   const onChangeText = (text: string) => {
@@ -169,29 +278,129 @@ const InvitePhone = () => {
       .localeCompare((b.last_name || '').toLowerCase()),
   );
 
+  useEffect(() => {
+    if (
+      invitedList?.length > Length.length0 &&
+      contacts?.length > Length.length0 &&
+      !listChecked
+    ) {
+      const phoneInvites =
+        invitedList?.filter(item => item?.source === 'phone') || [];
+      const originalInvited: ContactListType[] = [];
+
+      phoneInvites?.forEach(item => {
+        const newSelContact = contacts?.filter(
+          contact =>
+            item?.user?.email === contact?.contact_email ||
+            item?.user?.phone === contact?.contact_phone,
+        );
+        if (newSelContact?.length > Length.length0) {
+          const contact = newSelContact[Length.length0];
+          originalInvited.push(contact);
+          handleCheckBoxToggle(contact);
+        }
+      });
+
+      setOriginalInvitedContacts(originalInvited);
+      setListChecked(true);
+    }
+  }, [invitedList, contacts]);
+
+  // Helper function to compare contact arrays
+  const areContactsEqual = (
+    contacts1: ContactListType[],
+    contacts2: ContactListType[],
+  ) => {
+    if (contacts1.length !== contacts2.length) {
+      return false;
+    }
+
+    const getContactKey = (contact: ContactListType) =>
+      contact.contact_email || contact.contact_phone;
+
+    const keys1 = contacts1.map(getContactKey).sort();
+    const keys2 = contacts2.map(getContactKey).sort();
+
+    return areArraysEqual(keys1, keys2);
+  };
+
+  useEffect(() => {
+    if (areContactsEqual(originalInvitedContacts, selectedContacts)) {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [originalInvitedContacts, selectedContacts]);
+
+  const handleContinue = () => {
+    if (selectedContacts?.length === CountInt.count0) {
+      ShowGlobalToast(
+        t('Labels.newGroup.selectContactsToInvite'),
+        ToastEnumType.error,
+        Durations.High,
+        ToastEnumType.modal,
+      );
+      return;
+    }
+    const mergedMap = new Map();
+
+    selectedContacts.forEach(
+      ({ uuid, first_name, last_name, contact_phone, contact_email }) => {
+        const existing = mergedMap.get(uuid) || {
+          uuid,
+          first_name,
+          last_name,
+          contact_email: '',
+          contact_phone: '',
+        };
+
+        if (contact_phone) {
+          existing.contact_phone = contact_phone;
+        }
+        if (contact_email) {
+          existing.contact_email = contact_email;
+        }
+
+        mergedMap.set(uuid, existing);
+      },
+    );
+
+    const records = Array.from(mergedMap.values());
+
+    const params: InviteManuallyParams[] = [];
+    records?.forEach(contact => {
+      params?.push({
+        tier_id: Number(`${tierId}`),
+        game_id: gameId,
+        first_name: contact?.first_name?.trim(),
+        last_name:
+          contact?.last_name?.trim() === '' ? ' ' : contact?.last_name?.trim(),
+        phone: contact?.contact_phone?.trim(),
+        phone_country_id: Number(selectedCountry?.id),
+        email: contact?.contact_email?.trim(),
+        source: 'phone',
+      });
+    });
+    inviteManually(params, () => {
+      ShowGlobalToast(
+        t('Labels.newGroup.inviteContactsManually'),
+        ToastEnumType.success,
+        Durations.High,
+        ToastEnumType.modal,
+      );
+      setTimeout(() => goBack(), Timeout.timeout1Sec);
+    });
+    setSearchText('');
+  };
+
   return (
     <CommonSafeAreaView>
-      <ActivityIndicatorComponent visible={loading} />
-      <View style={styles.searchContainer}>
-        <View style={styles.inputContainer}>
-          <TextInput
-            allowFontScaling={false}
-            onChangeText={onChangeText}
-            value={searchText}
-            placeholder={`${t('Placeholders.SEARCH')}`}
-            placeholderTextColor={Color.aquaMarine1}
-            style={styles.searchInput}
-            autoFocus={false}
-          />
-        </View>
-        {searchText?.length > Length.length0 ? (
-          <TouchableOpacity onPress={() => setSearchText('')}>
-            <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-          </TouchableOpacity>
-        ) : (
-          <Search />
-        )}
-      </View>
+      <ActivityIndicatorComponent visible={loading || loadingInviteManually} />
+      <InviteSearchBar
+        searchText={searchText}
+        onChangeText={onChangeText}
+        onClearSearch={() => setSearchText('')}
+      />
       <View style={styles.container}>
         <FlatList
           data={sortedContacts}
@@ -204,12 +413,12 @@ const InvitePhone = () => {
               name={item?.first_name + ' ' + item?.last_name}
               email={item?.contact_email}
               phone={item?.contact_phone}
-              checked={selectedContacts.includes(item.contact_phone)}
-              onToggle={() => handleCheckBoxToggle(item.contact_phone)}
+              checked={ifExistContact(item)}
+              onToggle={() => handleCheckBoxToggle(item)}
             />
           )}
           ListEmptyComponent={
-            !loading && contacts?.length === 0
+            !loading && contacts?.length === CountInt.count0
               ? () => (
                   <View>
                     <EmptyListComponent
@@ -237,19 +446,44 @@ const InvitePhone = () => {
           ItemSeparatorComponent={() => <View style={styles.separator} />}
         />
       </View>
-      {!loading && contacts?.length > 0 && (
-        <View style={styles.continueButtonWrapper}>
-          <Button
-            width={Percentages.hundred}
-            title={Buttons.SAVE}
-            style={styles.continueButton}
-            role={ButtonRole.primary}
-            onPress={() => {}}
-            titleStyle={styles.textColor}
-          />
-        </View>
-      )}
 
+      {!loading && contacts?.length > CountInt.count0 && (
+        <>
+          {/* TODO we would need this in future */}
+          {/* {isLimitedContacts && (
+            <View style={styles.limitedContactsHint}>
+              <Text
+                content={
+                  'Labels.contacts.youMayHaveAllowedAccessToOnlyAFewContacts'
+                }
+                style={styles.hintText}
+              />
+              <Button
+                width={Percentages.percent60}
+                title={Labels.contacts.allowFullAccess}
+                role={ButtonRole.secondary}
+                onPress={handleAllowAccess}
+                titleStyle={styles.hintButtonText}
+                style={styles.hintButton}
+              />
+            </View>
+          )} */}
+          <View style={[styles.continueButtonWrapper]}>
+            <Button
+              width={Percentages.hundred}
+              title={Buttons.SAVE}
+              style={[
+                { height: rh(Spacing.large2) },
+                isDisabled && { opacity: Opacity.opacity5 },
+              ]}
+              role={ButtonRole.primary}
+              onPress={handleContinue}
+              titleStyle={styles.textColor}
+              disabled={isDisabled}
+            />
+          </View>
+        </>
+      )}
       <CommonAlertModal
         content={'Labels.common.allowAccessToContacts'}
         setSheetVisible={() => setShowContactPermissionAlert(false)}

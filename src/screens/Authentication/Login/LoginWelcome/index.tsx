@@ -37,6 +37,7 @@ import { useAuth } from '@redux/hooks/useAuth';
 import AdvertiseView from '@screens/HomeFeed/AdvertiseView';
 import GameMakerImage from '@assets/images/gameMakerImage';
 import GameMakerLogo from '@assets/images/gameMakerLogo';
+import { setSub } from '@utils/storageUtils';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
@@ -45,7 +46,13 @@ const LoginWelcome = () => {
   const userProps = useUserTrackingProps();
   const { theme } = useTheme();
 
-  const { ssoLogin, ssoLoading, loading: loginLoading, authData } = useAuth();
+  const {
+    ssoLogin,
+    ssoLoading,
+    loading: loginLoading,
+    authData,
+    status,
+  } = useAuth();
 
   useAuthNavigation(authData);
 
@@ -84,6 +91,7 @@ const LoginWelcome = () => {
     });
   };
   const login = () => {
+    setSub('');
     ssoLogin();
     amplitudeTrackEvent(amplitudeEvents.LOGIN_CLICK, userProps, {
       screenName: LOGIN_WELCOME,

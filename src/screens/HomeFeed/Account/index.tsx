@@ -24,12 +24,13 @@ import { createStyles } from '@screens/EventsTourney/styles';
 import { StyleSheet, View } from 'react-native';
 import SettingIcon from '@assets/images/settingIcon';
 import { unsubscribeFromInterest } from '@utils/pushNotificationUtils';
+import { useConnection } from '@sendbird/uikit-react-native';
 
 const Account = () => {
   const [deleteAccountAlertVisible, setDeleteAccountAlertVisible] =
     useState(false);
   const [isDeleted, setIsDeleted] = useState(false);
-
+  const { disconnect } = useConnection();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
@@ -71,12 +72,13 @@ const Account = () => {
     deleteMyAccount();
   };
 
-  const handleContinue = (buttonName: string) => {
+  const handleContinue = async(buttonName: string) => {
     if (buttonName === 'Labels.myAccount.OK') {
+      unsubscribeFromInterest();
       setDeleteAccountAlertVisible(false);
       clearDataAfterDeleteAccount();
-      userData?.uuid && unsubscribeFromInterest(userData.uuid)
       logoutUser();
+      disconnect();
       navigate(LOGIN_WELCOME);
     } else {
       deleteAccountConfirmation();

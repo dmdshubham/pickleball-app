@@ -1,5 +1,5 @@
 import EmptyCourt from '@components/EmptyCourt';
-import { CountInt } from '@constants/common';
+import { CountInt, PointValue } from '@constants/common';
 import { useCourtsFilters } from '@redux/hooks/useCourtsFilters';
 import globalStyles from '@styles/globalStyles';
 import { FlatList, FlatListProps, View } from 'react-native';
@@ -67,11 +67,12 @@ const CourtsList = ({
       contentContainerStyle={globalStyles.paddingBottom64}
       onEndReached={handleEndReached}
       showsVerticalScrollIndicator={false}
-      keyExtractor={(item, index) => `${item?.court_id}-${index}`}
+      keyExtractor={(item, index) => `${item?.location_id}-${index}`}
       scrollEnabled={scrollEnabled}
       nestedScrollEnabled
       refreshControl={refreshControl}
       scrollEventThrottle={scrollEventThrottle}
+      initialNumToRender={CountInt.count20}
       ListEmptyComponent={
         <View>
           {!loading && (

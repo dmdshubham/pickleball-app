@@ -276,15 +276,17 @@ const BracketPools = ({
       if (gameDayData?.PoolSize) {
         setSelectedPoolsValue(gameDayData?.PoolSize);
         setSelectedCourtPoolsValue(gameDayData?.PoolMaxCourt);
-      }else{
-        if (pickupOptimalGroupData?.courts.length === 1) {
-          selectAnyCourt(parseInt(pickupOptimalGroupData?.courts[0]));
-        } else {
-          selectAnyCourt(parseInt(transformedCourts[0].value));
+      } else {
+        if (checkLockSwitch) {
+          if (pickupOptimalGroupData?.courts.length === CountInt.count1) {
+            selectAnyCourt(parseInt(pickupOptimalGroupData?.courts[0]));
+          } else {
+            selectAnyCourt(parseInt(transformedCourts[0].value));
+          }
         }
       }
     }
-  }, [pickupOptimalGroupData,gameDayData?.PoolSize]);
+  }, [pickupOptimalGroupData, gameDayData?.PoolSize]);
 
   const selectAnyCourt = (val: number) => {
     setSelectedCourtPoolsValue(val);
@@ -302,18 +304,18 @@ const BracketPools = ({
         }),
       );
       setPoolsSizesList(tempFilteredPools);
-        setSelectedPoolsValue(
+      setSelectedPoolsValue(
+        pickupOptimalGroupData.optimal_groups[0].display_text,
+      );
+      const selectedPool = tempFilteredPools.find(
+        pool =>
+          pool.value ===
           pickupOptimalGroupData.optimal_groups[0].display_text,
-        );
-        const selectedPool = tempFilteredPools.find(
-          pool =>
-            pool.value ===
-            pickupOptimalGroupData.optimal_groups[0].display_text,
-        );
-        if (selectedPool && checkLockSwitch) {
-          const poolConfig = `${selectedPool.groups_x},${selectedPool.groups_y},${selectedPool.group_size_x},${selectedPool.group_size_y}`;
-          setPoolConfig(poolConfig);
-        }
+      );
+      if (selectedPool && checkLockSwitch) {
+        const poolConfig = `${selectedPool.groups_x},${selectedPool.groups_y},${selectedPool.group_size_x},${selectedPool.group_size_y}`;
+        setPoolConfig(poolConfig);
+      }
     } else {
       const filteredPools = pickupOptimalGroupData.optimal_groups.filter(
         group => String(group.max_courts) === String(val),
@@ -450,13 +452,13 @@ const BracketPools = ({
             />
           </View>
           {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
-          gameDayData?.Status == PickupGameStatusType.GameComplete ? (
+            gameDayData?.Status == PickupGameStatusType.GameComplete ? (
             <View style={styles.borderView} />
           ) : null}
           {item?.scoreFormatId ? (
             <>
               {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
-              gameDayData?.Status == PickupGameStatusType.GameComplete ? (
+                gameDayData?.Status == PickupGameStatusType.GameComplete ? (
                 <Text
                   style={[styles.courtNumberText, styles.scoreFormatLabel]}
                   content={scoreFormatLabel}
@@ -538,21 +540,26 @@ const BracketPools = ({
 
   const findPoolSwitches = (
     oldArray: PoolPlayerType[],
-    newArray: PoolPlayerType[],
+    newArray: any
   ) => {
-    return newArray
-      .map(newPlayer => {
-        const oldPlayer = oldArray.find(p => p.id === newPlayer.id);
-        if (oldPlayer && oldPlayer.poolId !== newPlayer.poolId) {
-          return {
-            old_pool_id: oldPlayer.poolId,
-            new_pool_id: newPlayer.poolId,
-            team_id: newPlayer.teamId,
-          };
-        }
-        return null;
-      })
-      .filter(Boolean);
+    // take players array from newArray
+    const players: PoolPlayerType[] = newArray;
+
+    // group players by poolId
+    const poolMap: Record<string, string[]> = {};
+
+    players.forEach(player => {
+      if (!poolMap[player.poolId]) {
+        poolMap[player.poolId] = [];
+      }
+      poolMap[player.poolId].push(player.teamId);
+    });
+
+    // convert to API format
+    return Object.keys(poolMap).map(poolId => ({
+      pool_uuid: poolId,
+      team_uuids: poolMap[poolId],
+    }));
   };
 
   const saveSettings = () => {
@@ -605,10 +612,10 @@ const BracketPools = ({
 
     const data = {
       score_update_list: formattedData,
-      switch_player_list: findPoolSwitches(defaultUserData, userData),
+      build_pool_list: findPoolSwitches(defaultUserData, userData),
     };
 
-    savePoolSetting(data, BracketBuilderEnum.POOLS);
+    savePoolSetting(data, BracketBuilderEnum.POOLS, gameDayId);
 
     const cleanedUserData = userData.map(({ number, ...rest }) => rest);
     setUserData(cleanedUserData);
@@ -627,11 +634,11 @@ const BracketPools = ({
       ) : (
         <View style={styles.container}>
           {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
-          gameDayData?.Status == PickupGameStatusType.GameComplete ||
-          (gameFormatTypeId === CountInt.count2 ||
-          gameFormatTypeId === CountInt.count6
-            ? gameDayData?.player_count < CountInt.count2
-            : gameDayData?.player_count < CountInt.count4) ? null : (
+            gameDayData?.Status == PickupGameStatusType.GameComplete ||
+            (gameFormatTypeId === CountInt.count2 ||
+              gameFormatTypeId === CountInt.count6
+              ? gameDayData?.player_count < CountInt.count2
+              : gameDayData?.player_count < CountInt.count4) ? null : (
             <View style={[styles.toggleContainer, styles.marginTopLarge]}>
               <Text
                 style={styles.normalText}
@@ -651,7 +658,7 @@ const BracketPools = ({
             <View style={styles.lockOptView}>
               {(
                 gameFormatTypeId === CountInt.count2 ||
-                gameFormatTypeId === CountInt.count6
+                  gameFormatTypeId === CountInt.count6
                   ? gameDayData?.player_count < CountInt.count2
                   : gameDayData?.player_count < CountInt.count4
               ) ? (
@@ -662,7 +669,7 @@ const BracketPools = ({
                   content={t('Labels.brackets.minimumPlayersAdd', {
                     minimumPlayers:
                       gameFormatTypeId === CountInt.count2 ||
-                      gameFormatTypeId === CountInt.count6
+                        gameFormatTypeId === CountInt.count6
                         ? CountInt.count2
                         : CountInt.count4,
                     currentPlayerCount: gameDayData?.player_count,
@@ -682,14 +689,14 @@ const BracketPools = ({
               <View style={globalStyles.flex1}>
                 <View style={styles.playerSelectionRowView}>
                   {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
-                  gameDayData?.Status == PickupGameStatusType.GameComplete ? (
+                    gameDayData?.Status == PickupGameStatusType.GameComplete ? (
                     <Text
                       style={styles.courtNumberText}
                       content={
                         gameDayData.PoolMaxCourt == CountInt.countMinus1
                           ? t('Labels.brackets.anyCourt')
                           : gameDayData.PoolMaxCourt +
-                            t('Labels.brackets.court')
+                          t('Labels.brackets.court')
                       }
                     />
                   ) : (
@@ -716,7 +723,7 @@ const BracketPools = ({
                 </View>
                 <View style={styles.playerSelectionRowView}>
                   {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
-                  gameDayData?.Status == PickupGameStatusType.GameComplete ? (
+                    gameDayData?.Status == PickupGameStatusType.GameComplete ? (
                     <Text
                       style={[
                         styles.courtNumberText,
@@ -746,7 +753,7 @@ const BracketPools = ({
 
                 <NestableScrollContainer showsVerticalScrollIndicator={false}>
                   {allPoolGameDayData?.data &&
-                  allPoolGameDayData?.data?.length > Length.length0 ? (
+                    allPoolGameDayData?.data?.length > Length.length0 ? (
                     <>
                       <NestableDraggableFlatList
                         data={dataWithHeaders}
@@ -755,7 +762,7 @@ const BracketPools = ({
                         onDragEnd={handleDragEnd}
                       />
                       {gameDayData?.Status === PickupGameStatusType.OptIn ||
-                      gameDayData?.Status ===
+                        gameDayData?.Status ===
                         PickupGameStatusType.PoolsCreated ? (
                         <Button
                           onPress={() => saveSettings()}

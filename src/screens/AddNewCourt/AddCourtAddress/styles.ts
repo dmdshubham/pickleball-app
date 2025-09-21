@@ -64,13 +64,14 @@ export const styles = StyleSheet.create({
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) => StyleSheet.create({
   textInputContainer: {
     borderWidth:Height.height1,
-    borderColor: Color.shadowGray,
+    borderColor: theme.colors.borderLine,
     borderRadius:Spacing.medium2,
     paddingLeft:Spacing.medium1,
     backgroundColor: Color.transparent,
     height: Dimension.medium3,
     alignItems: Alignment.center,
-    paddingRight: Spacing.small4
+    paddingRight: Spacing.small4,
+    color: theme.colors.text,
   },
   textInput: {
     flex: Dimension.xxxxSmall2,
@@ -79,6 +80,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) => Sty
     paddingLeft: Spacing.xxSmall,
     marginBottom:Spacing.xxSmall,
     backgroundColor: Color.transparent,
+    color: theme.colors.text,
   },
   listView: {
     backgroundColor: theme.colors.background,
@@ -87,6 +89,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) => Sty
     paddingHorizontal: Spacing.medium1,
     borderWidth: BorderWidth.small1,
     borderColor: theme.colors.border,
+    color: theme.colors.text,
   },
   description: {
     fontSize: FontSizes.fontMedium1,
@@ -97,6 +100,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) => Sty
     backgroundColor: theme.colors.background,
     borderBottomWidth: BorderWidth.small1,
     borderBottomColor: theme.colors.border,
+    color: theme.colors.text,
   },
   poweredContainer: {
     display: 'none',

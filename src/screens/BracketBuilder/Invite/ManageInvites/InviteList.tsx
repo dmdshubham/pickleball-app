@@ -1,4 +1,4 @@
-import { CHAT_USER_DEFAULT_PIC, CrossIcon, Search } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import { DeleteOutlined } from '@assets/images/deleteOurlined';
 import { EditOutlined } from '@assets/images/editOutlined';
 import {
@@ -8,17 +8,22 @@ import {
   Height,
   Length,
   PointValue,
+  Spacing,
+  Timeout,
   Width,
 } from '@constants/common';
 import { t } from 'i18next';
-import React from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import {
   GestureHandlerRootView,
   TextInput,
 } from 'react-native-gesture-handler';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
-import Reanimated, { useAnimatedStyle } from 'react-native-reanimated';
+import Reanimated, {
+  SharedValue,
+  useAnimatedStyle,
+} from 'react-native-reanimated';
 import EmptyListComponent from '../components/EmptyComponent';
 import PickleballUser from '../components/PickleballUser';
 import { InviteListProps } from './type';
@@ -27,10 +32,13 @@ import { GAME_PLAYER_EDIT } from '@constants/screens';
 import { useDispatch } from 'react-redux';
 import { deleteMember } from '../reducers/deleteMemberSlice';
 import { getGetInvitedList } from './hooks/getGetInvitedList';
-import { InvitedListItemProps } from './Types';
+import { InvitedListItemProps, InvitedListUserProps } from './Types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { createStyles } from '@screens/EventsTourney/styles';
 import { fixUserDuprRating } from '@utils/commonUtils';
+import PaginationFooter from '@components/PaginationFooter';
+import { useFocusEffect } from '@react-navigation/native';
+import InviteSearchBar from '../components/InviteSearchBar';
 
 const PAGE_LIMIT = CountInt.count10;
 const InviteList: React.FC<InviteListProps> = ({
@@ -43,14 +51,56 @@ const InviteList: React.FC<InviteListProps> = ({
   heading,
   tierId,
   gameId,
+  openRowRef,
 }) => {
   const { invitedList, page, onEndReached, loadInvited, isLoading } =
     getGetInvitedList();
 
   const EventTourneyStyles = createStyles(theme);
+  const onEndReachedCalledDuringMomentum = useRef(false);
 
-  const handleThreeDotPress = (uuid: string) => {
-    swipeableRefs.current[uuid]?.openRight();
+  const [filteredIvitedList, setFilteredInvitedList] =
+    React.useState<InvitedListUserProps[]>(invitedList);
+
+  useFocusEffect(
+    useCallback(() => {
+      setFilteredInvitedList(invitedList);
+    }, [invitedList]),
+  );
+  useEffect(() => {
+    if (searchText?.length > Length.length0) {
+      const filteredData = invitedList.filter(item => {
+        const fullName =
+          `${item.user?.first_name} ${item.user?.last_name}`.toLowerCase();
+        const email = item.user?.email?.toLowerCase() || '';
+        const phone = item.user?.phone?.toLowerCase() || '';
+        return (
+          fullName.includes(searchText.toLowerCase()) ||
+          email.includes(searchText.toLowerCase()) ||
+          phone.includes(searchText.toLowerCase())
+        );
+      });
+      setFilteredInvitedList(filteredData);
+    } else {
+      setFilteredInvitedList(invitedList);
+    }
+  }, [searchText]);
+
+  const handleThreeDotPress = (index: number) => {
+    swipeableRefs.current[index]?.openRight();
+    // close previous row if it exists and is not the same
+    if (openRowRef?.current !== null && openRowRef?.current !== index) {
+      swipeableRefs.current[openRowRef?.current]?.close();
+    }
+
+    const ref = swipeableRefs.current[index];
+    if (ref) {
+      ref.openRight();
+      setTimeout(() => {
+        ref.openRight();
+      }, Timeout.timeout100);
+      openRowRef.current = index; // track the currently opened row
+    }
   };
 
   const handleEditTier = (item: any) => {
@@ -60,6 +110,10 @@ const InviteList: React.FC<InviteListProps> = ({
     });
   };
   const dispatch = useDispatch();
+
+  const resetMomentumFlag = () => {
+    onEndReachedCalledDuringMomentum.current = false;
+  };
 
   const handleDelete = memberId => {
     const params = {
@@ -71,24 +125,41 @@ const InviteList: React.FC<InviteListProps> = ({
     dispatch(deleteMember(params));
   };
 
-  const RightAction = (_prog: any, drag: any, item: any) => {
-    const styleAnimation = useAnimatedStyle(() => ({
-      transform: [{ translateX: drag.value + 160 }],
-    }));
+  const RightAction = (
+    prog: SharedValue<number>,
+    drag: SharedValue<number>,
+    item: InvitedListItemProps,
+  ) => {
+    const showEditIcon = item?.source;
+    const styleAnimation = useAnimatedStyle(() => {
+      return {
+        transform: [
+          {
+            translateX:
+              drag.value +
+              Width.width87 *
+                (showEditIcon ? CountInt.count2 : CountInt.count1),
+          },
+        ],
+      };
+    });
+
     return (
-      <Reanimated.View style={[styleAnimation, styles.animatedContainer]}>
-        <TouchableOpacity
-          onPress={() => handleEditTier(item)}
-          style={styles.deleteContainer}>
-          <EditOutlined
-            width={Width.width24}
-            height={Height.height24}
-            color={theme.colors.primary}
-          />
-        </TouchableOpacity>
+      <Reanimated.View style={[styles.animatedContainer, styleAnimation]}>
+        {showEditIcon ? (
+          <TouchableOpacity
+            onPress={() => handleEditTier(item)}
+            style={styles.deleteContainer}>
+            <EditOutlined
+              width={Width.width24}
+              height={Height.height24}
+              color={theme.colors.primary}
+            />
+          </TouchableOpacity>
+        ) : null}
         <TouchableOpacity
           onPress={() => handleDelete(item?.uuid)}
-          style={styles.editContainer}>
+          style={styles.deleteContainer}>
           <DeleteOutlined
             width={Width.width24}
             height={Height.height24}
@@ -99,32 +170,40 @@ const InviteList: React.FC<InviteListProps> = ({
     );
   };
 
-  const renderInviteItem = ({ item }: { item: InvitedListItemProps }) => {
+  const renderInviteItem = ({
+    item: { user, source },
+    index,
+  }: {
+    item: InvitedListUserProps;
+    index: number;
+  }) => {
     let content = null;
     // if (item.type === MANAGE_INVITES_TABS.PICKLEBALL) {
-    const profileUrl = item?.profile_picture_url
+    const profileUrl = user?.profile_picture_url
       ? {
-          uri: item?.profile_picture_url,
+          uri: user?.profile_picture_url,
         }
       : CHAT_USER_DEFAULT_PIC;
     content = (
       <View style={styles.userContainer}>
         <PickleballUser
           profileUrl={profileUrl}
-          name={`${item.first_name} ${item.last_name}`}
-          phone={item.phone}
-          city={item.city}
-          ratingDoubles={fixUserDuprRating(item.doubles_rating?.toString())}
-          ratingSingles={fixUserDuprRating(item.singles_rating?.toString())}
+          name={`${user?.first_name} ${user?.last_name}`}
+          phone={user?.phone}
+          source={source}
+          email={user?.email}
+          city={user?.city}
+          ratingDoubles={fixUserDuprRating(user?.doubles_rating?.toString())}
+          ratingSingles={fixUserDuprRating(user?.singles_rating?.toString())}
           ratingSkinnySingles={fixUserDuprRating(
-            item.skinny_singles_rating?.toString(),
+            user?.skinny_singles_rating?.toString(),
           )}
           checked={false}
           onToggle={() => {}}
           isManageInvites={true}
           isShowCheck={false}
-          handleThreeDotPress={() => handleThreeDotPress(item.uuid)}
-          {...item}
+          handleThreeDotPress={() => handleThreeDotPress(index)}
+          {...user}
         />
       </View>
     );
@@ -151,15 +230,26 @@ const InviteList: React.FC<InviteListProps> = ({
         <ReanimatedSwipeable
           ref={ref => {
             if (ref) {
-              swipeableRefs.current[item.uuid] = ref;
+              swipeableRefs.current[`${index}`] = ref;
             }
           }}
           friction={2}
           enableTrackpadTwoFingerGesture
           rightThreshold={40}
           renderRightActions={(_prog: any, drag: any) =>
-            RightAction(_prog, drag, item)
-          }>
+            RightAction(_prog, drag, { ...user, source })
+          }
+          onSwipeableOpenStartDrag={() => {
+            if (openRowRef?.current !== null && openRowRef?.current !== index) {
+              swipeableRefs.current[openRowRef.current]?.close();
+            }
+            openRowRef.current = index;
+          }}
+          onSwipeableCloseStartDrag={() => {
+            if (openRowRef.current === index) {
+              openRowRef.current = null;
+            }
+          }}>
           {content}
         </ReanimatedSwipeable>
       </GestureHandlerRootView>
@@ -168,29 +258,16 @@ const InviteList: React.FC<InviteListProps> = ({
 
   return (
     <>
-      <View style={styles.searchContainer}>
-        <View style={styles.inputContainer}>
-          <TextInput
-            allowFontScaling={false}
-            onChangeText={onChangeText}
-            value={searchText}
-            placeholder={`${t('Placeholders.SEARCH')}`}
-            placeholderTextColor={Color.aquaMarine1}
-            style={styles.searchInput}
-            autoFocus={false}
-          />
-        </View>
-        {searchText?.length > Length.length0 ? (
-          <TouchableOpacity onPress={() => setSearchText('')}>
-            <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-          </TouchableOpacity>
-        ) : (
-          <Search />
-        )}
-      </View>
+      <InviteSearchBar
+        searchText={searchText}
+        onChangeText={onChangeText}
+        onClearSearch={() => setSearchText('')}
+      />
       <FlatList
-        data={invitedList}
-        keyExtractor={item => item.uuid}
+        data={filteredIvitedList}
+        extraData={filteredIvitedList}
+        contentContainerStyle={{ paddingBottom: Spacing.xLarge2 }}
+        keyExtractor={item => `${item?.user?.uuid}`}
         renderItem={renderInviteItem}
         ListEmptyComponent={
           isLoading ? (
@@ -210,6 +287,7 @@ const InviteList: React.FC<InviteListProps> = ({
             <EmptyListComponent text={t('Labels.brackets.noPlayersFound')} />
           )
         }
+        onMomentumScrollBegin={resetMomentumFlag}
         onEndReachedThreshold={PointValue.point2}
         onEndReached={() =>
           !isLoading && !onEndReached && invitedList?.length > CountInt.count0
@@ -221,6 +299,7 @@ const InviteList: React.FC<InviteListProps> = ({
               })
             : null
         }
+        ListFooterComponent={() => (isLoading ? <PaginationFooter /> : null)}
       />
     </>
   );

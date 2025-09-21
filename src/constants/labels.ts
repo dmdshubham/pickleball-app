@@ -127,20 +127,44 @@ export const Labels = {
     goodAfternoon: 'Good afternoon',
     goodEvening: 'Good evening',
     termsAndCondition: [
-      'By checking this box, you agree to receive text messages for notifications, alerts, and general communication purposes including promotions from Game Maker Inc products. By checking this box you also agree to our ',
+      'By checking this box, you agree to receive important event notifications from Pickleball.com via SMS. Message and data rates may apply. Message frequency varies. Reply STOP to cancel at any time. Reply HELP or Email',
       {
-        title: 'Terms of Use',
-        url: Links.Term_Condition_Url,
+        title: 'support@pickleball.com',
+        url: 'support@pickleball.com',
       },
-      ' and ',
+      ' or help. View our ',
       {
         title: 'Privacy Policy.',
         url: Links.Privacy_Policy_Url,
       },
-      ' Consent is not a condition for using any of Game Maker Inc products. Msg frequency varies. Msg and data rates may apply. You can reply type HELP for help and STOP to cancel.',
+      ' and ',
+      {
+        title: 'Terms of Use',
+        url: Links.Privacy_Policy_Url,
+      },
+      '.',
     ],
-    tier1:'Tier 1'
+    termsAndCondition2: [
+      'By checking this box, you agree to receive promotional messages, special offers, and news from Pickleball.com via SMS. Message and data rates may apply. Message frequency varies. Reply STOP to cancel at any time. Reply HELP or Email',
+      {
+        title: 'support@pickleball.com',
+        url: 'support@pickleball.com',
+      },
+      ' or help. View our ',
+      {
+        title: 'Privacy Policy.',
+        url: Links.Privacy_Policy_Url,
+      },
+      ' and ',
+      {
+        title: 'Terms of Use',
+        url: Links.Term_Condition_Url,
+      },
+      '.',
+    ],
+    tier1: 'Tier 1',
   },
+
   authentication: {
     Get_Started: 'Let’s get started',
     Signup_Email_Note:
@@ -382,11 +406,11 @@ export const Labels = {
     Open_play: 'Open play',
     Sign_Up_To_Access: 'Sign up to access all features',
     Sign_Up_To_Get_Access_To: 'Sign up to get access to:',
-    Login_To_Continue: 'Please log in or register to\ncontinue.',
-    Login_To_Access: 'Log in and access more features',
+    Login_To_Continue: 'Please login or signup to\ncontinue.',
+    Login_To_Access: 'Would you like to login or signup',
     Complete_Your_Profile: 'Complete your profile',
     Guest_User: 'Guest',
-    Login_Discover: 'Login and discover the app!',
+    Login_Discover: 'Login or Sign up!',
     MinutesRead: 'min read',
     Friends: 'friends',
     SearchFriends: 'Search friends',
@@ -394,7 +418,7 @@ export const Labels = {
     PlayingPickleball: 'playing pickleball',
     newsError: 'Invalid Url',
     Advertise: 'Advertise',
-    Advertisement: "ADVERTISEMENT",
+    Advertisement: 'ADVERTISEMENT',
     CreateGameNow: 'Create a Game Now',
     ThreeDaySchedule: '3 Day Schedule',
     MyHostedGames: 'My Hosted Games',
@@ -402,7 +426,7 @@ export const Labels = {
     Host: 'Host',
     ShowAll: 'Show All',
     NoScheduledGames: 'No games scheduled yet.',
-    NoHostedGames: 'You haven\'t hosted any games yet.',
+    NoHostedGames: "You haven't hosted any games yet.",
     NoPandingInvites: 'No pending invites right now.',
   },
   availability: {
@@ -542,7 +566,7 @@ export const Labels = {
     organizer: 'Organizer',
     unblock: 'Unblock',
     blockedAccountDesc:
-      'Anywhere you can search for a player in PBGO blocked accounts will not be able to search for you. In addition their accounts will not show when you search.',
+      'Anywhere you can search for a player in Game Maker blocked accounts will not be able to search for you. In addition their accounts will not show when you search.',
     userWillUnfriended: 'Blocking will also remove them from your friends list',
     tellUsAboutYourSelf: 'Tell us more about yourself...',
     gender: 'Gender',
@@ -668,6 +692,7 @@ export const Labels = {
     ChangeGroupImage: 'Change group image',
     EditGroup: 'Edit Group',
     leaveChat: 'Leave Chat',
+    photoChat: '📷 Photo',
   },
   resetPassword: {
     Reset_Password_Header: 'Great. You’ve got a couple of options.',
@@ -709,6 +734,7 @@ export const Labels = {
     InvitedLable: 'You invited:',
     createGroupSetup: 'Now that your group is set up you can:',
     groupCreated: 'group created, please add your friend now to the group',
+    inviteManually: 'user invited successfully.',
     groupUpdated: 'group updated, please add your friend now to the group',
     groupDelete: 'Are you sure you want to delete this group?',
     groupDeleted: 'group deleted successfully.',
@@ -769,6 +795,9 @@ export const Labels = {
     noUserFound: 'No user found',
     noBlockedListFound: 'Nobody is being blocked at this time',
     blockedAccounts: 'Blocked Accounts',
+    allowFullAccess: 'Allow Full Access',
+    youMayHaveAllowedAccessToOnlyAFewContacts:
+      'You may have allowed access to only a few contacts',
   },
   scramble: {
     scrambleTitle: 'Scramble',
@@ -843,6 +872,7 @@ export const Labels = {
     waitlistedText: 'No players currently marked as Waitlisted.',
     invitedText: 'No players currently marked as Invited.',
     invited: 'Invited:',
+    done: 'Done',
   },
 };
 

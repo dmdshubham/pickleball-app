@@ -875,14 +875,13 @@ export const createPlayerSearchModalStyles = (
       fontFamily: Fonts.workSansMedium,
     },
     friendsContainer: {
-      paddingHorizontal: Spacing.large2,
+      paddingHorizontal: Spacing.medium4,
       flex: Dimension.xxxxSmall2,
       flexDirection: FlexDirection.column,
       justifyContent: Alignment.space_between,
     },
     inputContainer: {
       width: Percentages.percent80,
-      height: Height.height30,
     },
     userInfoContainer: {
       gap: Flex.flex1,
@@ -929,8 +928,7 @@ export const createPlayerSearchModalStyles = (
     },
     safeAreaStyles: {
       flex: Flex.flex1,
-      marginHorizontal: Spacing.small4,
-      marginVertical: Spacing.small4,
+      marginBottom: Spacing.small4,
     },
     headerTitle: {
       fontFamily: Fonts.workSansMedium,
@@ -945,11 +943,11 @@ export const createPlayerSearchModalStyles = (
       paddingLeft: rw(Spacing.medium2),
       borderRadius: BorderRadius.medium4,
       marginVertical: rw(Spacing.medium2),
+      marginHorizontal: Spacing.medium4,
     },
     searchInput: {
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.interRegular,
-      paddingVertical: Spacing.xxSmall,
       color: theme.colors.text,
     },
     emptyListContainer: {
@@ -1033,7 +1031,7 @@ export const createPlayerSearchModalStyles = (
       borderColor: theme.colors.borderLine,
       height: Spacing.xxxLarge3,
       alignItems: Alignment.center,
-      marginTop: Spacing.large3,
+      marginTop: Spacing.small3,
       marginBottom: Spacing.medium4,
     },
     itemSeparatorStyle: {
@@ -1052,6 +1050,10 @@ export const createPlayerSearchModalStyles = (
     continueButton: {
       height: rh(Spacing.large2),
       marginBottom: rh(Spacing.medium3),
+    },
+    separator: {
+      height: Spacing.xSmall1,
+      backgroundColor: theme.colors.borderLine,
     },
   });
 
@@ -1194,7 +1196,7 @@ export const createSubPlayerModalStyles = (
     },
     container: {
       paddingHorizontal: Spacing.xxSmall,
-      backgroundColor: Color.chineseBlack,
+      backgroundColor: theme.colors.background,
       flex: Flex.flex0,
       flexGrow: Flex.flex0,
       borderTopLeftRadius: BorderRadius.large4,
@@ -1285,6 +1287,7 @@ export const leaderBoardStyles = StyleSheet.create({
   playerImageNameContainer: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
+    maxWidth: Dimension.dimension145
   },
   partnerImageNameContainer: {
     flexDirection: FlexDirection.row,

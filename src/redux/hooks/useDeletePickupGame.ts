@@ -15,15 +15,17 @@ const useDeletePickupGame = () => {
     setLoading(true);
     try {
       const response = await deletePickupGame(gameId);
-      setTimeout(() => {
-        ShowGlobalToast(
-          response?.message,
-          ToastEnumType.success,
-          Durations.VeryHigh,
-          ToastEnumType.modal,
-        );
-      }, Timeout.timeout1Sec);
       setData(response);
+      if (response) {
+        setTimeout(() => {
+          ShowGlobalToast(
+            response?.message,
+            ToastEnumType.success,
+            Durations.VeryHigh,
+            ToastEnumType.modal,
+          );
+        }, Timeout.timeout2Sec);
+      }
       return response;
     } catch (err) {
       sentryCaptureException(error, sentryEvents.DELETE_PICKUP_GAME);

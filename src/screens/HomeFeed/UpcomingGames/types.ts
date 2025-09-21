@@ -18,4 +18,6 @@ export interface GameItemProps {
     category_id?: number;
     past_game_days?: object;
     game_format_id: number
+    timezone_id?: number
+    custom_address?: string
   }

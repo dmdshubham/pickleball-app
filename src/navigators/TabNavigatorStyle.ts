@@ -7,38 +7,39 @@ import {
   Height,
   CountInt,
   Flex,
-  Timeout,
   Position,
   Width,
-  PointValue,
   Opacity,
   Radius,
   Elevation,
+  FlexDirection,
 } from '../constants/common';
 import { isiOS } from '@constants/platform';
 import { LightTheme, DarkTheme } from '@styles/theme/theme';
 
-export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+export const createStyles = (
+  theme: typeof LightTheme | typeof DarkTheme,
+  bottomHeight: number,
+) =>
   StyleSheet.create({
     container: {
       backgroundColor: Color.black,
       flexGrow: Flex.flex1,
     },
     mainTabbarStyle: {
-      height: Height.height64,
-      paddingBottom: Spacing.medium1,
+      height: Height.height70,
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      position: Position.absolute,
+      bottom: bottomHeight,
+      left: Spacing.xxSmall,
+      right: Spacing.xxSmall,
+      backgroundColor: Color.transparent,
       shadowColor: Color.black,
-      shadowOffset: {
-        width: Width.width0,
-        height: Height.height1,
-      },
-      shadowOpacity: PointValue.point2,
-      shadowRadius: Radius.radius5,
-      elevation: Elevation.elevation5,
-    },
-    tabIconContainer: {
-      flex: Flex.flex1,
-      paddingTop: isiOS ? Spacing.large2 : Spacing.medium1,
+      shadowOffset: { width: Width.width0, height: -Height.height5 },
+      shadowOpacity: Opacity.opacity1,
+      shadowRadius: Radius.radius4,
+      elevation: Elevation.elevation6,
     },
     centerTab: {
       alignSelf: Alignment.center,
@@ -56,49 +57,14 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: Spacing.xxxLarge5,
       height: Spacing.xxxLarge5,
       borderRadius: Spacing.xxxLarge5 / CountInt.count2,
-      alignItems: Alignment.center,
-      justifyContent: Alignment.center,
     },
     selectedTabColor: {
       backgroundColor: theme.colors.primary,
-    },
-    focusedTab: {
-      color: Color.white,
-      alignItems: Alignment.center,
       justifyContent: Alignment.center,
+      alignItems: Alignment.center,
     },
     displayNone: {
       display: InputMode.none,
-    },
-    springConfig: {
-      stiffness: Timeout.timeout2Sec,
-      damping: Spacing.xxxxLarge4,
-      mass: Spacing.small2,
-    },
-    bottomWaveBar: {
-      position: Position.absolute,
-      bottom: Spacing.xxSmall,
-      left: Spacing.xxSmall,
-      right: Spacing.xxSmall,
-    },
-    renderCircleStyle: {
-      flex: Flex.flex1,
-      justifyContent: Alignment.center,
-    },
-    shadowStyle: {
-      shadowColor: theme.colors.iconColor,
-      shadowOffset: {
-        width: Width.width0,
-        height: Spacing.xxSmall,
-      },
-      shadowOpacity: Opacity.opacity3,
-      shadowRadius: Radius.radius5,
-      elevation: CountInt.count4,
-    },
-    renderTabBarStyle: {
-      flex: Flex.flex1,
-      alignItems: Alignment.center,
-      justifyContent: Alignment.center,
     },
     dotViewStyle: {
       justifyContent: Alignment.center,
@@ -106,5 +72,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     modalContainer: {
       paddingHorizontal: Spacing.xxSmall,
+      flex: Flex.flex1,
+    },
+    navigationBarColor: {
+      backgroundColor: isiOS ? Color.white : Color.black,
+      height: bottomHeight,
     },
   });

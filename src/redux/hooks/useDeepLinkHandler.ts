@@ -3,18 +3,22 @@ import { useEffect, useState } from 'react';
 import { Linking } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
-import { navigate } from '@utils/navUtils';
+import { navigate, reset } from '@utils/navUtils';
 import { setToken } from '@utils/storageUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { CountInt, Durations, Timeout, ToastEnumType } from '@constants/common';
 import { errorMessage } from '@constants/errorMessage';
 import * as screens from '@constants/screens';
-import { authUser, unAuthUser } from '@redux/reducers/authRoles';
+import {
+  authUser,
+  guestWithTokenUser,
+  unAuthUser,
+} from '@redux/reducers/authRoles';
 import { setUserToken } from '@redux/reducers/authStackSlice';
 import { emailVerification } from '@redux/reducers/emailVerificationSlice';
 import { joinGame } from '@redux/reducers/joinGameSlice';
 import { joinGroup } from '@redux/reducers/joinGroupSlice';
-import { DeepLinkType, Status } from '@enums/ENUM';
+import { BracketBuilderEnum, DeepLinkType, Status } from '@enums/ENUM';
 import { changeApiGameObj } from '../../models/gameModel';
 import {
   CourtInviteLink,
@@ -26,16 +30,34 @@ import { joinCourtById } from '@redux/reducers/courtsSlice';
 import useJoinGameViaLink from './useJoinGameViaLink';
 import { connectByFriendsRequest } from '@redux/reducers/connectByFriendRequestSlice';
 import { ManualFriendInviteLink } from '@screens/UserProfile/reducers/manualFriendInviteLinkSlice';
+import {
+  setShowGuestInviteModal,
+  setShowInviteAcceptModal,
+  setInvitedGameInfo,
+  getSingleGameDayDetails,
+  setShowInviteLinkIndicator,
+} from '@redux/reducers/bracketsSlice';
+import { useGetPickupGameDetails } from './useGetPickupGameDetails';
+import { Labels } from '@constants/labels';
+import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
+import { getGetInvitedList } from '@screens/BracketBuilder/Invite/ManageInvites/hooks/getGetInvitedList';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { GameDayTypeProps } from '@screens/BracketBuilder/types';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { userDetails, error } = useSelector(
     (state: RootState) => state.reducer.emailVerification,
   );
+  const { pickupGameDetails, setPickupGameDetailData } =
+    useGetPickupGameDetails();
   const [isDeepLinkTriggered, setIsDeepLinkTriggered] = useState(false);
   const [secretId, setSecretId] = useState<string | null>(null);
   const { joinPickupGame } = useJoinGameViaLink();
-
+  const isGuestLogin = isGuestUser();
+  const isGuestTokenLogin = isGuestTokenUser();
+  const { manualInvitedGuestLogin } = getGetInvitedList();
+  const { getUserDetailAPI } = useGetUserDetails();
   const extractToken = (url: string): string | null => {
     try {
       const queryString = url.split('?')[CountInt.count1];
@@ -170,10 +192,13 @@ export const useDeepLinkHandler = () => {
               ToastEnumType.success,
               Timeout.timeout2Sec,
             );
-            navigate(screens.GAME_DETAILS, {
-              gameId: gameId,
-              isOrganiser: false,
-              gameDayId: gameDayId,
+            navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+              screen: screens.GAME_DETAILS,
+              params: {
+                gameId: gameId,
+                isOrganiser: false,
+                gameDayId: gameDayId,
+              },
             });
           }
         });
@@ -216,19 +241,149 @@ export const useDeepLinkHandler = () => {
     } else if (url.includes(DeepLinkType.gameShare)) {
       const gameIdMatch = url.match(/game_id=&?([^&]+)/);
       const gameDayIdMatch = url.match(/game_day_id=([^&]+)/);
+      const gameId = gameIdMatch?.[CountInt.count1];
+      const gameDayId = gameDayIdMatch?.[CountInt.count1];
+      if (gameId && gameDayId) {
+        dispatch(setShowInviteLinkIndicator(true));
+        dispatch(
+          getSingleGameDayDetails({
+            gameDayId: gameDayId,
+            gameId: gameId,
+          }),
+        )
+          .then(res => {
+            if (res.meta.requestStatus === Status.FULLFILLED) {
+              let response = res.payload as GameDayTypeProps;
+              const isGameDayInvite = response?.is_game_day_invite;
+              if (isGuestLogin && !isGuestTokenLogin) {
+                dispatch(setShowGuestInviteModal(true));
+              } else {
+                navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+                  screen: screens.GAME_DETAILS,
+                  params: {
+                    gameId: gameId,
+                    isOrganiser: false,
+                    gameDayId: gameDayId,
+                    routeFrom: DeepLinkType.gameShare,
+                    isGameDayInvite: isGameDayInvite,
+                  },
+                });
+              }
+            }
+          })
+          .finally(() => dispatch(setShowInviteLinkIndicator(false)));
+      }
+    } else if (url.includes(DeepLinkType.gameInvite)) {
+      const gameIdMatch = url.match(/game_id=&?([^&]+)/);
+      const gameDayIdMatch = url.match(/game_day_id=([^&]+)/);
       const invitedByMatch = url.match(/invited_by=([^&]+)/);
+      const inviterNameMatch = url.match(/inviter_name=([^&]+)/);
+      const userIdMatch = url.match(/userid=([^&]+)/);
 
       const gameId = gameIdMatch?.[CountInt.count1];
       const gameDayId = gameDayIdMatch?.[CountInt.count1];
       const invitedBy = invitedByMatch?.[CountInt.count1];
+      const inviterName = inviterNameMatch?.[CountInt.count1];
+      const userId = userIdMatch?.[CountInt.count1]; // only for manual invite sms/mail link
 
-      if (gameId && gameDayId && invitedBy) {
-        navigate(screens.GAME_DETAILS, {
-          gameId: gameId,
-          isOrganiser: false,
-          gameDayId: gameDayId,
+      if (userId) {
+        manualInvitedGuestLogin(userId, async userDetails => {
+          if (userDetails?.token) {
+            await setToken(userDetails?.token ?? null);
+            dispatch(setUserToken(userDetails?.token ?? null));
+            dispatch(guestWithTokenUser());
+            getUserDetailAPI();
+          }
+          setTimeout(() => {
+            dispatch(setShowInviteAcceptModal(true));
+          }, Timeout.timeout1Sec);
         });
       }
+      if (gameId && gameDayId && invitedBy && inviterName) {
+        dispatch(setShowInviteLinkIndicator(true));
+        dispatch(pickupGameDetails(gameId))
+          .then(pickupRes => {
+            if (pickupRes.meta.requestStatus === Status.FULLFILLED) {
+              setPickupGameDetailData(pickupRes?.payload);
+              dispatch(
+                getSingleGameDayDetails({
+                  gameDayId: gameDayId,
+                  gameId: gameId,
+                }),
+              )
+                .then(res => {
+                  if (res.meta.requestStatus === Status.FULLFILLED) {
+                    let response = res.payload as GameDayTypeProps;
+                    const userStatus = response?.user_status;
+                    if (
+                      userStatus === '' ||
+                      userStatus === BracketBuilderEnum.PENDING
+                    ) {
+                      const inviteGameInfo = {
+                        gameDayId: gameDayId,
+                        gameId: gameId,
+                        inviteBy: invitedBy,
+                        inviterName: decodeURIComponent(inviterName),
+                        isGameDayInvite: true,
+                        gameStartTime: response.StartTime,
+                      };
+                      dispatch(setInvitedGameInfo(inviteGameInfo));
+                      if (isGuestLogin && !isGuestTokenLogin) {
+                        dispatch(setShowGuestInviteModal(true));
+                      } else {
+                        dispatch(setShowInviteAcceptModal(true));
+                      }
+                    } else {
+                      navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+                        screen: screens.GAME_DETAILS,
+                        params: {
+                          gameId: gameId,
+                          isOrganizer: false,
+                          gameDayId: gameDayId,
+                          routeFrom: DeepLinkType.gameShare,
+                        },
+                      });
+                    }
+                  }
+                })
+                .finally(() => dispatch(setShowInviteLinkIndicator(false)));
+            }
+          })
+          .finally(() => dispatch(setShowInviteLinkIndicator(false)));
+      }
+    } else if (url.includes(DeepLinkType.exploreGame)) {
+      // For delete game notification
+      navigate(screens.GAME_FEED);
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.Games,
+        });
+      }, Timeout.timeout0);
+    } else if (url.includes(DeepLinkType.fullGameInvite)) {
+      const gameIdMatch = url.match(/game_id=&?([^&]+)/);
+      const gameDayIdMatch = url.match(/game_day_id=([^&]+)/);
+      const isGameDayInviteMatch = url.match(/is_game_day_invite=([^&]+)/);
+
+      const gameId = gameIdMatch?.[CountInt.count1];
+      const gameDayId = gameDayIdMatch?.[CountInt.count1];
+      const isGameDayInvite = isGameDayInviteMatch?.[CountInt.count1];
+      if (gameId && gameDayId && isGameDayInvite) {
+        const isGameDayInviteBoolean =
+          isGameDayInvite === 'true' ? true : false;
+        navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+          screen: screens.GAME_DETAILS,
+          params: {
+            gameId: gameId,
+            isOrganizer: false,
+            gameDayId: gameDayId,
+            isGameDayInvite: isGameDayInviteBoolean,
+            routeFrom: BracketBuilderEnum.InviteCard,
+          },
+        });
+      }
+    } else if (url.includes(DeepLinkType.newSignUp)) {
+      reset(screens.LOGIN_WELCOME);
+      dispatch(unAuthUser());
     }
   };
 

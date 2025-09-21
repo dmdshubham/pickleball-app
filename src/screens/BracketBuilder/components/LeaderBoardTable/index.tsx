@@ -14,6 +14,8 @@ import {
   Fonts,
   FontSizes,
   Spacing,
+  Timeout,
+  ToastEnumType,
 } from '@constants/common';
 import { leaderBoardStyles } from '@screens/BracketBuilder/styles';
 import { LeaderBoardTableEnums, SignEnum } from '@enums/ENUM';
@@ -28,6 +30,9 @@ import {
 import { LeaderBoardPlayer } from '../LeaderBoardPlayer';
 import { CellTextComponent } from '../LeaderBoardCellText';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { navigate } from '@utils/navUtils';
+import { USER_PROFILE } from '@constants/screens';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
   data,
@@ -134,6 +139,20 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
           playerName1={item.playerName1}
           playerName2={item.playerName2}
           isDoubles={isDoubleTables}
+          onClickPlayerOne={() => {
+            if (item?.viewable) {
+              navigate(USER_PROFILE, {
+                userId: item.uuid,
+              });
+            } else {
+              ShowGlobalToast(
+                'Alert.profileAccessDenied',
+                ToastEnumType.info,
+                Timeout.timeout0,
+                ToastEnumType.modal,
+              );
+            }
+          }}
           // hideProfile={hideProfile} //  TODO: COMMENTED AS OF NOW BECAUSE DUE TO STATIC WIDTH HIDING PROFILE WON'T AFFECT THE TABLE SIZES. NEED JASON REVIEW ON THAT.
         />
       </View>

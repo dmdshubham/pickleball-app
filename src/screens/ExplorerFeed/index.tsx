@@ -32,6 +32,7 @@ import { useFriendsLookingFilters } from '@redux/hooks/useFriendsLookingFilters'
 import { useFindFriendsFilters } from '@redux/hooks/useFindFriendsFilters';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -107,15 +108,9 @@ const ExploreFeed = ({ route }) => {
       gameTab(gameSliderValue ?? MapRadius),
       clubAndCourtsTab(courtSliderValue ?? MapRadius),
       lookingToPlayTab(friendsSliderValue ?? MapRadius),
+      friendsTab(friendsLookingSliderValue ?? MapRadius),
+      findFriendsTab(findFriendsSliderValue ?? MapRadius),
     ];
-    if (!isGuestLogin) {
-      exploreCourtDropdown.push(
-        friendsTab(friendsLookingSliderValue ?? MapRadius),
-      );
-      exploreCourtDropdown.push(
-        findFriendsTab(findFriendsSliderValue ?? MapRadius),
-      );
-    }
     setExploreCourtDropdownOptions(exploreCourtDropdown);
   }, [
     MapRadius,
@@ -190,7 +185,9 @@ const ExploreFeed = ({ route }) => {
 
   useEffect(() => {
     if (selectedOption?.label && isFocused) {
-      setIsSelectedOptionSet(false);
+      setTimeout(() => {
+        setIsSelectedOptionSet(false);
+      }, Timeout.timeout50);
     }
   }, [selectedOption?.label, isFocused]);
 
@@ -220,8 +217,18 @@ const ExploreFeed = ({ route }) => {
   };
 
   const onSelectDropdown = (item: DropdownItemProps) => {
-    setSelectedOption(item);
-    navigation.setParams({ tabName: item.label });
+    if (
+      isGuestLogin &&
+      item.label === Labels.exploreScreen.FriendsLookingToPlay
+    ) {
+      setTimeout(() => {
+        ShowGlobalSignUpModal();
+      }, Timeout.timeout50);
+      return;
+    } else {
+      setSelectedOption(item);
+      navigation.setParams({ tabName: item.label });
+    }
   };
 
   return (

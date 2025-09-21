@@ -6,8 +6,11 @@ import {
   ButtonRole,
   Fonts,
   FontSizes,
+  IconSize,
+  Opacity,
   Percentages,
   Spacing,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import { CrossIcon } from '@assets/images';
@@ -18,6 +21,7 @@ import { t } from 'i18next';
 import Button from '@components/Button';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { rw } from '@utils/commonUtils';
 
 interface GameDetailsInfoSheetProps {
   onClose: () => void;
@@ -65,7 +69,15 @@ export const GameDetailsInfoSheet = ({
   const copyLink = (locationAddress: string) => {
     const copyString = locationAddress;
     Clipboard.setString(copyString);
-    ShowGlobalToast('Alert.copiedToClipboard', ToastEnumType.success);
+    onClose();
+    setTimeout(() => {
+      ShowGlobalToast(
+        'Alert.copiedToClipboard',
+        ToastEnumType.success,
+        Timeout.timeout0,
+        ToastEnumType.modal,
+      );
+    }, Timeout.timeout150);
   };
 
   const getDirection = () => {
@@ -91,6 +103,7 @@ export const GameDetailsInfoSheet = ({
       animationType={ANIMATION_TYPE.SLIDE}
       onClose={onClose}
       showBlurBackground
+      closeActionSheet
       containerStyle={styles.updateSheetContainer}
       visible={visible}>
       <>
@@ -102,15 +115,19 @@ export const GameDetailsInfoSheet = ({
             lineHeight={Spacing.large3}
             style={styles.eventName}
           />
-          <TouchableOpacity onPress={onClose}>
-            <CrossIcon color={theme.colors.text} />
+          <TouchableOpacity activeOpacity={Opacity.opacity7} onPress={onClose}>
+            <CrossIcon
+              width={rw(IconSize.large4)}
+              height={rw(IconSize.large4)}
+              color={theme.colors.iconColor}
+            />
           </TouchableOpacity>
         </View>
         <View style={styles.sheetContentWrapper}>
           <View style={styles.headingText}>
             <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium1}
+              fontFamily={Fonts.workSansSemiBold}
+              fontSize={FontSizes.fontMedium3}
               lineHeight={Spacing.large3}
               content={'Labels.brackets.organizer'}
             />
@@ -125,8 +142,8 @@ export const GameDetailsInfoSheet = ({
           {locationName ? (
             <View style={styles.headingText}>
               <Text
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontMedium1}
+                fontFamily={Fonts.workSansSemiBold}
+                fontSize={FontSizes.fontMedium3}
                 lineHeight={Spacing.large3}
                 content={'Labels.brackets.location'}
               />
@@ -153,6 +170,7 @@ export const GameDetailsInfoSheet = ({
           {locationAddress ? (
             <View style={styles.buttonView}>
               <Button
+                activeOpacity={Opacity.opacity7}
                 width={Percentages.percent48}
                 title={'Labels.addCourt.GetDirections'}
                 role={ButtonRole.transparentContainerYellow}
@@ -162,6 +180,7 @@ export const GameDetailsInfoSheet = ({
                 titleStyle={styles.buttonTitleStyle}
               />
               <Button
+                activeOpacity={Opacity.opacity7}
                 width={Percentages.percent48}
                 title={'Labels.addCourt.CopyAddress'}
                 role={ButtonRole.transparentContainerYellow}
@@ -172,47 +191,33 @@ export const GameDetailsInfoSheet = ({
               />
             </View>
           ) : null}
-          {isPrivate ? (
-            <>
-              <View style={styles.headingText}>
-                <Text
-                  fontFamily={Fonts.workSansMedium}
-                  fontSize={FontSizes.fontMedium1}
-                  lineHeight={Spacing.large3}
-                  content={'Labels.brackets.privateGame'}
-                />
-              </View>
-              <Text
-                fontFamily={Fonts.sfProRegular}
-                fontSize={FontSizes.fontMedium1}
-                lineHeight={Spacing.large3}
-                content={'Labels.brackets.privetGameDesc'}
-                style={styles.marginTopSmall4}
-              />
-            </>
-          ) : (
-            <>
-              <View style={styles.headingText}>
-                <Text
-                  fontFamily={Fonts.workSansMedium}
-                  fontSize={FontSizes.fontMedium1}
-                  lineHeight={Spacing.large3}
-                  content={'Labels.brackets.publicGame'}
-                />
-              </View>
-              <Text
-                fontFamily={Fonts.sfProRegular}
-                fontSize={FontSizes.fontMedium1}
-                lineHeight={Spacing.large3}
-                content={'Labels.brackets.publicGameDesc'}
-                style={styles.marginTopSmall4}
-              />
-            </>
-          )}
           <View style={styles.headingText}>
             <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium1}
+              fontFamily={Fonts.workSansSemiBold}
+              fontSize={FontSizes.fontMedium3}
+              lineHeight={Spacing.large3}
+              content={
+                isPrivate
+                  ? 'Labels.brackets.privateGame'
+                  : 'Labels.brackets.publicGame'
+              }
+            />
+          </View>
+          <Text
+            fontFamily={Fonts.sfProRegular}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={Spacing.large3}
+            content={
+              isPrivate
+                ? 'Labels.brackets.privetGameDesc'
+                : 'Labels.brackets.publicGameDesc'
+            }
+            style={styles.marginTopSmall4}
+          />
+          <View style={styles.headingText}>
+            <Text
+              fontFamily={Fonts.workSansSemiBold}
+              fontSize={FontSizes.fontMedium3}
               lineHeight={Spacing.large3}
               content={'Labels.brackets.recurringStatus'}
             />

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { View, FlatList } from 'react-native';
 import { createStyles } from './styles';
 import Text from '@components/Text';
@@ -9,8 +9,11 @@ import {
   CountInt,
   Fonts,
   FontSizes,
+  Length,
+  PAYWALL_OFFERINGS,
   PointValue,
   Spacing,
+  Timeout,
   windowHeight,
 } from '@constants/common';
 import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
@@ -30,6 +33,13 @@ import LocationDeniedView from '@components/LocationDeniedView';
 import { handleGoToSetting } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { usePaywall } from '@hooks/usePaywall';
+import { useFetchCourts } from '@redux/hooks/useFetchCourts';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import * as screens from '@constants/screens';
 const AddCourt = ({
   handleClose,
   onSaveCourts,
@@ -59,16 +69,54 @@ const AddCourt = ({
     setLocation,
   });
 
+  const userProps = useUserTrackingProps();
+  const { userData } = useGetUserDetails();
+
+  const { checkAlreadyCreatedCourt, isCourtCountChecking } = useFetchCourts();
+
+  const hasUnlimitedAccess =
+    !!userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.GAME_MAKER_ADMIN;
+
+  const { triggerPaywall, isSubscribed } = usePaywall();
+
+  const handleNavigationToAddCourt = () => {
+    navigate(ADD_COURT_NAVIGATOR, {
+      screen: ADD_NEW_COURT,
+    });
+  };
+
+  const openPaywall = useCallback(async () => {
+    const didSubscribe = await triggerPaywall({
+      offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
+      onAlreadySubscribed: () => {
+        handleNavigationToAddCourt();
+      },
+      onClose: () => {
+        // logicwhen the user closes the paywall
+      },
+    });
+
+    if (didSubscribe) {
+      handleNavigationToAddCourt();
+    }
+  }, [triggerPaywall, handleNavigationToAddCourt]);
+
   const onEndReachedCalledDuringMomentum = useRef(false);
+
   useEffect(() => {
     if (
       !loading &&
-      courtsData?.locations?.length > 0 &&
-      (filteredData?.length > 0 || listData?.length > 0)
+      courtsData?.locations?.length > Length.length0 &&
+      (filteredData?.length == Length.length0 ||
+        listData?.length == Length.length0)
     ) {
       setHasLoadedOnce(true);
+    } else {
+      setHasLoadedOnce(false);
     }
   }, [loading, courtsData, filteredData, listData]);
+
   useEffect(() => {
     if (selectedLocation && selectedLocation?.length > 0) {
       setSelectedCourts(selectedLocation);
@@ -134,12 +182,26 @@ const AddCourt = ({
     onSaveCourts(selectedCourts);
   }, [selectedCourts, onSaveCourts]);
 
-  const addCourtPress = () => {
+  const addCourtPress = async () => {
     if (isGuestLogin) {
       setShowSignupModal(true);
     } else {
-      handleClose ? handleClose() : null;
-      navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+      const courtCount = await checkAlreadyCreatedCourt();
+      if (hasUnlimitedAccess || isSubscribed) {
+        handleNavigationToAddCourt();
+      } else if (
+        courtCount?.owned_courts_count >= CountInt.count1 &&
+        !isSubscribed
+      ) {
+        setTimeout(() => {
+          openPaywall();
+        }, Timeout.timeout100);
+      } else {
+        handleNavigationToAddCourt();
+      }
+      amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
+        screenName: screens.SET_STATUS,
+      });
     }
   };
 
@@ -171,11 +233,11 @@ const AddCourt = ({
             handleSearch={handleSearch}
             placeHolder={t('Placeholders.SEARCH_COURT')}
           />
-          {loading ? (
-            <View style={{ top: windowHeight / 2 }}>
-              <ActivityIndicatorComponent visible={isLocationFetching} />
-            </View>
-          ) : null}
+          <View style={{ top: windowHeight / 2 }}>
+            <ActivityIndicatorComponent
+              visible={loading || isLocationFetching}
+            />
+          </View>
           {!location?.latitude && !isLocationFetching && (
             <View style={styles.accessLocationContainer}>
               <LocationDeniedView
@@ -186,12 +248,12 @@ const AddCourt = ({
               />
             </View>
           )}
-          {hasLoadedOnce &&
-            (courtsData?.locations?.length === 0 ||
-              (filteredData?.length === CountInt.count0 &&
-                listData?.length > CountInt.count0)) && (
-              <NoCourtData addCourtPress={addCourtPress} />
-            )}
+          {(hasLoadedOnce ||
+            courtsData?.locations?.length === 0 ||
+            (filteredData?.length === CountInt.count0 &&
+              listData?.length > CountInt.count0)) && (
+            <NoCourtData addCourtPress={addCourtPress} />
+          )}
 
           <FlatList
             data={filteredData}

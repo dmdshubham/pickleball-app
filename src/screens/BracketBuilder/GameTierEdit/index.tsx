@@ -8,6 +8,7 @@ import Text from '@components/Text';
 import {
   ButtonRole,
   CountInt,
+  CountString,
   Fonts,
   FontSizes,
   Opacity,
@@ -18,7 +19,7 @@ import { t } from 'i18next';
 import { useRoute } from '@react-navigation/native';
 import { Labels } from '@constants/labels';
 import CustomeDropDown from '@components/CustomeDropDown';
-import { hoursData, minutesData } from '../../../data/DummyDataList';
+import { threeDayHoursDropdown, minutesData, zeroMinutesData } from '../../../data/DummyDataList';
 import { useEffect, useState } from 'react';
 import BlueInfoIcon from '@assets/images/blueInfoIcon';
 import { PencilCircleIcon } from '@assets/images';
@@ -51,6 +52,8 @@ const GameTierEdit = () => {
   } = route.params as {
     heading: string;
   };
+  const tier = parseInt(heading.replace(/\D/g, ''), 10);
+
   useEffect(() => {
     const timeString = convertSeconds(selectedTime);
 
@@ -63,7 +66,8 @@ const GameTierEdit = () => {
     setSelectedHour(hours.toString());
     setSelectedMinute(minutes.toString());
   }, [selectedTime]);
-
+  const disabledButton = !selectedHour || !selectedMinute || (selectedHour === CountString.count0 && selectedMinute === CountString.count0);
+  
   const handleContinue = () => {
     if (!selectedHour || !selectedMinute) {
       return;
@@ -71,7 +75,6 @@ const GameTierEdit = () => {
     const hour = parseInt(selectedHour, CountInt.count10);
     const minute = parseInt(selectedMinute, CountInt.count10);
     const totalSeconds = hour * 3600 + minute * 60;
-    const tier = parseInt(heading.replace(/\D/g, ''), 10);
     const params = {
       tier_id: tier,
       invitation_window: totalSeconds,
@@ -86,6 +89,17 @@ const GameTierEdit = () => {
       goBack();
     }
   }, [timeInviteData]);
+
+  const onHourChange = (hour: string) => {
+    setSelectedHour(hour)
+    if(hour === CountString.count72){
+      setSelectedMinute(CountString.count0)
+    }
+  }
+
+  const onMinuteChange = (min: string) => {
+      setSelectedMinute(min)
+  }
 
   return (
     <CommonSafeAreaView>
@@ -109,7 +123,7 @@ const GameTierEdit = () => {
           <View style={styles.gameInfoView}>
             <BlueInfoIcon color={theme.colors.scheduleTitle} />
             <Text
-              content={'Labels.scramble.editTierInfo'}
+              content={t('Labels.scramble.editTierInfo', {tierId: tier})}
               fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontSmall4}
               style={styles.infoText}
@@ -125,9 +139,9 @@ const GameTierEdit = () => {
               />
 
               <CustomeDropDown
-                data={hoursData}
+                data={threeDayHoursDropdown}
                 value={selectedHour}
-                setValue={setSelectedHour}
+                setValue={onHourChange}
                 placeholder={t('Labels.setStatus.Select')}
                 dropDownStyle={[styles.boxDropdown]}
                 placeholderStyle={styles.placeholderStyle}
@@ -142,9 +156,9 @@ const GameTierEdit = () => {
                 style={styles.marginBottomMedium1}
               />
               <CustomeDropDown
-                data={minutesData}
+                data={selectedHour === CountString.count72 ? zeroMinutesData : minutesData}
                 value={selectedMinute}
-                setValue={setSelectedMinute}
+                setValue={onMinuteChange}
                 placeholder={t('Labels.setStatus.Select')}
                 dropDownStyle={[styles.boxDropdown]}
                 placeholderStyle={styles.placeholderStyle}
@@ -158,9 +172,9 @@ const GameTierEdit = () => {
         <Button
           activeOpacity={Opacity.opacity7}
           width={Percentages.hundred}
-          onPress={handleContinue} // TODO: Implement API functionality later
-          role={ButtonRole.primary}
-          disabled={!selectedHour || !selectedMinute}
+          onPress={handleContinue}
+          role={disabledButton ? ButtonRole.default : ButtonRole.primary}
+          disabled={disabledButton}
           title="Buttons.SAVE"
           titleStyle={styles.buttonText}
         />

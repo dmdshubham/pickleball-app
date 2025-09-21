@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { CHAT_USER_DEFAULT_PIC, CrossIcon, Search } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
 import {
@@ -19,10 +19,13 @@ import {
   Fonts,
   FontSizes,
   Length,
+  Opacity,
   Percentages,
+  Spacing,
   TimeInSeconds,
   Timeout,
   ToastEnumType,
+  Durations,
 } from '@constants/common';
 import PaginationFooter from '@components/PaginationFooter';
 import { Status } from '@enums/ENUM';
@@ -35,11 +38,16 @@ import { t } from 'i18next';
 import { FontWeight } from '@constants/common';
 import { createStyles } from './styles';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
+import {
+  areArraysEqual,
+  fixUserDuprRating,
+  getUserAddress,
+  rh,
+} from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
 import { useIsFocused } from '@react-navigation/native';
@@ -55,6 +63,8 @@ import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import InviteSearchBar from '../components/InviteSearchBar';
+import { RootState } from '@redux/store';
 
 const InvitePlayers: React.FC<InviteProps> = ({
   userId,
@@ -75,6 +85,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
 
   const [isNoApiCall, setIsNoApiCall] = useState(false);
   const [rerenderFlag, setRerenderFlag] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(true);
 
   const { theme } = useTheme();
   const friendListStyles = createStyles(theme);
@@ -87,6 +98,8 @@ const InvitePlayers: React.FC<InviteProps> = ({
     }
   }, [gameId]);
   const { gameInviteData, pickupGameInviteFriends } = useGameInvite();
+  const { data: inviteMembersData, loading: inviteMembersLoading } =
+    useSelector((state: RootState) => state.reducer.inviteMembersSlice);
 
   const updateInvitationStatus = (newData: FriendsDataPropType) => {
     setFilteredList(prevList =>
@@ -103,6 +116,14 @@ const InvitePlayers: React.FC<InviteProps> = ({
       dispatch(resetGameInviteData());
     }
   }, [gameInviteData, invitedFriendData]);
+
+  useEffect(() => {
+    if (inviteMembersData && !inviteMembersLoading) {
+      setTimeout(() => {
+        handleClear();
+      }, Timeout.timeout100);
+    }
+  }, [inviteMembersData, inviteMembersLoading]);
 
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
@@ -189,11 +210,13 @@ const InvitePlayers: React.FC<InviteProps> = ({
   useEffect(() => {
     if (!isLocationFetching && location?.latitude) {
       setPage(CountInt.count1);
-      getPickleballPlayerList(
-        CountInt.count1,
-        debouncedSearchText,
-        searchParams,
-      );
+      if (debouncedSearchText.length >= CountInt.count2) {
+        getPickleballPlayerList(
+          CountInt.count1,
+          debouncedSearchText,
+          searchParams,
+        );
+      }
     }
   }, [
     debouncedSearchText,
@@ -213,6 +236,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
     }
   };
   const saveInvitePlayer = () => {
+    Keyboard?.dismiss();
     if (isChanged) {
       const params = {
         tierId: tierId,
@@ -263,6 +287,14 @@ const InvitePlayers: React.FC<InviteProps> = ({
     setSelectedPlayers([...data?.member_ids]);
   }, [data]);
 
+  useEffect(() => {
+    if (areArraysEqual(data?.member_ids, selectedPlayers)) {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [data?.member_ids, selectedPlayers]);
+
   const handleCheckBoxToggle = (uuid: string) => {
     setIsChanged(true);
     setSelectedPlayers(
@@ -291,7 +323,10 @@ const InvitePlayers: React.FC<InviteProps> = ({
         ratingSkinnySingles={fixUserDuprRating(item?.rating_skinny_singles)}
         checked={isChecked}
         disabled={!!item?.is_invited}
-        onToggle={() => handleCheckBoxToggle(item.uuid)}
+        onToggle={() => {
+          Keyboard?.dismiss();
+          handleCheckBoxToggle(item.uuid);
+        }}
         onPress={() => {
           Keyboard.dismiss();
           navigate(USER_PROFILE, { userId: item.uuid });
@@ -326,6 +361,11 @@ const InvitePlayers: React.FC<InviteProps> = ({
   const handleClear = () => {
     setIsNoApiCall(true);
     setSearchText('');
+    setDebouncedSearchText('');
+    setPage(CountInt.count1);
+    if (!isLocationFetching && location?.latitude) {
+      getPickleballPlayerList(CountInt.count1, '', searchParams);
+    }
   };
   return (
     <CommonSafeAreaView>
@@ -335,31 +375,17 @@ const InvitePlayers: React.FC<InviteProps> = ({
         />
       )}
       <View style={playerSearchModalStyles.safeAreaStyles}>
-        <View style={friendListStyles.searchContainer}>
-          <View style={playerSearchModalStyles.inputContainer}>
-            <TextInput
-              allowFontScaling={false}
-              onChangeText={onChangeText}
-              value={searchText}
-              placeholder={`${t('Labels.contacts.searchByName')}`}
-              placeholderTextColor={Color.aquaMarine1}
-              style={playerSearchModalStyles.searchInput}
-              autoFocus={false}
-            />
-          </View>
-          {searchText?.length > Length.length0 ? (
-            <TouchableOpacity onPress={() => handleClear()}>
-              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-            </TouchableOpacity>
-          ) : (
-            <Search />
-          )}
-        </View>
+        <InviteSearchBar
+          searchText={searchText}
+          onChangeText={onChangeText}
+          onClearSearch={() => handleClear()}
+          placeholder={`${t('Labels.contacts.searchByName')}`}
+        />
         <View style={playerSearchModalStyles.friendsContainer}>
           <FlatList
             data={filteredList}
             extraData={rerenderFlag}
-            keyExtractor={item => item?.uuid}
+            keyExtractor={(item, index) => item?.uuid + index}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
             scrollEnabled={true}
@@ -374,6 +400,9 @@ const InvitePlayers: React.FC<InviteProps> = ({
                 /> */}
               </View>
             }
+            ItemSeparatorComponent={() => (
+              <View style={playerSearchModalStyles.separator} />
+            )}
             onEndReachedThreshold={CountInt.count2}
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}
@@ -387,9 +416,13 @@ const InvitePlayers: React.FC<InviteProps> = ({
         <Button
           width={Percentages.hundred}
           title={Buttons.SAVE}
-          style={friendListStyles.continueButton}
+          style={[
+            { height: rh(Spacing.large2) },
+            isDisabled && { opacity: Opacity.opacity5 },
+          ]}
           role={ButtonRole.primary}
           onPress={() => saveInvitePlayer()}
+          disabled={isDisabled}
           titleStyle={friendListStyles.textColor}
         />
       </View>

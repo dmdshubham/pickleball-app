@@ -87,17 +87,13 @@ const LookingToPlay = ({
     : friendsLookingRatingRange;
 
   const openUserDetails = item => {
-    if (isGuestLogin) {
-      setShowGuestModal(true);
-    } else {
-      push(USER_PROFILE_OTHER, {
-        userId: item?.uuid,
-        routeFrom: isFriendsLookingToPlay
-          ? Labels.exploreScreen.FriendsLookingToPlay
-          : Labels.exploreScreen.LookingToPlay,
-        locationIds: item?.location_ids,
-      });
-    }
+    push(USER_PROFILE_OTHER, {
+      userId: item?.uuid,
+      routeFrom: isFriendsLookingToPlay
+        ? Labels.exploreScreen.FriendsLookingToPlay
+        : Labels.exploreScreen.LookingToPlay,
+      locationIds: item?.location_ids,
+    });
   };
 
   // Reset filter on screen change.
@@ -284,7 +280,7 @@ const LookingToPlay = ({
                   }
                   keyExtractor={(item, index) => `${item?.uuid}-${index}`}
                   onEndReached={_handleLoadMore}
-                  onEndReachedThreshold={PointValue.point8}
+                  onEndReachedThreshold={CountInt.count1}
                 />
               ) : (
                 <CustomMap

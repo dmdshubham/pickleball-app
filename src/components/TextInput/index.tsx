@@ -1,4 +1,6 @@
-import React, { ReactNode, forwardRef } from 'react';
+/* eslint-disable react/display-name */
+/* eslint-disable complexity */
+import React, { ReactNode, forwardRef, useState } from 'react';
 import {
   View,
   TextInput,
@@ -25,7 +27,7 @@ import {
   Spacing,
 } from '../../constants/common';
 import Icon from '../Icon';
-import globalStyles from '../../styles/globalStyles';
+import { commonStyles } from '../../styles/globalStyles';
 import InfoCircle from '@assets/images/info-circle';
 import { useTranslation } from 'react-i18next';
 import { truncateText } from '@utils/commonUtils';
@@ -85,6 +87,8 @@ const Input = forwardRef<TextInput, InputProps>(
     const { t } = useTranslation();
     const { theme } = useTheme();
     const styles = createStyles(theme);
+    const [isFocused, setIsFocused] = useState(false);
+    const globalStyles = commonStyles(theme);
     return (
       <View
         style={[
@@ -124,7 +128,12 @@ const Input = forwardRef<TextInput, InputProps>(
             ]}
           />
         )}
-        <View style={[styles.subContainer, containerStyle]}>
+        <View
+          style={[
+            styles.subContainer,
+            containerStyle,
+            isFocused && { borderColor: theme.colors.focusBorderColor },
+          ]}>
           {leftImageComponent ? (
             <View style={styles.leftIcon}>{leftImageComponent}</View>
           ) : null}
@@ -142,6 +151,8 @@ const Input = forwardRef<TextInput, InputProps>(
             keyboardType={keyboardType}
             maxLength={Length.length200}
             multiline={props.multiline}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
             inputAccessoryViewID={
               Platform.OS === 'ios' && props.multiline
                 ? inputAccessoryViewID

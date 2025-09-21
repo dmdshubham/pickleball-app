@@ -12,15 +12,13 @@ import {
   FontSizes,
   Opacity,
   Percentages,
-  TimeInSeconds,
-  ToastEnumType,
 } from '@constants/common';
 import Button from '@components/Button';
 import { useRoute } from '@react-navigation/native';
 import { Labels } from '@constants/labels';
 import { useEffect, useState } from 'react';
 import InputBox from '@screens/HomeFeed/YourProfile/PersonalDetails/InputBox';
-import { regex } from '@utils/commonUtils';
+import { checkValidFieldInvite, regex } from '@utils/commonUtils';
 import globalStyles from '@styles/globalStyles';
 import DynamicRadioButton from '@components/RadioButton';
 import { editUserOptions } from '../../../data/DummyDataList';
@@ -29,8 +27,6 @@ import InputPhone from '@screens/HomeFeed/YourProfile/PersonalDetails/InputPhone
 import { CountryCodeListProps } from '@types/common';
 import { useAuth } from '@redux/hooks/useAuth';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
-import { isEmailValid } from '@utils/authUtils';
-import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
 import { MANAGE_INVITES_TABS } from '@constants/enum';
 
@@ -50,7 +46,6 @@ const GameEditPlayer = () => {
   const [inputType, setInputType] = useState<string>('email');
   const [selectedCountry, setSelectedCountry] =
     useState<CountryCodeListProps | null>(null);
-  const [countryCode, setCountryCode] = useState(null);
   const [firstNameError, setFirstNameError] = useState('');
   const [lastNameError, setLastNameError] = useState('');
   const [emailError, setEmailError] = useState('');
@@ -75,76 +70,6 @@ const GameEditPlayer = () => {
     }
   }, [item]);
 
-  const checkValidField = () => {
-    const completeAllFields = () => {
-      ShowGlobalToast(
-        'InputFieldError.ENTER_ALL_REQUIRED_FIELDS',
-        ToastEnumType.error,
-        TimeInSeconds.TIME_1000,
-        ToastEnumType.modal,
-      );
-    };
-    if (inputType === 'email') {
-      switch (true) {
-        case firstName?.trim() === '':
-          setFirstNameError('InputFieldError.EMPTY_NAME');
-          completeAllFields();
-          break;
-        case firstName?.length < CountInt.count3:
-          setFirstNameError('InputFieldError.VALID_FIRST_NAME');
-          completeAllFields();
-          break;
-        case lastName?.trim() === '':
-          setLastNameError('InputFieldError.EMPTY_SURNAME');
-          completeAllFields();
-          break;
-        case lastName?.length < CountInt.count3:
-          setLastNameError('InputFieldError.VALID_LAST_NAME');
-          completeAllFields();
-          break;
-        case email?.trim() === '':
-          setEmailError('InputFieldError.EMPTY_EMAIL_ERROR');
-          completeAllFields();
-          break;
-        case !isEmailValid(email):
-          setEmailError('InputFieldError.VALID_EMAIL');
-          completeAllFields();
-          break;
-        default:
-          handleContinue();
-      }
-    } else {
-      switch (true) {
-        case firstName?.trim() === '':
-          setFirstNameError('InputFieldError.EMPTY_NAME');
-          completeAllFields();
-          break;
-        case firstName?.length < CountInt.count3:
-          setFirstNameError('InputFieldError.VALID_FIRST_NAME');
-          completeAllFields();
-          break;
-        case lastName?.trim() === '':
-          setLastNameError('InputFieldError.EMPTY_SURNAME');
-          completeAllFields();
-          break;
-        case lastName?.length < CountInt.count3:
-          setLastNameError('InputFieldError.VALID_LAST_NAME');
-          completeAllFields();
-          break;
-        case phone?.trim() === '':
-          setPhoneError('InputFieldError.EMPTY_PHONE_ERROR');
-          completeAllFields();
-          break;
-        case phone?.length < CountInt.count6:
-          setPhoneError('InputFieldError.VALID_PHONE_ERROR');
-          completeAllFields();
-          break;
-        default:
-          handleContinue();
-      }
-    }
-  };
-
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
   const { userData } = useGetUserDetails();
   useEffect(() => {
@@ -155,21 +80,13 @@ const GameEditPlayer = () => {
     if (!CountryCodeList?.length) {
       return;
     }
-    const countryCodeList = [];
     let isUserCountrySet = false;
     CountryCodeList?.forEach(code => {
-      const label = `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`;
-      const value = label;
-      countryCodeList?.push({
-        id: Number(code?.id),
-        label,
-        value,
-      });
       if (
         userData?.phone_country_id === Number(code?.id) &&
         !isUserCountrySet
       ) {
-        setSelectedCountry(label);
+        setSelectedCountry(code);
         isUserCountrySet = true;
       }
     });
@@ -181,12 +98,9 @@ const GameEditPlayer = () => {
         c => c?.abbreviation_2_digit === country,
       );
       if (usaCode) {
-        const fallbackLabel = `${usaCode.abbreviation_2_digit} ${usaCode.international_country_calling_code}`;
-        setSelectedCountry(fallbackLabel);
+        setSelectedCountry(usaCode);
       }
     }
-
-    setCountryCode(countryCodeList);
   }, [CountryCodeList, userData]);
 
   const handleContinue = () => {};
@@ -278,7 +192,6 @@ const GameEditPlayer = () => {
                   setPhoneError('');
                   setPhone(text);
                 }}
-                countryCode={countryCode}
                 setSelectedCountry={setSelectedCountry}
                 error={phoneError}
               />
@@ -286,11 +199,24 @@ const GameEditPlayer = () => {
           )}
         </View>
       </ScrollView>
-      <View style={styles.bottomButtonsWrapper}>
+      <View style={styles.continueButtonWrapper}>
         <Button
           activeOpacity={Opacity.opacity7}
           width={Percentages.hundred}
-          onPress={checkValidField}
+          onPress={() =>
+            checkValidFieldInvite({
+              firstName,
+              lastName,
+              email,
+              phone,
+              setFirstNameError,
+              setLastNameError,
+              setEmailError,
+              setPhoneError,
+              handleContinue,
+            })
+          }
+          style={styles.continueButton}
           role={ButtonRole.primary}
           title="Buttons.SAVE"
           titleStyle={styles.buttonText}

@@ -7,9 +7,9 @@ import {
   CountInt,
   DateFormat,
   MapRadius,
+  PointValue,
   Timeout,
 } from '../../../constants/common';
-import TextButtonRow from '@components/TextButtonRow';
 import { ArrowRight } from '@assets/images';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
@@ -17,11 +17,12 @@ import SignUpModal from '@components/SignUpModal';
 import { useTranslation } from 'react-i18next';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { navigate } from '@utils/navUtils';
-import { isGuestUser } from '@utils/authRoles';
+import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
 import {
   BRACKET_PICKUP_PICKLEBALL,
   EXPLORE_FEED,
   GAME_DETAILS,
+  GAME_FEED,
   SCHEDULE,
   SCRAMBLE_BASIC_INFO,
 } from '@constants/screens';
@@ -72,6 +73,7 @@ const GameFeed = () => {
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const userProps = useUserTrackingProps();
   const isGuestLogin = isGuestUser();
+  const isGuestTokenLogin = isGuestTokenUser();
   const { hasPermission } = useLocationPermission();
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -150,13 +152,13 @@ const GameFeed = () => {
     if (location && !isLocationSelected && location?.latitude) {
       getFilteredGames(location);
     }
-  }, [date, location, searchText]);
+  }, [date, location, searchText, dateForm]);
 
   useEffect(() => {
     if (selectedLocation && selectedLocation?.latitude) {
       getFilteredGames(selectedLocation);
     }
-  }, [selectedLocation]);
+  }, [selectedLocation, dateForm]);
 
   const getFilteredGames = (location, pageNum = CountInt.count1) => {
     const filterParams = getFilterParams();
@@ -164,8 +166,8 @@ const GameFeed = () => {
       page: pageNum,
       limit: CountInt.count10,
       date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
-      lat: location?.latitude,
-      long: location?.longitude,
+      lat: selectedLocation?.latitude || location?.latitude,
+      long: selectedLocation?.longitude || location?.longitude,
       filterParam: filterParams,
     };
     getNearByGame(params);
@@ -173,9 +175,8 @@ const GameFeed = () => {
 
   useFocusEffect(
     useCallback(() => {
-      return () => {
-        clearData();
-      };
+      clearData();
+      return () => {};
     }, []),
   );
 
@@ -218,7 +219,7 @@ const GameFeed = () => {
   };
 
   const openMySchedule = () => {
-    if (isGuestLogin) {
+    if (isGuestLogin && !isGuestTokenLogin) {
       setShowGuestModal(true);
     } else {
       navigate(SCHEDULE);
@@ -291,16 +292,15 @@ const GameFeed = () => {
     isOrganizer: boolean,
     gameDayId: string,
   ) => {
-    if (isGuestLogin) {
-      setShowGuestModal(true);
-    } else {
-      navigate(GAME_DETAILS, {
+    navigate(BRACKET_PICKUP_PICKLEBALL, {
+      screen: GAME_DETAILS,
+      params: {
         gameId: gameId,
         isOrganizer: isOrganizer,
         gameDayId: gameDayId,
-        routeFrom: Labels.exploreScreen.nearByGames,
-      });
-    }
+        routeFrom: GAME_FEED,
+      },
+    });
   };
 
   const renderGame = ({ item }) => {
@@ -343,7 +343,7 @@ const GameFeed = () => {
         keyExtractor={({ index }) => index + ''}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={noGameNearby}
-        onEndReachedThreshold={0.5}
+        onEndReachedThreshold={PointValue.point2_5}
         onEndReached={() => handleLoadMore()}
         ListFooterComponent={() =>
           isLoadingMore ? <PaginationFooter /> : null
@@ -356,7 +356,7 @@ const GameFeed = () => {
     return (
       <View style={globalStyles.flex1}>
         <CustomMap
-          location={location}
+          location={selectedLocation || location}
           radius={MapRadius}
           courts={data || []}
           showBottomSheet={true}

@@ -61,7 +61,6 @@ const FriendsFeed = () => {
   const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
-  const [isNoApiCall, setIsNoApiCall] = useState(false);
   const [filterParams, setFilterParams] = useState<SearchPlayerParams>({});
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
@@ -144,14 +143,10 @@ const FriendsFeed = () => {
   };
 
   const openUserDetails = item => {
-    if (isGuestLogin) {
-      setShowGuestModal(true);
-    } else {
-      push(USER_PROFILE_OTHER, {
-        userId: item?.uuid,
-        routeFrom: Labels.exploreScreen.FindNewFriends,
-      });
-    }
+    push(USER_PROFILE_OTHER, {
+      userId: item?.uuid,
+      routeFrom: Labels.exploreScreen.FindNewFriends,
+    });
   };
 
   const getFilterParams = () => {
@@ -172,7 +167,6 @@ const FriendsFeed = () => {
   };
 
   const handleClear = () => {
-    setIsNoApiCall(true);
     setSearchText('');
   };
 
@@ -181,7 +175,6 @@ const FriendsFeed = () => {
       setDebouncedSearchText('');
     } else {
       const q = sanitizeText(text);
-      setIsNoApiCall(false);
       setSearchText(q);
       setDebouncedSearchText(q);
     }
@@ -198,9 +191,17 @@ const FriendsFeed = () => {
     onEndReachedCalledDuringMomentum.current = false;
   };
 
+  const inviteManually = () => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+      setSheetVisible(true);
+    }
+  };
+
   const listViewContent = () => (
     <View style={styles.listView}>
-      <TouchableOpacity onPress={() => setSheetVisible(true)}>
+      <TouchableOpacity onPress={inviteManually}>
         <Text
           content="Labels.exploreScreen.inviteManually"
           fontFamily={Fonts.workSansMedium}
@@ -233,6 +234,7 @@ const FriendsFeed = () => {
               fromFindNewFriend={true}
               setIsShowConfirmation={setIsShowConfirmation}
               setSelectedItem={setSelectedItem}
+              isGuestLogin={isGuestLogin}
             />
           )}
           ListEmptyComponent={
@@ -240,11 +242,15 @@ const FriendsFeed = () => {
           }
           onMomentumScrollBegin={resetMomentumFlag}
           ListFooterComponent={() =>
-            loadingMore ? <PaginationFooter /> : null
+            loadingMore ? (
+              <PaginationFooter />
+            ) : (
+              <View style={globalStyles.listBottomView} />
+            )
           }
           keyExtractor={(_, index) => index?.toString()}
           onEndReached={handleLoadMore}
-          onEndReachedThreshold={PointValue.point8}
+          onEndReachedThreshold={PointValue.point2_5}
         />
       )}
     </View>

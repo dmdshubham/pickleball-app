@@ -1,25 +1,18 @@
-import React, { useEffect, useState } from 'react';
-import { RefreshControl, ScrollView, StatusBar, View } from 'react-native';
+import React, { useState } from 'react';
+import { RefreshControl, ScrollView, View } from 'react-native';
 import { createStyles } from './styles';
 import TopBar from '@components/TopBar';
-import { navigate } from '@utils/navUtils';
+import { navigate, reset } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
-import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
 import { AuthRoles, BracketBuilderEnum, HomeFeedTabs } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { useUserStatus } from '@redux/hooks/useUserStatus';
-import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
-import { useIsFocused } from '@react-navigation/native';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import * as screen from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
-import { getStatusNameById } from '@utils/commonUtils';
-import { useSchedule } from '@redux/hooks/useSchedule';
 import Chips, { CardItem } from '@components/Chips';
 import { homeFeedTabs } from '../../data/DummyDataList';
 import FreeGameView from './UpcomingGames/CreateNewGameView';
@@ -44,15 +37,20 @@ import * as screens from '@constants/screens';
 import { Labels } from '@constants/labels';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import EventsTourney from '@screens/EventsTourney';
-import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import AdView from '@components/AdView';
 import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
-import { useNetInfo } from '@react-native-community/netinfo';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
+import { unAuthUser } from '@redux/reducers/authRoles';
+import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 
-const HomeFeedNew = () => {
-  const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
-  const [userStatus, setUserStatus] = useState<string>('');
+const HomeFeedNew = ({
+  userStatus,
+  loading,
+}: {
+  userStatus: string | null;
+  loading: boolean;
+}) => {
   const [selectedTab, setSelectedTab] = useState<string | number>(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -63,22 +61,21 @@ const HomeFeedNew = () => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
+  const { unreadNotificationData } = useSelector(
+    (state: RootState) => state.reducer.getUnreadNotificationSlice,
+  );
+
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const EventTourneyStyles = createStylesEvent(theme);
 
-  const { getStatus } = useUserStatus();
-  const { getData } = useGetAvailableTime();
-  const { getUserDetailAPI } = useGetUserDetails();
-  const { clearScheduleData } = useSchedule();
   const { getPickupUpcomingGameData } = useUpcomingGame();
-  const isFocused = useIsFocused();
+
   const isGuestLogin = isGuestUser();
+
   const role = useUserRole();
   const userProps = useUserTrackingProps();
-  const { fetchMyGames, myPickupGames, loading } = useGetMyPickupGames(false);
   const { fetchPickupInvitations, invitedList } = usePickupInvites();
-  const netInfo = useNetInfo();
 
   const upcomingPickupParams = {
     page: CountInt.count1,
@@ -91,39 +88,14 @@ const HomeFeedNew = () => {
     (state: RootState) => state?.reducer?.hostedGamesSlice,
   );
 
-  useEffect(() => {
-    const fetchInitialData = () => {
-      dispatch(getHostedGames());
-      getStatus();
-      getData();
-      getPickupUpcomingGameData(upcomingPickupParams);
-
-      const shouldShowLoader = !myPickupGames; // If myPickupGames is already fetched, do not show loader
-      fetchMyGames(
-        CountInt.count1,
-        BracketBuilderEnum.ACTIVE,
-        shouldShowLoader,
-      );
-
-      fetchPickupInvitations(CountInt.count1, CountInt.count10);
-      getUserDetailAPI();
-    };
-
-    clearScheduleData();
-
-    if (netInfo?.isConnected && !isGuestLogin && isFocused) {
-      const timeoutId = setTimeout(fetchInitialData, Timeout.timeout1Sec);
-      return () => clearTimeout(timeoutId);
-    }
-  }, [isFocused, netInfo?.isConnected]);
-
-  useEffect(() => {
-    setUserStatus(getStatusNameById(status));
-  }, [status]);
+  const { customerInfo } = useRevenueCatHook();
+  const activeSubscriptions = customerInfo?.activeSubscriptions || [];
+  const isSubscribed = activeSubscriptions.length > 0;
 
   const navigateMyAccount = () => {
     if (checkSetStatus()) {
-      setShowGuestModal(true);
+      reset(screen.LOGIN_WELCOME);
+      dispatch(unAuthUser());
     } else {
       navigate(screen.USER_PROFILE_NAVIGATOR, {
         screen: screen.USER_PROFILE,
@@ -142,7 +114,7 @@ const HomeFeedNew = () => {
 
   const _handleBellPress = () => {
     if (checkSetStatus()) {
-      setShowGuestModal(true);
+      ShowGlobalSignUpModal();
     } else {
       navigate(screen.NOTIFICATIONS);
       amplitudeTrackEvent(amplitudeEvents.NOTIFICATIONS_CLICK, userProps, {
@@ -154,7 +126,7 @@ const HomeFeedNew = () => {
 
   const _handleChatPress = () => {
     if (checkSetStatus()) {
-      setShowGuestModal(true);
+      ShowGlobalSignUpModal();
     } else {
       navigate(screen.MESSAGE_FEED);
     }
@@ -163,11 +135,16 @@ const HomeFeedNew = () => {
   const handleClick = (item: CardItem) => {
     switch (item.label) {
       case HomeFeedTabs.MY_GAMES:
-        navigate(screens.MY_GAMES);
+        navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+          screen: screens.MY_GAMES, // target inside ExploreStack
+        });
         break;
 
       case HomeFeedTabs.MY_INVITES:
-        navigate(screens.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+        navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+          screen: screens.MY_GAMES,
+          params: { showTab: BracketBuilderEnum.INVITES }, // target inside ExploreStack
+        });
         break;
 
       case HomeFeedTabs.MY_SCHEDULE:
@@ -202,14 +179,22 @@ const HomeFeedNew = () => {
         break;
 
       case HomeFeedTabs.ALL_GAMES:
-        navigate(screens.GAME_FEED);
-        setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, {
+        navigate(screens.GAME_FEED, {
+          screen: screens.EXPLORE_FEED,
+          params: {
             tabName: Labels.exploreScreen.Games,
-          });
-        }, Timeout.timeout0);
+          },
+        });
         break;
-
+      case HomeFeedTabs.NEWS:
+        navigate(screens.NEWS_TAB);
+        break;
+      case HomeFeedTabs.DEALS:
+        navigate(screens.DEALS_TAB);
+        break;
+      case HomeFeedTabs.EVENTS:
+        navigate(screens.EVENTS_TOURNEY);
+        break;
       default:
         setSelectedTab(item.label);
         break;
@@ -242,85 +227,53 @@ const HomeFeedNew = () => {
             zoneId={HomeAdZoneId}
           />
         ) : null}
-        <AdvertiseView />
+        {!isSubscribed ? <AdvertiseView /> : null}
         <GamePendingInvites invitedList={invitedList} />
         <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
-        <View style={styles.bottomView} />
+        <View style={globalStyles.listBottomLargeView} />
       </View>
     );
   };
 
-  const renderHomeFeedTabs = () => {
-    switch (selectedTab) {
-      case HomeFeedTabs.NEWS:
-        return <NewsTab isRefreshing={isRefreshing} />;
-      case HomeFeedTabs.DEALS:
-        return <DealsTab isRefreshing={isRefreshing} />;
-      case HomeFeedTabs.EVENTS:
-        return (
-          <EventsTourney isRefreshing={isRefreshing} isShownHeader={false} />
-        );
-      default:
-        return <HomeTab isRefreshing={isRefreshing} />;
-    }
-  };
-
   const RenderUI = () => {
-    switch (true) {
-      case showGuestModal:
-        return <SignUpModal handleClose={() => setShowGuestModal(false)} />;
-      default:
-        return (
-          <View>
-            {selectedTab === HomeFeedTabs.DEALS ||
-            selectedTab === HomeFeedTabs.NEWS ||
-            selectedTab === HomeFeedTabs.EVENTS ? null : (
-              <TopBar
-                title={
-                  !isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'
-                }
-                bellIconPress={_handleBellPress}
-                availabilityText={userStatus}
-                navigateToMyAccount={navigateMyAccount}
-                imageUrl={userData?.profile_image}
-                handleChatPress={_handleChatPress}
-              />
-            )}
-            {selectedTab === HomeFeedTabs.DEALS ||
-            selectedTab === HomeFeedTabs.NEWS ||
-            selectedTab === HomeFeedTabs.EVENTS ? (
-              <Header
-                goBack={() => setSelectedTab(0)}
-                title={'Buttons.BACK'}
-                titleStyle={EventTourneyStyles.headerTitle}
-                containerStyle={EventTourneyStyles.headerContainer}
-              />
-            ) : (
-              <View style={styles.headerStyle}>
-                <Chips
-                  data={homeFeedTabs}
-                  handleClick={handleClick}
-                  activeTab={selectedTab}
-                />
-              </View>
-            )}
-            <ScrollView
-              style={globalStyles.flexGrow}
-              showsVerticalScrollIndicator={false}
-              // stickyHeaderIndices={[0]} // TODO: will enable if required
-              refreshControl={
-                <RefreshControl
-                  refreshing={isRefreshing}
-                  onRefresh={onRefresh}
-                  tintColor={theme.colors.loaderColor}
-                  colors={[theme.colors.loaderColor]}
-                />
-              }>
-              {renderHomeFeedTabs()}
-            </ScrollView>
-          </View>
-        );
-    }
+    return (
+      <View>
+        <TopBar
+          title={!isGuestLogin ? userStatus : 'Labels.homeFeed.Guest_User'}
+          bellIconPress={_handleBellPress}
+          availabilityText={userStatus}
+          navigateToMyAccount={navigateMyAccount}
+          imageUrl={userData?.profile_image}
+          handleChatPress={_handleChatPress}
+          unReadNotification={
+            isGuestLogin
+              ? '0'
+              : unreadNotificationData?.results?.up_notifications.length
+          }
+        />
+        <View style={styles.headerStyle}>
+          <Chips
+            data={homeFeedTabs}
+            handleClick={handleClick}
+            activeTab={selectedTab}
+          />
+        </View>
+        <ScrollView
+          style={globalStyles.flexGrow}
+          showsVerticalScrollIndicator={false}
+          // stickyHeaderIndices={[0]} // TODO: will enable if required
+          refreshControl={
+            <RefreshControl
+              refreshing={isRefreshing}
+              onRefresh={onRefresh}
+              tintColor={theme.colors.loaderColor}
+              colors={[theme.colors.loaderColor]}
+            />
+          }>
+          <HomeTab isRefreshing={isRefreshing} />
+        </ScrollView>
+      </View>
+    );
   };
 
   return (

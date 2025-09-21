@@ -3,7 +3,7 @@ export const LOCATION_ENDPOINT = 'v1/locations';
 export const GAME_ENDPOINT = 'v1/games';
 export const GROUP_ENDPOINT = 'v1/groups';
 export const USER_ENDPOINT = 'v1/users';
-export const DATA_ENDPOINT = '/v2/data';
+export const DATA_ENDPOINT = '/v1/data';
 export const PICKUP_GAME_ENDPOINT = 'v1/pickup-games';
 export const USER_FEEDS_ENDPOINT = 'v1/users/feeds';
 export const USERS_FRIENDS_ENDPOINT = 'v1/users/friends';
@@ -72,7 +72,8 @@ const API_ENDPOINTS = {
   MANUAL_INVITE: `${USERS_FRIENDS_ENDPOINT}/invite`,
   MANUAL_FRIEND_INVITE_LINK: `${USERS_FRIENDS_ENDPOINT}/invite-link`,
   TINY_URL: 'v1/tiny-url',
-  NOTIFICATIONS_LIST: '/v1/notifications',
+  INVITE_MANUAL_GUEST: '/v1/users/sso/guest', // Register Guest
+  INVITE_MANUAL_GUEST_LOGIN: '/v1/users/sso/auth-guest', // Login Guest
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -98,7 +99,7 @@ const API_ENDPOINTS = {
   GAME_MATCHES: `${GROUP_ENDPOINT}/gamesMatches`,
 
   // Phone Verification :
-  COUNTRY_CODES: `${DATA_ENDPOINT}/lookup_countries?current_page=1&is_enabled=true&page_size=300`,
+  COUNTRY_CODES: `${DATA_ENDPOINT}/lookup/countries`,
   SEND_OTP: `${USER_ENDPOINT}/send-verification-code`,
   CONFRIM_OTP: `${USER_ENDPOINT}/check-verification-code`,
 
@@ -188,14 +189,19 @@ const API_ENDPOINTS = {
   MY_GROUPS: '/v1/groups/user',
   USER_LOCATIONS: '/v1/locations/fetch-locations-csv',
   OWNED_COURT_COUNT: '/v1/locations/owned-courts/count',
+  COURT_MEMBERS_LIST: '/v1/users/channel/members?',
 
   // notifications
   NOTIFICATION_PREFERENCE: '/v1/notifications/preferences',
+  NOTIFICATIONS_LIST: '/v1/notifications',
+  SAVE_NOTIFICATION: 'v1/notifications/save',
+  READ_NOTIFICATION: 'v1/notifications/read',
 
   //Tiers
   GET_TIERS: '/v1/tiers',
   INVITE_TIER1: '/v1/pickup-games/invitation/game/{{gameId}}/top-tier',
   FREQUENT_FRIEND: '/v1/pickup-games/frequently-played-with',
+  TIERS_MANUAL_INVITE: '/v1/tiers/manual-invite',
 };
 
 export const getEventsTourneyEndpoint = ({

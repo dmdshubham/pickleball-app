@@ -76,11 +76,16 @@ import GameTier from '@screens/BracketBuilder/GameTier';
 import GameTierEdit from '@screens/BracketBuilder/GameTierEdit';
 import GameEditPlayer from '@screens/BracketBuilder/GameEditPlayer';
 import GameInvitePlayer from '@screens/BracketBuilder/GameInvitePlayer';
+import GameInviteGuest from '@screens/BracketBuilder/GameInviteGuest';
 import GamePendingInvites from '@screens/HomeFeed/GamePendingInvites';
 import ManageInvites from '@screens/BracketBuilder/Invite/ManageInvites';
 import OrganizePlaySetting from '@screens/BracketBuilder/OrganizePlaySetting';
 import ExistEditPlayer from '@screens/BracketBuilder/ExistEditPlayer';
 import SearchUserForBlock from '@screens/BlockedAccounts/SearchUserForBlock';
+import CourtGroupChannelMember from '@screens/Chats/CourtGroupChannelMember';
+import NewsTab from '@screens/HomeFeed/NewsTab';
+import EventsTourney from '@screens/EventsTourney';
+import DealsTab from '@screens/HomeFeed/DealsTab';
 
 const AppStack = createStackNavigator();
 
@@ -286,10 +291,6 @@ const AppNavigator = () => {
         name={screens.UPDATE_RECORD_GAME_SCORE}
         component={UpdateRecordGameScore}
       />
-      <AppStack.Screen
-        name={screens.BRACKET_PICKUP_PICKLEBALL}
-        component={BracketsNavigator}
-      />
       <AppStack.Screen name={screens.GROUP_CHAT} component={GroupChannelList} />
       <AppStack.Screen name={screens.COURT_CHAT} component={CourtChannelList} />
       <AppStack.Screen
@@ -306,6 +307,12 @@ const AppNavigator = () => {
       />
       <AppStack.Screen name={screens.MY_GROUPS} component={MyGroupNavigator} />
       <AppStack.Screen name={screens.NOTIFICATIONS} component={Notifications} />
+      <AppStack.Screen name={screens.NEWS_TAB} component={NewsTab} />
+      <AppStack.Screen name={screens.DEALS_TAB} component={DealsTab} />
+      <AppStack.Screen
+        name={screens.EVENTS_TOURNEY}
+        component={EventsTourney}
+      />
       <AppStack.Screen
         name={screens.NOTIFICATIONS_SETTINGS}
         component={NotificationsSettings}
@@ -325,6 +332,10 @@ const AppNavigator = () => {
         component={GameInvitePlayer}
       />
       <AppStack.Screen
+        name={screens.GAME_INVITE_GUEST}
+        component={GameInviteGuest}
+      />
+      <AppStack.Screen
         name={screens.THREE_DAY_SCHEDULE}
         component={GamePendingInvites}
       />
@@ -339,6 +350,10 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.ORGANIZE_PLAY_SETTING}
         component={OrganizePlaySetting}
+      />
+      <AppStack.Screen
+        name={screens.COURT_GROUP_CHANNEL_MEMBER}
+        component={CourtGroupChannelMember}
       />
     </AppStack.Navigator>
   );

@@ -24,7 +24,6 @@ import { DarkTheme, LightTheme } from '@styles/theme/theme';
 export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
   StyleSheet.create({
     bottomsheetView: {
-      height: windowHeight / 5,
       marginTop: Spacing.large3,
       marginBottom: Spacing.xxxLarge4,
     },
@@ -305,8 +304,9 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       marginRight: Spacing.medium4,
     },
     sheetStyle: {
-      backgroundColor: theme.colors.background,
-      paddingTop: Spacing.large3,
+      backgroundColor: Color.textLight,
+      paddingTop: Spacing.medium2,
+      paddingHorizontal: CountInt.count0,
     },
     popupImageContainer: {
       flex: Flex.flex1,
@@ -330,4 +330,10 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       right: Spacing.large2,
       zIndex: Spacing.xSmall1,
     },
+    headingView: {
+      alignSelf: Alignment.flex_end,
+      paddingRight: Spacing.medium2,
+      paddingBottom: Spacing.medium2,
+    },
+    mainView: { backgroundColor: Color.white, padding: Spacing.large3 },
   });

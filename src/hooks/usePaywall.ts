@@ -16,8 +16,8 @@ export const usePaywall = () => {
   );
 
   const hasUnlimitedAccess =
-    !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
-    !!userData?.role_permissions?.PBGO_ADMIN;
+    !!userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.GAME_MAKER_ADMIN;
 
   const isSubscribed =
     (customerInfo?.activeSubscriptions || []).length > 0 || hasUnlimitedAccess;
@@ -33,13 +33,17 @@ export const usePaywall = () => {
     }
 
     if (isSubscribed) {
+      // wen user is already subscribed
       onAlreadySubscribed?.();
-      return false;
+      return true;
     }
 
     const didSubscribe = await presentPaywall(currentOffering, offeringKey);
-
-    if (!didSubscribe) {
+    if (didSubscribe) {
+      //this is wen the user just subscribed, call the callback.
+      onAlreadySubscribed?.();
+    } else {
+      // closed the paywall, call onClose.
       onClose?.();
     }
 

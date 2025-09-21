@@ -76,6 +76,5 @@ export const createRecordGameScoreStyles = (
     },
     transparentButtonTitleStyle: {
       textAlign: Alignment.center,
-      marginTop: Spacing.small4,
     },
   });

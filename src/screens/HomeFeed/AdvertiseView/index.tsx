@@ -28,7 +28,7 @@ const AdvertiseView = ({
   );
   const [logo, setLogo] = useState(null);
   const [extraStyle, setExtraStyle] = useState(null);
-  const { triggerPaywall } = usePaywall();
+  const { triggerPaywall, isSubscribed } = usePaywall();
 
   const getBackgroundColor = () => {
     const colors = [
@@ -81,6 +81,7 @@ const AdvertiseView = ({
     setLogo(selectedColorObj.logo);
     setExtraStyle(selectedColorObj?.style ?? null);
   };
+
   useEffect(() => {
     getBackgroundColor();
   }, []);
@@ -97,7 +98,7 @@ const AdvertiseView = ({
       <View
         style={[
           styles.container,
-          { backgroundColor: backgroundColor },
+          { backgroundColor },
           customStyle,
           extraStyle,
         ]}>

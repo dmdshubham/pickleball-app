@@ -23,7 +23,6 @@ import {
   CountInt,
   Dimension,
   Durations,
-  ErrorProfileAccess,
   Fonts,
   FontSizes,
   Length,
@@ -55,20 +54,22 @@ import { BlurTypeEnum } from '@enums/ENUM';
 import { SuccessImageIcon } from '@assets/images/SuccessImageIcon';
 import Text from '@components/Text';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
-import { goBack } from './navUtils';
+import { goBack, navigationRef } from './navUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { isiOS } from '@constants/platform';
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 type ToastRenderType = 'toast' | 'modal';
 
 let toastRef:
   | ((
-      message: string,
-      type?: ToastType,
-      duration?: number,
-      renderAs?: ToastRenderType,
-      isGoBack?: boolean,
-    ) => void)
+    message: string,
+    type?: ToastType,
+    duration?: number,
+    renderAs?: ToastRenderType,
+    isGoBack?: boolean,
+    onClose?: () => void,
+  ) => void)
   | null = null;
 
 export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
@@ -84,10 +85,15 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
       duration: number = Timeout.timeout2Sec,
       renderAs: ToastRenderType = 'toast',
       isGoBack: boolean = false,
+      onClose?: () => void,
     ) => {
       setToastQueue(prev => [
         ...prev,
-        { message, type, duration, renderAs, isGoBack },
+        {
+          message, type, duration, renderAs, isGoBack, onHide: () => {
+            if (onClose) onClose();
+          },
+        },
       ]);
     },
     [],
@@ -164,9 +170,10 @@ export const ShowGlobalToast = (
   duration: number = Timeout.timeout3Sec,
   renderAs: ToastRenderType = 'toast',
   isGoBack?: boolean,
+  onClose?: () => void,
 ): void => {
   if (toastRef) {
-    toastRef(message, type, duration, renderAs, isGoBack);
+    toastRef(message, type, duration, renderAs, isGoBack, onClose);
   }
 };
 
@@ -246,16 +253,50 @@ export const Toast: React.FC<{
       easing: Easing.ease,
     }).start(() => {
       setVisible(false);
+      if (message?.onHide) message.onHide();
       onHide();
     });
   };
 
   if (!visible || !message) return null;
 
+  const getToastStyle = (type: ToastType) => {
+    switch (type) {
+      case ToastEnumType.success || ToastEnumType.warning || ToastEnumType.info:
+        return toastStyles.toastContainerSuccess;
+      case ToastEnumType.error:
+        return toastStyles.toastContainerError;
+      default:
+        return toastStyles.toastContainerSuccess;
+    }
+  };
+
+  const getToastTitleStyle = (type: ToastType) => {
+    switch (type) {
+      case ToastEnumType.success || ToastEnumType.warning || ToastEnumType.info:
+        return toastStyles.toastTitleSuccess;
+      case ToastEnumType.error:
+        return toastStyles.toastTitleError;
+      default:
+        return toastStyles.toastTitleSuccess;
+    }
+  };
+
+  const getToastMessageStyle = (type: ToastType) => {
+    switch (type) {
+      case ToastEnumType.success || ToastEnumType.warning || ToastEnumType.info:
+        return toastStyles.toastMessageSuccess;
+      case ToastEnumType.error:
+        return toastStyles.toastMessageError;
+      default:
+        return toastStyles.toastMessageSuccess;
+    }
+  };
+
   return (
     <Animated.View
       style={[
-        toastStyles.toastContainer,
+        getToastStyle(message.type || ToastEnumType.info),
         {
           transform: [{ translateY: slideAnim }],
         },
@@ -266,13 +307,15 @@ export const Toast: React.FC<{
           <Text
             content={getToastTitle(message.type || ToastEnumType.info)}
             fontSize={rf(FontSizes.fontMedium1)}
-            style={toastStyles.toastTitle}
+            style={getToastTitleStyle(message.type || ToastEnumType.info)}
           />
           <Text
             content={message.message}
             fontSize={rf(FontSizes.fontSmall4)}
-            color={theme.colors.subTitle}
-            style={toastStyles.toastMessage}
+            color={
+              message.type === ToastEnumType.error ? Color.white : Color.black
+            }
+            style={getToastMessageStyle(message.type || ToastEnumType.info)}
           />
         </View>
       </View>
@@ -297,26 +340,23 @@ export const ToastModal: React.FC<{
   }, []);
 
   const checkIfPageAccessible = () => {
-    if (
-      message.message === ErrorProfileAccess ||
-      message.message === RecordNotFound ||
-      message.isGoBack
-    ) {
+    if (message.message === RecordNotFound || message.isGoBack) {
       // For Ghost user profile
+      if (message.onHide) message.onHide();
       onHide();
-      goBack();
-    }
-    else{
+      navigationRef.canGoBack() && goBack();
+    } else {
+      if (message.onHide) message.onHide();
       onHide();
     }
-  }
+  };
   return (
     <Modal animationType="none" transparent visible>
       <Animated.View style={[toastStyles.modalBackdrop, { opacity: fadeAnim }]}>
         <BlurView
           style={toastStyles.blurViewStyle}
-          blurType={BlurTypeEnum.DARK}
-          blurAmount={Radius.radius5}
+          blurType={BlurTypeEnum.LIGHT}
+          blurAmount={Radius.radius15}
           reducedTransparencyFallbackColor={Color.white}
         />
         <View style={toastStyles.modalContainer}>
@@ -359,7 +399,11 @@ const getToastIcon = (type: ToastType) => {
       return <ToastSuccessIcon stroke={Color.green} />;
     case ToastEnumType.error:
       return (
-        <ToastErrorIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+        <ToastErrorIcon
+          height={Dimension.xSmall1}
+          color={Color.white}
+          width={Dimension.xSmall1}
+        />
       );
     case ToastEnumType.info:
       return <ToastInfoIcon strokeWidth={Width.width2} />;
@@ -381,6 +425,8 @@ const getToastTitle = (type: ToastType): string => {
       return 'Labels.toast.warning';
     case ToastEnumType.notice:
       return 'Labels.toast.notice';
+    case ToastEnumType.empty:
+      return '';
     default:
       return 'Labels.toast.info';
   }

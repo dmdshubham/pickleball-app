@@ -5,12 +5,14 @@ import {
   BorderWidth,
   Color,
   FlexDirection,
+  Fonts,
   FontSizes,
   FontWeight,
   Height,
   Spacing,
   Width,
 } from '@constants/common';
+import globalStyles from '@styles/globalStyles';
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -25,6 +27,7 @@ interface RadioButtonData {
   label: string;
   description?: string;
   isSelected?: boolean;
+  isClub?: boolean;
 }
 
 interface DynamicRadioButtonProps {
@@ -37,6 +40,8 @@ interface DynamicRadioButtonProps {
   textColor?: string;
   reverse?: boolean;
   textStyle?: TextStyle;
+  selected?: { type?: number | string; isClub?: boolean };
+  disabled?: boolean;
 }
 
 const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
@@ -49,9 +54,11 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
   selected = {},
   reverse = false,
   textStyle = {},
+  fromEditProfile = false,
 }) => {
+  const [isRadioDataUpdated, setIsRadioDataUpdated] = useState(false);
   const [radioData, setRadioData] = useState<RadioButtonData[]>(
-    data.map(item => ({ ...item, isSelected: item.isSelected || false })),
+    data?.map(item => ({ ...item, isSelected: item.isSelected || false })),
   );
 
   useEffect(() => {
@@ -82,7 +89,18 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
 
     setRadioData(updatedData);
     onSelectionChange?.(selectedItem);
+    setIsRadioDataUpdated(!isRadioDataUpdated);
   };
+
+  useEffect(() => {
+    if (selected?.type !== undefined) {
+      const updatedData = radioData?.map(item => ({
+        ...item,
+        isSelected: item.id === selected?.type,
+      }));
+      setRadioData(updatedData);
+    }
+  }, [selected?.type, isRadioDataUpdated]);
 
   const containerStyle = isRow ? styles.rowContainer : styles.columnContainer;
 
@@ -90,8 +108,10 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
     <View style={[containerStyle, style]}>
       {radioData?.map(item => (
         <View key={item.id}>
-          <View style={styles.rowRadioButtonContainer}>
-            {!reverse ? (
+          <TouchableOpacity
+            onPress={() => handleSelection(item)}
+            style={styles.rowRadioButtonContainer}>
+            {!reverse && !fromEditProfile ? (
               <View style={styles.rowLabelContainer}>
                 <Text style={[styles.label, textStyle]} content={item.label} />
               </View>
@@ -104,7 +124,8 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
                   borderColor: item.isSelected
                     ? activeIconColor
                     : inactiveIconColor,
-                },
+                    
+                }, fromEditProfile ? {height:20,width:20}: null
               ]}>
               {item.isSelected && (
                 <View
@@ -118,15 +139,20 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
                 />
               )}
             </TouchableOpacity>
+            {!reverse && fromEditProfile ? (
+              <View style={[styles.rowLabelContainer, { marginLeft: 8 }]}>
+                <Text style={[styles.label, textStyle]} content={item.label} />
+              </View>
+            ) : null}
             {reverse ? (
               <View style={styles.rowLabelContainerReverse}>
                 <Text style={[styles.label, textStyle]} content={item.label} />
               </View>
             ) : null}
-          </View>
+          </TouchableOpacity>
 
           {item.description && (
-            <Text style={styles.description} content={item.description}></Text>
+            <Text style={styles.description} content={item.description} />
           )}
         </View>
       ))}
@@ -160,8 +186,9 @@ const styles = StyleSheet.create({
 
   // Shared Styles
   label: {
+    fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
-    fontWeight: FontWeight.medium,
+    color: Color.mediumBlack
   },
   description: {
     fontSize: FontSizes.fontSmall4,

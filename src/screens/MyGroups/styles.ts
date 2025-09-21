@@ -36,7 +36,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     loaderContainer: {
       alignItems: Alignment.center,
       justifyContent: Alignment.center,
-      backgroundColor: Color.transparentGrey,
+      backgroundColor: theme.colors.popupBgColor,
       height: windowHeight - Spacing.spacing200,
     },
     loaderStyle: {
@@ -70,7 +70,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     searchTitle: {
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
-      color: Color.white,
+      color: theme.colors.text,
       marginLeft: Spacing.large2,
     },
     flatListContentContainer: {

@@ -96,7 +96,6 @@ import { ChatRoundIcon } from './chatRound';
 import { LocationCircleMarker } from './locationMarker';
 import PickleballGo from './pickleballLogo';
 import PickleballLogo from './pickleballIcon';
-import LoginButtonIcon from './loginButtonIcon';
 import { ToastSuccessIcon } from './toastSuccess';
 import { ToastInfoIcon } from './toastInfo';
 import { ToastErrorIcon } from './toastError';
@@ -162,6 +161,7 @@ import NoScheduledGame from './noScheduledGame';
 import NoPendingGames from './noPendingGames';
 import { PencilIcon } from './pencilIcon';
 import { InviteLinkIcon } from './inviteLinkIcon';
+import { CreateOrganizePLusIcon } from './createOrganizePlusIcon';
 
 export {
   ProfileEdit,
@@ -262,7 +262,6 @@ export {
   LocationCircleMarker,
   PickleballLogo,
   PickleballGo,
-  LoginButtonIcon,
   ToastInfoIcon,
   ToastSuccessIcon,
   ToastErrorIcon,
@@ -327,7 +326,8 @@ export {
   NoScheduledGame,
   NoPendingGames,
   PencilIcon,
-  InviteLinkIcon
+  InviteLinkIcon,
+  CreateOrganizePLusIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

@@ -41,7 +41,7 @@ const AddGroupsFriends = () => {
 
   useEffect(() => {
     if (isFocused) {
-      fetchFriends(CountInt.count1, CountInt.count10);
+      fetchFriends(CountInt.count1);
     }
   }, [isFocused]);
 

@@ -4,10 +4,11 @@ import CommonWebView from '@components/WebView';
 import { View } from 'react-native';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { styles } from '../styles';
+import { createStyle } from '../styles';
 import DuprSuccessPopup from '../DuprSuccessPopup';
 import { Timeout } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const DuprConnection = ({ route }) => {
   const {
@@ -15,6 +16,8 @@ const DuprConnection = ({ route }) => {
   } = route;
 
   const [alertModal, setAlertModal] = useState(false);
+  const { theme } = useTheme();
+  const styles = createStyle(theme);
 
   const navigateToDuprSuccess = () => {
     setAlertModal(true);
@@ -33,12 +36,11 @@ const DuprConnection = ({ route }) => {
       <Header
         title={title}
         goBack={goBack}
-        titleStyle={styles.headerTitle}
-        containerStyle={styles.headerContainer}
         rightText={rightText}
+        rightTextStyle={styles.headerRightText}
         onPressRightText={onPressRightText}
       />
-      <View style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
+      <View style={[styles.container, globalStyles.flex1]}>
         <View style={styles.duprWebviewContainer}>
           <CommonWebView navigateToDuprSuccess={navigateToDuprSuccess} />
         </View>

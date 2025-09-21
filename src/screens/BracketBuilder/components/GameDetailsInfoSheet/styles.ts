@@ -37,12 +37,10 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: Percentages.percent92,
     },
     headingText: {
-      backgroundColor: theme.colors.cardBackground,
-      paddingHorizontal: Spacing.medium2,
       paddingVertical: Spacing.small2,
       borderRadius: BorderRadius.large50,
       alignSelf: Alignment.flex_start,
-      marginTop: Spacing.medium3,
+      marginTop: Spacing.medium4,
     },
     buttonTitleStyle: {
       fontFamily: Fonts.workSansMedium,

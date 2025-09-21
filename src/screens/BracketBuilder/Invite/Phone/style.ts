@@ -24,6 +24,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     container: {
       flex: Spacing.xSmall1,
       paddingRight: Spacing.medium3,
+      paddingBottom: Spacing.large4,
     },
     searchContainer: {
       paddingHorizontal: Spacing.medium4,
@@ -41,12 +42,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     inputContainer: {
       width: Percentages.percent80,
       justifyContent: Alignment.center,
-      height: Height.height30,
     },
     searchInput: {
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.interRegular,
       paddingVertical: Spacing.xxSmall,
+      color: theme.colors.text,
     },
     semiContainer: {
       justifyContent: Alignment.flex_end,
@@ -155,6 +156,34 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     continueButton: {
       height: rh(Spacing.large2),
-      marginBottom: rh(Spacing.medium3),
+      marginBottom: rh(Spacing.medium4),
+    },
+    limitedContactsHint: {
+      width: Percentages.percent92,
+      flexDirection: FlexDirection.row,
+      backgroundColor: theme.colors.border,
+      padding: Spacing.medium2,
+      marginHorizontal: Spacing.medium3,
+      marginBottom: Spacing.medium2,
+      borderRadius: Spacing.small2,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+    },
+    hintText: {
+      width: Percentages.percent50,
+      color: theme.colors.text,
+      fontSize: FontSizes.fontSmall3,
+      fontFamily: Fonts.interRegular,
+      marginBottom: Spacing.small2,
+    },
+    hintButton: {
+      width: Percentages.percent45,
+      backgroundColor: 'transparent',
+      height: rh(Spacing.medium4),
+      alignSelf: Alignment.center,
+    },
+    hintButtonText: {
+      color: theme.colors.primary,
+      fontSize: FontSizes.fontSmall3,
     },
   });

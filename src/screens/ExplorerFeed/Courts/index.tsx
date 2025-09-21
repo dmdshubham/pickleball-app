@@ -97,12 +97,14 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const [isLocationSelected, setIsLocationSelected] = useState<boolean>(false);
   const [isFavoriteChecked, setIsFavoriteChecked] = useState(false);
+  const [hasReachedEnd, setHasReachedEnd] = useState(false);
   const {
     courtsData,
     loading,
     refetch,
     checkAlreadyCreatedCourt,
     isCourtCountChecking,
+    setCourtsData,
   } = useFetchCourts(
     radius,
     selectedLocation?.latitude,
@@ -119,21 +121,30 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   const styles = createStyles(theme);
 
   const hasUnlimitedAccess =
-    !!userData?.role_permissions?.PBGO_UNLIMITED_ACCESS ||
-    !!userData?.role_permissions?.PBGO_ADMIN;
+    !!userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS ||
+    !!userData?.role_permissions?.GAME_MAKER_ADMIN;
 
   const { triggerPaywall, isSubscribed, isPaywallReady } = usePaywall();
+
+  const handleNavigationToAddCourt = () => {
+    navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+  };
+
   const openPaywall = async () => {
     if (!isPaywallReady) {
       return;
     }
-    await triggerPaywall({
+    const didSubscribe = await triggerPaywall({
       offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
       onAlreadySubscribed: () => {
-        navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+        handleNavigationToAddCourt();
       },
-      onClose: () => {},
+      onClose: () => { },
     });
+
+    if (didSubscribe) {
+      handleNavigationToAddCourt();
+    }
   };
 
   useEffect(() => {
@@ -184,9 +195,11 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
       }
       dispatch(setCourts(courtsData?.Data));
       setTotalCourts(courtsData?.Total);
+      setHasReachedEnd(false); // Reset end state when new data is loaded
     } else {
       setFilteredData([]);
       setTotalCourts(0);
+      setHasReachedEnd(false);
     }
   }, [
     courtsData?.Total,
@@ -226,16 +239,16 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   const addCourtPress = async () => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
-    } else if (hasUnlimitedAccess) {
-      navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+    } else if (hasUnlimitedAccess || isSubscribed) {
+      handleNavigationToAddCourt();
     } else {
       const courtCount = await checkAlreadyCreatedCourt();
-      if (courtCount?.owned_courts_count >= CountInt.count1 && !isSubscribed) {
-        setTimeout(() => {
-          openPaywall();
+      if (courtCount?.owned_courts_count >= CountInt.count1) {
+        setTimeout(async () => {
+          await openPaywall();
         }, Timeout.timeout100);
       } else {
-        navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+        handleNavigationToAddCourt();
       }
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
@@ -260,9 +273,9 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
     setIsRefreshing(true);
     refreshController();
     if (!isGuestLogin) {
-      getFavCourt();
-      fetchLocation();
-      pullToRefreshCourt();
+      await getFavCourt();
+      await fetchLocation();
+      await pullToRefreshCourt();
     }
     setIsRefreshing(false);
   };
@@ -271,7 +284,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
     try {
       const position = await getCurrentPosition();
       setLocation(position);
-    } catch (error) {}
+    } catch (error) { }
   }, []);
 
   useEffect(() => {
@@ -288,6 +301,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
 
   const handleCloseFilter = async () => {
     setIsVisibleGamesNear(false);
+    setHasReachedEnd(false); // Reset pagination state when applying filters
     if (selectedLocation || location) {
       const params = {
         lat: selectedLocation?.latitude || location?.latitude,
@@ -300,10 +314,15 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
         surface_features: selectedSurfaceFeatures,
         page: CountInt.count1,
         radius: sliderValue,
+        fav: favCourtIds,
       };
       const data = await getCourtAPI(params);
-      setFilteredData(data?.Data || []);
-      setOriginalData(data?.Data || []);
+      setCourtsData(data);
+      const filteredResults = data?.Data?.filter(court =>
+        court?.court_name?.toLowerCase()?.includes(searchText.toLowerCase()),
+      );
+      setFilteredData(filteredResults);
+      setOriginalData(filteredResults);
       setTotalCourts(data?.Total);
     } else {
       refetch(sliderValue);
@@ -311,10 +330,18 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   };
 
   const _handleLoadMore = () => {
-    if (!isLoadMore) {
-      const pageValue =
-        filteredData && filteredData?.length / Length.length20 + Length.length1;
-      if (Number.isInteger(pageValue)) {
+    if (
+      !isLoadMore &&
+      !hasReachedEnd &&
+      filteredData &&
+      filteredData.length > Length.length0
+    ) {
+      const pageValue = filteredData.length / Length.length20 + Length.length1;
+      if (
+        Number.isInteger(pageValue) &&
+        filteredData.length < totalCourts &&
+        totalCourts > Length.length20
+      ) {
         const courtParams = {
           lat: selectedLocation?.latitude || location?.latitude,
           long: selectedLocation?.longitude || location?.longitude,
@@ -326,12 +353,21 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
         dispatch(getCourts(courtParams))
           .then(res => {
             if (res?.meta?.requestStatus === Status.FULLFILLED) {
-              setFilteredData(prevRes =>
-                prevRes?.concat(res?.payload?.Data || []),
-              );
-              setOriginalData(prevRes =>
-                prevRes?.concat(res?.payload?.Data || []),
-              );
+              const newData = res?.payload?.Data || [];
+              if (
+                newData.length === Length.length0 ||
+                filteredData.length + newData.length >= totalCourts
+              ) {
+                setHasReachedEnd(true);
+              }
+              if (newData.length > Length.length0) {
+                setFilteredData(prevRes =>
+                  prevRes ? prevRes.concat(newData) : newData,
+                );
+                setOriginalData(prevRes =>
+                  prevRes ? prevRes.concat(newData) : newData,
+                );
+              }
             }
           })
           .finally(() => setIsLoadMore(false));
@@ -371,17 +407,22 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
         {isListView && (
           <View style={styles.TextRowWrapper}>
             <View style={styles.checkItemContainer}>
-              <RNCheckBox
-                title=""
-                callBack={handleCheckBox}
-                value={isFavoriteChecked}
-              />
-              <Pressable onPress={handleCheckBox}>
-                <Text
-                  content={t('Labels.exploreScreen.ShowOnlyFavorites')}
-                  style={[globalStyles.header2, styles.marginLeft8]}
+              {isGuestLogin ? null : (
+                <RNCheckBox
+                  title=""
+                  callBack={handleCheckBox}
+                  value={isFavoriteChecked}
+                  intialState={isFavoriteChecked}
                 />
-              </Pressable>
+              )}
+              {isGuestLogin ? null : (
+                <Pressable onPress={handleCheckBox}>
+                  <Text
+                    content={t('Labels.exploreScreen.ShowOnlyFavorites')}
+                    style={[globalStyles.header2]}
+                  />
+                </Pressable>
+              )}
             </View>
             <Text
               content={t('Labels.exploreScreen.AddCourt')}
@@ -414,15 +455,15 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
                     return <>{isLoadMore ? <PaginationFooter /> : null}</>;
                   }}
                   onEndReached={_handleLoadMore}
-                  onEndReachedThreshold={PointValue.point2}
+                  onEndReachedThreshold={CountInt.count5}
                   scrollEnabled
                   scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
                   refreshControl={
                     <RefreshControl
                       refreshing={isRefreshing}
                       onRefresh={onRefresh}
-                      tintColor={Color.white}
-                      colors={[Color.white]}
+                      tintColor={Color.iris}
+                      colors={[Color.iris]}
                     />
                   }
                   hideDistance={hideDistance}

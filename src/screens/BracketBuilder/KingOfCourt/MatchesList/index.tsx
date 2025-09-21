@@ -5,9 +5,9 @@ import {
   TouchableOpacity,
   ScrollView,
   TouchableWithoutFeedback,
-  Alert,
   RefreshControl,
 } from 'react-native';
+import { NestableScrollContainer } from 'react-native-draggable-flatlist';
 import {
   ButtonRole,
   Color,
@@ -24,8 +24,7 @@ import {
 } from '@constants/common';
 import Text from '@components/Text';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { createScrambleMatchStyles, styles } from './styles';
+import { createScrambleMatchStyles } from './styles';
 import RefreshIcon from '@assets/images/refreshIcon';
 import {
   FriendsDataPropType,
@@ -38,7 +37,7 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import SubPlayerModal from '@screens/BracketBuilder/components/SubPlayerModal';
 import PlayerSearchModal from '@screens/BracketBuilder/components/PlayerSearchModal';
 import PlayerStatusBadge from '@screens/BracketBuilder/components/PlayerStatusBadge';
-import { alertBox, formatNumber, rf } from '@utils/commonUtils';
+import { formatNumber } from '@utils/commonUtils';
 import EditableScoreCard from '@screens/BracketBuilder/components/EditableScoreCard';
 import {
   BracketBuilderEnum,
@@ -68,7 +67,7 @@ import { startOverMatchesThunk } from '@redux/reducers/startOverMatchesSlice';
 import { useGameComplete } from '@screens/BracketBuilder/LeaderBoard/hooks/useGameComplete';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
-import { ShowGlobalToast, Toast } from '@utils/toastProvider';
+import { ShowGlobalToast } from '@utils/toastProvider';
 import { UpdatedMatchesType } from '../../../../types/common';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -138,6 +137,7 @@ const MatchesList = ({
       }
       if (activeMatchPoolIndex) {
         setActiveRound(activeMatchPoolIndex);
+        fetchPoolIdAndSize(gameDayId);
       }
     }, [gameId, gameDayId, activeMatchPoolIndex]),
   );
@@ -187,6 +187,7 @@ const MatchesList = ({
         _handlePoolTabChange({
           tabItem: matchesPools.pools[activeRound],
           idx: activeRound,
+          isLoading: true,
         });
       }
     }, [matchesPools?.pools, gameDayData?.Status, activeRound]),
@@ -214,6 +215,7 @@ const MatchesList = ({
           _handlePoolTabChange({
             tabItem: matchesPools?.pools[activeRound],
             idx: activeRound,
+            isLoading: true,
           });
       }
     });
@@ -240,6 +242,7 @@ const MatchesList = ({
               _handlePoolTabChange({
                 tabItem: matchesPools?.pools[activeRound],
                 idx: activeRound,
+                isLoading: true,
               });
           }
         })
@@ -268,6 +271,7 @@ const MatchesList = ({
               _handlePoolTabChange({
                 tabItem: matchesPools?.pools[activeRound],
                 idx: activeRound,
+                isLoading: true,
               });
           }
         })
@@ -304,11 +308,15 @@ const MatchesList = ({
       scoreFormat?.filter(
         val => val.score_format_id === item.score_format_uuid,
       );
+    const isGameComplete =
+      gameDayData?.Status === PickupGameStatusType.GameComplete;
 
-    const warningMessage = !pickupGameInfo?.pickup_game
-      ?.allow_players_to_enter_score
+    const warningMessage = !gameDayData?.allow_players_to_enter_score
       ? 'Labels.toast.enterScoreNotGivenAccess'
-      : 'Labels.toast.enterScoreWarning';
+      : isGameComplete
+        ? 'Labels.toast.enterScoreGameDayComplete'
+        : 'Labels.toast.enterScoreWarning';
+
     return (
       <EditableScoreCard
         topLeftText={t('Labels.brackets.match', {
@@ -339,9 +347,10 @@ const MatchesList = ({
         onPressScore={() => {
           if (
             !isOrganizer &&
-            pickupGameInfo?.pickup_game?.allow_players_to_enter_score &&
+            gameDayData?.allow_players_to_enter_score &&
             userData?.uuid &&
-            item?.playersIds.includes(userData?.uuid)
+            item?.playersIds.includes(userData?.uuid) &&
+            !isGameComplete
           ) {
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
@@ -377,6 +386,9 @@ const MatchesList = ({
         isGameComplete={
           gameDayData?.Status === PickupGameStatusType.GameComplete
         }
+        isMatchComplete={
+          item?.match_status == '4' && item?.match_completed_type == '5'
+        }
         isGameCancelled={isGameCancelled}
         onPressUnCancel={() => {
           setShowUnCancelGameModal(true);
@@ -390,9 +402,22 @@ const MatchesList = ({
   };
 
   const _handleSelectPlayer = (val: FriendsDataPropType) => {
-    setInPlayerDetails(val);
-    setShowSearchPlayerModal(false);
-    setShowSubstituteAlert(true);
+    if (allGamePlayers?.playersList?.some(player => player.uuid === val.uuid)) {
+      setShowSearchPlayerModal(false);
+      setOutPlayerDetails(undefined);
+      setTimeout(() => {
+        ShowGlobalToast(
+          'Labels.brackets.cannotSubstitutePlayer',
+          ToastEnumType.warning,
+          Timeout.timeout0,
+          ToastEnumType.modal,
+        );
+      }, Timeout.timeout100);
+    } else {
+      setInPlayerDetails(val);
+      setShowSearchPlayerModal(false);
+      setShowSubstituteAlert(true);
+    }
   };
 
   const _handleBlankSubstitution = () => {
@@ -441,9 +466,13 @@ const MatchesList = ({
     );
   };
 
-  const _handlePoolTabChange = ({ tabItem, idx }: SwitchTabPropsTypes) => {
+  const _handlePoolTabChange = ({
+    tabItem,
+    idx,
+    isLoading,
+  }: SwitchTabPropsTypes) => {
     setActiveRound(idx);
-    getMatchesFromPool(tabItem.pool_id);
+    getMatchesFromPool(tabItem.pool_id, isLoading);
     setPlayerCount(tabItem.team_size);
     dispatch(setActiveMatchPoolIndex(idx));
   };
@@ -507,29 +536,32 @@ const MatchesList = ({
         uuid_out: outPlayerDetails?.uuid,
         pool_id: matchesPools?.pools[activeRound].pool_id,
       };
-      setShowSubstituteAlert(false);
       setCancelMatchLoading(true);
       dispatch(patchSubstitutePlayer(subPlayerParams))
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             let successMessage = res.payload?.message;
-            ShowGlobalToast(
-              successMessage,
-              ToastEnumType.success,
-              Durations.VeryHigh,
-              ToastEnumType.modal,
-            );
+            setTimeout(() => {
+              ShowGlobalToast(
+                successMessage,
+                ToastEnumType.success,
+                Durations.VeryHigh,
+                ToastEnumType.modal,
+              );
+            }, Timeout.timeoutHalfSec);
             if (matchesPools) {
               _handlePoolTabChange({
                 tabItem: matchesPools?.pools[activeRound],
                 idx: activeRound,
+                isLoading: false,
               });
             }
-            setOutPlayerDetails(undefined);
           }
         })
-        .catch(() => setCancelMatchLoading(false))
-        .finally(() => setCancelMatchLoading(false));
+        .finally(() => {
+          setCancelMatchLoading(false);
+          setOutPlayerDetails(undefined);
+        });
     } else {
       setShowErrorToast(true);
     }
@@ -556,6 +588,7 @@ const MatchesList = ({
       _handlePoolTabChange({
         tabItem: matchesPools?.pools[activeRound],
         idx: activeRound,
+        isLoading: true,
       });
       setRefreshing(false);
     }, Timeout.timeout1Sec);
@@ -590,6 +623,13 @@ const MatchesList = ({
                       gameDayData?.Status !==
                         PickupGameStatusType.GameComplete && (
                         <View style={styles.startMatchContainer}>
+                          <Text
+                            content={t('Labels.brackets.matchesRemaining', {
+                              totalMatches:
+                                matchesPools?.total_remaining_matches,
+                            })}
+                            style={styles.remainMatch}
+                          />
                           <TouchableOpacity
                             onPress={() => setStartOverModal(true)}
                             style={styles.startOverContainer}>
@@ -597,7 +637,7 @@ const MatchesList = ({
                               content={'Labels.brackets.startOver'}
                               fontFamily={Fonts.workSansMedium}
                               fontSize={FontSizes.fontMedium1}
-                              style={styles.remainMatch}
+                              style={styles.startOverTextStyle}
                             />
                             <View style={styles.refreshIconView}>
                               <RefreshIcon color={theme.colors.iconColor} />
@@ -607,7 +647,7 @@ const MatchesList = ({
                       )}
                     {matchesPools && (
                       <View style={styles.poolHeaderStyles}>
-                        <ScrollView
+                        <NestableScrollContainer
                           showsHorizontalScrollIndicator={false}
                           horizontal
                           style={styles.roundsRow}>
@@ -622,6 +662,7 @@ const MatchesList = ({
                                 _handlePoolTabChange({
                                   tabItem: round,
                                   idx: index,
+                                  isLoading: true,
                                 })
                               }>
                               <Text
@@ -637,7 +678,7 @@ const MatchesList = ({
                               />
                             </TouchableOpacity>
                           ))}
-                        </ScrollView>
+                        </NestableScrollContainer>
                       </View>
                     )}
                     <Text
@@ -805,7 +846,12 @@ const MatchesList = ({
         }}
         isSheetVisible={showSubstituteAlert}
         showBlurBackground
-        onPressFilledButton={_handleSubstituteButton}
+        onPressFilledButton={() => {
+          setShowSubstituteAlert(false);
+          setTimeout(() => {
+            _handleSubstituteButton();
+          }, Timeout.timeout100);
+        }}
         onPressTransparentButton={() => {
           setShowSubstituteAlert(false);
           setOutPlayerDetails(undefined);

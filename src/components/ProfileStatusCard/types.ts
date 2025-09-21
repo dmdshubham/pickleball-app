@@ -22,4 +22,5 @@ export interface FriendListProps {
   setIsShowConfirmation?: (arg0: boolean)=> void;
   isShowLocations?:boolean
   containerStyle?: StyleProp<ViewStyle>;
+  isGuestLogin?: boolean;
 }

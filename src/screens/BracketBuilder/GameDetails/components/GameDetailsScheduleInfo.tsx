@@ -27,6 +27,7 @@ import {
   FontSizes,
   IconSize,
   Opacity,
+  PAYWALL_OFFERINGS,
   Spacing,
   Timeout,
   ToastEnumType,
@@ -42,6 +43,7 @@ import {
   GetPickupGameTypes,
   PickupGamePlayerCountProps,
   PickupGamePlayerListProps,
+  PlayerListPropsTypes,
 } from '../../../../types/common';
 import { createStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -57,6 +59,7 @@ import {
   EXIST_PLAYER_EDIT,
   GAME_DETAILS,
   GROUP_CHANNEL,
+  USER_PROFILE,
 } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -64,9 +67,12 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { ShowGlobalToast } from '@utils/toastProvider';
 import EmptyListComponent from '@screens/BracketBuilder/Invite/components/EmptyComponent';
 import { t } from 'i18next';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
+import globalStyles from '@styles/globalStyles';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { usePaywall } from '@hooks/usePaywall';
 
 interface GameDetailsScheduleInfoProps {
   gameDetails: GetPickupGameTypes | null;
@@ -89,6 +95,7 @@ interface GameDetailsScheduleInfoProps {
   isAdminOrganizer?: boolean;
   isWaiting?: boolean;
   isAllowUpdateOption?: boolean;
+  isGuestLogin?: boolean;
 }
 interface PlayerStatusRowProps {
   title: string;
@@ -170,16 +177,19 @@ const GameDetailsScheduleInfo = ({
   isWaiting,
   currentGameDayInfo,
   isAllowUpdateOption,
+  isGuestLogin = false,
 }: GameDetailsScheduleInfoProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const { sdk, currentUser } = useSendbirdChat();
+  const { triggerPaywall, isSubscribed } = usePaywall();
   const userProps = useUserTrackingProps();
   const [selectedTab, setSelectedTab] = useState<string>(
     updateStatusApiEnum.playing,
   );
 
   const swipeableRef = useRef<Array<Swipeable | null>>([]);
+  const openedRow = useRef<number | null>(null);
 
   const renderTabTitle = (status: string) => {
     switch (status) {
@@ -262,10 +272,11 @@ const GameDetailsScheduleInfo = ({
   const RightAction = (
     prog: SharedValue<number>,
     drag: SharedValue<number>,
-    item: PlayerListItemProps,
+    item: PlayerListPropsTypes,
   ) => {
-    const showChatIcon = currentUser?.userId !== item.uuid;
-    const showEditIcon = isAdminOrganizer || currentUser?.userId === item.uuid;
+    const showEditIcon =
+      item?.source || currentUser?.userId === item.uuid || isAdminOrganizer;
+    const showChatIcon = !(item?.source || currentUser?.userId === item.uuid);
     const styleAnimation = useAnimatedStyle(() => {
       return {
         transform: [
@@ -287,8 +298,33 @@ const GameDetailsScheduleInfo = ({
       <Reanimated.View style={[styles.swipeRowWrapper, styleAnimation]}>
         {showChatIcon && (
           <TouchableOpacity
-            onPress={() => {
-              createChatRoom(item.uuid);
+            onPress={async () => {
+              if (isGuestLogin) {
+                ShowGlobalSignUpModal();
+                return;
+              }
+              if (item.is_blocker) {
+                ShowGlobalToast(
+                  'Labels.toast.canNotChat',
+                  ToastEnumType.error,
+                  Durations.High,
+                  ToastEnumType.modal,
+                );
+              } else if (item.is_friend) {
+                await createChatRoom(item.uuid);
+              } else {
+                const didSubscribe = await triggerPaywall({
+                  offeringKey: PAYWALL_OFFERINGS.CHAT,
+                  onAlreadySubscribed: () => {
+                    // already has a subscription.
+                    createChatRoom(item.uuid);
+                  },
+                });
+                if (didSubscribe) {
+                  // a new subscription was purchased, create the chat room.
+                  await createChatRoom(item.uuid);
+                }
+              }
             }}
             activeOpacity={Opacity.opacity7}
             style={styles.swipeRightButton}>
@@ -314,15 +350,20 @@ const GameDetailsScheduleInfo = ({
   const itemSeparatorComponent = () => <View style={styles.itemSeparator} />;
 
   const openRightSwipe = (index: number) => {
+    // close previous row if it exists and is not the same
+    if (openedRow.current !== null && openedRow.current !== index) {
+      swipeableRef.current[openedRow.current]?.close();
+    }
+
     const ref = swipeableRef.current[index];
     if (ref) {
-      ref?.openRight();
+      ref.openRight();
       setTimeout(() => {
-        ref?.openRight();
-      }, Timeout.timeout200);
+        ref.openRight();
+      }, Timeout.timeout100);
+      openedRow.current = index; // track the currently opened row
     }
   };
-
   return (
     <View style={styles.container}>
       <View style={styles.titleButtonStyle}>
@@ -381,14 +422,51 @@ const GameDetailsScheduleInfo = ({
                     ref={ref => {
                       swipeableRef.current[index] = ref as Swipeable;
                     }}
+                    enabled={
+                      !currentGameDayInfo?.user_status ||
+                      currentGameDayInfo?.user_status ===
+                        BracketBuilderEnum.PENDING
+                        ? false
+                        : true
+                    }
                     friction={CountInt.count2}
                     enableTrackpadTwoFingerGesture
                     renderLeftActions={undefined}
                     renderRightActions={(_prog: any, drag: any) =>
                       RightAction(_prog, drag, item)
-                    }>
+                    }
+                    onSwipeableOpenStartDrag={() => {
+                      if (
+                        openedRow.current !== null &&
+                        openedRow.current !== index
+                      ) {
+                        swipeableRef.current[openedRow.current]?.close();
+                      }
+                      openedRow.current = index;
+                    }}
+                    onSwipeableCloseStartDrag={() => {
+                      if (openedRow.current === index) {
+                        openedRow.current = null;
+                      }
+                    }}>
                     <View style={styles.playerCardStyle}>
-                      <View style={styles.playerCardImageWrapper}>
+                      <TouchableOpacity
+                        onPress={() => {
+                          if (item?.viewable) {
+                            navigate(USER_PROFILE, {
+                              userId: item.uuid,
+                            });
+                          } else {
+                            ShowGlobalToast(
+                              'Alert.profileAccessDenied',
+                              ToastEnumType.info,
+                              Timeout.timeout0,
+                              ToastEnumType.modal,
+                            );
+                          }
+                        }}
+                        activeOpacity={Opacity.opacity8}
+                        style={styles.playerCardImageWrapper}>
                         <Image
                           style={styles.playerCardImageStyle}
                           source={
@@ -405,8 +483,24 @@ const GameDetailsScheduleInfo = ({
                             />
                           </View>
                         )}
-                      </View>
-                      <View>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        onPress={() => {
+                          if (item?.viewable) {
+                            navigate(USER_PROFILE, {
+                              userId: item.uuid,
+                            });
+                          } else {
+                            ShowGlobalToast(
+                              'Alert.profileAccessDenied',
+                              ToastEnumType.info,
+                              Timeout.timeout0,
+                              ToastEnumType.modal,
+                            );
+                          }
+                        }}
+                        activeOpacity={Opacity.opacity8}
+                        style={styles.playerTextWrapper}>
                         <Text
                           lineHeight={Spacing.large3}
                           fontFamily={Fonts.workSansMedium}
@@ -418,27 +512,48 @@ const GameDetailsScheduleInfo = ({
                           ]
                             .filter(Boolean)
                             .join(' ')}
+                          style={styles.playerCardNameTextStyles}
                         />
+                        {item.phone ? (
+                          <Text
+                            lineHeight={Spacing.large2}
+                            fontFamily={Fonts.workSansRegular}
+                            fontSize={FontSizes.fontSmall4}
+                            content={item.phone}
+                          />
+                        ) : null}
                         <Text
                           lineHeight={Spacing.large2}
-                          fontFamily={Fonts.interRegular}
-                          fontSize={FontSizes.fontSmall4}
-                          content={item.phone}
-                        />
-                        <Text
-                          lineHeight={Spacing.large2}
-                          fontFamily={Fonts.interRegular}
+                          fontFamily={Fonts.workSansRegular}
                           fontSize={FontSizes.fontSmall4}
                           content={`${item.city ? item.city + ', ' : ''}${[item.state_abbreviation, item.country_abbreviation].filter(Boolean).join(' ')}`}
                         />
                         <Text
                           lineHeight={Spacing.large2}
-                          fontFamily={Fonts.interRegular}
+                          fontFamily={Fonts.workSansRegular}
                           fontSize={FontSizes.fontSmall4}
-                          content={`D: ${item?.rating_doubles} S: ${item?.rating_singles} SS: ${item?.rating_skinny_singles}`}
+                          content={`D: ${!item?.rating_doubles ? 'NR' : item?.rating_doubles} S: ${!item?.rating_singles ? 'NR' : item?.rating_singles} SS: ${!item?.rating_skinny_singles ? 'NR' : item?.rating_skinny_singles}`}
                         />
-                      </View>
+                        {item?.source && isAdminOrganizer && (
+                          <Text
+                            content={
+                              item?.source === 'phone'
+                                ? 'Labels.brackets.PhoneContact'
+                                : 'Labels.brackets.ManualInvite'
+                            }
+                            fontFamily={Fonts.interRegular}
+                            fontSize={FontSizes.fontSize10}
+                          />
+                        )}
+                      </TouchableOpacity>
                       <TouchableOpacity
+                        disabled={
+                          !currentGameDayInfo?.user_status ||
+                          currentGameDayInfo?.user_status ===
+                            BracketBuilderEnum.PENDING
+                            ? true
+                            : false
+                        }
                         onPress={() => openRightSwipe(index)}
                         style={styles.threeDotsIconStyle}
                         activeOpacity={Opacity.opacity6}>

@@ -20,6 +20,7 @@ export const loginAuthAPI = async (pbUserToken: string) => {
   const response = await getData(API_ENDPOINTS.AUTH, {
     'PB-USER-TOKEN': pbUserToken,
   });
+
   return response;
 };
 
@@ -73,9 +74,7 @@ export const deleteAccountAPI = async () => {
 };
 
 export const countryCodeList = async () => {
-  const response = await getData(API_ENDPOINTS.COUNTRY_CODES, {
-    'PB-API-TOKEN': PBGO_TOKEN_VALUE,
-  });
+  const response = await getData(API_ENDPOINTS.COUNTRY_CODES);
   return response;
 };
 
@@ -117,7 +116,9 @@ export const lookupTimezonesAPI = async () => {
   return response;
 };
 
-export const getUserLocationsAPI = async (params) => {
-  const response = await getData(`${API_ENDPOINTS.USER_LOCATIONS}?location_ids=${params}`);
+export const getUserLocationsAPI = async params => {
+  const response = await getData(
+    `${API_ENDPOINTS.USER_LOCATIONS}?location_ids=${params}`,
+  );
   return response;
 };

@@ -1,4 +1,4 @@
-import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
@@ -46,6 +46,13 @@ type ExistEditPlayerRouteProps = RouteProp<
   'ExistPlayerEdit'
 >;
 
+type PlayerStatusArrayProps = {
+  id: string;
+  label: string;
+  isSelected: boolean;
+  description: string;
+};
+
 const ExistEditPlayer = () => {
   const dispatch = useDispatch<AppDispatch>();
   const route = useRoute<ExistEditPlayerRouteProps>();
@@ -74,6 +81,8 @@ const ExistEditPlayer = () => {
   const [emailError, setEmailError] = useState('');
   const [phoneError, setPhoneError] = useState('');
   const [showLoader, setShowLoader] = useState<boolean>(false);
+  const [playerStatusArr, setPlayerStatusArr] =
+    useState<PlayerStatusArrayProps[]>();
   useEffect(() => {
     if (!item) {
       return;
@@ -94,6 +103,11 @@ const ExistEditPlayer = () => {
         ToastEnumType.modal,
       );
     };
+
+    if (!isEditable) {
+      handleContinue(status);
+      return;
+    }
 
     switch (true) {
       case firstName?.trim() === '':
@@ -141,22 +155,13 @@ const ExistEditPlayer = () => {
     if (!CountryCodeList?.length) {
       return;
     }
-    const countryCodeList = [];
     let isUserCountrySet = false;
     CountryCodeList?.forEach(code => {
-      const label = `${code?.abbreviation_2_digit} ${code?.international_country_calling_code}`;
-      const value = label;
-      countryCodeList?.push({
-        id: Number(code?.id),
-        label,
-        value,
-      });
-
       if (
         item?.country_abbreviation === code?.abbreviation &&
         !isUserCountrySet
       ) {
-        setSelectedCountry(label);
+        setSelectedCountry(code);
         isUserCountrySet = true;
       }
     });
@@ -168,42 +173,61 @@ const ExistEditPlayer = () => {
         c => c?.abbreviation_2_digit === country,
       );
       if (usaCode) {
-        const fallbackLabel = `${usaCode.abbreviation_2_digit} ${usaCode.international_country_calling_code}`;
-        setSelectedCountry(fallbackLabel);
+        setSelectedCountry(usaCode);
       }
     }
   }, [CountryCodeList, item]);
-  const playerStatusArr = isGameComplete ? gameCompletedStatusList : statusList;
 
-  const filterStatusArray = playerStatusArr.filter(val => {
-    if (isAdminOrganizer) {
-      if (disableUpdateStatus) {
-        return val.id === status;
-      } else if (status === UserStatus.PENDING) {
-        return val.id === UserStatus.PENDING;
-      } else if (isWaiting && status === UserStatus.NOT_PLAYING) {
-        return val.id === status || val.id === UserStatus.WAITING_LISTED;
-      } else if (status === UserStatus.NOT_PLAYING && !isWaiting) {
-        return val.id === status || val.id === UserStatus.PLAYING;
-      } else if (!isWaiting && status === UserStatus.PLAYING) {
-        return val.id === status || val.id === UserStatus.NOT_PLAYING;
-      }
+  useEffect(() => {
+    if (isGameComplete) {
+      setPlayerStatusArr(gameCompletedStatusList);
     } else {
-      if (disableUpdateStatus) {
-        return val.id === status;
-      } else if (status === UserStatus.NOT_PLAYING && isWaiting) {
-        return val.id === status || val.id === UserStatus.WAITING_LISTED;
-      } else if (status === UserStatus.NOT_PLAYING && !isWaiting) {
-        return (
-          val.id === UserStatus.NOT_PLAYING || val.id === UserStatus.PLAYING
-        );
-      } else if (status === UserStatus.WAITING_LISTED && isWaiting) {
-        return val.id === UserStatus.NOT_PLAYING || val.id === status;
-      } else if (!isWaiting && status === UserStatus.PLAYING) {
-        return val.id === status || val.id === UserStatus.NOT_PLAYING;
-      }
+      setPlayerStatusArr(statusList);
     }
-  });
+  }, [gameCompletedStatusList, isGameComplete, statusList]);
+
+  const getFilteredStatusArray = useCallback(() => {
+    if (!playerStatusArr) return [];
+
+    return playerStatusArr.filter(val => {
+      if (isAdminOrganizer) {
+        if (disableUpdateStatus) {
+          return val.id === status;
+        } else if (status === UserStatus.PENDING) {
+          return val.id === UserStatus.PENDING;
+        } else if (isWaiting && status === UserStatus.NOT_PLAYING) {
+          return val.id === status || val.id === UserStatus.WAITING_LISTED;
+        } else if (status === UserStatus.NOT_PLAYING && !isWaiting) {
+          return val.id === status || val.id === UserStatus.PLAYING;
+        } else if (!isWaiting && status === UserStatus.PLAYING) {
+          return val.id === status || val.id === UserStatus.NOT_PLAYING;
+        }
+      } else {
+        if (disableUpdateStatus) {
+          return val.id === status;
+        } else if (status === UserStatus.NOT_PLAYING && isWaiting) {
+          return val.id === status || val.id === UserStatus.WAITING_LISTED;
+        } else if (status === UserStatus.NOT_PLAYING && !isWaiting) {
+          return (
+            val.id === UserStatus.NOT_PLAYING || val.id === UserStatus.PLAYING
+          );
+        } else if (status === UserStatus.WAITING_LISTED && isWaiting) {
+          return val.id === UserStatus.NOT_PLAYING || val.id === status;
+        } else if (!isWaiting && status === UserStatus.PLAYING) {
+          return val.id === status || val.id === UserStatus.NOT_PLAYING;
+        }
+      }
+      return false;
+    });
+  }, [
+    playerStatusArr,
+    isAdminOrganizer,
+    disableUpdateStatus,
+    status,
+    isWaiting,
+  ]);
+
+  const filterStatusArray = getFilteredStatusArray();
 
   const renderTabTitle = (status: string) => {
     switch (status) {
@@ -244,10 +268,7 @@ const ExistEditPlayer = () => {
   }, []);
 
   const disabledButton =
-    isGameComplete ||
-    disableUpdateStatus ||
-    (isAdminOrganizer && status === UserStatus.PENDING) ||
-    item.status === status
+    isGameComplete || disableUpdateStatus || item.status === status
       ? true
       : false;
 
@@ -271,6 +292,13 @@ const ExistEditPlayer = () => {
             content={'Labels.scramble.playerInfo'}
             style={[styles.eventNametext, styles.marginBottomSmall]}
           />
+          {status === UserStatus.PENDING ? (
+            <Text
+              content="Labels.scramble.pendingStatusInfo"
+              fontFamily={Fonts.interRegular}
+              fontSize={FontSizes.fontSmall4}
+            />
+          ) : null}
           <View style={globalStyles.marginBottom18} />
           <Text
             content={'Labels.onboarding.status'}
@@ -403,28 +431,30 @@ const ExistEditPlayer = () => {
           )}
         </View>
       </ScrollView>
-      <View style={styles.bottomButtonsWrapper}>
-        <Button
-          width={Percentages.percent48}
-          color={Color.white}
-          title={'Buttons.CANCEL'}
-          titleStyle={[styles.buttonText, { color: theme.colors.text }]}
-          role={ButtonRole.transparentContainerYellow}
-          onPress={goBack}
-          activeOpacity={Opacity.opacity8}
-        />
-        <Button
-          activeOpacity={Opacity.opacity7}
-          width={Percentages.percent48}
-          onPress={checkValidField}
-          disabled={disabledButton}
-          role={disabledButton ? ButtonRole.default : ButtonRole.primary}
-          title={'Buttons.SAVE'}
-          titleStyle={
-            !disabledButton ? styles.buttonText : styles.buttonDisableText
-          }
-        />
-      </View>
+      {status !== UserStatus.PENDING && (
+        <View style={styles.bottomButtonsWrapper}>
+          <Button
+            width={Percentages.percent48}
+            color={Color.white}
+            title={'Buttons.CANCEL'}
+            titleStyle={[styles.buttonText, { color: theme.colors.text }]}
+            role={ButtonRole.transparentContainerYellow}
+            onPress={goBack}
+            activeOpacity={Opacity.opacity8}
+          />
+          <Button
+            activeOpacity={Opacity.opacity7}
+            width={Percentages.percent48}
+            onPress={checkValidField}
+            disabled={disabledButton}
+            role={disabledButton ? ButtonRole.default : ButtonRole.primary}
+            title={'Buttons.SAVE'}
+            titleStyle={
+              !disabledButton ? styles.buttonText : styles.buttonDisableText
+            }
+          />
+        </View>
+      )}
     </CommonSafeAreaView>
   );
 };

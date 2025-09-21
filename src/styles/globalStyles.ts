@@ -286,8 +286,8 @@ const globalStyles = StyleSheet.create({
     padding: Spacing.medium4,
   },
   cardBorder: {
-    borderWidth: BorderWidth.extraSmall03,
-    borderColor: Color.aquaMarine1,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.textLight,
     overflow: Overflow.HIDDEN,
     padding: BorderWidth.extraSmall03,
   },
@@ -335,15 +335,43 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     toastContainer: {
       position: Position.absolute,
-      top: windowHeight * PointValue.point1,
+      top: Spacing.xLarge2,
       left: Spacing.large2,
       right: Spacing.large2,
       padding: Spacing.medium4,
       borderRadius: BorderRadius.small4,
       zIndex: zIndex.zIndex1000,
       elevation: CountInt.count4,
-      backgroundColor: theme.colors.toastBackground,
-      borderColor: theme?.dark ? Color.greyDark : Color.textLight,
+      borderWidth: BorderWidth.small1,
+    },
+    
+    // Success/Warning/Info Toast Styles
+    toastContainerSuccess: {
+      position: Position.absolute,
+      top: Spacing.xLarge2,
+      left: Spacing.large2,
+      right: Spacing.large2,
+      padding: Spacing.medium4,
+      borderRadius: BorderRadius.small4,
+      zIndex: zIndex.zIndex1000,
+      elevation: CountInt.count4,
+      backgroundColor: theme.colors.courtCardBG,
+      borderColor: theme.colors.borderLine,
+      borderWidth: BorderWidth.small1,
+    },
+    
+    // Error Toast Styles
+    toastContainerError: {
+      position: Position.absolute,
+      top: Spacing.xLarge2,
+      left: Spacing.large2,
+      right: Spacing.large2,
+      padding: Spacing.medium4,
+      borderRadius: BorderRadius.small4,
+      zIndex: zIndex.zIndex1000,
+      elevation: CountInt.count4,
+      backgroundColor: Color.red,
+      borderColor: Color.red,
       borderWidth: BorderWidth.small1,
     },
     toastTitleWrapper: {
@@ -355,20 +383,49 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     toastMessage: {
       marginTop: Spacing.small2,
+      color: theme.colors.buttonTitle,
     },
+    
+    // Success Toast Message
+    toastMessageSuccess: {
+      marginTop: Spacing.small2,
+      color: theme.colors.contactListText,
+    },
+    
+    // Error Toast Message
+    toastMessageError: {
+      marginTop: Spacing.small2,
+      color: Color.white,
+    },
+    // Base toast title style
     toastTitle: {
       fontFamily: Fonts.workSansMedium,
       fontWeight: FontWeight.medium,
+      color: theme.colors.buttonTitle,
+    },
+    
+    // Success Toast Title
+    toastTitleSuccess: {
+      fontFamily: Fonts.workSansMedium,
+      fontWeight: FontWeight.medium,
+      color: Color.black,
+    },
+    
+    // Error Toast Title
+    toastTitleError: {
+      fontFamily: Fonts.workSansMedium,
+      fontWeight: FontWeight.medium,
+      color: Color.white,
     },
     modalBackdrop: {
       flex: Flex.flex1,
-      backgroundColor: theme.colors.popupBgColor,
+      backgroundColor: Color.rgbaBlack,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
     },
     modalContainer: {
       width: Percentages.percent85,
-      backgroundColor: theme.colors.textInActive,
+      backgroundColor: theme.colors.background,
       borderRadius: BorderRadius.medium4,
       padding: Spacing.large3,
     },
@@ -387,7 +444,7 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       left: Spacing.xxSmall,
       bottom: Spacing.xxSmall,
       right: Spacing.xxSmall,
-      backgroundColor: theme.colors.duprRatingBackground,
+      backgroundColor: Color.blurBackground,
     },
   });
 
@@ -638,10 +695,9 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: HOME_CARD_FULL_WIDTH,
     },
     cardBorder: {
-      borderWidth: BorderWidth.extraSmall03,
-      borderColor: Color.aquaMarine1,
+      borderWidth: BorderWidth.small1,
+      borderColor: theme.colors.borderLine,
       overflow: Overflow.HIDDEN,
-      padding: BorderWidth.extraSmall03,
     },
     bgBlack: {
       backgroundColor: Color.black,

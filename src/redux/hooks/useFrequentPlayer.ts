@@ -24,7 +24,6 @@ const useFrequentFriendList = () => {
     try {
       const isFirstPage = currentPage === CountInt.count1;
       const response = await getFrequentFriendListApi(params);
-      console.log('response', response);
 
       setFrequentFriendData(prevData =>
         isFirstPage

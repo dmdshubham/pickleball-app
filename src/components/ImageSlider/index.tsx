@@ -1,17 +1,19 @@
 import React, { useState, useRef } from 'react';
-import { View, FlatList, Image } from 'react-native';
+import { View, FlatList, Image, TouchableWithoutFeedback } from 'react-native';
 import { styles } from './styles';
 import { ImageSliderProps } from './types';
 import { Fonts, FontSizes, Spacing, windowWidth } from '@constants/common';
 import Text from '@components/Text';
 import { getAssetsFullUrl } from '@utils/commonUtils';
 
-const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
+const ImageSlider: React.FC<ImageSliderProps> = ({ images, onCardPress }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const flatListRef = useRef<FlatList>(null);
 
   const onScroll = (event: any) => {
-    const index = Math.round(event.nativeEvent.contentOffset.x / (windowWidth - Spacing.xLarge3));
+    const index = Math.round(
+      event.nativeEvent.contentOffset.x / (windowWidth - Spacing.xLarge3),
+    );
     setCurrentIndex(index);
   };
 
@@ -25,10 +27,12 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
         showsHorizontalScrollIndicator={false}
         keyExtractor={(_, index) => index.toString()}
         renderItem={({ item }) => (
-          <Image 
-            source={{ uri: getAssetsFullUrl(item) }} 
-            style={styles.image} 
-          />
+          <TouchableWithoutFeedback onPress={onCardPress}>
+            <Image
+              source={{ uri: getAssetsFullUrl(item) }}
+              style={styles.image}
+            />
+          </TouchableWithoutFeedback>
         )}
         onScroll={onScroll}
       />

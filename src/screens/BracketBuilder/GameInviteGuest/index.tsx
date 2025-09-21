@@ -1,0 +1,319 @@
+import { View } from 'react-native';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { createStyles } from './styles';
+import Header from '@components/Header';
+import { navigate } from '@utils/navUtils';
+import Text from '@components/Text';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import {
+  CountInt,
+  Fonts,
+  FontSizes,
+  Height,
+  LoaderSize,
+  Timeout,
+} from '@constants/common';
+import { useEffect, useState } from 'react';
+import InputBox from '@screens/HomeFeed/YourProfile/PersonalDetails/InputBox';
+import { checkValidFieldInvite, regex } from '@utils/commonUtils';
+import globalStyles from '@styles/globalStyles';
+import { CrossIcon } from '@assets/images';
+import InputPhone from '@screens/HomeFeed/YourProfile/PersonalDetails/InputPhone';
+import { CountryCodeListProps } from '@types/common';
+import { t } from 'i18next';
+import { getGetInvitedList } from '../Invite/ManageInvites/hooks/getGetInvitedList';
+import { InviteManuallyParams } from '@apis/Types';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useAuth } from '@redux/hooks/useAuth';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import GameAcceptButton from '@components/BracketBuilder/UI/Game/GameAcceptButton';
+import ModalView from '@components/ModalView';
+import { ANIMATION_TYPE } from '@constants/enum';
+import { setToken } from '@utils/storageUtils';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@redux/store';
+import { setUserToken } from '@redux/reducers/authStackSlice';
+import { guestWithTokenUser } from '@redux/reducers/authRoles';
+import CommonAlertModal from '@components/CommonAlertModal';
+import { GameInviteGuestProps } from './types';
+import { setShowInviteAcceptModal } from '@redux/reducers/bracketsSlice';
+
+const GameInviteGuest = ({
+  isVisible,
+  onRequestClose,
+  inviteGameLinkInfo,
+}: GameInviteGuestProps) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const dispatch = useDispatch<AppDispatch>();
+
+  const { CountryCodeList, fetchCountryCodeList } = useAuth();
+  const { userData, getUserDetailAPI } = useGetUserDetails();
+
+  const [firstName, setFirstName] = useState<string>('');
+  const [lastName, setLastName] = useState<string>('');
+  const [email, setEmail] = useState<string>('');
+  const [phone, setPhone] = useState<string>('');
+  const [selectedCountry, setSelectedCountry] =
+    useState<CountryCodeListProps | null>(null);
+  const [firstNameError, setFirstNameError] = useState('');
+  const [lastNameError, setLastNameError] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [phoneError, setPhoneError] = useState('');
+  const [isCancelInvite, setIsCancelInvite] = useState<boolean>(false);
+
+  useEffect(() => {
+    fetchCountryCodeList();
+  }, []);
+
+  useEffect(() => {
+    if (!CountryCodeList?.length) {
+      return;
+    }
+
+    let isUserCountrySet = false;
+    CountryCodeList?.forEach(code => {
+      if (
+        userData?.phone_country_id === Number(code?.id) &&
+        !isUserCountrySet
+      ) {
+        setSelectedCountry(code);
+        isUserCountrySet = true;
+      }
+    });
+
+    if (!isUserCountrySet) {
+      const locale = Intl.DateTimeFormat().resolvedOptions().locale;
+      const country = locale.split('-')[CountInt.count1];
+      const usaCode = CountryCodeList.find(
+        c => c?.abbreviation_2_digit === country,
+      );
+      if (usaCode) {
+        setSelectedCountry(usaCode);
+      }
+    }
+  }, [CountryCodeList, userData]);
+
+  const { inviteGuest, isLoading: loadingInviteManually } = getGetInvitedList();
+
+  const { pickupGameData } = useGetPickupGameDetails();
+
+  const clearFormData = () => {
+    setFirstName('');
+    setLastName('');
+    setEmail('');
+    setPhone('');
+    setFirstNameError('');
+    setLastNameError('');
+    setEmailError('');
+    setPhoneError('');
+  };
+
+  const handleContinue = () => {
+    const params: InviteManuallyParams = {
+      first_name: firstName?.trim(),
+      last_name: lastName?.trim(),
+      phone: phone?.trim(),
+      phone_country_id: Number(selectedCountry?.id),
+      email: email?.trim(),
+    };
+
+    inviteGuest(params, async userDetails => {
+      onRequestClose();
+      if (userDetails?.token) {
+        await setToken(userDetails?.token ?? null);
+        dispatch(setUserToken(userDetails?.token ?? null));
+        dispatch(guestWithTokenUser());
+        getUserDetailAPI();
+      }
+      setTimeout(() => {
+        clearFormData();
+        dispatch(setShowInviteAcceptModal(true));
+      }, Timeout.timeout1Sec);
+    });
+  };
+
+  const confirmCancelInvite = () => {
+    setIsCancelInvite(false);
+    onRequestClose();
+  };
+
+  return (
+    <ModalView
+      transparent
+      visible={isVisible}
+      animationType={ANIMATION_TYPE.FADE}
+      style={styles.safeAreaStyles}
+      onRequestClose={onRequestClose}>
+      {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
+      <Header
+        title="Labels.scramble.gameInvitation"
+        titleStyle={styles.headerTitleStyle}
+        isShowLeftArrow={false}
+        goBack={() => {}}
+        rightElement={<CrossIcon color={theme.colors.text} />}
+        onPressRightText={onRequestClose}
+      />
+      <KeyboardAwareScrollView style={styles.conatiner}>
+        <View style={styles.parentContainerStyle}>
+          <Text
+            content={t('Labels.brackets.youAreInvitedByGuest', {
+              gameName: pickupGameData?.pickup_game?.name || '',
+              gameLocation:
+                pickupGameData?.pickup_game?.location_description || '',
+            })}
+            fontFamily={Fonts.interRegular}
+            fontSize={FontSizes.fontSmall4}
+            lineHeight={Height.height20}
+            style={[styles.eventNametext, styles.marginBottomSmall]}
+            links={[
+              {
+                text: pickupGameData?.pickup_game?.name || '',
+                onPress: () => {},
+                style: {
+                  fontFamily: Fonts.workSansMedium,
+                  fontSize: FontSizes.fontSmall4,
+                },
+              },
+              {
+                text: pickupGameData?.pickup_game?.location_description || '',
+                onPress: () => {},
+                style: {
+                  fontFamily: Fonts.workSansMedium,
+                  fontSize: FontSizes.fontSmall4,
+                },
+              },
+            ]}
+          />
+
+          <Text
+            content={t('Labels.brackets.theOrganizerIs', {
+              organizerName:
+                pickupGameData?.organizer?.organizer_first_name +
+                ' ' +
+                pickupGameData?.organizer?.organizer_last_name,
+            })}
+            fontFamily={Fonts.interRegular}
+            fontSize={FontSizes.fontSmall4}
+            lineHeight={Height.height20}
+            links={[
+              {
+                text:
+                  pickupGameData?.organizer?.organizer_first_name +
+                  ' ' +
+                  pickupGameData?.organizer?.organizer_last_name,
+                onPress: () => {},
+                style: {
+                  fontFamily: Fonts.workSansMedium,
+                  fontSize: FontSizes.fontSmall4,
+                },
+              },
+            ]}
+          />
+          <View style={globalStyles.marginBottom18} />
+          <InputBox
+            value={firstName?.replace(regex.removeSpaces, '')}
+            onChangeText={text => {
+              setFirstNameError('');
+              setFirstName(text);
+            }}
+            placeholder={'Placeholders.ENTER_FIRST_NAME'}
+            label={t('Labels.onboarding.firstName') + '*'}
+            maxLength={CountInt.count20}
+            error={firstNameError}
+          />
+          <View style={globalStyles.marginBottom8} />
+          <InputBox
+            value={lastName?.replace(regex.removeSpaces, '')}
+            onChangeText={text => {
+              setLastNameError('');
+              setLastName(text);
+            }}
+            placeholder={'Placeholders.ENTER_LAST_NAME_FORM'}
+            label={t('Labels.onboarding.lastName') + '*'}
+            maxLength={CountInt.count20}
+            error={lastNameError}
+          />
+          <View style={styles.inputContainerStyle}>
+            <Text
+              content={'Labels.scramble.sendInviteGuestDesc'}
+              style={styles.sectionBlockTitleText}
+            />
+            <InputBox
+              value={email}
+              onChangeText={text => {
+                setEmailError('');
+                setEmail(text);
+              }}
+              placeholder={'Placeholders.ENTER_EMAIL'}
+              label={t('Labels.common.Email') + '*'}
+              error={emailError}
+            />
+            <View style={globalStyles.marginBottom8} />
+            <Text
+              content={t('Placeholders.PHONE_NUMBER') + '*'}
+              style={globalStyles.header2}
+            />
+            <InputPhone
+              selectedCountry={selectedCountry}
+              phoneNumberVal={phone}
+              setPhoneNumberVal={text => {
+                setPhoneError('');
+                setPhone(text);
+              }}
+              setSelectedCountry={setSelectedCountry}
+              error={phoneError}
+            />
+          </View>
+        </View>
+      </KeyboardAwareScrollView>
+      <GameAcceptButton
+        onBackPress={() => setIsCancelInvite(true)}
+        acceptTitle={'Buttons.SAVE'}
+        cancelTitle={'Buttons.CANCEL'}
+        customStyle={styles.buttonContainer}
+        acceptButtonStyle={styles.acceptButtonContainer}
+        acceptButtonTitleStyle={styles.cancelText}
+        cancelButtonStyle={styles.cancelButtonContainer}
+        cancelButtonTitleStyle={styles.acceptText}
+        handleInviteFriend={() =>
+          checkValidFieldInvite({
+            firstName,
+            lastName,
+            email,
+            phone,
+            setFirstNameError,
+            setLastNameError,
+            setEmailError,
+            setPhoneError,
+            handleContinue,
+          })
+        }
+      />
+      <ActivityIndicatorComponent
+        size={LoaderSize.Large}
+        color={theme.colors.primary}
+        visible={loadingInviteManually}
+      />
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={isCancelInvite}
+        setSheetVisible={setIsCancelInvite}
+        onPressFilledButton={confirmCancelInvite}
+        onPressTransparentButton={() => setIsCancelInvite(false)}
+        content="Labels.gameInvite.cancelGuestGameRequest"
+        children={
+          <Text
+            content="Labels.gameInvite.lostGameRequest"
+            style={styles.subContentStyle}
+          />
+        }
+        transparentButtonTitle="Buttons.NO"
+        filledButtonTitle="Buttons.CONFIRM"
+      />
+    </ModalView>
+  );
+};
+
+export default GameInviteGuest;

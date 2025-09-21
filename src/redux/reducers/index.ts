@@ -103,6 +103,12 @@ import getInvitePlayerAndGroupSlice from '@screens/BracketBuilder/Invite/reducer
 import intiveTier1Slice from '@screens/BracketBuilder/GameTier/reducers/intiveTierSlice';
 import getFrequentFriendListSlice from '@screens/BracketBuilder/Invite/reducers/getFrequentFriendList';
 import generateMyProfileLinkSlice from '@screens/UserProfile/reducers/generateMyProfileLinkSlice';
+import saveNotificationSlice from '@screens/Notifications/reducers/saveNotificationSlice';
+import deleteNotificationSlice from '@screens/Notifications/reducers/deleteNotificationSlice';
+import readNotificationSlice from '@screens/Notifications/reducers/readNotificationSlice';
+import getUnreadNotificationSlice from '@screens/Notifications/reducers/getUnreadNotificationSlice';
+import deleteAllNotificationSlice from '@screens/Notifications/reducers/deleteAllNotificationSlice';
+import readAllNotificationSlice from '@screens/Notifications/reducers/readAllNotificationSlice';
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
@@ -207,6 +213,12 @@ const appReducer = combineReducers({
   intiveTier1Slice: intiveTier1Slice,
   getFrequentFriendListSlice: getFrequentFriendListSlice,
   myProfileLink: generateMyProfileLinkSlice,
+  saveNotificationSlice: saveNotificationSlice,
+  deleteNotificationSlice: deleteNotificationSlice,
+  readNotificationSlice: readNotificationSlice,
+  getUnreadNotificationSlice: getUnreadNotificationSlice,
+  deleteAllNotificationSlice: deleteAllNotificationSlice,
+  readAllNotificationSlice: readAllNotificationSlice,
 });
 
 const rootReducer = (state, action) => {

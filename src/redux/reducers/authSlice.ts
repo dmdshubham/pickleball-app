@@ -10,30 +10,20 @@ import {
 import { LoginEndpointParams } from '@apis/Types';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { CountryCodeListProps } from '@types/common';
 
 interface AuthSliceInterface {
   loading: boolean;
   authData: null;
   error: string | undefined | null;
-  CountryCodeList: {
-    abbreviation: string;
-    id: string;
-    international_country_calling_code: string;
-    title: string;
-    state_title: string;
-    zip_code_title: string;
-    system_text_number_id: string;
-    abbreviation_2_digit: string;
-    display_order: string;
-    is_enabled: boolean;
-    region_type: string;
-  }[];
+  CountryCodeList: CountryCodeListProps[];
 }
 
 const AuthSliceInitialState: AuthSliceInterface = {
   loading: false,
   authData: null,
   error: null,
+  status: null,
   CountryCodeList: [],
 };
 
@@ -135,14 +125,17 @@ const authSlice = createSlice({
       .addCase(loginUser.pending, state => {
         state.loading = true;
         state.error = null;
+        state.status = null;
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.loading = false;
         authSlice.caseReducers.setAuthData(state, action);
+        state.status = null;
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
+        state.status = action?.payload?.status;
       });
     builder
       .addCase(getCoutryCodeList.pending, state => {

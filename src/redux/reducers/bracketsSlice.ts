@@ -56,6 +56,17 @@ export interface BracketInitialStateProps {
   error: string | undefined | null;
   activeMatchPoolIndex: number;
   recordGameMatchList: RecordResultMatchListPropsTypes | null;
+  showInviteAcceptModal: boolean;
+  showGuestInviteModal?: boolean;
+  inviteGameLinkInfo: {
+    gameId: string;
+    gameDayId: string;
+    inviteBy: string;
+    inviterName: string;
+    isGameDayInvite: boolean;
+    gameStartTime: string;
+  } | null;
+  inviteLinkIndicator: boolean;
 }
 
 const bracketInitialState: BracketInitialStateProps = {
@@ -63,6 +74,17 @@ const bracketInitialState: BracketInitialStateProps = {
   error: null,
   activeMatchPoolIndex: 0,
   recordGameMatchList: null,
+  showInviteAcceptModal: false,
+  showGuestInviteModal: false,
+  inviteGameLinkInfo: {
+    gameDayId: '',
+    gameId: '',
+    inviteBy: '',
+    inviterName: '',
+    isGameDayInvite: true,
+    gameStartTime: '',
+  },
+  inviteLinkIndicator: false,
 };
 
 export const postCreateMatchFromPools = createAsyncThunk(
@@ -597,6 +619,18 @@ const bracketsSlice = createSlice({
     setActiveMatchPoolIndex: (state, action) => {
       state.activeMatchPoolIndex = action.payload;
     },
+    setShowInviteAcceptModal: (state, action) => {
+      state.showInviteAcceptModal = action.payload;
+    },
+    setShowGuestInviteModal: (state, action) => {
+      state.showGuestInviteModal = action.payload;
+    },
+    setInvitedGameInfo: (state, action) => {
+      state.inviteGameLinkInfo = action.payload;
+    },
+    setShowInviteLinkIndicator: (state, action) => {
+      state.inviteLinkIndicator = action.payload;
+    },
   },
   extraReducers: builder => {
     builder.addCase(fetchRecordResultList.pending, state => {
@@ -613,5 +647,11 @@ const bracketsSlice = createSlice({
     });
   },
 });
-export const { setActiveMatchPoolIndex } = bracketsSlice.actions;
+export const {
+  setActiveMatchPoolIndex,
+  setShowInviteAcceptModal,
+  setInvitedGameInfo,
+  setShowGuestInviteModal,
+  setShowInviteLinkIndicator
+} = bracketsSlice.actions;
 export default bracketsSlice.reducer;

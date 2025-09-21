@@ -120,6 +120,12 @@ export enum Color {
   greenPrimary = '#17B26A',
   transparentBG = '#1C13334D',
   lightPink = '#EE46BC',
+  lightGreen = '#DAEAE3',
+  lightRed = '#F5DDDA',
+  gameStatusRed = '#D92D20',
+  gameStatusOrange = '#EF6820',
+  blurBackground = 'rgba(28, 19, 51, 0.30)',
+  subGray = '#535862',
 }
 
 export enum POSITION {
@@ -280,6 +286,7 @@ export enum Dimension {
   dimension125 = 125,
   dimension129 = 129,
   dimension140 = 140,
+  dimension145 = 145,
   dimension164 = 164,
   dimension194 = 194,
   dimension200 = 200,
@@ -307,6 +314,7 @@ export enum IconSize {
   xlarge1 = 32,
   iconSize36 = 36,
   iconSize40 = 40,
+  iconSize48 = 48,
 }
 
 export enum FlexDirection {
@@ -537,11 +545,13 @@ export enum Width {
   width40 = 40,
   width48 = 48,
   width50 = 50,
+  width55 = 55,
   width60 = 60,
   width76 = 76,
   width77 = 77,
   width80 = 80,
   width87 = 87,
+  width106 = 106,
   width120 = 120,
   width180 = 180,
 }
@@ -603,6 +613,7 @@ export enum Percentages {
   percent35 = '35%',
   percent27 = '27%',
   percent38 = '38%',
+  percent98 = '98%',
 }
 
 export enum Keys {
@@ -664,7 +675,9 @@ export enum StepsUI {
   enterCode = 'enterCode',
 }
 export const YourHandle = 'yourhandle'; // Temporary handle, when no nickname
-
+export const DeletedAccountDate = {
+  date_removed: '',
+};
 export enum SliceNames {
   authRoles = 'authRoles',
   authStack = 'authStack',
@@ -742,6 +755,8 @@ export enum SliceNames {
   stateAndCountry = 'stateAndCountry',
   friendList = 'friendList',
   invitedList = 'invitedList',
+  inviteManually = 'inviteManually',
+  inviteGuest = 'inviteGuest',
   tierGroupList = 'tierGroupList',
   pendingInviteList = 'pendingInviteList',
   pendingRequestList = 'pendingRequestList',
@@ -774,6 +789,12 @@ export enum SliceNames {
   getFrequentFriendList = 'getFrequentFriendList',
   manualFriendInviteLink = 'manualFriendInviteLink',
   generateMyProfileLink = 'generateMyProfileLink',
+  saveNotification = 'saveNotification',
+  deleteNotification = 'deleteNotification',
+  readNotification = 'readNotification',
+  getUnreadNotification = 'getUnreadNotification',
+  readAllNotification = 'readAllNotification',
+  deleteAllNotification = 'deleteAllNotification',
 }
 
 export enum GameType {
@@ -925,6 +946,7 @@ export enum ChatEnum {
   mute = 'mute',
   unmute = 'unmute',
   default = 'default',
+  file = 'file',
 }
 
 export enum LoaderSize {
@@ -987,7 +1009,9 @@ export const CountInt = {
   count25: 25,
   count28: 28,
   count48: 48,
+  count50: 50,
   count60: 60,
+  count80: 80,
   count91: 91,
   count100: 100,
   count133: 133,
@@ -995,6 +1019,7 @@ export const CountInt = {
   count200: 200,
   count999: 999,
   count20: 20,
+  count99: 99,
 };
 
 export const CountString = {
@@ -1006,6 +1031,7 @@ export const CountString = {
   count5: '5',
   count6: '6',
   count24: '24',
+  count72: '72',
 };
 
 export const OpenEmailLink = {
@@ -1034,12 +1060,15 @@ export const Timeout = {
 };
 
 export const PointValue = {
+  point05: 0.05,
   point1: 0.1,
   point2: 0.2,
   point3: 0.3,
+  point4: 0.4,
   point5: 0.5,
   point8: 0.8,
   point9: 0.9,
+  point2_5: 2.5,
   point11_5: 11.5,
 };
 export enum UnitOfTime {
@@ -1067,6 +1096,7 @@ export const Radius = {
   radius4: 4,
   radius5: 5,
   radius10: 10,
+  radius15: 15,
   radius20: 20,
   radius30: 30,
 };
@@ -1117,6 +1147,7 @@ export enum ToastEnumType {
   warning = 'warning',
   modal = 'modal',
   notice = 'notice',
+  empty = 'empty',
 }
 
 export const HitSlop = {
@@ -1198,7 +1229,7 @@ export const NotificationEvents = {
 };
 
 export const ErrorProfileAccess =
-  'This profile you are trying to view has requested to not be seen';
+  'this profile you are trying to view has requested to not be seen';
 export const RecordNotFound = 'record not found';
 
 export const AdFullWidthWithPadding = windowWidth - 2 * Spacing.medium4;

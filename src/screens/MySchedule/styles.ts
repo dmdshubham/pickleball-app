@@ -46,6 +46,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     contentContainerStyle: {
       paddingBottom: Spacing.xxxxLarge3,
-      flex: Flex.flex1,
+      flexGrow: Flex.flex1,
     },
   });

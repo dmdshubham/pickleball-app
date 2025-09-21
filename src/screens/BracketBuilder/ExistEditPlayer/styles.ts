@@ -38,7 +38,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.space_between,
       paddingHorizontal: Spacing.large3,
       paddingTop: Spacing.large3,
-      paddingBottom: Spacing.large3,
+      paddingBottom: Spacing.medium1,
       backgroundColor: theme.colors.background,
     },
     buttonText: {
@@ -84,7 +84,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     placeholderStyle: {
       fontSize: FontSizes.fontMedium1,
-      fontFamily: Fonts.interRegular,
+      fontFamily: Fonts.workSansRegular,
     },
     separatorView: {
       height: Height.height1,

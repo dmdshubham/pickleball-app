@@ -299,6 +299,9 @@ export const checkValidField = ({
   selfRatingVal,
   setselfRatingError,
   updateUserDetails,
+  address1,
+  setAddress1Error,
+  age,
 }: ValidationProps) => {
   const completeAllFields = () => {
     ShowGlobalToast(
@@ -392,7 +395,13 @@ export const checkValidField = ({
       selfRatingVal?.trim() === '',
       setselfRatingError,
       'InputFieldError.EMPTY_SELF_RATING',
-    )
+    ) ||
+    checkField(
+      address1.trim() === '',
+      setAddress1Error,
+      'InputFieldError.EMPTY_ADDRESS1_ERROR',
+    ) ||
+    checkField(age < 17, setBirthdateError, 'Labels.common.ageValidation')
   ) {
     return;
   }
@@ -491,7 +500,8 @@ export const timeAgo = (dateString: string) => {
   }
 };
 
-export function timeAgoShort(minutes: number) {
+export function timeAgoShort(seconds: number) {
+  const minutes = Math.floor(seconds / 60);
   if (minutes < 1) {
     return 'just now';
   }
@@ -499,9 +509,11 @@ export function timeAgoShort(minutes: number) {
     return `${minutes}m`;
   }
   if (minutes < 1440) {
+    // 60*24
     return `${Math.floor(minutes / 60)}h`;
   }
   if (minutes < 10080) {
+    // 60*24*7
     return `${Math.floor(minutes / 1440)}d`;
   }
   if (minutes < 43800) {
@@ -1176,6 +1188,15 @@ export const getUserAddress = (userData: any) => {
   return completeAddress;
 };
 
+export const getUserCountyAddress = (userData: any) => {
+  if (!userData) {
+    return '';
+  }
+  const { city = '', state = '', country = '' } = userData;
+  const parts = [city, state, country].filter(Boolean);
+  return parts.join(', ');
+};
+
 export const getTimeWithCurrentTimeZone = (timeUtc: string) => {
   return moment(timeUtc)
     .tz(moment.tz.guess())
@@ -1380,6 +1401,21 @@ export const isDateFuture = (date: string) => {
   }
 };
 
+export const isDateWithin3Months = (date: string) => {
+  const selectedDate = new Date(date);
+  const today = new Date();
+  const threeMonthsLater = new Date();
+
+  // Reset time to midnight UTC
+  selectedDate.setUTCHours(0, 0, 0, 0);
+  today.setUTCHours(0, 0, 0, 0);
+  threeMonthsLater.setMonth(today.getUTCMonth() + 3);
+  threeMonthsLater.setUTCHours(0, 0, 0, 0);
+
+  return selectedDate >= today && selectedDate <= threeMonthsLater;
+};
+
+
 export const convertUTCtoTimezone = (timezone: any, time: string) => {
   const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
   const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} | ${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
@@ -1414,4 +1450,98 @@ export const calculateAdHeight = (dimension: {
   width: number;
 }) => {
   return dimension.height * (AdFullWidthWithPadding / dimension.width);
+};
+
+export const checkValidFieldInvite = ({
+  firstName = '',
+  lastName = '',
+  phone = '',
+  email = '',
+  setFirstNameError = () => {},
+  setLastNameError = () => {},
+  setPhoneError = () => {},
+  setEmailError = () => {},
+  handleContinue = () => {},
+}: {
+  firstName?: string;
+  lastName?: string;
+  phone?: string;
+  email?: string;
+  setFirstNameError?: (error: string) => void;
+  setLastNameError?: (error: string) => void;
+  setPhoneError?: (error: string) => void;
+  setEmailError?: (error: string) => void;
+  handleContinue?: () => void;
+}) => {
+  const completeAllFields = () => {
+    ShowGlobalToast(
+      'InputFieldError.ENTER_ALL_REQUIRED_FIELDS',
+      ToastEnumType.error,
+      TimeInSeconds.TIME_1000,
+      ToastEnumType.modal,
+    );
+  };
+
+  if (firstName?.trim() === '') {
+    setFirstNameError('InputFieldError.EMPTY_FIRST_NAME');
+    completeAllFields();
+    return;
+  }
+
+  if (firstName?.length < CountInt.count3) {
+    setFirstNameError('InputFieldError.VALID_FIRST_NAME');
+    completeAllFields();
+    return;
+  }
+
+  if (lastName?.trim() === '') {
+    setLastNameError('InputFieldError.EMPTY_LAST_NAME');
+    completeAllFields();
+    return;
+  }
+
+  if (lastName?.length < CountInt.count3) {
+    setLastNameError('InputFieldError.VALID_LAST_NAME');
+    completeAllFields();
+    return;
+  }
+
+  if ((!phone || phone.trim() === '') && (!email || email.trim() === '')) {
+    ShowGlobalToast(
+      'InputFieldError.PHONE_OR_EMAIL_REQUIRED',
+      ToastEnumType.error,
+      TimeInSeconds.TIME_1000,
+      ToastEnumType.modal,
+    );
+    return;
+  }
+
+  if (email?.trim()) {
+    if (!isEmailValid(email)) {
+      setEmailError('InputFieldError.VALID_EMAIL');
+      completeAllFields();
+      return;
+    }
+  }
+
+  if (phone?.trim()) {
+    if (phone.length < CountInt.count6) {
+      setPhoneError('InputFieldError.VALID_PHONE_ERROR');
+      completeAllFields();
+      return;
+    }
+  }
+
+  handleContinue();
+};
+
+export const areArraysEqual = (arr1, arr2) => {
+  if (arr1.length !== arr2.length) {
+    return false;
+  }
+
+  const sorted1 = [...arr1].sort();
+  const sorted2 = [...arr2].sort();
+
+  return sorted1.every((value, index) => value === sorted2[index]);
 };

@@ -12,6 +12,11 @@ import { createStyle } from './styles';
 import ComingSoonModal from '@components/ComingSoonModal';
 import { CountInt } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { useDispatch } from 'react-redux';
+import {
+  setGameFormatId,
+  setGameTitleName,
+} from '@redux/reducers/gameRequestSlice';
 
 type SelectFormatRoutProps = RouteProp<RootStackParamList, 'SelectFormat'>;
 
@@ -22,6 +27,8 @@ const SelectFormat = () => {
   const { pickupGameOption, listFormatData, gameId, gameDayId } = route.params;
   const [showComingSoonModal, setShowComingSoonModal] =
     useState<boolean>(false);
+
+  const dispatch = useDispatch();
 
   const _handleCreateAndPlay = (val: string, id: number | string) => {
     switch (val) {
@@ -63,6 +70,8 @@ const SelectFormat = () => {
     }
   };
   const _handleRecordGameOptions = (val: string, formatId: number) => {
+    dispatch(setGameFormatId(formatId));
+    dispatch(setGameTitleName(val));
     navigate(screens.RECORD_GAME_SCREEN, {
       titleName: val,
       gameFormatId: formatId,

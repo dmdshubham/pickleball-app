@@ -7,7 +7,14 @@ import { handleError, requestMethod } from '@apis/Utils/utils';
 import { API_ERROR_RESPONSE, API_RESPONSE } from '@constants/apiResponse';
 import { ErrorKey, RequestMethodsEnum } from '@enums/ENUM';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { CountInt, TimeInSeconds, ToastEnumType } from '@constants/common';
+import {
+  CountInt,
+  DeletedAccountDate,
+  TimeInSeconds,
+  Timeout,
+  ToastEnumType,
+} from '@constants/common';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 export type RequestFunction = (
   url: string,
   data?: any,
@@ -53,35 +60,75 @@ const handleRequest = async (
       return { data: null } as AxiosResponse<any, any>;
     }
     count += CountInt.count1;
-    if (apiError === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
-      count == CountInt.count1
+    if (error?.response?.data?.date_removed) {
+      DeletedAccountDate.date_removed = error?.response?.data?.date_removed;
+    } else if (apiError === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
+      count === CountInt.count1
         ? ShowGlobalToast(
             errorMessage.INCORRECT_PASSWORD,
             ToastEnumType.error,
             TimeInSeconds.TIME_1000,
             ToastEnumType.modal,
+            false,
+            () => {
+              count = CountInt.count0;
+            }
           )
         : null;
     } else if (error?.error === ErrorKey.INVALID_INPUT) {
-      count == CountInt.count1
+      count === CountInt.count1
         ? ShowGlobalToast(
             API_ERROR_RESPONSE.INVALID_INPUT_MESSAGE,
             ToastEnumType.error,
             TimeInSeconds.TIME_1000,
             ToastEnumType.modal,
+            false,
+            () => {
+              count = CountInt.count0;
+            },
+          )
+        : null;
+    } else if (
+      error?.config?.url?.includes(API_ERROR_RESPONSE.GET_GAME_DETAILS_ERROR) ||
+      error?.config?.url?.includes(API_ERROR_RESPONSE.PROFILE)
+    ) {
+      count === CountInt.count1
+        ? ShowGlobalToast(
+            apiError,
+            ToastEnumType.error,
+            TimeInSeconds.TIME_1000,
+            ToastEnumType.modal,
+            true,
+            () => {
+              count = CountInt.count0;
+            },
           )
         : null;
     } else if (apiError) {
-      count == CountInt.count1
-        ? setTimeout(() => {
-            ShowGlobalToast(
-              apiError,
-              ToastEnumType.error,
-              TimeInSeconds.TIME_1000,
-              ToastEnumType.modal,
-            );
-          }, 500)
-        : null;
+      let toastErrorMesssage = apiError;
+      if (apiError === API_ERROR_RESPONSE.TOKEN_REQUIRED) {
+        toastErrorMesssage = API_ERROR_RESPONSE.PLEASE_LOGIN;
+        count === CountInt.count1
+          ? setTimeout(() => {
+              ShowGlobalSignUpModal();
+            }, Timeout.timeout100)
+          : null;
+      } else {
+        count === CountInt.count1
+          ? setTimeout(() => {
+              ShowGlobalToast(
+                toastErrorMesssage,
+                ToastEnumType.error,
+                TimeInSeconds.TIME_1000,
+                ToastEnumType.modal,
+                true,
+                () => {
+                  count = CountInt.count0;
+                }
+              );
+            }, Timeout.timeout100)
+          : null;
+      }
     } else {
       count === CountInt.count1 ? handleError(error) : null;
     }

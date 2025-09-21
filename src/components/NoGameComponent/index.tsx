@@ -1,6 +1,5 @@
 import {
   ButtonRole,
-  Color,
   CountInt,
   Fonts,
   FontSizes,
@@ -16,6 +15,8 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import Button from '@components/Button';
 import { navigate } from '@utils/navUtils';
 import { SCRAMBLE_BASIC_INFO } from '@constants/screens';
+import { isGuestUser } from '@utils/authRoles';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 const NoGameComponent = ({
   noDataText,
@@ -26,8 +27,13 @@ const NoGameComponent = ({
 }) => {
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
+  const isGuestLogin = isGuestUser();
 
   const createNewGame = () => {
+    if (isGuestLogin) {
+      ShowGlobalSignUpModal();
+      return;
+    }
     navigate(SCRAMBLE_BASIC_INFO, {
       isEdit: false,
       gameFormatId: '',

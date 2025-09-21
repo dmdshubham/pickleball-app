@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native';
 
-import { CHAT_USER_DEFAULT_PIC, CrossIcon, Search } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import {
   ButtonRole,
@@ -15,6 +15,7 @@ import {
   CountInt,
   Dimension,
   Length,
+  Opacity,
   Percentages,
   PointValue,
   Spacing,
@@ -37,7 +38,12 @@ import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
+import {
+  areArraysEqual,
+  fixUserDuprRating,
+  getUserAddress,
+  rh,
+} from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { t } from 'i18next';
 import { useDispatch } from 'react-redux';
@@ -49,6 +55,7 @@ import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import InviteSearchBar from '../components/InviteSearchBar';
 
 const InviteFriends: React.FC<InviteProps> = ({
   gameId,
@@ -64,6 +71,7 @@ const InviteFriends: React.FC<InviteProps> = ({
   const [invitedFriendData, setInvitedFriendData] = useState({});
   const dispatch = useDispatch();
   const [rerenderFlag, setRerenderFlag] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(true);
 
   const { theme } = useTheme();
   const friendListStyles = createStyles(theme);
@@ -95,8 +103,10 @@ const InviteFriends: React.FC<InviteProps> = ({
         member_ids: [...new Set([...selectedFriends])],
         gameId: gameId,
       };
+      setSearchText('');
       dispatch(inviteMembers(params));
     } else {
+      setSearchText('');
       ShowGlobalToast(
         'Labels.brackets.selectPlayer',
         ToastEnumType.info,
@@ -206,6 +216,14 @@ const InviteFriends: React.FC<InviteProps> = ({
     });
   };
 
+  useEffect(() => {
+    if (areArraysEqual(data?.member_ids, selectedFriends)) {
+      setIsDisabled(true);
+    } else {
+      setIsDisabled(false);
+    }
+  }, [data?.member_ids, selectedFriends]);
+
   const handleCheckBoxToggle = (uuid: string) => {
     setIsChanged(true);
     setSelectedFriends(
@@ -234,7 +252,10 @@ const InviteFriends: React.FC<InviteProps> = ({
         ratingSkinnySingles={fixUserDuprRating(item?.rating_skinny_singles)}
         checked={isChecked}
         disabled={!!item?.is_invited}
-        onToggle={() => handleCheckBoxToggle(item.uuid)}
+        onToggle={() => {
+          Keyboard?.dismiss();
+          handleCheckBoxToggle(item.uuid);
+        }}
         onPress={() => {
           Keyboard.dismiss();
           navigate(USER_PROFILE, { userId: item.uuid });
@@ -249,26 +270,12 @@ const InviteFriends: React.FC<InviteProps> = ({
           <ActivityIndicatorComponent visible={loading || playerIdLoading} />
         ))}
       <View style={playerSearchModalStyles.safeAreaStyles}>
-        <View style={friendListStyles.searchContainer}>
-          <View style={playerSearchModalStyles.inputContainer}>
-            <TextInput
-              allowFontScaling={false}
-              onChangeText={onChangeText}
-              value={searchText}
-              placeholder={`${t('Labels.brackets.searchName')}`}
-              placeholderTextColor={Color.aquaMarine1}
-              style={playerSearchModalStyles.searchInput}
-              autoFocus={false}
-            />
-          </View>
-          {searchText?.length > Length.length0 ? (
-            <TouchableOpacity onPress={() => setSearchText('')}>
-              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-            </TouchableOpacity>
-          ) : (
-            <Search />
-          )}
-        </View>
+        <InviteSearchBar
+          searchText={searchText}
+          onChangeText={onChangeText}
+          onClearSearch={() => setSearchText('')}
+          placeholder={`${t('Labels.brackets.searchName')}`}
+        />
         <View style={playerSearchModalStyles.friendsContainer}>
           <FlatList
             data={filteredList}
@@ -287,6 +294,9 @@ const InviteFriends: React.FC<InviteProps> = ({
                 />
               )
             }
+            ItemSeparatorComponent={() => (
+              <View style={playerSearchModalStyles.separator} />
+            )}
             onEndReachedThreshold={PointValue.point5}
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}
@@ -300,9 +310,13 @@ const InviteFriends: React.FC<InviteProps> = ({
         <Button
           width={Percentages.hundred}
           title={Buttons.SAVE}
-          style={friendListStyles.continueButton}
+          style={[
+            { height: rh(Spacing.large2) },
+            isDisabled && { opacity: Opacity.opacity5 },
+          ]}
           role={ButtonRole.primary}
           onPress={() => saveInvitePlayer()}
+          disabled={isDisabled}
           titleStyle={friendListStyles.textColor}
         />
       </View>

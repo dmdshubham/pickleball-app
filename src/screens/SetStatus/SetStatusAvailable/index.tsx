@@ -90,6 +90,7 @@ const SetStatusAvailable = ({
       </KeyboardAvoidingView>
       <View style={styles.bottomSpace}>
         <OnboardingFooter
+          style={styles.bottom34}
           nextTitle={Buttons.SAVE}
           backTitle={
             currentStep === CourtAndTimeListType.COURTS

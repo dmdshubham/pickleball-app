@@ -55,7 +55,6 @@ import {
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useFollowUser from '@redux/hooks/useFollowUser';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useBlockUser from '../UserProfile/hooks/useBlockUser';
 import useUnblockUser from '../UserProfile/hooks/useUnblockUser';
 import { useDispatch, useSelector } from 'react-redux';
@@ -90,6 +89,9 @@ import { commonStyles } from '@styles/globalStyles';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
 import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { isGuestUser } from '@utils/authRoles';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 const UserProfileOther = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -126,7 +128,7 @@ const UserProfileOther = ({}) => {
   const [declineFriendId, setDeclineFriendId] = useState<string | null>(null);
   const [shareModal, setShareModal] = useState<boolean>(false);
   const [isDuprConnected, setIsDuprConnected] = useState<boolean>(true);
-  const { triggerPaywall } = usePaywall();
+  const { triggerPaywall, isSubscribed } = usePaywall();
   const [isOpenProfilePic, setIsOpenProfilePic] = useState(false);
   const [openAlreadyMuteModal, setOpenAlreadyMuteModal] = useState(false);
   const [openMuteModal, setOpenMuteModal] = useState(false);
@@ -134,6 +136,7 @@ const UserProfileOther = ({}) => {
   const [isMute, setIsMute] = useState(false);
   const [userStatus, setUserStatus] = useState<string>('');
   const { generateTinyUrl, shareUrl } = useTinyUrl();
+  const isGuestLogin = isGuestUser();
 
   const loggedinUserData = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
@@ -230,6 +233,10 @@ const UserProfileOther = ({}) => {
   };
 
   const onClickMessage = async () => {
+    if (isGuestLogin) {
+      ShowGlobalSignUpModal();
+      return;
+    }
     if (isBlocked) {
       ShowGlobalToast(
         'Labels.toast.canNotChat',
@@ -238,14 +245,20 @@ const UserProfileOther = ({}) => {
         ToastEnumType.modal,
       );
     } else if (userData?.is_friend) {
-      createChatRoom();
+      await createChatRoom();
     } else {
-      triggerPaywall({
+      const didSubscribe = await triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.CHAT,
         onAlreadySubscribed: () => {
+          // already has a subscription.
           createChatRoom();
         },
       });
+
+      if (didSubscribe) {
+        // a new subscription was purchased, create the chat room.
+        await createChatRoom();
+      }
     }
   };
 
@@ -270,9 +283,9 @@ const UserProfileOther = ({}) => {
 
   const onPressMute = async () => {
     setSheetVisible(false);
-    if(isMute){
+    if (isMute) {
       setOpenAlreadyMuteModal(true);
-    }else{
+    } else {
       setOpenMuteModal(true);
     }
   };
@@ -292,7 +305,13 @@ const UserProfileOther = ({}) => {
   };
 
   const handleFollow = () => {
-    if(!userData) return
+    if (isGuestLogin) {
+      ShowGlobalSignUpModal();
+      return;
+    }
+    if (!userData) {
+      return;
+    }
     if (!userData?.is_friend) {
       if (isBlocked) {
         ShowGlobalToast(
@@ -468,8 +487,12 @@ const UserProfileOther = ({}) => {
     </>
   );
 
-  const onClickMore = async() => {
-     setSheetVisible(false);
+  const onClickMore = async () => {
+    setSheetVisible(false);
+    if (isGuestLogin) {
+      ShowGlobalSignUpModal();
+      return;
+    }
     const params: SendbirdGroupChannelCreateParams = {
       invitedUserIds: [currentUser?.userId, userId],
       name: ChatEnum.PrivateChat,
@@ -483,22 +506,15 @@ const UserProfileOther = ({}) => {
     const channel = await sdk.groupChannel.createChannel(params);
     setMyChatChannel(channel);
     if (channel?.myPushTriggerOption === ChatEnum.off) {
-      setIsMute(true)
+      setIsMute(true);
     } else {
-      setIsMute(false)
+      setIsMute(false);
     }
-    setSheetVisible(true)
-  }
-
+    setSheetVisible(true);
+  };
 
   return (
     <CommonSafeAreaView>
-      {
-        <ActivityIndicatorComponent
-          withModal={true}
-          visible={loading || showIndicator || isLocationLoading}
-        />
-      }
       <Header
         goBack={() => handleBack()}
         title={t('Buttons.BACK')}
@@ -506,7 +522,7 @@ const UserProfileOther = ({}) => {
         onPressRightText={() => onPressSetting()}
       />
       <View style={[globalStyles.backgroundColorJetBlack, globalStyles.flex1]}>
-        {!showIndicator ? (
+        {!showIndicator && !loading && !isLocationLoading ? (
           <View style={styles.semiContainer}>
             <View style={styles.actionButtons}>
               <Pressable onPress={() => setIsOpenProfilePic(true)}>
@@ -679,7 +695,12 @@ const UserProfileOther = ({}) => {
               />
             </View>
           </View>
-        ) : null}
+        ) : (
+          <ActivityIndicatorComponent
+            withModal={false}
+            visible={loading || showIndicator || isLocationLoading}
+          />
+        )}
 
         <AlertModal
           isSheetVisible={alertModal}
@@ -698,7 +719,7 @@ const UserProfileOther = ({}) => {
           setSheetVisible={setShareModal}
           link={shareUrl}
           shareMessage={`${t('ShareTexts.otherUserProfileShare', { userName: userName, profileName: getUserFullName() })}`}
-          title={Labels.contacts.shareYourProfile}
+          title={'Labels.contacts.shareUserProfile'}
           onCloseShare={onCloseShare}
         />
         <ReportSuccessModal
@@ -758,7 +779,6 @@ const UserProfileOther = ({}) => {
           onPressBlock={onPressBlock}
           isBlocked={isBlocked}
           onPressMute={onPressMute}
-          isMute={isMute}
         />
         <FullScreenImageModal
           visible={isOpenProfilePic}

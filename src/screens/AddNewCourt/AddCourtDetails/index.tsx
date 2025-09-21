@@ -72,6 +72,7 @@ import {
 import { findCountryByTitle } from '../utils';
 import { AddCourtDetailsProps, CourtDetails } from './Types';
 import { isiOS } from '@constants/platform';
+import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 
 const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   onDetailsChange,
@@ -91,6 +92,8 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
     (state: RootState) => state?.reducer?.netlines,
   );
 
+  const { checkAlreadyCreatedCourt } = useFetchCourts();
+
   const { t } = useTranslation();
   const { getAllCountries, getAllState } = useStateAndCountry();
   const scrollViewRef = useRef<ScrollView>(null);
@@ -103,7 +106,6 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
   const [fieldErrors, setFieldErrors] = useState<Record<string, boolean>>({});
   const onDetailsChangeRef = useRef(onDetailsChange);
   const googlePlacesRef = useRef<any>(null);
-
   useEffect(() => {
     onDetailsChangeRef.current = onDetailsChange;
   }, [onDetailsChange]);
@@ -224,25 +226,40 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
 
   const handleCourtType = useCallback(
     async (item: Item) => {
-      if (isSubscribed) {
-        onDetailsChangeRef.current({ type: t(item?.id || '') });
+      const courtCount = await checkAlreadyCreatedCourt();
+      const courtTypeValue = t(item?.id || '');
+
+      if (courtCount?.owned_courts_count === CountInt.count0 || isSubscribed) {
+        onDetailsChangeRef.current({ type: courtTypeValue });
       } else {
         if (!isPaywallReady) {
           return;
         }
-        const result = await triggerPaywall({
+        const didSubscribe = await triggerPaywall({
           offeringKey: PAYWALL_OFFERINGS.ADD_COURT,
+          onAlreadySubscribed: () => {
+            onDetailsChangeRef.current({ type: courtTypeValue });
+          },
           onClose: () => {
             onDetailsChangeRef.current({ type: t('Public') });
           },
         });
 
-        if (!result) {
+        if (didSubscribe) {
+          onDetailsChangeRef.current({ type: courtTypeValue });
+        } else {
           onDetailsChangeRef.current({ type: t('Public') });
         }
       }
     },
-    [onDetailsChangeRef, t, isSubscribed, isPaywallReady],
+    [
+      onDetailsChangeRef,
+      t,
+      isSubscribed,
+      isPaywallReady,
+      checkAlreadyCreatedCourt,
+      triggerPaywall,
+    ],
   );
 
   const handleIsCourtOrClub = useCallback(
@@ -429,16 +446,20 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
             />
             <View style={styles.addressInputContainer}>
               <View>
-                <View
+                <Pressable
                   style={[
                     styles.addressInnerInputStyle,
                     getContainerStyle('street_address'),
-                  ]}>
+                  ]}
+                  onPress={() => {
+                    googlePlacesRef.current?.focus();
+                  }}>
                   <GooglePlacesAutocomplete
                     ref={googlePlacesRef}
                     placeholder={t('Labels.addCourt.AddressPlaceholder')}
                     onPress={handleAddressSelect}
                     query={query}
+                    autoFocus={false}
                     fetchDetails={true}
                     disableScroll={true}
                     textInputProps={{
@@ -469,7 +490,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                       poweredContainer: styles.poweredContainer,
                     }}
                   />
-                </View>
+                </Pressable>
               </View>
 
               <TouchableOpacity
@@ -531,11 +552,14 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                       id: item.id,
                     }))}
                     value={courtDetails?.country}
-                    onChange={item =>
+                    onChange={item => {
                       onDetailsChangeRef.current({
                         country: item.label,
-                      })
-                    }
+                      });
+                      onDetailsChangeRef.current({
+                        state: '',
+                      });
+                    }}
                     placeholder={t('Labels.scramble.select')}
                     dropDownStyle={[
                       styles.dropDownStyle,

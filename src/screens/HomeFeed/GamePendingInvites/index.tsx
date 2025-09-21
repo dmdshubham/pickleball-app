@@ -12,13 +12,17 @@ import { BracketBuilderEnum } from '@enums/ENUM';
 import * as screen from '@constants/screens';
 import { GamePendingInvitesProps } from './types';
 
-const GamePendingInvites = ({invitedList}: GamePendingInvitesProps) => {
-
+const GamePendingInvites = ({ invitedList }: GamePendingInvitesProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
 
   const onShowAllPress = () => {
-    navigate(screen.MY_GAMES, { showTab: BracketBuilderEnum.INVITES });
+    navigate(screen.BRACKET_PICKUP_PICKLEBALL, {
+      screen: screen.MY_GAMES,
+      params: {
+        showTab: BracketBuilderEnum.INVITES,
+      },
+    });
   };
 
   const renderItem = ({ item }) => (

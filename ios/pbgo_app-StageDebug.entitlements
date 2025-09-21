@@ -8,6 +8,7 @@
 	<array>
 		<string>applinks:pickleball.go.link</string>
 		<string>applinks:pickleballstage.go.link</string>
+		<string>applinks:pbgmio.dev</string>
 	</array>
 </dict>
 </plist>

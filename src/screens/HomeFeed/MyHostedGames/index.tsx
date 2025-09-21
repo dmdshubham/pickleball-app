@@ -12,7 +12,10 @@ import { itemProps, MyHostedGamesProps } from './types';
 
 const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
   const onShowAllPress = () => {
-    navigate(screen.MY_GAMES, { showHostedGames: true });
+    navigate(screen.BRACKET_PICKUP_PICKLEBALL, {
+      screen: screen.MY_GAMES,
+      params: { showHostedGames: true },
+    });
   };
 
   const renderItem = ({ item }: { item: itemProps }) => (
@@ -28,6 +31,7 @@ const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
       isPrivate={item?.is_private}
       format_id={item?.format_id ?? CountInt.count0}
       category_id={item?.category_id ?? CountInt.count0}
+      timezone_id={item?.timezone_id}
     />
   );
 
@@ -42,19 +46,19 @@ const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
         }
       />
       <FlatList
-        data={hostedGamesData?.data ?? []}
+        data={
+          hostedGamesData && hostedGamesData?.data ? hostedGamesData?.data : []
+        }
         horizontal={true}
         renderItem={renderItem}
         keyExtractor={item => item.id}
         contentContainerStyle={styles.contentContainer}
         showsHorizontalScrollIndicator={false}
         ListEmptyComponent={
-          loading ? null : (
-            <NoGameComponent
-              noDataText="Labels.homeFeed.NoHostedGames"
-              noDataIcon={<NoHostedGmaes />}
-            />
-          )
+          <NoGameComponent
+            noDataText="Labels.homeFeed.NoHostedGames"
+            noDataIcon={<NoHostedGmaes />}
+          />
         }
       />
     </View>

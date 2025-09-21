@@ -17,11 +17,12 @@ export interface PhoneUserProps {
   isManageInvites?: boolean;
   isShowCheck?: boolean;
   handleThreeDotPress: (phone: string) => void;
-  }
+}
 export interface PickleBallUserProps {
   profileUrl: string;
   name: string;
   phone?: string;
+  email?: string;
   city?: string;
   ratingDoubles?: string;
   ratingSingles?: string;
@@ -33,4 +34,12 @@ export interface PickleBallUserProps {
   isManageInvites?: boolean;
   isShowCheck?: boolean;
   handleThreeDotPress: () => void;
+  source?: 'phone' | 'manual';
+}
+export interface InviteSearchBarProps {
+  searchText: string;
+  onChangeText: (text: string) => void;
+  onClearSearch: () => void;
+  placeholder?: string;
+  autoFocus?: boolean;
 }

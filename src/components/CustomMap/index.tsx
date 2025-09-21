@@ -1,5 +1,5 @@
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import { BorderWidth, Color } from '@constants/common';
+import { BorderWidth, Color, PointValue, Timeout } from '@constants/common';
 import {
   CourtViewType,
   LocationDeltas,
@@ -13,7 +13,13 @@ import {
   calculateDistance,
   getCurrentPosition,
 } from '@utils/commonUtils';
-import React, { useEffect, useState } from 'react';
+import React, {
+  useEffect,
+  useState,
+  useRef,
+  useCallback,
+  useMemo,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { TouchableOpacity, View } from 'react-native';
 import MapViewClustering from 'react-native-map-clustering';
@@ -29,7 +35,11 @@ import { Court, CustomMapProps, Location } from '../../types/common';
 import { styles } from './styles';
 import ListItem from '@components/CourtsList/ListItem';
 import PublicGameCard from '@screens/ExplorerFeed/GameFeed/PublicGameCard';
-import { GAME_DETAILS, USER_PROFILE_OTHER } from '@constants/screens';
+import {
+  BRACKET_PICKUP_PICKLEBALL,
+  GAME_DETAILS,
+  USER_PROFILE_OTHER,
+} from '@constants/screens';
 import { navigate, push } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
 import { changeFriendObj } from '../../models/friendsGameModel';
@@ -41,6 +51,7 @@ import AlertModal from '@screens/UserProfile/component/AlertModal';
 import FavCourt from '@assets/images/court/favCourt';
 import CustomClusterMarker from './CustomClusterMarker';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { isAndroid } from '@constants/platform';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
 const milesToLatitudeDelta = (miles: number): number => miles / 69;
@@ -71,7 +82,7 @@ const CustomMap = ({
   ...rest
 }: CustomMapProps) => {
   const { t } = useTranslation();
-  const [region, setRegion] = useState();
+  const [region, setRegion] = useState<any>();
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [selectedCourt, setSelectedCourt] = useState<Court | null>(null);
   const [distance, setDistance] = useState<string | null>(null);
@@ -79,11 +90,14 @@ const CustomMap = ({
   const radiusInMeters = milesToMeters(radius);
   const { userData, getUserDetailAPI } = useGetUserDetails();
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
-  const [selectedItem, setSelectedItem] = useState<boolean>(null);
+  const [selectedItem, setSelectedItem] = useState<any>(null);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { followUser } = useFollowUser();
   const { theme } = useTheme();
-  const isGuestLogin = isGuestUser();
+
+  // Create local ref as backup if mapRef prop is not provided
+  const localMapRef = useRef<any>(null);
+  const activeMapRef = mapRef || localMapRef;
 
   useEffect(() => {
     const getUserLocation = async () => {
@@ -147,6 +161,48 @@ const CustomMap = ({
     setSheetVisible(true);
   };
 
+  const handleClusterPress = useCallback(
+    (latitude: number, longitude: number) => {
+      if (activeMapRef?.current) {
+        const currentRegion = region;
+        const zoomFactor = PointValue.point4;
+        const newLatitudeDelta = currentRegion?.latitudeDelta
+          ? currentRegion.latitudeDelta * zoomFactor
+          : PointValue.point1;
+        const newLongitudeDelta = currentRegion?.longitudeDelta
+          ? currentRegion.longitudeDelta * zoomFactor
+          : PointValue.point1;
+
+        activeMapRef.current.animateToRegion(
+          {
+            latitude,
+            longitude,
+            latitudeDelta: newLatitudeDelta,
+            longitudeDelta: newLongitudeDelta,
+          },
+          Timeout.timeout100,
+        );
+      } else {
+        const currentRegion = region;
+        const zoomFactor = PointValue.point4;
+        const newLatitudeDelta = currentRegion?.latitudeDelta
+          ? currentRegion.latitudeDelta * zoomFactor
+          : PointValue.point1;
+        const newLongitudeDelta = currentRegion?.longitudeDelta
+          ? currentRegion.longitudeDelta * zoomFactor
+          : PointValue.point1;
+
+        setRegion({
+          latitude,
+          longitude,
+          latitudeDelta: newLatitudeDelta,
+          longitudeDelta: newLongitudeDelta,
+        });
+      }
+    },
+    [activeMapRef, region],
+  );
+
   useEffect(() => {
     if (marker?.latitude && marker?.longitude) {
       setRegion(prevRegion => ({
@@ -166,46 +222,139 @@ const CustomMap = ({
       : favCourtIds?.includes(court?.location_id);
   };
 
-  const handleRegionChangeComplete = newRegion => {
-    const isRegionChanged =
-      Math.abs(region?.latitude - newRegion.latitude) > 0.001 ||
-      Math.abs(region?.longitude - newRegion.longitude) > 0.001 ||
-      Math.abs(region?.latitudeDelta - newRegion.latitudeDelta) > 0.001 ||
-      Math.abs(region?.longitudeDelta - newRegion.longitudeDelta) > 0.001;
-    if (isRegionChanged) {
-      setRegion(newRegion);
-      setLocation && setLocation(newRegion);
-      handleLocationSelect && handleLocationSelect(newRegion);
-    }
-  };
+  const handleRegionChangeComplete = useCallback(
+    newRegion => {
+      const threshold = isAndroid ? 0.005 : 0.001;
+      const isRegionChanged =
+        Math.abs(region?.latitude - newRegion.latitude) > threshold ||
+        Math.abs(region?.longitude - newRegion.longitude) > threshold ||
+        Math.abs(region?.latitudeDelta - newRegion.latitudeDelta) > threshold ||
+        Math.abs(region?.longitudeDelta - newRegion.longitudeDelta) > threshold;
+      if (isRegionChanged) {
+        setRegion(newRegion);
+        setLocation && setLocation(newRegion);
+        handleLocationSelect && handleLocationSelect(newRegion);
+      }
+    },
+    [region, setLocation, handleLocationSelect],
+  );
 
   const onPressGameCard = (
     gameId: string,
     isOrganizer: boolean,
     gameDayId: string,
   ) => {
-    if (isGuestLogin) {
-      setShowGuestModal(true);
-    } else {
-      navigate(GAME_DETAILS, {
+    navigate(BRACKET_PICKUP_PICKLEBALL, {
+      screen: GAME_DETAILS,
+      params: {
         gameId: gameId,
         isOrganizer: isOrganizer,
         gameDayId: gameDayId,
         routeFrom: Labels.exploreScreen.nearByGames,
-      });
-    }
+      },
+    });
   };
 
   const openUserDetails = item => {
-    if (isGuestLogin) {
-      setShowGuestModal(true);
-    } else {
-      push(USER_PROFILE_OTHER, {
-        userId: item?.uuid,
-        routeFrom: Labels.exploreScreen.LookingToPlay,
-      });
-    }
+    push(USER_PROFILE_OTHER, {
+      userId: item?.uuid,
+      routeFrom: Labels.exploreScreen.LookingToPlay,
+    });
   };
+
+  // Memoize the cluster render function to prevent unnecessary re-renders
+  const renderCluster = useCallback(
+    ({ id, geometry, properties }) => (
+      <Marker
+        key={`cluster-${id}`}
+        coordinate={{
+          latitude: geometry.coordinates[1],
+          longitude: geometry.coordinates[0],
+        }}
+        onPress={() => {
+          handleClusterPress(geometry.coordinates[1], geometry.coordinates[0]);
+        }}
+        tracksViewChanges={isAndroid ? false : true}
+        anchor={{ x: 0.5, y: 0.5 }}
+        stopPropagation={true}>
+        <CustomClusterMarker count={properties.point_count} />
+      </Marker>
+    ),
+    [handleClusterPress],
+  );
+
+  // Memoize court markers to prevent flickering
+  const courtMarkers = useMemo(() => {
+    if (!courts) return [];
+
+    return courts.map((court, index) => (
+      <Marker
+        key={`court-${court?.location_id || court?.latitude}-${index}`}
+        coordinate={{
+          latitude:
+            court?.latitude ||
+            court?.location_details?.latitude ||
+            court?.custom_latitude,
+          longitude:
+            court?.longitude ||
+            court?.location_details?.longitude ||
+            court?.custom_longitude,
+        }}
+        onPress={() => handleMarkerPress(court)}
+        tracksViewChanges={isAndroid ? false : true}
+        stopPropagation={true}>
+        {checkIfFav(court) ? <FavCourt /> : <PickleballCourt />}
+      </Marker>
+    ));
+  }, [courts, favCourtIds]);
+
+  // Memoize user location marker
+  const userLocationMarker = useMemo(
+    () => (
+      <Marker
+        cluster={false}
+        coordinate={{
+          latitude: userCurrentLocation?.latitude ?? 0,
+          longitude: userCurrentLocation?.longitude ?? 0,
+        }}
+        tracksViewChanges={isAndroid ? false : true}
+        anchor={{ x: 0.5, y: 0.5 }}
+        centerOffset={{ x: 0, y: 0 }}>
+        {isCourtIconAsMarker ? (
+          isFavoriteCourt ? (
+            <FavCourt />
+          ) : (
+            <PickleballCourt />
+          )
+        ) : (
+          <UserCurrectLocation userProfilePicUri={userData?.profile_image} />
+        )}
+      </Marker>
+    ),
+    [
+      userCurrentLocation,
+      isCourtIconAsMarker,
+      isFavoriteCourt,
+      userData?.profile_image,
+    ],
+  );
+
+  // Memoize place marker
+  const placeMarker = useMemo(() => {
+    if (!marker) return null;
+
+    return (
+      <Marker
+        coordinate={{
+          latitude: marker?.latitude || marker?.lat,
+          longitude: marker?.longitude || marker?.lng,
+        }}
+        tracksViewChanges={isAndroid ? false : true}
+        anchor={{ x: 0.5, y: 1.0 }}>
+        <PlaceMarker />
+      </Marker>
+    );
+  }, [marker]);
 
   const renderBottomSheetView = () => {
     switch (type) {
@@ -258,8 +407,9 @@ const CustomMap = ({
       ]}>
       {region && (
         <MapViewClustering
+          key="main-map"
           {...rest}
-          ref={mapRef}
+          ref={activeMapRef}
           style={[styles.mapView, mapStyle]}
           region={region}
           onRegionChangeComplete={handleRegionChangeComplete}
@@ -268,46 +418,15 @@ const CustomMap = ({
           zoomControlEnabled
           onLongPress={handleLongPress}
           clusterColor={Color.green}
-          animationEnabled
-          renderCluster={({ id, geometry, properties }) => (
-            <Marker
-              key={`cluster-${id}`}
-              coordinate={{
-                latitude: geometry.coordinates[1],
-                longitude: geometry.coordinates[0],
-              }}>
-              <CustomClusterMarker count={properties.point_count} />
-            </Marker>
-          )}>
-          <Marker
-            cluster={false}
-            coordinate={{
-              latitude: userCurrentLocation?.latitude ?? 0,
-              longitude: userCurrentLocation?.longitude ?? 0,
-            }}>
-            {isCourtIconAsMarker ? (
-              isFavoriteCourt ? (
-                <FavCourt />
-              ) : (
-                <PickleballCourt />
-              )
-            ) : (
-              <UserCurrectLocation
-                userProfilePicUri={userData?.profile_image}
-                coordinate={userCurrentLocation}
-              />
-            )}
-          </Marker>
-
-          {marker && (
-            <Marker
-              coordinate={{
-                latitude: marker?.latitude || marker?.lat,
-                longitude: marker?.longitude || marker?.lng,
-              }}>
-              <PlaceMarker />
-            </Marker>
-          )}
+          animationEnabled={isAndroid ? false : true}
+          renderCluster={renderCluster}
+          clusteringEnabled={true}
+          spiralEnabled={false}
+          edgePadding={{ top: 50, left: 50, bottom: 50, right: 50 }}
+          moveOnMarkerPress={false}
+          tracksViewChanges={isAndroid ? false : true}>
+          {userLocationMarker}
+          {placeMarker}
 
           {!showBottomSheet && (
             <Circle
@@ -322,18 +441,7 @@ const CustomMap = ({
             />
           )}
 
-          {courts?.map((court, index) => (
-            <Marker
-              key={court?.latitude + index}
-              coordinate={{
-                latitude: court?.latitude || court?.location_details?.latitude,
-                longitude:
-                  court?.longitude || court?.location_details?.longitude,
-              }}
-              onPress={() => handleMarkerPress(court)}>
-              {checkIfFav(court) ? <FavCourt /> : <PickleballCourt />}
-            </Marker>
-          ))}
+          {courtMarkers}
         </MapViewClustering>
       )}
 
@@ -358,6 +466,8 @@ const CustomMap = ({
           closeActionSheet
           visible={isSheetVisible}
           containerStyle={styles.modalColor}
+          hasBackdrop={false}
+          showCloseIcon={true}
           onClose={() => setSheetVisible(false)}>
           <View style={styles.bottomsheetView}>{renderBottomSheetView()}</View>
         </CustomBottomSheet>

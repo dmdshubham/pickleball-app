@@ -102,6 +102,7 @@ export enum AuthRoles {
   GUEST_USER = 'GuestUser',
   LOGGEDIN_USER = 'LoggedInUser',
   UNAUTH_USER = 'UnAuthUser',
+  GUEST_TOKEN_USER = 'GuestTokenUser',
 }
 
 export enum AuthStatus {
@@ -327,6 +328,8 @@ export enum BracketBuilderEnum {
   COURTS_TAB = 'Courts',
   BENCH = 'Bench',
   SHARE = 'Share',
+  SEARCH = "search",
+  CUSTOM = "custom"
 }
 
 export enum BracketFormatEnum {
@@ -395,6 +398,7 @@ export enum LeaderBoardTableEnums {
   POINTS_PERCENT = 'P%',
   WIN_PERCENT = 'W%',
   POOL = 'Pool',
+  C_PTS= 'C-Pts'
 }
 
 export enum TeamsEnum {
@@ -423,6 +427,10 @@ export enum DeepLinkType {
   courtDetail = 'courtDetail',
   manualFriendRequest = 'manualFriendRequest', // For manual invite
   gameShare = 'gameShare',
+  gameInvite = 'gameInvite',
+  exploreGame = 'exploreGame',
+  fullGameInvite = 'fullGameInvite',
+  newSignUp = 'login',  // From new sign up email, user should redurect to login page
 }
 
 export enum PickupGameStatusType {
@@ -589,4 +597,12 @@ export enum CourtDetailField {
   ZIPCODE = 'zipcode',
   TYPE = 'type',
   IS_CLUB = 'is_club',
+}
+export enum InviteTabs {
+  Selected = 'Selected',
+  Pickleballcom = 'Pickleball.com',
+  Phone = 'Phone',
+  FrequentPlayers = 'Frequent Players',
+  Friends = 'Friends',
+  PrivateGroups = 'Private Groups',
 }

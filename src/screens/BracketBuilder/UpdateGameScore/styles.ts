@@ -74,6 +74,8 @@ export const createUpdateScoreStyles = (
       paddingVertical: Spacing.small3,
       minHeight: Dimension.xLarge3,
       marginTop: Spacing.small4,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
     },
     transparentButtonTitleStyle: {
       textAlign: Alignment.center,

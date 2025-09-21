@@ -5,13 +5,14 @@ import { DefaultUserImg } from '@assets/images';
 import { MyGroupFriendListProps } from '@components/MyGroupCard/Types';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
-import { CountInt } from '@constants/common';
+import { CountInt, Timeout } from '@constants/common';
 import { createStyles } from './styles';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CommonAlertModal from '@components/CommonAlertModal';
 
 const MyGroupFriend: React.FC<MyGroupFriendListProps> = ({
   item,
@@ -22,6 +23,8 @@ const MyGroupFriend: React.FC<MyGroupFriendListProps> = ({
   const styles = createStyles(theme);
   const [duprSingles, setDuprSingles] = useState<number | null>(null);
   const [duprDoubles, setDuprDoubles] = useState<number | null>(null);
+  const [showUnFriendGameModal, setShowUnFriendGameModal] =
+    useState<boolean>(false);
   const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
     number | null
   >(null);
@@ -86,7 +89,7 @@ const MyGroupFriend: React.FC<MyGroupFriendListProps> = ({
       return (
         <TouchableOpacity
           style={[styles.followButtonNew, styles.btnColor]}
-          onPress={() => removeMemberIntoGroupApi(item)}>
+          onPress={() => setShowUnFriendGameModal(true)}>
           <Text
             content={'Labels.gameScreen.remove'}
             style={styles.buttonText}
@@ -136,6 +139,21 @@ const MyGroupFriend: React.FC<MyGroupFriendListProps> = ({
         </View>
         {renderButton()}
       </View>
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={showUnFriendGameModal}
+        setSheetVisible={setShowUnFriendGameModal}
+        content={'Labels.brackets.unfriendUserDesc'}
+        onPressFilledButton={() => {
+          setShowUnFriendGameModal(false);
+          setTimeout(() => {
+            removeMemberIntoGroupApi(item);
+          }, Timeout.timeout100);
+        }}
+        onPressTransparentButton={() => {
+          setShowUnFriendGameModal(false);
+        }}
+      />
     </TouchableOpacity>
   );
 };

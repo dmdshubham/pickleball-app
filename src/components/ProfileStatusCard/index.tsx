@@ -1,6 +1,6 @@
 import Text from '@components/Text';
 import { Image, View } from 'react-native';
-import { createStyles, styles } from './styles';
+import { createStyles } from './styles';
 import Card from '@components/Card';
 import { ArrowRight, CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
@@ -13,6 +13,7 @@ import Resting from '@components/Resting';
 import TouchableOpacity from '@components/Touchable';
 import WhiteHeart from '@assets/images/whiteHeart';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 const ProfileStatusCard = ({
   item,
@@ -22,6 +23,7 @@ const ProfileStatusCard = ({
   setIsShowConfirmation,
   isShowLocations = true,
   containerStyle,
+  isGuestLogin = false,
 }: FriendListProps) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
@@ -46,7 +48,7 @@ const ProfileStatusCard = ({
     <TouchableOpacity
       onPress={onCardPress}
       style={{ ...styles.mainView, ...containerStyle }}>
-      <Card>
+      <Card cardStyle={styles.cardColor}>
         <View style={styles.cardContainer}>
           <View
             style={[
@@ -105,13 +107,17 @@ const ProfileStatusCard = ({
             ) : null}
           </View>
           <View>
-            {item.is_friend ? (
+            {item?.is_friend ? (
               <View style={[styles.favView, { backgroundColor: Color.pink }]}>
                 <WhiteHeart />
               </View>
             ) : (
               <TouchableOpacity
                 onPress={() => {
+                  if(isGuestLogin){
+                    ShowGlobalSignUpModal();
+                    return;
+                  }
                   setSelectedItem && setSelectedItem(item);
                   setIsShowConfirmation && setIsShowConfirmation(true);
                 }}

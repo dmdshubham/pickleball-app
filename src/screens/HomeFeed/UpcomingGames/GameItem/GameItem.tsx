@@ -12,18 +12,27 @@ import {
 import { styles } from './styles';
 import { BracketFormatEnum } from '@enums/ENUM';
 import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
-import { getTimeWithCurrentTimeZone, getUserAddress } from '@utils/commonUtils';
+import {
+  convertUTCtoTimezone,
+  getTimeWithCurrentTimeZone,
+  getUserAddress,
+} from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
-import { GAME_DETAILS, RECORD_YOUR_GAMES } from '@constants/screens';
+import {
+  BRACKET_PICKUP_PICKLEBALL,
+  GAME_DETAILS,
+  RECORD_YOUR_GAMES,
+} from '@constants/screens';
 import Text from '@components/Text';
 import { GameItemProps } from '../types';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 
 export const getGameIcon = (
   gameType: string,
   size?: number,
-  color?: string = Color.black,
+  color: string = Color.black,
 ) => {
   switch (gameType) {
     case BracketFormatEnum.SCRAMBLE:
@@ -56,27 +65,50 @@ const GameItem: React.FC<GameItemProps> = ({
   category_id,
   past_game_days,
   game_format_id,
+  timezone_id,
+  custom_address
 }) => {
   const locationString = getUserAddress(location_details);
   const { theme } = useTheme();
 
   const globalStyles = commonStyles(theme);
+  const { lookupTimezone } = useLookupTimezones();
+
+  const convertTimezone = (timezoneId: number, time: string) => {
+    if (timezoneId == CountInt.count0) {
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
+    }
+    const timezone = Array.isArray(lookupTimezone)
+      ? lookupTimezone?.find(tz => tz.id == timezoneId)
+      : null;
+    if (!timezone) {
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
+    }
+    const formatedTime = convertUTCtoTimezone(timezone, time);
+    return formatedTime;
+  };
 
   const onPressGameCard = () => {
-    if (category_id === CountInt.count3) {  // Record game might not code in 3 day schedule 
+    if (category_id === CountInt.count3) {
+      // Record game might not code in 3 day schedule
       navigate(RECORD_YOUR_GAMES, {
         recordGameId: uuid,
         recordGameType: format_id === CountInt.count1 ? 'Doubles' : 'Singles',
         isOrganizer: is_organizer,
       });
     } else {
-      navigate(GAME_DETAILS, {
-        gameId: uuid,
-        isOrganizer: is_organizer,
-        gameDayId: upcoming_game_days?.[0]?.uuid
-          ? upcoming_game_days?.[0]?.uuid
-          : past_game_days?.[0]?.uuid,
-        categoryId: category_id,
+      navigate(BRACKET_PICKUP_PICKLEBALL, {
+        screen: GAME_DETAILS,
+        params: {
+          gameId: uuid,
+          isOrganizer: is_organizer,
+          gameDayId: upcoming_game_days?.[0]?.uuid
+            ? upcoming_game_days?.[0]?.uuid
+            : past_game_days?.[0]?.uuid,
+          categoryId: category_id,
+        },
       });
     }
   };
@@ -91,31 +123,28 @@ const GameItem: React.FC<GameItemProps> = ({
         />
         <Text
           style={[styles.info, styles.dateContainer]}
-          content={
-            upcoming_game_days?.[0]?.start_time
-              ? getTimeWithCurrentTimeZone(upcoming_game_days[0].start_time)
-              : null
-          }
+          content={convertTimezone(
+            timezone_id,
+            upcoming_game_days[0]?.start_time,
+          )}
           numberOfLines={CountInt.count1}
         />
-        {location_description || locationString ? (
+        {location_description || locationString || custom_address ? (
           <View style={globalStyles.divider} />
-        ) : null}
-        {location_description && (
-          <Text
-            numberOfLines={CountInt.count1}
-            content={location_description}
-            fontSize={FontSizes.fontSmall4}
-            fontFamily={Fonts.interRegular}
-          />
+        ) : (
+          <View style={styles.devider} />
         )}
-        {locationString && (
-          <Text
-            style={styles.info}
-            content={locationString}
-            numberOfLines={CountInt.count1}
-          />
-        )}
+        <Text
+          numberOfLines={CountInt.count1}
+          content={location_description || 'N/A'}
+          fontSize={FontSizes.fontSmall4}
+          fontFamily={Fonts.interRegular}
+        />
+        <Text
+          style={styles.info}
+          content={locationString || custom_address || ''}
+          numberOfLines={CountInt.count1}
+        />
       </View>
     </Pressable>
   );

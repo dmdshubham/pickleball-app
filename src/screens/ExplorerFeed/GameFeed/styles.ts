@@ -17,10 +17,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     container: {
       backgroundColor: theme.colors.background,
       flex: Dimension.xxxxSmall2,
-      paddingTop: Spacing.small2,
+      paddingVertical: Spacing.small2,
     },
     listView: {
       paddingHorizontal: Spacing.large3,
+      paddingBottom: Spacing.large3,
     },
     hrFlex: {
       flexDirection: FlexDirection.row,
@@ -59,8 +60,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginHorizontal: Spacing.medium4,
       marginVertical: Spacing.medium4,
       position: Position.absolute,
-      bottom: Height.height70,
-      paddingVertical: Spacing.medium1,
+      bottom: Height.height80,
+      paddingTop: Spacing.medium1,
       backgroundColor: theme.colors.background,
       alignSelf: Alignment.center,
     },

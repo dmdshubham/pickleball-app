@@ -15,7 +15,6 @@ import InputBox from './PersonalDetails/InputBox';
 import InputPhone from './PersonalDetails/InputPhone';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import Text from '@components/Text';
-import ToggleSwitch from '@components/ToggleSwitch';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 import { useSetTextData } from './hooks/useSetTextData';
@@ -46,7 +45,11 @@ import { commonStyles } from '@styles/globalStyles';
 import CopyYellow from '@assets/images/copyYellow';
 import InfoCircle from '@assets/images/info-circle';
 
-import { includes } from 'lodash';
+import { includes, isObject } from 'lodash';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { countryCodeList } from '@apis/Services/authApiService';
+import { RadioSelected } from '@assets/images';
+import DynamicRadioButton from '@components/RadioButton';
 
 const YourProfile = () => {
   const isFocused = useIsFocused();
@@ -90,7 +93,9 @@ const YourProfile = () => {
     isLastNameShow,
     setIsLastNameShow,
     isTermAndConditionShow,
+    isTermAndConditionShow2,
     setIsTermAndConditionShow,
+    setIsTermAndConditionShow2,
     promotionEmail,
     setPromotionEmail,
     partnerEmail,
@@ -111,7 +116,6 @@ const YourProfile = () => {
     setDOB,
     setName,
     setSurname,
-    countryCode,
     selectedCountry,
     setSelectedCountry,
     setemailError,
@@ -158,10 +162,12 @@ const YourProfile = () => {
     setSinglesId,
     skinnyId,
     setSkinnyId,
+    setAddress1Error,
   } = useSetTextData();
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
+  const insets = useSafeAreaInsets();
 
   const openPaywall = async (
     val: boolean,
@@ -196,6 +202,7 @@ const YourProfile = () => {
       setSkinny,
       setIsLastNameShow,
       setIsTermAndConditionShow,
+      setIsTermAndConditionShow2,
       setPromotionEmail,
       setPartnerEmail,
       setIsCityShow,
@@ -209,15 +216,11 @@ const YourProfile = () => {
   }, [userData]);
 
   const getCallingCode = () => {
-    return selectedCountry?.split(' ')[1];
+    return selectedCountry?.international_country_calling_code;
   };
 
   const getCallingId = () => {
-    const matchedCode = countryCode?.find(
-      code => selectedCountry === code?.value,
-    );
-
-    return matchedCode?.id;
+    return Number(selectedCountry?.id);
   };
 
   const updateUserDetails = () => {
@@ -234,6 +237,7 @@ const YourProfile = () => {
       show_state_to_public: isStateShow,
       show_only_first_initial_of_last_name_to_public: !isLastNameShow,
       send_text_alerts: isTermAndConditionShow,
+      unsubscribe_emarketing_pickleball_sms: isTermAndConditionShow2,
       unsubscribe_emarketing_pickleball: !promotionEmail,
       unsubscribe_emarketing_3rdParty: !partnerEmail,
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
@@ -295,6 +299,9 @@ const YourProfile = () => {
       selfRatingVal: `${doubles} + ${singles} + ${skinny}`,
       setselfRatingError: setSelfRatingError,
       updateUserDetails,
+      address1: address1,
+      setAddress1Error: setAddress1Error,
+      age: age,
     });
   };
 
@@ -346,6 +353,7 @@ const YourProfile = () => {
     };
     updateUserDetailAPI(params);
   };
+  console.log('countrycode', countryCodeList);
 
   return (
     <CommonSafeAreaView>
@@ -400,7 +408,7 @@ const YourProfile = () => {
               />
               <View style={globalStyles.marginBottom18} />
               <InputBox
-                value={nameVal.replace(regex.removeSpaces, '')}
+                value={nameVal?.replace(regex.removeSpaces, '')}
                 onChangeText={value =>
                   handleOnChange('Labels.onboarding.firstName', value)
                 }
@@ -412,7 +420,7 @@ const YourProfile = () => {
               <View style={globalStyles.marginBottom18} />
 
               <InputBox
-                value={middleName.replace(regex.removeSpaces, '')}
+                value={middleName?.replace(regex.removeSpaces, '')}
                 onChangeText={value =>
                   handleOnChange('Labels.onboarding.middleName', value)
                 }
@@ -424,7 +432,7 @@ const YourProfile = () => {
               <View style={globalStyles.marginBottom18} />
 
               <InputBox
-                value={surNameVal.replace(regex.removeSpaces, '')}
+                value={surNameVal?.replace(regex.removeSpaces, '')}
                 onChangeText={value =>
                   handleOnChange('Labels.onboarding.lastName', value)
                 }
@@ -479,18 +487,15 @@ const YourProfile = () => {
                   setPhoneNumberError('');
                   setPhoneNumberVal(phone);
                 }}
-                countryCode={countryCode}
                 setSelectedCountry={setSelectedCountry}
                 error={phoneNumberError}
               />
-              <Text
-                content={t('Labels.common.textAlerts')}
-                style={styles.textAlertStyle}
-              />
+
               <CheckBox
-                content={getCustomizeTxt(
+                content={'Labels.common.receiveImportantEvent'}
+                subContent={getCustomizeTxt(
                   Labels.common.termsAndCondition,
-                  styles.termsTxt,
+                  styles.subTermsTxt,
                   styles.linkTxt,
                 )}
                 editProfile={true}
@@ -500,6 +505,25 @@ const YourProfile = () => {
                     val,
                     setIsTermAndConditionShow,
                     isTermAndConditionShow,
+                  )
+                }
+                checkboxStyle={styles.checkboxStyle}
+              />
+              <View style={globalStyles.marginBottom16} />
+              <CheckBox
+                content={'Labels.common.receiveMarketing'}
+                subContent={getCustomizeTxt(
+                  Labels.common.termsAndCondition2,
+                  styles.subTermsTxt,
+                  styles.linkTxt,
+                )}
+                editProfile={true}
+                isChecked={isTermAndConditionShow2}
+                setIsChecked={val =>
+                  openPaywall(
+                    val,
+                    setIsTermAndConditionShow2,
+                    isTermAndConditionShow2,
                   )
                 }
                 checkboxStyle={styles.checkboxStyle}
@@ -552,6 +576,7 @@ const YourProfile = () => {
                 isChecked={isChecked}
                 setIsChecked={val => openPaywall(val, setIsChecked)}
                 editProfile={true}
+                setBirthdateError={setBirthdateError}
                 error={birthdateError}
               />
               <View style={globalStyles.marginBottom18} />
@@ -576,16 +601,17 @@ const YourProfile = () => {
 
               <InputBox
                 value={address1}
-                onChangeText={value =>
-                  handleOnChange('Labels.onboarding.address1', value)
-                }
+                onChangeText={value => {
+                  handleOnChange(
+                    'Labels.onboarding.address1',
+                    value.split(',')[0],
+                  );
+                }}
                 placeholder={'Placeholders.ENTER_ADDRESS1'}
                 label={'Labels.onboarding.address1'}
                 error={address1Error}
-                maxLength={CountInt.count20}
               />
               <View style={globalStyles.marginBottom18} />
-
               <InputBox
                 value={address2}
                 onChangeText={value =>
@@ -650,7 +676,7 @@ const YourProfile = () => {
                     value={states}
                     setValue={val => {
                       setStateError('');
-                      setStates(`${val}`);
+                      setStates(val);
                     }}
                     placeholder={t('Labels.scramble.select')}
                     dropDownStyle={styles.dropDownStyle}
@@ -766,26 +792,69 @@ const YourProfile = () => {
               <View style={styles.marginTop24} />
               <Text
                 content={t('Labels.myAccount.communicationPreferences')}
-                style={styles.textAlertStyle}
+                style={[styles.textAlertStyle, globalStyles.marginBottom18]}
               />
-              <View style={styles.toggleContainer}>
-                <Text
-                  content={'Labels.myAccount.promotionEmail'}
-                  style={styles.toggleTxt}
-                />
-                <ToggleSwitch
-                  isToggled={promotionEmail}
-                  onChangeToggle={setPromotionEmail}
-                />
-              </View>
+              <Text
+                content={'Labels.myAccount.promotionEmail'}
+                style={styles.toggleTxt}
+              />
+              <DynamicRadioButton
+                isRow={true}
+                fromEditProfile={true}
+                data={[
+                  {
+                    id: 'no',
+                    label: 'No',
+                    isSelected: false,
+                    description: '',
+                  },
+                  {
+                    id: 'yes',
+                    label: 'Yes',
+                    isSelected: false,
+                    description: '',
+                  },
+                ]}
+                selected={{ type: promotionEmail ? 'yes' : 'no' }}
+                onSelectionChange={item =>
+                  item.id === 'yes'
+                    ? setPromotionEmail(true)
+                    : setPromotionEmail(false)
+                }
+                style={styles.skillContainer}
+                activeIconColor={theme.colors.primary}
+              />
+
               <View style={styles.toggleContainer}>
                 <Text
                   content={'Labels.myAccount.partnerEmail'}
                   style={styles.toggleTxt}
                 />
-                <ToggleSwitch
-                  isToggled={partnerEmail}
-                  onChangeToggle={setPartnerEmail}
+                <DynamicRadioButton
+                  isRow={true}
+                  fromEditProfile={true}
+                  data={[
+                    {
+                      id: 'no',
+                      label: 'No',
+                      isSelected: false,
+                      description: '',
+                    },
+                    {
+                      id: 'yes',
+                      label: 'Yes',
+                      isSelected: false,
+                      description: '',
+                    },
+                  ]}
+                  selected={{ type: partnerEmail ? 'yes' : 'no' }}
+                  onSelectionChange={item =>
+                    item.id === 'yes'
+                      ? setPartnerEmail(true)
+                      : setPartnerEmail(false)
+                  }
+                  style={styles.skillContainer}
+                  activeIconColor={theme.colors.primary}
                 />
               </View>
               <View style={styles.marginTop24} />
@@ -793,7 +862,7 @@ const YourProfile = () => {
             <View style={styles.marginBottom90} />
           </ScrollView>
         </KeyboardAvoidView>
-        <View style={styles.bottomView}>
+        <View style={[styles.bottomView, { bottom: insets.bottom }]}>
           <View style={styles.saveStyle}>
             <Button
               title={'Buttons.SAVE'}

@@ -10,7 +10,7 @@ import { AppDispatch, RootState } from '@redux/store';
 import { useState } from 'react';
 import { authorize } from 'react-native-app-auth';
 import { decodeJWTPayload } from '@utils/commonUtils';
-import { setAccessToken } from '@utils/storageUtils';
+import { setAccessToken, setSub } from '@utils/storageUtils';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -20,7 +20,7 @@ import { ssoLoginConfig } from '../../config/ssoConfig';
 
 export const useAuth = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { loading, error, authData, CountryCodeList } = useSelector(
+  const { loading, error, authData, CountryCodeList, status } = useSelector(
     (state: RootState) => state.reducer.login,
   );
   const userProps = useUserTrackingProps();
@@ -44,8 +44,9 @@ export const useAuth = () => {
           authState.accessToken,
         );
         if (userData) {
-          console.log("pb_user_token", userData.accessToken.ext.pb_user_token)
+          console.log('pb_user_token', userData.accessToken.ext.pb_user_token);
           setAccessToken(authState.accessToken);
+          setSub(userData.accessToken.sub);
           await login(userData.accessToken.ext.pb_user_token);
           amplitudeTrackEvent(amplitudeEvents.CONTINUE, userProps, {
             screenName: LOGIN_SSO,
@@ -73,5 +74,6 @@ export const useAuth = () => {
     CountryCodeList,
     countryLoading,
     dispatch,
+    status,
   };
 };

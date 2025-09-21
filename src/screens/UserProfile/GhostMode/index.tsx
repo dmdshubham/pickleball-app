@@ -35,7 +35,7 @@ const GhostMode = ({ route }: GhostModeProps) => {
   );
   const { updateUserDetailAPI, loading } = useUpdateUserDetails();
   const isFirstRun = useRef(true);
-  const { triggerPaywall } = usePaywall();
+  const { triggerPaywall, isSubscribed } = usePaywall();
   const { ghostModeData } = useSelector(
     (state: RootState) => state?.reducer?.ghostModeFriendsRequestSlice,
   );
@@ -44,6 +44,7 @@ const GhostMode = ({ route }: GhostModeProps) => {
   );
   const userName = `${userData?.first_name} ${userData?.last_name}`
   const dispatch = useDispatch();
+
   useEffect(() => {
     dispatch(ghostModeFriendsRequest());
   }, []);
@@ -56,6 +57,7 @@ const GhostMode = ({ route }: GhostModeProps) => {
     Clipboard.setString(copyString);
     ShowGlobalToast('Alert.copiedToClipboard', ToastEnumType.success);
   };
+  
   useEffect(() => {
     if (isFirstRun.current) {
       isFirstRun.current = false;
@@ -68,20 +70,39 @@ const GhostMode = ({ route }: GhostModeProps) => {
     }
   }, [isFirstRun, isGhostMode]);
 
+   useEffect(() => {
+      if (isSubscribed) {
+        setIsGhostMode(true);
+      }
+    }, [isSubscribed]);
+
   useEffect(() => {
-    if (toggleState) {
-      triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
-        onAlreadySubscribed: () => setIsGhostMode(true),
-        onClose: () => {
-          setIsGhostMode(false);
-          setToggleState(false);
-        },
-      });
-    } else {
-      setIsGhostMode(false);
-    }
-  }, [toggleState]);
+    const handleToggle = async () => {
+      if (toggleState) {
+        if (isSubscribed) {
+          // if usr already subscribed, enable ghost mode immediately.
+          setIsGhostMode(true);
+        } else {
+          // if not subscribed, trigger the paywall.
+          const didSubscribe = await triggerPaywall({
+            offeringKey: PAYWALL_OFFERINGS.GHOST_MODE,
+            onAlreadySubscribed: () => {
+              setIsGhostMode(true);
+            },
+            onClose: () => {
+              setIsGhostMode(false);
+              setToggleState(false);
+            },
+          });
+        }
+      } else {
+        setIsGhostMode(false);
+      }
+    };
+
+    handleToggle();
+  }, [toggleState, isSubscribed, triggerPaywall]);
+
 
   return (
     <CommonSafeAreaView>
@@ -125,3 +146,4 @@ const GhostMode = ({ route }: GhostModeProps) => {
 };
 
 export default GhostMode;
+

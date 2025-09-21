@@ -416,10 +416,15 @@ const KotcDuprMatches = ({
         val => val.score_format_id === item.score_format_uuid,
       );
 
-    const warningMessage = !pickupGameInfo?.pickup_game
-      ?.allow_players_to_enter_score
+    const isGameComplete =
+      gameDayData?.Status === PickupGameStatusType.GameComplete;
+
+    const warningMessage = !gameDayData?.allow_players_to_enter_score
       ? 'Labels.toast.enterScoreNotGivenAccess'
-      : 'Labels.toast.enterScoreWarning';
+      : isGameComplete
+        ? 'Labels.toast.enterScoreGameDayComplete'
+        : 'Labels.toast.enterScoreWarning';
+
     return (
       <EditableScoreCard
         topLeftText={t('Labels.brackets.courtNumber', {
@@ -451,9 +456,10 @@ const KotcDuprMatches = ({
         onPressScore={() => {
           if (
             !isOrganizer &&
-            pickupGameInfo?.pickup_game?.allow_players_to_enter_score &&
+            gameDayData?.allow_players_to_enter_score &&
             userData?.uuid &&
-            item?.playersIds.includes(userData?.uuid)
+            item?.playersIds.includes(userData?.uuid) &&
+            !isGameComplete
           ) {
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
@@ -496,14 +502,30 @@ const KotcDuprMatches = ({
           setShowUnCancelGameModal(true);
           matchIdRef.current = item?.match_uuid;
         }}
+        isMatchComplete={
+          item?.match_status == '4' && item?.match_completed_type == '5'
+        }
       />
     );
   };
 
   const _handleSelectPlayer = (val: FriendsDataPropType) => {
-    setInPlayerDetails(val);
-    setShowSearchPlayerModal(false);
-    setShowSubstituteAlert(true);
+    if (allGamePlayers?.playersList?.some(player => player.uuid === val.uuid)) {
+      setShowSearchPlayerModal(false);
+      setOutPlayerDetails(undefined);
+      setTimeout(() => {
+        ShowGlobalToast(
+          'Labels.brackets.cannotSubstitutePlayer',
+          ToastEnumType.warning,
+          Timeout.timeout0,
+          ToastEnumType.modal,
+        );
+      }, Timeout.timeout100);
+    } else {
+      setInPlayerDetails(val);
+      setShowSearchPlayerModal(false);
+      setShowSubstituteAlert(true);
+    }
   };
 
   const _handleBlankSubstitution = () => {
@@ -617,18 +639,19 @@ const KotcDuprMatches = ({
         uuid_out: outPlayerDetails?.uuid,
         pool_id: allGamePlayers?.pool_id,
       };
-      setShowSubstituteAlert(false);
       setCancelMatchLoading(true);
       dispatch(patchSubstitutePlayer(subPlayerParams))
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             let successMessage = res.payload?.message;
-            ShowGlobalToast(
-              successMessage,
-              ToastEnumType.success,
-              Durations.VeryHigh,
-              ToastEnumType.modal,
-            );
+            setTimeout(() => {
+              ShowGlobalToast(
+                successMessage,
+                ToastEnumType.success,
+                Durations.VeryHigh,
+                ToastEnumType.modal,
+              );
+            }, Timeout.timeoutHalfSec);
             if (matchesPools) {
               _handleRoundTabChange({
                 tabItem: matchesPools?.pools.filter(
@@ -757,29 +780,39 @@ const KotcDuprMatches = ({
                 style={styles.userNameStyle}
               />
               {!item?.is_opt_out &&
-                isAllScoresEmpty &&
-                gameDayData?.Status !== PickupGameStatusType.GameComplete &&
-                matchesTabs?.length - CountInt.count1 === currentRoundIndex && (
-                  <TouchableOpacity
-                    activeOpacity={Opacity.opacity7}
-                    onPress={() => {
-                      setShowOptOutWarning(true);
-                      setOptOutPlayerInfo({
-                        id: item.player_one_uuid,
-                        teamId: item.uuid,
-                        poolId: benchPlayerData?.uuid,
-                      });
-                    }}
-                    style={styles.optOutButton}>
-                    <Text
-                      lineHeight={Spacing.large2}
-                      fontFamily={Fonts.workSansMedium}
-                      fontSize={FontSizes.fontSmall4}
-                      content={'Buttons.OPT_OUT'}
-                      color={theme.colors.primary}
-                    />
-                  </TouchableOpacity>
-                )}
+              isAllScoresEmpty &&
+              gameDayData?.Status !== PickupGameStatusType.GameComplete &&
+              matchesTabs?.length - CountInt.count1 === currentRoundIndex ? (
+                <TouchableOpacity
+                  activeOpacity={Opacity.opacity7}
+                  onPress={() => {
+                    setShowOptOutWarning(true);
+                    setOptOutPlayerInfo({
+                      id: item.player_one_uuid,
+                      teamId: item.uuid,
+                      poolId: benchPlayerData?.uuid,
+                    });
+                  }}
+                  style={styles.optOutButton}>
+                  <Text
+                    lineHeight={Spacing.large2}
+                    fontFamily={Fonts.workSansMedium}
+                    fontSize={FontSizes.fontSmall4}
+                    content={'Buttons.OPT_OUT'}
+                    color={theme.colors.primary}
+                  />
+                </TouchableOpacity>
+              ) : (
+                <View style={styles.optOutButton}>
+                  <Text
+                    lineHeight={Spacing.large2}
+                    fontFamily={Fonts.workSansMedium}
+                    fontSize={FontSizes.fontSmall4}
+                    content={'Labels.brackets.optedOut'}
+                    color={Color.americanOrange}
+                  />
+                </View>
+              )}
             </View>
           </TouchableOpacity>
         </ScaleDecorator>
@@ -1170,7 +1203,12 @@ const KotcDuprMatches = ({
         }}
         isSheetVisible={showSubstituteAlert}
         showBlurBackground
-        onPressFilledButton={_handleSubstituteButton}
+        onPressFilledButton={() => {
+          setShowSubstituteAlert(false);
+          setTimeout(() => {
+            _handleSubstituteButton();
+          }, Timeout.timeout100);
+        }}
         onPressTransparentButton={() => {
           setShowSubstituteAlert(false);
           setOutPlayerDetails(undefined);

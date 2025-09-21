@@ -2,7 +2,7 @@ import TabWithIconAndCalendar from '@components/BracketBuilder/UI/Game/TabWithIc
 import Header from '@components/Header';
 import { courtTabId, TabId } from '@screens/BracketBuilder/types';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, navigate, pop } from '@utils/navUtils';
 import { useEffect, useState } from 'react';
 import { BackHandler, Share, View } from 'react-native';
 import {
@@ -10,8 +10,6 @@ import {
   tabsForCourtInfo,
 } from '../../../../data/DummyDataList';
 import CourtDetail from './CourtDetails';
-import { createStyles } from './styles';
-import CourtSchedule from '../CourtSchedule';
 import { CourtDetailTabsEnum } from '@enums/ENUM';
 import Text from '@components/Text';
 import * as screens from '@constants/screens';
@@ -19,6 +17,7 @@ import { CourtsInfoRouteParams } from '../types';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import CourtEdit from '@assets/images/courtEdit';
 import {
+  CountInt,
   Fonts,
   FontSizes,
   FontWeight,
@@ -40,6 +39,10 @@ import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 import { t } from 'i18next';
 import { isAndroid } from '@constants/platform';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { createStyles } from './styles';
+import CourtSchedule from '../CourtSchedule';
+import { isGuestUser } from '@utils/authRoles';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 
 const CourtsInfo = () => {
   const { theme } = useTheme();
@@ -61,35 +64,43 @@ const CourtsInfo = () => {
 
   const dispatch = useDispatch();
   const { generateTinyUrl, shareUrl } = useTinyUrl();
-
+  const isGuestLogin = isGuestUser();
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
 
-  const hasUnlimitedAccess = !!userData?.role_permissions?.PBGO_ADMIN;
+  const hasUnlimitedAccess = !!userData?.role_permissions?.GAME_MAKER_ADMIN;
   const userName = `${userData?.first_name} ${userData?.last_name}`;
 
-  const openPaywall = () => {
-    triggerPaywall({
+  const handlePaywallAndChat = async () => {
+    const didSubscribe = await triggerPaywall({
       offeringKey: PAYWALL_OFFERINGS.CHAT,
       onAlreadySubscribed: () => {
-        navigate(screens.GROUP_CHANNEL, {
-          channelUrl: chatId,
-        });
+        navigate(screens.GROUP_CHANNEL, { channelUrl: chatId });
       },
-      onClose: () => {},
+      onClose: () => {
+        // handle logic for when the usr closes the paywall
+      },
     });
+
+    if (didSubscribe) {
+      navigate(screens.GROUP_CHANNEL, { channelUrl: chatId });
+    }
   };
 
   const [activeTabId, setActiveTabId] = useState<courtTabId>('details');
-  const handleTabPress = (tabId: TabId) => {
-    if (tabId == 'chat' && isUserCheckedIn) {
+  const handleTabPress = (tabId: CourtDetailTabsEnum) => {
+    if (tabId === CourtDetailTabsEnum.chat) {
+      if (isGuestLogin) {
+        ShowGlobalSignUpModal();
+        return;
+      }
       if (isSubscribed) {
         navigate(screens.GROUP_CHANNEL, {
           channelUrl: chatId,
         });
       } else {
-        openPaywall(tabId);
+        handlePaywallAndChat();
       }
     } else {
       setActiveTabId(tabId);
@@ -97,7 +108,7 @@ const CourtsInfo = () => {
   };
 
   const [isEditEnable, setIsEditEnable] = useState(false);
-  const [isShareEnable, setIsShareEnable] = useState(true);
+  const [isShareEnable, setIsShareEnable] = useState(false);
 
   const renderTabContent = () => {
     switch (activeTabId) {
@@ -148,6 +159,15 @@ const CourtsInfo = () => {
         navigate(screens.ADD_COURT_NAVIGATOR, {
           screen: screens.MANAGE_COURT,
         });
+      } else if (routeFrom === screens.SCRAMBLE_BASIC_INFO) {
+        navigate(screens.SCRAMBLE_BASIC_INFO, {
+          isEdit: false,
+          gameFormatId: '',
+          routeFrom: '',
+          bracket_format_id: CountInt.count4,
+        });
+      } else if (routeFrom === screens.RECORD_GAME_SCREEN) {
+        navigate(screens.RECORD_GAME_SCREEN, {});
       } else {
         navigate(screens.GAME_FEED);
         setTimeout(() => {
@@ -160,7 +180,6 @@ const CourtsInfo = () => {
       setActiveTabId(CourtDetailTabsEnum.details);
     }
   };
-
   const handleShare = async () => {
     generateTinyUrl({ url: `${CourtDetailLink}${courtId}` });
   };
@@ -182,7 +201,7 @@ const CourtsInfo = () => {
             url: shareUrl,
           });
           dispatch(clearShareUrl());
-        } catch {}
+        } catch { }
       }
     };
 
@@ -209,7 +228,7 @@ const CourtsInfo = () => {
         goBack={handleBack}
         title={'Buttons.BACK'}
         rightElement={
-          isShareEnable && (
+          (isShareEnable || hasUnlimitedAccess) && (
             <View style={styles.iconBg}>
               <ShareIconNew
                 color={theme.colors.textInActive}
@@ -221,6 +240,7 @@ const CourtsInfo = () => {
         }
         onPressRightText={handleShare}
         otherElement={
+          !isGuestLogin &&
           (isEditEnable || hasUnlimitedAccess) && (
             <View style={[styles.editCourtIcon, styles.iconBg]}>
               <CourtEdit colors={theme.colors.textInActive} />

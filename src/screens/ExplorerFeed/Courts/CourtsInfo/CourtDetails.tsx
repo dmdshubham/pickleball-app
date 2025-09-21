@@ -9,6 +9,7 @@ import DefaultCourt3 from '@assets/images/defaultCourt3';
 import EmptyHeart from '@assets/images/emptyHeart';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Button from '@components/Button';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -20,9 +21,12 @@ import {
   Length,
   Percentages,
   Spacing,
+  Timeout,
   ToastEnumType,
   Width,
 } from '@constants/common';
+import { Labels } from '@constants/labels';
+import * as screens from '@constants/screens';
 import { CourtDetailTabsEnum, CourtType, LocationDeltas } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import Clipboard from '@react-native-clipboard/clipboard';
@@ -33,14 +37,20 @@ import {
   useRoute,
 } from '@react-navigation/native';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
+import { useUserStatus } from '@redux/hooks/useUserStatus';
+import { RootState } from '@redux/store';
 import { getFormattedDate } from '@screens/AddNewCourt/utils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { isGuestUser } from '@utils/authRoles';
 import {
   calculateDistance,
   getConvertedKmToMiles,
   getCourtAvailabilityMessage,
+  getUserAddress,
   openMap,
 } from '@utils/commonUtils';
+import { navigate } from '@utils/navUtils';
+import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -51,19 +61,13 @@ import {
   ScrollView,
   View,
 } from 'react-native';
+import { useSelector } from 'react-redux';
 import { FontWeight } from '../../../../constants/common';
 import { CourtDetails, CourtLocation, CourtsInfoRouteParams } from '../types';
 import CourtAmenities from './CourtAmenities';
 import CourtContact from './CourtContact';
 import CourtFeatures from './CourtFeatures';
 import { createStyles } from './styles';
-import { Labels } from '@constants/labels';
-import { useUserStatus } from '@redux/hooks/useUserStatus';
-import { useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
-import { navigate } from '@utils/navUtils';
-import * as screens from '@constants/screens';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
 const getRandomSVG = () => {
@@ -86,6 +90,7 @@ const CourtDetail = ({
     useRoute<RouteProp<{ params: CourtsInfoRouteParams }, 'params'>>();
   const { courtId, isFavoriteCourt = false } = route.params;
   const [isLoading, setIsLoading] = useState(true);
+  const isGuestLogin = isGuestUser();
   const [courtDetails, setCourtDetails] = useState<CourtDetails>();
   const [courtLocation, setCourtLocation] = useState<CourtLocation>();
   const [currentLocation, setLocation] = useState<{
@@ -126,6 +131,7 @@ const CourtDetail = ({
 
   useEffect(() => {
     if (
+      userData &&
       userData?.uuid === courtDetails?.owner_uuid &&
       activeTabId === CourtDetailTabsEnum.details
     ) {
@@ -133,8 +139,20 @@ const CourtDetail = ({
     } else {
       setIsEditEnable(false);
     }
-    setIsShareEnable(true);
-  }, [activeTabId]);
+  }, [activeTabId, courtDetails]);
+
+  useEffect(() => {
+    if (userData && courtDetails?.type === CourtType.PUBLIC) {
+      setIsShareEnable(true);
+    } else if (
+      courtDetails?.type === CourtType.PRIVATE &&
+      userData?.uuid === courtDetails?.owner_uuid
+    ) {
+      setIsShareEnable(true);
+    } else {
+      setIsShareEnable(false);
+    }
+  }, [activeTabId, courtDetails]);
 
   useEffect(() => {
     const fetchLocationDetails = async () => {
@@ -180,6 +198,10 @@ const CourtDetail = ({
   const RandomSVG = useMemo(() => getRandomSVG(), [courtId]);
 
   const handleToggleFavourite = (id: any) => {
+    if (isGuestLogin) {
+      ShowGlobalSignUpModal();
+      return;
+    }
     setFavCourtIds(prevFavCourtIds => {
       const isFavourite = prevFavCourtIds.includes(id);
       const updatedFavCourtIds = isFavourite
@@ -209,11 +231,27 @@ const CourtDetail = ({
   }
 
   const handleCopyAddress = () => {
-    Clipboard.setString(courtDetails?.full_address);
-    ShowGlobalToast('Address Copied!', ToastEnumType.success);
+    const address =
+      courtDetails?.street_address +
+      ', ' +
+      getUserAddress(courtDetails) +
+      ' ' +
+      courtDetails?.zipcode;
+    Clipboard.setString(address);
+
+    ShowGlobalToast(
+      'Address Copied!',
+      ToastEnumType.success,
+      Timeout.timeout3Sec,
+      ToastEnumType.modal,
+    );
   };
 
   const handleCheckIn = async () => {
+    if (isGuestLogin) {
+      ShowGlobalSignUpModal();
+      return;
+    }
     let statusPayload = {
       status: CountInt.count3,
       playing_location_id: Number(courtId),
@@ -364,7 +402,7 @@ const CourtDetail = ({
                     <CheckIn color={theme.colors.text} />
                   </View>
                 }
-                onPress={() => handleUnCheck()}
+                onPress={handleUnCheck}
               />
             ) : (
               <Button
@@ -377,7 +415,7 @@ const CourtDetail = ({
                     <CheckIn color={theme.colors.text} />
                   </View>
                 }
-                onPress={() => handleCheckIn()}
+                onPress={handleCheckIn}
                 loading={loading}
                 showLoadingIndicator={loading}
               />
@@ -468,7 +506,6 @@ const CourtDetail = ({
           <View style={styles.marginTop24}>
             <CourtContact courtInfo={courtDetails} />
           </View>
-
           <View style={[styles.btnContainer, styles.marginTop24]}>
             <Button
               width={Percentages.percent48}

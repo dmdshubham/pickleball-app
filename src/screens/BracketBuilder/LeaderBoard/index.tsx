@@ -51,14 +51,12 @@ const TitleInfoComponent = ({
         fontSize={FontSizes.fontMedium3}
         lineHeight={Spacing.large3}
         content={titleFullForm}
-        color={Color.white}
       />
       <Text
         fontFamily={Fonts.interRegular}
         fontSize={FontSizes.fontMedium1}
         lineHeight={Spacing.large3}
         content={titleDescription}
-        color={Color.white}
         style={isPoolDescription ? {} : styles.columnDesTextInfo}
       />
     </View>
@@ -114,6 +112,7 @@ const LeaderBoard = ({
             title: pool.title,
             standing: pool.standing.map(player => ({
               id: player.rank.toString(),
+              uuid: player.player_one_uuid,
               playerName1: player.player_one,
               playerName2: player.player_two,
               playerProfile1: player.player_one_pic,
@@ -124,6 +123,7 @@ const LeaderBoard = ({
               stat4: player.PctP,
               stat5: player.PctH,
               stat6: `${player.E} - ${player.A}\n${player.ea}`,
+              viewable: player.viewable
             })),
           })),
       };

@@ -4,12 +4,12 @@ import { GamePendingInvitesCardProps } from './types';
 import { createStyles } from './styles';
 import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
 import { CountInt, Spacing } from '@constants/common';
-import { Location_marker } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC, Location_marker } from '@assets/images';
 import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
-import { GAME_DETAILS } from '@constants/screens';
+import { BRACKET_PICKUP_PICKLEBALL, GAME_DETAILS } from '@constants/screens';
 import TouchableOpacity from '@components/Touchable';
 import { BracketBuilderEnum } from '@enums/ENUM';
 
@@ -31,12 +31,15 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
   const globalStyles = commonStyles(theme);
 
   const openGameDetails = () => {
-    navigate(GAME_DETAILS, {
-      gameId: uuid,
-      isOrganizer: false, 
-      gameDayId: gameDetails?.game_day_id || '',
-      routeFrom: BracketBuilderEnum.InviteCard,
-      isGameDayInvite: gameDetails?.is_game_day_invite,
+    navigate(BRACKET_PICKUP_PICKLEBALL, {
+      screen: GAME_DETAILS,
+      params: {
+        gameId: uuid,
+        isOrganizer: false,
+        gameDayId: gameDetails?.game_day_id || '',
+        routeFrom: BracketBuilderEnum.InviteCard,
+        isGameDayInvite: gameDetails?.is_game_day_invite,
+      },
     });
   };
   return (
@@ -57,14 +60,10 @@ const GamePendingInvitesCard: React.FC<GamePendingInvitesCardProps> = ({
       )}
       {(organizerFirstName || organizerLastName) && (
         <View style={styles.organizerRow}>
-          {organizerProfileImage ? (
-            <Image
-              source={{ uri: organizerProfileImage }}
-              style={styles.avatar}
-            />
-          ) : (
-            <View style={styles.avatarPlaceholder} />
-          )}
+          <Image
+            source={organizerProfileImage ? { uri: organizerProfileImage } : CHAT_USER_DEFAULT_PIC}
+            style={styles.avatar}
+          />
           <Text
             style={styles.organizerName}
             content={`${organizerFirstName} ${organizerLastName}`}

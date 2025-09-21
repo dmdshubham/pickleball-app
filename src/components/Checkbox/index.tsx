@@ -1,6 +1,11 @@
 import React from 'react';
-import { Platform, StyleSheet, View, ViewStyle } from 'react-native';
-import CheckBox from '@react-native-community/checkbox';
+import {
+  Platform,
+  StyleSheet,
+  View,
+  ViewStyle,
+  TouchableOpacity,
+} from 'react-native';
 import {
   Alignment,
   Color,
@@ -9,10 +14,13 @@ import {
   FontSizes,
   Fonts,
   Length,
+  Opacity,
   Spacing,
 } from '../../constants/common';
 import Text from '../Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { CheckboxIcon } from '@assets/images/checkbox';
+import { UnCheckedIcon } from '@assets/images/unChecked';
 
 export interface CheckBoxProp {
   title?: string | JSX.Element;
@@ -26,24 +34,33 @@ export interface CheckBoxProp {
 }
 
 const RNCheckBox = (checkBox: CheckBoxProp) => {
-  const { theme } = useTheme();
+  const handleToggle = () => {
+    const newValue = !checkBox?.value;
+    if (typeof checkBox.title === 'string') {
+      checkBox.callBack(checkBox.title, newValue);
+    } else {
+      checkBox?.callBack && checkBox?.callBack('', newValue);
+    }
+  };
+
   return (
     <View style={styles.checkboxContainer}>
-      <CheckBox
-        value={checkBox?.value}
-        boxType="square"
-        onValueChange={(selected: boolean) => {
-          if (typeof checkBox.title === 'string') {
-            checkBox.callBack(checkBox.title, selected);
-          } else {
-            checkBox?.callBack && checkBox?.callBack('', selected);
-          }
-        }}
+      <TouchableOpacity
+        onPress={handleToggle}
         style={[styles.checkbox, checkBox.checkboxStyle]}
-        tintColors={{ true: theme.colors.primary, false: Color.lightGrey }}
-        onCheckColor={theme.colors.primary}
-        onTintColor={theme.colors.primary}
-      />
+        activeOpacity={Opacity.opacity7}>
+        {checkBox?.value ? (
+          <CheckboxIcon
+            width={Dimension.xxSmall3}
+            height={Dimension.xxSmall3}
+          />
+        ) : (
+          <UnCheckedIcon
+            width={Dimension.xxSmall3}
+            height={Dimension.xxSmall3}
+          />
+        )}
+      </TouchableOpacity>
       {typeof checkBox?.title === 'string' ? (
         <View style={styles.label}>
           <Text

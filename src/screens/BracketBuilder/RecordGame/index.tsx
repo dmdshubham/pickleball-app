@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
@@ -54,6 +55,8 @@ import { useRecordGames } from '@redux/hooks/useRecordGames';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { isAndroid, isiOS } from '@constants/platform';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 type RecordGameRouteProps = RouteProp<RootStackParamList, 'RecordGame'>;
 
@@ -101,11 +104,21 @@ const EditableRowWithIcon = ({
 
 const RecordGame = () => {
   const route = useRoute<RecordGameRouteProps>();
-  const { titleName, gameFormatId } = route.params;
+  const { titleName, gameFormatId } = route.params || {};
   const { dispatch, postRecordGame } = useRecordGames();
   const [eventName, setEventName] = useState<string>(
     moment().format(DateFormat.MMM_DD_YYYY),
   );
+  const formatId = useSelector(
+    (state: RootState) => state.reducer.gameRequestSlice.gameFormatId,
+  );
+  const gameTitleName = useSelector(
+    (state: RootState) => state.reducer.gameRequestSlice.gameTitleName,
+  );
+
+  const gameFormat = gameFormatId || formatId;
+  const gameTitle = titleName || gameTitleName || '';
+
   const [location, setLocation] = useState<CourtTypeProps>();
   const [countInDupr, setCountInDupr] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
@@ -155,7 +168,7 @@ const RecordGame = () => {
       system_location_id: String(courtLocation),
       set_private: true,
       count_in_dupr_ratings: countInDupr,
-      format_id: gameFormatId,
+      format_id: gameFormat,
       score_format_id: CountInt.count2,
       location_description: courtName,
     };
@@ -165,7 +178,7 @@ const RecordGame = () => {
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             navigate(screens.RECORD_YOUR_GAMES, {
-              recordGameType: titleName,
+              recordGameType: gameTitle,
               routeFrom: screens.RECORD_GAME_SCREEN,
               recordGameId: res.payload?.results?.uuid,
               isOrganizer: true,
@@ -187,7 +200,7 @@ const RecordGame = () => {
             fontSize={FontSizes.fontLarge2}
             fontFamily={Fonts.workSansSemiBold}
             content="Labels.brackets.recordGame"
-            additionalText={route?.params?.titleName}
+            additionalText={gameTitle}
             style={styles.playNowText}
             lineHeight={Spacing.xLarge3}
           />
@@ -207,7 +220,9 @@ const RecordGame = () => {
             inputStyle={styles.eventNameInputStyle}
             multiline
             rightImageComponent={
-              eventName.length > CountInt.count0 ? <LimeGreenCrossIcon color={theme.colors.iconColor} /> : null
+              eventName.length > CountInt.count0 ? (
+                <LimeGreenCrossIcon color={theme.colors.iconColor} />
+              ) : null
             }
             handleOnPress={() => setEventName('')}
           />
@@ -282,20 +297,22 @@ const RecordGame = () => {
         />
       </View>
       <CustomBottomSheet
+        showBlurBackground
         containerStyle={styles.locationBottomSheet}
         onClose={() => setShowLocations(false)}
         visible={showLocations}>
         <View style={styles.listHeaderContainerStyle}>
           <Text
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontLarge2}
+            fontFamily={Fonts.workSansSemiBold}
+            fontSize={FontSizes.fontMedium3}
+            lineHeight={Spacing.large3}
             content={'Labels.brackets.selectLocation'}
           />
           <TouchableOpacity
             style={styles.popupHeaderCrossIcon}
             activeOpacity={Opacity.opacity7}
             onPress={() => setShowLocations(false)}>
-            <CrossIcon />
+            <CrossIcon color={theme.colors.contactListText} />
           </TouchableOpacity>
         </View>
         <View style={styles.locationListContainer}>
@@ -307,6 +324,7 @@ const RecordGame = () => {
               setShowLocations(false);
             }}
             selectedLocation={[location]}
+            routeFromName={screens.RECORD_GAME_SCREEN}
           />
         </View>
       </CustomBottomSheet>

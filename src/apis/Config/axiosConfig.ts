@@ -16,7 +16,7 @@ const alertVisibleRef = { current: false }; // Mimic useRef for alert visibility
 
 const client: AxiosInstance = axios.create({
   baseURL: `${Config.BASE_URL}`, //https://dev-api.pbgo.io
-  timeout: 15000,
+  timeout: 30000, // TODO : Reset it to the 15 sec once api request timeout reduced by be
   headers: {
     'Content-Type': 'application/json',
     //we can add more headers
@@ -45,7 +45,7 @@ client.interceptors.request.use(
       config.baseURL = Config.FEEDS_BASE_URL;
     }
     if (config.url && config.url?.includes(DATA_ENDPOINT)) {
-      config.baseURL = Config.PICKELBALL_BASE_URL;
+      config.baseURL = Config.BASE_URL;
     } else if (config.url && config.url?.includes(LOCATION_ENDPOINT)) {
       // In UAT, for feed & location API, URL is https://uat.pbgo.io/
       config.baseURL = Config.LOCATION_BASE_URL;

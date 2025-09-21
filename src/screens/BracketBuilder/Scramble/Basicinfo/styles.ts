@@ -12,6 +12,8 @@ import {
   Flex,
   Height,
   Percentages,
+  PointValue,
+  CountInt,
 } from '@constants/common';
 import { rh, rw } from '@utils/commonUtils';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
@@ -55,7 +57,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.large1,
     },
     footerStyle: {
-      backgroundColor: Color.transparent,
+      backgroundColor: theme.colors.background,
     },
     label: {
       color: theme.colors.text,
@@ -119,6 +121,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: Color.blue,
       marginLeft: Spacing.medium1,
       lineHeight: Spacing.large2,
+      flex: Flex.flex1,
     },
     marginBottomMedium1: {
       marginBottom: Spacing.medium1,
@@ -195,12 +198,12 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       justifyContent: Alignment.space_between,
-      paddingVertical: Spacing.large3,
-      paddingHorizontal: Spacing.medium4,
+      paddingHorizontal: Spacing.large3,
       backgroundColor: theme.colors.cardLocationBg,
       marginBottom: Spacing.large3,
-      borderTopLeftRadius: BorderRadius.large2,
-      borderTopRightRadius: BorderRadius.large2,
+      borderTopLeftRadius: BorderRadius.large4,
+      borderTopRightRadius: BorderRadius.large4,
+      height: Height.height64,
     },
     popupHeaderCrossIcon: {
       padding: Spacing.small2,
@@ -218,5 +221,46 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     flexRow: {
       flexDirection: FlexDirection.row,
+    },
+    locationBottomSheet: {
+      height: Percentages.percent90,
+      paddingHorizontal: Spacing.xxSmall,
+      borderTopLeftRadius: BorderRadius.large4,
+      borderTopRightRadius: BorderRadius.large4,
+    },
+    tabContainer: {
+      flexDirection: FlexDirection.row,
+      marginHorizontal: Spacing.large2,
+      borderRadius: BorderRadius.small4,
+      borderWidth: BorderWidth.small1,
+      borderColor: Color.textLight,
+    },
+    tabButton: {
+      flex: Flex.flex1,
+      paddingVertical: Spacing.medium1,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      backgroundColor: Color.transparent,
+    },
+    activeTabButton: {
+      backgroundColor: Color.white,
+      borderColor: Color.textLight,
+      borderWidth: BorderWidth.small1,
+      borderRadius: BorderRadius.small4,
+      shadowColor: Color.black,
+      shadowOpacity: PointValue.point05,
+      shadowRadius: BorderRadius.small2,
+      elevation: Spacing.small1,
+      marginVertical:CountInt.countMinus1,
+    },
+    locationModalDesc:{
+      paddingHorizontal: Spacing.large2,
+       marginVertical: Spacing.medium4
+    },
+    leftActiveTabButton:{
+      marginLeft:CountInt.countMinus1
+    },
+    rightActiveTabButton:{
+      marginRight:CountInt.countMinus1
     },
   });

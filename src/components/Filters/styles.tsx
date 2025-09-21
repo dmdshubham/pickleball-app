@@ -12,6 +12,7 @@ import {
   BorderWidth,
   Height,
   Fonts,
+  Width,
 } from '@constants/common';
 import { rw } from '@utils/commonUtils';
 import { LightTheme, DarkTheme } from '@styles/theme/theme';
@@ -193,8 +194,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.flex_start,
     },
     text: {
+      width: Width.width32,
       color: theme.colors.text,
-      marginRight: Spacing.medium1,
+      marginRight: Spacing.small4,
       fontWeight: FontWeight.medium,
       fontSize: FontSizes.fontMedium1,
     },

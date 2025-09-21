@@ -6,7 +6,14 @@ import {
   NativeSyntheticEvent,
   NativeScrollEvent,
 } from 'react-native';
-import { BorderWidth, CountInt, Dimension, Spacing } from '@constants/common';
+import {
+  BorderWidth,
+  CountInt,
+  Dimension,
+  Spacing,
+  Timeout,
+  ToastEnumType,
+} from '@constants/common';
 import { leaderBoardStyles } from '@screens/BracketBuilder/styles';
 import { LeaderBoardTableEnums, SignEnum } from '@enums/ENUM';
 import { RenderLeaderBoardItemProps } from '@screens/BracketBuilder/types';
@@ -18,10 +25,14 @@ import { LeaderBoardPlayer } from '../LeaderBoardPlayer';
 import { CellTextComponent } from '../LeaderBoardCellText';
 import { createFinalStandingStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { navigate } from '@utils/navUtils';
+import { USER_PROFILE } from '@constants/screens';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 interface FinalStandingTableProps {
   data?: {
     id: string;
+    uuid: string;
     playerName: string;
     playerProfile: string;
     stat1: number;
@@ -130,6 +141,20 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({
           serialNumber={String(index + CountInt.count1)}
           playerProfile1={item?.playerProfile}
           playerName1={item.playerName}
+          onClickPlayerOne={() => {
+            if (item?.viewable) {
+              navigate(USER_PROFILE, {
+                userId: item.uuid,
+              });
+            } else {
+              ShowGlobalToast(
+                'Alert.profileAccessDenied',
+                ToastEnumType.info,
+                Timeout.timeout0,
+                ToastEnumType.modal,
+              );
+            }
+          }}
           // hideProfile={hideProfile} //  TODO: COMMENTED AS OF NOW BECAUSE DUE TO STATIC WIDTH HIDING PROFILE WON'T AFFECT THE TABLE SIZES. NEED JASON REVIEW ON THAT.
         />
       </View>

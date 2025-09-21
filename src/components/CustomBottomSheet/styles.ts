@@ -4,8 +4,10 @@ import {
   Color,
   Dimension,
   Flex,
+  Height,
   Position,
   Spacing,
+  zIndex,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
@@ -14,16 +16,16 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     overlay: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: theme.colors.popupBgColor,
       justifyContent: Alignment.flex_end,
+      backgroundColor:Color.blurBackground,
     },
     whiteBg: {
       backgroundColor: Color.white,
     },
     bottomSheet: {
       backgroundColor: theme.colors.background,
-      borderTopLeftRadius: BorderRadius.large2,
-      borderTopRightRadius: BorderRadius.large2,
+      borderTopLeftRadius: BorderRadius.large4,
+      borderTopRightRadius: BorderRadius.large4,
       paddingHorizontal: Spacing.medium4,
     },
     blurViewStyle: {
@@ -37,4 +39,17 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flex: Flex.flex1,
       justifyContent: Alignment.flex_end,
     },
+    closeIcon: {
+      position: Position.absolute,
+      top: -Spacing.large2,
+      right: Spacing.medium4,
+      zIndex: zIndex.zIndex1,
+      backgroundColor: Color.white,
+      borderRadius: BorderRadius.extraLarge,
+      padding: Spacing.small1,
+    },
+    container:{
+      bottom: Height.height300,
+    }
+    
   });

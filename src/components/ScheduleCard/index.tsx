@@ -4,7 +4,12 @@ import { createStyles } from './styles';
 import { Labels } from '@constants/labels';
 import { Game } from '@screens/MySchedule/Types';
 import moment from 'moment';
-import { GAME_DETAILS, RECORD_YOUR_GAMES, SCHEDULE } from '@constants/screens';
+import {
+  BRACKET_PICKUP_PICKLEBALL,
+  GAME_DETAILS,
+  RECORD_YOUR_GAMES,
+  SCHEDULE,
+} from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { RootState } from '@redux/store';
 import { isGuestUser } from '@utils/authRoles';
@@ -40,11 +45,15 @@ const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
         isOrganizer: isUserOrganizer(item?.organizer_uuid),
       });
     } else {
-      navigate(GAME_DETAILS, {
-        gameId: item?.game_id,
-        isOrganizer: isUserOrganizer(item?.organizer_uuid),
-        gameDayId: item?.game_day_id,
-        categoryId: item?.category_id,
+      navigate(BRACKET_PICKUP_PICKLEBALL, {
+        screen: GAME_DETAILS,
+        params: {
+          gameId: item?.game_id,
+          isOrganizer: isUserOrganizer(item?.organizer_uuid),
+          gameDayId: item?.game_day_id,
+          categoryId: item?.category_id,
+          routeFrom: SCHEDULE,
+        },
       });
     }
   };
@@ -82,12 +91,13 @@ const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
               <PrivetGameIcon />
             </View>
           ) : null}
-          {checkIcon(
+          {/* remove the game icon for now because it's removed from my games list as well */}
+          {/* {checkIcon(
             item?.game_format_id,
             item?.category_id,
             item?.format_id ?? CountInt.count0,
             theme.colors.primary,
-          )}
+          )} */}
         </View>
       </View>
 

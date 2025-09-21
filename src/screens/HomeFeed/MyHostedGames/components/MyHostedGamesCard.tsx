@@ -2,13 +2,17 @@ import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { MyHostedGamesCardProps } from './types';
 import { createStyles } from './styles';
-import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
+import {
+  convertUTCtoTimezone,
+  getTimeWithCurrentTimeZone,
+} from '@utils/commonUtils';
 import { CrownHostIcon, PlusWhite } from '@assets/images';
 import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
 import {
+  BRACKET_PICKUP_PICKLEBALL,
   GAME_DETAILS,
   GAME_TIER,
   INVITE_FRIENDS_TAB,
@@ -16,6 +20,7 @@ import {
   RECORD_YOUR_GAMES,
 } from '@constants/screens';
 import { CountInt } from '@constants/common';
+import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 
 const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
   uuid,
@@ -29,10 +34,12 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
   isPrivate,
   category_id,
   format_id,
+  timezone_id,
 }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
+  const { lookupTimezone } = useLookupTimezones();
 
   const openGameDetails = () => {
     if (category_id === CountInt.count3) {
@@ -42,11 +49,14 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
         isOrganizer: true,
       });
     } else {
-      navigate(GAME_DETAILS, {
-        gameId: uuid,
-        isOrganizer: true,
-        gameDayId: gameDayId,
-        categoryId: category_id,
+      navigate(BRACKET_PICKUP_PICKLEBALL, {
+        screen: GAME_DETAILS,
+        params: {
+          gameId: uuid,
+          isOrganizer: true,
+          gameDayId: gameDayId,
+          categoryId: category_id,
+        },
       });
     }
   };
@@ -76,6 +86,23 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
       </View>
     );
   };
+
+  const convertTimezone = (timezoneId: number, time: string) => {
+    if (timezoneId == CountInt.count0) {
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
+    }
+    const timezone = Array.isArray(lookupTimezone)
+      ? lookupTimezone?.find(tz => tz.id == timezoneId)
+      : null;
+    if (!timezone) {
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
+    }
+    const formatedTime = convertUTCtoTimezone(timezone, time);
+    return formatedTime;
+  };
+
   return (
     <TouchableOpacity
       style={[globalStyles.cardBorder, globalStyles.cardStyle]}
@@ -83,7 +110,7 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
       <Text style={styles.title} content={name} numberOfLines={1} />
       <Text
         style={styles.dateTime}
-        content={getTimeWithCurrentTimeZone(dateTimeStart)}
+        content={convertTimezone(timezone_id, dateTimeStart)}
       />
       <View style={globalStyles.divider} />
       <View style={styles.rowContainer}>

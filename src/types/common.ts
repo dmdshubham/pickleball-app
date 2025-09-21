@@ -1,7 +1,7 @@
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { MyGroupItemProps } from '@components/MyGroupCard/Types';
 import { NavigatorScreenParams } from '@react-navigation/native';
-import { InvitedListItemProps } from '@screens/BracketBuilder/Invite/ManageInvites/Types';
+import { InvitedListUserProps } from '@screens/BracketBuilder/Invite/ManageInvites/Types';
 import { GameDayTypeProps } from '@screens/BracketBuilder/types';
 import { GroupProps } from '@screens/GameInvite/types';
 import { ReactNode, RefObject } from 'react';
@@ -17,7 +17,7 @@ export interface TourneyState {
 }
 
 export interface InvitedListState {
-  invitedList: InvitedListItemProps[];
+  invitedList: InvitedListUserProps[];
   loading: boolean;
   error: object | null;
   onEndReached: boolean;
@@ -349,6 +349,8 @@ export interface LocationValidation {
     zipcode?: string;
     flags?: Array<string>;
     count_friends_playing?: number;
+    state_abbreviation: string;
+    country_abbreviation: string;
   }>;
 }
 export interface UserDataTypeProps {
@@ -465,13 +467,20 @@ export interface CalendarDateSelectTypeProps {
   mode?: string;
   timeValue?: Date;
 }
-export type ToastType = 'success' | 'error' | 'info' | 'warning' | 'notice';
+export type ToastType =
+  | 'success'
+  | 'error'
+  | 'info'
+  | 'warning'
+  | 'notice'
+  | 'empty';
 export interface ToastMessage {
   message: string;
   type?: ToastType;
   duration?: number;
   renderAs?: 'toast' | 'modal';
   isGoBack?: boolean;
+  onHide?: () => void;
 }
 
 export interface ToastContextType {
@@ -577,6 +586,9 @@ export interface GetPickupGameTypes {
   allow_players_to_enter_score: boolean;
   category_id: number;
   timezone_id: number | string;
+  custom_latitude: number;
+  custom_longitude: number;
+  custom_address: string;
 }
 
 export interface PickupGameDaysTypes {
@@ -615,6 +627,9 @@ export interface GetPickupGameResponseTypes {
     is_waiting: boolean;
   }[];
   location_details: GroupLocation;
+  custom_latitude: number;
+  custom_longitude: number;
+  custom_address: string;
 }
 
 export interface EditPickupGameSuccessTypes {
@@ -725,6 +740,7 @@ export interface MatchesPoolsIdPropsType {
     title: string;
     is_bench?: boolean;
   }[];
+  total_remaining_matches: number;
 }
 export interface PoolMatchesPropTypes {
   total_records: number;
@@ -987,6 +1003,7 @@ export interface FinalStandingsDataProps {
       w_percent: number;
       ea: number;
       wl: number;
+      viewable: boolean;
     }[];
   };
 }
@@ -1372,7 +1389,7 @@ export interface KotcDuprBenchPlayerProps {
   player_two_first_name: string;
   player_two_last_name: string;
   player_two_handle: string;
-  is_opt_out: boolean
+  is_opt_out: boolean;
 }
 
 export interface PickupGamePlayerListProps {
@@ -1394,7 +1411,31 @@ export interface PickupGamePlayerListProps {
     state_abbreviation: string;
     country_abbreviation: string;
     phone: string;
+    source?: 'phone' | 'manual';
+    is_friend: boolean;
+    is_blocker: boolean;
   }[];
+}
+export interface PlayerListPropsTypes {
+  dupr_id: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  name_suffix: string;
+  profile_image: string;
+  rating_doubles: number;
+  rating_singles: number;
+  rating_skinny_singles: number;
+  status: string;
+  uuid: string;
+  viewable: boolean;
+  city: string;
+  state_abbreviation: string;
+  country_abbreviation: string;
+  phone: string;
+  source?: 'phone' | 'manual';
+  is_friend: boolean;
+  is_blocker: boolean;
 }
 export interface PickupGamePlayerCountProps {
   not_playing: number;
