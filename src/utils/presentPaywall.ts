@@ -37,7 +37,7 @@ export async function presentPaywall(
       selectedOffering = offerings.all?.playoffs;
       break;
     case PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES:
-      selectedOffering = offerings.all?.annual;
+      selectedOffering = offerings.all?.private_games;
       break;
     case PAYWALL_OFFERINGS.GHOST_MODE:
       selectedOffering = offerings.all?.ghost_mode;
