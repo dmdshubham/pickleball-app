@@ -134,8 +134,7 @@ const UserProfile = ({}) => {
   const styles = createStyles(theme);
 
   const hasUnlimitedAccess =
-    !!userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS ||
-    !!userData?.role_permissions?.GAME_MAKER_ADMIN;
+    userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
 
   useEffect(() => {
     if (userId && !isLoggedinUser) {
@@ -567,7 +566,7 @@ const UserProfile = ({}) => {
                     />
                   </View>
                 )}
-                {!isSubscribed || !hasUnlimitedAccess ? (
+                {!isSubscribed && !hasUnlimitedAccess ? (
                   <AdvertiseView
                     customStyle={[
                       styles.adViewContainer,

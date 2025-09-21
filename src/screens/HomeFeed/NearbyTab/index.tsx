@@ -103,8 +103,7 @@ const NearbyTab = () => {
   const role = useUserRole();
 
   const hasUnlimitedAccess =
-    !!userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS ||
-    !!userData?.role_permissions?.GAME_MAKER_ADMIN;
+    userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
 
   useFocusEffect(
     useCallback(() => {
@@ -350,7 +349,7 @@ const NearbyTab = () => {
           <GameList />
           <View style={globalStyles.marginTop16} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
-            {isSubscribed || hasUnlimitedAccess || isGuestLogin ? null : <AdvertiseView />}
+          {!isSubscribed && !hasUnlimitedAccess && !isGuestLogin ? <AdvertiseView /> : null}
           <AdView
             imageStyle={globalStyles.homeBannerAd}
             zoneId={HomeAdZoneId}

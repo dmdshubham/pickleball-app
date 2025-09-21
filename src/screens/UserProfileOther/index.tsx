@@ -249,9 +249,9 @@ const UserProfileOther = ({}) => {
     } else {
       const didSubscribe = await triggerPaywall({
         offeringKey: PAYWALL_OFFERINGS.CHAT,
-        onAlreadySubscribed: () => {
+        onAlreadySubscribed: async () => {
           // already has a subscription.
-          createChatRoom();
+          await createChatRoom();
         },
       });
 

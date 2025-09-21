@@ -43,41 +43,47 @@ const MyAccount = () => {
   const { userData } = useSelector(
       (state: RootState) => state?.reducer?.getUserDetails,
   );
+  const hasUnlimitedAccess = userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
+
 
   const menuList = [
-    {
-      image: <User color={theme.colors.primary} />,
-      label: 'Labels.myAccount.yourProfile',
-    },
-    {
-      image: <Settings color={theme.colors.primary} />,
-      label: 'Labels.myAccount.account',
-    },
-    {
-      image: <Frame color={theme.colors.primary} />,
-      label: 'Labels.myAccount.subscription',
-    },
-    {
-      image: <PrivacyPolicy color={theme.colors.primary} />,
-      label: 'Labels.myAccount.privacyPolicy',
-    },
-    {
-      image: <TermAndCondition color={theme.colors.primary} />,
-      label: 'Labels.myAccount.termAndConditions',
-    },
-    {
-      image: <TermAndCondition color={theme.colors.primary} />,
-      label: 'Labels.myAccount.DMCA',
-    },
-    {
-      image: <HelpAndSupport color={theme.colors.primary} />,
-      label: 'Labels.myAccount.help&Support',
-    },
-    {
-      image: <Logout color={theme.colors.primary} />,
-      label: 'Labels.myAccount.logout',
-    },
-  ];
+  {
+    image: <User color={theme.colors.primary} />,
+    label: 'Labels.myAccount.yourProfile',
+  },
+  {
+    image: <Settings color={theme.colors.primary} />,
+    label: 'Labels.myAccount.account',
+  },
+  ...(!hasUnlimitedAccess
+    ? [
+        {
+          image: <Frame color={theme.colors.primary} />,
+          label: 'Labels.myAccount.subscription',
+        },
+      ]
+    : []),
+  {
+    image: <PrivacyPolicy color={theme.colors.primary} />,
+    label: 'Labels.myAccount.privacyPolicy',
+  },
+  {
+    image: <TermAndCondition color={theme.colors.primary} />,
+    label: 'Labels.myAccount.termAndConditions',
+  },
+  {
+    image: <TermAndCondition color={theme.colors.primary} />,
+    label: 'Labels.myAccount.DMCA',
+  },
+  {
+    image: <HelpAndSupport color={theme.colors.primary} />,
+    label: 'Labels.myAccount.help&Support',
+  },
+  {
+    image: <Logout color={theme.colors.primary} />,
+    label: 'Labels.myAccount.logout',
+  },
+];
 
   const navigateToWebPage = ({ url, title }: WebPageComponentProps) => {
     navigate(screens.WEBVIEW, {
