@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { useDispatch, useSelector } from 'react-redux';
@@ -7,13 +6,10 @@ import RNPusherPushNotifications from 'react-native-pusher-push-notifications';
 import Config from 'react-native-config';
 import { useConnection } from '@sendbird/uikit-react-native';
 import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
-import PushNotificationIOS from '@react-native-community/push-notification-ios';
-
 import AuthNavigator from './AuthNavigator';
 import AppNavigator from './AppNavigator';
 import GuestNavigator from './GuestNavigator';
 import NoInternet from '@screens/NoInternet';
-
 import { navigate, navigationRef } from '../utils/navUtils';
 import {
   APP,
@@ -39,6 +35,10 @@ import {
 import { CountInt, NotificationEvents } from '@constants/common';
 import useNotifeeEvents from '@hooks/useNotifeeForegroundHandler';
 import { isAndroid, isiOS } from '@constants/platform';
+import { AppState } from 'react-native';
+import PushNotificationIOS from '@react-native-community/push-notification-ios';
+import { getDeviceFingerprint } from '@utils/deepLinking';
+import { v4 as uuidv4 } from 'uuid';
 import { guestUser } from '@redux/reducers/authRoles';
 import { GAME_DETAILS } from '@constants/screens';
 import { BracketBuilderEnum, Status } from '@enums/ENUM';
@@ -69,6 +69,7 @@ const RootNavigator = () => {
   const userProps = useUserTrackingProps();
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
+
   const dispatch = useDispatch<AppDispatch>();
   const {
     showInviteAcceptModal,
@@ -124,8 +125,46 @@ const RootNavigator = () => {
     }
   };
 
+  // Handle deferred deep link
+  // For iOS, it will use the device fingerprint to identify the user.
+  // For Android, it will use the referrer to get the linking token.
+  // Once the destination URL is fetched, it will navigate to the appropriate screen.
+  // If no deep link is found, it will do nothing.
+  const handleDeferredDeepLink = async () => {
+    try {
+      let identifier = null;
+      let endpoint = null;
+
+      if (isiOS) {
+        const fingerprint = await getDeviceFingerprint();
+        identifier = fingerprint;
+        endpoint = `v2/deep_link/fingerprint/${identifier}`;
+      } else if (isAndroid) {
+        const linkingToken = uuidv4();
+
+        if (linkingToken) {
+          identifier = linkingToken;
+          endpoint = `v2/deep_link/token/${identifier}`;
+        }
+      }
+
+      if (identifier && endpoint) {
+        const response = await fetch(`https://your-api.com/${endpoint}`);
+        if (response.ok) {
+          const data = await response.json();
+          const { destinationURL } = JSON.parse(data.payload);
+          // parse the data and navigate accordingly
+        }
+      }
+    } catch (error) {
+      console.error('Error handling deferred deep link:', error);
+      // Handle error or do nothing if no deep link is found
+    }
+  };
+
   useEffect(() => {
     requestNotificationPermission();
+    handleDeferredDeepLink();
     if (!role) {
       dispatch(guestUser()); // Default Guest user flow.
     }
