@@ -34,8 +34,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     marginLeft16: { marginLeft: Spacing.medium4 },
     button: {
-      position: Position.absolute,
-      bottom: isiOS ? Spacing.xxLarge3 : Spacing.large2,
+      bottom: Spacing.medium1,
       width: Percentages.percent90,
       alignSelf: Alignment.center,
     },
