@@ -18,7 +18,7 @@ import {
   ToastEnumType,
 } from '@constants/common';
 import Button from '@components/Button';
-import { RouteProp, useRoute } from '@react-navigation/native';
+import { RouteProp, useIsFocused, useRoute } from '@react-navigation/native';
 import { useCallback, useEffect, useState } from 'react';
 import InputBox from '@screens/HomeFeed/YourProfile/PersonalDetails/InputBox';
 import { regex } from '@utils/commonUtils';
@@ -67,7 +67,7 @@ const ExistEditPlayer = () => {
     disableUpdateStatus,
   } = route.params;
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
-
+  const isFocused = useIsFocused();
   const [firstName, setFirstName] = useState<string>('');
   const [lastName, setLastName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
@@ -93,6 +93,14 @@ const ExistEditPlayer = () => {
     setPhone(item.phone || '');
     setStatus(item.status || '');
   }, [item]);
+
+  useEffect(() => {
+    if (isGameComplete) {
+      setPlayerStatusArr(gameCompletedStatusList);
+    } else {
+      setPlayerStatusArr(statusList);
+    }
+  }, [isGameComplete, isFocused]);
 
   const checkValidField = () => {
     const completeAllFields = () => {
@@ -177,14 +185,6 @@ const ExistEditPlayer = () => {
       }
     }
   }, [CountryCodeList, item]);
-
-  useEffect(() => {
-    if (isGameComplete) {
-      setPlayerStatusArr(gameCompletedStatusList);
-    } else {
-      setPlayerStatusArr(statusList);
-    }
-  }, [gameCompletedStatusList, isGameComplete, statusList]);
 
   const getFilteredStatusArray = useCallback(() => {
     if (!playerStatusArr) return [];
