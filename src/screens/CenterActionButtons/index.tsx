@@ -21,7 +21,7 @@ import {
   Timeout,
   windowWidth,
 } from '@constants/common';
-import { navigate } from '@utils/navUtils';
+import { navigate, navigationRef } from '@utils/navUtils';
 import * as screens from '../../constants/screens';
 import { ActionButtonSheetProps } from './types';
 import { isGuestUser } from '@utils/authRoles';
@@ -81,7 +81,19 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      navigate(screens.MESSAGE_FEED);
+      if (
+        navigationRef.getCurrentRoute()?.name === screens.HOME_FEED ||
+        navigationRef.getCurrentRoute()?.name === screens.EXPLORE_NEARBY
+      ) {
+        // already in the HOME_FEED or EXPLORE_FEED stack → just go directly
+        navigationRef.navigate(screens.MESSAGE_FEED);
+      } else {
+        // in another Bottom tab stack then → go via parent stack
+        navigationRef.navigate(screens.HOME_FEED, {
+          screen: screens.MESSAGE_FEED,
+          initial: false,
+        });
+      }
     }
     amplitudeTrackEvent(amplitudeEvents.FRIENDS, userProps, {
       screenName: screens.MESSAGE_FEED,
