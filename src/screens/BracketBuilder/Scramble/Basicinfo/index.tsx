@@ -839,12 +839,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                   {recentLocationData?.last_locations?.map(i => {
                     return (
                       <TouchableOpacity
-                        onPress={() =>
-                          setLocation({
-                            location_id: i.system_location_id,
-                            court_name: i.location_description,
-                          })
-                        }
+                        onPress={() => {
+                          if (i.system_location_id !== -1) {
+                            setLocation({
+                              location_id: i.system_location_id,
+                              court_name: i.location_description,
+                            })
+                          } else {
+                            if (i.custom_latitude != 0 && i.custom_longitude != 0) {
+                              setCustomLatitude(i.custom_latitude)
+                              setCustomLongitude(i.custom_longitude)
+                            }
+                            setCustomAddress(i.location_description)
+                          }
+                        }}
                         style={styles.prevLocationView}>
                         <Text
                           fontSize={FontSizes.fontSmall4}

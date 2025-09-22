@@ -28,8 +28,16 @@ const BlockedList = () => {
   const styles = createStyles(theme);
 
   const dispatch = useDispatch<AppDispatch>();
-  const { getBlockList, blockUserList, loading: listLoading } = useBlockedAccounts();
-  const { handleUnblockUser, unblockUserData, loading: unblockLoading } = useUnblockUser();
+  const {
+    getBlockList,
+    blockUserList,
+    loading: listLoading,
+  } = useBlockedAccounts();
+  const {
+    handleUnblockUser,
+    unblockUserData,
+    loading: unblockLoading,
+  } = useUnblockUser();
 
   const [alertFor, setAlertFor] = useState('');
   const [alertModal, setAlertModal] = useState(false);
@@ -57,7 +65,7 @@ const BlockedList = () => {
   }, [unblockUserData?.success, getBlockList, dispatch]);
 
   const renderSeparator = useCallback(() => {
-    return <View style={styles.seperator} />
+    return <View style={styles.seperator} />;
   }, [styles.seperator]);
 
   const onPressBlock = useCallback(() => {
@@ -125,9 +133,9 @@ const BlockedList = () => {
           <View>
             <Text
               content={'Labels.contacts.blockedAccounts'}
-              style={styles.headText} 
+              style={styles.headText}
             />
-            <Text 
+            <Text
               content={'Labels.myAccount.blockedAccountDesc'}
               style={[styles.descText, styles.marginBtm]}
             />
@@ -145,7 +153,7 @@ const BlockedList = () => {
       <ActivityIndicatorComponent
         style={{
           ...StyleSheet.absoluteFillObject,
-          backgroundColor: Color.transparentBlack80Percent,
+          backgroundColor: theme.colors.popupBgColor,
         }}
         visible={listLoading || unblockLoading}
         withModal={false}
