@@ -12,6 +12,7 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Timeout,
 } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import { BehaviourType, InviteTabs, Status } from '@enums/ENUM';
@@ -294,7 +295,9 @@ const InviteFriendsGroupContact = () => {
             ]}
             onPressTransparentButton={() => {
               closeModal();
-              goBack();
+              setTimeout(() => {
+                 goBack()
+              }, Timeout.timeout500);
             }}
             isCloseButton={true}
             children={
