@@ -68,6 +68,7 @@ const MyScheduleScreen = () => {
     loading,
     loadSchedule,
     clearScheduleData,
+    setLoadingData,
   } = useSchedule();
 
   const listRef = useRef<SectionList>(null);
@@ -123,6 +124,7 @@ const MyScheduleScreen = () => {
   const loadMore = (view: number = COUNT_TWO) => {
     if (isGuestLogin) {
       setShowGuestModal(true);
+      setLoadingData(false);
       return;
     }
     loadSchedule({
@@ -175,6 +177,7 @@ const MyScheduleScreen = () => {
           }
           if (isGuestLogin) {
             setShowGuestModal(true);
+            setLoadingData(false);
             return;
           }
           clearScheduleData();

@@ -1,6 +1,10 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState, AppDispatch } from '../store';
-import { fetchSchedule, clearSchedule } from '@redux/reducers/scheduleSlice';
+import {
+  fetchSchedule,
+  clearSchedule,
+  setLoading,
+} from '@redux/reducers/scheduleSlice';
 import { ScheduleListParams } from '@apis/Types';
 
 export const useSchedule = () => {
@@ -12,6 +16,10 @@ export const useSchedule = () => {
     dispatch(clearSchedule());
   };
 
+  const setLoadingData = (loading: boolean) => {
+    dispatch(setLoading(loading));
+  };
+
   const loadSchedule = (params: ScheduleListParams) => {
     dispatch(fetchSchedule(params));
   };
@@ -20,5 +28,6 @@ export const useSchedule = () => {
     ...schedule,
     loadSchedule,
     clearScheduleData,
+    setLoadingData,
   };
 };
