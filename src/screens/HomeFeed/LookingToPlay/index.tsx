@@ -238,69 +238,62 @@ const LookingToPlay = ({
         </View>
       ) : (
         <>
-          {loading && !isLoadingMore ? (
+          <View style={[globalStyles.flex1, globalStyles.marginTop16]}>
             <ActivityIndicatorComponent
-              withModal={false}
-              visible={loading && !isLoadingMore}
+              withModal={true}
+              visible={loading && !isLoadingMore && !isLocationFetching}
             />
-          ) : (
-            <View style={[globalStyles.flex1, globalStyles.marginTop16]}>
-              {isListView ? (
-                <FlatList
-                  contentContainerStyle={globalStyles.paddingBottom64}
-                  data={
-                    friendsLookingToPlayData
-                      ? friendsLookingToPlayData?.data
-                      : []
-                  }
-                  extraData={
-                    friendsLookingToPlayData
-                      ? friendsLookingToPlayData?.data
-                      : []
-                  }
-                  showsVerticalScrollIndicator={false}
-                  renderItem={({ item }) => (
-                    <ProfileStatusCard
-                      item={changeFriendObj(
-                        item,
-                        'Labels.setStatus.LookingToPlay',
-                      )} // All user status will be looking to play
-                      onCardPress={() => openUserDetails(item)}
-                      setIsShowConfirmation={checkGuestLogin}
-                      setSelectedItem={setSelectedItem}
-                    />
-                  )}
-                  ListEmptyComponent={noFriends}
-                  ListFooterComponent={() =>
-                    isLoadingMore ? (
-                      <PaginationFooter />
-                    ) : (
-                      <View style={globalStyles.marginBottom24} />
-                    )
-                  }
-                  keyExtractor={(item, index) => `${item?.uuid}-${index}`}
-                  onEndReached={_handleLoadMore}
-                  onEndReachedThreshold={CountInt.count1}
-                />
-              ) : (
-                <CustomMap
-                  location={location}
-                  radius={MapRadius}
-                  courts={
-                    friendsLookingToPlayData
-                      ? friendsLookingToPlayData?.data
-                      : []
-                  }
-                  showBottomSheet={true}
-                  favCourtIds={[]}
-                  isFullScreenMap={true}
-                  type={CourtViewType.LOOKING_TO_PLAY}
-                  isCurrentLocationMarker={false}
-                  mapStyle={globalStyles.marginBottom64}
-                />
-              )}
-            </View>
-          )}
+
+            {isListView ? (
+              <FlatList
+                contentContainerStyle={globalStyles.paddingBottom64}
+                data={
+                  friendsLookingToPlayData ? friendsLookingToPlayData?.data : []
+                }
+                extraData={
+                  friendsLookingToPlayData ? friendsLookingToPlayData?.data : []
+                }
+                showsVerticalScrollIndicator={false}
+                renderItem={({ item }) => (
+                  <ProfileStatusCard
+                    item={changeFriendObj(
+                      item,
+                      'Labels.setStatus.LookingToPlay',
+                    )} // All user status will be looking to play
+                    onCardPress={() => openUserDetails(item)}
+                    setIsShowConfirmation={checkGuestLogin}
+                    setSelectedItem={setSelectedItem}
+                  />
+                )}
+                ListEmptyComponent={noFriends}
+                ListFooterComponent={() =>
+                  isLoadingMore ? (
+                    <PaginationFooter />
+                  ) : (
+                    <View style={globalStyles.marginBottom24} />
+                  )
+                }
+                keyExtractor={(item, index) => `${item?.uuid}-${index}`}
+                onEndReached={_handleLoadMore}
+                onEndReachedThreshold={CountInt.count1}
+              />
+            ) : (
+              <CustomMap
+                location={selectedLocation || location}
+                radius={MapRadius}
+                courts={
+                  friendsLookingToPlayData ? friendsLookingToPlayData?.data : []
+                }
+                showBottomSheet={true}
+                favCourtIds={[]}
+                isFullScreenMap={true}
+                type={CourtViewType.LOOKING_TO_PLAY}
+                isCurrentLocationMarker={false}
+                mapStyle={globalStyles.marginBottom64}
+                handleLocationSelect={handleLocationSelect}
+              />
+            )}
+          </View>
         </>
       )}
 

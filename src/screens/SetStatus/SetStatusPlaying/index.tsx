@@ -5,6 +5,7 @@ import {
   CountInt,
   Fonts,
   FontSizes,
+  Length,
   PAYWALL_OFFERINGS,
   PointValue,
   Spacing,
@@ -165,10 +166,13 @@ const SetStatusPlaying = ({
   useEffect(() => {
     if (
       !loading &&
-      courtsData?.locations?.length > 0 &&
-      (filteredData?.length > 0 || listData?.length > 0)
+      courtsData?.locations?.length > Length.length0 &&
+      (filteredData?.length == Length.length0 ||
+        listData?.length == Length.length0)
     ) {
       setHasLoadedOnce(true);
+    } else {
+      setHasLoadedOnce(false);
     }
   }, [loading, courtsData, filteredData, listData]);
   const renderCourtTimeListItem = ({ item, index }) => {
