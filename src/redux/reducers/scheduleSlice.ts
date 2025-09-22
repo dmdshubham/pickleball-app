@@ -53,6 +53,9 @@ const scheduleSlice = createSlice({
       state.loading = true;
       state.error = null;
     },
+    setLoading: (state, action) => {
+      state.loading = action.payload;
+    },
   },
   extraReducers: builder => {
     builder
@@ -82,5 +85,5 @@ const scheduleSlice = createSlice({
   },
 });
 
-export const { clearSchedule } = scheduleSlice.actions;
+export const { clearSchedule, setLoading } = scheduleSlice.actions;
 export default scheduleSlice.reducer;

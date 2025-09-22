@@ -55,10 +55,11 @@ export const getFollowersList = async (id: string, currentPage: number) => {
 
 export const getSearchUserList = async (
   search: string,
-  page = 1,
+  page: number = 1,
   filterParams: string,
+  limit: number = 15,
 ) => {
-  let url = `${API_ENDPOINTS.GET_SEARCH_LIST}?page=${page}&limit=15`;
+  let url = `${API_ENDPOINTS.GET_SEARCH_LIST}?page=${page}&limit=${limit}`;
   if (search) {
     url += `&query=${search}`;
   }
@@ -201,7 +202,9 @@ export const inviteGuestApi = async (params: InviteManuallyParams) => {
 };
 
 export const manualInvitedGuestLoginApi = async (uuid: string) => {
-  const response = await getData(API_ENDPOINTS.INVITE_MANUAL_GUEST_LOGIN, {uuid});
+  const response = await getData(API_ENDPOINTS.INVITE_MANUAL_GUEST_LOGIN, {
+    uuid,
+  });
   return response;
 };
 
