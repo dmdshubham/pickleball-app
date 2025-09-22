@@ -178,6 +178,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   const [customLatitude, setCustomLatitude] = useState(CountInt.count0);
   const [customLongitude, setCustomLongitude] = useState(CountInt.count0);
   const [customAddress, setCustomAddress] = useState("");
+  const [isProcessing, setIsProcessing] = useState(false);
 
   useEffect(() => {
     getRecentLocation();
@@ -1048,10 +1049,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             nextTitle={isEdit ? 'Buttons.SAVE' : 'Buttons.CONTINUE'}
             role={checkNextButton()}
             onBackPress={onCancelPress}
-            onNextPress={() =>
-              onClickNext(
-                isEdit ? BracketBuilderEnum.EDIT : BracketBuilderEnum.NEW_GAME,
-              )
+            onNextPress={() => {
+              if (isProcessing) return;
+              setIsProcessing(true);
+              try {
+                onClickNext(
+                  isEdit ? BracketBuilderEnum.EDIT : BracketBuilderEnum.NEW_GAME,
+                )
+              } finally {
+                setIsProcessing(false);
+              }
+            }
             }
           />
         </View>
