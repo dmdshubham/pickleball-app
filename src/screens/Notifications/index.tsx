@@ -311,7 +311,7 @@ const Notifications = () => {
       !readLoading &&
       sectionNotificationData?.length === 0
     ) {
-      return <NoDataComponent noDataText={'Labels.homeFeed.NoUserForBlock'} />;
+      return <NoDataComponent noDataText={'Labels.brackets.noResultsFound'} />;
     }
 
     return (
