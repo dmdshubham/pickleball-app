@@ -4,6 +4,7 @@ import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 
+const PAGE_LIMIT: number = 15;
 const useGlobalSearchUser = () => {
   const [searchData, setSearchData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -14,9 +15,19 @@ const useGlobalSearchUser = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
   const [filterParams, setFilterParams] = useState('');
 
-  const fetchUserData = async (searchText: string, currentPage: number, filterParams: string) => {
+  const fetchUserData = async (
+    searchText: string,
+    currentPage: number,
+    filterParams: string,
+    limit: number = PAGE_LIMIT,
+  ) => {
     try {
-      const response = await getSearchUserList(searchText, currentPage, filterParams);
+      const response = await getSearchUserList(
+        searchText,
+        currentPage,
+        filterParams,
+        limit,
+      );
       const isFirstPage = currentPage === 1;
 
       setSearchData(prevData => ({
@@ -26,7 +37,7 @@ const useGlobalSearchUser = () => {
           : [...(prevData?.data || []), ...response.data],
       }));
 
-      setHasMoreData(currentPage < response.total_pages);
+      setHasMoreData(response?.data?.length < limit ? false : true);
     } catch (err) {
       setError(API_ERROR_RESPONSE.SOMETHING_WENT_WRONG);
       sentryCaptureException(err, sentryEvents.FOLLOW_USER);
@@ -53,9 +64,10 @@ const useGlobalSearchUser = () => {
   }, [currentSearchText]);
 
   useEffect(() => {
-    if(filterParams)
+    if (filterParams) {
       setLoading(true);
-      fetchUserData(currentSearchText, 1, filterParams);
+    }
+    fetchUserData(currentSearchText, 1, filterParams);
   }, [filterParams]);
 
   useEffect(() => {
