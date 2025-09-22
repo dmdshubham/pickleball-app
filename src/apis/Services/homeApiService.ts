@@ -8,8 +8,9 @@ import {
 } from '@screens/HomeFeed/NewsTab/hooks/useUpcomingGame';
 import { EventsTourneyEndpointParams, HomeStateParams } from '@apis/Types';
 import { SliderValues } from '@enums/ENUM';
-import { CountInt } from '@constants/common';
+import { CountInt, DateFormat, UnitOfTime } from '@constants/common';
 import { AdvertiseParams } from '@redux/reducers/getAdvertiseSlice';
+import moment from 'moment';
 
 export const homeFeedNewsApi = async (pageNum: number) => {
   try {
@@ -95,8 +96,9 @@ export const homeFeedStatsApi = async ({
   radius_looking_to_play = SliderValues.DEFAULT,
   radius_court = SliderValues.DEFAULT,
 }: HomeStateParams) => {
+  const date = moment().startOf(UnitOfTime.day).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z);
   const response = await getData(
-    `${API_ENDPOINTS.HOME_FEED_STATS}?lat=${lat}&long=${long}&radius_game=${radius_game}&radius_looking_to_play=${radius_looking_to_play}&radius_court=${radius_court}`,
+    `${API_ENDPOINTS.HOME_FEED_STATS}?date=${date}&lat=${lat}&long=${long}&radius_game=${radius_game}&radius_looking_to_play=${radius_looking_to_play}&radius_court=${radius_court}`,
   );
   return response;
 };
