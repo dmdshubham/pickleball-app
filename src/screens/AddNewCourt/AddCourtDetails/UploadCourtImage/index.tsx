@@ -10,6 +10,8 @@ import { profilePicUtil } from '@utils/commonUtils';
 import { useCourtPic } from '@redux/hooks/useCourtImage';
 import { Alignment, Color, ResizeMode } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 const UploadCourtImage = ({ selected }) => {
   const handleClose = () => setModalVisible(false);
@@ -23,9 +25,13 @@ const UploadCourtImage = ({ selected }) => {
   const styles = createStyles(theme);
 
   const updateCourtImageApi = async path => {
-    const params = profilePicUtil(path);
-    setCourtPic(path);
-    await updateCourtPic(params);
+    try {
+      const params = profilePicUtil(path);
+      setCourtPic(path);
+      await updateCourtPic(params);
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPDATE_COURT_IMAGE);
+    }
   };
 
   useEffect(() => {
