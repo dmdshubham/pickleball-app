@@ -48,8 +48,8 @@ import InfoCircle from '@assets/images/info-circle';
 import { includes, isObject } from 'lodash';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { countryCodeList } from '@apis/Services/authApiService';
-import { RadioSelected } from '@assets/images';
 import DynamicRadioButton from '@components/RadioButton';
+import { isiOS } from '@constants/platform';
 
 const YourProfile = () => {
   const isFocused = useIsFocused();
@@ -356,7 +356,7 @@ const YourProfile = () => {
   console.log('countrycode', countryCodeList);
 
   return (
-    <CommonSafeAreaView>
+    <CommonSafeAreaView disableBottomPadding={true}>
       <ActivityIndicatorComponent visible={loading} />
       <Header
         title={t('Buttons.BACK')}
@@ -862,7 +862,14 @@ const YourProfile = () => {
             <View style={styles.marginBottom90} />
           </ScrollView>
         </KeyboardAvoidView>
-        <View style={[styles.bottomView, { bottom: insets.bottom }]}>
+
+        <View
+          style={[
+            styles.bottomView,
+            {
+              bottom: isiOS ? insets.bottom : insets.bottom + Spacing.small3,
+            },
+          ]}>
           <View style={styles.saveStyle}>
             <Button
               title={'Buttons.SAVE'}
