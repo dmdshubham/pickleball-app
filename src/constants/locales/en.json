@@ -166,7 +166,8 @@
     "ENTER_CITY": "enter city",
     "ENTER_ZIP": "enter zip",
     "ENTER_LAST_NAME_FORM": "enter last name",
-    "ENTER_PHONE_FORM": "Phone"
+    "ENTER_PHONE_FORM": "Phone",
+    "ENTER_THE_LOCATION": "Enter the location"
   },
 
   "Labels": {
@@ -1098,8 +1099,8 @@
       "gameInfoText": "Event details appear below your invitation. Information added here will not show on the actual invitation.",
       "editTierInfo": "Select the number of hours and minutes before game time starts that Tier {{tierId}} players get an invite. Tier {{tierId}} players will only get an automated invitation if there are open spots in the Playing list.",
       "showOnlyHostedGames": "Show Only Hosted Games",
-      "selectLocationDesc": "Search and select from one of the locations in our system. Can’t find what you’re looking for, click “Enter Custom Location” above.",
-      "customLocationDesc": "Don’t want to use the locations in our system. You can enter a custom address or the name of your location such as “My House”.",
+      "selectLocationDesc": "Search and select from one of the locations in our system. Can’t find what you’re looking for, click “Custom Location” above.",
+      "customLocationDesc": "Want to enter a custom address or location name? You can enter a custom address or the name of your location such as “My House”.",
       "searchLocation": "Search a location",
       "customLocation": "Custom Location"
     },

@@ -18,6 +18,11 @@ import { DarkTheme, LightTheme } from '@styles/theme/theme';
 
 export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
+    centeredView: {
+      flex: Spacing.xSmall1,
+      justifyContent: Alignment.flex_end,
+      alignItems: Alignment.center,
+    },
     textInputContainer: {
       borderWidth: Height.height1,
       borderColor: Color.textLight,
