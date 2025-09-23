@@ -23,6 +23,8 @@ import {
 import globalStyles from '../../../../styles/globalStyles';
 import { createStyles } from './styles';
 import AdView from '@components/AdView';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const InviteSuccess = ({ route }) => {
   const handleViewGame = () => {
@@ -37,8 +39,12 @@ const InviteSuccess = ({ route }) => {
     });
   };
 
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer.getUserDetails,
+  );
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const hasUnlimitedAccess =userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
 
   return (
     <CommonSafeAreaView>
@@ -73,7 +79,7 @@ const InviteSuccess = ({ route }) => {
         </View>
       </View>
       <View style={styles.BottomAd}>
-        <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
+        {!hasUnlimitedAccess ? <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} /> : null}
       </View>
     </CommonSafeAreaView>
   );

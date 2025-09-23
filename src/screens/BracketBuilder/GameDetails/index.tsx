@@ -190,6 +190,8 @@ const GameDetails = () => {
 
   const { theme } = useTheme();
   const GameInfoStyles = createGameInfoStyles(theme);
+  const hasUnlimitedAccess =userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
+
 
   useEffect(() => {
     if ((gameDayId && gameId) || isFocused) {
@@ -1082,10 +1084,10 @@ const GameDetails = () => {
                   </TouchableOpacity>
                 )}
                 <View style={globalStyles.marginTop16}>
-                  <AdView
+                  {!hasUnlimitedAccess ? <AdView
                     imageStyle={globalStyles.newsStripAd}
                     zoneId={NewsAdZoneId}
-                  />
+                  /> : null}
                 </View>
                 <GameDetailsScheduleInfo
                   gameDetails={pickupGameInfo}
