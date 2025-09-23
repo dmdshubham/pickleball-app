@@ -30,7 +30,6 @@ import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 import {
   displayLocalNotification,
   handleNavigationFromData,
-  requestNotificationPermission,
 } from '@utils/notificationHandler';
 import { CountInt, NotificationEvents } from '@constants/common';
 import useNotifeeEvents from '@hooks/useNotifeeForegroundHandler';
@@ -163,7 +162,6 @@ const RootNavigator = () => {
   };
 
   useEffect(() => {
-    requestNotificationPermission();
     handleDeferredDeepLink();
     if (!role) {
       dispatch(guestUser()); // Default Guest user flow.

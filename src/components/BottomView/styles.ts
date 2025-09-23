@@ -1,6 +1,11 @@
 import {
+  Alignment,
   BorderRadius,
   Color,
+  Flex,
+  Fonts,
+  FontSizes,
+  Length,
   Percentages,
   Position,
   Spacing,
@@ -10,6 +15,22 @@ import { StyleSheet } from 'react-native';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
+    navContainer: {
+      flex: Flex.flex1,
+      backgroundColor: theme.colors.background,
+    },
+    developmentContainer: {
+      backgroundColor: Color.gameStatusRed,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.center,
+      paddingVertical: Length.length5,
+      marginBottom: Spacing.medium1,
+    },
+    developmentText: {
+      fontFamily: Fonts.interSemiBold,
+      fontSize: FontSizes.fontSmall2,
+      color: Color.white,
+    },
     container: {
       position: Position.absolute,
       bottom: Spacing.xxSmall,
