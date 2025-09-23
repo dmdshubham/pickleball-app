@@ -8,9 +8,16 @@ import { styles } from './styles';
 import { NotAvailableViewProps } from './types';
 import Text from '@components/Text';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { RootState } from '@redux/store';
+import { useSelector } from 'react-redux';
 
 const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
   const { theme } = useTheme();
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer.getUserDetails,
+  );
+  const hasUnlimitedAccess =userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
+
   return (
     <ScrollView 
       style={globalStyles.flex1}
@@ -28,7 +35,7 @@ const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
           ]}
         />
         <View style={styles.addBanner}>
-          <AdView imageStyle={globalStyles.homeBannerAd} zoneId={HomeAdZoneId} />
+          {!hasUnlimitedAccess ? <AdView imageStyle={globalStyles.homeBannerAd} zoneId={HomeAdZoneId} /> :  null }
         </View>
       </View>
     </ScrollView>
