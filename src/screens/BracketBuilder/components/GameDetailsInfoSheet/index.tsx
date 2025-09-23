@@ -139,7 +139,7 @@ export const GameDetailsInfoSheet = ({
             content={organizerName}
             style={styles.marginTopSmall4}
           />
-          {locationName ? (
+          {(locationName || locationAddress) ? (
             <View style={styles.headingText}>
               <Text
                 fontFamily={Fonts.workSansSemiBold}
