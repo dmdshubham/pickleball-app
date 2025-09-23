@@ -25,12 +25,14 @@ import { goBack } from '@utils/navUtils';
 import { getCustomizeTxt, ShowGlobalToast } from '@utils/toastProvider';
 
 import {
+  Alignment,
   ButtonRole,
   Color,
   CountInt,
   Durations,
   GenderList,
   GenderPrefix,
+  Percentages,
   Spacing,
   ToastEnumType,
 } from '@constants/common';
@@ -490,44 +492,49 @@ const YourProfile = () => {
                 setSelectedCountry={setSelectedCountry}
                 error={phoneNumberError}
               />
-
-              <CheckBox
-                content={'Labels.common.receiveImportantEvent'}
-                subContent={getCustomizeTxt(
-                  Labels.common.termsAndCondition,
-                  styles.subTermsTxt,
-                  styles.linkTxt,
-                )}
-                editProfile={true}
-                isChecked={isTermAndConditionShow}
-                setIsChecked={val =>
-                  openPaywall(
-                    val,
-                    setIsTermAndConditionShow,
-                    isTermAndConditionShow,
-                  )
-                }
-                checkboxStyle={styles.checkboxStyle}
-              />
-              <View style={globalStyles.marginBottom16} />
-              <CheckBox
-                content={'Labels.common.receiveMarketing'}
-                subContent={getCustomizeTxt(
-                  Labels.common.termsAndCondition2,
-                  styles.subTermsTxt,
-                  styles.linkTxt,
-                )}
-                editProfile={true}
-                isChecked={isTermAndConditionShow2}
-                setIsChecked={val =>
-                  openPaywall(
-                    val,
-                    setIsTermAndConditionShow2,
-                    isTermAndConditionShow2,
-                  )
-                }
-                checkboxStyle={styles.checkboxStyle}
-              />
+              <View
+                style={{
+                  width: Percentages.percent98,
+                  alignSelf: Alignment.center,
+                }}>
+                <CheckBox
+                  content={'Labels.common.receiveImportantEvent'}
+                  subContent={getCustomizeTxt(
+                    Labels.common.termsAndCondition,
+                    styles.subTermsTxt,
+                    styles.linkTxt,
+                  )}
+                  editProfile={true}
+                  isChecked={isTermAndConditionShow}
+                  setIsChecked={val =>
+                    openPaywall(
+                      val,
+                      setIsTermAndConditionShow,
+                      isTermAndConditionShow,
+                    )
+                  }
+                  checkboxStyle={styles.checkboxStyle}
+                />
+                <View style={globalStyles.marginBottom16} />
+                <CheckBox
+                  content={'Labels.common.receiveMarketing'}
+                  subContent={getCustomizeTxt(
+                    Labels.common.termsAndCondition2,
+                    styles.subTermsTxt,
+                    styles.linkTxt,
+                  )}
+                  editProfile={true}
+                  isChecked={isTermAndConditionShow2}
+                  setIsChecked={val =>
+                    openPaywall(
+                      val,
+                      setIsTermAndConditionShow2,
+                      isTermAndConditionShow2,
+                    )
+                  }
+                  checkboxStyle={styles.checkboxStyle}
+                />
+              </View>
               <View style={globalStyles.marginBottom18} />
               <Text
                 content={t('Labels.myAccount.gender') + '*'}
