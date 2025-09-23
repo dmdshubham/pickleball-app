@@ -148,7 +148,7 @@ const AddCourt = ({
     if (lat && long && willing_to_travel_miles) {
       _handleGetCombineCourts(apiParams, CountInt.count1, true);
     }
-  }, [lat, long]);
+  }, [lat]);
 
   const _handleGetCombineCourts = useCallback(
     (
@@ -353,7 +353,7 @@ const AddCourt = ({
                 setShowPlacesList(false); // hide list on outside tap
               }}>
               <View style={styles.modalView}>
-                <TouchableWithoutFeedback onPress={() => {}}>
+                <TouchableWithoutFeedback onPress={() => { }}>
                   <View style={styles.suggestionsContainer}>
                     <GooglePlacesAutocomplete
                       ref={googlePlacesRef}
