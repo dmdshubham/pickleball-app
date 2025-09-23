@@ -86,276 +86,332 @@ import CourtGroupChannelMember from '@screens/Chats/CourtGroupChannelMember';
 import NewsTab from '@screens/HomeFeed/NewsTab';
 import EventsTourney from '@screens/EventsTourney';
 import DealsTab from '@screens/HomeFeed/DealsTab';
+import { View } from 'react-native';
+import Text from '@components/Text';
+import Config from 'react-native-config';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { createStyles } from '@components/BottomView/styles';
 
 const AppStack = createStackNavigator();
 
 const AppNavigator = () => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
-    <AppStack.Navigator screenOptions={{ headerShown: false }}>
-      <AppStack.Screen name={screens.TAB_NAVIGATOR} component={TabNavigator} />
-      <AppStack.Screen
-        name={screens.SET_STATUS_NAVIGATOR}
-        component={SetStatusNavigator}
-      />
-      <AppStack.Screen
-        name={screens.ADD_COURT_NAVIGATOR}
-        component={AddCourtNavigator}
-      />
-      <AppStack.Screen
-        name={screens.PROFILE_SET_LOCATION}
-        component={ProfileSetLocation}
-      />
-      <AppStack.Screen
-        name={screens.PROFILE_FAV_COURTS}
-        component={ProfileFavCourts}
-      />
-      <AppStack.Screen name={screens.FINAL_SUCCESS} component={FinalSuccess} />
-      <AppStack.Screen
-        name={screens.PROFILE_AVAILABILITY}
-        component={ProfileAvailability}
-      />
-      <AppStack.Screen
-        name={screens.PROFILE_RATING_NAVIGATION}
-        component={ProfileRatingNavigator}
-      />
-      <AppStack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} />
-      <AppStack.Screen name={screens.PERSONAL_INFO} component={PersonalInfo} />
-      <AppStack.Screen
-        name={screens.PROFILE_GAME_INFO}
-        component={ProfileGameInfo}
-      />
-      <AppStack.Screen name={screens.BOTTOM_TAB} component={AppNavigator} />
-      <AppStack.Screen
-        name={screens.SIGNUP_PASSWORD}
-        component={SignupPassword}
-      />
-      <AppStack.Screen name={screens.WEBVIEW} component={WebViewScreen} />
-      <AppStack.Screen name={screens.GAME_INFO} component={GameInfo} />
-      <AppStack.Screen name={screens.GAME_INVITE} component={GameInvite} />
-      <AppStack.Screen
-        name={screens.CREATE_NEW_GAME}
-        component={CreateNewGame}
-      />
-      <AppStack.Screen
-        name={screens.GAME_INVITE_SUCCESS}
-        component={GameInviteSuccess}
-      />
-      <AppStack.Screen name={screens.NEW_GAME_COURT} component={NewGameCourt} />
-      <AppStack.Screen
-        name={screens.NEW_GAME_SUCCESS}
-        component={NewGameSuccess}
-      />
-      <AppStack.Screen name={screens.COURT_INFO} component={CourtsInfo} />
-      <AppStack.Group>
+    <View style={styles.navContainer}>
+      {Config.ENV === 'dev' || Config.ENV === 'stage' ? (
+        <View style={styles.developmentContainer}>
+          <Text
+            content={'Labels.common.DEVELOPMENT'}
+            style={styles.developmentText}
+          />
+        </View>
+      ) : null}
+      <AppStack.Navigator screenOptions={{ headerShown: false }}>
         <AppStack.Screen
-          name={screens.GROUP_CHANNEL_CREATE}
-          component={GroupChannelCreate}
+          name={screens.TAB_NAVIGATOR}
+          component={TabNavigator}
         />
         <AppStack.Screen
-          name={screens.GROUP_CHANNEL}
-          component={GroupChannel}
+          name={screens.SET_STATUS_NAVIGATOR}
+          component={SetStatusNavigator}
         />
         <AppStack.Screen
-          name={screens.GROUP_CHANNEL_SETTINGS}
-          component={GroupChannelSettings}
+          name={screens.ADD_COURT_NAVIGATOR}
+          component={AddCourtNavigator}
         />
         <AppStack.Screen
-          name={screens.GROUP_CHANNEL_MEMBERS}
-          component={GroupChannelMembers}
+          name={screens.PROFILE_SET_LOCATION}
+          component={ProfileSetLocation}
         />
         <AppStack.Screen
-          name={screens.FILE_VIEWER_SCREEN}
-          component={FileViewerScreen}
-        />
-        <AppStack.Screen name={screens.FRIEND_LIST} component={FriendList} />
-        <AppStack.Screen
-          name={screens.INVITE_FRIENDS}
-          component={InviteFriends}
+          name={screens.PROFILE_FAV_COURTS}
+          component={ProfileFavCourts}
         />
         <AppStack.Screen
-          name={screens.INVITE_FRIEND_SUCCESS}
-          component={InviteFriendSuccess}
+          name={screens.FINAL_SUCCESS}
+          component={FinalSuccess}
         />
-      </AppStack.Group>
-      <AppStack.Screen name={screens.CREATE_GROUP} component={CreateGroup} />
-      <AppStack.Screen
-        name={screens.GROUP_INVITE_SUCCESS}
-        component={GroupInviteSuccess}
-      />
-      <AppStack.Screen
-        name={screens.CHAT_GROUP_GAMES}
-        component={ChatGroupGames}
-      />
-      <AppStack.Screen
-        name={screens.CHAT_GROUP_COURTS}
-        component={ChatGroupCourts}
-      />
-      <AppStack.Screen name={screens.FIND_CONTACTS} component={FindContacts} />
-      <AppStack.Screen
-        name={screens.CONTACT_FRIENDS}
-        component={ContactFriends}
-      />
-      <AppStack.Screen
-        name={screens.SEARCH_FOLLOWERS}
-        component={SearchFollowers}
-      />
-      <AppStack.Screen name={screens.USER_PROFILE} component={UserProfile} />
-      <AppStack.Screen
-        name={screens.USER_PROFILE_OTHER}
-        component={UserProfileOther}
-      />
-      <AppStack.Screen name={screens.HELP_SUPPORT} component={HelpAndSupport} />
-      <AppStack.Screen name={screens.BLOCKED_LIST} component={BlockedList} />
-      <AppStack.Screen
-        name={screens.SEARCH_USER_FOR_BLOCK}
-        component={SearchUserForBlock}
-      />
+        <AppStack.Screen
+          name={screens.PROFILE_AVAILABILITY}
+          component={ProfileAvailability}
+        />
+        <AppStack.Screen
+          name={screens.PROFILE_RATING_NAVIGATION}
+          component={ProfileRatingNavigator}
+        />
+        <AppStack.Screen
+          name={screens.LOGIN_SUCCESS}
+          component={LoginSuccess}
+        />
+        <AppStack.Screen
+          name={screens.PERSONAL_INFO}
+          component={PersonalInfo}
+        />
+        <AppStack.Screen
+          name={screens.PROFILE_GAME_INFO}
+          component={ProfileGameInfo}
+        />
+        <AppStack.Screen name={screens.BOTTOM_TAB} component={AppNavigator} />
+        <AppStack.Screen
+          name={screens.SIGNUP_PASSWORD}
+          component={SignupPassword}
+        />
+        <AppStack.Screen name={screens.WEBVIEW} component={WebViewScreen} />
+        <AppStack.Screen name={screens.GAME_INFO} component={GameInfo} />
+        <AppStack.Screen name={screens.GAME_INVITE} component={GameInvite} />
+        <AppStack.Screen
+          name={screens.CREATE_NEW_GAME}
+          component={CreateNewGame}
+        />
+        <AppStack.Screen
+          name={screens.GAME_INVITE_SUCCESS}
+          component={GameInviteSuccess}
+        />
+        <AppStack.Screen
+          name={screens.NEW_GAME_COURT}
+          component={NewGameCourt}
+        />
+        <AppStack.Screen
+          name={screens.NEW_GAME_SUCCESS}
+          component={NewGameSuccess}
+        />
+        <AppStack.Screen name={screens.COURT_INFO} component={CourtsInfo} />
+        <AppStack.Group>
+          <AppStack.Screen
+            name={screens.GROUP_CHANNEL_CREATE}
+            component={GroupChannelCreate}
+          />
+          <AppStack.Screen
+            name={screens.GROUP_CHANNEL}
+            component={GroupChannel}
+          />
+          <AppStack.Screen
+            name={screens.GROUP_CHANNEL_SETTINGS}
+            component={GroupChannelSettings}
+          />
+          <AppStack.Screen
+            name={screens.GROUP_CHANNEL_MEMBERS}
+            component={GroupChannelMembers}
+          />
+          <AppStack.Screen
+            name={screens.FILE_VIEWER_SCREEN}
+            component={FileViewerScreen}
+          />
+          <AppStack.Screen name={screens.FRIEND_LIST} component={FriendList} />
+          <AppStack.Screen
+            name={screens.INVITE_FRIENDS}
+            component={InviteFriends}
+          />
+          <AppStack.Screen
+            name={screens.INVITE_FRIEND_SUCCESS}
+            component={InviteFriendSuccess}
+          />
+        </AppStack.Group>
+        <AppStack.Screen name={screens.CREATE_GROUP} component={CreateGroup} />
+        <AppStack.Screen
+          name={screens.GROUP_INVITE_SUCCESS}
+          component={GroupInviteSuccess}
+        />
+        <AppStack.Screen
+          name={screens.CHAT_GROUP_GAMES}
+          component={ChatGroupGames}
+        />
+        <AppStack.Screen
+          name={screens.CHAT_GROUP_COURTS}
+          component={ChatGroupCourts}
+        />
+        <AppStack.Screen
+          name={screens.FIND_CONTACTS}
+          component={FindContacts}
+        />
+        <AppStack.Screen
+          name={screens.CONTACT_FRIENDS}
+          component={ContactFriends}
+        />
+        <AppStack.Screen
+          name={screens.SEARCH_FOLLOWERS}
+          component={SearchFollowers}
+        />
+        <AppStack.Screen name={screens.USER_PROFILE} component={UserProfile} />
+        <AppStack.Screen
+          name={screens.USER_PROFILE_OTHER}
+          component={UserProfileOther}
+        />
+        <AppStack.Screen
+          name={screens.HELP_SUPPORT}
+          component={HelpAndSupport}
+        />
+        <AppStack.Screen name={screens.BLOCKED_LIST} component={BlockedList} />
+        <AppStack.Screen
+          name={screens.SEARCH_USER_FOR_BLOCK}
+          component={SearchUserForBlock}
+        />
 
-      <AppStack.Screen
-        name={screens.USER_PROFILE_FOLLOWER_LIST}
-        component={UserProfileFollowerList}
-      />
-      <AppStack.Screen
-        name={screens.BRACKET_INVITE_PLAYERS}
-        component={InviteFriendsGroupContact}
-      />
-      <AppStack.Screen
-        name={screens.MANAGE_INVITES}
-        component={ManageInvites}
-      />
-      <AppStack.Screen
-        name={screens.INVITE_SUCCESS}
-        component={InviteSuccess}
-      />
-      <AppStack.Screen name={screens.GAME_RESULTS} component={GameResults} />
-      <AppStack.Screen name={screens.SAVED_GAMES} component={SavedGames} />
-      <AppStack.Screen
-        name={screens.SCRAMBLE_BASIC_INFO}
-        component={ScrambleBasicInfo}
-      />
-      <AppStack.Screen name={screens.ADD_PLAYEERS} component={AddPlayers} />
-      <AppStack.Screen
-        name={screens.CREATE_AND_PLAY}
-        component={CreateAndPlay}
-      />
-      <AppStack.Screen
-        name={screens.BRACKET_GAME_PREVIEW}
-        component={PreviewGame}
-      />
-      <AppStack.Screen
-        name={screens.BRACKET_MATCH_LIST}
-        component={MatchesList}
-      />
-      <AppStack.Screen
-        name={screens.RECORD_GAME_SCREEN}
-        component={RecordGame}
-      />
-      <AppStack.Screen
-        name={screens.RECORD_YOUR_GAMES}
-        component={RecordYourGames}
-      />
-      <AppStack.Screen
-        name={screens.BRACKET_COURT_LIST}
-        component={BracketCourtList}
-      />
-      <AppStack.Screen
-        name={screens.PICKUP_CREATED_GAMES}
-        component={PickupCreatedGames}
-        options={({ route }) => ({
-          gestureEnabled: route?.params?.gestureEnabled !== false,
-        })}
-      />
-      <AppStack.Screen
-        name={screens.UPDATE_GAME_SCORE}
-        component={UpdateGameScore}
-      />
-      <AppStack.Screen
-        name={screens.LOOKING_TO_PLAY}
-        component={LookingToPlay}
-      />
-      <AppStack.Screen name={screens.SELECT_FORMAT} component={SelectFormat} />
-      <AppStack.Screen
-        name={screens.GAME_DAY_DETAILS}
-        component={GameDayDetails}
-      />
-      <AppStack.Screen
-        name={screens.USER_PROFILE_NAVIGATOR}
-        component={UserProfileNavigator}
-      />
-      <AppStack.Screen name={screens.PLAYER_LIST} component={PlayerList} />
-      <AppStack.Screen
-        name={screens.PENDING_RESULTS}
-        component={PendingResults}
-      />
-      <AppStack.Screen
-        name={screens.UPDATE_RECORD_GAME_SCORE}
-        component={UpdateRecordGameScore}
-      />
-      <AppStack.Screen name={screens.GROUP_CHAT} component={GroupChannelList} />
-      <AppStack.Screen name={screens.COURT_CHAT} component={CourtChannelList} />
-      <AppStack.Screen
-        name={screens.PRIVATE_CHAT}
-        component={PrivateChannelList}
-      />
-      <AppStack.Screen
-        name={screens.EDIT_CHAT_GROUP}
-        component={EditChatGroup}
-      />
-      <AppStack.Screen
-        name={screens.ADD_MEMBER_CHAT_GROUP}
-        component={AddMemberToGroup}
-      />
-      <AppStack.Screen name={screens.MY_GROUPS} component={MyGroupNavigator} />
-      <AppStack.Screen name={screens.NOTIFICATIONS} component={Notifications} />
-      <AppStack.Screen name={screens.NEWS_TAB} component={NewsTab} />
-      <AppStack.Screen name={screens.DEALS_TAB} component={DealsTab} />
-      <AppStack.Screen
-        name={screens.EVENTS_TOURNEY}
-        component={EventsTourney}
-      />
-      <AppStack.Screen
-        name={screens.NOTIFICATIONS_SETTINGS}
-        component={NotificationsSettings}
-      />
-      <AppStack.Screen name={screens.GAME_TIER} component={GameTier} />
-      <AppStack.Screen name={screens.GAME_TIER_EDIT} component={GameTierEdit} />
-      <AppStack.Screen
-        name={screens.GAME_PLAYER_EDIT}
-        component={GameEditPlayer}
-      />
-      <AppStack.Screen
-        name={screens.EXIST_PLAYER_EDIT}
-        component={ExistEditPlayer}
-      />
-      <AppStack.Screen
-        name={screens.GAME_INVITE_PLAYER}
-        component={GameInvitePlayer}
-      />
-      <AppStack.Screen
-        name={screens.GAME_INVITE_GUEST}
-        component={GameInviteGuest}
-      />
-      <AppStack.Screen
-        name={screens.THREE_DAY_SCHEDULE}
-        component={GamePendingInvites}
-      />
-      <AppStack.Screen
-        name={screens.HOSTED_GAMES}
-        component={GamePendingInvites}
-      />
-      <AppStack.Screen
-        name={screens.PENDING_GAME_INVITES}
-        component={GamePendingInvites}
-      />
-      <AppStack.Screen
-        name={screens.ORGANIZE_PLAY_SETTING}
-        component={OrganizePlaySetting}
-      />
-      <AppStack.Screen
-        name={screens.COURT_GROUP_CHANNEL_MEMBER}
-        component={CourtGroupChannelMember}
-      />
-    </AppStack.Navigator>
+        <AppStack.Screen
+          name={screens.USER_PROFILE_FOLLOWER_LIST}
+          component={UserProfileFollowerList}
+        />
+        <AppStack.Screen
+          name={screens.BRACKET_INVITE_PLAYERS}
+          component={InviteFriendsGroupContact}
+        />
+        <AppStack.Screen
+          name={screens.MANAGE_INVITES}
+          component={ManageInvites}
+        />
+        <AppStack.Screen
+          name={screens.INVITE_SUCCESS}
+          component={InviteSuccess}
+        />
+        <AppStack.Screen name={screens.GAME_RESULTS} component={GameResults} />
+        <AppStack.Screen name={screens.SAVED_GAMES} component={SavedGames} />
+        <AppStack.Screen
+          name={screens.SCRAMBLE_BASIC_INFO}
+          component={ScrambleBasicInfo}
+        />
+        <AppStack.Screen name={screens.ADD_PLAYEERS} component={AddPlayers} />
+        <AppStack.Screen
+          name={screens.CREATE_AND_PLAY}
+          component={CreateAndPlay}
+        />
+        <AppStack.Screen
+          name={screens.BRACKET_GAME_PREVIEW}
+          component={PreviewGame}
+        />
+        <AppStack.Screen
+          name={screens.BRACKET_MATCH_LIST}
+          component={MatchesList}
+        />
+        <AppStack.Screen
+          name={screens.RECORD_GAME_SCREEN}
+          component={RecordGame}
+        />
+        <AppStack.Screen
+          name={screens.RECORD_YOUR_GAMES}
+          component={RecordYourGames}
+        />
+        <AppStack.Screen
+          name={screens.BRACKET_COURT_LIST}
+          component={BracketCourtList}
+        />
+        <AppStack.Screen
+          name={screens.PICKUP_CREATED_GAMES}
+          component={PickupCreatedGames}
+          options={({ route }) => ({
+            gestureEnabled: route?.params?.gestureEnabled !== false,
+          })}
+        />
+        <AppStack.Screen
+          name={screens.UPDATE_GAME_SCORE}
+          component={UpdateGameScore}
+        />
+        <AppStack.Screen
+          name={screens.LOOKING_TO_PLAY}
+          component={LookingToPlay}
+        />
+        <AppStack.Screen
+          name={screens.SELECT_FORMAT}
+          component={SelectFormat}
+        />
+        <AppStack.Screen
+          name={screens.GAME_DAY_DETAILS}
+          component={GameDayDetails}
+        />
+        <AppStack.Screen
+          name={screens.USER_PROFILE_NAVIGATOR}
+          component={UserProfileNavigator}
+        />
+        <AppStack.Screen name={screens.PLAYER_LIST} component={PlayerList} />
+        <AppStack.Screen
+          name={screens.PENDING_RESULTS}
+          component={PendingResults}
+        />
+        <AppStack.Screen
+          name={screens.UPDATE_RECORD_GAME_SCORE}
+          component={UpdateRecordGameScore}
+        />
+        <AppStack.Screen
+          name={screens.GROUP_CHAT}
+          component={GroupChannelList}
+        />
+        <AppStack.Screen
+          name={screens.COURT_CHAT}
+          component={CourtChannelList}
+        />
+        <AppStack.Screen
+          name={screens.PRIVATE_CHAT}
+          component={PrivateChannelList}
+        />
+        <AppStack.Screen
+          name={screens.EDIT_CHAT_GROUP}
+          component={EditChatGroup}
+        />
+        <AppStack.Screen
+          name={screens.ADD_MEMBER_CHAT_GROUP}
+          component={AddMemberToGroup}
+        />
+        <AppStack.Screen
+          name={screens.MY_GROUPS}
+          component={MyGroupNavigator}
+        />
+        <AppStack.Screen
+          name={screens.NOTIFICATIONS}
+          component={Notifications}
+        />
+        <AppStack.Screen name={screens.NEWS_TAB} component={NewsTab} />
+        <AppStack.Screen name={screens.DEALS_TAB} component={DealsTab} />
+        <AppStack.Screen
+          name={screens.EVENTS_TOURNEY}
+          component={EventsTourney}
+        />
+        <AppStack.Screen
+          name={screens.NOTIFICATIONS_SETTINGS}
+          component={NotificationsSettings}
+        />
+        <AppStack.Screen name={screens.GAME_TIER} component={GameTier} />
+        <AppStack.Screen
+          name={screens.GAME_TIER_EDIT}
+          component={GameTierEdit}
+        />
+        <AppStack.Screen
+          name={screens.GAME_PLAYER_EDIT}
+          component={GameEditPlayer}
+        />
+        <AppStack.Screen
+          name={screens.EXIST_PLAYER_EDIT}
+          component={ExistEditPlayer}
+        />
+        <AppStack.Screen
+          name={screens.GAME_INVITE_PLAYER}
+          component={GameInvitePlayer}
+        />
+        <AppStack.Screen
+          name={screens.GAME_INVITE_GUEST}
+          component={GameInviteGuest}
+        />
+        <AppStack.Screen
+          name={screens.THREE_DAY_SCHEDULE}
+          component={GamePendingInvites}
+        />
+        <AppStack.Screen
+          name={screens.HOSTED_GAMES}
+          component={GamePendingInvites}
+        />
+        <AppStack.Screen
+          name={screens.PENDING_GAME_INVITES}
+          component={GamePendingInvites}
+        />
+        <AppStack.Screen
+          name={screens.ORGANIZE_PLAY_SETTING}
+          component={OrganizePlaySetting}
+        />
+        <AppStack.Screen
+          name={screens.COURT_GROUP_CHANNEL_MEMBER}
+          component={CourtGroupChannelMember}
+        />
+      </AppStack.Navigator>
+    </View>
   );
 };
 
