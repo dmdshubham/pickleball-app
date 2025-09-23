@@ -66,7 +66,7 @@ const CustomLocation: React.FC<CustomLocationProps> = ({
     };
 
     return (
-        <View>
+        <View style={styles.centeredView}>
             <TouchableWithoutFeedback
                 onPress={() => {
                     Keyboard.dismiss();
@@ -78,7 +78,7 @@ const CustomLocation: React.FC<CustomLocationProps> = ({
                             <GooglePlacesAutocomplete
                                 ref={googlePlacesRef}
                                 listViewDisplayed={showPlacesList}
-                                placeholder={t('Placeholders.SEARCH_PLACEHOLDER')}
+                                placeholder={t('Placeholders.ENTER_THE_LOCATION')}
                                 keepResultsAfterBlur={false}
                                 onPress={(data, details = null) => {
                                     if (details) {
@@ -109,6 +109,9 @@ const CustomLocation: React.FC<CustomLocationProps> = ({
                                         }
                                     },
                                     clearButtonMode: ClearButtonMode.never,
+                                    style: {
+                                        ...styles.textInput,
+                                    }
                                 }}
                                 renderRightButton={() =>
                                     searchText ? (
