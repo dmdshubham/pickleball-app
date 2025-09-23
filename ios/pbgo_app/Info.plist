@@ -71,18 +71,18 @@
 			</dict>
 		</dict>
 	</dict>
-  <key>NSCameraUsageDescription</key>
-  <string>$(PRODUCT_NAME) uses the camera to let you take or upload photos for your profile and courts.</string>
-  <key>NSContactsUsageDescription</key>
-  <string>$(PRODUCT_NAME) accesses your contacts to help you connect and play with friends.</string>
-  <key>NSLocationWhenInUseUsageDescription</key>
-  <string>$(PRODUCT_NAME) uses your location to show nearby pickleball courts and organize games.</string>
-  <key>NSMicrophoneUsageDescription</key>
-  <string>$(PRODUCT_NAME) uses the microphone to capture audio during capturing a video and voice features.</string>
-  <key>NSPhotoLibraryAddUsageDescription</key>
-  <string>$(PRODUCT_NAME) saves photos to your photo library at your request.</string>
-  <key>NSPhotoLibraryUsageDescription</key>
-  <string>$(PRODUCT_NAME) accesses your photo library so you can choose and upload pictures for your profile and games and during chats.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>$(PRODUCT_NAME) uses the camera to let you take or upload photos for your profile and courts.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>$(PRODUCT_NAME) accesses your contacts to help you connect and play with friends.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>$(PRODUCT_NAME) uses your location to show nearby pickleball courts and organize games.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>$(PRODUCT_NAME) uses the microphone to capture audio during capturing a video and voice features.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>$(PRODUCT_NAME) saves photos to your photo library at your request.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>$(PRODUCT_NAME) accesses your photo library so you can choose and upload pictures for your profile and games and during chats.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>SF-Pro.ttf</string>
@@ -105,6 +105,7 @@
 		<string>Inter-SemiBold.ttf</string>
 		<string>Inter-Bold.ttf</string>
 		<string>Inter-ExtraBold.ttf</string>
+		<string>Inter-Italic.ttf</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>
