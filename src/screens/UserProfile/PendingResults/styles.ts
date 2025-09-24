@@ -1,7 +1,8 @@
 import { StyleSheet } from 'react-native';
 import {
-  Color,
+  Alignment,
   Flex,
+  FlexDirection,
   Fonts,
   FontSizes,
   Height,
@@ -40,5 +41,10 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       paddingHorizontal: Spacing.large2,
       paddingTop: Spacing.large2,
       backgroundColor: theme.colors.safeAreaViewBackground,
+    },
+    rowFlexSpace: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
     },
   });

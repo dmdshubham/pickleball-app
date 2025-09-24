@@ -1220,7 +1220,7 @@
       "declineTheResults": "Decline the results",
       "declineResultDesc": "You are about to decline the results. Are you sure you want to decline?",
       "pendingResults": "Pending Results",
-      "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” process in Game Maker.",
+      "pendingResultsDesc": "Game that display on this screen are ones that were entered manually without any organized play through Game Maker's Record Game Results process.",
       "noPendingResults": "No pending results at the moment.",
       "confirmScoreText": "The following games are not completed until ALL players in the match confirm the score.",
       "invitePLayers": "Invite players",
