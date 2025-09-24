@@ -131,6 +131,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: BorderRadius.medium2,
       flexDirection: FlexDirection.row,
     },
+    openRowCardStyle: {
+      borderTopRightRadius: Spacing.xxSmall,
+      borderBottomRightRadius: Spacing.xxSmall,
+    },
     playerCardImageWrapper: {
       marginRight: Spacing.medium2,
       alignItems: Alignment.center,
@@ -181,7 +185,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
     },
     playerCardMargin: {
-      marginHorizontal: Spacing.medium4,
+      marginLeft: Spacing.medium4,
+      marginRight: Spacing.medium4,
+    },
+    activePlayerCardMargin: {
+      marginLeft: Spacing.xxSmall,
     },
     itemSeparator: {
       height: Height.height16,

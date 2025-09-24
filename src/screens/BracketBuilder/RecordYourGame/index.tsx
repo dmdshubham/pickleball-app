@@ -847,7 +847,7 @@ const RecordYourGames = () => {
                   scoreEditable={false}
                   scoreFormatId={String(item?.score_format_id)}
                   matchesScoreCard={!isOrganizer || isRecordGameComplete}
-                  showScoreFormat={!isRecordGameComplete && !isOrganizer}
+                  showScoreFormat={!isOrganizer || isRecordGameComplete}
                   isOrganizer={userData?.uuid === item.player_one_info.uuid}
                   isGameComplete={isRecordGameComplete}
                   handleOnChangeScore={val => {

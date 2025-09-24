@@ -36,7 +36,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     textInput: {
       flex: Dimension.xxxxSmall2,
       fontSize: FontSizes.fontMedium1,
-      fontFamily: Fonts.interRegular,
+      fontFamily: Fonts.workSansBold,
       paddingLeft: Spacing.xxSmall,
       backgroundColor: Color.transparent,
       color: theme.colors.text,
