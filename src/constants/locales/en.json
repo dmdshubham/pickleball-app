@@ -1260,7 +1260,7 @@
       "recordSingles": "Two players compete against each using the full court.",
       "recordSkinnySingles": "Two players compete against each other although they only use half of the court rather than the full court.",
       "recordDoubles": "Compete with 4 players in a match making up 2 teams.",
-      "recordGameEmptyMessage": "No record results matche available. Unplayed matches are automatically deleted once the game is completed.",
+      "recordGameEmptyMessage": "No record results match available. Unplayed matches are automatically deleted once the game is completed.",
       "changeYourResponse": "Change your response",
       "waitingOthers": "Waiting for others to confirm...",
       "kingOfTheCourt": "King of the court",

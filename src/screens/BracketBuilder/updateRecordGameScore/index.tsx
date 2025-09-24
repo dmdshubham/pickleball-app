@@ -21,7 +21,7 @@ import {
   Timeout,
   ToastEnumType,
 } from '@constants/common';
-import { BehaviourType, Status } from '@enums/ENUM';
+import { BehaviourType, BracketFormatEnum, Status } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import { goBack } from '@utils/navUtils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -67,8 +67,9 @@ const UpdateRecordGameScore = () => {
 
   const [loading, setLoading] = useState<boolean>(false);
 
-  const [matchScores, setMatchScores] =
-    useState<{ teamA: number; teamB: number }[]>();
+  const [matchScores, setMatchScores] = useState<
+    { teamA: number; teamB: number }[]
+  >([]);
   const [results, setResults] = useState<{
     teamAWins: number;
     teamBWins: number;
@@ -80,9 +81,15 @@ const UpdateRecordGameScore = () => {
   const [showMultiGameWarning, setShowMultiGameWarning] =
     useState<boolean>(false);
 
-  const isButtonDisabled = matchScores?.some(
-    ({ teamA, teamB }) => teamA === 0 && teamB === 0,
-  );
+  const gameBest = filterScoreFormat?.[CountInt.count0]?.game_best;
+  const gamesWithScoresCount = matchScores.reduce((count, score) => {
+    if (score.teamA !== CountInt.count0 || score.teamB !== CountInt.count0) {
+      return count + CountInt.count1;
+    }
+    return count;
+  }, CountInt.count0);
+
+  const isButtonDisabled = gamesWithScoresCount < gameBest;
 
   const _handleUpdateScore = () => {
     if (matchScores) {
@@ -214,8 +221,9 @@ const UpdateRecordGameScore = () => {
                 <EditableScoreCard
                   scoreListContentContainer={[
                     styles.scoreListContainerStyle,
-                    (filterScoreFormat?.[CountInt.count0]?.max_games ===
-                      CountInt.count2 ||
+                    ((filterScoreFormat?.[CountInt.count0]?.max_games ===
+                      CountInt.count2 &&
+                      gameType !== BracketFormatEnum.SINGLES) ||
                       filterScoreFormat?.[CountInt.count0]?.max_games ===
                         CountInt.count1) &&
                       globalStyles.flex1,

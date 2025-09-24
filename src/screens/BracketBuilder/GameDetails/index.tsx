@@ -279,7 +279,7 @@ const GameDetails = () => {
             setGamePlayerStatusCount(res.payload as PickupGamePlayerCountProps);
           }
         })
-        .finally(() => { });
+        .finally(() => {});
     },
     [dispatch],
   );
@@ -326,7 +326,7 @@ const GameDetails = () => {
         })
         .finally(() => setPlayerListLoading(false));
     },
-    [dispatch, gameDayId],
+    [dispatch],
   );
 
   const is24HoursPassed =
@@ -717,7 +717,7 @@ const GameDetails = () => {
     } else if (value == BracketFormatEnum.DELETE) {
       setShowDeleteAlert(true);
     } else if (value == BracketFormatEnum.EDIT) {
-      setCurrentGameDay(null)
+      setCurrentGameDay(null);
       push(screens.SCRAMBLE_BASIC_INFO, {
         isEdit: true,
         gameId: gameId,
@@ -1091,7 +1091,7 @@ const GameDetails = () => {
                 </View>
                 <GameDetailsScheduleInfo
                   gameDetails={pickupGameInfo}
-                  disabled={!currentGameDay?.user_status}
+                  disabled={false}
                   organizerInfo={pickupGameData?.organizer}
                   playerCountInfo={gamePlayerStatusCount}
                   playerListInfo={gamePlayerListInfo}
