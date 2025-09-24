@@ -39,9 +39,7 @@ xmlns:tools="http://schemas.android.com/tools">
         android:launchMode="singleTask"
         android:exported="true"
         android:theme="@style/SplashTheme"
-        android:windowSoftInputMode="stateAlwaysHidden|adjustPan" 
-
-        >
+        android:windowSoftInputMode="stateAlwaysHidden|adjustPan">
         <intent-filter>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
@@ -52,20 +50,6 @@ xmlns:tools="http://schemas.android.com/tools">
             <category android:name="android.intent.category.BROWSABLE" />
             <data android:scheme="http" android:host="pbgm.io" />
             <data android:scheme="https" android:host="pbgm.io" />
-        </intent-filter>
-           <intent-filter android:autoVerify="true">
-            <action android:name="android.intent.action.VIEW" />
-            <category android:name="android.intent.category.DEFAULT" />
-            <category android:name="android.intent.category.BROWSABLE" />
-            <data android:scheme="http" android:host="pbgmio.dev" />
-            <data android:scheme="https" android:host="pbgmio.dev" />
-        </intent-filter>
-        <intent-filter android:autoVerify="true">
-            <action android:name="android.intent.action.VIEW" />
-            <category android:name="android.intent.category.DEFAULT" />
-            <category android:name="android.intent.category.BROWSABLE" />
-            <data android:scheme="http" android:host="pickleball.go.link" />
-            <data android:scheme="https" android:host="pickleball.go.link" />
         </intent-filter>
       </activity>
       <service
