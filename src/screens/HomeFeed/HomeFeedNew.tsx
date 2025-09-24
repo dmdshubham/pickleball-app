@@ -222,15 +222,15 @@ const HomeFeedNew = ({
         <FreeGameView />
         <GameList />
         <MyHostedGames hostedGamesData={hostedGamesData} loading={loading} />
-        {!loading ? (
+        {!loading && !isSubscribed  && !isGuestLogin && !hasUnlimitedAccess ? (
           <AdView
             imageStyle={globalStyles.homeBannerAd}
             zoneId={HomeAdZoneId}
           />
         ) : null}
-        {!isSubscribed && !hasUnlimitedAccess ? <AdvertiseView /> : null}
+        {!isSubscribed && !hasUnlimitedAccess && !isGuestLogin ? <AdvertiseView /> : null}
         <GamePendingInvites invitedList={invitedList} />
-        <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
+        {!isSubscribed && !hasUnlimitedAccess && !isGuestLogin ? <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} /> : null}
         <View style={globalStyles.listBottomLargeView} />
       </View>
     );
