@@ -166,7 +166,10 @@ const GameFeed = () => {
     const params = {
       page: pageNum,
       limit: CountInt.count10,
-      date: moment(dateForm).startOf(UnitOfTime.day).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      date: moment(dateForm)
+        .startOf(UnitOfTime.day)
+        .utc()
+        .format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
       lat: selectedLocation?.latitude || location?.latitude,
       long: selectedLocation?.longitude || location?.longitude,
       filterParam: filterParams,
@@ -366,6 +369,7 @@ const GameFeed = () => {
           type={CourtViewType.GAME}
           isCurrentLocationMarker={false}
           mapStyle={globalStyles.marginBottom64}
+          handleLocationSelect={handleLocationSelect}
         />
       </View>
     );
@@ -383,6 +387,10 @@ const GameFeed = () => {
         setSearchText={setSearchText}
         setIsLocationSelected={setIsLocationSelected}
       />
+      <ActivityIndicatorComponent
+        visible={requestLoadMore ? false : loading}
+        withModal={true}
+      />
 
       {!location?.latitude && !isLocationFetching && !hasPermission ? (
         <View style={styles.accessLocationContainer}>
@@ -394,17 +402,8 @@ const GameFeed = () => {
         </View>
       ) : (
         <>
-          {loading ? (
-            <ActivityIndicatorComponent
-              visible={requestLoadMore ? false : loading}
-              withModal={false}
-            />
-          ) : (
-            <>
-              <View style={globalStyles.marginTop24} />
-              {isListView ? listViewContent() : mapViewContent()}
-            </>
-          )}
+          <View style={globalStyles.marginTop24} />
+          {isListView ? listViewContent() : mapViewContent()}
         </>
       )}
       {isVisibleGamesFilter ? <GameFilters handleClose={handleClose} /> : null}

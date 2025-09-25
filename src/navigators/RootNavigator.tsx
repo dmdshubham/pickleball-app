@@ -70,6 +70,7 @@ const RootNavigator = () => {
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
   const { deepLinkData, fetchDeferredDeepLink } = useDeferredDeepLink();
+
   const dispatch = useDispatch<AppDispatch>();
   const {
     showInviteAcceptModal,
@@ -244,8 +245,10 @@ const RootNavigator = () => {
             return;
           } else if (
             AppState.currentState === 'active' &&
-            !notification?.data['android.intent.extra.REFERRER']
+            !notification?.data['android.intent.extra.REFERRER'] &&
+            wasHandledInBackground.current !== data.id
           ) {
+            wasHandledInBackground.current = data.id;
             displayLocalNotification(notification, data);
             getNotificationCount();
           }

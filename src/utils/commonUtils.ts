@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import {
   Alert,
   Linking,
@@ -1544,4 +1545,91 @@ export const areArraysEqual = (arr1, arr2) => {
   const sorted2 = [...arr2].sort();
 
   return sorted1.every((value, index) => value === sorted2[index]);
+};
+
+const SCATTER_RADIUS = 0.001; // Increased radius for more visible scattering
+
+// Function to scatter overlapping markers
+export const scatterOverlappingMarkers = (courts: any[], isMaxZoom: boolean) => {
+  // Create deep copies to avoid mutating original data
+  const scatteredCourts = courts.map(court => ({
+    ...court,
+    location_details: court.location_details
+      ? { ...court.location_details }
+      : null,
+  }));
+  const coordinateGroups: { [key: string]: any[] } = {};
+
+  // Group courts by their coordinates (with some tolerance for floating point precision)
+  scatteredCourts.forEach(court => {
+    const lat =
+      court?.latitude ||
+      court?.location_details?.latitude ||
+      court?.custom_latitude;
+    const lng =
+      court?.longitude ||
+      court?.location_details?.longitude ||
+      court?.custom_longitude;
+
+    if (lat && lng) {
+      // Round to 6 decimal places to group nearby coordinates
+      const key = `${lat.toFixed(6)},${lng.toFixed(6)}`;
+      if (!coordinateGroups[key]) {
+        coordinateGroups[key] = [];
+      }
+      coordinateGroups[key].push(court);
+    }
+  });
+
+  // Scatter overlapping markers
+  Object.values(coordinateGroups).forEach(group => {
+    if (group.length > 1) {
+      group.forEach((court, index) => {
+        if (index === 0) {
+          return; // Keep the first marker at original position
+        }
+
+        // Calculate scatter position in a circular pattern
+        const angle = (2 * Math.PI * index) / group.length;
+        const scatterDistance =
+          SCATTER_RADIUS * (1 + Math.floor(index / 8) * 0.5); // Increase radius for more markers
+
+        const originalLat =
+          court?.latitude ||
+          court?.location_details?.latitude ||
+          court?.custom_latitude;
+        const originalLng =
+          court?.longitude ||
+          court?.location_details?.longitude ||
+          court?.custom_longitude;
+
+        if (originalLat && originalLng) {
+          // Apply scatter offset
+          const latOffset = Math.cos(angle) * scatterDistance;
+          const lngOffset = Math.sin(angle) * scatterDistance;
+
+          // Always set scattered coordinates on the court object itself for consistent access
+          court._scattered_latitude = originalLat + latOffset;
+          court._scattered_longitude = originalLng + lngOffset;
+          court._is_scattered = true;
+
+          // Also update the original properties to ensure compatibility
+          if (court.latitude !== undefined) {
+            court.latitude = originalLat + latOffset;
+            court.longitude = originalLng + lngOffset;
+          }
+          if (court.location_details) {
+            court.location_details.latitude = originalLat + latOffset;
+            court.location_details.longitude = originalLng + lngOffset;
+          }
+          if (court.custom_latitude !== undefined) {
+            court.custom_latitude = originalLat + latOffset;
+            court.custom_longitude = originalLng + lngOffset;
+          }
+        }
+      });
+    }
+  });
+
+  return scatteredCourts;
 };

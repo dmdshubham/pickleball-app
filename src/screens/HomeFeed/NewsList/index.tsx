@@ -18,6 +18,7 @@ import { NewsAdZoneId, PointValue } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import globalStyles from '@styles/globalStyles';
 import { RootState } from '@redux/store';
+import { useSelector } from 'react-redux';
 
 const NewsList = ({ newsData, handleLoadMore }) => {
   const [listData, setListData] = useState(newsData);

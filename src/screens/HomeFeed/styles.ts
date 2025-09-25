@@ -25,6 +25,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingVertical: Spacing.medium4,
       paddingHorizontal: Spacing.small4,
     },
+    scrollViewStyle: {
+      backgroundColor: theme.colors.homeBackground,
+    },
     homeContainer: {
       backgroundColor: theme.colors.homeBackground,
     },
