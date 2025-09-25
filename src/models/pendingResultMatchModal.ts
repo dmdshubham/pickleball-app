@@ -12,7 +12,9 @@ export const pendingResultMatchModal = (
           date_time: item?.date_time,
           format_id: item?.recording_game_matches[0]?.format_id,
           matchUUID: item?.recording_game_matches[0]?.uuid,
-          locationName: item?.recording_game_system_location_Desc,
+          locationName:
+            item?.recording_game_matches[0]
+              ?.recording_game_system_location_Desc,
           score_format_id: item.recording_game_matches[0]?.score_format_id,
           allPlayerStatus: [
             {
