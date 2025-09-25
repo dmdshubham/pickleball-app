@@ -55,6 +55,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { isObject } from 'lodash';
 import { getUnreadNotification } from '@screens/Notifications/reducers/getUnreadNotificationSlice';
 import { getToken } from '@utils/storageUtils';
+import useDeferredDeepLink from '@redux/hooks/useDeferredDeepLink';
 
 const RootStack = createStackNavigator();
 
@@ -68,7 +69,7 @@ const RootNavigator = () => {
   const userProps = useUserTrackingProps();
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
-
+  const { deepLinkData, fetchDeferredDeepLink } = useDeferredDeepLink();
   const dispatch = useDispatch<AppDispatch>();
   const {
     showInviteAcceptModal,
@@ -148,10 +149,11 @@ const RootNavigator = () => {
       }
 
       if (identifier && endpoint) {
-        const response = await fetch(`https://your-api.com/${endpoint}`);
-        if (response.ok) {
-          const data = await response.json();
-          const { destinationURL } = JSON.parse(data.payload);
+        // const response = await fetch(`https://your-api.com/${endpoint}`);
+        fetchDeferredDeepLink(endpoint)
+        if (deepLinkData) {
+          // const data = await response.json();
+          // const { destinationURL } = JSON.parse(data.payload);
           // parse the data and navigate accordingly
         }
       }
