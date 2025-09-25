@@ -150,7 +150,6 @@ const RootNavigator = () => {
       }
 
       if (identifier && endpoint) {
-        // const response = await fetch(`https://your-api.com/${endpoint}`);
         fetchDeferredDeepLink(endpoint)
         if (deepLinkData) {
           // const data = await response.json();
