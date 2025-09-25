@@ -9,7 +9,6 @@ import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
-import io.branch.rnbranch.RNBranchModule
 
 
 class MainActivity : ReactActivity() {
@@ -38,12 +37,11 @@ class MainActivity : ReactActivity() {
     override fun createReactActivityDelegate(): ReactActivityDelegate =
         DefaultReactActivityDelegate(this, mainComponentName, fabricEnabled)
 
-    override fun onStart() {
-        super.onStart()
-        RNBranchModule.initSession(getIntent().getData(), this)
-        val reactInstanceManager = reactNativeHost.reactInstanceManager
-        NotificationsMessagingService.read(reactInstanceManager, this)
-    }
+  override fun onStart() {
+    super.onStart()
+      val reactInstanceManager = reactNativeHost.reactInstanceManager
+      NotificationsMessagingService.read(reactInstanceManager, this)
+  }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
