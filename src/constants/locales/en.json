@@ -316,7 +316,7 @@
       "phone": "Mobile Number",
       "gender": "Gender",
       "timezone": "Timezone",
-      "address1": "Address 1 *",
+      "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "showCityToPublic": "Show city to public",

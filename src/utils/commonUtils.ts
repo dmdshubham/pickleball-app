@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import {
   Alert,
   Linking,
@@ -300,8 +299,6 @@ export const checkValidField = ({
   selfRatingVal,
   setselfRatingError,
   updateUserDetails,
-  address1,
-  setAddress1Error,
   age,
 }: ValidationProps) => {
   const completeAllFields = () => {
@@ -396,11 +393,6 @@ export const checkValidField = ({
       selfRatingVal?.trim() === '',
       setselfRatingError,
       'InputFieldError.EMPTY_SELF_RATING',
-    ) ||
-    checkField(
-      address1.trim() === '',
-      setAddress1Error,
-      'InputFieldError.EMPTY_ADDRESS1_ERROR',
     ) ||
     checkField(age < 17, setBirthdateError, 'Labels.common.ageValidation')
   ) {
@@ -1416,7 +1408,6 @@ export const isDateWithin3Months = (date: string) => {
   return selectedDate >= today && selectedDate <= threeMonthsLater;
 };
 
-
 export const convertUTCtoTimezone = (timezone: any, time: string) => {
   const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
   const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} | ${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
@@ -1550,7 +1541,10 @@ export const areArraysEqual = (arr1, arr2) => {
 const SCATTER_RADIUS = 0.001; // Increased radius for more visible scattering
 
 // Function to scatter overlapping markers
-export const scatterOverlappingMarkers = (courts: any[], isMaxZoom: boolean) => {
+export const scatterOverlappingMarkers = (
+  courts: any[],
+  isMaxZoom: boolean,
+) => {
   // Create deep copies to avoid mutating original data
   const scatteredCourts = courts.map(court => ({
     ...court,

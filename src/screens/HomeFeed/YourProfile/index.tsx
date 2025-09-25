@@ -417,7 +417,7 @@ const YourProfile = () => {
                 placeholder={'Placeholders.ENTER_FIRST_NAME'}
                 label={t('Labels.onboarding.firstName') + '*'}
                 error={nameError}
-                maxLength={CountInt.count20}
+                maxLength={CountInt.count25}
               />
               <View style={globalStyles.marginBottom18} />
 
@@ -429,7 +429,7 @@ const YourProfile = () => {
                 placeholder={'Placeholders.ENTER_MIDDLE_NAME'}
                 label={'Labels.onboarding.middleName'}
                 error={middleNameError}
-                maxLength={CountInt.count20}
+                maxLength={CountInt.count25}
               />
               <View style={globalStyles.marginBottom18} />
 
@@ -441,7 +441,7 @@ const YourProfile = () => {
                 placeholder={'Placeholders.ENTER_LAST_NAME'}
                 label={t('Labels.onboarding.lastName') + '*'}
                 error={surNameError}
-                maxLength={CountInt.count20}
+                maxLength={CountInt.count25}
               />
               <CheckBox
                 content={'Labels.onboarding.showFullLastNameToPublic'}
@@ -474,7 +474,7 @@ const YourProfile = () => {
                 placeholder={'Placeholders.ENTER_NICK_NAME'}
                 label={'Labels.onboarding.Nick_Name'}
                 error={nicknameError}
-                maxLength={CountInt.count20}
+                maxLength={CountInt.count50}
               />
               <View style={globalStyles.marginBottom18} />
 
@@ -627,7 +627,7 @@ const YourProfile = () => {
                 placeholder={'Placeholders.ENTER_ADDRESS2'}
                 label={'Labels.onboarding.address2'}
                 error={address2Error}
-                maxLength={CountInt.count20}
+                maxLength={CountInt.count25}
               />
               <View style={globalStyles.marginBottom18} />
 
