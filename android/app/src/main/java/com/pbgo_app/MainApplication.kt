@@ -13,6 +13,7 @@ import com.facebook.soloader.SoLoader
 import io.branch.referral.Branch
 import io.branch.rnbranch.RNBranchModule
 import com.b8ne.RNPusherPushNotifications.RNPusherPushNotificationsPackage;
+import com.pickleballgamemaker.BuildConfig
 
 class MainApplication : Application(), ReactApplication {
 

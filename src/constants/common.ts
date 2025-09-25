@@ -479,6 +479,7 @@ export enum Fonts {
 
   interLight = 'Inter-Light', // 300
   interRegular = 'Inter-Regular', // 400
+  interItalic = 'Inter-Italic', // 400 italic
   interMedium = 'Inter-Medium', // 500
   interSemiBold = 'Inter-SemiBold', // 600
   interBold = 'Inter-Bold', // 700

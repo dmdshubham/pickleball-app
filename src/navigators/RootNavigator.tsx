@@ -30,7 +30,6 @@ import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 import {
   displayLocalNotification,
   handleNavigationFromData,
-  requestNotificationPermission,
 } from '@utils/notificationHandler';
 import { CountInt, NotificationEvents } from '@constants/common';
 import useNotifeeEvents from '@hooks/useNotifeeForegroundHandler';
@@ -68,7 +67,7 @@ const RootNavigator = () => {
   // TODO: connect to sendbird User and fetch the data from API
   const userProps = useUserTrackingProps();
   const appState = useAppState();
-  const wasHandledInBackground = useRef(false); // Shared ref
+  const wasHandledInBackground = useRef<string>(''); // Shared ref
 
   const dispatch = useDispatch<AppDispatch>();
   const {
@@ -163,7 +162,6 @@ const RootNavigator = () => {
   };
 
   useEffect(() => {
-    requestNotificationPermission();
     handleDeferredDeepLink();
     if (!role) {
       dispatch(guestUser()); // Default Guest user flow.
@@ -244,8 +242,10 @@ const RootNavigator = () => {
             return;
           } else if (
             AppState.currentState === 'active' &&
-            !notification?.data['android.intent.extra.REFERRER']
+            !notification?.data['android.intent.extra.REFERRER'] &&
+            wasHandledInBackground.current !== data.id
           ) {
+            wasHandledInBackground.current = data.id;
             displayLocalNotification(notification, data);
             getNotificationCount();
           }

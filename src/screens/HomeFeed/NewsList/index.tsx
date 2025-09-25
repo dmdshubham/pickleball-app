@@ -17,6 +17,8 @@ import { createStyles as createStylesEvent } from '@screens/EventsTourney/styles
 import { NewsAdZoneId, PointValue } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import globalStyles from '@styles/globalStyles';
+import { RootState } from '@redux/store';
+import { useSelector } from 'react-redux';
 
 const NewsList = ({ newsData, handleLoadMore }) => {
   const [listData, setListData] = useState(newsData);
@@ -27,6 +29,10 @@ const NewsList = ({ newsData, handleLoadMore }) => {
   const EventTourneyStyles = createStylesEvent(theme);
   const NewsAdRepeateCount = 3; // How many times we want to repeat the ad in the news feed.
   const adRefs = useRef({});
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer.getUserDetails,
+  );
+  const hasUnlimitedAccess =userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
 
   const openNewsDetails = item => {
     const link = item.detailsUrl;
@@ -59,10 +65,10 @@ const NewsList = ({ newsData, handleLoadMore }) => {
     }
     return (
       <View ref={adRefs.current[index]} style={styles.topMargin}>
-        <AdView
+        {!hasUnlimitedAccess ? <AdView
           zoneId={NewsAdZoneId}
           imageStyle={globalStyles.newsStripAd}
-        />
+        /> : null}
       </View>
     );
   };

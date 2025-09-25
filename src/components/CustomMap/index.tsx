@@ -12,6 +12,7 @@ import {
   calculateDeltas,
   calculateDistance,
   getCurrentPosition,
+  scatterOverlappingMarkers,
 } from '@utils/commonUtils';
 import React, {
   useEffect,
@@ -45,16 +46,19 @@ import { Labels } from '@constants/labels';
 import { changeFriendObj } from '../../models/friendsGameModel';
 import useFollowUser from '@redux/hooks/useFollowUser';
 import ProfileStatusCard from '@components/ProfileStatusCard';
-import { isGuestUser } from '@utils/authRoles';
 import SignUpModal from '@components/SignUpModal';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import FavCourt from '@assets/images/court/favCourt';
 import CustomClusterMarker from './CustomClusterMarker';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { isAndroid } from '@constants/platform';
+import { useFocusEffect } from '@react-navigation/native';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
 const milesToLatitudeDelta = (miles: number): number => miles / 69;
+
+// Constants for marker scattering
+const MIN_ZOOM_THRESHOLD = LocationDeltas.MAX_LATITUDE_DELTA; // Increased threshold to trigger scattering earlier
 
 // eslint-disable-next-line complexity
 const CustomMap = ({
@@ -94,19 +98,22 @@ const CustomMap = ({
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { followUser } = useFollowUser();
   const { theme } = useTheme();
+  const [isMaxZoom, setIsMaxZoom] = useState(false);
 
   // Create local ref as backup if mapRef prop is not provided
   const localMapRef = useRef<any>(null);
   const activeMapRef = mapRef || localMapRef;
 
-  useEffect(() => {
-    const getUserLocation = async () => {
-      await getCurrentPosition().then(res => {
-        setUserCurrentLocation(res);
-      });
-    };
-    getUserLocation();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      const getUserLocation = async () => {
+        await getCurrentPosition().then(res => {
+          setUserCurrentLocation(res);
+        });
+      };
+      getUserLocation();
+    }, []),
+  );
 
   useEffect(() => {
     if (location?.latitude && location?.longitude) {
@@ -186,6 +193,11 @@ const CustomMap = ({
 
   const handleClusterPress = useCallback(
     (latitude: number, longitude: number) => {
+      // If we're already at maximum zoom, don't zoom further - let scattering handle it
+      if (isMaxZoom) {
+        return;
+      }
+
       if (activeMapRef?.current) {
         const currentRegion = region;
         const zoomFactor = PointValue.point4;
@@ -223,7 +235,7 @@ const CustomMap = ({
         });
       }
     },
-    [activeMapRef, region],
+    [activeMapRef, region, isMaxZoom],
   );
 
   useEffect(() => {
@@ -258,6 +270,12 @@ const CustomMap = ({
         Math.abs(region.longitude - newRegion.longitude) > threshold ||
         Math.abs(region.latitudeDelta - newRegion.latitudeDelta) > threshold ||
         Math.abs(region.longitudeDelta - newRegion.longitudeDelta) > threshold;
+
+      // Check if we're at maximum zoom level
+      const isAtMaxZoom =
+        newRegion.latitudeDelta <= MIN_ZOOM_THRESHOLD &&
+        newRegion.longitudeDelta <= MIN_ZOOM_THRESHOLD;
+      setIsMaxZoom(isAtMaxZoom);
 
       if (isRegionChanged) {
         setRegion(newRegion);
@@ -309,33 +327,48 @@ const CustomMap = ({
         <CustomClusterMarker count={properties.point_count} />
       </Marker>
     ),
-    [handleClusterPress],
+    [handleClusterPress, isMaxZoom],
   );
 
   // Memoize court markers to prevent flickering
   const courtMarkers = useMemo(() => {
     if (!courts) return [];
 
-    return courts.map((court, index) => (
-      <Marker
-        key={`court-${court?.location_id || court?.latitude}-${index}`}
-        coordinate={{
-          latitude:
-            court?.latitude ||
-            court?.location_details?.latitude ||
-            court?.custom_latitude,
-          longitude:
-            court?.longitude ||
-            court?.location_details?.longitude ||
-            court?.custom_longitude,
-        }}
-        onPress={() => handleMarkerPress(court)}
-        tracksViewChanges={isAndroid ? false : true}
-        stopPropagation={true}>
-        {checkIfFav(court) ? <FavCourt /> : <PickleballCourt />}
-      </Marker>
-    ));
-  }, [courts, favCourtIds]);
+    // Apply scattering algorithm when at maximum zoom
+    const processedCourts = scatterOverlappingMarkers(courts, isMaxZoom);
+
+    return processedCourts.map((court, index) => {
+      if (
+        !court?.latitude &&
+        !court?.location_details?.latitude &&
+        !court?.custom_latitude
+      ) {
+        return null;
+      }
+
+      return (
+        <Marker
+          key={`court-${court?.location_id || court?.latitude}-${index}`}
+          coordinate={{
+            latitude:
+              court?._scattered_latitude ||
+              court?.latitude ||
+              court?.location_details?.latitude ||
+              court?.custom_latitude,
+            longitude:
+              court?._scattered_longitude ||
+              court?.longitude ||
+              court?.location_details?.longitude ||
+              court?.custom_longitude,
+          }}
+          onPress={() => handleMarkerPress(court)}
+          tracksViewChanges={isAndroid ? false : true}
+          stopPropagation={true}>
+          {checkIfFav(court) ? <FavCourt /> : <PickleballCourt />}
+        </Marker>
+      );
+    });
+  }, [courts, favCourtIds, isMaxZoom]);
 
   // Memoize user location marker
   const userLocationMarker = useMemo(
@@ -355,7 +388,13 @@ const CustomMap = ({
             <PickleballCourt />
           )
         ) : (
-          <UserCurrectLocation userProfilePicUri={userData?.profile_image} />
+          <UserCurrectLocation
+            userProfilePicUri={userData?.profile_image || ''}
+            coordinate={{
+              latitude: userCurrentLocation?.latitude,
+              longitude: userCurrentLocation?.longitude,
+            }}
+          />
         )}
       </Marker>
     ),
@@ -369,7 +408,9 @@ const CustomMap = ({
 
   // Memoize place marker
   const placeMarker = useMemo(() => {
-    if (!marker) return null;
+    if (!marker) {
+      return null;
+    }
 
     return (
       <Marker
@@ -387,13 +428,13 @@ const CustomMap = ({
   const renderBottomSheetView = () => {
     switch (type) {
       case CourtViewType.COURT:
-        return (
+        return selectedCourt ? (
           <ListItem
             item={selectedCourt}
             handleToggleFavourite={() => {}}
             favCourtIds={[]}
           />
-        );
+        ) : null;
       case CourtViewType.GAME:
         return (
           <PublicGameCard

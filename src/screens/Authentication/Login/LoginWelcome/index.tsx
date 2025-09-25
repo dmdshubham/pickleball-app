@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Platform, View } from 'react-native';
+import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import { commonStyles } from '../../../../styles/globalStyles';
@@ -30,7 +30,6 @@ import {
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { useAuthNavigation } from '@redux/hooks/useAuthNavigation';
 import { useAuth } from '@redux/hooks/useAuth';
@@ -57,29 +56,10 @@ const LoginWelcome = () => {
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
 
-  const requestLocationPermission = async () => {
-    const permission = Platform.select({
-      ios: PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
-      android: PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
-    });
-    const result = await check(permission);
-    if (result === RESULTS.GRANTED) {
-      return true;
-    } else if (result === RESULTS.DENIED) {
-      const requestResult = await request(permission);
-      if (requestResult === RESULTS.GRANTED) {
-        return true;
-      } else {
-        return false;
-      }
-    }
-  };
-
   useEffect(() => {
     sendDeviceInfoEvent();
     sendNetworkInfo();
     sendTimeZoneInfo();
-    requestLocationPermission();
   }, []);
 
   const signUp = () => {

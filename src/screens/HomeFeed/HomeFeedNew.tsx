@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { createStyles } from './styles';
 import TopBar from '@components/TopBar';
@@ -43,6 +43,7 @@ import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
+import { useFocusEffect } from '@react-navigation/native';
 
 const HomeFeedNew = ({
   userStatus,
@@ -53,6 +54,9 @@ const HomeFeedNew = ({
 }) => {
   const [selectedTab, setSelectedTab] = useState<string | number>(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [dynamicHomeFeedTabs, setDynamicHomeFeedTabs] = useState<CardItem[]>(
+    [],
+  );
 
   const status = useSelector(
     (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
@@ -92,7 +96,27 @@ const HomeFeedNew = ({
   const activeSubscriptions = customerInfo?.activeSubscriptions || [];
   const isSubscribed = activeSubscriptions.length > 0;
 
-  const hasUnlimitedAccess =userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
+  const hasUnlimitedAccess =
+    userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
+
+  useEffect(() => {
+    setDynamicHomeFeedTabs(
+      homeFeedTabs.map(tab => {
+        if (
+          tab.label === HomeFeedTabs.MY_INVITES &&
+          invitedList?.data?.length &&
+          invitedList?.data?.length > 0
+        ) {
+          return {
+            ...tab,
+            label: `${tab.label} (${invitedList?.data?.length})`,
+          };
+        }
+        return tab;
+      }),
+    );
+  }, [invitedList]);
+
   const navigateMyAccount = () => {
     if (checkSetStatus()) {
       reset(screen.LOGIN_WELCOME);
@@ -134,25 +158,25 @@ const HomeFeedNew = ({
   };
 
   const handleClick = (item: CardItem) => {
-    switch (item.label) {
-      case HomeFeedTabs.MY_GAMES:
+    switch (item.id) {
+      case CountInt.count4:
         navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
           screen: screens.MY_GAMES, // target inside ExploreStack
         });
         break;
 
-      case HomeFeedTabs.MY_INVITES:
+      case CountInt.count5:
         navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
           screen: screens.MY_GAMES,
           params: { showTab: BracketBuilderEnum.INVITES }, // target inside ExploreStack
         });
         break;
 
-      case HomeFeedTabs.MY_SCHEDULE:
+      case CountInt.count6:
         navigate(screen.SCHEDULE);
         break;
 
-      case HomeFeedTabs.ALL_COURTS_CLUBS:
+      case CountInt.count8:
         navigate(screens.GAME_FEED);
         setTimeout(() => {
           navigate(screens.EXPLORE_FEED, {
@@ -161,7 +185,7 @@ const HomeFeedNew = ({
         }, Timeout.timeout0);
         break;
 
-      case HomeFeedTabs.LOOKING_TO_PLAY:
+      case CountInt.count9:
         navigate(screens.GAME_FEED);
         setTimeout(() => {
           navigate(screens.EXPLORE_FEED, {
@@ -170,7 +194,7 @@ const HomeFeedNew = ({
         }, Timeout.timeout0);
         break;
 
-      case HomeFeedTabs.FIND_FRIENDS:
+      case CountInt.count10:
         navigate(screens.GAME_FEED);
         setTimeout(() => {
           navigate(screens.EXPLORE_FEED, {
@@ -179,7 +203,7 @@ const HomeFeedNew = ({
         }, Timeout.timeout0);
         break;
 
-      case HomeFeedTabs.ALL_GAMES:
+      case CountInt.count7:
         navigate(screens.GAME_FEED, {
           screen: screens.EXPLORE_FEED,
           params: {
@@ -187,13 +211,13 @@ const HomeFeedNew = ({
           },
         });
         break;
-      case HomeFeedTabs.NEWS:
+      case CountInt.count1:
         navigate(screens.NEWS_TAB);
         break;
-      case HomeFeedTabs.DEALS:
+      case CountInt.count2:
         navigate(screens.DEALS_TAB);
         break;
-      case HomeFeedTabs.EVENTS:
+      case CountInt.count3:
         navigate(screens.EVENTS_TOURNEY);
         break;
       default:
@@ -215,6 +239,11 @@ const HomeFeedNew = ({
       setIsRefreshing(false);
     }, Timeout.timeout1Sec);
   };
+  useFocusEffect(
+    useCallback(() => {
+      fetchPickupInvitations(CountInt.count1, CountInt.count10);
+    }, []),
+  );
 
   const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     return (
@@ -222,15 +251,19 @@ const HomeFeedNew = ({
         <FreeGameView />
         <GameList />
         <MyHostedGames hostedGamesData={hostedGamesData} loading={loading} />
-        {!loading ? (
+        {!loading && !isSubscribed && !isGuestLogin && !hasUnlimitedAccess ? (
           <AdView
             imageStyle={globalStyles.homeBannerAd}
             zoneId={HomeAdZoneId}
           />
         ) : null}
-        {!isSubscribed && !hasUnlimitedAccess ? <AdvertiseView /> : null}
+        {!isSubscribed && !hasUnlimitedAccess && !isGuestLogin ? (
+          <AdvertiseView />
+        ) : null}
         <GamePendingInvites invitedList={invitedList} />
-        <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
+        {!isSubscribed && !hasUnlimitedAccess && !isGuestLogin ? (
+          <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
+        ) : null}
         <View style={globalStyles.listBottomLargeView} />
       </View>
     );
@@ -254,13 +287,13 @@ const HomeFeedNew = ({
         />
         <View style={styles.headerStyle}>
           <Chips
-            data={homeFeedTabs}
+            data={dynamicHomeFeedTabs}
             handleClick={handleClick}
             activeTab={selectedTab}
           />
         </View>
         <ScrollView
-          style={globalStyles.flexGrow}
+          style={[globalStyles.flexGrow, styles.scrollViewStyle]}
           showsVerticalScrollIndicator={false}
           // stickyHeaderIndices={[0]} // TODO: will enable if required
           refreshControl={

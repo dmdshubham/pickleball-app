@@ -13,6 +13,7 @@ interface TextProps extends RNTextProps {
   additionalText?: string;
   lineHeight?: number;
   fontWeight?: string;
+  fontStyle?: 'normal' | 'italic';
 }
 
 interface LinkText {
@@ -30,6 +31,7 @@ const Text = ({
   style,
   lineHeight,
   fontWeight,
+  fontStyle,
   ...props
 }: TextProps) => {
   const { t } = useTranslation();
@@ -42,7 +44,7 @@ const Text = ({
         <RNText
           allowFontScaling={false}
           style={[
-            { fontSize, color, fontFamily, lineHeight, fontWeight },
+            { fontSize, color, fontFamily, lineHeight, fontWeight, fontStyle },
             style,
           ]}
           ellipsizeMode="tail"
@@ -64,7 +66,10 @@ const Text = ({
               <RNText
                 allowFontScaling={false}
                 key={`text-before-${index}`}
-                style={[{ fontSize, color, fontFamily, lineHeight }, style]}>
+                style={[
+                  { fontSize, color, fontFamily, lineHeight, fontStyle },
+                  style,
+                ]}>
                 {contentToProcess?.substring(0, linkIndex)}
               </RNText>,
             );
@@ -90,7 +95,10 @@ const Text = ({
         <RNText
           allowFontScaling={false}
           key="text-after-last-link"
-          style={[{ fontSize, color, fontFamily, lineHeight }, style]}>
+          style={[
+            { fontSize, color, fontFamily, lineHeight, fontStyle },
+            style,
+          ]}>
           {t(contentToProcess)}
         </RNText>,
       );

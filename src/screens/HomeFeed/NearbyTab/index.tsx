@@ -350,10 +350,10 @@ const NearbyTab = () => {
           <View style={globalStyles.marginTop16} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
           {!isSubscribed && !hasUnlimitedAccess && !isGuestLogin ? <AdvertiseView /> : null}
-          <AdView
+          {!isSubscribed && !hasUnlimitedAccess && !isGuestLogin ?<AdView
             imageStyle={globalStyles.homeBannerAd}
             zoneId={HomeAdZoneId}
-          />
+          /> : null}
 
           {/* <GameCarousel /> */}
           {showGuestModal ? (

@@ -25,12 +25,14 @@ import { goBack } from '@utils/navUtils';
 import { getCustomizeTxt, ShowGlobalToast } from '@utils/toastProvider';
 
 import {
+  Alignment,
   ButtonRole,
   Color,
   CountInt,
   Durations,
   GenderList,
   GenderPrefix,
+  Percentages,
   Spacing,
   ToastEnumType,
 } from '@constants/common';
@@ -48,8 +50,8 @@ import InfoCircle from '@assets/images/info-circle';
 import { includes, isObject } from 'lodash';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { countryCodeList } from '@apis/Services/authApiService';
-import { RadioSelected } from '@assets/images';
 import DynamicRadioButton from '@components/RadioButton';
+import { isiOS } from '@constants/platform';
 
 const YourProfile = () => {
   const isFocused = useIsFocused();
@@ -356,7 +358,7 @@ const YourProfile = () => {
   console.log('countrycode', countryCodeList);
 
   return (
-    <CommonSafeAreaView>
+    <CommonSafeAreaView disableBottomPadding={true}>
       <ActivityIndicatorComponent visible={loading} />
       <Header
         title={t('Buttons.BACK')}
@@ -490,44 +492,49 @@ const YourProfile = () => {
                 setSelectedCountry={setSelectedCountry}
                 error={phoneNumberError}
               />
-
-              <CheckBox
-                content={'Labels.common.receiveImportantEvent'}
-                subContent={getCustomizeTxt(
-                  Labels.common.termsAndCondition,
-                  styles.subTermsTxt,
-                  styles.linkTxt,
-                )}
-                editProfile={true}
-                isChecked={isTermAndConditionShow}
-                setIsChecked={val =>
-                  openPaywall(
-                    val,
-                    setIsTermAndConditionShow,
-                    isTermAndConditionShow,
-                  )
-                }
-                checkboxStyle={styles.checkboxStyle}
-              />
-              <View style={globalStyles.marginBottom16} />
-              <CheckBox
-                content={'Labels.common.receiveMarketing'}
-                subContent={getCustomizeTxt(
-                  Labels.common.termsAndCondition2,
-                  styles.subTermsTxt,
-                  styles.linkTxt,
-                )}
-                editProfile={true}
-                isChecked={isTermAndConditionShow2}
-                setIsChecked={val =>
-                  openPaywall(
-                    val,
-                    setIsTermAndConditionShow2,
-                    isTermAndConditionShow2,
-                  )
-                }
-                checkboxStyle={styles.checkboxStyle}
-              />
+              <View
+                style={{
+                  width: Percentages.percent98,
+                  alignSelf: Alignment.center,
+                }}>
+                <CheckBox
+                  content={'Labels.common.receiveImportantEvent'}
+                  subContent={getCustomizeTxt(
+                    Labels.common.termsAndCondition,
+                    styles.subTermsTxt,
+                    styles.linkTxt,
+                  )}
+                  editProfile={true}
+                  isChecked={isTermAndConditionShow}
+                  setIsChecked={val =>
+                    openPaywall(
+                      val,
+                      setIsTermAndConditionShow,
+                      isTermAndConditionShow,
+                    )
+                  }
+                  checkboxStyle={styles.checkboxStyle}
+                />
+                <View style={globalStyles.marginBottom16} />
+                <CheckBox
+                  content={'Labels.common.receiveMarketing'}
+                  subContent={getCustomizeTxt(
+                    Labels.common.termsAndCondition2,
+                    styles.subTermsTxt,
+                    styles.linkTxt,
+                  )}
+                  editProfile={true}
+                  isChecked={isTermAndConditionShow2}
+                  setIsChecked={val =>
+                    openPaywall(
+                      val,
+                      setIsTermAndConditionShow2,
+                      isTermAndConditionShow2,
+                    )
+                  }
+                  checkboxStyle={styles.checkboxStyle}
+                />
+              </View>
               <View style={globalStyles.marginBottom18} />
               <Text
                 content={t('Labels.myAccount.gender') + '*'}
@@ -862,7 +869,14 @@ const YourProfile = () => {
             <View style={styles.marginBottom90} />
           </ScrollView>
         </KeyboardAvoidView>
-        <View style={[styles.bottomView, { bottom: insets.bottom }]}>
+
+        <View
+          style={[
+            styles.bottomView,
+            {
+              bottom: isiOS ? insets.bottom : insets.bottom + Spacing.small3,
+            },
+          ]}>
           <View style={styles.saveStyle}>
             <Button
               title={'Buttons.SAVE'}

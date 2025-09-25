@@ -407,7 +407,7 @@ export const Labels = {
     Sign_Up_To_Access: 'Sign up to access all features',
     Sign_Up_To_Get_Access_To: 'Sign up to get access to:',
     Login_To_Continue: 'Please login or signup to\ncontinue.',
-    Login_To_Access: 'Would you like to login or signup',
+    Login_To_Access: 'Would you like to login or signup?',
     Complete_Your_Profile: 'Complete your profile',
     Guest_User: 'Guest',
     Login_Discover: 'Login or Sign up!',

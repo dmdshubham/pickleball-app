@@ -168,7 +168,8 @@
     "ENTER_CITY": "enter city",
     "ENTER_ZIP": "enter zip",
     "ENTER_LAST_NAME_FORM": "enter last name",
-    "ENTER_PHONE_FORM": "Phone"
+    "ENTER_PHONE_FORM": "Phone",
+    "ENTER_THE_LOCATION": "Enter the location"
   },
 
   "Labels": {
@@ -210,7 +211,8 @@
       "receiveMarketing": "Receive marketing communications and special offers via text message.",
       "ageValidation": "You must be at least 17 years old",
       "updateAvailable": "Update Available",
-      "updateAvailableMsg": "Get the latest version for the newest features."
+      "updateAvailableMsg": "Get the latest version for the newest features.",
+      "DEVELOPMENT": "DEVELOPMENT"
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -502,7 +504,7 @@
       "Sign_Up_To_Access": "Sign up to access all features",
       "Sign_Up_To_Get_Access_To": "Sign up to get access to:",
       "Login_To_Continue": "Please login or signup to\ncontinue.",
-      "Login_To_Access": "Would you like to login or signup",
+      "Login_To_Access": "Would you like to login or signup?",
       "Complete_Your_Profile": "Complete your profile",
       "Guest_User": "Guest",
       "Login_Discover": "Login or Sign up!",
@@ -1102,8 +1104,8 @@
       "gameInfoText": "Event details appear below your invitation. Information added here will not show on the actual invitation.",
       "editTierInfo": "Select the number of hours and minutes before game time starts that Tier {{tierId}} players get an invite. Tier {{tierId}} players will only get an automated invitation if there are open spots in the Playing list.",
       "showOnlyHostedGames": "Show Only Hosted Games",
-      "selectLocationDesc": "Search and select from one of the locations in our system. Can’t find what you’re looking for, click “Enter Custom Location” above.",
-      "customLocationDesc": "Don’t want to use the locations in our system. You can enter a custom address or the name of your location such as “My House”.",
+      "selectLocationDesc": "Search and select from one of the locations in our system. Can’t find what you’re looking for, click “Custom Location” above.",
+      "customLocationDesc": "Want to enter a custom address or location name? You can enter a custom address or the name of your location such as “My House”.",
       "searchLocation": "Search a location",
       "customLocation": "Custom Location"
     },
@@ -1222,7 +1224,7 @@
       "declineTheResults": "Decline the results",
       "declineResultDesc": "You are about to decline the results. Are you sure you want to decline?",
       "pendingResults": "Pending Results",
-      "pendingResultsDesc": "Games that were entered manually need to be declined or confirmed. Only games entered through the “Record Game Results” process in Game Maker.",
+      "pendingResultsDesc": "Game that display on this screen are ones that were entered manually without any organized play through Game Maker's Record Game Results process.",
       "noPendingResults": "No pending results at the moment.",
       "confirmScoreText": "The following games are not completed until ALL players in the match confirm the score.",
       "invitePLayers": "Invite players",
@@ -1262,7 +1264,7 @@
       "recordSingles": "Two players compete against each using the full court.",
       "recordSkinnySingles": "Two players compete against each other although they only use half of the court rather than the full court.",
       "recordDoubles": "Compete with 4 players in a match making up 2 teams.",
-      "recordGameEmptyMessage": "No record results matche available. Unplayed matches are automatically deleted once the game is completed.",
+      "recordGameEmptyMessage": "No record results match available. Unplayed matches are automatically deleted once the game is completed.",
       "changeYourResponse": "Change your response",
       "waitingOthers": "Waiting for others to confirm...",
       "kingOfTheCourt": "King of the court",

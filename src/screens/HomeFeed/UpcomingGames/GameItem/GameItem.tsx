@@ -142,10 +142,9 @@ const GameItem: React.FC<GameItemProps> = ({
               : 'Labels.brackets.noLocationEntered'
           }
           fontSize={FontSizes.fontSmall4}
-          fontFamily={Fonts.interRegular}
-          style={{
-            transform: [{ skewX: location_description ? '0deg' : '-10deg' }],
-          }}
+          fontFamily={
+            location_description ? Fonts.interRegular : Fonts.interItalic
+          }
         />
         <Text
           style={styles.info}

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import Header from '@components/Header';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import { FlatList } from 'react-native-gesture-handler';
 import globalStyles, { commonStyles } from '@styles/globalStyles';
 import Text from '@components/Text';
@@ -13,6 +13,7 @@ import { pendingResultMatchModal } from '../../../models/pendingResultMatchModal
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import {
+  BracketBuilderEnum,
   BracketFormatEnum,
   PlayerConfirmation,
   PlayerConfirmationPosition,
@@ -26,6 +27,9 @@ import { DATE_FORMATS } from '@constants/formats';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import PluCircleIcon from '@assets/images/plusCircleIcon';
+import { SELECT_FORMAT } from '@constants/screens';
+import { recordGameFormats } from '../../../data/DummyDataList';
 
 const PendingResults = () => {
   const { theme } = useTheme();
@@ -100,10 +104,18 @@ const PendingResults = () => {
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={
             <View>
-              <Text
-                content={'Labels.brackets.pendingResults'}
-                style={styles.headText}
-              />
+              <View style={styles.rowFlexSpace}>
+                <Text
+                  content={'Labels.brackets.pendingResults'}
+                  style={styles.headText}
+                />
+                <TouchableOpacity onPress={() => navigate(SELECT_FORMAT, {
+                  pickupGameOption: BracketBuilderEnum.RECORD_A_GAME,
+                  listFormatData: recordGameFormats,
+                })}>
+                  <PluCircleIcon />
+                </TouchableOpacity>
+              </View>
               <Text
                 content={'Labels.brackets.pendingResultsDesc'}
                 style={styles.descText}
@@ -127,7 +139,7 @@ const PendingResults = () => {
             );
             const myResponse =
               myPlayerStatus?.status ===
-              PlayerConfirmationStatus.UNDEFINED_CONFIRMATION_STATUS
+                PlayerConfirmationStatus.UNDEFINED_CONFIRMATION_STATUS
                 ? PlayerConfirmation.NOT_CONFIRMED
                 : PlayerConfirmation.CONFIRMED;
             const matchedScoreFormat = scoreFormat.find(

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
@@ -10,7 +10,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
 import { useNetInfo } from '@react-native-community/netinfo';
 import { useDispatch, useSelector } from 'react-redux';
-import { CountInt, pickupGameViewType } from '@constants/common';
+import { CountInt, pickupGameViewType, Timeout } from '@constants/common';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { getHostedGames } from '@redux/reducers/hostedGamesSlice';
 import { pickupUpcomingGameParams } from './NewsTab/hooks/useUpcomingGame';
@@ -23,6 +23,8 @@ import { getUserStatus } from '@redux/reducers/statusSlice';
 import { getAvailableTime } from '@screens/ProfileAvailability/reducers/getAvailableTimeSlice';
 import { getPickupUpcomingGame } from './NewsTab/reducers/upcomingGameSlice';
 import useLocationPermission from '@hooks/useLocationPermission';
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
+import { requestNotificationPermission } from '@utils/notificationHandler';
 
 const HomeFeed = () => {
   const { theme } = useTheme();
@@ -115,6 +117,31 @@ const HomeFeed = () => {
   useEffect(() => {
     setUserStatus(getStatusNameById(status));
   }, [status]);
+
+  useEffect(() => {
+    setTimeout(async () => {
+      await requestNotificationPermission();
+      await requestLocationPermission();
+    }, Timeout.timeoutHalfSec);
+  }, []);
+
+  const requestLocationPermission = async () => {
+    const permission = Platform.select({
+      ios: PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
+      android: PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
+    });
+    const result = await check(permission);
+    if (result === RESULTS.GRANTED) {
+      return true;
+    } else if (result === RESULTS.DENIED) {
+      const requestResult = await request(permission);
+      if (requestResult === RESULTS.GRANTED) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+  };
 
   return (
     <CommonSafeAreaView>

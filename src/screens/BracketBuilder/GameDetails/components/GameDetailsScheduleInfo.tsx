@@ -187,6 +187,7 @@ const GameDetailsScheduleInfo = ({
   const [selectedTab, setSelectedTab] = useState<string>(
     updateStatusApiEnum.playing,
   );
+  const [openIndex, setOpenIndex] = useState<number | null>();
 
   const swipeableRef = useRef<Array<Swipeable | null>>([]);
   const openedRow = useRef<number | null>(null);
@@ -353,6 +354,7 @@ const GameDetailsScheduleInfo = ({
     // close previous row if it exists and is not the same
     if (openedRow.current !== null && openedRow.current !== index) {
       swipeableRef.current[openedRow.current]?.close();
+      setOpenIndex(null);
     }
 
     const ref = swipeableRef.current[index];
@@ -360,6 +362,7 @@ const GameDetailsScheduleInfo = ({
       ref.openRight();
       setTimeout(() => {
         ref.openRight();
+        setOpenIndex(index);
       }, Timeout.timeout100);
       openedRow.current = index; // track the currently opened row
     }
@@ -417,7 +420,11 @@ const GameDetailsScheduleInfo = ({
           renderItem={({ item, index }) => {
             return (
               <GestureHandlerRootView>
-                <View style={styles.playerCardMargin}>
+                <View
+                  style={[
+                    styles.playerCardMargin,
+                    openIndex === index && styles.activePlayerCardMargin,
+                  ]}>
                   <ReanimatedSwipeable
                     ref={ref => {
                       swipeableRef.current[index] = ref as Swipeable;
@@ -435,7 +442,10 @@ const GameDetailsScheduleInfo = ({
                     renderRightActions={(_prog: any, drag: any) =>
                       RightAction(_prog, drag, item)
                     }
+                    onSwipeableWillClose={() => setOpenIndex(null)}
+                    onSwipeableWillOpen={() => setOpenIndex(index)}
                     onSwipeableOpenStartDrag={() => {
+                      setOpenIndex(index);
                       if (
                         openedRow.current !== null &&
                         openedRow.current !== index
@@ -449,7 +459,11 @@ const GameDetailsScheduleInfo = ({
                         openedRow.current = null;
                       }
                     }}>
-                    <View style={styles.playerCardStyle}>
+                    <View
+                      style={[
+                        styles.playerCardStyle,
+                        openIndex === index && styles.openRowCardStyle,
+                      ]}>
                       <TouchableOpacity
                         onPress={() => {
                           if (item?.viewable) {

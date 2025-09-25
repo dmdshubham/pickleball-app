@@ -44,7 +44,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import RefreshIcon from '@assets/images/refreshIcon';
 import TouchableOpacity from '@components/Touchable';
 import SignUpModal from '@components/SignUpModal';
-import { isGuestUser } from '@utils/authRoles';
+import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
 
 const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
@@ -84,6 +84,7 @@ const MyScheduleScreen = () => {
   const today = new Date();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
+  const isGuestTokenLogin = isGuestTokenUser();
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -122,9 +123,11 @@ const MyScheduleScreen = () => {
   );
 
   const loadMore = (view: number = COUNT_TWO) => {
-    if (isGuestLogin) {
+    if (isGuestLogin && !isGuestTokenLogin) {
       setShowGuestModal(true);
-      setLoadingData(false);
+      setTimeout(() => {
+        setLoadingData(false);
+      }, Timeout.timeoutHalfSec);
       return;
     }
     loadSchedule({
@@ -175,9 +178,11 @@ const MyScheduleScreen = () => {
           if (isDisabled) {
             return;
           }
-          if (isGuestLogin) {
+          if (isGuestLogin && !isGuestTokenLogin) {
             setShowGuestModal(true);
-            setLoadingData(false);
+            setTimeout(() => {
+              setLoadingData(false);
+            }, Timeout.timeoutHalfSec);
             return;
           }
           clearScheduleData();
@@ -398,7 +403,7 @@ const MyScheduleScreen = () => {
               <View style={EventTourneyStyles.container}>
                 <ActivityIndicatorComponent
                   size={LoaderSize.Large}
-                  visible
+                  visible={loading}
                   withModal={false}
                   style={EventTourneyStyles.loaderStyle}
                   color={theme.colors.loaderColor}
