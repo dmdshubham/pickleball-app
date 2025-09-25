@@ -127,7 +127,9 @@
     "EDIT_GAME": "Edit a game",
     "REMOVE_PLAYER": "Remove Player",
     "NO_IM_DONE": "No, I’m done",
-    "YES_ADD_MORE": "Yes, add more"
+    "YES_ADD_MORE": "Yes, add more",
+    "GET_UPDATE_NOW": "Get Update Now",
+    "NOT_NOW": "Not now"
   },
 
   "Placeholders": {
@@ -206,7 +208,9 @@
       "noPlayersOptedInMessage": "No players have opted in to play yet. You can invite or update their status.",
       "receiveImportantEvent": "Receive important event notifications via text message.",
       "receiveMarketing": "Receive marketing communications and special offers via text message.",
-      "ageValidation": "You must be at least 17 years old"
+      "ageValidation": "You must be at least 17 years old",
+      "updateAvailable": "Update Available",
+      "updateAvailableMsg": "Get the latest version for the newest features."
     },
     "authentication": {
       "Get_Started": "Let’s get started",

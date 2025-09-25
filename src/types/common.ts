@@ -473,7 +473,8 @@ export type ToastType =
   | 'info'
   | 'warning'
   | 'notice'
-  | 'empty';
+  | 'empty'
+  | 'appUpdate';
 export interface ToastMessage {
   message: string;
   type?: ToastType;

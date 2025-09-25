@@ -10,8 +10,7 @@ import { LogBox } from 'react-native';
 import messaging from '@react-native-firebase/messaging';
 import notifee, { AndroidImportance } from '@notifee/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { isAndroid, isiOS } from './src/constants/platform';
-import PushNotificationIOS from '@react-native-community/push-notification-ios';
+import { isAndroid } from './src/constants/platform';
 
 initializeSentry();
 
