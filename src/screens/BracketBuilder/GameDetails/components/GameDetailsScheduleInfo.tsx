@@ -328,7 +328,10 @@ const GameDetailsScheduleInfo = ({
               }
             }}
             activeOpacity={Opacity.opacity7}
-            style={styles.swipeRightButton}>
+            style={[
+              styles.swipeRightButton,
+              !showEditIcon && styles.swipeRightButtonStyle,
+            ]}>
             <MessageIcon
               color={Color.transparent}
               strokeWidth={BorderWidth.extraSmall2}

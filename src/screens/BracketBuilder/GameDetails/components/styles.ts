@@ -169,6 +169,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
     },
+    swipeRightButtonStyle: {
+      borderTopRightRadius: BorderRadius.medium2,
+      borderBottomRightRadius: BorderRadius.medium2,
+    },
     swipeRightEditButton: {
       width: Width.width87,
       height: Percentages.hundred,
