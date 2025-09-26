@@ -485,6 +485,10 @@ export enum Fonts {
   interBold = 'Inter-Bold', // 700
   interExtraBold = 'Inter-ExtraBold', // 800
 }
+export enum FontStyles {
+  normal = 'normal',
+  italic = 'italic',
+}
 
 export enum Height {
   height0 = 0,
