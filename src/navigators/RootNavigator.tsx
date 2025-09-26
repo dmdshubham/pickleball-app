@@ -150,7 +150,7 @@ const RootNavigator = () => {
       }
 
       if (identifier && endpoint) {
-        fetchDeferredDeepLink(endpoint)
+        fetchDeferredDeepLink(endpoint);
         if (deepLinkData) {
           // const data = await response.json();
           // const { destinationURL } = JSON.parse(data.payload);
@@ -164,7 +164,7 @@ const RootNavigator = () => {
   };
 
   useEffect(() => {
-    handleDeferredDeepLink();
+    // handleDeferredDeepLink();
     if (!role) {
       dispatch(guestUser()); // Default Guest user flow.
     }
