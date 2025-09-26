@@ -1134,7 +1134,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           lineHeight={Spacing.large2}
           color={Color.greyDim}
           style={styles.locationModalDesc}
-          content={activeTab === BracketBuilderEnum.CUSTOM ? 'Labels.scramble.customLocationDesc' : 'Labels.scramble.selectLocationDesc'}
+          content={activeTab === BracketBuilderEnum.CUSTOM ? t('Labels.scramble.customLocationDesc') : t('Labels.scramble.selectLocationDesc')}
+          links={[
+            {
+              text: t("Labels.scramble.SearchAndSelect"),
+              onPress: () => { },
+              style: styles.fontWeight,
+            },
+          ]}
         />
 
         {activeTab === BracketBuilderEnum.SEARCH ?
