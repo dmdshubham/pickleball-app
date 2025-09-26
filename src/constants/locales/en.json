@@ -1110,7 +1110,8 @@
       "selectLocationDesc": "Search and select from one of the locations in our system. Can’t find what you’re looking for, click “Custom Location” above.",
       "customLocationDesc": "Want to enter a custom address or location name? You can enter a custom address or the name of your location such as “My House”.",
       "searchLocation": "Search a location",
-      "customLocation": "Custom Location"
+      "customLocation": "Custom Location",
+      "SearchAndSelect":"Search and select"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1227,7 +1228,7 @@
       "declineTheResults": "Decline the results",
       "declineResultDesc": "You are about to decline the results. Are you sure you want to decline?",
       "pendingResults": "Pending Results",
-      "pendingResultsDesc": "Game that display on this screen are ones that were entered manually without any organized play through Game Maker's Record Game Results process.",
+      "pendingResultsDesc": "Game that display on this screen are ones that were entered manually without any organized play through Game Maker's \"Record Game Results\" process.",
       "noPendingResults": "No pending results at the moment.",
       "confirmScoreText": "The following games are not completed until ALL players in the match confirm the score.",
       "invitePLayers": "Invite players",

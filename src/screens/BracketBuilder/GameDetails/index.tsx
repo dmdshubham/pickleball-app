@@ -702,8 +702,7 @@ const GameDetails = () => {
     !isGameDayCompleted &&
     !isGameDayStarted &&
     !isGameOptInOrCreated &&
-    !is24HoursPassed &&
-    isGameCreated;
+    !is24HoursPassed
 
   const isShowButtons =
     !is24HoursPassed &&
