@@ -41,7 +41,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingVertical: Spacing.medium1,
       marginBottom: Spacing.medium1,
       borderWidth: BorderWidth.small1,
-      borderColor: Color.textLight,
+      borderColor: theme.colors.borderLine,
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       justifyContent: Alignment.space_between,

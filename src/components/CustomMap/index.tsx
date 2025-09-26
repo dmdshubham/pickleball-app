@@ -380,7 +380,9 @@ const CustomMap = ({
         }}
         tracksViewChanges={isAndroid ? false : true}
         anchor={{ x: 0.5, y: 0.5 }}
-        centerOffset={{ x: 0, y: 0 }}>
+        centerOffset={{ x: 0, y: 0 }}
+        cluster={false} // This excludes the marker from clustering
+      >
         {isCourtIconAsMarker ? (
           isFavoriteCourt ? (
             <FavCourt />

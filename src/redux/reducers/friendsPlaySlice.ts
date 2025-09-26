@@ -24,7 +24,7 @@ const friendsPlaySlice = createSlice({
   name: SliceNames.friendsPlay,
   initialState: {
     friendsLookingToPlayData: null,
-    loading: false,
+    loading: true,
     error: null,
     pageNum: 1
   },
