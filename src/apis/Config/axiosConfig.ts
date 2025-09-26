@@ -50,6 +50,9 @@ client.interceptors.request.use(
       // In UAT, for feed & location API, URL is https://uat.pbgo.io/
       config.baseURL = Config.LOCATION_BASE_URL;
     }
+    if (config.url && config.url.includes('v2/deep_link')) {
+      config.baseURL = Config.DEEP_LINK_BASE_URL;
+    }
     if (!config.headers['PB-API-TOKEN']) {
       const token = await getToken();
       if (token) {

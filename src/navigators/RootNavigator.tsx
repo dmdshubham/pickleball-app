@@ -55,6 +55,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { isObject } from 'lodash';
 import { getUnreadNotification } from '@screens/Notifications/reducers/getUnreadNotificationSlice';
 import { getToken } from '@utils/storageUtils';
+import useDeferredDeepLink from '@redux/hooks/useDeferredDeepLink';
 
 const RootStack = createStackNavigator();
 
@@ -67,7 +68,8 @@ const RootNavigator = () => {
   // TODO: connect to sendbird User and fetch the data from API
   const userProps = useUserTrackingProps();
   const appState = useAppState();
-  const wasHandledInBackground = useRef<string>(''); // Shared ref
+  const wasHandledInBackground = useRef(false); // Shared ref
+  const { deepLinkData, fetchDeferredDeepLink } = useDeferredDeepLink();
 
   const dispatch = useDispatch<AppDispatch>();
   const {
@@ -148,10 +150,10 @@ const RootNavigator = () => {
       }
 
       if (identifier && endpoint) {
-        const response = await fetch(`https://your-api.com/${endpoint}`);
-        if (response.ok) {
-          const data = await response.json();
-          const { destinationURL } = JSON.parse(data.payload);
+        fetchDeferredDeepLink(endpoint)
+        if (deepLinkData) {
+          // const data = await response.json();
+          // const { destinationURL } = JSON.parse(data.payload);
           // parse the data and navigate accordingly
         }
       }
