@@ -100,6 +100,7 @@ const AddCourt = ({
   const [isFocused, setIsFocused] = useState(false);
   const willing_to_travel_miles =
     userData?.willing_to_travel_miles ?? MapRadius;
+  const hasFetched = useRef(false);
 
   const userProps = useUserTrackingProps();
 
@@ -145,8 +146,9 @@ const AddCourt = ({
       long: long,
       willing_to_travel_miles: willing_to_travel_miles,
     };
-    if (lat && long && willing_to_travel_miles) {
+    if (!hasFetched.current && lat && long && willing_to_travel_miles) {
       _handleGetCombineCourts(apiParams, CountInt.count1, true);
+      hasFetched.current = true;
     }
   }, [lat]);
 
