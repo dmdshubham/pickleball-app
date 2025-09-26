@@ -52,7 +52,7 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
             setCanAnyoneCanSee(true);
           },
         });
-        
+
         // wen the subscription was made.
         if (didSubscribe) {
           setCanMyFriendsCanSee(true);
@@ -84,7 +84,7 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
         <Text
           content={'Labels.setStatus.AnyoneCanSeeThis'}
           style={{
-            fontFamily: Fonts.sfProRegular,
+            fontFamily: Fonts.interRegular,
             fontSize: FontSizes.fontMedium1,
             color: theme.colors.text,
           }}
@@ -98,7 +98,7 @@ const SetStatusToggle = ({ setVisibility, visibility }) => {
         <Text
           content={'Labels.setStatus.OnlyMyFriendsCanSeeThis'}
           style={{
-            fontFamily: Fonts.sfProRegular,
+            fontFamily: Fonts.interRegular,
             fontSize: FontSizes.fontMedium1,
             color: theme.colors.text,
           }}

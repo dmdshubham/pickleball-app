@@ -1,7 +1,14 @@
 import React, { useState } from 'react';
 import { FlatList, View, KeyboardAvoidingView, Platform } from 'react-native';
 import Text from '@components/Text';
-import { ButtonRole, Color, Fonts, FontSizes, Height } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  Fonts,
+  FontSizes,
+  Height,
+  Spacing,
+} from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import { createStyles, styles } from './styles';
 import SelectTimeView from '../SelectTimeView';
@@ -56,7 +63,17 @@ const SetStatusAvailable = ({
   return (
     <>
       <View style={globalStyles.marginTop16} />
-      <SetStatusToggle setVisibility={setVisibility} visibility={visibility} />
+      <View
+        style={{
+          backgroundColor: Color.whiteSmoke,
+          padding: Spacing.medium2,
+          borderRadius: Spacing.medium2,
+        }}>
+        <SetStatusToggle
+          setVisibility={setVisibility}
+          visibility={visibility}
+        />
+      </View>
       <KeyboardAvoidingView
         style={globalStyles.flex1}
         behavior={isiOS ? 'padding' : 'height'}
@@ -71,7 +88,7 @@ const SetStatusAvailable = ({
             <>
               <Text
                 content={Labels.setStatus.Let_Others_Know}
-                fontFamily={Fonts.workSansMedium}
+                fontFamily={Fonts.interRegular}
                 fontSize={FontSizes.fontMedium1}
                 style={styles.setLoc}
                 color={theme.dark ? Color.lightGrey : Color.greyDim}
@@ -80,7 +97,6 @@ const SetStatusAvailable = ({
                 onTimeSelect={handleSaveTimes}
                 selectedTimes={selectedTimes}
               />
-              <View style={styles.viewContainer} />
               {currentStep === CourtAndTimeListType.COURTS && (
                 <AddCourt onSaveCourts={handleSaveCourts} />
               )}
@@ -90,7 +106,6 @@ const SetStatusAvailable = ({
       </KeyboardAvoidingView>
       <View style={styles.bottomSpace}>
         <OnboardingFooter
-          style={styles.bottom34}
           nextTitle={Buttons.SAVE}
           backTitle={
             currentStep === CourtAndTimeListType.COURTS

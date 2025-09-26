@@ -28,6 +28,7 @@ import { RootState } from '@redux/store';
 import { SetStatusProps } from './SetStatusPlaying/types';
 import { getStatusNameById } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import Header from '@components/Header';
 
 const SetStatus = ({ route }: SetStatusProps) => {
   const visible = useSelector(
@@ -96,7 +97,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
         navigate(PADDLE_UNLOCKED);
       }
       amplitudeTrackEvent(
-        status === 'Labels.setStatus.OnTheCourts'
+        status === UserPlayingStatus.ON_THE_COURT
           ? amplitudeEvents.CHECK_IN
           : amplitudeEvents.SAVE,
         userProps,
@@ -151,7 +152,13 @@ const SetStatus = ({ route }: SetStatusProps) => {
   const renderContent = (tabName: string) => {
     switch (tabName) {
       case 'Labels.setStatus.Resting':
-        return <NotAvailableView adData={null} />;
+        return (
+          <NotAvailableView
+            adData={null}
+            status={status}
+            handleSave={handleSave}
+          />
+        );
       case 'Labels.setStatus.LookingToPlay':
         return (
           <SetStatusAvailable
@@ -195,14 +202,15 @@ const SetStatus = ({ route }: SetStatusProps) => {
     <View style={styles.mainContainer}>
       <CommonSafeAreaView>
         <View style={styles.container}>
+          <Header title="Buttons.BACK" goBack={goBack} />
           <View style={styles.headerContainer}>
             <Text
               content={Labels.setStatus.Set_Your_Status}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontLarge2}
+              style={{ marginLeft: Spacing.medium4 }}
             />
           </View>
-
           <View style={styles.tabStyle}>
             <TabHeader
               selectedTitle={tabName}
@@ -221,9 +229,11 @@ const SetStatus = ({ route }: SetStatusProps) => {
               }}
             />
           </View>
-          {renderContent(tabName)}
+          <View style={{ flex: 1, paddingHorizontal: Spacing.medium4 }}>
+            {renderContent(tabName)}
+          </View>
         </View>
-        {tabName !== 'Labels.setStatus.LookingToPlay' ? (
+        {tabName === 'Labels.setStatus.OnTheCourts' ? (
           <View style={styles.bottomSpace}>
             <View style={styles.footerStyle}>
               <OnboardingFooter

@@ -17,7 +17,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       alignItems: Alignment.center,
-      marginTop: Spacing.large2,
     },
     toggleView: {
       height: rw(Dimension.xxSmall3),
