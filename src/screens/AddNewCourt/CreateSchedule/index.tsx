@@ -111,6 +111,8 @@ const CourtSchedule: React.FC = () => {
   });
   const [isFormValid, setIsFormValid] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [hadExistingAvailabilities, setHadExistingAvailabilities] =
+    useState<boolean>(false);
 
   useEffect(() => {
     if (courtId) {
@@ -128,6 +130,7 @@ const CourtSchedule: React.FC = () => {
     setIsLoading(true);
     try {
       const existingAvailabilities = locationAvailabilities || [];
+      setHadExistingAvailabilities(existingAvailabilities.length > 0);
       const newSchedule = { ...schedule };
       const newExpandedDays = { ...expandedDays };
 
@@ -166,6 +169,16 @@ const CourtSchedule: React.FC = () => {
   };
 
   const validateForm = () => {
+    // Allow saving when editing and user removed all existing slots
+    const totalSlots = Object.values(schedule).reduce(
+      (sum, slots) => sum + slots.length,
+      0,
+    );
+    if (isEdit && hadExistingAvailabilities && totalSlots === 0) {
+      setIsFormValid(true);
+      return true;
+    }
+
     let hasValidTimeSlot = false;
     let isValid = true;
 

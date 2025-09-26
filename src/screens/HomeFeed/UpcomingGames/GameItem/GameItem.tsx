@@ -11,7 +11,13 @@ import {
 } from '@assets/images';
 import { styles } from './styles';
 import { BracketFormatEnum } from '@enums/ENUM';
-import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  Fonts,
+  FontSizes,
+  FontStyles,
+} from '@constants/common';
 import {
   convertUTCtoTimezone,
   getTimeWithCurrentTimeZone,
@@ -142,9 +148,15 @@ const GameItem: React.FC<GameItemProps> = ({
               : 'Labels.brackets.noLocationEntered'
           }
           fontSize={FontSizes.fontSmall4}
+          fontStyle={
+            location_description ? FontStyles.normal : FontStyles.italic
+          }
           fontFamily={
             location_description ? Fonts.interRegular : Fonts.interItalic
           }
+          style={{
+            transform: [{ skewX: location_description ? '0deg' : '-10deg' }],
+          }}
         />
         <Text
           style={styles.info}

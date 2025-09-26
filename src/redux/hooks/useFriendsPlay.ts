@@ -5,7 +5,7 @@ import { FriendsApiParam } from '@apis/Types';
 export const useFriendsPlay = () => {
   const dispatch = useDispatch();
 
-  const { loading, error, friendsLookingToPlayData, pageNum } = useSelector(
+  const { loading=true, error, friendsLookingToPlayData, pageNum } = useSelector(
     state => state.reducer.friendsPlay,
   );
 

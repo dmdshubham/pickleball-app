@@ -44,9 +44,7 @@ const CourtSchedule: FC<CourtScheduleProps> = ({
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
-  const hasUnlimitedAccess =
-    !!userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS ||
-    !!userData?.role_permissions?.GAME_MAKER_ADMIN;
+  const hasUnlimitedAccess = !!userData?.role_permissions?.GAME_MAKER_ADMIN;
 
   useFocusEffect(
     useCallback(() => {
@@ -155,16 +153,16 @@ const CourtSchedule: FC<CourtScheduleProps> = ({
               />
               {(userData?.uuid === locationData?.owner_uuid ||
                 hasUnlimitedAccess) && (
-                  <View style={styles.editButtonAlign}>
-                    <Button
-                      color={theme.colors.text}
-                      title={'Labels.exploreScreen.editCourtSchedule'}
-                      role={ButtonRole.transparentContainerYellow}
-                      onPress={() => handleEditCourt()}
-                      style={styles.buttonPadding}
-                    />
-                  </View>
-                )}
+                <View style={styles.editButtonAlign}>
+                  <Button
+                    color={theme.colors.text}
+                    title={'Labels.exploreScreen.editCourtSchedule'}
+                    role={ButtonRole.transparentContainerYellow}
+                    onPress={() => handleEditCourt()}
+                    style={styles.buttonPadding}
+                  />
+                </View>
+              )}
             </View>
           ) : (
             <View>
@@ -187,16 +185,16 @@ const CourtSchedule: FC<CourtScheduleProps> = ({
               </View>
               {(userData?.uuid === locationData?.owner_uuid ||
                 hasUnlimitedAccess) && (
-                  <View style={styles.editButtonAlign}>
-                    <Button
-                      color={theme.colors.text}
-                      title={'Labels.exploreScreen.createSchedule'}
-                      role={ButtonRole.transparentContainerYellow}
-                      onPress={() => handleCreateCourt()}
-                      style={styles.buttonPadding}
-                    />
-                  </View>
-                )}
+                <View style={styles.editButtonAlign}>
+                  <Button
+                    color={theme.colors.text}
+                    title={'Labels.exploreScreen.createSchedule'}
+                    role={ButtonRole.transparentContainerYellow}
+                    onPress={() => handleCreateCourt()}
+                    style={styles.buttonPadding}
+                  />
+                </View>
+              )}
             </View>
           )}
         </>

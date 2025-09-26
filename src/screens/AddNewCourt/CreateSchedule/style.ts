@@ -24,6 +24,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignItems: Alignment.center,
       padding: Spacing.medium4,
       borderBottomWidth: BorderWidth.small1,
+      borderBottomColor: theme.colors.borderLine,
     },
     headerTitle: {
       fontSize: FontSizes.fontMedium1,
@@ -74,7 +75,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       paddingVertical: Spacing.medium4,
       paddingLeft: Spacing.medium4,
       paddingRight:Spacing.small3,
-      borderTopColor:Color.dimGray,
+      borderTopColor:theme.colors.borderLine,
       borderTopWidth:BorderWidth.small1,
       paddingTop: Spacing.medium2,
     },
