@@ -14,6 +14,7 @@ import {
   Percentages,
   PointValue,
   CountInt,
+  FontWeight,
 } from '@constants/common';
 import { rh, rw } from '@utils/commonUtils';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
@@ -251,16 +252,19 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       shadowOpacity: PointValue.point05,
       shadowRadius: BorderRadius.small2,
       elevation: Spacing.small1,
-      marginVertical:CountInt.countMinus1,
+      marginVertical: CountInt.countMinus1,
     },
-    locationModalDesc:{
+    locationModalDesc: {
       paddingHorizontal: Spacing.large2,
-       marginVertical: Spacing.medium4
+      marginVertical: Spacing.medium4,
     },
-    leftActiveTabButton:{
-      marginLeft:CountInt.countMinus1
+    leftActiveTabButton: {
+      marginLeft: CountInt.countMinus1,
     },
-    rightActiveTabButton:{
-      marginRight:CountInt.countMinus1
+    rightActiveTabButton: {
+      marginRight: CountInt.countMinus1,
+    },
+    fontWeight: {
+      fontWeight: FontWeight.semiBold,
     },
   });

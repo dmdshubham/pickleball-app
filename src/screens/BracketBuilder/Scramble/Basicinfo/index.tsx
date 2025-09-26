@@ -1139,7 +1139,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             {
               text: t("Labels.scramble.SearchAndSelect"),
               onPress: () => { },
-              style: { fontWeight: '600' },
+              style: styles.fontWeight,
             },
           ]}
         />
