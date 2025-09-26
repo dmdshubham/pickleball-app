@@ -30,7 +30,6 @@ export const useCheckAppVersion = () => {
         const html = await response.text();
         const versionMatch = html.match(/\[\[\["([0-9]+\.[0-9]+\.[0-9]+)"/);
         storeVersion = versionMatch ? versionMatch[1] : null;
-        console.log('html->', versionMatch);
       }
 
       if (storeVersion && compareVersions(storeVersion, currentVersion) > 0) {
