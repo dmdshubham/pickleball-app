@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View, FlatList } from 'react-native';
 import { useSelector } from 'react-redux';
 import Text from '@components/Text';
-import { Alignment, Color, Fonts, FontSizes } from '@constants/common';
+import { Alignment, Color, Fonts, FontSizes, Height } from '@constants/common';
 import { Labels } from '@constants/labels';
 import { createStyles } from './styles';
 import {
@@ -24,6 +24,9 @@ import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import globalStyles from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import SelectedCheckBox from '@assets/images/unselectedCheckBox';
+import { CheckboxIcon } from '@assets/images/checkbox';
+import UnSelectedCheckBox from '@assets/images/unselectedCheckBox';
 
 const SelectCourtsTimeView = ({
   listData = [],
@@ -203,14 +206,7 @@ const SelectCourtsTimeView = ({
             <TouchableOpacity
               style={globalStyles.marginTop4}
               onPress={() => handleTimeSelection({ id: ANYTIME_ID })}>
-              {isAnytimeSelected ? (
-                <RadioSelected
-                  strokColor={theme.dark ? Color.black : Color.white}
-                  fillColor={theme.colors.primary}
-                />
-              ) : (
-                <RadioUnseleted fillColor={Color.lightGrey} />
-              )}
+              {isAnytimeSelected ? <CheckboxIcon /> : <UnSelectedCheckBox />}
             </TouchableOpacity>
           </View>
         )}
@@ -283,14 +279,7 @@ const SelectCourtsTimeView = ({
             style={styles.courtName}
           />
           <View style={globalStyles.marginTop4}>
-            {isSelected ? (
-              <RadioSelected
-                strokColor={theme?.dark ? Color.black : Color.white}
-                fillColor={theme.colors.primary}
-              />
-            ) : (
-              <RadioUnseleted fillColor={Color.lightGrey} />
-            )}
+            {isSelected ? <CheckboxIcon /> : <UnSelectedCheckBox />}
           </View>
         </View>
       </TouchableOpacity>
@@ -301,6 +290,12 @@ const SelectCourtsTimeView = ({
     <View>
       {loading && <ActivityIndicatorComponent visible={loading} />}
       {selectCourtsView()}
+      <Text
+        content="Labels.setStatus.TimeSelectionMessage"
+        fontFamily={Fonts.interRegular}
+        color={Color.greyDim}
+        lineHeight={Height.height20}
+      />
       {courtsTimeListView()}
     </View>
   );

@@ -129,7 +129,8 @@
     "NO_IM_DONE": "No, I’m done",
     "YES_ADD_MORE": "Yes, add more",
     "GET_UPDATE_NOW": "Get Update Now",
-    "NOT_NOW": "Not now"
+    "NOT_NOW": "Not now",
+    "Rest_Now": "Rest now"
   },
 
   "Placeholders": {
@@ -619,7 +620,9 @@
       "SelectStartTime": "Select start time",
       "SelectEndTime": "Select end time",
       "NotPlaying": "Not Playing",
-      "Waiting": "Waiting"
+      "Waiting": "Waiting",
+      "RestingMessage": "Your status is currently set to {{status}}. Click the button below to update it.",
+      "TimeSelectionMessage": "Pick multiple times, or select Anytime to override all."
     },
     "savedGames": {
       "winnerNote": "Congrats, you won your game!",

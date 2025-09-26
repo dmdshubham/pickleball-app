@@ -262,6 +262,7 @@ const ProfileAvailability = ({
                   setSelectedTime={value =>
                     updateTimeSlot(item.day, indexx, 'startTime', value)
                   }
+                  isShowCloseIcon={false}
                   selectedTime={time?.time_from}
                 />
               </View>
@@ -274,6 +275,7 @@ const ProfileAvailability = ({
                   setSelectedTime={value =>
                     updateTimeSlot(item.day, indexx, 'endTime', value)
                   }
+                  isShowCloseIcon={false}
                   selectedTime={time?.time_to}
                 />
               </View>

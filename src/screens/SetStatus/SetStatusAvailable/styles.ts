@@ -1,11 +1,10 @@
 import { StyleSheet } from 'react-native';
 import {
   Spacing,
-  Color,
   Dimension,
   Position,
   Percentages,
-  Height,
+  Alignment,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 
@@ -24,19 +23,14 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       paddingBottom: Spacing.xxxxLarge3,
     },
     bottomSpace: {
-      height: Dimension.dimension120,
+      height: Spacing.xxxxLarge4,
       backgroundColor: theme.colors.background,
       position: Position.absolute,
       bottom: Dimension.xxxxSmall1,
-      width: Percentages.percent110,
+      width: Percentages.percent108,
+      alignSelf: Alignment.center,
     },
     bottom34: {
       marginBottom: Spacing.xLarge4,
-    },
-    viewContainer: {
-      marginTop: Spacing.large3,
-      width: Percentages.hundred,
-      height: Height.height1,
-      backgroundColor: Color.aquaMarine1,
     },
   });

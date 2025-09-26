@@ -620,6 +620,7 @@ export enum Percentages {
   percent27 = '27%',
   percent38 = '38%',
   percent98 = '98%',
+  percent108 = '108%',
 }
 
 export enum Keys {

@@ -4,7 +4,6 @@ import { Labels } from '@constants/labels';
 import { styles } from './styles';
 import SelectCourtsTimeView from '../SelectCourtsTimeView';
 import ModalForCourtAndTimeList from '../ModalForCourtAndTimeList';
-import AddAvailability from '../AddTimeAvailability';
 import { useSelector } from 'react-redux';
 import { CourtAndTimeListType } from '@enums/ENUM';
 import { SetStatusCallbackProps } from '../SelectCourtsTimeView/Types/types';

@@ -48,6 +48,7 @@ const TimePicker = ({
   minimumTime,
   minimumDate,
   maxDate,
+  isShowCloseIcon = true,
 }: DateMonthComponentTypes) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -95,7 +96,7 @@ const TimePicker = ({
           onPress={() => showDatePicker()}>
           <View style={[styles.dateTextContainer]}>
             <Text
-              content={selectedTime ? selectedTime : 'Labels.gameScreen.time'}
+              content={selectedTime ? selectedTime : 'Labels.scramble.select'}
               fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontMedium1}
               color={
@@ -106,7 +107,7 @@ const TimePicker = ({
                   : Color.dimGray
               }
             />
-            <ArrowDown />
+            <ArrowDown color={Color.dimGray} />
           </View>
         </TouchableOpacity>
       </View>
@@ -121,6 +122,7 @@ const TimePicker = ({
           }}
           mode={CalenderMode.TIME}
           timeValue={isSelectedTime}
+          isShowCloseIcon={isShowCloseIcon}
         />
       )}
 
