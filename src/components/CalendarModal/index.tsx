@@ -7,12 +7,17 @@ import TimePicker from '@react-native-community/datetimepicker';
 import { CrossIcon } from '@assets/images';
 import ModalView from '@components/ModalView';
 import {
+  Alignment,
+  ButtonRole,
   Color,
   Dimension,
+  FlexDirection,
   FontSizes,
   Opacity,
+  Percentages,
   PickerDisplayEnum,
   PickerModeEnum,
+  Spacing,
   Timeout,
   TimePickerButtonEnum,
 } from '@constants/common';
@@ -24,6 +29,8 @@ import { CalendarDateSelectTypeProps } from './../../types/common';
 import { createStyles, CalendarThemeStyle } from './styles';
 import { CalenderMode, Themes } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import Button from '@components/Button';
+import globalStyles from '@styles/globalStyles';
 
 const CalendarDateSelectModal = ({
   isVisible,
@@ -38,6 +45,7 @@ const CalendarDateSelectModal = ({
   selectedTime,
   mode,
   timeValue,
+  isShowCloseIcon,
 }: CalendarDateSelectTypeProps) => {
   const [showTimePicker, setShowTimePicker] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date>(moment().toDate());
@@ -96,23 +104,25 @@ const CalendarDateSelectModal = ({
             <View>
               {!hideCalendarView.current && (
                 <Fragment>
-                  <TouchableOpacity
-                    style={calendarDateStyles.crossIconbutton}
-                    activeOpacity={Opacity.opacity7}
-                    onPress={() => {
-                      if (onPressClose) {
-                        onPressClose();
-                        setTimeout(() => {
-                          setShowTimePicker(false);
-                        }, Timeout.timeout200);
-                      }
-                    }}>
-                    <CrossIcon
-                      height={Dimension.xSmall1}
-                      width={Dimension.xSmall1}
-                      color={theme.colors.iconColor}
-                    />
-                  </TouchableOpacity>
+                  {isShowCloseIcon ? (
+                    <TouchableOpacity
+                      style={calendarDateStyles.crossIconbutton}
+                      activeOpacity={Opacity.opacity7}
+                      onPress={() => {
+                        if (onPressClose) {
+                          onPressClose();
+                          setTimeout(() => {
+                            setShowTimePicker(false);
+                          }, Timeout.timeout200);
+                        }
+                      }}>
+                      <CrossIcon
+                        height={Dimension.xSmall1}
+                        width={Dimension.xSmall1}
+                        color={theme.colors.iconColor}
+                      />
+                    </TouchableOpacity>
+                  ) : null}
                   <View style={calendarDateStyles.calendarStyle}>
                     {!showTimePicker && mode !== CalenderMode.TIME && (
                       <Calendar
@@ -132,7 +142,9 @@ const CalendarDateSelectModal = ({
                         maxDate={maxDate}
                         initialDate={initialDate}
                         markedDates={markedDates}
-                        theme={propTheme ? propTheme : CalendarThemeStyle(theme)}
+                        theme={
+                          propTheme ? propTheme : CalendarThemeStyle(theme)
+                        }
                       />
                     )}
                     {isiOS && isTimeSelect && showTimePicker ? (
@@ -144,34 +156,35 @@ const CalendarDateSelectModal = ({
                           display={PickerDisplayEnum.spinner}
                           themeVariant={Themes.LIGHT}
                         />
-                        <TouchableOpacity
-                          onPress={() => _handleConfirmButton(time)}
-                          activeOpacity={Opacity.opacity7}
-                          style={calendarDateStyles.transparentTextButton}>
-                          <Text
-                            fontSize={rf(FontSizes.fontMedium1)}
-                            style={calendarDateStyles.buttonTitleStyle}
-                            color={theme.colors.primary}
-                            content="Buttons.CONFIRM"
+                        <View
+                          style={{
+                            justifyContent: Alignment.center,
+                            flexDirection: FlexDirection.row,
+                            paddingBottom: Spacing.large3,
+                          }}>
+                          <Button
+                            width={Percentages.percent40}
+                            title={'Buttons.CANCEL'}
+                            role={ButtonRole.transparentContainerYellow}
+                            color={theme.colors.text}
+                            onPress={() => {
+                              if (onPressClose) {
+                                onPressClose();
+                                setTimeout(() => {
+                                  setShowTimePicker(false);
+                                }, Timeout.timeout200);
+                              }
+                            }}
+                            style={globalStyles.marginRight12}
                           />
-                        </TouchableOpacity>
-                        <TouchableOpacity
-                          onPress={() => {
-                            if (onPressClose) {
-                              onPressClose();
-                              setTimeout(() => {
-                                setShowTimePicker(false);
-                              }, Timeout.timeout200);
-                            }
-                          }}
-                          style={calendarDateStyles.transparentTextButton}>
-                          <Text
-                            fontSize={rf(FontSizes.fontMedium1)}
-                            style={calendarDateStyles.buttonTitleStyle}
-                            color={theme?.dark ? Color.white : Color.greyDark}
-                            content="Buttons.CANCEL"
+                          <Button
+                            width={Percentages.percent40}
+                            color={Color.chineseBlack}
+                            title={'Buttons.SAVE'}
+                            role={ButtonRole.primary}
+                            onPress={() => _handleConfirmButton(time)}
                           />
-                        </TouchableOpacity>
+                        </View>
                       </Fragment>
                     ) : null}
                   </View>
