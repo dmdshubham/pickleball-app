@@ -29,9 +29,6 @@ const NotAvailableView = ({ status, handleSave }: NotAvailableViewProps) => {
   const hasUnlimitedAccess =
     userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
   const getStatus = () => {
-    console.log(typeof status);
-    console.log(typeof UserPlayingStatus.WANT_TO_PLAY);
-
     let currentStatus = '';
     switch (status) {
       case UserPlayingStatus.WANT_TO_PLAY:
