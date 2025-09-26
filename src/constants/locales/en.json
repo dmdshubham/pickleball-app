@@ -127,7 +127,9 @@
     "EDIT_GAME": "Edit a game",
     "REMOVE_PLAYER": "Remove Player",
     "NO_IM_DONE": "No, I’m done",
-    "YES_ADD_MORE": "Yes, add more"
+    "YES_ADD_MORE": "Yes, add more",
+    "GET_UPDATE_NOW": "Get Update Now",
+    "NOT_NOW": "Not now"
   },
 
   "Placeholders": {
@@ -208,6 +210,8 @@
       "receiveImportantEvent": "Receive important event notifications via text message.",
       "receiveMarketing": "Receive marketing communications and special offers via text message.",
       "ageValidation": "You must be at least 17 years old",
+      "updateAvailable": "Update Available",
+      "updateAvailableMsg": "Get the latest version for the newest features.",
       "DEVELOPMENT": "DEVELOPMENT"
     },
     "authentication": {
@@ -312,7 +316,7 @@
       "phone": "Mobile Number",
       "gender": "Gender",
       "timezone": "Timezone",
-      "address1": "Address 1 *",
+      "address1": "Address 1",
       "address2": "Address 2",
       "city": "City",
       "showCityToPublic": "Show city to public",

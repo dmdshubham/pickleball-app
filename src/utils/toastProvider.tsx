@@ -57,19 +57,20 @@ import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { goBack, navigationRef } from './navUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { isiOS } from '@constants/platform';
+import UpdateAppImage from '@assets/images/updateAppImage';
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 type ToastRenderType = 'toast' | 'modal';
 
 let toastRef:
   | ((
-    message: string,
-    type?: ToastType,
-    duration?: number,
-    renderAs?: ToastRenderType,
-    isGoBack?: boolean,
-    onClose?: () => void,
-  ) => void)
+      message: string,
+      type?: ToastType,
+      duration?: number,
+      renderAs?: ToastRenderType,
+      isGoBack?: boolean,
+      onClose?: () => void,
+    ) => void)
   | null = null;
 
 export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
@@ -90,8 +91,15 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
       setToastQueue(prev => [
         ...prev,
         {
-          message, type, duration, renderAs, isGoBack, onHide: () => {
-            if (onClose) onClose();
+          message,
+          type,
+          duration,
+          renderAs,
+          isGoBack,
+          onHide: () => {
+            if (onClose) {
+              onClose();
+            }
           },
         },
       ]);
@@ -253,12 +261,16 @@ export const Toast: React.FC<{
       easing: Easing.ease,
     }).start(() => {
       setVisible(false);
-      if (message?.onHide) message.onHide();
+      if (message?.onHide) {
+        message.onHide();
+      }
       onHide();
     });
   };
 
-  if (!visible || !message) return null;
+  if (!visible || !message) {
+    return null;
+  }
 
   const getToastStyle = (type: ToastType) => {
     switch (type) {
@@ -342,11 +354,15 @@ export const ToastModal: React.FC<{
   const checkIfPageAccessible = () => {
     if (message.message === RecordNotFound || message.isGoBack) {
       // For Ghost user profile
-      if (message.onHide) message.onHide();
+      if (message.onHide) {
+        message.onHide();
+      }
       onHide();
       navigationRef.canGoBack() && goBack();
     } else {
-      if (message.onHide) message.onHide();
+      if (message.onHide) {
+        message.onHide();
+      }
       onHide();
     }
   };
@@ -363,6 +379,8 @@ export const ToastModal: React.FC<{
           <View style={toastStyles.errorImageWrapper}>
             {message?.type === ToastEnumType.success ? (
               <SuccessImageIcon />
+            ) : message?.type === ToastEnumType.appUpdate ? (
+              <UpdateAppImage />
             ) : (
               <ErrorImageIcon />
             )}
@@ -385,8 +403,21 @@ export const ToastModal: React.FC<{
             color={Color.white}
             role={ButtonRole.primary}
             onPress={checkIfPageAccessible}
-            title="Buttons.CLOSE"
+            title={
+              message.type === ToastEnumType.appUpdate
+                ? 'Buttons.GET_UPDATE_NOW'
+                : 'Buttons.CLOSE'
+            }
           />
+          {message.type === ToastEnumType.appUpdate ? (
+            <Button
+              color={theme.colors.text}
+              role={ButtonRole.transparentContainerYellow}
+              onPress={() => message.onHide()}
+              title="Buttons.NOT_NOW"
+              style={{ marginTop: Spacing.medium2 }}
+            />
+          ) : null}
         </View>
       </Animated.View>
     </Modal>
@@ -427,6 +458,8 @@ const getToastTitle = (type: ToastType): string => {
       return 'Labels.toast.notice';
     case ToastEnumType.empty:
       return '';
+    case ToastEnumType.appUpdate:
+      return 'Labels.common.updateAvailable';
     default:
       return 'Labels.toast.info';
   }

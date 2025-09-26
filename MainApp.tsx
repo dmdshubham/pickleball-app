@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Platform, StatusBar, View } from 'react-native';
 import { useSelector } from 'react-redux';
@@ -15,10 +15,15 @@ import { firebaseConfig } from './firebaseConfig';
 import LightUIKitTheme from './src/screens/Chats/theme/LightUIKitTheme';
 import { initializeSDKs } from './src/config/sdkManager';
 import { unregisterAdjust } from './src/analytics/analytics';
-import { ChatEnum, Color, Dimension } from './src/constants/common';
+import {
+  ChatEnum,
+  Color,
+  Dimension,
+  ToastEnumType,
+} from './src/constants/common';
 import { navigate } from './src/utils/navUtils';
 import * as screens from './src/constants/screens';
-import { ToastProvider } from './src/utils/toastProvider';
+import { ToastModal, ToastProvider } from './src/utils/toastProvider';
 import { SignupPopupProvider } from './src/utils/SignupPopupProvider';
 import useLocationPermission from './src/hooks/useLocationPermission';
 import DeviceInfo from 'react-native-device-info';
@@ -27,7 +32,7 @@ import useAppState from './src/hooks/useAppState';
 import { AppStateEnum, STORAGE_KEYS, Themes } from './src/enums/ENUM';
 import { useTheme } from './src/styles/theme/ThemeProvider';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
+import { useCheckAppVersion } from './src/hooks/useCheckAppVersion';
 const MainApp = () => {
   // can't use this useSelector hook in the App.tsx since it is was getting called before the provider
   // so moved all code from App.tsx to MainApp
@@ -35,12 +40,18 @@ const MainApp = () => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
   const { setThemeMode } = useTheme();
+  const [isAppUpdateModalShow, setAppUpdateModalShow] = useState(false);
+  const { isUpdateAvailable, latestVersion, openStore } = useCheckAppVersion();
 
   const { updateLocationPermission, updateLoadHomeFeed } =
     useLocationPermission();
   const appState = useAppState();
   const insets = useSafeAreaInsets();
-
+  useEffect(() => {
+    if (isUpdateAvailable) {
+      setAppUpdateModalShow(true);
+    }
+  }, [isUpdateAvailable]);
   useEffect(() => {
     const loadStoredPreferences = async () => {
       try {
@@ -142,6 +153,20 @@ const MainApp = () => {
           </ToastProvider>
         </PersistGate>
       </SendbirdUIKitContainer>
+      {isAppUpdateModalShow ? (
+        <ToastModal
+          message={{
+            message: 'Labels.common.updateAvailableMsg',
+            type: ToastEnumType.appUpdate,
+            onHide: () => setAppUpdateModalShow(false),
+          }}
+          onHide={() => {
+            setAppUpdateModalShow(false);
+            openStore();
+          }}
+        />
+      ) : null}
+      {}
     </View>
   );
 };

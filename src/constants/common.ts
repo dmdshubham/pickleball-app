@@ -1155,6 +1155,7 @@ export enum ToastEnumType {
   modal = 'modal',
   notice = 'notice',
   empty = 'empty',
+  appUpdate = 'appUpdate',
 }
 
 export const HitSlop = {
