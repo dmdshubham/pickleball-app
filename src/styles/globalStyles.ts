@@ -327,6 +327,18 @@ const globalStyles = StyleSheet.create({
     height: calculateAdHeight(NewsAdDimention),
     borderRadius: BorderRadius.small4,
   },
+  lookingToFriendLoadingStyle: {
+    flex: Flex.flex1,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    position: Position.absolute,
+    top: Spacing.xxSmall,
+    bottom: Spacing.xxSmall,
+    left: Spacing.xxSmall,
+    right: Spacing.xxSmall,
+    backgroundColor: Color.white,
+    zIndex: zIndex.zIndex1000,
+  },
 });
 
 export default globalStyles;

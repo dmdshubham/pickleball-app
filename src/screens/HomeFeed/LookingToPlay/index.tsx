@@ -187,8 +187,10 @@ const LookingToPlay = ({
   };
 
   const handleClose = () => {
-    getFilteredPlayerLookingToPlay();
     setIsVisiblePlayerFilter(false);
+    setTimeout(() => {
+      getFilteredPlayerLookingToPlay();
+    }, Timeout.timeout300);
   };
 
   const checkGuestLogin = (val: boolean) => {
@@ -240,8 +242,11 @@ const LookingToPlay = ({
         <>
           <View style={[globalStyles.flex1, globalStyles.marginTop16]}>
             <ActivityIndicatorComponent
-              withModal={true}
-              visible={loading && !isLoadingMore && !isLocationFetching}
+              withModal={isListView ? false : true}
+              visible={loading && !isLoadingMore}
+              style={
+                isListView ? globalStyles.lookingToFriendLoadingStyle : null
+              }
             />
 
             {isListView ? (
