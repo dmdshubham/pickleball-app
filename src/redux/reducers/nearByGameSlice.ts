@@ -30,11 +30,20 @@ const nearByGameSlice = createSlice({
   },
   reducers: {
     clearNearByGameState: state => {
+      return {
+        data: [],
+        loading: true,
+        isLoadingMore: false,
+        error: null,
+        page: 1,
+        hasMore: true,
+      };
+    },
+    resetDataForNewSearch: state => {
       state.data = [];
       state.page = 1;
       state.hasMore = true;
       state.error = null;
-      state.loading= true;
     },
   },
   extraReducers: builder => {
@@ -44,6 +53,10 @@ const nearByGameSlice = createSlice({
         if (page === 1) {
           state.loading = true;
           state.error = null;
+          // Clear existing data when starting fresh search
+          state.data = [];
+          state.page = 1;
+          state.hasMore = true;
         } else {
           state.isLoadingMore = true;
         }
@@ -58,11 +71,11 @@ const nearByGameSlice = createSlice({
         state.isLoadingMore = false;
 
         if (page === 1) {
+          state.data = [];  
           state.data = newData;
         } else {
           state.data = [...state.data, ...newData];
         }
-
         state.page = page;
         state.hasMore = totalPages > page;
         state.error = null;
@@ -76,5 +89,5 @@ const nearByGameSlice = createSlice({
   },
 });
 
-export const { clearNearByGameState } = nearByGameSlice.actions;
+export const { clearNearByGameState, resetDataForNewSearch } = nearByGameSlice.actions;
 export default nearByGameSlice.reducer;
