@@ -22,7 +22,6 @@ import CustomeDropDown from '@components/CustomeDropDown';
 import { threeDayHoursDropdown, minutesData, zeroMinutesData } from '../../../data/DummyDataList';
 import { useEffect, useState } from 'react';
 import BlueInfoIcon from '@assets/images/blueInfoIcon';
-import { PencilCircleIcon } from '@assets/images';
 import { useDispatch, useSelector } from 'react-redux';
 import { addTimeInviteApi } from '@apis/Services/tiersService';
 import {
