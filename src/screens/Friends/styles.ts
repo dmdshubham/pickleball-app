@@ -51,11 +51,15 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderBottomWidth: BorderWidth.small1,
       borderBottomColor: theme.colors.borderLine,
     },
+    nameContainer: {
+      flex: Flex.flex1,
+    },
     name: {
       color: theme.colors.textActive,
       fontSize: Spacing.medium4,
       fontFamily: Fonts.workSansMedium,
       lineHeight: Spacing.large3,
+      paddingRight: Spacing.small4,
     },
     details: {
       color: theme.colors.detailsTxt,
