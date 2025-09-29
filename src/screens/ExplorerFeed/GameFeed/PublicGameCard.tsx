@@ -14,7 +14,10 @@ import {
 } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import { useTranslation } from 'react-i18next';
-import { convertUTCtoTimezone, getTimeWithCurrentTimeZone } from '@utils/commonUtils';
+import {
+  convertUTCtoTimezone,
+  getTimeWithCurrentTimeZone,
+} from '@utils/commonUtils';
 import { EllipsizeMode } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
@@ -26,17 +29,19 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
   const { lookupTimezone } = useLookupTimezones();
 
   const convertTimezone = (timezoneId, time) => {
-    if (timezoneId == CountInt.count0) {
-      const formatTime = getTimeWithCurrentTimeZone(time);
-      return formatTime;
-    }
-    const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
-    if (!timezone) {
-      const formatTime = getTimeWithCurrentTimeZone(time);
-      return formatTime;
-    }
-    const formatedTime = convertUTCtoTimezone(timezone, time);
-    return formatedTime;
+    //TODO: this may need to uncomment after Json review
+
+    // if (timezoneId == CountInt.count0) {
+    const formatTime = getTimeWithCurrentTimeZone(time);
+    return formatTime;
+    // }
+    // const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
+    // if (!timezone) {
+    //   const formatTime = getTimeWithCurrentTimeZone(time);
+    //   return formatTime;
+    // }
+    // const formatedTime = convertUTCtoTimezone(timezone, time);
+    // return formatedTime;
   };
 
   return (
@@ -69,7 +74,7 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
           <Text
             content={
               item?.rating_range_from === CountInt.countMinus1 ||
-                item?.rating_range_to === CountInt.countMinus1
+              item?.rating_range_to === CountInt.countMinus1
                 ? 'Labels.setStatus.any'
                 : item?.rating_range_from + ' - ' + item?.rating_range_to
             }
@@ -113,7 +118,8 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
           />
         </View>
 
-        {!isGameOnMap && item?.location_details?.court_name || item?.custom_address ? (
+        {(!isGameOnMap && item?.location_details?.court_name) ||
+        item?.custom_address ? (
           <View style={styles.cardBottom}>
             <View style={styles.footerView}>
               <Location_marker
@@ -122,7 +128,9 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
                 width={Spacing.large2}
               />
               <Text
-                content={item?.location_details?.court_name || item?.custom_address}
+                content={
+                  item?.location_details?.court_name || item?.custom_address
+                }
                 style={[styles.text, { color: theme.colors.text }]}
               />
             </View>
