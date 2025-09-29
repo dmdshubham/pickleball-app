@@ -63,18 +63,20 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
 
   const addPlayerToGame = () => {
     openGameDetails();
-    if (isPrivate) {
-      navigate(GAME_TIER, {
-        name: name,
-        gameId: uuid,
-      });
-    } else {
-      navigate(MANAGE_INVITES, {
-        initialTab: INVITE_FRIENDS_TAB,
-        heading: '',
-        tierId: CountInt.count1,
-        gameId: uuid,
-      });
+    if (category_id != CountInt.count3) {
+      if (isPrivate) {
+        navigate(GAME_TIER, {
+          name: name,
+          gameId: uuid,
+        });
+      } else {
+        navigate(MANAGE_INVITES, {
+          initialTab: INVITE_FRIENDS_TAB,
+          heading: '',
+          tierId: CountInt.count1,
+          gameId: uuid,
+        });
+      }
     }
   };
 
