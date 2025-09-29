@@ -67,11 +67,12 @@ const BracketsInviteCard = ({
               inviterUserImg ? { uri: inviterUserImg } : CHAT_USER_DEFAULT_PIC
             }
           />
-          <View>
+          <View style={inviteCardStyles.organiserContainer}>
             <Text
               fontSize={rf(FontSizes.fontMedium1)}
               fontFamily={Fonts.interRegular}
               content={inviterName}
+              numberOfLines={CountInt.count1}
               style={inviteCardStyles.inviterNameText}
             />
             <Text

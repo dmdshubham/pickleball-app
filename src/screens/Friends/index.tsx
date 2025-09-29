@@ -310,10 +310,11 @@ const Friends = () => {
         </TouchableOpacity>
       )}
       <View style={styles.borderLine}>
-        <TouchableOpacity onPress={() => openUserDetails(item)}>
+        <TouchableOpacity style={styles.nameContainer} onPress={() => openUserDetails(item)}>
           <Text
             style={styles.name}
             content={`${item.first_name} ${item.last_name}`}
+            numberOfLines={CountInt.count1}
           />
           <Text style={styles.details} content={extractAddress(item)} />
         </TouchableOpacity>
