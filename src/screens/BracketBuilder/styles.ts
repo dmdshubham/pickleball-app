@@ -257,6 +257,9 @@ export const inviteCardStyless = (
       borderColor: Color.white,
       marginRight: rw(Spacing.medium2),
     },
+    organiserContainer: {
+      flex: Flex.flex1,
+    },
     inviterNameText: {
       fontWeight: FontWeight.medium,
       lineHeight: Spacing.large3,

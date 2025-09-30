@@ -340,6 +340,7 @@ const CourtSchedule: React.FC = () => {
       const resp = await updateCourtDetails({
         ...apiPayload,
         location_id: courtId,
+        update_location_availabilities: true,
       });
       if (resp) {
         ShowGlobalToast(
