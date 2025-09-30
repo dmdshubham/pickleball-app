@@ -405,6 +405,7 @@ const GameFeed = () => {
         setIsLocationSelected={setIsLocationSelected}
       />
       <ActivityIndicatorComponent
+        withFullScreenOverlay={true}
         visible={requestLoadMore ? false : loading}
         withModal={true}
       />

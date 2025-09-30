@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, View, TouchableOpacity } from 'react-native';
+import { FlatList, View, TouchableOpacity, Keyboard } from 'react-native';
 import { createStyles, styles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import SignUpModal from '@components/SignUpModal';
@@ -167,6 +167,7 @@ const FriendsFeed = () => {
   };
 
   const openUserDetails = item => {
+    Keyboard.dismiss();
     push(USER_PROFILE_OTHER, {
       userId: item?.uuid,
       routeFrom: Labels.exploreScreen.FindNewFriends,
@@ -251,6 +252,7 @@ const FriendsFeed = () => {
           data={pickleballPlayerData ?? []}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={globalStyles.paddingBottom64}
+          keyboardShouldPersistTaps="handled"
           renderItem={({ item }) => (
             <ProfileStatusCard
               item={changeFriendObj(
