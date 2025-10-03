@@ -5,7 +5,12 @@ import TopBar from '@components/TopBar';
 import { navigate, reset } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
-import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
+import {
+  getUserRole,
+  isGuestTokenUser,
+  isGuestUser,
+  useUserRole,
+} from '@utils/authRoles';
 import { AuthRoles, BracketBuilderEnum, HomeFeedTabs } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -76,6 +81,7 @@ const HomeFeedNew = ({
   const { getPickupUpcomingGameData } = useUpcomingGame();
 
   const isGuestLogin = isGuestUser();
+  const isGuestTokenLogin = isGuestTokenUser();
 
   const role = useUserRole();
   const userProps = useUserTrackingProps();
@@ -231,6 +237,9 @@ const HomeFeedNew = ({
   };
 
   const onRefresh = async () => {
+    if (isGuestLogin && !isGuestTokenLogin) {
+      return;
+    }
     setIsRefreshing(true);
     getPickupUpcomingGameData(upcomingPickupParams);
     dispatch(getHostedGames());
@@ -241,6 +250,9 @@ const HomeFeedNew = ({
   };
   useFocusEffect(
     useCallback(() => {
+      if (isGuestLogin && !isGuestTokenLogin) {
+        return;
+      }
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
     }, []),
   );
