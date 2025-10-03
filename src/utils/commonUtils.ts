@@ -1190,10 +1190,11 @@ export const getUserCountyAddress = (userData: any) => {
   return parts.join(', ');
 };
 
-export const getTimeWithCurrentTimeZone = (timeUtc: string) => {
-  return moment(timeUtc)
-    .tz(moment.tz.guess())
-    .format(DateFormat.ddd_MM_D_h_mmA_z);
+export const getTimeWithCurrentTimeZone = (
+  timeUtc: string,
+  format: string = DateFormat.ddd_MM_D_h_mmA_z,
+) => {
+  return moment(timeUtc).tz(moment.tz.guess()).format(format);
 };
 
 export const canRemovePlayer = (

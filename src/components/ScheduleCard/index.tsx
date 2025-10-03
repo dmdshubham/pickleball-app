@@ -3,7 +3,6 @@ import { View, TouchableOpacity } from 'react-native';
 import { createStyles } from './styles';
 import { Labels } from '@constants/labels';
 import { Game } from '@screens/MySchedule/Types';
-import moment from 'moment';
 import {
   BRACKET_PICKUP_PICKLEBALL,
   GAME_DETAILS,
@@ -17,13 +16,14 @@ import { useSelector } from 'react-redux';
 import PrivetGameIcon from '@assets/images/privetGameIcon';
 import Text from '@components/Text';
 import { CountInt } from '@constants/common';
-import { checkIcon } from '@screens/BracketBuilder/MyGames/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
 
 const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
-  const date = moment.utc(item?.start_time).format('D');
-  const day = moment.utc(item?.start_time).format('ddd');
-  const time = moment.utc(item?.start_time).format('h:mm A');
+  const date = getTimeWithCurrentTimeZone(item?.start_time, 'D');
+  const day = getTimeWithCurrentTimeZone(item?.start_time, 'ddd');
+  const time = getTimeWithCurrentTimeZone(item?.start_time, 'h:mm A');
+
   const organizer = `${item?.organizer_first_name} ${item?.organizer_last_name}`;
   const isGuestLogin = isGuestUser();
   const { theme } = useTheme();
