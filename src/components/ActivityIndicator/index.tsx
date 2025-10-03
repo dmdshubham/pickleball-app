@@ -16,6 +16,7 @@ interface Props {
   style?: StyleProp<ViewStyle>;
   visible: boolean;
   withModal?: boolean;
+  withFullScreenOverlay?: boolean;
 }
 
 const ActivityIndicatorComponent = ({
@@ -24,6 +25,7 @@ const ActivityIndicatorComponent = ({
   style,
   visible,
   withModal = true,
+  withFullScreenOverlay = false,
 }: Props) => {
   const { theme } = useTheme();
   const styles = createStyle(theme);
@@ -42,7 +44,19 @@ const ActivityIndicatorComponent = ({
     ) : null;
   };
 
-  return withModal ? (
+  const renderFullScreenOverlay = () => {
+    return (
+      <View style={[styles.fullScreenOverlay, style]}>
+        <ActivityIndicator
+          size={size ?? LoaderSize.Large}
+          color={color ?? theme.colors.primary}
+        />
+      </View>
+    );
+  };
+  return withFullScreenOverlay ? (
+    renderFullScreenOverlay()
+  ) : withModal ? (
     <Modal transparent={true} animationType="none" visible={visible}>
       {renderModalContent()}
     </Modal>
