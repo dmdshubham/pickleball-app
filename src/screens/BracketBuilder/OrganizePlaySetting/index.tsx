@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, ScrollView } from 'react-native';
+import { View, ScrollView, TouchableOpacity } from 'react-native';
 import {
   ButtonRole,
+  Color,
   CountInt,
   FontSizes,
   Fonts,
@@ -35,6 +36,8 @@ import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { getSingleGameDayDetails } from '@redux/reducers/bracketsSlice';
 import { GameDayTypeProps } from '../types';
+import { RadioUnseleted } from '@assets/images';
+import SelectedRadioIcon from '@assets/images/selectedRadioIcon';
 
 const OrganizePlaySetting = ({ }) => {
   const { t } = useTranslation();
@@ -58,6 +61,7 @@ const OrganizePlaySetting = ({ }) => {
   );
   const [activeGameDayData, setActiveGameDayData] = useState<GameDayTypeProps>();
   const [allScoreFormat, setAllScoreFormat] = useState<ScoreFormatOption[]>([]);
+  const [selectedPartnerOption, setSelectedPartnerOption] = useState<String>(BracketBuilderEnum.CHANGE_PARTNER);
   const [selectedScoreFormat, setSelectedScoreFormat] = useState<
     number | string
   >('');
@@ -146,7 +150,7 @@ const OrganizePlaySetting = ({ }) => {
       format_id:
         bracketFormat == CountInt.count1
           ? CountInt.count7
-          : parseInt(bracketType),
+          : bracketType == CountInt.count7 ? selectedPartnerOption === BracketBuilderEnum.CHANGE_PARTNER ? CountInt.count7 : CountInt.count1 : parseInt(bracketType),
       score_format_id: parseInt(selectedScoreFormat),
       playoff_format: isPlayOff,
       allow_players_to_enter_score: allowToEditScore,
@@ -198,7 +202,7 @@ const OrganizePlaySetting = ({ }) => {
           <CustomeDropDown
             data={bracketFormatList}
             value={bracketFormat}
-            setValue={setBracketFormat}
+            setValue={(val) => { setBracketFormat(val), setBracketType("") }}
             placeholder={t('Labels.scramble.select')}
             dropDownStyle={styles.dropDownStyle}
             placeholderStyle={styles.placeholderStyle}
@@ -227,6 +231,44 @@ const OrganizePlaySetting = ({ }) => {
               />
             </>
           ) : null}
+
+          {((bracketType == CountInt.count7 || bracketType == CountInt.count999) && bracketFormat != CountInt.count1) &&
+            <>
+              <Text
+                content={'Labels.brackets.partnerOptions'}
+                style={styles.inputLabel}
+              />
+              <View style={styles.marginLMedium3}>
+                <TouchableOpacity
+                  onPress={() => setSelectedPartnerOption(BracketBuilderEnum.CHANGE_PARTNER)}
+                  style={styles.rowFlexSpace}>
+                  <Text
+                    content={'Labels.brackets.changePartners'}
+                    style={styles.inputLabel}
+                  />
+                  {selectedPartnerOption === BracketBuilderEnum.CHANGE_PARTNER ?
+                    <SelectedRadioIcon />
+                    :
+                    <RadioUnseleted fillColor={Color.lightGrey} />
+                  }
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => setSelectedPartnerOption(BracketBuilderEnum.SAME_PARTNER)}
+                  style={styles.rowFlexSpace}>
+                  <Text
+                    content={'Labels.brackets.samePartner'}
+                    style={styles.inputLabel}
+                  />
+                  {selectedPartnerOption === BracketBuilderEnum.SAME_PARTNER ?
+                    <SelectedRadioIcon />
+                    :
+                    <RadioUnseleted fillColor={Color.lightGrey} />
+                  }
+                </TouchableOpacity>
+              </View>
+
+            </>
+          }
 
           <Text
             content={'Labels.scramble.scoreFormat'}

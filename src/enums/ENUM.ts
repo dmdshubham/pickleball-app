@@ -328,8 +328,10 @@ export enum BracketBuilderEnum {
   COURTS_TAB = 'Courts',
   BENCH = 'Bench',
   SHARE = 'Share',
-  SEARCH = "search",
-  CUSTOM = "custom"
+  SEARCH = 'search',
+  CUSTOM = 'custom',
+  CHANGE_PARTNER = 'Change partner',
+  SAME_PARTNER = 'Same partner',
 }
 
 export enum BracketFormatEnum {
@@ -398,7 +400,7 @@ export enum LeaderBoardTableEnums {
   POINTS_PERCENT = 'P%',
   WIN_PERCENT = 'W%',
   POOL = 'Pool',
-  C_PTS= 'C-Pts'
+  C_PTS = 'C-Pts',
 }
 
 export enum TeamsEnum {
@@ -430,7 +432,7 @@ export enum DeepLinkType {
   gameInvite = 'gameInvite',
   exploreGame = 'exploreGame',
   fullGameInvite = 'fullGameInvite',
-  newSignUp = 'login',  // From new sign up email, user should redurect to login page
+  newSignUp = 'login', // From new sign up email, user should redurect to login page
 }
 
 export enum PickupGameStatusType {
