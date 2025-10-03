@@ -61,4 +61,7 @@ export const createPickupGameStyles = (
       paddingBottom: Spacing.medium4,
       borderColor: theme.colors.borderLine,
     },
+    editIconStyles: {
+      marginLeft: Spacing.medium1,
+    },
   });
