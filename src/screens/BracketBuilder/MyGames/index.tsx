@@ -9,7 +9,7 @@ import {
   Status,
   updateStatusApiEnum,
 } from '@enums/ENUM';
-import { goBack, navigate, push } from '@utils/navUtils';
+import { goBack, navigate, pop, push, replace } from '@utils/navUtils';
 import {
   ButtonRole,
   Color,
@@ -49,6 +49,8 @@ import {
   GAME_DAY_DETAILS,
   CREATE_AND_PLAY,
   RECORD_YOUR_GAMES,
+  USER_PROFILE,
+  USER_PROFILE_NAVIGATOR,
 } from '@constants/screens';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { isGuestUser } from '@utils/authRoles';
@@ -93,6 +95,7 @@ interface GameDayItemProps {
 interface MyGamesRouteParams {
   params?: {
     showTab?: BracketBuilderEnum;
+    fromProfile?: boolean;
   };
 }
 interface GameDayStatusInfoProps {
@@ -170,6 +173,7 @@ const MyGames = () => {
   const { lookupTimezone, getTimeZones } = useLookupTimezones();
   const isShowhostedGames = route?.params?.showHostedGames || false;
   const [isHosted, setIsHosted] = useState(isShowhostedGames ?? false);
+  const userId = route?.params?.userId || '';
 
   const {
     myPickupGames,
@@ -299,7 +303,11 @@ const MyGames = () => {
   };
 
   const handleLoadMore = () => {
-    if (!onEndReachedCalledDuringMomentum.current && hasMoreData && !loadingMore) {
+    if (
+      !onEndReachedCalledDuringMomentum.current &&
+      hasMoreData &&
+      !loadingMore
+    ) {
       onEndReachedCalledDuringMomentum.current = true;
       setTimeout(() => {
         loadMoreUser();
@@ -468,7 +476,17 @@ const MyGames = () => {
 
   return (
     <CommonSafeAreaView>
-      <Header goBack={goBack} title={'Buttons.BACK'} />
+      <Header
+        goBack={() =>
+          userId
+            ? navigate(USER_PROFILE_NAVIGATOR, {
+                screen: USER_PROFILE,
+                params: { userId: userId, isBackFromMyGame: true },
+              })
+            : goBack()
+        }
+        title={'Buttons.BACK'}
+      />
       <View
         style={[
           globalStyles.flex1,
@@ -589,17 +607,17 @@ const MyGames = () => {
                     organizerName={
                       item?.organizer_first_name
                         ? item?.organizer_first_name +
-                        ' ' +
-                        item.organizer_last_name
+                          ' ' +
+                          item.organizer_last_name
                         : ''
                     }
                     gameLevel={
                       item?.rating_range_from === CountInt.countMinus1 ||
-                        item?.rating_range_to === CountInt.countMinus1
+                      item?.rating_range_to === CountInt.countMinus1
                         ? t('Labels.scramble.any')
                         : item?.rating_range_from +
-                        ' - ' +
-                        item?.rating_range_to
+                          ' - ' +
+                          item?.rating_range_to
                     }
                     players={item?.players_count}
                     age={
@@ -617,7 +635,7 @@ const MyGames = () => {
                       item?.timezone_id,
                       item?.upcoming_game_days?.[CountInt.count0]?.start_time
                         ? item?.upcoming_game_days?.[CountInt.count0]
-                          ?.start_time
+                            ?.start_time
                         : item?.past_game_days?.[CountInt.count0]?.start_time,
                     )}
                     gameStatus={
@@ -625,7 +643,9 @@ const MyGames = () => {
                         ? item?.upcoming_game_days?.[CountInt.count0]?.status
                         : item?.past_game_days?.[CountInt.count0]?.status
                     }
-                    location={item?.location_details?.court_name || item?.custom_address}
+                    location={
+                      item?.location_details?.court_name || item?.custom_address
+                    }
                     onPressOptions={val =>
                       _handleOptionSelect(
                         val,
@@ -691,7 +711,7 @@ const MyGames = () => {
                   }
                   ratingRange={
                     item?.rating_range_from === CountInt.countMinus1 ||
-                      item?.rating_range_to === CountInt.countMinus1
+                    item?.rating_range_to === CountInt.countMinus1
                       ? t('Labels.scramble.any')
                       : item?.rating_range_from + ' - ' + item?.rating_range_to
                   }
@@ -711,12 +731,12 @@ const MyGames = () => {
                   date={
                     item?.timezone_id
                       ? convertTimezone(
-                        item?.timezone_id,
-                        item?.game_day_start_time,
-                      )
+                          item?.timezone_id,
+                          item?.game_day_start_time,
+                        )
                       : moment(item.game_day_start_time).format(
-                        DateFormat.ddd_MMM_DD_h_MM_A,
-                      )
+                          DateFormat.ddd_MMM_DD_h_MM_A,
+                        )
                   }
                   invitedDate={
                     item?.timezone_id
