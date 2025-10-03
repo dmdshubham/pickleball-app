@@ -547,6 +547,7 @@ const MyGames = () => {
                     handleHostedGames(val, selectedGameTab);
                     setIsHosted(val);
                   }}
+                  textStyle={{ fontSize: FontSizes.fontMedium1 }}
                 />
               </View>
               <FlatList

@@ -99,8 +99,8 @@ const GameCard = ({
             style={bracketBuilderStyles.width90Percentage}
           />
           {isShowOptions ||
-          selectedGameTab === BracketBuilderEnum.PAST ||
-          (isNeverRepeated && !isOrganizer) ? null : (
+            selectedGameTab === BracketBuilderEnum.PAST ||
+            (isNeverRepeated && !isOrganizer) ? null : (
             <TouchableOpacity
               style={styles.verticalDotsWrapper}
               onPress={() => setShowOptions(!showOptions)}
@@ -190,6 +190,7 @@ const GameCard = ({
               fontFamily={Fonts.interRegular}
               content={location?.trim()}
               style={styles.locationName}
+              numberOfLines={CountInt.count1}
             />
           </View>
         )}

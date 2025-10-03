@@ -1,6 +1,7 @@
 import {
   Alignment,
   BorderWidth,
+  Color,
   Flex,
   FlexDirection,
   FontWeight,
@@ -26,9 +27,10 @@ export const createMyGamesStyles = (
     switchHeaderTab: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
-      paddingVertical: Spacing.small3,
+      paddingTop: Spacing.small3,
       justifyContent: Alignment.space_around,
       marginBottom: rw(Spacing.medium1),
+      backgroundColor: Color.white,
     },
     selectedTab: {
       borderBottomColor: theme.colors.deviderLine,
@@ -43,6 +45,7 @@ export const createMyGamesStyles = (
       justifyContent: Alignment.space_between,
       marginBottom: rw(Spacing.large2),
       paddingHorizontal: Spacing.medium4,
+      marginTop: Spacing.medium1,
     },
     pickDateButtonTextStyle: {
       marginLeft: rw(Spacing.medium1),

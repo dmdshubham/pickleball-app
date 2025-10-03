@@ -159,6 +159,7 @@ const BracketsInviteCard = ({
               fontFamily={Fonts.interRegular}
               content={location}
               style={styles.locationName}
+              numberOfLines={CountInt.count1}
             />
           </View>
         )}
