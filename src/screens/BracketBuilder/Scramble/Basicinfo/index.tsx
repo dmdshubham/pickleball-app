@@ -398,14 +398,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         Durations.Intermidiate,
         ToastEnumType.modal,
       );
-    } else if (parseInt(maxPlayer) < CountInt.count4) {
-      return ShowGlobalToast(
-        'Alert.minimumPlayersRequired',
-        ToastEnumType.error,
-        Durations.Intermidiate,
-        ToastEnumType.modal,
-      );
     }
+    // TODO : Remove minimum player validation
+    // else if (parseInt(maxPlayer) < CountInt.count4) {
+    //   return ShowGlobalToast(
+    //     'Alert.minimumPlayersRequired',
+    //     ToastEnumType.error,
+    //     Durations.Intermidiate,
+    //     ToastEnumType.modal,
+    //   );
+    // }
 
     let isChangeDateTime = false;
     if (
@@ -951,6 +953,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                 label={'Labels.scramble.maxPlayersOnList'}
                 containerStyle={styles.innerInputStyle}
                 inputStyle={styles.inputStyle}
+                maxLength={CountInt.count3}
                 rightImageComponent={
                   maxPlayer.length > CountInt.count0 ? (
                     <LimeGreenCrossIcon color={Color.greyDim} />
