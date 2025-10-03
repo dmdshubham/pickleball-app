@@ -565,6 +565,9 @@ export enum Width {
 export const windowHeight = Dimensions.get('window').height;
 export const windowWidth = Dimensions.get('window').width;
 
+export const ScreenHeight = Dimensions.get('screen').height;
+export const ScreenWidth = Dimensions.get('screen').width;
+
 export enum Steps {
   Step1 = 1,
   Step2 = 2,
