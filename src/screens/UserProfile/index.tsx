@@ -9,7 +9,7 @@ import {
 import Text from '@components/Text';
 import { createStyles } from './styles';
 import Header from '@components/Header';
-import { goBack, navigate, push, replace } from '@utils/navUtils';
+import { goBack, navigate, push, replace, reset } from '@utils/navUtils';
 import { CHAT_USER_DEFAULT_PIC, QrScanIcon } from '@assets/images';
 import { UserProfileLink } from '../../data/DummyDataList';
 import { DeepLinkType } from '@enums/ENUM';
@@ -102,6 +102,7 @@ const UserProfile = ({}) => {
   const userId = route?.params?.userId || userData?.uuid;
   const isLoggedinUser = checkIsLoginUser(route?.params?.userId);
   const [showIndicator, setShowIndicator] = useState<boolean>(false);
+  const isBackFromMyGame = route?.params?.isBackFromMyGame;
 
   const { loading, userData, getUserProfileDetails } = useGetUserProfile();
   const [data, setData] = useState(userData);
@@ -205,7 +206,7 @@ const UserProfile = ({}) => {
   }, [shareProfileUrl]);
 
   const onPressShare = async () => {
-    getMyProfileLink()
+    getMyProfileLink();
   };
 
   const onCloseShare = () => {
@@ -365,7 +366,11 @@ const UserProfile = ({}) => {
   return (
     <CommonSafeAreaView>
       <Header
-        goBack={() => goBack()}
+        goBack={() => {
+          isBackFromMyGame
+            ? navigate(screens.HOME_FEED, { screens: screens.HOME_FEED })
+            : goBack();
+        }}
         title={t('Buttons.BACK')}
         titleStyle={styles.headerTitle}
         containerStyle={[
@@ -473,10 +478,11 @@ const UserProfile = ({}) => {
                     data?.user_profile_counts?.num_of_games ?? CountInt.count0
                   }
                   label={Labels.myAccount.myGames}
-                  onPress={() =>  {
+                  onPress={() => {
                     navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
                       screen: screens.MY_GAMES,
-                    })
+                      params: { userId: userId },
+                    });
                   }}
                 />
                 <MenuItem
