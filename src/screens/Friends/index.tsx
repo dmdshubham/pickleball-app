@@ -1,6 +1,7 @@
 import {
   FlatList,
   Image,
+  Pressable,
   RefreshControl,
   TouchableOpacity,
   View,
@@ -43,8 +44,8 @@ import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 import { getFriendsCount } from './reducers/getFriendsCountSlice';
 import ShareLinkModal from '@screens/UserProfile/component/ShareLinkModal';
-import { ProfileImages, UserProfileLink } from '../../data/DummyDataList';
-import { Labels } from '@constants/labels';
+import { UserProfileLink } from '../../data/DummyDataList';
+import { ActionBottons, Labels } from '@constants/labels';
 import PaginationFooter from '@components/PaginationFooter';
 import { useGetFriends } from './hooks/useGetFriends';
 import { clearBlockUserState } from '@screens/UserProfile/reducers/blockUserSlice';
@@ -56,6 +57,7 @@ import { usePendingInvite } from './hooks/usePendingInvite';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { debounce } from 'lodash';
+import * as screens from '../../constants/screens';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -182,7 +184,7 @@ const Friends = () => {
   const onChangeSearch = (text: string) => {
     setCurrentSearchText(text);
     debouncedSearchUpdate(text);
-  }
+  };
   const debouncedSearchUpdate = useCallback(
     debounce(async (newValue: string) => {
       if (setApiSearchText) {
@@ -310,7 +312,9 @@ const Friends = () => {
         </TouchableOpacity>
       )}
       <View style={styles.borderLine}>
-        <TouchableOpacity style={styles.nameContainer} onPress={() => openUserDetails(item)}>
+        <TouchableOpacity
+          style={styles.nameContainer}
+          onPress={() => openUserDetails(item)}>
           <Text
             style={styles.name}
             content={`${item.first_name} ${item.last_name}`}
@@ -330,6 +334,15 @@ const Friends = () => {
     </TouchableOpacity>
   );
 
+  const navigateToFindFriends = () => {
+    navigate(screens.GAME_FEED);
+    setTimeout(() => {
+      navigate(screens.EXPLORE_FEED, {
+        tabName: Labels.exploreScreen.FindNewFriends,
+      });
+    }, Timeout.timeout0);
+  };
+
   return (
     <CommonSafeAreaView>
       <ActivityIndicatorComponent
@@ -348,7 +361,12 @@ const Friends = () => {
         disabledHeaderRight={false}
       />
       <View style={[globalStyles.backgroundColorJetBlack, { flex: 1 }]}>
-        <Text content="Labels.myAccount.friends" style={styles.headerStyle} />
+        <View style={styles.findFriendsContainer}>
+          <Text content="Labels.myAccount.friends" style={styles.headerStyle} />
+          <Pressable onPress={() => navigateToFindFriends()}>
+            <Text content={ActionBottons.EXPLORE_FREINDS} style={styles.findFriends} />
+          </Pressable>
+        </View>
         <View style={styles.subContainer}>
           <SearchBar
             searchText={currentSearchText}
