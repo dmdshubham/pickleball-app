@@ -1,9 +1,7 @@
 import { SectionList, TouchableOpacity, View } from 'react-native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
-import {
-  CrossIcon
-} from '@assets/images';
+import { CrossIcon } from '@assets/images';
 import { goBack, navigate } from '@utils/navUtils';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../../../types/navigationTypes';
@@ -65,7 +63,7 @@ const GameDayDetails = () => {
         })
         .finally(() => setLoading(false));
     },
-    [dispatch, pickupGameDetails],
+    [dispatch],
   );
 
   const pastGameDays = pickupGameData?.past_game_days
@@ -96,31 +94,34 @@ const GameDayDetails = () => {
 
   const findInitialScrollIndex = () => {
     const today = moment();
-    let initialIndex = 0;
-    for (let i = 0; i < sectionData?.length; i++) {
-      const sectionDate = moment(sectionData[i]?.data[0]?.start_time);
-      if (sectionDate?.isSameOrAfter(today, CalendarGameType.MONTH)) {
-        return i;
+    for (let i = CountInt.count0; i < sectionData.length; i++) {
+      if (sectionData[i].data.length > CountInt.count0) {
+        const sectionDate = moment(sectionData[i]?.data[CountInt.count0]?.start_time);
+        if (sectionDate.isSameOrAfter(today, CalendarGameType.MONTH)) {
+          return i;
+        }
       }
     }
-    return initialIndex;
+    return CountInt.count0;
   };
 
   const sectionListRef = useRef<SectionList<any>>(null);
   const initialScrollIndex = findInitialScrollIndex();
 
   useEffect(() => {
-    setTimeout(() => {
-      if (sectionListRef.current) {
-        sectionListRef?.current.scrollToLocation({
-          sectionIndex: initialScrollIndex,
-          itemIndex: CountInt.count0, // Scroll to the first item in that section
-          animated: false,
-          viewPosition: CountInt.count0,
-        });
-      }
-    }, Timeout.timeout1Sec);
-  }, []);
+    if (sectionData?.length > CountInt.count0) {
+      setTimeout(() => {
+        if (sectionListRef.current) {
+          sectionListRef.current.scrollToLocation({
+            sectionIndex: initialScrollIndex,
+            itemIndex: CountInt.count0, // 0
+            animated: false,
+            viewPosition: CountInt.count0,
+          });
+        }
+      }, Timeout.timeout1Sec);
+    }
+  }, [sectionData, initialScrollIndex]);
 
   const itemSeparatorComponent = () => (
     <View style={gameDayInfoStyles.itemSeparator} />

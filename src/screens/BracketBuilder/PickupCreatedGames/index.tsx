@@ -21,6 +21,7 @@ import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import {
   CountInt,
   DateFormat,
+  IconSize,
   Opacity,
   pickupGameTabs,
   Timeout,
@@ -493,32 +494,22 @@ const PickupCreatedGames = () => {
   const isGameOptInOrCreated =
     activeGameDayData?.Status === PickupGameStatusType.OptIn ||
     activeGameDayData?.Status === PickupGameStatusType.PoolsCreated;
-  const isShowEditIcon =
-    pickupGameInfo?.category_id === CountInt.count2 ||
-    pickupGameInfo?.category_id === CountInt.count3;
 
-  const renderHeaderIcon = () => {
+  const renderOtherIcon = () => {
     if (
       (isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN) &&
-      isShowEditIcon &&
       !isGameDayCompleted &&
       !isGameDayStarted &&
       !isGameOptInOrCreated
     ) {
       return (
         <PencilCircleIcon
-          pathStroke={theme.colors.background}
-          rectFill={theme.colors.primary}
+          style={styles.editIconStyles}
+          height={IconSize.xlarge1}
+          width={IconSize.xlarge1}
         />
       );
-    } else {
-      return (
-        <DetailsIcon
-          pathStroke={theme.colors.background}
-          rectFill={theme.colors.primary}
-        />
-      );
-    }
+    } else null;
   };
 
   const _handleHeaderRightIcon = useCallback(() => {
@@ -530,29 +521,6 @@ const PickupCreatedGames = () => {
           isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN,
         routeFrom: routeFrom,
       });
-    } else {
-      if (
-        (isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN) &&
-        isShowEditIcon &&
-        !isGameDayCompleted &&
-        !isGameDayStarted &&
-        !isGameOptInOrCreated
-      ) {
-        navigate(CREATE_AND_PLAY, {
-          isEdit: true,
-          gameId: gameId,
-          gameFormatId: activeGameDayData?.GameFormatId,
-          routeFrom: routeFrom,
-        });
-      } else {
-        navigate(GAME_DETAILS, {
-          gameDayId: activeGameDayData?.UUID,
-          gameId: activeGameDayData?.PickupGameUUID,
-          isOrganizer:
-            isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN,
-          routeFrom: routeFrom,
-        });
-      }
     }
   }, [
     pickupGameInfo?.category_id,
@@ -560,6 +528,21 @@ const PickupCreatedGames = () => {
     isOrganiser,
     gameId,
     routeFrom,
+    activeGameDayData?.UUID,
+    activeGameDayData?.PickupGameUUID,
+  ]);
+
+  const _handleEditOrganizePlay = useCallback(() => {
+    if (pickupGameInfo?.category_id === CountInt.count1) {
+      navigate(ORGANIZE_PLAY_SETTING, {
+        gameId: activeGameDayData?.PickupGameUUID,
+        gameDayId: activeGameDayData?.UUID,
+        isEdit: true,
+      });
+    }
+  }, [
+    navigate,
+    pickupGameInfo?.category_id,
     activeGameDayData?.UUID,
     activeGameDayData?.PickupGameUUID,
   ]);
@@ -584,10 +567,17 @@ const PickupCreatedGames = () => {
             ]}
             titleStyle={GameInfoStyles.backTitleStyle}
             title="Buttons.BACK"
-            rightElement={renderHeaderIcon()}
+            rightElement={
+              <DetailsIcon
+                pathStroke={theme.colors.background}
+                rectFill={theme.colors.primary}
+              />
+            }
+            otherElement={renderOtherIcon()}
             disabledHeaderRight={false}
             activeOpacity={Opacity.opacity8}
             onPressRightText={_handleHeaderRightIcon}
+            onPressOtherElement={_handleEditOrganizePlay}
           />
           <View
             style={[

@@ -68,6 +68,7 @@ export function popToTop() {
 }
 
 export async function logoutUser() {
+  dispatch({ type: ActionType.LOGOUT });
   const token = await getAccessToken();
   if (token) {
     await revoke(ssoLogoutConfig, {
@@ -84,8 +85,6 @@ export async function logoutUser() {
   dispatch(resetGameInfoData());
   dispatch(clearfavCourtState());
   persistor.purge();
-  dispatch({ type: ActionType.LOGOUT });
-  setIsLoading(false);
 }
 export default {
   navigate,
