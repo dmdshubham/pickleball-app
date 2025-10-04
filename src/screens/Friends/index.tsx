@@ -256,7 +256,10 @@ const Friends = () => {
   const renderPendingCount = () => {
     return (
       <View>
-        {friendsCountData?.friend_request_count ? (
+        {/** As per jason's suggestions removing this validations
+         * https://pickleballinc.slack.com/archives/C07HN6T816H/p1759507797765859
+         */}
+        {/* {friendsCountData?.friend_request_count ? ( */}
           <TouchableOpacity
             onPress={() => navigate(REQUEST_LIST)}
             style={styles.notificationItem}>
@@ -272,8 +275,8 @@ const Friends = () => {
             </View>
             <RightArrow color={theme.colors.borderWhite} />
           </TouchableOpacity>
-        ) : null}
-        {friendsCountData?.pending_invites_count ? (
+        {/* ) : null*/}
+        {/* {friendsCountData?.pending_invites_count ? ( */}
           <TouchableOpacity
             onPress={() => navigate(PENDING_INVITE)}
             style={styles.notificationItem}>
@@ -289,7 +292,7 @@ const Friends = () => {
             </View>
             <RightArrow color={theme.colors.borderWhite} />
           </TouchableOpacity>
-        ) : null}
+        {/* ) : null} */}
       </View>
     );
   };
