@@ -612,6 +612,7 @@ export interface GameDayTypeProps {
   GameFormatId: number;
   is_game_day_invite: boolean;
   allow_players_to_enter_score: boolean;
+  player_group_id: number;
 }
 
 export interface InviteAcceptResponseTypes {
@@ -670,6 +671,7 @@ export interface OrganizeSettingData {
   format_id: number;
   score_format_id: number;
   playoff_format: boolean;
-  allow_players_to_invite_others: boolean;
+  allow_players_to_invite_others?: boolean;
   count_in_dupr_ratings: boolean;
+  player_group_id: number;
 }

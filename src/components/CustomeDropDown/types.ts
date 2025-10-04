@@ -1,4 +1,5 @@
-import { StyleProp, TextStyle, ViewStyle } from 'react-native';
+import { RefObject } from 'react';
+import { StyleProp, TextStyle, ViewStyle, ScrollView } from 'react-native';
 export interface CustomDropDownProps {
   data: DropDownDataProps[];
   value: string | number;
@@ -13,6 +14,8 @@ export interface CustomDropDownProps {
   iconSize?: number;
   isSearchEnable?: boolean;
   error?: string;
+
+  parentScrollViewRef?: RefObject<ScrollView>;
 }
 
 export interface DropDownDataProps {

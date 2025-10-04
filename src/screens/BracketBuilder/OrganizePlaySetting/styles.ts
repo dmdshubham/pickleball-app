@@ -83,4 +83,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     marginLMedium3: {
       marginLeft: Spacing.medium3,
     },
+    paddingBottomXxxxLarge2: {
+      paddingBottom: Spacing.xxxxLarge2,
+    },
   });
