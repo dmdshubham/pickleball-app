@@ -49,6 +49,7 @@ import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { useFocusEffect } from '@react-navigation/native';
+import ConnectWithFriends from './UpcomingGames/ConnectWithFriends';
 
 const HomeFeedNew = ({
   userStatus,
@@ -261,6 +262,7 @@ const HomeFeedNew = ({
     return (
       <View style={styles.homeContainer}>
         <FreeGameView />
+        <ConnectWithFriends />
         <GameList />
         <MyHostedGames hostedGamesData={hostedGamesData} loading={loading} />
         {!loading && !isSubscribed && !isGuestLogin && !hasUnlimitedAccess ? (

@@ -204,7 +204,9 @@
       "comingSoonDesc": "Exciting updates are on the way! Stay tuned for something new.",
       "textAlerts": "Text Alerts",
       "createNewGame": "Create a new game",
+      "connectWithFriends": "Connect with friends",
       "getReadyForMatch": "Get ready for a pickleball match 🎉",
+      "funWithFriends":"It’s always more fun with friends 👫 ",
       "allowAccessToContacts": "Grant access to your contacts to see your contacts.",
       "noPlayersOptedYet": "No players have opted in to play yet.",
       "noPlayersOptedInMessage": "No players have opted in to play yet. You can invite or update their status.",
@@ -876,7 +878,7 @@
       "YourGameHasBeenCreated": "Your game has been created.",
       "cancelGuestGameRequest": "Are you sure you want to cancel this game request?",
       "lostGameRequest": "Game request will lost, if you cancel it.",
-      "playersAdded successfully": "Players added successfully!",
+      "playersAddedsuccessfully": "Players added successfully!",
       "WouldYouLikeContinue": "Would you like to continue adding more players?"
     },
     "chatFeed": {
