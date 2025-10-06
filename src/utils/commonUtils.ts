@@ -1414,6 +1414,12 @@ export const convertUTCtoTimezone = (timezone: any, time: string) => {
   return formatted;
 };
 
+export const convertUTCtoTimezoneForDetails = (timezone: any, time: string) => {
+  const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
+  const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} ${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
+  return formatted;
+};
+
 export const convertTimezoneToUTCTime = (
   date: string,
   time: string,
