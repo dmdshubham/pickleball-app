@@ -99,4 +99,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: theme.colors.popupBgColor,
       zIndex: zIndex.zIndex1,
     },
+    gameDetailsContainer: {
+      backgroundColor: theme.colors.textBackground,
+      borderRadius: BorderRadius.medium2,
+      paddingHorizontal: Spacing.medium4,
+      paddingVertical: Spacing.medium2,
+      marginTop: Spacing.medium4,
+    },
   });

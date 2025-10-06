@@ -1190,10 +1190,11 @@ export const getUserCountyAddress = (userData: any) => {
   return parts.join(', ');
 };
 
-export const getTimeWithCurrentTimeZone = (timeUtc: string) => {
-  return moment(timeUtc)
-    .tz(moment.tz.guess())
-    .format(DateFormat.ddd_MM_D_h_mmA_z);
+export const getTimeWithCurrentTimeZone = (
+  timeUtc: string,
+  format: string = DateFormat.ddd_MM_D_h_mmA_z,
+) => {
+  return moment(timeUtc).tz(moment.tz.guess()).format(format);
 };
 
 export const canRemovePlayer = (
@@ -1411,6 +1412,12 @@ export const isDateWithin3Months = (date: string) => {
 export const convertUTCtoTimezone = (timezone: any, time: string) => {
   const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
   const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} | ${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
+  return formatted;
+};
+
+export const convertUTCtoTimezoneForDetails = (timezone: any, time: string) => {
+  const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
+  const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} ${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
   return formatted;
 };
 

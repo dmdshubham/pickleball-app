@@ -22,7 +22,7 @@ import { useRoute } from '@react-navigation/native';
 import { Labels } from '@constants/labels';
 import { useEffect, useState } from 'react';
 import InputBox from '@screens/HomeFeed/YourProfile/PersonalDetails/InputBox';
-import { checkValidFieldInvite, regex } from '@utils/commonUtils';
+import { checkValidFieldInvite } from '@utils/commonUtils';
 import globalStyles from '@styles/globalStyles';
 import DynamicRadioButton from '@components/RadioButton';
 import { editUserOptions } from '../../../data/DummyDataList';
@@ -148,7 +148,7 @@ const GameInvitePlayer = () => {
           />
           <View style={globalStyles.marginBottom18} />
           <InputBox
-            value={firstName?.replace(regex.removeSpaces, '')}
+            value={firstName}
             onChangeText={text => {
               setFirstNameError('');
               setFirstName(text);
@@ -160,7 +160,7 @@ const GameInvitePlayer = () => {
           />
           <View style={globalStyles.marginBottom8} />
           <InputBox
-            value={lastName?.replace(regex.removeSpaces, '')}
+            value={lastName}
             onChangeText={text => {
               setLastNameError('');
               setLastName(text);
