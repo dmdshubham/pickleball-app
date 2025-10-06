@@ -247,6 +247,8 @@ const GameDetailsScheduleInfo = ({
         currentGameDayInfo?.Status === PickupGameStatusType.MatchStarted ||
         currentGameDayInfo?.Status === PickupGameStatusType.OptIn ||
         currentGameDayInfo?.Status === PickupGameStatusType.PoolsCreated,
+      currentGameDayInfo: currentGameDayInfo,
+      eventName: gameDetails?.name,
     });
   };
 
