@@ -1318,7 +1318,10 @@
       "cannotSubstitutePlayer": "This player is already playing in the match and cannot be substituted.",
       "noResultsFound": "No results found",
       "done": "Done",
-      "noLocationEntered": "No location entered"
+      "noLocationEntered": "No location entered",
+      "partnerOptions": "Partner Options",
+      "changePartners":"Change partners every match",
+      "samePartner":"Stay with the same partner every match"
     },
     "toast": {
       "success": "Success",
