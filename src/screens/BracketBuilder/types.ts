@@ -611,6 +611,7 @@ export interface GameDayTypeProps {
   SpecifyHowManyPerGroupMoveOn: null;
   GameFormatId: number;
   is_game_day_invite: boolean;
+  allow_players_to_enter_score: boolean;
 }
 
 export interface InviteAcceptResponseTypes {

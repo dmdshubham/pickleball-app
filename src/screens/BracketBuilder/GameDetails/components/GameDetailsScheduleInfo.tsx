@@ -230,11 +230,13 @@ const GameDetailsScheduleInfo = ({
     : [];
 
   const handleEditTier = (item: any) => {
+    swipeableRef.current[openedRow.current]?.close();
     navigate(EXIST_PLAYER_EDIT, {
       item: item,
       isWaiting: isWaiting,
       isAdminOrganizer: isAdminOrganizer,
       gameDayId: currentGameDayInfo?.UUID,
+      gameId: currentGameDayInfo?.PickupGameUUID,
       isAllowUpdateOption: isAllowUpdateOption,
       isGameComplete:
         currentGameDayInfo?.Status === PickupGameStatusType.GameComplete
@@ -245,6 +247,8 @@ const GameDetailsScheduleInfo = ({
         currentGameDayInfo?.Status === PickupGameStatusType.MatchStarted ||
         currentGameDayInfo?.Status === PickupGameStatusType.OptIn ||
         currentGameDayInfo?.Status === PickupGameStatusType.PoolsCreated,
+      currentGameDayInfo: currentGameDayInfo,
+      eventName: gameDetails?.name,
     });
   };
 
@@ -262,6 +266,7 @@ const GameDetailsScheduleInfo = ({
       operatorUserIds: [otherUserId],
       customType: ChatEnum.PrivateChat,
     };
+    swipeableRef.current[openedRow.current]?.close();
     const channel = await sdk.groupChannel.createChannel(params);
     replaceToGroupChannelScreen(channel);
     amplitudeTrackEvent(amplitudeEvents.PRIVATE_GROUP, userProps, {

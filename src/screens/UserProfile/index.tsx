@@ -389,66 +389,84 @@ const UserProfile = ({}) => {
         {isLoggedinUser ? (
           <ScrollView>
             <View style={styles.semiContainer}>
-              <View style={styles.actionButtons}>
-                <Image
-                  source={
-                    data?.profile_image
-                      ? { uri: data?.profile_image }
-                      : CHAT_USER_DEFAULT_PIC
-                  }
-                  style={[
-                    styles.profileImageView,
-                    { borderColor: getUserStatusColor(userStatus, theme) },
-                  ]}
-                />
-
-                <TouchableOpacity
-                  style={[
-                    styles.statusViewContainer,
-                    { backgroundColor: getUserStatusColor(userStatus, theme) },
-                  ]}
-                  disabled={!isLoggedinUser}
-                  onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
-                  {getIcon(userStatus, styles.iconPosition)}
-                  <Text
-                    content={userStatus}
-                    style={styles.userStatus}
-                    color={
-                      userStatus === 'Labels.setStatus.Resting'
-                        ? Color.white
-                        : theme.colors.background
-                    }
-                  />
-                  {isLoggedinUser ? (
-                    <RightChevron
-                      color={
-                        userStatus === 'Labels.setStatus.Resting'
-                          ? Color.white
-                          : theme.colors.background
+              <View>
+                <View style={styles.mainProfileRow}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      navigate(screens.YOUR_PROFILE);
+                    }}
+                    style={styles.profileNameColumn}>
+                    <Image
+                      source={
+                        data?.profile_image
+                          ? { uri: data?.profile_image }
+                          : CHAT_USER_DEFAULT_PIC
                       }
-                      size={Height.height14}
+                      style={[
+                        styles.profileImageView,
+                        { borderColor: getUserStatusColor(userStatus, theme) },
+                      ]}
                     />
-                  ) : null}
-                </TouchableOpacity>
-              </View>
-              <View style={styles.addressContainer}>
-                <Text content={getUserFullName()} style={styles.userNameFont} />
-                {isLoggedinUser || data?.display_age_consent ? (
+                    <Text
+                      content={getUserFullName()}
+                      style={[styles.userNameFont, { marginTop: Spacing.medium1 }]}
+                    />
+                  </TouchableOpacity>
+
+                  <View style={styles.statusAgeColumn}>
+                    <TouchableOpacity
+                      style={[
+                        styles.statusViewContainer,
+                        {
+                          backgroundColor: getUserStatusColor(
+                            userStatus,
+                            theme,
+                          ),
+                        },
+                      ]}
+                      disabled={!isLoggedinUser}
+                      onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
+                      {getIcon(userStatus, styles.iconPosition)}
+                      <Text
+                        content={userStatus}
+                        style={styles.userStatus}
+                        color={
+                          userStatus === 'Labels.setStatus.Resting'
+                            ? Color.white
+                            : theme.colors.background
+                        }
+                      />
+                      {isLoggedinUser ? (
+                        <RightChevron
+                          color={
+                            userStatus === 'Labels.setStatus.Resting'
+                              ? Color.white
+                              : theme.colors.background
+                          }
+                          size={Height.height14}
+                        />
+                      ) : null}
+                    </TouchableOpacity>
+
+                    {isLoggedinUser || data?.display_age_consent ? (
+                      <Text
+                        content={
+                          data?.dob
+                            ? `(${moment().diff(moment(data?.dob), 'years')})`
+                            : ''
+                        }
+                        style={[styles.userCountFont, { marginTop: 20 }]}
+                      />
+                    ) : null}
+                  </View>
+                </View>
+
+                <View style={[styles.addressContainer, { marginTop: 0 }]}>
                   <Text
-                    content={
-                      data?.dob
-                        ? ' ' + `(${moment().diff(moment(data?.dob), 'years')})`
-                        : ''
-                    }
-                    style={styles.userCountFont}
+                    content={getUserAddress(data)}
+                    style={styles.userLocation}
                   />
-                ) : null}
-              </View>
-              <View style={styles.addressContainer}>
-                <Text
-                  content={getUserAddress(data)}
-                  style={styles.userLocation}
-                />
+                </View>
               </View>
               <React.Fragment>
                 <View style={styles.topRow}>

@@ -106,8 +106,10 @@ import globalStyles from '@styles/globalStyles';
 import BlueInfoIcon from '@assets/images/blueInfoIcon';
 import { GameDetailsInfoSheet } from '../components/GameDetailsInfoSheet';
 import {
+  convertUTCtoTimezoneForDetails,
   convertUTCtoTimezoneTime,
   getTimeInCurrentTimeZone,
+  getTimeWithCurrentTimeZone,
   rw,
 } from '@utils/commonUtils';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
@@ -190,7 +192,7 @@ const GameDetails = () => {
 
   const { theme } = useTheme();
   const GameInfoStyles = createGameInfoStyles(theme);
-  const hasUnlimitedAccess =userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
+  const hasUnlimitedAccess = userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
 
 
   useEffect(() => {
@@ -279,7 +281,7 @@ const GameDetails = () => {
             setGamePlayerStatusCount(res.payload as PickupGamePlayerCountProps);
           }
         })
-        .finally(() => {});
+        .finally(() => { });
     },
     [dispatch],
   );
@@ -739,6 +741,23 @@ const GameDetails = () => {
     const formatedTime = convertUTCtoTimezoneTime(timezone, time);
     return formatedTime;
   };
+
+  const convertDateTimezone = (timezoneId: number, time: string) => {
+    if (timezoneId == CountInt.count0) {
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
+    }
+    const timezone = Array.isArray(lookupTimezone)
+      ? lookupTimezone?.find(tz => tz.id == timezoneId)
+      : null;
+    if (!timezone) {
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
+    }
+    const formatedTime = convertUTCtoTimezoneForDetails(timezone, time);
+    return formatedTime;
+  };
+
   const filteredAbsoluteOptions = gameDetailsAbsoluteOptions.filter(val => {
     const title = t(val.title);
     if (title === BracketBuilderEnum.EDIT && !isEditEnabled) {
@@ -908,9 +927,7 @@ const GameDetails = () => {
                         <CalendarYellow pathFill={Color.black} />
                       }
                       style={GameInfoStyles.gameDayDateButton}
-                      title={moment(currentGameDay?.StartTime).format(
-                        DateFormat.ddd_MMM_DD_h_MM_A,
-                      )}
+                      title={convertDateTimezone(pickupGameData?.pickup_game?.timezone_id, currentGameDay?.StartTime)}
                       role={ButtonRole.transparentContainerYellow}
                       onPress={() => {
                         push(screens.GAME_DAY_DETAILS, {

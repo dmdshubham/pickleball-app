@@ -247,16 +247,17 @@ const UserProfileOther = ({}) => {
     } else if (userData?.is_friend) {
       await createChatRoom();
     } else {
-      const didSubscribe = await triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.CHAT,
-        onAlreadySubscribed: async () => {
-          // already has a subscription.
-          await createChatRoom();
-        },
-      });
-
-      if (didSubscribe) {
-        // a new subscription was purchased, create the chat room.
+      // const didSubscribe = await triggerPaywall({
+      //   offeringKey: PAYWALL_OFFERINGS.CHAT,
+      //   onAlreadySubscribed: async () => {
+      //     // already has a subscription.
+      //     await createChatRoom();
+      //   },
+      // });
+      const hasUnlimitedAccess =
+        loggedinUserData?.userData?.role_permissions
+          ?.GAME_MAKER_UNLIMITED_ACCESS;
+      if (hasUnlimitedAccess) {
         await createChatRoom();
       }
     }

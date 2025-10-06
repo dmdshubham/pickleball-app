@@ -51,11 +51,15 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderBottomWidth: BorderWidth.small1,
       borderBottomColor: theme.colors.borderLine,
     },
+    nameContainer: {
+      flex: Flex.flex1,
+    },
     name: {
       color: theme.colors.textActive,
       fontSize: Spacing.medium4,
       fontFamily: Fonts.workSansMedium,
       lineHeight: Spacing.large3,
+      paddingRight: Spacing.small4,
     },
     details: {
       color: theme.colors.detailsTxt,
@@ -112,5 +116,18 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       lineHeight: Spacing.large3,
       marginTop: Spacing.medium4,
       marginLeft: Spacing.medium4,
+    },
+    findFriends: {
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+      color: theme.colors.scheduleTitle,
+      lineHeight: Spacing.large3,
+      marginTop: Spacing.medium4,
+      marginRight: Spacing.medium4,
+    },
+    findFriendsContainer: {
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      alignItems: Alignment.center,
     },
   });

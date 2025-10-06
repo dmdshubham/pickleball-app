@@ -265,6 +265,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginRight: CountInt.countMinus1,
     },
     fontWeight: {
-      fontWeight: FontWeight.semiBold,
+      fontWeight: FontWeight.bold,
+      color: Color.black,
     },
   });

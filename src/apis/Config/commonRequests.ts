@@ -15,6 +15,8 @@ import {
   ToastEnumType,
 } from '@constants/common';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
+import { logoutUser } from '@utils/navUtils';
+
 export type RequestFunction = (
   url: string,
   data?: any,
@@ -114,25 +116,31 @@ const handleRequest = async (
             }, Timeout.timeout100)
           : null;
       } else {
-        count === CountInt.count1
-          ? setTimeout(
-              () => {
-                ShowGlobalToast(
-                  toastErrorMesssage,
-                  ToastEnumType.error,
-                  TimeInSeconds.TIME_1000,
-                  ToastEnumType.modal,
-                  false,
-                  () => {
-                    count = CountInt.count0;
-                  },
-                );
-              },
-              url.includes(API_ENDPOINTS.POST_RATINGS)
-                ? Timeout.timeout2Sec
-                : Timeout.timeout100,
-            )
-          : null;
+        if (count === CountInt.count1) {
+          count = CountInt.count0;
+          setTimeout(
+            () => {
+              ShowGlobalToast(
+                toastErrorMesssage,
+                ToastEnumType.error,
+                TimeInSeconds.TIME_1000,
+                ToastEnumType.modal,
+                false,
+                () => {
+                  if (
+                    apiError === API_ERROR_RESPONSE.Unauthorized ||
+                    apiError === API_ERROR_RESPONSE.UserAccountDeleted
+                  ) {
+                    logoutUser();
+                  }
+                },
+              );
+            },
+            url.includes(API_ENDPOINTS.POST_RATINGS)
+              ? Timeout.timeout2Sec
+              : Timeout.timeout100,
+          );
+        }
       }
     } else {
       count === CountInt.count1 ? handleError(error) : null;

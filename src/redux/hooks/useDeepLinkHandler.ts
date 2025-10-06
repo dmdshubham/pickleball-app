@@ -419,5 +419,5 @@ export const useDeepLinkHandler = () => {
     navigationSuccessScreen();
   }, [userDetails?.token, error, isDeepLinkTriggered]);
 
-  return { secretId };
+  return { secretId, handleDeepLink };
 };

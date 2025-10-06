@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import Header from '@components/Header';
 import { goBack, navigate } from '@utils/navUtils';
@@ -30,6 +30,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import PluCircleIcon from '@assets/images/plusCircleIcon';
 import { SELECT_FORMAT } from '@constants/screens';
 import { recordGameFormats } from '../../../data/DummyDataList';
+import { useFocusEffect } from '@react-navigation/native';
 
 const PendingResults = () => {
   const { theme } = useTheme();
@@ -49,9 +50,11 @@ const PendingResults = () => {
     getScoreFormatsList();
   }, []);
 
-  useEffect(() => {
-    getPendingResult();
-  }, [pendingResultStatusData]);
+  useFocusEffect(
+    useCallback(() => {
+      getPendingResult();
+    }, [pendingResultStatusData]),
+  );
 
   let updateMatchesData = pendingResultData
     ? pendingResultMatchModal(pendingResultData)

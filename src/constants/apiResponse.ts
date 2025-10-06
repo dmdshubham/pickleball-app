@@ -32,7 +32,9 @@ const API_ERROR_RESPONSE = {
   TOKEN_REQUIRED: 'Token required',
   PLEASE_LOGIN: 'Login required to access this feature.',
   GET_GAME_DETAILS_ERROR: 'getgamedetails',
-  PROFILE: 'v1/users/profile'
+  PROFILE: 'v1/users/profile',
+  Unauthorized: 'Unauthorized',
+  UserAccountDeleted: 'User account has been deleted',
 };
 
 const API_RESPONSE = {

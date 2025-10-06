@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import {
   ButtonRole,
@@ -14,7 +14,7 @@ import ToggleSwitch from '@components/ToggleSwitch';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
 import { useRoute } from '@react-navigation/native';
-import { BracketBuilderEnum } from '@enums/ENUM';
+import { BracketBuilderEnum, Status } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyle } from './styles';
 import {
@@ -31,14 +31,19 @@ import {
   PICKUP_CREATED_GAMES,
 } from '@constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@redux/store';
+import { getSingleGameDayDetails } from '@redux/reducers/bracketsSlice';
+import { GameDayTypeProps } from '../types';
 
-const OrganizePlaySetting = ({}) => {
+const OrganizePlaySetting = ({ }) => {
   const { t } = useTranslation();
   const scrollViewRef = useRef<ScrollView>(null);
   const { theme } = useTheme();
   const styles = createStyle(theme);
   const route = useRoute();
-  const { gameId, gameDayId, gameFormatId } = route.params || {};
+  const { gameId, gameDayId, gameFormatId, isEdit } = route.params || {};
+  const dispatch = useDispatch<AppDispatch>();
 
   const [bracketFormat, setBracketFormat] = useState<string | number>(
     gameFormatId,
@@ -51,6 +56,7 @@ const OrganizePlaySetting = ({}) => {
   const [countRating, setCountRating] = useState(
     bracketFormat === CountInt.count4,
   );
+  const [activeGameDayData, setActiveGameDayData] = useState<GameDayTypeProps>();
   const [allScoreFormat, setAllScoreFormat] = useState<ScoreFormatOption[]>([]);
   const [selectedScoreFormat, setSelectedScoreFormat] = useState<
     number | string
@@ -79,6 +85,41 @@ const OrganizePlaySetting = ({}) => {
       }
     }
   }, [scoreFormat]);
+
+  useEffect(() => {
+    if (isEdit) {
+      _handleSingleGameDayDetails(gameDayId, gameId);
+    }
+  }, [isEdit])
+
+  useEffect(() => {
+    if (isEdit && activeGameDayData) {
+      setBracketFormat(activeGameDayData?.GameFormatId)
+      setSelectedScoreFormat(activeGameDayData?.ScoreFormatID)
+      setBracketType(activeGameDayData?.FormatID)
+      setAllowToEditScore(activeGameDayData?.allow_players_to_enter_score)
+      setCountRating(activeGameDayData?.CountInDuprRatings)
+    }
+  }, [isEdit, activeGameDayData])
+
+  const _handleSingleGameDayDetails = useCallback(
+    (game_day_id: string, game_id: string) => {
+      dispatch(
+        getSingleGameDayDetails({
+          gameDayId: game_day_id,
+          gameId: game_id,
+        }),
+      )
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            let response = res.payload as GameDayTypeProps;
+            setActiveGameDayData(response);
+          }
+        })
+        .finally(() => { });
+    },
+    [dispatch],
+  );
 
   const checkNextButton = () =>
     hasAllRequiredFields() ? ButtonRole.primary : ButtonRole.default;
@@ -173,7 +214,7 @@ const OrganizePlaySetting = ({}) => {
               <CustomeDropDown
                 data={
                   bracketFormat == CountInt.count4 ||
-                  bracketFormat == CountInt.count3
+                    bracketFormat == CountInt.count3
                     ? kotcDuprBracketTypeData
                     : roundRobinBracketTypeDummyData
                 }

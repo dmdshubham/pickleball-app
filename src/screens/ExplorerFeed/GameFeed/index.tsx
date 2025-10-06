@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { createStyles } from './styles';
@@ -6,6 +7,7 @@ import Text from '../../../components/Text';
 import {
   CountInt,
   DateFormat,
+  Length,
   MapRadius,
   PointValue,
   Timeout,
@@ -83,6 +85,7 @@ const GameFeed = () => {
   const [dateForm, setDateForm] = useState(
     moment().utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
   );
+  const [refreshKey, setRefreshKey] = useState(0);
 
   const {
     data,
@@ -93,6 +96,12 @@ const GameFeed = () => {
     page,
     hasMore,
   } = useNearByGame();
+
+  // Memoize data to ensure FlatList re-renders when data changes
+  const memoizedData = useMemo(() => {
+    setRefreshKey(prev => prev + CountInt.count1); // Force FlatList refresh
+    return data || [];
+  }, [data]);
 
   const {
     selectedGameTypes,
@@ -269,6 +278,9 @@ const GameFeed = () => {
   });
 
   const handleLoadMore = () => {
+    if (memoizedData.length === Length.length0) {
+      return;
+    }
     let newLocation = null;
     if (selectedLocation && selectedLocation?.latitude) {
       newLocation = selectedLocation;
@@ -307,7 +319,7 @@ const GameFeed = () => {
     });
   };
 
-  const renderGame = ({ item }) => {
+  const renderGame = useCallback(({ item }) => {
     return (
       <PublicGameCard
         item={item}
@@ -320,7 +332,7 @@ const GameFeed = () => {
         }
       />
     );
-  };
+  }, []);
 
   const listViewContent = () => (
     <View style={styles.listView}>
@@ -342,16 +354,21 @@ const GameFeed = () => {
       <FlatList
         contentContainerStyle={[globalStyles.marginTop16, styles.gameListStyle]}
         style={styles.marginBottom200}
-        data={data ?? []}
+        data={memoizedData}
         renderItem={renderGame}
-        keyExtractor={({ index }) => index + ''}
+        extraData={`${refreshKey}-${memoizedData.length}`}
+        keyExtractor={(item, index) =>
+          `game-${item?.uuid || item?.id || index}-${refreshKey}`
+        }
         showsVerticalScrollIndicator={false}
-        ListEmptyComponent={noGameNearby}
+        ListEmptyComponent={isLoadingMore ? null : noGameNearby}
         onEndReachedThreshold={PointValue.point2_5}
         onEndReached={() => handleLoadMore()}
         ListFooterComponent={() =>
           isLoadingMore ? <PaginationFooter /> : null
         }
+        updateCellsBatchingPeriod={Timeout.timeout50}
+        initialNumToRender={CountInt.count10}
       />
     </View>
   );
@@ -362,7 +379,7 @@ const GameFeed = () => {
         <CustomMap
           location={selectedLocation || location}
           radius={MapRadius}
-          courts={data || []}
+          courts={memoizedData}
           showBottomSheet={true}
           favCourtIds={[]}
           isFullScreenMap={true}
@@ -388,6 +405,7 @@ const GameFeed = () => {
         setIsLocationSelected={setIsLocationSelected}
       />
       <ActivityIndicatorComponent
+        withFullScreenOverlay={true}
         visible={requestLoadMore ? false : loading}
         withModal={true}
       />
