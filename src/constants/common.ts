@@ -403,8 +403,8 @@ export enum DateFormat {
   DD_MMM_YYYY = 'DD MMM YYYY',
   YYYY_DD_MMM_hh_mm_A = 'YYYY-MM-DD hh:mm A',
   DDD_MMM_D = 'ddd, MMM D',
-  H_MMA = 'h:mmA',
   ddd_MMM_DD_coma_h_MM_A_z = 'dddd MMM DD, h:mm A z',
+  H_MMA = 'h:mm A',
 }
 
 export enum Alignment {
@@ -565,6 +565,9 @@ export enum Width {
 
 export const windowHeight = Dimensions.get('window').height;
 export const windowWidth = Dimensions.get('window').width;
+
+export const ScreenHeight = Dimensions.get('screen').height;
+export const ScreenWidth = Dimensions.get('screen').width;
 
 export enum Steps {
   Step1 = 1,

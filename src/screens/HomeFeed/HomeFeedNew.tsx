@@ -49,6 +49,9 @@ import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { useRevenueCatHook } from '@hooks/useRevenueCatHook';
 import { useFocusEffect } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
 
 const HomeFeedNew = ({
   userStatus,
@@ -104,6 +107,8 @@ const HomeFeedNew = ({
 
   const hasUnlimitedAccess =
     userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
+
+  const { handleDeepLink } = useDeepLinkHandler();
 
   useEffect(() => {
     setDynamicHomeFeedTabs(
@@ -248,6 +253,7 @@ const HomeFeedNew = ({
       setIsRefreshing(false);
     }, Timeout.timeout1Sec);
   };
+
   useFocusEffect(
     useCallback(() => {
       if (isGuestLogin && !isGuestTokenLogin) {
@@ -256,6 +262,24 @@ const HomeFeedNew = ({
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
     }, []),
   );
+
+  useEffect(() => {
+    const checkPendingDeepLink = async () => {
+      try {
+        const pending = await AsyncStorage.getItem('pendingDeepLink');
+        if (pending) {
+          await handleDeepLink(pending);
+          await AsyncStorage.removeItem('pendingDeepLink');
+        }
+      } catch (err) {
+        sentryCaptureException(err, "Error checking pending deep link",);
+      }
+    };
+
+    if(!isGuestLogin){
+      checkPendingDeepLink();
+    }
+  }, [handleDeepLink]);
 
   const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     return (
