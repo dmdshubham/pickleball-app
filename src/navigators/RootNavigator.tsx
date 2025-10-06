@@ -19,9 +19,12 @@ import {
   GUEST,
 } from '@constants/screens';
 import { AppStateEnum, AuthRoles } from '@enums/ENUM';
-import { getUserRole } from '@utils/authRoles';
+import { getUserRole, isGuestUser } from '@utils/authRoles';
 import { AppDispatch, RootState } from '@redux/store';
-import { sentrySetUser } from '@analytics/sentryAnalytics';
+import {
+  sentryCaptureException,
+  sentrySetUser,
+} from '@analytics/sentryAnalytics';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import useAppState from '@hooks/useAppState';
@@ -34,7 +37,7 @@ import {
 import { CountInt, NotificationEvents } from '@constants/common';
 import useNotifeeEvents from '@hooks/useNotifeeForegroundHandler';
 import { isAndroid, isiOS } from '@constants/platform';
-import { AppState } from 'react-native';
+import { Alert, AppState } from 'react-native';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import { getDeviceFingerprint } from '@utils/deepLinking';
 import { v4 as uuidv4 } from 'uuid';
@@ -56,6 +59,7 @@ import { isObject } from 'lodash';
 import { getUnreadNotification } from '@screens/Notifications/reducers/getUnreadNotificationSlice';
 import { getToken } from '@utils/storageUtils';
 import useDeferredDeepLink from '@redux/hooks/useDeferredDeepLink';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const RootStack = createStackNavigator();
 
@@ -82,6 +86,8 @@ const RootNavigator = () => {
   const { unreadNotificationData } = useSelector(
     (state: RootState) => state.reducer.getUnreadNotificationSlice,
   );
+  const isGuestLogin = isGuestUser();
+
   // Background events (tap/dismiss)
   notifee.onBackgroundEvent(async ({ type, detail }) => {
     if (type === EventType.PRESS && detail.notification?.data) {
@@ -135,26 +141,36 @@ const RootNavigator = () => {
     try {
       let identifier = null;
       let endpoint = null;
+      const linkingToken = uuidv4();
+      const fingerprint = await getDeviceFingerprint();
 
       if (isiOS) {
-        const fingerprint = await getDeviceFingerprint();
         identifier = fingerprint;
-        endpoint = `v2/deep_link/fingerprint/${identifier}`;
+        endpoint = `v1/deep-link/fingerprint/${fingerprint}`;
       } else if (isAndroid) {
-        const linkingToken = uuidv4();
-
         if (linkingToken) {
           identifier = linkingToken;
-          endpoint = `v2/deep_link/token/${identifier}`;
+          endpoint = `v1/deep-link/token/${linkingToken}`;
         }
       }
 
       if (identifier && endpoint) {
-        fetchDeferredDeepLink(endpoint);
+        const response = await fetchDeferredDeepLink(endpoint);
+
         if (deepLinkData) {
-          // const data = await response.json();
-          // const { destinationURL } = JSON.parse(data.payload);
-          // parse the data and navigate accordingly
+          try {
+            let payloadString = deepLinkData.payload;
+
+            payloadString = payloadString.replace(/'/g, '"');
+            const payload = JSON.parse(payloadString);
+            const destinationURL = payload?.destinationURL;
+
+            if (destinationURL) {
+              await AsyncStorage.setItem('pendingDeepLink', destinationURL);
+            }
+          } catch (err) {
+            sentryCaptureException(err, 'Error checking pending deep link');
+          }
         }
       }
     } catch (error) {
@@ -164,7 +180,7 @@ const RootNavigator = () => {
   };
 
   useEffect(() => {
-    // handleDeferredDeepLink();
+    handleDeferredDeepLink();
     if (!role) {
       dispatch(guestUser()); // Default Guest user flow.
     }
