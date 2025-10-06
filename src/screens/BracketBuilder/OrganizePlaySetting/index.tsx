@@ -99,10 +99,11 @@ const OrganizePlaySetting = ({ }) => {
   useEffect(() => {
     if (isEdit && activeGameDayData) {
       setBracketFormat(activeGameDayData?.GameFormatId)
-      setSelectedScoreFormat(activeGameDayData?.ScoreFormatID)
-      setBracketType(activeGameDayData?.FormatID)
+      setSelectedScoreFormat(String(activeGameDayData?.ScoreFormatID))
+      setBracketType(activeGameDayData?.player_group_id == CountInt.count3 ? CountInt.count999 : activeGameDayData?.FormatID == CountInt.count1 ? CountInt.count7 : activeGameDayData?.FormatID)
       setAllowToEditScore(activeGameDayData?.allow_players_to_enter_score)
       setCountRating(activeGameDayData?.CountInDuprRatings)
+      setSelectedPartnerOption(activeGameDayData?.FormatID == CountInt.count1 ? BracketBuilderEnum.SAME_PARTNER : BracketBuilderEnum.CHANGE_PARTNER)
     }
   }, [isEdit, activeGameDayData])
 
@@ -136,6 +137,20 @@ const OrganizePlaySetting = ({ }) => {
     return !!bracketType;
   };
 
+  const checkFormatId = () => {
+    if (bracketFormat == CountInt.count1) {
+      return CountInt.count7
+    } else if (bracketType == CountInt.count999 || bracketType == CountInt.count7) {
+      if (selectedPartnerOption === BracketBuilderEnum.CHANGE_PARTNER) {
+        return CountInt.count7
+      } else {
+        return CountInt.count1
+      }
+    } else {
+      return parseInt(bracketType)
+    }
+  }
+
   const onClickNext = async () => {
     const data = {
       uuid: gameDayId, // Game day id
@@ -147,14 +162,12 @@ const OrganizePlaySetting = ({ }) => {
             ? CountInt.count8
             : CountInt.count9,
       game_format_id: bracketFormat,
-      format_id:
-        bracketFormat == CountInt.count1
-          ? CountInt.count7
-          : bracketType == CountInt.count7 ? selectedPartnerOption === BracketBuilderEnum.CHANGE_PARTNER ? CountInt.count7 : CountInt.count1 : parseInt(bracketType),
+      format_id: checkFormatId(),
       score_format_id: parseInt(selectedScoreFormat),
       playoff_format: isPlayOff,
       allow_players_to_enter_score: allowToEditScore,
       count_in_dupr_ratings: countRating,
+      player_group_id: bracketType === CountInt.count999 ? CountInt.count3 : CountInt.count4
     };
     const response = await organizePlaySettingCall(gameDayId, data);
     if (response) {

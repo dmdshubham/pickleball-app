@@ -796,14 +796,14 @@ export const roundRobinBracketTypeDummyData = [
   { label: 'Singles', value: 2 },
   { label: 'Skinny Singles', value: 6 },
   { label: 'Doubles', value: 7 },
-  // { label: 'Mixed', value: 999 }, // Doubles and Mixed both have same "7" id, For identify in frontend used as a 999
+  { label: 'Mixed', value: 999 }, // Doubles and Mixed both have same "7" id, For identify in frontend used as a 999
 ];
 
 export const kotcDuprBracketTypeData = [
   { label: 'Singles', value: 2 },
   { label: 'Skinny Singles', value: 6 },
   { label: 'Doubles', value: 7 },
-  // { label: 'Mixed', value: 999 }, // Doubles and Mixed both have same "7" id, For identify in frontend used as a 999
+  { label: 'Mixed', value: 999 }, // Doubles and Mixed both have same "7" id, For identify in frontend used as a 999
 ];
 
 export const scrambleGenderDummyData = [
