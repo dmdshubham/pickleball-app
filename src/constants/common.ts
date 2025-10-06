@@ -404,6 +404,7 @@ export enum DateFormat {
   YYYY_DD_MMM_hh_mm_A = 'YYYY-MM-DD hh:mm A',
   DDD_MMM_D = 'ddd, MMM D',
   H_MMA = 'h:mmA',
+  ddd_MMM_DD_coma_h_MM_A_z = 'dddd MMM DD, h:mm A z',
 }
 
 export enum Alignment {
