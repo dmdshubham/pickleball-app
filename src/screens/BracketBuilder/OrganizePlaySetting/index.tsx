@@ -14,7 +14,7 @@ import { goBack, replace } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
-import { RouteProp, useRoute } from '@react-navigation/native';
+import { useRoute } from '@react-navigation/native';
 import { BracketBuilderEnum, Status } from '@enums/ENUM';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyle } from './styles';
@@ -39,34 +39,12 @@ import { GameDayTypeProps } from '../types';
 import { RadioUnseleted } from '@assets/images';
 import SelectedRadioIcon from '@assets/images/selectedRadioIcon';
 
-/**
- * For developer reference:
- * Player group Id details
-+----+--------+---------------------+---------------+
-| id | title  | description         | display_order |
-+----+--------+---------------------+---------------+
-|  1 | Mens   | Men Only            |             3 |
-|  2 | Womens | Women Only          |             1 |
-|  3 | Mixed  | One Male One Female |             2 |
-|  4 | Coed   | Any Combination     |             4 |
-+----+--------+---------------------+---------------+ 
- */
-
-type OrganizedPlayRouteParams = {
-  gameId: string;
-  gameDayId: string;
-  gameFormatId: number;
-  isEdit?: boolean;
-}
-
-type PartnerOption = BracketBuilderEnum.CHANGE_PARTNER | BracketBuilderEnum.SAME_PARTNER | undefined;
-
 const OrganizePlaySetting = ({ }) => {
   const { t } = useTranslation();
   const scrollViewRef = useRef<ScrollView>(null);
   const { theme } = useTheme();
   const styles = createStyle(theme);
-  const route = useRoute<RouteProp<Record<string, OrganizedPlayRouteParams>>>();
+  const route = useRoute();
   const { gameId, gameDayId, gameFormatId, isEdit } = route.params || {};
   const dispatch = useDispatch<AppDispatch>();
 
@@ -83,7 +61,7 @@ const OrganizePlaySetting = ({ }) => {
   );
   const [activeGameDayData, setActiveGameDayData] = useState<GameDayTypeProps>();
   const [allScoreFormat, setAllScoreFormat] = useState<ScoreFormatOption[]>([]);
-  const [selectedPartnerOption, setSelectedPartnerOption] = useState<PartnerOption>();
+  const [selectedPartnerOption, setSelectedPartnerOption] = useState<String>(BracketBuilderEnum.CHANGE_PARTNER);
   const [selectedScoreFormat, setSelectedScoreFormat] = useState<
     number | string
   >('');
@@ -96,17 +74,17 @@ const OrganizePlaySetting = ({ }) => {
 
   useEffect(() => {
     if (scoreFormat.length > Length.length0) {
-      const transformedScoreFormats: ScoreFormatOption[] = scoreFormat.map(
+      const transformedScoreFormats = scoreFormat.map(
         ({ shorthand, score_format_id }) => ({
           label: shorthand,
-          value: Number(score_format_id),
+          value: score_format_id,
         }),
       );
       setAllScoreFormat(transformedScoreFormats);
       const defaultFormat = scoreFormat.find(
         item => item.shorthand === BracketBuilderEnum.DEFAULT_SCORE,
       );
-      if (selectedScoreFormat == '' && defaultFormat) {
+      if (defaultFormat) {
         setSelectedScoreFormat(defaultFormat.score_format_id);
       }
     }
@@ -118,41 +96,11 @@ const OrganizePlaySetting = ({ }) => {
     }
   }, [isEdit])
 
-  function extractBracketData(
-    formatId: number,           // activeGameDayData.FormatID
-    playerGroupId: number       // activeGameDayData.player_group_id
-  ): { bracketType: number; partnerOption: PartnerOption } {
-    if (formatId === CountInt.count2) {        // 2 => Singles
-      return { bracketType: CountInt.count1, partnerOption: undefined };
-    }
-
-    if (formatId === CountInt.count6) {        // 6 => Skinny Singles
-      return { bracketType: CountInt.count2, partnerOption: undefined };
-    }
-
-    // Doubles/Mixed
-    // Map saved formatId (1=same partner doubles, 7=change partner doubles) to partner option
-    const partnerOption =
-      formatId === CountInt.count7
-        ? BracketBuilderEnum.CHANGE_PARTNER
-        : BracketBuilderEnum.SAME_PARTNER;
-
-    // playerGroupId: 3 = Mixed, otherwise Doubles
-    const bracketType = playerGroupId === CountInt.count3
-      ? CountInt.count4   // Mixed
-      : CountInt.count3;  // Doubles
-
-    return { bracketType, partnerOption };
-  }
-
   useEffect(() => {
     if (isEdit && activeGameDayData) {
-      const {bracketType, partnerOption} = extractBracketData(activeGameDayData.FormatID, activeGameDayData.player_group_id)
-
       setBracketFormat(activeGameDayData?.GameFormatId)
       setSelectedScoreFormat(activeGameDayData?.ScoreFormatID)
-      setBracketType(bracketType)
-      setSelectedPartnerOption(partnerOption)
+      setBracketType(activeGameDayData?.FormatID)
       setAllowToEditScore(activeGameDayData?.allow_players_to_enter_score)
       setCountRating(activeGameDayData?.CountInDuprRatings)
     }
@@ -188,28 +136,6 @@ const OrganizePlaySetting = ({ }) => {
     return !!bracketType;
   };
 
-  const getFormatId = (
-    bracketFormat: number | string,
-    bracketType: number | string,
-    partnerOption: PartnerOption
-  ): number => {
-    if (bracketFormat == CountInt.count1) return CountInt.count7 // for scramble game
-
-    if (bracketType == CountInt.count1) return CountInt.count2 // 2 => Singles
-
-    if (bracketType == CountInt.count2) return CountInt.count6 // 6 => Skinny Singles 
-
-    // for Doubles and Mixed (bracket type 3 and 4) => 1/7 for same partner/changing partner
-    return partnerOption === BracketBuilderEnum.CHANGE_PARTNER
-      ? CountInt.count7
-      : CountInt.count1
-  }
-
-  const getPlayerGroupId = (bracketType: number): number => {
-    if (bracketType == CountInt.count4) return CountInt.count3 // 3 => Mixed
-    return CountInt.count4 // Sending any combination as default for rest
-  }
-
   const onClickNext = async () => {
     const data = {
       uuid: gameDayId, // Game day id
@@ -220,15 +146,16 @@ const OrganizePlaySetting = ({ }) => {
           : bracketFormat == CountInt.count3
             ? CountInt.count8
             : CountInt.count9,
-      game_format_id: Number(bracketFormat),
-      format_id: getFormatId(bracketFormat, bracketType, selectedPartnerOption),
-      score_format_id: Number(selectedScoreFormat),
+      game_format_id: bracketFormat,
+      format_id:
+        bracketFormat == CountInt.count1
+          ? CountInt.count7
+          : bracketType == CountInt.count7 ? selectedPartnerOption === BracketBuilderEnum.CHANGE_PARTNER ? CountInt.count7 : CountInt.count1 : parseInt(bracketType),
+      score_format_id: parseInt(selectedScoreFormat),
       playoff_format: isPlayOff,
       allow_players_to_enter_score: allowToEditScore,
       count_in_dupr_ratings: countRating,
-      player_group_id: getPlayerGroupId(Number(bracketType)),
     };
-
     const response = await organizePlaySettingCall(gameDayId, data);
     if (response) {
       replace(PICKUP_CREATED_GAMES, {
@@ -296,12 +223,7 @@ const OrganizePlaySetting = ({ }) => {
                     : roundRobinBracketTypeDummyData
                 }
                 value={bracketType}
-                setValue={(val) => {
-                  setBracketType(val)
-                  if (val == 3 || val == 4) {
-                    setSelectedPartnerOption(BracketBuilderEnum.CHANGE_PARTNER)
-                  }
-                }}
+                setValue={setBracketType}
                 placeholder={t('Labels.scramble.select')}
                 dropDownStyle={styles.dropDownStyle}
                 placeholderStyle={styles.placeholderStyle}
@@ -310,7 +232,7 @@ const OrganizePlaySetting = ({ }) => {
             </>
           ) : null}
 
-          {(bracketType == 3 || bracketType == 4) &&
+          {((bracketType == CountInt.count7 || bracketType == CountInt.count999) && bracketFormat != CountInt.count1) &&
             <>
               <Text
                 content={'Labels.brackets.partnerOptions'}
