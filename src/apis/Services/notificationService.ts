@@ -25,6 +25,11 @@ export const getUnreadNotificationApi = async (
   return response;
 };
 
+export const getUnreadNotificationCountApi = async () => {
+  const response = await getData(API_ENDPOINTS.UNREAD_NOTIFICATION);
+  return response;
+};
+
 export const saveNotificationApi = async (id: string) => {
   const response = await putData(`${API_ENDPOINTS.SAVE_NOTIFICATION}/${id}`);
   return response;

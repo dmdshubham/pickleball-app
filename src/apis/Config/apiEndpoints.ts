@@ -197,6 +197,7 @@ const API_ENDPOINTS = {
   NOTIFICATIONS_LIST: '/v1/notifications',
   SAVE_NOTIFICATION: 'v1/notifications/save',
   READ_NOTIFICATION: 'v1/notifications/read',
+  UNREAD_NOTIFICATION: 'v1/notifications/unread/count',
 
   //Tiers
   GET_TIERS: '/v1/tiers',
