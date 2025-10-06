@@ -86,7 +86,6 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       fontFamily: Fonts.sfProRegular,
       fontSize: FontSizes.fontMedium1,
       color: theme.colors.userProfileLocationTxt,
-      marginTop: Spacing.small2,
     },
     actionButtons: {
       flexDirection: FlexDirection.row,
@@ -236,5 +235,18 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       lineHeight: Height.height32,
       color: theme.colors.text,
       textAlign: Alignment.center,
+    },
+    mainProfileRow: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      marginVertical: Spacing.medium1,
+    },
+    profileNameColumn: {
+      flexDirection: FlexDirection.column,
+    },
+    statusAgeColumn: {
+      flexDirection: FlexDirection.column,
+      alignItems: Alignment.flex_end,
     },
   });
