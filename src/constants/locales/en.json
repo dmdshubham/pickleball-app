@@ -1519,7 +1519,8 @@
     "removePlayer": "Remove a Player",
     "failedToCompleteRecordGame": "Failed to complete record game match",
     "gameIsNotOrganized": "The organizer has not created matches yet.",
-    "invalidQrScan": "This is not a valid Game Maker QR code. Please scan a valid one."
+    "invalidQrScan": "This is not a valid Game Maker QR code. Please scan a valid one.",
+    "validMaxPlayer": "Please select a valid max player"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

@@ -398,6 +398,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         Durations.Intermidiate,
         ToastEnumType.modal,
       );
+    } else if (maxPlayer === CountString.count0) {
+      return ShowGlobalToast(
+        'Alert.validMaxPlayer',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
     }
     // TODO : Remove minimum player validation
     // else if (parseInt(maxPlayer) < CountInt.count4) {
@@ -953,7 +960,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                 label={'Labels.scramble.maxPlayersOnList'}
                 containerStyle={styles.innerInputStyle}
                 inputStyle={styles.inputStyle}
-                maxLength={CountInt.count3}
+                maxLength={CountInt.count4}
                 rightImageComponent={
                   maxPlayer.length > CountInt.count0 ? (
                     <LimeGreenCrossIcon color={Color.greyDim} />
