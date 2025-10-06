@@ -180,7 +180,7 @@ const RootNavigator = () => {
   };
 
   useEffect(() => {
-    handleDeferredDeepLink();
+    //handleDeferredDeepLink();
     if (!role) {
       dispatch(guestUser()); // Default Guest user flow.
     }
