@@ -27,9 +27,8 @@ export const createInviteStyles = (
     inviteGameCard: {
       backgroundColor: theme.colors.courtCardBG,
       borderRadius: BorderRadius.medium4,
-      paddingVertical: Spacing.medium4,
-      paddingLeft: rw(Spacing.large2),
-      paddingRight: rw(Spacing.medium2),
+      paddingVertical: Spacing.medium1,
+      paddingHorizontal: Spacing.medium2,
     },
     ageAndLevelTextWrapper: {
       flexDirection: FlexDirection.row,
