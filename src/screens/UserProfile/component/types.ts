@@ -1,5 +1,9 @@
 import { TextStyle, ViewStyle } from 'react-native';
-import { UserDataProps, UserPaddleDataProps } from '../types';
+import {
+  ManualInviteApiProps,
+  UserDataProps,
+  UserPaddleDataProps,
+} from '../types';
 
 export interface AlertModalProps {
   isSheetVisible: boolean;
@@ -50,7 +54,7 @@ export interface ReportUserModalProps {
 export interface ManualInviteModalProps {
   isSheetVisible: boolean;
   setSheetVisible: (visible: boolean) => void;
-  manualInvite: (email: string) => void;
+  manualInvite: (params: ManualInviteApiProps) => void;
 }
 
 export interface FollowCountsViewProps {

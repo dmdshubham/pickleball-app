@@ -40,6 +40,7 @@ import LocationDeniedView from '@components/LocationDeniedView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import EmptyCourt from '@components/EmptyCourt';
 import { t } from 'i18next';
+import { ManualInviteApiProps } from '@screens/UserProfile/types';
 
 const FriendsFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -310,10 +311,7 @@ const FriendsFeed = () => {
     }
   };
 
-  const manualInvite = (email: string) => {
-    const params = {
-      email: email,
-    };
+  const manualInvite = (params: ManualInviteApiProps) => {
     handleManualInvite(params);
   };
 
