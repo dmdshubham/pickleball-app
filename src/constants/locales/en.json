@@ -206,7 +206,7 @@
       "createNewGame": "Create a new game",
       "connectWithFriends": "Connect with friends",
       "getReadyForMatch": "Get ready for a pickleball match 🎉",
-      "funWithFriends":"It’s always more fun with friends 👫 ",
+      "funWithFriends": "It’s always more fun with friends 👫 ",
       "allowAccessToContacts": "Grant access to your contacts to see your contacts.",
       "noPlayersOptedYet": "No players have opted in to play yet.",
       "noPlayersOptedInMessage": "No players have opted in to play yet. You can invite or update their status.",
@@ -1113,7 +1113,7 @@
       "customLocationDesc": "Want to enter a custom address or location name? You can enter a custom address or the name of your location such as “My House”.",
       "searchLocation": "Search a location",
       "customLocation": "Custom Location",
-      "SearchAndSelect":"Search and select"
+      "SearchAndSelect": "Search and select"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1285,6 +1285,7 @@
       "PhoneContact": "Phone Contact",
       "ManualInvite": "Manual Invite",
       "invitePlayerManually": "Invite Manually",
+      "saveSelected": "Save selected",
       "noPlayersFound": "No Invited Players for this Tier yet.",
       "playerList": "Player list",
       "createOrganizedPlay": "Create Organized Play",
