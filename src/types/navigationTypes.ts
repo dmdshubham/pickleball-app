@@ -1,3 +1,4 @@
+import { GameDayTypeProps } from '@screens/BracketBuilder/types';
 import {
   FriendListTypes,
   GetPickupGameResponseTypes,
@@ -105,10 +106,12 @@ export type RootStackParamList = {
       phone: string;
     };
     isWaiting: boolean;
-    isAdminOrganizer?: boolean
-    gameDayId: string
-    isGameComplete?: boolean
-    disableUpdateStatus?: boolean
+    isAdminOrganizer?: boolean;
+    gameDayId: string;
+    isGameComplete?: boolean;
+    disableUpdateStatus?: boolean;
+    currentGameDayInfo: GameDayTypeProps;
+    eventName:string
   };
 };
 
