@@ -423,7 +423,7 @@
       "editCourtSchedule": "Edit court schedule",
       "confirmFriendRequestSend": "Are you sure you want to send friend request?",
       "inviteManually": "Invite manually",
-      "invitebyMail": "Invite someone by entering in their email.",
+      "invitebyMail": "Invite someone by entering in their email and/or phone",
       "inviteSent": "Invitation has been sent!"
     },
     "gameScreen": {
@@ -1101,7 +1101,6 @@
       "date": "Date",
       "time": "Time",
       "WaitingList": "Waiting List",
-      "setPrivateGame": "Set to private game",
       "StopAutomationPrior": "When to stop automation prior to start",
       "leaveBlankUnlimited": "Leave blank for unlimited",
       "maxPlayersOnList": "Max players on playing list",
@@ -1113,7 +1112,8 @@
       "customLocationDesc": "Want to enter a custom address or location name? You can enter a custom address or the name of your location such as “My House”.",
       "searchLocation": "Search a location",
       "customLocation": "Custom Location",
-      "SearchAndSelect": "Search and select"
+      "SearchAndSelect": "Search and select",
+      "gameType": "Game Type"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1321,7 +1321,8 @@
       "cannotSubstitutePlayer": "This player is already playing in the match and cannot be substituted.",
       "noResultsFound": "No results found",
       "done": "Done",
-      "noLocationEntered": "No location entered"
+      "noLocationEntered": "No location entered",
+      "andNor": "and/or"
     },
     "toast": {
       "success": "Success",
@@ -1522,7 +1523,8 @@
     "removePlayer": "Remove a Player",
     "failedToCompleteRecordGame": "Failed to complete record game match",
     "gameIsNotOrganized": "The organizer has not created matches yet.",
-    "invalidQrScan": "This is not a valid Game Maker QR code. Please scan a valid one."
+    "invalidQrScan": "This is not a valid Game Maker QR code. Please scan a valid one.",
+    "validMaxPlayer": "Please select a valid max player"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

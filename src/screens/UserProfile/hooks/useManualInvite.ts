@@ -14,10 +14,10 @@ const useManualInvite = () => {
   );
   const handleManualInvite = (params: ManualInviteApiProps) => {
     const defaultUserData = {
-      first_name: '',
-      last_name: '',
-      phone: '',
-      phone_country_id: '',
+      first_name: params?.first_name || '',
+      last_name: params?.last_name || '',
+      phone: params?.phone || '',
+      phone_country_id: params?.phone_country_id || '',
       email: params?.email || '',
     };
     dispatch(ManualInvite(defaultUserData));

@@ -60,6 +60,7 @@ import {
   GAME_DETAILS,
   GROUP_CHANNEL,
   USER_PROFILE,
+  USER_PROFILE_NAVIGATOR,
 } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -70,7 +71,6 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import EmptyListComponent from '@screens/BracketBuilder/Invite/components/EmptyComponent';
 import { t } from 'i18next';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
-import globalStyles from '@styles/globalStyles';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { usePaywall } from '@hooks/usePaywall';
 
@@ -475,8 +475,11 @@ const GameDetailsScheduleInfo = ({
                       <TouchableOpacity
                         onPress={() => {
                           if (item?.viewable) {
-                            navigate(USER_PROFILE, {
-                              userId: item.uuid,
+                            navigate(USER_PROFILE_NAVIGATOR, {
+                              screen: USER_PROFILE,
+                              params: {
+                                userId: item.uuid,
+                              },
                             });
                           } else {
                             ShowGlobalToast(
@@ -509,8 +512,11 @@ const GameDetailsScheduleInfo = ({
                       <TouchableOpacity
                         onPress={() => {
                           if (item?.viewable) {
-                            navigate(USER_PROFILE, {
-                              userId: item.uuid,
+                            navigate(USER_PROFILE_NAVIGATOR, {
+                              screen: USER_PROFILE,
+                              params: {
+                                userId: item.uuid,
+                              },
                             });
                           } else {
                             ShowGlobalToast(

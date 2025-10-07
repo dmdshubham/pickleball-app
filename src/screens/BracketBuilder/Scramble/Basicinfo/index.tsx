@@ -96,6 +96,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as screen from '@constants/screens';
 import CustomLocation from './components/CustomLocation';
 import { getGetInvitedList } from '@screens/BracketBuilder/Invite/ManageInvites/hooks/getGetInvitedList';
+import ToggleTab from '@components/ToggleTab';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   const { t } = useTranslation();
@@ -400,6 +401,13 @@ const {
     } else if (!isPrivet && (!location?.court_name && customAddress?.length === CountInt.count0)) {
       return ShowGlobalToast(
         'Labels.toast.scheduledPickupGamesLocationRequire',
+        ToastEnumType.error,
+        Durations.Intermidiate,
+        ToastEnumType.modal,
+      );
+    } else if (maxPlayer === CountString.count0) {
+      return ShowGlobalToast(
+        'Alert.validMaxPlayer',
         ToastEnumType.error,
         Durations.Intermidiate,
         ToastEnumType.modal,
@@ -730,16 +738,14 @@ const {
               />
             </View>
 
-            <View style={[styles.toggleContainer]}>
-              <Text
-                style={styles.normalText}
-                content={'Labels.scramble.setPrivateGame'}
-              />
-              <ToggleSwitch
-                isToggled={isPrivet}
-                onChangeToggle={onPrivetToggle}
-              />
-            </View>
+            <Text content={'Labels.scramble.gameType'} style={[styles.label]} />
+
+            <ToggleTab
+              leftLabel="Labels.brackets.privateGame"
+              rightLabel="Labels.brackets.publicGame"
+              isLeftSelected={isPrivet}
+              onChange={setIsPrivet}
+            />
 
             <View
               style={[
@@ -960,7 +966,7 @@ const {
                 label={'Labels.scramble.maxPlayersOnList'}
                 containerStyle={styles.innerInputStyle}
                 inputStyle={styles.inputStyle}
-                maxLength={CountInt.count3}
+                maxLength={CountInt.count4}
                 rightImageComponent={
                   maxPlayer.length > CountInt.count0 ? (
                     <LimeGreenCrossIcon color={Color.greyDim} />
