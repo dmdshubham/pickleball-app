@@ -17,6 +17,7 @@ import { useAuth } from '@redux/hooks/useAuth';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { ManualInviteApiProps } from '../types';
 import LineSeparator from './LineSeparator';
+import ModalView from '@components/ModalView';
 
 const InviteManuallyModal = ({
   isSheetVisible,
@@ -119,10 +120,11 @@ const InviteManuallyModal = ({
   };
 
   return (
-    <Modal
+    <ModalView
       transparent
       visible={isSheetVisible}
       animationType="fade"
+      showBlurBackground
       onRequestClose={clearStateData}>
       <TouchableWithoutFeedback onPress={clearStateData}>
         <View style={styles.overlay}>
@@ -177,7 +179,7 @@ const InviteManuallyModal = ({
           </View>
         </View>
       </TouchableWithoutFeedback>
-    </Modal>
+    </ModalView>
   );
 };
 

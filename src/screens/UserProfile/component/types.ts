@@ -9,6 +9,7 @@ export interface AlertModalProps {
   isSheetVisible: boolean;
   setSheetVisible: (visible: boolean) => void;
   alertFor: string;
+  followUser?: () => void;
   unfollowUser?: () => void;
   blockUser: () => void;
   title?: string;
@@ -19,6 +20,7 @@ export interface AlertModalProps {
   btnTitle?: string;
   btnStyle?: ViewStyle;
   onPressBtn?: () => void;
+  isPrimaryBtn?: boolean;
 }
 
 export interface ShareModalProps {
