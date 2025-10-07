@@ -206,7 +206,7 @@
       "createNewGame": "Create a new game",
       "connectWithFriends": "Connect with friends",
       "getReadyForMatch": "Get ready for a pickleball match 🎉",
-      "funWithFriends":"It’s always more fun with friends 👫 ",
+      "funWithFriends": "It’s always more fun with friends 👫 ",
       "allowAccessToContacts": "Grant access to your contacts to see your contacts.",
       "noPlayersOptedYet": "No players have opted in to play yet.",
       "noPlayersOptedInMessage": "No players have opted in to play yet. You can invite or update their status.",
@@ -423,7 +423,7 @@
       "editCourtSchedule": "Edit court schedule",
       "confirmFriendRequestSend": "Are you sure you want to send friend request?",
       "inviteManually": "Invite manually",
-      "invitebyMail": "Invite someone by entering in their email.",
+      "invitebyMail": "Invite someone by entering in their email and/or phone",
       "inviteSent": "Invitation has been sent!"
     },
     "gameScreen": {
@@ -1320,7 +1320,8 @@
       "cannotSubstitutePlayer": "This player is already playing in the match and cannot be substituted.",
       "noResultsFound": "No results found",
       "done": "Done",
-      "noLocationEntered": "No location entered"
+      "noLocationEntered": "No location entered",
+      "andNor": "and/or"
     },
     "toast": {
       "success": "Success",
