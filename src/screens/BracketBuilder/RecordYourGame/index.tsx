@@ -58,6 +58,7 @@ import { fixUserDuprRating, getUserAddress } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { isiOS } from '@constants/platform';
+import DuprIcon from '@assets/images/duprIcon';
 
 type RecordYourGameRouteProps = RouteProp<RootStackParamList, 'RecordYourGame'>;
 
@@ -125,6 +126,11 @@ const RecordYourGames = () => {
 
   const recordGameUuid = get(recordGameMatchList?.results, 'uuid', '');
   const recordGameName = get(recordGameMatchList?.results, 'title', '');
+  const countInDuprRatings = get(
+    recordGameMatchList?.results,
+    'count_in_dupr_ratings',
+    false,
+  );
   const isRecordGameComplete =
     recordGameMatchList?.results?.status === PickupGameStatusType.GameComplete
       ? true
@@ -694,6 +700,17 @@ const RecordYourGames = () => {
         <View style={recordYourGameStyles.flexFull}>
           {isLoading && <ActivityIndicatorComponent visible={isLoading} />}
           <View style={recordYourGameStyles.container}>
+            {countInDuprRatings ? (
+              <View style={recordYourGameStyles.rowFlex}>
+                <Text
+                  fontFamily={Fonts.interRegular}
+                  fontSize={FontSizes.fontSmall4}
+                  lineHeight={Spacing.large2}
+                  content={'Labels.brackets.matchResultsDUPR'}
+                />
+                <DuprIcon />
+              </View>
+            ) : null}
             <Text
               fontSize={FontSizes.fontLarge2}
               fontFamily={Fonts.workSansSemiBold}

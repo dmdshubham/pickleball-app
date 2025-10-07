@@ -139,4 +139,10 @@ export const createRecordYourGameStyles = (
     flexFull: {
       flex: Flex.flex1,
     },
+    rowFlex: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      marginTop: Spacing.medium2,
+    },
   });

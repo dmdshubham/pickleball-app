@@ -9,11 +9,13 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  DateFormat,
   Durations,
   Fonts,
   FontSizes,
   Opacity,
   Percentages,
+  Spacing,
   TimeInSeconds,
   ToastEnumType,
 } from '@constants/common';
@@ -40,6 +42,7 @@ import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { isEmailValid } from '@utils/authUtils';
+import moment from 'moment-timezone';
 
 type ExistEditPlayerRouteProps = RouteProp<
   RootStackParamList,
@@ -65,6 +68,8 @@ const ExistEditPlayer = () => {
     gameDayId,
     isGameComplete,
     disableUpdateStatus,
+    currentGameDayInfo,
+    eventName,
   } = route.params;
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
   const isFocused = useIsFocused();
@@ -271,6 +276,7 @@ const ExistEditPlayer = () => {
     isGameComplete || disableUpdateStatus || item.status === status
       ? true
       : false;
+  const deviceTimezone = moment.tz.guess();
 
   return (
     <CommonSafeAreaView>
@@ -286,6 +292,23 @@ const ExistEditPlayer = () => {
       />
       <ScrollView style={styles.safeAreaStyles}>
         <View style={styles.parentContainerStyle}>
+          <View style={styles.gameDetailsContainer}>
+            <Text
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              content={eventName ?? ''}
+              lineHeight={Spacing.large3}
+              numberOfLines={CountInt.count2}
+            />
+            <Text
+              fontFamily={Fonts.interRegular}
+              fontSize={FontSizes.fontSmall4}
+              content={moment(currentGameDayInfo?.StartTime)
+                .tz(deviceTimezone)
+                .format(DateFormat.ddd_MMM_DD_coma_h_MM_A_z)}
+              lineHeight={Spacing.large2}
+            />
+          </View>
           <Text
             fontFamily={Fonts.workSansSemiBold}
             fontSize={FontSizes.fontMedium3}

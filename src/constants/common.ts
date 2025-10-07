@@ -403,6 +403,7 @@ export enum DateFormat {
   DD_MMM_YYYY = 'DD MMM YYYY',
   YYYY_DD_MMM_hh_mm_A = 'YYYY-MM-DD hh:mm A',
   DDD_MMM_D = 'ddd, MMM D',
+  ddd_MMM_DD_coma_h_MM_A_z = 'dddd MMM DD, h:mm A z',
   H_MMA = 'h:mm A',
 }
 
