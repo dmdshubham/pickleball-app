@@ -95,6 +95,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as screen from '@constants/screens';
 import CustomLocation from './components/CustomLocation';
+import ToggleTab from '@components/ToggleTab';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   const { t } = useTranslation();
@@ -730,16 +731,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
               />
             </View>
 
-            <View style={[styles.toggleContainer]}>
-              <Text
-                style={styles.normalText}
-                content={'Labels.scramble.setPrivateGame'}
-              />
-              <ToggleSwitch
-                isToggled={isPrivet}
-                onChangeToggle={onPrivetToggle}
-              />
-            </View>
+            <Text content={'Labels.scramble.gameType'} style={[styles.label]} />
+
+            <ToggleTab
+              leftLabel="Labels.brackets.privateGame"
+              rightLabel="Labels.brackets.publicGame"
+              isLeftSelected={isPrivet}
+              onChange={setIsPrivet}
+            />
 
             <View
               style={[

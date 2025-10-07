@@ -1101,7 +1101,6 @@
       "date": "Date",
       "time": "Time",
       "WaitingList": "Waiting List",
-      "setPrivateGame": "Set to private game",
       "StopAutomationPrior": "When to stop automation prior to start",
       "leaveBlankUnlimited": "Leave blank for unlimited",
       "maxPlayersOnList": "Max players on playing list",
@@ -1113,7 +1112,8 @@
       "customLocationDesc": "Want to enter a custom address or location name? You can enter a custom address or the name of your location such as “My House”.",
       "searchLocation": "Search a location",
       "customLocation": "Custom Location",
-      "SearchAndSelect":"Search and select"
+      "SearchAndSelect":"Search and select",
+      "gameType":"Game Type"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
