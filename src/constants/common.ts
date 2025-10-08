@@ -425,6 +425,7 @@ export enum textDecorationLine {
   underline = 'underline',
   lineThrough = 'line-through',
   none = 'none',
+  solid = 'solid',
 }
 
 export enum Orientation {
