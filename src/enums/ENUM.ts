@@ -332,6 +332,7 @@ export enum BracketBuilderEnum {
   CUSTOM = 'custom',
   CHANGE_PARTNER = 'Change partner',
   SAME_PARTNER = 'Same partner',
+  PAIR = 'Pair'
 }
 
 export enum BracketFormatEnum {

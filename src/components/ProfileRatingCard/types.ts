@@ -1,3 +1,4 @@
+import { ButtonRole } from '@constants/common';
 import { TextStyle, ViewProps, ViewStyle } from 'react-native';
 
 export interface UserDetailsProps {
@@ -27,7 +28,19 @@ export interface FriendListProps {
   onPressAccept?: () => void;
   onPressDecline?: () => void;
   buttonIndicator?: boolean;
+  partnerButtonIndicator?: boolean;
   acceptBtnIndicator?: boolean;
   deleteBtnIndicator?: boolean;
-  ratingContainerStyle?:ViewProps['style']
+  ratingContainerStyle?: ViewProps['style'];
+  partnerUserDetails?: {
+    partnerRatings: string;
+    partnerProfileImage: string;
+    partnerUserName: string;
+    partnerUserId: string;
+  };
+  showPartnerPair?: boolean;
+  allowPartnerStatusChangeOption?: boolean;
+  buttonRole?: ButtonRole;
+  statusButtonColor?: string;
+  onPressPartnerButton?: () => void;
 }
