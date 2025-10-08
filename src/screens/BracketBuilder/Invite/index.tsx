@@ -37,13 +37,14 @@ import {
 import InviteTabSwitcher from './InviteTabSwitcher';
 import { createStyles } from './style';
 import QrCodeModal from './QrCodeModal';
-import TouchableOpacity from '@components/Touchable';
 import { Buttons, Labels } from '@constants/labels';
 import {
   GAME_DETAILS,
   GAME_INVITE_PLAYER,
   HOME_FEED,
+  INVITE_FRIENDS_TAB,
   INVITE_SUCCESS,
+  MANAGE_INVITES,
   SCRAMBLE_BASIC_INFO,
 } from '@constants/screens';
 import { getGetInvitedList } from './ManageInvites/hooks/getGetInvitedList';
@@ -295,11 +296,6 @@ const InviteFriendsGroupContact = () => {
                   content={'Labels.brackets.saveSelected'}
                 />
               </Pressable>
-              // <Text
-              //   style={styles.headerTitle}
-              //   numberOfLines={CountInt.count1}
-              //   content={ScreenTitle}
-              // />
             }
           />
           <View style={[styles.headingContainer, styles.rowWiseContainer]}>
@@ -365,7 +361,23 @@ const InviteFriendsGroupContact = () => {
             onPressTransparentButton={() => {
               closeModal();
               setTimeout(() => {
-                setSelectedTab(CountInt.count1);
+                if (route.params.isPrivet) {
+                  if (route.params?.routeFrom === 'gameTier') {
+                    replace(MANAGE_INVITES, {
+                      initialTab: INVITE_FRIENDS_TAB,
+                      heading: t('Labels.brackets.tierNumber', {
+                        tierNumber: tierId,
+                      }),
+                      tierId: tierId,
+                      isPrivet: true, // Only come to this screen from private game
+                      gameId: route?.params?.gameId,
+                    });
+                  } else {
+                    goBack();
+                  }
+                } else {
+                  setSelectedTab(CountInt.count1);
+                }
               }, Timeout.timeout500);
             }}
             isCloseButton={true}

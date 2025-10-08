@@ -16,13 +16,13 @@ import {
   BRACKET_PICKUP_PICKLEBALL,
   GAME_DETAILS,
   GAME_TIER,
-  INVITE_FRIENDS_TAB,
-  MANAGE_INVITES,
   RECORD_YOUR_GAMES,
 } from '@constants/screens';
 import { CountInt } from '@constants/common';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 import { getGetInvitedList } from '@screens/BracketBuilder/Invite/ManageInvites/hooks/getGetInvitedList';
+import { getTierListApi } from '@apis/Services/tiersService';
+import { t } from 'i18next';
 
 const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
   uuid,
@@ -64,13 +64,35 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
   };
 
   const { totalCount: totalCountInvite } = getGetInvitedList();
-  const addPlayerToGame = () => {
+  const addPlayerToGame = async () => {
     openGameDetails();
     if (category_id != CountInt.count3) {
       if (isPrivate) {
-        navigate(GAME_TIER, {
-          name: name,
+        const params = {
           gameId: uuid,
+        };
+
+        const tierList = await getTierListApi(params);
+
+        tierList.forEach(item => {
+          if (
+            [CountInt.count2, CountInt.count3, CountInt.count4].includes(
+              item.tier_id,
+            ) &&
+            item.num_of_groups > CountInt.count0 &&
+            item.num_of_members > CountInt.count0
+          ) {
+            navigate(GAME_TIER, {
+              name: name,
+              gameId: uuid,
+              isShowSuccessScreen: true,
+            });
+          } else {
+            navigate(GAME_TIER, {
+              name: name,
+              gameId: uuid,
+            });
+          }
         });
       } else {
         navigate(BRACKET_INVITE_PLAYERS, {
@@ -78,7 +100,9 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
             totalCountInvite > CountInt.count0
               ? CountInt.count1
               : CountInt.count3,
-          heading: '',
+          heading: t('Labels.brackets.tierNumber', {
+            tierNumber: CountInt.count1,
+          }),
           tierId: CountInt.count1,
           gameId: uuid,
           fromHomeScreen: true,
