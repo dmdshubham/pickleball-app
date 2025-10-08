@@ -34,6 +34,11 @@ import { t } from 'i18next';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import globalStyles from '@styles/globalStyles';
+import Text from '@components/Text';
+import { createStyles as mainStyles } from '../style';
+import { navigate } from '@utils/navUtils';
+import { GAME_DETAILS } from '@constants/screens';
 
 const InviteGroups: React.FC<InviteProps> = ({
   gameId,
@@ -43,6 +48,9 @@ const InviteGroups: React.FC<InviteProps> = ({
   playerIdLoading,
   isChanged,
   setIsChanged,
+  saveInvite,
+  handleContinue,
+  handleSkip,
 }) => {
   const dispatch = useDispatch();
   const [groupData, setGroupData] = useState<GroupsState>({ groups: [] });
@@ -57,6 +65,7 @@ const InviteGroups: React.FC<InviteProps> = ({
   const { theme } = useTheme();
   const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
   const [searchText, setSearchText] = useState<string>('');
+  const outerStyle = mainStyles(theme);
 
   useEffect(() => {
     getMyGroupsList();
@@ -84,6 +93,11 @@ const InviteGroups: React.FC<InviteProps> = ({
     setRerenderFlag(prev => !prev);
   };
 
+  useEffect(() => {
+    if (isChanged) {
+      saveInviteGroups();
+    }
+  }, [saveInvite]);
   const saveInviteGroups = () => {
     if (isChanged) {
       const params = {
@@ -202,14 +216,20 @@ const InviteGroups: React.FC<InviteProps> = ({
             width={Percentages.percent98}
             style={[
               { height: rh(Spacing.large2), alignSelf: Alignment.center },
-              isDisabled && { opacity: Opacity.opacity5 },
             ]}
-            title={Buttons.SAVE}
+            title={Buttons.CONTINUE}
             role={ButtonRole.primary}
-            onPress={() => saveInviteGroups()}
+            onPress={() => handleContinue()}
             titleStyle={{ color: Color.white }}
-            disabled={isDisabled}
           />
+          <TouchableOpacity
+            onPress={() => handleSkip()}
+            style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
+            <Text
+              content={'Labels.contacts.skip'}
+              style={outerStyle.skipButton}
+            />
+          </TouchableOpacity>
         </View>
       </View>
     </CommonSafeAreaView>

@@ -10,12 +10,9 @@ import { getGetInvitedList } from '../ManageInvites/hooks/getGetInvitedList';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import PickleballUser from '../components/PickleballUser';
 import {
+  Alignment,
   ButtonRole,
-  Color,
   CountInt,
-  Dimension,
-  Length,
-  Opacity,
   Percentages,
   Spacing,
   TimeInSeconds,
@@ -37,15 +34,17 @@ import {
 } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
-import GroupList from '../components/Groups';
 import { RootState } from '@redux/store';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { TextInput } from 'react-native-gesture-handler';
 import TouchableOpacity from '@components/Touchable';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { t } from 'i18next';
 import { useMemo, useCallback } from 'react';
 import InviteSearchBar from '../components/InviteSearchBar';
+import { createStyles as mainStyles } from '../style';
+import globalStyles from '@styles/globalStyles';
+import Text from '@components/Text';
+
 const PAGE_LIMIT = CountInt.count60;
 
 const InviteSelected: React.FC<InviteProps> = ({
@@ -55,6 +54,9 @@ const InviteSelected: React.FC<InviteProps> = ({
   setIsChanged,
   gameId,
   playerIdLoading,
+  saveInvite,
+  handleContinue,
+  handleSkip,
 }) => {
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
@@ -77,6 +79,12 @@ const InviteSelected: React.FC<InviteProps> = ({
     loadInvited,
     clearInvitedData,
   } = getGetInvitedList();
+
+  useEffect(() => {
+    if (isChanged) {
+      saveInviteItems();
+    }
+  }, [saveInvite]);
   useEffect(() => {
     const params = {
       page: CountInt.count1,
@@ -92,6 +100,7 @@ const InviteSelected: React.FC<InviteProps> = ({
     //   clearGroupsData();
     // };
   }, [tierId, gameId]);
+  const outerStyle = mainStyles(theme);
 
   const dispatch = useDispatch();
   const handleCheckBoxToggle = (item: { id?: string; uuid?: string }) => {
@@ -296,16 +305,21 @@ const InviteSelected: React.FC<InviteProps> = ({
       <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
-          title={Buttons.SAVE}
+          title={Buttons.CONTINUE}
           role={ButtonRole.primary}
-          style={[
-            { height: rh(Spacing.large2) },
-            isDisabled && { opacity: Opacity.opacity5 },
-          ]}
-          onPress={() => saveInviteItems()}
+          style={[{ height: rh(Spacing.large2) }]}
+          onPress={() => handleContinue()}
           titleStyle={friendListStyles.textColor}
-          disabled={isDisabled}
         />
+
+        <TouchableOpacity
+          onPress={() => handleSkip()}
+          style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
+          <Text
+            content={'Labels.contacts.skip'}
+            style={outerStyle.skipButton}
+          />
+        </TouchableOpacity>
       </View>
     </CommonSafeAreaView>
   );

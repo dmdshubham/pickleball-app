@@ -95,12 +95,19 @@ const OrganizePlaySetting = ({ }) => {
   useEffect(() => {
     if (isEdit && activeGameDayData) {
       setBracketFormat(activeGameDayData?.GameFormatId)
-      setSelectedScoreFormat(activeGameDayData?.ScoreFormatID)
+      setSelectedScoreFormat(String(activeGameDayData?.ScoreFormatID))
       setBracketType(activeGameDayData?.FormatID)
       setAllowToEditScore(activeGameDayData?.allow_players_to_enter_score)
-      setCountRating(activeGameDayData?.CountInDuprRatings)
     }
   }, [isEdit, activeGameDayData])
+
+  useEffect(() => {
+    if (bracketFormat == CountInt.count4 || activeGameDayData?.CountInDuprRatings) {
+      setCountRating(true)
+    } else {
+      setCountRating(false)
+    }
+  }, [bracketFormat, activeGameDayData])
 
   const _handleSingleGameDayDetails = useCallback(
     (game_day_id: string, game_id: string) => {

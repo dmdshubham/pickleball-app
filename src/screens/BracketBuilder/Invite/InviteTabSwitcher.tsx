@@ -26,6 +26,9 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
   gameId,
   gameDayId,
   tierId,
+  saveInvite,
+  handleContinue,
+  handleSkip,
 }) => {
   const PAGE_LIMIT = CountInt.count60;
   const dispatch = useDispatch();
@@ -76,6 +79,9 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           playerIdLoading={loading}
           isChanged={isChanged}
           setIsChanged={setIsChanged}
+          saveInvite={saveInvite}
+          handleContinue={handleContinue}
+          handleSkip={handleSkip}
         />
       );
 
@@ -90,6 +96,9 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           playerIdLoading={loading}
           isChanged={isChanged}
           setIsChanged={setIsChanged}
+          saveInvite={saveInvite}
+          handleContinue={handleContinue}
+          handleSkip={handleSkip}
         />
       );
 
@@ -101,6 +110,9 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           gameDayId={gameDayId}
           tierId={tierId}
           playerIdLoading={loading}
+          saveInvite={saveInvite}
+          handleContinue={handleContinue}
+          handleSkip={handleSkip}
         />
       );
     case String(CountInt.count4):
@@ -113,6 +125,9 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           playerIdLoading={loading}
           isChanged={isChanged}
           setIsChanged={setIsChanged}
+          saveInvite={saveInvite}
+          handleContinue={handleContinue}
+          handleSkip={handleSkip}
         />
       );
 
@@ -127,6 +142,9 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           playerIdLoading={loading}
           isChanged={isChanged}
           setIsChanged={setIsChanged}
+          saveInvite={saveInvite}
+          handleContinue={handleContinue}
+          handleSkip={handleSkip}
         />
       );
 
@@ -141,6 +159,9 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           playerIdLoading={loading}
           isChanged={isChanged}
           setIsChanged={setIsChanged}
+          saveInvite={saveInvite}
+          handleContinue={handleContinue}
+          handleSkip={handleSkip}
         />
       );
 
