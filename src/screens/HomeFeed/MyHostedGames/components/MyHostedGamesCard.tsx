@@ -12,6 +12,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import { commonStyles } from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
 import {
+  BRACKET_INVITE_PLAYERS,
   BRACKET_PICKUP_PICKLEBALL,
   GAME_DETAILS,
   GAME_TIER,
@@ -21,6 +22,7 @@ import {
 } from '@constants/screens';
 import { CountInt } from '@constants/common';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
+import { getGetInvitedList } from '@screens/BracketBuilder/Invite/ManageInvites/hooks/getGetInvitedList';
 
 const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
   uuid,
@@ -61,6 +63,7 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
     }
   };
 
+  const { totalCount: totalCountInvite } = getGetInvitedList();
   const addPlayerToGame = () => {
     openGameDetails();
     if (category_id != CountInt.count3) {
@@ -70,11 +73,15 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
           gameId: uuid,
         });
       } else {
-        navigate(MANAGE_INVITES, {
-          initialTab: INVITE_FRIENDS_TAB,
+        navigate(BRACKET_INVITE_PLAYERS, {
+          initialTab:
+            totalCountInvite > CountInt.count0
+              ? CountInt.count1
+              : CountInt.count3,
           heading: '',
           tierId: CountInt.count1,
           gameId: uuid,
+          fromHomeScreen: true,
         });
       }
     }

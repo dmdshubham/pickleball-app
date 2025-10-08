@@ -5,14 +5,12 @@ import Button from '@components/Button';
 import CommonAlertModal from '@components/CommonAlertModal';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import {
+  Alignment,
   ButtonRole,
-  Color,
   CountInt,
-  Dimension,
   Durations,
   FlexDirection,
   Length,
-  Opacity,
   Percentages,
   Spacing,
   Timeout,
@@ -29,7 +27,6 @@ import {
   FlatList,
   Linking,
   PermissionsAndroid,
-  TextInput,
   View,
   TouchableOpacity,
 } from 'react-native';
@@ -37,6 +34,8 @@ import Contacts from 'react-native-contacts';
 import EmptyListComponent from '../components/EmptyComponent';
 import PhoneUser from '../components/PhoneUser';
 import { createStyles } from './style';
+import { createStyles as mainStyles } from '../style';
+
 import { ContactListType } from './types';
 import InviteSearchBar from '../components/InviteSearchBar';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
@@ -45,10 +44,13 @@ import { InviteManuallyParams } from '@apis/Types';
 import { InviteProps } from '../types';
 import { getGetInvitedList } from '../ManageInvites/hooks/getGetInvitedList';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import { CountryCodeListProps } from '@types/common';
 import { useAuth } from '@redux/hooks/useAuth';
 import { areArraysEqual } from '@utils/commonUtils';
+import Text from '@components/Text';
+import globalStyles from '@styles/globalStyles';
+import { GAME_DETAILS } from '@constants/screens';
 
 const PAGE_LIMIT = CountInt.count60;
 const InvitePhone: React.FC<InviteProps> = ({
@@ -56,6 +58,9 @@ const InvitePhone: React.FC<InviteProps> = ({
   gameId,
   gameDayId,
   tierId,
+  saveInvite,
+  handleContinue,
+  handleSkip,
 }) => {
   const { t } = useTranslation();
   const [contacts, setContacts] = useState<ContactListType[]>([]);
@@ -74,6 +79,8 @@ const InvitePhone: React.FC<InviteProps> = ({
   const [isLimitedContacts, setIsLimitedContacts] = useState(false);
   const [listChecked, setListChecked] = useState(false);
   const styles = createStyles(theme);
+  const outerStyle = mainStyles(theme);
+
   const [searchText, setSearchText] = useState<string>('');
   const [isDisabled, setIsDisabled] = useState(true);
 
@@ -332,7 +339,12 @@ const InvitePhone: React.FC<InviteProps> = ({
     }
   }, [originalInvitedContacts, selectedContacts]);
 
-  const handleContinue = () => {
+  useEffect(() => {
+    if (selectedContacts?.length !== CountInt.count0) {
+      handlePhoneSave();
+    }
+  }, [saveInvite]);
+  const handlePhoneSave = () => {
     if (selectedContacts?.length === CountInt.count0) {
       ShowGlobalToast(
         t('Labels.newGroup.selectContactsToInvite'),
@@ -471,16 +483,23 @@ const InvitePhone: React.FC<InviteProps> = ({
           <View style={[styles.continueButtonWrapper]}>
             <Button
               width={Percentages.hundred}
-              title={Buttons.SAVE}
-              style={[
-                { height: rh(Spacing.large2) },
-                isDisabled && { opacity: Opacity.opacity5 },
-              ]}
+              title={Buttons.CONTINUE}
+              style={[{ height: rh(Spacing.large2) }]}
               role={ButtonRole.primary}
               onPress={handleContinue}
               titleStyle={styles.textColor}
-              disabled={isDisabled}
             />
+            <TouchableOpacity
+              onPress={() => handleSkip()}
+              style={[
+                globalStyles.marginTop8,
+                { alignSelf: Alignment.center },
+              ]}>
+              <Text
+                content={'Labels.contacts.skip'}
+                style={outerStyle.skipButton}
+              />
+            </TouchableOpacity>
           </View>
         </>
       )}
