@@ -97,6 +97,8 @@ import * as screen from '@constants/screens';
 import CustomLocation from './components/CustomLocation';
 import { getGetInvitedList } from '@screens/BracketBuilder/Invite/ManageInvites/hooks/getGetInvitedList';
 import ToggleTab from '@components/ToggleTab';
+import { getTierList } from '@screens/BracketBuilder/GameTier/reducers/getTierListSlice';
+import { getTierListApi } from '@apis/Services/tiersService';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   const { t } = useTranslation();
@@ -471,13 +473,34 @@ const {
     };
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
+    const params = { gameId: response?.data?.results?.pickup_game?.uuid };
+        const tierList = await getTierListApi(params);
       if (response) {
         if (isPrivet) {
-          replace(GAME_TIER, {
+              tierList.forEach(item => {
+  if (
+    [CountInt.count2, CountInt.count3, CountInt.count4].includes(item.tier_id) &&
+    item.num_of_groups > CountInt.count0 &&
+    item.num_of_members > CountInt.count0
+    
+  ) {
+     replace(GAME_TIER, {
             name: eventName,
             gameId: response?.data?.results?.pickup_game?.uuid,
             isShowSuccessScreen: true,
           });
+  }else {
+replace(screen.BRACKET_INVITE_PLAYERS, {
+                initialTab:
+                  totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
+                tierId: CountInt.count1,
+                heading: Labels.common.tier1,
+                gameId:  response?.data?.results?.pickup_game?.uuid,
+                fromCreateGame: true
+              });
+  }
+})
+         ;
         } else {
            replace(screen.BRACKET_INVITE_PLAYERS, {
                 initialTab:

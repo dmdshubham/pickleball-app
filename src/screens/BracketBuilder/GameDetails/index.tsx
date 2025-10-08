@@ -120,6 +120,7 @@ import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { Labels } from '@constants/labels';
 import { getGetInvitedList } from '../Invite/ManageInvites/hooks/getGetInvitedList';
+import { getTierListApi } from '@apis/Services/tiersService';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -977,11 +978,34 @@ const GameDetails = () => {
                       <View style={GameInfoStyles.rowButtonContainer}>
                         {showAddPlayerButton && (
                           <Button
-                            onPress={() => {
+                            onPress={async () => {
                               if (pickupGameInfo?.set_private) {
-                                navigate(screens.GAME_TIER, {
-                                  name: pickupGameInfo?.name,
-                                  gameId: pickupGameInfo?.uuid,
+                                const params = {
+                                  gameId: route?.params?.gameId,
+                                };
+
+                                const tierList = await getTierListApi(params);
+                                tierList.forEach(item => {
+                                  if (
+                                    [
+                                      CountInt.count2,
+                                      CountInt.count3,
+                                      CountInt.count4,
+                                    ].includes(item.tier_id) &&
+                                    item.num_of_groups > CountInt.count0 &&
+                                    item.num_of_members > CountInt.count0
+                                  ) {
+                                    navigate(screens.GAME_TIER, {
+                                      name: pickupGameInfo?.name,
+                                      gameId: route?.params?.gameId,
+                                      isShowSuccessScreen: true,
+                                    });
+                                  } else {
+                                    navigate(screens.GAME_TIER, {
+                                      name: pickupGameInfo?.name,
+                                      gameId: pickupGameInfo?.uuid,
+                                    });
+                                  }
                                 });
                               } else {
                                 push(screens.BRACKET_INVITE_PLAYERS, {
