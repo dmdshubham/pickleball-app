@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
@@ -35,6 +35,8 @@ import { useAuthNavigation } from '@redux/hooks/useAuthNavigation';
 import { useAuth } from '@redux/hooks/useAuth';
 import GameMakerLogo from '@assets/images/gameMakerLogo';
 import { setSub } from '@utils/storageUtils';
+import SignUpModal from '@components/SignUpModal';
+import { isAndroid } from '@constants/platform';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
@@ -42,6 +44,7 @@ const LoginWelcome = () => {
   const { loading } = useSelector(state => state.reducer.emailVerification);
   const userProps = useUserTrackingProps();
   const { theme } = useTheme();
+  const [showGuestModal, setShowGuestModal] = useState(false);
 
   const {
     ssoLogin,
@@ -70,7 +73,7 @@ const LoginWelcome = () => {
   };
   const login = () => {
     setSub('');
-    ssoLogin();
+    isAndroid ? setShowGuestModal(true) : ssoLogin();
     amplitudeTrackEvent(amplitudeEvents.LOGIN_CLICK, userProps, {
       screenName: LOGIN_WELCOME,
     });
@@ -163,6 +166,15 @@ const LoginWelcome = () => {
             ]}
           />
         </TextWrapper>
+         {showGuestModal ? (
+            <SignUpModal
+              isFromLogin={true}
+              handleClose={() => {
+                setShowGuestModal(false);
+              }} 
+              handleContinueOnLogin={() => ssoLogin()}
+            />
+          ) : null}
       </View>
     </ImageBackground>
   );

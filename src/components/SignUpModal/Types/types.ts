@@ -10,4 +10,6 @@ export interface ListItemProps {
 export interface SignUpModalListProps {
     handleClose: () => void;
     handleSignUp?: () => void;
+    handleContinueOnLogin?: () => void;
+    isFromLogin?: boolean;
 }
