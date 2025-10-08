@@ -37,10 +37,10 @@ import {
   PICKUP_CREATED_GAMES,
   BRACKET_INVITE_PLAYERS,
   INVITE_FRIENDS_TAB,
-  CREATE_AND_PLAY,
   GAME_DETAILS,
   UPDATE_GAME_SCORE,
   ORGANIZE_PLAY_SETTING,
+  CONNECT_PARTNERS,
 } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { createGameInfoStyles } from '../GameDetails/styles';
@@ -643,6 +643,15 @@ const PickupCreatedGames = () => {
               hideTabs={
                 activeGameDayData?.Status === PickupGameStatusType.gameCreated
               }
+              isShowConnectPartner={
+                activeGameDayData?.FormatID === CountInt.count1
+              }
+              onPressConnectPartner={() => {
+                navigate(CONNECT_PARTNERS, {
+                  gameDayId: activeGameDayData?.UUID,
+                  gameId: activeGameDayData?.PickupGameUUID,
+                });
+              }}
             />
             {activeGameDayData?.Status === PickupGameStatusType.gameCreated ? (
               <EmptyListComponent

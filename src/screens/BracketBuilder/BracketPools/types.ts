@@ -209,3 +209,8 @@ export interface RecordGameUpdateMatchScoreParams {
   team_two_game_four_score?: number;
   team_two_game_five_score?: number;
 }
+export interface PickupGameCreatePartnerParams {
+  game_day_id: string;
+  player_one_id: string;
+  player_two_id: string;
+}

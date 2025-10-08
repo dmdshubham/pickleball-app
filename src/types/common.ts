@@ -1417,6 +1417,48 @@ export interface PickupGamePlayerListProps {
     is_blocker: boolean;
   }[];
 }
+export interface PickupGamePairPlayerListProps {
+  total_records: number;
+  current_page: number;
+  page_size: number;
+  next_page: string;
+  prev_page: string;
+  results: {
+    game_partner_type: string;
+    list: {
+      player_one_uuid: string;
+      player_one_email: string;
+      player_one_first_name: string;
+      player_one_last_name: string;
+      player_one_middle_name: string;
+      player_one_name_suffix: string;
+      player_one_profile_image: string;
+      player_one_dupr_id: string;
+      player_one_rating_singles: number;
+      player_one_rating_doubles: number;
+      player_one_rating_skinny_singles: number;
+      player_one_city: string;
+      player_one_state_abbreviation: string;
+      player_one_country_abbreviation: string;
+      player_one_phone: number;
+      player_two_uuid: string;
+      player_two_email: string;
+      player_two_first_name: string;
+      player_two_last_name: string;
+      player_two_middle_name: string;
+      player_two_name_suffix: string;
+      player_two_profile_image: string;
+      player_two_dupr_id: string;
+      player_two_rating_singles: number;
+      player_two_rating_doubles: number;
+      player_two_rating_skinny_singles: number;
+      player_two_city: string;
+      player_two_state_abbreviation: string;
+      player_two_country_abbreviation: string;
+      player_two_phone: string;
+    }[];
+  };
+}
 export interface PlayerListPropsTypes {
   dupr_id: string;
   email: string;

@@ -3,10 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, RefreshControl, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { EmptyFriendsIcon } from '@assets/images';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import { Color, CountInt, Fonts, FontSizes, Timeout } from '@constants/common';
-import { useGameRequest } from '@redux/hooks/useGameRequest';
 import { AppDispatch, RootState } from '@redux/store';
 import JoinGameSuccessPopup from '@screens/GameInfo/JoinGameSuccessPopup';
 import { useEffect } from 'react';
@@ -25,33 +23,49 @@ import {
   updateStatusApiEnum,
 } from '@enums/ENUM';
 import {
-  fetchPickupGamePlayerList,
+  fetchPickupGamePairPlayers,
   getSingleGameDayDetails,
   putUpdateGameDayStatus,
 } from '@redux/reducers/bracketsSlice';
 import globalStyles from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { PickupGamePlayerListProps } from '../../../types/common';
+import {
+  PickupGamePairPlayerListProps,
+} from '../../../types/common';
 import NoInviteIcon from '@assets/images/noInviteIcon';
 
 interface RenderProfileProps {
   item: {
-    dupr_id: string;
-    email: string;
-    first_name: string;
-    last_name: string;
-    name_suffix: string;
-    profile_image: string;
-    rating_doubles: number;
-    rating_singles: number;
-    rating_skinny_singles: number;
-    status: string;
-    uuid: string;
-    viewable: boolean;
-    city: string;
-    state_abbreviation: string;
-    country_abbreviation: string;
-    phone: string;
+    player_one_uuid: string;
+    player_one_email: string;
+    player_one_first_name: string;
+    player_one_last_name: string;
+    player_one_middle_name: string;
+    player_one_name_suffix: string;
+    player_one_profile_image: string;
+    player_one_dupr_id: string;
+    player_one_rating_singles: number;
+    player_one_rating_doubles: number;
+    player_one_rating_skinny_singles: number;
+    player_one_city: string;
+    player_one_state_abbreviation: string;
+    player_one_country_abbreviation: string;
+    player_one_phone: number;
+    player_two_uuid: string;
+    player_two_email: string;
+    player_two_first_name: string;
+    player_two_last_name: string;
+    player_two_middle_name: string;
+    player_two_name_suffix: string;
+    player_two_profile_image: string;
+    player_two_dupr_id: string;
+    player_two_rating_singles: number;
+    player_two_rating_doubles: number;
+    player_two_rating_skinny_singles: number;
+    player_two_city: string;
+    player_two_state_abbreviation: string;
+    player_two_country_abbreviation: string;
+    player_two_phone: string;
   };
 }
 
@@ -86,7 +100,7 @@ const GamesCreated = ({
   const [currentGameDay, setCurrentGameDay] = useState<GameDayTypeProps>();
   const [showJoinSuccess, setShowJoinSuccess] = useState<boolean>(false);
   const [gamePlayerListInfo, setGamePlayerListInfo] =
-    useState<PickupGamePlayerListProps>();
+    useState<PickupGamePairPlayerListProps>();
 
   const hideStatusChangeOption =
     currentGameDay?.Status === PickupGameStatusType.MatchStarted ||
@@ -109,24 +123,23 @@ const GamesCreated = ({
   useFocusEffect(
     useCallback(() => {
       if (gameId && gameDayId) {
-        _handleGamePlayerList(BracketBuilderEnum.PLAYING, CountInt.count1);
+        _handleGamePairPlayerList(gameDayId, CountInt.count1);
       }
     }, [gameId, gameDayId]),
   );
 
-  const _handleGamePlayerList = useCallback(
-    (tab_status: string, offset: number) => {
+  const _handleGamePairPlayerList = useCallback(
+    (game_day_id: string, offset: number) => {
       setIsPlayerListLoading(true);
       dispatch(
-        fetchPickupGamePlayerList({
-          game_day_id: gameDayId,
-          status: tab_status,
+        fetchPickupGamePairPlayers({
+          game_day_id: game_day_id,
           page: offset,
         }),
       )
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
-            setGamePlayerListInfo(res.payload as PickupGamePlayerListProps);
+            setGamePlayerListInfo(res.payload as PickupGamePairPlayerListProps);
           }
         })
         .finally(() => setIsPlayerListLoading(false));
@@ -170,7 +183,7 @@ const GamesCreated = ({
       )
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
-            _handleGamePlayerList(BracketBuilderEnum.PLAYING, CountInt.count1);
+            _handleGamePairPlayerList(currentGameDay.UUID, CountInt.count1);
             _handleSingleGameDayDetails(
               currentGameDay.UUID,
               currentGameDay.PickupGameUUID,
@@ -188,19 +201,32 @@ const GamesCreated = ({
     }
   };
 
-  const handleStatusButton = (player_status: string, user_id: string) => {
-    if (player_status === BracketBuilderEnum.PLAYING) {
-      _handleUpdateGameDayStatus(updateStatusApiEnum.not_paying, user_id);
-    }
+  const handleStatusButton = (user_id: string) => {
+    _handleUpdateGameDayStatus(updateStatusApiEnum.not_paying, user_id);
   };
 
   const renderProfiles = ({ item }: RenderProfileProps) => {
     const userDetails = {
       userName:
-        item?.first_name + ' ' + item?.last_name + ' ' + item?.name_suffix,
-      userId: item?.uuid,
-      profileImage: item?.profile_image,
-      ratings: `D: ${fixUserDuprRating(item?.rating_doubles)}  S: ${fixUserDuprRating(item?.rating_singles)}  SS: ${fixUserDuprRating(item?.rating_skinny_singles)}`,
+        item?.player_one_first_name +
+        ' ' +
+        item?.player_one_last_name +
+        ' ' +
+        item?.player_one_name_suffix,
+      userId: item?.player_one_uuid,
+      profileImage: item?.player_one_profile_image,
+      ratings: `D: ${fixUserDuprRating(item?.player_one_rating_doubles)}  S: ${fixUserDuprRating(item?.player_one_rating_singles)}  SS: ${fixUserDuprRating(item?.player_one_rating_skinny_singles)}`,
+    };
+    const partnerUserDetails = {
+      partnerUserName:
+        item?.player_two_first_name +
+        ' ' +
+        item?.player_two_last_name +
+        ' ' +
+        item?.player_two_name_suffix,
+      partnerUserId: item?.player_two_uuid,
+      partnerProfileImage: item?.player_two_profile_image,
+      partnerRatings: `D: ${fixUserDuprRating(item?.player_two_rating_doubles)}  S: ${fixUserDuprRating(item?.player_two_rating_singles)}  SS: ${fixUserDuprRating(item?.player_two_rating_skinny_singles)}`,
     };
 
     const isLoggedInUser =
@@ -210,9 +236,7 @@ const GamesCreated = ({
     }
     const showStatusButtons = isOrganizer
       ? true
-      : !isOrganizer &&
-          isLoggedInUser &&
-          item?.status !== BracketBuilderEnum.PENDING
+      : !isOrganizer && isLoggedInUser
         ? true
         : false;
 
@@ -222,11 +246,21 @@ const GamesCreated = ({
         allowStatusChangeOption={!hideStatusChangeOption && showStatusButtons}
         buttonTitle={'Buttons.OPT_OUT'}
         onPressButton={() => {
-          handleStatusButton(item.status, item?.uuid);
+          handleStatusButton(item?.player_one_uuid);
         }}
-        buttonIndicator={loadingButtons[item?.uuid]}
+        buttonIndicator={loadingButtons[item?.player_one_uuid]}
         style={styles.playerContainerStyle}
         ratingContainerStyle={styles.playerRatingContainer}
+        partnerUserDetails={partnerUserDetails}
+        showPartnerPair={
+          gamePlayerListInfo?.results.game_partner_type ===
+          BracketBuilderEnum.PAIR
+        }
+        allowPartnerStatusChangeOption
+        partnerButtonIndicator={loadingButtons[item?.player_two_uuid]}
+        onPressPartnerButton={() => {
+          handleStatusButton(item?.player_two_uuid);
+        }}
       />
     );
   };
@@ -261,12 +295,16 @@ const GamesCreated = ({
   const onRefresh = () => {
     setRefreshing(true);
     if (gameId && gameDayId) {
-      _handleGamePlayerList(BracketBuilderEnum.PLAYING, CountInt.count1);
+      _handleGamePairPlayerList(gameDayId, CountInt.count1);
       setTimeout(() => {
         setRefreshing(false);
       }, Timeout.Timeout700);
     }
   };
+
+  const itemSeparatorComponent = () => (
+    <View style={styles.itemSeparatorStyle} />
+  );
 
   return (
     <View style={styles.container}>
@@ -278,10 +316,10 @@ const GamesCreated = ({
       ) : (
         <View style={globalStyles.flex1}>
           <FlatList
-            data={gamePlayerListInfo?.list}
-            extraData={gamePlayerListInfo?.list}
+            data={gamePlayerListInfo?.results?.list ?? []}
+            extraData={gamePlayerListInfo?.results?.list}
             scrollEnabled={true}
-            keyExtractor={item => item?.uuid?.toString()}
+            keyExtractor={(_, index) => index?.toString()}
             renderItem={renderProfiles}
             contentContainerStyle={styles.playerList}
             showsVerticalScrollIndicator={false}
@@ -294,6 +332,7 @@ const GamesCreated = ({
                 colors={[Color.black]}
               />
             }
+            ItemSeparatorComponent={itemSeparatorComponent}
           />
         </View>
       )}

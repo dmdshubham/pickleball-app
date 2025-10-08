@@ -35,6 +35,9 @@ import {
   getPickupGamePlayerList,
   getPickupGamePlayerCount,
   getPickupGameRemovePlayerList,
+  getPickupGamePairPlayers,
+  putPickupGameCreatePartner,
+  deletePickupGameCreatePartner,
 } from '@apis/Services/bracketApiService';
 import {
   UpdateScoreForMatesApiParams,
@@ -612,6 +615,64 @@ export const fetchPickupGameRemovePlayerList = createAsyncThunk(
   },
 );
 
+export const fetchPickupGamePairPlayers = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/fetchPickupGamePairPlayers`,
+  async (
+    options: { game_day_id: string; page: number },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await getPickupGamePairPlayers(
+        options.game_day_id,
+        options.page,
+      );
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.PICKUP_GAME_PAIR_PLAYERS);
+      return rejectWithValue(error);
+    }
+  },
+);
+export const putPickupGameCreatePartners = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/putPickupGameCreatePartners`,
+  async (
+    options: {
+      game_day_id: string;
+      player_one_id: string;
+      player_two_id: string;
+    },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await putPickupGameCreatePartner(options);
+      return response;
+    } catch (error) {
+      sentryCaptureException(
+        error,
+        sentryEvents.PUT_PICKUP_GAME_CREATE_PARTNERS,
+      );
+      return rejectWithValue(error);
+    }
+  },
+);
+export const deletePickupGamePartners = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/deletePickupGamePartners`,
+  async (
+    options: { game_day_id: string; player_id: string },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await deletePickupGameCreatePartner(
+        options.game_day_id,
+        options.player_id,
+      );
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.DELETE_PICKUP_GAME_PARTNERS);
+      return rejectWithValue(error);
+    }
+  },
+);
 const bracketsSlice = createSlice({
   name: SliceNames.editPickupGameDetails,
   initialState: bracketInitialState,
