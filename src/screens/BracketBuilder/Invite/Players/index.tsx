@@ -64,7 +64,6 @@ const InvitePlayers: React.FC<InviteProps> = ({
   playerIdLoading,
   isChanged,
   setIsChanged,
-  saveInvite,
   handleContinue,
   handleSkip,
 }) => {
@@ -83,11 +82,6 @@ const InvitePlayers: React.FC<InviteProps> = ({
   const friendListStyles = createStyles(theme);
   const [selectedPlayers, setSelectedPlayers] = useState<string[]>([]);
   const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
-  useEffect(() => {
-    if (isChanged) {
-      saveInvitePlayer();
-    }
-  }, [saveInvite]);
   useEffect(() => {
     if (gameId) {
       getPickupGameData(gameId);
@@ -412,10 +406,10 @@ const InvitePlayers: React.FC<InviteProps> = ({
       <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
-          title={Buttons.CONTINUE}
+          title={isDisabled ? Buttons.CONTINUE : Buttons.SAVE}
           style={[{ height: rh(Spacing.large2) }]}
           role={ButtonRole.primary}
-          onPress={() => handleContinue()}
+          onPress={() => (isDisabled ? handleContinue() : saveInvitePlayer())}
           titleStyle={friendListStyles.textColor}
         />
 

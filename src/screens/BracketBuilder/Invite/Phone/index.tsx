@@ -58,7 +58,6 @@ const InvitePhone: React.FC<InviteProps> = ({
   gameId,
   gameDayId,
   tierId,
-  saveInvite,
   handleContinue,
   handleSkip,
 }) => {
@@ -339,11 +338,6 @@ const InvitePhone: React.FC<InviteProps> = ({
     }
   }, [originalInvitedContacts, selectedContacts]);
 
-  useEffect(() => {
-    if (selectedContacts?.length !== CountInt.count0) {
-      handlePhoneSave();
-    }
-  }, [saveInvite]);
   const handlePhoneSave = () => {
     if (selectedContacts?.length === CountInt.count0) {
       ShowGlobalToast(
@@ -483,10 +477,12 @@ const InvitePhone: React.FC<InviteProps> = ({
           <View style={[styles.continueButtonWrapper]}>
             <Button
               width={Percentages.hundred}
-              title={Buttons.CONTINUE}
+              title={isDisabled ? Buttons.CONTINUE : Buttons.SAVE}
               style={[{ height: rh(Spacing.large2) }]}
               role={ButtonRole.primary}
-              onPress={handleContinue}
+              onPress={() =>
+                isDisabled ? handleContinue() : handlePhoneSave()
+              }
               titleStyle={styles.textColor}
             />
             <TouchableOpacity

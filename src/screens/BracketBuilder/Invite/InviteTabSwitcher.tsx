@@ -79,7 +79,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           playerIdLoading={loading}
           isChanged={isChanged}
           setIsChanged={setIsChanged}
-          saveInvite={saveInvite}
           handleContinue={handleContinue}
           handleSkip={handleSkip}
         />
@@ -96,7 +95,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           playerIdLoading={loading}
           isChanged={isChanged}
           setIsChanged={setIsChanged}
-          saveInvite={saveInvite}
           handleContinue={handleContinue}
           handleSkip={handleSkip}
         />
@@ -110,7 +108,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           gameDayId={gameDayId}
           tierId={tierId}
           playerIdLoading={loading}
-          saveInvite={saveInvite}
           handleContinue={handleContinue}
           handleSkip={handleSkip}
         />
@@ -125,7 +122,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           playerIdLoading={loading}
           isChanged={isChanged}
           setIsChanged={setIsChanged}
-          saveInvite={saveInvite}
           handleContinue={handleContinue}
           handleSkip={handleSkip}
         />
@@ -142,7 +138,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           playerIdLoading={loading}
           isChanged={isChanged}
           setIsChanged={setIsChanged}
-          saveInvite={saveInvite}
           handleContinue={handleContinue}
           handleSkip={handleSkip}
         />
@@ -159,7 +154,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           playerIdLoading={loading}
           isChanged={isChanged}
           setIsChanged={setIsChanged}
-          saveInvite={saveInvite}
           handleContinue={handleContinue}
           handleSkip={handleSkip}
         />

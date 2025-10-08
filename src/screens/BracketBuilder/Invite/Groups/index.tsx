@@ -48,7 +48,6 @@ const InviteGroups: React.FC<InviteProps> = ({
   playerIdLoading,
   isChanged,
   setIsChanged,
-  saveInvite,
   handleContinue,
   handleSkip,
 }) => {
@@ -93,11 +92,6 @@ const InviteGroups: React.FC<InviteProps> = ({
     setRerenderFlag(prev => !prev);
   };
 
-  useEffect(() => {
-    if (isChanged) {
-      saveInviteGroups();
-    }
-  }, [saveInvite]);
   const saveInviteGroups = () => {
     if (isChanged) {
       const params = {
@@ -217,9 +211,11 @@ const InviteGroups: React.FC<InviteProps> = ({
             style={[
               { height: rh(Spacing.large2), alignSelf: Alignment.center },
             ]}
-            title={Buttons.CONTINUE}
+            title={isDisabled ? Buttons.CONTINUE : Buttons.SAVE}
             role={ButtonRole.primary}
-            onPress={() => handleContinue()}
+            onPress={() => {
+              isDisabled ? handleContinue() : saveInviteGroups();
+            }}
             titleStyle={{ color: Color.white }}
           />
           <TouchableOpacity
