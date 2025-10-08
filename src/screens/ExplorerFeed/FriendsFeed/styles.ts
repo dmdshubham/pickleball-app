@@ -8,6 +8,7 @@ import {
   Percentages,
   Fonts,
   FontSizes,
+  Flex,
 } from '@constants/common';
 import { LightTheme, DarkTheme } from '@styles/theme/theme';
 
@@ -46,5 +47,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     flex: Dimension.xxxxSmall2,
     flexGrow: Dimension.xxxxSmall2,
   },
+  alignSelfStart: { alignSelf: Alignment.flex_start },
   marginLeft16: { marginLeft: Spacing.medium4 },
 });

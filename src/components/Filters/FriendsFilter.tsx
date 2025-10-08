@@ -264,26 +264,30 @@ const FriendsFilters = ({
             clearSelections={clearSelections}
           />
           <ScrollView style={styles.container}>
-            <View style={styles.bottomTexts}>
-              <Text
-                content={'Labels.onboarding.Step_Six_Set_Radius'}
-                style={styles.sectionBlockTitleText}
-              />
-              <Text
-                content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
-                style={styles.sectionBlockTitleText}
-              />
-            </View>
-            <View style={styles.sliderContainer}>
-              <Slider
-                min={SliderValues.MIN}
-                max={SliderValues.MAX}
-                sliderValue={sliderValue}
-                onValueChange={handleSliderChange}
-                initialValue={sliderValue}
-                step={SliderValues.STEP}
-              />
-            </View>
+            {type != 'findFriends' && (
+              <>
+                <View style={styles.bottomTexts}>
+                  <Text
+                    content={'Labels.onboarding.Step_Six_Set_Radius'}
+                    style={styles.sectionBlockTitleText}
+                  />
+                  <Text
+                    content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
+                    style={styles.sectionBlockTitleText}
+                  />
+                </View>
+                <View style={styles.sliderContainer}>
+                  <Slider
+                    min={SliderValues.MIN}
+                    max={SliderValues.MAX}
+                    sliderValue={sliderValue}
+                    onValueChange={handleSliderChange}
+                    initialValue={sliderValue}
+                    step={SliderValues.STEP}
+                  />
+                </View>
+              </>
+            )}
             <View style={styles.inputContainerStyle}>
               <AccordionSection
                 title={Labels.myAccount.gender}

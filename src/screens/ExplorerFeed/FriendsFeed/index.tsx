@@ -175,7 +175,7 @@ const FriendsFeed = () => {
   };
 
   const getFilterParams = () => {
-    let filterParam: SearchPlayerParams = { radius: sliderValue };
+    let filterParam: SearchPlayerParams = {};
 
     if (selectedGender?.length) {
       filterParam['gender'] = selectedGender[0];
@@ -230,7 +230,7 @@ const FriendsFeed = () => {
 
   const listViewContent = () => (
     <View style={styles.listView}>
-      <TouchableOpacity onPress={inviteManually}>
+      <TouchableOpacity onPress={inviteManually} style={styles.alignSelfStart}>
         <Text
           content="Labels.exploreScreen.inviteManually"
           fontFamily={Fonts.workSansMedium}
