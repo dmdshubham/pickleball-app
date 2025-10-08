@@ -336,4 +336,21 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       paddingBottom: Spacing.medium2,
     },
     mainView: { backgroundColor: Color.white, padding: Spacing.large3 },
+    LineContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      marginVertical: Spacing.medium1,
+    },
+    LineView: {
+      flex: Flex.flex1,
+      height: StyleSheet.hairlineWidth,
+      backgroundColor: theme.colors.scheduleSeparator,
+    },
+    LineText: {
+      marginHorizontal: Spacing.medium1,
+      color: theme.colors.dimGray,
+      fontFamily: Fonts.interRegular,
+      fontSize: FontSizes.fontSmall4,
+      lineHeight: Height.height20,
+    },
   });

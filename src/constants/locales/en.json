@@ -427,7 +427,7 @@
       "editCourtSchedule": "Edit court schedule",
       "confirmFriendRequestSend": "Are you sure you want to send friend request?",
       "inviteManually": "Invite manually",
-      "invitebyMail": "Invite someone by entering in their email.",
+      "invitebyMail": "Invite someone by entering in their email and/or phone",
       "inviteSent": "Invitation has been sent!"
     },
     "gameScreen": {
@@ -1105,7 +1105,6 @@
       "date": "Date",
       "time": "Time",
       "WaitingList": "Waiting List",
-      "setPrivateGame": "Set to private game",
       "StopAutomationPrior": "When to stop automation prior to start",
       "leaveBlankUnlimited": "Leave blank for unlimited",
       "maxPlayersOnList": "Max players on playing list",
@@ -1117,7 +1116,8 @@
       "customLocationDesc": "Want to enter a custom address or location name? You can enter a custom address or the name of your location such as “My House”.",
       "searchLocation": "Search a location",
       "customLocation": "Custom Location",
-      "SearchAndSelect": "Search and select"
+      "SearchAndSelect": "Search and select",
+      "gameType":"Game Type"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1331,7 +1331,8 @@
       "connectPlayers": "Connect Players",
       "connectPlayersWithPartners": "Connect Players with their Partners",
       "connectPlayerPartner": "Connect {{playerName}} partner",
-      "partnerWith": "Partner with"
+      "partnerWith": "Partner with",
+      "andNor": "and/or"
     },
     "toast": {
       "success": "Success",
