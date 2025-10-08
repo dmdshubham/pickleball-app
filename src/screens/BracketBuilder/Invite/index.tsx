@@ -12,6 +12,7 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Spacing,
   Timeout,
 } from '@constants/common';
 import { isiOS } from '@constants/platform';
@@ -25,7 +26,7 @@ import { RootState } from '@redux/store';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { rf } from '@utils/commonUtils';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, navigate, push, replace } from '@utils/navUtils';
 import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
 import {
@@ -38,11 +39,18 @@ import { createStyles } from './style';
 import QrCodeModal from './QrCodeModal';
 import TouchableOpacity from '@components/Touchable';
 import { Buttons, Labels } from '@constants/labels';
-import { GAME_INVITE_PLAYER } from '@constants/screens';
+import {
+  GAME_DETAILS,
+  GAME_INVITE_PLAYER,
+  HOME_FEED,
+  INVITE_SUCCESS,
+  SCRAMBLE_BASIC_INFO,
+} from '@constants/screens';
 import { getGetInvitedList } from './ManageInvites/hooks/getGetInvitedList';
 import { getGetGroupsList } from './ManageInvites/hooks/getGetGroupsList';
 import { resetData } from './reducers/inviteMembersSlice';
 import Header from '@components/Header';
+import { intiveTier1 } from '../GameTier/reducers/intiveTierSlice';
 
 const InviteFriendsGroupContact = () => {
   const { t } = useTranslation();
@@ -85,6 +93,7 @@ const InviteFriendsGroupContact = () => {
   const { totalCount: totalCountInvite } = getGetInvitedList();
   const { totalCount: totalCountGroups } = getGetGroupsList();
   const [totalSelectedCount, setTotalSelectedCount] = useState(0);
+  const [saveInvite, setSaveInvite] = useState(false);
 
   useEffect(() => {
     setTotalSelectedCount(totalCountInvite + totalCountGroups);
@@ -219,6 +228,44 @@ const InviteFriendsGroupContact = () => {
     dispatch(resetData());
   };
 
+  const handleContinue = () => {
+    if (route.params.isPrivet) {
+      goBack();
+    } else if (route.params.routeFrom === GAME_DETAILS) {
+      dispatch(intiveTier1(route?.params?.gameId));
+      goBack();
+    } else {
+      dispatch(intiveTier1(route?.params?.gameId));
+      push(INVITE_SUCCESS, {
+        gameId: route?.params?.gameId,
+        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
+          ? pickupGameData?.upcoming_game_days?.[0]?.uuid
+          : pickupGameData?.past_game_days?.[0]?.uuid,
+        categoryId: pickupGameData?.pickup_game?.category_id,
+        organizer: true,
+      });
+    }
+  };
+  const handleSkip = () => {
+    if (route.params.routeFrom === GAME_DETAILS) {
+      goBack();
+    } else if (route.params.isPrivet) {
+      replace(SCRAMBLE_BASIC_INFO, {
+        isEdit: true,
+        gameId: route?.params?.gameId,
+      });
+    } else {
+      push(INVITE_SUCCESS, {
+        gameId: route?.params?.gameId,
+        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
+          ? pickupGameData?.upcoming_game_days?.[0]?.uuid
+          : pickupGameData?.past_game_days?.[0]?.uuid,
+        categoryId: pickupGameData?.pickup_game?.category_id,
+        organizer: true,
+      });
+    }
+  };
+
   return (
     <View style={[globalStyles.flex1, globalStyles.marginBottom16]}>
       {inviteLoading && (
@@ -231,17 +278,32 @@ const InviteFriendsGroupContact = () => {
         <View style={styles.container}>
           <Header
             title="Buttons.BACK"
-            goBack={goBack}
+            goBack={() => {
+              route?.params?.fromCreateGame
+                ? replace(SCRAMBLE_BASIC_INFO, {
+                    isEdit: true,
+                    gameId: route?.params?.gameId,
+                  })
+                : route?.params?.fromHomeScreen
+                  ? navigate(HOME_FEED)
+                  : goBack();
+            }}
             rightElement={
-              <Text
-                style={styles.headerTitle}
-                numberOfLines={CountInt.count1}
-                content={ScreenTitle}
-              />
+              <Pressable onPress={() => setSaveInvite(!saveInvite)}>
+                <Text
+                  style={styles.addPlayerText}
+                  content={'Labels.brackets.saveSelected'}
+                />
+              </Pressable>
+              // <Text
+              //   style={styles.headerTitle}
+              //   numberOfLines={CountInt.count1}
+              //   content={ScreenTitle}
+              // />
             }
           />
           <View style={[styles.headingContainer, styles.rowWiseContainer]}>
-            <Text style={styles.headerTitle} content={heading} />
+            <Text style={styles.headerTitle} content={ScreenTitle} />
             <Pressable onPress={() => handleAddPlayer()}>
               <Text
                 style={styles.addPlayerText}
@@ -249,6 +311,10 @@ const InviteFriendsGroupContact = () => {
               />
             </Pressable>
           </View>
+          <Text
+            style={[styles.headerTitle, { marginLeft: Spacing.medium4 }]}
+            content={heading}
+          />
 
           <View style={styles.headerStyle}>
             <Chips
@@ -264,6 +330,9 @@ const InviteFriendsGroupContact = () => {
             gameId={gameId}
             gameDayId={gameDayId}
             tierId={tierId}
+            saveInvite={saveInvite}
+            handleContinue={handleContinue}
+            handleSkip={handleSkip}
           />
           <CommonAlertModal
             showBlurBackground
@@ -271,7 +340,7 @@ const InviteFriendsGroupContact = () => {
             filledButtonTitle={'Buttons.YES_ADD_MORE'}
             transparentButtonTitle={'Buttons.NO_IM_DONE'}
             setSheetVisible={setAlertModal}
-            content={'Labels.gameInvite.playersAdded successfully'}
+            content={'Labels.gameInvite.playersAddedsuccessfully'}
             onPressFilledButton={() => {
               closeModal();
             }}
@@ -296,7 +365,7 @@ const InviteFriendsGroupContact = () => {
             onPressTransparentButton={() => {
               closeModal();
               setTimeout(() => {
-                 goBack()
+                setSelectedTab(CountInt.count1);
               }, Timeout.timeout500);
             }}
             isCloseButton={true}
@@ -340,7 +409,6 @@ const InviteFriendsGroupContact = () => {
             <Text
               fontFamily={Fonts.sfProRegular}
               fontSize={rf(FontSizes.fontMedium1)}
-              // style={friendListStyles.joinedGameNameText}
               content={gameStartDate + ' ' + pickupGameData?.pickup_game.name}
             />
           </CommonAlertModal>

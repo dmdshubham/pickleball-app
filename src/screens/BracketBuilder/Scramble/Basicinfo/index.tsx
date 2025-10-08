@@ -95,6 +95,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as screen from '@constants/screens';
 import CustomLocation from './components/CustomLocation';
+import { getGetInvitedList } from '@screens/BracketBuilder/Invite/ManageInvites/hooks/getGetInvitedList';
 import ToggleTab from '@components/ToggleTab';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
@@ -365,7 +366,12 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         (selectedEndRepeatDate && selectedEndRepeatTime))
     );
   };
-
+const {
+    totalCount: totalCountInvite,
+    loadInvited,
+    clearInvitedData,
+    isLoading: isInviteLoading,
+  } = getGetInvitedList();
   const onClickNext = async (apiType: string) => {
     const hour = parseInt(selectedHour, CountInt.count10);
     const minute = parseInt(selectedMinute, CountInt.count10);
@@ -473,13 +479,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             isShowSuccessScreen: true,
           });
         } else {
-          replace(MANAGE_INVITES, {
-            initialTab: INVITE_FRIENDS_TAB,
-            heading: '',
-            tierId: CountInt.count1,
-            isPrivet: isPrivet,
-            gameId: response?.data?.results?.pickup_game?.uuid,
-          });
+           replace(screen.BRACKET_INVITE_PLAYERS, {
+                initialTab:
+                  totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
+                tierId: CountInt.count1,
+                gameId:  response?.data?.results?.pickup_game?.uuid,
+                fromCreateGame: true
+              });
+        
         }
       }
     } else {

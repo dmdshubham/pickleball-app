@@ -1,6 +1,7 @@
 import {
   Alignment,
   BorderRadius,
+  Color,
   Dimension,
   FlexDirection,
   Fonts,
@@ -54,8 +55,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       lineHeight: Height.height24,
     },
     headerTitle: {
-      fontFamily: Fonts.workSansMedium,
-      fontWeight: FontWeight.semiBold,
+      fontFamily: Fonts.workSansSemiBold,
       fontSize: FontSizes.fontMedium3,
       color: theme.colors.text,
       lineHeight: Height.height24,
@@ -143,5 +143,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontFamily: Fonts.workSansSemiBold,
       fontSize: FontSizes.fontMedium3,
       lineHeight: Spacing.large3,
+    },
+    skipButton: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+      color: theme.colors.primary,
     },
   });
