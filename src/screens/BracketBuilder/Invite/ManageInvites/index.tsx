@@ -150,6 +150,7 @@ const ManageInvites = () => {
       heading: heading,
       tierId: tierId,
       gameId: route?.params?.gameId,
+      isPrivet: true
     });
   };
 
