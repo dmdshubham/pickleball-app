@@ -25,7 +25,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
   userId,
   gameId,
   gameDayId,
-  tierId,
+  tierId = CountInt.count1,
   saveInvite,
   handleContinue,
   handleSkip,
@@ -110,6 +110,8 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           playerIdLoading={loading}
           handleContinue={handleContinue}
           handleSkip={handleSkip}
+          isChanged={isChanged}
+          setIsChanged={setIsChanged}
         />
       );
     case String(CountInt.count4):

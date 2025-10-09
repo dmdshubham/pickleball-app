@@ -13,14 +13,14 @@ export const useEditPickupGameDetails = () => {
     (state: RootState) => state.reducer.editPickupGameDetails,
   );
 
-  const editPickupGame = (
+  const editPickupGame = async (
     params: NewPickupGameDetailsTypes,
     gameId: string,
   ) => {
-    dispatch(
+    return await dispatch(
       editPickupGameDetails({
-        params: params,
-        gameId: gameId,
+        params,
+        gameId,
       }),
     );
   };
