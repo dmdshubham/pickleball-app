@@ -176,8 +176,8 @@ const BracketPools = ({
 
   // After get score format list need to show in dropdown
   useEffect(() => {
-    if (scoreFormat.length > Length.length0) {
-      const transformedScoreFormats = scoreFormat.map(
+    if (scoreFormat?.length > Length.length0) {
+      const transformedScoreFormats = scoreFormat?.map(
         ({ shorthand, score_format_id }) => ({
           label: shorthand,
           value: parseInt(score_format_id),
@@ -347,14 +347,14 @@ const BracketPools = ({
   // When Pool Data fetch from API. Then need to modify data for show in UI
   useEffect(() => {
     if (allPoolGameDayData) {
-      const newPoolsListOrder = allPoolGameDayData?.data.map(pool => ({
+      const newPoolsListOrder = allPoolGameDayData?.data?.map(pool => ({
         poolId: pool.uuid,
         title: pool.title,
         scoreFormatId: pool.score_format_id,
       }));
 
       setPoolsListOrder(newPoolsListOrder);
-      const apiUserData = allPoolGameDayData?.data.flatMap(pool =>
+      const apiUserData = allPoolGameDayData?.data?.flatMap(pool =>
         pool?.system_teams?.system_teams?.map(team => ({
           id: team.player_one_uuid,
           name: team.player_one_first_name,
@@ -364,6 +364,11 @@ const BracketPools = ({
           pool: pool.title,
           poolId: pool.uuid,
           teamId: team.uuid,
+          formatId: pool.format_id,
+          players: [
+            { first_name: team.player_one_first_name, last_name: team.player_one_last_name, profile_image: team.player_one_profile_image },
+            { first_name: team.player_two_first_name, last_name: team.player_two_last_name, profile_image: team.player_two_profile_image },
+          ]
         })),
       );
       setDefaultUserData(apiUserData);
