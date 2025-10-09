@@ -94,9 +94,11 @@ const GameDayDetails = () => {
 
   const findInitialScrollIndex = () => {
     const today = moment();
-    for (let i = CountInt.count0; i < sectionData.length; i++) {
-      if (sectionData[i].data.length > CountInt.count0) {
-        const sectionDate = moment(sectionData[i]?.data[CountInt.count0]?.start_time);
+    for (let i = CountInt.count0; i < sectionData?.length; i++) {
+      if (sectionData[i]?.data?.length > CountInt.count0) {
+        const sectionDate = moment(
+          sectionData[i]?.data[CountInt.count0]?.start_time,
+        );
         if (sectionDate.isSameOrAfter(today, CalendarGameType.MONTH)) {
           return i;
         }
@@ -110,16 +112,19 @@ const GameDayDetails = () => {
 
   useEffect(() => {
     if (sectionData?.length > CountInt.count0) {
-      setTimeout(() => {
-        if (sectionListRef.current) {
-          sectionListRef.current.scrollToLocation({
+      const timeout = setTimeout(() => {
+        try {
+          sectionListRef.current?.scrollToLocation({
             sectionIndex: initialScrollIndex,
-            itemIndex: CountInt.count0, // 0
+            itemIndex: CountInt.count0,
             animated: false,
             viewPosition: CountInt.count0,
           });
+        } catch (error) {
+          console.warn('Scroll failed:', error);
         }
       }, Timeout.timeout1Sec);
+      return () => clearTimeout(timeout);
     }
   }, [sectionData, initialScrollIndex]);
 
