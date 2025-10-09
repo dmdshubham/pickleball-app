@@ -1,24 +1,24 @@
 import React, { FunctionComponent } from 'react';
 import LottieView from 'lottie-react-native';
-import { Color, windowHeight, windowWidth } from '@constants/common';
-
+import { View } from 'react-native';
+import styles from './styles';
+import PoweredByPickleball from './FooterView';
 interface Props {
   onFinish: (param: boolean) => void;
 }
 
 const SplashScreen: FunctionComponent<Props> = ({ onFinish }) => {
   return (
-    <LottieView
-      source={require('@assets/animated/gamemaker-lottie.json')}
-      style={{
-        width: windowWidth,
-        height: windowHeight,
-        backgroundColor: Color.white,
-      }}
-      autoPlay
-      loop={false}
-      onAnimationFinish={() => onFinish(true)}
-    />
+    <View style={styles.container}>
+      <LottieView
+        source={require('@assets/animated/gamemaker-lottie.json')}
+        style={styles.animatedViewStyle}
+        autoPlay
+        loop={false}
+        onAnimationFinish={() => onFinish(true)}
+      />
+      <PoweredByPickleball />
+    </View>
   );
 };
 

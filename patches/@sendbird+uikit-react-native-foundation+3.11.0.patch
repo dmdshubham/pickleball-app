@@ -1,0 +1,24 @@
+diff --git a/node_modules/@sendbird/uikit-react-native-foundation/src/ui/Toast/index.tsx b/node_modules/@sendbird/uikit-react-native-foundation/src/ui/Toast/index.tsx
+index c9d3490..ae813ee 100644
+--- a/node_modules/@sendbird/uikit-react-native-foundation/src/ui/Toast/index.tsx
++++ b/node_modules/@sendbird/uikit-react-native-foundation/src/ui/Toast/index.tsx
+@@ -56,14 +56,17 @@ const Toast = ({ visible, type, children, top, bottom }: Props) => {
+   }, [visible]);
+ 
+   return (
+-    <Animated.View pointerEvents={'none'} style={[styles.toast, { opacity, top, bottom, backgroundColor }]}>
++     <>
++    {type !== 'error' &&
++        <Animated.View pointerEvents={'none'} style={[styles.toast, { opacity, top, bottom, backgroundColor }]}>
+       {type !== 'normal' && (
+         <Icon icon={type === 'success' ? 'done' : 'error'} color={color} containerStyle={styles.icon} />
+       )}
+       <Text color={colors.onBackgroundReverse01} body3 numberOfLines={2} style={styles.text}>
+         {children}
+       </Text>
+-    </Animated.View>
++    </Animated.View>}
++    </>
+   );
+ };
+ 

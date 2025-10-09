@@ -39,6 +39,7 @@ const API_ERROR_RESPONSE = {
 
 const API_RESPONSE = {
   INCORRECT_USERNAME_PASSWORD: 'incorrect username or password',
+  ERROR_404: '404 Not Found',
 };
 
 export { API_RESPONSE, API_ERROR_RESPONSE };

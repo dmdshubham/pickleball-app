@@ -27,6 +27,7 @@ import { convertSeconds } from '@utils/commonUtils';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { intiveTier1 } from './reducers/intiveTierSlice';
+import { getGetInvitedList } from '../Invite/ManageInvites/hooks/getGetInvitedList';
 
 const GameTier = ({ route }) => {
   const { theme } = useTheme();
@@ -50,17 +51,36 @@ const GameTier = ({ route }) => {
     const params = { gameId: route?.params?.gameId };
     dispatch(getTierList(params));
   }, [isFocused]);
-
-  const handleManageInvites = (tierNumber: string) => {
-    push(screens.MANAGE_INVITES, {
-      initialTab: screens.INVITE_FRIENDS_TAB,
-      heading: t('Labels.brackets.tierNumber', {
-        tierNumber: tierNumber,
-      }),
-      tierId: tierNumber,
-      isPrivet: true, // Only come to this screen from private game
-      gameId: route?.params?.gameId,
-    });
+  const { invitedList, page, onEndReached, loadInvited, isLoading } =
+    getGetInvitedList();
+  const handleManageInvites = (
+    tierNumber: string,
+    numOfMembers,
+    numOfGroups,
+  ) => {
+    if (numOfMembers || numOfGroups) {
+      push(screens.MANAGE_INVITES, {
+        initialTab: screens.INVITE_FRIENDS_TAB,
+        heading: t('Labels.brackets.tierNumber', {
+          tierNumber: tierNumber,
+        }),
+        tierId: tierNumber,
+        isPrivet: true, // Only come to this screen from private game
+        gameId: route?.params?.gameId,
+        routeFrom: 'gameTier',
+      });
+    } else {
+      push(screens.BRACKET_INVITE_PLAYERS, {
+        initialTab: CountInt.count3,
+        heading: t('Labels.brackets.tierNumber', {
+          tierNumber: tierNumber,
+        }),
+        isPrivet: true,
+        tierId: tierNumber,
+        gameId: route?.params?.gameId,
+        routeFrom: 'gameTier',
+      });
+    }
   };
   const handleInviteTime = (item: string) => {
     push(screens.GAME_TIER_EDIT, {
@@ -140,7 +160,11 @@ const GameTier = ({ route }) => {
                   <TierInviteCard
                     tierNumber={item?.tier_id}
                     onPressManageInvites={() =>
-                      handleManageInvites(item?.tier_id)
+                      handleManageInvites(
+                        item?.tier_id,
+                        item?.num_of_members,
+                        item?.num_of_groups,
+                      )
                     }
                     onPressInviteTime={() => handleInviteTime(item?.tier_id)}
                     isMultipleButtons={false}

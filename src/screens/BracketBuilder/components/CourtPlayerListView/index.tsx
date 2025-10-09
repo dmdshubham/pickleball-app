@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
-import { Color } from '@constants/common';
+import { Color, CountInt } from '@constants/common';
 import Text from '@components/Text';
 import { createCourtPlayerListStyles } from './styles';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
@@ -34,19 +34,31 @@ const CourtPlayerListView = ({
             <PlayerDragIcon />
           </TouchableOpacity>
         )}
-        {item?.players ? (
-          <View>
-            {item?.players?.map(i => {
-              return (
-                <View style={styles.playerNameContainer}>
-                  <Image
-                    source={CHAT_USER_DEFAULT_PIC}
-                    style={styles.profileImageView}
-                  />
-                  <Text style={styles.playerNumText} content={i.name} />
-                </View>
-              );
-            })}
+        {item?.formatId == CountInt.count1 ? (
+          <View style={styles.rowFlex}>
+            <Text style={styles.playerCount} content={String(item.number)} />
+            <View>
+              {item?.players?.map((i, index) => {
+                return (
+                  <View style={[styles.playerNameContainer, index == CountInt.count1 && { marginTop: CountInt.countMinus3 }]}>
+                    <Image
+                      source={
+                        item?.profile_image
+                          ? { uri: i?.profile_image }
+                          : CHAT_USER_DEFAULT_PIC
+                      }
+                      style={styles.profileImageView}
+                    />
+                    <Text
+                      style={styles.playerNumText}
+                      numberOfLines={CountInt.count1}
+                      content={i.first_name}
+                      additionalText={i.last_name}
+                    />
+                  </View>
+                );
+              })}
+            </View>
           </View>
         ) : (
           <>
@@ -60,7 +72,8 @@ const CourtPlayerListView = ({
               style={styles.profileImageView}
             />
             <Text
-              style={[styles.playerNumText, { width: 185 }]}
+              style={[styles.playerNumText]}
+              numberOfLines={CountInt.count1}
               content={item?.firstName + ' ' + item?.lastName}
             />
           </>

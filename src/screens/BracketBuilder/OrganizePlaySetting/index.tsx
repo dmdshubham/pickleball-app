@@ -102,10 +102,17 @@ const OrganizePlaySetting = ({ }) => {
       setSelectedScoreFormat(String(activeGameDayData?.ScoreFormatID))
       setBracketType(activeGameDayData?.player_group_id == CountInt.count3 ? CountInt.count999 : activeGameDayData?.FormatID == CountInt.count1 ? CountInt.count7 : activeGameDayData?.FormatID)
       setAllowToEditScore(activeGameDayData?.allow_players_to_enter_score)
-      setCountRating(activeGameDayData?.CountInDuprRatings)
       setSelectedPartnerOption(activeGameDayData?.FormatID == CountInt.count1 ? BracketBuilderEnum.SAME_PARTNER : BracketBuilderEnum.CHANGE_PARTNER)
     }
   }, [isEdit, activeGameDayData])
+
+  useEffect(() => {
+    if (bracketFormat == CountInt.count4 || activeGameDayData?.CountInDuprRatings) {
+      setCountRating(true)
+    } else {
+      setCountRating(false)
+    }
+  }, [bracketFormat, activeGameDayData])
 
   const _handleSingleGameDayDetails = useCallback(
     (game_day_id: string, game_id: string) => {

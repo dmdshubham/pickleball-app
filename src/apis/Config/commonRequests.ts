@@ -48,6 +48,8 @@ const handleRequest = async (
     let response;
     if (requestMethod(request) === RequestMethodsEnum.GET) {
       response = await request(url, { headers });
+    } else if (requestMethod(request) === RequestMethodsEnum.DELETE) {
+      response = await request(url, { data, headers });
     } else {
       response = await request(url, data, { headers });
     }
@@ -64,6 +66,8 @@ const handleRequest = async (
     count += CountInt.count1;
     if (error?.response?.data?.date_removed) {
       DeletedAccountDate.date_removed = error?.response?.data?.date_removed;
+    } else if(error?.response?.data?.error.includes(API_RESPONSE.ERROR_404)){
+      return { data: null } as AxiosResponse<any, any>;
     } else if (apiError === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
       count === CountInt.count1
         ? ShowGlobalToast(
@@ -169,8 +173,12 @@ export const patchData = (
   return handleRequest(client.patch, url, data, headers);
 };
 
-export const deleteData = (url: string, headers?: Record<string, string>) => {
-  return handleRequest(client.delete, url, undefined, headers);
+export const deleteData = (
+  url: string,
+  headers?: Record<string, string>,
+  data?: any,
+) => {
+  return handleRequest(client.delete, url, data, headers);
 };
 export const putData = (
   url: string,

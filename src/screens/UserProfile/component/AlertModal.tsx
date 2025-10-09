@@ -2,7 +2,7 @@ import React from 'react';
 import { View, TouchableWithoutFeedback } from 'react-native';
 import { createStyles } from './styles';
 import Text from '@components/Text';
-import { ButtonRole, Color, Percentages } from '@constants/common';
+import { ButtonRole, Percentages } from '@constants/common';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import { useTranslation } from 'react-i18next';
@@ -25,12 +25,13 @@ const AlertModal = ({
   isCancel = true,
   btnTitle = Buttons.SUBMIT,
   btnStyle = {},
+  isPrimaryBtn = true,
   onPressBtn = () => {},
 }: AlertModalProps) => {
   const { t } = useTranslation();
   const handleOnPress = () => {
     alertFor === 'Buttons.YES'
-      ? followUser()
+      ? followUser && followUser()
       : alertFor === t('Labels.contacts.block') ||
           alertFor === t('Labels.contacts.unBlock')
         ? blockUser()
@@ -93,7 +94,9 @@ const AlertModal = ({
                     width={Percentages.percent45}
                     color={theme.colors.background}
                     title={btnTitle}
-                    role={ButtonRole.primary}
+                    role={
+                      isPrimaryBtn ? ButtonRole.primary : ButtonRole.default
+                    }
                     style={btnStyle}
                   />
                 )}

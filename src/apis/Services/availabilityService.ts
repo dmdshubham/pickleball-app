@@ -1,4 +1,4 @@
-import { deleteData, getData, postData } from '@apis/Config/commonRequests';
+import { getData, postData } from '@apis/Config/commonRequests';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 import { SaveAvailabilityProps } from '@screens/ProfileAvailability/types';
 

@@ -1,12 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  FlatList,
-  Image,
-  Keyboard,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { FlatList, Keyboard, TouchableOpacity, View } from 'react-native';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
@@ -14,18 +7,15 @@ import {
   ButtonRole,
   Color,
   CountInt,
-  Dimension,
   ExpireLinkInTwoDays,
   Fonts,
   FontSizes,
-  Length,
-  Opacity,
   Percentages,
   Spacing,
   TimeInSeconds,
   Timeout,
   ToastEnumType,
-  Durations,
+  Alignment,
 } from '@constants/common';
 import PaginationFooter from '@components/PaginationFooter';
 import { Status } from '@enums/ENUM';
@@ -35,7 +25,6 @@ import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { t } from 'i18next';
-import { FontWeight } from '@constants/common';
 import { createStyles } from './styles';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
 import { useDispatch, useSelector } from 'react-redux';
@@ -57,7 +46,6 @@ import ManualInviteGameModal from '../ManualInviteGameModal';
 import { clearShareUrl } from '@redux/reducers/tinyUrlSlice';
 import { InviteProps } from '../types';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import RNCheckBox from '@components/Checkbox';
 import PickleballUser from '../components/PickleballUser';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
@@ -65,7 +53,8 @@ import { inviteMembers } from '../reducers/inviteMembersSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import InviteSearchBar from '../components/InviteSearchBar';
 import { RootState } from '@redux/store';
-
+import globalStyles from '@styles/globalStyles';
+import { createStyles as mainStyles } from '../style';
 const InvitePlayers: React.FC<InviteProps> = ({
   userId,
   gameId,
@@ -75,6 +64,8 @@ const InvitePlayers: React.FC<InviteProps> = ({
   playerIdLoading,
   isChanged,
   setIsChanged,
+  handleContinue,
+  handleSkip,
 }) => {
   const isFocused = useIsFocused();
   const { getPickupGameData } = useGetPickupGameDetails();
@@ -91,7 +82,6 @@ const InvitePlayers: React.FC<InviteProps> = ({
   const friendListStyles = createStyles(theme);
   const [selectedPlayers, setSelectedPlayers] = useState<string[]>([]);
   const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
-
   useEffect(() => {
     if (gameId) {
       getPickupGameData(gameId);
@@ -109,6 +99,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
     );
     setRerenderFlag(prev => !prev);
   };
+  const outerStyle = mainStyles(theme);
 
   useEffect(() => {
     if (gameInviteData === Status.SUCCESS && invitedFriendData?.uuid) {
@@ -415,16 +406,21 @@ const InvitePlayers: React.FC<InviteProps> = ({
       <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
-          title={Buttons.SAVE}
-          style={[
-            { height: rh(Spacing.large2) },
-            isDisabled && { opacity: Opacity.opacity5 },
-          ]}
+          title={isDisabled ? Buttons.CONTINUE : Buttons.SAVE}
+          style={[{ height: rh(Spacing.large2) }]}
           role={ButtonRole.primary}
-          onPress={() => saveInvitePlayer()}
-          disabled={isDisabled}
+          onPress={() => (isDisabled ? handleContinue() : saveInvitePlayer())}
           titleStyle={friendListStyles.textColor}
         />
+
+        <TouchableOpacity
+          onPress={() => handleSkip()}
+          style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
+          <Text
+            content={'Labels.contacts.skip'}
+            style={outerStyle.skipButton}
+          />
+        </TouchableOpacity>
       </View>
     </CommonSafeAreaView>
   );

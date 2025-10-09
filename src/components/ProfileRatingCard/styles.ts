@@ -88,4 +88,24 @@ export const styles = StyleSheet.create({
     width: Dimension.xxLarge4,
     marginLeft: Spacing.small4,
   },
+  partnerWithText: {
+    marginLeft: Spacing.small2,
+    color: Color.iris,
+  },
+  partnerWithWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    marginBottom: Spacing.medium1,
+  },
+  partnerDownRightWrapperStyle: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginLeft: Spacing.medium2,
+    marginTop: Spacing.small2,
+  },
+  partnerPlayerNameStyle: {
+    marginLeft: Spacing.small2,
+    width: Percentages.percent90,
+  },
 });

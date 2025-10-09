@@ -130,7 +130,11 @@
     "YES_ADD_MORE": "Yes, add more",
     "GET_UPDATE_NOW": "Get Update Now",
     "NOT_NOW": "Not now",
-    "Rest_Now": "Rest now"
+    "Rest_Now": "Rest now",
+    "CONNECT_PARTNERS": "Connect Partners",
+    "CONNECT": "Connect",
+    "SEPARATE": "Separate",
+    "MOVE": "Move"
   },
 
   "Placeholders": {
@@ -206,7 +210,7 @@
       "createNewGame": "Create a new game",
       "connectWithFriends": "Connect with friends",
       "getReadyForMatch": "Get ready for a pickleball match 🎉",
-      "funWithFriends":"It’s always more fun with friends 👫 ",
+      "funWithFriends": "It’s always more fun with friends 👫 ",
       "allowAccessToContacts": "Grant access to your contacts to see your contacts.",
       "noPlayersOptedYet": "No players have opted in to play yet.",
       "noPlayersOptedInMessage": "No players have opted in to play yet. You can invite or update their status.",
@@ -423,7 +427,7 @@
       "editCourtSchedule": "Edit court schedule",
       "confirmFriendRequestSend": "Are you sure you want to send friend request?",
       "inviteManually": "Invite manually",
-      "invitebyMail": "Invite someone by entering in their email.",
+      "invitebyMail": "Invite someone by entering in their email and/or phone",
       "inviteSent": "Invitation has been sent!"
     },
     "gameScreen": {
@@ -843,7 +847,7 @@
       "noCourtsMode": "No clubs or courts found within {{miles}} miles and based on your other filters.",
       "noGamesMode": "No games found within {{miles}} miles and based on your other filters.",
       "noPlayersMode": "No players available for a game right now within {{miles}} miles and based on your other filters.",
-      "findNewFriends": "No players available near by within {{miles}} miles and based on your other filters.",
+      "findNewFriends": "No players available based on your filters.",
       "changeFilters": "Click here to change filters"
     },
     "exploreCourtScreen": {
@@ -1101,7 +1105,6 @@
       "date": "Date",
       "time": "Time",
       "WaitingList": "Waiting List",
-      "setPrivateGame": "Set to private game",
       "StopAutomationPrior": "When to stop automation prior to start",
       "leaveBlankUnlimited": "Leave blank for unlimited",
       "maxPlayersOnList": "Max players on playing list",
@@ -1113,7 +1116,8 @@
       "customLocationDesc": "Want to enter a custom address or location name? You can enter a custom address or the name of your location such as “My House”.",
       "searchLocation": "Search a location",
       "customLocation": "Custom Location",
-      "SearchAndSelect":"Search and select"
+      "SearchAndSelect": "Search and select",
+      "gameType": "Game Type"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1285,6 +1289,7 @@
       "PhoneContact": "Phone Contact",
       "ManualInvite": "Manual Invite",
       "invitePlayerManually": "Invite Manually",
+      "saveSelected": "Save selected",
       "noPlayersFound": "No Invited Players for this Tier yet.",
       "playerList": "Player list",
       "createOrganizedPlay": "Create Organized Play",
@@ -1322,8 +1327,13 @@
       "done": "Done",
       "noLocationEntered": "No location entered",
       "partnerOptions": "Partner Options",
-      "changePartners":"Change partners every match",
-      "samePartner":"Stay with the same partner every match"
+      "changePartners": "Change partners every match",
+      "samePartner": "Stay with the same partner every match",
+      "connectPlayers": "Connect Players",
+      "connectPlayersWithPartners": "Connect Players with their Partners",
+      "connectPlayerPartner": "Connect {{playerName}} partner",
+      "partnerWith": "Partner with",
+      "andNor": "and/or"
     },
     "toast": {
       "success": "Success",
@@ -1525,7 +1535,9 @@
     "failedToCompleteRecordGame": "Failed to complete record game match",
     "gameIsNotOrganized": "The organizer has not created matches yet.",
     "invalidQrScan": "This is not a valid Game Maker QR code. Please scan a valid one.",
-    "validMaxPlayer": "Please select a valid max player"
+    "validMaxPlayer": "Please select a valid max player",
+    "changePartner": "Change Partner",
+    "changePartnerDescription": "{{selectedPlayerOne}} is a Partner with {{selectedPlayerTwo}}. Do you want to move {{selectedPlayerOne}} to {{connectPlayerOne}}"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

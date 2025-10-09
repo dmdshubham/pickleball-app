@@ -1,21 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  FlatList,
-  Keyboard,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { FlatList, Keyboard, TouchableOpacity, View } from 'react-native';
 
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import {
+  Alignment,
   ButtonRole,
-  Color,
   CountInt,
-  Dimension,
-  Length,
-  Opacity,
   Percentages,
   PointValue,
   Spacing,
@@ -56,7 +47,9 @@ import { Buttons } from '@constants/labels';
 import { inviteMembers } from '../reducers/inviteMembersSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import InviteSearchBar from '../components/InviteSearchBar';
-
+import { createStyles as mainStyles } from '../style';
+import globalStyles from '@styles/globalStyles';
+import Text from '@components/Text';
 const InviteFriends: React.FC<InviteProps> = ({
   gameId,
   gameDayId,
@@ -65,6 +58,8 @@ const InviteFriends: React.FC<InviteProps> = ({
   playerIdLoading,
   isChanged,
   setIsChanged,
+  handleContinue,
+  handleSkip,
 }) => {
   const { getPickupGameData } = useGetPickupGameDetails();
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
@@ -133,6 +128,7 @@ const InviteFriends: React.FC<InviteProps> = ({
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
 
   const onEndReachedCalledDuringMomentum = useRef(false);
+  const outerStyle = mainStyles(theme);
 
   const {
     pickleballUserData,
@@ -309,16 +305,23 @@ const InviteFriends: React.FC<InviteProps> = ({
       <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
-          title={Buttons.SAVE}
-          style={[
-            { height: rh(Spacing.large2) },
-            isDisabled && { opacity: Opacity.opacity5 },
-          ]}
+          title={isDisabled ? Buttons.CONTINUE : Buttons.SAVE}
+          style={[{ height: rh(Spacing.large2) }]}
           role={ButtonRole.primary}
-          onPress={() => saveInvitePlayer()}
-          disabled={isDisabled}
+          onPress={() => {
+            isDisabled ? handleContinue() : saveInvitePlayer();
+          }}
           titleStyle={friendListStyles.textColor}
         />
+
+        <TouchableOpacity
+          onPress={() => handleSkip()}
+          style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
+          <Text
+            content={'Labels.contacts.skip'}
+            style={outerStyle.skipButton}
+          />
+        </TouchableOpacity>
       </View>
     </CommonSafeAreaView>
   );

@@ -16,10 +16,12 @@ import { USER_PROFILE_OTHER } from '@constants/screens';
 import { push } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
 import {
+  BorderRadius,
   Color,
   CountInt,
   Fonts,
   FontSizes,
+  Height,
   PointValue,
   TimeInSeconds,
   ToastEnumType,
@@ -40,6 +42,7 @@ import LocationDeniedView from '@components/LocationDeniedView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import EmptyCourt from '@components/EmptyCourt';
 import { t } from 'i18next';
+import { ManualInviteApiProps } from '@screens/UserProfile/types';
 
 const FriendsFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -65,6 +68,7 @@ const FriendsFeed = () => {
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
   });
+  const [isInviteManually, setIsInviteManually] = useState(false);
   const { sliderValue, ageRange, ratingRange, selectedGender } =
     useFindFriendsFilters();
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
@@ -86,9 +90,7 @@ const FriendsFeed = () => {
   const noFriends = () => {
     return (
       <EmptyCourt
-        title={t('Labels.addCourt.findNewFriends', {
-          miles: sliderValue,
-        })}
+        title={t('Labels.addCourt.findNewFriends')}
         noCourtsMode={true}
         onChangeFilters={() => setIsVisiblePlayerFilter(true)}
       />
@@ -97,12 +99,7 @@ const FriendsFeed = () => {
 
   useEffect(() => {
     if (manualInviteData?.success) {
-      ShowGlobalToast(
-        'Labels.exploreScreen.inviteSent',
-        ToastEnumType.success,
-        TimeInSeconds.TIME_1000,
-        ToastEnumType.modal,
-      );
+      setIsInviteManually(true);
     }
 
     clearManualInviteStateData();
@@ -175,7 +172,7 @@ const FriendsFeed = () => {
   };
 
   const getFilterParams = () => {
-    let filterParam: SearchPlayerParams = { radius: sliderValue };
+    let filterParam: SearchPlayerParams = {};
 
     if (selectedGender?.length) {
       filterParam['gender'] = selectedGender[0];
@@ -230,7 +227,7 @@ const FriendsFeed = () => {
 
   const listViewContent = () => (
     <View style={styles.listView}>
-      <TouchableOpacity onPress={inviteManually}>
+      <TouchableOpacity onPress={inviteManually} style={styles.alignSelfStart}>
         <Text
           content="Labels.exploreScreen.inviteManually"
           fontFamily={Fonts.workSansMedium}
@@ -310,10 +307,7 @@ const FriendsFeed = () => {
     }
   };
 
-  const manualInvite = (email: string) => {
-    const params = {
-      email: email,
-    };
+  const manualInvite = (params: ManualInviteApiProps) => {
     handleManualInvite(params);
   };
 
@@ -360,14 +354,34 @@ const FriendsFeed = () => {
         manualInvite={manualInvite}
       />
       <AlertModal
-        isSheetVisible={isShowConfirmation}
-        setSheetVisible={() => setIsShowConfirmation(false)}
-        title={'Labels.exploreScreen.confirmFriendRequestSend'}
-        alertFor={'Buttons.YES'}
+        isSheetVisible={isShowConfirmation || isInviteManually}
+        setSheetVisible={() => {
+          setIsShowConfirmation(false);
+          setIsInviteManually(false);
+        }}
+        title={
+          isInviteManually
+            ? 'Labels.exploreScreen.inviteSent'
+            : 'Labels.exploreScreen.confirmFriendRequestSend'
+        }
+        alertFor={isInviteManually ? 'Buttons.CLOSE' : 'Buttons.YES'}
+        btnTitle={isInviteManually ? 'Buttons.CLOSE' : 'Buttons.SUBMIT'}
+        onPressBtn={() => {
+          setIsShowConfirmation(false);
+          setIsInviteManually(false);
+        }}
+        titleStyle={isInviteManually ? styles.btnTitleStyle : {}}
+        btnStyle={isInviteManually ? styles.btnContainer : {}}
+        isPrimaryBtn={!isInviteManually}
         followUser={() => {
           setIsShowConfirmation(false);
-          onFollow(selectedItem?.userId);
+          if (!isInviteManually) {
+            onFollow(selectedItem?.userId);
+          }
+          setIsInviteManually(false);
         }}
+        blockUser={() => {}}
+        isCancel={!isInviteManually}
       />
     </View>
   );
