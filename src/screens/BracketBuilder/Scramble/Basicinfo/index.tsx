@@ -217,19 +217,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
     if (editGameResponse) {
       resetEditGameDetail();
       // goBack();
-      navigate(GAME_DETAILS, {
-        gameId: gameId,
-        isOrganizer:
-          editGameResponse?.results.organizer?.organizer_uuid ===
-          userData?.uuid,
-        gameDayId: editGameResponse?.results?.upcoming_game_days?.[
-          CountInt.count0
-        ]?.uuid
-          ? editGameResponse?.results?.upcoming_game_days?.[CountInt.count0]
-            ?.uuid
-          : editGameResponse?.results?.past_game_days?.[CountInt.count0]?.uuid,
-        categoryId: editGameResponse?.results?.pickup_game?.category_id,
-      });
+
     }
   }, [editGameResponse]);
 
@@ -569,10 +557,29 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           : CountInt.countMinus1;
       }
 
-      editPickupGame(
+      const response = await editPickupGame(
         isChangeDateTime ? editGameData : editNoChangeGameData,
         gameId,
       );
+      if (response) {
+        if (routeFromName === GAME_DETAILS) {
+          navigate(GAME_DETAILS, {
+            gameId: gameId,
+            isOrganizer:
+              editGameResponse?.results.organizer?.organizer_uuid ===
+              userData?.uuid,
+            gameDayId: editGameResponse?.results?.upcoming_game_days?.[
+              CountInt.count0
+            ]?.uuid
+              ? editGameResponse?.results?.upcoming_game_days?.[CountInt.count0]
+                ?.uuid
+              : editGameResponse?.results?.past_game_days?.[CountInt.count0]?.uuid,
+            categoryId: editGameResponse?.results?.pickup_game?.category_id,
+          });
+        } else {
+          goBack();
+        }
+      }
     }
   };
 
