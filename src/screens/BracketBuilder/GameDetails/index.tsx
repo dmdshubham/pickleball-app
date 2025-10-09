@@ -93,7 +93,6 @@ import {
 } from './components/InviteComponent';
 import { t } from 'i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import PluCircleIcon from '@assets/images/plusCircleIcon';
 import AdView from '@components/AdView';
 import AbsoluteOptions from '../components/AbsoluteOptions';
 import {
@@ -274,7 +273,6 @@ const GameDetails = () => {
     },
     [dispatch, selectedPlayerListTab],
   );
-
   const _handleGamePlayerCount = useCallback(
     (game_day_id: string) => {
       dispatch(fetchPickupGamePlayerCount(game_day_id))
@@ -287,7 +285,6 @@ const GameDetails = () => {
     },
     [dispatch],
   );
-
   const _handlePickupGameInfo = useCallback(
     (game_id: string, isLoading: boolean) => {
       setGameInfoLoading(isLoading);
@@ -304,7 +301,6 @@ const GameDetails = () => {
     },
     [dispatch, pickupGameDetails],
   );
-
   const _handleGamePlayerList = useCallback(
     (game_day_id: string, tab_status: string, offset: number) => {
       setPlayerListLoading(true);
@@ -566,7 +562,6 @@ const GameDetails = () => {
       });
     }
   };
-
   const _handleDeleteGame = () => {
     if (currentGameDay?.PickupGameUUID) {
       setIsLoading(true);
@@ -643,7 +638,6 @@ const GameDetails = () => {
 
     return null;
   };
-
   const onRefresh = useCallback(() => {
     setRefreshing(true);
     setSelectedPlayerListTab(updateStatusApiEnum.playing);
@@ -652,7 +646,6 @@ const GameDetails = () => {
       _handleSingleGameDayDetails(currentGameDay?.UUID, gameId, true);
     }, Timeout.timeout1Sec);
   }, [currentGameDay?.UUID, gameId]);
-
   const _handleGameShareClick = async () => {
     let shareLink =
       gameDayShareLink +
@@ -675,7 +668,6 @@ const GameDetails = () => {
       })
       .finally(() => setShowShareIndicator(false));
   };
-
   const _handleGameInviteClick = async () => {
     let shareLink =
       gameDayInviteLink +
@@ -698,9 +690,7 @@ const GameDetails = () => {
       })
       .finally(() => setShowShareIndicator(false));
   };
-
   const deviceTimezone = moment.tz.guess();
-
   const isEditEnabled =
     isAdminOrganizer &&
     !isGameDayCompleted &&
@@ -729,7 +719,6 @@ const GameDetails = () => {
       setShowCopyAlert(true);
     }
   };
-
   const convertTimezone = (timezoneId: string | number, time: string) => {
     if (timezoneId == CountInt.count0) {
       return;
@@ -743,7 +732,6 @@ const GameDetails = () => {
     const formatedTime = convertUTCtoTimezoneTime(timezone, time);
     return formatedTime;
   };
-
   const convertDateTimezone = (timezoneId: number, time: string) => {
     if (timezoneId == CountInt.count0) {
       const formatTime = getTimeWithCurrentTimeZone(time);
@@ -759,7 +747,6 @@ const GameDetails = () => {
     const formatedTime = convertUTCtoTimezoneForDetails(timezone, time);
     return formatedTime;
   };
-
   const filteredAbsoluteOptions = gameDetailsAbsoluteOptions.filter(val => {
     const title = t(val.title);
     if (title === BracketBuilderEnum.EDIT && !isEditEnabled) {
@@ -895,6 +882,7 @@ const GameDetails = () => {
                           content={`${pickupGameData?.location_details?.court_name || pickupGameInfo?.custom_address}`}
                           lineHeight={Spacing.large2}
                           style={GameInfoStyles.locationNameText}
+                          numberOfLines={CountInt.count2}
                         />
                       )}
                     </View>
