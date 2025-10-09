@@ -190,6 +190,7 @@ const {
     clearInvitedData,
     isLoading: isInviteLoading,
   } = getGetInvitedList();
+  
   useEffect(() => {
     getRecentLocation();
     clearInvitedData()
@@ -492,24 +493,24 @@ const {
     };
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
-    const params = { gameId: response?.data?.results?.pickup_game?.uuid };
-        const tierList = await getTierListApi(params);
+      const params = { gameId: response?.data?.results?.pickup_game?.uuid };
+      const tierList = await getTierListApi(params);
       if (response) {
         if (isPrivet) {
-              tierList.forEach(item => {
-  if (
-    [CountInt.count2, CountInt.count3, CountInt.count4].includes(item.tier_id) &&
-    item.num_of_groups > CountInt.count0 &&
-    item.num_of_members > CountInt.count0
-    
-  ) {
-     replace(GAME_TIER, {
-            name: eventName,
-            gameId: response?.data?.results?.pickup_game?.uuid,
-            isShowSuccessScreen: true,
-          });
-  }else {
-replace(screen.BRACKET_INVITE_PLAYERS, {
+          tierList.forEach(item => {
+            if (
+              [CountInt.count2, CountInt.count3, CountInt.count4].includes(item.tier_id) &&
+              item.num_of_groups > CountInt.count0 &&
+              item.num_of_members > CountInt.count0
+
+            ) {
+              replace(GAME_TIER, {
+                name: eventName,
+                gameId: response?.data?.results?.pickup_game?.uuid,
+                isShowSuccessScreen: true,
+              });
+            } else {
+              replace(screen.BRACKET_INVITE_PLAYERS, {
                 initialTab:
                   totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
                 tierId: CountInt.count1,
@@ -518,17 +519,18 @@ replace(screen.BRACKET_INVITE_PLAYERS, {
                 fromCreateGame: true,
                 isPrivet: true
               });
-  }
-})
-         ;
+            }
+          })
+            ;
         } else {
-           replace(screen.BRACKET_INVITE_PLAYERS, {
-                initialTab:
-                  totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
-                gameId:  response?.data?.results?.pickup_game?.uuid,
-                fromCreateGame: true
-              });
-        
+          replace(screen.BRACKET_INVITE_PLAYERS, {
+            initialTab:
+              totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
+            tierId: CountInt.count1,
+            gameId: response?.data?.results?.pickup_game?.uuid,
+            fromCreateGame: true
+          });
+
         }
       }
     } else {
@@ -929,7 +931,8 @@ replace(screen.BRACKET_INVITE_PLAYERS, {
                 </>
               ) : null}
             </View>
-            <Text
+            {/* Removed waiting list section as per jason feedback */}
+            {/* <Text
               fontSize={FontSizes.fontMedium1}
               fontFamily={Fonts.workSansMedium}
               content={'Labels.scramble.WaitingList'}
@@ -984,7 +987,7 @@ replace(screen.BRACKET_INVITE_PLAYERS, {
               fontFamily={Fonts.interRegular}
               content={'Labels.scramble.StopAutomationPriorDesc'}
               style={styles.stopAutoDescText}
-            />
+            /> */}
 
             <View style={[styles.toggleContainer, styles.marginTopLarge]}>
               <Text

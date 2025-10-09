@@ -263,7 +263,7 @@ export const createGameInfoStyles = (
       marginRight: Spacing.medium4,
     },
     locationNameText: {
-      width: Percentages.percent95,
+      width: Percentages.percent88,
       marginTop: Spacing.small2,
     },
     rowButtonContainer: {
