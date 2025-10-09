@@ -216,4 +216,11 @@ export const createKotcMatchesStyles = (
       alignItems: Alignment.center,
       justifyContent: Alignment.flex_end,
     },
+    playerNameRowStyles: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    doublePlayerBenchContainer: {
+      width: Percentages.percent65,
+    },
   });
