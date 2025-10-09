@@ -153,6 +153,20 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
               );
             }
           }}
+          onClickPlayerTwo={() => {
+            if (item?.viewable) {
+              navigate(USER_PROFILE, {
+                userId: item.uuid2,
+              });
+            } else {
+              ShowGlobalToast(
+                'Alert.profileAccessDenied',
+                ToastEnumType.info,
+                Timeout.timeout0,
+                ToastEnumType.modal,
+              );
+            }
+          }}
           // hideProfile={hideProfile} //  TODO: COMMENTED AS OF NOW BECAUSE DUE TO STATIC WIDTH HIDING PROFILE WON'T AFFECT THE TABLE SIZES. NEED JASON REVIEW ON THAT.
         />
       </View>

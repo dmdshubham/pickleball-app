@@ -1275,27 +1275,26 @@ export const leaderBoardStyles = StyleSheet.create({
     paddingHorizontal: Spacing.medium2,
   },
   playerDoublesProfileImage: {
-    height: Dimension.xSmall1,
-    width: Dimension.xSmall1,
-    borderRadius: Dimension.xSmall1 / CountInt.count2,
+    height: rw(Dimension.xSmall2),
+    width: rw(Dimension.xSmall2),
+    borderRadius: rw(Dimension.xSmall2) / CountInt.count2,
   },
   partnerProfileImageStyle: {
-    height: rw(Dimension.xSmall1),
-    width: rw(Dimension.xSmall1),
-    borderRadius: rw(Dimension.xSmall1) / CountInt.count2,
+    height: rw(Dimension.xSmall2),
+    width: rw(Dimension.xSmall2),
+    borderRadius: rw(Dimension.xSmall2) / CountInt.count2,
     borderWidth: BorderWidth.small1,
-    borderColor: Color.white,
+    borderColor: Color.iris,
     marginRight: Spacing.small4,
   },
   playerImageNameContainer: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    maxWidth: Dimension.dimension145
+    maxWidth: Dimension.dimension145,
   },
   partnerImageNameContainer: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    top: -Spacing.small1,
   },
   playerNameTextStyle: {
     width: Percentages.percent55,
