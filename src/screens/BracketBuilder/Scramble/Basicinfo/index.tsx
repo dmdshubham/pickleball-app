@@ -27,7 +27,7 @@ import {
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { goBack, navigate, replace } from '@utils/navUtils';
+import { goBack, navigate, pop, replace } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
   futureYears,
@@ -184,8 +184,15 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   const [customAddress, setCustomAddress] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
 
+const {
+    totalCount: totalCountInvite,
+    loadInvited,
+    clearInvitedData,
+    isLoading: isInviteLoading,
+  } = getGetInvitedList();
   useEffect(() => {
     getRecentLocation();
+    clearInvitedData()
   }, []);
 
   const handlePaywall = async (
@@ -214,9 +221,26 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   }, [isEdit, isCopy]);
 
   useEffect(() => {
+     loadInvited({
+                page: CountInt.count1,
+                limit: 1,
+                id: 1,
+                gameId: gameId,
+              })
     if (editGameResponse) {
       resetEditGameDetail();
-      // goBack();
+      if(route?.params?.backFromInvite){
+      replace(screen.BRACKET_INVITE_PLAYERS, {
+                initialTab:
+                  totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
+                tierId: CountInt.count1,
+                heading: Labels.common.tier1,
+                gameId: gameId,
+                fromCreateGame: true,
+                isPrivet: true
+              });
+
+      } else{
       navigate(GAME_DETAILS, {
         gameId: gameId,
         isOrganizer:
@@ -230,7 +254,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           : editGameResponse?.results?.past_game_days?.[CountInt.count0]?.uuid,
         categoryId: editGameResponse?.results?.pickup_game?.category_id,
       });
-    }
+    }}
   }, [editGameResponse]);
 
   useFocusEffect(
@@ -368,12 +392,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         (selectedEndRepeatDate && selectedEndRepeatTime))
     );
   };
-const {
-    totalCount: totalCountInvite,
-    loadInvited,
-    clearInvitedData,
-    isLoading: isInviteLoading,
-  } = getGetInvitedList();
+
   const onClickNext = async (apiType: string) => {
     const hour = parseInt(selectedHour, CountInt.count10);
     const minute = parseInt(selectedMinute, CountInt.count10);
@@ -496,7 +515,8 @@ replace(screen.BRACKET_INVITE_PLAYERS, {
                 tierId: CountInt.count1,
                 heading: Labels.common.tier1,
                 gameId:  response?.data?.results?.pickup_game?.uuid,
-                fromCreateGame: true
+                fromCreateGame: true,
+                isPrivet: true
               });
   }
 })
@@ -505,7 +525,6 @@ replace(screen.BRACKET_INVITE_PLAYERS, {
            replace(screen.BRACKET_INVITE_PLAYERS, {
                 initialTab:
                   totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
-                tierId: CountInt.count1,
                 gameId:  response?.data?.results?.pickup_game?.uuid,
                 fromCreateGame: true
               });

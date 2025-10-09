@@ -182,7 +182,11 @@ const GameTier = ({ route }) => {
                   <TierInviteCard
                     tierNumber={item?.tier_id}
                     onPressManageInvites={() =>
-                      handleManageInvites(item?.tier_id)
+                      handleManageInvites(
+                        item?.tier_id,
+                        item?.num_of_members,
+                        item?.num_of_groups,
+                      )
                     }
                     onPressInviteTime={() => handleInviteTime(item)}
                     timeToStart={
