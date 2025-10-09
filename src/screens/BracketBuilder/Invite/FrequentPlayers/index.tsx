@@ -10,6 +10,7 @@ import {
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import {
+  Alignment,
   ButtonRole,
   Color,
   CountInt,
@@ -26,7 +27,7 @@ import {
 
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import PaginationFooter from '@components/PaginationFooter';
-import { USER_PROFILE } from '@constants/screens';
+import { GAME_DETAILS, USER_PROFILE } from '@constants/screens';
 import { Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
@@ -57,6 +58,9 @@ import { inviteMembers } from '../reducers/inviteMembersSlice';
 import useFrequentFriendList from '@redux/hooks/useFrequentPlayer';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import InviteSearchBar from '../components/InviteSearchBar';
+import globalStyles from '@styles/globalStyles';
+import Text from '@components/Text';
+import { createStyles as mainStyles } from '../style';
 
 const FrequentPlayers: React.FC<InviteProps> = ({
   gameId,
@@ -66,6 +70,8 @@ const FrequentPlayers: React.FC<InviteProps> = ({
   playerIdLoading,
   isChanged,
   setIsChanged,
+  handleContinue,
+  handleSkip,
 }) => {
   const { getPickupGameData } = useGetPickupGameDetails();
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
@@ -79,6 +85,7 @@ const FrequentPlayers: React.FC<InviteProps> = ({
   const friendListStyles = createStyles(theme);
   const [selectedFriends, setSelectedFriends] = useState<string[]>([]);
   const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
+  const outerStyle = mainStyles(theme);
 
   useEffect(() => {
     if (gameId) {
@@ -299,16 +306,22 @@ const FrequentPlayers: React.FC<InviteProps> = ({
       <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
-          style={[
-            { height: rh(Spacing.large2) },
-            isDisabled && { opacity: Opacity.opacity5 },
-          ]}
-          title={Buttons.SAVE}
+          style={[{ height: rh(Spacing.large2) }]}
+          title={isDisabled ? Buttons.CONTINUE : Buttons.SAVE}
           role={ButtonRole.primary}
-          onPress={() => saveInvitePlayer()}
+          onPress={() => {
+            isDisabled ? handleContinue() : saveInvitePlayer();
+          }}
           titleStyle={friendListStyles.textColor}
-          disabled={isDisabled}
         />
+        <TouchableOpacity
+          onPress={() => handleSkip()}
+          style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
+          <Text
+            content={'Labels.contacts.skip'}
+            style={outerStyle.skipButton}
+          />
+        </TouchableOpacity>
       </View>
     </CommonSafeAreaView>
   );

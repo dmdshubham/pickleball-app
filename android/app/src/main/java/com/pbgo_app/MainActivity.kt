@@ -14,14 +14,8 @@ import com.facebook.react.defaults.DefaultReactActivityDelegate
 class MainActivity : ReactActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        setTheme(R.style.SplashTheme)
-
+        setTheme(R.style.AppTheme)
         super.onCreate(null)
-
-        // Switch to your AppTheme after a delay or once your app has initialized
-        Handler(Looper.getMainLooper()).postDelayed({
-            setTheme(R.style.AppTheme)  // Switch to the main theme after the splash
-        }, 2000)
     }
 
  /**

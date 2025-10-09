@@ -199,6 +199,8 @@ export const Labels = {
     Welcome_Footer: 'Game Maker is powered by Pickleball.com',
     Go_To_Login_Message:
       'We have sent a verification email to your email address. Please check your inbox, click on the verification link, and complete the login process.',
+    PoweredBy: 'Powered by',
+    PBCom: 'Pickleball.com',
   },
   onboarding: {
     Tell_Us_About_Yourself: 'Tell us about yourself',

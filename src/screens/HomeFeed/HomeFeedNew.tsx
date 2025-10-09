@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { createStyles } from './styles';
 import TopBar from '@components/TopBar';
@@ -110,6 +110,7 @@ const HomeFeedNew = ({
     userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
 
   const { handleDeepLink } = useDeepLinkHandler();
+  const hasCheckedDeepLink = useRef(false);
 
   useEffect(() => {
     setDynamicHomeFeedTabs(
@@ -265,22 +266,26 @@ const HomeFeedNew = ({
   );
 
   useEffect(() => {
-    const checkPendingDeepLink = async () => {
-      try {
-        const pending = await AsyncStorage.getItem('pendingDeepLink');
-        if (pending) {
-          await handleDeepLink(pending);
-          await AsyncStorage.removeItem('pendingDeepLink');
-        }
-      } catch (err) {
-        sentryCaptureException(err, "Error checking pending deep link",);
-      }
-    };
+  const checkPendingDeepLink = async () => {
+    if (hasCheckedDeepLink.current) return;
+    hasCheckedDeepLink.current = true;
 
-    if(!isGuestLogin){
-      checkPendingDeepLink();
+    try {
+      const pending = await AsyncStorage.getItem('pendingDeepLink');
+
+      if (typeof pending === 'string' && pending.trim().length > 0) {
+        await handleDeepLink(pending.trim());
+        await AsyncStorage.removeItem('pendingDeepLink');
+      }
+    } catch (err) {
+      sentryCaptureException(err, 'Error checking pending deep link');
     }
-  }, [handleDeepLink]);
+  };
+
+  if (!isGuestLogin) {
+    checkPendingDeepLink();
+  }
+}, [isGuestLogin]);
 
   const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     return (

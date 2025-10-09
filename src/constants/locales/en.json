@@ -847,7 +847,7 @@
       "noCourtsMode": "No clubs or courts found within {{miles}} miles and based on your other filters.",
       "noGamesMode": "No games found within {{miles}} miles and based on your other filters.",
       "noPlayersMode": "No players available for a game right now within {{miles}} miles and based on your other filters.",
-      "findNewFriends": "No players available near by within {{miles}} miles and based on your other filters.",
+      "findNewFriends": "No players available based on your filters.",
       "changeFilters": "Click here to change filters"
     },
     "exploreCourtScreen": {
@@ -1117,7 +1117,7 @@
       "searchLocation": "Search a location",
       "customLocation": "Custom Location",
       "SearchAndSelect": "Search and select",
-      "gameType":"Game Type"
+      "gameType": "Game Type"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -1289,6 +1289,7 @@
       "PhoneContact": "Phone Contact",
       "ManualInvite": "Manual Invite",
       "invitePlayerManually": "Invite Manually",
+      "saveSelected": "Save selected",
       "noPlayersFound": "No Invited Players for this Tier yet.",
       "playerList": "Player list",
       "createOrganizedPlay": "Create Organized Play",

@@ -96,10 +96,6 @@ const ExploreFeed = ({ route }) => {
   const findFriendsTab = (sliderValue: number) => ({
     id: '5',
     label: Labels.exploreScreen.FindNewFriends,
-    subtitle: getWithinMilesText(
-      Labels.exploreScreen.FindNewFriends,
-      sliderValue,
-    ),
     icon: <FindFriendIcon color={theme.colors.primary} />,
   });
 

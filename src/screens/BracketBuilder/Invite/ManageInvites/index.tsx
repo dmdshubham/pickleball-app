@@ -32,6 +32,7 @@ import Button from '@components/Button';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { intiveTier1 } from '@screens/BracketBuilder/GameTier/reducers/intiveTierSlice';
 import { resetData } from '../reducers/deleteMemberSlice';
+import { replace } from 'lodash';
 
 const PAGE_LIMIT = CountInt.count10;
 const ManageInvites = () => {
@@ -142,6 +143,7 @@ const ManageInvites = () => {
     setSelectedTab(item?.id);
   };
   const handleAddPlayer = () => {
+    
     push(screens.BRACKET_INVITE_PLAYERS, {
       initialTab:
         totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
@@ -213,7 +215,17 @@ const ManageInvites = () => {
       <KeyboardAvoidingView
         style={globalStyles.flex1}
         behavior={isiOS ? BehaviourType.PADDING : BehaviourType.HEIGHT}>
-        <Header title="Buttons.BACK" goBack={goBack} />
+        <Header
+          title="Buttons.BACK"
+          goBack={() => {
+            route?.params?.fromCreateGame
+              ? replace(screens.SCRAMBLE_BASIC_INFO, {
+                  isEdit: true,
+                  gameId: route?.params?.gameId,
+                })
+              : goBack()}
+          }
+        />
         <View style={styles.container}>
           <View style={styles.headingContainer}>
             <Text style={styles.headerTitle} content={heading + ' Players'} />
