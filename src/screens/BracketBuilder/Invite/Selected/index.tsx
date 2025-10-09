@@ -54,7 +54,6 @@ const InviteSelected: React.FC<InviteProps> = ({
   setIsChanged,
   gameId,
   playerIdLoading,
-  saveInvite,
   handleContinue,
   handleSkip,
 }) => {
@@ -80,11 +79,6 @@ const InviteSelected: React.FC<InviteProps> = ({
     clearInvitedData,
   } = getGetInvitedList();
 
-  useEffect(() => {
-    if (isChanged) {
-      saveInviteItems();
-    }
-  }, [saveInvite]);
   useEffect(() => {
     const params = {
       page: CountInt.count1,
@@ -305,10 +299,10 @@ const InviteSelected: React.FC<InviteProps> = ({
       <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
-          title={Buttons.CONTINUE}
+          title={isDisabled ? Buttons.CONTINUE : Buttons.SAVE}
           role={ButtonRole.primary}
           style={[{ height: rh(Spacing.large2) }]}
-          onPress={() => handleContinue()}
+          onPress={() => (isDisabled ? handleContinue() : saveInviteItems())}
           titleStyle={friendListStyles.textColor}
         />
 

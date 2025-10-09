@@ -70,7 +70,6 @@ const FrequentPlayers: React.FC<InviteProps> = ({
   playerIdLoading,
   isChanged,
   setIsChanged,
-  saveInvite,
   handleContinue,
   handleSkip,
 }) => {
@@ -104,11 +103,6 @@ const FrequentPlayers: React.FC<InviteProps> = ({
     setRerenderFlag(prev => !prev);
   };
 
-  useEffect(() => {
-    if (isChanged) {
-      saveInvitePlayer();
-    }
-  }, [saveInvite]);
   useEffect(() => {
     if (gameInviteData === Status.SUCCESS && invitedFriendData?.uuid) {
       updateInvitationStatus(invitedFriendData as FriendsDataPropType);
@@ -313,9 +307,11 @@ const FrequentPlayers: React.FC<InviteProps> = ({
         <Button
           width={Percentages.hundred}
           style={[{ height: rh(Spacing.large2) }]}
-          title={Buttons.CONTINUE}
+          title={isDisabled ? Buttons.CONTINUE : Buttons.SAVE}
           role={ButtonRole.primary}
-          onPress={() => handleContinue()}
+          onPress={() => {
+            isDisabled ? handleContinue() : saveInvitePlayer();
+          }}
           titleStyle={friendListStyles.textColor}
         />
         <TouchableOpacity

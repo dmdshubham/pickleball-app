@@ -58,7 +58,6 @@ const InviteFriends: React.FC<InviteProps> = ({
   playerIdLoading,
   isChanged,
   setIsChanged,
-  saveInvite,
   handleContinue,
   handleSkip,
 }) => {
@@ -90,12 +89,6 @@ const InviteFriends: React.FC<InviteProps> = ({
     );
     setRerenderFlag(prev => !prev);
   };
-
-  useEffect(() => {
-    if (isChanged) {
-      saveInvitePlayer();
-    }
-  }, [saveInvite]);
 
   const saveInvitePlayer = () => {
     if (isChanged) {
@@ -312,10 +305,12 @@ const InviteFriends: React.FC<InviteProps> = ({
       <View style={friendListStyles.continueButtonWrapper}>
         <Button
           width={Percentages.hundred}
-          title={Buttons.CONTINUE}
+          title={isDisabled ? Buttons.CONTINUE : Buttons.SAVE}
           style={[{ height: rh(Spacing.large2) }]}
           role={ButtonRole.primary}
-          onPress={() => handleContinue()}
+          onPress={() => {
+            isDisabled ? handleContinue() : saveInvitePlayer();
+          }}
           titleStyle={friendListStyles.textColor}
         />
 

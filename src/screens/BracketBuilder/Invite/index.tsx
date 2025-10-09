@@ -289,14 +289,6 @@ const InviteFriendsGroupContact = () => {
                   ? navigate(HOME_FEED)
                   : goBack();
             }}
-            rightElement={
-              <Pressable onPress={() => setSaveInvite(!saveInvite)}>
-                <Text
-                  style={styles.addPlayerText}
-                  content={'Labels.brackets.saveSelected'}
-                />
-              </Pressable>
-            }
           />
           <View style={[styles.headingContainer, styles.rowWiseContainer]}>
             <Text style={styles.headerTitle} content={ScreenTitle} />
