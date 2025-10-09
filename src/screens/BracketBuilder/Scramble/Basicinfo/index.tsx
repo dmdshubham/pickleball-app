@@ -27,7 +27,7 @@ import {
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { goBack, navigate, replace } from '@utils/navUtils';
+import { goBack, navigate, pop, replace } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
   futureYears,
@@ -184,8 +184,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   const [customAddress, setCustomAddress] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
 
+  const {
+    totalCount: totalCountInvite,
+    loadInvited,
+    clearInvitedData,
+    isLoading: isInviteLoading,
+  } = getGetInvitedList();
+
   useEffect(() => {
     getRecentLocation();
+    clearInvitedData()
   }, []);
 
   const handlePaywall = async (
@@ -214,10 +222,15 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   }, [isEdit, isCopy]);
 
   useEffect(() => {
+    loadInvited({
+      page: CountInt.count1,
+      limit: 1,
+      id: 1,
+      gameId: gameId,
+    })
     if (editGameResponse) {
       resetEditGameDetail();
       // goBack();
-
     }
   }, [editGameResponse]);
 
@@ -356,12 +369,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         (selectedEndRepeatDate && selectedEndRepeatTime))
     );
   };
-  const {
-    totalCount: totalCountInvite,
-    loadInvited,
-    clearInvitedData,
-    isLoading: isInviteLoading,
-  } = getGetInvitedList();
+
   const onClickNext = async (apiType: string) => {
     const hour = parseInt(selectedHour, CountInt.count10);
     const minute = parseInt(selectedMinute, CountInt.count10);
@@ -484,7 +492,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                 tierId: CountInt.count1,
                 heading: Labels.common.tier1,
                 gameId: response?.data?.results?.pickup_game?.uuid,
-                fromCreateGame: true
+                fromCreateGame: true,
+                isPrivet: true
               });
             }
           })
