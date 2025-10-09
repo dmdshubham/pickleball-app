@@ -286,11 +286,10 @@ const InviteFriendsGroupContact = () => {
             title="Buttons.BACK"
             goBack={() => {
               route?.params?.fromCreateGame
-                ? push(SCRAMBLE_BASIC_INFO, {
-                    isEdit: true,
-                    gameId: route?.params?.gameId,
-                    backFromInvite: true,
-                  })
+                ? navigate(SCRAMBLE_BASIC_INFO, {
+                  isEdit: true,
+                  gameId: route?.params?.gameId
+                })
                 : route?.params?.fromHomeScreen
                   ? navigate(HOME_FEED)
                   : goBack();
