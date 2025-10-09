@@ -29,6 +29,8 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
   saveInvite,
   handleContinue,
   handleSkip,
+  setAlertModal,
+  alertModal,
 }) => {
   const PAGE_LIMIT = CountInt.count60;
   const dispatch = useDispatch();
@@ -106,12 +108,15 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           userId={userId}
           gameId={gameId}
           gameDayId={gameDayId}
+          data={data}
           tierId={tierId}
           playerIdLoading={loading}
           handleContinue={handleContinue}
           handleSkip={handleSkip}
           isChanged={isChanged}
           setIsChanged={setIsChanged}
+          setAlertModal={setAlertModal}
+          alertModal={alertModal}
         />
       );
     case String(CountInt.count4):

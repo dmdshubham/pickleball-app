@@ -43,14 +43,11 @@ import { regex, rh } from '@utils/commonUtils';
 import { InviteManuallyParams } from '@apis/Types';
 import { InviteProps } from '../types';
 import { getGetInvitedList } from '../ManageInvites/hooks/getGetInvitedList';
-import { ShowGlobalToast } from '@utils/toastProvider';
-import { goBack, navigate } from '@utils/navUtils';
 import { CountryCodeListProps } from '@types/common';
 import { useAuth } from '@redux/hooks/useAuth';
 import { areArraysEqual } from '@utils/commonUtils';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
-import { GAME_DETAILS } from '@constants/screens';
 
 const PAGE_LIMIT = CountInt.count60;
 const InvitePhone: React.FC<InviteProps> = ({
@@ -60,6 +57,10 @@ const InvitePhone: React.FC<InviteProps> = ({
   tierId,
   handleContinue,
   handleSkip,
+  data,
+  isChanged,
+  setIsChanged,
+  setAlertModal,
 }) => {
   const { t } = useTranslation();
   const [contacts, setContacts] = useState<ContactListType[]>([]);
@@ -90,7 +91,6 @@ const InvitePhone: React.FC<InviteProps> = ({
     isLoading: loadingInviteManually,
   } = getGetInvitedList();
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
-
   useEffect(() => {
     checkAndRequestPermission();
     const params = {
@@ -387,14 +387,9 @@ const InvitePhone: React.FC<InviteProps> = ({
         source: 'phone',
       });
     });
+
     inviteManually(params, () => {
-      ShowGlobalToast(
-        t('Labels.newGroup.inviteContactsManually'),
-        ToastEnumType.success,
-        Durations.High,
-        ToastEnumType.modal,
-      );
-      setTimeout(() => goBack(), Timeout.timeout1Sec);
+      setAlertModal(true);
     });
     setSearchText('');
   };

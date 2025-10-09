@@ -327,6 +327,8 @@ const InviteFriendsGroupContact = () => {
             saveInvite={saveInvite}
             handleContinue={handleContinue}
             handleSkip={handleSkip}
+            setAlertModal={setAlertModal}
+            alertModal={alertModal}
           />
           <CommonAlertModal
             showBlurBackground
