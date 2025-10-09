@@ -285,10 +285,6 @@ const InviteFriendsGroupContact = () => {
           <Header
             title="Buttons.BACK"
             goBack={() => {
-              console.log(
-                'route?.params?.fromCreateGame',
-                route?.params?.fromCreateGame,
-              );
               route?.params?.fromCreateGame
                 ? push(SCRAMBLE_BASIC_INFO, {
                     isEdit: true,
@@ -363,8 +359,6 @@ const InviteFriendsGroupContact = () => {
             onPressTransparentButton={() => {
               closeModal();
               setTimeout(() => {
-                console.log('route.params.isPrivet', route.params.isPrivet);
-
                 if (
                   route.params.isPrivet ||
                   route.params?.routeFrom === 'gameTier'
