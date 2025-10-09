@@ -155,22 +155,34 @@ const RootNavigator = () => {
       }
 
       if (identifier && endpoint) {
-        const response = await fetchDeferredDeepLink(endpoint);
-
-        if (deepLinkData) {
-          try {
-            let payloadString = deepLinkData.payload;
-
-            payloadString = payloadString.replace(/'/g, '"');
-            const payload = JSON.parse(payloadString);
-            const destinationURL = payload?.destinationURL;
-
-            if (destinationURL) {
-              await AsyncStorage.setItem('pendingDeepLink', destinationURL);
-            }
-          } catch (err) {
-            sentryCaptureException(err, 'Error checking pending deep link');
+        try {
+          const response = await fetchDeferredDeepLink(endpoint);
+          if (!response) {
+            return;
           }
+          const payloadString = response?.payload;
+          if (!payloadString) {
+            return;
+          }
+          let payload;
+          try {
+            payload = JSON.parse(payloadString);
+          } catch (jsonError) {
+            sentryCaptureException(
+              jsonError,
+              'Invalid JSON in deepLinkData.payload',
+            );
+            return;
+          }
+
+          const destinationURL = payload?.destinationURL;
+          const fullDeepLink = `https://pbgm.io/?destination_url=${destinationURL}`;
+
+          if (destinationURL) {
+            await AsyncStorage.setItem('pendingDeepLink', fullDeepLink);
+          }
+        } catch (err) {
+          sentryCaptureException(err, 'Error checking pending deep link');
         }
       }
     } catch (error) {
@@ -180,7 +192,7 @@ const RootNavigator = () => {
   };
 
   useEffect(() => {
-    //handleDeferredDeepLink();
+    handleDeferredDeepLink();
     if (!role) {
       dispatch(guestUser()); // Default Guest user flow.
     }

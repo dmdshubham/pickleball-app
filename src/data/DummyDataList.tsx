@@ -260,21 +260,23 @@ export const DummyUserImage =
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
 const envLink = Config.ENV === 'prod' ? 'pbgm.io' : 'pbgmio.dev';
-const envDomen = `${envLink}?destination_url=https:/pickleball.com`;
+const envDomen = `${envLink}`;
 
-export const GameInviteLink = `https://${envDomen}/joingame/joiningcode=`;
-export const GroupInviteLink = `https://${envDomen}/joinGroup/joiningcode=`;
-export const CourtInviteLink = `https://${envDomen}/joinCourt/joiningcode=`;
-export const UserProfileLink = `https://${envDomen}/userProfile/id=`;
-export const PickupGameLink = `https://${envDomen}?adj_t=1mty2kjf&adj_label=joinPickupGame/gameId=`;
-export const CourtDetailLink = `https://${envDomen}/courtDetail/id=`;
-export const ManualFriendRequestLink = `https://${envDomen}/manualFriendRequest?id={userid}&secret={secret}`;
-export const FriendRequestLink = `https://${envDomen}/friendRequest/id={userid}&isAccepted=true`;
-export const gameDayShareLink = `https://${envDomen}/gameShare/`;
-export const gameDayInviteLink = `https://${envDomen}/gameInvite/`;
-export const ExploreGameLink = `https://${envDomen}/exploreGame`; // For deleted games, this link will be used to redirect to the explore game page.
-export const fullGameInviteLink = `https://${envDomen}/fullGameInvite/`;
-export const SignupSuccessLink = `https://${envDomen}/login`;
+export const GameInviteLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/joingame/joiningcode=')}`;
+export const GroupInviteLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/joinGroup/joiningcode=')}`;
+export const CourtInviteLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/joinCourt/joiningcode=')}`;
+export const UserProfileLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/userProfile/id=')}`;
+export const PickupGameLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/?adj_t=1mty2kjf&adj_label=joinPickupGame/gameId=')}`;
+export const CourtDetailLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/courtDetail/id=')}`;
+export const ManualFriendRequestLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/manualFriendRequest?id={userid}&secret={secret}')}`;
+export const FriendRequestLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/friendRequest/id={userid}&isAccepted=true')}`;
+export const gameDayShareLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/gameShare/')}`;
+export const gameDayInviteLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/gameInvite/')}`;
+// For deleted games, this link will be used to redirect to the explore game page.
+export const ExploreGameLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/exploreGame')}`;
+export const fullGameInviteLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/fullGameInviteLink/')}`;
+export const SignupSuccessLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/login')}`;
+
 
 const workingUrl =
   'https://pbgmio.dev?destination_url=https:/pickleball.com/gameShare/game_id=&86853779-cf75-4c3a-b8ba-ff93ba549c71&game_day_id=172ec951-cc37-47f8-a2ee-fedcd902f5b2&invited_by=d1a4e801-9ca8-4ed7-b650-839b40c8895c';
