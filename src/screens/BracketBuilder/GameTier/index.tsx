@@ -58,29 +58,29 @@ const GameTier = ({ route }) => {
     numOfMembers,
     numOfGroups,
   ) => {
-    if (numOfMembers || numOfGroups) {
-      push(screens.MANAGE_INVITES, {
-        initialTab: screens.INVITE_FRIENDS_TAB,
-        heading: t('Labels.brackets.tierNumber', {
-          tierNumber: tierNumber,
-        }),
-        tierId: tierNumber,
-        isPrivet: true, // Only come to this screen from private game
-        gameId: route?.params?.gameId,
-        routeFrom: 'gameTier',
-      });
-    } else {
-      push(screens.BRACKET_INVITE_PLAYERS, {
-        initialTab: CountInt.count3,
-        heading: t('Labels.brackets.tierNumber', {
-          tierNumber: tierNumber,
-        }),
-        isPrivet: true,
-        tierId: tierNumber,
-        gameId: route?.params?.gameId,
-        routeFrom: 'gameTier',
-      });
-    }
+    // if (numOfMembers || numOfGroups) {
+    //   push(screens.MANAGE_INVITES, {
+    //     initialTab: screens.INVITE_FRIENDS_TAB,
+    //     heading: t('Labels.brackets.tierNumber', {
+    //       tierNumber: tierNumber,
+    //     }),
+    //     tierId: tierNumber,
+    //     isPrivet: true, // Only come to this screen from private game
+    //     gameId: route?.params?.gameId,
+    //     routeFrom: 'gameTier',
+    //   });
+    // } else {
+    push(screens.BRACKET_INVITE_PLAYERS, {
+      initialTab: CountInt.count3,
+      heading: t('Labels.brackets.tierNumber', {
+        tierNumber: tierNumber,
+      }),
+      isPrivet: true,
+      tierId: tierNumber,
+      gameId: route?.params?.gameId,
+      routeFrom: 'gameTier',
+    });
+    // }
   };
   const handleInviteTime = (item: string) => {
     push(screens.GAME_TIER_EDIT, {
