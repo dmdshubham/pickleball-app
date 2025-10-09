@@ -27,7 +27,8 @@ export const LeaderBoardPlayer = ({
   partnerName,
   hideProfile,
   onClickPlayerOne,
-}: LeaderBoardPlayerTypes) => {
+  onClickPlayerTwo,
+}: LeaderBoardPlayerTypes) => {  
   return (
     <View style={style}>
       <Text
@@ -65,23 +66,29 @@ export const LeaderBoardPlayer = ({
         </TouchableOpacity>
 
         {isDoubles && playerName2 && (
-          <View style={leaderBoardStyles.partnerImageNameContainer}>
-            <Image
-              resizeMode={ResizeMode.contain}
-              style={leaderBoardStyles.partnerProfileImageStyle}
-              source={
-                playerProfile2 ? { uri: playerProfile2 } : CHAT_USER_DEFAULT_PIC
-              }
-            />
-            <Text
-              style={leaderBoardStyles.playerNameTextStyle}
-              content={formatPlayerName(playerName2, isDoubles)}
-              numberOfLines={CountInt.count1}
-              fontSize={FontSizes.fontSmall2}
-              fontFamily={Fonts.sfProRegular}
-              color={Color.white}
-            />
-          </View>
+          <TouchableOpacity
+            onPress={onClickPlayerTwo}
+            activeOpacity={Opacity.opacity7}>
+            <View style={leaderBoardStyles.partnerImageNameContainer}>
+              <Image
+                resizeMode={ResizeMode.contain}
+                style={leaderBoardStyles.partnerProfileImageStyle}
+                source={
+                  playerProfile2
+                    ? { uri: playerProfile2 }
+                    : CHAT_USER_DEFAULT_PIC
+                }
+              />
+              <Text
+                style={leaderBoardStyles.playerNameTextStyle}
+                content={formatPlayerName(playerName2, isDoubles)}
+                numberOfLines={CountInt.count1}
+                fontSize={FontSizes.fontSmall2}
+                fontFamily={Fonts.workSansMedium}
+                lineHeight={Spacing.large2}
+              />
+            </View>
+          </TouchableOpacity>
         )}
       </View>
     </View>
