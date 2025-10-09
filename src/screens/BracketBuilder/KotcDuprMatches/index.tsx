@@ -42,7 +42,7 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import SubPlayerModal from '@screens/BracketBuilder/components/SubPlayerModal';
 import PlayerSearchModal from '@screens/BracketBuilder/components/PlayerSearchModal';
 import PlayerStatusBadge from '@screens/BracketBuilder/components/PlayerStatusBadge';
-import { formatNumber } from '@utils/commonUtils';
+import { formatNumber, formatPlayerName } from '@utils/commonUtils';
 import EditableScoreCard from '@screens/BracketBuilder/components/EditableScoreCard';
 import {
   BracketBuilderEnum,
@@ -739,6 +739,7 @@ const KotcDuprMatches = ({
       score => score === CountInt.count0,
     );
   });
+  const isDoublesGame = gameDayData?.FormatID == CountInt.count1 ? true : false;
 
   const benchRenderItem = ({
     item,
@@ -747,6 +748,10 @@ const KotcDuprMatches = ({
     isActive,
   }: BenchPlayerItemProps) => {
     const currentIndex = getIndex();
+    const playerName1 =
+      item.player_one_first_name + ' ' + item.player_one_last_name;
+    const playerName2 =
+      item?.player_two_first_name + ' ' + item?.player_two_last_name;
     return (
       <ShadowDecorator>
         <ScaleDecorator>
@@ -761,24 +766,52 @@ const KotcDuprMatches = ({
                 content={currentIndex + CountInt.count1}
                 style={styles.benchPlayerCountText}
               />
-              <Image
-                source={
-                  item.player_one_profile_image
-                    ? { uri: item.player_one_profile_image }
-                    : CHAT_USER_DEFAULT_PIC
-                }
-                style={styles.benchPlayerProfile}
-              />
-              <Text
-                color={theme.colors.text}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontSmall4}
-                lineHeight={Spacing.large2}
-                content={
-                  item.player_one_first_name + ' ' + item.player_one_last_name
-                }
-                style={styles.userNameStyle}
-              />
+              <View style={styles.doublePlayerBenchContainer}>
+                <View style={styles.playerNameRowStyles}>
+                  <Image
+                    source={
+                      item.player_one_profile_image
+                        ? { uri: item.player_one_profile_image }
+                        : CHAT_USER_DEFAULT_PIC
+                    }
+                    style={styles.benchPlayerProfile}
+                  />
+                  <Text
+                    color={theme.colors.text}
+                    fontFamily={Fonts.workSansMedium}
+                    fontSize={FontSizes.fontSmall4}
+                    lineHeight={Spacing.large2}
+                    content={
+                      isDoublesGame
+                        ? formatPlayerName(playerName1, isDoublesGame)
+                        : playerName1
+                    }
+                    style={styles.userNameStyle}
+                    numberOfLines={CountInt.count1}
+                  />
+                </View>
+                {isDoublesGame && (
+                  <View style={styles.playerNameRowStyles}>
+                    <Image
+                      source={
+                        item.player_one_profile_image
+                          ? { uri: item.player_one_profile_image }
+                          : CHAT_USER_DEFAULT_PIC
+                      }
+                      style={styles.benchPlayerProfile}
+                    />
+                    <Text
+                      color={theme.colors.text}
+                      fontFamily={Fonts.workSansMedium}
+                      fontSize={FontSizes.fontSmall4}
+                      lineHeight={Spacing.large2}
+                      content={formatPlayerName(playerName2, isDoublesGame)}
+                      style={styles.userNameStyle}
+                      numberOfLines={CountInt.count1}
+                    />
+                  </View>
+                )}
+              </View>
               {!item?.is_opt_out &&
               isAllScoresEmpty &&
               gameDayData?.Status !== PickupGameStatusType.GameComplete &&

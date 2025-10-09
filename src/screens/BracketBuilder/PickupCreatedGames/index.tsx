@@ -176,6 +176,7 @@ const PickupCreatedGames = () => {
     currentRouteName,
     activeGameDayData?.UUID,
     activeGameDayData?.PickupGameUUID,
+    activeGameDayData?.Status
   ]);
 
   useEffect(() => {

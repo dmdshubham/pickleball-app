@@ -122,10 +122,10 @@ const FinalStandings = ({
 
   useFocusEffect(
     useCallback(() => {
-      if (!isKotcDuprMatch && gameId && gameDayId) {
+      if (gameId && gameDayId) {
         getGameDayDetails(gameId, gameDayId);
       }
-    }, [gameId, gameDayId, isKotcDuprMatch]),
+    }, [gameId, gameDayId]),
   );
 
   const _handleFinalStandings = useCallback(
@@ -154,8 +154,11 @@ const FinalStandings = ({
               ? {
                   id: player?.id,
                   uuid: player.player_one_uuid,
+                  uuid2: player.player_two_uuid,
                   playerName: player?.player_one_name,
+                  playerName2: player?.player_two_name,
                   playerProfile: player?.player_one_pic,
+                  playerProfile2: player.player_two_pic,
                   stat1: player?.points,
                   stat2: player?.w_percent,
                   stat3: `${player.wins} - ${player.losses}\n${player.wl}`,
@@ -168,8 +171,11 @@ const FinalStandings = ({
               : {
                   id: player?.id,
                   uuid: player.player_one_uuid,
+                  uuid2: player.player_two_uuid,
                   playerName: player?.player_one_name,
+                  playerName2: player?.player_two_name,
                   playerProfile: player?.player_one_pic,
+                  playerProfile2: player.player_two_pic,
                   stat1: player?.pool_name,
                   stat2: player?.w_percent,
                   stat3: `${player.wins} - ${player.losses}\n${player.wl}`,
@@ -323,6 +329,9 @@ const FinalStandings = ({
                 }}
                 isKotcDupr={isKotcDuprMatch}
                 hidePoolColumn={numberOfPools === CountInt.count1}
+                isDoublesTable={
+                  gameDayData?.FormatID === CountInt.count1 ? true : false
+                }
               />
             </View>
           )}
