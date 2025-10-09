@@ -496,8 +496,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                 isPrivet: true
               });
             }
-          })
-            ;
+          });
         } else {
           replace(screen.BRACKET_INVITE_PLAYERS, {
             initialTab:
@@ -506,7 +505,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             gameId: response?.data?.results?.pickup_game?.uuid,
             fromCreateGame: true
           });
-
         }
       }
     } else {
@@ -566,25 +564,62 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           : CountInt.countMinus1;
       }
 
-      const response = await editPickupGame(
+      const editGameResponse = await editPickupGame(
         isChangeDateTime ? editGameData : editNoChangeGameData,
         gameId,
       );
-      if (response) {
+      const params = { gameId: editGameResponse?.payload?.results?.pickup_game?.uuid };
+      const tierList = await getTierListApi(params);
+
+      if (editGameResponse) {
         if (routeFromName === GAME_DETAILS) {
           navigate(GAME_DETAILS, {
             gameId: gameId,
             isOrganizer:
-              editGameResponse?.results.organizer?.organizer_uuid ===
+              editGameResponse?.payload?.results.organizer?.organizer_uuid ===
               userData?.uuid,
-            gameDayId: editGameResponse?.results?.upcoming_game_days?.[
+            gameDayId: editGameResponse?.payload?.results?.upcoming_game_days?.[
               CountInt.count0
             ]?.uuid
-              ? editGameResponse?.results?.upcoming_game_days?.[CountInt.count0]
+              ? editGameResponse?.payload?.results?.upcoming_game_days?.[CountInt.count0]
                 ?.uuid
-              : editGameResponse?.results?.past_game_days?.[CountInt.count0]?.uuid,
-            categoryId: editGameResponse?.results?.pickup_game?.category_id,
+              : editGameResponse?.payload?.results?.past_game_days?.[CountInt.count0]?.uuid,
+            categoryId: editGameResponse?.payload?.results?.pickup_game?.category_id,
           });
+        } else if (routeFromName === screen.BRACKET_INVITE_PLAYERS) {
+          if (isPrivet) {
+            tierList?.forEach(item => {
+              if (
+                [CountInt.count2, CountInt.count3, CountInt.count4].includes(item.tier_id) &&
+                item.num_of_groups > CountInt.count0 &&
+                item.num_of_members > CountInt.count0
+              ) {
+                replace(GAME_TIER, {
+                  name: eventName,
+                  gameId: gameId,
+                  isShowSuccessScreen: true,
+                });
+              } else {
+                replace(screen.BRACKET_INVITE_PLAYERS, {
+                  initialTab:
+                    totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
+                  tierId: CountInt.count1,
+                  heading: Labels.common.tier1,
+                  gameId: gameId,
+                  fromCreateGame: true,
+                  isPrivet: true
+                });
+              }
+            });
+          } else {
+            replace(screen.BRACKET_INVITE_PLAYERS, {
+              initialTab:
+                totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
+              tierId: CountInt.count1,
+              gameId: gameId,
+              fromCreateGame: true
+            });
+          }
         } else {
           goBack();
         }
