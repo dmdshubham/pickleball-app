@@ -17,7 +17,11 @@ import {
 } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import { BehaviourType, InviteTabs, Status } from '@enums/ENUM';
-import { useFocusEffect, useRoute } from '@react-navigation/native';
+import {
+  useFocusEffect,
+  useIsFocused,
+  useRoute,
+} from '@react-navigation/native';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { useTinyUrl } from '@redux/hooks/useTinyUrl';
@@ -39,8 +43,10 @@ import { createStyles } from './style';
 import QrCodeModal from './QrCodeModal';
 import { Buttons, Labels } from '@constants/labels';
 import {
+  BRACKET_PICKUP_PICKLEBALL,
   GAME_DETAILS,
   GAME_INVITE_PLAYER,
+  GAME_TIER,
   HOME_FEED,
   INVITE_FRIENDS_TAB,
   INVITE_SUCCESS,
@@ -74,7 +80,7 @@ const InviteFriendsGroupContact = () => {
     gameId,
     gameDayId,
     ScreenTitle = Buttons.INVITE_PLAYERS,
-    heading = Labels.common.tier1,
+    heading,
     tierId,
   } = route.params as {
     initialTab: string;
@@ -215,14 +221,17 @@ const InviteFriendsGroupContact = () => {
       },
     ]);
   }, [totalSelectedCount, inviteLoading]);
-
+  const isFocused = useIsFocused();
+  useEffect(() => {
+    dispatch(resetData());
+  }, [isFocused]);
   useEffect(() => {
     if (updateData) {
       setAlertModal(true);
     }
-    return () => {
-      dispatch(resetData());
-    };
+    // return () => {
+    //   dispatch(resetData());
+    // };
   }, [updateData]);
   const closeModal = () => {
     setAlertModal(false);
@@ -231,7 +240,11 @@ const InviteFriendsGroupContact = () => {
 
   const handleContinue = () => {
     if (route.params.isPrivet) {
-      goBack();
+      replace(GAME_TIER, {
+        name: pickupGameData?.pickup_game.name,
+        gameId: route?.params?.gameId,
+        isShowSuccessScreen: true,
+      });
     } else if (route.params.routeFrom === GAME_DETAILS) {
       dispatch(intiveTier1(route?.params?.gameId));
       goBack();
@@ -248,23 +261,15 @@ const InviteFriendsGroupContact = () => {
     }
   };
   const handleSkip = () => {
-    if (route.params.routeFrom === GAME_DETAILS) {
-      goBack();
-    } else if (route.params.isPrivet) {
-      replace(SCRAMBLE_BASIC_INFO, {
-        isEdit: true,
+    navigate(BRACKET_PICKUP_PICKLEBALL, {
+      screen: GAME_DETAILS,
+      params: {
         gameId: route?.params?.gameId,
-      });
-    } else {
-      push(INVITE_SUCCESS, {
-        gameId: route?.params?.gameId,
-        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
-          ? pickupGameData?.upcoming_game_days?.[0]?.uuid
-          : pickupGameData?.past_game_days?.[0]?.uuid,
+        isOrganizer: true,
+        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid,
         categoryId: pickupGameData?.pickup_game?.category_id,
-        organizer: true,
-      });
-    }
+      },
+    });
   };
 
   return (
@@ -281,10 +286,10 @@ const InviteFriendsGroupContact = () => {
             title="Buttons.BACK"
             goBack={() => {
               route?.params?.fromCreateGame
-                ? replace(SCRAMBLE_BASIC_INFO, {
-                    isEdit: true,
-                    gameId: route?.params?.gameId,
-                  })
+                ? navigate(SCRAMBLE_BASIC_INFO, {
+                  isEdit: true,
+                  gameId: route?.params?.gameId
+                })
                 : route?.params?.fromHomeScreen
                   ? navigate(HOME_FEED)
                   : goBack();
@@ -353,20 +358,15 @@ const InviteFriendsGroupContact = () => {
             onPressTransparentButton={() => {
               closeModal();
               setTimeout(() => {
-                if (route.params.isPrivet) {
-                  if (route.params?.routeFrom === 'gameTier') {
-                    replace(MANAGE_INVITES, {
-                      initialTab: INVITE_FRIENDS_TAB,
-                      heading: t('Labels.brackets.tierNumber', {
-                        tierNumber: tierId,
-                      }),
-                      tierId: tierId,
-                      isPrivet: true, // Only come to this screen from private game
-                      gameId: route?.params?.gameId,
-                    });
-                  } else {
-                    goBack();
-                  }
+                if (
+                  route.params.isPrivet ||
+                  route.params?.routeFrom === 'gameTier'
+                ) {
+                  replace(GAME_TIER, {
+                    name: pickupGameData?.pickup_game.name,
+                    gameId: route?.params?.gameId,
+                    isShowSuccessScreen: true,
+                  });
                 } else {
                   setSelectedTab(CountInt.count1);
                 }
