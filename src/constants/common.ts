@@ -228,6 +228,7 @@ export enum Spacing {
   spacing120 = 120,
   spacing150 = 150,
   spacing156 = 156,
+  spacing185 = 185,
   spacing198 = 198,
   spacing235 = 235,
   spacing350 = 350,
@@ -1002,6 +1003,7 @@ export const TimeInSeconds = {
 export const CountInt = {
   countMinus10: -10,
   countMinus1: -1,
+  countMinus3: -3,
   count0: 0,
   count1: 1,
   count1Point3: 1.3,
