@@ -205,7 +205,7 @@ const OrganizePlaySetting = ({ }) => {
           <CustomeDropDown
             data={bracketFormatList}
             value={bracketFormat}
-            setValue={setBracketFormat}
+            setValue={(val) => { setBracketFormat(val), setBracketType("") }}
             placeholder={t('Labels.scramble.select')}
             dropDownStyle={styles.dropDownStyle}
             placeholderStyle={styles.placeholderStyle}
