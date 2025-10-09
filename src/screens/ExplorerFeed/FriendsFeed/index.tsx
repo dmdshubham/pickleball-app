@@ -90,9 +90,7 @@ const FriendsFeed = () => {
   const noFriends = () => {
     return (
       <EmptyCourt
-        title={t('Labels.addCourt.findNewFriends', {
-          miles: sliderValue,
-        })}
+        title={t('Labels.addCourt.findNewFriends')}
         noCourtsMode={true}
         onChangeFilters={() => setIsVisiblePlayerFilter(true)}
       />
