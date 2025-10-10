@@ -99,4 +99,10 @@ export const createGameCreatedStyles = (
       padding: Spacing.medium4,
       borderRadius: BorderRadius.medium4,
     },
+    itemSeparatorStyle: {
+      height: Spacing.xSmall1,
+      width: Percentages.percent85,
+      backgroundColor: Color.textLight,
+      alignSelf: Alignment.flex_end,
+    },
   });

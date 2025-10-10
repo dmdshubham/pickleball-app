@@ -50,6 +50,8 @@ const handleRequest = async (
     let response;
     if (requestMethod(request) === RequestMethodsEnum.GET) {
       response = await request(url, config);
+    } else if (requestMethod(request) === RequestMethodsEnum.DELETE) {
+      response = await request(url, config);
     } else {
       response = await request(url, data, config);
     }
@@ -66,7 +68,7 @@ const handleRequest = async (
     count += CountInt.count1;
     if (error?.response?.data?.date_removed) {
       DeletedAccountDate.date_removed = error?.response?.data?.date_removed;
-    } else if(error?.response?.data?.error.includes(API_RESPONSE.ERROR_404)){
+    } else if (error?.response?.data?.error.includes(API_RESPONSE.ERROR_404)) {
       return { data: null } as AxiosResponse<any, any>;
     } else if (apiError === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
       count === CountInt.count1
@@ -148,7 +150,13 @@ const handleRequest = async (
       }
     } else {
       // Don't handle cancelled errors
-      if (!(error?.name === 'CanceledError' || error?.code === 'ERR_CANCELED' || error?.message?.includes('canceled'))) {
+      if (
+        !(
+          error?.name === 'CanceledError' ||
+          error?.code === 'ERR_CANCELED' ||
+          error?.message?.includes('canceled')
+        )
+      ) {
         count === CountInt.count1 ? handleError(error) : null;
       }
     }
@@ -156,7 +164,11 @@ const handleRequest = async (
   }
 };
 
-export const getData = (url: string, headers?: Record<string, string>, config?: any) => {
+export const getData = (
+  url: string,
+  headers?: Record<string, string>,
+  config?: any,
+) => {
   return handleRequest(client.get, url, undefined, headers, config);
 };
 
@@ -176,8 +188,12 @@ export const patchData = (
   return handleRequest(client.patch, url, data, headers);
 };
 
-export const deleteData = (url: string, headers?: Record<string, string>) => {
-  return handleRequest(client.delete, url, undefined, headers);
+export const deleteData = (
+  url: string,
+  headers?: Record<string, string>,
+  data?: any,
+) => {
+  return handleRequest(client.delete, url, data, headers);
 };
 export const putData = (
   url: string,

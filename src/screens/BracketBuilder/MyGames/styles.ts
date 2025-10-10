@@ -4,6 +4,7 @@ import {
   Color,
   Flex,
   FlexDirection,
+  FontSizes,
   FontWeight,
   Spacing,
 } from '@constants/common';
@@ -59,5 +60,8 @@ export const createMyGamesStyles = (
       marginBottom: Spacing.medium4,
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
+    },
+    checkBoxText: {
+      fontSize: FontSizes.fontMedium1,
     },
   });

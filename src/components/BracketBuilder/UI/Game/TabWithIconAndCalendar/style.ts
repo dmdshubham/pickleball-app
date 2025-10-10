@@ -125,4 +125,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.space_between,
       marginTop: Spacing.medium3,
     },
+    connectPartnerButton: {
+      backgroundColor: Color.deepGreen,
+      borderRadius: BorderRadius.large5,
+      marginVertical: Spacing.medium4,
+    },
   });

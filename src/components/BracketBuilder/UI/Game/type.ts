@@ -63,4 +63,6 @@ export interface HeaderProps {
   playerCount?: number;
   hideTabs?: boolean;
   isCountInDuprRatings?: boolean;
+  isShowConnectPartner?: boolean;
+  onPressConnectPartner: () => void;
 }

@@ -91,6 +91,7 @@ import Text from '@components/Text';
 import Config from 'react-native-config';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from '@components/BottomView/styles';
+import ConnectPartners from '@screens/BracketBuilder/ConnectPartners';
 
 const AppStack = createStackNavigator();
 
@@ -409,6 +410,10 @@ const AppNavigator = () => {
         <AppStack.Screen
           name={screens.COURT_GROUP_CHANNEL_MEMBER}
           component={CourtGroupChannelMember}
+        />
+        <AppStack.Screen
+          name={screens.CONNECT_PARTNERS}
+          component={ConnectPartners}
         />
       </AppStack.Navigator>
     </View>

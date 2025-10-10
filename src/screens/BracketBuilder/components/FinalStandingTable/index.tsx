@@ -46,6 +46,7 @@ interface FinalStandingTableProps {
   onPressColumnTitle: (val: string) => void;
   isKotcDupr?: boolean;
   hidePoolColumn?: boolean;
+  isDoublesTable?: boolean;
 }
 
 const FinalStandingTable: React.FC<FinalStandingTableProps> = ({
@@ -53,6 +54,7 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({
   onPressColumnTitle,
   isKotcDupr,
   hidePoolColumn,
+  isDoublesTable,
 }) => {
   const maxWidthsRef = useRef<{ [key: string]: number }>({});
   const [maxWidths, setMaxWidths] = useState<{ [key: string]: number }>({});
@@ -134,17 +136,37 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({
           style={[
             styles.playerNameWrapper,
             styles.borderStyle,
+            isDoublesTable && item.playerName2
+              ? leaderBoardStyles.doublesHeight
+              : {},
             {
               borderLeftWidth: Spacing.xxSmall,
             },
           ]}
           serialNumber={String(index + CountInt.count1)}
           playerProfile1={item?.playerProfile}
+          playerProfile2={item?.playerProfile2}
           playerName1={item.playerName}
+          playerName2={item?.playerName2}
+          isDoubles={isDoublesTable}
           onClickPlayerOne={() => {
             if (item?.viewable) {
               navigate(USER_PROFILE, {
                 userId: item.uuid,
+              });
+            } else {
+              ShowGlobalToast(
+                'Alert.profileAccessDenied',
+                ToastEnumType.info,
+                Timeout.timeout0,
+                ToastEnumType.modal,
+              );
+            }
+          }}
+          onClickPlayerTwo={() => {
+            if (item?.viewable) {
+              navigate(USER_PROFILE, {
+                userId: item.uuid2,
               });
             } else {
               ShowGlobalToast(
@@ -226,13 +248,21 @@ const FinalStandingTable: React.FC<FinalStandingTableProps> = ({
                                         LeaderBoardTableEnums.EARNED_AGAINST
                                       ]
                                     : Dimension.medium3,
+
+                        height:
+                          isDoublesTable && item?.playerName2
+                            ? Spacing.spacing88
+                            : Spacing.xxxxLarge2,
                       },
                     ]
                   : [
                       styles.cellWrapper,
                       styles.borderStyle,
                       {
-                        height: Spacing.xxxxLarge2,
+                        height:
+                          isDoublesTable && item?.playerName2
+                            ? Spacing.spacing88
+                            : Spacing.xxxxLarge2,
                       },
                     ]
               }

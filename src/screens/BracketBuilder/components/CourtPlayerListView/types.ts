@@ -19,6 +19,7 @@ export interface CourtPlayerItem {
   teamId: string;
   type: string;
   number: number;
+  formatId: number;
 }
 
 export interface CourtPlayerListViewProps {
