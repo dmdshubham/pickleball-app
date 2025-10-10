@@ -719,7 +719,7 @@ const GameDetails = () => {
       push(screens.SCRAMBLE_BASIC_INFO, {
         isEdit: true,
         gameId: gameId,
-        routeFromName: screens.GAME_DETAILS,
+        routeFrom: screens.GAME_DETAILS
       });
     } else if (value == BracketFormatEnum.COPY) {
       setShowCopyAlert(true);
@@ -1367,7 +1367,7 @@ const GameDetails = () => {
             gameId: gameId,
             isCopy: true,
             isCopySetting: true,
-            routeFromName: screens.GAME_DETAILS,
+            routeFrom: screens.GAME_DETAILS,
           });
           setShowCopyAlert(false);
         }}
@@ -1394,7 +1394,7 @@ const GameDetails = () => {
               gameId: gameId,
               isCopy: true,
               isCopySetting: false,
-              routeFromName: screens.GAME_DETAILS,
+              routeFrom: screens.GAME_DETAILS
             });
             setShowCopyAlert(false);
           }}

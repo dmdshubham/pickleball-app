@@ -122,6 +122,7 @@ export const getPickleBallSearchPlayerList = async (
   page: number = 1,
   params: SearchPlayerParams = {},
   limit: number = 25,
+  abortController?: AbortController,
 ): Promise<any> => {
   const {
     lat,
@@ -170,6 +171,8 @@ export const getPickleBallSearchPlayerList = async (
 
   const response = await getData(
     `${API_ENDPOINTS.PICKUP_SEARCH_PLAYERS}?${queryParams.toString()}`,
+    undefined,
+    abortController ? { signal: abortController.signal } : undefined,
   );
 
   return response;

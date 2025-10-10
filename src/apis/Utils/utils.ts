@@ -12,9 +12,15 @@ import { Timeout, ToastEnumType } from '@constants/common';
 const alertRef = { current: false };
 // Utility function to handle errors in the request
 export const handleError = (error: AxiosError): Promise<AxiosError> => {
+  // Don't show toast for cancelled requests
+  if (error?.name === 'CanceledError' || error?.code === 'ERR_CANCELED' || error?.message?.includes('canceled')) {
+    return Promise.reject(error);
+  }
+  
   if (error?.message === API_ERROR_RESPONSE.NO_INTERNET_CONNECTION) {
     return Promise.reject(error);
   }
+  
   if (!error?.response) {
     ShowGlobalToast(
       API_ERROR_RESPONSE.SERVER_ERROR,
