@@ -36,11 +36,12 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     textInput: {
       flex: Dimension.xxxxSmall2,
       fontSize: FontSizes.fontMedium1,
-      fontFamily: Fonts.workSansBold,
+      fontFamily: Fonts.interRegular,
       paddingLeft: Spacing.xxSmall,
       backgroundColor: Color.transparent,
       color: theme.colors.text,
       lineHeight: Spacing.large3,
+      height:Percentages.hundred,
     },
     listView: {
       backgroundColor: theme.colors.background,

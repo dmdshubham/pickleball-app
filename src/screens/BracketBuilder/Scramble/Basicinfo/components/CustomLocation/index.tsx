@@ -4,7 +4,7 @@ import { GooglePlacesAutocomplete, GooglePlacesAutocompleteRef } from 'react-nat
 import { createStyle } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { ButtonRole, Color, Durations, Opacity, ToastEnumType } from '@constants/common';
+import { ButtonRole, Color, CountInt, Durations, Opacity, ToastEnumType } from '@constants/common';
 import Config from 'react-native-config';
 import { LimeGreenCrossIcon, Search } from '@assets/images';
 import { useTranslation } from 'react-i18next';
@@ -111,7 +111,8 @@ const CustomLocation: React.FC<CustomLocationProps> = ({
                                     clearButtonMode: ClearButtonMode.never,
                                     style: {
                                         ...styles.textInput,
-                                    }
+                                    },
+                                    maxLength: CountInt.count100
                                 }}
                                 renderRightButton={() =>
                                     searchText ? (
