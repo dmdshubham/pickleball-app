@@ -49,7 +49,7 @@ const handleRequest = async (
 
     let response;
     if (requestMethod(request) === RequestMethodsEnum.GET) {
-      response = await request(url, { headers });
+      response = await request(url, config);
     } else if (requestMethod(request) === RequestMethodsEnum.DELETE) {
       response = await request(url, config);
     } else {
