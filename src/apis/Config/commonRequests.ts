@@ -28,6 +28,7 @@ const handleRequest = async (
   url: string,
   data?: any,
   header?: Record<string, string>,
+  additionalConfig?: any,
 ): Promise<AxiosResponse> => {
   try {
     // Default headers based on URL conditions
@@ -44,14 +45,15 @@ const handleRequest = async (
     }
 
     const headers = { ...defaultHeaders, ...header };
+    const config = { headers, ...additionalConfig };
 
     let response;
     if (requestMethod(request) === RequestMethodsEnum.GET) {
       response = await request(url, { headers });
     } else if (requestMethod(request) === RequestMethodsEnum.DELETE) {
-      response = await request(url, { data, headers });
+      response = await request(url, config);
     } else {
-      response = await request(url, data, { headers });
+      response = await request(url, data, config);
     }
     count = CountInt.count0;
     return response?.data;
@@ -66,7 +68,7 @@ const handleRequest = async (
     count += CountInt.count1;
     if (error?.response?.data?.date_removed) {
       DeletedAccountDate.date_removed = error?.response?.data?.date_removed;
-    } else if(error?.response?.data?.error.includes(API_RESPONSE.ERROR_404)){
+    } else if (error?.response?.data?.error.includes(API_RESPONSE.ERROR_404)) {
       return { data: null } as AxiosResponse<any, any>;
     } else if (apiError === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
       count === CountInt.count1
@@ -147,14 +149,27 @@ const handleRequest = async (
         }
       }
     } else {
-      count === CountInt.count1 ? handleError(error) : null;
+      // Don't handle cancelled errors
+      if (
+        !(
+          error?.name === 'CanceledError' ||
+          error?.code === 'ERR_CANCELED' ||
+          error?.message?.includes('canceled')
+        )
+      ) {
+        count === CountInt.count1 ? handleError(error) : null;
+      }
     }
     throw error;
   }
 };
 
-export const getData = (url: string, headers?: Record<string, string>) => {
-  return handleRequest(client.get, url, undefined, headers);
+export const getData = (
+  url: string,
+  headers?: Record<string, string>,
+  config?: any,
+) => {
+  return handleRequest(client.get, url, undefined, headers, config);
 };
 
 export const postData = (
