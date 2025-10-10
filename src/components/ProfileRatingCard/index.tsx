@@ -58,6 +58,7 @@ const ProfileRatingCard = ({
   buttonRole = ButtonRole.primary,
   statusButtonColor = Color.white,
   onPressPartnerButton,
+  disabledPlayerProfile
 }: FriendListProps) => {
   const { ratings, profileImage, userName, userId } = userDetails;
   const getSelectionIcon = () => {
@@ -82,6 +83,7 @@ const ProfileRatingCard = ({
   return (
     <>
       <TouchableOpacity
+      disabled={disabledPlayerProfile}
         onPress={openUserProfile}
         style={[styles.container, style]}>
         <View style={styles.subContainer}>
@@ -202,6 +204,7 @@ const ProfileRatingCard = ({
               />
             </View>
             <TouchableOpacity
+              disabled={disabledPlayerProfile}
               onPress={openUserProfile}
               style={[styles.container, style]}>
               <View style={styles.subContainer}>

@@ -197,6 +197,7 @@ const ConnectPartners = () => {
 
     return (
       <ProfileRatingCard
+        disabledPlayerProfile={true}
         userDetails={userDetails}
         allowStatusChangeOption={true}
         buttonTitle={
@@ -260,6 +261,7 @@ const ConnectPartners = () => {
         : false;
     return (
       <ProfileRatingCard
+        disabledPlayerProfile={true}
         userDetails={userDetails}
         allowStatusChangeOption={true}
         buttonTitle={'Labels.setStatus.Select'}
