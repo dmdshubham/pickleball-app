@@ -43,4 +43,5 @@ export interface FriendListProps {
   buttonRole?: ButtonRole;
   statusButtonColor?: string;
   onPressPartnerButton?: () => void;
+  disabledPlayerProfile?: boolean;
 }
