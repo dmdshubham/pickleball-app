@@ -1537,7 +1537,7 @@
     "invalidQrScan": "This is not a valid Game Maker QR code. Please scan a valid one.",
     "validMaxPlayer": "Please select a valid max player",
     "changePartner": "Change Partner",
-    "changePartnerDescription": "{{selectedPlayerOne}} is a Partner with {{selectedPlayerTwo}}. Do you want to move {{selectedPlayerOne}} to {{connectPlayerOne}}"
+    "changePartnerDescription": "{{selectedPlayerOne}} is a Partner with {{selectedPlayerTwo}}. Do you want to move {{selectedPlayerOne}} to {{connectPlayerOne}}?"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",
