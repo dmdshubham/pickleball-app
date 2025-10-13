@@ -141,7 +141,6 @@ const NewsList = ({ newsData, handleLoadMore }) => {
       renderItem={renderNewsCardUi}
       contentContainerStyle={styles.listContainer}
       ListHeaderComponent={newsHeader}
-      ListFooterComponent={<View style={styles.bottomHight} />}
       onEndReached={handleLoadMore}
       onEndReachedThreshold={PointValue.point8}
       onScroll={handleScroll}
