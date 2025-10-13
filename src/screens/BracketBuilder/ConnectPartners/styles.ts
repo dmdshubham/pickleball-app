@@ -82,7 +82,7 @@ export const createConnectPartnerStyles = (
       borderRadius: BorderRadius.medium2,
     },
     centeredView: {
-      height: Percentages.hundred,
+      flex: Flex.flex1,
       justifyContent: Alignment.flex_end,
     },
     modalView: {
