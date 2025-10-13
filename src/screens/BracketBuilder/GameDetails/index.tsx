@@ -11,11 +11,7 @@ import {
 import moment from 'moment-timezone';
 import { useSelector } from 'react-redux';
 import { get } from 'lodash';
-import {
-  RouteProp,
-  useFocusEffect,
-  useRoute,
-} from '@react-navigation/native';
+import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
 import { goBack, navigate, pop, push } from '@utils/navUtils';
@@ -719,7 +715,7 @@ const GameDetails = () => {
       push(screens.SCRAMBLE_BASIC_INFO, {
         isEdit: true,
         gameId: gameId,
-        routeFrom: screens.GAME_DETAILS
+        routeFrom: screens.GAME_DETAILS,
       });
     } else if (value == BracketFormatEnum.COPY) {
       setShowCopyAlert(true);
@@ -992,7 +988,6 @@ const GameDetails = () => {
                                     navigate(screens.GAME_TIER, {
                                       name: pickupGameInfo?.name,
                                       gameId: route?.params?.gameId,
-                                      isShowSuccessScreen: true,
                                     });
                                   } else {
                                     navigate(screens.BRACKET_INVITE_PLAYERS, {
@@ -1403,7 +1398,7 @@ const GameDetails = () => {
               gameId: gameId,
               isCopy: true,
               isCopySetting: false,
-              routeFrom: screens.GAME_DETAILS
+              routeFrom: screens.GAME_DETAILS,
             });
             setShowCopyAlert(false);
           }}
