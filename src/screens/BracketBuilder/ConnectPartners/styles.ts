@@ -32,11 +32,6 @@ export const createConnectPartnerStyles = (
     playerContainerStyle: {
       marginBottom: Spacing.medium1,
     },
-    playerRatingContainer: {
-      position: Position.relative,
-      bottom: Height.height5,
-      right: Spacing.xxSmall,
-    },
     playerList: {
       gap: Spacing.medium4,
       marginTop: Spacing.large3,
@@ -49,10 +44,6 @@ export const createConnectPartnerStyles = (
     listWrapperContainer: {
       paddingHorizontal: Spacing.medium4,
       flex: Flex.flex1,
-    },
-    bottomSheetContainer: {
-      height: Percentages.percent92,
-      paddingHorizontal: Spacing.xxSmall,
     },
     sheetHeader: {
       backgroundColor: theme.colors.deviderLine,
@@ -67,7 +58,7 @@ export const createConnectPartnerStyles = (
     },
     modalPlayerListStyle: {
       gap: Spacing.medium4,
-      paddingBottom: Spacing.medium1,
+      paddingBottom: Spacing.xxxLarge4,
       marginTop: Spacing.large3,
       paddingHorizontal: Spacing.medium4,
     },
@@ -88,6 +79,24 @@ export const createConnectPartnerStyles = (
     },
     alertBoxContainer: {
       width: Percentages.percent90,
-      borderRadius:BorderRadius.medium2
-    }
+      borderRadius: BorderRadius.medium2,
+    },
+    centeredView: {
+      height: Percentages.hundred,
+      justifyContent: Alignment.flex_end,
+    },
+    modalView: {
+      backgroundColor: theme.colors.background,
+      height: Percentages.percent92,
+      borderTopLeftRadius: BorderRadius.large4,
+      borderTopRightRadius: BorderRadius.large4,
+    },
+    blurViewStyle: {
+      position: Position.absolute,
+      top: Spacing.xxSmall,
+      left: Spacing.xxSmall,
+      bottom: Spacing.xxSmall,
+      right: Spacing.xxSmall,
+      backgroundColor: Color.blurBackground,
+    },
   });
