@@ -8,13 +8,20 @@ import {
   FontSizes,
   Height,
   Opacity,
+  Radius,
   Spacing,
   Timeout,
   Width,
 } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { goBack } from '@utils/navUtils';
-import { FlatList, RefreshControl, TouchableOpacity, View } from 'react-native';
+import {
+  FlatList,
+  Modal,
+  RefreshControl,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { createConnectPartnerStyles } from './styles';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
 import { useCallback, useState } from 'react';
@@ -28,14 +35,14 @@ import {
 import { PickupGamePairPlayerListProps } from '../../../types/common';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import { fixUserDuprRating } from '@utils/commonUtils';
-import { BracketBuilderEnum, Status } from '@enums/ENUM';
+import { BlurTypeEnum, BracketBuilderEnum, Status } from '@enums/ENUM';
 import Text from '@components/Text';
-import CustomBottomSheet from '@components/CustomBottomSheet';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { CrossIcon } from '@assets/images';
 import { t } from 'i18next';
 import CommonAlertModal from '@components/CommonAlertModal';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { BlurView } from '@react-native-community/blur';
 
 interface ConnectPlayerInfoProps {
   player_one_uuid: string;
@@ -355,46 +362,52 @@ const ConnectPartners = () => {
           />
         </View>
       )}
-
-      <CustomBottomSheet
+      <Modal
+        transparent
         visible={showPartnerModal}
-        showCloseIcon={true}
-        showBlurBackground
         animationType={ANIMATION_TYPE.SLIDE}
-        onClose={() => setShowPartnerModal(false)}
-        containerStyle={styles.bottomSheetContainer}>
-        <View>
-          <View style={styles.sheetHeader}>
-            <Text
-              fontSize={FontSizes.fontMedium3}
-              fontFamily={Fonts.workSansSemiBold}
-              content={t('Labels.brackets.connectPlayerPartner', {
-                playerName: connectPlayerInfo?.player_one_first_name ?? '',
-              })}
-              style={styles.modalHeaderText}
-              numberOfLines={CountInt.count1}
-            />
-            <TouchableOpacity
-              onPress={() => setShowPartnerModal(false)}
-              activeOpacity={Opacity.opacity8}>
-              <CrossIcon
-                height={Height.height24}
-                width={Width.width24}
-                color={Color.black}
-              />
-            </TouchableOpacity>
-          </View>
-          <FlatList
-            extraData={modalListFilter ?? []}
-            data={modalListFilter ?? []}
-            keyExtractor={(_, index) => index.toString()}
-            renderItem={renderModalItem}
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={styles.modalPlayerListStyle}
-            ItemSeparatorComponent={itemSeparatorComponent}
+        onRequestClose={() => setShowPartnerModal(false)}>
+        <View style={styles.centeredView}>
+          <BlurView
+            style={[styles.blurViewStyle]}
+            overlayColor={Color.blurBackground}
+            blurType={BlurTypeEnum.LIGHT}
+            blurAmount={Radius.radius15}
+            reducedTransparencyFallbackColor={Color.white}
           />
+          <View style={styles.modalView}>
+            <View style={styles.sheetHeader}>
+              <Text
+                fontSize={FontSizes.fontMedium3}
+                fontFamily={Fonts.workSansSemiBold}
+                content={t('Labels.brackets.connectPlayerPartner', {
+                  playerName: connectPlayerInfo?.player_one_first_name ?? '',
+                })}
+                style={styles.modalHeaderText}
+                numberOfLines={CountInt.count1}
+              />
+              <TouchableOpacity
+                onPress={() => setShowPartnerModal(false)}
+                activeOpacity={Opacity.opacity8}>
+                <CrossIcon
+                  height={Height.height24}
+                  width={Width.width24}
+                  color={Color.black}
+                />
+              </TouchableOpacity>
+            </View>
+            <FlatList
+              extraData={modalListFilter ?? []}
+              data={modalListFilter ?? []}
+              keyExtractor={(_, index) => index.toString()}
+              renderItem={renderModalItem}
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={styles.modalPlayerListStyle}
+              ItemSeparatorComponent={itemSeparatorComponent}
+            />
+          </View>
         </View>
-      </CustomBottomSheet>
+      </Modal>
       <CommonAlertModal
         showBlurBackground
         isSheetVisible={showChangePartnerAlert}
