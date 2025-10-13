@@ -43,6 +43,10 @@ export const groupListStyles = StyleSheet.create({
   checkBoxContainer: {
     marginRight: Spacing.small4,
   },
+  groupDescriptionContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
 });
 
 export const phoneUserStyles = StyleSheet.create({

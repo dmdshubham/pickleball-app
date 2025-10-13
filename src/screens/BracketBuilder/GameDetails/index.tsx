@@ -977,30 +977,39 @@ const GameDetails = () => {
                                 const params = {
                                   gameId: route?.params?.gameId,
                                 };
-
+                                let count = 0;
                                 const tierList = await getTierListApi(params);
-                                tierList.forEach(item => {
+                                await tierList.forEach(item => {
                                   if (
-                                    [
-                                      CountInt.count2,
-                                      CountInt.count3,
-                                      CountInt.count4,
-                                    ].includes(item.tier_id) &&
-                                    item.num_of_groups > CountInt.count0 &&
-                                    item.num_of_members > CountInt.count0
+                                    item.num_of_groups > 0 ||
+                                    item.num_of_members > 0
                                   ) {
+                                    count = count + 1;
+                                  }
+                                });
+                                setTimeout(() => {
+                                  if (count) {
                                     navigate(screens.GAME_TIER, {
                                       name: pickupGameInfo?.name,
                                       gameId: route?.params?.gameId,
                                       isShowSuccessScreen: true,
                                     });
                                   } else {
-                                    navigate(screens.GAME_TIER, {
-                                      name: pickupGameInfo?.name,
-                                      gameId: pickupGameInfo?.uuid,
+                                    navigate(screens.BRACKET_INVITE_PLAYERS, {
+                                      initialTab:
+                                        totalCountInvite > CountInt.count0
+                                          ? CountInt.count1
+                                          : CountInt.count3,
+                                      heading: t('Labels.brackets.tierNumber', {
+                                        tierNumber: CountInt.count1,
+                                      }),
+                                      tierId: CountInt.count1,
+                                      gameId: route?.params?.gameId,
+                                      routeFrom: screens.GAME_DETAILS,
+                                      isPrivet: true,
                                     });
                                   }
-                                });
+                                }, 500);
                               } else {
                                 push(screens.BRACKET_INVITE_PLAYERS, {
                                   initialTab:

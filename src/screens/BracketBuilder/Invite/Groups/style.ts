@@ -48,10 +48,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: Height.height1,
       backgroundColor: theme.colors.deviderLine,
     },
-    enableBtnContainer:{
+    enableBtnContainer: {
       flexDirection: FlexDirection.row,
-      justifyContent:Alignment.center,
-      width:Percentages.hundred,
-      alignItems:Alignment.center
+      justifyContent: Alignment.center,
+      width: Percentages.hundred,
+      alignItems: Alignment.center,
     },
   });
