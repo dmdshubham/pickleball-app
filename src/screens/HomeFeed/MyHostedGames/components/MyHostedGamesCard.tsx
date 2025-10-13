@@ -71,29 +71,35 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
         const params = {
           gameId: uuid,
         };
-
+        let count = 0;
         const tierList = await getTierListApi(params);
-
-        tierList.forEach(item => {
-          if (
-            [CountInt.count2, CountInt.count3, CountInt.count4].includes(
-              item.tier_id,
-            ) &&
-            item.num_of_groups > CountInt.count0 &&
-            item.num_of_members > CountInt.count0
-          ) {
+        await tierList.forEach(item => {
+          if (item.num_of_groups > 0 || item.num_of_members > 0) {
+            count = count + 1;
+          }
+        });
+        setTimeout(() => {
+          if (count) {
             navigate(GAME_TIER, {
               name: name,
               gameId: uuid,
               isShowSuccessScreen: true,
             });
           } else {
-            navigate(GAME_TIER, {
-              name: name,
+            navigate(BRACKET_INVITE_PLAYERS, {
+              initialTab:
+                totalCountInvite > CountInt.count0
+                  ? CountInt.count1
+                  : CountInt.count3,
+              heading: t('Labels.brackets.tierNumber', {
+                tierNumber: CountInt.count1,
+              }),
+              tierId: CountInt.count1,
               gameId: uuid,
+              isPrivet: true,
             });
           }
-        });
+        }, 500);
       } else {
         navigate(BRACKET_INVITE_PLAYERS, {
           initialTab:

@@ -17,6 +17,7 @@ export interface PhoneUserProps {
   isManageInvites?: boolean;
   isShowCheck?: boolean;
   handleThreeDotPress: (phone: string) => void;
+  handlePlayersClick?: () => void;
 }
 export interface PickleBallUserProps {
   profileUrl: string;

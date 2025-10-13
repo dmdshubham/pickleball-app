@@ -3,7 +3,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
 import Header from '@components/Header';
-import { goBack, navigate, push } from '@utils/navUtils';
+import { goBack, navigate, push, replace } from '@utils/navUtils';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -59,7 +59,8 @@ const GameTier = ({ route }) => {
     numOfGroups,
   ) => {
     push(screens.BRACKET_INVITE_PLAYERS, {
-      initialTab: CountInt.count3,
+      initialTab:
+        numOfMembers || numOfGroups ? CountInt.count1 : CountInt.count3,
       heading: t('Labels.brackets.tierNumber', {
         tierNumber: tierNumber,
       }),
@@ -103,7 +104,20 @@ const GameTier = ({ route }) => {
   return (
     <CommonSafeAreaView>
       {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
-      <Header title="Buttons.BACK" goBack={goBack} />
+      <Header
+        title="Buttons.BACK"
+        goBack={() => {
+          navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+            screen: screens.GAME_DETAILS,
+            params: {
+              gameId: route?.params?.gameId,
+              isOrganizer: true,
+              gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid,
+              categoryId: pickupGameData?.pickup_game?.category_id,
+            },
+          });
+        }}
+      />
       <ScrollView>
         <View style={styles.parentContainerStyle}>
           <Text
