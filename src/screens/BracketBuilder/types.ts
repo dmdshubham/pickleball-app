@@ -437,6 +437,7 @@ export const statKeys = [
 export interface PlayerData {
   id: string;
   uuid: string;
+  uuid2:string;
   playerName1: string;
   playerName2: string;
   playerProfile1: string;
@@ -481,6 +482,7 @@ export interface LeaderBoardPlayerTypes {
   playerProfile2?: string;
   hideProfile?: boolean;
   onClickPlayerOne: () => void;
+  onClickPlayerTwo?: () => void;
 }
 export interface PickupGamesDataType {
   age_range_from: number;

@@ -80,7 +80,8 @@ export const useDeepLinkHandler = () => {
     }
   };
 
-  const handleDeepLink = async (url: string) => {
+  const handleDeepLink = async (url0: string) => {
+    const url = decodeURIComponent(url0);
     const queryString = url.split('?')[CountInt.count1];
     const params = queryString
       ?.split('&')

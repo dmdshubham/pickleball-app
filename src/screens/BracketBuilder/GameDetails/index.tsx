@@ -11,7 +11,11 @@ import {
 import moment from 'moment-timezone';
 import { useSelector } from 'react-redux';
 import { get } from 'lodash';
-import { RouteProp, useIsFocused, useRoute } from '@react-navigation/native';
+import {
+  RouteProp,
+  useFocusEffect,
+  useRoute,
+} from '@react-navigation/native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
 import { goBack, navigate, pop, push } from '@utils/navUtils';
@@ -143,7 +147,6 @@ const GameDetails = () => {
   const scrollViewRef = useRef<ScrollView>(null);
   const isGuestLogin = isGuestUser();
   const isGuestTokenLogin = isGuestTokenUser();
-  const isFocused = useIsFocused();
   const {
     dispatch,
     pickupGameDetails,
@@ -196,13 +199,15 @@ const GameDetails = () => {
   const hasUnlimitedAccess =
     userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
 
-  useEffect(() => {
-    if ((gameDayId && gameId) || isFocused) {
-      _handlePickupGameInfo(gameId, true);
-      _handleSingleGameDayDetails(gameDayId, gameId, true);
-      setSelectedPlayerListTab(updateStatusApiEnum.playing);
-    }
-  }, [gameDayId, gameId, isFocused]);
+  useFocusEffect(
+    useCallback(() => {
+      if (gameDayId && gameId) {
+        _handlePickupGameInfo(gameId, true);
+        _handleSingleGameDayDetails(gameDayId, gameId, true);
+        setSelectedPlayerListTab(updateStatusApiEnum.playing);
+      }
+    }, [gameDayId, gameId]),
+  );
 
   useEffect(() => {
     if (selectedPlayerListTab && currentGameDay?.UUID) {
@@ -714,6 +719,7 @@ const GameDetails = () => {
       push(screens.SCRAMBLE_BASIC_INFO, {
         isEdit: true,
         gameId: gameId,
+        routeFrom: screens.GAME_DETAILS
       });
     } else if (value == BracketFormatEnum.COPY) {
       setShowCopyAlert(true);
@@ -1370,6 +1376,7 @@ const GameDetails = () => {
             gameId: gameId,
             isCopy: true,
             isCopySetting: true,
+            routeFrom: screens.GAME_DETAILS,
           });
           setShowCopyAlert(false);
         }}
@@ -1396,6 +1403,7 @@ const GameDetails = () => {
               gameId: gameId,
               isCopy: true,
               isCopySetting: false,
+              routeFrom: screens.GAME_DETAILS
             });
             setShowCopyAlert(false);
           }}

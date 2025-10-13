@@ -130,7 +130,11 @@
     "YES_ADD_MORE": "Yes, add more",
     "GET_UPDATE_NOW": "Get Update Now",
     "NOT_NOW": "Not now",
-    "Rest_Now": "Rest now"
+    "Rest_Now": "Rest now",
+    "CONNECT_PARTNERS": "Connect Partners",
+    "CONNECT": "Connect",
+    "SEPARATE": "Separate",
+    "MOVE": "Move"
   },
 
   "Placeholders": {
@@ -1042,7 +1046,7 @@
       "sendInviteGuestDesc": "Enter your email or mobile number to continue. At least one is required.",
       "editPlayer": "Edit Player",
       "playerInfo": "Player Information",
-      "pendingStatusInfo": "Organizer can not change status of the player, as player did not responded yet.",
+      "pendingStatusInfo": "Organizer can not change status of the player, as player did not respond yet.",
       "invitePlayerManually": "Invite player manually",
       "gameInvitation": "Game Invitation",
       "gender": "Gender",
@@ -1322,6 +1326,13 @@
       "noResultsFound": "No results found",
       "done": "Done",
       "noLocationEntered": "No location entered",
+      "partnerOptions": "Partner Options",
+      "changePartners": "Change partners every match",
+      "samePartner": "Stay with the same partner every match",
+      "connectPlayers": "Connect Players",
+      "connectPlayersWithPartners": "Connect Players with their Partners",
+      "connectPlayerPartner": "Connect {{playerName}} partner",
+      "partnerWith": "Partner with",
       "andNor": "and/or"
     },
     "toast": {
@@ -1524,7 +1535,9 @@
     "failedToCompleteRecordGame": "Failed to complete record game match",
     "gameIsNotOrganized": "The organizer has not created matches yet.",
     "invalidQrScan": "This is not a valid Game Maker QR code. Please scan a valid one.",
-    "validMaxPlayer": "Please select a valid max player"
+    "validMaxPlayer": "Please select a valid max player",
+    "changePartner": "Change Partner",
+    "changePartnerDescription": "{{selectedPlayerOne}} is a Partner with {{selectedPlayerTwo}}. Do you want to move {{selectedPlayerOne}} to {{connectPlayerOne}}?"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

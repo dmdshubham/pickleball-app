@@ -2,6 +2,7 @@
 import { ArrowCircleLeft, ArrowCircleRight, CalendarImg } from '@assets/images';
 import Text from '@components/Text';
 import {
+  ButtonRole,
   Color,
   CountInt,
   Fonts,
@@ -24,6 +25,7 @@ import { t } from 'i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import DuprIcon from '@assets/images/duprIcon';
 import { rw } from '@utils/commonUtils';
+import Button from '@components/Button';
 
 const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   datetime,
@@ -45,6 +47,8 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   playerCount,
   hideTabs = false,
   isCountInDuprRatings,
+  isShowConnectPartner,
+  onPressConnectPartner,
 }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -197,6 +201,19 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
           </TouchableOpacity>
         )}
       </View>
+      {activeTabId === BracketBuilderEnum.PLAYERS &&
+        isOptIn &&
+        isOrganiser &&
+        isShowConnectPartner && (
+          <Button
+            onPress={onPressConnectPartner}
+            style={styles.connectPartnerButton}
+            title="Buttons.CONNECT_PARTNERS"
+            width={Percentages.hundred}
+            role={ButtonRole.primary}
+            activeOpacity={Opacity.opacity8}
+          />
+        )}
       {activeTabId === BracketBuilderEnum.PLAYERS && isOptIn && isOrganiser && (
         <>
           {(

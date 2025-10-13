@@ -43,6 +43,7 @@ import { createStyles } from './style';
 import QrCodeModal from './QrCodeModal';
 import { Buttons, Labels } from '@constants/labels';
 import {
+  BRACKET_INVITE_PLAYERS,
   BRACKET_PICKUP_PICKLEBALL,
   GAME_DETAILS,
   GAME_INVITE_PLAYER,
@@ -297,11 +298,11 @@ const InviteFriendsGroupContact = () => {
             title="Buttons.BACK"
             goBack={() => {
               route?.params?.fromCreateGame
-                ? push(SCRAMBLE_BASIC_INFO, {
-                    isEdit: true,
-                    gameId: route?.params?.gameId,
-                    backFromInvite: true,
-                  })
+                ? navigate(SCRAMBLE_BASIC_INFO, {
+                  isEdit: true,
+                  gameId: route?.params?.gameId,
+                  routeFrom: BRACKET_INVITE_PLAYERS
+                })
                 : route?.params?.fromHomeScreen
                   ? navigate(HOME_FEED)
                   : goBack();

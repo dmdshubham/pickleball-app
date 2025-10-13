@@ -9,6 +9,7 @@ import {
   windowWidth,
   BorderWidth,
   BorderRadius,
+  Flex,
 } from '@constants/common';
 import { rh, rw } from '@utils/commonUtils';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
@@ -46,6 +47,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontFamily: Fonts.workSansMedium,
       marginBottom: Spacing.medium1,
       marginTop: Spacing.large1,
+      flex: Flex.flex1,
     },
     toggleContainer: {
       flexDirection: FlexDirection.row,
@@ -72,5 +74,13 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
     placeholderStyle: {
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.interRegular,
+    },
+    rowFlexSpace: {
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      alignItems: Alignment.center,
+    },
+    marginLMedium3: {
+      marginLeft: Spacing.medium3,
     },
   });

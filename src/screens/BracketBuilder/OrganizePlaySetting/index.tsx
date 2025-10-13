@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, ScrollView } from 'react-native';
+import { View, ScrollView, TouchableOpacity } from 'react-native';
 import {
   ButtonRole,
+  Color,
   CountInt,
   FontSizes,
   Fonts,
@@ -35,6 +36,8 @@ import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { getSingleGameDayDetails } from '@redux/reducers/bracketsSlice';
 import { GameDayTypeProps } from '../types';
+import { RadioUnseleted } from '@assets/images';
+import SelectedRadioIcon from '@assets/images/selectedRadioIcon';
 
 const OrganizePlaySetting = ({ }) => {
   const { t } = useTranslation();
@@ -58,6 +61,7 @@ const OrganizePlaySetting = ({ }) => {
   );
   const [activeGameDayData, setActiveGameDayData] = useState<GameDayTypeProps>();
   const [allScoreFormat, setAllScoreFormat] = useState<ScoreFormatOption[]>([]);
+  const [selectedPartnerOption, setSelectedPartnerOption] = useState<String>(BracketBuilderEnum.CHANGE_PARTNER);
   const [selectedScoreFormat, setSelectedScoreFormat] = useState<
     number | string
   >('');
@@ -96,8 +100,9 @@ const OrganizePlaySetting = ({ }) => {
     if (isEdit && activeGameDayData) {
       setBracketFormat(activeGameDayData?.GameFormatId)
       setSelectedScoreFormat(String(activeGameDayData?.ScoreFormatID))
-      setBracketType(activeGameDayData?.FormatID)
+      setBracketType(activeGameDayData?.player_group_id == CountInt.count3 ? CountInt.count999 : activeGameDayData?.FormatID == CountInt.count1 ? CountInt.count7 : activeGameDayData?.FormatID)
       setAllowToEditScore(activeGameDayData?.allow_players_to_enter_score)
+      setSelectedPartnerOption(activeGameDayData?.FormatID == CountInt.count1 ? BracketBuilderEnum.SAME_PARTNER : BracketBuilderEnum.CHANGE_PARTNER)
     }
   }, [isEdit, activeGameDayData])
 
@@ -139,6 +144,20 @@ const OrganizePlaySetting = ({ }) => {
     return !!bracketType;
   };
 
+  const checkFormatId = () => {
+    if (bracketFormat == CountInt.count1) {
+      return CountInt.count7
+    } else if (bracketType == CountInt.count999 || bracketType == CountInt.count7) {
+      if (selectedPartnerOption === BracketBuilderEnum.CHANGE_PARTNER) {
+        return CountInt.count7
+      } else {
+        return CountInt.count1
+      }
+    } else {
+      return parseInt(bracketType)
+    }
+  }
+
   const onClickNext = async () => {
     const data = {
       uuid: gameDayId, // Game day id
@@ -150,14 +169,12 @@ const OrganizePlaySetting = ({ }) => {
             ? CountInt.count8
             : CountInt.count9,
       game_format_id: bracketFormat,
-      format_id:
-        bracketFormat == CountInt.count1
-          ? CountInt.count7
-          : parseInt(bracketType),
+      format_id: checkFormatId(),
       score_format_id: parseInt(selectedScoreFormat),
       playoff_format: isPlayOff,
       allow_players_to_enter_score: allowToEditScore,
       count_in_dupr_ratings: countRating,
+      player_group_id: bracketType === CountInt.count999 ? CountInt.count3 : CountInt.count4
     };
     const response = await organizePlaySettingCall(gameDayId, data);
     if (response) {
@@ -205,7 +222,7 @@ const OrganizePlaySetting = ({ }) => {
           <CustomeDropDown
             data={bracketFormatList}
             value={bracketFormat}
-            setValue={setBracketFormat}
+            setValue={(val) => { setBracketFormat(val), setBracketType("") }}
             placeholder={t('Labels.scramble.select')}
             dropDownStyle={styles.dropDownStyle}
             placeholderStyle={styles.placeholderStyle}
@@ -234,6 +251,44 @@ const OrganizePlaySetting = ({ }) => {
               />
             </>
           ) : null}
+
+          {((bracketType == CountInt.count7 || bracketType == CountInt.count999) && bracketFormat != CountInt.count1) &&
+            <>
+              <Text
+                content={'Labels.brackets.partnerOptions'}
+                style={styles.inputLabel}
+              />
+              <View style={styles.marginLMedium3}>
+                <TouchableOpacity
+                  onPress={() => setSelectedPartnerOption(BracketBuilderEnum.CHANGE_PARTNER)}
+                  style={styles.rowFlexSpace}>
+                  <Text
+                    content={'Labels.brackets.changePartners'}
+                    style={styles.inputLabel}
+                  />
+                  {selectedPartnerOption === BracketBuilderEnum.CHANGE_PARTNER ?
+                    <SelectedRadioIcon />
+                    :
+                    <RadioUnseleted fillColor={Color.lightGrey} />
+                  }
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => setSelectedPartnerOption(BracketBuilderEnum.SAME_PARTNER)}
+                  style={styles.rowFlexSpace}>
+                  <Text
+                    content={'Labels.brackets.samePartner'}
+                    style={styles.inputLabel}
+                  />
+                  {selectedPartnerOption === BracketBuilderEnum.SAME_PARTNER ?
+                    <SelectedRadioIcon />
+                    :
+                    <RadioUnseleted fillColor={Color.lightGrey} />
+                  }
+                </TouchableOpacity>
+              </View>
+
+            </>
+          }
 
           <Text
             content={'Labels.scramble.scoreFormat'}

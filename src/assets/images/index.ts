@@ -162,6 +162,7 @@ import NoPendingGames from './noPendingGames';
 import { PencilIcon } from './pencilIcon';
 import { InviteLinkIcon } from './inviteLinkIcon';
 import { CreateOrganizePLusIcon } from './createOrganizePlusIcon';
+import { CornerDownRightIcon } from './cornerDownRightIcon';
 
 export {
   ProfileEdit,
@@ -327,7 +328,8 @@ export {
   NoPendingGames,
   PencilIcon,
   InviteLinkIcon,
-  CreateOrganizePLusIcon
+  CreateOrganizePLusIcon,
+  CornerDownRightIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

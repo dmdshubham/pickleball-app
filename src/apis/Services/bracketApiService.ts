@@ -24,6 +24,7 @@ import {
   RecordGameChangePlayerParams,
   RecordGameAddPlayerParams,
   RecordGameUpdateMatchScoreParams,
+  PickupGameCreatePartnerParams,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
 import { OrganizeSettingData } from '@screens/BracketBuilder/types';
@@ -440,6 +441,40 @@ export const getPickupGamePlayerCount = async (game_day_id: string) => {
 export const getPickupGameRemovePlayerList = async (game_day_id: string) => {
   const response = await getData(
     API_ENDPOINTS.PICKUP_GAME_REMOVE_PLAYER_LIST + game_day_id,
+  );
+  return response;
+};
+export const getPickupGamePairPlayers = async (
+  game_day_id: string,
+  page: number,
+) => {
+  let apiString = `${API_ENDPOINTS.PICKUP_GAME_PAIR_PLAYERS}?game_day_id=${game_day_id}&page=${page}&limit=100`;
+  const response = await getData(apiString);
+  return response;
+};
+
+export const putPickupGameCreatePartner = async (
+  apiParams: PickupGameCreatePartnerParams,
+) => {
+  const response = await putData(
+    API_ENDPOINTS.PICKUP_GAME_PAIR_PLAYERS,
+    apiParams,
+  );
+  return response;
+};
+
+export const deletePickupGameCreatePartner = async (
+  game_day_id: string,
+  player_id: string,
+) => {
+  const apiParams = {
+    game_day_id: game_day_id,
+    player_id: player_id,
+  };
+  const response = await deleteData(
+    API_ENDPOINTS.PICKUP_GAME_PAIR_PLAYERS,
+    {},
+    apiParams,
   );
   return response;
 };

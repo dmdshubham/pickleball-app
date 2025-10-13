@@ -113,6 +113,7 @@ const LeaderBoard = ({
             standing: pool.standing.map(player => ({
               id: player.rank.toString(),
               uuid: player.player_one_uuid,
+              uuid2:player.player_two_uuid,
               playerName1: player.player_one,
               playerName2: player.player_two,
               playerProfile1: player.player_one_pic,
@@ -123,7 +124,7 @@ const LeaderBoard = ({
               stat4: player.PctP,
               stat5: player.PctH,
               stat6: `${player.E} - ${player.A}\n${player.ea}`,
-              viewable: player.viewable
+              viewable: player.viewable,
             })),
           })),
       };
@@ -248,7 +249,9 @@ const LeaderBoard = ({
           renderItem={({ item, index }) => (
             <View key={index} style={styles.leaderBoardItem}>
               <LeaderBoardTable
-                isDoubleTables={false}
+                isDoubleTables={
+                  gameDayData?.FormatID === CountInt.count1 ? true : false
+                }
                 poolTitle={item.title}
                 data={item.standing}
                 onPressColumnTitle={val => {

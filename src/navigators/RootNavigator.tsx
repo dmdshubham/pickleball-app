@@ -148,10 +148,9 @@ const RootNavigator = () => {
         identifier = fingerprint;
         endpoint = `v1/deep-link/fingerprint/${fingerprint}`;
       } else if (isAndroid) {
-        if (linkingToken) {
-          identifier = linkingToken;
-          endpoint = `v1/deep-link/token/${linkingToken}`;
-        }
+          identifier = fingerprint;
+          endpoint = `v1/deep-link/token/${fingerprint}`;
+        
       }
 
       if (identifier && endpoint) {

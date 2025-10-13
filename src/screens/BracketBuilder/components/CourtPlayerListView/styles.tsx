@@ -3,8 +3,6 @@ import {
   Alignment,
   BorderRadius,
   BorderWidth,
-  Color,
-  Dimension,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -17,10 +15,11 @@ export const createCourtPlayerListStyles = (
 ) =>
   StyleSheet.create({
     playerNumText: {
-      fontSize: FontSizes.fontMedium1,
+      fontSize: FontSizes.fontSmall4,
       fontFamily: Fonts.workSansMedium,
-      marginLeft: Spacing.medium1,
-      lineHeight:Spacing.large2
+      marginLeft: Spacing.small4,
+      lineHeight: Spacing.large2,
+      width: Spacing.spacing185
     },
     optOutText: {
       color: theme.colors.primary,
@@ -33,7 +32,7 @@ export const createCourtPlayerListStyles = (
       borderRadius: BorderRadius.large50,
       borderWidth: BorderWidth.extraSmall1,
       borderColor: theme.colors.borderWhite,
-      marginLeft: Spacing.small4,
+      marginLeft: Spacing.small5,
     },
     playerNameContainer: {
       flexDirection: FlexDirection.row,
@@ -58,6 +57,11 @@ export const createCourtPlayerListStyles = (
     playerCount: {
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.workSansMedium,
-      marginLeft: Spacing.small4,
+      width: Spacing.large2,
+      textAlign: Alignment.center
     },
+    rowFlex: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center
+    }
   });
