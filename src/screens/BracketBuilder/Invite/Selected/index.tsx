@@ -302,7 +302,9 @@ const InviteSelected: React.FC<InviteProps> = ({
           title={isDisabled ? Buttons.CONTINUE : Buttons.SAVE}
           role={ButtonRole.primary}
           style={[{ height: rh(Spacing.large2) }]}
-          onPress={() => (isDisabled ? handleContinue() : saveInviteItems())}
+          onPress={() => {
+            isDisabled ? handleContinue() : saveInviteItems();
+          }}
           titleStyle={friendListStyles.textColor}
         />
 

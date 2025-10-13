@@ -244,7 +244,7 @@ const InviteFriendsGroupContact = () => {
       replace(GAME_TIER, {
         name: pickupGameData?.pickup_game.name,
         gameId: route?.params?.gameId,
-        isShowSuccessScreen: true,
+        isShowSuccessScreen: route.params?.fromCreateGame ? true : false,
       });
     } else if (route.params.routeFrom === GAME_DETAILS) {
       dispatch(intiveTier1(route?.params?.gameId));
@@ -262,15 +262,26 @@ const InviteFriendsGroupContact = () => {
     }
   };
   const handleSkip = () => {
-    navigate(BRACKET_PICKUP_PICKLEBALL, {
-      screen: GAME_DETAILS,
-      params: {
+    if (route.params?.fromCreateGame) {
+      push(INVITE_SUCCESS, {
         gameId: route?.params?.gameId,
-        isOrganizer: true,
-        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid,
+        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
+          ? pickupGameData?.upcoming_game_days?.[0]?.uuid
+          : pickupGameData?.past_game_days?.[0]?.uuid,
         categoryId: pickupGameData?.pickup_game?.category_id,
-      },
-    });
+        organizer: true,
+      });
+    } else {
+      navigate(BRACKET_PICKUP_PICKLEBALL, {
+        screen: GAME_DETAILS,
+        params: {
+          gameId: route?.params?.gameId,
+          isOrganizer: true,
+          gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid,
+          categoryId: pickupGameData?.pickup_game?.category_id,
+        },
+      });
+    }
   };
 
   return (
@@ -369,7 +380,9 @@ const InviteFriendsGroupContact = () => {
                   replace(GAME_TIER, {
                     name: pickupGameData?.pickup_game.name,
                     gameId: route?.params?.gameId,
-                    isShowSuccessScreen: true,
+                    isShowSuccessScreen: route.params?.fromCreateGame
+                      ? true
+                      : false,
                   });
                 } else {
                   setSelectedTab(CountInt.count1);

@@ -18,6 +18,9 @@ import {
   ButtonRole,
   Color,
   Dimension,
+  Fonts,
+  FontSizes,
+  FontWeight,
   Length,
   Opacity,
   Percentages,
@@ -39,6 +42,10 @@ import Text from '@components/Text';
 import { createStyles as mainStyles } from '../style';
 import { navigate } from '@utils/navUtils';
 import { GAME_DETAILS } from '@constants/screens';
+import CustomBottomSheet from '@components/CustomBottomSheet';
+import { useGroupMembersList } from '../ManageInvites/hooks/useGroupMembersList';
+import { CrossIcon } from '@assets/images';
+import RenderPlayers from '../ManageInvites/renderPlayers';
 
 const InviteGroups: React.FC<InviteProps> = ({
   gameId,
@@ -59,6 +66,7 @@ const InviteGroups: React.FC<InviteProps> = ({
   const [rerenderFlag, setRerenderFlag] = useState(false);
   const [selectedGroups, setSelectedGroups] = useState<string[]>([]);
   const [isDisabled, setIsDisabled] = useState(true);
+  const [showGroupMembers, setShowGroupMembers] = useState<boolean>(false);
 
   const { myGroupsList, loading, getMyGroupsList } = useGetMyGroups();
   const { theme } = useTheme();
@@ -69,7 +77,11 @@ const InviteGroups: React.FC<InviteProps> = ({
   useEffect(() => {
     getMyGroupsList();
   }, []);
-
+  const {
+    members,
+    loading: membersLoading,
+    fetchGroupMembers,
+  } = useGroupMembersList();
   useEffect(() => {
     setGroupData(myGroupsList);
   }, [myGroupsList]);
@@ -151,6 +163,10 @@ const InviteGroups: React.FC<InviteProps> = ({
     const q = sanitizeText(text);
     setSearchText(q);
   };
+  const handlePlayersClick = async (id: string) => {
+    setShowGroupMembers(true);
+    await fetchGroupMembers(id);
+  };
 
   const renderGroups = ({ item }: { item: GroupProps; index: number }) => {
     const isChecked = selectedGroups.includes(item.id);
@@ -162,6 +178,7 @@ const InviteGroups: React.FC<InviteProps> = ({
         checked={isChecked}
         disabled={false}
         onToggle={() => handleCheckBoxToggle(item.id)}
+        handlePlayersClick={() => handlePlayersClick(item?.id)}
       />
     );
   };
@@ -228,6 +245,52 @@ const InviteGroups: React.FC<InviteProps> = ({
           </TouchableOpacity>
         </View>
       </View>
+      <CustomBottomSheet
+        containerStyle={outerStyle.locationBottomSheet}
+        onClose={() => setShowGroupMembers(false)}
+        visible={showGroupMembers}>
+        <View style={outerStyle.listHeaderContainerStyle}>
+          <Text
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium3}
+            content={
+              !membersLoading
+                ? `${members?.group_name} (${members?.members?.length})`
+                : ''
+            }
+            fontWeight={FontWeight.semiBold}
+            style={outerStyle.width90}
+          />
+          <TouchableOpacity
+            style={outerStyle.popupHeaderCrossIcon}
+            activeOpacity={Opacity.opacity7}
+            onPress={() => setShowGroupMembers(false)}>
+            <CrossIcon />
+          </TouchableOpacity>
+        </View>
+        <View style={outerStyle.flexFull}>
+          {membersLoading ? (
+            <ActivityIndicatorComponent
+              visible
+              withModal={false}
+              style={outerStyle.groupMembersLoaderContainer}
+            />
+          ) : (
+            <FlatList
+              data={members?.members}
+              keyExtractor={(_, index) => index.toString()}
+              renderItem={({ item }) => <RenderPlayers item={item} />}
+              ListEmptyComponent={
+                !membersLoading ? (
+                  <EmptyListComponent
+                    text={t('Labels.brackets.noPlayersFound')}
+                  />
+                ) : null
+              }
+            />
+          )}
+        </View>
+      </CustomBottomSheet>
     </CommonSafeAreaView>
   );
 };
