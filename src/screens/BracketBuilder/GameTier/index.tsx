@@ -51,14 +51,13 @@ const GameTier = ({ route }) => {
     const params = { gameId: route?.params?.gameId };
     dispatch(getTierList(params));
   }, [isFocused]);
-  const { invitedList, page, onEndReached, loadInvited, isLoading } =
-    getGetInvitedList();
+
   const handleManageInvites = (
     tierNumber: string,
     numOfMembers,
     numOfGroups,
   ) => {
-    push(screens.BRACKET_INVITE_PLAYERS, {
+    navigate(screens.BRACKET_INVITE_PLAYERS, {
       initialTab:
         numOfMembers || numOfGroups ? CountInt.count1 : CountInt.count3,
       heading: t('Labels.brackets.tierNumber', {
@@ -94,7 +93,15 @@ const GameTier = ({ route }) => {
         organizer: true,
       });
     } else {
-      goBack();
+      navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+        screen: screens.GAME_DETAILS,
+        params: {
+          gameId: route?.params?.gameId,
+          isOrganizer: true,
+          gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid,
+          categoryId: pickupGameData?.pickup_game?.category_id,
+        },
+      });
     }
   };
   const getList = () => {

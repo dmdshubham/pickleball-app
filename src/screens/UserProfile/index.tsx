@@ -409,7 +409,11 @@ const UserProfile = ({}) => {
                     />
                     <Text
                       content={getUserFullName()}
-                      style={[styles.userNameFont, { marginTop: Spacing.medium1 }]}
+                      numberOfLines={CountInt.count2}
+                      style={[
+                        styles.userNameFont,
+                        { marginTop: Spacing.medium1 },
+                      ]}
                     />
                   </TouchableOpacity>
 

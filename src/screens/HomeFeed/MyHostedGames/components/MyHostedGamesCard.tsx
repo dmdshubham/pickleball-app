@@ -83,7 +83,6 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
             navigate(GAME_TIER, {
               name: name,
               gameId: uuid,
-              isShowSuccessScreen: true,
             });
           } else {
             navigate(BRACKET_INVITE_PLAYERS, {
