@@ -45,6 +45,7 @@ const AddCourt = ({
   onSaveCourts,
   singleSelectCourt,
   selectedLocation,
+  searchPlaceholder,
 }: CourtListingProps) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -231,7 +232,7 @@ const AddCourt = ({
           <SearchBar
             searchText={searchText}
             handleSearch={handleSearch}
-            placeHolder={t('Placeholders.SEARCH_COURT')}
+            placeHolder={t(searchPlaceholder) ?? t('Placeholders.SEARCH_COURT')}
           />
           <View style={{ top: windowHeight / 2 }}>
             <ActivityIndicatorComponent

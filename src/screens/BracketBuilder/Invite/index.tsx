@@ -127,6 +127,7 @@ const InviteFriendsGroupContact = () => {
     setSelectedTab(initialTab);
   }, [initialTab]);
 
+  const { getPickupGameData, pickupGameData } = useGetPickupGameDetails();
   const _handleQRCodeScan = useCallback((val: string) => {
     const linkId = val?.replace(UserProfileLink, '');
     pickupGameInviteFriendWithQRScan({
@@ -134,15 +135,8 @@ const InviteFriendsGroupContact = () => {
       friends_id: linkId,
       gameDayId: gameDayId,
     });
+    getPickupGameData(gameId);
   }, []);
-
-  const { getPickupGameData, pickupGameData } = useGetPickupGameDetails();
-
-  useEffect(() => {
-    if (gameId) {
-      getPickupGameData(gameId);
-    }
-  }, [gameId]);
 
   const gameStartDate = moment(
     pickupGameData?.pickup_game.date_time_start,
@@ -299,10 +293,10 @@ const InviteFriendsGroupContact = () => {
             goBack={() => {
               route?.params?.fromCreateGame
                 ? navigate(SCRAMBLE_BASIC_INFO, {
-                  isEdit: true,
-                  gameId: route?.params?.gameId,
-                  routeFrom: BRACKET_INVITE_PLAYERS
-                })
+                    isEdit: true,
+                    gameId: route?.params?.gameId,
+                    routeFrom: BRACKET_INVITE_PLAYERS,
+                  })
                 : route?.params?.fromHomeScreen
                   ? navigate(HOME_FEED)
                   : goBack();

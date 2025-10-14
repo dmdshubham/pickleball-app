@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import Text from '@components/Text';
-import { ButtonRole, Fonts, FontSizes, Spacing } from '@constants/common';
+import {
+  ButtonRole,
+  Fonts,
+  FontSizes,
+  Height,
+  Spacing,
+} from '@constants/common';
 import { View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
@@ -206,8 +212,9 @@ const SetStatus = ({ route }: SetStatusProps) => {
           <View style={styles.headerContainer}>
             <Text
               content={Labels.setStatus.Set_Your_Status}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontLarge2}
+              fontFamily={Fonts.workSansSemiBold}
+              fontSize={FontSizes.fontMedium3}
+              lineHeight={Height.height24}
               style={{ marginLeft: Spacing.medium4 }}
             />
           </View>
@@ -222,7 +229,10 @@ const SetStatus = ({ route }: SetStatusProps) => {
                 'Labels.setStatus.OnTheCourts',
               ]}
               fromSetStatus={true}
-              containerStyle={{ height: Spacing.xxLarge3 }}
+              containerStyle={{
+                height: Spacing.xxLarge1,
+                paddingHorizontal: Spacing.small4,
+              }}
               style={{
                 fontFamily: Fonts.workSansMedium,
                 fontSize: FontSizes.fontSmall4,

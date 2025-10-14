@@ -73,7 +73,6 @@ const FrequentPlayers: React.FC<InviteProps> = ({
   handleContinue,
   handleSkip,
 }) => {
-  const { getPickupGameData } = useGetPickupGameDetails();
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
   const [invitedFriendData, setInvitedFriendData] = useState({});
   const dispatch = useDispatch();
@@ -86,12 +85,6 @@ const FrequentPlayers: React.FC<InviteProps> = ({
   const [selectedFriends, setSelectedFriends] = useState<string[]>([]);
   const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
   const outerStyle = mainStyles(theme);
-
-  useEffect(() => {
-    if (gameId) {
-      getPickupGameData(gameId);
-    }
-  }, [gameId]);
   const { gameInviteData, pickupGameInviteFriends } = useGameInvite();
 
   const updateInvitationStatus = newData => {

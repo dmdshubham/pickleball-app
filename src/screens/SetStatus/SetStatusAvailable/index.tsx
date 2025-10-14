@@ -89,7 +89,7 @@ const SetStatusAvailable = ({
               <Text
                 content={Labels.setStatus.Let_Others_Know}
                 fontFamily={Fonts.interRegular}
-                fontSize={FontSizes.fontMedium1}
+                fontSize={FontSizes.fontSmall4}
                 style={styles.setLoc}
                 color={theme.dark ? Color.lightGrey : Color.greyDim}
               />
@@ -98,7 +98,10 @@ const SetStatusAvailable = ({
                 selectedTimes={selectedTimes}
               />
               {currentStep === CourtAndTimeListType.COURTS && (
-                <AddCourt onSaveCourts={handleSaveCourts} />
+                <AddCourt
+                  onSaveCourts={handleSaveCourts}
+                  searchPlaceholder={'Placeholders.SEARCH_PLACEHOLDER'}
+                />
               )}
             </>
           )}
