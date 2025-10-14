@@ -199,9 +199,10 @@ const SelectCourtsTimeView = ({
             ]}>
             <Text
               content={'Labels.setStatus.ICanPlayAnytime'}
-              fontFamily={Fonts.workSansMedium}
+              fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontMedium1}
               style={styles.courtName}
+              color={theme.colors.text}
             />
             <TouchableOpacity
               style={globalStyles.marginTop4}
@@ -274,7 +275,7 @@ const SelectCourtsTimeView = ({
                 ? item.court_name
                 : `${getShortDay(item?.dow)} ${convertTo12HourFormat(`${item.time_from} - ${item.time_to}`)}`
             }
-            fontFamily={Fonts.workSansMedium}
+            fontFamily={Fonts.interRegular}
             fontSize={FontSizes.fontMedium1}
             style={styles.courtName}
           />
@@ -294,6 +295,7 @@ const SelectCourtsTimeView = ({
         content="Labels.setStatus.TimeSelectionMessage"
         fontFamily={Fonts.interRegular}
         color={Color.greyDim}
+        fontSize={FontSizes.fontSmall4}
         lineHeight={Height.height20}
       />
       {courtsTimeListView()}

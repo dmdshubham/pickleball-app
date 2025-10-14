@@ -11,8 +11,8 @@ function RestingIcon(props) {
       xmlns="http://www.w3.org/2000/svg"
       {...props}>
       <G clipPath="url(#clip0_13924_25291)" fill="#fff">
-        <Rect x={4} y={3.5} width={2} height={7.5} rx={1} />
-        <Rect x={8} y={3.5} width={2} height={7.5} rx={1} />
+        <Rect x={3} y={2} width={2.5} height={10} rx={1} />
+        <Rect x={8} y={2} width={2.5} height={10} rx={1} />
       </G>
       <Defs>
         <ClipPath id="clip0_13924_25291">

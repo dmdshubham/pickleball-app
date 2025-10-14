@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import Text from '@components/Text';
 import {
   Color,
@@ -276,10 +275,17 @@ const SetStatusPlaying = ({
       <KeyboardAvoidView>
         <View style={styles.locationContainer}>
           <>
-            <SetStatusToggle
-              setVisibility={setVisibility}
-              visibility={visibility}
-            />
+            <View
+              style={{
+                backgroundColor: Color.whiteSmoke,
+                padding: Spacing.medium2,
+                borderRadius: Spacing.medium2,
+              }}>
+              <SetStatusToggle
+                setVisibility={setVisibility}
+                visibility={visibility}
+              />
+            </View>
             <View style={globalStyles.marginTop24} />
             <Text
               content="Labels.setStatus.Select_Courts"
@@ -292,7 +298,7 @@ const SetStatusPlaying = ({
             <SearchBar
               searchText={searchText}
               handleSearch={handleSearch}
-              placeHolder={'Placeholders.SEARCH_COURT'}
+              placeHolder={'Placeholders.SEARCH_PLACEHOLDER'}
             />
             {!location?.latitude && !isLocationFetching ? (
               <LocationDeniedView
