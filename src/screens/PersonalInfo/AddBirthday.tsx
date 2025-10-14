@@ -5,7 +5,7 @@ import Text from '@components/Text';
 import { AddBirthdayProps } from './types';
 import CheckYello from '@assets/images/checkYellow';
 import { commonStyles } from '@styles/globalStyles';
-import { Color, DateFormat, Fonts, FontSizes } from '@constants/common';
+import { Color, CountInt, DateFormat } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import CustomeDropDown from '@components/CustomeDropDown';
@@ -38,6 +38,27 @@ const AddBirthday = ({
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
+  const [daysList, setDaysList] = useState(days);
+
+  // For check date is available in selected month
+  useEffect(() => {
+    if (month && year) {
+      const updatedDays = getDaysInMonth(month, year);
+      setDaysList(updatedDays);
+      if (date > updatedDays.length) {
+        setDate(null);
+      }
+    }
+  }, [month, year]);
+
+  const getDaysInMonth = (month: number, year: number) => {
+    if (!month || !year) return [];
+    const totalDays = moment(`${year}-${month}`, DateFormat.YYYY_MM).daysInMonth();
+    return Array.from({ length: totalDays }, (_, i) => ({
+      label: `${i + CountInt.count1}`,
+      value: i + CountInt.count1,
+    }));
+  };
 
   useEffect(() => {
     if (year && month && date) {
@@ -48,7 +69,7 @@ const AddBirthday = ({
       const currentAge = moment().diff(birthDate, 'years');
       setAge(currentAge);
       handleAgeChange(currentAge);
-      setDOB(moment(birthDate).format('YYYY-MM-DD'));
+      setDOB(moment(birthDate).format(DateFormat.YYYY_MM_DD));
     }
   }, [date, month, year]);
   return (
@@ -66,7 +87,7 @@ const AddBirthday = ({
         </View>
         <View style={styles.width30}>
           <CustomeDropDown
-            data={days}
+            data={daysList}
             value={date}
             setValue={setDate}
             dropDownStyle={styles.dropDownStyle}
