@@ -347,6 +347,7 @@ export interface GamesCreatedProps {
   isInviteEnable?: boolean;
   isPrivateGame?: boolean;
   isRepeated?: boolean;
+  playerPlayingCount?: (val: number) => void;
 }
 
 export interface PickupCreatedGamesParams {
@@ -437,7 +438,7 @@ export const statKeys = [
 export interface PlayerData {
   id: string;
   uuid: string;
-  uuid2:string;
+  uuid2: string;
   playerName1: string;
   playerName2: string;
   playerProfile1: string;
