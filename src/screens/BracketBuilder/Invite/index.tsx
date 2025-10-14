@@ -240,7 +240,10 @@ const InviteFriendsGroupContact = () => {
         gameId: route?.params?.gameId,
         isShowSuccessScreen: route.params?.fromCreateGame ? true : false,
       });
-    } else if (route.params.routeFrom === GAME_DETAILS) {
+    } else if (
+      route.params?.routeFrom === GAME_DETAILS ||
+      route.params?.fromHomeScreen
+    ) {
       dispatch(intiveTier1(route?.params?.gameId));
       goBack();
     } else {
