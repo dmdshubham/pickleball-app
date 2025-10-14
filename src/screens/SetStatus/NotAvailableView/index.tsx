@@ -54,7 +54,7 @@ const NotAvailableView = ({ status, handleSave }: NotAvailableViewProps) => {
 
         break;
       default:
-        t('Labels.setStatus.Resting');
+        currentStatus = t('Labels.setStatus.Resting');
     }
     return currentStatus;
   };

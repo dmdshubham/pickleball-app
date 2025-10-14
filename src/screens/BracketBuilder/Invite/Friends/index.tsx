@@ -22,7 +22,6 @@ import { Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useFocusEffect } from '@react-navigation/native';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
-import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import usePickleballSearchUser from '@redux/hooks/usePickleballSearchUser';
 import { resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
@@ -61,7 +60,6 @@ const InviteFriends: React.FC<InviteProps> = ({
   handleContinue,
   handleSkip,
 }) => {
-  const { getPickupGameData } = useGetPickupGameDetails();
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
   const [invitedFriendData, setInvitedFriendData] = useState({});
   const dispatch = useDispatch();
@@ -72,12 +70,6 @@ const InviteFriends: React.FC<InviteProps> = ({
   const friendListStyles = createStyles(theme);
   const [selectedFriends, setSelectedFriends] = useState<string[]>([]);
   const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
-
-  useEffect(() => {
-    if (gameId) {
-      getPickupGameData(gameId);
-    }
-  }, [gameId]);
 
   const { gameInviteData, pickupGameInviteFriends } = useGameInvite();
 
