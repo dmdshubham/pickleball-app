@@ -244,7 +244,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
     },
     profileNameColumn: {
       flexDirection: FlexDirection.column,
-      width: Percentages.percent60,
+      width: Percentages.percent55,
     },
     statusAgeColumn: {
       flexDirection: FlexDirection.column,

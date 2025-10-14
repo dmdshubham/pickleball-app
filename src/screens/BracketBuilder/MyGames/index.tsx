@@ -572,9 +572,10 @@ const MyGames = () => {
                 ref={flatListRef}
                 data={myPickupGames?.data}
                 extraData={myPickupGames?.data}
-                maintainVisibleContentPosition={{
-                  minIndexForVisible: CountInt.count1,
-                }}
+                // REMOVED: This prop was causing the automatic scrolling to the end/middle.
+                // maintainVisibleContentPosition={{
+                //   minIndexForVisible: CountInt.count1,
+                // }}
                 refreshControl={
                   <RefreshControl
                     refreshing={refreshing}
