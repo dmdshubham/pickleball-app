@@ -410,7 +410,7 @@ const Notifications = () => {
                         )
                           .tz(deviceTimezone)
                           .format(
-                            `${DateFormat.MMM_D}, ${DateFormat.H_MM_A_Z}`,
+                            `${DateFormat.MMM_D} | ${DateFormat.H_MM_A_Z}`,
                           )} has been deleted`
                       : item?.content
                   }
