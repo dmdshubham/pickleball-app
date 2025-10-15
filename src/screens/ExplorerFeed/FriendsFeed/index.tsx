@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, View, TouchableOpacity, Keyboard } from 'react-native';
 import { createStyles, styles } from './styles';
@@ -12,8 +13,8 @@ import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { changeFriendObj } from '../../../models/friendsGameModel';
 import NoDataComponent from '@components/NoDataComponent';
 import PaginationFooter from '@components/PaginationFooter';
-import { USER_PROFILE_OTHER } from '@constants/screens';
-import { push } from '@utils/navUtils';
+import { CONTACT_IMPORT, USER_PROFILE_OTHER } from '@constants/screens';
+import { navigate, push } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
 import {
   BorderRadius,
@@ -225,18 +226,41 @@ const FriendsFeed = () => {
     }
   };
 
+  const handleImportContact = () => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+      navigate(CONTACT_IMPORT);
+    }
+  };
+
   const listViewContent = () => (
     <View style={styles.listView}>
-      <TouchableOpacity onPress={inviteManually} style={styles.alignSelfStart}>
-        <Text
-          content="Labels.exploreScreen.inviteManually"
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontMedium1}
-          lineHeight={CountInt.count24}
-          color={theme.colors.primary}
-          style={styles.marginLeft16}
-        />
-      </TouchableOpacity>
+      <View style={styles.alignLinks}>
+        <TouchableOpacity
+          onPress={inviteManually}
+          style={styles.alignSelfStart}>
+          <Text
+            content="Labels.exploreScreen.inviteManually"
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={CountInt.count24}
+            color={theme.colors.primary}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={handleImportContact}
+          style={styles.alignSelfStart}>
+          <Text
+            content="Labels.exploreScreen.ImportContacts"
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={CountInt.count24}
+            color={theme.colors.primary}
+          />
+        </TouchableOpacity>
+      </View>
+
       {loading ? (
         <ActivityIndicatorComponent
           visible={loading}

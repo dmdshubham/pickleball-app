@@ -428,7 +428,8 @@
       "confirmFriendRequestSend": "Are you sure you want to send friend request?",
       "inviteManually": "Invite manually",
       "invitebyMail": "Invite someone by entering in their email and/or phone",
-      "inviteSent": "Invitation has been sent!"
+      "inviteSent": "Invitation has been sent!",
+      "ImportContacts": "Import contacts"
     },
     "gameScreen": {
       "Game": "Game",
