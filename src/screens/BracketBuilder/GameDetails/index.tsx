@@ -14,7 +14,7 @@ import { get } from 'lodash';
 import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
-import { goBack, navigate, pop, push } from '@utils/navUtils';
+import { goBack, navigate, pop, push, replace } from '@utils/navUtils';
 import {
   ArrowCircleLeft,
   ArrowCircleRight,
@@ -810,6 +810,8 @@ const GameDetails = () => {
                 tabName: Labels.exploreScreen.Games,
               },
             });
+          } else if (routeFrom === BracketBuilderEnum.InviteCard) {
+            replace(screens.NOTIFICATIONS);
           } else {
             goBack();
           }
