@@ -483,8 +483,12 @@ const BracketCourtList = ({
     const poolPlayerCounts: Record<string, number> = {};
     userData.forEach(player => {
       if (player.pool !== BracketBuilderEnum.BENCH && player.poolId) {
+        const countToAdd =
+          gameFormatTypeId === CountInt.count1
+            ? player?.players?.length || 0
+            : 1;
         poolPlayerCounts[player.poolId] =
-          (poolPlayerCounts[player.poolId] || 0) + 1;
+          (poolPlayerCounts[player.poolId] || 0) + countToAdd;
       }
     });
 

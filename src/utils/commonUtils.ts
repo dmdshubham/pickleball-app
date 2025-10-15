@@ -1214,8 +1214,10 @@ export const canRemovePlayer = (
   const poolPlayerCounts: Record<string, number> = {};
   newUserData.forEach(player => {
     if (player.poolId) {
+      const countToAdd =
+        gameFormatTypeId === CountInt.count1 ? player?.players?.length || 0 : 1;
       poolPlayerCounts[player.poolId] =
-        (poolPlayerCounts[player.poolId] || 0) + 1;
+        (poolPlayerCounts[player.poolId] || 0) + countToAdd;
     }
   });
 
