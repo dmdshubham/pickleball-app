@@ -14,7 +14,7 @@ import { get } from 'lodash';
 import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
-import { goBack, navigate, pop, push } from '@utils/navUtils';
+import { goBack, navigate, pop, push, replace } from '@utils/navUtils';
 import {
   ArrowCircleLeft,
   ArrowCircleRight,
@@ -120,6 +120,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { Labels } from '@constants/labels';
 import { getGetInvitedList } from '../Invite/ManageInvites/hooks/getGetInvitedList';
 import { getTierListApi } from '@apis/Services/tiersService';
+import Config from 'react-native-config';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -194,6 +195,9 @@ const GameDetails = () => {
   const GameInfoStyles = createGameInfoStyles(theme);
   const hasUnlimitedAccess =
     userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
+
+  const envLink = Config.ENV === 'prod' ? 'pbgm.io' : 'pbgmio.dev';
+  const envDomen = `${envLink}`;
 
   useFocusEffect(
     useCallback(() => {
@@ -648,13 +652,14 @@ const GameDetails = () => {
     }, Timeout.timeout1Sec);
   }, [currentGameDay?.UUID, gameId]);
   const _handleGameShareClick = async () => {
+    let gameDayShareLink = 'https:/pickleball.com/gameShare/';
     let shareLink =
       gameDayShareLink +
       `game_id=&${currentGameDay?.PickupGameUUID}&game_day_id=${currentGameDay?.UUID}`;
     setShowShareIndicator(true);
     dispatch(
       getTinyUrl({
-        url: shareLink,
+        url: `https://${envDomen}/?destination_url=${encodeURIComponent(shareLink)}`,
       }),
     )
       .then(res => {
@@ -670,13 +675,14 @@ const GameDetails = () => {
       .finally(() => setShowShareIndicator(false));
   };
   const _handleGameInviteClick = async () => {
+    let gameDayInviteLink = 'https:/pickleball.com/gameInvite/';
     let shareLink =
       gameDayInviteLink +
       `game_id=&${currentGameDay?.PickupGameUUID}&game_day_id=${currentGameDay?.UUID}&invited_by=${userData?.uuid}&inviter_name=${userData?.first_name + ' ' + userData?.last_name}`;
     setShowShareIndicator(true);
     dispatch(
       getTinyUrl({
-        url: shareLink,
+        url: `https://${envDomen}/?destination_url=${encodeURIComponent(shareLink)}`,
       }),
     )
       .then(res => {
@@ -810,6 +816,8 @@ const GameDetails = () => {
                 tabName: Labels.exploreScreen.Games,
               },
             });
+          } else if (routeFrom === BracketBuilderEnum.InviteCard) {
+            replace(screens.NOTIFICATIONS);
           } else {
             goBack();
           }

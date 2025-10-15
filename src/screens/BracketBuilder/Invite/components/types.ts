@@ -36,6 +36,9 @@ export interface PickleBallUserProps {
   isShowCheck?: boolean;
   handleThreeDotPress: () => void;
   source?: 'phone' | 'manual';
+  state?: string;
+  country?: string;
+  phoneLast4?: string;
 }
 export interface InviteSearchBarProps {
   searchText: string;

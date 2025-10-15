@@ -39,6 +39,7 @@ import {
   USER_PROFILE_NAVIGATOR,
 } from '@constants/screens';
 import Ball from '@assets/images/ball';
+import { useState } from 'react';
 
 interface NotificationTileProps {
   title: string;
@@ -63,7 +64,7 @@ const NotificationTile = ({
   isPendingRequest,
 }: NotificationTileProps) => {
   const deviceTimezone = moment.tz.guess();
-
+  const [isDisabled, setDisabled] = useState(false);
   const { theme } = useTheme();
   const dispatch = useDispatch();
   const styles = createStyles(theme);
@@ -117,6 +118,7 @@ const NotificationTile = ({
   };
 
   const confirmFriendRequest = () => {
+    setDisabled(true);
     const params = {
       friend_user_id: uuid,
       approve: true,
@@ -305,6 +307,7 @@ const NotificationTile = ({
                     style={styles.inviteContinueButtonStyle}
                     color={Color.black}
                     activeOpacity={Opacity.opacity7}
+                    disabled={isDisabled}
                   />
                   <Button
                     role={ButtonRole.transparentContainerYellow}
@@ -314,6 +317,7 @@ const NotificationTile = ({
                     style={styles.inviteButtonStyle}
                     color={theme.colors.textActive}
                     activeOpacity={Opacity.opacity7}
+                    disabled={isDisabled}
                   />
                 </View>
               ) : null}
@@ -326,7 +330,7 @@ const NotificationTile = ({
             fontSize={FontSizes.fontSmall4}
             content={moment(date)
               .tz(deviceTimezone)
-              .format(`${DateFormat.MMM_D}, ${DateFormat.H_MM_A_Z}`)}
+              .format(`${DateFormat.MMM_D} | ${DateFormat.H_MM_A_Z}`)}
             color={Color.lightBlack}
             style={styles.notificationDateTextStyle}
           />

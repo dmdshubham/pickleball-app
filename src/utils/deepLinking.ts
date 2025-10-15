@@ -29,7 +29,7 @@ export async function getDeviceFingerprint(): Promise<string> {
 
   const ipAddress = await fetchPublicIp();
 
-  const components = [ipAddress, devicePlatform, screenWidth, screenHeight];
+  const components = [ipAddress, devicePlatform];
   const fingerprintString = components.join('|');
   return sha256(fingerprintString);
 }

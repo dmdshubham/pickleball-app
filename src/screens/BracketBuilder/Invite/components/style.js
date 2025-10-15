@@ -129,7 +129,7 @@ export const pickleballUserStyles = StyleSheet.create({
   },
   cityDetail: {
     fontSize: FontSizes.fontSmall4,
-    fontFamily: Fonts.workSansMedium,
+    fontFamily: Fonts.interRegular,
   },
   rattingText: {
     marginTop: Spacing.small1,
@@ -146,4 +146,5 @@ export const pickleballUserStyles = StyleSheet.create({
     alignItems: Alignment.flex_start,
     height: Percentages.hundred,
   },
+  flexDirectionRow: { flexDirection: FlexDirection.row },
 });

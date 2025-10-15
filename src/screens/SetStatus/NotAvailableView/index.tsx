@@ -5,6 +5,7 @@ import {
   Color,
   Fonts,
   FontSizes,
+  FontWeight,
   HomeAdZoneId,
   Percentages,
 } from '@constants/common';
@@ -20,6 +21,7 @@ import { useSelector } from 'react-redux';
 import { UserPlayingStatus } from '@enums/ENUM';
 import { t } from 'i18next';
 import Button from '@components/Button';
+import TextWrapper from '@components/TextWrapper';
 
 const NotAvailableView = ({ status, handleSave }: NotAvailableViewProps) => {
   const { theme } = useTheme();
@@ -29,26 +31,30 @@ const NotAvailableView = ({ status, handleSave }: NotAvailableViewProps) => {
   const hasUnlimitedAccess =
     userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
   const getStatus = () => {
+    let currentStatus = t('Labels.setStatus.RestingMessage').replace(
+      '{{status}}',
+      getCurrentStatus(),
+    );
+    if (status !== UserPlayingStatus.RESTING) {
+      return currentStatus;
+    } else {
+      return currentStatus.split(' Click')[0];
+    }
+  };
+  const getCurrentStatus = () => {
     let currentStatus = '';
+
     switch (status) {
       case UserPlayingStatus.WANT_TO_PLAY:
-        currentStatus = t('Labels.setStatus.RestingMessage').replace(
-          '{{status}}',
-          t('Labels.setStatus.LookingToPlay'),
-        );
+        currentStatus = t('Labels.setStatus.LookingToPlay');
+
         break;
       case UserPlayingStatus.ON_THE_COURT:
-        currentStatus = t('Labels.setStatus.RestingMessage').replace(
-          '{{status}}',
-          t('Labels.setStatus.OnTheCourts'),
-        );
+        currentStatus = t('Labels.setStatus.OnTheCourts');
+
         break;
       default:
-        currentStatus = t('Labels.setStatus.RestingMessage').replace(
-          '{{status}}',
-          t('Labels.setStatus.Resting'),
-        );
-        currentStatus = currentStatus.split(' Click')[0];
+        currentStatus = t('Labels.setStatus.Resting');
     }
     return currentStatus;
   };
@@ -56,22 +62,29 @@ const NotAvailableView = ({ status, handleSave }: NotAvailableViewProps) => {
   return (
     <ScrollView style={globalStyles.flex1} showsVerticalScrollIndicator={false}>
       <View style={styles.notPlaying}>
-        <Text
-          content={getStatus()}
-          fontFamily={Fonts.interRegular}
-          fontSize={FontSizes.fontMedium1}
-          style={[
-            styles.youNotLooking,
-            !theme.dark ? { color: Color.greyDim } : null,
-          ]}
-        />
+        <TextWrapper>
+          <Text
+            content={getStatus()}
+            fontFamily={Fonts.interRegular}
+            fontSize={FontSizes.fontMedium1}
+            style={[
+              styles.youNotLooking,
+              !theme.dark ? { color: Color.greyDim } : null,
+            ]}
+            links={[
+              {
+                text: getCurrentStatus(),
+                style: { fontWeight: FontWeight.semiBold },
+              },
+            ]}
+          />
+        </TextWrapper>
         {status !== UserPlayingStatus.RESTING ? (
           <Button
             width={Percentages.percent45}
             color={theme.colors.textActive}
             title={'Buttons.Rest_Now'}
             role={ButtonRole.primary}
-            style={globalStyles.marginTop16}
             onPress={() => handleSave()}
           />
         ) : null}

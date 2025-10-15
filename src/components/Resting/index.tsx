@@ -1,7 +1,6 @@
 import { View } from 'react-native';
 import { styles } from './styles';
 import ColorPalette from '@styles/theme/Palette';
-import Text from '@components/Text';
 import RestingIcon from '@assets/images/resting';
 
 const Resting = ({ extraStyle }: { extraStyle?: object }) => {

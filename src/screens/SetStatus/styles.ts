@@ -42,6 +42,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       height: Spacing.xxxLarge2,
       width: Percentages.hundred,
       marginTop: Spacing.medium4,
+      paddingLeft: Spacing.small5,
     },
     bottomSpace: {
       height: Dimension.dimension120,

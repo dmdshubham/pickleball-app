@@ -21,7 +21,6 @@ import PaginationFooter from '@components/PaginationFooter';
 import { Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
-import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { t } from 'i18next';
@@ -68,7 +67,6 @@ const InvitePlayers: React.FC<InviteProps> = ({
   handleSkip,
 }) => {
   const isFocused = useIsFocused();
-  const { getPickupGameData } = useGetPickupGameDetails();
   const dispatch = useDispatch();
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
   const [invitedFriendData, setInvitedFriendData] = useState({});
@@ -82,11 +80,6 @@ const InvitePlayers: React.FC<InviteProps> = ({
   const friendListStyles = createStyles(theme);
   const [selectedPlayers, setSelectedPlayers] = useState<string[]>([]);
   const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
-  useEffect(() => {
-    if (gameId) {
-      getPickupGameData(gameId);
-    }
-  }, [gameId]);
   const { gameInviteData, pickupGameInviteFriends } = useGameInvite();
   const { data: inviteMembersData, loading: inviteMembersLoading } =
     useSelector((state: RootState) => state.reducer.inviteMembersSlice);
