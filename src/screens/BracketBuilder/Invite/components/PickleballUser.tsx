@@ -15,6 +15,9 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
   phone,
   email,
   city,
+  state,
+  country,
+  phoneLast4,
   ratingDoubles,
   ratingSingles,
   ratingSkinnySingles,
@@ -51,16 +54,36 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
             style={pickleballUserStyles.username}
             numberOfLines={CountInt.count1}
           />
-          {phone || email ? (
-            <Text content={phone || email} fontSize={FontSizes.fontSmall4} />
-          ) : null}
-          {city && (
+          {phone || email || phoneLast4 ? (
             <Text
-              content={city}
+              content={phoneLast4 ? `*** ***${phoneLast4}` : phone || email}
               fontSize={FontSizes.fontSmall4}
-              style={pickleballUserStyles.cityDetail}
+              fontFamily={Fonts.interRegular}
             />
-          )}
+          ) : null}
+          <View style={pickleballUserStyles.flexDirectionRow}>
+            {city && (
+              <Text
+                content={`${city}, `}
+                fontSize={FontSizes.fontSmall4}
+                style={pickleballUserStyles.cityDetail}
+              />
+            )}
+            {state && (
+              <Text
+                content={`${state}, `}
+                fontSize={FontSizes.fontSmall4}
+                style={pickleballUserStyles.cityDetail}
+              />
+            )}
+            {country && (
+              <Text
+                content={country}
+                fontSize={FontSizes.fontSmall4}
+                style={pickleballUserStyles.cityDetail}
+              />
+            )}
+          </View>
 
           {isSelectedTab ? (
             <Text
@@ -72,7 +95,7 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
           ) : (
             <Text
               content={ratingsText}
-              fontFamily={Fonts.workSansRegular}
+              fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontSmall4}
               style={pickleballUserStyles.rattingText}
             />
