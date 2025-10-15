@@ -18,8 +18,11 @@ const RenderPlayers = ({ item }: { item: any }) => {
       <PickleballUser
         profileUrl={profileUrl}
         name={`${item.first_name} ${item.last_name}`}
-        phone={item.phone}
-        city={item.city}
+        phone={item.phone || item.phone_last_4}
+        city={item?.city}
+        phoneLast4={item?.phone_last_4}
+        state={item?.state}
+        country={item?.country}
         ratingDoubles={item.rating_doubles?.toString()}
         ratingSingles={item.rating_singles?.toString()}
         ratingSkinnySingles={item.rating_skinny_singles?.toString()}
