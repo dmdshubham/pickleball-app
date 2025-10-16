@@ -15,6 +15,8 @@ import moment from 'moment';
 export const homeFeedNewsApi = async (pageNum: number) => {
   try {
     const url = `${API_ENDPOINTS.HOME_FEED_NEWS}?page=${pageNum}&limit=10`;
+    // const url = `${API_ENDPOINTS.HOME_FEED_NEWS}?is_active=true&is_blog=all&use_camel_case=true&page_size=25&current_page=40`;
+    // const url = `${API_ENDPOINTS.HOME_FEED_NEWS}?use_camel_case=true&column=CONTENT_AREA_HOME_PAGE_COLUMN&sort_order=desc&sort_by=display_order,date_updated&order_by=desc&page_size=69&current_page=${pageNum}`;
     const response = await getData(url);
     return response;
   } catch (errror) {}

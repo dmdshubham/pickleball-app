@@ -31,6 +31,8 @@ const API_ENDPOINTS = {
   POST_RATINGS: 'v1/users/ratings',
   AVAILABILITY: 'v1/users/availability',
   HOME_FEED_NEWS: `${USER_FEEDS_ENDPOINT}/data/pbgo_news`,
+  // HOME_FEED_NEWS: `${DATA_ENDPOINT}/news`,
+  // HOME_FEED_NEWS: `v1/admin/home_pages/1`,
   HOME_FEED_DEALS: `${USER_FEEDS_ENDPOINT}/data/pbgo_deals`,
   CHANGE_PASSWORD: 'v1/users/change-password',
   EMAIL_VERIFICATION: 'v1/users/sso/validate-email/',
