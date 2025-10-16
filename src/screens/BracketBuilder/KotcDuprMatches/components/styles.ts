@@ -41,7 +41,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontFamily: Fonts.workSansSemiBold,
     },
     playerNameTextStyle: {
-      width: Percentages.percent80,
+      width: Percentages.hundred,
     },
     buttonRowWrapper: {
       flexDirection: FlexDirection.row,
@@ -58,5 +58,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     titleTextStyle: {
       marginBottom: Spacing.large3,
+    },
+    PlayerNameWrapperStyle: {
+      width: Percentages.percent80,
     },
   });

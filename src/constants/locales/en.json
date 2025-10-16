@@ -1538,7 +1538,9 @@
     "validMaxPlayer": "Please select a valid max player",
     "changePartner": "Change Partner",
     "changePartnerDescription": "{{selectedPlayerOne}} is a Partner with {{selectedPlayerTwo}}. Do you want to move {{selectedPlayerOne}} to {{connectPlayerOne}}?",
-    "minimumPlayerRequired": "A minimum of 2 players are needed to connect partners."
+    "minimumPlayerRequired": "A minimum of 2 players are needed to connect partners.",
+    "optOutTeam": "Opt out team",
+    "areYouSureToOptOutTeamCourt": "This will opt both player out from this team. Are you sure you want to continue?"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

@@ -3,6 +3,7 @@ import Text from '@components/Text';
 import {
   ButtonRole,
   Color,
+  CountInt,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -104,17 +105,35 @@ const RemovePlayerModal = ({
             keyExtractor={(_, idx) => idx?.toString()}
             renderItem={({ item: playerItem, index }) => (
               <View style={styles.removePlayerRowContainer}>
-                <Text
-                  content={
-                    playerItem.player_one_first_name +
-                    ' ' +
-                    playerItem.player_one_last_name
-                  }
-                  fontSize={FontSizes.fontMedium1}
-                  fontFamily={Fonts.workSansMedium}
-                  lineHeight={Spacing.large3}
-                  style={styles.playerNameTextStyle}
-                />
+                <View style={styles.PlayerNameWrapperStyle}>
+                  <Text
+                    content={
+                      playerItem.player_one_first_name +
+                      ' ' +
+                      playerItem.player_one_last_name
+                    }
+                    fontSize={FontSizes.fontMedium1}
+                    fontFamily={Fonts.workSansMedium}
+                    lineHeight={Spacing.large3}
+                    style={styles.playerNameTextStyle}
+                    numberOfLines={CountInt.count2}
+                  />
+                  {playerItem.player_two_uuid?.length > CountInt.count0 && (
+                    <Text
+                      content={
+                        playerItem.player_two_first_name +
+                        ' ' +
+                        playerItem.player_two_last_name
+                      }
+                      fontSize={FontSizes.fontMedium1}
+                      fontFamily={Fonts.workSansMedium}
+                      lineHeight={Spacing.large3}
+                      style={styles.playerNameTextStyle}
+                      numberOfLines={CountInt.count2}
+                    />
+                  )}
+                </View>
+
                 <ToggleSwitch
                   onChangeToggle={() => {
                     onPressToggle(playerItem);

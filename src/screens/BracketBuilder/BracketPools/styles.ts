@@ -32,7 +32,7 @@ export const createBracketPoolStyles = (
       alignItems: Alignment.center,
       marginVertical: Spacing.small2,
     },
-    marginTopLarge: {
+    marginTopMedium2: {
       marginTop: Spacing.medium2,
     },
     normalText: {
@@ -56,7 +56,7 @@ export const createBracketPoolStyles = (
     courtNumberText: {
       fontSize: FontSizes.fontMedium1,
       fontFamily: Fonts.interRegular,
-      lineHeight:Spacing.large3
+      lineHeight: Spacing.large3,
     },
     courtNameText: {
       fontSize: FontSizes.fontMedium3,
@@ -133,5 +133,11 @@ export const createBracketPoolStyles = (
     },
     indicatorBackground: {
       backgroundColor: theme.colors.background,
+    },
+    contentTextStyle: {
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansSemiBold,
+      lineHeight: FontSizes.fontMedium3,
+      marginBottom: Spacing.small5,
     },
   });
