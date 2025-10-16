@@ -14,6 +14,7 @@ export interface Game {
   organizer_uuid: string;
   is_private: boolean;
   format_id?: number;
+  timezone_id?: number;
 }
 
 export interface ScheduleSection {
@@ -24,4 +25,15 @@ export interface ScheduleSection {
 export interface Section {
   title: string;
   data: Game[];
+}
+
+export interface MyScheduleState {
+  activeData: ScheduleSection[];
+  pastData: ScheduleSection[];
+  onEndReachedActive: boolean;
+  onEndReachedPast: boolean;
+  pageActive: number;
+  pagePast: number;
+  loading: boolean;
+  error: string | null;
 }
