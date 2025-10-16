@@ -67,6 +67,7 @@ const GameTier = ({ route }) => {
       tierId: tierNumber,
       gameId: route?.params?.gameId,
       routeFrom: 'gameTier',
+      fromCreateGame: route?.params?.isShowSuccessScreen,
     });
   };
   const handleInviteTime = (item: string) => {
