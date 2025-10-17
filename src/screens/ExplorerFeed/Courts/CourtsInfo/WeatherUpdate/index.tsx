@@ -99,7 +99,7 @@ const WeatherUpdate = ({ courtDetails }: { courtDetails: CourtDetails }) => {
       <View style={styles.rightSection}>
         <View style={styles.weatherInfo}>
           <Text
-            content={courtDetails?.weather?.condition || 'Patchy rain nearby'}
+            content={courtDetails?.weather?.condition}
             fontSize={FontSizes.fontMedium1}
             fontWeight={FontWeight.medium}
             lineHeight={Spacing.large3}
