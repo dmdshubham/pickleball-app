@@ -68,6 +68,7 @@ import CourtAmenities from './CourtAmenities';
 import CourtContact from './CourtContact';
 import CourtFeatures from './CourtFeatures';
 import { createStyles } from './styles';
+import WeatherUpdate from './WeatherUpdate';
 
 const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
 const getRandomSVG = () => {
@@ -474,34 +475,8 @@ const CourtDetail = ({
               />
             </Pressable>
           )}
-          <View style={styles.wheatherContainer}>
-            <View style={styles.iconDegree}>
-              {/* TODO weather icon is not valid */}
-              {false ? (
-                <Image source={{ uri: courtDetails?.weather?.icon + '.svg' }} />
-              ) : (
-                <SunIcon color={theme.colors.primary} />
-              )}
-              <Text
-                style={styles.degreeTitle}
-                content={courtDetails?.weather?.temperature_apparent}
-              />
-            </View>
-            <View style={styles.padding12}>
-              <Text
-                content={courtDetails?.weather?.condition}
-                fontSize={FontSizes.fontMedium1}
-                fontWeight={FontWeight.medium}
-                lineHeight={Spacing.large3}
-              />
-              <Text
-                content={getFormattedDate()}
-                fontSize={FontSizes.fontSmall4}
-                fontWeight={FontWeight.normal}
-                lineHeight={Spacing.large2}
-                color={Color.lightGray}
-              />
-            </View>
+          <View>
+            <WeatherUpdate courtDetails={courtDetails} />
           </View>
           <View style={styles.marginTop24}>
             <CourtContact courtInfo={courtDetails} />
