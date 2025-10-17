@@ -69,6 +69,7 @@ export const LightTheme = {
     textBackground: Color.utilGray,
     toastBackground: Color.red,
     focusBorderColor: Color.lightGray,
+    shadowCard: Color.shadowCard,
   },
 };
 
@@ -135,5 +136,6 @@ export const DarkTheme = {
     textBackground: Color.greyDark,
     toastBackground: Color.borderColor,
     focusBorderColor: Color.lightGray,
+    shadowCard: Color.shadowCard,
   },
 };
