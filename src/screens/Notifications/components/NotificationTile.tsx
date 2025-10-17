@@ -20,7 +20,7 @@ import ReminderNotiIcon from '@assets/images/reminderNotiIcon';
 import UpdateLocationNotiIcon from '@assets/images/updateLocationNotiIcon';
 import CancelNotiIcon from '@assets/images/cancelNotiIcon';
 import { DefaultUserImg } from '@assets/images';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   clearhandleRequestState,
   handleRequest,
@@ -39,7 +39,9 @@ import {
   USER_PROFILE_NAVIGATOR,
 } from '@constants/screens';
 import Ball from '@assets/images/ball';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { RootState } from '@redux/store';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 interface NotificationTileProps {
   title: string;
@@ -124,7 +126,6 @@ const NotificationTile = ({
       approve: true,
     };
     setTimeout(() => {
-      dispatch(clearhandleRequestState());
       dispatch(handleRequest(params));
       onPressNotification();
     }, Durations.Low);
@@ -135,7 +136,6 @@ const NotificationTile = ({
       approve: false,
     };
     setTimeout(() => {
-      dispatch(clearhandleRequestState());
       dispatch(handleRequest(params));
       onPressNotification();
     }, Durations.Low);

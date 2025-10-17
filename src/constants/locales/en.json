@@ -1373,6 +1373,7 @@
       "resendRequest": "Friend request resent successfully.",
       "sendRequest": "Friend request sent successfully.",
       "deleteRequest": "Friend request deleted successfully.",
+      "acceptRequest": "Friend request accepted successfully.",
       "unfriendUser": "User unfriend successfully.",
       "blockSuccess": "User blocked successfully.",
       "unblockSuccess": "User unblocked successfully.",
