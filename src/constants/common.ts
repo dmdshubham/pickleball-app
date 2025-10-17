@@ -366,6 +366,7 @@ export enum DateFormat {
   yyyy_mm_dd = 'yyyy-mm-dd',
   YYYY_MM_DD = 'YYYY-MM-DD',
   dd_mm_yyyy = 'dd-mm-yyyy',
+  ddd_MMM_D_YYYY = 'ddd MMM D, YYYY',
   ddd_d_MMM = 'ddd, D MMM',
   MMMM = 'MMMM',
   MMM_D = 'MMM D',

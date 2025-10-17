@@ -30,6 +30,8 @@ import {
   Length,
   Opacity,
   Spacing,
+  Timeout,
+  ToastEnumType,
   Width,
 } from '@constants/common';
 import Text from '@components/Text';
@@ -52,6 +54,7 @@ import { getUnreadNotification } from './reducers/getUnreadNotificationSlice';
 import globalStyles from '@styles/globalStyles';
 import { readAllNotification } from './reducers/readAllNotificationSlice';
 import { deleteAllNotification } from './reducers/deleteAllNotificationSlice';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 interface NotificationType {
   date: string;
@@ -110,6 +113,23 @@ const Notifications = () => {
     (state: RootState) => state.reducer.readAllNotificationSlice,
   );
   const swipeableRef = useRef<Array<Swipeable | null>>([]);
+  const { state: inviteResponse, loading } = useSelector(
+    (state: RootState) => state?.reducer?.handleRequestSlice,
+  );
+
+  useEffect(() => {
+    if (!loading && inviteResponse?.success !== undefined) {
+      ShowGlobalToast(
+        inviteResponse?.success
+          ? 'Labels.toast.acceptRequest'
+          : 'Labels.toast.deleteRequest',
+        ToastEnumType.success,
+        Timeout.timeout3Sec,
+        'toast',
+        () => dispatch(clearhandleRequestState()),
+      );
+    }
+  }, [inviteResponse, loading]);
 
   const itemSeparatorComponent = () => <View style={styles.itemSeparator} />;
   const { requestList, fetchrequest } = useGetRequest();
