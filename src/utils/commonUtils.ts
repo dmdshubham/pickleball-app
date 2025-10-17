@@ -1636,3 +1636,14 @@ export const scatterOverlappingMarkers = (
 
   return scatteredCourts;
 };
+
+export const decodeBase64 = (base64String: string) => {
+  try {
+    const decodedString = atob(base64String);
+    const decodedObj = decodedString ? JSON.parse(decodedString) : null;
+    return decodedObj;
+  } catch (error) {
+    console.error("Error decoding Base64:", error);
+    return null; // Or handle the error as appropriate for your application
+  }
+}

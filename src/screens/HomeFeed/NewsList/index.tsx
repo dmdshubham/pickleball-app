@@ -7,7 +7,7 @@ import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
 import AdView from '@components/AdView';
 import { HOME_FEED } from '@constants/screens';
 import { Labels } from '@constants/labels';
-import { alertBox, isValidUrl } from '@utils/commonUtils';
+import { alertBox, decodeBase64, isValidUrl } from '@utils/commonUtils';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { PickleballCom } from '@assets/images';
@@ -86,15 +86,16 @@ const NewsList = ({ newsData, handleLoadMore }) => {
   };
 
   const renderNewsCardUi = ({ item, index }) => {
+    const newsDetails = decodeBase64(item.metadata)
     return (
       <>
         <ListItem
           item={{
-            title: item.title,
+            title: newsDetails?.blockHeader?.title ?? '',
             desc: item.description,
             image: item.imageUrl,
-            date: item.publishDateDisplayed,
-            author: item.authorFullName,
+            date: item.dateDisplayFrom,
+            author: item.createdByFullName,
           }}
           isLargeView={isLargeView(index)}
           onNewsPress={() => openNewsDetails(item)}
