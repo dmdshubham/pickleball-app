@@ -20,7 +20,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flex: Dimension.xxxxSmall2,
     },
     listView: {
-      height: Percentages.hundred
+      height: Percentages.hundred,
     },
     hrFlex: {
       flexDirection: FlexDirection.row,
@@ -40,9 +40,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.flex_end,
       marginBottom: Spacing.xxLarge3,
     },
-    marginTop24:{
-      marginTop:Spacing.large3,
-      marginBottom:Spacing.xxLarge3
+    marginTop24: {
+      marginTop: Spacing.large3,
+      marginBottom: Spacing.xxLarge3,
     },
     mapView: {
       flex: Dimension.xxxxSmall2,
@@ -50,4 +50,13 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     alignSelfStart: { alignSelf: Alignment.flex_start },
     marginLeft16: { marginLeft: Spacing.medium4 },
+    btnTitleStyle: { alignSelf: Alignment.center },
+    btnContainer: {
+      alignSelf: Alignment.center,
+      width: Percentages.hundred,
+      marginTop: Spacing.large3,
+      backgroundColor: theme.colors.background,
+      borderWidth: Height.height1,
+      borderColor: theme.colors.primary,
+    },
   });
