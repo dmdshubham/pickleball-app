@@ -90,6 +90,10 @@ const InviteFriendsGroupContact = () => {
     ScreenTitle: string;
     heading: string;
     tierId?: string;
+    isPrivet?: boolean;
+    routeFrom?: string;
+    fromCreateGame?: string;
+    fromHomeScreen?: string;
   };
 
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
@@ -224,32 +228,29 @@ const InviteFriendsGroupContact = () => {
     if (updateData) {
       setAlertModal(true);
     }
-    // return () => {
-    //   dispatch(resetData());
-    // };
   }, [updateData]);
   const closeModal = () => {
     setAlertModal(false);
     dispatch(resetData());
   };
-
+  const isPrivate = route?.params?.isPrivet;
+  const routeFrom = route?.params?.routeFrom;
+  const fromCreateGame = route?.params?.fromCreateGame;
+  const fromHomeScreen = route?.params?.fromHomeScreen;
   const handleContinue = () => {
-    if (route.params.isPrivet) {
+    if (isPrivate) {
       replace(GAME_TIER, {
         name: pickupGameData?.pickup_game.name,
-        gameId: route?.params?.gameId,
-        isShowSuccessScreen: route.params?.fromCreateGame ? true : false,
+        gameId: gameId,
+        isShowSuccessScreen: fromCreateGame ? true : false,
       });
-    } else if (
-      route.params?.routeFrom === GAME_DETAILS ||
-      route.params?.fromHomeScreen
-    ) {
-      dispatch(intiveTier1(route?.params?.gameId));
+    } else if (routeFrom === GAME_DETAILS || fromHomeScreen) {
+      dispatch(intiveTier1(gameId));
       goBack();
     } else {
-      dispatch(intiveTier1(route?.params?.gameId));
+      dispatch(intiveTier1(gameId));
       push(INVITE_SUCCESS, {
-        gameId: route?.params?.gameId,
+        gameId: gameId,
         gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
           ? pickupGameData?.upcoming_game_days?.[0]?.uuid
           : pickupGameData?.past_game_days?.[0]?.uuid,
@@ -259,9 +260,9 @@ const InviteFriendsGroupContact = () => {
     }
   };
   const handleSkip = () => {
-    if (route.params?.fromCreateGame) {
+    if (fromCreateGame) {
       push(INVITE_SUCCESS, {
-        gameId: route?.params?.gameId,
+        gameId: gameId,
         gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
           ? pickupGameData?.upcoming_game_days?.[0]?.uuid
           : pickupGameData?.past_game_days?.[0]?.uuid,
@@ -272,7 +273,7 @@ const InviteFriendsGroupContact = () => {
       navigate(BRACKET_PICKUP_PICKLEBALL, {
         screen: GAME_DETAILS,
         params: {
-          gameId: route?.params?.gameId,
+          gameId: gameId,
           isOrganizer: true,
           gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid,
           categoryId: pickupGameData?.pickup_game?.category_id,
@@ -294,13 +295,13 @@ const InviteFriendsGroupContact = () => {
           <Header
             title="Buttons.BACK"
             goBack={() => {
-              route?.params?.fromCreateGame
+              fromCreateGame
                 ? navigate(SCRAMBLE_BASIC_INFO, {
                     isEdit: true,
-                    gameId: route?.params?.gameId,
+                    gameId: gameId,
                     routeFrom: BRACKET_INVITE_PLAYERS,
                   })
-                : route?.params?.fromHomeScreen
+                : fromHomeScreen
                   ? navigate(HOME_FEED)
                   : goBack();
             }}
@@ -370,16 +371,11 @@ const InviteFriendsGroupContact = () => {
             onPressTransparentButton={() => {
               closeModal();
               setTimeout(() => {
-                if (
-                  route.params.isPrivet ||
-                  route.params?.routeFrom === 'gameTier'
-                ) {
+                if (isPrivate || routeFrom === 'gameTier') {
                   replace(GAME_TIER, {
                     name: pickupGameData?.pickup_game.name,
-                    gameId: route?.params?.gameId,
-                    isShowSuccessScreen: route.params?.fromCreateGame
-                      ? true
-                      : false,
+                    gameId: gameId,
+                    isShowSuccessScreen: fromCreateGame ? true : false,
                   });
                 } else {
                   setSelectedTab(CountInt.count1);
