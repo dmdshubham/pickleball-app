@@ -147,6 +147,7 @@ export interface ScheduleListParams {
   page: number;
   limit: number;
   view?: number;
+  date?: string;
 }
 export interface InvitedListParams {
   page: number;
