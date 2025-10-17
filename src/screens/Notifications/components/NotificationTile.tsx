@@ -330,7 +330,7 @@ const NotificationTile = ({
             fontSize={FontSizes.fontSmall4}
             content={moment(date)
               .tz(deviceTimezone)
-              .format(`${DateFormat.MMM_D} | ${DateFormat.H_MM_A_Z}`)}
+              .format(`${DateFormat.ddd_MMM_D_YYYY} | ${DateFormat.H_MM_A_Z}`)}
             color={Color.lightBlack}
             style={styles.notificationDateTextStyle}
           />
