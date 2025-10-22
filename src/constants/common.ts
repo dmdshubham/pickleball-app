@@ -411,6 +411,7 @@ export enum DateFormat {
   H_MM_A = 'h:mm A',
   Z = 'z',
   D = 'D',
+  H_MMA = 'h:mmA',
 }
 
 export enum Alignment {
