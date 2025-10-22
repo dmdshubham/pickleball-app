@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
@@ -100,7 +101,7 @@ import ToggleTab from '@components/ToggleTab';
 import { getTierList } from '@screens/BracketBuilder/GameTier/reducers/getTierListSlice';
 import { getTierListApi } from '@apis/Services/tiersService';
 
-const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
+const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const { t } = useTranslation();
 
   const scrollViewRef = useRef<ScrollView>(null);
@@ -181,7 +182,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   const [activeTab, setActiveTab] = useState<string>(BracketBuilderEnum.SEARCH);
   const [customLatitude, setCustomLatitude] = useState(CountInt.count0);
   const [customLongitude, setCustomLongitude] = useState(CountInt.count0);
-  const [customAddress, setCustomAddress] = useState("");
+  const [customAddress, setCustomAddress] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
 
   const {
@@ -193,7 +194,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
 
   useEffect(() => {
     getRecentLocation();
-    clearInvitedData()
+    clearInvitedData();
   }, []);
 
   const handlePaywall = async (
@@ -227,7 +228,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
       limit: 1,
       id: 1,
       gameId: gameId,
-    })
+    });
     if (editGameResponse) {
       resetEditGameDetail();
       // goBack();
@@ -294,41 +295,41 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
       setSelectedEndRepeatDate(
         pickupGameData?.pickup_game?.end_repeated_time
           ? moment(pickupGameData?.pickup_game?.end_repeated_time)
-            .local()
-            .format(DATE_FORMATS.YYYYMMDD)
+              .local()
+              .format(DATE_FORMATS.YYYYMMDD)
           : '',
       );
       setSelectedPreviousEndRepeatDate(
         pickupGameData?.pickup_game?.end_repeated_time
           ? moment(pickupGameData?.pickup_game?.end_repeated_time)
-            .local()
-            .format(DATE_FORMATS.YYYYMMDD)
+              .local()
+              .format(DATE_FORMATS.YYYYMMDD)
           : '',
       );
       setSelectedEndRepeatTime(
         pickupGameData?.pickup_game?.end_repeated_time
           ? moment(pickupGameData?.pickup_game?.end_repeated_time)
-            .local()
-            .format(DATE_FORMATS.hmma)
+              .local()
+              .format(DATE_FORMATS.hmma)
           : '',
       );
       setLocation(
         pickupGameData?.pickup_game?.system_location_id != -1
           ? {
-            location_id: pickupGameData?.pickup_game?.system_location_id,
-            court_name: pickupGameData?.pickup_game?.location_description,
-          }
+              location_id: pickupGameData?.pickup_game?.system_location_id,
+              court_name: pickupGameData?.pickup_game?.location_description,
+            }
           : {},
       );
-      setCustomLatitude(pickupGameData?.pickup_game?.custom_latitude)
-      setCustomLongitude(pickupGameData?.pickup_game?.custom_longitude)
-      setCustomAddress(pickupGameData?.pickup_game?.custom_address)
+      setCustomLatitude(pickupGameData?.pickup_game?.custom_latitude);
+      setCustomLongitude(pickupGameData?.pickup_game?.custom_longitude);
+      setCustomAddress(pickupGameData?.pickup_game?.custom_address);
       setPreviousLocation(
         pickupGameData?.pickup_game?.system_location_id != CountInt.countMinus1
           ? {
-            location_id: pickupGameData?.pickup_game?.system_location_id,
-            court_name: pickupGameData?.pickup_game?.location_description,
-          }
+              location_id: pickupGameData?.pickup_game?.system_location_id,
+              court_name: pickupGameData?.pickup_game?.location_description,
+            }
           : {},
       );
       setIsPrivet(pickupGameData?.pickup_game?.set_private);
@@ -396,7 +397,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         Durations.Intermidiate,
         ToastEnumType.modal,
       );
-    } else if (!isPrivet && (!location?.court_name && customAddress?.length === CountInt.count0)) {
+    } else if (
+      !isPrivet &&
+      !location?.court_name &&
+      customAddress?.length === CountInt.count0
+    ) {
       return ShowGlobalToast(
         'Labels.toast.scheduledPickupGamesLocationRequire',
         ToastEnumType.error,
@@ -465,7 +470,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
       copy_game_id: gameId ? gameId : '',
       custom_address: customAddress,
       custom_latitude: customLatitude,
-      custom_longitude: customLongitude
+      custom_longitude: customLongitude,
     };
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
@@ -475,10 +480,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         if (isPrivet) {
           tierList.forEach(item => {
             if (
-              [CountInt.count2, CountInt.count3, CountInt.count4].includes(item.tier_id) &&
+              [CountInt.count2, CountInt.count3, CountInt.count4].includes(
+                item.tier_id,
+              ) &&
               item.num_of_groups > CountInt.count0 &&
               item.num_of_members > CountInt.count0
-
             ) {
               replace(GAME_TIER, {
                 name: eventName,
@@ -488,22 +494,26 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             } else {
               replace(screen.BRACKET_INVITE_PLAYERS, {
                 initialTab:
-                  totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
+                  totalCountInvite > CountInt.count0
+                    ? CountInt.count1
+                    : CountInt.count3,
                 tierId: CountInt.count1,
                 heading: Labels.common.tier1,
                 gameId: response?.data?.results?.pickup_game?.uuid,
                 fromCreateGame: true,
-                isPrivet: true
+                isPrivet: true,
               });
             }
           });
         } else {
           replace(screen.BRACKET_INVITE_PLAYERS, {
             initialTab:
-              totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
+              totalCountInvite > CountInt.count0
+                ? CountInt.count1
+                : CountInt.count3,
             tierId: CountInt.count1,
             gameId: response?.data?.results?.pickup_game?.uuid,
-            fromCreateGame: true
+            fromCreateGame: true,
           });
         }
       }
@@ -535,7 +545,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         allow_players_to_invite_others: allowInvite,
         custom_address: customAddress,
         custom_latitude: customLatitude,
-        custom_longitude: customLongitude
+        custom_longitude: customLongitude,
       };
 
       const editNoChangeGameData = {
@@ -552,7 +562,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         allow_players_to_invite_others: allowInvite,
         custom_address: customAddress,
         custom_latitude: customLatitude,
-        custom_longitude: customLongitude
+        custom_longitude: customLongitude,
       };
 
       if (location.location_id !== previousLocation.location_id) {
@@ -568,7 +578,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         isChangeDateTime ? editGameData : editNoChangeGameData,
         gameId,
       );
-      const params = { gameId: editGameResponse?.payload?.results?.pickup_game?.uuid };
+      const params = {
+        gameId: editGameResponse?.payload?.results?.pickup_game?.uuid,
+      };
       const tierList = await getTierListApi(params);
 
       if (editGameResponse) {
@@ -581,16 +593,22 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             gameDayId: editGameResponse?.payload?.results?.upcoming_game_days?.[
               CountInt.count0
             ]?.uuid
-              ? editGameResponse?.payload?.results?.upcoming_game_days?.[CountInt.count0]
-                ?.uuid
-              : editGameResponse?.payload?.results?.past_game_days?.[CountInt.count0]?.uuid,
-            categoryId: editGameResponse?.payload?.results?.pickup_game?.category_id,
+              ? editGameResponse?.payload?.results?.upcoming_game_days?.[
+                  CountInt.count0
+                ]?.uuid
+              : editGameResponse?.payload?.results?.past_game_days?.[
+                  CountInt.count0
+                ]?.uuid,
+            categoryId:
+              editGameResponse?.payload?.results?.pickup_game?.category_id,
           });
         } else if (routeFromName === screen.BRACKET_INVITE_PLAYERS) {
           if (isPrivet) {
             tierList?.forEach(item => {
               if (
-                [CountInt.count2, CountInt.count3, CountInt.count4].includes(item.tier_id) &&
+                [CountInt.count2, CountInt.count3, CountInt.count4].includes(
+                  item.tier_id,
+                ) &&
                 item.num_of_groups > CountInt.count0 &&
                 item.num_of_members > CountInt.count0
               ) {
@@ -602,22 +620,26 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
               } else {
                 replace(screen.BRACKET_INVITE_PLAYERS, {
                   initialTab:
-                    totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
+                    totalCountInvite > CountInt.count0
+                      ? CountInt.count1
+                      : CountInt.count3,
                   tierId: CountInt.count1,
                   heading: Labels.common.tier1,
                   gameId: gameId,
                   fromCreateGame: true,
-                  isPrivet: true
+                  isPrivet: true,
                 });
               }
             });
           } else {
             replace(screen.BRACKET_INVITE_PLAYERS, {
               initialTab:
-                totalCountInvite > CountInt.count0 ? CountInt.count1 : CountInt.count3,
+                totalCountInvite > CountInt.count0
+                  ? CountInt.count1
+                  : CountInt.count3,
               tierId: CountInt.count1,
               gameId: gameId,
-              fromCreateGame: true
+              fromCreateGame: true,
             });
           }
         } else {
@@ -908,7 +930,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                     content={
                       location?.court_name
                         ? location.court_name?.trim()
-                        : customAddress ? customAddress : t('Labels.scramble.addLocation')
+                        : customAddress
+                          ? customAddress
+                          : t('Labels.scramble.addLocation')
                     }
                   />
                 </View>
@@ -924,7 +948,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                 )}
               </TouchableOpacity>
               {recentLocationData?.last_locations?.length > CountInt.count0 &&
-                !location?.court_name && customAddress?.length === CountInt.count0 ? (
+              !location?.court_name &&
+              customAddress?.length === CountInt.count0 ? (
                 <>
                   {recentLocationData?.last_locations?.map(i => {
                     return (
@@ -934,13 +959,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                             setLocation({
                               location_id: i.system_location_id,
                               court_name: i.location_description,
-                            })
+                            });
                           } else {
-                            if (i.custom_latitude != 0 && i.custom_longitude != 0) {
-                              setCustomLatitude(i.custom_latitude)
-                              setCustomLongitude(i.custom_longitude)
+                            if (
+                              i.custom_latitude != 0 &&
+                              i.custom_longitude != 0
+                            ) {
+                              setCustomLatitude(i.custom_latitude);
+                              setCustomLongitude(i.custom_longitude);
                             }
-                            setCustomAddress(i.location_description)
+                            setCustomAddress(i.location_description);
                           }
                         }}
                         style={styles.prevLocationView}>
@@ -1076,7 +1104,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
             />
 
             {repeatValue === BracketBuilderEnum.REPEAT_NEVER ||
-              repeatValue === '' ? null : (
+            repeatValue === '' ? null : (
               <>
                 <Text
                   content={'Labels.scramble.endRepeat'}
@@ -1145,13 +1173,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
               setIsProcessing(true);
               try {
                 onClickNext(
-                  isEdit ? BracketBuilderEnum.EDIT : BracketBuilderEnum.NEW_GAME,
-                )
+                  isEdit
+                    ? BracketBuilderEnum.EDIT
+                    : BracketBuilderEnum.NEW_GAME,
+                );
               } finally {
                 setIsProcessing(false);
               }
-            }
-            }
+            }}
           />
         </View>
       </View>
@@ -1188,33 +1217,45 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           <TouchableOpacity
             style={[
               styles.tabButton,
-              activeTab === BracketBuilderEnum.SEARCH && styles.activeTabButton, styles.leftActiveTabButton,
+              activeTab === BracketBuilderEnum.SEARCH && styles.activeTabButton,
+              styles.leftActiveTabButton,
             ]}
             onPress={() => {
               setActiveTab(BracketBuilderEnum.SEARCH),
                 setCustomLatitude(CountInt.count0),
                 setCustomLongitude(CountInt.count0),
-                setCustomAddress("")
+                setCustomAddress('');
             }}>
             <Text
               content="Labels.scramble.searchLocation"
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontSmall4}
-              color={activeTab === BracketBuilderEnum.SEARCH ? Color.black : Color.lightGray}
+              color={
+                activeTab === BracketBuilderEnum.SEARCH
+                  ? Color.black
+                  : Color.lightGray
+              }
             />
           </TouchableOpacity>
 
           <TouchableOpacity
             style={[
               styles.tabButton,
-              activeTab === BracketBuilderEnum.CUSTOM && styles.activeTabButton, styles.rightActiveTabButton
+              activeTab === BracketBuilderEnum.CUSTOM && styles.activeTabButton,
+              styles.rightActiveTabButton,
             ]}
-            onPress={() => { setActiveTab(BracketBuilderEnum.CUSTOM), setLocation({}) }}>
+            onPress={() => {
+              setActiveTab(BracketBuilderEnum.CUSTOM), setLocation({});
+            }}>
             <Text
               content="Labels.scramble.customLocation"
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontSmall4}
-              color={activeTab === BracketBuilderEnum.CUSTOM ? Color.black : Color.lightGray}
+              color={
+                activeTab === BracketBuilderEnum.CUSTOM
+                  ? Color.black
+                  : Color.lightGray
+              }
             />
           </TouchableOpacity>
         </View>
@@ -1225,41 +1266,46 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
           lineHeight={Spacing.large2}
           color={Color.greyDim}
           style={styles.locationModalDesc}
-          content={activeTab === BracketBuilderEnum.CUSTOM ? t('Labels.scramble.customLocationDesc') : t('Labels.scramble.selectLocationDesc')}
+          content={
+            activeTab === BracketBuilderEnum.CUSTOM
+              ? t('Labels.scramble.customLocationDesc')
+              : t('Labels.scramble.selectLocationDesc')
+          }
           links={[
             {
-              text: t("Labels.scramble.SearchAndSelect"),
-              onPress: () => { },
+              text: t('Labels.scramble.SearchAndSelect'),
+              onPress: () => {},
               style: styles.fontWeight,
             },
           ]}
         />
 
-        {activeTab === BracketBuilderEnum.SEARCH ?
+        {activeTab === BracketBuilderEnum.SEARCH ? (
           <View style={createAndPlayStyles.locationListContainer}>
             <AddCourt
               handleClose={() => setShowLocations(false)}
-              onSaveCourts={() => { }}
+              onSaveCourts={() => {}}
               singleSelectCourt={val => {
                 setLocation(val);
                 setShowLocations(false);
               }}
               selectedLocation={[location]}
               routeFromName={screen.SCRAMBLE_BASIC_INFO}
+              autoSearch={false}
             />
           </View>
-          :
+        ) : (
           <View style={createAndPlayStyles.locationListContainer}>
             <CustomLocation
               onClickCustomLocation={(latlong, address) => {
                 setCustomLatitude(latlong.lat),
                   setCustomLongitude(latlong.long),
                   setCustomAddress(address),
-                  setShowLocations(false)
+                  setShowLocations(false);
               }}
             />
           </View>
-        }
+        )}
       </CustomBottomSheet>
     </CommonSafeAreaView>
   );
