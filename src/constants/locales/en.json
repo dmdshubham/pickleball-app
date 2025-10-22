@@ -427,7 +427,8 @@
       "editCourtSchedule": "Edit court schedule",
       "confirmFriendRequestSend": "Are you sure you want to send friend request?",
       "inviteManually": "Invite manually",
-      "invitebyMail": "Invite someone by entering in their email and/or phone",
+      // "invitebyMail": "Invite someone by entering in their email and/or phone",
+      "invitebyMail": "Invite someone by entering in their email",
       "inviteSent": "Invitation has been sent!"
     },
     "gameScreen": {
@@ -1373,6 +1374,7 @@
       "resendRequest": "Friend request resent successfully.",
       "sendRequest": "Friend request sent successfully.",
       "deleteRequest": "Friend request deleted successfully.",
+      "acceptRequest": "Friend request accepted successfully.",
       "unfriendUser": "User unfriend successfully.",
       "blockSuccess": "User blocked successfully.",
       "unblockSuccess": "User unblocked successfully.",
@@ -1540,7 +1542,7 @@
     "changePartnerDescription": "{{selectedPlayerOne}} is a Partner with {{selectedPlayerTwo}}. Do you want to move {{selectedPlayerOne}} to {{connectPlayerOne}}?",
     "minimumPlayerRequired": "A minimum of 2 players are needed to connect partners.",
     "optOutTeam": "Opt out team",
-    "areYouSureToOptOutTeamCourt": "This will opt both player out from this team. Are you sure you want to continue?"
+    "areYouSureToOptOutTeamCourt": "This will opt both player from this team. Are you sure you want to continue?"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

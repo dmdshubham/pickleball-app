@@ -11,15 +11,12 @@ import {
   Swipeable,
 } from 'react-native-gesture-handler';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
-import Reanimated, {
-  SharedValue,
-  useAnimatedStyle,
-} from 'react-native-reanimated';
+import Reanimated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { createStyles } from './styles';
 import Header from '@components/Header';
-import { goBack, navigate } from '@utils/navUtils';
+import { navigate } from '@utils/navUtils';
 import { NotificationsType } from '@enums/ENUM';
 import { SwitchHeaderButton } from '@screens/BracketBuilder/components/SwitchHeaderButton';
 import NotificationTile from './components/NotificationTile';
@@ -33,11 +30,13 @@ import {
   Length,
   Opacity,
   Spacing,
+  Timeout,
+  ToastEnumType,
   Width,
 } from '@constants/common';
 import Text from '@components/Text';
 import SettingIcon from '@assets/images/settingIcon';
-import { NOTIFICATIONS_SETTINGS } from '@constants/screens';
+import { HOME_FEED, NOTIFICATIONS_SETTINGS } from '@constants/screens';
 import { useDispatch, useSelector } from 'react-redux';
 import { getNotification } from './reducers/getNotificationSlice';
 import { RootState } from '@redux/store';
@@ -55,6 +54,7 @@ import { getUnreadNotification } from './reducers/getUnreadNotificationSlice';
 import globalStyles from '@styles/globalStyles';
 import { readAllNotification } from './reducers/readAllNotificationSlice';
 import { deleteAllNotification } from './reducers/deleteAllNotificationSlice';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 interface NotificationType {
   date: string;
@@ -113,6 +113,23 @@ const Notifications = () => {
     (state: RootState) => state.reducer.readAllNotificationSlice,
   );
   const swipeableRef = useRef<Array<Swipeable | null>>([]);
+  const { state: inviteResponse, loading } = useSelector(
+    (state: RootState) => state?.reducer?.handleRequestSlice,
+  );
+
+  useEffect(() => {
+    if (!loading && inviteResponse?.success !== undefined) {
+      ShowGlobalToast(
+        inviteResponse?.success
+          ? 'Labels.toast.acceptRequest'
+          : 'Labels.toast.deleteRequest',
+        ToastEnumType.success,
+        Timeout.timeout3Sec,
+        'toast',
+        () => dispatch(clearhandleRequestState()),
+      );
+    }
+  }, [inviteResponse, loading]);
 
   const itemSeparatorComponent = () => <View style={styles.itemSeparator} />;
   const { requestList, fetchrequest } = useGetRequest();
@@ -445,7 +462,7 @@ const Notifications = () => {
       <Header
         containerStyle={styles.headerStyle}
         isShowLeftArrow
-        goBack={goBack}
+        goBack={() => navigate(HOME_FEED)}
         title="Buttons.BACK"
         onPressRightText={() => navigate(NOTIFICATIONS_SETTINGS)}
         rightElement={

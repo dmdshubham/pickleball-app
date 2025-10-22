@@ -14,7 +14,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     headerContainer: {
       backgroundColor: theme.colors.background,
-      height: Height.height80,
+      height: Height.height60,
       borderBottomColor: Color.transparent,
     },
     headerTitle: {

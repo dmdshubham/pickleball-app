@@ -5,24 +5,15 @@ import { ScheduleListParams } from '@apis/Types';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { CountInt, SliceNames } from '@constants/common';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { ScheduleSection } from '@screens/MySchedule/Types';
+import { MyScheduleState, ScheduleSection } from '@screens/MySchedule/Types';
 
-interface ScheduleState {
-  data: ScheduleSection[];
-  onEndReachedTop: boolean;
-  onEndReachedEnd: boolean;
-  pageUp: number;
-  pageDown: number;
-  loading: boolean;
-  error: string | null;
-}
-
-const initialState: ScheduleState = {
-  data: [],
-  onEndReachedEnd: false,
-  onEndReachedTop: false,
-  pageUp: CountInt.count1,
-  pageDown: CountInt.count1,
+const initialState: MyScheduleState = {
+  activeData: [],
+  pastData: [],
+  onEndReachedActive: false,
+  onEndReachedPast: false,
+  pageActive: CountInt.count1,
+  pagePast: CountInt.count1,
   loading: true,
   error: null,
 };
@@ -34,8 +25,8 @@ export const fetchSchedule = createAsyncThunk(
       const response: ScheduleSection[] = await getScheduleListApi(params);
       return { response: response, params: params };
     } catch (error) {
-      rejectWithValue(error);
       sentryCaptureException(error, sentryEvents.FETCH_MY_SCHEDULE);
+      return rejectWithValue(error);
     }
   },
 );
@@ -45,11 +36,12 @@ const scheduleSlice = createSlice({
   initialState,
   reducers: {
     clearSchedule: state => {
-      state.data = [];
-      state.onEndReachedEnd = false;
-      state.onEndReachedTop = false;
-      state.pageUp = CountInt.count1;
-      state.pageDown = CountInt.count1;
+      state.activeData = [];
+      state.pastData = [];
+      state.onEndReachedActive = false;
+      state.onEndReachedPast = false;
+      state.pageActive = CountInt.count1;
+      state.pagePast = CountInt.count1;
       state.loading = true;
       state.error = null;
     },
@@ -65,15 +57,21 @@ const scheduleSlice = createSlice({
       })
       .addCase(fetchSchedule.fulfilled, (state, action) => {
         if (action?.payload?.params?.view === CountInt.count2) {
-          state.onEndReachedEnd =
+          state.onEndReachedActive =
             action?.payload?.response?.length < action?.payload?.params?.limit;
-          state.pageDown = state.pageDown + CountInt.count1;
-          state.data = [...state.data, ...(action?.payload?.response ?? [])];
+          state.pageActive = state.pageActive + CountInt.count1;
+          state.activeData = [
+            ...state.activeData,
+            ...(action?.payload?.response ?? []),
+          ];
         } else {
-          state.onEndReachedTop =
+          state.onEndReachedPast =
             action?.payload?.response?.length < action?.payload?.params?.limit;
-          state.pageUp = state.pageUp + CountInt.count1;
-          state.data = [...(action?.payload?.response ?? []), ...state.data];
+          state.pagePast = state.pagePast + CountInt.count1;
+          state.pastData = [
+            ...state.pastData,
+            ...(action?.payload?.response ?? []),
+          ];
         }
 
         state.loading = false;

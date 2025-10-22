@@ -126,6 +126,7 @@ export enum Color {
   gameStatusOrange = '#EF6820',
   blurBackground = 'rgba(28, 19, 51, 0.30)',
   subGray = '#535862',
+  shadowCard = 'rgba(213, 200, 246, 0.3)',
 }
 
 export enum POSITION {
@@ -151,6 +152,7 @@ export enum BorderRadius {
   large4 = 24,
   large5 = 30,
   large6 = 32,
+  large7 = 40,
   large50 = 50,
   extraLarge = 200,
 }
@@ -364,6 +366,7 @@ export enum DateFormat {
   yyyy_mm_dd = 'yyyy-mm-dd',
   YYYY_MM_DD = 'YYYY-MM-DD',
   dd_mm_yyyy = 'dd-mm-yyyy',
+  ddd_MMM_D_YYYY = 'ddd MMM D, YYYY',
   ddd_d_MMM = 'ddd, D MMM',
   MMMM = 'MMMM',
   MMM_D = 'MMM D',
@@ -405,7 +408,10 @@ export enum DateFormat {
   YYYY_DD_MMM_hh_mm_A = 'YYYY-MM-DD hh:mm A',
   DDD_MMM_D = 'ddd, MMM D',
   ddd_MMM_DD_coma_h_MM_A_z = 'dddd MMM DD, h:mm A z',
-  H_MMA = 'h:mm A',
+  H_MM_A = 'h:mm A',
+  Z = 'z',
+  D = 'D',
+  H_MMA = 'h:mmA',
 }
 
 export enum Alignment {
@@ -556,6 +562,7 @@ export enum Width {
   width50 = 50,
   width55 = 55,
   width60 = 60,
+  width70 = 70,
   width76 = 76,
   width77 = 77,
   width80 = 80,
@@ -601,6 +608,7 @@ export enum Percentages {
   percent90 = '90%',
   percent95 = '95%',
   percent20 = '20%',
+  percent23 = '23%',
   percent25 = '25%',
   percent30 = '30%',
   percent37 = '37%',

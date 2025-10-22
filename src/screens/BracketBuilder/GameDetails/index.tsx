@@ -817,7 +817,7 @@ const GameDetails = () => {
               },
             });
           } else if (routeFrom === BracketBuilderEnum.InviteCard) {
-            replace(screens.NOTIFICATIONS);
+            navigate(screens.NOTIFICATIONS);
           } else {
             goBack();
           }
