@@ -5,6 +5,7 @@ import {
   Image,
   Pressable,
   FlatList,
+  BackHandler,
 } from 'react-native';
 import Text from '@components/Text';
 import { createStyles } from './styles';
@@ -413,6 +414,18 @@ const UserProfileOther = ({}) => {
       );
     }, Durations.Low);
   };
+  useEffect(() => {
+    const onBackPress = () => {
+      handleBack();
+      return true;
+    };
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      onBackPress,
+    );
+
+    return () => backHandler.remove();
+  }, []);
 
   const handleBack = () => {
     if (routeFrom) {
