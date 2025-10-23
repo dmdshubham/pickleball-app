@@ -256,7 +256,9 @@ const GamesCreated = ({
           gamePlayerListInfo?.results.game_partner_type ===
           BracketBuilderEnum.PAIR
         }
-        allowPartnerStatusChangeOption
+        allowPartnerStatusChangeOption={
+          !hideStatusChangeOption && showStatusButtons
+        }
         partnerButtonIndicator={loadingButtons[item?.player_two_uuid]}
         onPressPartnerButton={() => {
           handleStatusButton(item?.player_two_uuid);
