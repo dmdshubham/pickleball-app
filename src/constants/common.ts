@@ -366,6 +366,7 @@ export enum DateFormat {
   yyyy_mm_dd = 'yyyy-mm-dd',
   YYYY_MM_DD = 'YYYY-MM-DD',
   dd_mm_yyyy = 'dd-mm-yyyy',
+  ddd_MMM_D_YYYY = 'ddd MMM D, YYYY',
   ddd_d_MMM = 'ddd, D MMM',
   MMMM = 'MMMM',
   MMM_D = 'MMM D',
@@ -410,6 +411,7 @@ export enum DateFormat {
   H_MM_A = 'h:mm A',
   Z = 'z',
   D = 'D',
+  H_MMA = 'h:mmA',
 }
 
 export enum Alignment {
@@ -606,6 +608,7 @@ export enum Percentages {
   percent90 = '90%',
   percent95 = '95%',
   percent20 = '20%',
+  percent23 = '23%',
   percent25 = '25%',
   percent30 = '30%',
   percent37 = '37%',

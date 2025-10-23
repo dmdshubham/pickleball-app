@@ -139,7 +139,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
       onAlreadySubscribed: () => {
         handleNavigationToAddCourt();
       },
-      onClose: () => { },
+      onClose: () => {},
     });
 
     if (didSubscribe) {
@@ -257,17 +257,9 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   };
 
   useEffect(() => {
-    if (searchText && courtsData?.Data && !isLocationSelected) {
-      const filteredResults = courtsData.Data.filter(court =>
-        court?.court_name?.toLowerCase().includes(searchText.toLowerCase()),
-      );
-      setFilteredData(filteredResults);
-      setOriginalData(filteredResults);
-    } else {
-      setFilteredData(courtsData?.Data || []);
-      setOriginalData(courtsData?.Data || []);
-    }
-  }, [searchText, courtsData?.Data, isLocationSelected]);
+    setFilteredData(courtsData?.Data || []);
+    setOriginalData(courtsData?.Data || []);
+  }, [courtsData?.Data, isLocationSelected]);
 
   const onRefresh = async () => {
     setIsRefreshing(true);
@@ -284,7 +276,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
     try {
       const position = await getCurrentPosition();
       setLocation(position);
-    } catch (error) { }
+    } catch (error) {}
   }, []);
 
   useEffect(() => {
@@ -298,6 +290,41 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
       handleLocationSelect(location);
     }
   };
+
+  const handleSearch = async () => {
+    setIsVisibleGamesNear(false);
+    setHasReachedEnd(false);
+    if (selectedLocation || location) {
+      const params = {
+        lat: selectedLocation?.latitude || location?.latitude,
+        long: selectedLocation?.longitude || location?.longitude,
+        amenities: selectedAmenities,
+        access_types: selectedAccess,
+        club_or_court: selectedCourtOrClub,
+        court_count_ranges: selectedNumber,
+        court_type_ids: selectedCourtType,
+        surface_features: selectedSurfaceFeatures,
+        page: CountInt.count1,
+        radius: sliderValue,
+        fav: favCourtIds,
+        q: searchText,
+      };
+      const data = await getCourtAPI(params);
+      setCourtsData(data);
+      const filteredResults = data?.Data || [];
+      setFilteredData(filteredResults);
+      setOriginalData(filteredResults);
+      setTotalCourts(data?.Total);
+    } else {
+      refetch(sliderValue);
+    }
+  };
+
+  useEffect(() => {
+    if (searchText) {
+      handleSearch(searchText);
+    }
+  }, [searchText]);
 
   const handleCloseFilter = async () => {
     setIsVisibleGamesNear(false);
@@ -318,9 +345,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
       };
       const data = await getCourtAPI(params);
       setCourtsData(data);
-      const filteredResults = data?.Data?.filter(court =>
-        court?.court_name?.toLowerCase()?.includes(searchText.toLowerCase()),
-      );
+      const filteredResults = data?.Data;
       setFilteredData(filteredResults);
       setOriginalData(filteredResults);
       setTotalCourts(data?.Total);

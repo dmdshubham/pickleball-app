@@ -31,17 +31,17 @@ const PublicGameCard = ({ item, onPressGameCard, isGameOnMap = false }) => {
   const convertTimezone = (timezoneId, time) => {
     //TODO: this may need to uncomment after Json review
 
-    // if (timezoneId == CountInt.count0) {
-    const formatTime = getTimeWithCurrentTimeZone(time);
-    return formatTime;
-    // }
-    // const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
-    // if (!timezone) {
-    //   const formatTime = getTimeWithCurrentTimeZone(time);
-    //   return formatTime;
-    // }
-    // const formatedTime = convertUTCtoTimezone(timezone, time);
-    // return formatedTime;
+    if (timezoneId == CountInt.count0) {
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
+    }
+    const timezone = lookupTimezone?.find(tz => tz.id == timezoneId);
+    if (!timezone) {
+      const formatTime = getTimeWithCurrentTimeZone(time);
+      return formatTime;
+    }
+    const formatedTime = convertUTCtoTimezone(timezone, time);
+    return formatedTime;
   };
 
   return (
