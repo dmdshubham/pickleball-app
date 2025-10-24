@@ -245,6 +245,8 @@ const MyScheduleScreen = () => {
         <SectionList
           ref={listRef}
           sections={sections}
+          extraData={sections}
+          key={`${selected}-${sections?.length}`}
           style={EventTourneyStyles.container}
           contentContainerStyle={styles.contentContainerStyle}
           ListFooterComponent={
