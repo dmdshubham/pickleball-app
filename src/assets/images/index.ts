@@ -163,6 +163,9 @@ import { PencilIcon } from './pencilIcon';
 import { InviteLinkIcon } from './inviteLinkIcon';
 import { CreateOrganizePLusIcon } from './createOrganizePlusIcon';
 import { CornerDownRightIcon } from './cornerDownRightIcon';
+import { EmptyStateOne } from './emptyStateOne';
+import { PlusWhiteCircle } from './plusWhiteCircle';
+import { PaddleTwo } from './paddleTwo';
 
 export {
   ProfileEdit,
@@ -329,7 +332,10 @@ export {
   PencilIcon,
   InviteLinkIcon,
   CreateOrganizePLusIcon,
-  CornerDownRightIcon
+  CornerDownRightIcon,
+  EmptyStateOne,
+  PlusWhiteCircle,
+  PaddleTwo,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
@@ -351,3 +357,9 @@ export const Home_Ad = require('./homeAd.png');
 export const Ping_Pong_Paddle = require('./pingpongpaddle.png');
 export const Fire_Emoji = require('./fire_emoji.png');
 export const SPLASH_IMAGE_LIGHT = require('./SplashScreens.png');
+export const EMPTY_ONE = require('./EmptyOne.png');
+export const EMPTY_TWO = require('./EmptyTwo.png');
+export const EMPTY_THREE = require('./EmptyThree.png');
+export const EMPTY_FOUR = require('./EmptyFour.png');
+export const PADDLE_ONE = require('./PaddleOne.png');
+
