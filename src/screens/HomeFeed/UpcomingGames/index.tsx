@@ -5,11 +5,11 @@ import globalStyles from '@styles/globalStyles';
 import { CountInt, HOME_CARD_WIDTH } from '@constants/common';
 import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { styles } from './styles';
-import NoGameComponent from '@components/NoGameComponent';
-import { NoScheduledGame } from '@assets/images';
+import { EMPTY_TWO } from '@assets/images';
 import TitleWithShowAll from '../NearbyTab/components/TitleWithShowAll';
 import { navigate } from '@utils/navUtils';
 import * as screen from '@constants/screens';
+import CreateNewGameView from './CreateNewGameView';
 
 // 70% of window width for the GameItem, remaining is for padding and vertical line
 export const SEPARATOR_WIDTH = 8;
@@ -31,20 +31,21 @@ const GameList: React.FC = () => {
           pickupUpcomingGameData?.data?.length > CountInt.count0
         }
       />
-      <FlatList
-        data={pickupUpcomingGameData?.data ?? []}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.contentContainer}
-        ListEmptyComponent={
-          <NoGameComponent
-            noDataText="Labels.homeFeed.NoScheduledGames"
-            noDataIcon={<NoScheduledGame />}
-          />
-        }
-        renderItem={({ item, index }) => <GameItem {...item} />}
-        keyExtractor={(item, index) => index.toString()}
-      />
+      { pickupUpcomingGameData?.data?.length > CountInt.count0 ? (
+        <FlatList
+          data={pickupUpcomingGameData?.data}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.contentContainer}
+          renderItem={({ item, index }) => <GameItem {...item} />}
+          keyExtractor={(item, index) => index.toString()}
+        />
+      ) : (
+        <CreateNewGameView 
+          subtitle={'Labels.homeFeed.NoScheduledGames'}
+          backgroundImage={EMPTY_TWO} 
+        />
+      )}
     </View>
   );
 };

@@ -53,6 +53,7 @@ import ConnectWithFriends from './UpcomingGames/ConnectWithFriends';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { PADDLE_ONE, PaddleTwo } from '@assets/images';
 
 const HomeFeedNew = ({
   userStatus,
@@ -290,8 +291,18 @@ const HomeFeedNew = ({
   const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     return (
       <View style={styles.homeContainer}>
-        <FreeGameView />
-        <ConnectWithFriends />
+        <FreeGameView 
+          title={'Labels.common.newGame'} 
+          subtitle={'Labels.common.getReadyForMatch'} 
+          isMainView 
+          icon={PADDLE_ONE} />
+        <FreeGameView 
+          title={'Labels.common.connectWithFriends'} 
+          subtitle={'Labels.common.funWithFriends'} 
+          isMainView
+          connectWithFriends
+          icon={PaddleTwo} 
+        />
         <GameList />
         <MyHostedGames hostedGamesData={hostedGamesData} loading={loading} />
         {!loading && !isSubscribed && !isGuestLogin && !hasUnlimitedAccess ? (
