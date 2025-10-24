@@ -42,7 +42,7 @@ export const styles = StyleSheet.create({
   plusButton: {
     position: Position.absolute,
     bottom: Spacing.large2,
-    right: Spacing.large2,
+    right: Height.height50,
     backgroundColor: Color.black,
     borderRadius: BorderRadius.extraLarge,
     padding: Spacing.medium1,

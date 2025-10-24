@@ -236,7 +236,7 @@ const AddCourt = ({
               } else {
                 setCourtsData(prevData => [...(prevData || []), ...newCourts]);
               }
-              if (newCourts.length < CountInt.count25) {
+              if (newCourts.length < CountInt.count20) {
                 setHasMoreData(false);
               }
             } else {
@@ -438,15 +438,7 @@ const AddCourt = ({
         if (searchText.trim()) {
           _handleSearchCourts(searchText.trim(), nextPage, false);
         } else if (location.lat && location.long) {
-          _handleGetCombineCourts(
-            {
-              lat: location.lat,
-              long: location.long,
-              willing_to_travel_miles: willing_to_travel_miles,
-            },
-            nextPage,
-            false,
-          );
+          _handleSearchCourts(searchText.trim(), nextPage, false);
         }
       }
     }
@@ -530,9 +522,16 @@ const AddCourt = ({
                           key: `${Config.GOOOGLE_KEY}`,
                           language: 'en',
                         }}
+                        renderRow={rowData => (
+                          <Text
+                            style={styles.description}
+                            content={rowData.description}
+                          />
+                        )}
                         fetchDetails={true}
                         disableScroll={true}
                         textInputProps={{
+                          allowFontScaling: false,
                           placeholderTextColor: Color.dimGray,
                           value: searchText,
                           onChangeText: text => {
@@ -581,6 +580,7 @@ const AddCourt = ({
                           },
                         ]}>
                         <TextInput
+                          allowFontScaling={false}
                           style={styles.textInput}
                           placeholder={t('Placeholders.SEARCH_PLACEHOLDER')}
                           placeholderTextColor={Color.dimGray}

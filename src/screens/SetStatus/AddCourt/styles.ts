@@ -17,6 +17,7 @@ import {
   zIndex,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
+import { getDropdownHeight } from '@apis/Utils/utils';
 
 export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -133,6 +134,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderWidth: BorderWidth.small1,
       borderColor: theme.colors.border,
       color: theme.colors.text,
+      maxHeight: getDropdownHeight(),
     },
     description: {
       fontSize: FontSizes.fontMedium1,

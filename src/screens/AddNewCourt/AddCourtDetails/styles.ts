@@ -22,6 +22,7 @@ import {
 } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
+import { getDropdownHeight } from '@apis/Utils/utils';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -243,8 +244,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       zIndex: CountInt.count9,
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: PointValue.point2,
-      overflow: 'visible',
       backgroundColor:theme.colors.background,
+      maxHeight: getDropdownHeight() ,
     },
     description: {
       fontSize: FontSizes.fontMedium1,
