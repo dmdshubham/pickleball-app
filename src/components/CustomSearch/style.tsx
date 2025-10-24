@@ -1,3 +1,4 @@
+import { getDropdownHeight } from '@apis/Utils/utils';
 import {
   Alignment,
   BorderRadius,
@@ -43,6 +44,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderColor: theme.colors.border,
       marginTop: Spacing.medium1,
       paddingHorizontal: Spacing.medium1,
+      overflow: 'hidden',
+      maxHeight: getDropdownHeight(),
     },
     description: {
       color: theme.colors.text,

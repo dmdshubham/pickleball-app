@@ -29,6 +29,7 @@ import { ClearButtonMode } from '@enums/ENUM';
 import { LongPressEvent } from 'react-native-maps';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import Text from '@components/Text';
 
 const NEW_LOCATION_LAT_DELTA = 0.0052;
 const NEW_LOCATION_LONG_DELTA = 0.0071;
@@ -156,6 +157,7 @@ const AddCourtAddress = ({
           fetchDetails={true}
           disableScroll={true}
           textInputProps={{
+            allowFontScaling: false,
             placeholderTextColor: Color.dimGray,
             value: inputText,
             onChangeText: text => {
@@ -178,10 +180,19 @@ const AddCourtAddress = ({
               <Search color={theme.colors.primary} />
             )
           }
+          renderRow={rowData => (
+            <Text
+              style={autosuggestStyle.description}
+              content={rowData.description}
+            />
+          )}
           styles={{
             textInputContainer: [
               autosuggestStyle.textInputContainer,
-              isFocused && { borderColor: theme.colors.focusBorderColor },
+
+              isFocused && {
+                borderColor: theme.colors.focusBorderColor,
+              },
             ],
             textInput: autosuggestStyle.textInput,
             listView: autosuggestStyle.listView,
@@ -204,6 +215,8 @@ const AddCourtAddress = ({
             handlePlusRedirect={handlePlusRedirect}
             isCurrentLocationMarker={false}
             isPlusButton={true}
+            setLocation={setLocation}
+            handleLocationSelect={handleLocationSelect}
           />
         ) : (
           <LocationDeniedView

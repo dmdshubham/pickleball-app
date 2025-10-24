@@ -462,13 +462,22 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                     autoFocus={false}
                     fetchDetails={true}
                     disableScroll={true}
+                    allowFontScaling={false}
                     textInputProps={{
+                      allowFontScaling: false,
                       value: inputValue,
                       onChangeText: handleInputChange,
                       clearButtonMode: ClearButtonMode.never,
                       style: styles.searchInputStyle,
                       placeholderTextColor: Color.dimGray,
                     }}
+                    renderRow={rowData => (
+                      <Text
+                        allowFontScaling={false}
+                        style={styles.description}
+                        content={rowData.description}
+                      />
+                    )}
                     renderRightButton={() =>
                       inputValue ? (
                         <Pressable
@@ -671,6 +680,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
                 onChangeText={value =>
                   onDetailsChangeRef.current({ phone: value })
                 }
+                keyboardType={KeyboardType.PHONE_PAD}
                 placeholder={'Placeholders.PHONE_NUMBER'}
                 containerStyle={styles.innerInputStyle}
                 inputStyle={styles.inputStyle}

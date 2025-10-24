@@ -24,6 +24,7 @@ import ListViewIcon from '@assets/images/listView';
 import { LocationFilterProps } from './types';
 import { debounce } from 'lodash';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import Text from '@components/Text';
 
 const CustomSearch = ({
   handleLocationSelect,
@@ -123,6 +124,9 @@ const CustomSearch = ({
         }}
         fetchDetails={true}
         disableScroll={true}
+        renderRow={rowData => (
+          <Text style={styles.description} content={rowData.description} />
+        )}
         textInputProps={{
           placeholderTextColor: Color.dimGray,
           allowFontScaling: false,
