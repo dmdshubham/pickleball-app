@@ -22,6 +22,15 @@ import Button from '@components/Button';
 import { Clipboard } from '@react-native-clipboard/clipboard/dist/Clipboard';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { rw } from '@utils/commonUtils';
+import WeatherUpdate from '@screens/ExplorerFeed/Courts/CourtsInfo/WeatherUpdate';
+
+interface WeatherUpdateDetailsProps {
+  temperature?: number;
+  condition?: string;
+  icon?: string;
+  humidity?: number;
+  wind_speed?: number;
+}
 
 interface GameDetailsInfoSheetProps {
   onClose: () => void;
@@ -35,6 +44,7 @@ interface GameDetailsInfoSheetProps {
   startTime?: string;
   locationLatitude?: number;
   locationLongitude?: number;
+  weatherUpdateDetails?: WeatherUpdateDetailsProps;
 }
 
 export const GameDetailsInfoSheet = ({
@@ -49,6 +59,7 @@ export const GameDetailsInfoSheet = ({
   startTime,
   locationLatitude,
   locationLongitude,
+  weatherUpdateDetails,
 }: GameDetailsInfoSheetProps) => {
   const { theme } = useTheme();
   const styles = createStyle(theme);
@@ -139,7 +150,7 @@ export const GameDetailsInfoSheet = ({
             content={organizerName}
             style={styles.marginTopSmall4}
           />
-          {(locationName || locationAddress) ? (
+          {locationName || locationAddress ? (
             <View style={styles.headingText}>
               <Text
                 fontFamily={Fonts.workSansSemiBold}
@@ -190,6 +201,9 @@ export const GameDetailsInfoSheet = ({
                 titleStyle={styles.buttonTitleStyle}
               />
             </View>
+          ) : null}
+          {weatherUpdateDetails ? (
+            <WeatherUpdate courtDetails={{ weather: weatherUpdateDetails }} />
           ) : null}
           <View style={styles.headingText}>
             <Text

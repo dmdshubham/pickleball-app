@@ -6,6 +6,7 @@ import {
   Durations,
   Height,
   IconSize,
+  Length,
   Percentages,
   Timeout,
   ToastEnumType,
@@ -15,7 +16,7 @@ import { useFetchLocation } from '@hooks/useFetchLocation';
 import { rw } from '@utils/commonUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Pressable, TouchableOpacity, View } from 'react-native';
 import Config from 'react-native-config';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
@@ -38,6 +39,7 @@ const CustomSearch = ({
   placeholder = 'Placeholders.SEARCH_LOOKING_TO_PLAY',
   onClearSearch,
   handleLocationClear,
+  setIsDropdownOpen,
 }: LocationFilterProps) => {
   const googlePlacesRef = useRef(null);
   const [inputText, setInputText] = useState('');
@@ -78,6 +80,7 @@ const CustomSearch = ({
     setSearchText && setSearchText('');
     setIsLocationSelected(false);
     googlePlacesRef.current?.setAddressText('');
+    setIsDropdownOpen && setIsDropdownOpen(false);
     if (location?.latitude && location?.longitude) {
       const currentLocation = {
         geometry: {
@@ -93,16 +96,30 @@ const CustomSearch = ({
     isTextChangedRef.current = false;
   };
   const renderHeaderSearch = () => {
+    const EmptyComponent = () => {
+      if (inputText.length > Length.length0) {
+        setTimeout(() => {
+          setIsDropdownOpen && setIsDropdownOpen(false);
+        }, Timeout.timeout100);
+      }
+      return null;
+    };
+
     const googlePlacesAutocomplete = (
       <GooglePlacesAutocomplete
         ref={googlePlacesRef}
         placeholder={t(placeholder)}
+        listEmptyComponent={<EmptyComponent />}
+        onNotFound={() => {
+          setIsDropdownOpen && setIsDropdownOpen(false);
+        }}
         onPress={(data, details = null) => {
           if (details) {
             setIsLocationSelected(true);
             previousTextRef.current = '';
             isTextChangedRef.current = true; // Allow location change to clear search
             setInputText('');
+            setIsDropdownOpen && setIsDropdownOpen(false);
             handleLocationSelect(details);
             if (setSearchText) {
               setSearchText('');
@@ -111,6 +128,7 @@ const CustomSearch = ({
           }
         }}
         onFail={error => {
+          setIsDropdownOpen && setIsDropdownOpen(false);
           ShowGlobalToast(
             error,
             ToastEnumType.error,
@@ -138,11 +156,20 @@ const CustomSearch = ({
               setInputText(text);
               debouncedSearchUpdate(text);
               handleLocationClear && handleLocationClear();
+              setIsDropdownOpen && setIsDropdownOpen(text.length > 0);
             }
           },
           clearButtonMode: ClearButtonMode.never,
-          onFocus: () => setIsFocused(true),
-          onBlur: () => setIsFocused(false),
+          onFocus: () => {
+            setIsFocused(true);
+            if (inputText.length > Length.length0) {
+              setIsDropdownOpen && setIsDropdownOpen(true);
+            }
+          },
+          onBlur: () => {
+            setIsFocused(false);
+            setIsDropdownOpen && setIsDropdownOpen(false);
+          },
         }}
         renderLeftButton={() => (
           <Pressable style={styles.marginRight10} onPress={handleClear}>
