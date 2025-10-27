@@ -65,7 +65,10 @@ import {
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
+import {
+  SendbirdGroupChannel,
+  SendbirdGroupChannelCreateParams,
+} from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import EmptyListComponent from '@screens/BracketBuilder/Invite/components/EmptyComponent';
@@ -73,6 +76,7 @@ import { t } from 'i18next';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { usePaywall } from '@hooks/usePaywall';
+import { debounce } from 'lodash';
 
 interface GameDetailsScheduleInfoProps {
   gameDetails: GetPickupGameTypes | null;
@@ -188,6 +192,7 @@ const GameDetailsScheduleInfo = ({
     updateStatusApiEnum.playing,
   );
   const [openIndex, setOpenIndex] = useState<number | null>();
+  const [isNavigating, setIsNavigating] = useState<boolean>(false);
 
   const swipeableRef = useRef<Array<Swipeable | null>>([]);
   const openedRow = useRef<number | null>(null);
@@ -375,6 +380,26 @@ const GameDetailsScheduleInfo = ({
       openedRow.current = index; // track the currently opened row
     }
   };
+
+  const handlePressUserCard = item => {
+    if (isNavigating) return; // prevent double press
+    setIsNavigating(true);
+    if (item?.viewable) {
+      navigate(USER_PROFILE_NAVIGATOR, {
+        screen: USER_PROFILE,
+        params: { userId: item.uuid },
+      });
+    } else {
+      ShowGlobalToast(
+        'Alert.profileAccessDenied',
+        ToastEnumType.info,
+        Timeout.timeout0,
+        ToastEnumType.modal,
+      );
+    }
+    // Re-enable button after short delay
+    setTimeout(() => setIsNavigating(false), Timeout.timeout1Sec);
+  };
   return (
     <View style={styles.container}>
       <View style={styles.titleButtonStyle}>
@@ -474,21 +499,7 @@ const GameDetailsScheduleInfo = ({
                       ]}>
                       <TouchableOpacity
                         onPress={() => {
-                          if (item?.viewable) {
-                            navigate(USER_PROFILE_NAVIGATOR, {
-                              screen: USER_PROFILE,
-                              params: {
-                                userId: item.uuid,
-                              },
-                            });
-                          } else {
-                            ShowGlobalToast(
-                              'Alert.profileAccessDenied',
-                              ToastEnumType.info,
-                              Timeout.timeout0,
-                              ToastEnumType.modal,
-                            );
-                          }
+                          handlePressUserCard(item);
                         }}
                         activeOpacity={Opacity.opacity8}
                         style={styles.playerCardImageWrapper}>
@@ -511,21 +522,7 @@ const GameDetailsScheduleInfo = ({
                       </TouchableOpacity>
                       <TouchableOpacity
                         onPress={() => {
-                          if (item?.viewable) {
-                            navigate(USER_PROFILE_NAVIGATOR, {
-                              screen: USER_PROFILE,
-                              params: {
-                                userId: item.uuid,
-                              },
-                            });
-                          } else {
-                            ShowGlobalToast(
-                              'Alert.profileAccessDenied',
-                              ToastEnumType.info,
-                              Timeout.timeout0,
-                              ToastEnumType.modal,
-                            );
-                          }
+                          handlePressUserCard(item);
                         }}
                         activeOpacity={Opacity.opacity8}
                         style={styles.playerTextWrapper}>

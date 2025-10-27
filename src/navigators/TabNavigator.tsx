@@ -12,6 +12,8 @@ import {
   BRACKET_PICKUP_PICKLEBALL,
   SCHEDULE,
   CENTER_FEED,
+  EXPLORE_NEARBY,
+  EXPLORE_FEED,
 } from '@constants/screens';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
@@ -176,24 +178,27 @@ const TabNavigator = () => {
                 target: route.key,
                 canPreventDefault: true,
               });
+              const tabTopScreens: Record<string, string> = {
+                HomeFeed: HOME_FEED,
+                Game: EXPLORE_FEED,
+                Pickup_Pickleball: EXPLORE_NEARBY,
+              };
               if (isFocused && route.name !== SCHEDULE) {
-                navigation.dispatch(
-                  CommonActions.reset({
-                    index: 0,
-                    routes: [{ name: route.name }],
-                  }),
-                );
+                const topScreenName = tabTopScreens[route.name];
+                if (topScreenName) {
+                  navigation.navigate(route.name, { screen: topScreenName });
+                }
               }
               if (!isFocused && !event.defaultPrevented) {
                 navigation.navigate(route.name, route.params);
               }
               if (!event.defaultPrevented && route.name !== SCHEDULE) {
-                navigation.dispatch(
-                  CommonActions.reset({
-                    index: 0,
-                    routes: [{ name: route.name }],
-                  }),
-                );
+                const topScreenName = tabTopScreens[route.name];
+                if (topScreenName) {
+                  navigation.navigate(route.name, { screen: topScreenName });
+                } else {
+                  navigation.navigate(route.name, route.params);
+                }
               }
             };
 
