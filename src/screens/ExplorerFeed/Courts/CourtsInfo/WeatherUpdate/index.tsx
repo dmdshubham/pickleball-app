@@ -74,7 +74,7 @@ const WeatherUpdate = ({ courtDetails }: { courtDetails: CourtDetails }) => {
         style={styles.detailText}
       />
       <Text
-        content={`Wind: ${courtDetails?.weather?.wind_speed} km/h`}
+        content={`Wind: ${courtDetails?.weather?.wind_speed} kmh`}
         fontSize={FontSizes.fontSmall1}
         fontWeight={FontWeight.normal}
         color={Color.greyDim}
