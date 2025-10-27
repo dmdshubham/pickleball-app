@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, View, TouchableOpacity, Keyboard } from 'react-native';
 import { createStyles, styles } from './styles';
@@ -72,6 +73,7 @@ const FriendsFeed = () => {
   const { sliderValue, ageRange, ratingRange, selectedGender } =
     useFindFriendsFilters();
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const {
     pickleballPlayerData,
@@ -326,7 +328,9 @@ const FriendsFeed = () => {
         placeholder={'Labels.exploreScreen.SearchFriends'}
         isShowToggle={false}
         onClearSearch={handleClear}
+        setIsDropdownOpen={setIsDropdownOpen}
       />
+      {isDropdownOpen && <View style={styles.dropdownContainer} />}
 
       {!location?.latitude && !isLocationFetching ? (
         <View style={globalStyles.marginTop16}>

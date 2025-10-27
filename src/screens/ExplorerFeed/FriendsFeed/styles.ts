@@ -19,6 +19,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: theme.colors.background,
       flex: Dimension.xxxxSmall2,
     },
+    dropdownContainer:{
+      height: Height.height150
+    },
     listView: {
       height: Percentages.hundred,
     },
