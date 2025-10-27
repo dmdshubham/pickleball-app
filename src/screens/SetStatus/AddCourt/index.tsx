@@ -20,6 +20,7 @@ import {
   Durations,
   Fonts,
   FontSizes,
+  GOOGLE_PLACE_RADIUS,
   MapRadius,
   Opacity,
   PAYWALL_OFFERINGS,
@@ -223,7 +224,7 @@ const AddCourt = ({
           q: searchQuery,
           lat: location.lat,
           long: location.long,
-          radius: willing_to_travel_miles,
+          radius: GOOGLE_PLACE_RADIUS,
           page: page,
         }),
       )
