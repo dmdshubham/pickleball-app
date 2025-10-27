@@ -373,10 +373,14 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
           addressComponents.find((c: any) => c.types.includes('postal_code'))
             ?.long_name || '';
         setInputValue(streetAddress);
+        const latitude = details?.geometry?.location?.lat;
+        const longitude = details?.geometry?.location?.lng;
 
         onDetailsChange({
           ...courtDetails,
           street_address: streetAddress,
+          latitude: latitude,
+          longitude: longitude,
           city,
           state,
           country,
