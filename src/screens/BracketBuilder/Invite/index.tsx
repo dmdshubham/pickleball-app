@@ -371,15 +371,7 @@ const InviteFriendsGroupContact = () => {
             onPressTransparentButton={() => {
               closeModal();
               setTimeout(() => {
-                if (isPrivate || routeFrom === 'gameTier') {
-                  replace(GAME_TIER, {
-                    name: pickupGameData?.pickup_game.name,
-                    gameId: gameId,
-                    isShowSuccessScreen: fromCreateGame ? true : false,
-                  });
-                } else {
-                  setSelectedTab(CountInt.count1);
-                }
+                handleContinue();
               }, Timeout.timeout500);
             }}
             isCloseButton={true}
