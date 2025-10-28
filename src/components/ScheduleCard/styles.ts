@@ -47,7 +47,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium3,
       lineHeight: Height.height24,
-      alignSelf: Alignment.center,
       textAlign: Alignment.center,
       width: Width.width60,
     },

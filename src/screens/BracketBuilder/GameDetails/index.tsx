@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -1283,6 +1284,7 @@ const GameDetails = () => {
           pickupGameData?.location_details?.longitude ||
           pickupGameInfo?.custom_longitude
         }
+        weatherUpdateDetails={pickupGameData?.location_details?.weather}
       />
       <PublicInviteAcceptedSheet
         onClose={() => {

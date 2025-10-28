@@ -10,4 +10,6 @@ export interface LocationFilterProps {
   isShowToggle?:boolean;
   onClearSearch?: () => void;
   handleLocationClear?: () => void;
+  onSearchActive?: (isActive: boolean) => void;
+  setIsDropdownOpen?: React.Dispatch<React.SetStateAction<boolean>>;
 }

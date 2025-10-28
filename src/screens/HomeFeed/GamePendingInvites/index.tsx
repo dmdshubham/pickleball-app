@@ -4,13 +4,13 @@ import GamePendingInvitesCard from './components/GamePendingInvitesCard';
 import { Length } from '@constants/common';
 import { createStyles } from './styles';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import NoGameComponent from '@components/NoGameComponent';
-import { NoPendingGames } from '@assets/images';
+import { EMPTY_FOUR } from '@assets/images';
 import TitleWithShowAll from '../NearbyTab/components/TitleWithShowAll';
 import { navigate } from '@utils/navUtils';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import * as screen from '@constants/screens';
 import { GamePendingInvitesProps } from './types';
+import CreateNewGameView from '../UpcomingGames/CreateNewGameView';
 
 const GamePendingInvites = ({ invitedList }: GamePendingInvitesProps) => {
   const { theme } = useTheme();
@@ -49,20 +49,21 @@ const GamePendingInvites = ({ invitedList }: GamePendingInvitesProps) => {
           invitedList?.data && invitedList?.data?.length > Length.length0
         }
       />
-      <FlatList
-        data={invitedList?.data ?? []}
-        horizontal={true}
-        renderItem={renderItem}
-        keyExtractor={item => item.id}
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.flatListContent}
-        ListEmptyComponent={
-          <NoGameComponent
-            noDataText="Labels.homeFeed.NoPandingInvites"
-            noDataIcon={<NoPendingGames />}
-          />
-        }
-      />
+      {invitedList?.data && invitedList?.data?.length > Length.length0 ? (
+        <FlatList
+          data={invitedList?.data ?? []}
+          horizontal={true}
+          renderItem={renderItem}
+          keyExtractor={item => item.id}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.flatListContent}
+        />
+      ) : (
+        <CreateNewGameView 
+          subtitle={'Labels.homeFeed.NoPandingInvites'} 
+          backgroundImage={EMPTY_FOUR}
+        />
+      )}
     </View>
   );
 };

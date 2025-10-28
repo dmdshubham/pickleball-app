@@ -60,22 +60,22 @@ const WeatherUpdate = ({ courtDetails }: { courtDetails: CourtDetails }) => {
   const renderWeatherDetails = () => (
     <View style={styles.weatherDetails}>
       <Text
-        content={`Precipitation: ${(courtDetails?.weather?.precipitation_total || 0).toFixed(2)}% `}
-        fontSize={FontSizes.fontSize10}
+        content={`Precipitation:${Math.round(courtDetails?.weather?.precipitation_total || 0)}%`}
+        fontSize={FontSizes.fontSmall1}
         fontWeight={FontWeight.normal}
         color={Color.greyDim}
         style={styles.detailText}
       />
       <Text
         content={`Humidity: ${courtDetails?.weather?.humidity}% `}
-        fontSize={FontSizes.fontSize10}
+        fontSize={FontSizes.fontSmall1}
         fontWeight={FontWeight.normal}
         color={Color.greyDim}
         style={styles.detailText}
       />
       <Text
-        content={`Wind: ${courtDetails?.weather?.wind_speed}mph`}
-        fontSize={FontSizes.fontSize10}
+        content={`Wind: ${courtDetails?.weather?.wind_speed} kmh`}
+        fontSize={FontSizes.fontSmall1}
         fontWeight={FontWeight.normal}
         color={Color.greyDim}
         style={styles.detailText}
