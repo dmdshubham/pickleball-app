@@ -1,4 +1,4 @@
-import { ScrollView, View } from 'react-native';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './styles';
@@ -6,6 +6,7 @@ import Header from '@components/Header';
 import { goBack, navigate, push, replace } from '@utils/navUtils';
 import Text from '@components/Text';
 import {
+  Alignment,
   ButtonRole,
   CountInt,
   Fonts,
@@ -18,7 +19,7 @@ import TierInviteCard from '../components/TierInviteCard';
 import Button from '@components/Button';
 import * as screens from '@constants/screens';
 import { t } from 'i18next';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getTierList } from './reducers/getTierListSlice';
 import { RootState } from '@redux/store';
@@ -28,12 +29,15 @@ import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { intiveTier1 } from './reducers/intiveTierSlice';
 import { getGetInvitedList } from '../Invite/ManageInvites/hooks/getGetInvitedList';
+import globalStyles from '@styles/globalStyles';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const GameTier = ({ route }) => {
   const { theme } = useTheme();
+  const [filteredList, setFilteredList] = useState<null | Object>();
   const styles = createStyles(theme);
   const dispatch = useDispatch();
-  const { tierListSliceData } = useSelector(
+  const { tierListSliceData, loading } = useSelector(
     (state: RootState) => state?.reducer?.tierListSliceSlice,
   );
   const isFocused = useIsFocused();
@@ -105,10 +109,27 @@ const GameTier = ({ route }) => {
       });
     }
   };
-  const getList = () => {
-    return tierListSliceData ? Object.values(tierListSliceData) : [];
-  };
+  useEffect(() => {
+    const filteredData = Object.fromEntries(
+      Object.entries(tierListSliceData).filter(
+        ([_, item]) => item.num_of_groups > 0 || item.num_of_members > 0,
+      ),
+    );
+    setFilteredList(Object.values(filteredData));
+  }, [tierListSliceData]);
+  const handleAddTier = () => {
+    const allTiers = Object.values(tierListSliceData);
+    const existingTierIds = filteredList.map(item => item.tier_id);
 
+    const nextTier = allTiers.find(
+      item => !existingTierIds.includes(item.tier_id),
+    );
+
+    if (nextTier) {
+      const updatedList = [...filteredList, nextTier];
+      setFilteredList(updatedList);
+    }
+  };
   return (
     <CommonSafeAreaView>
       {/* TODO:  SOME TEXT AND VALUES ARE STATIC AS OF NOW BECAUSE API IS NOT PREPARED WILL CHANGE ONCE WE HAVE THE RESPONSE FROM API*/}
@@ -126,6 +147,7 @@ const GameTier = ({ route }) => {
           });
         }}
       />
+      <ActivityIndicatorComponent visible={loading} />
       <ScrollView>
         <View style={styles.parentContainerStyle}>
           <Text
@@ -150,7 +172,8 @@ const GameTier = ({ route }) => {
             />
           </View>
           <FlatList
-            data={getList()}
+            data={filteredList ? filteredList : []}
+            style={globalStyles.paddingBottom64}
             renderItem={({ item }) => {
               const parts = [];
               if (item?.num_of_groups > CountInt.count0) {
@@ -180,7 +203,7 @@ const GameTier = ({ route }) => {
                     numOfGroupsAndMembers={numOfGroupsAndMembers}
                     withIcon={false}
                     timeToStart={
-                      item?.tier_id === getList().length
+                      item?.tier_id === filteredList?.length
                         ? 'Labels.gameScreen.editThisList'
                         : ''
                     }
@@ -215,6 +238,23 @@ const GameTier = ({ route }) => {
                 );
               }
             }}
+            ListFooterComponent={() => {
+              if (filteredList && filteredList.length < 4) {
+                return (
+                  <Button
+                    title="Labels.brackets.addTier"
+                    role={ButtonRole.primary}
+                    style={globalStyles.marginTop16}
+                    titleStyle={{
+                      fontSize: FontSizes.fontMedium1,
+                      fontFamily: Fonts.workSansMedium,
+                      color: theme.colors.textInActive,
+                    }}
+                    onPress={handleAddTier}
+                  />
+                );
+              }
+            }}
           />
         </View>
       </ScrollView>
@@ -227,6 +267,11 @@ const GameTier = ({ route }) => {
           title="Buttons.CONTINUE"
           titleStyle={styles.buttonText}
         />
+        <TouchableOpacity
+          onPress={() => handleContinue()}
+          style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
+          <Text content={'Labels.contacts.skip'} style={styles.skipButton} />
+        </TouchableOpacity>
       </View>
     </CommonSafeAreaView>
   );

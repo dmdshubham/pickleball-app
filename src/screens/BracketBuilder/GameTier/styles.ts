@@ -37,11 +37,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.small4,
     },
     bottomButtonsWrapper: {
-      flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       justifyContent: Alignment.space_between,
       paddingHorizontal: Spacing.large3,
-      height: Dimension.xLarge2,
+      height: Dimension.xxxLarge1,
     },
     buttonText: {
       color: theme.colors.buttonText,
@@ -52,5 +51,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: theme.colors.text,
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
+    },
+    skipButton: {
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontMedium1,
+      color: theme.colors.primary,
     },
   });
