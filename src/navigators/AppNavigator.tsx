@@ -92,12 +92,14 @@ import Config from 'react-native-config';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from '@components/BottomView/styles';
 import ConnectPartners from '@screens/BracketBuilder/ConnectPartners';
+import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 
 const AppStack = createStackNavigator();
 
 const AppNavigator = () => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  useDeepLinkHandler(); // NOTE : ADD DEEP LINKS INSIDE THIS HOOK ONLY DO NOT CREATE NEW HOOK AND CALL IT HERE.
   return (
     <View style={styles.navContainer}>
       {Config.ENV === 'dev' || Config.ENV === 'stage' ? (
