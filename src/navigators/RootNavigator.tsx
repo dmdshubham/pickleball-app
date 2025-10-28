@@ -29,7 +29,6 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import useAppState from '@hooks/useAppState';
 import { subscribeToInterest } from '@utils/pushNotificationUtils';
-import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 import {
   displayLocalNotification,
   handleNavigationFromData,
@@ -233,7 +232,6 @@ const RootNavigator = () => {
       await dispatch(getUnreadNotification(params));
     }
   };
-  useDeepLinkHandler(); // NOTE : ADD DEEP LINKS INSIDE THIS HOOK ONLY DO NOT CREATE NEW HOOK AND CALL IT HERE.
   useNotifeeEvents();
   useEffect(() => {
     if (!userData?.uuid) {
