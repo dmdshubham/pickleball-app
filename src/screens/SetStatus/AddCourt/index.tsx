@@ -253,7 +253,7 @@ const AddCourt = ({
           setLoadingMore(false);
         });
     },
-    [dispatch, location.lat, location.long, willing_to_travel_miles],
+    [dispatch, location.lat, location.long],
   );
 
   const onEndReachedCalledDuringMomentum = useRef(false);
@@ -313,14 +313,7 @@ const AddCourt = ({
         clearTimeout(searchTimeoutRef.current);
       }
     };
-  }, [
-    searchText,
-    autoSearch,
-    location.lat,
-    location.long,
-    willing_to_travel_miles,
-    _handleSearchCourts,
-  ]);
+  }, [searchText, autoSearch, location.lat, location.long]);
 
   useEffect(() => {
     const preSelectedCourts = courtsData?.filter(court =>

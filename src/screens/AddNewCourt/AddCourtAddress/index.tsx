@@ -92,6 +92,12 @@ const AddCourtAddress = ({
         latitude: selectedLocation?.latitude,
         longitude: selectedLocation?.longitude,
       });
+      setLocation({
+        latitude: selectedLocation?.latitude,
+        longitude: selectedLocation?.longitude,
+        latitudeDelta: NEW_LOCATION_LAT_DELTA,
+        longitudeDelta: NEW_LOCATION_LONG_DELTA,
+      });
     }
   }, [selectedLocation]);
 
