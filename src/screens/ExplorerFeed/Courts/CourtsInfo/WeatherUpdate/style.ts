@@ -61,6 +61,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     activeToggle: {
       backgroundColor: theme.colors.primary,
+      borderRadius: BorderRadius.large50,
     },
     weatherDetails: {
       flexDirection:FlexDirection.row,
