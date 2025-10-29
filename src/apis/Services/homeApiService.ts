@@ -19,7 +19,9 @@ export const homeFeedNewsApi = async (pageNum: number) => {
     const url = `${API_ENDPOINTS.HOME_FEED_NEWS}?use_camel_case=true&column=CONTENT_AREA_HOME_PAGE_COLUMN&sort_order=desc&sort_by=display_order,date_updated&order_by=desc&page_size=69&current_page=${pageNum}`;
     const response = await getData(url);
     return response;
-  } catch (errror) {}
+  } catch (errror) {
+    return [];
+  }
 };
 
 export const homeFeedDealsApi = async (pageNum: number) => {
