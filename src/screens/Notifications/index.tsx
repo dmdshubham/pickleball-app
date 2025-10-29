@@ -422,13 +422,9 @@ const Notifications = () => {
                   userImage={parsedMetadata?.profile_image}
                   title={
                     parsedMetadata?.event_type == 7
-                      ? `${parsedMetadata?.game_name} on ${moment(
-                          parsedMetadata?.game_start_date,
-                        )
-                          .tz(deviceTimezone)
-                          .format(
-                            `${DateFormat.MMM_D} | ${DateFormat.H_MM_A_Z}`,
-                          )} has been deleted`
+                      ? `${parsedMetadata?.game_name} on ${
+                          parsedMetadata?.game_start_date
+                        } has been deleted`
                       : item?.content
                   }
                   date={item?.created_at}
