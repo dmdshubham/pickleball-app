@@ -192,6 +192,9 @@ const KotcDuprMatches = ({
   const [originalPlayerList, setOriginalPlayerList] = useState<
     RemovePlayerInfoProps[]
   >([]);
+  const flatListRef = useRef<FlatList>(null);
+  const flatListContainerRef = useRef<View>(null);
+  const nestableScrollRef = useRef<any>(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -916,6 +919,58 @@ const KotcDuprMatches = ({
     _handleOptOutBenchPlayer(paramData);
   }, [dispatch, removePlayerList, originalPlayerList]);
 
+  const getFirstUnplayedMatchIndex = () => {
+    return updateCurrentMatchesData.findIndex(item => {
+      if (!item?.scores) return false;
+
+      const allZero = Object.values(item.scores).every(
+        score => Number(score) === 0,
+      );
+      return allZero;
+    });
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      if (
+        !updateCurrentMatchesData ||
+        updateCurrentMatchesData.length === CountInt.count0
+      ) {
+        return;
+      }
+      const indexToScroll = getFirstUnplayedMatchIndex();
+      if (indexToScroll > CountInt.count0) {
+        setTimeout(() => {
+          flatListContainerRef.current?.measureLayout(
+            nestableScrollRef.current,
+            (x, y, width, height) => {
+              const estimatedItemHeight = CountInt.count100;
+              const targetOffsetInsideList =
+                indexToScroll * estimatedItemHeight;
+              const totalScrollOffset = y + targetOffsetInsideList;
+              nestableScrollRef.current?.scrollTo({
+                y: totalScrollOffset,
+                animated: true,
+              });
+            },
+            () => console.log('Measure failed'),
+          );
+        }, Timeout.timeoutHalfSec);
+      }
+    }, [updateCurrentMatchesData]),
+  );
+
+  const onScrollToIndexFailed = (info: {
+    index: number;
+    highestMeasuredFrameIndex: number;
+    averageItemLength: number;
+  }) => {
+    flatListRef.current?.scrollToOffset({
+      offset: info.averageItemLength * info.index,
+      animated: true,
+    });
+  };
+
   return (
     <View style={globalStyles.flex1}>
       {loading || isLoading || gameDayLoading || kotcDuprLoading ? (
@@ -935,6 +990,7 @@ const KotcDuprMatches = ({
           gameDayData?.Status === PickupGameStatusType.GameComplete ? (
             <>
               <NestableScrollContainer
+                ref={nestableScrollRef}
                 style={styles.container}
                 showsVerticalScrollIndicator={false}
                 refreshControl={
@@ -1037,15 +1093,21 @@ const KotcDuprMatches = ({
                         </ScrollView>
                       </View>
                     )}
-                    <FlatList
-                      data={updateCurrentMatchesData}
-                      extraData={updateCurrentMatchesData}
-                      renderItem={renderItem}
-                      scrollEnabled={false}
-                      keyExtractor={(_, index) => index?.toString()}
-                      contentContainerStyle={styles.matchesListContentContainer}
-                      ListFooterComponent={listFooterComponent}
-                    />
+                    <View ref={flatListContainerRef}>
+                      <FlatList
+                        ref={flatListRef}
+                        data={updateCurrentMatchesData}
+                        extraData={updateCurrentMatchesData}
+                        renderItem={renderItem}
+                        scrollEnabled={false}
+                        keyExtractor={(_, index) => index?.toString()}
+                        contentContainerStyle={
+                          styles.matchesListContentContainer
+                        }
+                        ListFooterComponent={listFooterComponent}
+                        onScrollToIndexFailed={onScrollToIndexFailed}
+                      />
+                    </View>
                   </View>
                 </TouchableWithoutFeedback>
               </NestableScrollContainer>
