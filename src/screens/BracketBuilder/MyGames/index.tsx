@@ -25,6 +25,7 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Length,
   Percentages,
   PointValue,
   Timeout,
@@ -89,8 +90,15 @@ import { createMyGamesStyles } from './styles';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 import CheckBox from '@screens/HomeFeed/YourProfile/PersonalDetails/checkBox';
 import NoGameComponent from '@components/NoGameComponent';
-import { NoPendingGames, NoScheduledGame } from '@assets/images';
+import {
+  EMPTY_FOUR,
+  EMPTY_ONE,
+  EMPTY_TWO,
+  NoPendingGames,
+  NoScheduledGame,
+} from '@assets/images';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
+import CreateNewGameView from '@screens/HomeFeed/UpcomingGames/CreateNewGameView';
 
 interface GameDayItemProps {
   uuid: string;
@@ -617,9 +625,9 @@ const MyGames = () => {
                 windowSize={1} // This is for not render again
                 ListEmptyComponent={
                   loading ? null : (
-                    <NoGameComponent
-                      noDataText="Labels.homeFeed.NoScheduledGames"
-                      noDataIcon={<NoScheduledGame />}
+                    <CreateNewGameView
+                      subtitle={'Labels.homeFeed.NoScheduledGames'}
+                      backgroundImage={EMPTY_ONE}
                     />
                   )
                 }
@@ -716,9 +724,9 @@ const MyGames = () => {
               onMomentumScrollBegin={resetMomentumInvited}
               contentContainerStyle={styles.paddingBottomLarge2}
               ListEmptyComponent={
-                <NoGameComponent
-                  noDataText="Labels.homeFeed.NoPandingInvites"
-                  noDataIcon={<NoPendingGames />}
+                <CreateNewGameView
+                  subtitle={'Labels.homeFeed.NoPandingInvites'}
+                  backgroundImage={EMPTY_ONE}
                 />
               }
               refreshControl={
