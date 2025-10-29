@@ -614,8 +614,6 @@ const MatchesList = ({
         return;
       }
       const indexToScroll = getFirstUnplayedMatchIndex();
-      console.log('indexToScroll', indexToScroll);
-
       if (indexToScroll > CountInt.count0) {
         setTimeout(() => {
           flatListContainerRef.current?.measureLayout(
