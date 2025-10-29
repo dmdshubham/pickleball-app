@@ -953,7 +953,7 @@ const KotcDuprMatches = ({
                 animated: true,
               });
             },
-            () => console.log('Measure failed'),
+            () => {},
           );
         }, Timeout.timeoutHalfSec);
       }

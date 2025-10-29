@@ -630,7 +630,7 @@ const MatchesList = ({
                 animated: true,
               });
             },
-            () => console.log('Measure failed'),
+            () => {},
           );
         }, Timeout.timeoutHalfSec);
       }
