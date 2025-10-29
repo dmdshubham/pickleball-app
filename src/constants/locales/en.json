@@ -1338,7 +1338,8 @@
       "connectPlayersWithPartners": "Connect Players with their Partners",
       "connectPlayerPartner": "Connect {{playerName}} partner",
       "partnerWith": "Partner with",
-      "andNor": "and/or"
+      "andNor": "and/or",
+      "addTier": "Add Tier +"
     },
     "toast": {
       "success": "Success",
