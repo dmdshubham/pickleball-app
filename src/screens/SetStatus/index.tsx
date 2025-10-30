@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import Text from '@components/Text';
 import {
+  Alignment,
   ButtonRole,
+  Color,
   Fonts,
   FontSizes,
+  FontWeight,
   Height,
+  Percentages,
   Spacing,
 } from '@constants/common';
 import { View } from 'react-native';
@@ -35,6 +39,9 @@ import { SetStatusProps } from './SetStatusPlaying/types';
 import { getStatusNameById } from '@utils/commonUtils';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import Header from '@components/Header';
+import TextWrapper from '@components/TextWrapper';
+import Button from '@components/Button';
+import { t } from 'i18next';
 
 const SetStatus = ({ route }: SetStatusProps) => {
   const visible = useSelector(
@@ -204,6 +211,66 @@ const SetStatus = ({ route }: SetStatusProps) => {
     return Buttons.SAVE;
   };
 
+  const getCurrentStatus = () => {
+    let currentStatus = '';
+
+    switch (status) {
+      case UserPlayingStatus.WANT_TO_PLAY:
+        currentStatus = t('Labels.setStatus.LookingToPlay');
+
+        break;
+      case UserPlayingStatus.ON_THE_COURT:
+        currentStatus = t('Labels.setStatus.OnTheCourts');
+
+        break;
+      default:
+        currentStatus = t('Labels.setStatus.Resting');
+    }
+    return currentStatus;
+  };
+
+  const getCurrentActiveStatus = () => {
+    switch (status) {
+      case UserPlayingStatus.WANT_TO_PLAY:
+        return tabName === 'Labels.setStatus.LookingToPlay';
+
+      case UserPlayingStatus.ON_THE_COURT:
+        return tabName === 'Labels.setStatus.OnTheCourts';
+
+      default:
+        return tabName === 'Labels.setStatus.Resting';
+    }
+  };
+
+  const fetchStatus = () => {
+    let currentStatus = t('Labels.setStatus.RestingMessage').replace(
+      '{{status}}',
+      getCurrentStatus(),
+    );
+    if (!getCurrentActiveStatus()) {
+      return currentStatus;
+    } else {
+      return currentStatus.split(' Click')[0];
+    }
+  };
+
+  const buttonTitle = () => {
+    let currentStatus = '';
+    switch (tabName) {
+      case 'Labels.setStatus.Resting':
+        currentStatus = 'Buttons.REST_NOW';
+
+        break;
+      case 'Labels.setStatus.LookingToPlay':
+        currentStatus = 'Buttons.PLAY_NOW';
+
+        break;
+      default:
+        currentStatus = 'Buttons.JOIN_A_COURT';
+    }
+    return currentStatus;
+  };
+
   return (
     <View style={styles.mainContainer}>
       <CommonSafeAreaView>
@@ -239,7 +306,35 @@ const SetStatus = ({ route }: SetStatusProps) => {
               }}
             />
           </View>
+
           <View style={{ flex: 1, paddingHorizontal: Spacing.medium4 }}>
+            <TextWrapper>
+              <Text
+                content={fetchStatus()}
+                fontFamily={Fonts.interRegular}
+                fontSize={FontSizes.fontMedium1}
+                style={[
+                  styles.youNotLooking,
+                  !theme.dark ? { color: Color.greyDim } : null,
+                ]}
+                links={[
+                  {
+                    text: getCurrentStatus(),
+                    style: { fontWeight: FontWeight.semiBold },
+                  },
+                ]}
+              />
+            </TextWrapper>
+            {!getCurrentActiveStatus() ? (
+              <Button
+                width={Percentages.percent45}
+                color={theme.colors.textActive}
+                title={buttonTitle()}
+                style={{ alignSelf: Alignment.center }}
+                role={ButtonRole.primary}
+                onPress={() => handleSave()}
+              />
+            ) : null}
             {renderContent(tabName)}
           </View>
         </View>
