@@ -84,7 +84,7 @@ const TierInviteCard = ({
             width={Percentages.percent48}
             onPress={() => onPressInviteTime && onPressInviteTime()}
             title="Buttons.INVITE_TIME"
-            role={ButtonRole.primary}
+            role={ButtonRole.transparentContainerYellow}
             titleStyle={styles.buttonText}
             style={styles.buttonStyle}
           />
@@ -97,7 +97,7 @@ const TierInviteCard = ({
               : Percentages.hundred
           }
           onPress={onPressManageInvites}
-          role={ButtonRole.primary}
+          role={ButtonRole.transparentContainerYellow}
           title="Buttons.MANAGE_INVITES"
           titleStyle={styles.buttonText}
           style={styles.buttonStyle}

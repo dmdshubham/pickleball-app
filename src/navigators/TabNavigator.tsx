@@ -14,6 +14,7 @@ import {
   CENTER_FEED,
   EXPLORE_NEARBY,
   EXPLORE_FEED,
+  MY_GAMES,
 } from '@constants/screens';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
@@ -195,7 +196,11 @@ const TabNavigator = () => {
               if (!event.defaultPrevented && route.name !== SCHEDULE) {
                 const topScreenName = tabTopScreens[route.name];
                 if (topScreenName) {
-                  navigation.navigate(route.name, { screen: topScreenName });
+                  if (topScreenName === EXPLORE_NEARBY) {
+                    navigation.navigate(route.name, { screen: MY_GAMES });
+                  } else {
+                    navigation.navigate(route.name, { screen: topScreenName });
+                  }
                 } else {
                   navigation.navigate(route.name, route.params);
                 }
