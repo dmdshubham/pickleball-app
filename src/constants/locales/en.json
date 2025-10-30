@@ -1546,7 +1546,8 @@
     "changePartnerDescription": "{{selectedPlayerOne}} is a Partner with {{selectedPlayerTwo}}. Do you want to move {{selectedPlayerOne}} to {{connectPlayerOne}}?",
     "minimumPlayerRequired": "A minimum of 2 players are needed to connect partners.",
     "optOutTeam": "Opt out team",
-    "areYouSureToOptOutTeamCourt": "This will opt both player from this team. Are you sure you want to continue?"
+    "areYouSureToOptOutTeamCourt": "This will opt both player from this team. Are you sure you want to continue?",
+    "genderAlert":"This is a Mixed Doubles bracket. Your team members are the same gender. Do you want to continue or cancel"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",
