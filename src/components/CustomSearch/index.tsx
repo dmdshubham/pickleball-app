@@ -16,7 +16,7 @@ import { useFetchLocation } from '@hooks/useFetchLocation';
 import { rw } from '@utils/commonUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, TouchableOpacity, View } from 'react-native';
 import Config from 'react-native-config';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
@@ -45,15 +45,35 @@ const CustomSearch = ({
   const [inputText, setInputText] = useState('');
   const [location, setLocation] = useState(null);
   const [isFocused, setIsFocused] = useState(false);
+  const [hasSuggestions, setHasSuggestions] = useState(false);
 
   // Flag to track if text has actually changed
   const previousTextRef = useRef('');
   const isTextChangedRef = useRef(false);
+  const emptyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useFetchLocation({ setLocation });
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
+
+  useEffect(() => {
+    if (emptyTimeoutRef.current) {
+      clearTimeout(emptyTimeoutRef.current);
+      emptyTimeoutRef.current = null;
+    }
+    if (inputText.length > Length.length0 && !hasSuggestions && isFocused) {
+      emptyTimeoutRef.current = setTimeout(() => {
+        setIsDropdownOpen && setIsDropdownOpen(false);
+      }, Timeout.timeout2Sec);
+    }
+    return () => {
+      if (emptyTimeoutRef.current) {
+        clearTimeout(emptyTimeoutRef.current);
+        emptyTimeoutRef.current = null;
+      }
+    };
+  }, [inputText, hasSuggestions, isFocused, setIsDropdownOpen]);
 
   const handleFilter = () => {
     toggleFilter(!isFilterOpen);
@@ -77,6 +97,7 @@ const CustomSearch = ({
     previousTextRef.current = '';
     isTextChangedRef.current = true;
     setInputText('');
+    setHasSuggestions(false);
     setSearchText && setSearchText('');
     setIsLocationSelected(false);
     googlePlacesRef.current?.setAddressText('');
@@ -97,10 +118,9 @@ const CustomSearch = ({
   };
   const renderHeaderSearch = () => {
     const EmptyComponent = () => {
-      if (inputText.length > Length.length0) {
-        setTimeout(() => {
-          setIsDropdownOpen && setIsDropdownOpen(false);
-        }, Timeout.timeout100);
+      // Mark that we have no suggestions
+      if (hasSuggestions) {
+        setHasSuggestions(false);
       }
       return null;
     };
@@ -142,9 +162,14 @@ const CustomSearch = ({
         }}
         fetchDetails={true}
         disableScroll={true}
-        renderRow={rowData => (
-          <Text style={styles.description} content={rowData.description} />
-        )}
+        renderRow={rowData => {
+          if (!hasSuggestions) {
+            setHasSuggestions(true);
+          }
+          return (
+            <Text style={styles.description} content={rowData.description} />
+          );
+        }}
         textInputProps={{
           placeholderTextColor: Color.dimGray,
           allowFontScaling: false,
@@ -154,6 +179,7 @@ const CustomSearch = ({
               previousTextRef.current = text;
               isTextChangedRef.current = true;
               setInputText(text);
+              setHasSuggestions(false);
               debouncedSearchUpdate(text);
               handleLocationClear && handleLocationClear();
               setIsDropdownOpen && setIsDropdownOpen(text.length > 0);

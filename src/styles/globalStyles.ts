@@ -159,6 +159,9 @@ const globalStyles = StyleSheet.create({
   marginTop16: {
     marginTop: Spacing.medium4,
   },
+  dropdownContainer: {
+    height: Height.height190,
+  },
   marginTop24: {
     marginTop: Spacing.large3,
   },
