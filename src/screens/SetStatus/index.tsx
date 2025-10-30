@@ -321,7 +321,6 @@ const SetStatus = ({ route }: SetStatusProps) => {
                   {
                     text: getCurrentStatus(),
                     style: { fontWeight: FontWeight.semiBold },
-                    onPress: () => {},
                   },
                 ]}
               />
