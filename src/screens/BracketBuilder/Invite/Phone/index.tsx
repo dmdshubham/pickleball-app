@@ -57,7 +57,6 @@ const InvitePhone: React.FC<InviteProps> = ({
   gameDayId,
   tierId,
   handleContinue,
-  handleSkip,
   data,
   isChanged,
   setIsChanged,
@@ -472,7 +471,7 @@ const InvitePhone: React.FC<InviteProps> = ({
               titleStyle={styles.textColor}
             />
             <TouchableOpacity
-              onPress={() => handleSkip()}
+              onPress={() => handleContinue()}
               style={[
                 globalStyles.marginTop8,
                 { alignSelf: Alignment.center },

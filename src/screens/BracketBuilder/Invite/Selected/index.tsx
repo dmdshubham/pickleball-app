@@ -55,7 +55,6 @@ const InviteSelected: React.FC<InviteProps> = ({
   gameId,
   playerIdLoading,
   handleContinue,
-  handleSkip,
 }) => {
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
@@ -309,7 +308,7 @@ const InviteSelected: React.FC<InviteProps> = ({
         />
 
         <TouchableOpacity
-          onPress={() => handleSkip()}
+          onPress={() => handleContinue()}
           style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
           <Text
             content={'Labels.contacts.skip'}
