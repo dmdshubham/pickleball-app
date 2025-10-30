@@ -3,7 +3,13 @@ import { View, TouchableOpacity } from 'react-native';
 import Text from '@components/Text';
 import { createStyles } from './style';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { Color, FontSizes, FontWeight, Spacing } from '@constants/common';
+import {
+  Color,
+  FontSizes,
+  FontWeight,
+  KM_TO_MILES,
+  Spacing,
+} from '@constants/common';
 import { getFormattedDate } from '@screens/AddNewCourt/utils';
 import SunIcon from '@assets/images/court/sun';
 
@@ -22,6 +28,10 @@ interface CourtDetails {
 // Convert temperature between Celsius and Fahrenheit
 const convertTemperature = (temp: number) => {
   return Math.round((temp * 9) / 5 + 32);
+};
+
+const convertWindSpeed = (speed: number) => {
+  return Math.round(speed * KM_TO_MILES);
 };
 
 const WeatherUpdate = ({ courtDetails }: { courtDetails: CourtDetails }) => {
@@ -57,31 +67,39 @@ const WeatherUpdate = ({ courtDetails }: { courtDetails: CourtDetails }) => {
     </TouchableOpacity>
   );
 
-  const renderWeatherDetails = () => (
-    <View style={styles.weatherDetails}>
-      <Text
-        content={`Precipitation:${Math.round(courtDetails?.weather?.precipitation_total || 0)}%`}
-        fontSize={FontSizes.fontSmall1}
-        fontWeight={FontWeight.normal}
-        color={Color.greyDim}
-        style={styles.detailText}
-      />
-      <Text
-        content={`Humidity: ${courtDetails?.weather?.humidity}% `}
-        fontSize={FontSizes.fontSmall1}
-        fontWeight={FontWeight.normal}
-        color={Color.greyDim}
-        style={styles.detailText}
-      />
-      <Text
-        content={`Wind: ${courtDetails?.weather?.wind_speed} kmh`}
-        fontSize={FontSizes.fontSmall1}
-        fontWeight={FontWeight.normal}
-        color={Color.greyDim}
-        style={styles.detailText}
-      />
-    </View>
-  );
+  const renderWeatherDetails = () => {
+    const windSpeed = courtDetails?.weather?.wind_speed || 0;
+    const displayWindSpeed = isFahrenheit
+      ? convertWindSpeed(windSpeed)
+      : Math.round(windSpeed);
+    const windUnit = isFahrenheit ? 'mph' : 'km/h';
+
+    return (
+      <View style={styles.weatherDetails}>
+        <Text
+          content={`Precipitation:${Math.round(courtDetails?.weather?.precipitation_total || 0)}%`}
+          fontSize={FontSizes.fontSmall1}
+          fontWeight={FontWeight.normal}
+          color={Color.greyDim}
+          style={styles.detailText}
+        />
+        <Text
+          content={`Humidity: ${courtDetails?.weather?.humidity}% `}
+          fontSize={FontSizes.fontSmall1}
+          fontWeight={FontWeight.normal}
+          color={Color.greyDim}
+          style={styles.detailText}
+        />
+        <Text
+          content={`Wind: ${displayWindSpeed} ${windUnit}`}
+          fontSize={FontSizes.fontSmall1}
+          fontWeight={FontWeight.normal}
+          color={Color.greyDim}
+          style={styles.detailText}
+        />
+      </View>
+    );
+  };
 
   return (
     <View style={styles.wheatherContainer}>
