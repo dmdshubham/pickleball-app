@@ -92,4 +92,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     marginLeft8: {
       marginLeft: Spacing.small4,
     },
+    dropdownContainer: {
+      height: Height.height180,
+    },
   });
