@@ -130,11 +130,13 @@
     "YES_ADD_MORE": "Yes, add more",
     "GET_UPDATE_NOW": "Get Update Now",
     "NOT_NOW": "Not now",
-    "Rest_Now": "Rest now",
+    "REST_NOW": "Rest now",
     "CONNECT_PARTNERS": "Connect Partners",
     "CONNECT": "Connect",
     "SEPARATE": "Separate",
-    "MOVE": "Move"
+    "MOVE": "Move",
+    "PLAY_NOW": "Play now",
+    "JOIN_A_COURT": "Join a court"
   },
 
   "Placeholders": {

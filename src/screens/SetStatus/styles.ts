@@ -65,4 +65,9 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       width: Percentages.percent90,
       alignItems: Alignment.center,
     },
+    youNotLooking: {
+      color: Color.dimGray,
+      marginTop: Spacing.large3,
+      paddingHorizontal: Spacing.medium1,
+    },
   });
