@@ -87,21 +87,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
 
     case String(CountInt.count2):
       return (
-        <InvitePlayers
-          userId={userId}
-          gameId={gameId}
-          gameDayId={gameDayId}
-          tierId={tierId}
-          data={data}
-          playerIdLoading={loading}
-          isChanged={isChanged}
-          setIsChanged={setIsChanged}
-          handleContinue={handleContinue}
-        />
-      );
-
-    case String(CountInt.count3):
-      return (
         <InvitePhone
           userId={userId}
           gameId={gameId}
@@ -116,7 +101,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           alertModal={alertModal}
         />
       );
-    case String(CountInt.count4):
+    case String(CountInt.count3):
       return (
         <FrequentPlayers
           gameId={gameId}
@@ -130,7 +115,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
         />
       );
 
-    case String(CountInt.count5):
+    case String(CountInt.count4):
       return (
         <InviteFriends
           userId={userId}
@@ -145,9 +130,23 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
         />
       );
 
-    case String(CountInt.count6):
+    case String(CountInt.count5):
       return (
         <InviteGroups
+          userId={userId}
+          gameId={gameId}
+          gameDayId={gameDayId}
+          tierId={tierId}
+          data={data}
+          playerIdLoading={loading}
+          isChanged={isChanged}
+          setIsChanged={setIsChanged}
+          handleContinue={handleContinue}
+        />
+      );
+    case String(CountInt.count6):
+      return (
+        <InvitePlayers
           userId={userId}
           gameId={gameId}
           gameDayId={gameDayId}
