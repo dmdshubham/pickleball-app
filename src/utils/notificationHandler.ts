@@ -23,7 +23,7 @@ export const requestNotificationPermission = async () => {
   });
 };
 
-export const displayLocalNotification = async (notification, data) => {
+export const displayLocalNotification = async (notification, data, badgeCount) => {
   const isAppInForeground = AppState.currentState === AppStateEnum.ACTIVE;
 
   if (isAndroid && !notification.click_action) {
@@ -61,6 +61,7 @@ export const displayLocalNotification = async (notification, data) => {
         id: 'USER_TAP',
       },
       importance: AndroidImportance.HIGH,
+      badgeCount: badgeCount, // set badge count on Android based on notifications in the notification tray
     },
     ios: {
       foregroundPresentationOptions: {

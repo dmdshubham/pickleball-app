@@ -73,6 +73,7 @@ const RootNavigator = () => {
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
   const { deepLinkData, fetchDeferredDeepLink } = useDeferredDeepLink();
+  const [badgeCount, setBadgeCount] = useState<number>(0);
 
   const dispatch = useDispatch<AppDispatch>();
   const {
@@ -258,7 +259,7 @@ const RootNavigator = () => {
               break;
             case 'active':
               // App is foreground and notification is received. Show a alert or something.
-              displayLocalNotification(notification, data);
+              displayLocalNotification(notification, data, badgeCount);
               getNotificationCount();
               break;
             default:
@@ -273,7 +274,7 @@ const RootNavigator = () => {
             wasHandledInBackground.current !== data.id
           ) {
             wasHandledInBackground.current = data.id;
-            displayLocalNotification(notification, data);
+            displayLocalNotification(notification, data, badgeCount);
             getNotificationCount();
           }
         }
@@ -297,12 +298,13 @@ const RootNavigator = () => {
 
   useEffect(() => {
     setAppBadge(unreadNotificationData?.results?.up_notifications.length ?? 0);
+    setBadgeCount(unreadNotificationData?.results?.up_notifications.length ?? 0);
   }, [unreadNotificationData]);
+
+  // removing else block from here because notifee.setBadgeCount is iOS only method
   const setAppBadge = async (count: number) => {
     if (isiOS) {
       PushNotificationIOS.setApplicationIconBadgeNumber(count);
-    } else {
-      await notifee.setBadgeCount(count);
     }
   };
 
