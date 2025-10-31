@@ -159,12 +159,12 @@ const UserProfile = ({}) => {
       setDuprId(data?.dupr_id);
       setDuprSingles(
         fixUserDuprRating(
-          data?.dupr_id ? data?.dupr_singles : data?.self_skill_singles?.title,
+          data?.dupr_singles ? data?.dupr_singles : data?.self_skill_singles?.title,
         ),
       );
       setDuprDoubles(
         fixUserDuprRating(
-          data?.dupr_id ? data?.dupr_doubles : data?.self_skill_doubles?.title,
+          data?.dupr_doubles ? data?.dupr_doubles : data?.self_skill_doubles?.title,
         ),
       );
       setDuprSkinnySinglesRating(
@@ -579,11 +579,13 @@ const UserProfile = ({}) => {
                       icon={<DuprDoublesIcon color={theme.colors.primary} />}
                       count={fixUserDuprRating(duprDoubles)}
                       label={Labels.ratings.Doubles}
+                      isSelfRating={!data?.dupr_doubles}
                     />
                     <DuprMenuItem
                       icon={<DuprSinglesIcon color={theme.colors.primary} />}
                       count={fixUserDuprRating(duprSingles)}
                       label={Labels.ratings.Singles}
+                      isSelfRating={!data?.dupr_singles}
                     />
                     <DuprMenuItem
                       icon={
@@ -591,6 +593,7 @@ const UserProfile = ({}) => {
                       }
                       count={fixUserDuprRating(duprSkinnySinglesRating)}
                       label={Labels.ratings.Skinny_Singles}
+                      isSelfRating={!data?.skinny_singles_rating}
                     />
                   </View>
                 )}
