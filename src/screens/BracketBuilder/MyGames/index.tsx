@@ -60,7 +60,7 @@ import {
   USER_PROFILE_NAVIGATOR,
 } from '@constants/screens';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
-import { isGuestUser } from '@utils/authRoles';
+import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
 import {
@@ -175,6 +175,7 @@ const MyGames = () => {
 
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
+  const isGuestTokenLogin = isGuestTokenUser(); 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
@@ -198,6 +199,7 @@ const MyGames = () => {
     page,
     fetchMyGames,
     handleHostedGames,
+    stopMainLoading
   } = useGetMyPickupGames(isHosted);
   useEffect(() => {
     getTimeZones();
@@ -237,8 +239,13 @@ const MyGames = () => {
 
   useFocusEffect(
     useCallback(() => {
-      fetchMyGames(CountInt.count1, selectedGameTab, true, isHosted);
-      fetchPickupInvitations(CountInt.count1, CountInt.count10);
+      if(!isGuestLogin || isGuestTokenLogin){
+        fetchMyGames(CountInt.count1, selectedGameTab, true, isHosted);
+        fetchPickupInvitations(CountInt.count1, CountInt.count10);
+      }
+      else{
+        stopMainLoading();
+      }
     }, [
       selectedTab,
       deleteGameResponse,
