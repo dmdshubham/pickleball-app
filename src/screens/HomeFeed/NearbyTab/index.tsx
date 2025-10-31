@@ -77,7 +77,7 @@ const NearbyTab = () => {
 
   useFetchLocation({ setLocation });
   const isGuestLogin = isGuestUser();
-  const isGuestTokenLogin = isGuestTokenUser();
+  const isGuestTokenLogin = isGuestTokenUser(); 
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
   const { getPickupUpcomingGameData, loading } = useUpcomingGame();
 
