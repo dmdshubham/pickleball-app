@@ -58,7 +58,6 @@ const InviteFriends: React.FC<InviteProps> = ({
   isChanged,
   setIsChanged,
   handleContinue,
-  handleSkip,
 }) => {
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
   const [invitedFriendData, setInvitedFriendData] = useState({});
@@ -307,7 +306,7 @@ const InviteFriends: React.FC<InviteProps> = ({
         />
 
         <TouchableOpacity
-          onPress={() => handleSkip()}
+          onPress={() => handleContinue()}
           style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
           <Text
             content={'Labels.contacts.skip'}

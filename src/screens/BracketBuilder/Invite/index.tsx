@@ -259,28 +259,6 @@ const InviteFriendsGroupContact = () => {
       });
     }
   };
-  const handleSkip = () => {
-    if (fromCreateGame) {
-      push(INVITE_SUCCESS, {
-        gameId: gameId,
-        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
-          ? pickupGameData?.upcoming_game_days?.[0]?.uuid
-          : pickupGameData?.past_game_days?.[0]?.uuid,
-        categoryId: pickupGameData?.pickup_game?.category_id,
-        organizer: true,
-      });
-    } else {
-      navigate(BRACKET_PICKUP_PICKLEBALL, {
-        screen: GAME_DETAILS,
-        params: {
-          gameId: gameId,
-          isOrganizer: true,
-          gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid,
-          categoryId: pickupGameData?.pickup_game?.category_id,
-        },
-      });
-    }
-  };
 
   return (
     <View style={[globalStyles.flex1, globalStyles.marginBottom16]}>
@@ -336,7 +314,6 @@ const InviteFriendsGroupContact = () => {
             tierId={tierId}
             saveInvite={saveInvite}
             handleContinue={handleContinue}
-            handleSkip={handleSkip}
             setAlertModal={setAlertModal}
             alertModal={alertModal}
           />

@@ -64,7 +64,6 @@ const InvitePlayers: React.FC<InviteProps> = ({
   isChanged,
   setIsChanged,
   handleContinue,
-  handleSkip,
 }) => {
   const isFocused = useIsFocused();
   const dispatch = useDispatch();
@@ -409,7 +408,7 @@ const InvitePlayers: React.FC<InviteProps> = ({
         />
 
         <TouchableOpacity
-          onPress={() => handleSkip()}
+          onPress={() => handleContinue()}
           style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
           <Text
             content={'Labels.contacts.skip'}

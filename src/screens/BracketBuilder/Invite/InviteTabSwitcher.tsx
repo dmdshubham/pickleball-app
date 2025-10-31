@@ -28,7 +28,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
   tierId = CountInt.count1,
   saveInvite,
   handleContinue,
-  handleSkip,
   setAlertModal,
   alertModal,
 }) => {
@@ -46,6 +45,7 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
 
   const { loadInvited } = getGetInvitedList();
   const { loadGroups } = getGetGroupsList();
+  console.log('isChanged', isChanged);
 
   useEffect(() => {
     const params = {
@@ -82,7 +82,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           isChanged={isChanged}
           setIsChanged={setIsChanged}
           handleContinue={handleContinue}
-          handleSkip={handleSkip}
         />
       );
 
@@ -98,7 +97,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           isChanged={isChanged}
           setIsChanged={setIsChanged}
           handleContinue={handleContinue}
-          handleSkip={handleSkip}
         />
       );
 
@@ -112,7 +110,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           tierId={tierId}
           playerIdLoading={loading}
           handleContinue={handleContinue}
-          handleSkip={handleSkip}
           isChanged={isChanged}
           setIsChanged={setIsChanged}
           setAlertModal={setAlertModal}
@@ -130,7 +127,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           isChanged={isChanged}
           setIsChanged={setIsChanged}
           handleContinue={handleContinue}
-          handleSkip={handleSkip}
         />
       );
 
@@ -146,7 +142,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           isChanged={isChanged}
           setIsChanged={setIsChanged}
           handleContinue={handleContinue}
-          handleSkip={handleSkip}
         />
       );
 
@@ -162,7 +157,6 @@ const InviteTabSwitcher: React.FC<InviteTabSwitcherProps> = ({
           isChanged={isChanged}
           setIsChanged={setIsChanged}
           handleContinue={handleContinue}
-          handleSkip={handleSkip}
         />
       );
 
