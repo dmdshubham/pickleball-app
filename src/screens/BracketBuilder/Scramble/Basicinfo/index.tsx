@@ -32,8 +32,6 @@ import { goBack, navigate, pop, replace } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
   futureYears,
-  hoursData,
-  minutesData,
   scrambleEndRepeatDummyData,
   scrambleRepeatDummyData,
 } from '../../../../data/DummyDataList';
@@ -41,8 +39,6 @@ import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
 import {
   GAME_TIER,
-  INVITE_FRIENDS_TAB,
-  MANAGE_INVITES,
   EXPLORE_FEED,
   GAME_DETAILS,
 } from '@constants/screens';
@@ -98,7 +94,6 @@ import * as screen from '@constants/screens';
 import CustomLocation from './components/CustomLocation';
 import { getGetInvitedList } from '@screens/BracketBuilder/Invite/ManageInvites/hooks/getGetInvitedList';
 import ToggleTab from '@components/ToggleTab';
-import { getTierList } from '@screens/BracketBuilder/GameTier/reducers/getTierListSlice';
 import { getTierListApi } from '@apis/Services/tiersService';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
@@ -132,7 +127,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   const [selectedEndRepeatTime, setSelectedEndRepeatTime] =
     useState<string>('');
   const [selectedStartTime, setSelectedStartTime] = useState<string>('');
-  const [allowInvite, setAllowInvite] = useState<boolean>(false);
+  const [allowInvite, setAllowInvite] = useState<boolean>(true);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [location, setLocation] = useState<BracketCourtTypeProps>();
   const [previousLocation, setPreviousLocation] =
@@ -163,8 +158,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
   const [selectedPreviousEndRepeatDate, setSelectedPreviousEndRepeatDate] =
     useState<string>('');
   const [selectedPreviousStartTime, setSelectedPreviousStartTime] =
-    useState<string>('');
-  const [selectedPreviousStartDate, setSelectedPreviousStartDate] =
     useState<string>('');
   const { sendNewPickupGameDetails, loading } = useCreateNewPickupGame();
   const { recentLocationData, getRecentLocation } = useGetRecentLocation();
@@ -221,6 +214,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
       getPickupGameData(gameId);
     }
   }, [isEdit, isCopy]);
+
+  useEffect(() => {
+    if (isPrivet) {
+      setAllowInvite(false)
+    } else {
+      setAllowInvite(true)
+    }
+  }, [isPrivet]);
 
   useEffect(() => {
     loadInvited({
@@ -416,15 +417,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
         ToastEnumType.modal,
       );
     }
-    // TODO : Remove minimum player validation
-    // else if (parseInt(maxPlayer) < CountInt.count4) {
-    //   return ShowGlobalToast(
-    //     'Alert.minimumPlayersRequired',
-    //     ToastEnumType.error,
-    //     Durations.Intermidiate,
-    //     ToastEnumType.modal,
-    //   );
-    // }
 
     let isChangeDateTime = false;
     if (
@@ -666,25 +658,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
     setSelectedEndRepeatDate('');
     setSelectedEndRepeatTime('');
     setSelectedStartTime('');
-    setAllowInvite(false);
+    setAllowInvite(true);
     setShowLocations(false);
     setLocation({});
-  };
-
-  const onPrivetToggle = async (isEnabled: boolean) => {
-    if (isSubscribed) {
-      setIsPrivet(isEnabled);
-    } else {
-      const didSubscribe = await triggerPaywall({
-        offeringKey: PAYWALL_OFFERINGS.PRIVATE_PICKUP_GAMES,
-        onAlreadySubscribed: () => {
-          setIsPrivet(isEnabled);
-        },
-        onClose: () => {
-          setIsPrivet(false);
-        },
-      });
-    }
   };
 
   const allowPlayerInviteToggle = async (isEnabled: boolean) => {
@@ -733,58 +709,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
 
   const selectPlayerFun = async (val: string) => {
     setMaxPlayer(val);
-    // TODO : Remove maxplayer paywall logic for now
-    // if (isSubscribed) {
-    //   return;
-    // }
-    // // Admins can go up to 24
-    // if (userData?.role_permissions?.GAME_MAKER_ADMIN) {
-    //   if (parseInt(val) > CountInt.count24) {
-    //     await triggerPaywall({
-    //       offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-    //       onAlreadySubscribed: () => {
-    //         setMaxPlayer(val);
-    //       },
-    //       onClose: () => {
-    //         setMaxPlayer(CountString.count24);
-    //       },
-    //     });
-    //   }
-    //   return;
-    // } else {
-    //   // Regular non-subscribed users can only go up to 6
-    //   if (parseInt(val) > CountInt.count6) {
-    //     await triggerPaywall({
-    //       offeringKey: PAYWALL_OFFERINGS.PICKUP_GAMES_MIN_PLAYERS,
-    //       onAlreadySubscribed: () => {
-    //         setMaxPlayer(val);
-    //       },
-    //       onClose: () => {
-    //         setMaxPlayer(CountString.count6);
-    //       },
-    //     });
-    //   }
-    // }
   };
 
   const onChangeDate = (date: string) => {
     setSelectedDate(date);
-    // TODO : we have remove alert popup at select and by default first time for now.
-    // if (!isDateFuture(date)) {
-    //   return ShowGlobalToast(
-    //     'Alert.validFutureDate',
-    //     ToastEnumType.error,
-    //     Durations.Intermidiate,
-    //     ToastEnumType.modal,
-    //   );
-    // } else if (!isDateValid(date)) {
-    //   return ShowGlobalToast(
-    //     'Alert.invalidDate',
-    //     ToastEnumType.error,
-    //     Durations.Intermidiate,
-    //     ToastEnumType.modal,
-    //   );
-    // }
   };
 
   return (
@@ -989,74 +917,18 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({ }) => {
                 </>
               ) : null}
             </View>
-            {/* Removed waiting list section as per jason feedback */}
-            {/* <Text
-              fontSize={FontSizes.fontMedium1}
-              fontFamily={Fonts.workSansMedium}
-              content={'Labels.scramble.WaitingList'}
-              style={createAndPlayStyles.enterTheDetailsText}
-            />
-            <Text
-              fontSize={FontSizes.fontMedium1}
-              fontFamily={Fonts.workSansMedium}
-              content={'Labels.scramble.StopAutomationPrior'}
-              style={styles.marginTopSmall5}
-            />
-
-            <View style={styles.automationContainer}>
-              <View style={styles.flex1}>
+            {isPrivet &&
+              <View style={[styles.toggleContainer, styles.marginTopLarge]}>
                 <Text
-                  fontSize={FontSizes.fontMedium1}
-                  fontFamily={Fonts.workSansMedium}
-                  content={'Labels.scramble.hours'}
-                  style={styles.marginBottomMedium1}
+                  style={styles.normalText}
+                  content={'Labels.scramble.allowInvitePlayers'}
                 />
-
-                <CustomeDropDown
-                  data={hoursData}
-                  value={selectedHour}
-                  setValue={setSelectedHour}
-                  placeholder={t('Labels.scramble.hours')}
-                  dropDownStyle={[styles.boxDropdown]}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.placeholderStyle}
+                <ToggleSwitch
+                  isToggled={allowInvite}
+                  onChangeToggle={allowPlayerInviteToggle}
                 />
               </View>
-              <View style={[styles.flex1, styles.marginLeftMedium1]}>
-                <Text
-                  fontSize={FontSizes.fontMedium1}
-                  fontFamily={Fonts.workSansMedium}
-                  content={'Labels.scramble.minutes'}
-                  style={styles.marginBottomMedium1}
-                />
-                <CustomeDropDown
-                  data={minutesData}
-                  value={selectedMinute}
-                  setValue={setSelectedMinute}
-                  placeholder={t('Labels.scramble.minutes')}
-                  dropDownStyle={[styles.boxDropdown]}
-                  placeholderStyle={styles.placeholderStyle}
-                  selectedTextStyle={styles.placeholderStyle}
-                />
-              </View>
-            </View>
-            <Text
-              fontSize={FontSizes.fontSmall4}
-              fontFamily={Fonts.interRegular}
-              content={'Labels.scramble.StopAutomationPriorDesc'}
-              style={styles.stopAutoDescText}
-            /> */}
-
-            <View style={[styles.toggleContainer, styles.marginTopLarge]}>
-              <Text
-                style={styles.normalText}
-                content={'Labels.scramble.allowInvitePlayers'}
-              />
-              <ToggleSwitch
-                isToggled={allowInvite}
-                onChangeToggle={allowPlayerInviteToggle}
-              />
-            </View>
+            }
 
             <View style={[styles.inputContainerStyle, styles.marginTopLarge2]}>
               <Input
