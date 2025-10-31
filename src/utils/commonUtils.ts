@@ -1155,6 +1155,11 @@ export const fixUserDuprRating = (
   return numRating.toFixed(CountInt.count3);
 };
 
+export const showUserRatings = (ratingDoubles: any, ratingSingles: any, ratingSkinnySingles: any) => {
+  const ratingsText = `D: ${fixUserDuprRating(ratingDoubles)}  S: ${fixUserDuprRating(ratingSingles)}  SS: ${fixUserDuprRating(ratingSkinnySingles)}`;
+  return ratingsText
+}
+
 // Return address - city, state_abb country_abb
 export const getUserAddress = (userData: any) => {
   var completeAddress = '';
