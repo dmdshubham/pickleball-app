@@ -27,7 +27,7 @@ export const createAbsoluteOptionStyles = (
       position: Position.absolute,
       right: rw(Spacing.small3),
       ...globalStyles.shadow,
-      top: rh(Spacing.medium2),
+      top: rw(Spacing.large3),
       width: rw(Width.width180),
     },
     optionsButtonStyle: {
