@@ -32,7 +32,8 @@ const NewsList = ({ newsData, handleLoadMore }) => {
   const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
   );
-  const hasUnlimitedAccess =userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
+  const hasUnlimitedAccess =
+    userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
 
   const openNewsDetails = item => {
     const link = item.detailsUrl;
@@ -49,7 +50,6 @@ const NewsList = ({ newsData, handleLoadMore }) => {
     });
   };
 
-
   // Repeat ad in list
   const lesserAdCheck = (index: number) => {
     if (index < newsFeedAds.length) {
@@ -65,10 +65,9 @@ const NewsList = ({ newsData, handleLoadMore }) => {
     }
     return (
       <View ref={adRefs.current[index]} style={styles.topMargin}>
-        {!hasUnlimitedAccess ? <AdView
-          zoneId={NewsAdZoneId}
-          imageStyle={globalStyles.newsStripAd}
-        /> : null}
+        {!hasUnlimitedAccess ? (
+          <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
+        ) : null}
       </View>
     );
   };
@@ -86,16 +85,15 @@ const NewsList = ({ newsData, handleLoadMore }) => {
   };
 
   const renderNewsCardUi = ({ item, index }) => {
-    const newsDetails = decodeBase64(item.metadata)
     return (
       <>
         <ListItem
           item={{
-            title: newsDetails?.blockHeader?.title ?? '',
+            title: item?.title ?? '',
             desc: item.description,
             image: item.imageUrl,
-            date: item.dateDisplayFrom,
-            author: item.createdByFullName,
+            date: item.publishDateDisplayed,
+            author: item.updatedByFullName,
           }}
           isLargeView={isLargeView(index)}
           onNewsPress={() => openNewsDetails(item)}
