@@ -33,7 +33,7 @@ export const useUserRole = () => {
 export const isGuestUser = () => {
   const state = useSelector((state: RootState) => state);
   const { role } = state.reducer.authRoles;
-  if (role === AuthRoles.GUEST_USER || role === AuthRoles.UNAUTH_USER || role === AuthRoles.GUEST_TOKEN_USER) {
+  if (role === AuthRoles.GUEST_USER || role === AuthRoles.UNAUTH_USER || role === AuthRoles.GUEST_TOKEN_USER || role === null) {
     return true;
   }
   return false;

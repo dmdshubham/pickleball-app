@@ -59,6 +59,7 @@ import { getUnreadNotification } from '@screens/Notifications/reducers/getUnread
 import { getToken } from '@utils/storageUtils';
 import useDeferredDeepLink from '@redux/hooks/useDeferredDeepLink';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 
 const RootStack = createStackNavigator();
 
@@ -74,6 +75,8 @@ const RootNavigator = () => {
   const wasHandledInBackground = useRef(false); // Shared ref
   const { deepLinkData, fetchDeferredDeepLink } = useDeferredDeepLink();
   const [badgeCount, setBadgeCount] = useState<number>(0);
+    const { handleDeepLink } = useDeepLinkHandler();
+  
 
   const dispatch = useDispatch<AppDispatch>();
   const {
@@ -176,10 +179,11 @@ const RootNavigator = () => {
 
           const destinationURL = payload?.destinationURL;
           const fullDeepLink = `https://pbgm.io/?destination_url=${destinationURL}`;
-
-          if (destinationURL) {
-            await AsyncStorage.setItem('pendingDeepLink', fullDeepLink);
-          }
+          await handleDeepLink(fullDeepLink.trim())
+          // the deep links which required login will be handled
+          // if (destinationURL) {
+          //   await AsyncStorage.setItem('pendingDeepLink', fullDeepLink);
+          // }
         } catch (err) {
           sentryCaptureException(err, 'Error checking pending deep link');
         }
