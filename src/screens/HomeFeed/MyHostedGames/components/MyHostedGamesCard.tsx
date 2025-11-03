@@ -89,7 +89,7 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
               initialTab:
                 totalCountInvite > CountInt.count0
                   ? CountInt.count1
-                  : CountInt.count3,
+                  : CountInt.count2,
               heading: t('Labels.brackets.tierNumber', {
                 tierNumber: CountInt.count1,
               }),
@@ -104,7 +104,7 @@ const MyHostedGamesCard: React.FC<MyHostedGamesCardProps> = ({
           initialTab:
             totalCountInvite > CountInt.count0
               ? CountInt.count1
-              : CountInt.count3,
+              : CountInt.count2,
           tierId: CountInt.count1,
           gameId: uuid,
           fromHomeScreen: true,
