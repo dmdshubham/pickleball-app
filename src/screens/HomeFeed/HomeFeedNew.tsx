@@ -266,27 +266,29 @@ const HomeFeedNew = ({
     }, []),
   );
 
-  useEffect(() => {
-  const checkPendingDeepLink = async () => {
-    if (hasCheckedDeepLink.current) return;
-    hasCheckedDeepLink.current = true;
+// enable this when there is deep link which required to be handled after login
 
-    try {
-      const pending = await AsyncStorage.getItem('pendingDeepLink');
+//   useEffect(() => {
+//   const checkPendingDeepLink = async () => {
+//     if (hasCheckedDeepLink.current) return;
+//     hasCheckedDeepLink.current = true;
 
-      if (typeof pending === 'string' && pending.trim().length > 0) {
-        await handleDeepLink(pending.trim());
-        await AsyncStorage.removeItem('pendingDeepLink');
-      }
-    } catch (err) {
-      sentryCaptureException(err, 'Error checking pending deep link');
-    }
-  };
+//     try {
+//       const pending = await AsyncStorage.getItem('pendingDeepLink');
 
-  if (!isGuestLogin) {
-    checkPendingDeepLink();
-  }
-}, [isGuestLogin]);
+//       if (typeof pending === 'string' && pending.trim().length > 0) {
+//         await handleDeepLink(pending.trim());
+//         await AsyncStorage.removeItem('pendingDeepLink');
+//       }
+//     } catch (err) {
+//       sentryCaptureException(err, 'Error checking pending deep link');
+//     }
+//   };
+
+//   if (!isGuestLogin) {
+//     checkPendingDeepLink();
+//   }
+// }, [isGuestLogin]);
 
   const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     return (
