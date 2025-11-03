@@ -76,7 +76,7 @@ import { t } from 'i18next';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { usePaywall } from '@hooks/usePaywall';
-import { debounce } from 'lodash';
+import { showUserRatings } from '@utils/commonUtils';
 
 interface GameDetailsScheduleInfoProps {
   gameDetails: GetPickupGameTypes | null;
@@ -557,7 +557,7 @@ const GameDetailsScheduleInfo = ({
                           lineHeight={Spacing.large2}
                           fontFamily={Fonts.workSansRegular}
                           fontSize={FontSizes.fontSmall4}
-                          content={`D: ${!item?.rating_doubles ? 'NR' : item?.rating_doubles} S: ${!item?.rating_singles ? 'NR' : item?.rating_singles} SS: ${!item?.rating_skinny_singles ? 'NR' : item?.rating_skinny_singles}`}
+                          content={showUserRatings(item?.rating_doubles, item?.rating_singles , item?.rating_skinny_singles )}
                         />
                         {item?.source && isAdminOrganizer && (
                           <Text

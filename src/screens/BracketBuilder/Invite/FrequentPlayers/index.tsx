@@ -71,7 +71,6 @@ const FrequentPlayers: React.FC<InviteProps> = ({
   isChanged,
   setIsChanged,
   handleContinue,
-  handleSkip,
 }) => {
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
   const [invitedFriendData, setInvitedFriendData] = useState({});
@@ -308,7 +307,7 @@ const FrequentPlayers: React.FC<InviteProps> = ({
           titleStyle={friendListStyles.textColor}
         />
         <TouchableOpacity
-          onPress={() => handleSkip()}
+          onPress={() => handleContinue()}
           style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
           <Text
             content={'Labels.contacts.skip'}

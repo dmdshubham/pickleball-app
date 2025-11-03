@@ -7,7 +7,7 @@ import { groupListStyles, pickleballUserStyles } from './style';
 import { PickleBallUserProps } from './types';
 import { VerticalDotsIcon } from '@assets/images';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { fixUserDuprRating } from '@utils/commonUtils';
+import { showUserRatings } from '@utils/commonUtils';
 
 const PickleballUser: React.FC<PickleBallUserProps> = ({
   profileUrl,
@@ -33,7 +33,7 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
   source,
   ...props
 }) => {
-  const ratingsText = `D: ${ratingDoubles ? fixUserDuprRating(Number(ratingDoubles)?.toFixed(1)) : '-'}  S: ${ratingSingles ? fixUserDuprRating(Number(ratingSingles).toFixed(1)) : '-'}  SS: ${ratingSkinnySingles ? fixUserDuprRating(Number(ratingSkinnySingles).toFixed(1)) : '-'}`;
+  const ratingsText = showUserRatings(ratingDoubles, ratingSingles, ratingSkinnySingles );
   const { theme } = useTheme();
   return (
     <View style={pickleballUserStyles.userItemContainer}>

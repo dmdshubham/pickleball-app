@@ -197,26 +197,27 @@ const InviteFriendsGroupContact = () => {
           : `${InviteTabs.Selected} (${totalSelectedCount || CountInt.count0})`,
         route: InviteTabs.Selected,
       },
+
+      { id: CountInt.count2, label: InviteTabs.Phone, route: InviteTabs.Phone },
       {
-        id: CountInt.count2,
-        label: InviteTabs.Pickleballcom,
-        route: InviteTabs.Pickleballcom,
-      },
-      { id: CountInt.count3, label: InviteTabs.Phone, route: InviteTabs.Phone },
-      {
-        id: CountInt.count4,
+        id: CountInt.count3,
         label: InviteTabs.FrequentPlayers,
         route: InviteTabs.FrequentPlayers,
       },
       {
-        id: CountInt.count5,
+        id: CountInt.count4,
         label: InviteTabs.Friends,
         route: InviteTabs.Friends,
       },
       {
-        id: CountInt.count6,
+        id: CountInt.count5,
         label: InviteTabs.PrivateGroups,
         route: InviteTabs.PrivateGroups,
+      },
+      {
+        id: CountInt.count6,
+        label: InviteTabs.Pickleballcom,
+        route: InviteTabs.Pickleballcom,
       },
     ]);
   }, [totalSelectedCount, inviteLoading]);
@@ -256,28 +257,6 @@ const InviteFriendsGroupContact = () => {
           : pickupGameData?.past_game_days?.[0]?.uuid,
         categoryId: pickupGameData?.pickup_game?.category_id,
         organizer: true,
-      });
-    }
-  };
-  const handleSkip = () => {
-    if (fromCreateGame) {
-      push(INVITE_SUCCESS, {
-        gameId: gameId,
-        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
-          ? pickupGameData?.upcoming_game_days?.[0]?.uuid
-          : pickupGameData?.past_game_days?.[0]?.uuid,
-        categoryId: pickupGameData?.pickup_game?.category_id,
-        organizer: true,
-      });
-    } else {
-      navigate(BRACKET_PICKUP_PICKLEBALL, {
-        screen: GAME_DETAILS,
-        params: {
-          gameId: gameId,
-          isOrganizer: true,
-          gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid,
-          categoryId: pickupGameData?.pickup_game?.category_id,
-        },
       });
     }
   };
@@ -336,7 +315,6 @@ const InviteFriendsGroupContact = () => {
             tierId={tierId}
             saveInvite={saveInvite}
             handleContinue={handleContinue}
-            handleSkip={handleSkip}
             setAlertModal={setAlertModal}
             alertModal={alertModal}
           />

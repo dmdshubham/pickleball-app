@@ -63,7 +63,7 @@ const GameTier = ({ route }) => {
   ) => {
     navigate(screens.BRACKET_INVITE_PLAYERS, {
       initialTab:
-        numOfMembers || numOfGroups ? CountInt.count1 : CountInt.count3,
+        numOfMembers || numOfGroups ? CountInt.count1 : CountInt.count2,
       heading: t('Labels.brackets.tierNumber', {
         tierNumber: tierNumber,
       }),
@@ -110,12 +110,14 @@ const GameTier = ({ route }) => {
     }
   };
   useEffect(() => {
-    const filteredData = Object.fromEntries(
-      Object.entries(tierListSliceData).filter(
-        ([_, item]) => item.num_of_groups > 0 || item.num_of_members > 0,
-      ),
-    );
-    setFilteredList(Object.values(filteredData));
+    if (tierListSliceData) {
+      const filteredData = Object.fromEntries(
+        Object.entries(tierListSliceData).filter(
+          ([_, item]) => item.num_of_groups > 0 || item.num_of_members > 0,
+        ),
+      );
+      setFilteredList(Object.values(filteredData));
+    }
   }, [tierListSliceData]);
   const handleAddTier = () => {
     const allTiers = Object.values(tierListSliceData);

@@ -56,7 +56,6 @@ const InviteGroups: React.FC<InviteProps> = ({
   isChanged,
   setIsChanged,
   handleContinue,
-  handleSkip,
 }) => {
   const dispatch = useDispatch();
   const [groupData, setGroupData] = useState<GroupsState>({ groups: [] });
@@ -236,7 +235,7 @@ const InviteGroups: React.FC<InviteProps> = ({
             titleStyle={{ color: Color.white }}
           />
           <TouchableOpacity
-            onPress={() => handleSkip()}
+            onPress={() => handleContinue()}
             style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
             <Text
               content={'Labels.contacts.skip'}

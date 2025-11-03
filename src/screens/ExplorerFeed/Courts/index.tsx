@@ -72,6 +72,7 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
   const [isListView, setIsListView] = useState<boolean>(true);
   const [location, setLocation] = useState<Location | null>(null);
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
+  const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
     isRefreshing,
@@ -422,14 +423,15 @@ const Courts = ({ refreshController, locationChange, isUser }: CourtsProps) => {
         placeholder={'Labels.exploreScreen.SearchCourtOfClub'}
         setSearchText={setSearchText}
         setIsLocationSelected={setIsLocationSelected}
+        setIsDropdownOpen={setIsDropdownOpen}
       />
       <View style={styles.contentContainer}>
         <ActivityIndicatorComponent
           visible={loading || isCourtCountChecking}
           withModal={true}
         />
-
-        {isListView && (
+        {isDropdownOpen && <View style={styles.dropdownContainer} />}
+        {isListView && !isDropdownOpen && (
           <View style={styles.TextRowWrapper}>
             <View style={styles.checkItemContainer}>
               {isGuestLogin ? null : (

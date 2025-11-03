@@ -34,7 +34,7 @@ import {
 } from '@redux/reducers/bracketsSlice';
 import { PickupGamePairPlayerListProps } from '../../../types/common';
 import ProfileRatingCard from '@components/ProfileRatingCard';
-import { fixUserDuprRating } from '@utils/commonUtils';
+import { fixUserDuprRating, showUserRatings } from '@utils/commonUtils';
 import { BlurTypeEnum, BracketBuilderEnum, Status } from '@enums/ENUM';
 import Text from '@components/Text';
 import { ANIMATION_TYPE } from '@constants/enum';
@@ -76,6 +76,7 @@ interface ConnectPlayerInfoProps {
   player_two_state_abbreviation: string;
   player_two_country_abbreviation: string;
   player_two_phone: string;
+  player_one_gender: string;
 }
 
 interface RenderProfileProps {
@@ -102,7 +103,9 @@ const ConnectPartners = () => {
     useState<ConnectPlayerInfoProps>();
   const [selectedPairPlayerInfo, setSelectedPairPlayerInfo] =
     useState<ConnectPlayerInfoProps>();
-  const { gameDayId } = route?.params;
+  const [lastSelectedPartner, setLastSelectedPartner] = useState<String>("");
+  const [genderAlert, setGenderAlert] = useState<boolean>(false);
+  const { gameDayId, formatID, playerGroupId } = route?.params;
 
   useFocusEffect(
     useCallback(() => {
@@ -138,7 +141,7 @@ const ConnectPartners = () => {
         player_two_id: player_two_id,
       };
       dispatch(putPickupGameCreatePartners(apiParams))
-        .then(() => {})
+        .then(() => { })
         .finally(() => {
           setConnectPlayerInfo(undefined);
           setSelectedPairPlayerInfo(undefined);
@@ -161,7 +164,7 @@ const ConnectPartners = () => {
         player_id: player_id,
       };
       dispatch(deletePickupGamePartners(apiParams))
-        .then(() => {})
+        .then(() => { })
         .finally(() => {
           _handleGamePairPlayerList(game_day_id, CountInt.count1);
           setLoadingButtons(prev => {
@@ -199,7 +202,7 @@ const ConnectPartners = () => {
     };
     const isPartnerPlayerConnected =
       partnerUserDetails?.partnerUserId &&
-      partnerUserDetails?.partnerUserId?.length > CountInt.count1
+        partnerUserDetails?.partnerUserId?.length > CountInt.count1
         ? true
         : false;
 
@@ -247,9 +250,10 @@ const ConnectPartners = () => {
         item?.player_one_last_name +
         ' ' +
         item?.player_one_name_suffix,
+      gender: item?.player_one_gender,
       userId: item?.player_one_uuid,
       profileImage: item?.player_one_profile_image,
-      ratings: `D: ${fixUserDuprRating(item?.player_one_rating_doubles)}  S: ${fixUserDuprRating(item?.player_one_rating_singles)}  SS: ${fixUserDuprRating(item?.player_one_rating_skinny_singles)}`,
+      ratings: showUserRatings(item?.player_one_rating_doubles, item?.player_one_rating_singles, item?.player_one_rating_skinny_singles)
     };
     const partnerUserDetails = {
       partnerUserName:
@@ -260,11 +264,11 @@ const ConnectPartners = () => {
         item?.player_two_name_suffix,
       partnerUserId: item?.player_two_uuid,
       partnerProfileImage: item?.player_two_profile_image,
-      partnerRatings: `D: ${fixUserDuprRating(item?.player_two_rating_doubles)}  S: ${fixUserDuprRating(item?.player_two_rating_singles)}  SS: ${fixUserDuprRating(item?.player_two_rating_skinny_singles)}`,
+      partnerRatings: showUserRatings(item?.player_two_rating_doubles, item?.player_two_rating_singles, item?.player_two_rating_skinny_singles)
     };
     const isPartnerPlayerConnected =
       partnerUserDetails?.partnerUserId &&
-      partnerUserDetails?.partnerUserId?.length > CountInt.count1
+        partnerUserDetails?.partnerUserId?.length > CountInt.count1
         ? true
         : false;
     return (
@@ -281,11 +285,20 @@ const ConnectPartners = () => {
               setShowChangePartnerAlert(true);
             }, 200);
           } else if (connectPlayerInfo) {
-            _handleOnSelectPartner(
-              gameDayId,
-              connectPlayerInfo?.player_one_uuid,
-              item?.player_one_uuid,
-            );
+            if (
+              (formatID == CountInt.count1 &&
+                playerGroupId == CountInt.count3 &&
+                connectPlayerInfo.player_one_gender == userDetails?.gender)
+            ) {
+              setLastSelectedPartner(item?.player_one_uuid);
+              setGenderAlert(true);
+            } else {
+              _handleOnSelectPartner(
+                gameDayId,
+                connectPlayerInfo?.player_one_uuid,
+                item?.player_one_uuid,
+              );
+            }
           }
         }}
         buttonIndicator={loadingButtons[item.player_one_uuid]}
@@ -306,8 +319,8 @@ const ConnectPartners = () => {
 
   const modalListFilter = connectPlayerInfo
     ? gamePlayerListInfo?.results.list.filter(
-        val => val?.player_one_uuid !== connectPlayerInfo?.player_one_uuid,
-      )
+      val => val?.player_one_uuid !== connectPlayerInfo?.player_one_uuid,
+    )
     : [];
 
   const itemSeparatorComponent = () => (
@@ -409,6 +422,29 @@ const ConnectPartners = () => {
                 ItemSeparatorComponent={itemSeparatorComponent}
               />
             </View>
+
+            <CommonAlertModal
+              showBlurBackground
+              isSheetVisible={genderAlert}
+              setSheetVisible={setGenderAlert}
+              onPressFilledButton={() => {
+                setGenderAlert(false);
+                _handleOnSelectPartner(
+                  gameDayId,
+                  connectPlayerInfo?.player_one_uuid,
+                  lastSelectedPartner,
+                );
+              }}
+              onPressTransparentButton={() => {
+                setGenderAlert(false);
+              }}
+              filledButtonTitle={'Buttons.CONTINUE'}
+              transparentButtonTitle="Buttons.CANCEL"
+              buttonDirection={FlexDirection.row}
+              content="Alert.genderAlert"
+              contentStyle={styles.contentTextStyle}
+              modalContainerStyle={styles.alertBoxContainer}>
+            </CommonAlertModal>
           </View>
         </Modal>
         <CommonAlertModal

@@ -11,6 +11,7 @@ import {
 import { CrossIcon, LinkIcon, ShareIcon } from '@assets/images';
 import { isAndroid } from '@constants/platform';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import ShareIconNew from '@assets/images/shareIconNew';
 
 const InviteLink = ({ link, title, style, handleClose, shareMessage }: InviteLinkProps) => {
   const { theme } = useTheme();
@@ -54,7 +55,7 @@ const InviteLink = ({ link, title, style, handleClose, shareMessage }: InviteLin
           />
         </View>
         <TouchableOpacity onPress={shareLink} style={styles.iconButton}>
-          <ShareIcon color={theme.colors.textInActive} />
+          <ShareIconNew color={theme.colors.textInActive} />
         </TouchableOpacity>
       </View>
     </>

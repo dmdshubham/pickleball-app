@@ -82,7 +82,7 @@ const PickupCreatedGames = () => {
   );
   const [activeGameDayData, setActiveGameDayData] =
     useState<GameDayTypeProps>();
-  const [playingPlayerCount, setPlayerPlayingCount] = useState<number>(0);  
+  const [playingPlayerCount, setPlayerPlayingCount] = useState<number>(0);
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [filterRoundRobinTabs, setFilteredRoundRobinTabs] = useState<
@@ -279,7 +279,7 @@ const PickupCreatedGames = () => {
             isPrivateGame={pickupGameData?.pickup_game.set_private}
             isRepeated={
               pickupGameData?.pickup_game.repeated ===
-              BracketBuilderEnum.REPEAT_NEVER
+                BracketBuilderEnum.REPEAT_NEVER
                 ? false
                 : true
             }
@@ -569,7 +569,7 @@ const PickupCreatedGames = () => {
               styles.headerStyle,
               (activeTabId === BracketBuilderEnum.STATS ||
                 activeTabId === BracketBuilderEnum.FINAL) &&
-                styles.topHeaderContainer,
+              styles.topHeaderContainer,
             ]}
             titleStyle={GameInfoStyles.backTitleStyle}
             title="Buttons.BACK"
@@ -590,7 +590,7 @@ const PickupCreatedGames = () => {
               styles.myGameContainer,
               (activeTabId === BracketBuilderEnum.STATS ||
                 activeTabId === BracketBuilderEnum.FINAL) &&
-                styles.leaderBoardContainer,
+              styles.leaderBoardContainer,
             ]}>
             <TabWithIconAndCalendar
               onPressInvite={() =>
@@ -605,7 +605,7 @@ const PickupCreatedGames = () => {
                 styles.tabContainer,
                 (activeTabId === BracketBuilderEnum.STATS ||
                   activeTabId === BracketBuilderEnum.FINAL) &&
-                  styles.headerContainerStyle,
+                styles.headerContainerStyle,
               ]}
               datetime={moment(activeGameDayData?.StartTime).format(
                 DateFormat.ddd_MMM_DD_h_MM_A,
@@ -624,7 +624,7 @@ const PickupCreatedGames = () => {
               disabled={
                 pickupGameData
                   ? pickupGameData?.pickup_game?.repeated ===
-                    BracketBuilderEnum.REPEAT_NEVER
+                  BracketBuilderEnum.REPEAT_NEVER
                   : true
               }
               onPressLeftArrow={() => switchGameDay(DirectionEnum.PREV)}
@@ -657,6 +657,8 @@ const PickupCreatedGames = () => {
                   navigate(CONNECT_PARTNERS, {
                     gameDayId: activeGameDayData?.UUID,
                     gameId: activeGameDayData?.PickupGameUUID,
+                    formatID: activeGameDayData?.FormatID,
+                    playerGroupId: activeGameDayData?.player_group_id
                   });
                 } else {
                   ShowGlobalToast(

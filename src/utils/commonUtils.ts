@@ -1155,6 +1155,11 @@ export const fixUserDuprRating = (
   return numRating.toFixed(CountInt.count3);
 };
 
+export const showUserRatings = (ratingDoubles: any, ratingSingles: any, ratingSkinnySingles: any) => {
+  const ratingsText = `D: ${fixUserDuprRating(ratingDoubles)}  S: ${fixUserDuprRating(ratingSingles)}  SS: ${fixUserDuprRating(ratingSkinnySingles)}`;
+  return ratingsText
+}
+
 // Return address - city, state_abb country_abb
 export const getUserAddress = (userData: any) => {
   var completeAddress = '';
@@ -1413,13 +1418,13 @@ export const isDateWithin3Months = (date: string) => {
 
 export const convertUTCtoTimezone = (timezone: any, time: string) => {
   const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
-  const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} | ${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
+  const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} | ${localTime.format(DateFormat.H_MM_A)} ${localTime.zoneAbbr()}`;
   return formatted;
 };
 
 export const convertUTCtoTimezoneForDetails = (timezone: any, time: string) => {
   const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
-  const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} ${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
+  const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} ${localTime.format(DateFormat.H_MM_A)} ${localTime.zoneAbbr()}`;
   return formatted;
 };
 
@@ -1438,7 +1443,7 @@ export const convertTimezoneToUTCTime = (
 
 export const convertUTCtoTimezoneTime = (timezone: any, time: string) => {
   const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
-  const formatted = `${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
+  const formatted = `${localTime.format(DateFormat.H_MM_A)} ${localTime.zoneAbbr()}`;
   return formatted;
 };
 
