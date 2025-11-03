@@ -24,7 +24,6 @@ import {
   CreateOrganizePLusIcon,
   InviteLinkIcon,
   PlusWhite,
-  ShareIcon,
   VerticalDotsIcon,
 } from '@assets/images';
 import {
@@ -122,6 +121,7 @@ import { Labels } from '@constants/labels';
 import { getGetInvitedList } from '../Invite/ManageInvites/hooks/getGetInvitedList';
 import { getTierListApi } from '@apis/Services/tiersService';
 import Config from 'react-native-config';
+import ShareIconNew from '@assets/images/shareIconNew';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -783,11 +783,13 @@ const GameDetails = () => {
           <TouchableOpacity
             onPress={_handleGameShareClick}
             activeOpacity={Opacity.opacity7}>
-            <ShareIcon
-              height={IconSize.iconSize30}
-              width={IconSize.iconSize30}
-              color={Color.iris}
-            />
+            <View style={GameInfoStyles.iconBg}>
+              <ShareIconNew
+                color={theme.colors.textInActive}
+                width={IconSize.large1}
+                height={IconSize.large1}
+              />
+            </View>
           </TouchableOpacity>
         )}
         {isAdminOrganizer && (
