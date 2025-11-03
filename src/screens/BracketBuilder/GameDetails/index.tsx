@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -1005,7 +1004,7 @@ const GameDetails = () => {
                                       initialTab:
                                         totalCountInvite > CountInt.count0
                                           ? CountInt.count1
-                                          : CountInt.count3,
+                                          : CountInt.count2,
                                       heading: t('Labels.brackets.tierNumber', {
                                         tierNumber: CountInt.count1,
                                       }),
@@ -1021,7 +1020,7 @@ const GameDetails = () => {
                                   initialTab:
                                     totalCountInvite > CountInt.count0
                                       ? CountInt.count1
-                                      : CountInt.count3,
+                                      : CountInt.count2,
                                   heading: '',
                                   tierId: CountInt.count1,
                                   gameId: route?.params?.gameId,
