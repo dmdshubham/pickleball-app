@@ -18,6 +18,7 @@ import {
   Fonts,
   FontSizes,
   Length,
+  ONLY_NUMBER_REGEX,
   Opacity,
   PAYWALL_OFFERINGS,
   Spacing,
@@ -681,9 +682,10 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
             <View style={styles.inputWrapper}>
               <Input
                 value={courtDetails.phone}
-                onChangeText={value =>
-                  onDetailsChangeRef.current({ phone: value })
-                }
+                onChangeText={value => {
+                  const numericValue = value.replace(ONLY_NUMBER_REGEX, '');
+                  onDetailsChangeRef.current({ phone: numericValue });
+                }}
                 keyboardType={KeyboardType.PHONE_PAD}
                 placeholder={'Placeholders.PHONE_NUMBER'}
                 containerStyle={styles.innerInputStyle}

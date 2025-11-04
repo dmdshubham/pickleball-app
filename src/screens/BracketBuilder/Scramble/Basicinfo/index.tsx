@@ -90,10 +90,11 @@ import CustomLocation from './components/CustomLocation';
 import { getGetInvitedList } from '@screens/BracketBuilder/Invite/ManageInvites/hooks/getGetInvitedList';
 import ToggleTab from '@components/ToggleTab';
 import { getTierListApi } from '@apis/Services/tiersService';
+import { useIsFocused } from '@react-navigation/native';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const { t } = useTranslation();
-
+  const isFocused = useIsFocused();
   const scrollViewRef = useRef<ScrollView>(null);
   const { theme } = useTheme();
   const styles = createStyle(theme);
@@ -180,10 +181,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     isLoading: isInviteLoading,
   } = getGetInvitedList();
 
-  useEffect(() => {
-    getRecentLocation();
-    clearInvitedData();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      if (isFocused) {
+        getRecentLocation();
+      }
+    }, [isFocused]),
+  );
 
   const handlePaywall = async (
     offeringKey: string,

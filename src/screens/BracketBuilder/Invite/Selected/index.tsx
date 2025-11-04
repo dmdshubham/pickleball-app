@@ -29,6 +29,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import {
   areArraysEqual,
   fixUserDuprRating,
+  getFullName,
   getUserAddress,
   rh,
 } from '@utils/commonUtils';
@@ -241,10 +242,10 @@ const InviteSelected: React.FC<InviteProps> = ({
         ) : (
           <PickleballUser
             profileUrl={profileUrl}
-            name={user?.first_name + ' ' + user?.last_name}
+            name={getFullName(user)}
             phone={user?.phone}
             source={source}
-            city={getUserAddress(user)}
+            address={getUserAddress(user)}
             ratingDoubles={fixUserDuprRating(user?.rating_doubles)}
             ratingSingles={fixUserDuprRating(user?.rating_singles)}
             ratingSkinnySingles={fixUserDuprRating(user?.rating_skinny_singles)}

@@ -35,7 +35,11 @@ import { getGetInvitedList } from './hooks/getGetInvitedList';
 import { InvitedListItemProps, InvitedListUserProps } from './Types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { createStyles } from '@screens/EventsTourney/styles';
-import { fixUserDuprRating } from '@utils/commonUtils';
+import {
+  fixUserDuprRating,
+  getFullName,
+  getUserAddress,
+} from '@utils/commonUtils';
 import PaginationFooter from '@components/PaginationFooter';
 import { useFocusEffect } from '@react-navigation/native';
 import InviteSearchBar from '../components/InviteSearchBar';
@@ -188,11 +192,11 @@ const InviteList: React.FC<InviteListProps> = ({
       <View style={styles.userContainer}>
         <PickleballUser
           profileUrl={profileUrl}
-          name={`${user?.first_name} ${user?.last_name}`}
+          name={getFullName(user)}
           phone={user?.phone}
           source={source}
           email={user?.email}
-          city={user?.city}
+          address={getUserAddress(user)}
           ratingDoubles={fixUserDuprRating(user?.doubles_rating?.toString())}
           ratingSingles={fixUserDuprRating(user?.singles_rating?.toString())}
           ratingSkinnySingles={fixUserDuprRating(

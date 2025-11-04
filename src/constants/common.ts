@@ -1272,3 +1272,5 @@ export const HomeAdDimention = {
   width: 300,
   height: 250, // Todo: Need to confirm with Jason
 };
+
+export const ONLY_NUMBER_REGEX = /[^0-9]/g;

@@ -39,6 +39,7 @@ export interface PickleBallUserProps {
   state?: string;
   country?: string;
   phoneLast4?: string;
+  address?: string;
 }
 export interface InviteSearchBarProps {
   searchText: string;

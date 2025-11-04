@@ -126,6 +126,7 @@ export const pickleballUserStyles = StyleSheet.create({
   username: {
     fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.workSansMedium,
+    width: Percentages.percent80,
   },
   cityDetail: {
     fontSize: FontSizes.fontSmall4,

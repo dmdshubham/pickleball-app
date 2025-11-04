@@ -31,6 +31,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import {
   areArraysEqual,
   fixUserDuprRating,
+  getFullName,
   getUserAddress,
   rh,
 } from '@utils/commonUtils';
@@ -231,9 +232,9 @@ const InviteFriends: React.FC<InviteProps> = ({
     return (
       <PickleballUser
         profileUrl={profileUrl}
-        name={item?.first_name + ' ' + item?.last_name}
+        name={getFullName(item)}
         phone={item?.phone}
-        city={getUserAddress(item)}
+        address={getUserAddress(item)}
         ratingDoubles={fixUserDuprRating(item?.rating_doubles)}
         ratingSingles={fixUserDuprRating(item?.rating_singles)}
         ratingSkinnySingles={fixUserDuprRating(item?.rating_skinny_singles)}
