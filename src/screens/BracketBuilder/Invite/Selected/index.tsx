@@ -246,9 +246,9 @@ const InviteSelected: React.FC<InviteProps> = ({
             phone={user?.phone}
             source={source}
             address={getUserAddress(user)}
-            ratingDoubles={fixUserDuprRating(user?.singles_rating)}
-            ratingSingles={fixUserDuprRating(user?.doubles_rating)}
-            ratingSkinnySingles={fixUserDuprRating(user?.mixed_rating)}
+            ratingDoubles={fixUserDuprRating(user?.doubles_rating)}
+            ratingSingles={fixUserDuprRating(user?.singles_rating)}
+            ratingSkinnySingles={fixUserDuprRating(user?.skinny_singles_rating)}
             checked={isChecked}
             disabled={!!user?.is_invited}
             onToggle={() => handleCheckBoxToggle(user?.uuid)}
