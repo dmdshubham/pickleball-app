@@ -1622,7 +1622,6 @@ export const scatterOverlappingMarkers = (
   return scatteredCourts;
 };
 
-
 export const getFullName=(item: any) => {
   return [
     item?.first_name,
@@ -1632,7 +1631,6 @@ export const getFullName=(item: any) => {
     .filter(Boolean)
     .join(' ');
 };
-
 
 export const decodeBase64 = (base64String: string) => {
   try {
@@ -1644,4 +1642,3 @@ export const decodeBase64 = (base64String: string) => {
     return null; // Or handle the error as appropriate for your application
   }
 }
-
