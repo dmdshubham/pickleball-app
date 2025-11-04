@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
@@ -488,7 +487,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
                 initialTab:
                   totalCountInvite > CountInt.count0
                     ? CountInt.count1
-                    : CountInt.count3,
+                    : CountInt.count2,
                 tierId: CountInt.count1,
                 heading: Labels.common.tier1,
                 gameId: response?.data?.results?.pickup_game?.uuid,
@@ -502,7 +501,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
             initialTab:
               totalCountInvite > CountInt.count0
                 ? CountInt.count1
-                : CountInt.count3,
+                : CountInt.count2,
             tierId: CountInt.count1,
             gameId: response?.data?.results?.pickup_game?.uuid,
             fromCreateGame: true,
@@ -614,7 +613,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
                   initialTab:
                     totalCountInvite > CountInt.count0
                       ? CountInt.count1
-                      : CountInt.count3,
+                      : CountInt.count2,
                   tierId: CountInt.count1,
                   heading: Labels.common.tier1,
                   gameId: gameId,
@@ -628,7 +627,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
               initialTab:
                 totalCountInvite > CountInt.count0
                   ? CountInt.count1
-                  : CountInt.count3,
+                  : CountInt.count2,
               tierId: CountInt.count1,
               gameId: gameId,
               fromCreateGame: true,
@@ -969,10 +968,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
               data={scrambleRepeatDummyData}
               value={repeatValue}
               setValue={val => {
-                handleRepeatValueChange(val),
+                (handleRepeatValueChange(val),
                   setTimeout(() => {
                     scrollViewRef.current?.scrollToEnd({ animated: true });
-                  }, Timeout.timeout200);
+                  }, Timeout.timeout200));
               }}
               placeholder={t('Labels.scramble.select')}
               dropDownStyle={[styles.dropDownStyle, styles.marginLeftLarge2]}
@@ -996,10 +995,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
                   data={scrambleEndRepeatDummyData}
                   value={repeatEndValue}
                   setValue={val => {
-                    setRepeatEndValue(val),
+                    (setRepeatEndValue(val),
                       setTimeout(() => {
                         scrollViewRef.current?.scrollToEnd({ animated: true });
-                      }, Timeout.timeout200);
+                      }, Timeout.timeout200));
                   }}
                   placeholder={t('Labels.scramble.select')}
                   dropDownStyle={[
@@ -1046,7 +1045,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
             role={checkNextButton()}
             onBackPress={onCancelPress}
             onNextPress={() => {
-              if (isProcessing) return;
+              if (isProcessing) {
+                return;
+              }
               setIsProcessing(true);
               try {
                 onClickNext(
@@ -1098,10 +1099,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
               styles.leftActiveTabButton,
             ]}
             onPress={() => {
-              setActiveTab(BracketBuilderEnum.SEARCH),
+              (setActiveTab(BracketBuilderEnum.SEARCH),
                 setCustomLatitude(CountInt.count0),
                 setCustomLongitude(CountInt.count0),
-                setCustomAddress('');
+                setCustomAddress(''));
             }}>
             <Text
               content="Labels.scramble.searchLocation"
@@ -1122,7 +1123,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
               styles.rightActiveTabButton,
             ]}
             onPress={() => {
-              setActiveTab(BracketBuilderEnum.CUSTOM), setLocation({});
+              (setActiveTab(BracketBuilderEnum.CUSTOM), setLocation({}));
             }}>
             <Text
               content="Labels.scramble.customLocation"
@@ -1175,10 +1176,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
           <View style={createAndPlayStyles.locationListContainer}>
             <CustomLocation
               onClickCustomLocation={(latlong, address) => {
-                setCustomLatitude(latlong.lat),
+                (setCustomLatitude(latlong.lat),
                   setCustomLongitude(latlong.long),
                   setCustomAddress(address),
-                  setShowLocations(false);
+                  setShowLocations(false));
               }}
             />
           </View>

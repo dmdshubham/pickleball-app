@@ -27,7 +27,7 @@ const newsSlice = createSlice({
   },
   reducers: {
     setNewsData: (state, action) => {
-        state.newsData = action.payload;
+      state.newsData = action.payload;
     },
   },
   extraReducers: builder => {
@@ -38,12 +38,14 @@ const newsSlice = createSlice({
       })
       .addCase(homeFeedNews.fulfilled, (state, action) => {
         state.loading = false;
-        if(action.payload.current_page > Length.length1 ){
-          let updatedNews = [...state?.newsData?.results, ...action.payload.results]
-          state.newsData = {...action.payload, results: updatedNews} 
-        }
-        else{
-          state.newsData = {...action.payload} 
+        if (action.payload.currentPage > Length.length1) {
+          let updatedNews = [
+            ...state?.newsData?.results,
+            ...action.payload.results,
+          ];
+          state.newsData = { ...action.payload, results: updatedNews };
+        } else {
+          state.newsData = { ...action.payload };
         }
       })
       .addCase(homeFeedNews.rejected, (state, action) => {
