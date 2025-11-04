@@ -20,8 +20,8 @@ export const styles = StyleSheet.create({
   },
   info: {
     fontSize: FontSizes.fontSmall4,
-    fontFamily: Fonts.interRegular,
-    marginTop: Spacing.small2,
+    fontFamily: Fonts.workSansRegular,
+    marginTop: Spacing.small3,
   },
   devider: {
     height: Spacing.small2,
