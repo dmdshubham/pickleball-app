@@ -3,6 +3,7 @@ import PickleballUser from '../components/PickleballUser';
 import { View } from 'react-native';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from './style';
+import { getFullName, getUserAddress } from '@utils/commonUtils';
 
 const RenderPlayers = ({ item }: { item: any }) => {
   const { theme } = useTheme();
@@ -17,12 +18,10 @@ const RenderPlayers = ({ item }: { item: any }) => {
     <View style={styles.groupUserContainer}>
       <PickleballUser
         profileUrl={profileUrl}
-        name={`${item.first_name} ${item.last_name}`}
+        name={getFullName(item)}
         phone={item.phone || item.phone_last_4}
-        city={item?.city}
         phoneLast4={item?.phone_last_4}
-        state={item?.state}
-        country={item?.country}
+        address={getUserAddress(item)}
         ratingDoubles={item.rating_doubles?.toString()}
         ratingSingles={item.rating_singles?.toString()}
         ratingSkinnySingles={item.rating_skinny_singles?.toString()}

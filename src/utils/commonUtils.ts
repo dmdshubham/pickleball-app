@@ -423,16 +423,16 @@ export const alertBox = ({
 // returns the background color for game card header with respect to gameType
 export const getGameBgColor = (gameType: string) => {
   switch (gameType) {
-    case GameType.SINGLES:
-      return Color.skyBlue;
-    case GameType.DOUBLES:
-      return Color.iris;
-    case GameType.PRACTICE:
-      return Color.pink;
-    case GameType.DRILLS:
-      return Color.americanOrange;
-    default:
-      return Color.skyBlue;
+  case GameType.SINGLES:
+    return Color.skyBlue;
+  case GameType.DOUBLES:
+    return Color.iris;
+  case GameType.PRACTICE:
+    return Color.pink;
+  case GameType.DRILLS:
+    return Color.americanOrange;
+  default:
+    return Color.skyBlue;
   }
 };
 
@@ -441,27 +441,27 @@ export const getUserStatusColor = (
   theme?: typeof DarkTheme | typeof LightTheme,
 ) => {
   switch (availabilityText) {
-    case 'Labels.setStatus.LookingToPlay':
-      return Color.americanOrange;
-    case 'Labels.setStatus.OnTheCourts':
-      return theme ? theme.colors.primary : Color.arcticLime;
-    case 'Labels.setStatus.Resting':
-      return Color.statusRed;
-    default:
-      return Color.white;
+  case 'Labels.setStatus.LookingToPlay':
+    return Color.americanOrange;
+  case 'Labels.setStatus.OnTheCourts':
+    return theme ? theme.colors.primary : Color.arcticLime;
+  case 'Labels.setStatus.Resting':
+    return Color.statusRed;
+  default:
+    return Color.white;
   }
 };
 
 export const getStatusNameById = (playingStatusId: number) => {
   switch (playingStatusId) {
-    case UserPlayingStatus.ON_THE_COURT:
-      return 'Labels.setStatus.OnTheCourts';
-    case UserPlayingStatus.WANT_TO_PLAY:
-      return 'Labels.setStatus.LookingToPlay';
-    case UserPlayingStatus.RESTING:
-      return 'Labels.setStatus.Resting';
-    default:
-      return null;
+  case UserPlayingStatus.ON_THE_COURT:
+    return 'Labels.setStatus.OnTheCourts';
+  case UserPlayingStatus.WANT_TO_PLAY:
+    return 'Labels.setStatus.LookingToPlay';
+  case UserPlayingStatus.RESTING:
+    return 'Labels.setStatus.Resting';
+  default:
+    return null;
   }
 };
 
@@ -1084,16 +1084,16 @@ export const formatPlayerName = (
 
 export const getPickupGameFormat = (formatId?: number) => {
   switch (formatId) {
-    case 1:
-      return BracketFormatEnum.SCRAMBLE;
-    case 2:
-      return BracketFormatEnum.ROUND_ROBIN;
-    case 3:
-      return BracketFormatEnum.KING_OF_THE_COURT;
-    case 4:
-      return BracketFormatEnum.DUPR_RATING_SESSION;
-    default:
-      return BracketFormatEnum.SCRAMBLE;
+  case 1:
+    return BracketFormatEnum.SCRAMBLE;
+  case 2:
+    return BracketFormatEnum.ROUND_ROBIN;
+  case 3:
+    return BracketFormatEnum.KING_OF_THE_COURT;
+  case 4:
+    return BracketFormatEnum.DUPR_RATING_SESSION;
+  default:
+    return BracketFormatEnum.SCRAMBLE;
   }
 };
 
@@ -1162,28 +1162,8 @@ export const showUserRatings = (ratingDoubles: any, ratingSingles: any, ratingSk
 
 // Return address - city, state_abb country_abb
 export const getUserAddress = (userData: any) => {
-  var completeAddress = '';
-  if (userData) {
-    const {
-      city = '',
-      state_abbreviation = '',
-      country_abbreviation = '',
-    } = userData;
-    if (city) {
-      completeAddress += city;
-    }
-    if (state_abbreviation) {
-      completeAddress += completeAddress
-        ? `, ${state_abbreviation}`
-        : state_abbreviation;
-    }
-    if (country_abbreviation) {
-      completeAddress += completeAddress
-        ? ` ${country_abbreviation}`
-        : country_abbreviation;
-    }
-  }
-  return completeAddress;
+  return `${userData?.city ? userData?.city + ', ' : ''}${[userData?.state_abbreviation, userData?.country_abbreviation].filter(Boolean).join(' ')}`;
+
 };
 
 export const getUserCountyAddress = (userData: any) => {
@@ -1641,3 +1621,14 @@ export const scatterOverlappingMarkers = (
 
   return scatteredCourts;
 };
+
+export const getFullName=(item: any) => {
+  return [
+    item?.first_name,
+    item?.last_name,
+    item?.name_suffix,
+  ]
+    .filter(Boolean)
+    .join(' ');
+};
+

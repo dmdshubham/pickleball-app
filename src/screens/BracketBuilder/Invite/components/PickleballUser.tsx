@@ -1,6 +1,13 @@
+/* eslint-disable complexity */
 import RNCheckBox from '@components/Checkbox';
 import Text from '@components/Text';
-import { CountInt, Fonts, FontSizes, Opacity } from '@constants/common';
+import {
+  CountInt,
+  Fonts,
+  FontSizes,
+  Opacity,
+  Spacing,
+} from '@constants/common';
 import React from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import { groupListStyles, pickleballUserStyles } from './style';
@@ -14,9 +21,6 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
   name,
   phone,
   email,
-  city,
-  state,
-  country,
   phoneLast4,
   ratingDoubles,
   ratingSingles,
@@ -31,9 +35,14 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
   playerCount,
   isSelectedTab = false,
   source,
+  address,
   ...props
 }) => {
-  const ratingsText = showUserRatings(ratingDoubles, ratingSingles, ratingSkinnySingles );
+  const ratingsText = showUserRatings(
+    ratingDoubles,
+    ratingSingles,
+    ratingSkinnySingles,
+  );
   const { theme } = useTheme();
   return (
     <View style={pickleballUserStyles.userItemContainer}>
@@ -52,37 +61,25 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
           <Text
             content={name}
             style={pickleballUserStyles.username}
-            numberOfLines={CountInt.count1}
+            lineHeight={Spacing.large3}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
           />
           {phone || email || phoneLast4 ? (
             <Text
               content={phoneLast4 ? `*** ***${phoneLast4}` : phone || email}
+              lineHeight={Spacing.large2}
+              fontFamily={Fonts.workSansRegular}
               fontSize={FontSizes.fontSmall4}
-              fontFamily={Fonts.interRegular}
             />
           ) : null}
           <View style={pickleballUserStyles.flexDirectionRow}>
-            {city && (
-              <Text
-                content={`${city}, `}
-                fontSize={FontSizes.fontSmall4}
-                style={pickleballUserStyles.cityDetail}
-              />
-            )}
-            {state && (
-              <Text
-                content={`${state}, `}
-                fontSize={FontSizes.fontSmall4}
-                style={pickleballUserStyles.cityDetail}
-              />
-            )}
-            {country && (
-              <Text
-                content={country}
-                fontSize={FontSizes.fontSmall4}
-                style={pickleballUserStyles.cityDetail}
-              />
-            )}
+            <Text
+              content={`${address}`}
+              lineHeight={Spacing.large2}
+              fontFamily={Fonts.workSansRegular}
+              fontSize={FontSizes.fontSmall4}
+            />
           </View>
 
           {isSelectedTab ? (
