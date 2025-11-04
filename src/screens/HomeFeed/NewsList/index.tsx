@@ -7,7 +7,7 @@ import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
 import AdView from '@components/AdView';
 import { HOME_FEED } from '@constants/screens';
 import { Labels } from '@constants/labels';
-import { alertBox, isValidUrl } from '@utils/commonUtils';
+import { alertBox, decodeBase64, isValidUrl } from '@utils/commonUtils';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { PickleballCom } from '@assets/images';
@@ -32,7 +32,8 @@ const NewsList = ({ newsData, handleLoadMore }) => {
   const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
   );
-  const hasUnlimitedAccess =userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
+  const hasUnlimitedAccess =
+    userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
 
   const openNewsDetails = item => {
     const link = item.detailsUrl;
@@ -49,7 +50,6 @@ const NewsList = ({ newsData, handleLoadMore }) => {
     });
   };
 
-
   // Repeat ad in list
   const lesserAdCheck = (index: number) => {
     if (index < newsFeedAds.length) {
@@ -65,10 +65,9 @@ const NewsList = ({ newsData, handleLoadMore }) => {
     }
     return (
       <View ref={adRefs.current[index]} style={styles.topMargin}>
-        {!hasUnlimitedAccess ? <AdView
-          zoneId={NewsAdZoneId}
-          imageStyle={globalStyles.newsStripAd}
-        /> : null}
+        {!hasUnlimitedAccess ? (
+          <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
+        ) : null}
       </View>
     );
   };
@@ -90,11 +89,11 @@ const NewsList = ({ newsData, handleLoadMore }) => {
       <>
         <ListItem
           item={{
-            title: item.title,
+            title: item?.title ?? '',
             desc: item.description,
             image: item.imageUrl,
             date: item.publishDateDisplayed,
-            author: item.authorFullName,
+            author: item.updatedByFullName,
           }}
           isLargeView={isLargeView(index)}
           onNewsPress={() => openNewsDetails(item)}
@@ -141,7 +140,6 @@ const NewsList = ({ newsData, handleLoadMore }) => {
       renderItem={renderNewsCardUi}
       contentContainerStyle={styles.listContainer}
       ListHeaderComponent={newsHeader}
-      ListFooterComponent={<View style={styles.bottomHight} />}
       onEndReached={handleLoadMore}
       onEndReachedThreshold={PointValue.point8}
       onScroll={handleScroll}

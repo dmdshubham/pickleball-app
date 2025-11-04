@@ -71,9 +71,9 @@ const NewsTab = ({ isRefreshing }: { isRefreshing?: boolean }) => {
             />
           ) : (
             <>
-              {newsData?.results?.length ? (
+              {newsData?.results?.newsArticles?.length ? (
                 <NewsList
-                  newsData={newsData?.results ?? []}
+                  newsData={newsData?.results?.newsArticles ?? []}
                   handleLoadMore={_handleLoadMore}
                 />
               ) : (

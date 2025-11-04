@@ -334,4 +334,9 @@ export const createGameInfoStyles = (
     verticalDotIconStyle: {
       marginLeft: Spacing.medium2,
     },
+     iconBg:{
+      borderRadius: BorderRadius.extraLarge, 
+      backgroundColor: theme.colors.primary, 
+      padding: Spacing.small2
+    }
   });

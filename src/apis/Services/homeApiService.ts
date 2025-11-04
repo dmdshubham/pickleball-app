@@ -11,12 +11,24 @@ import { SliderValues } from '@enums/ENUM';
 import { CountInt, DateFormat, UnitOfTime } from '@constants/common';
 import { AdvertiseParams } from '@redux/reducers/getAdvertiseSlice';
 import moment from 'moment';
+import { decodeBase64 } from '@utils/commonUtils';
 
 export const homeFeedNewsApi = async (pageNum: number) => {
   try {
-    const url = `${API_ENDPOINTS.HOME_FEED_NEWS}?page=${pageNum}&limit=10`;
+    const url = `${API_ENDPOINTS.HOME_FEED_NEWS}?use_camel_case=true&column=CONTENT_AREA_HOME_PAGE_COLUMN&sort_order=desc&sort_by=display_order,date_updated&order_by=desc&page_size=69&current_page=${pageNum}`;
     const response = await getData(url);
-    return response;
+    const newListArr: any[] = [];
+    response?.results?.widgets?.forEach((item: any) => {
+      const newsDetails = decodeBase64(item?.metadata);
+      newsDetails?.blockComponents?.forEach((newsItem: any) => {
+        if (newsItem?.type === 'NEWS' && !newListArr.includes(item?.uuid)) {
+          newListArr.push(item.uuid);
+        }
+      });
+    });
+    const newsUrl = `${API_ENDPOINTS.HOME_FEED_NEWS_ARTICLES}?is_blog=all&use_camel_case=true&news_uuids=${newListArr?.join(',')}`;
+    const newsResponse = await getData(newsUrl);
+    return newsResponse;
   } catch (errror) {
     return [];
   }
@@ -98,7 +110,10 @@ export const homeFeedStatsApi = async ({
   radius_looking_to_play = SliderValues.DEFAULT,
   radius_court = SliderValues.DEFAULT,
 }: HomeStateParams) => {
-  const date = moment().startOf(UnitOfTime.day).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z);
+  const date = moment()
+    .startOf(UnitOfTime.day)
+    .utc()
+    .format(DateFormat.YYYY_MM_DDTHH_mm_ss_z);
   const response = await getData(
     `${API_ENDPOINTS.HOME_FEED_STATS}?date=${date}&lat=${lat}&long=${long}&radius_game=${radius_game}&radius_looking_to_play=${radius_looking_to_play}&radius_court=${radius_court}`,
   );
