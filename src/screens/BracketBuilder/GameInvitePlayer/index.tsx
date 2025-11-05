@@ -3,7 +3,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from '../GameEditPlayer/styles';
 import Header from '@components/Header';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -19,7 +19,6 @@ import {
 } from '@constants/common';
 import Button from '@components/Button';
 import { useRoute } from '@react-navigation/native';
-import { Labels } from '@constants/labels';
 import { useEffect, useState } from 'react';
 import InputBox from '@screens/HomeFeed/YourProfile/PersonalDetails/InputBox';
 import { checkValidFieldInvite } from '@utils/commonUtils';
@@ -36,6 +35,7 @@ import { InviteManuallyParams } from '@apis/Types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useAuth } from '@redux/hooks/useAuth';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { BRACKET_INVITE_PLAYERS, GAME_DETAILS } from '@constants/screens';
 
 const GameInvitePlayer = () => {
   const route = useRoute();
@@ -88,17 +88,14 @@ const GameInvitePlayer = () => {
       }
     }
   }, [CountryCodeList, userData]);
+  const { loadInvited } = getGetInvitedList();
 
   const { inviteManually, isLoading: loadingInviteManually } =
     getGetInvitedList();
 
-  const {
-    gameId,
-    heading = Labels.common.tier1,
-    tierId,
-  } = route.params as {
+  const { gameId, heading, tierId } = route.params as {
     gameId: string;
-    heading: string;
+    heading?: string;
     tierId: string | number;
   };
 
@@ -123,7 +120,25 @@ const GameInvitePlayer = () => {
         Durations.High,
         ToastEnumType.modal,
       );
-      setTimeout(() => goBack(), Timeout.timeout1Sec);
+      loadInvited({
+        page: CountInt.count1,
+        limit: CountInt.count50,
+        id: tierId,
+        gameId: gameId,
+      });
+      setTimeout(() => {
+        navigate(BRACKET_INVITE_PLAYERS, {
+          initialTab: CountInt.count1,
+          heading: tierId
+            ? t('Labels.brackets.tierNumber', {
+                tierNumber: tierId,
+              })
+            : '',
+          tierId: tierId,
+          gameId: gameId,
+          routeFrom: GAME_DETAILS,
+        });
+      }, Timeout.timeout1Sec);
     });
   };
 
