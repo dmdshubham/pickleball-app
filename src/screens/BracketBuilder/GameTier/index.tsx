@@ -72,6 +72,7 @@ const GameTier = ({ route }) => {
       gameId: route?.params?.gameId,
       routeFrom: 'gameTier',
       fromCreateGame: route?.params?.isShowSuccessScreen,
+      noEditOnBack: route?.params?.iMDone,
     });
   };
   const handleInviteTime = (item: string) => {
