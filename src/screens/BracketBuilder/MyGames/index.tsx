@@ -175,7 +175,7 @@ const MyGames = () => {
 
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
-  const isGuestTokenLogin = isGuestTokenUser(); 
+  const isGuestTokenLogin = isGuestTokenUser();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
@@ -199,7 +199,7 @@ const MyGames = () => {
     page,
     fetchMyGames,
     handleHostedGames,
-    stopMainLoading
+    stopMainLoading,
   } = useGetMyPickupGames(isHosted);
   useEffect(() => {
     getTimeZones();
@@ -239,11 +239,10 @@ const MyGames = () => {
 
   useFocusEffect(
     useCallback(() => {
-      if(!isGuestLogin || isGuestTokenLogin){
+      if (!isGuestLogin || isGuestTokenLogin) {
         fetchMyGames(CountInt.count1, selectedGameTab, true, isHosted);
         fetchPickupInvitations(CountInt.count1, CountInt.count10);
-      }
-      else{
+      } else {
         stopMainLoading();
       }
     }, [
@@ -794,6 +793,7 @@ const MyGames = () => {
                       item,
                     );
                   }}
+                  inviteAcceptLoading={isLoading}
                   declineInvitedGame={() => {
                     (setDeclineInvitedGameId(item?.uuid),
                       setShowDeclineModal(true));

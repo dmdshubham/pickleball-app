@@ -166,6 +166,7 @@ const MatchesList = ({
   const [cancelMatchLoading, setCancelMatchLoading] = useState<boolean>(false);
   const [showErrorToast, setShowErrorToast] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
+  const [isNavigating, setIsNavigating] = useState<boolean>(false);
 
   useEffect(() => {
     if (
@@ -355,6 +356,8 @@ const MatchesList = ({
             item?.playersIds.includes(userData?.uuid) &&
             !isGameComplete
           ) {
+            if (isNavigating) return; // prevent double press
+            setIsNavigating(true);
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
               pickupGameDetails: pickupGameInfo,
@@ -364,7 +367,10 @@ const MatchesList = ({
                 CountInt.count1,
               gameType: gameType,
             });
+            setTimeout(() => setIsNavigating(false), Timeout.timeout1Sec);
           } else if (isOrganizer) {
+            if (isNavigating) return; // prevent double press
+            setIsNavigating(true);
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
               pickupGameDetails: pickupGameInfo,
@@ -374,6 +380,7 @@ const MatchesList = ({
                 CountInt.count1,
               gameType: gameType,
             });
+            setTimeout(() => setIsNavigating(false), Timeout.timeout1Sec);
           } else {
             ShowGlobalToast(
               warningMessage,
@@ -610,6 +617,9 @@ const MatchesList = ({
 
   useFocusEffect(
     useCallback(() => {
+      if (gameDayData?.Status === PickupGameStatusType.GameComplete) {
+        return;
+      }
       if (!updateMatchesData || updateMatchesData.length === CountInt.count0) {
         return;
       }
