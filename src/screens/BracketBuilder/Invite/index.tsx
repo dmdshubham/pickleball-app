@@ -41,17 +41,14 @@ import {
 import InviteTabSwitcher from './InviteTabSwitcher';
 import { createStyles } from './style';
 import QrCodeModal from './QrCodeModal';
-import { Buttons, Labels } from '@constants/labels';
+import { Buttons } from '@constants/labels';
 import {
   BRACKET_INVITE_PLAYERS,
-  BRACKET_PICKUP_PICKLEBALL,
   GAME_DETAILS,
   GAME_INVITE_PLAYER,
   GAME_TIER,
   HOME_FEED,
-  INVITE_FRIENDS_TAB,
   INVITE_SUCCESS,
-  MANAGE_INVITES,
   SCRAMBLE_BASIC_INFO,
 } from '@constants/screens';
 import { getGetInvitedList } from './ManageInvites/hooks/getGetInvitedList';
@@ -83,6 +80,7 @@ const InviteFriendsGroupContact = () => {
     ScreenTitle = Buttons.INVITE_PLAYERS,
     heading,
     tierId,
+    noEditOnBack = false,
   } = route.params as {
     initialTab: string;
     gameId: string;
@@ -94,6 +92,7 @@ const InviteFriendsGroupContact = () => {
     routeFrom?: string;
     fromCreateGame?: string;
     fromHomeScreen?: string;
+    noEditOnBack?: string;
   };
 
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
@@ -244,6 +243,7 @@ const InviteFriendsGroupContact = () => {
         name: pickupGameData?.pickup_game.name,
         gameId: gameId,
         isShowSuccessScreen: fromCreateGame ? true : false,
+        iMDone: true,
       });
     } else if (routeFrom === GAME_DETAILS || fromHomeScreen) {
       dispatch(intiveTier1(gameId));
@@ -274,7 +274,7 @@ const InviteFriendsGroupContact = () => {
           <Header
             title="Buttons.BACK"
             goBack={() => {
-              fromCreateGame
+              !noEditOnBack && fromCreateGame
                 ? navigate(SCRAMBLE_BASIC_INFO, {
                     isEdit: true,
                     gameId: gameId,
