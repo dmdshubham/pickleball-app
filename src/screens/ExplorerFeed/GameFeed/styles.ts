@@ -11,6 +11,7 @@ import {
   Height,
 } from '@constants/common';
 import { LightTheme, DarkTheme } from '@styles/theme/theme';
+import { isiOS } from '@constants/platform';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -40,7 +41,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: Percentages.hundred,
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
-      marginBottom: Spacing.medium2,
+      marginBottom: Spacing.medium4,
       justifyContent: Alignment.space_between,
     },
     headingText: {
@@ -169,5 +170,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     hostIcon: {
       marginLeft: Spacing.small5,
+    },
+    dropdownContainer: {
+      height: isiOS ? Height.height180 : Height.height190,
     },
   });

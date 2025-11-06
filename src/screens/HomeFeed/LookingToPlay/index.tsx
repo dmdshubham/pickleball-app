@@ -262,6 +262,7 @@ const LookingToPlay = ({
                   friendsLookingToPlayData ? friendsLookingToPlayData?.data : []
                 }
                 showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
                 renderItem={({ item }) => (
                   <ProfileStatusCard
                     item={changeFriendObj(

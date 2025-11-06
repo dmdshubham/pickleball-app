@@ -73,6 +73,7 @@ const CourtsList = ({
       refreshControl={refreshControl}
       scrollEventThrottle={scrollEventThrottle}
       initialNumToRender={CountInt.count20}
+      keyboardShouldPersistTaps="handled"
       ListEmptyComponent={
         <View>
           {!loading && (

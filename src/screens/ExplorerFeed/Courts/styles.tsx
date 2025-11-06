@@ -14,6 +14,7 @@ import {
 } from '@constants/common';
 import { rh } from '@utils/commonUtils';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
+import { isiOS } from '@constants/platform';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -93,6 +94,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginLeft: Spacing.small4,
     },
     dropdownContainer: {
-      height: Height.height180,
+      height: isiOS ? Height.height180 : Height.height190,
     },
   });

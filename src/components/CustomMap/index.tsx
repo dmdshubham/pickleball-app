@@ -99,7 +99,6 @@ const CustomMap = ({
   const { followUser } = useFollowUser();
   const { theme } = useTheme();
   const [isMaxZoom, setIsMaxZoom] = useState(false);
-
   // Create local ref as backup if mapRef prop is not provided
   const localMapRef = useRef<any>(null);
   const activeMapRef = mapRef || localMapRef;
@@ -413,14 +412,16 @@ const CustomMap = ({
     if (!marker) {
       return null;
     }
-
     return (
       <Marker
+        key={`place-marker-${marker?.latitude}-${marker?.longitude}`}
         coordinate={{
           latitude: marker?.latitude || marker?.lat,
           longitude: marker?.longitude || marker?.lng,
         }}
         tracksViewChanges={isAndroid ? false : true}
+        stopPropagation={true}
+        cluster={false}
         anchor={{ x: 0.5, y: 1.0 }}>
         <PlaceMarker />
       </Marker>
