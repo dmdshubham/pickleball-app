@@ -86,7 +86,7 @@ const GameFeed = () => {
     moment().utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
   );
   const [refreshKey, setRefreshKey] = useState(0);
-
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const {
     data,
     getNearByGame,
@@ -336,23 +336,25 @@ const GameFeed = () => {
 
   const listViewContent = () => (
     <View style={styles.listView}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={openMySchedule} style={styles.headerView}>
-          <Text
-            content="Labels.homeFeed.MySchedule"
-            style={styles.headingText}
-          />
-          <ArrowRight fill={theme.colors.primary} />
-        </TouchableOpacity>
-        <TouchableOpacity onPress={createGame}>
-          <Text
-            content={'Labels.homeFeed.AddGame'}
-            style={[styles.headingText, { color: theme.colors.primary }]}
-          />
-        </TouchableOpacity>
-      </View>
+      {!isDropdownOpen && (
+        <View style={styles.header}>
+          <TouchableOpacity onPress={openMySchedule} style={styles.headerView}>
+            <Text
+              content="Labels.homeFeed.MySchedule"
+              style={styles.headingText}
+            />
+            <ArrowRight fill={theme.colors.primary} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={createGame}>
+            <Text
+              content={'Labels.homeFeed.AddGame'}
+              style={[styles.headingText, { color: theme.colors.primary }]}
+            />
+          </TouchableOpacity>
+        </View>
+      )}
       <FlatList
-        contentContainerStyle={[globalStyles.marginTop16, styles.gameListStyle]}
+        contentContainerStyle={[styles.gameListStyle]}
         style={styles.marginBottom200}
         data={memoizedData}
         renderItem={renderGame}
@@ -369,6 +371,7 @@ const GameFeed = () => {
         }
         updateCellsBatchingPeriod={Timeout.timeout50}
         initialNumToRender={CountInt.count10}
+        keyboardShouldPersistTaps="handled"
       />
     </View>
   );
@@ -403,12 +406,14 @@ const GameFeed = () => {
         placeholder={'Labels.exploreScreen.SearchGames'}
         setSearchText={setSearchText}
         setIsLocationSelected={setIsLocationSelected}
+        setIsDropdownOpen={setIsDropdownOpen}
       />
       <ActivityIndicatorComponent
         withFullScreenOverlay={true}
         visible={requestLoadMore ? false : loading}
         withModal={true}
       />
+      {isDropdownOpen && <View style={styles.dropdownContainer} />}
 
       {!location?.latitude && !isLocationFetching && !hasPermission ? (
         <View style={styles.accessLocationContainer}>

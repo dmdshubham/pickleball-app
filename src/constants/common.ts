@@ -530,6 +530,7 @@ export enum Height {
   height120 = 120,
   height132 = 132,
   height150 = 150,
+  height160 = 160,
   height170 = 170,
   height180 = 180,
   height185 = 185,

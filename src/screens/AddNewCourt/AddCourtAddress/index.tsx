@@ -1,4 +1,10 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
+import React, {
+  useRef,
+  useState,
+  useEffect,
+  useCallback,
+  useMemo,
+} from 'react';
 import { View, Pressable, Keyboard } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import CustomMap from '@components/CustomMap';
@@ -101,7 +107,7 @@ const AddCourtAddress = ({
     }
   }, [selectedLocation]);
 
-  const getEffectiveMarkerPosition = () => {
+  const effectiveMarkerPosition = useMemo(() => {
     if (markerPosition) {
       return markerPosition;
     }
@@ -112,7 +118,7 @@ const AddCourtAddress = ({
       };
     }
     return null;
-  };
+  }, [markerPosition, selectedLocation]);
 
   const fetchLocation = useCallback(async () => {
     try {
@@ -215,7 +221,7 @@ const AddCourtAddress = ({
             ref={customMapViewRef}
             radius={MapRadius}
             location={location}
-            marker={getEffectiveMarkerPosition()}
+            marker={effectiveMarkerPosition}
             showBottomSheet={true}
             handleLongPress={handleLongPress}
             handlePlusRedirect={handlePlusRedirect}

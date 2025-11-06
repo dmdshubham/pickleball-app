@@ -29,7 +29,7 @@ import {
   windowWidth,
   zIndex,
 } from '../constants/common';
-import { isAndroid } from '../constants/platform';
+import { isAndroid, isiOS } from '../constants/platform';
 import { DarkTheme, LightTheme } from './theme/theme';
 import { Overflow } from '@enums/ENUM';
 import { calculateAdHeight } from '@utils/commonUtils';
@@ -160,7 +160,7 @@ const globalStyles = StyleSheet.create({
     marginTop: Spacing.medium4,
   },
   dropdownContainer: {
-    height: Height.height190,
+    height: isiOS ? Height.height190 : Height.height200,
   },
   marginTop24: {
     marginTop: Spacing.large3,

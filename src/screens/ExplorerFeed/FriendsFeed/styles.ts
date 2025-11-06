@@ -12,6 +12,7 @@ import {
   Height,
 } from '@constants/common';
 import { LightTheme, DarkTheme } from '@styles/theme/theme';
+import { isiOS } from '@constants/platform';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -20,7 +21,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flex: Dimension.xxxxSmall2,
     },
     dropdownContainer:{
-      height: Height.height150
+      height: isiOS ? Height.height150 : Height.height160
     },
     listView: {
       height: Percentages.hundred,
