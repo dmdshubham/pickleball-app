@@ -320,7 +320,9 @@ const SetStatus = ({ route }: SetStatusProps) => {
                 links={[
                   {
                     text: getCurrentStatus(),
-                    style: { fontWeight: FontWeight.semiBold },
+                    style: {
+                      fontFamily: Fonts.workSansSemiBold,
+                    },
                   },
                 ]}
               />
