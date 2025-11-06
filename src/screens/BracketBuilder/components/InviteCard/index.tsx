@@ -7,6 +7,7 @@ import {
   CountInt,
   Fonts,
   FontSizes,
+  Opacity,
   Percentages,
   ResizeMode,
   Spacing,
@@ -39,6 +40,7 @@ const BracketsInviteCard = ({
   onPressInviteCard,
   ratingRange,
   isPrivet,
+  inviteAcceptLoading
 }: InviteGameCardProps) => {
   const { theme } = useTheme();
   const styles = createInviteStyles(theme);
@@ -138,11 +140,14 @@ const BracketsInviteCard = ({
             width={Percentages.percent45}
           />
           <Button
+            activeOpacity={Opacity.opacity5}
             onPress={() => acceptInvitedGame()}
             role={ButtonRole.primary}
             title={'Buttons.ACCEPT'}
             width={Percentages.percent45}
             titleStyle={inviteCardStyles.accecptButtonTitleStyle}
+            loading={inviteAcceptLoading}
+            showLoadingIndicator
           />
         </View>
       </View>

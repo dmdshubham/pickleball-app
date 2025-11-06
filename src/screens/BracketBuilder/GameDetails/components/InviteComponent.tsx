@@ -19,6 +19,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface PublicInviteComponentProps {
   onPressAccept: () => void;
+  acceptInviteLoading?: boolean;
 }
 
 const InvitationRequestComponent = ({
@@ -61,6 +62,7 @@ const InvitationRequestComponent = ({
 };
 const PublicInviteComponent = ({
   onPressAccept,
+  acceptInviteLoading,
 }: PublicInviteComponentProps) => {
   const { theme } = useTheme();
   const GameInfoStyles = createGameInfoStyles(theme);
@@ -74,7 +76,9 @@ const PublicInviteComponent = ({
         content="Labels.brackets.wantToPlayPublicGame"
       />
       <Button
-        sideImageComponent={<CheckYellow color={Color.white} />}
+        sideImageComponent={
+          acceptInviteLoading ? null : <CheckYellow color={Color.white} />
+        }
         titleStyle={GameInfoStyles.inviteButtonTextStyle}
         color={Color.white}
         title="Buttons.I_WANT_TO_PLAY"
@@ -82,6 +86,8 @@ const PublicInviteComponent = ({
         onPress={onPressAccept}
         activeOpacity={Opacity.opacity8}
         style={styles.wantToPlayButton}
+        showLoadingIndicator
+        loading={acceptInviteLoading}
       />
     </View>
   );

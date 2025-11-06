@@ -627,6 +627,7 @@ const GameDetails = () => {
           onPressAccept={() =>
             _handleUpdateRequestStatus(GameRequestStatus.accepted)
           }
+          acceptInviteLoading={isLoading}
         />
       );
     }

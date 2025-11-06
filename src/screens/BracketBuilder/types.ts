@@ -76,6 +76,7 @@ export interface InviteGameCardProps {
   ratingRange: string;
   formatIcon: ReactNode;
   isPrivet: boolean;
+  inviteAcceptLoading?: boolean
 }
 
 export interface AbsoluteOptionsProps {

@@ -192,6 +192,7 @@ const KotcDuprMatches = ({
   const [originalPlayerList, setOriginalPlayerList] = useState<
     RemovePlayerInfoProps[]
   >([]);
+  const [isNavigating, setIsNavigating] = useState<boolean>(false);
   const flatListRef = useRef<FlatList>(null);
   const flatListContainerRef = useRef<View>(null);
   const nestableScrollRef = useRef<any>(null);
@@ -464,6 +465,8 @@ const KotcDuprMatches = ({
             item?.playersIds.includes(userData?.uuid) &&
             !isGameComplete
           ) {
+            if (isNavigating) return; // prevent double press
+            setIsNavigating(true);
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
               pickupGameDetails: pickupGameInfo,
@@ -473,7 +476,10 @@ const KotcDuprMatches = ({
                 CountInt.count1,
               gameType: gameType,
             });
+            setTimeout(() => setIsNavigating(false), Timeout.timeout1Sec);
           } else if (isOrganizer) {
+            if (isNavigating) return; // prevent double press
+            setIsNavigating(true);
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
               pickupGameDetails: pickupGameInfo,
@@ -483,6 +489,7 @@ const KotcDuprMatches = ({
                 CountInt.count1,
               gameType: gameType,
             });
+            setTimeout(() => setIsNavigating(false), Timeout.timeout1Sec);
           } else {
             ShowGlobalToast(
               warningMessage,
