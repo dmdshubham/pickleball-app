@@ -51,7 +51,7 @@ const handleRequest = async (
     if (requestMethod(request) === RequestMethodsEnum.GET) {
       response = await request(url, config);
     } else if (requestMethod(request) === RequestMethodsEnum.DELETE) {
-      response = await request(url, config);
+      response = await request(url, { data, headers });
     } else {
       response = await request(url, data, config);
     }

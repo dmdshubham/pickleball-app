@@ -2,6 +2,7 @@ import {
   Alignment,
   BorderRadius,
   Color,
+  CountInt,
   Dimension,
   FlexDirection,
   Fonts,
@@ -9,6 +10,7 @@ import {
   FontWeight,
   Height,
   Percentages,
+  Position,
   Spacing,
   Thickness,
 } from '@constants/common';
@@ -148,5 +150,37 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium1,
       color: theme.colors.primary,
+    },
+    locationBottomSheet: {
+      height: Percentages.percent92,
+      paddingHorizontal: Spacing.xxSmall,
+    },
+    listHeaderContainerStyle: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      paddingVertical: Spacing.large3,
+      paddingHorizontal: Spacing.medium4,
+      backgroundColor: theme.colors.cardLocationBg,
+      marginBottom: Spacing.small2,
+      borderTopLeftRadius: BorderRadius.large2,
+      borderTopRightRadius: BorderRadius.large2,
+    },
+    flexFull: {
+      flex: Dimension.xxxxSmall2,
+    },
+    width90: {
+      width: Percentages.percent90,
+    },
+    popupHeaderCrossIcon: {
+      padding: Spacing.small2,
+    },
+    groupMembersLoaderContainer: {
+      flex: Dimension.xxxxSmall2,
+      position: Position.absolute,
+      top: Percentages.percent40,
+      left: Spacing.small2,
+      right: Spacing.small2,
+      zIndex: CountInt.count1,
     },
   });

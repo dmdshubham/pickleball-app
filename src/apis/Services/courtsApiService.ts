@@ -26,6 +26,7 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
   const limit = Length.length20;
 
   const queryParams = [
+    params?.q ? `q=${params.q}` : '',
     params?.lat ? `centre_at_lat=${params.lat}` : '',
     params?.long ? `centre_at_long=${params.long}` : '',
     radius ? `radius_in_meters=${calculateRadiusInMeter(radius)}` : '',

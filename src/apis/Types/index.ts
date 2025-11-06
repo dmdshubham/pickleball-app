@@ -42,16 +42,22 @@ export interface GameSettingParams {
 }
 
 export interface SearchLocationParamsProps {
-  filter_by: string;
-  county: string;
-  lat: number;
-  long: number;
+  filter_by?: string;
+  county?: string;
+  lat?: number | null;
+  long?: number | null;
   radius?: number;
-  city: string;
-  page: number;
+  city?: string;
+  page?: number;
   amenities?: string[];
   surface_features?: string[];
   netlines?: string[];
+  q?: string;
+  fav?: string[];
+  club_or_court?: string;
+  access_types?: string;
+  court_count_ranges?: string;
+  court_type_ids?: string;
 }
 
 export interface CourtFiltersProps {
@@ -147,6 +153,7 @@ export interface ScheduleListParams {
   page: number;
   limit: number;
   view?: number;
+  date?: string;
 }
 export interface InvitedListParams {
   page: number;

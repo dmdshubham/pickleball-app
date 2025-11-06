@@ -48,6 +48,7 @@ import { useAuth } from '@redux/hooks/useAuth';
 import { areArraysEqual } from '@utils/commonUtils';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const PAGE_LIMIT = CountInt.count60;
 const InvitePhone: React.FC<InviteProps> = ({
@@ -56,7 +57,6 @@ const InvitePhone: React.FC<InviteProps> = ({
   gameDayId,
   tierId,
   handleContinue,
-  handleSkip,
   data,
   isChanged,
   setIsChanged,
@@ -86,23 +86,12 @@ const InvitePhone: React.FC<InviteProps> = ({
 
   const {
     invitedList,
-    loadInvited,
     inviteManually,
     isLoading: loadingInviteManually,
   } = getGetInvitedList();
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
   useEffect(() => {
     checkAndRequestPermission();
-    const params = {
-      page: CountInt.count1,
-      limit: PAGE_LIMIT,
-      id: tierId,
-      gameId: gameId,
-    };
-    loadInvited(params);
-  }, []);
-
-  useEffect(() => {
     fetchCountryCodeList();
   }, []);
 
@@ -390,6 +379,7 @@ const InvitePhone: React.FC<InviteProps> = ({
 
     inviteManually(params, () => {
       setAlertModal(true);
+      setIsDisabled(true);
     });
     setSearchText('');
   };
@@ -481,7 +471,7 @@ const InvitePhone: React.FC<InviteProps> = ({
               titleStyle={styles.textColor}
             />
             <TouchableOpacity
-              onPress={() => handleSkip()}
+              onPress={() => handleContinue()}
               style={[
                 globalStyles.marginTop8,
                 { alignSelf: Alignment.center },

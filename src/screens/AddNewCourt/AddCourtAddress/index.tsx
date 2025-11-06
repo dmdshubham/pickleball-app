@@ -1,4 +1,10 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
+import React, {
+  useRef,
+  useState,
+  useEffect,
+  useCallback,
+  useMemo,
+} from 'react';
 import { View, Pressable, Keyboard } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import CustomMap from '@components/CustomMap';
@@ -29,6 +35,7 @@ import { ClearButtonMode } from '@enums/ENUM';
 import { LongPressEvent } from 'react-native-maps';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import Text from '@components/Text';
 
 const NEW_LOCATION_LAT_DELTA = 0.0052;
 const NEW_LOCATION_LONG_DELTA = 0.0071;
@@ -91,10 +98,16 @@ const AddCourtAddress = ({
         latitude: selectedLocation?.latitude,
         longitude: selectedLocation?.longitude,
       });
+      setLocation({
+        latitude: selectedLocation?.latitude,
+        longitude: selectedLocation?.longitude,
+        latitudeDelta: NEW_LOCATION_LAT_DELTA,
+        longitudeDelta: NEW_LOCATION_LONG_DELTA,
+      });
     }
   }, [selectedLocation]);
 
-  const getEffectiveMarkerPosition = () => {
+  const effectiveMarkerPosition = useMemo(() => {
     if (markerPosition) {
       return markerPosition;
     }
@@ -105,7 +118,7 @@ const AddCourtAddress = ({
       };
     }
     return null;
-  };
+  }, [markerPosition, selectedLocation]);
 
   const fetchLocation = useCallback(async () => {
     try {
@@ -156,6 +169,7 @@ const AddCourtAddress = ({
           fetchDetails={true}
           disableScroll={true}
           textInputProps={{
+            allowFontScaling: false,
             placeholderTextColor: Color.dimGray,
             value: inputText,
             onChangeText: text => {
@@ -178,10 +192,19 @@ const AddCourtAddress = ({
               <Search color={theme.colors.primary} />
             )
           }
+          renderRow={rowData => (
+            <Text
+              style={autosuggestStyle.description}
+              content={rowData.description}
+            />
+          )}
           styles={{
             textInputContainer: [
               autosuggestStyle.textInputContainer,
-              isFocused && { borderColor: theme.colors.focusBorderColor },
+
+              isFocused && {
+                borderColor: theme.colors.focusBorderColor,
+              },
             ],
             textInput: autosuggestStyle.textInput,
             listView: autosuggestStyle.listView,
@@ -198,12 +221,14 @@ const AddCourtAddress = ({
             ref={customMapViewRef}
             radius={MapRadius}
             location={location}
-            marker={getEffectiveMarkerPosition()}
+            marker={effectiveMarkerPosition}
             showBottomSheet={true}
             handleLongPress={handleLongPress}
             handlePlusRedirect={handlePlusRedirect}
             isCurrentLocationMarker={false}
             isPlusButton={true}
+            setLocation={setLocation}
+            handleLocationSelect={handleLocationSelect}
           />
         ) : (
           <LocationDeniedView

@@ -14,6 +14,7 @@ import {
 } from '@constants/common';
 import { LightTheme } from '@styles/theme/light';
 import { DarkTheme } from '@styles/theme/dark';
+import { getDropdownHeight } from '@apis/Utils/utils';
 
 export const styles = StyleSheet.create({
   container: {
@@ -81,6 +82,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) => Sty
     marginBottom:Spacing.xxSmall,
     backgroundColor: Color.transparent,
     color: theme.colors.text,
+    allowFontScaling: false,
   },
   listView: {
     backgroundColor: theme.colors.background,
@@ -90,6 +92,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) => Sty
     borderWidth: BorderWidth.small1,
     borderColor: theme.colors.border,
     color: theme.colors.text,
+    overflow: 'hidden',
+    maxHeight: getDropdownHeight(),
   },
   description: {
     fontSize: FontSizes.fontMedium1,

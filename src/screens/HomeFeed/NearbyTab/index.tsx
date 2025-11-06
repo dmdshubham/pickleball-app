@@ -60,6 +60,7 @@ import * as screen from '@constants/screens';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { PaddleTwo } from '@assets/images';
 
 const NearbyTab = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -76,7 +77,7 @@ const NearbyTab = () => {
 
   useFetchLocation({ setLocation });
   const isGuestLogin = isGuestUser();
-  const isGuestTokenLogin = isGuestTokenUser();
+  const isGuestTokenLogin = isGuestTokenUser(); 
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
   const { getPickupUpcomingGameData, loading } = useUpcomingGame();
 
@@ -345,7 +346,7 @@ const NearbyTab = () => {
             imageUrl={userData?.profile_image}
             handleChatPress={_handleChatPress}
           />
-          <FreeGameView />
+          <FreeGameView icon={PaddleTwo}/>
           <GameList />
           <View style={globalStyles.marginTop16} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />

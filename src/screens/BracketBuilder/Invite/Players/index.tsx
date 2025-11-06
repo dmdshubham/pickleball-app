@@ -21,7 +21,6 @@ import PaginationFooter from '@components/PaginationFooter';
 import { Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
-import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { createPlayerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import { t } from 'i18next';
@@ -34,6 +33,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import {
   areArraysEqual,
   fixUserDuprRating,
+  getFullName,
   getUserAddress,
   rh,
 } from '@utils/commonUtils';
@@ -65,10 +65,8 @@ const InvitePlayers: React.FC<InviteProps> = ({
   isChanged,
   setIsChanged,
   handleContinue,
-  handleSkip,
 }) => {
   const isFocused = useIsFocused();
-  const { getPickupGameData } = useGetPickupGameDetails();
   const dispatch = useDispatch();
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
   const [invitedFriendData, setInvitedFriendData] = useState({});
@@ -82,11 +80,6 @@ const InvitePlayers: React.FC<InviteProps> = ({
   const friendListStyles = createStyles(theme);
   const [selectedPlayers, setSelectedPlayers] = useState<string[]>([]);
   const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
-  useEffect(() => {
-    if (gameId) {
-      getPickupGameData(gameId);
-    }
-  }, [gameId]);
   const { gameInviteData, pickupGameInviteFriends } = useGameInvite();
   const { data: inviteMembersData, loading: inviteMembersLoading } =
     useSelector((state: RootState) => state.reducer.inviteMembersSlice);
@@ -306,9 +299,9 @@ const InvitePlayers: React.FC<InviteProps> = ({
     return (
       <PickleballUser
         profileUrl={profileUrl}
-        name={item?.first_name + ' ' + item?.last_name}
+        name={getFullName(item)}
         phone={item?.phone}
-        city={getUserAddress(item)}
+        address={getUserAddress(item)}
         ratingDoubles={fixUserDuprRating(item?.rating_doubles)}
         ratingSingles={fixUserDuprRating(item?.rating_singles)}
         ratingSkinnySingles={fixUserDuprRating(item?.rating_skinny_singles)}
@@ -409,12 +402,14 @@ const InvitePlayers: React.FC<InviteProps> = ({
           title={isDisabled ? Buttons.CONTINUE : Buttons.SAVE}
           style={[{ height: rh(Spacing.large2) }]}
           role={ButtonRole.primary}
-          onPress={() => (isDisabled ? handleContinue() : saveInvitePlayer())}
+          onPress={() => {
+            isDisabled ? handleContinue() : saveInvitePlayer();
+          }}
           titleStyle={friendListStyles.textColor}
         />
 
         <TouchableOpacity
-          onPress={() => handleSkip()}
+          onPress={() => handleContinue()}
           style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
           <Text
             content={'Labels.contacts.skip'}

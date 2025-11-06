@@ -6,6 +6,7 @@ import {
   Durations,
   Height,
   IconSize,
+  Length,
   Percentages,
   Timeout,
   ToastEnumType,
@@ -24,6 +25,7 @@ import ListViewIcon from '@assets/images/listView';
 import { LocationFilterProps } from './types';
 import { debounce } from 'lodash';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import Text from '@components/Text';
 
 const CustomSearch = ({
   handleLocationSelect,
@@ -37,20 +39,41 @@ const CustomSearch = ({
   placeholder = 'Placeholders.SEARCH_LOOKING_TO_PLAY',
   onClearSearch,
   handleLocationClear,
+  setIsDropdownOpen,
 }: LocationFilterProps) => {
   const googlePlacesRef = useRef(null);
   const [inputText, setInputText] = useState('');
   const [location, setLocation] = useState(null);
   const [isFocused, setIsFocused] = useState(false);
+  const [hasSuggestions, setHasSuggestions] = useState(false);
 
   // Flag to track if text has actually changed
   const previousTextRef = useRef('');
   const isTextChangedRef = useRef(false);
+  const emptyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useFetchLocation({ setLocation });
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
+
+  useEffect(() => {
+    if (emptyTimeoutRef.current) {
+      clearTimeout(emptyTimeoutRef.current);
+      emptyTimeoutRef.current = null;
+    }
+    if (inputText.length > Length.length0 && !hasSuggestions && isFocused) {
+      emptyTimeoutRef.current = setTimeout(() => {
+        setIsDropdownOpen && setIsDropdownOpen(false);
+      }, Timeout.timeout2Sec);
+    }
+    return () => {
+      if (emptyTimeoutRef.current) {
+        clearTimeout(emptyTimeoutRef.current);
+        emptyTimeoutRef.current = null;
+      }
+    };
+  }, [inputText, hasSuggestions, isFocused, setIsDropdownOpen]);
 
   const handleFilter = () => {
     toggleFilter(!isFilterOpen);
@@ -74,9 +97,11 @@ const CustomSearch = ({
     previousTextRef.current = '';
     isTextChangedRef.current = true;
     setInputText('');
+    setHasSuggestions(false);
     setSearchText && setSearchText('');
     setIsLocationSelected(false);
     googlePlacesRef.current?.setAddressText('');
+    setIsDropdownOpen && setIsDropdownOpen(false);
     if (location?.latitude && location?.longitude) {
       const currentLocation = {
         geometry: {
@@ -92,16 +117,29 @@ const CustomSearch = ({
     isTextChangedRef.current = false;
   };
   const renderHeaderSearch = () => {
+    const EmptyComponent = () => {
+      // Mark that we have no suggestions
+      if (hasSuggestions) {
+        setHasSuggestions(false);
+      }
+      return null;
+    };
+
     const googlePlacesAutocomplete = (
       <GooglePlacesAutocomplete
         ref={googlePlacesRef}
         placeholder={t(placeholder)}
+        listEmptyComponent={<EmptyComponent />}
+        onNotFound={() => {
+          setIsDropdownOpen && setIsDropdownOpen(false);
+        }}
         onPress={(data, details = null) => {
           if (details) {
             setIsLocationSelected(true);
             previousTextRef.current = '';
             isTextChangedRef.current = true; // Allow location change to clear search
             setInputText('');
+            setIsDropdownOpen && setIsDropdownOpen(false);
             handleLocationSelect(details);
             if (setSearchText) {
               setSearchText('');
@@ -110,6 +148,7 @@ const CustomSearch = ({
           }
         }}
         onFail={error => {
+          setIsDropdownOpen && setIsDropdownOpen(false);
           ShowGlobalToast(
             error,
             ToastEnumType.error,
@@ -123,6 +162,14 @@ const CustomSearch = ({
         }}
         fetchDetails={true}
         disableScroll={true}
+        renderRow={rowData => {
+          if (!hasSuggestions) {
+            setHasSuggestions(true);
+          }
+          return (
+            <Text style={styles.description} content={rowData.description} />
+          );
+        }}
         textInputProps={{
           placeholderTextColor: Color.dimGray,
           allowFontScaling: false,
@@ -132,13 +179,23 @@ const CustomSearch = ({
               previousTextRef.current = text;
               isTextChangedRef.current = true;
               setInputText(text);
+              setHasSuggestions(false);
               debouncedSearchUpdate(text);
               handleLocationClear && handleLocationClear();
+              setIsDropdownOpen && setIsDropdownOpen(text.length > 0);
             }
           },
           clearButtonMode: ClearButtonMode.never,
-          onFocus: () => setIsFocused(true),
-          onBlur: () => setIsFocused(false),
+          onFocus: () => {
+            setIsFocused(true);
+            if (inputText.length > Length.length0) {
+              setIsDropdownOpen && setIsDropdownOpen(true);
+            }
+          },
+          onBlur: () => {
+            setIsFocused(false);
+            setIsDropdownOpen && setIsDropdownOpen(false);
+          },
         }}
         renderLeftButton={() => (
           <Pressable style={styles.marginRight10} onPress={handleClear}>

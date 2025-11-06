@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import { createStyles } from './styles';
 import { Labels } from '@constants/labels';
@@ -15,21 +15,80 @@ import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import PrivetGameIcon from '@assets/images/privetGameIcon';
 import Text from '@components/Text';
-import { CountInt } from '@constants/common';
+import { CountInt, DateFormat } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import { getTimeWithCurrentTimeZone } from '@utils/commonUtils';
+import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
+import moment from 'moment';
 
-const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
-  const date = getTimeWithCurrentTimeZone(item?.start_time, 'D');
-  const day = getTimeWithCurrentTimeZone(item?.start_time, 'ddd');
-  const time = getTimeWithCurrentTimeZone(item?.start_time, 'h:mm A');
-
+const ScheduleCard: React.FC<Game & { onPress?: () => void }> = item => {
   const organizer = `${item?.organizer_first_name} ${item?.organizer_last_name}`;
   const isGuestLogin = isGuestUser();
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const { lookupTimezone } = useLookupTimezones();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
+  );
+
+  const convertUTCtoTimezoneForDetails = (
+    timezone: any,
+    time: string,
+    format: string = DateFormat.DDD_MMM_D,
+    isShowAbbr: boolean = false,
+  ) => {
+    const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
+    const formatted = isShowAbbr
+      ? `${localTime.format(format)} ${localTime.zoneAbbr()}`
+      : `${localTime.format(format)}`;
+    return formatted;
+  };
+  const convertDateTimezone = (
+    timezoneId: number,
+    time: string,
+    format: string = DateFormat.ddd_MM_D_h_mmA_z,
+    isShowAbbr: boolean = false,
+  ) => {
+    if (timezoneId == CountInt.count0) {
+      const formatTime = getTimeWithCurrentTimeZone(time, format);
+      return formatTime;
+    }
+    const timezone = Array.isArray(lookupTimezone)
+      ? lookupTimezone?.find(tz => tz.id == timezoneId)
+      : null;
+
+    if (!timezone) {
+      const formatTime = getTimeWithCurrentTimeZone(time, format);
+      return formatTime;
+    }
+    const formatedTime = convertUTCtoTimezoneForDetails(
+      timezone,
+      time,
+      format,
+      isShowAbbr,
+    );
+
+    return formatedTime;
+  };
+  const date = convertDateTimezone(
+    item?.timezone_id ?? CountInt.count0,
+    item?.start_time,
+    DateFormat.D,
+  );
+  const day = convertDateTimezone(
+    item?.timezone_id ?? CountInt.count0,
+    item?.start_time,
+    DateFormat.ddd,
+  );
+  const time = convertDateTimezone(
+    item?.timezone_id ?? CountInt.count0,
+    item?.start_time,
+    DateFormat.H_MM_A,
+  );
+  const timeAbbr = convertDateTimezone(
+    item?.timezone_id ?? CountInt.count0,
+    item?.start_time,
+    DateFormat.Z,
   );
   const isUserOrganizer = (organizerUuid: string) => {
     return !isGuestLogin && userData?.uuid === organizerUuid;
@@ -58,8 +117,41 @@ const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
     }
   };
 
+  const isTodayGame = useMemo(() => {
+    if (!item?.start_time) {
+      return false;
+    }
+
+    // find timezone if exists
+    const timezone =
+      Array.isArray(lookupTimezone) &&
+      lookupTimezone.find(tz => tz.id === item?.timezone_id);
+
+    // fallback to device timezone
+    const tz = timezone?.iana_tz_identifier || moment.tz.guess();
+
+    // convert both dates into same timezone
+    const gameDate = convertDateTimezone(
+      item?.timezone_id ?? CountInt.count0,
+      item?.start_time,
+      DateFormat.YYYY_MM_DD,
+    );
+    const todayDate = moment().tz(tz).format(DateFormat.YYYY_MM_DD);
+
+    return gameDate === todayDate;
+  }, [item?.start_time, item?.timezone_id, lookupTimezone]);
+
   return (
-    <TouchableOpacity style={styles.card} onPress={handleGoGameDetails}>
+    <TouchableOpacity
+      style={[
+        styles.card,
+        {
+          backgroundColor: isTodayGame
+            ? theme.colors.shadowCard
+            : theme.colors.safeAreaViewBackground,
+        },
+      ]}
+      onPress={handleGoGameDetails}>
       <View style={styles.rowBetween}>
         <View style={styles.leftColumn}>
           <Text
@@ -102,14 +194,19 @@ const ScheduleCard: React.FC<Game & { onPress: () => void }> = item => {
       </View>
 
       <View style={styles.detailsRow}>
-        <View style={styles.timeColumn}>
+        <View style={styles.leftColumn}>
           <Text
-            content={time}
             style={styles.time}
-            numberOfLines={CountInt.count2}
+            content={time}
+            numberOfLines={CountInt.count1}
+          />
+          <Text
+            style={styles.time}
+            content={timeAbbr}
+            numberOfLines={CountInt.count1}
           />
         </View>
-        <View style={styles.organizerColumn}>
+        <View style={styles.middleColumn}>
           <Text
             content={organizer}
             style={styles.organizer}

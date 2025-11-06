@@ -1,17 +1,14 @@
 import { View } from 'react-native';
 import { styles } from './styles';
-import {
-  FavouriteSelected,
-  LocBlack,
-  RadioSelected,
-  RadioUnseleted,
-} from '@assets/images';
+import { FavouriteSelected, LocBlack } from '@assets/images';
 import Text from '@components/Text';
 import { Color, CountInt, Fonts, FontSizes, Spacing } from '@constants/common';
 import { ListItemProps } from '../Types/types';
 import Card from '@components/Card';
 import TouchableOpacity from '@components/Touchable';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import UnSelectedCheckBox from '@assets/images/unselectedCheckBox';
+import { CheckboxIcon } from '@assets/images/checkbox';
 
 const ListItem = ({
   item,
@@ -61,12 +58,9 @@ const ListItem = ({
           {selectedCourts?.some(
             court => court?.location_id === item?.location_id,
           ) ? (
-            <RadioSelected
-              strokColor={theme.dark ? Color.black : Color.white}
-              fillColor={theme.colors.primary}
-            />
+            <CheckboxIcon />
           ) : (
-            <RadioUnseleted fillColor={Color.lightGrey} />
+            <UnSelectedCheckBox />
           )}
         </View>
       </Card>

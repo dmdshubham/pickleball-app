@@ -5,13 +5,7 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import {
-  View,
-  SectionList,
-  ActivityIndicator,
-  NativeSyntheticEvent,
-  NativeScrollEvent,
-} from 'react-native';
+import { View, SectionList, ActivityIndicator } from 'react-native';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
 import { createStyles as createStylesEvents } from '@screens/EventsTourney/styles';
@@ -26,11 +20,12 @@ import {
   LoaderSize,
   PointValue,
   Timeout,
+  UnitOfTime,
 } from '@constants/common';
 import NoDataComponent from '@components/NoDataComponent';
 import Text from '@components/Text';
 import { Game, Section } from './Types';
-import { useFocusEffect, useIsFocused } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 import CenterActionButtons from '@screens/CenterActionButtons';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
@@ -45,8 +40,10 @@ import RefreshIcon from '@assets/images/refreshIcon';
 import TouchableOpacity from '@components/Touchable';
 import SignUpModal from '@components/SignUpModal';
 import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
+import AnimatedToggleSwitch, {
+  AnimatedToggleOptionProps,
+} from '@components/AnimatedSegmentView';
 
-const SCROLL_THRESHOLD = CountInt.count100;
 const PAGE_LIMIT = CountInt.count5;
 const SCROLL_LIMIT = CountInt.count100;
 const MAX_SCROLL_LIMIT = CountInt.count100;
@@ -55,16 +52,20 @@ const SCROLL_EVENT_THROTTLE = CountInt.count16;
 const COUNT_ZERO = CountInt.count0;
 const COUNT_ONE = CountInt.count1;
 const COUNT_TWO = CountInt.count2;
-const MINUS_ONE = CountInt.countMinus1;
 const SECTION_HEADER_HEIGHT = CountInt.count48;
+const ANIMATED_TABS_OPTIONS: AnimatedToggleOptionProps[] = [
+  { id: 'active', title: 'Active' },
+  { id: 'past', title: 'Past' },
+];
 
 const MyScheduleScreen = () => {
   const {
-    data,
-    pageDown,
-    pageUp,
-    onEndReachedEnd,
-    onEndReachedTop,
+    activeData,
+    pastData,
+    pageActive,
+    pagePast,
+    onEndReachedActive,
+    onEndReachedPast,
     loading,
     loadSchedule,
     clearScheduleData,
@@ -72,52 +73,29 @@ const MyScheduleScreen = () => {
   } = useSchedule();
 
   const listRef = useRef<SectionList>(null);
-  const scrollOffsetY = useRef(COUNT_ZERO);
   const dispatch = useDispatch<AppDispatch>();
   const { showActionSheet } = useSelector(
     (state: RootState) => state.reducer.bottomTabActions,
   );
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
-  const hasScrolled = useRef(false);
-  const isDetailsOpen = useRef(false);
-  const isMounted = useRef(false);
-  const today = new Date();
-  const isFocused = useIsFocused();
+  const [selected, setSelected] = useState<string | number>('active');
   const isGuestLogin = isGuestUser();
   const isGuestTokenLogin = isGuestTokenUser();
-
+  const [dateForm, setDateForm] = useState(
+    moment().utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+  );
   const { theme } = useTheme();
   const styles = createStyles(theme);
   const EventTourneyStyles = createStylesEvents(theme);
   const [headerHeight, setHeaderHeight] = useState(COUNT_ZERO);
 
-  const [hasScrolledState, setHasScrolledState] = useState(false);
-
-  // Whenever you set hasScrolled.current, also update state:
-  const updateHasScrolled = (value: boolean) => {
-    hasScrolled.current = value;
-    setHasScrolledState(value);
-  };
-
   useFocusEffect(
     useCallback(() => {
-      isMounted.current = true;
-      if (isDetailsOpen.current) {
-        isDetailsOpen.current = false;
-      }
-      if (hasScrolled.current) {
-        updateHasScrolled(false);
-      }
-      if (!isDetailsOpen.current && !hasScrolled.current) {
-        loadMore();
-      }
+      setSelected('active');
+      loadMore();
       return () => {
-        isMounted.current = false;
-        if (hasScrolled.current && !isDetailsOpen.current) {
-          clearScheduleData();
-          updateHasScrolled(false);
-          setHeaderHeight(COUNT_ZERO);
-        }
+        clearScheduleData();
+        setHeaderHeight(COUNT_ZERO);
       };
     }, []),
   );
@@ -131,36 +109,18 @@ const MyScheduleScreen = () => {
       return;
     }
     loadSchedule({
-      page: view === COUNT_TWO ? pageDown : pageUp,
+      page: view === COUNT_TWO ? pageActive : pagePast,
       limit: PAGE_LIMIT,
       view: view,
+      date: moment(dateForm)
+        .startOf(UnitOfTime.day)
+        .utc()
+        .format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
     });
   };
 
-  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const offsetY = event.nativeEvent.contentOffset.y;
-
-    const prevOffset = scrollOffsetY.current;
-    const direction = offsetY > prevOffset ? 'down' : 'up';
-    scrollOffsetY.current = offsetY;
-
-    if (
-      loading ||
-      onEndReachedTop ||
-      data?.length === COUNT_ZERO ||
-      !hasScrolled.current
-    ) {
-      return;
-    }
-
-    if (direction === 'up' && offsetY < SCROLL_THRESHOLD) {
-      loadMore(COUNT_ONE);
-    }
-  };
-
   const showLoaderToLoad = () => {
-    const isDisabled = !hasScrolledState || loading;
-
+    const data = selected === 'active' ? activeData : pastData;
     if (loading && data?.length > COUNT_ZERO) {
       return (
         <ActivityIndicator
@@ -172,10 +132,10 @@ const MyScheduleScreen = () => {
 
     return (
       <TouchableOpacity
-        disabled={isDisabled}
-        style={{ opacity: isDisabled ? 0.5 : 1 }}
+        disabled={loading}
+        style={{ opacity: loading ? 0.5 : 1 }}
         onPress={() => {
-          if (isDisabled) {
+          if (loading) {
             return;
           }
           if (isGuestLogin && !isGuestTokenLogin) {
@@ -186,21 +146,24 @@ const MyScheduleScreen = () => {
             return;
           }
           clearScheduleData();
-          updateHasScrolled(false); // reset when refreshing
-          isDetailsOpen.current = false;
           setHeaderHeight(COUNT_ZERO);
+          setSelected('active');
           setTimeout(
             () =>
               loadSchedule({
                 page: COUNT_ONE,
                 limit: PAGE_LIMIT,
                 view: COUNT_TWO,
+                date: moment(dateForm)
+                  .startOf(UnitOfTime.day)
+                  .utc()
+                  .format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
               }),
             Timeout.timeout1Sec,
           );
         }}>
         <RefreshIcon
-          color={isDisabled ? theme.colors.dimGray : theme.colors.primary}
+          color={loading ? theme.colors.dimGray : theme.colors.primary}
           height={CountInt.count24}
           width={CountInt.count24}
         />
@@ -209,19 +172,15 @@ const MyScheduleScreen = () => {
   };
 
   const sections = useMemo(() => {
+    const data = selected === 'active' ? activeData : pastData;
     return data?.map(section => ({
       title: section?.month_year ?? '',
       data: section?.games ?? [],
     }));
-  }, [data]);
-
-  const onPressItem = () => {
-    // commented for now due to game details page is opend from another stack and we need to refresh list each time
-    // isDetailsOpen.current = true;
-  };
+  }, [activeData, pastData, selected]);
 
   function renderScheduleItem({ item }: { item: Game }) {
-    return <ScheduleCard {...item} key={item?.game_id} onPress={onPressItem} />;
+    return <ScheduleCard {...item} key={item?.game_id} />;
   }
 
   const renderSectionHeader = useCallback(
@@ -245,133 +204,26 @@ const MyScheduleScreen = () => {
   );
 
   useEffect(() => {
-    scrollToCurrentDate();
-  }, [data]);
-
-  const scrollToCurrentDate = () => {
     if (
-      data?.length > COUNT_ZERO &&
-      !hasScrolled.current &&
-      !isDetailsOpen.current &&
-      listRef.current &&
-      isFocused
+      selected !== 'active' &&
+      !loading &&
+      !onEndReachedPast &&
+      pastData?.length === COUNT_ZERO
     ) {
-      const todayStr = today.toISOString().split('T')[COUNT_ZERO];
-      const todayMoment = moment(todayStr);
-
-      const { targetSectionIndex, targetItemIndex } = findTargetIndices(
-        todayStr,
-        todayMoment,
-      );
-
-      if (
-        targetSectionIndex !== MINUS_ONE &&
-        targetItemIndex !== MINUS_ONE &&
-        listRef?.current
-      ) {
-        scrollToTarget(targetSectionIndex, targetItemIndex);
-      } else {
-        updateHasScrolled(true);
-      }
+      loadMore(CountInt.count1);
     }
-  };
+  }, [selected]);
 
-  const findTargetIndices = (todayStr: string, todayMoment: moment.Moment) => {
-    const sectionIndex = findCurrentMonthSectionIndex(todayStr);
-    let targetSectionIndex = MINUS_ONE;
-    let targetItemIndex = MINUS_ONE;
-
-    if (sectionIndex !== MINUS_ONE) {
-      const { sectionTargetIndex, itemTargetIndex } = findInCurrentMonth(
-        sectionIndex,
-        todayStr,
-        todayMoment,
-      );
-      targetSectionIndex = sectionTargetIndex;
-      targetItemIndex = itemTargetIndex;
+  const onEndReachedAction = () => {
+    if (selected === 'active') {
+      !loading && !onEndReachedActive && activeData?.length > COUNT_ZERO
+        ? loadMore()
+        : null;
+    } else {
+      !loading && !onEndReachedPast && pastData?.length > COUNT_ZERO
+        ? loadMore(CountInt.count1)
+        : null;
     }
-
-    if (targetSectionIndex === MINUS_ONE || targetItemIndex === MINUS_ONE) {
-      ({
-        sectionTargetIndex: targetSectionIndex,
-        itemTargetIndex: targetItemIndex,
-      } = findInFutureMonths(sectionIndex, todayMoment));
-    }
-
-    return { targetSectionIndex, targetItemIndex };
-  };
-
-  const findCurrentMonthSectionIndex = (todayStr: string) =>
-    data.findIndex(section =>
-      section?.month_year
-        ?.toLowerCase()
-        ?.startsWith(moment(today).format(DateFormat.MMMM_YYYY).toLowerCase()),
-    );
-
-  const findInCurrentMonth = (
-    sectionIndex: number,
-    todayStr: string,
-    todayMoment: moment.Moment,
-  ) => {
-    const section = data[sectionIndex];
-    const games = section?.games || [];
-
-    const todayGameIndex = games.findIndex(game =>
-      game?.start_time?.startsWith(todayStr),
-    );
-
-    if (todayGameIndex !== MINUS_ONE) {
-      return {
-        sectionTargetIndex: sectionIndex,
-        itemTargetIndex: todayGameIndex,
-      };
-    }
-
-    const futureGameIndex = games.findIndex(game =>
-      moment(game?.start_time).isAfter(todayMoment),
-    );
-
-    if (futureGameIndex !== MINUS_ONE) {
-      return {
-        sectionTargetIndex: sectionIndex,
-        itemTargetIndex: futureGameIndex,
-      };
-    }
-
-    return { sectionTargetIndex: MINUS_ONE, itemTargetIndex: MINUS_ONE };
-  };
-
-  const findInFutureMonths = (
-    sectionIndex: number,
-    todayMoment: moment.Moment,
-  ) => {
-    for (let i = sectionIndex + COUNT_ONE; i < data.length; i++) {
-      const games = data[i]?.games || [];
-      const futureGameIndex = games.findIndex(game =>
-        moment(game?.start_time).isAfter(todayMoment),
-      );
-
-      if (futureGameIndex !== MINUS_ONE) {
-        return { sectionTargetIndex: i, itemTargetIndex: futureGameIndex };
-      } else if (games.length > COUNT_ZERO) {
-        return { sectionTargetIndex: i, itemTargetIndex: COUNT_ZERO };
-      }
-    }
-    return { sectionTargetIndex: MINUS_ONE, itemTargetIndex: MINUS_ONE };
-  };
-
-  const scrollToTarget = (sectionIndex: number, itemIndex: number) => {
-    setTimeout(() => {
-      if (isMounted.current) {
-        listRef?.current?.scrollToLocation({
-          sectionIndex,
-          itemIndex: itemIndex + COUNT_ONE,
-          animated: true,
-          viewOffset: headerHeight || COUNT_ZERO,
-        });
-      }
-      updateHasScrolled(true);
-    }, Timeout.timeoutHalfSec);
   };
 
   return (
@@ -385,9 +237,16 @@ const MyScheduleScreen = () => {
           containerStyle={styles.headerContainer}
           rightElement={showLoaderToLoad()}
         />
+        <AnimatedToggleSwitch
+          options={ANIMATED_TABS_OPTIONS}
+          selectedId={selected}
+          onChange={setSelected}
+        />
         <SectionList
           ref={listRef}
           sections={sections}
+          extraData={sections}
+          key={`${selected}-${sections?.length}`}
           style={EventTourneyStyles.container}
           contentContainerStyle={styles.contentContainerStyle}
           ListFooterComponent={
@@ -423,26 +282,14 @@ const MyScheduleScreen = () => {
               </View>
             ) : null
           }
-          onScroll={handleScroll}
           onEndReachedThreshold={PointValue.point2}
-          onEndReached={() =>
-            !loading &&
-            !onEndReachedEnd &&
-            data?.length > COUNT_ZERO &&
-            hasScrolled.current
-              ? loadMore()
-              : null
-          }
+          onEndReached={onEndReachedAction}
           scrollEventThrottle={SCROLL_EVENT_THROTTLE}
           showsVerticalScrollIndicator={false}
           stickySectionHeadersEnabled={true}
-          onScrollToIndexFailed={() => {
-            scrollToCurrentDate();
-          }}
           initialNumToRender={SCROLL_LIMIT}
           maxToRenderPerBatch={MAX_SCROLL_LIMIT}
           windowSize={WINDOW_SIZE}
-          // maintainVisibleContentPosition={{ minIndexForVisible: COUNT_ZERO }}
         />
       </CommonSafeAreaView>
       {showActionSheet && (

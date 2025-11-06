@@ -1,5 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { FlatList, View, RefreshControl, Pressable } from 'react-native';
+import {
+  FlatList,
+  View,
+  RefreshControl,
+  Pressable,
+  BackHandler,
+} from 'react-native';
 import moment from 'moment';
 import Text from '@components/Text';
 import Header from '@components/Header';
@@ -19,6 +25,7 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Length,
   Percentages,
   PointValue,
   Timeout,
@@ -53,7 +60,7 @@ import {
   USER_PROFILE_NAVIGATOR,
 } from '@constants/screens';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
-import { isGuestUser } from '@utils/authRoles';
+import { isGuestTokenUser, isGuestUser } from '@utils/authRoles';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
 import {
@@ -83,8 +90,15 @@ import { createMyGamesStyles } from './styles';
 import { useLookupTimezones } from '@screens/HomeFeed/YourProfile/hooks/useLookupTimezones';
 import CheckBox from '@screens/HomeFeed/YourProfile/PersonalDetails/checkBox';
 import NoGameComponent from '@components/NoGameComponent';
-import { NoPendingGames, NoScheduledGame } from '@assets/images';
+import {
+  EMPTY_FOUR,
+  EMPTY_ONE,
+  EMPTY_TWO,
+  NoPendingGames,
+  NoScheduledGame,
+} from '@assets/images';
 import { ShowGlobalSignUpModal } from '@utils/SignupPopupProvider';
+import CreateNewGameView from '@screens/HomeFeed/UpcomingGames/CreateNewGameView';
 
 interface GameDayItemProps {
   uuid: string;
@@ -161,6 +175,7 @@ const MyGames = () => {
 
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
+  const isGuestTokenLogin = isGuestTokenUser();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
@@ -184,11 +199,32 @@ const MyGames = () => {
     page,
     fetchMyGames,
     handleHostedGames,
+    stopMainLoading,
   } = useGetMyPickupGames(isHosted);
   useEffect(() => {
     getTimeZones();
   }, []);
 
+  useEffect(() => {
+    const onBackPress = () => {
+      _handleInviteBackPress();
+      return true;
+    };
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      onBackPress,
+    );
+
+    return () => backHandler.remove();
+  }, []);
+  const _handleInviteBackPress = useCallback(() => {
+    userId
+      ? navigate(USER_PROFILE_NAVIGATOR, {
+          screen: USER_PROFILE,
+          params: { userId: userId, isBackFromMyGame: true },
+        })
+      : goBack();
+  }, [navigate]);
   useEffect(() => {
     if (flatListRef.current) {
       flatListRef.current.scrollToOffset({ animated: true, offset: 0 });
@@ -203,8 +239,12 @@ const MyGames = () => {
 
   useFocusEffect(
     useCallback(() => {
-      fetchMyGames(CountInt.count1, selectedGameTab, true, isHosted);
-      fetchPickupInvitations(CountInt.count1, CountInt.count10);
+      if (!isGuestLogin || isGuestTokenLogin) {
+        fetchMyGames(CountInt.count1, selectedGameTab, true, isHosted);
+        fetchPickupInvitations(CountInt.count1, CountInt.count10);
+      } else {
+        stopMainLoading();
+      }
     }, [
       selectedTab,
       deleteGameResponse,
@@ -480,9 +520,9 @@ const MyGames = () => {
         goBack={() =>
           userId
             ? navigate(USER_PROFILE_NAVIGATOR, {
-              screen: USER_PROFILE,
-              params: { userId: userId, isBackFromMyGame: true },
-            })
+                screen: USER_PROFILE,
+                params: { userId: userId, isBackFromMyGame: true },
+              })
             : goBack()
         }
         title={'Buttons.BACK'}
@@ -572,9 +612,10 @@ const MyGames = () => {
                 ref={flatListRef}
                 data={myPickupGames?.data}
                 extraData={myPickupGames?.data}
-                maintainVisibleContentPosition={{
-                  minIndexForVisible: CountInt.count1,
-                }}
+                // REMOVED: This prop was causing the automatic scrolling to the end/middle.
+                // maintainVisibleContentPosition={{
+                //   minIndexForVisible: CountInt.count1,
+                // }}
                 refreshControl={
                   <RefreshControl
                     refreshing={refreshing}
@@ -590,9 +631,9 @@ const MyGames = () => {
                 windowSize={1} // This is for not render again
                 ListEmptyComponent={
                   loading ? null : (
-                    <NoGameComponent
-                      noDataText="Labels.homeFeed.NoScheduledGames"
-                      noDataIcon={<NoScheduledGame />}
+                    <CreateNewGameView
+                      subtitle={'Labels.homeFeed.NoScheduledGames'}
+                      backgroundImage={EMPTY_ONE}
                     />
                   )
                 }
@@ -608,17 +649,17 @@ const MyGames = () => {
                     organizerName={
                       item?.organizer_first_name
                         ? item?.organizer_first_name +
-                        ' ' +
-                        item.organizer_last_name
+                          ' ' +
+                          item.organizer_last_name
                         : ''
                     }
                     gameLevel={
                       item?.rating_range_from === CountInt.countMinus1 ||
-                        item?.rating_range_to === CountInt.countMinus1
+                      item?.rating_range_to === CountInt.countMinus1
                         ? t('Labels.scramble.any')
                         : item?.rating_range_from +
-                        ' - ' +
-                        item?.rating_range_to
+                          ' - ' +
+                          item?.rating_range_to
                     }
                     players={item?.players_count}
                     age={
@@ -636,7 +677,7 @@ const MyGames = () => {
                       item?.timezone_id,
                       item?.upcoming_game_days?.[CountInt.count0]?.start_time
                         ? item?.upcoming_game_days?.[CountInt.count0]
-                          ?.start_time
+                            ?.start_time
                         : item?.past_game_days?.[CountInt.count0]?.start_time,
                     )}
                     gameStatus={
@@ -689,9 +730,9 @@ const MyGames = () => {
               onMomentumScrollBegin={resetMomentumInvited}
               contentContainerStyle={styles.paddingBottomLarge2}
               ListEmptyComponent={
-                <NoGameComponent
-                  noDataText="Labels.homeFeed.NoPandingInvites"
-                  noDataIcon={<NoPendingGames />}
+                <CreateNewGameView
+                  subtitle={'Labels.homeFeed.NoPandingInvites'}
+                  backgroundImage={EMPTY_ONE}
                 />
               }
               refreshControl={
@@ -712,7 +753,7 @@ const MyGames = () => {
                   }
                   ratingRange={
                     item?.rating_range_from === CountInt.countMinus1 ||
-                      item?.rating_range_to === CountInt.countMinus1
+                    item?.rating_range_to === CountInt.countMinus1
                       ? t('Labels.scramble.any')
                       : item?.rating_range_from + ' - ' + item?.rating_range_to
                   }
@@ -732,12 +773,12 @@ const MyGames = () => {
                   date={
                     item?.timezone_id
                       ? convertTimezone(
-                        item?.timezone_id,
-                        item?.game_day_start_time,
-                      )
+                          item?.timezone_id,
+                          item?.game_day_start_time,
+                        )
                       : moment(item.game_day_start_time).format(
-                        DateFormat.ddd_MMM_DD_h_MM_A,
-                      )
+                          DateFormat.ddd_MMM_DD_h_MM_A,
+                        )
                   }
                   invitedDate={
                     item?.timezone_id
@@ -752,6 +793,7 @@ const MyGames = () => {
                       item,
                     );
                   }}
+                  inviteAcceptLoading={isLoading}
                   declineInvitedGame={() => {
                     (setDeclineInvitedGameId(item?.uuid),
                       setShowDeclineModal(true));

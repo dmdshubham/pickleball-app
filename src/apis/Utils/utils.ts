@@ -7,7 +7,8 @@ import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { Status } from '@enums/ENUM';
 import { logoutUser, reset } from '@utils/navUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { Timeout, ToastEnumType } from '@constants/common';
+import { Height, Timeout, ToastEnumType } from '@constants/common';
+import { isiOS } from '@constants/platform';
 
 const alertRef = { current: false };
 // Utility function to handle errors in the request
@@ -144,3 +145,6 @@ export const requestMethod = (request: RequestFunction) => {
 export const formattedPhoneNumber = (number: string) => {
   return number.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
 };
+export const getDropdownHeight = () => {
+  return isiOS ? Height.height185 : Height.height198;
+};  

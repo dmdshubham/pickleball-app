@@ -20,7 +20,7 @@ import ReminderNotiIcon from '@assets/images/reminderNotiIcon';
 import UpdateLocationNotiIcon from '@assets/images/updateLocationNotiIcon';
 import CancelNotiIcon from '@assets/images/cancelNotiIcon';
 import { DefaultUserImg } from '@assets/images';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   clearhandleRequestState,
   handleRequest,
@@ -39,6 +39,9 @@ import {
   USER_PROFILE_NAVIGATOR,
 } from '@constants/screens';
 import Ball from '@assets/images/ball';
+import { useEffect, useState } from 'react';
+import { RootState } from '@redux/store';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 interface NotificationTileProps {
   title: string;
@@ -63,7 +66,7 @@ const NotificationTile = ({
   isPendingRequest,
 }: NotificationTileProps) => {
   const deviceTimezone = moment.tz.guess();
-
+  const [isDisabled, setDisabled] = useState(false);
   const { theme } = useTheme();
   const dispatch = useDispatch();
   const styles = createStyles(theme);
@@ -117,12 +120,12 @@ const NotificationTile = ({
   };
 
   const confirmFriendRequest = () => {
+    setDisabled(true);
     const params = {
       friend_user_id: uuid,
       approve: true,
     };
     setTimeout(() => {
-      dispatch(clearhandleRequestState());
       dispatch(handleRequest(params));
       onPressNotification();
     }, Durations.Low);
@@ -133,7 +136,6 @@ const NotificationTile = ({
       approve: false,
     };
     setTimeout(() => {
-      dispatch(clearhandleRequestState());
       dispatch(handleRequest(params));
       onPressNotification();
     }, Durations.Low);
@@ -305,6 +307,7 @@ const NotificationTile = ({
                     style={styles.inviteContinueButtonStyle}
                     color={Color.black}
                     activeOpacity={Opacity.opacity7}
+                    disabled={isDisabled}
                   />
                   <Button
                     role={ButtonRole.transparentContainerYellow}
@@ -314,6 +317,7 @@ const NotificationTile = ({
                     style={styles.inviteButtonStyle}
                     color={theme.colors.textActive}
                     activeOpacity={Opacity.opacity7}
+                    disabled={isDisabled}
                   />
                 </View>
               ) : null}
@@ -326,7 +330,7 @@ const NotificationTile = ({
             fontSize={FontSizes.fontSmall4}
             content={moment(date)
               .tz(deviceTimezone)
-              .format(`${DateFormat.MMM_D}, ${DateFormat.H_MM_A_Z}`)}
+              .format(`${DateFormat.ddd_MMM_D_YYYY} | ${DateFormat.H_MM_A_Z}`)}
             color={Color.lightBlack}
             style={styles.notificationDateTextStyle}
           />

@@ -43,6 +43,10 @@ export const groupListStyles = StyleSheet.create({
   checkBoxContainer: {
     marginRight: Spacing.small4,
   },
+  groupDescriptionContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
 });
 
 export const phoneUserStyles = StyleSheet.create({
@@ -122,10 +126,11 @@ export const pickleballUserStyles = StyleSheet.create({
   username: {
     fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.workSansMedium,
+    width: Percentages.percent80,
   },
   cityDetail: {
     fontSize: FontSizes.fontSmall4,
-    fontFamily: Fonts.workSansMedium,
+    fontFamily: Fonts.interRegular,
   },
   rattingText: {
     marginTop: Spacing.small1,
@@ -142,4 +147,5 @@ export const pickleballUserStyles = StyleSheet.create({
     alignItems: Alignment.flex_start,
     height: Percentages.hundred,
   },
+  flexDirectionRow: { flexDirection: FlexDirection.row },
 });

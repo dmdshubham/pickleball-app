@@ -37,7 +37,7 @@ const handleRequestSlice = createSlice({
       })
       .addCase(handleRequest.fulfilled, (state, action) => {
         state.loading = false;
-        state.state = { success: true };
+        state.state = { success: action?.meta?.arg?.approve };
       })
       .addCase(handleRequest.rejected, (state, action) => {
         state.loading = false;

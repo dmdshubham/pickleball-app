@@ -423,16 +423,16 @@ export const alertBox = ({
 // returns the background color for game card header with respect to gameType
 export const getGameBgColor = (gameType: string) => {
   switch (gameType) {
-    case GameType.SINGLES:
-      return Color.skyBlue;
-    case GameType.DOUBLES:
-      return Color.iris;
-    case GameType.PRACTICE:
-      return Color.pink;
-    case GameType.DRILLS:
-      return Color.americanOrange;
-    default:
-      return Color.skyBlue;
+  case GameType.SINGLES:
+    return Color.skyBlue;
+  case GameType.DOUBLES:
+    return Color.iris;
+  case GameType.PRACTICE:
+    return Color.pink;
+  case GameType.DRILLS:
+    return Color.americanOrange;
+  default:
+    return Color.skyBlue;
   }
 };
 
@@ -441,27 +441,27 @@ export const getUserStatusColor = (
   theme?: typeof DarkTheme | typeof LightTheme,
 ) => {
   switch (availabilityText) {
-    case 'Labels.setStatus.LookingToPlay':
-      return Color.americanOrange;
-    case 'Labels.setStatus.OnTheCourts':
-      return theme ? theme.colors.primary : Color.arcticLime;
-    case 'Labels.setStatus.Resting':
-      return Color.statusRed;
-    default:
-      return Color.white;
+  case 'Labels.setStatus.LookingToPlay':
+    return Color.americanOrange;
+  case 'Labels.setStatus.OnTheCourts':
+    return theme ? theme.colors.primary : Color.arcticLime;
+  case 'Labels.setStatus.Resting':
+    return Color.statusRed;
+  default:
+    return Color.white;
   }
 };
 
 export const getStatusNameById = (playingStatusId: number) => {
   switch (playingStatusId) {
-    case UserPlayingStatus.ON_THE_COURT:
-      return 'Labels.setStatus.OnTheCourts';
-    case UserPlayingStatus.WANT_TO_PLAY:
-      return 'Labels.setStatus.LookingToPlay';
-    case UserPlayingStatus.RESTING:
-      return 'Labels.setStatus.Resting';
-    default:
-      return null;
+  case UserPlayingStatus.ON_THE_COURT:
+    return 'Labels.setStatus.OnTheCourts';
+  case UserPlayingStatus.WANT_TO_PLAY:
+    return 'Labels.setStatus.LookingToPlay';
+  case UserPlayingStatus.RESTING:
+    return 'Labels.setStatus.Resting';
+  default:
+    return null;
   }
 };
 
@@ -1084,16 +1084,16 @@ export const formatPlayerName = (
 
 export const getPickupGameFormat = (formatId?: number) => {
   switch (formatId) {
-    case 1:
-      return BracketFormatEnum.SCRAMBLE;
-    case 2:
-      return BracketFormatEnum.ROUND_ROBIN;
-    case 3:
-      return BracketFormatEnum.KING_OF_THE_COURT;
-    case 4:
-      return BracketFormatEnum.DUPR_RATING_SESSION;
-    default:
-      return BracketFormatEnum.SCRAMBLE;
+  case 1:
+    return BracketFormatEnum.SCRAMBLE;
+  case 2:
+    return BracketFormatEnum.ROUND_ROBIN;
+  case 3:
+    return BracketFormatEnum.KING_OF_THE_COURT;
+  case 4:
+    return BracketFormatEnum.DUPR_RATING_SESSION;
+  default:
+    return BracketFormatEnum.SCRAMBLE;
   }
 };
 
@@ -1155,30 +1155,15 @@ export const fixUserDuprRating = (
   return numRating.toFixed(CountInt.count3);
 };
 
+export const showUserRatings = (ratingDoubles: any, ratingSingles: any, ratingSkinnySingles: any) => {
+  const ratingsText = `D: ${fixUserDuprRating(ratingDoubles)}  S: ${fixUserDuprRating(ratingSingles)}  SS: ${fixUserDuprRating(ratingSkinnySingles)}`;
+  return ratingsText
+}
+
 // Return address - city, state_abb country_abb
 export const getUserAddress = (userData: any) => {
-  var completeAddress = '';
-  if (userData) {
-    const {
-      city = '',
-      state_abbreviation = '',
-      country_abbreviation = '',
-    } = userData;
-    if (city) {
-      completeAddress += city;
-    }
-    if (state_abbreviation) {
-      completeAddress += completeAddress
-        ? `, ${state_abbreviation}`
-        : state_abbreviation;
-    }
-    if (country_abbreviation) {
-      completeAddress += completeAddress
-        ? ` ${country_abbreviation}`
-        : country_abbreviation;
-    }
-  }
-  return completeAddress;
+  return `${userData?.city ? userData?.city + ', ' : ''}${[userData?.state_abbreviation, userData?.country_abbreviation].filter(Boolean).join(' ')}`;
+
 };
 
 export const getUserCountyAddress = (userData: any) => {
@@ -1214,8 +1199,10 @@ export const canRemovePlayer = (
   const poolPlayerCounts: Record<string, number> = {};
   newUserData.forEach(player => {
     if (player.poolId) {
+      const countToAdd =
+        gameFormatTypeId === CountInt.count1 ? player?.players?.length || 0 : 1;
       poolPlayerCounts[player.poolId] =
-        (poolPlayerCounts[player.poolId] || 0) + 1;
+        (poolPlayerCounts[player.poolId] || 0) + countToAdd;
     }
   });
 
@@ -1411,13 +1398,13 @@ export const isDateWithin3Months = (date: string) => {
 
 export const convertUTCtoTimezone = (timezone: any, time: string) => {
   const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
-  const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} | ${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
+  const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} | ${localTime.format(DateFormat.H_MM_A)} ${localTime.zoneAbbr()}`;
   return formatted;
 };
 
 export const convertUTCtoTimezoneForDetails = (timezone: any, time: string) => {
   const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
-  const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} ${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
+  const formatted = `${localTime.format(DateFormat.DDD_MMM_D)} ${localTime.format(DateFormat.H_MM_A)} ${localTime.zoneAbbr()}`;
   return formatted;
 };
 
@@ -1436,7 +1423,7 @@ export const convertTimezoneToUTCTime = (
 
 export const convertUTCtoTimezoneTime = (timezone: any, time: string) => {
   const localTime = moment.utc(time).tz(timezone.iana_tz_identifier);
-  const formatted = `${localTime.format(DateFormat.H_MMA)} ${localTime.zoneAbbr()}`;
+  const formatted = `${localTime.format(DateFormat.H_MM_A)} ${localTime.zoneAbbr()}`;
   return formatted;
 };
 
@@ -1634,3 +1621,24 @@ export const scatterOverlappingMarkers = (
 
   return scatteredCourts;
 };
+
+export const getFullName=(item: any) => {
+  return [
+    item?.first_name,
+    item?.last_name,
+    item?.name_suffix,
+  ]
+    .filter(Boolean)
+    .join(' ');
+};
+
+export const decodeBase64 = (base64String: string) => {
+  try {
+    const decodedString = atob(base64String);
+    const decodedObj = decodedString ? JSON.parse(decodedString) : null;
+    return decodedObj;
+  } catch (error) {
+    console.error("Error decoding Base64:", error);
+    return null; // Or handle the error as appropriate for your application
+  }
+}

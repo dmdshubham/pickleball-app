@@ -42,6 +42,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       height: Spacing.xxxLarge2,
       width: Percentages.hundred,
       marginTop: Spacing.medium4,
+      paddingLeft: Spacing.small5,
     },
     bottomSpace: {
       height: Dimension.dimension120,
@@ -63,5 +64,10 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       position: Position.absolute,
       width: Percentages.percent90,
       alignItems: Alignment.center,
+    },
+    youNotLooking: {
+      color: Color.dimGray,
+      marginTop: Spacing.large3,
+      paddingHorizontal: Spacing.medium1,
     },
   });

@@ -1,20 +1,27 @@
+/* eslint-disable complexity */
 import RNCheckBox from '@components/Checkbox';
 import Text from '@components/Text';
-import { CountInt, Fonts, FontSizes, Opacity } from '@constants/common';
+import {
+  CountInt,
+  Fonts,
+  FontSizes,
+  Opacity,
+  Spacing,
+} from '@constants/common';
 import React from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import { groupListStyles, pickleballUserStyles } from './style';
 import { PickleBallUserProps } from './types';
 import { VerticalDotsIcon } from '@assets/images';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import { fixUserDuprRating } from '@utils/commonUtils';
+import { showUserRatings } from '@utils/commonUtils';
 
 const PickleballUser: React.FC<PickleBallUserProps> = ({
   profileUrl,
   name,
   phone,
   email,
-  city,
+  phoneLast4,
   ratingDoubles,
   ratingSingles,
   ratingSkinnySingles,
@@ -28,9 +35,14 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
   playerCount,
   isSelectedTab = false,
   source,
+  address,
   ...props
 }) => {
-  const ratingsText = `D: ${ratingDoubles ? fixUserDuprRating(Number(ratingDoubles)?.toFixed(1)) : '-'}  S: ${ratingSingles ? fixUserDuprRating(Number(ratingSingles).toFixed(1)) : '-'}  SS: ${ratingSkinnySingles ? fixUserDuprRating(Number(ratingSkinnySingles).toFixed(1)) : '-'}`;
+  const ratingsText = showUserRatings(
+    ratingDoubles,
+    ratingSingles,
+    ratingSkinnySingles,
+  );
   const { theme } = useTheme();
   return (
     <View style={pickleballUserStyles.userItemContainer}>
@@ -49,18 +61,26 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
           <Text
             content={name}
             style={pickleballUserStyles.username}
-            numberOfLines={CountInt.count1}
+            lineHeight={Spacing.large3}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
           />
-          {phone || email ? (
-            <Text content={phone || email} fontSize={FontSizes.fontSmall4} />
-          ) : null}
-          {city && (
+          {phone || email || phoneLast4 ? (
             <Text
-              content={city}
+              content={phoneLast4 ? `*** ***${phoneLast4}` : phone || email}
+              lineHeight={Spacing.large2}
+              fontFamily={Fonts.workSansRegular}
               fontSize={FontSizes.fontSmall4}
-              style={pickleballUserStyles.cityDetail}
             />
-          )}
+          ) : null}
+          <View style={pickleballUserStyles.flexDirectionRow}>
+            <Text
+              content={`${address}`}
+              lineHeight={Spacing.large2}
+              fontFamily={Fonts.workSansRegular}
+              fontSize={FontSizes.fontSmall4}
+            />
+          </View>
 
           {isSelectedTab ? (
             <Text
@@ -72,7 +92,7 @@ const PickleballUser: React.FC<PickleBallUserProps> = ({
           ) : (
             <Text
               content={ratingsText}
-              fontFamily={Fonts.workSansRegular}
+              fontFamily={Fonts.interRegular}
               fontSize={FontSizes.fontSmall4}
               style={pickleballUserStyles.rattingText}
             />

@@ -21,10 +21,12 @@ import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import {
   CountInt,
   DateFormat,
+  Durations,
   IconSize,
   Opacity,
   pickupGameTabs,
   Timeout,
+  ToastEnumType,
 } from '@constants/common';
 import { DetailsIcon, PencilCircleIcon } from '@assets/images';
 import { goBack, navigate, pop, push } from '@utils/navUtils';
@@ -61,6 +63,7 @@ import KotcDuprMatches from '../KotcDuprMatches';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import EmptyListComponent from '../Invite/components/EmptyComponent';
 import { t } from 'i18next';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const PickupCreatedGames = () => {
   const navigation = useNavigation();
@@ -79,6 +82,7 @@ const PickupCreatedGames = () => {
   );
   const [activeGameDayData, setActiveGameDayData] =
     useState<GameDayTypeProps>();
+  const [playingPlayerCount, setPlayerPlayingCount] = useState<number>(0);
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [filterRoundRobinTabs, setFilteredRoundRobinTabs] = useState<
@@ -176,7 +180,7 @@ const PickupCreatedGames = () => {
     currentRouteName,
     activeGameDayData?.UUID,
     activeGameDayData?.PickupGameUUID,
-    activeGameDayData?.Status
+    activeGameDayData?.Status,
   ]);
 
   useEffect(() => {
@@ -275,10 +279,11 @@ const PickupCreatedGames = () => {
             isPrivateGame={pickupGameData?.pickup_game.set_private}
             isRepeated={
               pickupGameData?.pickup_game.repeated ===
-              BracketBuilderEnum.REPEAT_NEVER
+                BracketBuilderEnum.REPEAT_NEVER
                 ? false
                 : true
             }
+            playerPlayingCount={setPlayerPlayingCount}
           />
         );
       case BracketBuilderEnum.POOLS:
@@ -564,7 +569,7 @@ const PickupCreatedGames = () => {
               styles.headerStyle,
               (activeTabId === BracketBuilderEnum.STATS ||
                 activeTabId === BracketBuilderEnum.FINAL) &&
-                styles.topHeaderContainer,
+              styles.topHeaderContainer,
             ]}
             titleStyle={GameInfoStyles.backTitleStyle}
             title="Buttons.BACK"
@@ -585,7 +590,7 @@ const PickupCreatedGames = () => {
               styles.myGameContainer,
               (activeTabId === BracketBuilderEnum.STATS ||
                 activeTabId === BracketBuilderEnum.FINAL) &&
-                styles.leaderBoardContainer,
+              styles.leaderBoardContainer,
             ]}>
             <TabWithIconAndCalendar
               onPressInvite={() =>
@@ -600,7 +605,7 @@ const PickupCreatedGames = () => {
                 styles.tabContainer,
                 (activeTabId === BracketBuilderEnum.STATS ||
                   activeTabId === BracketBuilderEnum.FINAL) &&
-                  styles.headerContainerStyle,
+                styles.headerContainerStyle,
               ]}
               datetime={moment(activeGameDayData?.StartTime).format(
                 DateFormat.ddd_MMM_DD_h_MM_A,
@@ -619,7 +624,7 @@ const PickupCreatedGames = () => {
               disabled={
                 pickupGameData
                   ? pickupGameData?.pickup_game?.repeated ===
-                    BracketBuilderEnum.REPEAT_NEVER
+                  BracketBuilderEnum.REPEAT_NEVER
                   : true
               }
               onPressLeftArrow={() => switchGameDay(DirectionEnum.PREV)}
@@ -648,10 +653,21 @@ const PickupCreatedGames = () => {
                 activeGameDayData?.FormatID === CountInt.count1
               }
               onPressConnectPartner={() => {
-                navigate(CONNECT_PARTNERS, {
-                  gameDayId: activeGameDayData?.UUID,
-                  gameId: activeGameDayData?.PickupGameUUID,
-                });
+                if (playingPlayerCount >= 2) {
+                  navigate(CONNECT_PARTNERS, {
+                    gameDayId: activeGameDayData?.UUID,
+                    gameId: activeGameDayData?.PickupGameUUID,
+                    formatID: activeGameDayData?.FormatID,
+                    playerGroupId: activeGameDayData?.player_group_id
+                  });
+                } else {
+                  ShowGlobalToast(
+                    'Alert.minimumPlayerRequired',
+                    ToastEnumType.error,
+                    Durations.Low,
+                    ToastEnumType.modal,
+                  );
+                }
               }}
             />
             {activeGameDayData?.Status === PickupGameStatusType.gameCreated ? (

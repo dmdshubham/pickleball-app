@@ -4,11 +4,12 @@ import MyHostedGamesCard from './components/MyHostedGamesCard';
 import { CountInt } from '@constants/common';
 import { styles } from './styles';
 import NoGameComponent from '@components/NoGameComponent';
-import { NoHostedGmaes } from '@assets/images';
+import { EMPTY_ONE, EMPTY_THREE, EMPTY_TWO, NoHostedGmaes } from '@assets/images';
 import TitleWithShowAll from '../NearbyTab/components/TitleWithShowAll';
 import { navigate } from '@utils/navUtils';
 import * as screen from '@constants/screens';
 import { itemProps, MyHostedGamesProps } from './types';
+import CreateNewGameView from '../UpcomingGames/CreateNewGameView';
 
 const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
   const onShowAllPress = () => {
@@ -45,22 +46,25 @@ const MyHostedGames = ({ hostedGamesData, loading }: MyHostedGamesProps) => {
           hostedGamesData?.data?.length > CountInt.count0
         }
       />
-      <FlatList
-        data={
-          hostedGamesData && hostedGamesData?.data ? hostedGamesData?.data : []
-        }
-        horizontal={true}
-        renderItem={renderItem}
-        keyExtractor={item => item.id}
-        contentContainerStyle={styles.contentContainer}
-        showsHorizontalScrollIndicator={false}
-        ListEmptyComponent={
-          <NoGameComponent
-            noDataText="Labels.homeFeed.NoHostedGames"
-            noDataIcon={<NoHostedGmaes />}
-          />
-        }
-      />
+      {hostedGamesData && hostedGamesData?.data ? (
+        <FlatList
+          data={
+            hostedGamesData && hostedGamesData?.data
+              ? hostedGamesData?.data
+              : []
+          }
+          horizontal={true}
+          renderItem={renderItem}
+          keyExtractor={item => item.id}
+          contentContainerStyle={styles.contentContainer}
+          showsHorizontalScrollIndicator={false}
+        />
+      ) : (
+        <CreateNewGameView 
+          subtitle={'Labels.homeFeed.NoHostedGames'}
+          backgroundImage={EMPTY_THREE}  
+        />
+      )}
     </View>
   );
 };

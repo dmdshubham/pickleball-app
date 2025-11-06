@@ -53,6 +53,7 @@ import ConnectWithFriends from './UpcomingGames/ConnectWithFriends';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { PADDLE_ONE, PaddleTwo } from '@assets/images';
 
 const HomeFeedNew = ({
   userStatus,
@@ -265,33 +266,45 @@ const HomeFeedNew = ({
     }, []),
   );
 
-  useEffect(() => {
-  const checkPendingDeepLink = async () => {
-    if (hasCheckedDeepLink.current) return;
-    hasCheckedDeepLink.current = true;
+// enable this when there is deep link which required to be handled after login
 
-    try {
-      const pending = await AsyncStorage.getItem('pendingDeepLink');
+//   useEffect(() => {
+//   const checkPendingDeepLink = async () => {
+//     if (hasCheckedDeepLink.current) return;
+//     hasCheckedDeepLink.current = true;
 
-      if (typeof pending === 'string' && pending.trim().length > 0) {
-        await handleDeepLink(pending.trim());
-        await AsyncStorage.removeItem('pendingDeepLink');
-      }
-    } catch (err) {
-      sentryCaptureException(err, 'Error checking pending deep link');
-    }
-  };
+//     try {
+//       const pending = await AsyncStorage.getItem('pendingDeepLink');
 
-  if (!isGuestLogin) {
-    checkPendingDeepLink();
-  }
-}, [isGuestLogin]);
+//       if (typeof pending === 'string' && pending.trim().length > 0) {
+//         await handleDeepLink(pending.trim());
+//         await AsyncStorage.removeItem('pendingDeepLink');
+//       }
+//     } catch (err) {
+//       sentryCaptureException(err, 'Error checking pending deep link');
+//     }
+//   };
+
+//   if (!isGuestLogin) {
+//     checkPendingDeepLink();
+//   }
+// }, [isGuestLogin]);
 
   const HomeTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     return (
       <View style={styles.homeContainer}>
-        <FreeGameView />
-        <ConnectWithFriends />
+        <FreeGameView 
+          title={'Labels.common.newGame'} 
+          subtitle={'Labels.common.getReadyForMatch'} 
+          isMainView 
+          icon={PADDLE_ONE} />
+        <FreeGameView 
+          title={'Labels.common.connectWithFriends'} 
+          subtitle={'Labels.common.funWithFriends'} 
+          isMainView
+          connectWithFriends
+          icon={PaddleTwo} 
+        />
         <GameList />
         <MyHostedGames hostedGamesData={hostedGamesData} loading={loading} />
         {!loading && !isSubscribed && !isGuestLogin && !hasUnlimitedAccess ? (

@@ -29,6 +29,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import {
   areArraysEqual,
   fixUserDuprRating,
+  getFullName,
   getUserAddress,
   rh,
 } from '@utils/commonUtils';
@@ -55,7 +56,6 @@ const InviteSelected: React.FC<InviteProps> = ({
   gameId,
   playerIdLoading,
   handleContinue,
-  handleSkip,
 }) => {
   const isFocused = useIsFocused();
   const [rerenderFlag, setRerenderFlag] = useState(false);
@@ -242,13 +242,13 @@ const InviteSelected: React.FC<InviteProps> = ({
         ) : (
           <PickleballUser
             profileUrl={profileUrl}
-            name={user?.first_name + ' ' + user?.last_name}
+            name={getFullName(user)}
             phone={user?.phone}
             source={source}
-            city={getUserAddress(user)}
-            ratingDoubles={fixUserDuprRating(user?.rating_doubles)}
-            ratingSingles={fixUserDuprRating(user?.rating_singles)}
-            ratingSkinnySingles={fixUserDuprRating(user?.rating_skinny_singles)}
+            address={getUserAddress(user)}
+            ratingDoubles={fixUserDuprRating(user?.doubles_rating)}
+            ratingSingles={fixUserDuprRating(user?.singles_rating)}
+            ratingSkinnySingles={fixUserDuprRating(user?.skinny_singles_rating)}
             checked={isChecked}
             disabled={!!user?.is_invited}
             onToggle={() => handleCheckBoxToggle(user?.uuid)}
@@ -302,12 +302,14 @@ const InviteSelected: React.FC<InviteProps> = ({
           title={isDisabled ? Buttons.CONTINUE : Buttons.SAVE}
           role={ButtonRole.primary}
           style={[{ height: rh(Spacing.large2) }]}
-          onPress={() => (isDisabled ? handleContinue() : saveInviteItems())}
+          onPress={() => {
+            isDisabled ? handleContinue() : saveInviteItems();
+          }}
           titleStyle={friendListStyles.textColor}
         />
 
         <TouchableOpacity
-          onPress={() => handleSkip()}
+          onPress={() => handleContinue()}
           style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
           <Text
             content={'Labels.contacts.skip'}

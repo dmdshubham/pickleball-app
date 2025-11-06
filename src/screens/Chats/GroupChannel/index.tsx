@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { KeyboardAvoidingView, Platform, View } from 'react-native';
 import { useIsFocused, useRoute } from '@react-navigation/native';
 import {
   useSendbirdChat,
@@ -40,7 +40,7 @@ import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
 import { discoverGroupJoinRequest } from '@redux/reducers/sendbirdChatSlice';
-import { Status } from '@enums/ENUM';
+import { BehaviourType, Status } from '@enums/ENUM';
 import { isiOS } from '@constants/platform';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -175,22 +175,28 @@ const GroupChannel = () => {
         onPressRightText={_handPressInfo}
         containerStyle={globalStyles.backgroundColorChineseBlack}
       />
-      <GroupChannelFragment
-        channel={channel}
-        onChannelDeleted={() => {}}
-        onPressHeaderLeft={goBack}
-        onPressHeaderRight={replaceToChannelSettingScreen}
-        enableTypingIndicator
-        onPressMediaMessage={(fileMessage, deleteMessage) =>
-          navigate(FILE_VIEWER_SCREEN, {
-            serializedFileMessage: fileMessage.serialize(),
-            deleteMessage,
-          })
-        }
-        flatListProps={{
-          showsVerticalScrollIndicator: false,
-        }}
-      />
+      <KeyboardAvoidingView
+        style={chatChannelStyles.flex1}
+        behavior={isiOS ? BehaviourType.PADDING : BehaviourType.HEIGHT}
+        keyboardVerticalOffset={isiOS ? Spacing.xxxxLarge2 : Spacing.xxxLarge4}
+      >
+        <GroupChannelFragment
+          channel={channel}
+          onChannelDeleted={() => { }}
+          onPressHeaderLeft={goBack}
+          onPressHeaderRight={replaceToChannelSettingScreen}
+          enableTypingIndicator
+          onPressMediaMessage={(fileMessage, deleteMessage) =>
+            navigate(FILE_VIEWER_SCREEN, {
+              serializedFileMessage: fileMessage.serialize(),
+              deleteMessage,
+            })
+          }
+          flatListProps={{
+            showsVerticalScrollIndicator: false,
+          }}
+        />
+      </KeyboardAvoidingView>
     </View>
   );
 };

@@ -11,14 +11,10 @@ import {
 import moment from 'moment-timezone';
 import { useSelector } from 'react-redux';
 import { get } from 'lodash';
-import {
-  RouteProp,
-  useFocusEffect,
-  useRoute,
-} from '@react-navigation/native';
+import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
-import { goBack, navigate, pop, push } from '@utils/navUtils';
+import { goBack, navigate, pop, push, replace } from '@utils/navUtils';
 import {
   ArrowCircleLeft,
   ArrowCircleRight,
@@ -27,7 +23,6 @@ import {
   CreateOrganizePLusIcon,
   InviteLinkIcon,
   PlusWhite,
-  ShareIcon,
   VerticalDotsIcon,
 } from '@assets/images';
 import {
@@ -124,6 +119,8 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { Labels } from '@constants/labels';
 import { getGetInvitedList } from '../Invite/ManageInvites/hooks/getGetInvitedList';
 import { getTierListApi } from '@apis/Services/tiersService';
+import Config from 'react-native-config';
+import ShareIconNew from '@assets/images/shareIconNew';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 interface GameDayStatusInfoProps {
@@ -198,6 +195,9 @@ const GameDetails = () => {
   const GameInfoStyles = createGameInfoStyles(theme);
   const hasUnlimitedAccess =
     userData?.role_permissions?.GAME_MAKER_UNLIMITED_ACCESS;
+
+  const envLink = Config.ENV === 'prod' ? 'pbgm.io' : 'pbgmio.dev';
+  const envDomen = `${envLink}`;
 
   useFocusEffect(
     useCallback(() => {
@@ -627,6 +627,7 @@ const GameDetails = () => {
           onPressAccept={() =>
             _handleUpdateRequestStatus(GameRequestStatus.accepted)
           }
+          acceptInviteLoading={isLoading}
         />
       );
     }
@@ -652,13 +653,14 @@ const GameDetails = () => {
     }, Timeout.timeout1Sec);
   }, [currentGameDay?.UUID, gameId]);
   const _handleGameShareClick = async () => {
+    let gameDayShareLink = 'https:/pickleball.com/gameShare/';
     let shareLink =
       gameDayShareLink +
       `game_id=&${currentGameDay?.PickupGameUUID}&game_day_id=${currentGameDay?.UUID}`;
     setShowShareIndicator(true);
     dispatch(
       getTinyUrl({
-        url: shareLink,
+        url: `https://${envDomen}/?destination_url=${encodeURIComponent(shareLink)}`,
       }),
     )
       .then(res => {
@@ -674,13 +676,14 @@ const GameDetails = () => {
       .finally(() => setShowShareIndicator(false));
   };
   const _handleGameInviteClick = async () => {
+    let gameDayInviteLink = 'https:/pickleball.com/gameInvite/';
     let shareLink =
       gameDayInviteLink +
       `game_id=&${currentGameDay?.PickupGameUUID}&game_day_id=${currentGameDay?.UUID}&invited_by=${userData?.uuid}&inviter_name=${userData?.first_name + ' ' + userData?.last_name}`;
     setShowShareIndicator(true);
     dispatch(
       getTinyUrl({
-        url: shareLink,
+        url: `https://${envDomen}/?destination_url=${encodeURIComponent(shareLink)}`,
       }),
     )
       .then(res => {
@@ -719,7 +722,7 @@ const GameDetails = () => {
       push(screens.SCRAMBLE_BASIC_INFO, {
         isEdit: true,
         gameId: gameId,
-        routeFrom: screens.GAME_DETAILS
+        routeFrom: screens.GAME_DETAILS,
       });
     } else if (value == BracketFormatEnum.COPY) {
       setShowCopyAlert(true);
@@ -780,11 +783,13 @@ const GameDetails = () => {
           <TouchableOpacity
             onPress={_handleGameShareClick}
             activeOpacity={Opacity.opacity7}>
-            <ShareIcon
-              height={IconSize.iconSize30}
-              width={IconSize.iconSize30}
-              color={Color.iris}
-            />
+            <View style={GameInfoStyles.iconBg}>
+              <ShareIconNew
+                color={theme.colors.textInActive}
+                width={IconSize.large1}
+                height={IconSize.large1}
+              />
+            </View>
           </TouchableOpacity>
         )}
         {isAdminOrganizer && (
@@ -814,6 +819,8 @@ const GameDetails = () => {
                 tabName: Labels.exploreScreen.Games,
               },
             });
+          } else if (routeFrom === BracketBuilderEnum.InviteCard) {
+            navigate(screens.NOTIFICATIONS);
           } else {
             goBack();
           }
@@ -977,36 +984,44 @@ const GameDetails = () => {
                                 const params = {
                                   gameId: route?.params?.gameId,
                                 };
-
+                                let count = 0;
                                 const tierList = await getTierListApi(params);
-                                tierList.forEach(item => {
+                                await tierList.forEach(item => {
                                   if (
-                                    [
-                                      CountInt.count2,
-                                      CountInt.count3,
-                                      CountInt.count4,
-                                    ].includes(item.tier_id) &&
-                                    item.num_of_groups > CountInt.count0 &&
-                                    item.num_of_members > CountInt.count0
+                                    item.num_of_groups > 0 ||
+                                    item.num_of_members > 0
                                   ) {
+                                    count = count + 1;
+                                  }
+                                });
+                                setTimeout(() => {
+                                  if (count) {
                                     navigate(screens.GAME_TIER, {
                                       name: pickupGameInfo?.name,
                                       gameId: route?.params?.gameId,
-                                      isShowSuccessScreen: true,
                                     });
                                   } else {
-                                    navigate(screens.GAME_TIER, {
-                                      name: pickupGameInfo?.name,
-                                      gameId: pickupGameInfo?.uuid,
+                                    navigate(screens.BRACKET_INVITE_PLAYERS, {
+                                      initialTab:
+                                        totalCountInvite > CountInt.count0
+                                          ? CountInt.count1
+                                          : CountInt.count2,
+                                      heading: t('Labels.brackets.tierNumber', {
+                                        tierNumber: CountInt.count1,
+                                      }),
+                                      tierId: CountInt.count1,
+                                      gameId: route?.params?.gameId,
+                                      routeFrom: screens.GAME_DETAILS,
+                                      isPrivet: true,
                                     });
                                   }
-                                });
+                                }, 500);
                               } else {
                                 push(screens.BRACKET_INVITE_PLAYERS, {
                                   initialTab:
                                     totalCountInvite > CountInt.count0
                                       ? CountInt.count1
-                                      : CountInt.count3,
+                                      : CountInt.count2,
                                   heading: '',
                                   tierId: CountInt.count1,
                                   gameId: route?.params?.gameId,
@@ -1271,6 +1286,7 @@ const GameDetails = () => {
           pickupGameData?.location_details?.longitude ||
           pickupGameInfo?.custom_longitude
         }
+        weatherUpdateDetails={pickupGameData?.location_details?.weather}
       />
       <PublicInviteAcceptedSheet
         onClose={() => {
@@ -1394,7 +1410,7 @@ const GameDetails = () => {
               gameId: gameId,
               isCopy: true,
               isCopySetting: false,
-              routeFrom: screens.GAME_DETAILS
+              routeFrom: screens.GAME_DETAILS,
             });
             setShowCopyAlert(false);
           }}

@@ -30,7 +30,8 @@ const API_ENDPOINTS = {
   GOOGLE_API: 'https://maps.googleapis.com/maps/api/geocode/json?latlng',
   POST_RATINGS: 'v1/users/ratings',
   AVAILABILITY: 'v1/users/availability',
-  HOME_FEED_NEWS: `${USER_FEEDS_ENDPOINT}/data/pbgo_news`,
+  HOME_FEED_NEWS: 'v1/admin/home_pages/1',
+  HOME_FEED_NEWS_ARTICLES: 'v1/data/news',
   HOME_FEED_DEALS: `${USER_FEEDS_ENDPOINT}/data/pbgo_deals`,
   CHANGE_PASSWORD: 'v1/users/change-password',
   EMAIL_VERIFICATION: 'v1/users/sso/validate-email/',
@@ -172,7 +173,7 @@ const API_ENDPOINTS = {
   PICKUP_GAME_PLAYERS: `${PICKUP_GAME_ENDPOINT}/invitation/players?game_day_id=`,
   PICKUP_GAME_PLAYER_COUNT: `${PICKUP_GAME_ENDPOINT}/invitation/players/count?game_day_id=`,
   PICKUP_GAME_REMOVE_PLAYER_LIST: `${PICKUP_GAME_ENDPOINT}/teams/game-day/`,
-  PICKUP_GAME_PAIR_PLAYERS:`${PICKUP_GAME_ENDPOINT}/pair/players`,
+  PICKUP_GAME_PAIR_PLAYERS: `${PICKUP_GAME_ENDPOINT}/pair/players`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
@@ -225,7 +226,7 @@ export const addRemoveFriendIntoGroup = (params: GroupFriendParams) => {
 };
 
 export const getScheduleList = (params: ScheduleListParams) => {
-  return `${PICKUP_GAME_ENDPOINT}/schedule?page=${params?.page}&limit=${params?.limit}&view=${params?.view}`;
+  return `${PICKUP_GAME_ENDPOINT}/schedule?page=${params?.page}&limit=${params?.limit}&view=${params?.view}&date=${params?.date}`;
 };
 
 export const getInvitedList = ({

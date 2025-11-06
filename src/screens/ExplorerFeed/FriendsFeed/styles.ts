@@ -12,6 +12,7 @@ import {
   Height,
 } from '@constants/common';
 import { LightTheme, DarkTheme } from '@styles/theme/theme';
+import { isiOS } from '@constants/platform';
 
 export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -19,8 +20,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: theme.colors.background,
       flex: Dimension.xxxxSmall2,
     },
+    dropdownContainer:{
+      height: isiOS ? Height.height150 : Height.height160
+    },
     listView: {
-      height: Percentages.hundred
+      height: Percentages.hundred,
     },
     hrFlex: {
       flexDirection: FlexDirection.row,
@@ -40,9 +44,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       justifyContent: Alignment.flex_end,
       marginBottom: Spacing.xxLarge3,
     },
-    marginTop24:{
-      marginTop:Spacing.large3,
-      marginBottom:Spacing.xxLarge3
+    marginTop24: {
+      marginTop: Spacing.large3,
+      marginBottom: Spacing.xxLarge3,
     },
     mapView: {
       flex: Dimension.xxxxSmall2,
@@ -54,5 +58,14 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       paddingHorizontal: Spacing.medium4,
-    }
+    },
+    btnTitleStyle: { alignSelf: Alignment.center },
+    btnContainer: {
+      alignSelf: Alignment.center,
+      width: Percentages.hundred,
+      marginTop: Spacing.large3,
+      backgroundColor: theme.colors.background,
+      borderWidth: Height.height1,
+      borderColor: theme.colors.primary,
+    },
   });

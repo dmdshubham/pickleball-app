@@ -572,8 +572,13 @@ const BracketPools = ({
     const poolPlayerCounts: Record<string, number> = {};
     userData.forEach(player => {
       if (player.poolId) {
+        const countToAdd =
+          gameFormatTypeId === CountInt.count1
+            ? player?.players?.length || 0
+            : 1;
+
         poolPlayerCounts[player.poolId] =
-          (poolPlayerCounts[player.poolId] || 0) + 1;
+          (poolPlayerCounts[player.poolId] || 0) + countToAdd;
       }
     });
 
@@ -644,7 +649,7 @@ const BracketPools = ({
               gameFormatTypeId === CountInt.count6
               ? gameDayData?.player_count < CountInt.count2
               : gameDayData?.player_count < CountInt.count4) ? null : (
-            <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+            <View style={[styles.toggleContainer, styles.marginTopMedium2]}>
               <Text
                 style={styles.normalText}
                 content={
@@ -788,10 +793,12 @@ const BracketPools = ({
       <CommonAlertModal
         isSheetVisible={showOptOutWarning}
         setSheetVisible={setShowOptOutWarning}
-        content="Alert.areYouSureToOptOut"
-        filledButtonTitle="Buttons.CONFIRM"
+        content={gameFormatTypeId == CountInt.count1 ? "Alert.optOutTeam" : "Alert.areYouSureToOptOut"}
+        filledButtonTitle="Buttons.CONTINUE"
         transparentButtonTitle="Buttons.CANCEL"
         showBlurBackground={true}
+        isCloseButton={gameFormatTypeId == CountInt.count1}
+        contentStyle={[gameFormatTypeId == CountInt.count1 ? styles.contentTextStyle : null]}
         onPressFilledButton={() => {
           setShowOptOutWarning(false);
           setTimeout(() => {
@@ -810,7 +817,16 @@ const BracketPools = ({
           setShowOptOutWarning(false);
           setOptOutPlayerInfo(null);
         }}
-      />
+      >
+        {gameFormatTypeId == CountInt.count1 ?
+          <Text
+            fontSize={FontSizes.fontMedium1}
+            fontFamily={Fonts.workSansRegular}
+            content="Alert.areYouSureToOptOutTeamCourt"
+            lineHeight={Spacing.large3}
+            style={styles.marginTopMedium2}
+          /> : null}
+      </CommonAlertModal>
     </View>
   );
 };

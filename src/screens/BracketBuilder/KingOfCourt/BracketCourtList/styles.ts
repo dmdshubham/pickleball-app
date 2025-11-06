@@ -32,7 +32,7 @@ export const createBracketCourtStyles = (
       alignItems: Alignment.center,
       marginVertical: Spacing.small2,
     },
-    marginTopLarge: {
+    marginTopMedium2: {
       marginTop: Spacing.medium2,
     },
     normalText: {
@@ -133,5 +133,11 @@ export const createBracketCourtStyles = (
     },
     indicatorBackground: {
       backgroundColor: theme.colors.background,
+    },
+    contentTextStyle: {
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansSemiBold,
+      lineHeight: FontSizes.fontMedium3,
+      marginBottom: Spacing.small5,
     },
   });

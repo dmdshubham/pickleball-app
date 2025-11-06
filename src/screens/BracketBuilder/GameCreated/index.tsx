@@ -29,9 +29,7 @@ import {
 } from '@redux/reducers/bracketsSlice';
 import globalStyles from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
-import {
-  PickupGamePairPlayerListProps,
-} from '../../../types/common';
+import { PickupGamePairPlayerListProps } from '../../../types/common';
 import NoInviteIcon from '@assets/images/noInviteIcon';
 
 interface RenderProfileProps {
@@ -76,6 +74,7 @@ const GamesCreated = ({
   isInviteEnable,
   isPrivateGame,
   isRepeated,
+  playerPlayingCount,
 }: GamesCreatedProps) => {
   const { t } = useTranslation();
   const dispatch = useDispatch<AppDispatch>();
@@ -140,6 +139,7 @@ const GamesCreated = ({
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
             setGamePlayerListInfo(res.payload as PickupGamePairPlayerListProps);
+            playerPlayingCount(res.payload?.results?.list?.length);
           }
         })
         .finally(() => setIsPlayerListLoading(false));
@@ -256,7 +256,9 @@ const GamesCreated = ({
           gamePlayerListInfo?.results.game_partner_type ===
           BracketBuilderEnum.PAIR
         }
-        allowPartnerStatusChangeOption
+        allowPartnerStatusChangeOption={
+          !hideStatusChangeOption && showStatusButtons
+        }
         partnerButtonIndicator={loadingButtons[item?.player_two_uuid]}
         onPressPartnerButton={() => {
           handleStatusButton(item?.player_two_uuid);

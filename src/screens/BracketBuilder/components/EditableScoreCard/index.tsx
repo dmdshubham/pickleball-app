@@ -500,6 +500,10 @@ const EditableScoreCard = React.forwardRef(
                     <TouchableOpacity
                       activeOpacity={Opacity.opacity8}
                       disabled={disabledScoreClick}
+                      style={{
+                        pointerEvents:
+                          isAndroid && showOptions ? 'none' : 'box-none',
+                      }}
                       onPress={() => {
                         onPressScore && onPressScore();
                       }}>
@@ -547,6 +551,10 @@ const EditableScoreCard = React.forwardRef(
                       content="-"
                     />
                     <TouchableOpacity
+                      style={{
+                        pointerEvents:
+                          isAndroid && showOptions ? 'none' : 'box-none',
+                      }}
                       activeOpacity={Opacity.opacity8}
                       disabled={disabledScoreClick}
                       onPress={() => {

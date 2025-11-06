@@ -129,6 +129,9 @@ const MatchesList = ({
     usePickupGameDayDetail();
   const { theme } = useTheme();
   const styles = createScrambleMatchStyles(theme);
+  const flatListRef = useRef<FlatList>(null);
+  const flatListContainerRef = useRef<View>(null);
+  const nestableScrollRef = useRef<any>(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -163,6 +166,7 @@ const MatchesList = ({
   const [cancelMatchLoading, setCancelMatchLoading] = useState<boolean>(false);
   const [showErrorToast, setShowErrorToast] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
+  const [isNavigating, setIsNavigating] = useState<boolean>(false);
 
   useEffect(() => {
     if (
@@ -352,6 +356,8 @@ const MatchesList = ({
             item?.playersIds.includes(userData?.uuid) &&
             !isGameComplete
           ) {
+            if (isNavigating) return; // prevent double press
+            setIsNavigating(true);
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
               pickupGameDetails: pickupGameInfo,
@@ -361,7 +367,10 @@ const MatchesList = ({
                 CountInt.count1,
               gameType: gameType,
             });
+            setTimeout(() => setIsNavigating(false), Timeout.timeout1Sec);
           } else if (isOrganizer) {
+            if (isNavigating) return; // prevent double press
+            setIsNavigating(true);
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
               pickupGameDetails: pickupGameInfo,
@@ -371,6 +380,7 @@ const MatchesList = ({
                 CountInt.count1,
               gameType: gameType,
             });
+            setTimeout(() => setIsNavigating(false), Timeout.timeout1Sec);
           } else {
             ShowGlobalToast(
               warningMessage,
@@ -594,6 +604,58 @@ const MatchesList = ({
     }, Timeout.timeout1Sec);
   };
 
+  const getFirstUnplayedMatchIndex = () => {
+    return updateMatchesData.findIndex(item => {
+      if (!item?.scores) return false;
+
+      const allZero = Object.values(item.scores).every(
+        score => Number(score) === 0,
+      );
+      return allZero;
+    });
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      if (gameDayData?.Status === PickupGameStatusType.GameComplete) {
+        return;
+      }
+      if (!updateMatchesData || updateMatchesData.length === CountInt.count0) {
+        return;
+      }
+      const indexToScroll = getFirstUnplayedMatchIndex();
+      if (indexToScroll > CountInt.count0) {
+        setTimeout(() => {
+          flatListContainerRef.current?.measureLayout(
+            nestableScrollRef.current,
+            (x, y, width, height) => {
+              const estimatedItemHeight = CountInt.count200;
+              const targetOffsetInsideList =
+                indexToScroll * estimatedItemHeight;
+              const totalScrollOffset = y + targetOffsetInsideList;
+              nestableScrollRef.current?.scrollTo({
+                y: totalScrollOffset,
+                animated: true,
+              });
+            },
+            () => {},
+          );
+        }, Timeout.timeoutHalfSec);
+      }
+    }, [updateMatchesData]),
+  );
+
+  const onScrollToIndexFailed = (info: {
+    index: number;
+    highestMeasuredFrameIndex: number;
+    averageItemLength: number;
+  }) => {
+    flatListRef.current?.scrollToOffset({
+      offset: info.averageItemLength * info.index,
+      animated: true,
+    });
+  };
+
   return (
     <View style={styles.safeArea}>
       {loading || isLoading || gameDayLoading || poolMatchLoading ? (
@@ -609,6 +671,7 @@ const MatchesList = ({
           gameDayData?.Status === PickupGameStatusType.GameComplete ? (
             <>
               <ScrollView
+                ref={nestableScrollRef}
                 refreshControl={
                   <RefreshControl
                     refreshing={refreshing}
@@ -648,6 +711,7 @@ const MatchesList = ({
                     {matchesPools && (
                       <View style={styles.poolHeaderStyles}>
                         <NestableScrollContainer
+                          ref={nestableScrollRef}
                           showsHorizontalScrollIndicator={false}
                           horizontal
                           style={styles.roundsRow}>
@@ -692,14 +756,20 @@ const MatchesList = ({
                         matches: poolMatches?.remaining_matches,
                       })}
                     />
-                    <FlatList
-                      data={updateMatchesData}
-                      extraData={updateMatchesData}
-                      renderItem={renderItem}
-                      scrollEnabled={false}
-                      keyExtractor={(_, index) => index?.toString()}
-                      contentContainerStyle={styles.matchesListContentContainer}
-                    />
+                    <View ref={flatListContainerRef}>
+                      <FlatList
+                        ref={flatListRef}
+                        data={updateMatchesData}
+                        extraData={updateMatchesData}
+                        renderItem={renderItem}
+                        onScrollToIndexFailed={onScrollToIndexFailed}
+                        scrollEnabled={false}
+                        keyExtractor={(_, index) => index?.toString()}
+                        contentContainerStyle={
+                          styles.matchesListContentContainer
+                        }
+                      />
+                    </View>
                   </View>
                 </TouchableWithoutFeedback>
               </ScrollView>

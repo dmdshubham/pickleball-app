@@ -29,7 +29,7 @@ import {
   windowWidth,
   zIndex,
 } from '../constants/common';
-import { isAndroid } from '../constants/platform';
+import { isAndroid, isiOS } from '../constants/platform';
 import { DarkTheme, LightTheme } from './theme/theme';
 import { Overflow } from '@enums/ENUM';
 import { calculateAdHeight } from '@utils/commonUtils';
@@ -158,6 +158,9 @@ const globalStyles = StyleSheet.create({
   },
   marginTop16: {
     marginTop: Spacing.medium4,
+  },
+  dropdownContainer: {
+    height: isiOS ? Height.height190 : Height.height200,
   },
   marginTop24: {
     marginTop: Spacing.large3,
@@ -356,7 +359,7 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       elevation: CountInt.count4,
       borderWidth: BorderWidth.small1,
     },
-    
+
     // Success/Warning/Info Toast Styles
     toastContainerSuccess: {
       position: Position.absolute,
@@ -371,7 +374,7 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderColor: theme.colors.borderLine,
       borderWidth: BorderWidth.small1,
     },
-    
+
     // Error Toast Styles
     toastContainerError: {
       position: Position.absolute,
@@ -397,13 +400,13 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.small2,
       color: theme.colors.buttonTitle,
     },
-    
+
     // Success Toast Message
     toastMessageSuccess: {
       marginTop: Spacing.small2,
       color: theme.colors.contactListText,
     },
-    
+
     // Error Toast Message
     toastMessageError: {
       marginTop: Spacing.small2,
@@ -415,14 +418,14 @@ export const toastThemeStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontWeight: FontWeight.medium,
       color: theme.colors.buttonTitle,
     },
-    
+
     // Success Toast Title
     toastTitleSuccess: {
       fontFamily: Fonts.workSansMedium,
       fontWeight: FontWeight.medium,
       color: Color.black,
     },
-    
+
     // Error Toast Title
     toastTitleError: {
       fontFamily: Fonts.workSansMedium,

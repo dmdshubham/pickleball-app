@@ -130,11 +130,13 @@
     "YES_ADD_MORE": "Yes, add more",
     "GET_UPDATE_NOW": "Get Update Now",
     "NOT_NOW": "Not now",
-    "Rest_Now": "Rest now",
+    "REST_NOW": "Rest now",
     "CONNECT_PARTNERS": "Connect Partners",
     "CONNECT": "Connect",
     "SEPARATE": "Separate",
-    "MOVE": "Move"
+    "MOVE": "Move",
+    "PLAY_NOW": "Play now",
+    "JOIN_A_COURT": "Join a court"
   },
 
   "Placeholders": {
@@ -207,10 +209,10 @@
       "comingSoon": "Coming Soon",
       "comingSoonDesc": "Exciting updates are on the way! Stay tuned for something new.",
       "textAlerts": "Text Alerts",
-      "createNewGame": "Create a new game",
+      "createNewGame": "Create a game",
       "connectWithFriends": "Connect with friends",
-      "getReadyForMatch": "Get ready for a pickleball match 🎉",
-      "funWithFriends": "It’s always more fun with friends 👫 ",
+      "getReadyForMatch": "Get ready for a pickleball match",
+      "funWithFriends": "It’s always more fun with friends",
       "allowAccessToContacts": "Grant access to your contacts to see your contacts.",
       "noPlayersOptedYet": "No players have opted in to play yet.",
       "noPlayersOptedInMessage": "No players have opted in to play yet. You can invite or update their status.",
@@ -219,7 +221,11 @@
       "ageValidation": "You must be at least 17 years old",
       "updateAvailable": "Update Available",
       "updateAvailableMsg": "Get the latest version for the newest features.",
-      "DEVELOPMENT": "DEVELOPMENT"
+      "DEVELOPMENT": "DEVELOPMENT",
+      "noGameScheduled": "No games scheduled yet.",
+      "noHostedGame": "You haven't hosted any games yet.",
+      "noPendingInvites": "No pending invites right now.",
+      "newGame": "Create a new game"
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -427,9 +433,9 @@
       "editCourtSchedule": "Edit court schedule",
       "confirmFriendRequestSend": "Are you sure you want to send friend request?",
       "inviteManually": "Invite manually",
-      "invitebyMail": "Invite someone by entering in their email and/or phone",
-      "inviteSent": "Invitation has been sent!",
-      "ImportContacts": "Import contacts"
+      // "invitebyMail": "Invite someone by entering in their email and/or phone",
+      "invitebyMail": "Invite someone by entering in their email",
+      "inviteSent": "Invitation has been sent!"
     },
     "gameScreen": {
       "Game": "Game",
@@ -1334,7 +1340,8 @@
       "connectPlayersWithPartners": "Connect Players with their Partners",
       "connectPlayerPartner": "Connect {{playerName}} partner",
       "partnerWith": "Partner with",
-      "andNor": "and/or"
+      "andNor": "and/or",
+      "addTier": "Add Tier +"
     },
     "toast": {
       "success": "Success",
@@ -1374,6 +1381,7 @@
       "resendRequest": "Friend request resent successfully.",
       "sendRequest": "Friend request sent successfully.",
       "deleteRequest": "Friend request deleted successfully.",
+      "acceptRequest": "Friend request accepted successfully.",
       "unfriendUser": "User unfriend successfully.",
       "blockSuccess": "User blocked successfully.",
       "unblockSuccess": "User unblocked successfully.",
@@ -1538,7 +1546,11 @@
     "invalidQrScan": "This is not a valid Game Maker QR code. Please scan a valid one.",
     "validMaxPlayer": "Please select a valid max player",
     "changePartner": "Change Partner",
-    "changePartnerDescription": "{{selectedPlayerOne}} is a Partner with {{selectedPlayerTwo}}. Do you want to move {{selectedPlayerOne}} to {{connectPlayerOne}}?"
+    "changePartnerDescription": "{{selectedPlayerOne}} is a Partner with {{selectedPlayerTwo}}. Do you want to move {{selectedPlayerOne}} to {{connectPlayerOne}}?",
+    "minimumPlayerRequired": "A minimum of 2 players are needed to connect partners.",
+    "optOutTeam": "Opt out team",
+    "areYouSureToOptOutTeamCourt": "This will opt both player out from this team. Are you sure you want to continue?",
+    "genderAlert": "This is a Mixed Doubles bracket. Your team members are the same gender. Do you want to continue?"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

@@ -41,17 +41,14 @@ import {
 import InviteTabSwitcher from './InviteTabSwitcher';
 import { createStyles } from './style';
 import QrCodeModal from './QrCodeModal';
-import { Buttons, Labels } from '@constants/labels';
+import { Buttons } from '@constants/labels';
 import {
   BRACKET_INVITE_PLAYERS,
-  BRACKET_PICKUP_PICKLEBALL,
   GAME_DETAILS,
   GAME_INVITE_PLAYER,
   GAME_TIER,
   HOME_FEED,
-  INVITE_FRIENDS_TAB,
   INVITE_SUCCESS,
-  MANAGE_INVITES,
   SCRAMBLE_BASIC_INFO,
 } from '@constants/screens';
 import { getGetInvitedList } from './ManageInvites/hooks/getGetInvitedList';
@@ -83,6 +80,7 @@ const InviteFriendsGroupContact = () => {
     ScreenTitle = Buttons.INVITE_PLAYERS,
     heading,
     tierId,
+    noEditOnBack = false,
   } = route.params as {
     initialTab: string;
     gameId: string;
@@ -90,6 +88,11 @@ const InviteFriendsGroupContact = () => {
     ScreenTitle: string;
     heading: string;
     tierId?: string;
+    isPrivet?: boolean;
+    routeFrom?: string;
+    fromCreateGame?: string;
+    fromHomeScreen?: string;
+    noEditOnBack?: string;
   };
 
   const [isQrModalOpen, setIsQrModalOpen] = useState(false);
@@ -127,6 +130,7 @@ const InviteFriendsGroupContact = () => {
     setSelectedTab(initialTab);
   }, [initialTab]);
 
+  const { getPickupGameData, pickupGameData } = useGetPickupGameDetails();
   const _handleQRCodeScan = useCallback((val: string) => {
     const linkId = val?.replace(UserProfileLink, '');
     pickupGameInviteFriendWithQRScan({
@@ -134,15 +138,8 @@ const InviteFriendsGroupContact = () => {
       friends_id: linkId,
       gameDayId: gameDayId,
     });
+    getPickupGameData(gameId);
   }, []);
-
-  const { getPickupGameData, pickupGameData } = useGetPickupGameDetails();
-
-  useEffect(() => {
-    if (gameId) {
-      getPickupGameData(gameId);
-    }
-  }, [gameId]);
 
   const gameStartDate = moment(
     pickupGameData?.pickup_game.date_time_start,
@@ -199,26 +196,27 @@ const InviteFriendsGroupContact = () => {
           : `${InviteTabs.Selected} (${totalSelectedCount || CountInt.count0})`,
         route: InviteTabs.Selected,
       },
+
+      { id: CountInt.count2, label: InviteTabs.Phone, route: InviteTabs.Phone },
       {
-        id: CountInt.count2,
-        label: InviteTabs.Pickleballcom,
-        route: InviteTabs.Pickleballcom,
-      },
-      { id: CountInt.count3, label: InviteTabs.Phone, route: InviteTabs.Phone },
-      {
-        id: CountInt.count4,
+        id: CountInt.count3,
         label: InviteTabs.FrequentPlayers,
         route: InviteTabs.FrequentPlayers,
       },
       {
-        id: CountInt.count5,
+        id: CountInt.count4,
         label: InviteTabs.Friends,
         route: InviteTabs.Friends,
       },
       {
-        id: CountInt.count6,
+        id: CountInt.count5,
         label: InviteTabs.PrivateGroups,
         route: InviteTabs.PrivateGroups,
+      },
+      {
+        id: CountInt.count6,
+        label: InviteTabs.Pickleballcom,
+        route: InviteTabs.Pickleballcom,
       },
     ]);
   }, [totalSelectedCount, inviteLoading]);
@@ -230,29 +228,30 @@ const InviteFriendsGroupContact = () => {
     if (updateData) {
       setAlertModal(true);
     }
-    // return () => {
-    //   dispatch(resetData());
-    // };
   }, [updateData]);
   const closeModal = () => {
     setAlertModal(false);
     dispatch(resetData());
   };
-
+  const isPrivate = route?.params?.isPrivet;
+  const routeFrom = route?.params?.routeFrom;
+  const fromCreateGame = route?.params?.fromCreateGame;
+  const fromHomeScreen = route?.params?.fromHomeScreen;
   const handleContinue = () => {
-    if (route.params.isPrivet) {
+    if (isPrivate) {
       replace(GAME_TIER, {
         name: pickupGameData?.pickup_game.name,
-        gameId: route?.params?.gameId,
-        isShowSuccessScreen: true,
+        gameId: gameId,
+        isShowSuccessScreen: fromCreateGame ? true : false,
+        iMDone: true,
       });
-    } else if (route.params.routeFrom === GAME_DETAILS) {
-      dispatch(intiveTier1(route?.params?.gameId));
+    } else if (routeFrom === GAME_DETAILS || fromHomeScreen) {
+      dispatch(intiveTier1(gameId));
       goBack();
     } else {
-      dispatch(intiveTier1(route?.params?.gameId));
+      dispatch(intiveTier1(gameId));
       push(INVITE_SUCCESS, {
-        gameId: route?.params?.gameId,
+        gameId: gameId,
         gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
           ? pickupGameData?.upcoming_game_days?.[0]?.uuid
           : pickupGameData?.past_game_days?.[0]?.uuid,
@@ -260,17 +259,6 @@ const InviteFriendsGroupContact = () => {
         organizer: true,
       });
     }
-  };
-  const handleSkip = () => {
-    navigate(BRACKET_PICKUP_PICKLEBALL, {
-      screen: GAME_DETAILS,
-      params: {
-        gameId: route?.params?.gameId,
-        isOrganizer: true,
-        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid,
-        categoryId: pickupGameData?.pickup_game?.category_id,
-      },
-    });
   };
 
   return (
@@ -286,13 +274,13 @@ const InviteFriendsGroupContact = () => {
           <Header
             title="Buttons.BACK"
             goBack={() => {
-              route?.params?.fromCreateGame
+              !noEditOnBack && fromCreateGame
                 ? navigate(SCRAMBLE_BASIC_INFO, {
-                  isEdit: true,
-                  gameId: route?.params?.gameId,
-                  routeFrom: BRACKET_INVITE_PLAYERS
-                })
-                : route?.params?.fromHomeScreen
+                    isEdit: true,
+                    gameId: gameId,
+                    routeFrom: BRACKET_INVITE_PLAYERS,
+                  })
+                : fromHomeScreen
                   ? navigate(HOME_FEED)
                   : goBack();
             }}
@@ -327,7 +315,6 @@ const InviteFriendsGroupContact = () => {
             tierId={tierId}
             saveInvite={saveInvite}
             handleContinue={handleContinue}
-            handleSkip={handleSkip}
             setAlertModal={setAlertModal}
             alertModal={alertModal}
           />
@@ -362,18 +349,7 @@ const InviteFriendsGroupContact = () => {
             onPressTransparentButton={() => {
               closeModal();
               setTimeout(() => {
-                if (
-                  route.params.isPrivet ||
-                  route.params?.routeFrom === 'gameTier'
-                ) {
-                  replace(GAME_TIER, {
-                    name: pickupGameData?.pickup_game.name,
-                    gameId: route?.params?.gameId,
-                    isShowSuccessScreen: true,
-                  });
-                } else {
-                  setSelectedTab(CountInt.count1);
-                }
+                handleContinue();
               }, Timeout.timeout500);
             }}
             isCloseButton={true}

@@ -29,7 +29,6 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import useAppState from '@hooks/useAppState';
 import { subscribeToInterest } from '@utils/pushNotificationUtils';
-import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 import {
   displayLocalNotification,
   handleNavigationFromData,
@@ -60,6 +59,7 @@ import { getUnreadNotification } from '@screens/Notifications/reducers/getUnread
 import { getToken } from '@utils/storageUtils';
 import useDeferredDeepLink from '@redux/hooks/useDeferredDeepLink';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 
 const RootStack = createStackNavigator();
 
@@ -74,6 +74,9 @@ const RootNavigator = () => {
   const appState = useAppState();
   const wasHandledInBackground = useRef(false); // Shared ref
   const { deepLinkData, fetchDeferredDeepLink } = useDeferredDeepLink();
+  const [badgeCount, setBadgeCount] = useState<number>(0);
+    const { handleDeepLink } = useDeepLinkHandler();
+  
 
   const dispatch = useDispatch<AppDispatch>();
   const {
@@ -148,10 +151,9 @@ const RootNavigator = () => {
         identifier = fingerprint;
         endpoint = `v1/deep-link/fingerprint/${fingerprint}`;
       } else if (isAndroid) {
-        if (linkingToken) {
-          identifier = linkingToken;
-          endpoint = `v1/deep-link/token/${linkingToken}`;
-        }
+          identifier = fingerprint;
+          endpoint = `v1/deep-link/token/${fingerprint}`;
+        
       }
 
       if (identifier && endpoint) {
@@ -177,10 +179,11 @@ const RootNavigator = () => {
 
           const destinationURL = payload?.destinationURL;
           const fullDeepLink = `https://pbgm.io/?destination_url=${destinationURL}`;
-
-          if (destinationURL) {
-            await AsyncStorage.setItem('pendingDeepLink', fullDeepLink);
-          }
+          await handleDeepLink(fullDeepLink.trim())
+          // the deep links which required login will be handled
+          // if (destinationURL) {
+          //   await AsyncStorage.setItem('pendingDeepLink', fullDeepLink);
+          // }
         } catch (err) {
           sentryCaptureException(err, 'Error checking pending deep link');
         }
@@ -234,7 +237,6 @@ const RootNavigator = () => {
       await dispatch(getUnreadNotification(params));
     }
   };
-  useDeepLinkHandler(); // NOTE : ADD DEEP LINKS INSIDE THIS HOOK ONLY DO NOT CREATE NEW HOOK AND CALL IT HERE.
   useNotifeeEvents();
   useEffect(() => {
     if (!userData?.uuid) {
@@ -261,7 +263,7 @@ const RootNavigator = () => {
               break;
             case 'active':
               // App is foreground and notification is received. Show a alert or something.
-              displayLocalNotification(notification, data);
+              displayLocalNotification(notification, data, badgeCount);
               getNotificationCount();
               break;
             default:
@@ -276,7 +278,7 @@ const RootNavigator = () => {
             wasHandledInBackground.current !== data.id
           ) {
             wasHandledInBackground.current = data.id;
-            displayLocalNotification(notification, data);
+            displayLocalNotification(notification, data, badgeCount);
             getNotificationCount();
           }
         }
@@ -300,12 +302,13 @@ const RootNavigator = () => {
 
   useEffect(() => {
     setAppBadge(unreadNotificationData?.results?.up_notifications.length ?? 0);
+    setBadgeCount(unreadNotificationData?.results?.up_notifications.length ?? 0);
   }, [unreadNotificationData]);
+
+  // removing else block from here because notifee.setBadgeCount is iOS only method
   const setAppBadge = async (count: number) => {
     if (isiOS) {
       PushNotificationIOS.setApplicationIconBadgeNumber(count);
-    } else {
-      await notifee.setBadgeCount(count);
     }
   };
 

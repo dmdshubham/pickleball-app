@@ -42,6 +42,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import {
   areArraysEqual,
   fixUserDuprRating,
+  getFullName,
   getUserAddress,
   rh,
 } from '@utils/commonUtils';
@@ -71,9 +72,7 @@ const FrequentPlayers: React.FC<InviteProps> = ({
   isChanged,
   setIsChanged,
   handleContinue,
-  handleSkip,
 }) => {
-  const { getPickupGameData } = useGetPickupGameDetails();
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
   const [invitedFriendData, setInvitedFriendData] = useState({});
   const dispatch = useDispatch();
@@ -86,12 +85,6 @@ const FrequentPlayers: React.FC<InviteProps> = ({
   const [selectedFriends, setSelectedFriends] = useState<string[]>([]);
   const playerSearchModalStyles = createPlayerSearchModalStyles(theme);
   const outerStyle = mainStyles(theme);
-
-  useEffect(() => {
-    if (gameId) {
-      getPickupGameData(gameId);
-    }
-  }, [gameId]);
   const { gameInviteData, pickupGameInviteFriends } = useGameInvite();
 
   const updateInvitationStatus = newData => {
@@ -241,9 +234,9 @@ const FrequentPlayers: React.FC<InviteProps> = ({
     return (
       <PickleballUser
         profileUrl={profileUrl}
-        name={item?.first_name + ' ' + item?.last_name}
+        name={getFullName(item)}
         phone={item?.phone}
-        city={getUserAddress(item)}
+        address={getUserAddress(item)}
         ratingDoubles={fixUserDuprRating(item?.rating_doubles)}
         ratingSingles={fixUserDuprRating(item?.rating_singles)}
         ratingSkinnySingles={fixUserDuprRating(item?.rating_skinny_singles)}
@@ -315,7 +308,7 @@ const FrequentPlayers: React.FC<InviteProps> = ({
           titleStyle={friendListStyles.textColor}
         />
         <TouchableOpacity
-          onPress={() => handleSkip()}
+          onPress={() => handleContinue()}
           style={[globalStyles.marginTop8, { alignSelf: Alignment.center }]}>
           <Text
             content={'Labels.contacts.skip'}

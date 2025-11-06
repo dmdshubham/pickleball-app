@@ -55,6 +55,7 @@ const LookingToPlay = ({
   const [isShowConfirmation, setIsShowConfirmation] = useState<boolean>(false);
   const [selectedItem, setSelectedItem] = useState<boolean>(null);
   const { followUser } = useFollowUser();
+  const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
 
   const {
     sliderValue: friendsSliderValue,
@@ -225,7 +226,9 @@ const LookingToPlay = ({
         isListView={isListView}
         setSearchText={setSearchText}
         setIsLocationSelected={setIsLocationSelected}
+        setIsDropdownOpen={setIsDropdownOpen}
       />
+      {isDropdownOpen && <View style={globalStyles.dropdownContainer} />}
       {!location?.latitude && !isLocationFetching ? (
         <View style={globalStyles.marginTop16}>
           <LocationDeniedView
@@ -259,6 +262,7 @@ const LookingToPlay = ({
                   friendsLookingToPlayData ? friendsLookingToPlayData?.data : []
                 }
                 showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
                 renderItem={({ item }) => (
                   <ProfileStatusCard
                     item={changeFriendObj(

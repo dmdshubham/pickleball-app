@@ -17,6 +17,7 @@ import {
   zIndex,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
+import { getDropdownHeight } from '@apis/Utils/utils';
 
 export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
@@ -93,7 +94,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
       justifyContent: Alignment.space_between,
-      marginBottom: Spacing.xLarge3,
+      marginBottom: Spacing.medium2,
     },
     addLocationWrapper: {
       flexDirection: FlexDirection.row,
@@ -113,6 +114,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: Dimension.medium3,
       alignItems: Alignment.center,
       color: theme.colors.text,
+      flexDirection: FlexDirection.row,
     },
     textInput: {
       flex: Dimension.xxxxSmall2,
@@ -122,6 +124,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: Color.transparent,
       color: theme.colors.text,
       lineHeight: Spacing.large3,
+      
     },
     listView: {
       backgroundColor: theme.colors.background,
@@ -131,6 +134,7 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderWidth: BorderWidth.small1,
       borderColor: theme.colors.border,
       color: theme.colors.text,
+      maxHeight: getDropdownHeight(),
     },
     description: {
       fontSize: FontSizes.fontMedium1,
@@ -153,5 +157,9 @@ export const createStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: BorderRadius.medium2,
       zIndex: zIndex.zIndex1,
       marginBottom: Spacing.small4,
+    },
+    rightButtonContainer: {
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
     },
   });

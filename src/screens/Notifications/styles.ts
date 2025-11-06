@@ -67,7 +67,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     itemSeparator: {
       height: Height.height1,
-      backgroundColor: Color.aquaMarine1,
+      backgroundColor: Color.textLight,
       width: Percentages.hundred,
     },
     notificationDateTextStyle: {
@@ -88,7 +88,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     sectionHeaderStyle: {
       backgroundColor: theme?.dark ? Color.borderColor : Color.textLight,
       paddingHorizontal: Spacing.medium1,
-      height: Dimension.medium4,
+      height: Dimension.medium1,
       justifyContent: Alignment.space_between,
       alignItems: Alignment.center,
       flexDirection: FlexDirection.row,
