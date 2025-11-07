@@ -13,15 +13,7 @@ const useManualInvite = () => {
     (state: RootState) => state?.reducer?.manualInviteSlice,
   );
   const handleManualInvite = (params: ManualInviteApiProps) => {
-    const defaultUserData = {
-      first_name: params?.first_name || '',
-      last_name: params?.last_name || '',
-      phone: params?.phone || '',
-      phone_country_id: params?.phone_country_id || '',
-      email: params?.email || '',
-      source: params?.source || '1',
-    };
-    dispatch(ManualInvite(defaultUserData));
+    dispatch(ManualInvite(params));
   };
 
   const clearManualInviteStateData = () => {

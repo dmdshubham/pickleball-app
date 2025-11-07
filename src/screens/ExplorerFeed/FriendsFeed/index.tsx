@@ -74,8 +74,12 @@ const FriendsFeed = () => {
   } = usePickleballSearchPlayer();
   const mapLocation = selectedLocation ? selectedLocation : location;
 
-  const { handleManualInvite, manualInviteData, clearManualInviteStateData } =
-    useManualInvite();
+  const {
+    handleManualInvite,
+    manualInviteData,
+    manualInviteLoading,
+    clearManualInviteStateData,
+  } = useManualInvite();
   const noFriends = () => {
     return (
       <EmptyCourt
@@ -218,7 +222,9 @@ const FriendsFeed = () => {
     if (isGuestLogin) {
       setShowGuestModal(true);
     } else {
-      navigate(CONTACT_IMPORT);
+      navigate(CONTACT_IMPORT, {
+        routeFrom: Labels.exploreScreen.FindNewFriends,
+      });
     }
   };
 
@@ -240,7 +246,7 @@ const FriendsFeed = () => {
           onPress={handleImportContact}
           style={styles.alignSelfStart}>
           <Text
-            content="Labels.exploreScreen.ImportContacts"
+            content="Labels.exploreScreen.importContacts"
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
             lineHeight={CountInt.count24}
@@ -249,9 +255,9 @@ const FriendsFeed = () => {
         </TouchableOpacity>
       </View>
 
-      {loading ? (
+      {loading || manualInviteLoading ? (
         <ActivityIndicatorComponent
-          visible={loading}
+          visible={loading || manualInviteLoading}
           withModal={false}
           color={theme.colors.primary}
         />

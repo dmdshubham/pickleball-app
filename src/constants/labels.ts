@@ -78,6 +78,7 @@ export const Buttons = {
   PENDING: 'Pending',
   COPY_INVITE: 'Copy Invite',
   GO_TO_YOUR_GAME: 'Go to your game',
+  SEND_FRIEND_REQUEST: 'Send friend request',
 };
 
 export const Placeholders = {

@@ -15,6 +15,7 @@ import {
   Length,
   Percentages,
   Spacing,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import { Buttons } from '@constants/labels';
@@ -44,14 +45,16 @@ import EmptyListComponent from '@screens/BracketBuilder/Invite/components/EmptyC
 import { InviteProps } from '@screens/BracketBuilder/Invite/types';
 import { CountryCodeListProps } from '@types/common';
 import { areArraysEqual } from '@utils/commonUtils';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
+import { useRoute } from '@react-navigation/native';
+import * as screens from '@constants/screens';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import useManualInvite from '@screens/UserProfile/hooks/useManualInvite';
+import AlertModal from '@screens/UserProfile/component/AlertModal';
 
-const PAGE_LIMIT = CountInt.count60;
-const ImportContacts: React.FC<InviteProps> = ({
-  gameId,
-  tierId,
-  handleContinue,
-}) => {
+const ImportContacts: React.FC<InviteProps> = () => {
+  const route = useRoute();
+  const { routeFrom } = route?.params;
   const { t } = useTranslation();
   const [contacts, setContacts] = useState<ContactListType[]>([]);
   const [selectedContacts, setSelectedContacts] = useState<ContactListType[]>(
@@ -66,28 +69,22 @@ const ImportContacts: React.FC<InviteProps> = ({
   const { theme } = useTheme();
   const [showContactPermissionAlert, setShowContactPermissionAlert] =
     useState(false);
-  const [listChecked, setListChecked] = useState(false);
   const styles = createStyles(theme);
 
   const [searchText, setSearchText] = useState<string>('');
   const [isDisabled, setIsDisabled] = useState(true);
-
+  const [isInviteManually, setIsInviteManually] = useState(false);
   const {
-    invitedList,
-    loadInvited,
-    isLoading: loadingInviteManually,
-  } = getGetInvitedList();
+    handleManualInvite,
+    manualInviteData,
+    manualInviteLoading,
+    clearManualInviteStateData,
+  } = useManualInvite();
+
   const { CountryCodeList, fetchCountryCodeList } = useAuth();
 
   useEffect(() => {
     checkAndRequestPermission();
-    const params = {
-      page: CountInt.count1,
-      limit: PAGE_LIMIT,
-      id: tierId,
-      gameId: gameId,
-    };
-    loadInvited(params);
   }, []);
 
   useEffect(() => {
@@ -267,35 +264,6 @@ const ImportContacts: React.FC<InviteProps> = ({
       .localeCompare((b.last_name || '').toLowerCase()),
   );
 
-  useEffect(() => {
-    if (
-      invitedList?.length > Length.length0 &&
-      contacts?.length > Length.length0 &&
-      !listChecked
-    ) {
-      const phoneInvites =
-        invitedList?.filter(item => item?.source === 'phone') || [];
-      const originalInvited: ContactListType[] = [];
-
-      phoneInvites?.forEach(item => {
-        const newSelContact = contacts?.filter(
-          contact =>
-            item?.user?.email === contact?.contact_email ||
-            item?.user?.phone === contact?.contact_phone,
-        );
-        if (newSelContact?.length > Length.length0) {
-          const contact = newSelContact[Length.length0];
-          originalInvited.push(contact);
-          handleCheckBoxToggle(contact);
-        }
-      });
-
-      setOriginalInvitedContacts(originalInvited);
-      setListChecked(true);
-    }
-  }, [invitedList, contacts]);
-
-  // Helper function to compare contact arrays
   const areContactsEqual = (
     contacts1: ContactListType[],
     contacts2: ContactListType[],
@@ -325,7 +293,7 @@ const ImportContacts: React.FC<InviteProps> = ({
     if (selectedContacts?.length === CountInt.count0) {
       ShowGlobalToast(
         t('Labels.newGroup.selectContactsToInvite'),
-        ToastEnumType.error,
+        ToastEnumType.info,
         Durations.High,
         ToastEnumType.modal,
       );
@@ -359,31 +327,46 @@ const ImportContacts: React.FC<InviteProps> = ({
     const params: InviteManuallyParams[] = [];
     records?.forEach(contact => {
       params?.push({
-        tier_id: Number(`${tierId}`),
-        game_id: gameId,
         first_name: contact?.first_name?.trim(),
         last_name:
           contact?.last_name?.trim() === '' ? ' ' : contact?.last_name?.trim(),
         phone: contact?.contact_phone?.trim(),
-        phone_country_id: Number(selectedCountry?.id),
+        phone_country_id: selectedCountry?.id,
         email: contact?.contact_email?.trim(),
-        source: 'phone',
+        source: '2',
       });
     });
+    handleManualInvite(params);
     setSearchText('');
+  };
+
+  useEffect(() => {
+    if (manualInviteData?.success) {
+      setIsInviteManually(true);
+    }
+
+    clearManualInviteStateData();
+  }, [manualInviteData]);
+
+  const handleBack = () => {
+    if (routeFrom) {
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: routeFrom,
+        });
+      }, Timeout.timeout0);
+    } else {
+      goBack();
+    }
   };
 
   return (
     <CommonSafeAreaView>
-      <Header goBack={() => goBack()} title={t('Buttons.BACK')} />
-      <ActivityIndicatorComponent visible={loading || loadingInviteManually} />
-      <View
-        style={{
-          paddingHorizontal: 16,
-          paddingVertical: 12,
-        }}>
+      <Header goBack={() => handleBack()} title={t('Buttons.BACK')} />
+      <ActivityIndicatorComponent visible={loading || manualInviteLoading} />
+      <View style={styles.containerTitle}>
         <Text
-          content="Labels.exploreScreen.ImportContacts"
+          content="Labels.exploreScreen.importContacts"
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium2}
           lineHeight={CountInt.count24}
@@ -466,12 +449,10 @@ const ImportContacts: React.FC<InviteProps> = ({
           <View style={[styles.continueButtonWrapper]}>
             <Button
               width={Percentages.hundred}
-              title={isDisabled ? Buttons.CONTINUE : Buttons.SAVE}
+              title={Buttons.SEND_FRIEND_REQUEST}
               style={[{ height: rh(Spacing.large2) }]}
               role={ButtonRole.primary}
-              onPress={() =>
-                isDisabled ? handleContinue() : handlePhoneSave()
-              }
+              onPress={() => handlePhoneSave()}
               titleStyle={styles.textColor}
             />
           </View>
@@ -492,6 +473,25 @@ const ImportContacts: React.FC<InviteProps> = ({
         hideTextContent={false}
         transparentButtonTitle={'Buttons.CANCEL'}
         filledButtonStyle={styles.buttonStyle}
+      />
+      <AlertModal
+        isSheetVisible={isInviteManually}
+        setSheetVisible={() => {
+          setIsInviteManually(false);
+          handleBack();
+        }}
+        title={'Labels.exploreScreen.inviteSent'}
+        alertFor={'Buttons.CLOSE'}
+        btnTitle={'Buttons.CLOSE'}
+        titleStyle={styles.btnTitleStyle}
+        btnStyle={styles.btnContainer}
+        onPressBtn={() => {
+          setIsInviteManually(false);
+          handleBack();
+        }}
+        isPrimaryBtn={!isInviteManually}
+        blockUser={() => {}}
+        isCancel={!isInviteManually}
       />
     </CommonSafeAreaView>
   );

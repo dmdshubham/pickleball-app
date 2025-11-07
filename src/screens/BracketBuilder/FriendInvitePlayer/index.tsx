@@ -90,14 +90,16 @@ const FriendInvitePlayer = ({
   };
 
   const handleContinue = () => {
-    const params: ManualInviteApiProps = {
-      first_name: firstName?.trim(),
-      last_name: lastName?.trim(),
-      phone: phone?.trim(),
-      phone_country_id: selectedCountry?.id,
-      email: email?.trim(),
-      source: '1',
-    };
+    const params: ManualInviteApiProps = [
+      {
+        first_name: firstName?.trim(),
+        last_name: lastName?.trim(),
+        phone: phone?.trim(),
+        phone_country_id: selectedCountry?.id,
+        email: email?.trim(),
+        source: '1',
+      },
+    ];
     manualInvite(params);
     clearStateData();
   };

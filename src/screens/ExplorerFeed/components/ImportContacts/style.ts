@@ -186,4 +186,17 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: theme.colors.primary,
       fontSize: FontSizes.fontSmall3,
     },
+    btnTitleStyle: { alignSelf: Alignment.center },
+    btnContainer: {
+      alignSelf: Alignment.center,
+      width: Percentages.percent50,
+      marginTop: Spacing.large3,
+      backgroundColor: theme.colors.background,
+      borderWidth: Height.height1,
+      borderColor: theme.colors.primary,
+    },
+    containerTitle:{
+      paddingHorizontal: Spacing.medium4,
+      paddingVertical:Spacing.medium2,
+    }
   });
