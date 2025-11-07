@@ -1,7 +1,7 @@
 /* eslint-disable complexity */
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FlatList, View, TouchableOpacity, Keyboard } from 'react-native';
-import { createStyles, styles } from './styles';
+import { createStyles } from './styles';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import SignUpModal from '@components/SignUpModal';
 import globalStyles from '@styles/globalStyles';
@@ -11,30 +11,17 @@ import ProfileStatusCard from '@components/ProfileStatusCard';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { changeFriendObj } from '../../../models/friendsGameModel';
-import NoDataComponent from '@components/NoDataComponent';
 import PaginationFooter from '@components/PaginationFooter';
 import { USER_PROFILE_OTHER } from '@constants/screens';
 import { push } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
-import {
-  BorderRadius,
-  Color,
-  CountInt,
-  Fonts,
-  FontSizes,
-  Height,
-  PointValue,
-  TimeInSeconds,
-  ToastEnumType,
-} from '@constants/common';
+import { CountInt, Fonts, FontSizes, PointValue } from '@constants/common';
 import FriendsFilter from '@components/Filters/FriendsFilter';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useFollowUser from '@redux/hooks/useFollowUser';
 import Text from '@components/Text';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
-import InviteManuallyModal from '@screens/UserProfile/component/InviteManuallyModal';
 import useManualInvite from '@screens/UserProfile/hooks/useManualInvite';
-import { ShowGlobalToast } from '@utils/toastProvider';
 import usePickleballSearchPlayer from '@redux/hooks/usePickleballSearchPlayers';
 import { sanitizeText } from '@screens/AddNewCourt/utils';
 import { SearchPlayerParams } from '@apis/Services/userProfileService';
@@ -44,6 +31,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import EmptyCourt from '@components/EmptyCourt';
 import { t } from 'i18next';
 import { ManualInviteApiProps } from '@screens/UserProfile/types';
+import FriendInvitePlayer from '@screens/BracketBuilder/FriendInvitePlayer';
 
 const FriendsFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -70,8 +58,7 @@ const FriendsFeed = () => {
     setLocation,
   });
   const [isInviteManually, setIsInviteManually] = useState(false);
-  const { sliderValue, ageRange, ratingRange, selectedGender } =
-    useFindFriendsFilters();
+  const { ageRange, ratingRange, selectedGender } = useFindFriendsFilters();
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
@@ -352,7 +339,7 @@ const FriendsFeed = () => {
           ) : null}
         </View>
       )}
-      <InviteManuallyModal
+      <FriendInvitePlayer
         isSheetVisible={isSheetVisible}
         setSheetVisible={setSheetVisible}
         manualInvite={manualInvite}

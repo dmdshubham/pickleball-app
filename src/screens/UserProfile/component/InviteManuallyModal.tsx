@@ -137,8 +137,7 @@ const InviteManuallyModal = ({
               content={t('Labels.exploreScreen.invitebyMail')}
               style={styles.reportDescriptionText}
             />
-            {/* COMMENTED FOR NOW DUE TO BE DEPENDED */}
-            {/* <>
+            <>
               <Text
                 content={t('Placeholders.ENTER_PHONE_FORM')}
                 style={globalStyles.header2}
@@ -151,7 +150,7 @@ const InviteManuallyModal = ({
                 error={phoneError}
               />
             </>
-            <LineSeparator label={t('Labels.brackets.andNor')} /> */}
+            <LineSeparator label={t('Labels.brackets.andNor')} />
             <InputBox
               value={email}
               onChangeText={handleEmailInput}
