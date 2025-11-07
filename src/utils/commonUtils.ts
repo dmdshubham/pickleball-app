@@ -494,27 +494,33 @@ export const timeAgo = (dateString: string) => {
 };
 
 export function timeAgoShort(seconds: number) {
-  const minutes = Math.floor(seconds / 60);
-  if (minutes < 1) {
-    return 'just now';
-  }
-  if (minutes < 60) {
-    return `${minutes}m`;
-  }
-  if (minutes < 1440) {
-    // 60*24
-    return `${Math.floor(minutes / 60)}h`;
-  }
-  if (minutes < 10080) {
-    // 60*24*7
-    return `${Math.floor(minutes / 1440)}d`;
-  }
-  if (minutes < 43800) {
-    return `${Math.floor(minutes / 10080)}w`;
-  }
-  return `${Math.floor(minutes / 43800)}mo`;
-}
+  const days = Math.floor(seconds / (60 * 60 * 24));
 
+  if (days <= 1) {
+    return '1 day';
+  }
+
+  const years = Math.floor(days / 365);
+  const remainingDaysAfterYears = days % 365;
+  const months = Math.floor(remainingDaysAfterYears / 30);
+  const remainingDays = remainingDaysAfterYears % 30;
+
+  if (years >= 1) {
+    return `${years} ${years > 1 ? 'yrs' : 'yr'} ${months} ${months > 1 ? 'mths' : 'mth'} ${
+      remainingDays
+        ? `${remainingDays} ${remainingDays > 1 ? 'dys' : 'day'}`
+        : ''
+    }`.trim();
+  } else if (months >= 1) {
+    return `${months} ${months > 1 ? 'mths' : 'mth'} ${
+      remainingDays
+        ? `${remainingDays} ${remainingDays > 1 ? 'dys' : 'day'}`
+        : ''
+    }`.trim();
+  } else {
+    return `${days} ${days > 1 ? 'dys' : 'day'}`;
+  }
+}
 export const convertSeconds = (totalSeconds: number) => {
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
@@ -1155,10 +1161,14 @@ export const fixUserDuprRating = (
   return numRating.toFixed(CountInt.count3);
 };
 
-export const showUserRatings = (ratingDoubles: any, ratingSingles: any, ratingSkinnySingles: any) => {
+export const showUserRatings = (
+  ratingDoubles: any,
+  ratingSingles: any,
+  ratingSkinnySingles: any,
+) => {
   const ratingsText = `D: ${fixUserDuprRating(ratingDoubles)}  S: ${fixUserDuprRating(ratingSingles)}  SS: ${fixUserDuprRating(ratingSkinnySingles)}`;
-  return ratingsText
-}
+  return ratingsText;
+};
 
 // Return address - city, state_abb country_abb
 export const getUserAddress = (userData: any) => {
