@@ -41,6 +41,7 @@ export interface ManualInviteApiProps {
   last_name?: string;
   phone?: string;
   phone_country_id?: string;
+  source?: string;
 }
 
 export interface ManualFriendInviteLinkApiProps {

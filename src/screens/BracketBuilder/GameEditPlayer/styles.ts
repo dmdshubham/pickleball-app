@@ -19,6 +19,10 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     safeAreaStyles: {
       backgroundColor: theme.colors.background,
     },
+    parentViewStyle: {
+      flex: Flex.flex1,
+      backgroundColor: theme.colors.background,
+    },
     parentContainerStyle: {
       flex: Flex.flex1,
       backgroundColor: theme.colors.background,
@@ -69,5 +73,13 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     continueButton: {
       height: rh(Spacing.large2),
+    },
+    btnLogin: {
+      marginTop: Spacing.medium4,
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+    },
+    spacing16: {
+      marginRight: Spacing.medium4,
     },
   });
