@@ -1,5 +1,5 @@
 import { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { get } from 'lodash';
 import moment from 'moment';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -43,6 +43,7 @@ import {
   UPDATE_GAME_SCORE,
   ORGANIZE_PLAY_SETTING,
   CONNECT_PARTNERS,
+  BRACKET_PICKUP_PICKLEBALL,
 } from '@constants/screens';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { createGameInfoStyles } from '../GameDetails/styles';
@@ -141,7 +142,9 @@ const PickupCreatedGames = () => {
       activeGameDayData?.Status !== PickupGameStatusType.GameComplete &&
       currentGameDayId &&
       pickupGameId;
-    if (!shouldPoll) return;
+    if (!shouldPoll) {
+      return;
+    }
     let isCancelled = false;
     const polling = async () => {
       try {
@@ -279,7 +282,7 @@ const PickupCreatedGames = () => {
             isPrivateGame={pickupGameData?.pickup_game.set_private}
             isRepeated={
               pickupGameData?.pickup_game.repeated ===
-                BracketBuilderEnum.REPEAT_NEVER
+              BracketBuilderEnum.REPEAT_NEVER
                 ? false
                 : true
             }
@@ -380,7 +383,9 @@ const PickupCreatedGames = () => {
   };
 
   const getFilteredTabs = (currentGameDayInfo?: GameDayTypeProps) => {
-    if (!currentGameDayInfo?.Status) return;
+    if (!currentGameDayInfo?.Status) {
+      return;
+    }
 
     const isAdmin = isOrganiser || userData?.role_permissions?.GAME_MAKER_ADMIN;
     let filteredTabs = [...tabsWithRoundRobin];
@@ -515,7 +520,9 @@ const PickupCreatedGames = () => {
           width={IconSize.xlarge1}
         />
       );
-    } else null;
+    } else {
+      null;
+    }
   };
 
   const _handleHeaderRightIcon = useCallback(() => {
@@ -569,15 +576,27 @@ const PickupCreatedGames = () => {
               styles.headerStyle,
               (activeTabId === BracketBuilderEnum.STATS ||
                 activeTabId === BracketBuilderEnum.FINAL) &&
-              styles.topHeaderContainer,
+                styles.topHeaderContainer,
             ]}
             titleStyle={GameInfoStyles.backTitleStyle}
             title="Buttons.BACK"
             rightElement={
-              <DetailsIcon
-                pathStroke={theme.colors.background}
-                rectFill={theme.colors.primary}
-              />
+              <TouchableOpacity
+                onPress={() =>
+                  navigate(BRACKET_PICKUP_PICKLEBALL, {
+                    screen: GAME_DETAILS,
+                    params: {
+                      gameId: gameId,
+                      isOrganizer: isOrganiser,
+                      gameDayId: gameDayId,
+                    },
+                  })
+                }>
+                <DetailsIcon
+                  pathStroke={theme.colors.background}
+                  rectFill={theme.colors.primary}
+                />
+              </TouchableOpacity>
             }
             otherElement={renderOtherIcon()}
             disabledHeaderRight={false}
@@ -590,7 +609,7 @@ const PickupCreatedGames = () => {
               styles.myGameContainer,
               (activeTabId === BracketBuilderEnum.STATS ||
                 activeTabId === BracketBuilderEnum.FINAL) &&
-              styles.leaderBoardContainer,
+                styles.leaderBoardContainer,
             ]}>
             <TabWithIconAndCalendar
               onPressInvite={() =>
@@ -605,7 +624,7 @@ const PickupCreatedGames = () => {
                 styles.tabContainer,
                 (activeTabId === BracketBuilderEnum.STATS ||
                   activeTabId === BracketBuilderEnum.FINAL) &&
-                styles.headerContainerStyle,
+                  styles.headerContainerStyle,
               ]}
               datetime={moment(activeGameDayData?.StartTime).format(
                 DateFormat.ddd_MMM_DD_h_MM_A,
@@ -624,7 +643,7 @@ const PickupCreatedGames = () => {
               disabled={
                 pickupGameData
                   ? pickupGameData?.pickup_game?.repeated ===
-                  BracketBuilderEnum.REPEAT_NEVER
+                    BracketBuilderEnum.REPEAT_NEVER
                   : true
               }
               onPressLeftArrow={() => switchGameDay(DirectionEnum.PREV)}
@@ -658,7 +677,7 @@ const PickupCreatedGames = () => {
                     gameDayId: activeGameDayData?.UUID,
                     gameId: activeGameDayData?.PickupGameUUID,
                     formatID: activeGameDayData?.FormatID,
-                    playerGroupId: activeGameDayData?.player_group_id
+                    playerGroupId: activeGameDayData?.player_group_id,
                   });
                 } else {
                   ShowGlobalToast(
