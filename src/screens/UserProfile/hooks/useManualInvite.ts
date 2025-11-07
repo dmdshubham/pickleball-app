@@ -19,6 +19,7 @@ const useManualInvite = () => {
       phone: params?.phone || '',
       phone_country_id: params?.phone_country_id || '',
       email: params?.email || '',
+      source: params?.source || '1',
     };
     dispatch(ManualInvite(defaultUserData));
   };

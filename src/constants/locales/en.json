@@ -433,8 +433,7 @@
       "editCourtSchedule": "Edit court schedule",
       "confirmFriendRequestSend": "Are you sure you want to send friend request?",
       "inviteManually": "Invite manually",
-      // "invitebyMail": "Invite someone by entering in their email and/or phone",
-      "invitebyMail": "Invite someone by entering in their email",
+      "invitebyMail": "Invite someone by entering in their email and/or phone",
       "inviteSent": "Invitation has been sent!"
     },
     "gameScreen": {
@@ -1550,7 +1549,7 @@
     "minimumPlayerRequired": "A minimum of 2 players are needed to connect partners.",
     "optOutTeam": "Opt out team",
     "areYouSureToOptOutTeamCourt": "This will opt both player out from this team. Are you sure you want to continue?",
-    "genderAlert":"This is a Mixed Doubles bracket. Your team members are the same gender. Do you want to continue?"
+    "genderAlert": "This is a Mixed Doubles bracket. Your team members are the same gender. Do you want to continue?"
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

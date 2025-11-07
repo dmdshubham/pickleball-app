@@ -277,7 +277,6 @@ export const ExploreGameLink = `https://${envDomen}/?destination_url=${encodeURI
 export const fullGameInviteLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/fullGameInviteLink/')}`;
 export const SignupSuccessLink = `https://${envDomen}/?destination_url=${encodeURIComponent('https:/pickleball.com/login')}`;
 
-
 const workingUrl =
   'https://pbgmio.dev?destination_url=https:/pickleball.com/gameShare/game_id=&86853779-cf75-4c3a-b8ba-ff93ba549c71&game_day_id=172ec951-cc37-47f8-a2ee-fedcd902f5b2&invited_by=d1a4e801-9ca8-4ed7-b650-839b40c8895c';
 const tinyUrl = 'https://pkldev.net/17oVtu';
@@ -1025,7 +1024,7 @@ export const filterGameDuprOptions = [
 export const editUserOptions = [
   {
     id: 'email',
-    label: 'Email',
+    label: 'Email address',
     isSelected: true,
     description: '',
   },
