@@ -161,3 +161,4 @@ export const COURT_GROUP_CHANNEL_MEMBER = 'CourtGroupChannelMember';
 export const NEWS_TAB = 'NewsTab';
 export const DEALS_TAB = 'DealsTab';
 export const CONNECT_PARTNERS = 'ConnectPartners';
+export const CONTACT_IMPORT = 'ContactImport';

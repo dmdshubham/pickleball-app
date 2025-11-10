@@ -12,8 +12,8 @@ import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { changeFriendObj } from '../../../models/friendsGameModel';
 import PaginationFooter from '@components/PaginationFooter';
-import { USER_PROFILE_OTHER } from '@constants/screens';
-import { push } from '@utils/navUtils';
+import { CONTACT_IMPORT, USER_PROFILE_OTHER } from '@constants/screens';
+import { navigate, push } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
 import { CountInt, Fonts, FontSizes, PointValue } from '@constants/common';
 import FriendsFilter from '@components/Filters/FriendsFilter';
@@ -74,8 +74,12 @@ const FriendsFeed = () => {
   } = usePickleballSearchPlayer();
   const mapLocation = selectedLocation ? selectedLocation : location;
 
-  const { handleManualInvite, manualInviteData, clearManualInviteStateData } =
-    useManualInvite();
+  const {
+    handleManualInvite,
+    manualInviteData,
+    manualInviteLoading,
+    clearManualInviteStateData,
+  } = useManualInvite();
   const noFriends = () => {
     return (
       <EmptyCourt
@@ -214,21 +218,46 @@ const FriendsFeed = () => {
     }
   };
 
+  const handleImportContact = () => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+      navigate(CONTACT_IMPORT, {
+        routeFrom: Labels.exploreScreen.FindNewFriends,
+      });
+    }
+  };
+
   const listViewContent = () => (
     <View style={styles.listView}>
-      <TouchableOpacity onPress={inviteManually} style={styles.alignSelfStart}>
-        <Text
-          content="Labels.exploreScreen.inviteManually"
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontMedium1}
-          lineHeight={CountInt.count24}
-          color={theme.colors.primary}
-          style={styles.marginLeft16}
-        />
-      </TouchableOpacity>
-      {loading ? (
+      <View style={styles.alignLinks}>
+        <TouchableOpacity
+          onPress={inviteManually}
+          style={styles.alignSelfStart}>
+          <Text
+            content="Labels.exploreScreen.inviteManually"
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={CountInt.count24}
+            color={theme.colors.primary}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={handleImportContact}
+          style={styles.alignSelfStart}>
+          <Text
+            content="Labels.exploreScreen.importContacts"
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            lineHeight={CountInt.count24}
+            color={theme.colors.primary}
+          />
+        </TouchableOpacity>
+      </View>
+
+      {loading || manualInviteLoading ? (
         <ActivityIndicatorComponent
-          visible={loading}
+          visible={loading || manualInviteLoading}
           withModal={false}
           color={theme.colors.primary}
         />

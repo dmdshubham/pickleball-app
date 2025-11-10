@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import Text from '@components/Text';
 import { createStyles } from './style';
@@ -12,7 +12,7 @@ import {
 } from '@constants/common';
 import { getFormattedDate } from '@screens/AddNewCourt/utils';
 import SunIcon from '@assets/images/court/sun';
-
+import * as RNLocalize from 'react-native-localize';
 interface WeatherData {
   temperature_apparent?: number;
   condition?: string;
@@ -37,7 +37,16 @@ const convertWindSpeed = (speed: number) => {
 const WeatherUpdate = ({ courtDetails }: { courtDetails: CourtDetails }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
-  const [isFahrenheit, setIsFahrenheit] = useState(false);
+  const [isFahrenheit, setIsFahrenheit] = useState<boolean>(false);
+
+  useEffect(() => {
+    const setDefaultTemperatureUnit = () => {
+      const country = RNLocalize.getCountry(); // Always returns device region code
+      setIsFahrenheit(country.toUpperCase() === 'US');
+    };
+
+    setDefaultTemperatureUnit();
+  }, []);
 
   const temperature = courtDetails?.weather?.temperature_apparent || 0;
   const displayTemp = isFahrenheit
@@ -117,7 +126,7 @@ const WeatherUpdate = ({ courtDetails }: { courtDetails: CourtDetails }) => {
       <View style={styles.rightSection}>
         <View style={styles.weatherInfo}>
           <Text
-            content={courtDetails?.weather?.condition}
+            content={courtDetails?.weather?.condition ?? ''}
             fontSize={FontSizes.fontMedium1}
             fontWeight={FontWeight.medium}
             lineHeight={Spacing.large3}

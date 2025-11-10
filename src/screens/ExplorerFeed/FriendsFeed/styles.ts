@@ -54,6 +54,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     alignSelfStart: { alignSelf: Alignment.flex_start },
     marginLeft16: { marginLeft: Spacing.medium4 },
+    alignLinks:{
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      paddingHorizontal: Spacing.medium4,
+    },
     btnTitleStyle: { alignSelf: Alignment.center },
     btnContainer: {
       alignSelf: Alignment.center,
