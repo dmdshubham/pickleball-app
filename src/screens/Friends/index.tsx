@@ -19,6 +19,8 @@ import {
   CountInt,
   Dimension,
   Durations,
+  Fonts,
+  FontSizes,
   Timeout,
   ToastEnumType,
 } from '@constants/common';
@@ -58,6 +60,8 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { debounce } from 'lodash';
 import * as screens from '../../constants/screens';
+import { isGuestUser } from '@utils/authRoles';
+import SignUpModal from '@components/SignUpModal';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
@@ -100,6 +104,8 @@ const Friends = () => {
   const dispatch = useDispatch();
   const { handleBlockUser, blockUserData } = useBlockUser();
   const { handleUnblockUser, unblockUserData } = useUnblockUser();
+  const isGuestLogin = isGuestUser();
+  const [showGuestModal, setShowGuestModal] = useState(false);
 
   useEffect(() => {
     fetchrequest(CountInt.count1, CountInt.count10);
@@ -260,38 +266,38 @@ const Friends = () => {
          * https://pickleballinc.slack.com/archives/C07HN6T816H/p1759507797765859
          */}
         {/* {friendsCountData?.friend_request_count ? ( */}
-          <TouchableOpacity
-            onPress={() => navigate(REQUEST_LIST)}
-            style={styles.notificationItem}>
-            <View style={styles.flexDirectionRow}>
-              <OverlappingProfileCircles
-                images={profileImages}
-                imageDimension={Dimension.xSmall3}
-              />
-              <Text
-                style={[styles.notificationText, styles.marginLeft16]}
-                content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.friend_request_count ?? CountInt.count0} ${t('Labels.myAccount.friendRequests')}`}
-              />
-            </View>
-            <RightArrow color={theme.colors.borderWhite} />
-          </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => navigate(REQUEST_LIST)}
+          style={styles.notificationItem}>
+          <View style={styles.flexDirectionRow}>
+            <OverlappingProfileCircles
+              images={profileImages}
+              imageDimension={Dimension.xSmall3}
+            />
+            <Text
+              style={[styles.notificationText, styles.marginLeft16]}
+              content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.friend_request_count ?? CountInt.count0} ${t('Labels.myAccount.friendRequests')}`}
+            />
+          </View>
+          <RightArrow color={theme.colors.borderWhite} />
+        </TouchableOpacity>
         {/* ) : null*/}
         {/* {friendsCountData?.pending_invites_count ? ( */}
-          <TouchableOpacity
-            onPress={() => navigate(PENDING_INVITE)}
-            style={styles.notificationItem}>
-            <View style={styles.flexDirectionRow}>
-              <OverlappingProfileCircles
-                images={inviteProfileImages}
-                imageDimension={Dimension.xSmall3}
-              />
-              <Text
-                style={[styles.notificationText, { marginLeft: 16 }]}
-                content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.pending_invites_count ?? CountInt.count0} ${t('Labels.myAccount.pendingInvites')}`}
-              />
-            </View>
-            <RightArrow color={theme.colors.borderWhite} />
-          </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => navigate(PENDING_INVITE)}
+          style={styles.notificationItem}>
+          <View style={styles.flexDirectionRow}>
+            <OverlappingProfileCircles
+              images={inviteProfileImages}
+              imageDimension={Dimension.xSmall3}
+            />
+            <Text
+              style={[styles.notificationText, { marginLeft: 16 }]}
+              content={`${t('Labels.myAccount.youHave')} ${friendsCountData?.pending_invites_count ?? CountInt.count0} ${t('Labels.myAccount.pendingInvites')}`}
+            />
+          </View>
+          <RightArrow color={theme.colors.borderWhite} />
+        </TouchableOpacity>
         {/* ) : null} */}
       </View>
     );
@@ -345,6 +351,15 @@ const Friends = () => {
       });
     }, Timeout.timeout0);
   };
+  const handleImportContact = () => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+      navigate(screens.CONTACT_IMPORT, {
+        routeFrom: screens.FRIENDS,
+      });
+    }
+  };
 
   return (
     <CommonSafeAreaView>
@@ -364,11 +379,25 @@ const Friends = () => {
         disabledHeaderRight={false}
       />
       <View style={[globalStyles.backgroundColorJetBlack, { flex: 1 }]}>
+        <Text content="Labels.myAccount.friends" style={styles.headerStyle} />
         <View style={styles.findFriendsContainer}>
-          <Text content="Labels.myAccount.friends" style={styles.headerStyle} />
           <Pressable onPress={() => navigateToFindFriends()}>
-            <Text content={ActionBottons.EXPLORE_FREINDS} style={styles.findFriends} />
+            <Text
+              content={ActionBottons.EXPLORE_FREINDS}
+              style={styles.findFriends}
+            />
           </Pressable>
+          <TouchableOpacity
+            onPress={handleImportContact}
+            style={styles.findFriends}>
+            <Text
+              content="Labels.exploreScreen.importContacts"
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              lineHeight={CountInt.count24}
+              color={theme.colors.primary}
+            />
+          </TouchableOpacity>
         </View>
         <View style={styles.subContainer}>
           <SearchBar
@@ -434,6 +463,9 @@ const Friends = () => {
           title={Labels.contacts.shareYourProfile}
         />
       </View>
+      {showGuestModal ? (
+        <SignUpModal handleClose={() => setShowGuestModal(false)} />
+      ) : null}
     </CommonSafeAreaView>
   );
 };
