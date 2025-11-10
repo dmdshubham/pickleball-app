@@ -93,6 +93,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import { createStyles } from '@components/BottomView/styles';
 import ConnectPartners from '@screens/BracketBuilder/ConnectPartners';
 import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
+import ImportContacts from '@screens/ExplorerFeed/components/ImportContacts';
 
 const AppStack = createStackNavigator();
 
@@ -416,6 +417,10 @@ const AppNavigator = () => {
         <AppStack.Screen
           name={screens.CONNECT_PARTNERS}
           component={ConnectPartners}
+        />
+        <AppStack.Screen
+          name={screens.CONTACT_IMPORT}
+          component={ImportContacts}
         />
       </AppStack.Navigator>
     </View>

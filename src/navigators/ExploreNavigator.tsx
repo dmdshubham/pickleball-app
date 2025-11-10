@@ -40,6 +40,7 @@ const ExploreNavigator = () => {
           component={EventsTourney}
         />
         <AppStack.Screen name={screens.MY_GAMES} component={MyGames} />
+        <AppStack.Screen name={screens.GAME_DETAILS} component={GameDetails} />
       </AppStack.Navigator>
     </>
   );
