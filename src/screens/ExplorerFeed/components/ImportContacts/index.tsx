@@ -350,11 +350,15 @@ const ImportContacts: React.FC<InviteProps> = () => {
 
   const handleBack = () => {
     if (routeFrom) {
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED, {
-          tabName: routeFrom,
-        });
-      }, Timeout.timeout0);
+      if (routeFrom === screens.FRIENDS) {
+        navigate(screens.FRIENDS);
+      } else {
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: routeFrom,
+          });
+        }, Timeout.timeout0);
+      }
     } else {
       goBack();
     }

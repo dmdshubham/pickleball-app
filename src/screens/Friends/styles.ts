@@ -123,11 +123,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: theme.colors.scheduleTitle,
       lineHeight: Spacing.large3,
       marginTop: Spacing.medium4,
-      marginRight: Spacing.medium4,
     },
     findFriendsContainer: {
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       alignItems: Alignment.center,
+      paddingHorizontal: Spacing.medium4,
     },
   });
