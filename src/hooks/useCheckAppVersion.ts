@@ -13,15 +13,16 @@ export const useCheckAppVersion = () => {
   const checkVersion = async () => {
     try {
       const currentVersion = DeviceInfo.getVersion();
-
+      const appId = '6749895657';
       let storeVersion = null;
       if (Platform.OS === 'ios') {
         const response = await fetch(
-          // `https://itunes.apple.com/lookup?id=${appId}`,
-          'https://apps.apple.com/us/app/game-maker-pickleball/id6749895657',
+          `https://itunes.apple.com/lookup?id=${appId}`,
         );
         const json = await response.json();
         storeVersion = json?.results?.[0]?.version;
+        console.log('storeVersion', storeVersion, currentVersion);
+        console.log('json', json);
       } else {
         const response = await fetch(
           'https://play.google.com/store/apps/details?id=com.pickleballgamemaker&hl=en&gl=US',
@@ -33,6 +34,8 @@ export const useCheckAppVersion = () => {
       }
 
       if (storeVersion && compareVersions(storeVersion, currentVersion) > 0) {
+        console.log('herererere ');
+
         setLatestVersion(storeVersion);
         setIsUpdateAvailable(true);
       }
