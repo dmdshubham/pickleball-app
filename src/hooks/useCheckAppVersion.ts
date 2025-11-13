@@ -21,8 +21,6 @@ export const useCheckAppVersion = () => {
         );
         const json = await response.json();
         storeVersion = json?.results?.[0]?.version;
-        console.log('storeVersion', storeVersion, currentVersion);
-        console.log('json', json);
       } else {
         const response = await fetch(
           'https://play.google.com/store/apps/details?id=com.pickleballgamemaker&hl=en&gl=US',
@@ -34,8 +32,6 @@ export const useCheckAppVersion = () => {
       }
 
       if (storeVersion && compareVersions(storeVersion, currentVersion) > 0) {
-        console.log('herererere ');
-
         setLatestVersion(storeVersion);
         setIsUpdateAvailable(true);
       }
