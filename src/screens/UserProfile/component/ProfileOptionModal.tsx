@@ -21,6 +21,7 @@ const ProfileOptionModal = ({
   onPressBlock,
   onPressManageNotifications,
   selectedItem,
+  onPressViewProfile,
 }: ProfileOptionModalProps) => {
   const { t } = useTranslation();
   const { getBlockList, blockUserList } = useBlockedAccounts();
@@ -43,6 +44,9 @@ const ProfileOptionModal = ({
         break;
       case ProfileEnum.manageNotifications:
         onPressManageNotifications();
+        break;
+      case ProfileEnum.viewProfile:
+        onPressViewProfile();
         break;
       default:
     }
