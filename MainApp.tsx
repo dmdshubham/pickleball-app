@@ -19,6 +19,7 @@ import {
   ChatEnum,
   Color,
   Dimension,
+  Timeout,
   ToastEnumType,
 } from './src/constants/common';
 import { navigate } from './src/utils/navUtils';
@@ -49,7 +50,9 @@ const MainApp = () => {
   const insets = useSafeAreaInsets();
   useEffect(() => {
     if (isUpdateAvailable) {
-      setAppUpdateModalShow(true);
+      setTimeout(() => {
+        setAppUpdateModalShow(true);
+      }, Timeout.timeout5Sec);
     }
   }, [isUpdateAvailable]);
   useEffect(() => {
