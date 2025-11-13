@@ -360,7 +360,9 @@ const Friends = () => {
       });
     }
   };
-
+  // const onPressViewProfile = () => {
+  //   push(screens.USER_PROFILE, { userId: selectedItem?.uuid });
+  // };
   return (
     <CommonSafeAreaView>
       <ActivityIndicatorComponent
@@ -412,6 +414,8 @@ const Friends = () => {
         <FlatList
           style={styles.listView}
           data={filteredData}
+          showsVerticalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false}
           renderItem={renderItem}
           ListHeaderComponent={() => renderPendingCount()}
           keyExtractor={item => item.name}
@@ -442,6 +446,7 @@ const Friends = () => {
           onPressUnFriend={onPressUnFriend}
           onPressBlock={isBlocked => handleBlock(selectedItem, isBlocked)}
           onPressManageNotifications={() => {}}
+          onPressViewProfile={() => openUserDetails(selectedItem)}
         />
 
         <AlertModal

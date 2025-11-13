@@ -604,6 +604,7 @@ export const ProfileActivityData = [
 ];
 
 export const FriendOption = [
+  { id: '0', label: 'View Profile', key: ProfileEnum.viewProfile },
   {
     id: '1',
     label: 'Unfriend',
