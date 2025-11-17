@@ -21,12 +21,12 @@ export const homeFeedNewsApi = async (pageNum: number) => {
     response?.results?.widgets?.forEach((item: any) => {
       const newsDetails = decodeBase64(item?.metadata);
       newsDetails?.blockComponents?.forEach((newsItem: any) => {
-        if (newsItem?.type === 'NEWS' && !newListArr.includes(item?.uuid)) {
-          newListArr.push(item.uuid);
+        if (newsItem?.type === 'NEWS' && !newListArr.includes(newsItem?.slug)) {
+          newListArr.push(newsItem.slug);
         }
       });
     });
-    const newsUrl = `${API_ENDPOINTS.HOME_FEED_NEWS_ARTICLES}?is_blog=all&use_camel_case=true&news_uuids=${newListArr?.join(',')}`;
+    const newsUrl = `${API_ENDPOINTS.HOME_FEED_NEWS_ARTICLES}?is_blog=all&use_camel_case=true&sort_order=desc&news_slugs=${newListArr?.join(',')}`;
     const newsResponse = await getData(newsUrl);
     return newsResponse;
   } catch (errror) {
