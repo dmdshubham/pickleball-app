@@ -65,6 +65,7 @@ const AddCourt = ({
   const listData = courtsData?.locations;
 
   const [location, setLocation] = useState(null);
+  const [showView, setShowView] = useState(false);
 
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
@@ -104,7 +105,13 @@ const AddCourt = ({
   }, [triggerPaywall, handleNavigationToAddCourt]);
 
   const onEndReachedCalledDuringMomentum = useRef(false);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowView(true);
+    }, Timeout.timeout4Sec);
 
+    return () => clearTimeout(timer);
+  }, []);
   useEffect(() => {
     if (
       !loading &&
@@ -249,12 +256,13 @@ const AddCourt = ({
               />
             </View>
           )}
-          {(hasLoadedOnce ||
-            courtsData?.locations?.length === 0 ||
-            (filteredData?.length === CountInt.count0 &&
-              listData?.length > CountInt.count0)) && (
-            <NoCourtData addCourtPress={addCourtPress} />
-          )}
+          {showView &&
+            (hasLoadedOnce ||
+              courtsData?.locations?.length === 0 ||
+              (filteredData?.length === CountInt.count0 &&
+                listData?.length > CountInt.count0)) && (
+              <NoCourtData addCourtPress={addCourtPress} />
+            )}
 
           <FlatList
             data={filteredData}

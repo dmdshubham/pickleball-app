@@ -66,6 +66,7 @@ const SetStatusPlaying = ({
   const [searchText, setSearchText] = useState('');
   const [filteredData, setfilteredData] = useState([]);
   const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
+  const [showView, setShowView] = useState(false);
 
   const [location, setLocation] = useState(null);
   const { hasPermission } = useLocationPermission();
@@ -123,7 +124,13 @@ const SetStatusPlaying = ({
   const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
     useFetchCombinedCourts();
   const listData = courtsData?.locations;
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowView(true);
+    }, Timeout.timeout4Sec);
 
+    return () => clearTimeout(timer);
+  }, []);
   useEffect(() => {
     if (status?.playing_location_id) {
       const courtFromStore = courtsData?.locations?.find(
@@ -309,12 +316,13 @@ const SetStatusPlaying = ({
               />
             ) : null}
 
-            {(hasLoadedOnce ||
-              courtsData?.locations?.length === 0 ||
-              (filteredData?.length === CountInt.count0 &&
-                listData?.length > CountInt.count0)) && (
-              <NoCourtData addCourtPress={addCourtPress} />
-            )}
+            {showView &&
+              (hasLoadedOnce ||
+                courtsData?.locations?.length === 0 ||
+                (filteredData?.length === CountInt.count0 &&
+                  listData?.length > CountInt.count0)) && (
+                <NoCourtData addCourtPress={addCourtPress} />
+              )}
 
             {loading && !isLoadMore ? (
               <View style={styles.loadingView}>
