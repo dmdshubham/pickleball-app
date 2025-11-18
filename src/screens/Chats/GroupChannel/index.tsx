@@ -78,33 +78,18 @@ const GroupChannel = () => {
       inputDisabled,
       shouldRenderInput,
     }) => (
-      <>
-        {channel?.myMemberState === String(ChatEnum.joined) ? (
-          <GroupChannelInput
-            SuggestedMentionList={SuggestedMentionList}
-            onPressSendFileMessage={onPressSendFileMessage}
-            onPressSendUserMessage={onPressSendUserMessage}
-            onPressUpdateFileMessage={onPressUpdateFileMessage}
-            onPressUpdateUserMessage={onPressUpdateUserMessage}
-            inputDisabled={inputDisabled}
-            shouldRenderInput={shouldRenderInput}
-            keyboardAvoidOffset={
-              isiOS ? rh(Spacing.xxxLarge4) : Spacing.xxSmall
-            }
-          />
-        ) : (
-          <Button
-            loading={loading}
-            title={'Buttons.JOIN_GROUP'}
-            width={Percentages.percent90}
-            onPress={_handleJoinGroup}
-            role={ButtonRole.primary}
-            color={Color.black}
-            style={chatChannelStyles.joinButton}
-            showLoadingIndicator
-          />
-        )}
-      </>
+      <GroupChannelInput
+        SuggestedMentionList={SuggestedMentionList}
+        onPressSendFileMessage={onPressSendFileMessage}
+        onPressSendUserMessage={onPressSendUserMessage}
+        onPressUpdateFileMessage={onPressUpdateFileMessage}
+        onPressUpdateUserMessage={onPressUpdateUserMessage}
+        inputDisabled={inputDisabled}
+        shouldRenderInput={shouldRenderInput}
+        keyboardAvoidOffset={
+          isiOS ? rh(Spacing.xxxLarge4) : Spacing.xxSmall
+        }
+      />
     ),
   });
 
