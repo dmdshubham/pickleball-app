@@ -104,6 +104,12 @@ const GameTimeComponent = ({
   }, [lookupTimezone, selectedTimezoneId]);
 
   const showDatePicker = () => {
+    if (selectedTime) {
+      const parsed = moment(selectedTime, DateFormat.HH_MM_A).toDate();
+      setIsSelectedTime(parsed);
+    } else {
+      setIsSelectedTime(new Date());
+    }
     setDatePickerVisibility(true);
   };
 
@@ -178,6 +184,7 @@ const GameTimeComponent = ({
       {isAndroid && (
         <DateTimePickerModal
           isVisible={isDatePickerVisible}
+          date={isSelectedTime ?? new Date()}
           mode="time"
           onConfirm={handleConfirm}
           onCancel={hideDatePicker}
