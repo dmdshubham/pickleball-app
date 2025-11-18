@@ -307,19 +307,20 @@ const HomeFeedNew = ({
         />
         <GameList />
         <MyHostedGames hostedGamesData={hostedGamesData} loading={loading} />
-        {!loading && !isSubscribed && !isGuestLogin && !hasUnlimitedAccess ? (
+        {/** uncomment when it required */}
+        {/* {!loading && !isSubscribed && !isGuestLogin && !hasUnlimitedAccess ? (
           <AdView
             imageStyle={globalStyles.homeBannerAd}
             zoneId={HomeAdZoneId}
           />
-        ) : null}
-        {!isSubscribed && !hasUnlimitedAccess && !isGuestLogin ? (
+        ) : null} */}
+        {/* {!isSubscribed && !hasUnlimitedAccess && !isGuestLogin ? (
           <AdvertiseView />
-        ) : null}
+        ) : null} */}
         <GamePendingInvites invitedList={invitedList} />
-        {!isSubscribed && !hasUnlimitedAccess && !isGuestLogin ? (
+        {/* {!isSubscribed && !hasUnlimitedAccess && !isGuestLogin ? (
           <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} />
-        ) : null}
+        ) : null} */}
         <View style={globalStyles.listBottomLargeView} />
       </View>
     );

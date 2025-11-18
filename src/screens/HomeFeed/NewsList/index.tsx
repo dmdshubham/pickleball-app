@@ -98,7 +98,8 @@ const NewsList = ({ newsData, handleLoadMore }) => {
           isLargeView={isLargeView(index)}
           onNewsPress={() => openNewsDetails(item)}
         />
-        {checkAdRendering(index) ? renderAdView(index) : null}
+        {/** uncomment when it required */}
+        {/* {checkAdRendering(index) ? renderAdView(index) : null} */}
         {/* <NewsVideoView
           item={{
             title: item.title,

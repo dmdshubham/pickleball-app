@@ -78,9 +78,9 @@ const InviteSuccess = ({ route }) => {
           />
         </View>
       </View>
-      <View style={styles.BottomAd}>
+      {/* <View style={styles.BottomAd}>
         {!hasUnlimitedAccess ? <AdView zoneId={NewsAdZoneId} imageStyle={globalStyles.newsStripAd} /> : null}
-      </View>
+      </View> */}
     </CommonSafeAreaView>
   );
 };

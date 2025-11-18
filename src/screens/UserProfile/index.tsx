@@ -597,7 +597,8 @@ const UserProfile = ({}) => {
                     />
                   </View>
                 )}
-                {!isSubscribed && !hasUnlimitedAccess ? (
+                {/** uncomment when it required */}
+                {/* {!isSubscribed && !hasUnlimitedAccess ? (
                   <AdvertiseView
                     customStyle={[
                       styles.adViewContainer,
@@ -607,7 +608,9 @@ const UserProfile = ({}) => {
                   />
                 ) : (
                   <View style={globalStyles.marginTop16} />
-                )}
+                )} */}
+               <View style={globalStyles.marginTop16} />
+
                 <MenuOptionItem
                   label={Labels.myAccount.settings}
                   icon={<SettingIcon color={theme.colors.primary} />}
