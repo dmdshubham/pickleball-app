@@ -127,6 +127,8 @@ export enum Color {
   blurBackground = 'rgba(28, 19, 51, 0.30)',
   subGray = '#535862',
   shadowCard = 'rgba(213, 200, 246, 0.3)',
+  extraLightRed = '#FEE4E2',
+  extraLightOrange = '#FDEAD7',
 }
 
 export enum POSITION {

@@ -38,6 +38,8 @@ import {
   getPickupGamePairPlayers,
   putPickupGameCreatePartner,
   deletePickupGameCreatePartner,
+  pickupGameCancelRecurringGame,
+  pickupGamePauseRecurringGame,
 } from '@apis/Services/bracketApiService';
 import {
   UpdateScoreForMatesApiParams,
@@ -673,6 +675,43 @@ export const deletePickupGamePartners = createAsyncThunk(
     }
   },
 );
+export const pauseRecurringPickupGame = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/pauseRecurringPickupGame`,
+  async (
+    options: { uuid: string; stop_recurring: boolean },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await pickupGamePauseRecurringGame(
+        options.uuid,
+        options.stop_recurring,
+      );
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.PAUSE_RECURRING_PICKUP_GAME);
+      return rejectWithValue(error);
+    }
+  },
+);
+export const  cancelRecurringPickupGame  = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/ cancelRecurringPickupGame`,
+  async (
+    options: { pickupGameUuid: string; uuid: string; status: boolean },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await pickupGameCancelRecurringGame(
+        options.pickupGameUuid,
+        options.uuid,
+        options.status,
+      );
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.CANCEL_RECURRING_PICKUP_GAME);
+      return rejectWithValue(error);
+    }
+  },
+);
 const bracketsSlice = createSlice({
   name: SliceNames.editPickupGameDetails,
   initialState: bracketInitialState,
@@ -713,6 +752,6 @@ export const {
   setShowInviteAcceptModal,
   setInvitedGameInfo,
   setShowGuestInviteModal,
-  setShowInviteLinkIndicator
+  setShowInviteLinkIndicator,
 } = bracketsSlice.actions;
 export default bracketsSlice.reducer;

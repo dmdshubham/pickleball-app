@@ -590,6 +590,7 @@ export interface GetPickupGameTypes {
   custom_latitude: number;
   custom_longitude: number;
   custom_address: string;
+  stop_recurring: boolean
 }
 
 export interface PickupGameDaysTypes {

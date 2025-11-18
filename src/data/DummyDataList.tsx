@@ -22,6 +22,8 @@ import {
   Camera,
   Upload,
   ShareIcon,
+  PauseCircleIcon,
+  CancelCircleIcon,
 } from '@assets/images';
 import {
   ChatEnum,
@@ -1075,6 +1077,16 @@ export const gameDetailsAbsoluteOptions = [
     title: 'Labels.myAccount.copy',
     icon: <DuplicateIcon color={Color.iris} />,
     value: 'Copy',
+  },
+  {
+    title: 'Labels.myAccount.pauseGames',
+    icon: <PauseCircleIcon />,
+    value: 'Pause',
+  },
+  {
+    title: 'Labels.myAccount.cancelGame',
+    icon: <CancelCircleIcon />,
+    value: 'Cancel',
   },
   {
     title: 'Labels.brackets.delete',

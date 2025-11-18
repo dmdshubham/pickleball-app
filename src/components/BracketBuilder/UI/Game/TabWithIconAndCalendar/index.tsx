@@ -26,6 +26,9 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import DuprIcon from '@assets/images/duprIcon';
 import { rw } from '@utils/commonUtils';
 import Button from '@components/Button';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import { get } from 'lodash';
+import { GetPickupGameTypes } from '../../../../../types/common';
 
 const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   datetime,
@@ -52,6 +55,12 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
 }) => {
   const { theme } = useTheme();
   const styles = createStyles(theme);
+  const { pickupGameData } = useGetPickupGameDetails();
+  const pickupGameInfo: GetPickupGameTypes | null = get(
+    pickupGameData,
+    'pickup_game',
+    null,
+  );
 
   const tabsLength = tabs?.length;
 
@@ -199,6 +208,17 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
             />
             <ArrowRightIcon color={theme.colors.primary} />
           </TouchableOpacity>
+        )}
+        {pickupGameInfo?.stop_recurring && (
+          <View style={styles.pausedGameStyle}>
+            <Text
+              fontSize={FontSizes.fontSmall4}
+              fontFamily={Fonts.interRegular}
+              content={'Labels.brackets.theGameIsPaused'}
+              lineHeight={Spacing.large2}
+              color={Color.gameStatusOrange}
+            />
+          </View>
         )}
       </View>
       {activeTabId === BracketBuilderEnum.PLAYERS &&
