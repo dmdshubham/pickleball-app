@@ -284,14 +284,14 @@ export const createGameInfoStyles = (
       marginTop: Spacing.medium4,
       borderRadius: BorderRadius.medium2,
       padding: Spacing.medium2,
-      backgroundColor: theme.colors.background,
+      backgroundColor: theme.colors.primary,
       marginHorizontal: Spacing.medium4,
     },
     organizePlayTextWrapper: {
       width: Percentages.percent80,
     },
     rightArrowBackground: {
-      backgroundColor: theme.colors.primary,
+      backgroundColor: theme.colors.background,
       height: Dimension.xSmall2,
       width: Dimension.xSmall2,
       borderRadius: BorderRadius.medium3,
@@ -331,12 +331,25 @@ export const createGameInfoStyles = (
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
     },
-    verticalDotIconStyle: {
-      marginLeft: Spacing.medium2,
+    iconBg: {
+      borderRadius: BorderRadius.extraLarge,
+      backgroundColor: theme.colors.primary,
+      padding: Spacing.small2,
     },
-     iconBg:{
-      borderRadius: BorderRadius.extraLarge, 
-      backgroundColor: theme.colors.primary, 
-      padding: Spacing.small2
-    }
+    cancelledGameContainer: {
+      backgroundColor: Color.extraLightRed,
+      borderRadius: BorderRadius.medium2,
+      padding: Spacing.medium4,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      marginTop: Spacing.xLarge1,
+    },
+    pausedGameContainer: {
+      backgroundColor: Color.extraLightOrange,
+      borderRadius: BorderRadius.medium2,
+      padding: Spacing.medium4,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      marginTop: Spacing.xLarge1,
+    },
   });

@@ -478,3 +478,33 @@ export const deletePickupGameCreatePartner = async (
   );
   return response;
 };
+export const pickupGamePauseRecurringGame = async (
+  uuid: string,
+  stop_recurring: boolean,
+) => {
+  const apiParams = {
+    uuid: uuid,
+    stop_recurring: stop_recurring,
+  };
+  const response = await patchData(
+    API_ENDPOINTS.PICKUP_GAME_PAUSE_RECURRING + uuid,
+    apiParams,
+  );
+  return response;
+};
+export const pickupGameCancelRecurringGame = async (
+  pickupGameUuid: string,
+  uuid: string,
+  status: boolean,
+) => {
+  const apiParams = {
+    uuid: uuid,
+    pickup_game_uuid: pickupGameUuid,
+    status: status,
+  };
+  const response = await patchData(
+    API_ENDPOINTS.PICKUP_GAME_CANCEL_RECURRING,
+    apiParams,
+  );
+  return response;
+};

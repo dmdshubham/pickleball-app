@@ -19,12 +19,16 @@ import {
 } from '@enums/ENUM';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import {
+  Color,
   CountInt,
   DateFormat,
   Durations,
+  Fonts,
+  FontSizes,
   IconSize,
   Opacity,
   pickupGameTabs,
+  Spacing,
   Timeout,
   ToastEnumType,
 } from '@constants/common';
@@ -65,6 +69,7 @@ import { useTheme } from '@styles/theme/ThemeProvider';
 import EmptyListComponent from '../Invite/components/EmptyComponent';
 import { t } from 'i18next';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import Text from '@components/Text';
 
 const PickupCreatedGames = () => {
   const navigation = useNavigation();
@@ -666,7 +671,9 @@ const PickupCreatedGames = () => {
               }
               playerCount={activeGameDayData?.player_count}
               hideTabs={
-                activeGameDayData?.Status === PickupGameStatusType.gameCreated
+                activeGameDayData?.Status ===
+                  PickupGameStatusType.gameCreated ||
+                activeGameDayData?.Status === PickupGameStatusType.gameCancelled
               }
               isShowConnectPartner={
                 activeGameDayData?.FormatID === CountInt.count1
@@ -693,6 +700,23 @@ const PickupCreatedGames = () => {
               <EmptyListComponent
                 text={`${t('Labels.brackets.gameNotOrganized')}`}
               />
+            ) : activeGameDayData?.Status ===
+              PickupGameStatusType.gameCancelled ? (
+              <View
+                style={[
+                  GameInfoStyles.cancelledGameContainer,
+                  {
+                    marginHorizontal: Spacing.large3,
+                  },
+                ]}>
+                <Text
+                  fontSize={FontSizes.fontSmall4}
+                  fontFamily={Fonts.interRegular}
+                  content={'Labels.brackets.theGameIsCancelled'}
+                  lineHeight={Spacing.large2}
+                  color={Color.gameStatusRed}
+                />
+              </View>
             ) : (
               renderTabContent()
             )}

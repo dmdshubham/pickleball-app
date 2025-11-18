@@ -332,7 +332,9 @@ export enum BracketBuilderEnum {
   CUSTOM = 'custom',
   CHANGE_PARTNER = 'Change partner',
   SAME_PARTNER = 'Same partner',
-  PAIR = 'Pair'
+  PAIR = 'Pair',
+  PAUSE_GAMES = 'Pause games',
+  CANCEL_GAME = 'Cancel game',
 }
 
 export enum BracketFormatEnum {
@@ -355,6 +357,8 @@ export enum BracketFormatEnum {
   BASIC_INFO = 'BasicInfo',
   EDIT = 'Edit',
   COPY = 'Copy',
+  CANCEL = 'Cancel',
+  PAUSE = 'Pause',
 }
 
 export enum BlurTypeEnum {
@@ -443,6 +447,7 @@ export enum PickupGameStatusType {
   GameComplete = 'GAME_COMPLETE_PICKUP_GAME_DAY_STATUS',
   PoolsCreated = 'POOL_CREATED_PICKUP_GAME_DAY_STATUS',
   gameCreated = 'CREATED_PICKUP_GAME_DAY_STATUS',
+  gameCancelled = 'CANCELLED_PICKUP_GAME_DAY_STATUS',
 }
 
 export enum MatchCompletedEnum {
