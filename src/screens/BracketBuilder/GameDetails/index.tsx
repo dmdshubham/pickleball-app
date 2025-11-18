@@ -1140,14 +1140,14 @@ const GameDetails = () => {
                     ) : null}
                   </TouchableOpacity>
                 )}
-                <View style={globalStyles.marginTop16}>
+                {/* <View style={globalStyles.marginTop16}>
                   {!hasUnlimitedAccess ? (
                     <AdView
                       imageStyle={globalStyles.newsStripAd}
                       zoneId={NewsAdZoneId}
                     />
                   ) : null}
-                </View>
+                </View> */}
                 <GameDetailsScheduleInfo
                   gameDetails={pickupGameInfo}
                   disabled={false}
