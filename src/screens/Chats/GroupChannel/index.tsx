@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, View } from 'react-native';
+import React, { useEffect } from 'react';
+import { KeyboardAvoidingView, View } from 'react-native';
 import { useIsFocused, useRoute } from '@react-navigation/native';
 import {
   useSendbirdChat,
@@ -16,11 +16,8 @@ import {
 import { goBack, navigate, push } from '@utils/navUtils';
 import Header from '@components/Header';
 import {
-  ButtonRole,
   ChatEnum,
-  Color,
   Opacity,
-  Percentages,
   Spacing,
 } from '@constants/common';
 import { createStyles } from './styles';
@@ -35,12 +32,9 @@ import {
   getPrivetChatUserId,
   rh,
 } from '@utils/commonUtils';
-import Button from '@components/Button';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
-import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
-import { discoverGroupJoinRequest } from '@redux/reducers/sendbirdChatSlice';
-import { BehaviourType, Status } from '@enums/ENUM';
+import { BehaviourType } from '@enums/ENUM';
 import { isiOS } from '@constants/platform';
 import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
@@ -53,8 +47,6 @@ const GroupChannel = () => {
   const isFocused = useIsFocused();
   const { top } = useSafeAreaInsets();
   const userProps = useUserTrackingProps();
-  const { fetchDiscoverGroupList } = useSendbirdChatInfo();
-  const [loading, setLoading] = useState<boolean>(false);
   const { theme } = useTheme();
   const chatChannelStyles = createStyles(theme, top);
   const globalStyles = commonStyles(theme);
@@ -78,48 +70,21 @@ const GroupChannel = () => {
       inputDisabled,
       shouldRenderInput,
     }) => (
-      <>
-        {channel?.myMemberState === String(ChatEnum.joined) ? (
-          <GroupChannelInput
-            SuggestedMentionList={SuggestedMentionList}
-            onPressSendFileMessage={onPressSendFileMessage}
-            onPressSendUserMessage={onPressSendUserMessage}
-            onPressUpdateFileMessage={onPressUpdateFileMessage}
-            onPressUpdateUserMessage={onPressUpdateUserMessage}
-            inputDisabled={inputDisabled}
-            shouldRenderInput={shouldRenderInput}
-            keyboardAvoidOffset={
-              isiOS ? rh(Spacing.xxxLarge4) : Spacing.xxSmall
-            }
-          />
-        ) : (
-          <Button
-            loading={loading}
-            title={'Buttons.JOIN_GROUP'}
-            width={Percentages.percent90}
-            onPress={_handleJoinGroup}
-            role={ButtonRole.primary}
-            color={Color.black}
-            style={chatChannelStyles.joinButton}
-            showLoadingIndicator
-          />
-        )}
-      </>
+      <GroupChannelInput
+        SuggestedMentionList={SuggestedMentionList}
+        onPressSendFileMessage={onPressSendFileMessage}
+        onPressSendUserMessage={onPressSendUserMessage}
+        onPressUpdateFileMessage={onPressUpdateFileMessage}
+        onPressUpdateUserMessage={onPressUpdateUserMessage}
+        inputDisabled={inputDisabled}
+        shouldRenderInput={shouldRenderInput}
+        keyboardAvoidOffset={
+          isiOS ? rh(Spacing.xxxLarge4) : Spacing.xxSmall
+        }
+      />
     ),
   });
 
-  const _handleJoinGroup = () => {
-    setLoading(true);
-    dispatch(discoverGroupJoinRequest(params?.groupId))
-      .then(res => {
-        if (res?.meta?.requestStatus === Status.FULLFILLED) {
-          channel.refresh();
-          setLoading(false);
-          fetchDiscoverGroupList();
-        }
-      })
-      .finally(() => setLoading(false));
-  };
 
   const RightInfoIcon = <InfoCircleFilled color={theme.colors.primary} />;
 
