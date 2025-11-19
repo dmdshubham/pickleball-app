@@ -12,6 +12,9 @@ export interface InvitedListItemProps {
   singles_rating?: number | string;
   mixed_rating?: number | string;
   skinny_singles_rating?: number | string;
+  rating_singles?: number | string;
+  rating_doubles?: number | string
+  rating_skinny_singles?: number | string;
 }
 
 export interface InvitedListUserProps {
