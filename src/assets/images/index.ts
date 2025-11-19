@@ -166,6 +166,8 @@ import { CornerDownRightIcon } from './cornerDownRightIcon';
 import { EmptyStateOne } from './emptyStateOne';
 import { PlusWhiteCircle } from './plusWhiteCircle';
 import { PaddleTwo } from './paddleTwo';
+import { CancelCircleIcon } from './cancelCircle';
+import { PauseCircleIcon } from './pauseCircle';
 
 export {
   ProfileEdit,
@@ -336,6 +338,8 @@ export {
   EmptyStateOne,
   PlusWhiteCircle,
   PaddleTwo,
+  CancelCircleIcon,
+  PauseCircleIcon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

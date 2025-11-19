@@ -243,7 +243,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   useFocusEffect(
     useCallback(() => {
       if (!isEdit) {
-        resetAllTheState();
+        // resetAllTheState();
       }
       return () => {
         // resetPickupGameDetail();

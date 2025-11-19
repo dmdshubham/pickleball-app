@@ -130,4 +130,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: BorderRadius.large5,
       marginVertical: Spacing.medium4,
     },
+    pausedGameStyle: {
+      backgroundColor: Color.extraLightOrange,
+      borderRadius: BorderRadius.medium2,
+      padding: Spacing.medium4,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      marginTop: Spacing.xLarge1,
+    },
   });

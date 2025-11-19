@@ -127,6 +127,8 @@ export enum Color {
   blurBackground = 'rgba(28, 19, 51, 0.30)',
   subGray = '#535862',
   shadowCard = 'rgba(213, 200, 246, 0.3)',
+  extraLightRed = '#FEE4E2',
+  extraLightOrange = '#FDEAD7',
 }
 
 export enum POSITION {
@@ -892,7 +894,7 @@ export const MapRadius = SliderValues.DEFAULT;
 export const METERS_TO_KILOMETERS = 0.001; // 1 km = 1000 m
 export const METERS_TO_MILES = 0.000621371; // 1 mile = 1609.34 m
 export const KM_TO_MILES = 0.621371;
-export const GOOGLE_PLACE_RADIUS = 6371000; 
+export const GOOGLE_PLACE_RADIUS = 6371000;
 
 export const GenderList = [
   { label: 'Male', value: 'Male' },
@@ -996,6 +998,7 @@ export enum ProfileEnum {
   blockList = 'Blocked accounts',
   unfriend = 'Unfriend',
   manageNotifications = 'Manage notifications',
+  viewProfile = 'view profile',
 }
 
 export const PBGO_TOKEN_VALUE = '1414e10c-b5d2-4395-87c8-176b8132af18';
@@ -1046,6 +1049,7 @@ export const CountInt = {
   count133: 133,
   count145: 145,
   count200: 200,
+  count300: 300,
   count999: 999,
   count20: 20,
   count99: 99,

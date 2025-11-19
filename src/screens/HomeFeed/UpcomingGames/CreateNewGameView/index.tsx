@@ -95,7 +95,7 @@ const CreateNewGameView = ({
           },
         ]}>
         {renderIcon()}
-        <View style={styles.textContainer}>
+        <View style={[styles.textContainer, connectWithFriends && { marginLeft: Spacing.small4 }]}>
           <Text
             content={title}
             style={[styles.title, { color: theme.colors.textActive }]}

@@ -929,11 +929,19 @@ const KotcDuprMatches = ({
   const getFirstUnplayedMatchIndex = () => {
     return updateCurrentMatchesData.findIndex(item => {
       if (!item?.scores) return false;
-
-      const allZero = Object.values(item.scores).every(
+      // 1. Check if ALL scores are 0
+      const allZeroScores = Object.values(item.scores).every(
         score => Number(score) === 0,
       );
-      return allZero;
+      // 2. Check if match is completed (skip these)
+      const isCompleted =
+        item.match_status === CountInt.count4 ||
+        item.match_completed_type === CountInt.count5 ||
+        item.match_completed_type === CountInt.count6;
+      // Scroll to the first match where:
+      // score is 0-0 AND match is NOT completed
+
+      return allZeroScores && !isCompleted;
     });
   };
 
@@ -951,7 +959,11 @@ const KotcDuprMatches = ({
           flatListContainerRef.current?.measureLayout(
             nestableScrollRef.current,
             (x, y, width, height) => {
-              const estimatedItemHeight = CountInt.count100;
+              const estimatedItemHeight =
+                gameDayData?.FormatID === CountInt.count7 ||
+                gameDayData?.FormatID === CountInt.count1
+                  ? CountInt.count300
+                  : CountInt.count200;
               const targetOffsetInsideList =
                 indexToScroll * estimatedItemHeight;
               const totalScrollOffset = y + targetOffsetInsideList;

@@ -21,6 +21,7 @@ const ProfileOptionModal = ({
   onPressBlock,
   onPressManageNotifications,
   selectedItem,
+  onPressViewProfile,
 }: ProfileOptionModalProps) => {
   const { t } = useTranslation();
   const { getBlockList, blockUserList } = useBlockedAccounts();
@@ -43,6 +44,9 @@ const ProfileOptionModal = ({
         break;
       case ProfileEnum.manageNotifications:
         onPressManageNotifications();
+        break;
+      case ProfileEnum.viewProfile:
+        onPressViewProfile();
         break;
       default:
     }
@@ -90,7 +94,12 @@ const ProfileOptionModal = ({
         <CrossIcon color={theme.colors.textActive} />
       </TouchableOpacity>
       <View style={styles.mainView}>
-        <View style={styles.userItem}>
+        <TouchableOpacity
+          onPress={() => {
+            setSheetVisible(false);
+            onPressViewProfile();
+          }}
+          style={styles.userItem}>
           {selectedItem?.profile_image ? (
             <Image
               source={{ uri: selectedItem.profile_image }}
@@ -108,7 +117,7 @@ const ProfileOptionModal = ({
             />
             <Text content={extractAddress(selectedItem)} />
           </View>
-        </View>
+        </TouchableOpacity>
         <View style={styles.bottomsheetView}>
           <FlatList
             data={FriendOption}

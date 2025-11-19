@@ -13,12 +13,11 @@ export const useCheckAppVersion = () => {
   const checkVersion = async () => {
     try {
       const currentVersion = DeviceInfo.getVersion();
-
+      const appId = '6749895657';
       let storeVersion = null;
       if (Platform.OS === 'ios') {
         const response = await fetch(
-          // `https://itunes.apple.com/lookup?id=${appId}`,
-          'https://apps.apple.com/us/app/game-maker-pickleball/id6749895657',
+          `https://itunes.apple.com/lookup?id=${appId}`,
         );
         const json = await response.json();
         storeVersion = json?.results?.[0]?.version;

@@ -137,7 +137,8 @@
     "MOVE": "Move",
     "PLAY_NOW": "Play now",
     "JOIN_A_COURT": "Join a court",
-    "INVITE_PLAYER": "Invite Players"
+    "INVITE_PLAYER": "Invite Players",
+    "UN_CANCEL": "Uncancel"
   },
 
   "Placeholders": {
@@ -799,7 +800,12 @@
       "myGroups": "My Groups",
       "alreadyMuteUser": "Are you sure you want to unmute this user?",
       "muteUser": "Are you sure you want to mute this user?",
-      "blockMoreAccountsHeading": "Block more accounts"
+      "blockMoreAccountsHeading": "Block more accounts",
+      "pauseGames": "Pause games",
+      "cancelGame": "Cancel game",
+      "uncancelGame": "Uncancel game",
+      "pauseGame": "Pause Game",
+      "unPauseGame": "Unpause Games"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -1214,8 +1220,8 @@
       "groupCreatedClickToStart": "Pools have been created, click to start matches.",
       "courtsCreatedClickToStart": "Courts have been created, click to start matches.",
       "gameCompleted": "Game Completed",
-      "uncancelGame": "Uncancel game",
-      "uncancelGameDes": "Are you sure you want to uncancel this game?",
+      "uncancelGame": "Uncancel game day",
+      "uncancelGameDes": "Are you sure you want to uncancel this game day?",
       "unfriendUserDesc": "Are you sure you want to remove this friend?",
       "letterC": "C",
       "any": "any",
@@ -1343,7 +1349,10 @@
       "connectPlayerPartner": "Connect {{playerName}} partner",
       "partnerWith": "Partner with",
       "andNor": "and/or",
-      "addTier": "Add Tier +"
+      "addTier": "Add Tier +",
+      "theGameIsCancelled": "The Game is canceled!",
+      "pauseGameModalDescription": "Pausing you a recurring game will remove all future game days and organized play. To turn your game back on you can unpause this game at anytime.",
+      "theGameIsPaused": "The Game is Paused!"
     },
     "toast": {
       "success": "Success",
@@ -1552,7 +1561,11 @@
     "minimumPlayerRequired": "A minimum of 2 players are needed to connect partners.",
     "optOutTeam": "Opt out team",
     "areYouSureToOptOutTeamCourt": "This will opt both player out from this team. Are you sure you want to continue?",
-    "genderAlert": "This is a Mixed Doubles bracket. Your team members are the same gender. Do you want to continue?"
+    "genderAlert": "This is a Mixed Doubles bracket. Your team members are the same gender. Do you want to continue?",
+    "cancelGameDescription": "Are you sure you want to cancel this Game?",
+    "uncancelGameDescription": "Are you sure you want to uncancel this Game?",
+    "cannotCancelGameDay": "Cancellation isn’t allowed because matches for this game day have already started or been completed.",
+    "cannotCancelPastGameDay": "This game day cannot be canceled because the scheduled date has already passed."
   },
   "ShareTexts": {
     "shareCourt": "{{userName}} is sending you a Game Maker invitation to",

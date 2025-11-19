@@ -2,6 +2,7 @@ import {
   Alignment,
   BorderRadius,
   Color,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -21,19 +22,20 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       borderBottomWidth: Opacity.opacity5,
     },
     dropDownContainerStyle: {
-      padding: Spacing.medium1,
-      backgroundColor: theme.colors.searchInputBackground,
-      borderColor: Color.dimGray,
+      paddingVertical: Spacing.medium1,
+      backgroundColor: theme.colors.background,
+      borderColor: Color.textGray,
       borderRadius: BorderRadius.medium2,
     },
-    inputSearchStyle:{
+    inputSearchStyle: {
       borderColor: theme.colors.dimGray,
     },
     items: {
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
       alignItems: Alignment.center,
-      backgroundColor: theme.colors.searchInputBackground,
+      backgroundColor: theme.colors.background,
+      paddingHorizontal: Spacing.medium1,
     },
     listTextStyle: {
       fontSize: FontSizes.fontMedium1,
@@ -41,6 +43,7 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
       paddingVertical: Spacing.small4,
       fontFamily: Fonts.workSansMedium,
       lineHeight: Spacing.large3,
+      flex: Flex.flex1,
     },
     selectedTextStyle: {
       fontSize: FontSizes.fontMedium3,
@@ -65,5 +68,9 @@ export const createStyles = (theme: typeof DarkTheme | typeof LightTheme) =>
     errorViewStyle: {
       flexDirection: FlexDirection.row,
       marginTop: Spacing.medium4,
+    },
+    separatorView: {
+      borderBottomWidth: Height.height1,
+      borderBottomColor: theme.colors.scheduleSeparator,
     },
   });

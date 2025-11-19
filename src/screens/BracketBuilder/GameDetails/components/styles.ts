@@ -6,6 +6,8 @@ import {
   Dimension,
   Flex,
   FlexDirection,
+  Fonts,
+  FontSizes,
   Height,
   Percentages,
   Position,
@@ -217,5 +219,45 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     playerTextWrapper: {
       width: Percentages.percent75,
       height: Percentages.hundred,
+    },
+    buttonRowWrapper: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      flex: Flex.flexPoint1,
+      justifyContent: Alignment.space_between,
+    },
+    buttonTextStyle: {
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+      lineHeight: Spacing.large3,
+    },
+    pauseModalContainer: {
+      height: Percentages.percent90,
+      paddingHorizontal: Spacing.medium4,
+    },
+    modalHeaderContainer: {
+      backgroundColor: Color.textLight,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      height: Height.height64,
+      borderTopLeftRadius: Spacing.large3,
+      borderTopRightRadius: Spacing.large3,
+      paddingLeft: Spacing.large3,
+      paddingRight: Spacing.medium2,
+      justifyContent: Alignment.space_between,
+    },
+    sheetContainerStyle: {
+      paddingHorizontal: Spacing.xxSmall,
+    },
+    topFlexContainer: {
+      flex: Flex.flexPoint9,
+      paddingVertical: Spacing.medium4,
+    },
+    toggleViewContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      justifyContent: Alignment.space_between,
+      paddingVertical: Spacing.medium2,
+      marginBottom: Spacing.medium4,
     },
   });
