@@ -739,6 +739,10 @@ const GameDetails = () => {
     } else if (value == BracketFormatEnum.COPY) {
       setShowCopyAlert(true);
     } else if (value == BracketFormatEnum.CANCEL) {
+      const hoursPassed = moment().diff(
+        moment(currentGameDay?.StartTime),
+        'hours',
+      );
       if (isGameDayCompleted || isGameDayStarted) {
         ShowGlobalToast(
           'Alert.cannotCancelGameDay',
@@ -746,7 +750,7 @@ const GameDetails = () => {
           Durations.Low,
           ToastEnumType.modal,
         );
-      } else if (moment(currentGameDay?.StartTime).isBefore(moment())) {
+      } else if (hoursPassed >= 24) {
         ShowGlobalToast(
           'Alert.cannotCancelPastGameDay',
           ToastEnumType.error,
@@ -1607,8 +1611,12 @@ const GameDetails = () => {
         transparentButtonTitle="Buttons.NO"
         content={
           isGameCancelled
-            ? 'Labels.brackets.uncancelGame'
-            : 'Labels.brackets.cancelGame'
+            ? isRepeatedGame
+              ? 'Labels.myAccount.uncancelGameDay'
+              : 'Labels.brackets.uncancelGame'
+            : isRepeatedGame
+              ? 'Labels.myAccount.cancelGameDay'
+              : 'Labels.brackets.cancelGame'
         }
         contentStyle={GameInfoStyles.contentTextStyle}
         modalContainerStyle={GameInfoStyles.alertBoxContainer}>
@@ -1617,8 +1625,12 @@ const GameDetails = () => {
           fontFamily={Fonts.interRegular}
           content={
             isGameCancelled
-              ? 'Alert.uncancelGameDescription'
-              : 'Alert.cancelGameDescription'
+              ? isRepeatedGame
+                ? 'Alert.uncancelGameDayDescription'
+                : 'Alert.uncancelGameDescription'
+              : isRepeatedGame
+                ? 'Alert.cancelGameDayDescription'
+                : 'Alert.cancelGameDescription'
           }
           lineHeight={Spacing.large3}
         />

@@ -248,6 +248,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     sheetContainerStyle: {
       paddingHorizontal: Spacing.xxSmall,
+      height: Percentages.percent95,
     },
     topFlexContainer: {
       flex: Flex.flexPoint9,
