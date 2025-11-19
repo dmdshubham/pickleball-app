@@ -88,27 +88,15 @@ const GameTier = ({ route }) => {
 
   const handleContinue = () => {
     dispatch(intiveTier1(route?.params?.gameId));
-    if (route?.params?.isShowSuccessScreen) {
-      navigation.setParams({ isShowSuccessScreen: false });
-      push(screens.INVITE_SUCCESS, {
+    navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+      screen: screens.GAME_DETAILS,
+      params: {
         gameId: route?.params?.gameId,
-        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
-          ? pickupGameData?.upcoming_game_days?.[0]?.uuid
-          : pickupGameData?.past_game_days?.[0]?.uuid,
+        isOrganizer: true,
+        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid,
         categoryId: pickupGameData?.pickup_game?.category_id,
-        organizer: true,
-      });
-    } else {
-      navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
-        screen: screens.GAME_DETAILS,
-        params: {
-          gameId: route?.params?.gameId,
-          isOrganizer: true,
-          gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid,
-          categoryId: pickupGameData?.pickup_game?.category_id,
-        },
-      });
-    }
+      },
+    });
   };
   useEffect(() => {
     if (tierListSliceData) {

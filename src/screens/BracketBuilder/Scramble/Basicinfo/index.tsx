@@ -27,7 +27,7 @@ import {
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { goBack, navigate, pop, replace } from '@utils/navUtils';
+import { goBack, navigate, pop, push, replace } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
   futureYears,
@@ -36,7 +36,12 @@ import {
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
-import { GAME_TIER, EXPLORE_FEED, GAME_DETAILS } from '@constants/screens';
+import {
+  GAME_TIER,
+  EXPLORE_FEED,
+  GAME_DETAILS,
+  BRACKET_PICKUP_PICKLEBALL,
+} from '@constants/screens';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import { createAndPlayStyles } from '@screens/BracketBuilder/styles';
 import {
@@ -155,7 +160,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     useState<string>('');
   const [selectedPreviousStartTime, setSelectedPreviousStartTime] =
     useState<string>('');
-  const { sendNewPickupGameDetails, loading } = useCreateNewPickupGame();
+  const { sendNewPickupGameDetails, loading, data } = useCreateNewPickupGame();
   const { recentLocationData, getRecentLocation } = useGetRecentLocation();
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
     useGetPickupGameDetails();
@@ -173,7 +178,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
   const [customLongitude, setCustomLongitude] = useState(CountInt.count0);
   const [customAddress, setCustomAddress] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
-
+  const [alertModal, setAlertModal] = useState(false);
   const {
     totalCount: totalCountInvite,
     loadInvited,
@@ -465,49 +470,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
     };
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
-      const params = { gameId: response?.data?.results?.pickup_game?.uuid };
-      const tierList = await getTierListApi(params);
-      if (response) {
-        if (isPrivet) {
-          tierList.forEach(item => {
-            if (
-              [CountInt.count2, CountInt.count3, CountInt.count4].includes(
-                item.tier_id,
-              ) &&
-              item.num_of_groups > CountInt.count0 &&
-              item.num_of_members > CountInt.count0
-            ) {
-              replace(GAME_TIER, {
-                name: eventName,
-                gameId: response?.data?.results?.pickup_game?.uuid,
-                isShowSuccessScreen: true,
-              });
-            } else {
-              replace(screen.BRACKET_INVITE_PLAYERS, {
-                initialTab:
-                  totalCountInvite > CountInt.count0
-                    ? CountInt.count1
-                    : CountInt.count2,
-                tierId: CountInt.count1,
-                heading: Labels.common.tier1,
-                gameId: response?.data?.results?.pickup_game?.uuid,
-                fromCreateGame: true,
-                isPrivet: true,
-              });
-            }
-          });
-        } else {
-          replace(screen.BRACKET_INVITE_PLAYERS, {
-            initialTab:
-              totalCountInvite > CountInt.count0
-                ? CountInt.count1
-                : CountInt.count2,
-            tierId: CountInt.count1,
-            gameId: response?.data?.results?.pickup_game?.uuid,
-            fromCreateGame: true,
-          });
-        }
-      }
+      setTimeout(() => {
+        setAlertModal(true);
+      }, Durations.Intermidiate);
     } else {
       const editGameData = {
         uuid: gameId,
@@ -639,7 +604,64 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
       }
     }
   };
+  const handleInvitePlayer = async () => {
+    const params = { gameId: data?.data?.results?.pickup_game?.uuid };
+    const tierList = await getTierListApi(params);
 
+    if (data) {
+      if (isPrivet) {
+        tierList.forEach(item => {
+          if (
+            [CountInt.count2, CountInt.count3, CountInt.count4].includes(
+              item.tier_id,
+            ) &&
+            item.num_of_groups > CountInt.count0 &&
+            item.num_of_members > CountInt.count0
+          ) {
+            replace(GAME_TIER, {
+              name: eventName,
+              gameId: data?.data?.results?.pickup_game?.uuid,
+              isShowSuccessScreen: true,
+            });
+          } else {
+            replace(screen.BRACKET_INVITE_PLAYERS, {
+              initialTab:
+                totalCountInvite > CountInt.count0
+                  ? CountInt.count1
+                  : CountInt.count2,
+              tierId: CountInt.count1,
+              heading: Labels.common.tier1,
+              gameId: data?.data?.results?.pickup_game?.uuid,
+              fromCreateGame: true,
+              isPrivet: true,
+            });
+          }
+        });
+      } else {
+        replace(screen.BRACKET_INVITE_PLAYERS, {
+          initialTab:
+            totalCountInvite > CountInt.count0
+              ? CountInt.count1
+              : CountInt.count2,
+          tierId: CountInt.count1,
+          gameId: data?.data?.results?.pickup_game?.uuid,
+          fromCreateGame: true,
+        });
+      }
+    }
+  };
+
+  const handleNoNowInvitePlayer = () => {
+    navigate(BRACKET_PICKUP_PICKLEBALL, {
+      screen: GAME_DETAILS,
+      params: {
+        gameId: data?.data?.results?.pickup_game?.uuid,
+        isOrganizer: true,
+        gameDayId: data?.data?.results?.pickup_game_days[0]?.uuid,
+        categoryId: data?.data?.results?.pickup_game?.category_id,
+      },
+    });
+  };
   const onCancelPress = () => {
     if (routeFromName === Labels.exploreScreen.nearByGames) {
       navigate(EXPLORE_FEED, {
@@ -1072,7 +1094,50 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({}) => {
         filledButtonTitle={'Buttons.YES'}
         showBlurBackground={true}
       />
-
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={alertModal}
+        disableOutsideClick={true}
+        filledButtonTitle={'Buttons.INVITE_PLAYER'}
+        transparentButtonTitle={'Buttons.NOT_NOW'}
+        setSheetVisible={setAlertModal}
+        content={'Labels.gameInvite.YourGameHasBeenCreated'}
+        onPressFilledButton={() => {
+          setAlertModal(false);
+          handleInvitePlayer();
+        }}
+        contentStyle={[
+          {
+            fontFamily: Fonts.workSansSemiBold,
+            fontSize: FontSizes.fontMedium3,
+          },
+        ]}
+        buttonTitleStyle={[
+          {
+            fontFamily: Fonts.workSansMedium,
+            fontSize: FontSizes.fontMedium1,
+          },
+        ]}
+        transparentButtonTitleStyle={[
+          {
+            fontFamily: Fonts.workSansMedium,
+            fontSize: FontSizes.fontMedium1,
+          },
+        ]}
+        onPressTransparentButton={() => {
+          setAlertModal(false);
+          handleNoNowInvitePlayer();
+        }}
+        children={
+          <Text
+            fontSize={FontSizes.fontMedium1}
+            fontFamily={Fonts.interRegular}
+            style={globalStyles.marginTop16}
+            content={'Labels.gameInvite.WouldYouLikeInvitePlayer'}
+          />
+        }
+        isInvitePlayer={true}
+      />
       <CustomBottomSheet
         containerStyle={createAndPlayStyles.locationBottomSheet}
         onClose={() => setShowLocations(false)}
