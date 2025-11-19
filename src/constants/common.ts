@@ -1049,6 +1049,7 @@ export const CountInt = {
   count133: 133,
   count145: 145,
   count200: 200,
+  count300: 300,
   count999: 999,
   count20: 20,
   count99: 99,
