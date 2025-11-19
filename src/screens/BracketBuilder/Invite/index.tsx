@@ -44,6 +44,7 @@ import QrCodeModal from './QrCodeModal';
 import { Buttons } from '@constants/labels';
 import {
   BRACKET_INVITE_PLAYERS,
+  BRACKET_PICKUP_PICKLEBALL,
   GAME_DETAILS,
   GAME_INVITE_PLAYER,
   GAME_TIER,
@@ -250,13 +251,16 @@ const InviteFriendsGroupContact = () => {
       goBack();
     } else {
       dispatch(intiveTier1(gameId));
-      push(INVITE_SUCCESS, {
-        gameId: gameId,
-        gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
-          ? pickupGameData?.upcoming_game_days?.[0]?.uuid
-          : pickupGameData?.past_game_days?.[0]?.uuid,
-        categoryId: pickupGameData?.pickup_game?.category_id,
-        organizer: true,
+      navigate(BRACKET_PICKUP_PICKLEBALL, {
+        screen: GAME_DETAILS,
+        params: {
+          gameId: gameId,
+          isOrganizer: true,
+          gameDayId: pickupGameData?.upcoming_game_days?.[0]?.uuid
+            ? pickupGameData?.upcoming_game_days?.[0]?.uuid
+            : pickupGameData?.past_game_days?.[0]?.uuid,
+          categoryId: pickupGameData?.pickup_game?.category_id,
+        },
       });
     }
   };
