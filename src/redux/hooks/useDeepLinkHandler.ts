@@ -305,6 +305,10 @@ export const useDeepLinkHandler = () => {
         dispatch(pickupGameDetails(gameId))
           .then(pickupRes => {
             if (pickupRes.meta.requestStatus === Status.FULLFILLED) {
+              const isOrganizer =
+                pickupRes?.payload?.organizer?.organizer_uuid === invitedBy
+                  ? true
+                  : false;
               setPickupGameDetailData(pickupRes?.payload);
               dispatch(
                 getSingleGameDayDetails({
@@ -339,7 +343,7 @@ export const useDeepLinkHandler = () => {
                         screen: screens.GAME_DETAILS,
                         params: {
                           gameId: gameId,
-                          isOrganizer: false,
+                          isOrganizer: isOrganizer,
                           gameDayId: gameDayId,
                           routeFrom: DeepLinkType.gameShare,
                         },
