@@ -805,7 +805,9 @@
       "cancelGame": "Cancel game",
       "uncancelGame": "Uncancel game",
       "pauseGame": "Pause Game",
-      "unPauseGame": "Unpause Games"
+      "unPauseGame": "Unpause Games",
+      "cancelGameDay": "Cancel Game Day",
+      "uncancelGameDay": "Uncancel Game day"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court or club",
@@ -1564,6 +1566,8 @@
     "genderAlert": "This is a Mixed Doubles bracket. Your team members are the same gender. Do you want to continue?",
     "cancelGameDescription": "Are you sure you want to cancel this Game?",
     "uncancelGameDescription": "Are you sure you want to uncancel this Game?",
+    "cancelGameDayDescription": "Are you sure you want to cancel this Game day?",
+    "uncancelGameDayDescription": "Are you sure you want to uncancel this Game day?",
     "cannotCancelGameDay": "Cancellation isn’t allowed because matches for this game day have already started or been completed.",
     "cannotCancelPastGameDay": "This game day cannot be canceled because the scheduled date has already passed."
   },
