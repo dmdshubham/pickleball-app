@@ -33,7 +33,7 @@ const GameList: React.FC = () => {
       />
       { pickupUpcomingGameData?.data?.length > CountInt.count0 ? (
         <FlatList
-          data={pickupUpcomingGameData?.data}
+          data={pickupUpcomingGameData?.data?.slice(0, 5)}
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.contentContainer}

@@ -51,7 +51,7 @@ const GamePendingInvites = ({ invitedList }: GamePendingInvitesProps) => {
       />
       {invitedList?.data && invitedList?.data?.length > Length.length0 ? (
         <FlatList
-          data={invitedList?.data ?? []}
+          data={invitedList?.data.slice(0, 5) ?? []}
           horizontal={true}
           renderItem={renderItem}
           keyExtractor={item => item.id}
