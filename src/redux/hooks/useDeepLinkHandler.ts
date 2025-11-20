@@ -385,6 +385,21 @@ export const useDeepLinkHandler = () => {
     } else if (url.includes(DeepLinkType.newSignUp)) {
       reset(screens.LOGIN_WELCOME);
       dispatch(unAuthUser());
+    } else if (url.includes(DeepLinkType.matchResults)) {
+      const gameIdMatch = url.match(/game_id=([^&]+)/);
+      const gameDayIdMatch = url.match(/game_day_id=([^&]+)/);
+      const isOrganizerMatch = url.match(/is_organiser=([^&]+)/);
+
+      const gameId = gameIdMatch?.[CountInt.count1];
+      const gameDayId = gameDayIdMatch?.[CountInt.count1];
+      const isOrganizer = isOrganizerMatch?.[CountInt.count1];
+      navigate(screens.PICKUP_CREATED_GAMES, {
+        gameId: gameId,
+        isOrganiser: isOrganizer,
+        gameDayId: gameDayId || '',
+      });
+    } else {
+      return;
     }
   };
 
